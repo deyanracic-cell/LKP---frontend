@@ -1,0 +1,27 @@
+
+div.container {
+    position: relative;
+    bottom: 10px;
+}
+
+.site-layout-content {
+    min-height: 79vh;
+    padding: 24px;
+    background: #fff;
+}
+
+.ant-row-rtl #components-layout-demo-top .logo {
+    float: right;
+    margin: 16px 0 16px 24px;
+}
+
+.footer {
+    text-align: center;
+    border: solid 1px transparent;
+    height: 20px;
+    margin-top: 10px;
+}
+
+.main-menu {
+    background-color: #5ab4c4;
+}

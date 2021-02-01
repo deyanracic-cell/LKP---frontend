@@ -1,0 +1,64 @@
+import { Action } from "history"
+import { call, put, takeLatest } from "redux-saga/effects"
+import { authActions, AuthActionsType, userActions, AUTH_ACTIONS } from "redux/actions"
+import { IAuth, ILogin, IUser } from "types";
+import * as _ from 'lodash'
+import { message } from "antd"
+import api from "modules/api"
+import { AUTH_LOGIN, AUTH_REFRESH_TOKEN } from "modules/endpoints"
+import { lsSaveToken } from "modules/local_storage/token";
+import { authMe } from "modules/auth";
+
+const authInfo = ['access_token','refresh_token','expires_in']
+
+const user = (payload: ILogin) => {
+    return {
+        user: payload
+    }
+}
+
+const signIn = (payload: ILogin) => {
+    return api.fetch(AUTH_LOGIN, user(payload))
+}
+
+const refreshToken = (payload: string) => {
+    return api.fetch(AUTH_REFRESH_TOKEN, {"refresh": payload})
+}
+
+function* setAuthWorker(action: AuthActionsType) {
+    try {
+        const { data } = yield call(authMe as any)
+             
+        yield put(userActions.setUser(_.omit(data, authInfo) as IUser))
+    } catch (error) {        
+        message.error('Ошибка при авторизации: ' + error, 4)
+    }
+}
+
+function* signInWorker(action: AuthActionsType) {
+    try {
+        const { data } = yield call(signIn as any, action.payload)
+        
+        lsSaveToken({'data': data})
+        yield call(authMe as any)
+        yield put(authActions.setAuthInfo(_.pick(data, authInfo) as IAuth))
+    } catch (error) {
+        message.error('Ошибка при авторизации: ' + error, 4)
+    }
+}
+
+function* refreshTokenWorker(action: AuthActionsType) {
+    try {
+        const { data } = yield call(refreshToken as any, action.payload)
+
+        lsSaveToken({'data': data})
+        yield put(authActions.setAuthInfo(_.pick(data, authInfo) as IAuth))
+    } catch (error) {
+    }
+}
+
+export default function* watchAuth() {
+    yield takeLatest(AUTH_ACTIONS.SET_AUTH, setAuthWorker)
+    yield takeLatest(AUTH_ACTIONS.SIGN_IN, signInWorker)
+    yield takeLatest(AUTH_ACTIONS.REFRESH_TOKEN, refreshTokenWorker)
+}

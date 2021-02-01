@@ -1,0 +1,24 @@
+import { IUser } from "types"
+import { UserActionsType, USER_ACTIONS } from "redux/actions"
+
+const initialState: IUser = {
+    login: null as string | null,
+    email: null as string | null,
+    avatar: null as string | null,
+    name: null as string | null,
+    roles: [] as Array<string>
+}
+
+export type InitialStateType = typeof initialState;
+
+export const userReducer = (state = initialState, action: UserActionsType): InitialStateType  => {
+    switch (action.type) {
+        case USER_ACTIONS.SET_USER:
+            return {
+                ...state,
+                ...action.payload
+            }
+        default:
+            return state
+    } 
+}

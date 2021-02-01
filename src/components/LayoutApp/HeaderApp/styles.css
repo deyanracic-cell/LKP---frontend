@@ -1,0 +1,31 @@
+.logo {
+    float: left;
+    margin: 0px 20px 20px  -40px;
+    position: relative;
+    bottom: 10px; 
+}
+
+.logo img {
+    width: 35px;
+}
+
+.header{
+    background-color: #e5f6fe;
+    height: 45px;
+}
+
+.title {
+    font-size: 14px;
+    font-weight: bold;
+    position: relative;
+    bottom: 10px; 
+}
+
+.subtitle {
+    font-size: 12px;
+    margin-left: 10px;
+    
+    position: relative;
+    bottom: 9px; 
+    color: gray;
+}

@@ -1,0 +1,25 @@
+.login-form {
+    min-width: 290px;
+    max-width: 400px;
+    display: flex;
+    flex-flow: column;
+    padding: 2em;
+    animation-name: appear;
+    animation-duration: 2s;
+  
+     /* shadow */
+    -webkit-box-shadow: 17px 13px 80px 2px rgb(195, 195, 197);
+    -moz-box-shadow: 17px 13px 80px 2px rgb(194, 194, 196);
+    box-shadow: 17px 13px 80px 2px rgb(96, 96, 117);
+}
+.login-form-button {
+    width: 100%;
+}
+.main-label {
+    text-align: center;
+}
+
+#normal-login .login-form-button {
+    width: 100%;
+}
+  
