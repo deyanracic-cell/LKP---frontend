@@ -1,9 +1,9 @@
-import React from 'react';
-import { Provider } from 'react-redux';
-import store from './redux/store';
+import React from 'react'
+import { Provider } from 'react-redux'
+import store from './redux/store'
 import AppContainer from 'containers/app'
-import './App.css';
-import { BrowserRouter } from 'react-router-dom';
+import './App.css'
+import { BrowserRouter } from 'react-router-dom'
 
 
 const App: React.FC = () => {
@@ -14,4 +14,4 @@ const App: React.FC = () => {
   </BrowserRouter>
 }
 
-export default App;
+export default App
