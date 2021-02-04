@@ -6,8 +6,8 @@ import * as _ from 'lodash'
 import { message } from "antd"
 import api from "modules/api"
 import { AUTH_LOGIN, AUTH_REFRESH_TOKEN } from "modules/endpoints"
-import { lsSaveToken } from "modules/local_storage/token";
-import { authMe } from "modules/auth";
+import { lsSaveToken } from "modules/local_storage/token"
+import { authMe } from "modules/auth"
 
 const authInfo = ['access_token','refresh_token','expires_in']
 
