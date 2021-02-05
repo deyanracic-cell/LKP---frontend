@@ -69,7 +69,7 @@ function* refreshTokenFromLSWorker(action: AuthActionsType) {
             && authState.expires_in===token_localStorage.data.expires_in
             ) && authState.expires_in > 0)
             {
-            console.error('whay??????',authState.expires_in, ' - ', token_localStorage.data.expires_in)
+   
             yield put(authActions.setAuthInfo(_.pick(token_localStorage.data, 
                                     ['access_token','refresh_token','expires_in']) as IAuth))
             }
