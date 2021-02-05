@@ -29,22 +29,21 @@ const updateTokenInStorage = (authState: any, dispatch: Dispatch<any>) => {
 
 function AppContainer() {
 
-    // const authState = useSelector(selectAuthState, shallowEqual)
+    const authState = useSelector(selectAuthState, shallowEqual)
 
     const dispatch = useDispatch()
     useEffect(() => {
         dispatch(appActions.initializeApp(null))
     }, [])
 
-    const auth1 = useSelector((state: IRootState) => state.auth);
-    setTimeout(() => {
-        updateTokenInStorage(auth1, dispatch)
-    } , 6000)
     
-    updateTokenInStorage(auth1, dispatch)
+    setInterval(() => {
+        updateTokenInStorage(authState, dispatch)
+    } , 1000)
+    
     const layout: ILayout = {
-        supplierInfo: { name: 'Эником ООО_' +auth1.expires_in},
-        auth: auth1
+        supplierInfo: { name: 'Эником ООО_' +authState.expires_in},
+        auth: authState
     }
 
     return (
