@@ -29,9 +29,9 @@ function MainRouter(props: IMainRouterProps) {
                     {
                         props.appInitialized && props.accessToken ? (
                                 <Fragment>
-                                    {/*<Route exact path="/" component={ HomePage } />*/}
+                                    <Route exact path="/" component={ HomePage } />
                                     {/*<Route path='/undersupply' component={ UndersupplyPage }/>*/}
-                                    <Route path='/' component={ UndersupplyPage }/>
+                                    {/*<Route path='/' component={ UndersupplyPage }/>*/}
                                 </Fragment>
                             )
                             : (
