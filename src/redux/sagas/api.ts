@@ -8,7 +8,7 @@ export function* onApiLoad({payload, type}: any) {
     const actionType: string = type.replace(API_ACTIONS.FETCH_START, '').toLowerCase()
     try {    
         console.log('sagas.api.onApiLoad.try - ', actionType) 
-        const response = yield api.fetch(actionType, payload)
+        const response = yield api.fetch(actionType, [], payload)
         
         console.log('sagas.api.onApiLoad.fetchSuccess - ',response)
         yield put(apiActions.fetchSuccess(actionType, response))

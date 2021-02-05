@@ -12,7 +12,7 @@ export const useFetch = (endpoint: string) => {
     
     const performFetch = useCallback((data) => {
 
-        console.log('hooks.useFetch.useFetch.performFetch = useCallback (', endpoint, data,')')
+        console.log('hooks.useFetch.useFetch.performFetch = useCallback (', endpoint, data, ')')
 
         dispatch(apiActions.fetch(endpoint, data))
 

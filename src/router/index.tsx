@@ -10,9 +10,10 @@ import 'antd/dist/antd.css'
 
 const LoginPage = React.lazy(() => import('pages/auth/login'));
 const HomePage = React.lazy(() => import('pages/home'));
+const UndersupplyPage = React.lazy(() => import('pages/undersupply'));
 
 function MainRouter(props: IMainRouterProps) {
-    
+
     if(!props.appInitialized){
         return(
             <Fragment>
@@ -25,10 +26,12 @@ function MainRouter(props: IMainRouterProps) {
         <Router history={history}>
             <Suspense fallback={<Fallback />}>
                 <Switch>
-                    {                    
+                    {
                         props.appInitialized && props.accessToken ? (
                                 <Fragment>
-                                    <Route exact path="/" component={ HomePage } />
+                                    {/*<Route exact path="/" component={ HomePage } />*/}
+                                    {/*<Route path='/undersupply' component={ UndersupplyPage }/>*/}
+                                    <Route path='/' component={ UndersupplyPage }/>
                                 </Fragment>
                             )
                             : (
@@ -40,7 +43,7 @@ function MainRouter(props: IMainRouterProps) {
                                     )
                                     : (
                                         <Fragment>
-                                        </Fragment> 
+                                        </Fragment>
                                     )
                             )
                     }

@@ -3,6 +3,7 @@ import apiSaga from "./api"
 import appSaga from "./app"
 import authSaga from "./auth"
 import homeSaga from "./home"
+import undersupplySaga from './undersupply'
 
 export default function* rootSaga() {
     yield all([
@@ -10,5 +11,6 @@ export default function* rootSaga() {
         appSaga(),
         authSaga(),
         homeSaga(),
+        undersupplySaga(),
     ]);
 }

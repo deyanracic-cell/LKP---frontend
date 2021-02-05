@@ -6,6 +6,7 @@ import { homeReducer } from 'redux/reducers/home';
 import { apiReducer } from 'redux/reducers/api';
 import { authReducer } from 'redux/reducers/auth';
 import { userReducer } from 'redux/reducers/user';
+import { undersupplyReducer } from 'redux/reducers/undersupply';
 import { appReducer } from './appl';
 
 const rootReducer = combineReducers<IRootState>({
@@ -14,7 +15,8 @@ const rootReducer = combineReducers<IRootState>({
     app : appReducer,
     home: homeReducer,
     auth: authReducer,
-    user: userReducer
+    user: userReducer,
+    undersupply: undersupplyReducer,
 });
 
 export default rootReducer;

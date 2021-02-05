@@ -18,11 +18,11 @@ const user = (payload: ILogin) => {
 }
 
 const signIn = (payload: ILogin) => {
-    return api.fetch(AUTH_LOGIN, user(payload))
+    return api.fetch(AUTH_LOGIN, [], user(payload))
 }
 
 const refreshToken = (payload: string) => {
-    return api.fetch(AUTH_REFRESH_TOKEN, {"refresh": payload})
+    return api.fetch(AUTH_REFRESH_TOKEN, [], {"refresh": payload})
 }
 
 function* setAuthWorker(action: AuthActionsType) {

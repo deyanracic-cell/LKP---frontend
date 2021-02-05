@@ -1,0 +1,16 @@
+export interface IUndersupply {
+    tableContent: {
+        key: string
+        orderDate: string
+        orderNumber: string
+        shop: string
+        ttnNumber: string
+        receiptDatePlan: string
+        receiptDateFact: string
+        name: string
+        code: number
+        manufacturer: string
+        quantity: number
+        sum: number
+    }
+}

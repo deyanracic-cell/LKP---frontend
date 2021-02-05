@@ -12,6 +12,7 @@ export interface IAcc {
 export interface IEndpoint {
     uri: string
     method: string
+    parameters: string[]
 }
 
 export interface IEndpoints {
