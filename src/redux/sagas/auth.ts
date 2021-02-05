@@ -1,13 +1,14 @@
 import { Action } from "history"
-import { call, put, takeLatest } from "redux-saga/effects"
+import { call, put, takeLatest, select } from "redux-saga/effects"
 import { authActions, AuthActionsType, userActions, AUTH_ACTIONS } from "redux/actions"
 import { IAuth, ILogin, IUser } from "types";
 import * as _ from 'lodash'
 import { message } from "antd"
 import api from "modules/api"
 import { AUTH_LOGIN, AUTH_REFRESH_TOKEN } from "modules/endpoints"
-import { lsSaveToken } from "modules/local_storage/token"
+import { lsSaveToken, lsToken } from "modules/local_storage/token"
 import { authMe } from "modules/auth"
+import {IRootState} from "redux/reducers/state"
 
 const authInfo = ['access_token','refresh_token','expires_in']
 
@@ -56,9 +57,30 @@ function* refreshTokenWorker(action: AuthActionsType) {
     } catch (error) {
     }
 }
+const getStateAuth = (state: IRootState) => state.auth
+
+function* refreshTokenFromLSWorker(action: AuthActionsType) {
+    try {
+        const token_localStorage = yield lsToken()
+        const authState = yield select(getStateAuth)
+
+        if(!(authState.access_token===token_localStorage.data.access_token
+            && authState.refresh_token===token_localStorage.data.refresh_token
+            && authState.expires_in===token_localStorage.data.expires_in
+            ) && authState.expires_in > 0)
+            {
+            console.error('whay??????',authState.expires_in, ' - ', token_localStorage.data.expires_in)
+            yield put(authActions.setAuthInfo(_.pick(token_localStorage.data, 
+                                    ['access_token','refresh_token','expires_in']) as IAuth))
+            }
+                    
+    } catch (error) {
+    }
+}
 
 export default function* watchAuth() {
     yield takeLatest(AUTH_ACTIONS.SET_AUTH, setAuthWorker)
     yield takeLatest(AUTH_ACTIONS.SIGN_IN, signInWorker)
     yield takeLatest(AUTH_ACTIONS.REFRESH_TOKEN, refreshTokenWorker)
+    yield takeLatest(AUTH_ACTIONS.UPDATE_TOKEN_FROM_LS, refreshTokenFromLSWorker)
 }

@@ -13,19 +13,7 @@ import _ from "lodash"
 
 type IAppContainerProps = ReturnType<typeof mapDispatchToProps>
 
-const updateTokenInStorage = (authState: any, dispatch: Dispatch<any>) => {
-    const token_localStorage = lsToken()
-    
-    if(!(authState.access_token===token_localStorage.data.access_token
-        && authState.refresh_token===token_localStorage.data.refresh_token
-        && authState.expires_in===token_localStorage.data.expires_in
-        ) && authState.expires_in > 0)
-            {
-                
-                dispatch(authActions.updateTokenFromLS(_.pick(token_localStorage.data, 
-                    ['access_token','refresh_token','expires_in']) as IAuth))
-            }
-}
+let handleUpdateToken: any
 
 function AppContainer() {
 
@@ -36,11 +24,11 @@ function AppContainer() {
         dispatch(appActions.initializeApp(null))
     }, [])
 
-    
-    setInterval(() => {
-        updateTokenInStorage(authState, dispatch)
-    } , 1000)
-    
+    clearInterval(handleUpdateToken);
+    handleUpdateToken = setInterval(function() {
+        dispatch(authActions.updateTokenFromLS())
+    }, 60000)
+
     const layout: ILayout = {
         supplierInfo: { name: 'Эником ООО_' +authState.expires_in},
         auth: authState
