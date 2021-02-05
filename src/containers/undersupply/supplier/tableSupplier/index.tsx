@@ -6,7 +6,7 @@ import {Button, Input, Space, Table} from 'antd';
 import {SearchOutlined} from "@ant-design/icons";
 import TableSupplierForm from 'components/undersupply/supplier/tableSupplier'
 // @ts-ignore
-import Highlighter from 'react-highlight-words';
+// import Highlighter from 'react-highlight-words';
 import {useFetch} from "../../../../hooks";
 import {UNDERSUPPLY_TABLE_CONTENT} from "../../../../modules/endpoints";
 import {useDispatch, useSelector} from "react-redux";
@@ -82,17 +82,7 @@ function TableSupplierContainer(props: any) {
                 setTimeout(() => searchInput.select(), 100);
             }
         },
-        render: (text: { toString: () => any; }) =>
-            searchedColumn === dataIndex ? (
-                <Highlighter
-                    highlightStyle={{backgroundColor: '#ffc069', padding: 0}}
-                    searchWords={[searchText]}
-                    autoEscape
-                    textToHighlight={text ? text.toString() : ''}
-                />
-            ) : (
-                text
-            ),
+        
     });
 
     const handleSearch = (selectedKeys: any[], confirm: () => void, dataIndex: any) => {

@@ -18,8 +18,7 @@ export const authReducer = (state = authInitialState, action: AuthActionsType): 
             }
         case AUTH_ACTIONS.UPDATE_TOKEN_FROM_LS:
             return {
-                ...state,
-                ...action.payload
+                ...state
             }
         default:
             return state
