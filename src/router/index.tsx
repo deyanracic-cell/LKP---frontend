@@ -1,16 +1,12 @@
 import React, { Suspense, Fragment } from 'react'
 import { connect } from 'react-redux'
-import { Router, Route, Switch } from 'react-router-dom'
-import { history } from 'redux/store'
+import { Route, Switch } from 'react-router-dom'
 import Fallback from 'components/common/fallback'
 import { IRootState } from 'redux/reducers/state'
 import { IMainRouterProps } from 'types/route'
+import { unauthorizedZone, authorizedZone } from 'router/routers'
 import 'antd/dist/antd.css'
 
-
-const LoginPage = React.lazy(() => import('pages/auth/login'));
-const HomePage = React.lazy(() => import('pages/home'));
-const UndersupplyPage = React.lazy(() => import('pages/undersupply'));
 
 function MainRouter(props: IMainRouterProps) {
 
@@ -22,23 +18,28 @@ function MainRouter(props: IMainRouterProps) {
         )
     }
 
-    return (
-        <Router history={history}>
-            <Suspense fallback={<Fallback />}>
+    props.roles.push('Undersupply') // Для теста. Убрать после замены 'services' на 'roles'!!!!!!!!!!!!!!!!!!!!!
+
+    const routers_unauthorized = unauthorizedZone(props.roles)
+    const routers_authorized = authorizedZone(props.roles)
+
+    return (<Suspense fallback={<Fallback />}>
                 <Switch>
                     {
                         props.appInitialized && props.accessToken ? (
                                 <Fragment>
-                                    <Route exact path="/" component={ HomePage } />
-                                    {/*<Route path='/undersupply' component={ UndersupplyPage }/>*/}
-                                    {/*<Route path='/' component={ UndersupplyPage }/>*/}
+                                    {                                    
+                                        routers_authorized.map(({ key, exact, path, component }) => (
+                                            <Route key={key} exact={exact} path={path} component={component} />
+                                    ))}
                                 </Fragment>
                             )
                             : (
                                 props.appInitialized ? (
                                     <Fragment>
-                                        <Route exact path="/" component={ LoginPage } />
-                                        <Route exact path="/login" component={ LoginPage } />
+                                        {routers_unauthorized.map(({ key, exact, path, component }) => (
+                                            <Route key={key} exact={exact} path={path} component={component} />
+                                        ))}
                                     </Fragment>
                                     )
                                     : (
@@ -48,14 +49,14 @@ function MainRouter(props: IMainRouterProps) {
                             )
                     }
                 </Switch>
-            </Suspense>
-        </Router>
+            </Suspense>              
     )
 }
 
 const mapStateToProps = (state: IRootState): IMainRouterProps => ({
     accessToken: state.auth.access_token,
-    appInitialized: state.app.Initialized
+    appInitialized: state.app.Initialized,
+    roles: state.user.roles
 })
 
 export default connect(mapStateToProps)(MainRouter)

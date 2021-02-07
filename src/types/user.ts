@@ -3,5 +3,5 @@ export interface IUser {
     email: string | null
     avatar: string | null
     name: string | null
-    roles: Array<string>
+    roles: string[]
 }

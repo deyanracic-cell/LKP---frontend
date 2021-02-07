@@ -1,14 +1,14 @@
-import { Action } from "history"
-import { call, put, takeLatest, select } from "redux-saga/effects"
-import { authActions, AuthActionsType, userActions, AUTH_ACTIONS } from "redux/actions"
-import { IAuth, ILogin, IUser } from "types";
+import { call, put, takeLatest, select } from 'redux-saga/effects'
+import { authActions, AuthActionsType, userActions, AUTH_ACTIONS } from 'redux/actions'
+import { IAuth, ILogin, IUser } from 'types';
 import * as _ from 'lodash'
-import { message } from "antd"
-import api from "modules/api"
-import { AUTH_LOGIN, AUTH_REFRESH_TOKEN } from "modules/endpoints"
-import { lsSaveToken, lsToken } from "modules/local_storage/token"
-import { authMe } from "modules/auth"
-import {IRootState} from "redux/reducers/state"
+import { message } from 'antd'
+import api from 'modules/api'
+import { AUTH_LOGIN, AUTH_REFRESH_TOKEN } from 'modules/endpoints'
+import { lsSaveToken, lsToken } from 'modules/local_storage/token'
+import { authMe } from 'modules/auth'
+import {IRootState} from 'redux/reducers/state'
+
 
 const authInfo = ['access_token','refresh_token','expires_in']
 
@@ -23,7 +23,7 @@ const signIn = (payload: ILogin) => {
 }
 
 const refreshToken = (payload: string) => {
-    return api.fetch(AUTH_REFRESH_TOKEN, [], {"refresh": payload})
+    return api.fetch(AUTH_REFRESH_TOKEN, [], {'refresh': payload})
 }
 
 function* setAuthWorker(action: AuthActionsType) {
@@ -69,8 +69,7 @@ function* refreshTokenFromLSWorker(action: AuthActionsType) {
             && authState.expires_in===token_localStorage.data.expires_in
             ) && authState.expires_in > 0)
             {
-   
-            yield put(authActions.setAuthInfo(_.pick(token_localStorage.data, 
+                yield put(authActions.setAuthInfo(_.pick(token_localStorage.data, 
                                     ['access_token','refresh_token','expires_in']) as IAuth))
             }
                     
