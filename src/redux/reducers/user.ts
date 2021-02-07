@@ -6,7 +6,13 @@ const initialState: IUser = {
     email: null as string | null,
     avatar: null as string | null,
     name: null as string | null,
-    roles: [] as Array<string>
+    roles: [] as string[]
+}
+
+export interface IMainRouterProps{
+    accessToken: string | null,
+    appInitialized: boolean,
+    roles: string[]
 }
 
 export type InitialStateType = typeof initialState;

@@ -1,7 +1,14 @@
-import { RouteProps } from "react-router-dom";
-import { IAuth } from "./auth";
+import { RouteProps } from "react-router-dom"
 
 export interface IMainRouterProps extends RouteProps {
     accessToken: string | null,
-    appInitialized: boolean
+    appInitialized: boolean,
+    roles: string[]
+}
+
+export interface IRoute {
+    key: number,
+    path: string,
+    component: React.LazyExoticComponent<() => JSX.Element>
+    exact: boolean
 }

@@ -1,10 +1,10 @@
 import React from 'react'
 import { Layout } from 'antd'
 import MainRouter from 'router';
-import './styles.css'
 import { MainMenu } from 'components/LayoutApp/MainMenu';
 import { HeaderApp } from 'components/LayoutApp/HeaderApp';
 import { ILayout } from 'types';
+import './styles.css'
 
 const { Content } = Layout;
 

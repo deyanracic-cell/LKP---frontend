@@ -1,14 +1,12 @@
 import {connect, shallowEqual, useDispatch, useSelector} from "react-redux"
 import {IRootState} from "redux/reducers/state"
-import './styles.css';
 import {Dispatch} from "redux"
 import { Fragment, useEffect } from "react"
 import { LayoutApp } from "components/LayoutApp"
 import { selectAuthState } from "selectors"
-import { IAuth, ILayout } from "types"
+import { ILayout } from "types"
 import { appActions, authActions } from "redux/actions"
-import { lsToken } from "modules/local_storage/token"
-import _ from "lodash"
+import './styles.css'
 
 
 type IAppContainerProps = ReturnType<typeof mapDispatchToProps>

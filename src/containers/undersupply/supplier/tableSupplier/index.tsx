@@ -1,39 +1,39 @@
-import React, {useEffect, useState} from 'react';
-import 'antd/dist/antd.css';
-import './index.css';
-import {ColumnsType} from "antd/es/table";
-import {Button, Input, Space, Table} from 'antd';
-import {SearchOutlined} from "@ant-design/icons";
+import React, {useEffect, useState} from 'react'
+import 'antd/dist/antd.css'
+import {ColumnsType} from "antd/es/table"
+import {Button, Input, Space, Table} from 'antd'
+import {SearchOutlined} from "@ant-design/icons"
 import TableSupplierForm from 'components/undersupply/supplier/tableSupplier'
 // @ts-ignore
-// import Highlighter from 'react-highlight-words';
-import {useFetch} from "../../../../hooks";
-import {UNDERSUPPLY_TABLE_CONTENT} from "../../../../modules/endpoints";
-import {useDispatch, useSelector} from "react-redux";
-import {undersupplyActions} from "../../../../redux/actions";
+// import Highlighter from 'react-highlight-words'
+import {useFetch} from "../../../../hooks"
+import {UNDERSUPPLY_TABLE_CONTENT} from "../../../../modules/endpoints"
+import {useDispatch, useSelector} from "react-redux"
+import {undersupplyActions} from "../../../../redux/actions"
 import {AppStateType} from 'redux/store'
+import './index.css'
 
 interface tableContentType {
-    key: number;
-    orderDate: string;
-    orderNumber: string;
-    shop: string;
-    ttnNumber: string;
-    receiptDatePlan: string;
-    receiptDateFact: string;
-    name: string;
-    code: number;
-    manufacturer: string;
-    quantity: number;
-    sum: number;
+    key: number
+    orderDate: string
+    orderNumber: string
+    shop: string
+    ttnNumber: string
+    receiptDatePlan: string
+    receiptDateFact: string
+    name: string
+    code: number
+    manufacturer: string
+    quantity: number
+    sum: number
 }
 
 function TableSupplierContainer(props: any) {
 
-    let searchInput: any;
+    let searchInput: any
 
-    const [searchText, setSearchText] = useState('');
-    const [searchedColumn, setSearchedColumn] = useState('');
+    const [searchText, setSearchText] = useState('')
+    const [searchedColumn, setSearchedColumn] = useState('')
 
     const dispatch = useDispatch()
     const tableContent = useSelector((state: AppStateType) => state.undersupply.tableContent)
@@ -48,7 +48,7 @@ function TableSupplierContainer(props: any) {
             <div style={{padding: 8}}>
                 <Input
                     ref={node => {
-                        searchInput = node;
+                        searchInput = node
                     }}
                     placeholder={`Search ${dataIndex}`}
                     value={selectedKeys[0]}
@@ -79,28 +79,28 @@ function TableSupplierContainer(props: any) {
                 : '',
         onFilterDropdownVisibleChange: (visible: any) => {
             if (visible) {
-                setTimeout(() => searchInput.select(), 100);
+                setTimeout(() => searchInput.select(), 100)
             }
         },
         
-    });
+    })
 
     const handleSearch = (selectedKeys: any[], confirm: () => void, dataIndex: any) => {
-        confirm();
-        setSearchText(selectedKeys[0]);
-        setSearchedColumn(dataIndex);
-    };
+        confirm()
+        setSearchText(selectedKeys[0])
+        setSearchedColumn(dataIndex)
+    }
 
     const handleReset = (clearFilters: () => void) => {
-        clearFilters();
-        setSearchText('');
+        clearFilters()
+        setSearchText('')
     }
 
     const handleActionOnClick = (row: any, type: string) => {
-        // props.setBatchParameters(row.orderNumber, row.orderDate, row.code, 'undersupply', row.receiptDatePlan + ' 00:00:00', '01.01.0001 00:00:00', '01.01.0001 00:00:00');
-        // props.setActionType(type);
-        // props.setActionVisible(true);
-        // props.getRowProps(row);
+        // props.setBatchParameters(row.orderNumber, row.orderDate, row.code, 'undersupply', row.receiptDatePlan + ' 00:00:00', '01.01.0001 00:00:00', '01.01.0001 00:00:00')
+        // props.setActionType(type)
+        // props.setActionVisible(true)
+        // props.getRowProps(row)
     }
 
     const columns: ColumnsType<tableContentType> = [
@@ -239,15 +239,15 @@ function TableSupplierContainer(props: any) {
                     }>Выяснение причин</a>
                 }
             ]
-        }];
+        }]
 
     return (
         <TableSupplierForm
             tableContent={tableContent}/>
-    );
+    )
 }
 
-export default TableSupplierContainer;
+export default TableSupplierContainer
 
 
 
