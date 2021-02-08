@@ -80,7 +80,7 @@ class Api {
     async fetch(endpoint: string, parameters: string[] = [], data: any = undefined) {
         const {method, uri} = this.endpoints[endpoint];
         const access_token = jwtToken()
-        let headers: { } = {
+        let headers: {} = {
             'Content-Type': 'application/json'
         }
         headers = access_token ? {...headers, 'Authorization': `JWT ${access_token}`} : headers
