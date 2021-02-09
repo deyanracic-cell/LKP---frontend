@@ -8,7 +8,6 @@ import {Dispatch} from "redux"
 import {IHome} from "types"
 import {homeActions} from "redux/actions"
 import { useSelector } from 'react-redux'
-import {AppStateType} from 'redux/store'
 import { useFetch } from 'hooks'
 import { HOME_TEST2 } from 'modules/endpoints'
 
@@ -16,8 +15,7 @@ import { HOME_TEST2 } from 'modules/endpoints'
 type IHomeContainerProps = ReturnType<typeof mapDispatchToProps>
 
 function HomeContainer(props: IHomeContainerProps) {
-
-    const Result = useSelector((state: AppStateType) => state.home.Result)
+    const Result = useSelector((state: IRootState) => state.home.Result)
     
     console.log('container.home.HomeContainer.props:', props, 'endpoint:', HOME_TEST2)
     const {response, performFetch} = useFetch(HOME_TEST2)

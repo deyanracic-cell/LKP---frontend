@@ -7,10 +7,11 @@ import {
     BarsOutlined,
     CarOutlined,
 } from '@ant-design/icons'
+import { IMenu } from 'types'
 
 const {Sider} = Layout
 
-export function MainMenu(props: any) {
+export function MainMenu(props: IMenu) {
 
     const [collapsed, setCollapsed] = useState(false);
 
@@ -18,25 +19,24 @@ export function MainMenu(props: any) {
         <Sider
             theme='light'
             collapsed={collapsed}
-            width='215'
+            width='170'
         >
-            <div style={{width: 180}}>
-                <Button type='primary' onClick={() => {setCollapsed(!collapsed)}} style={{marginBottom: 16}}>
+            <div style={{width: 170}}>
+                <Button type='primary' onClick={() => {setCollapsed(!collapsed)}} style={{marginBottom: 10}}>
                     {React.createElement(collapsed ? MenuUnfoldOutlined : MenuFoldOutlined)}
                 </Button>
                 <Menu
-                    defaultSelectedKeys={['1']}
-                    defaultOpenKeys={['sub1']}
-                    mode='inline'
+                    defaultSelectedKeys={[props.selectedKeys]}
+                    mode ='inline' 
                     theme='light'
                     inlineCollapsed={collapsed}
                 >
-                    <Menu.Item key='1' icon={<BarsOutlined />}>
+                    <Menu.Item key='supplier-tasks' icon={<BarsOutlined />}>
                         <NavLink to='/supplier-tasks'>
                             Мои задачи
                         </NavLink>
                     </Menu.Item>
-                    <Menu.Item key='2' icon={<CarOutlined />}>
+                    <Menu.Item key='supplier-undersupply' icon={<CarOutlined />}>
                         <NavLink to='/undersupply'>
                             Недопоставки
                         </NavLink>

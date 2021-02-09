@@ -1,7 +1,7 @@
 import React from 'react'
 import { Layout } from 'antd'
 import MainRouter from 'router';
-import { MainMenu } from 'components/LayoutApp/MainMenu';
+import MenuContainer from 'containers/menu';
 import { HeaderApp } from 'components/LayoutApp/HeaderApp';
 import { ILayout } from 'types';
 import './styles.css'
@@ -14,7 +14,7 @@ export function LayoutApp(props: ILayout) {
             <HeaderApp name = {props.supplierInfo.name}/>
             
             <Layout>
-                <MainMenu/>
+                <MenuContainer />
                 <Content>
                     <div className="site-layout-content">
                         <MainRouter {...props} />

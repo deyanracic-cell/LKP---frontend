@@ -10,8 +10,8 @@ import {useFetch} from "../../../../hooks"
 import {UNDERSUPPLY_TABLE_CONTENT} from "../../../../modules/endpoints"
 import {useDispatch, useSelector} from "react-redux"
 import {undersupplyActions} from "../../../../redux/actions"
-import {AppStateType} from 'redux/store'
 import './index.css'
+import { IRootState } from 'redux/reducers/state'
 
 interface tableContentType {
     key: number
@@ -36,7 +36,7 @@ function TableSupplierContainer(props: any) {
     const [searchedColumn, setSearchedColumn] = useState('')
 
     const dispatch = useDispatch()
-    const tableContent = useSelector((state: AppStateType) => state.undersupply.tableContent)
+    const tableContent = useSelector((state: IRootState) => state.undersupply.tableContent)
 
     useEffect(() => {
         dispatch(undersupplyActions.getTableContent())
