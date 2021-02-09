@@ -5,7 +5,7 @@ import { Fragment, useEffect } from "react"
 import { LayoutApp } from "components/LayoutApp"
 import { selectAuthState } from "selectors"
 import { ILayout } from "types"
-import { appActions, authActions } from "redux/actions"
+import {appActions, authActions, commonActions} from "redux/actions"
 import './styles.css'
 
 

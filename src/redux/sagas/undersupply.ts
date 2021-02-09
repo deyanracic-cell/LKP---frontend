@@ -1,19 +1,58 @@
-import { put, takeLatest } from "redux-saga/effects"
+import {put, takeLatest} from "redux-saga/effects"
 import {undersupplyActions, UndersupplyActionsType, UNDERSUPPLY_ACTIONS} from "redux/actions"
 import api from "modules/api"
-import { UNDERSUPPLY_TABLE_CONTENT } from "modules/endpoints"
+import {UNDERSUPPLY_TABLE_CONTENT, UNDERSUPPLY_REASONS} from "modules/endpoints"
 
+const uuidv4 = () => {
+    // @ts-ignore
+    return ([1e7] + -1e3 + -4e3 + -8e3 + -1e11).replace(/[018]/g, c =>
+        (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16)
+    );
+}
 
-function* TableContentWorker(action: UndersupplyActionsType){
+const getTableContent = (data: any) => {
+    let tableContent: any = []
+    data.forEach((element: any) => {
+        tableContent.push({
+            key: uuidv4(),
+            orderDate: element.supplierOrder.value,
+            orderNumber: element.supplierOrder.id,
+            shop: element.shop.value,
+            ttnNumber: element.numberTTN.value,
+            receiptDatePlan: element.receiptDate.value,
+            receiptDateFact: element.documentDate.value,
+            name: element.nomenclature.value,
+            code: element.nomenclature.id,
+            manufacturer: element.manufacturer.value,
+            quantity: element.quantity.value,
+            sum: element.sum.value
+        })
+    })
+    return tableContent
+}
+
+function* TableContentWorker(action: UndersupplyActionsType) {
     try {
         const response = yield api.fetch(UNDERSUPPLY_TABLE_CONTENT, ['224', 'undersupply'])
-        yield put(undersupplyActions.loadTableContent(response.data))
-    } catch(e) {
+        yield put(undersupplyActions.loadTableContent(getTableContent(response.data)))
+    } catch (e) {
+        alert(`Error: ${e.message}`)
+    }
+}
+function* ReasonsWorker(action: UndersupplyActionsType) {
+    try {
+        const response = yield api.fetch(UNDERSUPPLY_REASONS)
+        yield put(undersupplyActions.loadReasons(response.data))
+    } catch (e) {
         alert(`Error: ${e.message}`)
     }
 }
 
-export default function* watchUndersupply(){
+
+export default function* watchUndersupply() {
     yield takeLatest(UNDERSUPPLY_ACTIONS.GET_TABLE_CONTENT, TableContentWorker)
+    yield takeLatest(UNDERSUPPLY_ACTIONS.GET_REASONS, ReasonsWorker)
 }
+
+
 

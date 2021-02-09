@@ -12,5 +12,9 @@ export interface IUndersupply {
         manufacturer: string
         quantity: number
         sum: number
-    }
+    } [],
+    reasons: {
+        id: string,
+        value: string
+    } [],
 }

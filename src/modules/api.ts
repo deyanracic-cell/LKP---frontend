@@ -90,7 +90,7 @@ class Api {
                     'Authorization': `JWT ${access_token}`
                 }
             })
-            
+
             const result = await response.json()
             if(!response.ok) 
                 throw result.message || result.detail || 'неизвестная ошибка'
