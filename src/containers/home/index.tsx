@@ -1,12 +1,11 @@
-
 import React, { useEffect } from 'react'
-import {connect} from "react-redux"
+import {connect} from 'react-redux'
 import HomeForm from 'components/home/homeForm'
-import {IRootState} from "redux/reducers/state"
+import {IRootState} from 'redux/reducers/state'
 import './styles.css'
-import {Dispatch} from "redux"
-import {IHome} from "types"
-import {homeActions} from "redux/actions"
+import {Dispatch} from 'redux'
+import {IHome} from 'types'
+import {homeActions} from 'redux/actions'
 import { useSelector } from 'react-redux'
 import { useFetch } from 'hooks'
 import { HOME_TEST2 } from 'modules/endpoints'
@@ -32,7 +31,7 @@ function HomeContainer(props: IHomeContainerProps) {
 
     console.log('container.home.HomeContainer.Result2:', Result2)
     return (
-        <div className="home-form-container">
+        <div className='home-form-container'>
             <div>
             <HomeForm handleSubmit={props.home} handleError={console.error } Result = {Result} Result2 = {Result2} />
             </div>
