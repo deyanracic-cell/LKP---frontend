@@ -2,6 +2,7 @@ import React from 'react'
 import { Layout, Row, Col } from 'antd'
 import './styles.css'
 import { ISupplierInfo } from 'types';
+import LoginContainer from 'containers/login';
 
 
 const { Header } = Layout;
@@ -25,7 +26,7 @@ export function HeaderApp(props: ISupplierInfo) {
                     </div>
                 </Col>
                 <Col flex = {1}>
-                    {/* <LoginContainer/> */}
+                    <LoginContainer/>
                 </Col>
             </Row>
 

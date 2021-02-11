@@ -6,6 +6,7 @@ import { LayoutApp } from "components/LayoutApp"
 import { selectAuthState } from "selectors"
 import { appActions, authActions } from "redux/actions"
 import './styles.css'
+import { selectUserState } from "selectors/layout"
 
 
 type IAppContainerProps = ReturnType<typeof mapDispatchToProps>
@@ -14,7 +15,7 @@ let handleUpdateToken: any
 
 function AppContainer() {
 
-    const authState = useSelector(selectAuthState, shallowEqual)
+    const userState = useSelector(selectUserState, shallowEqual)
     const dispatch = useDispatch()
 
     useEffect(() => {
@@ -27,7 +28,7 @@ function AppContainer() {
     }, 60000)
 
     return (
-            <LayoutApp supplierInfo={ { name: 'Эником ООО_' + authState.expires_in} } auth={ authState} />
+            <LayoutApp supplierInfo={ { name: 'Эником ООО_' + userState.name} } user={ userState} />
         )
 }
 

@@ -23,7 +23,7 @@ export const ENDPOINTS: IEndpoints = {
         parameters: []
     },
     [AUTH_LOGOUT]: {
-        uri: '/auth/logout',
+        uri: '/auth/login',
         method: 'DELETE',
         parameters: []
     },
