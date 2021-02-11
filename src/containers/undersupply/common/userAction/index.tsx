@@ -1,1 +1,59 @@
-export {}
+import React, {useState} from "react";
+import {Input, Button, Modal, Select, Typography, notification} from 'antd';
+import TableSupplierForm from "../../../../components/undersupply/supplier/tableSupplier";
+import UserActionForm from "../../../../components/undersupply/common/userAction";
+import {useSelector} from "react-redux";
+import {AppStateType} from "../../../../redux/store";
+
+function UserActionContainer(props: any) {
+
+    const reasons = useSelector((state: AppStateType) => state.undersupply.reasons)
+    const [reasonId, setReasonValue] = useState();
+    const [commentValue, setCommentValue] = useState('');
+    const [batchParameterValue, setBatchParameterValue] = useState('default');
+
+    function clearLocalState() {
+        // @ts-ignore
+        setReasonValue(null);
+        setCommentValue('');
+        setBatchParameterValue('default');
+    }
+
+    function handleButtonClick(event: any) {
+        if (event.target.innerText === 'ОК') {
+            if (props.actionType !== 'investigation') {
+                let failure = false;
+                if (reasonId === null) {
+                    props.openNotification('warning', 'Операция не выполнена', 'Укажите причину недопоставки');
+                    failure = true;
+                }
+                if (commentValue.length === 0 || commentValue.trim().length === 0) {
+                    props.openNotification('warning', 'Операция не выполнена', 'Необходимо заполнить комментарий');
+                    failure = true;
+                }
+                if (failure) return;
+            }
+            props.handleUserAction(batchParameterValue, reasonId, commentValue);
+        }
+        props.setActionVisible(false);
+        clearLocalState();
+    }
+
+    return (
+        <UserActionForm
+            actionVisible={props.actionVisible}
+            actionType={props.actionType}
+            batchParameters={props.batchParameters}
+            reasons={reasons}
+            reasonId={reasonId}
+            setReasonValue={setReasonValue}
+            commentValue={commentValue}
+            setCommentValue={setCommentValue}
+            batchParameterValue={batchParameterValue}
+            setBatchParameterValue={setBatchParameterValue}
+            clearLocalState={clearLocalState}
+            handleButtonClick={handleButtonClick}
+        />)
+}
+
+export default UserActionContainer

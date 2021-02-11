@@ -1,17 +1,22 @@
-import React, {useEffect, useState} from 'react'
+import React, {useState} from 'react'
 import 'antd/dist/antd.css'
 import {ColumnsType} from "antd/es/table"
-import {Button, Input, Space, Table} from 'antd'
+import {Button, Input, Space} from 'antd'
 import {SearchOutlined} from "@ant-design/icons"
 import TableSupplierForm from 'components/undersupply/supplier/tableSupplier'
 // @ts-ignore
 // import Highlighter from 'react-highlight-words'
+<<<<<<< HEAD
 import {useFetch} from "../../../../hooks"
 import {UNDERSUPPLY_TABLE_CONTENT} from "../../../../modules/endpoints"
 import {useDispatch, useSelector} from "react-redux"
 import {undersupplyActions} from "../../../../redux/actions"
 import './index.css'
 import { IRootState } from 'redux/reducers/state'
+=======
+
+import './style.css'
+>>>>>>> undersupply
 
 interface tableContentType {
     key: number
@@ -35,6 +40,7 @@ function TableSupplierContainer(props: any) {
     const [searchText, setSearchText] = useState('')
     const [searchedColumn, setSearchedColumn] = useState('')
 
+<<<<<<< HEAD
     const dispatch = useDispatch()
     const tableContent = useSelector((state: IRootState) => state.undersupply.tableContent)
 
@@ -42,6 +48,8 @@ function TableSupplierContainer(props: any) {
         dispatch(undersupplyActions.getTableContent())
     }, [])
 
+=======
+>>>>>>> undersupply
     const getColumnSearchProps = (dataIndex: React.ReactText) => ({
         // @ts-ignore
         filterDropdown: ({setSelectedKeys, selectedKeys, confirm, clearFilters}) => (
@@ -82,7 +90,7 @@ function TableSupplierContainer(props: any) {
                 setTimeout(() => searchInput.select(), 100)
             }
         },
-        
+
     })
 
     const handleSearch = (selectedKeys: any[], confirm: () => void, dataIndex: any) => {
@@ -97,10 +105,10 @@ function TableSupplierContainer(props: any) {
     }
 
     const handleActionOnClick = (row: any, type: string) => {
-        // props.setBatchParameters(row.orderNumber, row.orderDate, row.code, 'undersupply', row.receiptDatePlan + ' 00:00:00', '01.01.0001 00:00:00', '01.01.0001 00:00:00')
-        // props.setActionType(type)
-        // props.setActionVisible(true)
-        // props.getRowProps(row)
+        props.setBatchParameters(row.orderNumber, row.orderDate, row.code, 'undersupply', row.receiptDatePlan, '01.01.0001', '01.01.0001')
+        props.setActionType(type)
+        props.setActionVisible(true)
+        props.getRowProps(row)
     }
 
     const columns: ColumnsType<tableContentType> = [
@@ -215,27 +223,33 @@ function TableSupplierContainer(props: any) {
                 {
                     //title: 'Подтвердить',
                     key: 'accept',
-                    fixed: 'right',
+                    //fixed: 'right',
                     width: 100, align: 'center',
-                    render: (row) => <a onClick={() => {handleActionOnClick(row, 'accept')}
+                    render: (row) => <a onClick={() => {
+                        handleActionOnClick(row, 'accept')
+                    }
                     }>Подтвердить</a>
                 },
                 {
                     //title: 'Оспорить',
                     key: 'reject',
-                    fixed: 'right',
+                    //fixed: 'right',
                     width: 100,
                     align: 'center',
-                    render: (row) => <a onClick={() => {handleActionOnClick(row, 'reject')}
+                    render: (row) => <a onClick={() => {
+                        handleActionOnClick(row, 'reject')
+                    }
                     }>Оспорить</a>
                 },
                 {
                     //title: 'Выяснение причин',
                     key: 'investigation',
-                    fixed: 'right',
+                    //fixed: 'right',
                     width: 150,
                     align: 'center',
-                    render: (row) => <a onClick={() => {handleActionOnClick(row, 'investigation')}
+                    render: (row) => <a onClick={() => {
+                        handleActionOnClick(row, 'investigation')
+                    }
                     }>Выяснение причин</a>
                 }
             ]
@@ -243,7 +257,8 @@ function TableSupplierContainer(props: any) {
 
     return (
         <TableSupplierForm
-            tableContent={tableContent}/>
+            columns={columns}
+            tableContent={props.tableContent}/>
     )
 }
 

@@ -4,7 +4,12 @@ import {Dispatch} from "redux"
 import { useEffect } from "react"
 import { LayoutApp } from "components/LayoutApp"
 import { selectAuthState } from "selectors"
+<<<<<<< HEAD
 import { appActions, authActions } from "redux/actions"
+=======
+import { ILayout } from "types"
+import {appActions, authActions, commonActions} from "redux/actions"
+>>>>>>> undersupply
 import './styles.css'
 
 
