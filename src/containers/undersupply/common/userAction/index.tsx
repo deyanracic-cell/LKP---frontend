@@ -3,11 +3,11 @@ import {Input, Button, Modal, Select, Typography, notification} from 'antd';
 import TableSupplierForm from "../../../../components/undersupply/supplier/tableSupplier";
 import UserActionForm from "../../../../components/undersupply/common/userAction";
 import {useSelector} from "react-redux";
-import {AppStateType} from "../../../../redux/store";
+import {IRootState} from "../../../../redux/reducers/state";
 
 function UserActionContainer(props: any) {
 
-    const reasons = useSelector((state: AppStateType) => state.undersupply.reasons)
+    const reasons = useSelector((state: IRootState) => state.undersupply.reasons)
     const [reasonId, setReasonValue] = useState();
     const [commentValue, setCommentValue] = useState('');
     const [batchParameterValue, setBatchParameterValue] = useState('default');

@@ -3,20 +3,20 @@ import TableSupplierContainer from './supplier/tableSupplier'
 import UserActionContainer from './common/userAction'
 import {commonActions, undersupplyActions} from "../../redux/actions";
 import {useDispatch, useSelector} from "react-redux";
-import {AppStateType} from "../../redux/store";
 import api from "../../modules/api";
 import {UNDERSUPPLY_BATCH_PARAMETRS, UNDERSUPPLY_CHANGE_ORDER_STATUS} from "../../modules/endpoints";
 import {notification, Spin} from "antd";
 import MenuContainer from "./common/menu";
+import {IRootState} from "../../redux/reducers/state";
 
 
 function UndersupplyContainer(props: any) {
 
     const dispatch = useDispatch()
-    const suppliers = useSelector((state: AppStateType) => state.common.suppliers)
-    const currentSupplier = useSelector((state: AppStateType) => state.common.currentSupplier)
-    const shops = useSelector((state: AppStateType) => state.common.shops)
-    const tableContent = useSelector((state: AppStateType) => state.undersupply.tableContent)
+    //const suppliers = useSelector((state: IRootState) => state.user.suppliers)
+    const currentSupplier = useSelector((state: IRootState) => state.user.current_supplier)
+    const shops = useSelector((state: IRootState) => state.common.shops)
+    const tableContent = useSelector((state: IRootState) => state.undersupply.tableContent)
 
     const [actionVisible, setActionVisible] = useState(false)
     const [actionType, setActionType] = useState('')
@@ -25,11 +25,12 @@ function UndersupplyContainer(props: any) {
     const [loading, setLoading] = useState(false)
 
     useEffect(() => {
-        dispatch(commonActions.getSuppliers())
+        //console.log(1111111)
+        //console.log(currentSupplier.id)
         dispatch(commonActions.getShops())
-        sleep(1000)
-        dispatch(undersupplyActions.getTableContent({supplierCode: currentSupplier.id, orderStatus: 'undersupply'}))
+        dispatch(undersupplyActions.getTableContent({supplierCode: '7258', orderStatus: 'undersupply'}))
         dispatch(undersupplyActions.getReasons())
+        dispatch(undersupplyActions.changeCurrentSupplier(currentSupplier))
     }, []);
 
     function sleep(milliseconds: number) {

@@ -1,5 +1,11 @@
 import {put, takeLatest} from "redux-saga/effects"
-import {undersupplyActions, UndersupplyActionsType, UNDERSUPPLY_ACTIONS} from "redux/actions"
+import {
+    undersupplyActions,
+    UndersupplyActionsType,
+    UNDERSUPPLY_ACTIONS,
+    CommonActionsType,
+    commonActions, COMMON_ACTIONS
+} from "redux/actions"
 import api from "modules/api"
 import {UNDERSUPPLY_TABLE_CONTENT, UNDERSUPPLY_REASONS} from "modules/endpoints"
 
@@ -48,10 +54,18 @@ function* ReasonsWorker(action: UndersupplyActionsType) {
     }
 }
 
+function* CurrentSupplierWorker(action: CommonActionsType) {
+    try {
+        yield put(undersupplyActions.setCurrentSupplier(action))
+    } catch (e) {
+        alert(`Error: ${e.message}`)
+    }
+}
 
 export default function* watchUndersupply() {
     yield takeLatest(UNDERSUPPLY_ACTIONS.GET_TABLE_CONTENT, TableContentWorker)
     yield takeLatest(UNDERSUPPLY_ACTIONS.GET_REASONS, ReasonsWorker)
+    yield takeLatest(UNDERSUPPLY_ACTIONS.CHANGE_CURRENT_SUPPLIER, CurrentSupplierWorker)
 }
 
 

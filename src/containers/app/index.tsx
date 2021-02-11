@@ -1,15 +1,11 @@
 import {connect, shallowEqual, useDispatch, useSelector} from "react-redux"
 import {IRootState} from "redux/reducers/state"
 import {Dispatch} from "redux"
-import { useEffect } from "react"
+import React, { useEffect } from "react"
 import { LayoutApp } from "components/LayoutApp"
 import { selectAuthState } from "selectors"
-<<<<<<< HEAD
-import { appActions, authActions } from "redux/actions"
-=======
 import { ILayout } from "types"
-import {appActions, authActions, commonActions} from "redux/actions"
->>>>>>> undersupply
+import {appActions, authActions} from "redux/actions"
 import './styles.css'
 
 

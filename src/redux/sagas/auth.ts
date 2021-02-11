@@ -29,7 +29,6 @@ const refreshToken = (payload: string) => {
 function* setAuthWorker(action: AuthActionsType) {
     try {
         const { data } = yield call(authMe as any)
-             
         yield put(userActions.setUser(_.omit(data, authInfo) as IUser))
     } catch (error) {        
         message.error('Ошибка при авторизации: ' + error, 4)

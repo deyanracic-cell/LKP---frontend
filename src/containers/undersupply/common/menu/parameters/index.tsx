@@ -1,17 +1,18 @@
 import ParametersForm from "../../../../../components/undersupply/common/menu/parameters";
 import {useDispatch, useSelector} from "react-redux";
-import {AppStateType} from "../../../../../redux/store";
-import {commonActions} from "../../../../../redux/actions";
+import {undersupplyActions} from "../../../../../redux/actions";
+import React from "react";
+import {IRootState} from "../../../../../redux/reducers/state";
 
 function ParametersContainer(props: any) {
 
     const dispatch = useDispatch()
-    const suppliers = useSelector((state: AppStateType) => state.common.suppliers)
-    const currentSupplier = useSelector((state: AppStateType) => state.common.currentSupplier)
+    const suppliers = useSelector((state: IRootState) => state.user.suppliers)
+    const currentSupplier = useSelector((state: IRootState) => state.undersupply.currentSupplier)
 
     const changeCurrentSupplier = (newSupplier: any) => {
         if (newSupplier.id !== currentSupplier.id) {
-            dispatch(commonActions.changeCurrentSupplier(newSupplier))
+            dispatch(undersupplyActions.changeCurrentSupplier(newSupplier))
         }
     }
 

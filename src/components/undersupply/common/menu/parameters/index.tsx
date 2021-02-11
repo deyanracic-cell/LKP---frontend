@@ -1,10 +1,10 @@
 import {Drawer, Form, Button, Col, Row, Input, Select, DatePicker} from 'antd';
 import locale from 'antd/es/date-picker/locale/ru_RU';
+import React from 'react';
 
 const {Option} = Select;
 
 function ParametersForm(props: any) {
-    console.log(props.currentSupplier)
     return (
         <Drawer
             title="Параметры"
@@ -25,15 +25,15 @@ function ParametersForm(props: any) {
                         >
                             <Select
                                 placeholder="Укажите контрагента"
-                                value={props.currentSupplier.id}
+                                // value={props.currentSupplier.id}
                                 onChange={(value) => {props.changeCurrentSupplier(value)}}
                             >
-                                {props.suppliers.map(
+                                {/*{props.suppliers.map(
                                     // @ts-ignore
                                     param => (
                                         // @ts-ignore
                                         <Option key={param.id}>{param.value}</Option>
-                                    ))}
+                                    ))}*/}
                             </Select>
                         </Form.Item>
                     </Col>

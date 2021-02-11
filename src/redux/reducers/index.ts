@@ -18,12 +18,8 @@ const rootReducer = (history: History) => combineReducers<IRootState>({
     home: homeReducer,
     auth: authReducer,
     user: userReducer,
-<<<<<<< HEAD
-    undersupply: undersupplyReducer
-=======
     undersupply: undersupplyReducer,
     common: commonReducer,
->>>>>>> undersupply
 });
 
 export default rootReducer;

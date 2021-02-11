@@ -2,6 +2,7 @@ import { Form, Input, Button, Checkbox, notification } from 'antd'
 import { UserOutlined, LockOutlined } from '@ant-design/icons'
 import { ILogin } from 'types/handlers/ILogin'
 import './styles.css'
+import React from 'react'
 
 interface ILoginFormProps{
     handleSubmit(values: ILogin): void,

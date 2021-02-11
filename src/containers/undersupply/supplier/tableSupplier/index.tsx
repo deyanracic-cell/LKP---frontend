@@ -6,17 +6,8 @@ import {SearchOutlined} from "@ant-design/icons"
 import TableSupplierForm from 'components/undersupply/supplier/tableSupplier'
 // @ts-ignore
 // import Highlighter from 'react-highlight-words'
-<<<<<<< HEAD
-import {useFetch} from "../../../../hooks"
-import {UNDERSUPPLY_TABLE_CONTENT} from "../../../../modules/endpoints"
-import {useDispatch, useSelector} from "react-redux"
-import {undersupplyActions} from "../../../../redux/actions"
-import './index.css'
-import { IRootState } from 'redux/reducers/state'
-=======
 
 import './style.css'
->>>>>>> undersupply
 
 interface tableContentType {
     key: number
@@ -40,16 +31,6 @@ function TableSupplierContainer(props: any) {
     const [searchText, setSearchText] = useState('')
     const [searchedColumn, setSearchedColumn] = useState('')
 
-<<<<<<< HEAD
-    const dispatch = useDispatch()
-    const tableContent = useSelector((state: IRootState) => state.undersupply.tableContent)
-
-    useEffect(() => {
-        dispatch(undersupplyActions.getTableContent())
-    }, [])
-
-=======
->>>>>>> undersupply
     const getColumnSearchProps = (dataIndex: React.ReactText) => ({
         // @ts-ignore
         filterDropdown: ({setSelectedKeys, selectedKeys, confirm, clearFilters}) => (

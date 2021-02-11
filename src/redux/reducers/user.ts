@@ -6,7 +6,12 @@ const initialState: IUser = {
     email: null as string | null,
     avatar: null as string | null,
     name: null as string | null,
-    roles: [] as string[]
+    roles: [] as string[],
+    suppliers: [],
+    current_supplier: {
+        id: '',
+        value: ''
+    }
 }
 
 export interface IMainRouterProps{

@@ -1,4 +1,8 @@
 export interface IUndersupply {
+    currentSupplier: {
+        id: string,
+        value: string
+    },
     tableContent: {
         key: string
         orderDate: string
