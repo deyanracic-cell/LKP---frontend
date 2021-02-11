@@ -1,14 +1,12 @@
-import React, {useEffect, useState} from 'react'
+import React, {useState} from 'react'
 import 'antd/dist/antd.css'
 import {ColumnsType} from "antd/es/table"
-import {Button, Input, Space, Table} from 'antd'
+import {Button, Input, Space} from 'antd'
 import {SearchOutlined} from "@ant-design/icons"
 import TableSupplierForm from 'components/undersupply/supplier/tableSupplier'
 // @ts-ignore
 // import Highlighter from 'react-highlight-words'
-import {useDispatch, useSelector} from "react-redux"
-import {undersupplyActions} from "../../../../redux/actions"
-import {AppStateType} from 'redux/store'
+
 import './style.css'
 
 interface tableContentType {
@@ -206,7 +204,7 @@ function TableSupplierContainer(props: any) {
                 {
                     //title: 'Подтвердить',
                     key: 'accept',
-                    fixed: 'right',
+                    //fixed: 'right',
                     width: 100, align: 'center',
                     render: (row) => <a onClick={() => {
                         handleActionOnClick(row, 'accept')
@@ -216,7 +214,7 @@ function TableSupplierContainer(props: any) {
                 {
                     //title: 'Оспорить',
                     key: 'reject',
-                    fixed: 'right',
+                    //fixed: 'right',
                     width: 100,
                     align: 'center',
                     render: (row) => <a onClick={() => {
@@ -227,7 +225,7 @@ function TableSupplierContainer(props: any) {
                 {
                     //title: 'Выяснение причин',
                     key: 'investigation',
-                    fixed: 'right',
+                    //fixed: 'right',
                     width: 150,
                     align: 'center',
                     render: (row) => <a onClick={() => {

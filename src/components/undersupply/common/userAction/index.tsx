@@ -5,7 +5,6 @@ const {Title} = Typography;
 const {TextArea} = Input;
 
 function UserActionForm(props: any) {
-
     if (props.actionType === 'investigation') {
         return <Modal
             className="Action"

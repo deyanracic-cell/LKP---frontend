@@ -9,8 +9,9 @@ export enum UNDERSUPPLY_ACTIONS {
 }
 
 export const undersupplyActions = {
-    getTableContent: () => ({
-        type: UNDERSUPPLY_ACTIONS.GET_TABLE_CONTENT
+    getTableContent: (payload: any) => ({
+        type: UNDERSUPPLY_ACTIONS.GET_TABLE_CONTENT,
+        payload
     } as const),
     loadTableContent: (payload: any) => ({ //IUndersupply
         type: UNDERSUPPLY_ACTIONS.LOAD_TABLE_CONTENT,

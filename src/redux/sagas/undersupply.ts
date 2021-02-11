@@ -31,9 +31,9 @@ const getTableContent = (data: any) => {
     return tableContent
 }
 
-function* TableContentWorker(action: UndersupplyActionsType) {
+function* TableContentWorker(action: any) {
     try {
-        const response = yield api.fetch(UNDERSUPPLY_TABLE_CONTENT, ['224', 'undersupply'])
+        const response = yield api.fetch(UNDERSUPPLY_TABLE_CONTENT, [action.payload.supplierCode, action.payload.orderStatus])
         yield put(undersupplyActions.loadTableContent(getTableContent(response.data)))
     } catch (e) {
         alert(`Error: ${e.message}`)

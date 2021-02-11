@@ -1,4 +1,4 @@
-import React, { Suspense, Fragment } from 'react'
+import React, {Suspense, Fragment, useEffect} from 'react'
 import { connect } from 'react-redux'
 import { Route, Switch } from 'react-router-dom'
 import Fallback from 'components/common/fallback'

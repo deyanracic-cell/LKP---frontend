@@ -6,14 +6,17 @@ import {useDispatch, useSelector} from "react-redux";
 import {AppStateType} from "../../redux/store";
 import api from "../../modules/api";
 import {UNDERSUPPLY_BATCH_PARAMETRS, UNDERSUPPLY_CHANGE_ORDER_STATUS} from "../../modules/endpoints";
-import {notification} from "antd";
+import {notification, Spin} from "antd";
+import MenuContainer from "./common/menu";
 
 
 function UndersupplyContainer(props: any) {
 
     const dispatch = useDispatch()
-    const tableContent = useSelector((state: AppStateType) => state.undersupply.tableContent)
+    const suppliers = useSelector((state: AppStateType) => state.common.suppliers)
+    const currentSupplier = useSelector((state: AppStateType) => state.common.currentSupplier)
     const shops = useSelector((state: AppStateType) => state.common.shops)
+    const tableContent = useSelector((state: AppStateType) => state.undersupply.tableContent)
 
     const [actionVisible, setActionVisible] = useState(false)
     const [actionType, setActionType] = useState('')
@@ -22,10 +25,20 @@ function UndersupplyContainer(props: any) {
     const [loading, setLoading] = useState(false)
 
     useEffect(() => {
-        dispatch(undersupplyActions.getTableContent())
-        dispatch(undersupplyActions.getReasons())
+        dispatch(commonActions.getSuppliers())
         dispatch(commonActions.getShops())
+        sleep(1000)
+        dispatch(undersupplyActions.getTableContent({supplierCode: currentSupplier.id, orderStatus: 'undersupply'}))
+        dispatch(undersupplyActions.getReasons())
     }, []);
+
+    function sleep(milliseconds: number) {
+        const date = Date.now();
+        let currentDate = null;
+        do {
+            currentDate = Date.now();
+        } while (currentDate - date < milliseconds);
+    }
 
     function defaultBatchParameters() {
         return [
@@ -275,13 +288,16 @@ function UndersupplyContainer(props: any) {
 
     return (
         <Fragment>
-            <TableSupplierContainer
-                tableContent={tableContent}
-                setActionVisible={setActionVisible}
-                setBatchParameters={setBatchParameters}
-                setActionType={setActionType}
-                getRowProps={getRowProps}
-            />
+            <MenuContainer/>
+            <Spin size="large" spinning={loading} delay={300}>
+                <TableSupplierContainer
+                    tableContent={tableContent}
+                    setActionVisible={setActionVisible}
+                    setBatchParameters={setBatchParameters}
+                    setActionType={setActionType}
+                    getRowProps={getRowProps}
+                />
+            </Spin>
             <UserActionContainer
                 actionVisible={actionVisible}
                 batchParameters={batchParameters}

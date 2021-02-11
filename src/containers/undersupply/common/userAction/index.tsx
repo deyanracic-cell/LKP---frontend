@@ -42,6 +42,7 @@ function UserActionContainer(props: any) {
     return (
         <UserActionForm
             actionVisible={props.actionVisible}
+            actionType={props.actionType}
             batchParameters={props.batchParameters}
             reasons={reasons}
             reasonId={reasonId}

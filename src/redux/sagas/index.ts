@@ -11,8 +11,8 @@ export default function* rootSaga() {
         apiSaga(),
         appSaga(),
         authSaga(),
+        commonSaga(),
         homeSaga(),
         undersupplySaga(),
-        commonSaga(),
     ]);
 }

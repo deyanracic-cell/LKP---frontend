@@ -6,11 +6,12 @@ export const AUTH_LOGOUT = 'auth/logout'
 export const AUTH_REFRESH_TOKEN = 'auth/tokenrefresh'
 export const HOME_TEST = 'home/test'
 export const HOME_TEST2 = 'home/test2'
-export const UNDERSUPPLY_TABLE_CONTENT = '/comm/undersupply/supplier/tableComposition'
-export const UNDERSUPPLY_REASONS = '/comm/undersupply/reason/all'
-export const UNDERSUPPLY_BATCH_PARAMETRS = '/comm/undersupply/operations/batch/parameters'
-export const COMMON_SHOPS = 'comm/core/shops'
+export const UNDERSUPPLY_TABLE_CONTENT = 'comm/undersupply/supplier/tableComposition'
+export const UNDERSUPPLY_REASONS = 'comm/undersupply/reason/all'
+export const UNDERSUPPLY_BATCH_PARAMETRS = 'comm/undersupply/operations/batch/parameters'
 export const UNDERSUPPLY_CHANGE_ORDER_STATUS = 'comm/undersupply/order/status'
+export const COMMON_SUPPLIERS = 'comm/core/user/suppliers'
+export const COMMON_SHOPS = 'comm/core/shops'
 
 
 export const ENDPOINTS: IEndpoints = {
@@ -76,6 +77,11 @@ export const ENDPOINTS: IEndpoints = {
 
     //---------------------------------------------------------
     //Common
+    [COMMON_SUPPLIERS]: {
+        uri: '/comm/core/user/suppliers',
+        method: 'GET',
+        parameters: []
+    },
     [COMMON_SHOPS]: {
         uri: '/comm/core/shops',
         method: 'GET',
