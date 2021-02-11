@@ -25,13 +25,16 @@ function UndersupplyContainer(props: any) {
     const [loading, setLoading] = useState(false)
 
     useEffect(() => {
-        //console.log(1111111)
-        //console.log(currentSupplier.id)
         dispatch(commonActions.getShops())
-        dispatch(undersupplyActions.getTableContent({supplierCode: '7258', orderStatus: 'undersupply'}))
         dispatch(undersupplyActions.getReasons())
-        dispatch(undersupplyActions.changeCurrentSupplier(currentSupplier))
     }, []);
+
+    useEffect(() => {
+        if (currentSupplier.id !== '') {
+            dispatch(undersupplyActions.getTableContent({supplierCode: currentSupplier.id, orderStatus: 'undersupply'}))
+            dispatch(undersupplyActions.changeCurrentSupplier(currentSupplier))
+        }
+    }, [currentSupplier]);
 
     function sleep(milliseconds: number) {
         const date = Date.now();
