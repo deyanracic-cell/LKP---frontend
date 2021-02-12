@@ -13,36 +13,30 @@ import {IRootState} from "../../redux/reducers/state";
 function UndersupplyContainer(props: any) {
 
     const dispatch = useDispatch()
-    //const suppliers = useSelector((state: IRootState) => state.user.suppliers)
-    const currentSupplier = useSelector((state: IRootState) => state.user.current_supplier)
+    const userCurrentSupplier = useSelector((state: IRootState) => state.user.current_supplier)
+    const currentSupplier = useSelector((state: IRootState) => state.undersupply.currentSupplier)
     const shops = useSelector((state: IRootState) => state.common.shops)
     const tableContent = useSelector((state: IRootState) => state.undersupply.tableContent)
+    const status = useSelector((state: IRootState) => state.undersupply.status)
+    const loading = useSelector((state: IRootState) => state.undersupply.loading)
 
     const [actionVisible, setActionVisible] = useState(false)
     const [actionType, setActionType] = useState('')
     const [batchParameters, setActionBatchParameters] = useState(defaultBatchParameters())
     const [rowProps, setRowProps] = useState({})
-    const [loading, setLoading] = useState(false)
 
     useEffect(() => {
         dispatch(commonActions.getShops())
+        dispatch(undersupplyActions.changeCurrentSupplier(userCurrentSupplier))
         dispatch(undersupplyActions.getReasons())
+        dispatch(undersupplyActions.changeStatus({id: 'undersupply', value: 'Недопоставка'}))
     }, []);
 
     useEffect(() => {
-        if (currentSupplier.id !== '') {
-            dispatch(undersupplyActions.getTableContent({supplierCode: currentSupplier.id, orderStatus: 'undersupply'}))
-            dispatch(undersupplyActions.changeCurrentSupplier(currentSupplier))
+        if (currentSupplier.id !== '' && status.id !== '') {
+            dispatch(undersupplyActions.getTableContent({supplierCode: currentSupplier.id, orderStatus: status.id}))
         }
-    }, [currentSupplier]);
-
-    function sleep(milliseconds: number) {
-        const date = Date.now();
-        let currentDate = null;
-        do {
-            currentDate = Date.now();
-        } while (currentDate - date < milliseconds);
-    }
+    }, [currentSupplier.id, status.id]);
 
     function defaultBatchParameters() {
         return [
@@ -238,7 +232,7 @@ function UndersupplyContainer(props: any) {
     }
 
     async function changeOrderStatus(data: any) {
-        setLoading(true);
+        dispatch(undersupplyActions.loading(true))
         let success = true;
         await api.fetch(UNDERSUPPLY_CHANGE_ORDER_STATUS, [], data)
             .then((resp) => {
@@ -246,11 +240,11 @@ function UndersupplyContainer(props: any) {
                     success = false;
                     openNotification('error', 'Ошибка', resp.messages);
                 }
-                setLoading(false);
+                dispatch(undersupplyActions.loading(false))
             })
             .catch((resp) => {
                 success = false;
-                setLoading(false);
+                dispatch(undersupplyActions.loading(false))
             });
         return success;
     }

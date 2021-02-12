@@ -1,4 +1,4 @@
-import {Drawer, Form, Button, Col, Row, Input, Select, DatePicker} from 'antd';
+import {Drawer, Form, Button, Col, Row, Select, DatePicker} from 'antd';
 import locale from 'antd/es/date-picker/locale/ru_RU';
 import React from 'react';
 
@@ -11,11 +11,22 @@ function ParametersForm(props: any) {
             width={520}
             onClose={() => {
                 props.setParametersVisible(false)
+                props.setDefaultParameters()
             }}
             visible={props.parametersVisible}
             bodyStyle={{paddingBottom: 80}}
         >
-            <Form layout="vertical" hideRequiredMark>
+            <Form
+                form={props.form}
+                layout="vertical"
+                hideRequiredMark
+                initialValues={
+                    {
+                        supplier: props.currentSupplier.id,
+                        status: props.status.id
+                    }
+                }
+            >
                 <Row gutter={16}>
                     <Col span={12}>
                         <Form.Item
@@ -25,15 +36,17 @@ function ParametersForm(props: any) {
                         >
                             <Select
                                 placeholder="Укажите контрагента"
-                                // value={props.currentSupplier.id}
-                                onChange={(value) => {props.changeCurrentSupplier(value)}}
+                                onChange={(value, optionData,) => {
+                                    if ("children" in optionData) {
+                                        props.setNewSupplier({id: value, value: optionData.children})
+                                    }
+                                }}
                             >
-                                {/*{props.suppliers.map(
+                                {props.suppliers.map(
                                     // @ts-ignore
                                     param => (
-                                        // @ts-ignore
-                                        <Option key={param.id}>{param.value}</Option>
-                                    ))}*/}
+                                        <Option key={param.id} value={param.id}>{param.value}</Option>
+                                    ))}
                             </Select>
                         </Form.Item>
                     </Col>
@@ -45,7 +58,17 @@ function ParametersForm(props: any) {
                         >
                             <Select
                                 placeholder="Укажите статус заказа"
+                                onChange={(value, optionData,) => {
+                                    if ("children" in optionData) {
+                                        props.setNewStatus({id: value, value: optionData.children})
+                                    }
+                                }}
                             >
+                                {props.statusList.map(
+                                    // @ts-ignore
+                                    param => (
+                                        <Option key={param.id} value={param.id}>{param.value}</Option>
+                                    ))}
 
                             </Select>
                         </Form.Item>
@@ -56,7 +79,6 @@ function ParametersForm(props: any) {
                         <Form.Item
                             name="dateTime"
                             label="Период поступления"
-                            //rules={[{required: true, message: 'Укажите период поступления'}]}
                         >
                             <DatePicker.RangePicker
                                 style={{width: '100%'}}
@@ -68,9 +90,32 @@ function ParametersForm(props: any) {
                         </Form.Item>
                     </Col>
                 </Row>
+                <Row gutter={16}>
+                    <Col span={24}>
+                        <div style={{textAlign: 'right'}}>
+                            <Button
+                                onClick={() => {
+                                    props.setParametersVisible(false)
+                                    props.setDefaultParameters()
+                                }}
+                                style={{marginRight: 8}}>
+                                Закрыть
+                            </Button>
+                            <Button
+                                onClick={() => {
+                                    props.applyParameters()
+                                    props.setParametersVisible(false)
+                                }}
+                                type="primary">
+                                Применить
+                            </Button>
+                        </div>
+                    </Col>
+                </Row>
             </Form>
         </Drawer>
-    );
+    )
+        ;
 }
 
 export default ParametersForm;

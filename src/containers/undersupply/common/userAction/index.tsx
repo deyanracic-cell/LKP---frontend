@@ -1,6 +1,4 @@
 import React, {useState} from "react";
-import {Input, Button, Modal, Select, Typography, notification} from 'antd';
-import TableSupplierForm from "../../../../components/undersupply/supplier/tableSupplier";
 import UserActionForm from "../../../../components/undersupply/common/userAction";
 import {useSelector} from "react-redux";
 import {IRootState} from "../../../../redux/reducers/state";

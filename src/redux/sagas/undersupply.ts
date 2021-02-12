@@ -3,8 +3,6 @@ import {
     undersupplyActions,
     UndersupplyActionsType,
     UNDERSUPPLY_ACTIONS,
-    CommonActionsType,
-    commonActions, COMMON_ACTIONS
 } from "redux/actions"
 import api from "modules/api"
 import {UNDERSUPPLY_TABLE_CONTENT, UNDERSUPPLY_REASONS} from "modules/endpoints"
@@ -39,13 +37,15 @@ const getTableContent = (data: any) => {
 
 function* TableContentWorker(action: any) {
     try {
+        yield put(undersupplyActions.loading(true))
         const response = yield api.fetch(UNDERSUPPLY_TABLE_CONTENT, [action.payload.supplierCode, action.payload.orderStatus])
         yield put(undersupplyActions.loadTableContent(getTableContent(response.data)))
+        yield put(undersupplyActions.loading(false))
     } catch (e) {
         alert(`Error: ${e.message}`)
     }
 }
-function* ReasonsWorker(action: UndersupplyActionsType) {
+function* ReasonsWorker() {
     try {
         const response = yield api.fetch(UNDERSUPPLY_REASONS)
         yield put(undersupplyActions.loadReasons(response.data))
@@ -54,9 +54,17 @@ function* ReasonsWorker(action: UndersupplyActionsType) {
     }
 }
 
-function* CurrentSupplierWorker(action: CommonActionsType) {
+function* CurrentSupplierWorker(action: any) {
     try {
-        yield put(undersupplyActions.setCurrentSupplier(action))
+        yield put(undersupplyActions.setCurrentSupplier(action.payload))
+    } catch (e) {
+        alert(`Error: ${e.message}`)
+    }
+}
+
+function* StatusWorker(action: any) {
+    try {
+        yield put(undersupplyActions.setStatus(action.payload))
     } catch (e) {
         alert(`Error: ${e.message}`)
     }
@@ -66,6 +74,7 @@ export default function* watchUndersupply() {
     yield takeLatest(UNDERSUPPLY_ACTIONS.GET_TABLE_CONTENT, TableContentWorker)
     yield takeLatest(UNDERSUPPLY_ACTIONS.GET_REASONS, ReasonsWorker)
     yield takeLatest(UNDERSUPPLY_ACTIONS.CHANGE_CURRENT_SUPPLIER, CurrentSupplierWorker)
+    yield takeLatest(UNDERSUPPLY_ACTIONS.CHANGE_STATUS, StatusWorker)
 }
 
 
