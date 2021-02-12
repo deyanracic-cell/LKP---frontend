@@ -63,3 +63,7 @@ export const lsSaveToken = (token: IToken) => {
         }
     }))
 }
+
+export let lsDeleteToken = () => {
+    localStorage.removeItem(tokenStorageName)
+}

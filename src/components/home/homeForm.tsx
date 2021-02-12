@@ -13,7 +13,6 @@ interface IHomeFormProps{
 
 export default function HomeForm(props: IHomeFormProps) {
     
-    console.log('components.home.homeForm.HomeForm', props)
     const onFinish = (values: any) => {
         props.handleSubmit(values)
       }

@@ -13,3 +13,6 @@ const selectMenu = (pathname: string): IMenu => {
 }
 
 export const menuSelector = createSelector(selectLocationPath, (pathname) => selectMenu(pathname))
+
+export const selectUserState = (state: IRootState) => state.user
+
