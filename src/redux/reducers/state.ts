@@ -1,4 +1,4 @@
-import { IHome, IAuth, IUser, IApp, IUndersupply } from "types";
+import { IHome, IAuth, IUser, IApp, IUndersupply, ICommon } from "types";
 
 export interface IRootState {
     router: any,
@@ -8,4 +8,5 @@ export interface IRootState {
     auth: IAuth,
     user: IUser,
     undersupply: IUndersupply,
+    common: ICommon,
 }

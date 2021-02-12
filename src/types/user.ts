@@ -4,4 +4,12 @@ export interface IUser {
     avatar: string | null
     name: string | null
     roles: string[]
+    suppliers: {
+        id: string,
+        value: string
+    } []
+    current_supplier: {
+        id: string,
+        value: string
+    }
 }

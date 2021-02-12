@@ -1,4 +1,14 @@
 export interface IUndersupply {
+    currentSupplier: {
+        id: string,
+        value: string
+    },
+    status: {
+        id: string,
+        value: string
+    },
+    startDate: string,
+    endDate: string,
     tableContent: {
         key: string
         orderDate: string
@@ -8,9 +18,14 @@ export interface IUndersupply {
         receiptDatePlan: string
         receiptDateFact: string
         name: string
-        code: number
+        code: string
         manufacturer: string
         quantity: number
         sum: number
-    }
+    } [],
+    reasons: {
+        id: string,
+        value: string
+    } [],
+    loading: boolean,
 }

@@ -91,7 +91,7 @@ class Api {
                 body: JSON.stringify(data),
                 headers
             })
-            
+
             const result = await response.json()
             if(!response.ok) 
                 throw result.message || result.detail || 'неизвестная ошибка'
