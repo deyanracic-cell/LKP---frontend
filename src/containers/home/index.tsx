@@ -15,31 +15,25 @@ type IHomeContainerProps = ReturnType<typeof mapDispatchToProps>
 
 function HomeContainer(props: IHomeContainerProps) {
     const Result = useSelector((state: IRootState) => state.home.Result)
-    
-    console.log('container.home.HomeContainer.props:', props, 'endpoint:', HOME_TEST2)
     const {response, performFetch} = useFetch(HOME_TEST2)
     const { data } = response;
 
     useEffect(() => {
         performFetch(undefined)
     }, [performFetch])
-
-    console.log('container.home.HomeContainer.data:', data)
-    console.log('container.home.HomeContainer.response:', response)
     
     const Result2 =  data ? 'Результат из контейнерной компоненты после загрузки компоненты: ' + JSON.stringify(data.data): ''
 
-    console.log('container.home.HomeContainer.Result2:', Result2)
     return (
         <div className='home-form-container'>
             <div>
-            <HomeForm handleSubmit={props.home} handleError={console.error } Result = {Result} Result2 = {Result2} />
+                <HomeForm handleSubmit={props.home} handleError={console.error } Result = {Result} Result2 = {Result2} />
             </div>
             <br/>
 
             <div style={{fontSize: 14, color: 'blue'}}>
-            Диспатч результата запроса на сервер из контейнерной компоненты:
-            <br/>
+                Диспатч результата запроса на сервер из контейнерной компоненты:
+                <br/>
             </div>
             { Result2 }
         </div>

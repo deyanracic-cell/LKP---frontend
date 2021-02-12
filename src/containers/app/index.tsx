@@ -9,11 +9,11 @@ import './styles.css'
 import { selectUserState } from "selectors/layout"
 
 
-type IAppContainerProps = ReturnType<typeof mapDispatchToProps>
+// type IAppContainerProps = ReturnType<typeof mapDispatchToProps>
 
 let handleUpdateToken: any
 
-function AppContainer() {
+export default  function AppContainer() {
 
     const userState = useSelector(selectUserState, shallowEqual)
     const dispatch = useDispatch()
@@ -32,12 +32,12 @@ function AppContainer() {
         )
 }
 
-const mapStateToProps = (state: IRootState) => ({
+// const mapStateToProps = (state: IRootState) => ({
 
-})
+// })
 
-const mapDispatchToProps = (dispatch: Dispatch) =>({
+// const mapDispatchToProps = (dispatch: Dispatch) =>({
     
-})
+// })
 
-export default connect(mapStateToProps, mapDispatchToProps)(AppContainer)
+// export default connect(mapStateToProps, mapDispatchToProps)(AppContainer)

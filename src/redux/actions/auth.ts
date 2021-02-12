@@ -27,7 +27,7 @@ export const authActions = {
         type: AUTH_ACTIONS.SIGN_IN,
         payload
     } as const),
-    logout: (payload: any) => ({
+    logout: (payload?: any) => ({
         type: AUTH_ACTIONS.LOGOUT,
         payload
     } as const)
