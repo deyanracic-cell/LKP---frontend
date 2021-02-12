@@ -42,6 +42,7 @@ function* TableContentWorker(action: any) {
         yield put(undersupplyActions.loadTableContent(getTableContent(response.data)))
         yield put(undersupplyActions.loading(false))
     } catch (e) {
+        yield put(undersupplyActions.loading(false))
         alert(`Error: ${e.message}`)
     }
 }
