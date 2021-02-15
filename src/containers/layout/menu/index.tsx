@@ -8,6 +8,6 @@ import './styles.css'
 export default function MenuContainer() {
     const menuState = useSelector(menuSelector, shallowEqual)
     return (
-        <MainMenu selectedKeys={ menuState.selectedKeys }/>                        
+        <MainMenu { ...menuState }/>                        
     )
 }

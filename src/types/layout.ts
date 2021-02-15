@@ -1,5 +1,4 @@
-import { IAuth } from "./auth";
-import { IUser } from "./user";
+import { IUser } from "./user"
 
 export interface ISupplierInfo {
     name: string
@@ -10,12 +9,18 @@ export enum MenuKeys{
     SupplierUndersupply = 'supplier-undersupply'
 }
 
+export interface IMenuItem {
+    key: string
+    link: string
+    title: string
+    icon: any
+}
 export interface IMenu {
+    menuItems: IMenuItem[]
     selectedKeys: MenuKeys
 }
 
 export interface ILayout {
-    supplierInfo: ISupplierInfo
     user: IUser
 }
 

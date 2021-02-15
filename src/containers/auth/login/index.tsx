@@ -10,9 +10,6 @@ import LoginForm from 'components/auth/login/loginForm'
 type ILoginContainerProps = ReturnType<typeof mapDispatchToProps>
 
 function LoginContainer(props: ILoginContainerProps) {
-
-    console.exception('container.auth.LoginContainer.props:', props)
-    
     return (
         <div className="login-form-container">
             <LoginForm handleSubmit={props.signIn} handleError={console.error} />

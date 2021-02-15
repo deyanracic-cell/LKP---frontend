@@ -1,0 +1,12 @@
+.site-layout-content {
+    min-height: 79vh;
+    padding: 24px;
+    background: #fff;
+}
+
+.footer {
+    text-align: center;
+    border: solid 1px transparent;
+    height: 20px;
+    margin-top: 10px;
+}

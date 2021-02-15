@@ -9,7 +9,6 @@ import 'antd/dist/antd.css'
 
 
 function MainRouter(props: IMainRouterProps) {
-
     if(!props.appInitialized){
         return(
             <Fragment>
@@ -18,9 +17,7 @@ function MainRouter(props: IMainRouterProps) {
         )
     }
 
-    props.roles.push('Undersupply') // Для теста. Убрать после замены 'services' на 'roles'!!!!!!!!!!!!!!!!!!!!!
-
-    const routers_unauthorized = unauthorizedZone(props.roles)
+    const routers_unauthorized = unauthorizedZone()
     const routers_authorized = authorizedZone(props.roles)
 
     return (<Suspense fallback={<Fallback />}>

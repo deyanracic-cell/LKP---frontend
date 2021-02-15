@@ -3,9 +3,7 @@ import {Menu, Button, Layout} from 'antd'
 import {NavLink} from 'react-router-dom'
 import {
     MenuUnfoldOutlined,
-    MenuFoldOutlined,
-    BarsOutlined,
-    CarOutlined,
+    MenuFoldOutlined
 } from '@ant-design/icons'
 import { IMenu } from 'types'
 
@@ -13,7 +11,8 @@ const {Sider} = Layout
 
 export function MainMenu(props: IMenu) {
 
-    const [collapsed, setCollapsed] = useState(false);
+    const [collapsed, setCollapsed] = useState(false)
+    const menuItems = props.menuItems
 
     return (
         <Sider
@@ -22,7 +21,7 @@ export function MainMenu(props: IMenu) {
             width='170'
         >
             <div style={{width: 170}}>
-                <Button type='primary' onClick={() => {setCollapsed(!collapsed)}} style={{marginBottom: 10}}>
+                <Button type='primary' onClick={() => {setCollapsed(!collapsed)}}>
                     {React.createElement(collapsed ? MenuUnfoldOutlined : MenuFoldOutlined)}
                 </Button>
                 <Menu
@@ -30,29 +29,14 @@ export function MainMenu(props: IMenu) {
                     mode ='inline' 
                     theme='light'
                     inlineCollapsed={collapsed}
-                >
-                    <Menu.Item key='supplier-tasks' icon={<BarsOutlined />}>
-                        <NavLink to='/supplier-tasks'>
-                            Мои задачи
+                >                     
+                    {menuItems.map(({ key, link, title, icon }) => (
+                        <Menu.Item key={key} icon={React.createElement(icon)}>
+                        <NavLink to={link}>
+                            {title}
                         </NavLink>
-                    </Menu.Item>
-                    <Menu.Item key='supplier-undersupply' icon={<CarOutlined />}>
-                        <NavLink to='/undersupply'>
-                            Недопоставки
-                        </NavLink>
-                    </Menu.Item>
-                    {/* <Menu.Item key='3' icon={<DollarOutlined/>}>
-                        Прайс-лист
-                    </Menu.Item>
-                    <Menu.Item key='4' icon={<ShoppingCartOutlined />}>
-                        Номенклатура
-                    </Menu.Item>
-                    <Menu.Item key='5' icon={<PieChartOutlined/>}>
-                        Диспетчер документов
-                    </Menu.Item>
-                    <Menu.Item key='6' icon={<PieChartOutlined/>}>
-                        Мерчендайзеры
-                    </Menu.Item> */}
+                        </Menu.Item> 
+                    ))}        
                 </Menu>
             </div>
        </Sider>

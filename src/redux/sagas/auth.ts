@@ -8,6 +8,7 @@ import { AUTH_LOGIN, AUTH_LOGOUT, AUTH_REFRESH_TOKEN } from 'modules/endpoints'
 import { lsDeleteToken, lsSaveToken, lsToken } from 'modules/local_storage/token'
 import { authMe } from 'modules/auth'
 import {IRootState} from 'redux/reducers/state'
+import { push } from 'connected-react-router'
 
 
 const authInfo = ['access_token','refresh_token','expires_in']
@@ -54,6 +55,7 @@ function* signInWorker(action: AuthActionsType) {
         lsSaveToken({'data': data})
         yield call(authMe as any)
         yield put(authActions.setAuthInfo(_.pick(data, authInfo) as IAuth))
+        yield put(push('/'))
     } catch (error) {
         message.error('Ошибка при авторизации: ' + error, 4)
     }
@@ -64,7 +66,10 @@ function* logoutInWorker(action: AuthActionsType) {
         const {resultCode} = yield call(logout)
         
         if (resultCode === 0)
-            yield put(authActions.setAuthInfo({access_token: null, refresh_token: null, expires_in: 0})) 
+        {
+            yield put(authActions.setAuthInfo({access_token: null, refresh_token: null, expires_in: 0}))
+            yield put(push('/'))
+        }
     } catch (error) {
         
     }
