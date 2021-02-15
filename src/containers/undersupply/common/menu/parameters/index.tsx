@@ -1,8 +1,8 @@
-import ParametersForm from "../../../../../components/undersupply/common/menu/parameters";
+import ParametersForm from "components/undersupply/common/menu/parameters";
 import {useDispatch, useSelector} from "react-redux";
-import {undersupplyActions} from "../../../../../redux/actions";
+import {undersupplyActions} from "redux/actions";
 import React, {useState} from "react";
-import {IRootState} from "../../../../../redux/reducers/state";
+import {IRootState} from "redux/reducers/state";
 import {Form} from "antd";
 
 function ParametersContainer(props: any) {

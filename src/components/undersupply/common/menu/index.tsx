@@ -6,7 +6,7 @@ import {
     AlertOutlined
 } from '@ant-design/icons';
 import React, {Fragment} from "react";
-import ParametersContainer from "../../../../containers/undersupply/common/menu/parameters";
+import ParametersContainer from "containers/undersupply/common/menu/parameters";
 
 const {SubMenu} = Menu;
 const { Option } = Select;

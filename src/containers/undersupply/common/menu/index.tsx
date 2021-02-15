@@ -1,5 +1,5 @@
 import React, {useState} from "react";
-import MenuForm from "../../../../components/undersupply/common/menu";
+import MenuForm from "components/undersupply/common/menu";
 
 function MenuContainer(props: any) {
 

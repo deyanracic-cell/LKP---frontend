@@ -1,7 +1,7 @@
 import React, {useState} from "react";
-import UserActionForm from "../../../../components/undersupply/common/userAction";
+import UserActionForm from "components/undersupply/common/userAction";
 import {useSelector} from "react-redux";
-import {IRootState} from "../../../../redux/reducers/state";
+import {IRootState} from "redux/reducers/state";
 
 function UserActionContainer(props: any) {
 
