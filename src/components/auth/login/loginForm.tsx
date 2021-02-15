@@ -9,19 +9,17 @@ interface ILoginFormProps{
     handleError(error: any): void,
 }
 const openNotification = (type: string, message: string, description: string) => {
-        // @ts-ignore
-        notification[type]({
-            message: message,
-            description: description,
-        })
-    }
+    // @ts-ignore
+    notification[type]({
+        message: message,
+        description: description,
+    })
+}
+
 export default function LoginForm(props: ILoginFormProps) {
 
     const onFinish = (values: any) => {
-        props.handleSubmit(values)
-        openNotification('success',
-                        'Авторизация',
-                        'Залогинились с параметрами: ' + JSON.stringify(values))                       
+        props.handleSubmit(values)                   
     }
 
     const onFinishFailed = (errorInfo: any) => {

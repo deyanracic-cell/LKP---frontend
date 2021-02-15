@@ -1,4 +1,4 @@
-import React, {Suspense, Fragment, useEffect} from 'react'
+import React, {Suspense, Fragment} from 'react'
 import { connect } from 'react-redux'
 import { Route, Switch } from 'react-router-dom'
 import Fallback from 'components/common/fallback'
@@ -19,7 +19,7 @@ function MainRouter(props: IMainRouterProps) {
 
     const routers_unauthorized = unauthorizedZone()
     const routers_authorized = authorizedZone(props.roles)
-
+    
     return (<Suspense fallback={<Fallback />}>
                 <Switch>
                     {

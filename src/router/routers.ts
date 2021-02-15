@@ -9,7 +9,8 @@ const UndersupplyPage = React.lazy(() => import('pages/undersupply'))
 export const unauthorizedZone = () : IRoute[] => {
     return [
         { key: 0, exact: true, path: '/', component: HomePage },
-        { key: 1, exact: true, path: '/login', component: LoginPage }
+        { key: 1, exact: true, path: '/supplier-tasks', component: HomePage },
+        { key: 2, exact: true, path: '/login', component: LoginPage }
     ]
 }
 

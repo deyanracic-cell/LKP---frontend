@@ -36,11 +36,11 @@ function* setAuthWorker(action: AuthActionsType) {
         
         if(action.payload.access_token)
         {
-            const { data } = yield call(authMe as any)       
+            const { data } = yield call(authMe as any)
             yield put(userActions.setUser(_.omit(data, authInfo) as IUser))
         }
         else {
-                lsDeleteToken()
+                yield lsDeleteToken()
                 yield put(userActions.clearUser())
             }
     } catch (error) {        
@@ -52,7 +52,7 @@ function* signInWorker(action: AuthActionsType) {
     try {
         const { data } = yield call(signIn as any, action.payload)
         
-        lsSaveToken({'data': data})
+        yield lsSaveToken({'data': data})
         yield call(authMe as any)
         yield put(authActions.setAuthInfo(_.pick(data, authInfo) as IAuth))
         yield put(push('/'))
@@ -61,7 +61,7 @@ function* signInWorker(action: AuthActionsType) {
     }
 }
 
-function* logoutInWorker(action: AuthActionsType) {
+function* logoutInWorker() {
     try {
         const {resultCode} = yield call(logout)
         
@@ -79,7 +79,7 @@ function* refreshTokenWorker(action: AuthActionsType) {
     try {
         const { data } = yield call(refreshToken as any, action.payload)
 
-        lsSaveToken({'data': data})
+        yield lsSaveToken({'data': data})
         yield put(authActions.setAuthInfo(_.pick(data, authInfo) as IAuth))
     } catch (error) {
     }

@@ -8,7 +8,7 @@ import {UNDERSUPPLY_BATCH_PARAMETRS, UNDERSUPPLY_CHANGE_ORDER_STATUS} from "modu
 import {notification, Spin} from "antd";
 import MenuContainer from "containers/undersupply/common/menu";
 import {IRootState} from "redux/reducers/state";
-import PenaltyInfoContainer from "./supplier/penaltyInfo";
+// import PenaltyInfoContainer from "./supplier/penaltyInfo";
 
 
 function UndersupplyContainer(props: any) {
@@ -287,7 +287,7 @@ function UndersupplyContainer(props: any) {
 
     return (
         <Fragment>
-            <PenaltyInfoContainer/>
+            {/* <PenaltyInfoContainer/> */}
             <MenuContainer/>
             <Spin size="large" spinning={loading} delay={300}>
                 <TableSupplierContainer

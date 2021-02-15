@@ -4,6 +4,7 @@ import {appActions, authActions} from 'redux/actions'
 import LayoutContainer from 'containers/layout'
 import './styles.css'
 
+
 let handleUpdateToken: any
 
 export default function AppContainer() {
@@ -12,7 +13,7 @@ export default function AppContainer() {
 
     useEffect(() => {
         dispatch(appActions.initializeApp(null))
-    }, [])
+    })
 
     clearInterval(handleUpdateToken);
     handleUpdateToken = setInterval(function() {

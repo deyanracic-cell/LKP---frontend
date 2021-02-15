@@ -11,7 +11,7 @@ const LoginContainer: React.FC = (props) => {
     
     const logoutCallback = useCallback(() => {
         dispatch(authActions.logout()) 
-    }, [])
+    }, [dispatch])
 
     return (
         <HeaderLogin user={userState} logout = {logoutCallback} />                        
