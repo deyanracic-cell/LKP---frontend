@@ -1,5 +1,4 @@
-import React, { Fragment } from 'react'
-import { Form, Input, Button } from 'antd'
+import React from 'react'
 import './styles.css'
 import TableSupplier from './supplier/tableSupplier'
 

@@ -11,7 +11,7 @@ type ILoginContainerProps = ReturnType<typeof mapDispatchToProps>
 
 function LoginContainer(props: ILoginContainerProps) {
 
-    console.exception('container.auth.LoginContainer.props:', props)
+    //console.exception('container.auth.LoginContainer.props:', props)
     
     return (
         <div className="login-form-container">

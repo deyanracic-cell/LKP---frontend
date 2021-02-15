@@ -1,13 +1,14 @@
 import React, {useState, Fragment, useEffect} from 'react';
-import TableSupplierContainer from './supplier/tableSupplier'
-import UserActionContainer from './common/userAction'
-import {commonActions, undersupplyActions} from "../../redux/actions";
+import TableSupplierContainer from 'containers/undersupply/supplier/tableSupplier'
+import UserActionContainer from 'containers/undersupply/common/userAction'
+import {commonActions, undersupplyActions} from "redux/actions";
 import {useDispatch, useSelector} from "react-redux";
-import api from "../../modules/api";
-import {UNDERSUPPLY_BATCH_PARAMETRS, UNDERSUPPLY_CHANGE_ORDER_STATUS} from "../../modules/endpoints";
+import api from "modules/api";
+import {UNDERSUPPLY_BATCH_PARAMETRS, UNDERSUPPLY_CHANGE_ORDER_STATUS} from "modules/endpoints";
 import {notification, Spin} from "antd";
-import MenuContainer from "./common/menu";
-import {IRootState} from "../../redux/reducers/state";
+import MenuContainer from "containers/undersupply/common/menu";
+import {IRootState} from "redux/reducers/state";
+import PenaltyInfoContainer from "./supplier/penaltyInfo";
 
 
 function UndersupplyContainer(props: any) {
@@ -286,6 +287,7 @@ function UndersupplyContainer(props: any) {
 
     return (
         <Fragment>
+            <PenaltyInfoContainer/>
             <MenuContainer/>
             <Spin size="large" spinning={loading} delay={300}>
                 <TableSupplierContainer
@@ -294,6 +296,7 @@ function UndersupplyContainer(props: any) {
                     setBatchParameters={setBatchParameters}
                     setActionType={setActionType}
                     getRowProps={getRowProps}
+                    status={status}
                 />
             </Spin>
             <UserActionContainer
