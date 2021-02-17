@@ -1,32 +1,17 @@
-import {Menu, Select, Dropdown,  } from 'antd';
+import {Menu, Select} from 'antd';
 import {
     PieChartOutlined,
     SettingOutlined,
     FileExcelOutlined,
     AlertOutlined
 } from '@ant-design/icons';
-import React, {Fragment} from "react";
+import React from "react";
 import ParametersContainer from "containers/undersupply/common/menu/parameters";
+import {MenuFormPropsType} from "types";
 
 const {SubMenu} = Menu;
-const { Option } = Select;
 
-
-function MenuForm(props: any) {
-
-    const menu = (
-        <Menu onClick={() => {}}>
-            <Menu.Item key="1">
-                1st menu item
-            </Menu.Item>
-            <Menu.Item key="2">
-                2nd menu item
-            </Menu.Item>
-            <Menu.Item key="3">
-                3rd menu item
-            </Menu.Item>
-        </Menu>
-    );
+function MenuForm(props: MenuFormPropsType) {
 
     return (
         <Menu

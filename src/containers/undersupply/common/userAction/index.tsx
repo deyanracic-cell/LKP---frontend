@@ -2,17 +2,17 @@ import React, {useState} from "react";
 import UserActionForm from "components/undersupply/common/userAction";
 import {useSelector} from "react-redux";
 import {IRootState} from "redux/reducers/state";
+import {UserActionContainerPropsType} from "types";
 
-function UserActionContainer(props: any) {
+function UserActionContainer(props: UserActionContainerPropsType) {
 
     const reasons = useSelector((state: IRootState) => state.undersupply.reasons)
-    const [reasonId, setReasonValue] = useState();
+    const [reasonId, setReasonValue] = useState('');
     const [commentValue, setCommentValue] = useState('');
     const [batchParameterValue, setBatchParameterValue] = useState('default');
 
     function clearLocalState() {
-        // @ts-ignore
-        setReasonValue(null);
+        setReasonValue('');
         setCommentValue('');
         setBatchParameterValue('default');
     }
