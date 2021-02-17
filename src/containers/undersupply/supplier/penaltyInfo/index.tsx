@@ -1,7 +1,7 @@
 import PenaltyInfoForm from "components/undersupply/supplier/penaltyInfo";
 import React from "react";
 
-function PenaltyInfoContainer(props: any) {
+function PenaltyInfoContainer() {
     return <PenaltyInfoForm/>
 }
 

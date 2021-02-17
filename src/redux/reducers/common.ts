@@ -1,8 +1,8 @@
-import { ICommon } from "types"
+import { ICommon, ShopsType } from "types"
 import { CommonActionsType, COMMON_ACTIONS } from "redux/actions"
 
 const initialState: ICommon = {
-    shops: [] as any
+    shops: [] as ShopsType[]
 }
 
 export type InitialStateType = typeof initialState;
@@ -12,6 +12,7 @@ export const commonReducer = (state = initialState, action: CommonActionsType): 
         case COMMON_ACTIONS.LOAD_SHOPS:
             return {
                 ...state,
+                // @ts-ignore
                 shops: action.payload
             }
         default:

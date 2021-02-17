@@ -1,7 +1,7 @@
 import React, {useState} from "react";
 import MenuForm from "components/undersupply/common/menu";
 
-function MenuContainer(props: any) {
+function MenuContainer() {
 
     const [parametersVisible, setParametersVisible] = useState(false);
 

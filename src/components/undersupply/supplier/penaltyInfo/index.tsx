@@ -1,7 +1,7 @@
 import { PageHeader, Button, Descriptions } from 'antd';
 import React from 'react';
 
-function PenaltyInfoForm(props: any) {
+function PenaltyInfoForm() {
     return (
         <div className="site-page-header-ghost-wrapper">
             <PageHeader

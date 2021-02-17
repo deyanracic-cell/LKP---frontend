@@ -1,11 +1,14 @@
 import {put, takeLatest} from "redux-saga/effects"
-import {
-    undersupplyActions,
-    UndersupplyActionsType,
-    UNDERSUPPLY_ACTIONS,
-} from "redux/actions"
+import {undersupplyActions, UNDERSUPPLY_ACTIONS} from "redux/actions"
 import api from "modules/api"
 import {UNDERSUPPLY_TABLE_CONTENT, UNDERSUPPLY_REASONS} from "modules/endpoints"
+import {
+    SetStatusActionType,
+    TableContentActionType,
+    SetCurrentSupplierActionType,
+    TableContentType,
+    TableContentApiType
+} from "types";
 
 const uuidv4 = () => {
     // @ts-ignore
@@ -14,9 +17,9 @@ const uuidv4 = () => {
     );
 }
 
-const getTableContent = (data: any) => {
-    let tableContent: any = []
-    data.forEach((element: any) => {
+const getTableContent = (data: TableContentApiType[]) => {
+    let tableContent: TableContentType[] = []
+    data.forEach((element: TableContentApiType) => {
         tableContent.push({
             key: uuidv4(),
             orderDate: element.supplierOrder.value,
@@ -35,7 +38,7 @@ const getTableContent = (data: any) => {
     return tableContent
 }
 
-function* TableContentWorker(action: any) {
+function* TableContentWorker(action: TableContentActionType) {
     try {
         yield put(undersupplyActions.loading(true))
         const response = yield api.fetch(UNDERSUPPLY_TABLE_CONTENT, [action.payload.supplierCode, action.payload.orderStatus])
@@ -46,6 +49,7 @@ function* TableContentWorker(action: any) {
         alert(`Error: ${e.message}`)
     }
 }
+
 function* ReasonsWorker() {
     try {
         const response = yield api.fetch(UNDERSUPPLY_REASONS)
@@ -55,7 +59,7 @@ function* ReasonsWorker() {
     }
 }
 
-function* CurrentSupplierWorker(action: any) {
+function* CurrentSupplierWorker(action: SetCurrentSupplierActionType) {
     try {
         yield put(undersupplyActions.setCurrentSupplier(action.payload))
     } catch (e) {
@@ -63,7 +67,7 @@ function* CurrentSupplierWorker(action: any) {
     }
 }
 
-function* StatusWorker(action: any) {
+function* StatusWorker(action: SetStatusActionType) {
     try {
         yield put(undersupplyActions.setStatus(action.payload))
     } catch (e) {

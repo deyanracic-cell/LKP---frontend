@@ -4,8 +4,9 @@ import {undersupplyActions} from "redux/actions";
 import React, {useState} from "react";
 import {IRootState} from "redux/reducers/state";
 import {Form} from "antd";
+import {ParametersContainerPropsType} from "types";
 
-function ParametersContainer(props: any) {
+function ParametersContainer(props: ParametersContainerPropsType) {
 
     const [form] = Form.useForm();
     const dispatch = useDispatch()

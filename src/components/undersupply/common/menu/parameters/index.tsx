@@ -1,10 +1,11 @@
 import {Drawer, Form, Button, Col, Row, Select, DatePicker} from 'antd';
 import locale from 'antd/es/date-picker/locale/ru_RU';
 import React from 'react';
+import {ParametersFormPropsType} from "types";
 
 const {Option} = Select;
 
-function ParametersForm(props: any) {
+function ParametersForm(props: ParametersFormPropsType) {
     return (
         <Drawer
             title="Параметры"
@@ -38,15 +39,14 @@ function ParametersForm(props: any) {
                                 placeholder="Укажите контрагента"
                                 onChange={(value, optionData,) => {
                                     if ("children" in optionData) {
+                                        // @ts-ignore
                                         props.setNewSupplier({id: value, value: optionData.children})
                                     }
                                 }}
                             >
                                 {props.suppliers.map(
-                                    // @ts-ignore
-                                    param => (
-                                        <Option key={param.id} value={param.id}>{param.value}</Option>
-                                    ))}
+                                    param => <Option key={param.id} value={param.id}>{param.value}</Option>
+                                )}
                             </Select>
                         </Form.Item>
                     </Col>
@@ -60,16 +60,14 @@ function ParametersForm(props: any) {
                                 placeholder="Укажите статус заказа"
                                 onChange={(value, optionData,) => {
                                     if ("children" in optionData) {
+                                        // @ts-ignore
                                         props.setNewStatus({id: value, value: optionData.children})
                                     }
                                 }}
                             >
                                 {props.statusList.map(
-                                    // @ts-ignore
-                                    param => (
-                                        <Option key={param.id} value={param.id}>{param.value}</Option>
-                                    ))}
-
+                                    param => <Option key={param.id} value={param.id}>{param.value}</Option>
+                                )}
                             </Select>
                         </Form.Item>
                     </Col>
