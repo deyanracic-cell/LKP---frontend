@@ -1,9 +1,10 @@
-import {Menu, Select} from 'antd';
+import {Menu, Upload} from 'antd';
 import {
     PieChartOutlined,
     SettingOutlined,
     FileExcelOutlined,
-    AlertOutlined
+    AlertOutlined,
+    UploadOutlined, DownloadOutlined
 } from '@ant-design/icons';
 import React from "react";
 import ParametersContainer from "containers/undersupply/common/menu/parameters";
@@ -27,8 +28,22 @@ function MenuForm(props: MenuFormPropsType) {
                 Параметры
             </Menu.Item>
             <SubMenu key="excel" icon={<FileExcelOutlined/>} title="Excel">
-                <Menu.Item key="excelLoad">Загрузить</Menu.Item>
-                <Menu.Item key="excelSave">Сохранить</Menu.Item>
+                <Menu.Item key="excelUpload">
+                    <UploadOutlined/>
+                    <Upload
+                        accept={props.excelMimeTypes.toString()}
+                        customRequest={props.uploadExcel}
+                        beforeUpload={props.beforeUpload}
+                        onChange={props.onChange}
+                        showUploadList={false}
+                    >
+                        Загрузить
+                    </Upload>
+                </Menu.Item>
+                <Menu.Item key="excelSave">
+                    <DownloadOutlined/>
+                    Выгрузить
+                </Menu.Item>
             </SubMenu>
             <SubMenu key="reports" icon={<PieChartOutlined/>} title="Аналитика">
                 <Menu.ItemGroup title="Уровень сервиса">

@@ -157,9 +157,18 @@ export type ActionsColumnsType = {
 }
 
 export type MenuFormPropsType = {
+    beforeUpload: any,
+    uploadExcel: any,
+    onChange: (info: any) => void,
     parametersVisible: boolean,
     setParametersVisible: (visible: boolean) => void,
-    handleClick: (event: any) => void
+    handleClick: (event: any) => void,
+    excelMimeTypes: string[]
+}
+
+export type MenuContainerPropsType = {
+    currentSupplier: CurrentSupplierType,
+    status: StatusType
 }
 
 export type ParametersFormPropsType = {
@@ -174,4 +183,16 @@ export type ParametersFormPropsType = {
     statusList: { id: string, value: string } [],
     setNewStatus: Dispatch<SetStateAction<{ id: string; value: string; }>>,
     setDefaultParameters: () => void
+}
+
+export type UploadCustomRequestType = {
+    onProgress: (event: { percent: number }) => void
+    onError: (event: Error, body?: Object) => void
+    onSuccess: (body: Object) => void
+    data: object
+    filename: string
+    file: any
+    withCredentials: boolean
+    action: string
+    headers: object
 }

@@ -276,7 +276,10 @@ function UndersupplyContainer() {
         <Fragment>
             {/* <PenaltyInfoContainer/> */}
             <Spin size="large" spinning={loading} delay={300}>
-                <MenuContainer/>
+                <MenuContainer
+                    currentSupplier={currentSupplier}
+                    status={status}
+                />
                 <TableSupplierContainer
                     tableContent={tableContent}
                     setActionVisible={setActionVisible}

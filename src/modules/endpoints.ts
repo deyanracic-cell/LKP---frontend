@@ -10,6 +10,7 @@ export const UNDERSUPPLY_TABLE_CONTENT = 'comm/undersupply/supplier/tableComposi
 export const UNDERSUPPLY_REASONS = 'comm/undersupply/reason/all'
 export const UNDERSUPPLY_BATCH_PARAMETRS = 'comm/undersupply/operations/batch/parameters'
 export const UNDERSUPPLY_CHANGE_ORDER_STATUS = 'comm/undersupply/order/status'
+export const UNDERSUPPLY_EXCEL_UPLOAD = '/comm/undersupply/excel'
 export const COMMON_SUPPLIERS = 'comm/core/user/suppliers'
 export const COMMON_SHOPS = 'comm/core/shops'
 
@@ -71,6 +72,11 @@ export const ENDPOINTS: IEndpoints = {
     },
     [UNDERSUPPLY_CHANGE_ORDER_STATUS]: {
         uri: '/comm/undersupply/order/status',
+        method: 'POST',
+        parameters: []
+    },
+    [UNDERSUPPLY_EXCEL_UPLOAD]: {
+        uri: '/comm/undersupply/excel',
         method: 'POST',
         parameters: []
     },
