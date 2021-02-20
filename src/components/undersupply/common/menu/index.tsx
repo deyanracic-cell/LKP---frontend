@@ -4,7 +4,8 @@ import {
     SettingOutlined,
     FileExcelOutlined,
     AlertOutlined,
-    UploadOutlined, DownloadOutlined
+    UploadOutlined,
+    DownloadOutlined
 } from '@ant-design/icons';
 import React from "react";
 import ParametersContainer from "containers/undersupply/common/menu/parameters";
@@ -27,20 +28,20 @@ function MenuForm(props: MenuFormPropsType) {
                 />
                 Параметры
             </Menu.Item>
-            <SubMenu key="excel" icon={<FileExcelOutlined/>} title="Excel">
+            <SubMenu disabled={props.excelSubMenuDisabled}  key="excel" icon={<FileExcelOutlined/>} title="Excel">
                 <Menu.Item key="excelUpload">
-                    <UploadOutlined/>
                     <Upload
                         accept={props.excelMimeTypes.toString()}
                         customRequest={props.uploadExcel}
                         beforeUpload={props.beforeUpload}
-                        onChange={props.onChange}
+                        onChange={props.onChangeUpload}
                         showUploadList={false}
                     >
+                        <UploadOutlined/>
                         Загрузить
                     </Upload>
                 </Menu.Item>
-                <Menu.Item key="excelSave">
+                <Menu.Item key="excelDownload">
                     <DownloadOutlined/>
                     Выгрузить
                 </Menu.Item>
@@ -59,6 +60,7 @@ function MenuForm(props: MenuFormPropsType) {
             <Menu.Item key="fine" icon={<AlertOutlined/>}>
                 Штрафы
             </Menu.Item>
+            <a hidden={true} download href='#' id='undersupplyDownloadExcel'></a>
         </Menu>
     );
 }

@@ -159,11 +159,13 @@ export type ActionsColumnsType = {
 export type MenuFormPropsType = {
     beforeUpload: any,
     uploadExcel: any,
-    onChange: (info: any) => void,
+    onChangeUpload: (info: any) => void,
     parametersVisible: boolean,
     setParametersVisible: (visible: boolean) => void,
     handleClick: (event: any) => void,
-    excelMimeTypes: string[]
+    excelMimeTypes: string[],
+    downloadExcel: () => void,
+    excelSubMenuDisabled: boolean
 }
 
 export type MenuContainerPropsType = {

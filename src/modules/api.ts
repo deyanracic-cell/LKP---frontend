@@ -77,7 +77,7 @@ class Api {
         this.endpoints = endpoints
     }
 
-    async fetch(endpoint: string, parameters: string[] = [], data: any = undefined) {
+    async fetch(endpoint: string, parameters: string [] = [], data: any = undefined) {
         const {method, uri} = this.endpoints[endpoint];
         const access_token = jwtToken()
         let headers: {} = {

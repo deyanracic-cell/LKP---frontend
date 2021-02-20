@@ -11,6 +11,7 @@ export const UNDERSUPPLY_REASONS = 'comm/undersupply/reason/all'
 export const UNDERSUPPLY_BATCH_PARAMETRS = 'comm/undersupply/operations/batch/parameters'
 export const UNDERSUPPLY_CHANGE_ORDER_STATUS = 'comm/undersupply/order/status'
 export const UNDERSUPPLY_EXCEL_UPLOAD = '/comm/undersupply/excel'
+export const UNDERSUPPLY_EXCEL_SUPPLIER_DOWNLOAD = '/comm/undersupply/excel/supplier'
 export const COMMON_SUPPLIERS = 'comm/core/user/suppliers'
 export const COMMON_SHOPS = 'comm/core/shops'
 
@@ -79,6 +80,11 @@ export const ENDPOINTS: IEndpoints = {
         uri: '/comm/undersupply/excel',
         method: 'POST',
         parameters: []
+    },
+    [UNDERSUPPLY_EXCEL_SUPPLIER_DOWNLOAD]: {
+        uri: '/comm/undersupply/excel/supplier',
+        method: 'GET',
+        parameters: ['orderStatus', 'supplierCode', 'shopCode', 'itemCode', 'orderNumber', 'orderDate']
     },
 
     //---------------------------------------------------------
