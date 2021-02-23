@@ -1,6 +1,6 @@
 export * from './api'
 export * from './appl'
-export * from './home'
+export * from './main'
 export * from './auth'
 export * from './user'
 export * from './undersupply'

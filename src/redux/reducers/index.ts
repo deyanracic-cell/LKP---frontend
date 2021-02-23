@@ -1,6 +1,6 @@
 import { combineReducers } from 'redux';
 import { IRootState } from 'redux/reducers/state';
-import { homeReducer } from 'redux/reducers/home';
+import { mainReducer } from 'redux/reducers/main';
 import { apiReducer } from 'redux/reducers/api';
 import { authReducer } from 'redux/reducers/auth';
 import { userReducer } from 'redux/reducers/user';
@@ -15,7 +15,7 @@ const rootReducer = (history: History) => combineReducers<IRootState>({
     router: connectRouter(history),
     api : apiReducer,
     app : appReducer,
-    home: homeReducer,
+    main: mainReducer,
     auth: authReducer,
     user: userReducer,
     undersupply: undersupplyReducer,

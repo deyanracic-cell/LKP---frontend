@@ -1,71 +1,30 @@
 import { ENDPOINTS } from 'modules/endpoints'
-import { lsRefreshToken, lsSaveToken, lsToken } from 'modules/local_storage/token'
-import { IEndpoints, IToken } from 'types'
+import { IEndpoints } from 'types'
+import store from 'redux/store'
+import { authActions } from 'redux/actions'
+
 
 const BASE_URL = 'http://rn-lkp-fe01-test.samberi.com'
 
-export async function updateRefreshToken() {
-    const refrToken: string | null = lsRefreshToken()
-    try {
-        const response = await fetch(`${BASE_URL}${'/auth/tokenrefresh'}`, {
-            method: 'POST',
-            body: JSON.stringify({"refresh": refrToken}),
-            headers: {
-                'Content-Type': 'application/json'
-            }
-        })
-        
-        const result = await response.json()
-        
-        if(!response.ok)
-            throw result.message || result.detail || 'неизвестная ошибка'
-
-        return result
-
-    } catch(e) {
-        throw(e)
-    }
-}
-
-let refreshToken = (): IToken => {
-    updateRefreshToken()
-    .then(res => {
-        if (res && res.resultCode === 0) {
-            const token = {'data': res.data}
-            lsSaveToken(token)
-            return token
-        }
-        else
-            return null
-
-    })
-    .catch(error => {
-        return null
-    })
-
-    return lsToken()
-}
-
-let jwtToken = (): string => {
-    const token: IToken = lsToken()
-
-    if (!token.data.access_token)
+async function refreshToken() {
+    const storeAuth = store.getState()
+    if (!storeAuth.auth)
         return ''
 
-    if (token.data.expires_in) {
-        if (Date.now() - 300 * 1000 >= token.data.expires_in) {
+    const auth = storeAuth.auth
+    if (auth.expires_in) {
+        if (Date.now() - 100 * 1000 >= auth.expires_in) {
             try {
-                const refrToken = refreshToken()
-                if(refrToken && refrToken.data.access_token)
-                    return refrToken.data.access_token
-                else
-                   return ''
-            } catch {
-                return ''
+                await store.dispatch(authActions.refreshToken(auth.refresh_token as string))
+            } catch(e) {
+                throw('Ошибка при обновлении токена: ' + e)
             }
         }
     }
-    return token.data.access_token
+}
+
+async function jwtToken() { 
+    return store.getState().auth.access_token       
 }
 
 class Api {
@@ -77,9 +36,9 @@ class Api {
         this.endpoints = endpoints
     }
 
-    async fetch(endpoint: string, parameters: string[] = [], data: any = undefined) {
+    async _fetch(endpoint: string, access_token: string|null, parameters: string[], data: any) {
         const {method, uri} = this.endpoints[endpoint];
-        const access_token = jwtToken()
+        
         let headers: {} = {
             'Content-Type': 'application/json'
         }
@@ -95,11 +54,22 @@ class Api {
             const result = await response.json()
             if(!response.ok) 
                 throw result.message || result.detail || 'неизвестная ошибка'
-
+            
             return result
+
         } catch(e) {
             throw(e)
         }
+    }
+
+    async fetchWithoutAuth(endpoint: string, parameters: string[] = [], data: any = undefined) {
+        return this._fetch(endpoint, null, parameters, data)      
+    }
+
+    async fetch(endpoint: string, parameters: string[] = [], data: any = undefined) {
+        await refreshToken()
+        const access_token = await jwtToken()
+        return await this._fetch(endpoint, access_token as string, parameters, data)      
     }
 }
 

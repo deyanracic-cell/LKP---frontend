@@ -7,7 +7,7 @@ export enum AUTH_ACTIONS {
     SIGN_UP = 'LKP/AUTH/SIGN_UP',
     SET_AUTH = 'LKP/AUTH/SET_AUTH',
     REFRESH_TOKEN = 'LKP/AUTH/REFRESH_TOKEN',
-    UPDATE_TOKEN_FROM_LS = 'LKP/AUTH/UPDATE_TOKEN_FROM_LS'
+    TOKEN_IS_REFRESH = 'LKP/AUTH/TOKEN_IS_REFRESH'
 }
 
 export const authActions = {
@@ -19,8 +19,8 @@ export const authActions = {
         type: AUTH_ACTIONS.REFRESH_TOKEN,
         payload
     } as const),
-    updateTokenFromLS: (payload?: IAuth) => ({
-        type: AUTH_ACTIONS.UPDATE_TOKEN_FROM_LS,
+    tokenIrRefresh: (payload: boolean) => ({
+        type: AUTH_ACTIONS.TOKEN_IS_REFRESH,
         payload
     } as const),
     signIn: (payload: ILogin) => ({

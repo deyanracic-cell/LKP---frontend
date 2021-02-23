@@ -1,5 +1,5 @@
 export * from './app'
-export * from './home'
+export * from './main'
 export * from './api'
 export * from './token'
 export * from './auth'

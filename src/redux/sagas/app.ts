@@ -1,5 +1,5 @@
 import { call, delay, put, takeLatest } from "redux-saga/effects"
-import { authActions, AuthActionsType, APP_ACTIONS, appActions } from "redux/actions"
+import { authActions, APP_ACTIONS, appActions } from "redux/actions"
 import { message } from "antd"
 import { lsToken } from "modules/local_storage/token";
 
@@ -10,7 +10,7 @@ function *refreshToken() {
         yield put(authActions.refreshToken(token.refresh_token))
 }
 
-function* appIntializeWorker(action: AuthActionsType) {
+function* appIntializeWorker() {
     try {
         yield call(refreshToken)
         yield delay(200)

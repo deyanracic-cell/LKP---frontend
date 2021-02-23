@@ -1,44 +1,26 @@
-import React, {useState} from 'react'
-import {Menu, Button, Layout} from 'antd'
+import React from 'react'
+import {Menu} from 'antd'
 import {NavLink} from 'react-router-dom'
-import {
-    MenuUnfoldOutlined,
-    MenuFoldOutlined
-} from '@ant-design/icons'
-import { IMenu } from 'types'
+import './styles.css'
 
-const {Sider} = Layout
-
-export function MainMenu(props: IMenu) {
-
-    const [collapsed, setCollapsed] = useState(false)
-    const menuItems = props.menuItems
-    
+export function MainMenu() {
     return (
-        <Sider
+        <Menu className='mainMenu'
+            defaultSelectedKeys={['mainMenu_main']}
+            mode ='horizontal' 
             theme='light'
-            collapsed={collapsed}
-            width='170'
-        >
-            <div style={{width: 170}}> 
-                <Button type='primary' onClick={() => {setCollapsed(!collapsed)}}>   
-                    {React.createElement(collapsed ? MenuUnfoldOutlined : MenuFoldOutlined)}
-                </Button>
-                <Menu   
-                    defaultSelectedKeys={[props.selectedKeys]}
-                    mode ='inline' 
-                    theme='light'
-                    
-                >                     
-                    {menuItems.map(({ key, link, title, icon }) => (
-                        <Menu.Item key={key} icon={React.createElement(icon)}>
-                            <NavLink to={link}>
-                                {title}
-                            </NavLink>
-                        </Menu.Item> 
-                    ))}        
-                </Menu>
-            </div>
-       </Sider>
+        >     
+            <Menu.Item key={'mainMenu_home'} title='Главная' className='mainMenu' >             
+                <NavLink  to='/'>Главная</NavLink>
+            </Menu.Item> 
+            
+            <Menu.Item key={'mainMenu_services'} title='Сервисы' className='mainMenu'>
+                <NavLink  to='/services'>Сервисы</NavLink>
+            </Menu.Item> 
+
+            <Menu.Item key={'mainMenu_reports'} title='Отчёты' className='mainMenu'>
+                <NavLink  to='/reports' >Отчёты</NavLink>
+            </Menu.Item>      
+        </Menu>
     )
 }

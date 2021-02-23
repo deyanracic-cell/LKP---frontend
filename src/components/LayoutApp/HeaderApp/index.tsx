@@ -1,16 +1,17 @@
 import React from 'react'
 import { Layout, Row, Col } from 'antd'
+import { ISupplierInfo } from 'types'
+import LoginContainer from 'containers/login'
+import MenuContainer from 'containers/layout/menu'
 import './styles.css'
-import { ISupplierInfo } from 'types';
-import LoginContainer from 'containers/login';
 
 
-const { Header } = Layout;
+const { Header } = Layout
 
-export function HeaderApp(props: ISupplierInfo) {
+export const HeaderApp: React.FC<ISupplierInfo> = (props: ISupplierInfo) => {
     return (
         <Header className = 'header'
-                title={ 'Личный кабиент поставщика' }>
+            title={ 'Личный кабиент поставщика' }>
             <div className='logo'>
                 <img src='logo.png' alt='logo'/>
             </div>
@@ -20,16 +21,20 @@ export function HeaderApp(props: ISupplierInfo) {
                         Личный кабинет поставщика
                     </div>
                 </Col>
-                <Col flex={ 8 }>
+                <Col flex={ 1 }>
                     <div className='subtitle'>
                         {props.name}
                     </div>
                 </Col>
+
+                <Col flex={ 2 }>
+                    <MenuContainer />
+                </Col>
+                   
                 <Col flex = 'none'>
                     <LoginContainer/>
                 </Col>
-            </Row>
-
+            </Row>  
         </Header>
     )
 }

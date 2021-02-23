@@ -2,7 +2,7 @@ import { all } from 'redux-saga/effects';
 import apiSaga from "./api"
 import appSaga from "./app"
 import authSaga from "./auth"
-import homeSaga from "./home"
+import mainSaga from "./main"
 import undersupplySaga from './undersupply'
 import commonSaga from './common'
 
@@ -12,7 +12,7 @@ export default function* rootSaga() {
         appSaga(),
         authSaga(),
         commonSaga(),
-        homeSaga(),
+        mainSaga(),
         undersupplySaga(),
     ]);
 }

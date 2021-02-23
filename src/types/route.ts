@@ -1,15 +1,19 @@
 import { RouteProps } from "react-router-dom"
 
-export interface IMainRouterProps extends RouteProps {
+export interface IRouter extends RouteProps {
     accessToken: string | null
     appInitialized: boolean
-    roles: string[]
+    roles: string[],
+}
+
+export interface IRouterProps extends IRouter {
+    unauthorizedZone: IRoute[],
+    authorizedZone: IRoute[]
 }
 
 export interface IRoute {
     key: number
     path: string
-    // title: string
     component: React.LazyExoticComponent<() => JSX.Element>
     exact: boolean
 }
