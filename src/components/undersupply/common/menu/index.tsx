@@ -1,32 +1,19 @@
-import {Menu, Select, Dropdown,  } from 'antd';
+import {Menu, Upload} from 'antd';
 import {
     PieChartOutlined,
     SettingOutlined,
     FileExcelOutlined,
-    AlertOutlined
+    AlertOutlined,
+    UploadOutlined,
+    DownloadOutlined
 } from '@ant-design/icons';
-import React, {Fragment} from "react";
+import React from "react";
 import ParametersContainer from "containers/undersupply/common/menu/parameters";
+import {MenuFormPropsType} from "types";
 
 const {SubMenu} = Menu;
-const { Option } = Select;
 
-
-function MenuForm(props: any) {
-
-    const menu = (
-        <Menu onClick={() => {}}>
-            <Menu.Item key="1">
-                1st menu item
-            </Menu.Item>
-            <Menu.Item key="2">
-                2nd menu item
-            </Menu.Item>
-            <Menu.Item key="3">
-                3rd menu item
-            </Menu.Item>
-        </Menu>
-    );
+function MenuForm(props: MenuFormPropsType) {
 
     return (
         <Menu
@@ -41,9 +28,23 @@ function MenuForm(props: any) {
                 />
                 Параметры
             </Menu.Item>
-            <SubMenu key="excel" icon={<FileExcelOutlined/>} title="Excel">
-                <Menu.Item key="excelLoad">Загрузить</Menu.Item>
-                <Menu.Item key="excelSave">Сохранить</Menu.Item>
+            <SubMenu disabled={props.excelSubMenuDisabled}  key="excel" icon={<FileExcelOutlined/>} title="Excel">
+                <Menu.Item key="excelUpload">
+                    <Upload
+                        accept={props.excelMimeTypes.toString()}
+                        customRequest={props.uploadExcel}
+                        beforeUpload={props.beforeUpload}
+                        onChange={props.onChangeUpload}
+                        showUploadList={false}
+                    >
+                        <UploadOutlined/>
+                        Загрузить
+                    </Upload>
+                </Menu.Item>
+                <Menu.Item key="excelDownload">
+                    <DownloadOutlined/>
+                    Выгрузить
+                </Menu.Item>
             </SubMenu>
             <SubMenu key="reports" icon={<PieChartOutlined/>} title="Аналитика">
                 <Menu.ItemGroup title="Уровень сервиса">
@@ -59,6 +60,7 @@ function MenuForm(props: any) {
             <Menu.Item key="fine" icon={<AlertOutlined/>}>
                 Штрафы
             </Menu.Item>
+            <a hidden={true} download href='#' id='undersupplyDownloadExcel'></a>
         </Menu>
     );
 }

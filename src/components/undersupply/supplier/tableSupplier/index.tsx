@@ -1,29 +1,14 @@
-import React, {useEffect} from 'react';
+import React from 'react';
 import 'antd/dist/antd.css';
 import {Button, Input, Space, Table} from 'antd';
-import {ColumnsType} from "antd/es/table";
 import {SearchOutlined} from "@ant-design/icons";
+import {ActionsColumnsType, TableSupplierFormPropsType} from "types";
 
-interface tableContentType {
-    key: number
-    orderDate: string
-    orderNumber: string
-    shop: string
-    ttnNumber: string
-    receiptDatePlan: string
-    receiptDateFact: string
-    name: string
-    code: number
-    manufacturer: string
-    quantity: number
-    sum: number
-}
-
-function TableSupplierForm(props: any) {
+function TableSupplierForm(props: TableSupplierFormPropsType) {
 
     let searchInput: any
 
-    const getColumnSearchProps = (dataIndex: React.ReactText) => ({
+    const getColumnSearchProps = (dataIndex: string) => ({
         // @ts-ignore
         filterDropdown: ({setSelectedKeys, selectedKeys, confirm, clearFilters}) => (
             <div style={{padding: 8}}>
@@ -53,12 +38,12 @@ function TableSupplierForm(props: any) {
                 </Space>
             </div>
         ),
-        filterIcon: (filtered: any) => <SearchOutlined style={{color: filtered ? '#1890ff' : undefined}}/>,
-        onFilter: (value: any, record: any) =>
+        filterIcon: (filtered: boolean) => <SearchOutlined style={{color: filtered ? '#1890ff' : undefined}}/>,
+        onFilter: (value: string, record: any) =>
             record[dataIndex]
                 ? record[dataIndex].toString().toLowerCase().includes(value.toLowerCase())
                 : '',
-        onFilterDropdownVisibleChange: (visible: any) => {
+        onFilterDropdownVisibleChange: (visible: boolean) => {
             if (visible) {
                 setTimeout(() => searchInput.select(), 100)
             }
@@ -181,17 +166,16 @@ function TableSupplierForm(props: any) {
 
         if (props.actionComposition.length > 0) {
             const columnsProps = getColumnsProps();
-            let actionsColumns: any = [];
+            let actionsColumns: ActionsColumnsType[] = [];
             props.actionComposition.map((action: string) => {
                     // @ts-ignore
                     let columnProps = columnsProps[action];
                     actionsColumns.push(
                         {
                             key: action,
-                            //fixed: 'right',
                             width: columnProps.width,
                             align: 'center',
-                            render: (row: any) => <a onClick={() => {
+                            render: (row) => <a onClick={() => {
                                 props.handleActionOnClick(row, action)
                             }
                             }>{columnProps.name}</a>
@@ -201,6 +185,7 @@ function TableSupplierForm(props: any) {
             )
             commonColumns.push({
                 title: 'Действие',
+                // @ts-ignore
                 children: actionsColumns
             })
         }
@@ -226,13 +211,12 @@ function TableSupplierForm(props: any) {
         }
     }
 
-    const columns2 = getColumns()
+    const columns = getColumns()
 
     return (
         <Table
             // @ts-ignore
-            columns={columns2}
-            dataSource={props.tableContent}
+            columns={columns} dataSource={props.tableContent}
             bordered
             size="small"
             pagination={{position: ['bottomRight'], responsive: true}}

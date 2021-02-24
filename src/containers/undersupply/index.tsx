@@ -8,10 +8,10 @@ import {UNDERSUPPLY_BATCH_PARAMETRS, UNDERSUPPLY_CHANGE_ORDER_STATUS} from "modu
 import {notification, Spin} from "antd";
 import MenuContainer from "containers/undersupply/common/menu";
 import {IRootState} from "redux/reducers/state";
-// import PenaltyInfoContainer from "./supplier/penaltyInfo";
+import PenaltyInfoContainer from "containers/undersupply/supplier/penaltyInfo";
+import {OrderStatusChangeType, ShopsType, TableContentType} from "types";
 
-
-function UndersupplyContainer(props: any) {
+function UndersupplyContainer() {
 
     const dispatch = useDispatch()
     const userCurrentSupplier = useSelector((state: IRootState) => state.user.current_supplier)
@@ -24,7 +24,7 @@ function UndersupplyContainer(props: any) {
     const [actionVisible, setActionVisible] = useState(false)
     const [actionType, setActionType] = useState('')
     const [batchParameters, setActionBatchParameters] = useState(defaultBatchParameters())
-    const [rowProps, setRowProps] = useState({})
+    const [rowProps, setRowProps] = useState({} as TableContentType)
 
     useEffect(() => {
         dispatch(commonActions.getShops())
@@ -85,18 +85,6 @@ function UndersupplyContainer(props: any) {
         return batchParameters;
     }
 
-    function getRowProps(row: any) {
-        const rp = {
-            key: row.key,
-            orderDate: row.orderDate,
-            orderNumber: row.orderNumber,
-            shop: row.shop,
-            receiptDatePlan: row.receiptDatePlan,
-            code: row.code
-        };
-        setRowProps(rp);
-    }
-
     const getOrderStatus = () => {
         switch (actionType) {
             case 'accept':
@@ -150,10 +138,9 @@ function UndersupplyContainer(props: any) {
     }
 
     const changeOrderStatusDefault = (reasonId: string, comment: string, orderStatus: string) => {
-        // @ts-ignore
-        const shop: any = shops.find(el => el.value === rowProps.shop);
-        // @ts-ignore
-        const row: any = tableContent.find(el => el.key === rowProps.key);
+        const shop: ShopsType | undefined = shops.find((el: ShopsType) => el.value === rowProps.shop);
+        const row: TableContentType | undefined = tableContent.find((el: TableContentType) => el.key === rowProps.key);
+        if (row === undefined || shop === undefined) return
 
         const requestData = orderStatusRequestStructure();
         requestData.orderNumber = row.orderNumber;
@@ -163,6 +150,7 @@ function UndersupplyContainer(props: any) {
         requestData.orderStatus = orderStatus;
         requestData.reasonCode = reasonId;
         requestData.comment = comment;
+
         changeOrderStatus(requestData).then((success) => {
                 if (success) {
                     const rowIndex = tableContent.indexOf(row);
@@ -177,8 +165,8 @@ function UndersupplyContainer(props: any) {
     }
 
     const changeOrderStatusShops = (reasonId: string, comment: string, orderStatus: string) => {
-        // @ts-ignore
-        const row: any = tableContent.find((el: any) => el.key === rowProps.key);
+        const row: TableContentType | undefined = tableContent.find((el: TableContentType) => el.key === rowProps.key);
+        if (row === undefined) return
 
         const requestData = orderStatusRequestStructure();
         requestData.feature = 'shops';
@@ -192,7 +180,7 @@ function UndersupplyContainer(props: any) {
 
         changeOrderStatus(requestData).then((success) => {
                 if (success) {
-                    const newTableContent = tableContent.filter((el: any) => !(el.code === row.code
+                    const newTableContent = tableContent.filter((el: TableContentType) => !(el.code === row.code
                         && el.receiptDatePlan === row.receiptDatePlan));
                     dispatch(undersupplyActions.loadTableContent(newTableContent))
                 }
@@ -202,10 +190,9 @@ function UndersupplyContainer(props: any) {
     }
 
     const changeOrderStatusDocument = (reasonId: string, comment: string, orderStatus: string) => {
-        // @ts-ignore
-        const shop: any = shops.find(el => el.value === rowProps.shop);
-        // @ts-ignore
-        const row: any = tableContent.find((el: any) => el.key === rowProps.key);
+        const shop: ShopsType | undefined = shops.find((el: ShopsType) => el.value === rowProps.shop);
+        const row: TableContentType | undefined = tableContent.find((el: TableContentType) => el.key === rowProps.key);
+        if (row === undefined || shop === undefined) return
 
         const requestData = orderStatusRequestStructure();
         requestData.feature = 'document';
@@ -223,7 +210,7 @@ function UndersupplyContainer(props: any) {
 
         changeOrderStatus(requestData).then((success) => {
                 if (success) {
-                    const newTableContent = tableContent.filter((el: any) => !(el.orderNumber === row.orderNumber
+                    const newTableContent = tableContent.filter((el: TableContentType) => !(el.orderNumber === row.orderNumber
                         && el.orderDate === row.orderDate));
                     dispatch(undersupplyActions.loadTableContent(newTableContent))
                 }
@@ -232,7 +219,7 @@ function UndersupplyContainer(props: any) {
         );
     }
 
-    async function changeOrderStatus(data: any) {
+    async function changeOrderStatus(data: OrderStatusChangeType) {
         dispatch(undersupplyActions.loading(true))
         let success = true;
         await api.fetch(UNDERSUPPLY_CHANGE_ORDER_STATUS, [], data)
@@ -251,8 +238,8 @@ function UndersupplyContainer(props: any) {
     }
 
     const changeOrderStatusAllDocuments = (reasonId: string, comment: string, orderStatus: string) => {
-        // @ts-ignore
-        const row: any = tableContent.find((el: any) => el.key === rowProps.key);
+        const row: TableContentType | undefined = tableContent.find((el: TableContentType) => el.key === rowProps.key);
+        if (row === undefined) return
 
         const requestData = orderStatusRequestStructure();
         requestData.feature = 'allDocuments';
@@ -268,7 +255,7 @@ function UndersupplyContainer(props: any) {
 
         changeOrderStatus(requestData).then((success) => {
                 if (success) {
-                    const newTableContent = tableContent.filter((el: any) => !(el.code === row.code
+                    const newTableContent = tableContent.filter((el: TableContentType) => !(el.code === row.code
                         && el.receiptDatePlan === row.receiptDatePlan));
                     dispatch(undersupplyActions.loadTableContent(newTableContent))
                 }
@@ -287,15 +274,18 @@ function UndersupplyContainer(props: any) {
 
     return (
         <Fragment>
-            {/* <PenaltyInfoContainer/> */}
-            <MenuContainer/>
+            <PenaltyInfoContainer/>
             <Spin size="large" spinning={loading} delay={300}>
+                <MenuContainer
+                    currentSupplier={currentSupplier}
+                    status={status}
+                />
                 <TableSupplierContainer
                     tableContent={tableContent}
                     setActionVisible={setActionVisible}
                     setBatchParameters={setBatchParameters}
                     setActionType={setActionType}
-                    getRowProps={getRowProps}
+                    setRowProps={setRowProps}
                     status={status}
                 />
             </Spin>

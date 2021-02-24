@@ -1,31 +1,200 @@
+import React, {Dispatch, SetStateAction} from "react";
+import {FormInstance} from "antd";
+
 export interface IUndersupply {
-    currentSupplier: {
-        id: string,
-        value: string
-    },
-    status: {
-        id: string,
-        value: string
-    },
+    currentSupplier: CurrentSupplierType,
+    status: StatusType,
     startDate: string,
     endDate: string,
-    tableContent: {
-        key: string
-        orderDate: string
-        orderNumber: string
-        shop: string
-        ttnNumber: string
-        receiptDatePlan: string
-        receiptDateFact: string
-        name: string
-        code: string
-        manufacturer: string
-        quantity: number
-        sum: number
-    } [],
-    reasons: {
+    tableContent: TableContentType[],
+    reasons: ReasonsType,
+    loading: boolean
+}
+
+export type TableContentParametersType = {
+    supplierCode: string,
+    orderStatus: string
+}
+
+export type TableContentType = {
+    key: string,
+    orderDate: string,
+    orderNumber: string,
+    shop: string,
+    ttnNumber: string,
+    receiptDatePlan: string,
+    receiptDateFact: string,
+    name: string,
+    code: string,
+    manufacturer: string,
+    quantity: number,
+    sum: number
+}
+
+export type TableContentApiType = {
+    shop: { id: string, value: string },
+    receiptDate: { id: string, value: string },
+    supplierOrder: { id: string, value: string },
+    nomenclature: { id: string, value: string },
+    manufacturer: { id: string, value: string },
+    quantity: { id: string, value: number },
+    sum: { id: string, value: number },
+    reason: { id: string, value: string },
+    managerСomment: { id: string, value: string },
+    numberTTN: { id: string, value: string },
+    documentDate: { id: string, value: string },
+    barcode: { id: string, value: string }
+}
+
+export type ReasonsType = {
+    id: string,
+    value: string
+} []
+
+export type CurrentSupplierType = {
+    id: string,
+    value: string
+}
+
+export type StatusType = {
+    id: string,
+    value: string
+}
+
+export type OrderStatusChangeType = {
+    feature: string,
+    supplierCode: string,
+    orderNumber: string,
+    orderDate: string,
+    shopCode: string,
+    productCode: string,
+    receiptDate: string,
+    currentOrderStatus: string,
+    periodStart: string,
+    periodEnd: string,
+    orderStatus: string,
+    reasonCode: string,
+    comment: string
+}
+
+export type TableContentActionType = {
+    type: string,
+    payload: {
+        supplierCode: string,
+        orderStatus: string
+    }
+}
+
+export type SetStatusActionType = {
+    type: string,
+    payload: {
         id: string,
         value: string
-    } [],
-    loading: boolean,
+    }
+}
+
+export type SetCurrentSupplierActionType = {
+    type: string,
+    payload: {
+        id: string,
+        value: string
+    }
+}
+
+export type TableSupplierContainerPropsType = {
+    tableContent: TableContentType[],
+    setActionVisible: (visible: boolean) => void,
+    setBatchParameters: (orderNumber: string, orderDate: string, nomenclatureCode: string, orderStatus: string, receiptDate: string, periodStart: string, periodEnd: string) => void,
+    setActionType: (actionType: string) => void,
+    setRowProps: (rowProps: TableContentType) => void,
+    status: StatusType
+}
+
+export type TableSupplierFormPropsType = {
+    tableContent: TableContentType[],
+    actionComposition: string[],
+    handleSearch: (selectedKeys: string[], confirm: () => void, dataIndex: string) => void,
+    handleReset: (clearFilters: () => void) => void,
+    handleActionOnClick: (row: TableContentType, type: string) => void
+}
+
+export type UserActionContainerPropsType = {
+    actionVisible: boolean,
+    batchParameters: { id: string, value: string } [],
+    setActionVisible: (visible: boolean) => void,
+    rowProps: TableContentType,
+    handleUserAction: (batchParameter: string, reason: string, comment: string) => void,
+    actionType: string,
+    openNotification: (type: string, message: string, description: string) => void
+}
+
+export type UserActionFormPropsType = {
+    actionVisible: boolean,
+    actionType: string,
+    batchParameters: { id: string, value: string } [],
+    reasons: { id: string, value: string } [],
+    reasonId: string,
+    setReasonValue: (value: string) => void,
+    commentValue: string,
+    setCommentValue: (value: string) => void,
+    batchParameterValue: string,
+    setBatchParameterValue: (value: string) => void,
+    clearLocalState: () => void,
+    handleButtonClick: (event: React.FormEvent<HTMLSelectElement>
+        | React.MouseEvent<HTMLElement, MouseEvent>) => void
+}
+
+export type ParametersContainerPropsType = {
+    parametersVisible: boolean,
+    setParametersVisible: (visible: boolean) => void
+}
+
+export type ActionsColumnsType = {
+    key: string,
+    width: number,
+    align: string,
+    render: (row: TableContentType) => JSX.Element
+}
+
+export type MenuFormPropsType = {
+    beforeUpload: any,
+    uploadExcel: any,
+    onChangeUpload: (info: any) => void,
+    parametersVisible: boolean,
+    setParametersVisible: (visible: boolean) => void,
+    handleClick: (event: any) => void,
+    excelMimeTypes: string[],
+    downloadExcel: () => void,
+    excelSubMenuDisabled: boolean
+}
+
+export type MenuContainerPropsType = {
+    currentSupplier: CurrentSupplierType,
+    status: StatusType
+}
+
+export type ParametersFormPropsType = {
+    form: FormInstance<any>,
+    parametersVisible: boolean,
+    setParametersVisible: (visible: boolean) => void,
+    suppliers: { id: string, value: string } [],
+    currentSupplier: { id: string, value: string },
+    applyParameters: () => void,
+    setNewSupplier: Dispatch<SetStateAction<{ id: string; value: string; }>>,
+    status: { id: string, value: string },
+    statusList: { id: string, value: string } [],
+    setNewStatus: Dispatch<SetStateAction<{ id: string; value: string; }>>,
+    setDefaultParameters: () => void
+}
+
+export type UploadCustomRequestType = {
+    onProgress: (event: { percent: number }) => void
+    onError: (event: Error, body?: Object) => void
+    onSuccess: (body: Object) => void
+    data: object
+    filename: string
+    file: any
+    withCredentials: boolean
+    action: string
+    headers: object
 }
