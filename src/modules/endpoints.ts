@@ -14,6 +14,7 @@ export const UNDERSUPPLY_EXCEL_UPLOAD = '/comm/undersupply/excel'
 export const UNDERSUPPLY_EXCEL_SUPPLIER_DOWNLOAD = '/comm/undersupply/excel/supplier'
 export const COMMON_SUPPLIERS = 'comm/core/user/suppliers'
 export const COMMON_SHOPS = 'comm/core/shops'
+export const UNDERSUPPLY_PENALTY_INFORMATION_SUPPLIER = '/comm/undersupply/penalty/information/supplier'
 
 
 export const ENDPOINTS: IEndpoints = {
@@ -85,6 +86,11 @@ export const ENDPOINTS: IEndpoints = {
         uri: '/comm/undersupply/excel/supplier',
         method: 'GET',
         parameters: ['orderStatus', 'supplierCode', 'shopCode', 'itemCode', 'orderNumber', 'orderDate']
+    },
+    [UNDERSUPPLY_PENALTY_INFORMATION_SUPPLIER]: {
+        uri: '/comm/undersupply/penalty/information/supplier',
+        method: 'GET',
+        parameters: ['supplierCode']
     },
 
     //---------------------------------------------------------

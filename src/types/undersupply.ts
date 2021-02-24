@@ -198,3 +198,16 @@ export type UploadCustomRequestType = {
     action: string
     headers: object
 }
+
+export type PenaltyInfoContainerPropsType = {
+    currentSupplier: { id: string, value: string }
+}
+
+export type PenaltyInfoFormPropsType = {
+    penaltyInfo: {
+        reportingDate: string,
+        undersupplyAmount: string,
+        fineAmount: string,
+        pureServiceLevel: string
+    }
+}

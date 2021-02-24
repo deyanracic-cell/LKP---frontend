@@ -50,9 +50,7 @@ function UndersupplyContainer() {
 
     function setBatchParameters(orderNumber: string, orderDate: string, nomenclatureCode: string, orderStatus: string, receiptDate: string, periodStart: string, periodEnd: string) {
         getBatchParameters(orderNumber, orderDate, nomenclatureCode, orderStatus, receiptDate, periodStart, periodEnd)
-            .then((batchParameters) => {
-                setActionBatchParameters(batchParameters);
-            });
+            .then((batchParameters) => setActionBatchParameters(batchParameters))
     }
 
     async function getBatchParameters(orderNumber: string, orderDate: string, nomenclatureCode: string, orderStatus: string, receiptDate: string, periodStart: string, periodEnd: string) {
@@ -274,7 +272,9 @@ function UndersupplyContainer() {
 
     return (
         <Fragment>
-            <PenaltyInfoContainer/>
+            <PenaltyInfoContainer
+                currentSupplier={currentSupplier}
+            />
             <Spin size="large" spinning={loading} delay={300}>
                 <MenuContainer
                     currentSupplier={currentSupplier}

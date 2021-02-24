@@ -1,12 +1,13 @@
 import { PageHeader, Button, Descriptions } from 'antd';
 import React from 'react';
+import {PenaltyInfoFormPropsType} from "types";
 
-function PenaltyInfoForm() {
+function PenaltyInfoForm(props: PenaltyInfoFormPropsType) {
     return (
         <div className="site-page-header-ghost-wrapper">
             <PageHeader
                 ghost={false}
-                title="По состоянию на январь 2021:"
+                title={`По состоянию на ${props.penaltyInfo.reportingDate}:`}
                 //subTitle="По состоянию на январь 2021:"
                 extra={[
                     <Button key="1" type="primary">
@@ -15,9 +16,9 @@ function PenaltyInfoForm() {
                 ]}
             >
                 <Descriptions size="small" column={3}>
-                    <Descriptions.Item label="Уровень сервиса">70.5%</Descriptions.Item>
-                    <Descriptions.Item label="Сумма недопоставки">11 866 921,56 руб.</Descriptions.Item>
-                    <Descriptions.Item label="Сумма штрафа ">445 684,20 руб.</Descriptions.Item>
+                    <Descriptions.Item label="Уровень сервиса">{props.penaltyInfo.pureServiceLevel}</Descriptions.Item>
+                    <Descriptions.Item label="Сумма недопоставки">{props.penaltyInfo.undersupplyAmount}</Descriptions.Item>
+                    <Descriptions.Item label="Сумма штрафа ">{props.penaltyInfo.fineAmount}</Descriptions.Item>
                 </Descriptions>
             </PageHeader>
         </div>
