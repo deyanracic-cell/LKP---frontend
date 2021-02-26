@@ -1,6 +1,6 @@
 import React from 'react'
-import MainContainer from 'containers/main'
+import { WidjetUndersuppliersContainer } from 'containers/main/widjetUndersuppliers'
 
 export default function MainPage() {
-    return <MainContainer />
+    return <WidjetUndersuppliersContainer />
 }
