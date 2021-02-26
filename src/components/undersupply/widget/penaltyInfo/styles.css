@@ -1,0 +1,14 @@
+
+.widget-undersupply-penalty-info {
+    width: 350px;
+    font-size: 9pt;
+    font-weight: 700;
+    margin: 30px;
+    border: 1px solid gray;
+}
+
+.widget-undersupply-penalty-info-href{
+    font-size: 8pt;
+    font-weight: 600;
+}
+

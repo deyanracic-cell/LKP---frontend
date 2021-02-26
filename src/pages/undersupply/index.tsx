@@ -1,14 +1,8 @@
-// @ts-ignore
 import React from 'react'
-import UndersupplyContainer from '../../containers/undersupply'
-
+import UndersupplyContainer from 'containers/undersupply'
 
 function UndersupplyPage() {
-    
-    return (
-        <UndersupplyContainer />
-    )
+    return <UndersupplyContainer />
 }
 
-// @ts-ignore
-export default UndersupplyPage;
+export default UndersupplyPage
