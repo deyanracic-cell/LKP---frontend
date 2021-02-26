@@ -1,17 +1,14 @@
 .ant-menu.ant-menu-light .ant-menu-item-selected.menuSelected {
     height: 50px;
-    top:-15px;
+    top: -15px;
 }
 
-.mainMenu {
-    height: 50px;
-    top:-73px;
-    
-    height:1px;
-    bottom: 10px;
-    position: relative;
-    /* font-style:italic; */
-    font-weight: bold;
-    /* text-decoration:underline; */
-    color: black
+.services-menu {
+    width: 160px;
+}
+
+.collapsed-btn {
+    transform: scale(0.6, 0.6);
+    background-color: lightgrey;
+    margin-left: -10px;
 }

@@ -6,7 +6,6 @@ import { selectUserState } from 'selectors/layout'
 import { shallowEqual, useSelector } from 'react-redux'
 import { Content } from 'antd/lib/layout/layout'
 import './styles.css'
-import WidgetPenaltyInfoContainer from '../undersupply/widget/penaltyInfo'
 
 export const ServicesContainer: React.FC = () => {
     const userState = useSelector(selectUserState, shallowEqual)
@@ -15,10 +14,9 @@ export const ServicesContainer: React.FC = () => {
         <Layout>
             <MenuContainer />
 
-            <Content>
-                <div className="site-layout-content">
-                    <ServicesRouter />
-                </div>
+            <Content className="site-layout-content">
+                Сервисы ЛКП
+                <ServicesRouter />
             </Content>
         </Layout>
     )

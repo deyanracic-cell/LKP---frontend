@@ -1,6 +1,11 @@
 import { call, put, takeLatest } from 'redux-saga/effects'
-import { authActions, AuthActionsType, userActions, AUTH_ACTIONS } from 'redux/actions'
-import { IAuth, ILogin, IUser } from 'types';
+import {
+    authActions,
+    AuthActionsType,
+    userActions,
+    AUTH_ACTIONS,
+} from 'redux/actions'
+import { IAuth, ILogin, IUser } from 'types'
 import * as _ from 'lodash'
 import { message } from 'antd'
 import api from 'modules/api'
@@ -9,12 +14,11 @@ import { lsDeleteToken, lsSaveToken } from 'modules/local_storage/token'
 import { authMe } from 'modules/auth'
 import { push } from 'connected-react-router'
 
-
-const authInfo = ['access_token','refresh_token','expires_in']
+const authInfo = ['access_token', 'refresh_token', 'expires_in']
 
 const user = (payload: ILogin) => {
     return {
-        user: payload
+        user: payload,
     }
 }
 
@@ -27,21 +31,19 @@ const logout = () => {
 }
 
 const refreshToken = (payload: string) => {
-    return api.fetchWithoutAuth(AUTH_REFRESH_TOKEN, [], {'refresh': payload})
+    return api.fetchWithoutAuth(AUTH_REFRESH_TOKEN, [], { refresh: payload })
 }
 
 function* setAuthWorker(action: AuthActionsType) {
     try {
-        if(action.payload.access_token)
-        {
+        if (action.payload.access_token) {
             const { data } = yield call(authMe as any)
             yield put(userActions.setUser(_.omit(data, authInfo) as IUser))
-        }
-        else {
+        } else {
             yield lsDeleteToken()
             yield put(userActions.clearUser())
         }
-    } catch (error) {        
+    } catch (error) {
         message.error('Ошибка при авторизации: ' + error, 4)
     }
 }
@@ -49,8 +51,8 @@ function* setAuthWorker(action: AuthActionsType) {
 function* signInWorker(action: AuthActionsType) {
     try {
         const { data } = yield call(signIn as any, action.payload)
-        
-        yield lsSaveToken({'data': data})
+
+        yield lsSaveToken({ data: data })
         yield put(authActions.setAuthInfo(_.pick(data, authInfo) as IAuth))
         yield call(authMe as any)
         yield put(push('/'))
@@ -61,29 +63,32 @@ function* signInWorker(action: AuthActionsType) {
 
 function* logoutInWorker() {
     try {
-        const {resultCode} = yield call(logout)
-        
-        if (resultCode === 0)
-        {
-            yield put(authActions.setAuthInfo({access_token: null, refresh_token: null, expires_in: 0, tokenIsRefresh: false}))
+        const { resultCode } = yield call(logout)
+
+        if (resultCode === 0) {
+            yield put(
+                authActions.setAuthInfo({
+                    access_token: null,
+                    refresh_token: null,
+                    expires_in: 0,
+                    tokenIsRefresh: false,
+                })
+            )
             yield put(push('/'))
         }
-    } catch (error) {
-        
-    }
+    } catch (error) {}
 }
 
 function* refreshTokenWorker(action: AuthActionsType) {
     try {
-        yield put(authActions.tokenIrRefresh(true))
+        yield put(authActions.tokenIsRefresh(true))
         const { data } = yield call(refreshToken as any, action.payload)
 
-        yield lsSaveToken({'data': data})
+        yield lsSaveToken({ data: data })
         yield put(authActions.setAuthInfo(_.pick(data, authInfo) as IAuth))
     } catch (error) {
-    }
-    finally {
-        yield put(authActions.tokenIrRefresh(false))
+    } finally {
+        yield put(authActions.tokenIsRefresh(false))
     }
 }
 
