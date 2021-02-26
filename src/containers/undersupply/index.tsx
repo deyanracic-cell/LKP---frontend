@@ -1,119 +1,175 @@
-import React, {useState, Fragment, useEffect} from 'react';
+import React, { useState, Fragment, useEffect } from 'react'
 import TableSupplierContainer from 'containers/undersupply/supplier/tableSupplier'
 import UserActionContainer from 'containers/undersupply/common/userAction'
-import {commonActions, undersupplyActions} from "redux/actions";
-import {useDispatch, useSelector} from "react-redux";
-import api from "modules/api";
-import {UNDERSUPPLY_BATCH_PARAMETRS, UNDERSUPPLY_CHANGE_ORDER_STATUS} from "modules/endpoints";
-import {notification, Spin} from "antd";
-import MenuContainer from "containers/undersupply/common/menu";
-import {IRootState} from "redux/reducers/state";
-import PenaltyInfoContainer from "containers/undersupply/supplier/penaltyInfo";
-import {OrderStatusChangeType, ShopsType, TableContentType} from "types";
+import { commonActions, undersupplyActions } from 'redux/actions'
+import { useDispatch, useSelector } from 'react-redux'
+import api from 'modules/api'
+import {
+    UNDERSUPPLY_BATCH_PARAMETRS,
+    UNDERSUPPLY_CHANGE_ORDER_STATUS,
+} from 'modules/endpoints'
+import { notification, Spin } from 'antd'
+import MenuContainer from 'containers/undersupply/common/menu'
+import { IRootState } from 'redux/reducers/state'
+import { OrderStatusChangeType, ShopsType, TableContentType } from 'types'
 
 function UndersupplyContainer() {
-
     const dispatch = useDispatch()
-    const userCurrentSupplier = useSelector((state: IRootState) => state.user.current_supplier)
-    const currentSupplier = useSelector((state: IRootState) => state.undersupply.currentSupplier)
+    const userCurrentSupplier = useSelector(
+        (state: IRootState) => state.user.current_supplier
+    )
+    const currentSupplier = useSelector(
+        (state: IRootState) => state.undersupply.currentSupplier
+    )
     const shops = useSelector((state: IRootState) => state.common.shops)
-    const tableContent = useSelector((state: IRootState) => state.undersupply.tableContent)
+    const tableContent = useSelector(
+        (state: IRootState) => state.undersupply.tableContent
+    )
     const status = useSelector((state: IRootState) => state.undersupply.status)
-    const loading = useSelector((state: IRootState) => state.undersupply.loading)
+    const loading = useSelector(
+        (state: IRootState) => state.undersupply.loading
+    )
 
     const [actionVisible, setActionVisible] = useState(false)
     const [actionType, setActionType] = useState('')
-    const [batchParameters, setActionBatchParameters] = useState(defaultBatchParameters())
+    const [batchParameters, setActionBatchParameters] = useState(
+        defaultBatchParameters()
+    )
     const [rowProps, setRowProps] = useState({} as TableContentType)
 
     useEffect(() => {
         dispatch(commonActions.getShops())
         dispatch(undersupplyActions.changeCurrentSupplier(userCurrentSupplier))
         dispatch(undersupplyActions.getReasons())
-        dispatch(undersupplyActions.changeStatus({id: 'undersupply', value: 'Недопоставка'}))
-    }, []);
+        dispatch(
+            undersupplyActions.changeStatus({
+                id: 'undersupply',
+                value: 'Недопоставка',
+            })
+        )
+    }, [])
 
     useEffect(() => {
         if (currentSupplier.id !== '' && status.id !== '') {
-            dispatch(undersupplyActions.getTableContent({supplierCode: currentSupplier.id, orderStatus: status.id}))
+            dispatch(
+                undersupplyActions.getTableContent({
+                    supplierCode: currentSupplier.id,
+                    orderStatus: status.id,
+                })
+            )
         }
-    }, [currentSupplier.id, status.id]);
+    }, [currentSupplier.id, status.id])
 
     function defaultBatchParameters() {
         return [
             {
-                'id': 'default',
-                'value': 'текущего товара'
-            }
+                id: 'default',
+                value: 'текущего товара',
+            },
         ]
     }
 
-    function setBatchParameters(orderNumber: string, orderDate: string, nomenclatureCode: string, orderStatus: string, receiptDate: string, periodStart: string, periodEnd: string) {
-        getBatchParameters(orderNumber, orderDate, nomenclatureCode, orderStatus, receiptDate, periodStart, periodEnd)
-            .then((batchParameters) => setActionBatchParameters(batchParameters))
+    function setBatchParameters(
+        orderNumber: string,
+        orderDate: string,
+        nomenclatureCode: string,
+        orderStatus: string,
+        receiptDate: string,
+        periodStart: string,
+        periodEnd: string
+    ) {
+        getBatchParameters(
+            orderNumber,
+            orderDate,
+            nomenclatureCode,
+            orderStatus,
+            receiptDate,
+            periodStart,
+            periodEnd
+        ).then((batchParameters) => setActionBatchParameters(batchParameters))
     }
 
-    async function getBatchParameters(orderNumber: string, orderDate: string, nomenclatureCode: string, orderStatus: string, receiptDate: string, periodStart: string, periodEnd: string) {
-        let batchParameters = defaultBatchParameters();
-        let param = [];
+    async function getBatchParameters(
+        orderNumber: string,
+        orderDate: string,
+        nomenclatureCode: string,
+        orderStatus: string,
+        receiptDate: string,
+        periodStart: string,
+        periodEnd: string
+    ) {
+        let batchParameters = defaultBatchParameters()
+        let param = []
         param.push()
-        await api.fetch(UNDERSUPPLY_BATCH_PARAMETRS, [orderNumber, orderDate, nomenclatureCode, orderStatus, receiptDate, periodStart, periodEnd])
+        await api
+            .fetch(UNDERSUPPLY_BATCH_PARAMETRS, [
+                orderNumber,
+                orderDate,
+                nomenclatureCode,
+                orderStatus,
+                receiptDate,
+                periodStart,
+                periodEnd,
+            ])
             .then((resp) => {
                 if (resp.data.quantityOfGoods > 1) {
                     batchParameters.push({
                         id: 'document',
-                        value: 'всех товаров текущего заказа'
+                        value: 'всех товаров текущего заказа',
                     })
                 }
                 if (resp.data.quantityOfShops > 1) {
                     batchParameters.push({
                         id: 'shops',
-                        value: 'всех магазинов'
+                        value: 'всех магазинов',
                     })
                 }
                 if (resp.data.quantityOfDocuments > 1) {
                     batchParameters.push({
                         id: 'allDocuments',
-                        value: 'текущего товара во всех заказа'
+                        value: 'текущего товара во всех заказа',
                     })
                 }
             })
-            .catch(() => {
-            });
-        return batchParameters;
+            .catch(() => {})
+        return batchParameters
     }
 
     const getOrderStatus = () => {
         switch (actionType) {
             case 'accept':
-                return 'confirmedBySupplier';
-                break;
+                return 'confirmedBySupplier'
+                break
             case 'reject':
-                return 'notConfirmed';
-                break;
+                return 'notConfirmed'
+                break
             case 'investigation':
-                return 'investigation';
-                break;
+                return 'investigation'
+                break
             default:
-                return '';
+                return ''
         }
     }
 
-    const handleUserAction = (batchParameter: string, reason: string, comment: string) => {
-        const orderStatus = getOrderStatus();
+    const handleUserAction = (
+        batchParameter: string,
+        reason: string,
+        comment: string
+    ) => {
+        const orderStatus = getOrderStatus()
         switch (batchParameter) {
             case 'default':
-                changeOrderStatusDefault(reason, comment, orderStatus);
-                break;
+                changeOrderStatusDefault(reason, comment, orderStatus)
+                break
             case 'shops':
-                changeOrderStatusShops(reason, comment, orderStatus);
-                break;
+                changeOrderStatusShops(reason, comment, orderStatus)
+                break
             case 'document':
-                changeOrderStatusDocument(reason, comment, orderStatus);
-                break;
+                changeOrderStatusDocument(reason, comment, orderStatus)
+                break
             case 'allDocuments':
-                changeOrderStatusAllDocuments(reason, comment, orderStatus);
-                break;
+                changeOrderStatusAllDocuments(reason, comment, orderStatus)
+                break
         }
     }
 
@@ -131,150 +187,191 @@ function UndersupplyContainer() {
             periodEnd: '',
             orderStatus: '',
             reasonCode: '',
-            comment: ''
+            comment: '',
         }
     }
 
-    const changeOrderStatusDefault = (reasonId: string, comment: string, orderStatus: string) => {
-        const shop: ShopsType | undefined = shops.find((el: ShopsType) => el.value === rowProps.shop);
-        const row: TableContentType | undefined = tableContent.find((el: TableContentType) => el.key === rowProps.key);
+    const changeOrderStatusDefault = (
+        reasonId: string,
+        comment: string,
+        orderStatus: string
+    ) => {
+        const shop: ShopsType | undefined = shops.find(
+            (el: ShopsType) => el.value === rowProps.shop
+        )
+        const row: TableContentType | undefined = tableContent.find(
+            (el: TableContentType) => el.key === rowProps.key
+        )
         if (row === undefined || shop === undefined) return
 
-        const requestData = orderStatusRequestStructure();
-        requestData.orderNumber = row.orderNumber;
-        requestData.orderDate = row.orderDate;
-        requestData.shopCode = shop.id;
-        requestData.productCode = row.code;
-        requestData.orderStatus = orderStatus;
-        requestData.reasonCode = reasonId;
-        requestData.comment = comment;
+        const requestData = orderStatusRequestStructure()
+        requestData.orderNumber = row.orderNumber
+        requestData.orderDate = row.orderDate
+        requestData.shopCode = shop.id
+        requestData.productCode = row.code
+        requestData.orderStatus = orderStatus
+        requestData.reasonCode = reasonId
+        requestData.comment = comment
 
         changeOrderStatus(requestData).then((success) => {
-                if (success) {
-                    const rowIndex = tableContent.indexOf(row);
-                    const newTableContent = rowIndex === 0 ?
-                        tableContent.slice(1) :
-                        [...tableContent.slice(0, rowIndex), ...tableContent.slice(rowIndex + 1)];
-                    dispatch(undersupplyActions.loadTableContent(newTableContent))
-                }
-                ;
+            if (success) {
+                const rowIndex = tableContent.indexOf(row)
+                const newTableContent =
+                    rowIndex === 0
+                        ? tableContent.slice(1)
+                        : [
+                              ...tableContent.slice(0, rowIndex),
+                              ...tableContent.slice(rowIndex + 1),
+                          ]
+                dispatch(undersupplyActions.loadTableContent(newTableContent))
             }
-        );
+        })
     }
 
-    const changeOrderStatusShops = (reasonId: string, comment: string, orderStatus: string) => {
-        const row: TableContentType | undefined = tableContent.find((el: TableContentType) => el.key === rowProps.key);
+    const changeOrderStatusShops = (
+        reasonId: string,
+        comment: string,
+        orderStatus: string
+    ) => {
+        const row: TableContentType | undefined = tableContent.find(
+            (el: TableContentType) => el.key === rowProps.key
+        )
         if (row === undefined) return
 
-        const requestData = orderStatusRequestStructure();
-        requestData.feature = 'shops';
-        requestData.supplierCode = '224';
-        requestData.productCode = row.code;
-        requestData.receiptDate = row.receiptDatePlan;
-        requestData.currentOrderStatus = 'undersupply';
-        requestData.orderStatus = orderStatus;
-        requestData.reasonCode = reasonId;
-        requestData.comment = comment;
+        const requestData = orderStatusRequestStructure()
+        requestData.feature = 'shops'
+        requestData.supplierCode = '224'
+        requestData.productCode = row.code
+        requestData.receiptDate = row.receiptDatePlan
+        requestData.currentOrderStatus = 'undersupply'
+        requestData.orderStatus = orderStatus
+        requestData.reasonCode = reasonId
+        requestData.comment = comment
 
         changeOrderStatus(requestData).then((success) => {
-                if (success) {
-                    const newTableContent = tableContent.filter((el: TableContentType) => !(el.code === row.code
-                        && el.receiptDatePlan === row.receiptDatePlan));
-                    dispatch(undersupplyActions.loadTableContent(newTableContent))
-                }
-                ;
+            if (success) {
+                const newTableContent = tableContent.filter(
+                    (el: TableContentType) =>
+                        !(
+                            el.code === row.code &&
+                            el.receiptDatePlan === row.receiptDatePlan
+                        )
+                )
+                dispatch(undersupplyActions.loadTableContent(newTableContent))
             }
-        );
+        })
     }
 
-    const changeOrderStatusDocument = (reasonId: string, comment: string, orderStatus: string) => {
-        const shop: ShopsType | undefined = shops.find((el: ShopsType) => el.value === rowProps.shop);
-        const row: TableContentType | undefined = tableContent.find((el: TableContentType) => el.key === rowProps.key);
+    const changeOrderStatusDocument = (
+        reasonId: string,
+        comment: string,
+        orderStatus: string
+    ) => {
+        const shop: ShopsType | undefined = shops.find(
+            (el: ShopsType) => el.value === rowProps.shop
+        )
+        const row: TableContentType | undefined = tableContent.find(
+            (el: TableContentType) => el.key === rowProps.key
+        )
         if (row === undefined || shop === undefined) return
 
-        const requestData = orderStatusRequestStructure();
-        requestData.feature = 'document';
-        requestData.supplierCode = '224';
-        requestData.orderNumber = row.orderNumber;
-        requestData.orderDate = row.orderDate;
-        requestData.shopCode = shop.id;
-        requestData.receiptDate = row.receiptDatePlan;
-        requestData.currentOrderStatus = 'undersupply';
-        requestData.periodStart = '01.01.0001';
-        requestData.periodEnd = '01.01.0001';
-        requestData.orderStatus = orderStatus;
-        requestData.reasonCode = reasonId;
-        requestData.comment = comment;
+        const requestData = orderStatusRequestStructure()
+        requestData.feature = 'document'
+        requestData.supplierCode = '224'
+        requestData.orderNumber = row.orderNumber
+        requestData.orderDate = row.orderDate
+        requestData.shopCode = shop.id
+        requestData.receiptDate = row.receiptDatePlan
+        requestData.currentOrderStatus = 'undersupply'
+        requestData.periodStart = '01.01.0001'
+        requestData.periodEnd = '01.01.0001'
+        requestData.orderStatus = orderStatus
+        requestData.reasonCode = reasonId
+        requestData.comment = comment
 
         changeOrderStatus(requestData).then((success) => {
-                if (success) {
-                    const newTableContent = tableContent.filter((el: TableContentType) => !(el.orderNumber === row.orderNumber
-                        && el.orderDate === row.orderDate));
-                    dispatch(undersupplyActions.loadTableContent(newTableContent))
-                }
-                ;
+            if (success) {
+                const newTableContent = tableContent.filter(
+                    (el: TableContentType) =>
+                        !(
+                            el.orderNumber === row.orderNumber &&
+                            el.orderDate === row.orderDate
+                        )
+                )
+                dispatch(undersupplyActions.loadTableContent(newTableContent))
             }
-        );
+        })
     }
 
     async function changeOrderStatus(data: OrderStatusChangeType) {
         dispatch(undersupplyActions.loading(true))
-        let success = true;
-        await api.fetch(UNDERSUPPLY_CHANGE_ORDER_STATUS, [], data)
+        let success = true
+        await api
+            .fetch(UNDERSUPPLY_CHANGE_ORDER_STATUS, [], data)
             .then((resp) => {
                 if (resp.resultCode === 1) {
-                    success = false;
-                    openNotification('error', 'Ошибка', resp.messages);
+                    success = false
+                    openNotification('error', 'Ошибка', resp.messages)
                 }
                 dispatch(undersupplyActions.loading(false))
             })
             .catch((resp) => {
-                success = false;
+                success = false
                 dispatch(undersupplyActions.loading(false))
-            });
-        return success;
+            })
+        return success
     }
 
-    const changeOrderStatusAllDocuments = (reasonId: string, comment: string, orderStatus: string) => {
-        const row: TableContentType | undefined = tableContent.find((el: TableContentType) => el.key === rowProps.key);
+    const changeOrderStatusAllDocuments = (
+        reasonId: string,
+        comment: string,
+        orderStatus: string
+    ) => {
+        const row: TableContentType | undefined = tableContent.find(
+            (el: TableContentType) => el.key === rowProps.key
+        )
         if (row === undefined) return
 
-        const requestData = orderStatusRequestStructure();
-        requestData.feature = 'allDocuments';
-        requestData.supplierCode = '224';
-        requestData.productCode = row.code;
-        requestData.receiptDate = row.receiptDatePlan;
-        requestData.currentOrderStatus = 'undersupply';
-        requestData.periodStart = '01.01.0001';
-        requestData.periodEnd = '01.01.0001';
-        requestData.orderStatus = orderStatus;
-        requestData.reasonCode = reasonId;
-        requestData.comment = comment;
+        const requestData = orderStatusRequestStructure()
+        requestData.feature = 'allDocuments'
+        requestData.supplierCode = '224'
+        requestData.productCode = row.code
+        requestData.receiptDate = row.receiptDatePlan
+        requestData.currentOrderStatus = 'undersupply'
+        requestData.periodStart = '01.01.0001'
+        requestData.periodEnd = '01.01.0001'
+        requestData.orderStatus = orderStatus
+        requestData.reasonCode = reasonId
+        requestData.comment = comment
 
         changeOrderStatus(requestData).then((success) => {
-                if (success) {
-                    const newTableContent = tableContent.filter((el: TableContentType) => !(el.code === row.code
-                        && el.receiptDatePlan === row.receiptDatePlan));
-                    dispatch(undersupplyActions.loadTableContent(newTableContent))
-                }
-                ;
+            if (success) {
+                const newTableContent = tableContent.filter(
+                    (el: TableContentType) =>
+                        !(
+                            el.code === row.code &&
+                            el.receiptDatePlan === row.receiptDatePlan
+                        )
+                )
+                dispatch(undersupplyActions.loadTableContent(newTableContent))
             }
-        );
+        })
     }
 
-    const openNotification = (type: string, message: string, description: string) => {
+    const openNotification = (
+        type: string,
+        message: string,
+        description: string
+    ) => {
         // @ts-ignore
         notification[type]({
             message: message,
             description: description,
-        });
-    };
+        })
+    }
 
     return (
         <Fragment>
-            <PenaltyInfoContainer
-                currentSupplier={currentSupplier}
-            />
             <Spin size="large" spinning={loading} delay={300}>
                 <MenuContainer
                     currentSupplier={currentSupplier}
@@ -299,7 +396,7 @@ function UndersupplyContainer() {
                 openNotification={openNotification}
             />
         </Fragment>
-    );
+    )
 }
 
-export default UndersupplyContainer;
+export default UndersupplyContainer
