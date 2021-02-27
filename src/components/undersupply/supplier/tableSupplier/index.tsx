@@ -1,58 +1,81 @@
-import React from 'react';
-import 'antd/dist/antd.css';
-import {Button, Input, Space, Table} from 'antd';
-import {SearchOutlined} from "@ant-design/icons";
-import {ActionsColumnsType, TableSupplierFormPropsType} from "types";
+import React from 'react'
+import 'antd/dist/antd.css'
+import { Button, Input, Space, Table } from 'antd'
+import { SearchOutlined } from '@ant-design/icons'
+import { ActionsColumnsType, TableSupplierFormPropsType } from 'types'
 
 function TableSupplierForm(props: TableSupplierFormPropsType) {
-
     let searchInput: any
 
     const getColumnSearchProps = (dataIndex: string) => ({
         // @ts-ignore
-        filterDropdown: ({setSelectedKeys, selectedKeys, confirm, clearFilters}) => (
-            <div style={{padding: 8}}>
+        filterDropdown: ({
+            // @ts-ignore
+            setSelectedKeys,
+            // @ts-ignore
+            selectedKeys,
+            // @ts-ignore
+            confirm,
+            // @ts-ignore
+            clearFilters,
+        }) => (
+            <div style={{ padding: 8 }}>
                 <Input
-                    ref={node => {
+                    ref={(node) => {
                         searchInput = node
                     }}
                     placeholder={`Search ${dataIndex}`}
                     value={selectedKeys[0]}
-                    onChange={e => setSelectedKeys(e.target.value ? [e.target.value] : [])}
-                    onPressEnter={() => props.handleSearch(selectedKeys, confirm, dataIndex)}
-                    style={{width: 188, marginBottom: 8, display: 'block'}}
+                    onChange={(e) =>
+                        setSelectedKeys(e.target.value ? [e.target.value] : [])
+                    }
+                    onPressEnter={() =>
+                        props.handleSearch(selectedKeys, confirm, dataIndex)
+                    }
+                    style={{ width: 188, marginBottom: 8, display: 'block' }}
                 />
                 <Space>
                     <Button
                         type="primary"
-                        onClick={() => props.handleSearch(selectedKeys, confirm, dataIndex)}
-                        icon={<SearchOutlined/>}
+                        onClick={() =>
+                            props.handleSearch(selectedKeys, confirm, dataIndex)
+                        }
+                        icon={<SearchOutlined />}
                         size="small"
-                        style={{width: 90}}
+                        style={{ width: 90 }}
                     >
                         Search
                     </Button>
-                    <Button onClick={() => props.handleReset(clearFilters)} size="small" style={{width: 90}}>
+                    <Button
+                        onClick={() => props.handleReset(clearFilters)}
+                        size="small"
+                        style={{ width: 90 }}
+                    >
                         Reset
                     </Button>
                 </Space>
             </div>
         ),
-        filterIcon: (filtered: boolean) => <SearchOutlined style={{color: filtered ? '#1890ff' : undefined}}/>,
+        filterIcon: (filtered: boolean) => (
+            <SearchOutlined
+                style={{ color: filtered ? '#1890ff' : undefined }}
+            />
+        ),
         onFilter: (value: string, record: any) =>
             record[dataIndex]
-                ? record[dataIndex].toString().toLowerCase().includes(value.toLowerCase())
+                ? record[dataIndex]
+                      .toString()
+                      .toLowerCase()
+                      .includes(value.toLowerCase())
                 : '',
         onFilterDropdownVisibleChange: (visible: boolean) => {
             if (visible) {
                 setTimeout(() => searchInput.select(), 100)
             }
         },
-
     })
 
     function getColumns() {
-
         const commonColumns = [
             {
                 title: 'Заказ',
@@ -80,10 +103,9 @@ function TableSupplierForm(props: TableSupplierFormPropsType) {
                         width: 100,
                         align: 'left',
                         ...getColumnSearchProps('shop'),
-                    }
-                ]
-            }
-            ,
+                    },
+                ],
+            },
             {
                 title: 'Номер ТТН',
                 dataIndex: 'ttnNumber',
@@ -107,9 +129,9 @@ function TableSupplierForm(props: TableSupplierFormPropsType) {
                         dataIndex: 'receiptDateFact',
                         key: 'receiptDateFact',
                         width: 70,
-                        align: 'left'
-                    }
-                ]
+                        align: 'left',
+                    },
+                ],
             },
             {
                 title: 'Номенклатура',
@@ -120,7 +142,8 @@ function TableSupplierForm(props: TableSupplierFormPropsType) {
                         key: 'code',
                         width: 50,
                         align: 'left',
-                        sorter: (a: { code: number; }, b: { code: number; }) => a.code - b.code,
+                        sorter: (a: { code: number }, b: { code: number }) =>
+                            a.code - b.code,
                         ...getColumnSearchProps('code'),
                     },
                     {
@@ -140,8 +163,8 @@ function TableSupplierForm(props: TableSupplierFormPropsType) {
                         width: 150,
                         align: 'left',
                         ...getColumnSearchProps('manufacturer'),
-                    }
-                ]
+                    },
+                ],
             },
             {
                 title: 'Остаток',
@@ -159,55 +182,56 @@ function TableSupplierForm(props: TableSupplierFormPropsType) {
                         key: 'sum',
                         width: 50,
                         align: 'right',
-                    }
-                ]
+                    },
+                ],
             },
         ]
 
         if (props.actionComposition.length > 0) {
-            const columnsProps = getColumnsProps();
-            let actionsColumns: ActionsColumnsType[] = [];
+            const columnsProps = getColumnsProps()
+            let actionsColumns: ActionsColumnsType[] = []
             props.actionComposition.map((action: string) => {
-                    // @ts-ignore
-                    let columnProps = columnsProps[action];
-                    actionsColumns.push(
-                        {
-                            key: action,
-                            width: columnProps.width,
-                            align: 'center',
-                            render: (row) => <a onClick={() => {
+                // @ts-ignore
+                let columnProps = columnsProps[action]
+                actionsColumns.push({
+                    key: action,
+                    width: columnProps.width,
+                    align: 'center',
+                    render: (row) => (
+                        <a
+                            onClick={() => {
                                 props.handleActionOnClick(row, action)
-                            }
-                            }>{columnProps.name}</a>
-                        },
-                    )
-                }
-            )
+                            }}
+                        >
+                            {columnProps.name}
+                        </a>
+                    ),
+                })
+            })
             commonColumns.push({
                 title: 'Действие',
                 // @ts-ignore
-                children: actionsColumns
+                children: actionsColumns,
             })
         }
 
         return commonColumns
-
     }
 
     function getColumnsProps() {
         return {
             accept: {
                 name: 'Подтвердить',
-                width: 100
+                width: 100,
             },
             reject: {
                 name: 'Оспорить',
-                width: 100
+                width: 100,
             },
             investigation: {
                 name: 'Выяснение причин',
-                width: 150
-            }
+                width: 150,
+            },
         }
     }
 
@@ -216,15 +240,14 @@ function TableSupplierForm(props: TableSupplierFormPropsType) {
     return (
         <Table
             // @ts-ignore
-            columns={columns} dataSource={props.tableContent}
+            columns={columns}
+            // @ts-ignore
+            dataSource={props.tableContent}
             bordered
             size="small"
-            pagination={{position: ['bottomRight'], responsive: true}}
+            pagination={{ position: ['bottomRight'], responsive: true }}
         />
     )
 }
 
-export default TableSupplierForm;
-
-
-
+export default TableSupplierForm

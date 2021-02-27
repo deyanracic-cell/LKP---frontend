@@ -4,24 +4,22 @@ import { IRootState } from 'redux/reducers/state'
 import { IRouter, IRouterProps } from 'types/route'
 import { unauthorizedZone, authorizedZone } from 'routers/main/routers'
 import 'antd/dist/antd.css'
-import {Router} from 'routers/router'
+import { Router } from 'routers/router'
 
-
-function MainRouter(props: IRouter) { 
+function MainRouter(props: IRouter) {
     const routerProps: IRouterProps = {
         ...props,
         unauthorizedZone: unauthorizedZone(),
-        authorizedZone: authorizedZone(props.roles)
+        authorizedZone: authorizedZone(props.roles),
     }
 
-    return (<Router {...routerProps} />        
-    )
+    return <Router {...routerProps} />
 }
 
 const mapStateToProps = (state: IRootState): IRouter => ({
     accessToken: state.auth.access_token,
     appInitialized: state.app.Initialized,
-    roles: state.user.roles
+    roles: state.user.roles,
 })
 
 export default connect(mapStateToProps)(MainRouter)

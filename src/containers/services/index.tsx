@@ -1,7 +1,7 @@
 import React from 'react'
 import { Layout } from 'antd'
 import ServicesRouter from 'routers/services'
-import MenuContainer from 'containers/services/menu'
+import { MenuContainer } from 'containers/services/menu'
 import { Content } from 'antd/lib/layout/layout'
 import './styles.css'
 
