@@ -1,5 +1,5 @@
 import React from 'react'
-import UndersupplyContainer from 'containers/undersupply'
+import UndersupplyContainer from 'containers/services/undersupply'
 
 function UndersupplyPage() {
     return <UndersupplyContainer />

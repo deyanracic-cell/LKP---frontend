@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { Fragment, useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
 import api from 'modules/api'
@@ -54,7 +54,16 @@ function WidgetPenaltyInfoContainer() {
             })
     }
 
-    return <WidgetPenaltyInfoForm penaltyInfo={penaltyInfo} loading={loading} />
+    return (
+        <Fragment>
+            {currentSupplier.value && (
+                <WidgetPenaltyInfoForm
+                    penaltyInfo={penaltyInfo}
+                    loading={loading}
+                />
+            )}
+        </Fragment>
+    )
 }
 
 export default WidgetPenaltyInfoContainer

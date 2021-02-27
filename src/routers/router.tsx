@@ -5,13 +5,13 @@ import { IRouterProps } from 'types/route'
 import 'antd/dist/antd.css'
 
 export const Router: React.FC<IRouterProps> = (props: IRouterProps) => {
-    if (!props.appInitialized) {
-        return (
-            <Fragment>
-                <Fallback />
-            </Fragment>
-        )
-    }
+    // if (!props.appInitialized) {
+    //     return (
+    //         <Fragment>
+    //             <Fallback />
+    //         </Fragment>
+    //     )
+    // }
 
     return (
         <Suspense fallback={<Fallback />}>
