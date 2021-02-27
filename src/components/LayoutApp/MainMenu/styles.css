@@ -7,15 +7,13 @@
     top: -15px;
 }
 
-.mainMenu {
-    height: 50px;
-    top: -73px;
-
+.main-menu {
+    top: -30px;
     height: 1px;
-    bottom: 10px;
     position: relative;
-    /* font-style:italic; */
+}
+
+.main-menu-item {
+    height: 45px;
     font-weight: bold;
-    /* text-decoration:underline; */
-    color: black;
 }

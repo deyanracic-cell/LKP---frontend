@@ -6,15 +6,15 @@ import './styles.css'
 export function MainMenu() {
     return (
         <Menu
-            className="mainMenu"
+            className="main-menu"
             defaultSelectedKeys={['mainMenu_main']}
             mode="horizontal"
             theme="light"
         >
             <Menu.Item
                 key={'mainMenu_main'}
-                title="Главная"
-                className="mainMenu"
+                title="Информация"
+                className="main-menu-item"
             >
                 <NavLink to="/">Информация</NavLink>
             </Menu.Item>
@@ -22,7 +22,7 @@ export function MainMenu() {
             <Menu.Item
                 key={'mainMenu_services'}
                 title="Сервисы"
-                className="mainMenu"
+                className="main-menu-item"
             >
                 <NavLink to="/services">Сервисы</NavLink>
             </Menu.Item>
@@ -30,7 +30,7 @@ export function MainMenu() {
             <Menu.Item
                 key={'mainMenu_reports'}
                 title="Отчёты"
-                className="mainMenu"
+                className="main-menu-item"
             >
                 <NavLink to="/reports">Отчёты</NavLink>
             </Menu.Item>

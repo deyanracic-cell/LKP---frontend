@@ -13,7 +13,7 @@ export const ServicesMenu: React.FC<IMenu> = (props: IMenu) => {
 
     return (
         <Sider theme="light" collapsed={collapsed} width="160">
-            <div style={{ width: 160 }}>
+            <div className="services-menu">
                 <Button
                     className="collapsed-btn"
                     onClick={() => {
@@ -25,7 +25,6 @@ export const ServicesMenu: React.FC<IMenu> = (props: IMenu) => {
                     )}
                 </Button>
                 <Menu
-                    className="services-menu"
                     defaultSelectedKeys={[props.selectedKeys]}
                     mode="inline"
                     theme="light"

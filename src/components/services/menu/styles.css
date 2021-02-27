@@ -1,5 +1,5 @@
-.ant-menu.ant-menu-light .ant-menu-item-selected.menuSelected {
-    height: 50px;
+.ant-menu .ant-menu-light .ant-menu-item-selected.menuSelected {
+    height: 10px;
     top: -15px;
 }
 
