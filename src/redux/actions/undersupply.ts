@@ -1,5 +1,11 @@
 import { InferActionsTypes } from 'redux/store'
-import { TableContentParametersType, TableContentType, ReasonsType, CurrentSupplierType, StatusType } from 'types'
+import {
+    UndersupplyTableContentParametersType,
+    UndersupplyTableContentType,
+    ReasonsType,
+    CurrentSupplierType,
+    StatusType,
+} from 'types'
 
 export enum UNDERSUPPLY_ACTIONS {
     GET_TABLE_CONTENT = 'LKP/UNDERSUPPLY/SUPPLIER/GET_TABLE_CONTENT',
@@ -14,41 +20,52 @@ export enum UNDERSUPPLY_ACTIONS {
 }
 
 export const undersupplyActions = {
-    getTableContent: (payload: TableContentParametersType) => ({
-        type: UNDERSUPPLY_ACTIONS.GET_TABLE_CONTENT,
-        payload
-    } as const),
-    loadTableContent: (payload: TableContentType[]) => ({
-        type: UNDERSUPPLY_ACTIONS.LOAD_TABLE_CONTENT,
-        payload: payload
-    } as const),
-    getReasons: () => ({
-        type: UNDERSUPPLY_ACTIONS.GET_REASONS
-    } as const),
-    loadReasons: (payload: ReasonsType) => ({
-        type: UNDERSUPPLY_ACTIONS.LOAD_REASONS,
-        payload
-    } as const),
-    changeCurrentSupplier: (payload: CurrentSupplierType) => ({
-        type: UNDERSUPPLY_ACTIONS.CHANGE_CURRENT_SUPPLIER,
-        payload
-    } as const),
-    setCurrentSupplier: (payload: CurrentSupplierType) => ({
-        type: UNDERSUPPLY_ACTIONS.SET_CURRENT_SUPPLIER,
-        payload
-    } as const),
-    changeStatus: (payload: StatusType) => ({
-        type: UNDERSUPPLY_ACTIONS.CHANGE_STATUS,
-        payload
-    } as const),
-    setStatus: (payload: StatusType) => ({
-        type: UNDERSUPPLY_ACTIONS.SET_STATUS,
-        payload
-    } as const),
-    loading: (payload: boolean) => ({
-        type: UNDERSUPPLY_ACTIONS.LOADING,
-        payload
-    } as const),
+    getTableContent: (payload: UndersupplyTableContentParametersType) =>
+        ({
+            type: UNDERSUPPLY_ACTIONS.GET_TABLE_CONTENT,
+            payload,
+        } as const),
+    loadTableContent: (payload: UndersupplyTableContentType[]) =>
+        ({
+            type: UNDERSUPPLY_ACTIONS.LOAD_TABLE_CONTENT,
+            payload: payload,
+        } as const),
+    getReasons: () =>
+        ({
+            type: UNDERSUPPLY_ACTIONS.GET_REASONS,
+        } as const),
+    loadReasons: (payload: ReasonsType) =>
+        ({
+            type: UNDERSUPPLY_ACTIONS.LOAD_REASONS,
+            payload,
+        } as const),
+    changeCurrentSupplier: (payload: CurrentSupplierType) =>
+        ({
+            type: UNDERSUPPLY_ACTIONS.CHANGE_CURRENT_SUPPLIER,
+            payload,
+        } as const),
+    setCurrentSupplier: (payload: CurrentSupplierType) =>
+        ({
+            type: UNDERSUPPLY_ACTIONS.SET_CURRENT_SUPPLIER,
+            payload,
+        } as const),
+    changeStatus: (payload: StatusType) =>
+        ({
+            type: UNDERSUPPLY_ACTIONS.CHANGE_STATUS,
+            payload,
+        } as const),
+    setStatus: (payload: StatusType) =>
+        ({
+            type: UNDERSUPPLY_ACTIONS.SET_STATUS,
+            payload,
+        } as const),
+    loading: (payload: boolean) =>
+        ({
+            type: UNDERSUPPLY_ACTIONS.LOADING,
+            payload,
+        } as const),
 }
 
-export type UndersupplyActionsType = InferActionsTypes<typeof undersupplyActions>
+export type UndersupplyActionsType = InferActionsTypes<
+    typeof undersupplyActions
+>

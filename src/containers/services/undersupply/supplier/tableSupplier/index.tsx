@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from 'react'
 import 'antd/dist/antd.css'
-import { TableContentType, TableSupplierContainerPropsType } from 'types'
+import {
+    UndersupplyTableContentType,
+    TableSupplierContainerPropsType,
+} from 'types'
 import TableSupplierForm from 'components/undersupply/supplier/tableSupplier'
 
 // @ts-ignore
@@ -36,7 +39,10 @@ function TableSupplierContainer(props: TableSupplierContainerPropsType) {
         setSearchText('')
     }
 
-    const handleActionOnClick = (row: TableContentType, type: string) => {
+    const handleActionOnClick = (
+        row: UndersupplyTableContentType,
+        type: string
+    ) => {
         props.setBatchParameters(
             row.orderNumber,
             row.orderDate,

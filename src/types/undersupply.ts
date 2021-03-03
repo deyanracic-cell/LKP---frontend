@@ -6,17 +6,17 @@ export interface IUndersupply {
     status: StatusType
     startDate: string
     endDate: string
-    tableContent: TableContentType[]
+    tableContent: UndersupplyTableContentType[]
     reasons: ReasonsType
     loading: boolean
 }
 
-export type TableContentParametersType = {
+export type UndersupplyTableContentParametersType = {
     supplierCode: string
     orderStatus: string
 }
 
-export type TableContentType = {
+export type UndersupplyTableContentType = {
     key: string
     orderDate: string
     orderNumber: string
@@ -31,7 +31,7 @@ export type TableContentType = {
     sum: number
 }
 
-export type TableContentApiType = {
+export type UndersupplyTableContentApiType = {
     shop: { id: string; value: string }
     receiptDate: { id: string; value: string }
     supplierOrder: { id: string; value: string }
@@ -102,7 +102,7 @@ export type SetCurrentSupplierActionType = {
 }
 
 export type TableSupplierContainerPropsType = {
-    tableContent: TableContentType[]
+    tableContent: UndersupplyTableContentType[]
     setActionVisible: (visible: boolean) => void
     setBatchParameters: (
         orderNumber: string,
@@ -114,12 +114,12 @@ export type TableSupplierContainerPropsType = {
         periodEnd: string
     ) => void
     setActionType: (actionType: string) => void
-    setRowProps: (rowProps: TableContentType) => void
+    setRowProps: (rowProps: UndersupplyTableContentType) => void
     status: StatusType
 }
 
 export type TableSupplierFormPropsType = {
-    tableContent: TableContentType[]
+    tableContent: UndersupplyTableContentType[]
     actionComposition: string[]
     handleSearch: (
         selectedKeys: string[],
@@ -127,14 +127,17 @@ export type TableSupplierFormPropsType = {
         dataIndex: string
     ) => void
     handleReset: (clearFilters: () => void) => void
-    handleActionOnClick: (row: TableContentType, type: string) => void
+    handleActionOnClick: (
+        row: UndersupplyTableContentType,
+        type: string
+    ) => void
 }
 
 export type UserActionContainerPropsType = {
     actionVisible: boolean
     batchParameters: { id: string; value: string }[]
     setActionVisible: (visible: boolean) => void
-    rowProps: TableContentType
+    rowProps: UndersupplyTableContentType
     handleUserAction: (
         batchParameter: string,
         reason: string,
@@ -176,7 +179,7 @@ export type ActionsColumnsType = {
     key: string
     width: number
     align: string
-    render: (row: TableContentType) => JSX.Element
+    render: (row: UndersupplyTableContentType) => JSX.Element
 }
 
 export type MenuFormPropsType = {
@@ -230,4 +233,40 @@ export type WidgetPenaltyInfoFormPropsType = {
         pureServiceLevel: string
     }
     loading: boolean
+}
+
+export type PenaltyRegistrySupplierTableContentParametersType = {
+    supplierCode: string
+    periodStart: string
+    periodEnd: string
+}
+
+export type PenaltyRegistrySupplierTableContentType = {
+    key: string
+    date: string
+    segment: string
+    serviceLevel: number
+    quantity: number
+    sum: number
+    penaltyPercentage: number
+    penaltySum: number
+    managerSolution: string
+    amountToPay: string
+    comment: string
+    supplierSolution: string
+}
+
+export type PenaltyRegistrySupplierTableContentApiType = {
+    supplier: { id: string; value: string }
+    date: { id: string; value: string }
+    segment: { id: string; value: string }
+    managerSolution: { id: string; value: string }
+    amountToPay: { id: string; value: string }
+    comment: { id: string; value: string }
+    supplierSolution: { id: string; value: string }
+    undersupplyQuantity: { id: string; value: number }
+    undersupplySum: { id: string; value: number }
+    penaltyAmount: { id: string; value: number }
+    penaltyPercentage: { id: string; value: number }
+    pureServiceLevel: { id: string; value: number }
 }

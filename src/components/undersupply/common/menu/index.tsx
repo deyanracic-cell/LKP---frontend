@@ -10,18 +10,27 @@ import {
 import React from 'react'
 import ParametersContainer from 'containers/services/undersupply/common/menu/parameters'
 import { MenuFormPropsType } from 'types'
+import './styles.css'
 
 const { SubMenu } = Menu
 
 function MenuForm(props: MenuFormPropsType) {
     return (
-        <Menu theme="light" mode="horizontal" onClick={props.handleClick}>
+        <Menu
+            className="undersupply-menu"
+            theme="light"
+            mode="horizontal"
+            onClick={props.handleClick}
+        >
             <Menu.Item key="param" icon={<SettingOutlined />}>
                 <ParametersContainer
                     parametersVisible={props.parametersVisible}
                     setParametersVisible={props.setParametersVisible}
                 />
                 Параметры
+            </Menu.Item>
+            <Menu.Item key="fine" icon={<AlertOutlined />}>
+                Реестр штрафов
             </Menu.Item>
             <SubMenu
                 disabled={props.excelSubMenuDisabled}
@@ -61,9 +70,6 @@ function MenuForm(props: MenuFormPropsType) {
                     <Menu.Item key="hrth">График причин по сегментам</Menu.Item>
                 </Menu.ItemGroup>
             </SubMenu>
-            <Menu.Item key="fine" icon={<AlertOutlined />}>
-                Штрафы
-            </Menu.Item>
             <a
                 hidden={true}
                 download

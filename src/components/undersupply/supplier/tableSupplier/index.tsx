@@ -1,5 +1,6 @@
 import React from 'react'
 import 'antd/dist/antd.css'
+import './styles.css'
 import { Button, Input, Space, Table } from 'antd'
 import { SearchOutlined } from '@ant-design/icons'
 import { ActionsColumnsType, TableSupplierFormPropsType } from 'types'
@@ -239,6 +240,7 @@ function TableSupplierForm(props: TableSupplierFormPropsType) {
 
     return (
         <Table
+            className="undersupply-table"
             // @ts-ignore
             columns={columns}
             // @ts-ignore

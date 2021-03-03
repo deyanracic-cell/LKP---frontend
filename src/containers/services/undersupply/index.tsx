@@ -11,7 +11,11 @@ import {
 import { notification, Spin } from 'antd'
 import MenuContainer from 'containers/services/undersupply/common/menu'
 import { IRootState } from 'redux/reducers/state'
-import { OrderStatusChangeType, ShopsType, TableContentType } from 'types'
+import {
+    OrderStatusChangeType,
+    ShopsType,
+    UndersupplyTableContentType,
+} from 'types'
 
 function UndersupplyContainer() {
     const dispatch = useDispatch()
@@ -35,7 +39,7 @@ function UndersupplyContainer() {
     const [batchParameters, setActionBatchParameters] = useState(
         defaultBatchParameters()
     )
-    const [rowProps, setRowProps] = useState({} as TableContentType)
+    const [rowProps, setRowProps] = useState({} as UndersupplyTableContentType)
 
     useEffect(() => {
         dispatch(commonActions.getShops())
@@ -199,8 +203,8 @@ function UndersupplyContainer() {
         const shop: ShopsType | undefined = shops.find(
             (el: ShopsType) => el.value === rowProps.shop
         )
-        const row: TableContentType | undefined = tableContent.find(
-            (el: TableContentType) => el.key === rowProps.key
+        const row: UndersupplyTableContentType | undefined = tableContent.find(
+            (el: UndersupplyTableContentType) => el.key === rowProps.key
         )
         if (row === undefined || shop === undefined) return
 
@@ -233,8 +237,8 @@ function UndersupplyContainer() {
         comment: string,
         orderStatus: string
     ) => {
-        const row: TableContentType | undefined = tableContent.find(
-            (el: TableContentType) => el.key === rowProps.key
+        const row: UndersupplyTableContentType | undefined = tableContent.find(
+            (el: UndersupplyTableContentType) => el.key === rowProps.key
         )
         if (row === undefined) return
 
@@ -251,7 +255,7 @@ function UndersupplyContainer() {
         changeOrderStatus(requestData).then((success) => {
             if (success) {
                 const newTableContent = tableContent.filter(
-                    (el: TableContentType) =>
+                    (el: UndersupplyTableContentType) =>
                         !(
                             el.code === row.code &&
                             el.receiptDatePlan === row.receiptDatePlan
@@ -270,8 +274,8 @@ function UndersupplyContainer() {
         const shop: ShopsType | undefined = shops.find(
             (el: ShopsType) => el.value === rowProps.shop
         )
-        const row: TableContentType | undefined = tableContent.find(
-            (el: TableContentType) => el.key === rowProps.key
+        const row: UndersupplyTableContentType | undefined = tableContent.find(
+            (el: UndersupplyTableContentType) => el.key === rowProps.key
         )
         if (row === undefined || shop === undefined) return
 
@@ -292,7 +296,7 @@ function UndersupplyContainer() {
         changeOrderStatus(requestData).then((success) => {
             if (success) {
                 const newTableContent = tableContent.filter(
-                    (el: TableContentType) =>
+                    (el: UndersupplyTableContentType) =>
                         !(
                             el.orderNumber === row.orderNumber &&
                             el.orderDate === row.orderDate
@@ -327,8 +331,8 @@ function UndersupplyContainer() {
         comment: string,
         orderStatus: string
     ) => {
-        const row: TableContentType | undefined = tableContent.find(
-            (el: TableContentType) => el.key === rowProps.key
+        const row: UndersupplyTableContentType | undefined = tableContent.find(
+            (el: UndersupplyTableContentType) => el.key === rowProps.key
         )
         if (row === undefined) return
 
@@ -347,7 +351,7 @@ function UndersupplyContainer() {
         changeOrderStatus(requestData).then((success) => {
             if (success) {
                 const newTableContent = tableContent.filter(
-                    (el: TableContentType) =>
+                    (el: UndersupplyTableContentType) =>
                         !(
                             el.code === row.code &&
                             el.receiptDatePlan === row.receiptDatePlan
