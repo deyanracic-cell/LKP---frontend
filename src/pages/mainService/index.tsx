@@ -1,5 +1,5 @@
 import React, { Fragment } from 'react'
-import WidgetPenaltyInfoContainer from 'containers/services/undersupply/widget/penaltyInfo'
+import WidgetPenaltyInfoContainer from 'containers/services/undersupply/penaltyInfo'
 
 function MainServicePage() {
     return (

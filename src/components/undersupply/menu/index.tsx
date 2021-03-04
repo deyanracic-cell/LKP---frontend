@@ -8,7 +8,7 @@ import {
     DownloadOutlined,
 } from '@ant-design/icons'
 import React from 'react'
-import ParametersContainer from 'containers/services/undersupply/common/menu/parameters'
+import ParametersContainer from 'containers/services/undersupply/menuParameters'
 import { MenuFormPropsType } from 'types'
 import './styles.css'
 

@@ -1,23 +1,27 @@
-import React, { useState, Fragment, useEffect } from 'react'
-import TableSupplierContainer from 'containers/services/undersupply/supplier/tableSupplier'
-import UserActionContainer from 'containers/services/undersupply/common/userAction'
-import { commonActions, undersupplyActions } from 'redux/actions'
-import { useDispatch, useSelector } from 'react-redux'
+import React, { useState, useEffect, Fragment } from 'react'
+import 'antd/dist/antd.css'
+import {
+    UndersupplyTableContentType,
+    ShopsType,
+    OrderStatusChangeType,
+} from 'types'
+import TableSupplierForm from 'components/undersupply/tableSupplier'
+import UserActionContainer from '../userAction'
+import MenuContainer from '../menu'
+import { notification, Spin } from 'antd'
 import api from 'modules/api'
 import {
     UNDERSUPPLY_BATCH_PARAMETRS,
     UNDERSUPPLY_CHANGE_ORDER_STATUS,
 } from 'modules/endpoints'
-import { notification, Spin } from 'antd'
-import MenuContainer from 'containers/services/undersupply/common/menu'
+import { commonActions, undersupplyActions } from 'redux/actions'
 import { IRootState } from 'redux/reducers/state'
-import {
-    OrderStatusChangeType,
-    ShopsType,
-    UndersupplyTableContentType,
-} from 'types'
+import { useDispatch, useSelector } from 'react-redux'
 
-function UndersupplyContainer() {
+// @ts-ignore
+// import Highlighter from 'react-highlight-words'
+
+function TableSupplierContainer() {
     const dispatch = useDispatch()
     const userCurrentSupplier = useSelector(
         (state: IRootState) => state.user.current_supplier
@@ -41,6 +45,10 @@ function UndersupplyContainer() {
     )
     const [rowProps, setRowProps] = useState({} as UndersupplyTableContentType)
 
+    const [actionComposition, setActionComposition] = useState([] as string[])
+    const [searchText, setSearchText] = useState('')
+    const [searchedColumn, setSearchedColumn] = useState('')
+
     useEffect(() => {
         dispatch(commonActions.getShops())
         dispatch(undersupplyActions.changeCurrentSupplier(userCurrentSupplier))
@@ -63,6 +71,16 @@ function UndersupplyContainer() {
             )
         }
     }, [currentSupplier.id, status.id])
+
+    useEffect(() => {
+        if (status.id === 'arrivalExpected') {
+            setActionComposition([])
+        } else if (status.id === 'investigation') {
+            setActionComposition(['accept', 'reject'])
+        } else {
+            setActionComposition(['accept', 'reject', 'investigation'])
+        }
+    }, [tableContent]) // status.id
 
     function defaultBatchParameters() {
         return [
@@ -374,6 +392,39 @@ function UndersupplyContainer() {
         })
     }
 
+    const handleSearch = (
+        selectedKeys: string[],
+        confirm: () => void,
+        dataIndex: string
+    ) => {
+        confirm()
+        setSearchText(selectedKeys[0])
+        setSearchedColumn(dataIndex)
+    }
+
+    const handleReset = (clearFilters: () => void) => {
+        clearFilters()
+        setSearchText('')
+    }
+
+    const handleActionOnClick = (
+        row: UndersupplyTableContentType,
+        type: string
+    ) => {
+        setBatchParameters(
+            row.orderNumber,
+            row.orderDate,
+            row.code,
+            status.id,
+            row.receiptDatePlan,
+            '01.01.0001',
+            '01.01.0001'
+        )
+        setActionType(type)
+        setActionVisible(true)
+        setRowProps(row)
+    }
+
     return (
         <Fragment>
             <Spin size="large" spinning={loading} delay={300}>
@@ -381,26 +432,25 @@ function UndersupplyContainer() {
                     currentSupplier={currentSupplier}
                     status={status}
                 />
-                <TableSupplierContainer
+                <TableSupplierForm
                     tableContent={tableContent}
+                    actionComposition={actionComposition}
+                    handleSearch={handleSearch}
+                    handleReset={handleReset}
+                    handleActionOnClick={handleActionOnClick}
+                />
+                <UserActionContainer
+                    actionVisible={actionVisible}
+                    batchParameters={batchParameters}
                     setActionVisible={setActionVisible}
-                    setBatchParameters={setBatchParameters}
-                    setActionType={setActionType}
-                    setRowProps={setRowProps}
-                    status={status}
+                    rowProps={rowProps}
+                    handleUserAction={handleUserAction}
+                    actionType={actionType}
+                    openNotification={openNotification}
                 />
             </Spin>
-            <UserActionContainer
-                actionVisible={actionVisible}
-                batchParameters={batchParameters}
-                setActionVisible={setActionVisible}
-                rowProps={rowProps}
-                handleUserAction={handleUserAction}
-                actionType={actionType}
-                openNotification={openNotification}
-            />
         </Fragment>
     )
 }
 
-export default UndersupplyContainer
+export default TableSupplierContainer

@@ -1,26 +1,27 @@
-import ParametersForm from "components/undersupply/common/menu/parameters";
-import {useDispatch, useSelector} from "react-redux";
-import {undersupplyActions} from "redux/actions";
-import React, {useState} from "react";
-import {IRootState} from "redux/reducers/state";
-import {Form} from "antd";
-import {ParametersContainerPropsType} from "types";
+import ParametersForm from 'components/undersupply/menuParameters'
+import { useDispatch, useSelector } from 'react-redux'
+import { undersupplyActions } from 'redux/actions'
+import React, { useState } from 'react'
+import { IRootState } from 'redux/reducers/state'
+import { Form } from 'antd'
+import { ParametersContainerPropsType } from 'types'
 
 function ParametersContainer(props: ParametersContainerPropsType) {
-
-    const [form] = Form.useForm();
+    const [form] = Form.useForm()
     const dispatch = useDispatch()
     const suppliers = useSelector((state: IRootState) => state.user.suppliers)
-    const currentSupplier = useSelector((state: IRootState) => state.undersupply.currentSupplier)
+    const currentSupplier = useSelector(
+        (state: IRootState) => state.undersupply.currentSupplier
+    )
     const status = useSelector((state: IRootState) => state.undersupply.status)
 
-    const [newSupplier, setNewSupplier] = useState({id: '', value: ''})
-    const [newStatus, setNewStatus] = useState({id: '', value: ''})
+    const [newSupplier, setNewSupplier] = useState({ id: '', value: '' })
+    const [newStatus, setNewStatus] = useState({ id: '', value: '' })
 
     const statusList = [
-        {id: 'arrivalExpected', value: 'Ожидается приход'},
-        {id: 'undersupply', value: 'Недопоставка'},
-        {id: 'investigation', value: 'Выяснение причины'}
+        { id: 'arrivalExpected', value: 'Ожидается приход' },
+        { id: 'undersupply', value: 'Недопоставка' },
+        { id: 'investigation', value: 'Выяснение причины' },
     ]
 
     const applyParameters = () => {
@@ -35,8 +36,8 @@ function ParametersContainer(props: ParametersContainerPropsType) {
     const setDefaultParameters = () => {
         form.setFieldsValue({
             supplier: currentSupplier.id,
-            status: status.id
-        });
+            status: status.id,
+        })
     }
 
     return (
@@ -53,7 +54,7 @@ function ParametersContainer(props: ParametersContainerPropsType) {
             setNewStatus={setNewStatus}
             setDefaultParameters={setDefaultParameters}
         />
-    );
+    )
 }
 
-export default ParametersContainer;
+export default ParametersContainer

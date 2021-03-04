@@ -4,6 +4,7 @@ import ServicesRouter from 'routers/services'
 import { MenuContainer } from 'containers/services/menu'
 import { Content } from 'antd/lib/layout/layout'
 import './styles.css'
+import PenaltyRegistryContainer from './undersupply/penaltyRegistry'
 
 export const ServicesContainer: React.FC = () => {
     return (
@@ -12,6 +13,7 @@ export const ServicesContainer: React.FC = () => {
 
             <Content className="services-layout-content">
                 <ServicesRouter />
+                <PenaltyRegistryContainer />
             </Content>
         </Layout>
     )

@@ -1,6 +1,7 @@
 import React from 'react'
 import 'antd/dist/antd.css'
-import { Button, Form, Input, Select, Space, Table } from 'antd'
+import './styles.css'
+import { Button, Form, Input, Select, Space, Table, Drawer } from 'antd'
 import { SearchOutlined } from '@ant-design/icons'
 import { PenaltyRegistrySupplierTableContentType } from 'types'
 
@@ -233,26 +234,41 @@ function PenaltyRegistryForm(props: any) {
     ]
 
     return (
-        <Form
-            form={props.form}
-            component={false}
-            initialValues={props.formInitialValues}
+        // <div className="site-drawer-render-in-current-wrapper">
+        <Drawer
+            placement="bottom"
+            closable={true}
+            onClose={props.onCloseHandler}
+            visible={props.penaltyRegistryVisible}
+            // getContainer={false}
+            //bodyStyle={{ paddingTop: 80 }}
+            height={'80%'}
         >
-            <Table
-                components={{
-                    body: {
-                        cell: EditableCell,
-                    },
-                }}
-                // @ts-ignore
-                columns={columns}
-                dataSource={props.tableContent}
-                bordered
-                size="small"
-                rowClassName="editable-row"
-                pagination={{ position: ['bottomRight'], responsive: true }}
-            />
-        </Form>
+            <Form
+                form={props.form}
+                component={false}
+                initialValues={props.formInitialValues}
+            >
+                <Table
+                    components={{
+                        body: {
+                            cell: EditableCell,
+                        },
+                    }}
+                    // @ts-ignore
+                    columns={columns}
+                    dataSource={props.tableContent}
+                    bordered
+                    size="small"
+                    rowClassName="editable-row"
+                    pagination={{
+                        position: ['bottomRight'],
+                        responsive: true,
+                    }}
+                />
+            </Form>
+        </Drawer>
+        // </div>
     )
 }
 

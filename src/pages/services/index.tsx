@@ -1,8 +1,6 @@
 import React from 'react'
-import {ServicesContainer} from 'containers/services'
+import { ServicesContainer } from 'containers/services'
 
 export default function LoginPage() {
-    return (
-        <ServicesContainer />
-    )
+    return <ServicesContainer />
 }

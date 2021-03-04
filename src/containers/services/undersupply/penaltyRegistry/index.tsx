@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
-import { useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
-import PenaltyRegistryForm from 'components/undersupply/supplier/penaltyRegistry'
+import PenaltyRegistryForm from 'components/undersupply/penaltyRegistry'
 import api from 'modules/api'
 import { UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER } from 'modules/endpoints'
 import {
@@ -10,6 +10,7 @@ import {
 } from 'types'
 import { uuidv4 } from 'modules/undersupply'
 import { Form, message } from 'antd'
+import { servicesActions } from 'redux/actions'
 
 type TypeFormInitialValues = {
     key: string
@@ -17,8 +18,12 @@ type TypeFormInitialValues = {
 }[]
 
 function PenaltyRegistryContainer(props: any) {
+    const dispatch = useDispatch()
     const currentSupplier = useSelector(
         (state: IRootState) => state.user.current_supplier
+    )
+    const penaltyRegistryVisible = useSelector(
+        (state: IRootState) => state.services.penaltyRegistryVisible
     )
     const [tableContent, setTableContent] = useState(
         [] as PenaltyRegistrySupplierTableContentType[]
@@ -143,6 +148,10 @@ function PenaltyRegistryContainer(props: any) {
         }
     }
 
+    function onCloseHandler() {
+        dispatch(servicesActions.setPenaltyRegistryVisible(false))
+    }
+
     return (
         <PenaltyRegistryForm
             tableContent={tableContent}
@@ -152,6 +161,8 @@ function PenaltyRegistryContainer(props: any) {
             isEditing={isEditing}
             supplierSolutionOnChangeHandler={supplierSolutionOnChangeHandler}
             formInitialValues={formInitialValues}
+            penaltyRegistryVisible={penaltyRegistryVisible}
+            onCloseHandler={onCloseHandler}
         />
     )
 }

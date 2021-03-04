@@ -1,10 +1,9 @@
 import React from 'react'
-import UndersupplyContainer from 'containers/services/undersupply'
-import PenaltyRegistryContainer from 'containers/services/undersupply/supplier/penaltyRegistry'
+import PenaltyRegistryContainer from 'containers/services/undersupply/penaltyRegistry'
+import TableSupplierContainer from 'containers/services/undersupply/tableSupplier'
 
 function UndersupplyPage() {
-    return <UndersupplyContainer />
-    //return <PenaltyRegistryContainer />
+    return <TableSupplierContainer />
 }
 
 export default UndersupplyPage

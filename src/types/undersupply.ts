@@ -225,7 +225,7 @@ export type UploadCustomRequestType = {
     headers: object
 }
 
-export type WidgetPenaltyInfoFormPropsType = {
+export type PenaltyInfoFormPropsType = {
     penaltyInfo: {
         reportingDate: string
         undersupplyAmount: string
@@ -233,6 +233,7 @@ export type WidgetPenaltyInfoFormPropsType = {
         pureServiceLevel: string
     }
     loading: boolean
+    onClickHandler: () => void
 }
 
 export type PenaltyRegistrySupplierTableContentParametersType = {

@@ -9,13 +9,12 @@ function ParametersForm(props: ParametersFormPropsType) {
     return (
         <Drawer
             title="Параметры"
-            width={520}
+            width={560}
             onClose={() => {
                 props.setParametersVisible(false)
                 props.setDefaultParameters()
             }}
             visible={props.parametersVisible}
-            bodyStyle={{ paddingBottom: 80 }}
         >
             <Form
                 form={props.form}

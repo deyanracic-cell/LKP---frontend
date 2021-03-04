@@ -1,9 +1,9 @@
 import React from 'react'
 import { Card } from 'antd'
 import './styles.css'
-import { WidgetPenaltyInfoFormPropsType } from 'types'
+import { PenaltyInfoFormPropsType } from 'types'
 
-function WidgetPenaltyInfoForm(props: WidgetPenaltyInfoFormPropsType) {
+function PenaltyInfoForm(props: PenaltyInfoFormPropsType) {
     return (
         <Card
             size="small"
@@ -12,13 +12,13 @@ function WidgetPenaltyInfoForm(props: WidgetPenaltyInfoFormPropsType) {
             title="Реестр штрафов"
             extra={
                 <a
-                    className="widget-undersupply-penalty-info-href"
-                    href="services/undersupply"
+                    className="undersupply-penalty-info-href"
+                    onClick={props.onClickHandler}
                 >
                     Подробнее
                 </a>
             }
-            className="widget-undersupply-penalty-info"
+            className="undersupply-penalty-info"
         >
             <p>
                 <u>{props.penaltyInfo.reportingDate}</u>
@@ -30,4 +30,4 @@ function WidgetPenaltyInfoForm(props: WidgetPenaltyInfoFormPropsType) {
     )
 }
 
-export default WidgetPenaltyInfoForm
+export default PenaltyInfoForm

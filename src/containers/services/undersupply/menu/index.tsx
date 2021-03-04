@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import MenuForm from 'components/undersupply/common/menu'
+import MenuForm from 'components/undersupply/menu'
 import { message } from 'antd'
 import api from 'modules/api'
 import {
