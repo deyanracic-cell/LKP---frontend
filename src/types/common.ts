@@ -1,8 +1,14 @@
 export interface ICommon {
-    shops: ShopsType[],
+    shops: ShopsType[]
+    segments: SegmentsType[]
 }
 
 export type ShopsType = {
-    id: string,
+    id: string
+    value: string
+}
+
+export type SegmentsType = {
+    id: string
     value: string
 }

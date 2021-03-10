@@ -1,9 +1,9 @@
-import {put, takeLatest} from "redux-saga/effects"
-import {commonActions, CommonActionsType, COMMON_ACTIONS} from "redux/actions"
-import api from "modules/api"
-import {COMMON_SHOPS, COMMON_SUPPLIERS} from "modules/endpoints"
+import { put, takeLatest } from 'redux-saga/effects'
+import { commonActions, COMMON_ACTIONS } from 'redux/actions'
+import api from 'modules/api'
+import { COMMON_SHOPS, COMMON_SEGMENTS } from 'modules/endpoints'
 
-function* ShopsWorker(action: CommonActionsType) {
+function* ShopsWorker() {
     try {
         const response = yield api.fetch(COMMON_SHOPS)
         yield put(commonActions.loadShops(response.data))
@@ -12,9 +12,16 @@ function* ShopsWorker(action: CommonActionsType) {
     }
 }
 
-export default function* watchCommon() {
-    yield takeLatest(COMMON_ACTIONS.GET_SHOPS, ShopsWorker)
+function* SegmentsWorker() {
+    try {
+        const response = yield api.fetch(COMMON_SEGMENTS)
+        yield put(commonActions.loadSegments(response.data))
+    } catch (e) {
+        alert(`Error: ${e.message}`)
+    }
 }
 
-
-
+export default function* watchCommon() {
+    yield takeLatest(COMMON_ACTIONS.GET_SHOPS, ShopsWorker)
+    yield takeLatest(COMMON_ACTIONS.GET_SEGMENTS, SegmentsWorker)
+}

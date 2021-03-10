@@ -3,19 +3,25 @@ import { useDispatch, useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
 import PenaltyRegistryForm from 'components/undersupply/penaltyRegistry'
 import api from 'modules/api'
-import { UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER } from 'modules/endpoints'
+import {
+    UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER,
+    UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_SAVE,
+    UNDERSUPPLY_PENALTY_SUPPLIER_PAYMENT_OPTIONS,
+} from 'modules/endpoints'
 import {
     PenaltyRegistrySupplierTableContentType,
     PenaltyRegistrySupplierTableContentApiType,
+    TypePaymentOptions,
+    SegmentsType,
 } from 'types'
 import { uuidv4 } from 'modules/undersupply'
 import { Form, message } from 'antd'
-import { servicesActions } from 'redux/actions'
+import { commonActions, servicesActions } from 'redux/actions'
 
 type TypeFormInitialValues = {
     key: string
     value: string
-}[]
+}
 
 function PenaltyRegistryContainer(props: any) {
     const dispatch = useDispatch()
@@ -25,11 +31,15 @@ function PenaltyRegistryContainer(props: any) {
     const penaltyRegistryVisible = useSelector(
         (state: IRootState) => state.services.penaltyRegistryVisible
     )
+    const segments = useSelector((state: IRootState) => state.common.segments)
     const [tableContent, setTableContent] = useState(
         [] as PenaltyRegistrySupplierTableContentType[]
     )
     const [formInitialValues, setFormInitialValues] = useState(
-        [] as TypeFormInitialValues
+        [] as TypeFormInitialValues[]
+    )
+    const [paymentOptions, setPaymentOptions] = useState(
+        [] as TypePaymentOptions[]
     )
     const [searchText, setSearchText] = useState('')
     const [searchedColumn, setSearchedColumn] = useState('')
@@ -39,22 +49,30 @@ function PenaltyRegistryContainer(props: any) {
         setPenaltyRegistry()
     }, [currentSupplier.id])
 
+    useEffect(() => {
+        // TODO: перенести получение (помещение в редакс) сегментов во что-нибудь "общее"
+        dispatch(commonActions.getSegments())
+        getPaymentOptions().then((result) => setPaymentOptions(result))
+    }, [])
+
     const isEditing = (record: PenaltyRegistrySupplierTableContentType) =>
         record.managerSolution === 'На рассмотрении'
 
     function setPenaltyRegistry() {
         if (currentSupplier.id !== '') {
-            getPenaltyRegistry().then((result) => setTableContent(result))
+            getPenaltyRegistry().then((result) => {
+                setTableContent(result)
+                fillFormInitialValues(result)
+            })
         } else {
             setTableContent([])
         }
-        fillFormInitialValues()
     }
 
-    function fillFormInitialValues() {
-        let newFormInitialValues: TypeFormInitialValues = []
-        if (tableContent.length > 0) {
-            tableContent.forEach(
+    function fillFormInitialValues(result: any) {
+        let newFormInitialValues: TypeFormInitialValues[] = []
+        if (result.length > 0) {
+            result.forEach(
                 (element: PenaltyRegistrySupplierTableContentType) => {
                     newFormInitialValues.push({
                         key: element.key,
@@ -64,6 +82,29 @@ function PenaltyRegistryContainer(props: any) {
             )
         }
         setFormInitialValues(newFormInitialValues)
+    }
+
+    async function getPaymentOptions() {
+        let result: TypePaymentOptions[] = []
+        await api
+            .fetch(UNDERSUPPLY_PENALTY_SUPPLIER_PAYMENT_OPTIONS)
+            .then((resp) => {
+                if (resp.resultCode === 0) {
+                    resp.data.forEach((element: TypePaymentOptions) => {
+                        result.push({
+                            id: element.id,
+                            value: element.value,
+                        })
+                    })
+                } else {
+                    message.error(resp.messages.toString())
+                }
+                return result
+            })
+            .catch((e) => {
+                message.error(e)
+            })
+        return result
     }
 
     async function getPenaltyRegistry() {
@@ -129,8 +170,40 @@ function PenaltyRegistryContainer(props: any) {
         record: PenaltyRegistrySupplierTableContentType
     ) => {
         if (value !== record.supplierSolution) {
-            saveSupplierSolution(record.key, value)
+            const segment: SegmentsType | undefined = segments.find(
+                (el: SegmentsType) => el.value === record.segment
+            )
+            if (segment === undefined) return
+
+            let requestData: any = []
+            requestData.push({
+                supplier: currentSupplier.id,
+                date: record.date,
+                segment: segment.id,
+                supplierSolution: value,
+            })
+
+            changeSupplierSolution(requestData).then((success) => {
+                if (success) saveSupplierSolution(record.key, value)
+            })
         }
+    }
+
+    async function changeSupplierSolution(requestData: any) {
+        let success = true
+        await api
+            .fetch(UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_SAVE, [], requestData)
+            .then((resp) => {
+                if (resp.resultCode === 1) {
+                    success = false
+                    message.error(resp.messages.toString())
+                }
+            })
+            .catch((e) => {
+                success = false
+                message.error(e)
+            })
+        return success
     }
 
     const saveSupplierSolution = async (key: React.Key, value: string) => {
@@ -143,8 +216,8 @@ function PenaltyRegistryContainer(props: any) {
                 newData.splice(index, 1, item)
                 setTableContent(newData)
             }
-        } catch (errInfo) {
-            console.log('Validate Failed:', errInfo)
+        } catch (e) {
+            message.error(e)
         }
     }
 
@@ -163,6 +236,7 @@ function PenaltyRegistryContainer(props: any) {
             formInitialValues={formInitialValues}
             penaltyRegistryVisible={penaltyRegistryVisible}
             onCloseHandler={onCloseHandler}
+            paymentOptions={paymentOptions}
         />
     )
 }

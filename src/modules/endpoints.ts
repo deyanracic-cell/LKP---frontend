@@ -21,6 +21,10 @@ export const UNDERSUPPLY_PENALTY_INFORMATION_SUPPLIER =
     '/comm/undersupply/penalty/information/supplier'
 export const UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER =
     '/comm/undersupply/penalty/registry/supplier'
+export const UNDERSUPPLY_PENALTY_SUPPLIER_PAYMENT_OPTIONS =
+    '/comm/undersupply/penalty/supplier/paymentOptions'
+export const UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_SAVE = ''
+export const COMMON_SEGMENTS = '/comm/core/segments'
 
 export const ENDPOINTS: IEndpoints = {
     //---------------------------------------------------------
@@ -116,6 +120,16 @@ export const ENDPOINTS: IEndpoints = {
         method: 'GET',
         parameters: ['supplierCode', 'periodStart', 'periodEnd'],
     },
+    [UNDERSUPPLY_PENALTY_SUPPLIER_PAYMENT_OPTIONS]: {
+        uri: '/comm/undersupply/penalty/supplier/paymentOptions',
+        method: 'GET',
+        parameters: [],
+    },
+    [UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_SAVE]: {
+        uri: '/comm/undersupply/penalty/registry/supplier/save',
+        method: 'POST',
+        parameters: [],
+    },
 
     //---------------------------------------------------------
     //Common
@@ -126,6 +140,11 @@ export const ENDPOINTS: IEndpoints = {
     },
     [COMMON_SHOPS]: {
         uri: '/comm/core/shops',
+        method: 'GET',
+        parameters: [],
+    },
+    [COMMON_SEGMENTS]: {
+        uri: '/comm/core/segments',
         method: 'GET',
         parameters: [],
     },

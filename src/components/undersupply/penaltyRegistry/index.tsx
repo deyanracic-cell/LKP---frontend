@@ -3,7 +3,10 @@ import 'antd/dist/antd.css'
 import './styles.css'
 import { Button, Form, Input, Select, Space, Table, Drawer } from 'antd'
 import { SearchOutlined } from '@ant-design/icons'
-import { PenaltyRegistrySupplierTableContentType } from 'types'
+import {
+    PenaltyRegistrySupplierTableContentType,
+    TypePaymentOptions,
+} from 'types'
 
 interface IEditableCellProps extends React.HTMLAttributes<HTMLElement> {
     editing: boolean
@@ -44,11 +47,14 @@ function PenaltyRegistryForm(props: any) {
                                 )
                             }}
                         >
-                            <Option value="offsetting">Взаиморасчет</Option>
-                            <Option value="payInvoice">Оплатить счет</Option>
-                            <Option value="promoDiscount">
-                                Скидка на промо
-                            </Option>
+                            {props.paymentOptions.map(
+                                (option: TypePaymentOptions) => (
+                                    // @ts-ignore
+                                    <Option key={option.id}>
+                                        {option.value}
+                                    </Option>
+                                )
+                            )}
                         </Select>
                     </Form.Item>
                 ) : (
@@ -217,7 +223,7 @@ function PenaltyRegistryForm(props: any) {
             ],
         },
         {
-            title: 'Ваше решение',
+            title: 'Решение поставщика',
             dataIndex: 'supplierSolution',
             key: 'supplierSolution',
             width: 100,

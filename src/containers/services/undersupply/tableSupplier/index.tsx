@@ -50,6 +50,7 @@ function TableSupplierContainer() {
     const [searchedColumn, setSearchedColumn] = useState('')
 
     useEffect(() => {
+        // TODO: перенести получение (помещение в редакс) магазинов во что-нибудь "общее"
         dispatch(commonActions.getShops())
         dispatch(undersupplyActions.changeCurrentSupplier(userCurrentSupplier))
         dispatch(undersupplyActions.getReasons())

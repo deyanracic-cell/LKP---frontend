@@ -271,3 +271,8 @@ export type PenaltyRegistrySupplierTableContentApiType = {
     penaltyPercentage: { id: string; value: number }
     pureServiceLevel: { id: string; value: number }
 }
+
+export type TypePaymentOptions = {
+    id: string
+    value: string
+}
