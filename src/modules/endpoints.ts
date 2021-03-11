@@ -10,7 +10,7 @@ export const UNDERSUPPLY_TABLE_CONTENT =
     'comm/undersupply/supplier/tableComposition'
 export const UNDERSUPPLY_REASONS = 'comm/undersupply/reason/all'
 export const UNDERSUPPLY_BATCH_PARAMETRS =
-    'comm/undersupply/operations/batch/menuParameters'
+    'comm/undersupply/operations/batch/menuTableSupplierParameters'
 export const UNDERSUPPLY_CHANGE_ORDER_STATUS = 'comm/undersupply/order/status'
 export const UNDERSUPPLY_EXCEL_UPLOAD = '/comm/undersupply/excel'
 export const UNDERSUPPLY_EXCEL_SUPPLIER_DOWNLOAD =
@@ -76,7 +76,7 @@ export const ENDPOINTS: IEndpoints = {
         parameters: [],
     },
     [UNDERSUPPLY_BATCH_PARAMETRS]: {
-        uri: '/comm/undersupply/operations/batch/menuParameters',
+        uri: '/comm/undersupply/operations/batch/menuTableSupplierParameters',
         method: 'GET',
         parameters: [
             'orderNumber',

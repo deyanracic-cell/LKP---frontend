@@ -1,19 +1,26 @@
 import React, { Dispatch, SetStateAction } from 'react'
-import { FormInstance } from 'antd'
+import { Form, FormInstance } from 'antd'
 
 export interface IUndersupply {
     currentSupplier: CurrentSupplierType
     status: StatusType
-    startDate: string
-    endDate: string
+    startDate: DateType
+    endDate: DateType
     tableContent: UndersupplyTableContentType[]
     reasons: ReasonsType
     loading: boolean
 }
 
+export type DateType = {
+    moment: any
+    dateString: string
+}
+
 export type UndersupplyTableContentParametersType = {
     supplierCode: string
     orderStatus: string
+    startDate: string
+    endDate: string
 }
 
 export type UndersupplyTableContentType = {
@@ -82,6 +89,8 @@ export type TableContentActionType = {
     payload: {
         supplierCode: string
         orderStatus: string
+        startDate: string
+        endDate: string
     }
 }
 
@@ -91,6 +100,11 @@ export type SetStatusActionType = {
         id: string
         value: string
     }
+}
+
+export type SetPeriodActionType = {
+    type: string
+    payload: { startDate: DateType; endDate: DateType }
 }
 
 export type SetCurrentSupplierActionType = {
@@ -197,6 +211,8 @@ export type MenuFormPropsType = {
 export type MenuContainerPropsType = {
     currentSupplier: CurrentSupplierType
     status: StatusType
+    startDate: DateType
+    endDate: DateType
 }
 
 export type ParametersFormPropsType = {
@@ -211,6 +227,9 @@ export type ParametersFormPropsType = {
     statusList: { id: string; value: string }[]
     setNewStatus: Dispatch<SetStateAction<{ id: string; value: string }>>
     setDefaultParameters: () => void
+    startDate: DateType
+    endDate: DateType
+    datePickerOnChangeHandler: (date: any, dateString: string[]) => void
 }
 
 export type UploadCustomRequestType = {

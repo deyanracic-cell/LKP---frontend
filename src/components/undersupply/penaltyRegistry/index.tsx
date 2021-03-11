@@ -1,12 +1,13 @@
-import React from 'react'
+import React, { Fragment } from 'react'
 import 'antd/dist/antd.css'
 import './styles.css'
-import { Button, Form, Input, Select, Space, Table, Drawer } from 'antd'
-import { SearchOutlined } from '@ant-design/icons'
+import { Button, Form, Input, Select, Space, Table, Menu } from 'antd'
+import { SearchOutlined, SettingOutlined } from '@ant-design/icons'
 import {
     PenaltyRegistrySupplierTableContentType,
     TypePaymentOptions,
 } from 'types'
+import MenuPenaltyRegistryContainer from 'containers/services/undersupply/menuPenaltyRegistry'
 
 interface IEditableCellProps extends React.HTMLAttributes<HTMLElement> {
     editing: boolean
@@ -240,41 +241,32 @@ function PenaltyRegistryForm(props: any) {
     ]
 
     return (
-        // <div className="site-drawer-render-in-current-wrapper">
-        <Drawer
-            placement="bottom"
-            closable={true}
-            onClose={props.onCloseHandler}
-            visible={props.penaltyRegistryVisible}
-            // getContainer={false}
-            //bodyStyle={{ paddingTop: 80 }}
-            height={'80%'}
+        <Form
+            form={props.form}
+            component={false}
+            initialValues={props.formInitialValues}
         >
-            <Form
-                form={props.form}
-                component={false}
-                initialValues={props.formInitialValues}
-            >
-                <Table
-                    components={{
-                        body: {
-                            cell: EditableCell,
-                        },
-                    }}
-                    // @ts-ignore
-                    columns={columns}
-                    dataSource={props.tableContent}
-                    bordered
-                    size="small"
-                    rowClassName="editable-row"
-                    pagination={{
-                        position: ['bottomRight'],
-                        responsive: true,
-                    }}
-                />
-            </Form>
-        </Drawer>
-        // </div>
+            <MenuPenaltyRegistryContainer />
+            <Table
+                className="penalty-registry"
+                components={{
+                    body: {
+                        cell: EditableCell,
+                    },
+                }}
+                // @ts-ignore
+                columns={columns}
+                dataSource={props.tableContent}
+                bordered
+                size="small"
+                rowClassName="editable-row"
+                pagination={{
+                    position: ['bottomRight'],
+                    responsive: true,
+                    pageSize: 7,
+                }}
+            />
+        </Form>
     )
 }
 

@@ -10,5 +10,8 @@
 .undersupply-penalty-info-href{
     font-size: 8pt;
     font-weight: 600;
+    /*margin-right: 3px;*/
+    /*border-bottom: 10px;*/
+;
 }
 

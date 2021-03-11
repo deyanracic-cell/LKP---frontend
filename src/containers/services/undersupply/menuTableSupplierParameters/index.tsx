@@ -1,10 +1,20 @@
-import ParametersForm from 'components/undersupply/menuParameters'
+import ParametersForm from 'components/undersupply/menuTableSupplierParameters'
 import { useDispatch, useSelector } from 'react-redux'
 import { undersupplyActions } from 'redux/actions'
 import React, { useState } from 'react'
 import { IRootState } from 'redux/reducers/state'
 import { Form } from 'antd'
-import { ParametersContainerPropsType } from 'types'
+import {
+    CurrentSupplierType,
+    DateType,
+    ParametersContainerPropsType,
+    StatusType,
+} from 'types'
+
+const emptyDate = {
+    moment: undefined,
+    dateString: '01.01.0001',
+}
 
 function ParametersContainer(props: ParametersContainerPropsType) {
     const [form] = Form.useForm()
@@ -14,9 +24,23 @@ function ParametersContainer(props: ParametersContainerPropsType) {
         (state: IRootState) => state.undersupply.currentSupplier
     )
     const status = useSelector((state: IRootState) => state.undersupply.status)
+    const startDate = useSelector(
+        (state: IRootState) => state.undersupply.startDate
+    )
+    const endDate = useSelector(
+        (state: IRootState) => state.undersupply.endDate
+    )
 
-    const [newSupplier, setNewSupplier] = useState({ id: '', value: '' })
-    const [newStatus, setNewStatus] = useState({ id: '', value: '' })
+    const [newSupplier, setNewSupplier] = useState({
+        id: '',
+        value: '',
+    } as CurrentSupplierType)
+    const [newStatus, setNewStatus] = useState({
+        id: '',
+        value: '',
+    } as StatusType)
+    const [newStartDate, setNewStartDate] = useState(emptyDate as DateType)
+    const [newEndDate, setNewEndDate] = useState(emptyDate as DateType)
 
     const statusList = [
         { id: 'arrivalExpected', value: 'Ожидается приход' },
@@ -31,12 +55,34 @@ function ParametersContainer(props: ParametersContainerPropsType) {
         if (newStatus.id !== '' && newStatus.id !== status.id) {
             dispatch(undersupplyActions.changeStatus(newStatus))
         }
+        if (
+            newStartDate.moment !== startDate.moment ||
+            newEndDate.moment !== endDate.moment
+        ) {
+            dispatch(
+                undersupplyActions.changePeriod({
+                    startDate: newStartDate,
+                    endDate: newEndDate,
+                })
+            )
+        }
+    }
+
+    const datePickerOnChangeHandler = (date: any, dateString: string[]) => {
+        if (date === null) {
+            setNewStartDate(emptyDate)
+            setNewEndDate(emptyDate)
+        } else {
+            setNewStartDate({ moment: date[0], dateString: dateString[0] })
+            setNewEndDate({ moment: date[1], dateString: dateString[1] })
+        }
     }
 
     const setDefaultParameters = () => {
         form.setFieldsValue({
             supplier: currentSupplier.id,
             status: status.id,
+            period: [startDate.moment, endDate.moment],
         })
     }
 
@@ -52,6 +98,9 @@ function ParametersContainer(props: ParametersContainerPropsType) {
             status={status}
             statusList={statusList}
             setNewStatus={setNewStatus}
+            startDate={startDate}
+            endDate={endDate}
+            datePickerOnChangeHandler={datePickerOnChangeHandler}
             setDefaultParameters={setDefaultParameters}
         />
     )

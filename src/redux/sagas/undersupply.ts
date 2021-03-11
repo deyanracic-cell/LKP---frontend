@@ -11,6 +11,7 @@ import {
     SetCurrentSupplierActionType,
     UndersupplyTableContentType,
     UndersupplyTableContentApiType,
+    SetPeriodActionType,
 } from 'types'
 import { uuidv4 } from 'modules/undersupply'
 
@@ -41,6 +42,8 @@ function* TableContentWorker(action: TableContentActionType) {
         const response = yield api.fetch(UNDERSUPPLY_TABLE_CONTENT, [
             action.payload.supplierCode,
             action.payload.orderStatus,
+            action.payload.startDate,
+            action.payload.endDate,
         ])
         yield put(
             undersupplyActions.loadTableContent(getTableContent(response.data))
@@ -77,6 +80,14 @@ function* StatusWorker(action: SetStatusActionType) {
     }
 }
 
+function* PeriodWorker(action: SetPeriodActionType) {
+    try {
+        yield put(undersupplyActions.setPeriod(action.payload))
+    } catch (e) {
+        alert(`Error: ${e.message}`)
+    }
+}
+
 export default function* watchUndersupply() {
     yield takeLatest(UNDERSUPPLY_ACTIONS.GET_TABLE_CONTENT, TableContentWorker)
     yield takeLatest(UNDERSUPPLY_ACTIONS.GET_REASONS, ReasonsWorker)
@@ -85,4 +96,5 @@ export default function* watchUndersupply() {
         CurrentSupplierWorker
     )
     yield takeLatest(UNDERSUPPLY_ACTIONS.CHANGE_STATUS, StatusWorker)
+    yield takeLatest(UNDERSUPPLY_ACTIONS.CHANGE_PERIOD, PeriodWorker)
 }

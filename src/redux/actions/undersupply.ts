@@ -5,6 +5,7 @@ import {
     ReasonsType,
     CurrentSupplierType,
     StatusType,
+    DateType,
 } from 'types'
 
 export enum UNDERSUPPLY_ACTIONS {
@@ -16,6 +17,8 @@ export enum UNDERSUPPLY_ACTIONS {
     SET_CURRENT_SUPPLIER = 'LKP/UNDERSUPPLY/SET_CURRENT_SUPPLIER',
     CHANGE_STATUS = 'LKP/UNDERSUPPLY/CHANGE_STATUS',
     SET_STATUS = 'LKP/UNDERSUPPLY/SET_STATUS',
+    CHANGE_PERIOD = 'LKP/UNDERSUPPLY/CHANGE_PERIOD',
+    SET_PERIOD = 'LKP/UNDERSUPPLY/SET_PERIOD',
     LOADING = 'LKP/UNDERSUPPLY/LOADING',
 }
 
@@ -57,6 +60,16 @@ export const undersupplyActions = {
     setStatus: (payload: StatusType) =>
         ({
             type: UNDERSUPPLY_ACTIONS.SET_STATUS,
+            payload,
+        } as const),
+    changePeriod: (payload: { startDate: DateType; endDate: DateType }) =>
+        ({
+            type: UNDERSUPPLY_ACTIONS.CHANGE_PERIOD,
+            payload,
+        } as const),
+    setPeriod: (payload: { startDate: DateType; endDate: DateType }) =>
+        ({
+            type: UNDERSUPPLY_ACTIONS.SET_PERIOD,
             payload,
         } as const),
     loading: (payload: boolean) =>

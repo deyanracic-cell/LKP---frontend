@@ -1,10 +1,10 @@
 import React, { Fragment } from 'react'
-import WidgetPenaltyInfoContainer from 'containers/services/undersupply/penaltyInfo'
+import PenaltyInfoContainer from 'containers/services/undersupply/penaltyInfo'
 
 function MainServicePage() {
     return (
         <Fragment>
-            <WidgetPenaltyInfoContainer />
+            <PenaltyInfoContainer />
         </Fragment>
     )
 }

@@ -56,7 +56,7 @@ function PenaltyInfoContainer() {
     }
 
     function onClickHandler() {
-        dispatch(servicesActions.setPenaltyRegistryVisible(true))
+        // dispatch(servicesActions.setPenaltyRegistryVisible(true))
     }
 
     return (

@@ -14,6 +14,7 @@ function PenaltyInfoForm(props: PenaltyInfoFormPropsType) {
                 <a
                     className="undersupply-penalty-info-href"
                     onClick={props.onClickHandler}
+                    href="/services/undersupply/penaltyregistry"
                 >
                     Подробнее
                 </a>

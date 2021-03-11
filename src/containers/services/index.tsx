@@ -13,7 +13,6 @@ export const ServicesContainer: React.FC = () => {
 
             <Content className="services-layout-content">
                 <ServicesRouter />
-                <PenaltyRegistryContainer />
             </Content>
         </Layout>
     )

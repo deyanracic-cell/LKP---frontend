@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import MenuForm from 'components/undersupply/menu'
+import MenuForm from 'components/undersupply/menuTableSupplier'
 import { message } from 'antd'
 import api from 'modules/api'
 import {
@@ -137,6 +137,8 @@ function MenuContainer(props: MenuContainerPropsType) {
                                 undersupplyActions.getTableContent({
                                     supplierCode: props.currentSupplier.id,
                                     orderStatus: props.status.id,
+                                    startDate: props.startDate.dateString,
+                                    endDate: props.endDate.dateString,
                                 })
                             )
                         } else {
@@ -156,17 +158,25 @@ function MenuContainer(props: MenuContainerPropsType) {
     }
 
     return (
-        <MenuForm
-            parametersVisible={parametersVisible}
-            setParametersVisible={setParametersVisible}
-            handleClick={handleClick}
-            beforeUpload={beforeUpload}
-            onChangeUpload={onChangeUpload}
-            uploadExcel={uploadExcel}
-            excelMimeTypes={excelMimeTypes}
-            downloadExcel={downloadExcel}
-            excelSubMenuDisabled={props.status.id !== 'undersupply'}
-        />
+        <div className="undersupply-menu">
+            <MenuForm
+                parametersVisible={parametersVisible}
+                setParametersVisible={setParametersVisible}
+                handleClick={handleClick}
+                beforeUpload={beforeUpload}
+                onChangeUpload={onChangeUpload}
+                uploadExcel={uploadExcel}
+                excelMimeTypes={excelMimeTypes}
+                downloadExcel={downloadExcel}
+                excelSubMenuDisabled={props.status.id !== 'undersupply'}
+            />
+            <a
+                className="undersupply-penalty-info-href"
+                href="undersupply/penaltyregistry"
+            >
+                Открыть реестр штрафов
+            </a>
+        </div>
     )
 }
 

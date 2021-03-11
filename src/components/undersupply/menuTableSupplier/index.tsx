@@ -3,12 +3,11 @@ import {
     PieChartOutlined,
     SettingOutlined,
     FileExcelOutlined,
-    AlertOutlined,
     UploadOutlined,
     DownloadOutlined,
 } from '@ant-design/icons'
 import React from 'react'
-import ParametersContainer from 'containers/services/undersupply/menuParameters'
+import ParametersContainer from 'containers/services/undersupply/menuTableSupplierParameters'
 import { MenuFormPropsType } from 'types'
 import './styles.css'
 
@@ -28,9 +27,6 @@ function MenuForm(props: MenuFormPropsType) {
                     setParametersVisible={props.setParametersVisible}
                 />
                 Параметры
-            </Menu.Item>
-            <Menu.Item key="fine" icon={<AlertOutlined />}>
-                Реестр штрафов
             </Menu.Item>
             <SubMenu
                 disabled={props.excelSubMenuDisabled}

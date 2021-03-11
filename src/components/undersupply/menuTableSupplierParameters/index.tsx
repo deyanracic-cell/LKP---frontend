@@ -23,6 +23,7 @@ function ParametersForm(props: ParametersFormPropsType) {
                 initialValues={{
                     supplier: props.currentSupplier.id,
                     status: props.status.id,
+                    period: [props.startDate.moment, props.endDate.moment],
                 }}
             >
                 <Row gutter={16}>
@@ -93,15 +94,17 @@ function ParametersForm(props: ParametersFormPropsType) {
                 </Row>
                 <Row gutter={16}>
                     <Col span={24}>
-                        <Form.Item name="dateTime" label="Период поступления">
+                        <Form.Item name="period" label="Период поступления">
                             <DatePicker.RangePicker
                                 style={{ width: '100%' }}
-                                format="YYYY.MM.DD"
+                                format="DD.MM.YYYY"
                                 locale={locale}
                                 // @ts-ignore
                                 getPopupContainer={(trigger) =>
                                     trigger.parentElement
                                 }
+                                onChange={props.datePickerOnChangeHandler}
+                                //defaultValue={props.period}
                             />
                         </Form.Item>
                     </Col>

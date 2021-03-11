@@ -7,7 +7,7 @@ import {
 } from 'types'
 import TableSupplierForm from 'components/undersupply/tableSupplier'
 import UserActionContainer from '../userAction'
-import MenuContainer from '../menu'
+import MenuContainer from '../menuTableSupplier'
 import { notification, Spin } from 'antd'
 import api from 'modules/api'
 import {
@@ -34,6 +34,12 @@ function TableSupplierContainer() {
         (state: IRootState) => state.undersupply.tableContent
     )
     const status = useSelector((state: IRootState) => state.undersupply.status)
+    const startDate = useSelector(
+        (state: IRootState) => state.undersupply.startDate
+    )
+    const endDate = useSelector(
+        (state: IRootState) => state.undersupply.endDate
+    )
     const loading = useSelector(
         (state: IRootState) => state.undersupply.loading
     )
@@ -68,10 +74,12 @@ function TableSupplierContainer() {
                 undersupplyActions.getTableContent({
                     supplierCode: currentSupplier.id,
                     orderStatus: status.id,
+                    startDate: startDate.dateString,
+                    endDate: endDate.dateString,
                 })
             )
         }
-    }, [currentSupplier.id, status.id])
+    }, [currentSupplier.id, status.id, startDate.moment, endDate.moment])
 
     useEffect(() => {
         if (status.id === 'arrivalExpected') {
@@ -432,6 +440,8 @@ function TableSupplierContainer() {
                 <MenuContainer
                     currentSupplier={currentSupplier}
                     status={status}
+                    startDate={startDate}
+                    endDate={endDate}
                 />
                 <TableSupplierForm
                     tableContent={tableContent}
