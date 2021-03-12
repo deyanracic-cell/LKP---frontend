@@ -7,3 +7,19 @@ export const uuidv4 = () => {
         ).toString(16)
     )
 }
+
+export const emptyDate = {
+    moment: undefined,
+    dateString: '01.01.0001',
+}
+
+export const emptyPeriod = {
+    startDate: {
+        moment: undefined,
+        dateString: '01.01.0001',
+    },
+    endDate: {
+        moment: undefined,
+        dateString: '01.01.0001',
+    },
+}

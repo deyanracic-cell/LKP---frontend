@@ -1,27 +1,19 @@
-import React, { Fragment } from 'react'
+import React from 'react'
 import 'antd/dist/antd.css'
 import './styles.css'
-import { Button, Form, Input, Select, Space, Table, Menu } from 'antd'
-import { SearchOutlined, SettingOutlined } from '@ant-design/icons'
+import { Button, Form, Input, Select, Space, Table } from 'antd'
+import { SearchOutlined } from '@ant-design/icons'
 import {
+    PenaltyRegistryFormPropsType,
     PenaltyRegistrySupplierTableContentType,
     TypePaymentOptions,
+    IEditableCellProps,
 } from 'types'
 import MenuPenaltyRegistryContainer from 'containers/services/undersupply/menuPenaltyRegistry'
 
-interface IEditableCellProps extends React.HTMLAttributes<HTMLElement> {
-    editing: boolean
-    dataIndex: string
-    title: any
-    inputType: 'text'
-    record: PenaltyRegistrySupplierTableContentType
-    index: number
-    children: React.ReactNode
-}
-
 const { Option } = Select
 
-function PenaltyRegistryForm(props: any) {
+function PenaltyRegistryForm(props: PenaltyRegistryFormPropsType) {
     let searchInput: any
 
     const EditableCell: React.FC<IEditableCellProps> = ({
@@ -43,6 +35,7 @@ function PenaltyRegistryForm(props: any) {
                             placeholder="Решение"
                             onChange={(value) => {
                                 props.supplierSolutionOnChangeHandler(
+                                    // @ts-ignore
                                     value,
                                     record
                                 )
@@ -246,7 +239,10 @@ function PenaltyRegistryForm(props: any) {
             component={false}
             initialValues={props.formInitialValues}
         >
-            <MenuPenaltyRegistryContainer />
+            <MenuPenaltyRegistryContainer
+                period={props.period}
+                setPeriod={props.setPeriod}
+            />
             <Table
                 className="penalty-registry"
                 components={{

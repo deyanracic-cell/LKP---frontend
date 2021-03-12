@@ -8,9 +8,14 @@ import {
 } from 'modules/endpoints'
 import { undersupplyActions } from 'redux/actions'
 import { useDispatch } from 'react-redux'
-import { MenuContainerPropsType, UploadCustomRequestType } from 'types'
+import {
+    MenuTableSupplierContainerPropsType,
+    UploadCustomRequestType,
+} from 'types'
 
-function MenuContainer(props: MenuContainerPropsType) {
+function MenuTableSupplierContainer(
+    props: MenuTableSupplierContainerPropsType
+) {
     const dispatch = useDispatch()
     const [parametersVisible, setParametersVisible] = useState(false)
 
@@ -180,4 +185,4 @@ function MenuContainer(props: MenuContainerPropsType) {
     )
 }
 
-export default MenuContainer
+export default MenuTableSupplierContainer

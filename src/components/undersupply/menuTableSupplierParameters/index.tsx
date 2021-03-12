@@ -1,11 +1,13 @@
 import { Drawer, Form, Button, Col, Row, Select, DatePicker } from 'antd'
 import locale from 'antd/es/date-picker/locale/ru_RU'
 import React from 'react'
-import { ParametersFormPropsType } from 'types'
+import { ParametersTableSupplierFormPropsType } from 'types'
 
 const { Option } = Select
 
-function ParametersForm(props: ParametersFormPropsType) {
+function TableSupplierParametersForm(
+    props: ParametersTableSupplierFormPropsType
+) {
     return (
         <Drawer
             title="Параметры"
@@ -138,4 +140,4 @@ function ParametersForm(props: ParametersFormPropsType) {
     )
 }
 
-export default ParametersForm
+export default TableSupplierParametersForm

@@ -1,8 +1,10 @@
 import React, { useState } from 'react'
-import { useDispatch } from 'react-redux'
 import MenuPenaltyRegistryForm from 'components/undersupply/menuPenaltyRegistry'
+import { MenuPenaltyRegistryContainerPropsType } from 'types'
 
-function MenuPenaltyRegistryContainer(props: any) {
+function MenuPenaltyRegistryContainer(
+    props: MenuPenaltyRegistryContainerPropsType
+) {
     const [parametersVisible, setParametersVisible] = useState(false)
 
     const handleClick = (event: any) => {
@@ -16,7 +18,15 @@ function MenuPenaltyRegistryContainer(props: any) {
         }
     }
 
-    return <MenuPenaltyRegistryForm />
+    return (
+        <MenuPenaltyRegistryForm
+            parametersVisible={parametersVisible}
+            setParametersVisible={setParametersVisible}
+            handleClick={handleClick}
+            period={props.period}
+            setPeriod={props.setPeriod}
+        />
+    )
 }
 
 export default MenuPenaltyRegistryContainer

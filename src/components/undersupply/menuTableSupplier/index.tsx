@@ -7,7 +7,7 @@ import {
     DownloadOutlined,
 } from '@ant-design/icons'
 import React from 'react'
-import ParametersContainer from 'containers/services/undersupply/menuTableSupplierParameters'
+import TableSupplierParametersContainer from 'containers/services/undersupply/menuTableSupplierParameters'
 import { MenuFormPropsType } from 'types'
 import './styles.css'
 
@@ -22,7 +22,7 @@ function MenuForm(props: MenuFormPropsType) {
             onClick={props.handleClick}
         >
             <Menu.Item key="param" icon={<SettingOutlined />}>
-                <ParametersContainer
+                <TableSupplierParametersContainer
                     parametersVisible={props.parametersVisible}
                     setParametersVisible={props.setParametersVisible}
                 />

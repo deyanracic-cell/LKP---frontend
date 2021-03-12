@@ -7,7 +7,7 @@ import {
 } from 'types'
 import TableSupplierForm from 'components/undersupply/tableSupplier'
 import UserActionContainer from '../userAction'
-import MenuContainer from '../menuTableSupplier'
+import MenuTableSupplierContainer from '../menuTableSupplier'
 import { notification, Spin } from 'antd'
 import api from 'modules/api'
 import {
@@ -16,6 +16,7 @@ import {
 } from 'modules/endpoints'
 import { commonActions, undersupplyActions } from 'redux/actions'
 import { IRootState } from 'redux/reducers/state'
+import moment from 'moment'
 import { useDispatch, useSelector } from 'react-redux'
 
 // @ts-ignore
@@ -426,8 +427,8 @@ function TableSupplierContainer() {
             row.code,
             status.id,
             row.receiptDatePlan,
-            '01.01.0001',
-            '01.01.0001'
+            startDate.dateString,
+            endDate.dateString
         )
         setActionType(type)
         setActionVisible(true)
@@ -437,7 +438,7 @@ function TableSupplierContainer() {
     return (
         <Fragment>
             <Spin size="large" spinning={loading} delay={300}>
-                <MenuContainer
+                <MenuTableSupplierContainer
                     currentSupplier={currentSupplier}
                     status={status}
                     startDate={startDate}

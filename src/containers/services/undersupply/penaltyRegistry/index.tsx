@@ -13,14 +13,27 @@ import {
     PenaltyRegistrySupplierTableContentApiType,
     TypePaymentOptions,
     SegmentsType,
+    TypeFormInitialValues,
 } from 'types'
 import { uuidv4 } from 'modules/undersupply'
 import { Form, message } from 'antd'
 import { commonActions, servicesActions } from 'redux/actions'
+import moment from 'moment'
 
-type TypeFormInitialValues = {
-    key: string
-    value: string
+const defaultPeriod = () => {
+    const startYear = moment().startOf('year')
+    const endYear = moment().endOf('year')
+
+    return {
+        startDate: {
+            moment: startYear,
+            dateString: startYear.format('DD.MM.YYYY'),
+        },
+        endDate: {
+            moment: endYear,
+            dateString: endYear.format('DD.MM.YYYY'),
+        },
+    }
 }
 
 function PenaltyRegistryContainer(props: any) {
@@ -41,13 +54,18 @@ function PenaltyRegistryContainer(props: any) {
     const [paymentOptions, setPaymentOptions] = useState(
         [] as TypePaymentOptions[]
     )
+    const [period, setPeriod] = useState(defaultPeriod)
     const [searchText, setSearchText] = useState('')
     const [searchedColumn, setSearchedColumn] = useState('')
     const [form] = Form.useForm()
 
     useEffect(() => {
         setPenaltyRegistry()
-    }, [currentSupplier.id])
+    }, [
+        currentSupplier.id,
+        period.startDate.dateString,
+        period.endDate.dateString,
+    ])
 
     useEffect(() => {
         // TODO: перенести получение (помещение в редакс) сегментов во что-нибудь "общее"
@@ -112,8 +130,8 @@ function PenaltyRegistryContainer(props: any) {
         await api
             .fetch(UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER, [
                 currentSupplier.id,
-                '01.01.2021',
-                '01.01.2022',
+                period.startDate.dateString,
+                period.endDate.dateString,
             ])
             .then((resp) => {
                 if (resp.resultCode === 0) {
@@ -237,6 +255,8 @@ function PenaltyRegistryContainer(props: any) {
             penaltyRegistryVisible={penaltyRegistryVisible}
             onCloseHandler={onCloseHandler}
             paymentOptions={paymentOptions}
+            period={period}
+            setPeriod={setPeriod}
         />
     )
 }

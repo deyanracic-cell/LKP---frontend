@@ -1,4 +1,4 @@
-import ParametersForm from 'components/undersupply/menuTableSupplierParameters'
+import TableSupplierParametersForm from 'components/undersupply/menuTableSupplierParameters'
 import { useDispatch, useSelector } from 'react-redux'
 import { undersupplyActions } from 'redux/actions'
 import React, { useState } from 'react'
@@ -7,16 +7,14 @@ import { Form } from 'antd'
 import {
     CurrentSupplierType,
     DateType,
-    ParametersContainerPropsType,
+    ParametersTableSupplierContainerPropsType,
     StatusType,
 } from 'types'
+import { emptyDate } from 'modules/undersupply'
 
-const emptyDate = {
-    moment: undefined,
-    dateString: '01.01.0001',
-}
-
-function ParametersContainer(props: ParametersContainerPropsType) {
+function TableSupplierParametersContainer(
+    props: ParametersTableSupplierContainerPropsType
+) {
     const [form] = Form.useForm()
     const dispatch = useDispatch()
     const suppliers = useSelector((state: IRootState) => state.user.suppliers)
@@ -87,7 +85,7 @@ function ParametersContainer(props: ParametersContainerPropsType) {
     }
 
     return (
-        <ParametersForm
+        <TableSupplierParametersForm
             form={form}
             parametersVisible={props.parametersVisible}
             setParametersVisible={props.setParametersVisible}
@@ -106,4 +104,4 @@ function ParametersContainer(props: ParametersContainerPropsType) {
     )
 }
 
-export default ParametersContainer
+export default TableSupplierParametersContainer

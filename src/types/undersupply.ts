@@ -1,5 +1,5 @@
 import React, { Dispatch, SetStateAction } from 'react'
-import { Form, FormInstance } from 'antd'
+import { FormInstance } from 'antd'
 
 export interface IUndersupply {
     currentSupplier: CurrentSupplierType
@@ -14,6 +14,17 @@ export interface IUndersupply {
 export type DateType = {
     moment: any
     dateString: string
+}
+
+export type PeriodType = {
+    startDate: {
+        moment: any
+        dateString: string
+    }
+    endDate: {
+        moment: any
+        dateString: string
+    }
 }
 
 export type UndersupplyTableContentParametersType = {
@@ -115,23 +126,6 @@ export type SetCurrentSupplierActionType = {
     }
 }
 
-export type TableSupplierContainerPropsType = {
-    tableContent: UndersupplyTableContentType[]
-    setActionVisible: (visible: boolean) => void
-    setBatchParameters: (
-        orderNumber: string,
-        orderDate: string,
-        nomenclatureCode: string,
-        orderStatus: string,
-        receiptDate: string,
-        periodStart: string,
-        periodEnd: string
-    ) => void
-    setActionType: (actionType: string) => void
-    setRowProps: (rowProps: UndersupplyTableContentType) => void
-    status: StatusType
-}
-
 export type TableSupplierFormPropsType = {
     tableContent: UndersupplyTableContentType[]
     actionComposition: string[]
@@ -184,9 +178,24 @@ export type UserActionFormPropsType = {
     ) => void
 }
 
-export type ParametersContainerPropsType = {
+export type ParametersTableSupplierContainerPropsType = {
     parametersVisible: boolean
     setParametersVisible: (visible: boolean) => void
+}
+
+export type ParametersPenaltyRegistryContainerPropsType = {
+    parametersVisible: boolean
+    setParametersVisible: (visible: boolean) => void
+    period: PeriodType
+    setPeriod: Dispatch<SetStateAction<PeriodType>>
+}
+
+export type MenuPenaltyRegistryFormPropsType = {
+    parametersVisible: boolean
+    setParametersVisible: (visible: boolean) => void
+    handleClick: (event: any) => void
+    period: PeriodType
+    setPeriod: Dispatch<SetStateAction<PeriodType>>
 }
 
 export type ActionsColumnsType = {
@@ -208,14 +217,19 @@ export type MenuFormPropsType = {
     excelSubMenuDisabled: boolean
 }
 
-export type MenuContainerPropsType = {
+export type MenuTableSupplierContainerPropsType = {
     currentSupplier: CurrentSupplierType
     status: StatusType
     startDate: DateType
     endDate: DateType
 }
 
-export type ParametersFormPropsType = {
+export type TypeFormInitialValues = {
+    key: string
+    value: string
+}
+
+export type ParametersTableSupplierFormPropsType = {
     form: FormInstance<any>
     parametersVisible: boolean
     setParametersVisible: (visible: boolean) => void
@@ -232,6 +246,43 @@ export type ParametersFormPropsType = {
     datePickerOnChangeHandler: (date: any, dateString: string[]) => void
 }
 
+export type MenuPenaltyRegistryContainerPropsType = {
+    period: PeriodType
+    setPeriod: Dispatch<SetStateAction<PeriodType>>
+}
+
+export type PenaltyRegistryFormPropsType = {
+    tableContent: PenaltyRegistrySupplierTableContentType[]
+    handleSearch: (
+        selectedKeys: string[],
+        confirm: () => void,
+        dataIndex: string
+    ) => void
+    handleReset: (clearFilters: () => void) => void
+    form: FormInstance<any>
+    isEditing: (record: PenaltyRegistrySupplierTableContentType) => void
+    supplierSolutionOnChangeHandler: (
+        value: string,
+        record: PenaltyRegistrySupplierTableContentType
+    ) => void
+    formInitialValues: TypeFormInitialValues[]
+    penaltyRegistryVisible: boolean
+    onCloseHandler: () => void
+    paymentOptions: TypePaymentOptions[]
+    period: PeriodType
+    setPeriod: Dispatch<SetStateAction<PeriodType>>
+}
+
+export type ParametersPenaltyRegistryFormPropsType = {
+    form: FormInstance<any>
+    parametersVisible: boolean
+    setParametersVisible: (visible: boolean) => void
+    applyParameters: () => void
+    setDefaultParameters: () => void
+    period: PeriodType
+    datePickerOnChangeHandler: (date: any, dateString: string[]) => void
+}
+
 export type UploadCustomRequestType = {
     onProgress: (event: { percent: number }) => void
     onError: (event: Error, body?: Object) => void
@@ -244,6 +295,16 @@ export type UploadCustomRequestType = {
     headers: object
 }
 
+export interface IEditableCellProps extends React.HTMLAttributes<HTMLElement> {
+    editing: boolean
+    dataIndex: string
+    title: any
+    inputType: 'text'
+    record: PenaltyRegistrySupplierTableContentType
+    index: number
+    children: React.ReactNode
+}
+
 export type PenaltyInfoFormPropsType = {
     penaltyInfo: {
         reportingDate: string
@@ -253,12 +314,6 @@ export type PenaltyInfoFormPropsType = {
     }
     loading: boolean
     onClickHandler: () => void
-}
-
-export type PenaltyRegistrySupplierTableContentParametersType = {
-    supplierCode: string
-    periodStart: string
-    periodEnd: string
 }
 
 export type PenaltyRegistrySupplierTableContentType = {
