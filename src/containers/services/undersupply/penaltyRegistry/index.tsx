@@ -55,6 +55,7 @@ function PenaltyRegistryContainer(props: any) {
         [] as TypePaymentOptions[]
     )
     const [period, setPeriod] = useState(defaultPeriod)
+    const [loading, setLoading] = useState(false)
     const [searchText, setSearchText] = useState('')
     const [searchedColumn, setSearchedColumn] = useState('')
     const [form] = Form.useForm()
@@ -78,9 +79,11 @@ function PenaltyRegistryContainer(props: any) {
 
     function setPenaltyRegistry() {
         if (currentSupplier.id !== '') {
+            setLoading(true)
             getPenaltyRegistry().then((result) => {
                 setTableContent(result)
                 fillFormInitialValues(result)
+                setLoading(false)
             })
         } else {
             setTableContent([])
@@ -257,6 +260,7 @@ function PenaltyRegistryContainer(props: any) {
             paymentOptions={paymentOptions}
             period={period}
             setPeriod={setPeriod}
+            loading={loading}
         />
     )
 }

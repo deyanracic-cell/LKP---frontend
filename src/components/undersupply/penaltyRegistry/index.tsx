@@ -1,7 +1,7 @@
 import React from 'react'
 import 'antd/dist/antd.css'
 import './styles.css'
-import { Button, Form, Input, Select, Space, Table } from 'antd'
+import { Button, Form, Input, Select, Space, Spin, Table } from 'antd'
 import { SearchOutlined } from '@ant-design/icons'
 import {
     PenaltyRegistryFormPropsType,
@@ -239,29 +239,31 @@ function PenaltyRegistryForm(props: PenaltyRegistryFormPropsType) {
             component={false}
             initialValues={props.formInitialValues}
         >
-            <MenuPenaltyRegistryContainer
-                period={props.period}
-                setPeriod={props.setPeriod}
-            />
-            <Table
-                className="penalty-registry"
-                components={{
-                    body: {
-                        cell: EditableCell,
-                    },
-                }}
-                // @ts-ignore
-                columns={columns}
-                dataSource={props.tableContent}
-                bordered
-                size="small"
-                rowClassName="editable-row"
-                pagination={{
-                    position: ['bottomRight'],
-                    responsive: true,
-                    pageSize: 7,
-                }}
-            />
+            <Spin size="large" spinning={props.loading} delay={300}>
+                <MenuPenaltyRegistryContainer
+                    period={props.period}
+                    setPeriod={props.setPeriod}
+                />
+                <Table
+                    className="penalty-registry"
+                    components={{
+                        body: {
+                            cell: EditableCell,
+                        },
+                    }}
+                    // @ts-ignore
+                    columns={columns}
+                    dataSource={props.tableContent}
+                    bordered
+                    size="small"
+                    rowClassName="editable-row"
+                    pagination={{
+                        position: ['bottomRight'],
+                        responsive: true,
+                        pageSize: 7,
+                    }}
+                />
+            </Spin>
         </Form>
     )
 }

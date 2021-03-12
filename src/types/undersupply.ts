@@ -271,6 +271,7 @@ export type PenaltyRegistryFormPropsType = {
     paymentOptions: TypePaymentOptions[]
     period: PeriodType
     setPeriod: Dispatch<SetStateAction<PeriodType>>
+    loading: boolean
 }
 
 export type ParametersPenaltyRegistryFormPropsType = {
