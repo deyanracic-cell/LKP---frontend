@@ -234,11 +234,7 @@ function PenaltyRegistryForm(props: PenaltyRegistryFormPropsType) {
     ]
 
     return (
-        <Form
-            form={props.form}
-            component={false}
-            initialValues={props.formInitialValues}
-        >
+        <Form form={props.form} component={false}>
             <Spin size="large" spinning={props.loading} delay={300}>
                 <MenuPenaltyRegistryContainer
                     period={props.period}

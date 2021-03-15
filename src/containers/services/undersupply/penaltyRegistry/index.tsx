@@ -13,7 +13,6 @@ import {
     PenaltyRegistrySupplierTableContentApiType,
     TypePaymentOptions,
     SegmentsType,
-    TypeFormInitialValues,
 } from 'types'
 import { uuidv4 } from 'modules/undersupply'
 import { Form, message } from 'antd'
@@ -47,9 +46,6 @@ function PenaltyRegistryContainer(props: any) {
     const segments = useSelector((state: IRootState) => state.common.segments)
     const [tableContent, setTableContent] = useState(
         [] as PenaltyRegistrySupplierTableContentType[]
-    )
-    const [formInitialValues, setFormInitialValues] = useState(
-        [] as TypeFormInitialValues[]
     )
     const [paymentOptions, setPaymentOptions] = useState(
         [] as TypePaymentOptions[]
@@ -90,19 +86,18 @@ function PenaltyRegistryContainer(props: any) {
         }
     }
 
-    function fillFormInitialValues(result: any) {
-        let newFormInitialValues: TypeFormInitialValues[] = []
+    function fillFormInitialValues(
+        result: PenaltyRegistrySupplierTableContentType[]
+    ) {
+        let formInitialValues: any = {}
         if (result.length > 0) {
             result.forEach(
                 (element: PenaltyRegistrySupplierTableContentType) => {
-                    newFormInitialValues.push({
-                        key: element.key,
-                        value: element.supplierSolution,
-                    })
+                    formInitialValues[element.key] = element.supplierSolution
                 }
             )
         }
-        setFormInitialValues(newFormInitialValues)
+        form.setFieldsValue(formInitialValues)
     }
 
     async function getPaymentOptions() {
@@ -254,7 +249,6 @@ function PenaltyRegistryContainer(props: any) {
             form={form}
             isEditing={isEditing}
             supplierSolutionOnChangeHandler={supplierSolutionOnChangeHandler}
-            formInitialValues={formInitialValues}
             penaltyRegistryVisible={penaltyRegistryVisible}
             onCloseHandler={onCloseHandler}
             paymentOptions={paymentOptions}
