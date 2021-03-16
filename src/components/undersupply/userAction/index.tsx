@@ -97,7 +97,7 @@ function UserActionForm(props: UserActionFormPropsType) {
                     onChange={(value) => props.setReasonValue(value)}
                 >
                     {props.reasons.map((reason) => (
-                        <Option key={reason.id} value={reason.value}>
+                        <Option key={reason.id} value={reason.id}>
                             {reason.value}
                         </Option>
                     ))}
