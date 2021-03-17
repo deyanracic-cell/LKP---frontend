@@ -1,7 +1,9 @@
+@import '/src/const/styles.css';
+
 .site-layout-content {
-    min-height: 79vh;
+    min-height: 94vh;
     padding: 5px;
-    background: #fff;
+    background: var(--LAYOUT_COLOR);
 }
 
 .footer {
