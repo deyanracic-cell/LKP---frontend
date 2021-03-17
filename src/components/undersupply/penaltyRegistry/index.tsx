@@ -29,8 +29,10 @@ function PenaltyRegistryForm(props: PenaltyRegistryFormPropsType) {
         return (
             <td {...restProps}>
                 {editing ? (
-                    <Form.Item name={record.key}>
+                    <Form.Item name={record.key} noStyle={true}>
                         <Select
+                            className="select-solution"
+                            size="small"
                             allowClear={true}
                             placeholder="Решение"
                             onChange={(value) => {
@@ -234,11 +236,7 @@ function PenaltyRegistryForm(props: PenaltyRegistryFormPropsType) {
     ]
 
     return (
-        <Form
-            form={props.form}
-            component={false}
-            initialValues={props.formInitialValues}
-        >
+        <Form form={props.form} component={false}>
             <Spin size="large" spinning={props.loading} delay={300}>
                 <MenuPenaltyRegistryContainer
                     period={props.period}
@@ -256,12 +254,14 @@ function PenaltyRegistryForm(props: PenaltyRegistryFormPropsType) {
                     dataSource={props.tableContent}
                     bordered
                     size="small"
-                    rowClassName="editable-row"
                     pagination={{
                         position: ['bottomRight'],
                         responsive: true,
                         pageSize: 7,
                     }}
+                    rowClassName={(record, index) =>
+                        index % 2 === 0 ? 'table-row-light' : 'table-row-dark'
+                    }
                 />
             </Spin>
         </Form>

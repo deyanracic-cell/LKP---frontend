@@ -224,11 +224,6 @@ export type MenuTableSupplierContainerPropsType = {
     endDate: DateType
 }
 
-export type TypeFormInitialValues = {
-    key: string
-    value: string
-}
-
 export type ParametersTableSupplierFormPropsType = {
     form: FormInstance<any>
     parametersVisible: boolean
@@ -265,7 +260,6 @@ export type PenaltyRegistryFormPropsType = {
         value: string,
         record: PenaltyRegistrySupplierTableContentType
     ) => void
-    formInitialValues: TypeFormInitialValues[]
     penaltyRegistryVisible: boolean
     onCloseHandler: () => void
     paymentOptions: TypePaymentOptions[]

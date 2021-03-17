@@ -69,7 +69,7 @@ function MenuForm(props: MenuFormPropsType) {
             <a
                 hidden={true}
                 download
-                href="#"
+                href="# top"
                 id="undersupplyDownloadExcel"
             ></a>
         </Menu>
