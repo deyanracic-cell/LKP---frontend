@@ -248,6 +248,9 @@ function TableSupplierForm(props: TableSupplierFormPropsType) {
             bordered
             size="small"
             pagination={{ position: ['bottomRight'], responsive: true }}
+            rowClassName={(record, index) =>
+                index % 2 === 0 ? 'table-row-light' : 'table-row-dark'
+            }
         />
     )
 }

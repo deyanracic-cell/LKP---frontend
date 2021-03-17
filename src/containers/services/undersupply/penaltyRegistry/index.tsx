@@ -93,7 +93,9 @@ function PenaltyRegistryContainer(props: any) {
         if (result.length > 0) {
             result.forEach(
                 (element: PenaltyRegistrySupplierTableContentType) => {
-                    formInitialValues[element.key] = element.supplierSolution
+                    if (element.supplierSolution !== '')
+                        formInitialValues[element.key] =
+                            element.supplierSolution
                 }
             )
         }
