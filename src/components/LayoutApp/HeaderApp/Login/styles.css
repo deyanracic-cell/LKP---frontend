@@ -1,13 +1,13 @@
 .login {
-    margin: 0px -45px 0px  0px;
+    margin: 0px -45px 0px 0px;
     position: relative;
-    bottom: 10px;
+    bottom: 9px;
     float: 'right';
     font-size: smaller;
 }
 
 .avatar {
-    margin: 0px 10px 0px  0px;
+    margin: 0px 10px 0px 0px;
     position: relative;
 }
 

@@ -2,7 +2,6 @@ import { ENDPOINTS } from 'modules/endpoints'
 import { IEndpoints } from 'types'
 import store from 'redux/store'
 import { authActions } from 'redux/actions'
-import { delay } from 'lodash'
 
 const BASE_URL = 'http://rn-lkp-fe01-test.samberi.com'
 

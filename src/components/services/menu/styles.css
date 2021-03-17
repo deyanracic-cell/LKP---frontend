@@ -1,3 +1,5 @@
+@import 'const/styles.css';
+
 .ant-menu .ant-menu-light .ant-menu-item-selected.menuSelected {
     height: 10px;
     top: -15px;
@@ -9,6 +11,6 @@
 
 .collapsed-btn {
     transform: scale(0.6, 0.6);
-    background-color: lightgrey;
+    background-color: var(--LAYOUT_COLOR);
     margin-left: -10px;
 }

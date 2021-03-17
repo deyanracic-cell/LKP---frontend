@@ -1,13 +1,17 @@
 import React from 'react'
-import PenaltyInfoContainer from 'containers/services/undersupply/penaltyInfo'
-import { Fragment } from 'react'
-export default function MainPage() {
-    // return <PenaltyInfoContainer />
-    return (
-        <Fragment>
-            <div style={{ margin: 10 }}>Тут текст про ЛКП</div>
+import { MainInfoContainer } from 'containers/main/info'
+import { BannersContainer } from 'containers/main/banners'
+import { Layout } from 'antd'
+import { Content } from 'antd/lib/layout/layout'
+import './styles.css'
 
-            <div style={{ margin: 10 }}>Тут карусель баннеров</div>
-        </Fragment>
+export default function MainPage() {
+    return (
+        <Layout>
+            <Content className="main-layout-content">
+                <MainInfoContainer />
+                <BannersContainer></BannersContainer>
+            </Content>
+        </Layout>
     )
 }
