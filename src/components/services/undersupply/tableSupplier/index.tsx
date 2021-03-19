@@ -20,12 +20,13 @@ function TableSupplierForm(props: TableSupplierFormPropsType) {
             // @ts-ignore
             clearFilters,
         }) => (
-            <div style={{ padding: 8 }}>
+            <div className="div-search">
                 <Input
+                    className="input-search"
                     ref={(node) => {
                         searchInput = node
                     }}
-                    placeholder={`Search ${dataIndex}`}
+                    placeholder={`Поиск ${dataIndex}`}
                     value={selectedKeys[0]}
                     onChange={(e) =>
                         setSelectedKeys(e.target.value ? [e.target.value] : [])
@@ -33,33 +34,32 @@ function TableSupplierForm(props: TableSupplierFormPropsType) {
                     onPressEnter={() =>
                         props.handleSearch(selectedKeys, confirm, dataIndex)
                     }
-                    style={{ width: 188, marginBottom: 8, display: 'block' }}
                 />
                 <Space>
                     <Button
+                        className="button-search"
                         type="primary"
                         onClick={() =>
                             props.handleSearch(selectedKeys, confirm, dataIndex)
                         }
                         icon={<SearchOutlined />}
                         size="small"
-                        style={{ width: 90 }}
                     >
-                        Search
+                        Поиск
                     </Button>
                     <Button
+                        className="button-search"
                         onClick={() => props.handleReset(clearFilters)}
                         size="small"
-                        style={{ width: 90 }}
                     >
-                        Reset
+                        Сбросить
                     </Button>
                 </Space>
             </div>
         ),
         filterIcon: (filtered: boolean) => (
             <SearchOutlined
-                style={{ color: filtered ? '#1890ff' : undefined }}
+                className={filtered ? 'search-outlined' : undefined}
             />
         ),
         onFilter: (value: string, record: any) =>
@@ -83,35 +83,34 @@ function TableSupplierForm(props: TableSupplierFormPropsType) {
                 children: [
                     {
                         title: 'Дата',
-                        width: 100,
                         dataIndex: 'orderDate',
                         key: 'orderDate',
                         align: 'left',
+                        responsive: ['xs'],
                         ...getColumnSearchProps('orderDate'),
                     },
                     {
                         title: 'Номер',
-                        width: 100,
                         dataIndex: 'orderNumber',
                         key: 'orderNumber',
                         align: 'left',
+                        responsive: ['xs'],
                         ...getColumnSearchProps('orderNumber'),
                     },
                     {
                         title: 'Магазин',
                         dataIndex: 'shop',
                         key: 'shop',
-                        width: 100,
                         align: 'left',
+                        responsive: ['xs'],
                         ...getColumnSearchProps('shop'),
                     },
                 ],
             },
             {
-                title: 'Номер ТТН',
+                title: 'ТТН',
                 dataIndex: 'ttnNumber',
                 key: 'ttnNumber',
-                width: 120,
                 align: 'left',
                 ...getColumnSearchProps('ttnNumber'),
             },
@@ -122,15 +121,15 @@ function TableSupplierForm(props: TableSupplierFormPropsType) {
                         title: 'План',
                         dataIndex: 'receiptDatePlan',
                         key: 'receiptDatePlan',
-                        width: 70,
                         align: 'left',
+                        responsive: ['xs'],
                     },
                     {
                         title: 'Факт',
                         dataIndex: 'receiptDateFact',
                         key: 'receiptDateFact',
-                        width: 70,
                         align: 'left',
+                        responsive: ['xs'],
                     },
                 ],
             },
@@ -141,8 +140,8 @@ function TableSupplierForm(props: TableSupplierFormPropsType) {
                         title: 'Код',
                         dataIndex: 'code',
                         key: 'code',
-                        width: 50,
                         align: 'left',
+                        responsive: ['xs'],
                         sorter: (a: { code: number }, b: { code: number }) =>
                             a.code - b.code,
                         ...getColumnSearchProps('code'),
@@ -151,7 +150,6 @@ function TableSupplierForm(props: TableSupplierFormPropsType) {
                         title: 'Наименование',
                         dataIndex: 'name',
                         key: 'name',
-                        width: 250,
                         align: 'left',
                         // @ts-ignore
                         sorter: (a, b) => a.name - b.name,
@@ -161,7 +159,6 @@ function TableSupplierForm(props: TableSupplierFormPropsType) {
                         title: 'Производитель',
                         dataIndex: 'manufacturer',
                         key: 'manufacturer',
-                        width: 150,
                         align: 'left',
                         ...getColumnSearchProps('manufacturer'),
                     },
@@ -174,15 +171,15 @@ function TableSupplierForm(props: TableSupplierFormPropsType) {
                         title: 'Количество',
                         dataIndex: 'quantity',
                         key: 'quantity',
-                        width: 50,
                         align: 'right',
+                        responsive: ['xs'],
                     },
                     {
                         title: 'Сумма',
                         dataIndex: 'sum',
                         key: 'sum',
-                        width: 50,
                         align: 'right',
+                        responsive: ['xs'],
                     },
                 ],
             },
@@ -223,15 +220,15 @@ function TableSupplierForm(props: TableSupplierFormPropsType) {
         return {
             accept: {
                 name: 'Подтвердить',
-                width: 100,
+                responsive: ['xs'],
             },
             reject: {
                 name: 'Оспорить',
-                width: 100,
+                responsive: ['xs'],
             },
             investigation: {
                 name: 'Выяснение причин',
-                width: 150,
+                responsive: ['xs'],
             },
         }
     }

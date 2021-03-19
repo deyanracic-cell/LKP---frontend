@@ -4,6 +4,7 @@ import { SettingOutlined } from '@ant-design/icons'
 import './styles.css'
 import PenaltyRegistryParametersContainer from 'containers/services/undersupply/menuPenaltyRegistryParameters'
 import { MenuPenaltyRegistryFormPropsType } from 'types'
+import { NavLink } from 'react-router-dom'
 
 function MenuPenaltyRegistryForm(props: MenuPenaltyRegistryFormPropsType) {
     return (
@@ -24,12 +25,12 @@ function MenuPenaltyRegistryForm(props: MenuPenaltyRegistryFormPropsType) {
                     Параметры
                 </Menu.Item>
             </Menu>
-            <a
+            <NavLink
                 className="penalty-registry-undersupply-href"
-                href="http://localhost:3000/services/undersupply"
+                to="/services/undersupply"
             >
                 Недопоставки
-            </a>
+            </NavLink>
         </Fragment>
     )
 }

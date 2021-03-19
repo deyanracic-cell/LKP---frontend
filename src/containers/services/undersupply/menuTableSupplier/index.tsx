@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import MenuForm from 'components/undersupply/menuTableSupplier'
+import MenuForm from 'components/services/undersupply/menuTableSupplier'
 import { message } from 'antd'
 import api from 'modules/api'
 import {
@@ -12,6 +12,7 @@ import {
     MenuTableSupplierContainerPropsType,
     UploadCustomRequestType,
 } from 'types'
+import { NavLink } from 'react-router-dom'
 
 function MenuTableSupplierContainer(
     props: MenuTableSupplierContainerPropsType
@@ -175,12 +176,12 @@ function MenuTableSupplierContainer(
                 downloadExcel={downloadExcel}
                 excelSubMenuDisabled={props.status.id !== 'undersupply'}
             />
-            <a
+            <NavLink
                 className="undersupply-penalty-info-href"
-                href="undersupply/penaltyregistry"
+                to="/services/undersupply/penaltyregistry"
             >
-                Открыть реестр штрафов
-            </a>
+                Реестр штрафов
+            </NavLink>
         </div>
     )
 }

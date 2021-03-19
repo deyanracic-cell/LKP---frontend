@@ -72,12 +72,13 @@ function PenaltyRegistryForm(props: PenaltyRegistryFormPropsType) {
             // @ts-ignore
             clearFilters,
         }) => (
-            <div style={{ padding: 8 }}>
+            <div className="div-search">
                 <Input
+                    className="input-search"
                     ref={(node) => {
                         searchInput = node
                     }}
-                    placeholder={`Search ${dataIndex}`}
+                    placeholder={`Поиск ${dataIndex}`}
                     value={selectedKeys[0]}
                     onChange={(e) =>
                         setSelectedKeys(e.target.value ? [e.target.value] : [])
@@ -85,33 +86,32 @@ function PenaltyRegistryForm(props: PenaltyRegistryFormPropsType) {
                     onPressEnter={() =>
                         props.handleSearch(selectedKeys, confirm, dataIndex)
                     }
-                    style={{ width: 188, marginBottom: 8, display: 'block' }}
                 />
                 <Space>
                     <Button
+                        className="button-search"
                         type="primary"
                         onClick={() =>
                             props.handleSearch(selectedKeys, confirm, dataIndex)
                         }
                         icon={<SearchOutlined />}
                         size="small"
-                        style={{ width: 90 }}
                     >
-                        Search
+                        Поиск
                     </Button>
                     <Button
+                        className="button-search"
                         onClick={() => props.handleReset(clearFilters)}
                         size="small"
-                        style={{ width: 90 }}
                     >
-                        Reset
+                        Сбросить
                     </Button>
                 </Space>
             </div>
         ),
         filterIcon: (filtered: boolean) => (
             <SearchOutlined
-                style={{ color: filtered ? '#1890ff' : undefined }}
+                className={filtered ? 'search-outlined' : undefined}
             />
         ),
         onFilter: (value: string, record: any) =>
@@ -131,26 +131,26 @@ function PenaltyRegistryForm(props: PenaltyRegistryFormPropsType) {
     const columns = [
         {
             title: 'Период',
-            width: 30,
             dataIndex: 'date',
             key: 'date',
             align: 'left',
+            responsive: ['sm'],
             ...getColumnSearchProps('period'),
         },
         {
             title: 'Сегмент',
-            width: 150,
             dataIndex: 'segment',
             key: 'segment',
             align: 'left',
+            responsive: ['sm'],
             ...getColumnSearchProps('segment'),
         },
         {
             title: 'Уровень сервиса (чистый, %)',
             dataIndex: 'serviceLevel',
             key: 'serviceLevel',
-            width: 10,
             align: 'right',
+            responsive: ['sm'],
         },
         {
             title: 'Недопоставка',
@@ -159,15 +159,15 @@ function PenaltyRegistryForm(props: PenaltyRegistryFormPropsType) {
                     title: 'Количество',
                     dataIndex: 'quantity',
                     key: 'quantity',
-                    width: 50,
                     align: 'right',
+                    responsive: ['xs'],
                 },
                 {
                     title: 'Сумма',
                     dataIndex: 'sum',
                     key: 'sum',
-                    width: 50,
                     align: 'right',
+                    responsive: ['xs'],
                 },
             ],
         },
@@ -178,15 +178,15 @@ function PenaltyRegistryForm(props: PenaltyRegistryFormPropsType) {
                     title: 'Процент',
                     dataIndex: 'penaltyPercentage',
                     key: 'penaltyPercentage',
-                    width: 20,
                     align: 'right',
+                    responsive: ['xs'],
                 },
                 {
                     title: 'Сумма',
                     dataIndex: 'penaltySum',
                     key: 'penaltySum',
-                    width: 50,
                     align: 'right',
+                    responsive: ['xs'],
                 },
             ],
         },
@@ -197,23 +197,23 @@ function PenaltyRegistryForm(props: PenaltyRegistryFormPropsType) {
                     title: 'Статус',
                     dataIndex: 'managerSolution',
                     key: 'managerSolution',
-                    width: 100,
                     align: 'left',
+                    responsive: ['xs'],
                     ...getColumnSearchProps('period'),
                 },
                 {
                     title: 'К оплате',
                     dataIndex: 'amountToPay',
                     key: 'amountToPay',
-                    width: 50,
                     align: 'right',
+                    responsive: ['xs'],
                 },
                 {
                     title: 'Комментарий',
                     dataIndex: 'comment',
                     key: 'comment',
-                    width: 100,
                     align: 'left',
+                    responsive: ['xs'],
                     ...getColumnSearchProps('period'),
                 },
             ],
@@ -222,9 +222,9 @@ function PenaltyRegistryForm(props: PenaltyRegistryFormPropsType) {
             title: 'Решение поставщика',
             dataIndex: 'supplierSolution',
             key: 'supplierSolution',
-            width: 100,
             align: 'left',
             editable: true,
+            responsive: ['sm'],
             onCell: (record: PenaltyRegistrySupplierTableContentType) => ({
                 record,
                 inputType: 'text',
@@ -238,31 +238,35 @@ function PenaltyRegistryForm(props: PenaltyRegistryFormPropsType) {
     return (
         <Form form={props.form} component={false}>
             <Spin size="large" spinning={props.loading} delay={300}>
-                <MenuPenaltyRegistryContainer
-                    period={props.period}
-                    setPeriod={props.setPeriod}
-                />
-                <Table
-                    className="penalty-registry"
-                    components={{
-                        body: {
-                            cell: EditableCell,
-                        },
-                    }}
-                    // @ts-ignore
-                    columns={columns}
-                    dataSource={props.tableContent}
-                    bordered
-                    size="small"
-                    pagination={{
-                        position: ['bottomRight'],
-                        responsive: true,
-                        pageSize: 7,
-                    }}
-                    rowClassName={(record, index) =>
-                        index % 2 === 0 ? 'table-row-light' : 'table-row-dark'
-                    }
-                />
+                <div className="div-table">
+                    <MenuPenaltyRegistryContainer
+                        period={props.period}
+                        setPeriod={props.setPeriod}
+                    />
+                    <Table
+                        className="penalty-registry"
+                        components={{
+                            body: {
+                                cell: EditableCell,
+                            },
+                        }}
+                        // @ts-ignore
+                        columns={columns}
+                        dataSource={props.tableContent}
+                        bordered
+                        size="small"
+                        pagination={{
+                            position: ['bottomRight'],
+                            responsive: true,
+                            pageSize: 7,
+                        }}
+                        rowClassName={(record, index) =>
+                            index % 2 === 0
+                                ? 'table-row-light'
+                                : 'table-row-dark'
+                        }
+                    />
+                </div>
             </Spin>
         </Form>
     )

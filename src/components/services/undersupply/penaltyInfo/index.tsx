@@ -2,6 +2,7 @@ import React from 'react'
 import { Card } from 'antd'
 import './styles.css'
 import { PenaltyInfoFormPropsType } from 'types'
+import { NavLink } from 'react-router-dom'
 
 function PenaltyInfoForm(props: PenaltyInfoFormPropsType) {
     return (
@@ -11,13 +12,12 @@ function PenaltyInfoForm(props: PenaltyInfoFormPropsType) {
             loading={props.loading}
             title="Реестр штрафов"
             extra={
-                <a
+                <NavLink
                     className="undersupply-penalty-info-href"
-                    onClick={props.onClickHandler}
-                    href="/services/undersupply/penaltyregistry"
+                    to="/services/undersupply/penaltyregistry"
                 >
                     Подробнее
-                </a>
+                </NavLink>
             }
             className="undersupply-penalty-info"
         >

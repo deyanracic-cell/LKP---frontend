@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
-import PenaltyRegistryForm from 'components/undersupply/penaltyRegistry'
+import PenaltyRegistryForm from 'components/services/undersupply/penaltyRegistry'
 import api from 'modules/api'
 import {
     UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER,

@@ -5,7 +5,7 @@ import {
     ShopsType,
     OrderStatusChangeType,
 } from 'types'
-import TableSupplierForm from 'components/undersupply/tableSupplier'
+import TableSupplierForm from 'components/services/undersupply/tableSupplier'
 import UserActionContainer from '../userAction'
 import MenuTableSupplierContainer from '../menuTableSupplier'
 import { notification, Spin } from 'antd'
@@ -16,7 +16,7 @@ import {
 } from 'modules/endpoints'
 import { commonActions, undersupplyActions } from 'redux/actions'
 import { IRootState } from 'redux/reducers/state'
-import moment from 'moment'
+import './styles.css'
 import { useDispatch, useSelector } from 'react-redux'
 
 // @ts-ignore
@@ -438,19 +438,21 @@ function TableSupplierContainer() {
     return (
         <Fragment>
             <Spin size="large" spinning={loading} delay={300}>
-                <MenuTableSupplierContainer
-                    currentSupplier={currentSupplier}
-                    status={status}
-                    startDate={startDate}
-                    endDate={endDate}
-                />
-                <TableSupplierForm
-                    tableContent={tableContent}
-                    actionComposition={actionComposition}
-                    handleSearch={handleSearch}
-                    handleReset={handleReset}
-                    handleActionOnClick={handleActionOnClick}
-                />
+                <div className="div-table">
+                    <MenuTableSupplierContainer
+                        currentSupplier={currentSupplier}
+                        status={status}
+                        startDate={startDate}
+                        endDate={endDate}
+                    />
+                    <TableSupplierForm
+                        tableContent={tableContent}
+                        actionComposition={actionComposition}
+                        handleSearch={handleSearch}
+                        handleReset={handleReset}
+                        handleActionOnClick={handleActionOnClick}
+                    />
+                </div>
                 <UserActionContainer
                     actionVisible={actionVisible}
                     batchParameters={batchParameters}

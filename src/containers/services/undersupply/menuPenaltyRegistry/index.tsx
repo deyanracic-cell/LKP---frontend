@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import MenuPenaltyRegistryForm from 'components/undersupply/menuPenaltyRegistry'
+import MenuPenaltyRegistryForm from 'components/services/undersupply/menuPenaltyRegistry'
 import { MenuPenaltyRegistryContainerPropsType } from 'types'
 
 function MenuPenaltyRegistryContainer(

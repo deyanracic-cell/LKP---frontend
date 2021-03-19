@@ -1,6 +1,7 @@
 import { Input, Button, Modal, Select, Typography } from 'antd'
 import React from 'react'
 import { UserActionFormPropsType } from 'types'
+import './styles.css'
 
 const { Option } = Select
 const { Title } = Typography
@@ -11,7 +12,7 @@ function UserActionForm(props: UserActionFormPropsType) {
         return (
             <Modal
                 className="Action"
-                title="*Заголовок*"
+                title="Выяснение причин"
                 centered
                 visible={props.actionVisible}
                 footer={[
@@ -35,7 +36,7 @@ function UserActionForm(props: UserActionFormPropsType) {
             >
                 <Title level={5}>Применить для</Title>
                 <Select
-                    style={{ width: '60%' }}
+                    className="select-batchParameters"
                     placeholder="Укажите операцию"
                     value={props.batchParameterValue}
                     onChange={(value) => {
@@ -53,7 +54,7 @@ function UserActionForm(props: UserActionFormPropsType) {
         return (
             <Modal
                 className="Action"
-                title="*Заголовок*"
+                title="Подтвердить/оспорить недопоставку"
                 centered
                 visible={props.actionVisible}
                 footer={[
@@ -78,8 +79,8 @@ function UserActionForm(props: UserActionFormPropsType) {
             >
                 <Title level={5}>Причина недопоставки</Title>
                 <Select
+                    className="select-reason"
                     showSearch
-                    style={{ width: '100%' }}
                     placeholder="Укажите причину"
                     optionFilterProp="children"
                     filterOption={(input, option) =>
@@ -114,7 +115,7 @@ function UserActionForm(props: UserActionFormPropsType) {
                 <p />
                 <Title level={5}>Применить для</Title>
                 <Select
-                    style={{ width: '60%' }}
+                    className="select-batchParameters"
                     placeholder="Укажите операцию"
                     value={props.batchParameterValue}
                     onChange={(value) => {

@@ -1,4 +1,4 @@
-import TableSupplierParametersForm from 'components/undersupply/menuTableSupplierParameters'
+import TableSupplierParametersForm from 'components/services/undersupply/menuTableSupplierParameters'
 import { useDispatch, useSelector } from 'react-redux'
 import { undersupplyActions } from 'redux/actions'
 import React, { useState } from 'react'

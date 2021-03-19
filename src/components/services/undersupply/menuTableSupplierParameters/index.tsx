@@ -2,6 +2,7 @@ import { Drawer, Form, Button, Col, Row, Select, DatePicker } from 'antd'
 import locale from 'antd/es/date-picker/locale/ru_RU'
 import React from 'react'
 import { ParametersTableSupplierFormPropsType } from 'types'
+import './styles.css'
 
 const { Option } = Select
 
@@ -11,7 +12,7 @@ function TableSupplierParametersForm(
     return (
         <Drawer
             title="Параметры"
-            width={560}
+            width={'25%'}
             onClose={() => {
                 props.setParametersVisible(false)
                 props.setDefaultParameters()
@@ -98,7 +99,7 @@ function TableSupplierParametersForm(
                     <Col span={24}>
                         <Form.Item name="period" label="Период поступления">
                             <DatePicker.RangePicker
-                                style={{ width: '100%' }}
+                                className="range-picker"
                                 format="DD.MM.YYYY"
                                 locale={locale}
                                 // @ts-ignore
@@ -113,13 +114,13 @@ function TableSupplierParametersForm(
                 </Row>
                 <Row gutter={16}>
                     <Col span={24}>
-                        <div style={{ textAlign: 'right' }}>
+                        <div className="div-button">
                             <Button
+                                className="button-cancel"
                                 onClick={() => {
                                     props.setParametersVisible(false)
                                     props.setDefaultParameters()
                                 }}
-                                style={{ marginRight: 8 }}
                             >
                                 Закрыть
                             </Button>

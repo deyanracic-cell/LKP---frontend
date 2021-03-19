@@ -2,6 +2,7 @@ import { Drawer, Form, Button, Col, Row, DatePicker } from 'antd'
 import locale from 'antd/es/date-picker/locale/ru_RU'
 import React from 'react'
 import { ParametersPenaltyRegistryFormPropsType } from 'types'
+import './styles.css'
 
 function ParametersPenaltyRegistryForm(
     props: ParametersPenaltyRegistryFormPropsType
@@ -9,7 +10,7 @@ function ParametersPenaltyRegistryForm(
     return (
         <Drawer
             title="Параметры"
-            width={560}
+            width={'25%'}
             onClose={() => {
                 props.setParametersVisible(false)
                 props.setDefaultParameters()
@@ -31,8 +32,8 @@ function ParametersPenaltyRegistryForm(
                     <Col span={24}>
                         <Form.Item name="period" label="Период">
                             <DatePicker.RangePicker
+                                className="range-picker"
                                 picker="month"
-                                style={{ width: '100%' }}
                                 format="DD.MM.YYYY"
                                 locale={locale}
                                 // @ts-ignore
@@ -46,13 +47,13 @@ function ParametersPenaltyRegistryForm(
                 </Row>
                 <Row gutter={16}>
                     <Col span={24}>
-                        <div style={{ textAlign: 'right' }}>
+                        <div className="div-button">
                             <Button
+                                className="button-cancel"
                                 onClick={() => {
                                     props.setParametersVisible(false)
                                     props.setDefaultParameters()
                                 }}
-                                style={{ marginRight: 8 }}
                             >
                                 Закрыть
                             </Button>

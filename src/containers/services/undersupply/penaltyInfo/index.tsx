@@ -1,13 +1,11 @@
 import React, { Fragment, useEffect, useState } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
+import { useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
 import api from 'modules/api'
 import { UNDERSUPPLY_PENALTY_INFORMATION_SUPPLIER } from 'modules/endpoints'
-import PenaltyInfoForm from 'components/undersupply/penaltyInfo'
-import { servicesActions } from 'redux/actions'
+import PenaltyInfoForm from 'components/services/undersupply/penaltyInfo'
 
 function PenaltyInfoContainer() {
-    const dispatch = useDispatch()
     const currentSupplier = useSelector(
         (state: IRootState) => state.user.current_supplier
     )
@@ -55,18 +53,10 @@ function PenaltyInfoContainer() {
             })
     }
 
-    function onClickHandler() {
-        // dispatch(servicesActions.setPenaltyRegistryVisible(true))
-    }
-
     return (
         <Fragment>
             {currentSupplier.value && (
-                <PenaltyInfoForm
-                    penaltyInfo={penaltyInfo}
-                    loading={loading}
-                    onClickHandler={onClickHandler}
-                />
+                <PenaltyInfoForm penaltyInfo={penaltyInfo} loading={loading} />
             )}
         </Fragment>
     )

@@ -308,7 +308,6 @@ export type PenaltyInfoFormPropsType = {
         pureServiceLevel: string
     }
     loading: boolean
-    onClickHandler: () => void
 }
 
 export type PenaltyRegistrySupplierTableContentType = {

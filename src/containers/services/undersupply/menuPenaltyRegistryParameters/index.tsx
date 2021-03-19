@@ -1,4 +1,4 @@
-import ParametersPenaltyRegistryForm from 'components/undersupply/menuPenaltyRegistryParameters'
+import ParametersPenaltyRegistryForm from 'components/services/undersupply/menuPenaltyRegistryParameters'
 import React, { useState } from 'react'
 import { Form } from 'antd'
 import { DateType, ParametersPenaltyRegistryContainerPropsType } from 'types'
