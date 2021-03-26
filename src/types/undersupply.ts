@@ -340,6 +340,12 @@ export type PenaltyRegistrySupplierTableContentApiType = {
     pureServiceLevel: { id: string; value: number }
 }
 
+export type BatchParametersApiType = {
+    quantityOfGoods: number
+    quantityOfShops: number
+    quantityOfDocuments: number
+}
+
 export type TypePaymentOptions = {
     id: string
     value: string

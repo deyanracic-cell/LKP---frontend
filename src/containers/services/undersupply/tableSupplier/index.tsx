@@ -3,21 +3,22 @@ import 'antd/dist/antd.css'
 import {
     UndersupplyTableContentType,
     ShopsType,
-    OrderStatusChangeType,
+    BatchParametersApiType,
 } from 'types'
 import TableSupplierForm from 'components/services/undersupply/tableSupplier'
 import UserActionContainer from '../userAction'
 import MenuTableSupplierContainer from '../menuTableSupplier'
-import { notification, Spin } from 'antd'
-import api from 'modules/api'
+import { Spin } from 'antd'
 import {
-    UNDERSUPPLY_BATCH_PARAMETRS,
+    UNDERSUPPLY_BATCH_PARAMETERS,
     UNDERSUPPLY_CHANGE_ORDER_STATUS,
 } from 'modules/endpoints'
 import { commonActions, undersupplyActions } from 'redux/actions'
 import { IRootState } from 'redux/reducers/state'
 import './styles.css'
 import { useDispatch, useSelector } from 'react-redux'
+import { useFetch } from 'hooks'
+import { checkFetchResponse, openNotification } from 'modules/common'
 
 // @ts-ignore
 // import Highlighter from 'react-highlight-words'
@@ -50,11 +51,21 @@ function TableSupplierContainer() {
     const [batchParameters, setActionBatchParameters] = useState(
         defaultBatchParameters()
     )
+    const [batchParameter, setBatchParameter] = useState('')
     const [rowProps, setRowProps] = useState({} as UndersupplyTableContentType)
 
     const [actionComposition, setActionComposition] = useState([] as string[])
     const [searchText, setSearchText] = useState('')
     const [searchedColumn, setSearchedColumn] = useState('')
+
+    const {
+        response: batchParametersResponse,
+        performFetch: batchParametersPerformFetch,
+    } = useFetch(UNDERSUPPLY_BATCH_PARAMETERS)
+    const {
+        response: changeOrderStatusResponse,
+        performFetch: changeOrderStatusPerformFetch,
+    } = useFetch(UNDERSUPPLY_CHANGE_ORDER_STATUS)
 
     useEffect(() => {
         // TODO: перенести получение (помещение в редакс) магазинов во что-нибудь "общее"
@@ -92,6 +103,30 @@ function TableSupplierContainer() {
         }
     }, [tableContent]) // status.id
 
+    useEffect(() => {
+        const checkResult = checkFetchResponse(batchParametersResponse)
+        if (checkResult.loading) return
+        if (checkResult.error) {
+            openNotification('error', 'Ошибка', checkResult.message)
+            return
+        }
+        if (checkResult.data === undefined) return
+        getBatchParameters(checkResult.data)
+    }, [batchParametersResponse])
+
+    useEffect(() => {
+        const checkResult = checkFetchResponse(changeOrderStatusResponse)
+        if (checkResult.loading) return
+        if (checkResult.error) {
+            dispatch(undersupplyActions.loading(false))
+            openNotification('error', 'Ошибка', checkResult.message)
+            return
+        }
+        if (checkResult.data === undefined) return
+        changeOrderStatus()
+        dispatch(undersupplyActions.loading(false))
+    }, [changeOrderStatusResponse])
+
     function defaultBatchParameters() {
         return [
             {
@@ -101,70 +136,58 @@ function TableSupplierContainer() {
         ]
     }
 
-    function setBatchParameters(
-        orderNumber: string,
-        orderDate: string,
-        nomenclatureCode: string,
-        orderStatus: string,
-        receiptDate: string,
-        periodStart: string,
-        periodEnd: string
-    ) {
-        getBatchParameters(
-            orderNumber,
-            orderDate,
-            nomenclatureCode,
-            orderStatus,
-            receiptDate,
-            periodStart,
-            periodEnd
-        ).then((batchParameters) => setActionBatchParameters(batchParameters))
+    const changeOrderStatus = () => {
+        if (batchParameter === 'default') {
+            const newTableContent = tableContent.filter(
+                (el: UndersupplyTableContentType) => el.key !== rowProps.key
+            )
+            dispatch(undersupplyActions.loadTableContent(newTableContent))
+        } else if (batchParameter === 'document') {
+            const newTableContent = tableContent.filter(
+                (el: UndersupplyTableContentType) =>
+                    !(
+                        el.orderNumber === rowProps.orderNumber &&
+                        el.orderDate === rowProps.orderDate
+                    )
+            )
+            dispatch(undersupplyActions.loadTableContent(newTableContent))
+        } else if (
+            batchParameter === 'shops' ||
+            batchParameter === 'allDocuments'
+        ) {
+            const newTableContent = tableContent.filter(
+                (el: UndersupplyTableContentType) =>
+                    !(
+                        el.code === rowProps.code &&
+                        el.receiptDatePlan === rowProps.receiptDatePlan
+                    )
+            )
+            dispatch(undersupplyActions.loadTableContent(newTableContent))
+        }
     }
 
-    async function getBatchParameters(
-        orderNumber: string,
-        orderDate: string,
-        nomenclatureCode: string,
-        orderStatus: string,
-        receiptDate: string,
-        periodStart: string,
-        periodEnd: string
-    ) {
+    const getBatchParameters = (data: BatchParametersApiType | undefined) => {
         let batchParameters = defaultBatchParameters()
-        let param = []
-        param.push()
-        await api
-            .fetch(UNDERSUPPLY_BATCH_PARAMETRS, [
-                orderNumber,
-                orderDate,
-                nomenclatureCode,
-                orderStatus,
-                receiptDate,
-                periodStart,
-                periodEnd,
-            ])
-            .then((resp) => {
-                if (resp.data.quantityOfGoods > 1) {
-                    batchParameters.push({
-                        id: 'document',
-                        value: 'всех товаров текущего заказа',
-                    })
-                }
-                if (resp.data.quantityOfShops > 1) {
-                    batchParameters.push({
-                        id: 'shops',
-                        value: 'всех магазинов',
-                    })
-                }
-                if (resp.data.quantityOfDocuments > 1) {
-                    batchParameters.push({
-                        id: 'allDocuments',
-                        value: 'текущего товара во всех заказа',
-                    })
-                }
+        if (data === undefined) return
+        if (data.quantityOfGoods > 1) {
+            batchParameters.push({
+                id: 'document',
+                value: 'всех товаров текущего заказа',
             })
-            .catch(() => {})
-        return batchParameters
+        }
+        if (data.quantityOfShops > 1) {
+            batchParameters.push({
+                id: 'shops',
+                value: 'всех магазинов',
+            })
+        }
+        if (data.quantityOfDocuments > 1) {
+            batchParameters.push({
+                id: 'allDocuments',
+                value: 'текущего товара во всех заказа',
+            })
+        }
+        setActionBatchParameters(batchParameters)
     }
 
     const getOrderStatus = () => {
@@ -184,12 +207,13 @@ function TableSupplierContainer() {
     }
 
     const handleUserAction = (
-        batchParameter: string,
+        bParameter: string,
         reason: string,
         comment: string
     ) => {
+        setBatchParameter(bParameter)
         const orderStatus = getOrderStatus()
-        switch (batchParameter) {
+        switch (bParameter) {
             case 'default':
                 changeOrderStatusDefault(reason, comment, orderStatus)
                 break
@@ -208,15 +232,15 @@ function TableSupplierContainer() {
     const orderStatusRequestStructure = () => {
         return {
             feature: '',
-            supplierCode: '',
+            supplierCode: currentSupplier.id,
             orderNumber: '',
             orderDate: '',
             shopCode: '',
             productCode: '',
             receiptDate: '',
-            currentOrderStatus: '',
-            periodStart: '',
-            periodEnd: '',
+            currentOrderStatus: status.id,
+            periodStart: '01.01.0001',
+            periodEnd: '01.01.0001',
             orderStatus: '',
             reasonCode: '',
             comment: '',
@@ -231,32 +255,20 @@ function TableSupplierContainer() {
         const shop: ShopsType | undefined = shops.find(
             (el: ShopsType) => el.value === rowProps.shop
         )
-        const row: UndersupplyTableContentType | undefined = tableContent.find(
-            (el: UndersupplyTableContentType) => el.key === rowProps.key
-        )
-        if (row === undefined || shop === undefined) return
+        if (shop === undefined) return
 
         const requestData = orderStatusRequestStructure()
-        requestData.orderNumber = row.orderNumber
-        requestData.orderDate = row.orderDate
+        requestData.orderNumber = rowProps.orderNumber
+        requestData.orderDate = rowProps.orderDate
         requestData.shopCode = shop.id
-        requestData.productCode = row.code
+        requestData.productCode = rowProps.code
         requestData.orderStatus = orderStatus
         requestData.reasonCode = reasonId
         requestData.comment = comment
 
-        changeOrderStatus(requestData).then((success) => {
-            if (success) {
-                const rowIndex = tableContent.indexOf(row)
-                const newTableContent =
-                    rowIndex === 0
-                        ? tableContent.slice(1)
-                        : [
-                              ...tableContent.slice(0, rowIndex),
-                              ...tableContent.slice(rowIndex + 1),
-                          ]
-                dispatch(undersupplyActions.loadTableContent(newTableContent))
-            }
+        dispatch(undersupplyActions.loading(true))
+        changeOrderStatusPerformFetch({
+            data: requestData,
         })
     }
 
@@ -265,32 +277,17 @@ function TableSupplierContainer() {
         comment: string,
         orderStatus: string
     ) => {
-        const row: UndersupplyTableContentType | undefined = tableContent.find(
-            (el: UndersupplyTableContentType) => el.key === rowProps.key
-        )
-        if (row === undefined) return
-
         const requestData = orderStatusRequestStructure()
         requestData.feature = 'shops'
-        requestData.supplierCode = '224'
-        requestData.productCode = row.code
-        requestData.receiptDate = row.receiptDatePlan
-        requestData.currentOrderStatus = 'undersupply'
+        requestData.productCode = rowProps.code
+        requestData.receiptDate = rowProps.receiptDatePlan
         requestData.orderStatus = orderStatus
         requestData.reasonCode = reasonId
         requestData.comment = comment
 
-        changeOrderStatus(requestData).then((success) => {
-            if (success) {
-                const newTableContent = tableContent.filter(
-                    (el: UndersupplyTableContentType) =>
-                        !(
-                            el.code === row.code &&
-                            el.receiptDatePlan === row.receiptDatePlan
-                        )
-                )
-                dispatch(undersupplyActions.loadTableContent(newTableContent))
-            }
+        dispatch(undersupplyActions.loading(true))
+        changeOrderStatusPerformFetch({
+            data: requestData,
         })
     }
 
@@ -302,56 +299,21 @@ function TableSupplierContainer() {
         const shop: ShopsType | undefined = shops.find(
             (el: ShopsType) => el.value === rowProps.shop
         )
-        const row: UndersupplyTableContentType | undefined = tableContent.find(
-            (el: UndersupplyTableContentType) => el.key === rowProps.key
-        )
-        if (row === undefined || shop === undefined) return
+        if (shop === undefined) return
 
         const requestData = orderStatusRequestStructure()
         requestData.feature = 'document'
-        requestData.supplierCode = '224'
-        requestData.orderNumber = row.orderNumber
-        requestData.orderDate = row.orderDate
-        requestData.shopCode = shop.id
-        requestData.receiptDate = row.receiptDatePlan
-        requestData.currentOrderStatus = 'undersupply'
-        requestData.periodStart = '01.01.0001'
-        requestData.periodEnd = '01.01.0001'
+        requestData.orderNumber = rowProps.orderNumber
+        requestData.orderDate = rowProps.orderDate
+        requestData.receiptDate = rowProps.receiptDatePlan
         requestData.orderStatus = orderStatus
         requestData.reasonCode = reasonId
         requestData.comment = comment
 
-        changeOrderStatus(requestData).then((success) => {
-            if (success) {
-                const newTableContent = tableContent.filter(
-                    (el: UndersupplyTableContentType) =>
-                        !(
-                            el.orderNumber === row.orderNumber &&
-                            el.orderDate === row.orderDate
-                        )
-                )
-                dispatch(undersupplyActions.loadTableContent(newTableContent))
-            }
-        })
-    }
-
-    async function changeOrderStatus(data: OrderStatusChangeType) {
         dispatch(undersupplyActions.loading(true))
-        let success = true
-        await api
-            .fetch(UNDERSUPPLY_CHANGE_ORDER_STATUS, [], data)
-            .then((resp) => {
-                if (resp.resultCode === 1) {
-                    success = false
-                    openNotification('error', 'Ошибка', resp.messages)
-                }
-                dispatch(undersupplyActions.loading(false))
-            })
-            .catch((resp) => {
-                success = false
-                dispatch(undersupplyActions.loading(false))
-            })
-        return success
+        changeOrderStatusPerformFetch({
+            data: requestData,
+        })
     }
 
     const changeOrderStatusAllDocuments = (
@@ -359,46 +321,19 @@ function TableSupplierContainer() {
         comment: string,
         orderStatus: string
     ) => {
-        const row: UndersupplyTableContentType | undefined = tableContent.find(
-            (el: UndersupplyTableContentType) => el.key === rowProps.key
-        )
-        if (row === undefined) return
-
         const requestData = orderStatusRequestStructure()
         requestData.feature = 'allDocuments'
-        requestData.supplierCode = '224'
-        requestData.productCode = row.code
-        requestData.receiptDate = row.receiptDatePlan
-        requestData.currentOrderStatus = 'undersupply'
-        requestData.periodStart = '01.01.0001'
-        requestData.periodEnd = '01.01.0001'
+        requestData.productCode = rowProps.code
+        requestData.receiptDate = rowProps.receiptDatePlan
+        requestData.periodStart = startDate.dateString
+        requestData.periodEnd = endDate.dateString
         requestData.orderStatus = orderStatus
         requestData.reasonCode = reasonId
         requestData.comment = comment
 
-        changeOrderStatus(requestData).then((success) => {
-            if (success) {
-                const newTableContent = tableContent.filter(
-                    (el: UndersupplyTableContentType) =>
-                        !(
-                            el.code === row.code &&
-                            el.receiptDatePlan === row.receiptDatePlan
-                        )
-                )
-                dispatch(undersupplyActions.loadTableContent(newTableContent))
-            }
-        })
-    }
-
-    const openNotification = (
-        type: string,
-        message: string,
-        description: string
-    ) => {
-        // @ts-ignore
-        notification[type]({
-            message: message,
-            description: description,
+        dispatch(undersupplyActions.loading(true))
+        changeOrderStatusPerformFetch({
+            data: requestData,
         })
     }
 
@@ -421,15 +356,17 @@ function TableSupplierContainer() {
         row: UndersupplyTableContentType,
         type: string
     ) => {
-        setBatchParameters(
-            row.orderNumber,
-            row.orderDate,
-            row.code,
-            status.id,
-            row.receiptDatePlan,
-            startDate.dateString,
-            endDate.dateString
-        )
+        batchParametersPerformFetch({
+            parameters: [
+                row.orderNumber,
+                row.orderDate,
+                row.code,
+                status.id,
+                row.receiptDatePlan,
+                startDate.dateString,
+                endDate.dateString,
+            ],
+        })
         setActionType(type)
         setActionVisible(true)
         setRowProps(row)

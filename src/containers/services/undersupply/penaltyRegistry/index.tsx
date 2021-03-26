@@ -18,6 +18,8 @@ import { uuidv4 } from 'modules/undersupply'
 import { Form, message } from 'antd'
 import { commonActions, servicesActions } from 'redux/actions'
 import moment from 'moment'
+import { useFetch } from 'hooks'
+import { checkFetchResponse, openNotification } from 'modules/common'
 
 const defaultPeriod = () => {
     const startYear = moment().startOf('year')
@@ -54,32 +56,93 @@ function PenaltyRegistryContainer(props: any) {
     const [loading, setLoading] = useState(false)
     const [searchText, setSearchText] = useState('')
     const [searchedColumn, setSearchedColumn] = useState('')
+    const [changeProps, setChangeProps] = useState({
+        recordKey: '',
+        value: '',
+    } as {
+        recordKey: React.Key
+        value: string
+    })
+    const {
+        response: penaltyRegistryResponse,
+        performFetch: penaltyRegistryPerformFetch,
+    } = useFetch(UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER)
+    const {
+        response: paymentOptionsResponse,
+        performFetch: paymentOptionsPerformFetch,
+    } = useFetch(UNDERSUPPLY_PENALTY_SUPPLIER_PAYMENT_OPTIONS)
+    const {
+        response: penaltyRegistrySaveResponse,
+        performFetch: penaltyRegistrySavePerformFetch,
+    } = useFetch(UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_SAVE)
     const [form] = Form.useForm()
 
     useEffect(() => {
-        setPenaltyRegistry()
-    }, [
-        currentSupplier.id,
-        period.startDate.dateString,
-        period.endDate.dateString,
-    ])
+        getPenaltyRegistry()
+    }, [currentSupplier.id, period])
 
     useEffect(() => {
         // TODO: перенести получение (помещение в редакс) сегментов во что-нибудь "общее"
         dispatch(commonActions.getSegments())
-        getPaymentOptions().then((result) => setPaymentOptions(result))
+        paymentOptionsPerformFetch({ parameters: [] })
     }, [])
+
+    useEffect(() => {
+        const checkResult = checkFetchResponse(penaltyRegistryResponse)
+        if (checkResult.loading) return
+        if (checkResult.error) {
+            setLoading(false)
+            openNotification('error', 'Ошибка', checkResult.message)
+            return
+        }
+        if (checkResult.data === undefined) return
+        setPenaltyRegistry(checkResult.data)
+        setLoading(false)
+    }, [penaltyRegistryResponse])
+
+    useEffect(() => {
+        const checkResult = checkFetchResponse(paymentOptionsResponse)
+        if (checkResult.loading) return
+        if (checkResult.error) {
+            openNotification('error', 'Ошибка', checkResult.message)
+            return
+        }
+        if (checkResult.data === undefined) return
+        setPaymentOptions(checkResult.data)
+    }, [paymentOptionsResponse])
+
+    useEffect(() => {
+        const checkResult = checkFetchResponse(penaltyRegistrySaveResponse)
+        if (checkResult.loading) return
+        if (checkResult.error) {
+            openNotification('error', 'Ошибка', checkResult.message)
+            return
+        }
+        if (checkResult.data === undefined) return
+        const newData = [...tableContent]
+        const index = newData.findIndex(
+            (item) => changeProps.recordKey === item.key
+        )
+        if (index > -1) {
+            const item = newData[index]
+            item.supplierSolution = changeProps.value
+            newData.splice(index, 1, item)
+            setTableContent(newData)
+        }
+    }, [penaltyRegistrySaveResponse])
 
     const isEditing = (record: PenaltyRegistrySupplierTableContentType) =>
         record.managerSolution === 'На рассмотрении'
 
-    function setPenaltyRegistry() {
+    function getPenaltyRegistry() {
         if (currentSupplier.id !== '') {
             setLoading(true)
-            getPenaltyRegistry().then((result) => {
-                setTableContent(result)
-                fillFormInitialValues(result)
-                setLoading(false)
+            penaltyRegistryPerformFetch({
+                parameters: [
+                    currentSupplier.id,
+                    period.startDate.dateString,
+                    period.endDate.dateString,
+                ],
             })
         } else {
             setTableContent([])
@@ -102,70 +165,29 @@ function PenaltyRegistryContainer(props: any) {
         form.setFieldsValue(formInitialValues)
     }
 
-    async function getPaymentOptions() {
-        let result: TypePaymentOptions[] = []
-        await api
-            .fetch(UNDERSUPPLY_PENALTY_SUPPLIER_PAYMENT_OPTIONS)
-            .then((resp) => {
-                if (resp.resultCode === 0) {
-                    resp.data.forEach((element: TypePaymentOptions) => {
-                        result.push({
-                            id: element.id,
-                            value: element.value,
-                        })
-                    })
-                } else {
-                    message.error(resp.messages.toString())
-                }
-                return result
-            })
-            .catch((e) => {
-                message.error(e)
-            })
-        return result
-    }
-
-    async function getPenaltyRegistry() {
+    const setPenaltyRegistry = (
+        data: PenaltyRegistrySupplierTableContentApiType[] | undefined
+    ) => {
         let result: PenaltyRegistrySupplierTableContentType[] = []
-        await api
-            .fetch(UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER, [
-                currentSupplier.id,
-                period.startDate.dateString,
-                period.endDate.dateString,
-            ])
-            .then((resp) => {
-                if (resp.resultCode === 0) {
-                    resp.data.forEach(
-                        (
-                            element: PenaltyRegistrySupplierTableContentApiType
-                        ) => {
-                            result.push({
-                                key: uuidv4(),
-                                date: element.date.value,
-                                segment: element.segment.value,
-                                serviceLevel: element.pureServiceLevel.value,
-                                quantity: element.undersupplyQuantity.value,
-                                sum: element.undersupplySum.value,
-                                penaltyPercentage:
-                                    element.penaltyPercentage.value,
-                                penaltySum: element.undersupplySum.value,
-                                managerSolution: element.managerSolution.value,
-                                amountToPay: element.amountToPay.value,
-                                comment: element.comment.value,
-                                supplierSolution:
-                                    element.supplierSolution.value,
-                            })
-                        }
-                    )
-                } else {
-                    message.error(resp.messages.toString())
-                }
-                return result
+        if (data === undefined) return
+        data.forEach((element: PenaltyRegistrySupplierTableContentApiType) => {
+            result.push({
+                key: uuidv4(),
+                date: element.date.value,
+                segment: element.segment.value,
+                serviceLevel: element.pureServiceLevel.value,
+                quantity: element.undersupplyQuantity.value,
+                sum: element.undersupplySum.value,
+                penaltyPercentage: element.penaltyPercentage.value,
+                penaltySum: element.undersupplySum.value,
+                managerSolution: element.managerSolution.value,
+                amountToPay: element.amountToPay.value,
+                comment: element.comment.value,
+                supplierSolution: element.supplierSolution.value,
             })
-            .catch((e) => {
-                message.error(e)
-            })
-        return result
+        })
+        setTableContent(result)
+        fillFormInitialValues(result)
     }
 
     const handleSearch = (
@@ -200,10 +222,11 @@ function PenaltyRegistryContainer(props: any) {
                 segment: segment.id,
                 supplierSolution: value,
             })
-
-            changeSupplierSolution(requestData).then((success) => {
-                if (success) saveSupplierSolution(record.key, value)
-            })
+            penaltyRegistrySavePerformFetch({ data: requestData })
+            setChangeProps({ recordKey: record.key, value: value })
+            // changeSupplierSolution(requestData).then((success) => {
+            //     if (success) saveSupplierSolution(record.key, value)
+            // })
         }
     }
 

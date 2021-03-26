@@ -7,9 +7,9 @@ export const AUTH_REFRESH_TOKEN = 'auth/tokenrefresh'
 export const HOME_TEST = 'home/test'
 export const HOME_TEST2 = 'home/test2'
 export const UNDERSUPPLY_TABLE_CONTENT =
-    'comm/undersupply/supplier/tableComposition'
+    'comm/undersupply/supplier/tablecomposition'
 export const UNDERSUPPLY_REASONS = 'comm/undersupply/reason/all'
-export const UNDERSUPPLY_BATCH_PARAMETRS =
+export const UNDERSUPPLY_BATCH_PARAMETERS =
     'comm/undersupply/operations/batch/parameters'
 export const UNDERSUPPLY_CHANGE_ORDER_STATUS = 'comm/undersupply/order/status'
 export const UNDERSUPPLY_EXCEL_UPLOAD = '/comm/undersupply/excel'
@@ -22,7 +22,7 @@ export const UNDERSUPPLY_PENALTY_INFORMATION_SUPPLIER =
 export const UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER =
     '/comm/undersupply/penalty/registry/supplier'
 export const UNDERSUPPLY_PENALTY_SUPPLIER_PAYMENT_OPTIONS =
-    '/comm/undersupply/penalty/supplier/paymentOptions'
+    '/comm/undersupply/penalty/supplier/paymentoptions'
 export const UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_SAVE = ''
 export const COMMON_SEGMENTS = '/comm/core/segments'
 
@@ -66,7 +66,7 @@ export const ENDPOINTS: IEndpoints = {
     //---------------------------------------------------------
     //Undersupply
     [UNDERSUPPLY_TABLE_CONTENT]: {
-        uri: '/comm/undersupply/supplier/tableComposition',
+        uri: '/comm/undersupply/supplier/tablecomposition',
         method: 'GET',
         parameters: ['supplierCode', 'orderStatus'],
     },
@@ -75,7 +75,7 @@ export const ENDPOINTS: IEndpoints = {
         method: 'GET',
         parameters: [],
     },
-    [UNDERSUPPLY_BATCH_PARAMETRS]: {
+    [UNDERSUPPLY_BATCH_PARAMETERS]: {
         uri: '/comm/undersupply/operations/batch/parameters',
         method: 'GET',
         parameters: [
@@ -121,7 +121,7 @@ export const ENDPOINTS: IEndpoints = {
         parameters: ['supplierCode', 'periodStart', 'periodEnd'],
     },
     [UNDERSUPPLY_PENALTY_SUPPLIER_PAYMENT_OPTIONS]: {
-        uri: '/comm/undersupply/penalty/supplier/paymentOptions',
+        uri: '/comm/undersupply/penalty/supplier/paymentoptions',
         method: 'GET',
         parameters: [],
     },
