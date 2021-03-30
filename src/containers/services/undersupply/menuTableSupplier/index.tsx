@@ -1,7 +1,6 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import MenuForm from 'components/services/undersupply/menuTableSupplier'
 import { message } from 'antd'
-import api from 'modules/api'
 import {
     UNDERSUPPLY_EXCEL_SUPPLIER_DOWNLOAD,
     UNDERSUPPLY_EXCEL_UPLOAD,
@@ -13,6 +12,40 @@ import {
     UploadCustomRequestType,
 } from 'types'
 import { NavLink } from 'react-router-dom'
+import { useFetch } from 'hooks'
+import { checkFetchResponse, openNotification } from 'modules/common'
+
+const excelMimeTypes = [
+    'application/vnd.ms-excel',
+    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+]
+
+const base64ToBlob = (b64Data: string, contentType = '', sliceSize = 512) => {
+    const byteCharacters = atob(b64Data)
+    const byteArrays = []
+
+    for (let offset = 0; offset < byteCharacters.length; offset += sliceSize) {
+        const slice = byteCharacters.slice(offset, offset + sliceSize)
+
+        const byteNumbers = new Array(slice.length)
+        for (let i = 0; i < slice.length; i++) {
+            byteNumbers[i] = slice.charCodeAt(i)
+        }
+
+        const byteArray = new Uint8Array(byteNumbers)
+        byteArrays.push(byteArray)
+    }
+    return new Blob(byteArrays, { type: contentType })
+}
+
+const fileToBase64 = async (file: any) =>
+    new Promise((resolve, reject) => {
+        const reader = new FileReader()
+        reader.readAsDataURL(file)
+        reader.onload = () => resolve(reader.result)
+        reader.onerror = (error) => reject(error)
+        return reader
+    })
 
 function MenuTableSupplierContainer(
     props: MenuTableSupplierContainerPropsType
@@ -20,10 +53,47 @@ function MenuTableSupplierContainer(
     const dispatch = useDispatch()
     const [parametersVisible, setParametersVisible] = useState(false)
 
-    const excelMimeTypes = [
-        'application/vnd.ms-excel',
-        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-    ]
+    const {
+        response: excelDownloadResponse,
+        performFetch: excelDownloadPerformFetch,
+    } = useFetch(UNDERSUPPLY_EXCEL_SUPPLIER_DOWNLOAD)
+    const {
+        response: excelUploadResponse,
+        performFetch: excelUploadPerformFetch,
+    } = useFetch(UNDERSUPPLY_EXCEL_UPLOAD)
+
+    useEffect(() => {
+        const checkResult = checkFetchResponse(excelDownloadResponse)
+        if (checkResult.loading) return
+        if (checkResult.error) {
+            dispatch(undersupplyActions.loading(false))
+            openNotification('error', 'Ошибка', checkResult.message)
+            return
+        }
+        if (checkResult.data === undefined) return
+        downloadExcel(checkResult.data)
+        dispatch(undersupplyActions.loading(false))
+    }, [excelDownloadResponse])
+
+    useEffect(() => {
+        const checkResult = checkFetchResponse(excelUploadResponse)
+        if (checkResult.loading) return
+        if (checkResult.error) {
+            dispatch(undersupplyActions.loading(false))
+            openNotification('error', 'Ошибка', checkResult.message)
+            return
+        }
+        if (checkResult.data === undefined) return
+        dispatch(
+            undersupplyActions.getTableContent({
+                supplierCode: props.currentSupplier.id,
+                orderStatus: props.status.id,
+                startDate: props.startDate.dateString,
+                endDate: props.endDate.dateString,
+            })
+        )
+        dispatch(undersupplyActions.loading(false))
+    }, [excelUploadResponse])
 
     const handleClick = (event: any) => {
         //console.log('click ', e.key);
@@ -33,46 +103,21 @@ function MenuTableSupplierContainer(
                 setParametersVisible(true)
                 break
             case 'excelDownload':
-                downloadExcel()
+                dispatch(undersupplyActions.loading(true))
+                excelDownloadPerformFetch({
+                    parameters: [
+                        props.status.id,
+                        props.currentSupplier.id,
+                        'null',
+                        'null',
+                        'null',
+                        'null',
+                    ],
+                })
                 break
             default:
                 break
         }
-    }
-
-    const fileToBase64 = async (file: any) =>
-        new Promise((resolve, reject) => {
-            const reader = new FileReader()
-            reader.readAsDataURL(file)
-            reader.onload = () => resolve(reader.result)
-            reader.onerror = (error) => reject(error)
-            return reader
-        })
-
-    const base64ToBlob = (
-        b64Data: string,
-        contentType = '',
-        sliceSize = 512
-    ) => {
-        const byteCharacters = atob(b64Data)
-        const byteArrays = []
-
-        for (
-            let offset = 0;
-            offset < byteCharacters.length;
-            offset += sliceSize
-        ) {
-            const slice = byteCharacters.slice(offset, offset + sliceSize)
-
-            const byteNumbers = new Array(slice.length)
-            for (let i = 0; i < slice.length; i++) {
-                byteNumbers[i] = slice.charCodeAt(i)
-            }
-
-            const byteArray = new Uint8Array(byteNumbers)
-            byteArrays.push(byteArray)
-        }
-        return new Blob(byteArrays, { type: contentType })
     }
 
     const beforeUpload = (file: any) => {
@@ -87,39 +132,15 @@ function MenuTableSupplierContainer(
         info.fileList.length = 0
     }
 
-    const downloadExcel = async () => {
-        const parameters = [
-            props.status.id,
-            props.currentSupplier.id,
-            'null',
-            'null',
-            'null',
-            'null',
-        ]
-        dispatch(undersupplyActions.loading(true))
-        await api
-            .fetch(UNDERSUPPLY_EXCEL_SUPPLIER_DOWNLOAD, parameters)
-            .then((resp) => {
-                if (resp.resultCode === 0) {
-                    const blob = base64ToBlob(resp.data, excelMimeTypes[1])
-                    const blobUrl = URL.createObjectURL(blob)
-                    const link: any = document.getElementById(
-                        'undersupplyDownloadExcel'
-                    )
-                    if (link === null) return
-                    link.href = blobUrl
-                    link.download = `Недопоставки_${props.currentSupplier.value}.xlsx`
-                    link.click()
-                    URL.revokeObjectURL(blobUrl)
-                } else {
-                    message.error(resp.messages.toString())
-                }
-                dispatch(undersupplyActions.loading(false))
-            })
-            .catch((e) => {
-                dispatch(undersupplyActions.loading(false))
-                message.error(e)
-            })
+    const downloadExcel = (data: string) => {
+        const blob = base64ToBlob(data, excelMimeTypes[1])
+        const blobUrl = URL.createObjectURL(blob)
+        const link: any = document.getElementById('undersupplyDownloadExcel')
+        if (link === null) return
+        link.href = blobUrl
+        link.download = `Недопоставки_${props.currentSupplier.value}.xlsx`
+        link.click()
+        URL.revokeObjectURL(blobUrl)
     }
 
     const uploadExcel = async (options: UploadCustomRequestType) => {
@@ -130,36 +151,17 @@ function MenuTableSupplierContainer(
                 const k = 'base64,'
                 const i = fileBase64.indexOf(k)
                 if (i === -1) return
-                const postParam = {
-                    isSupplier: true,
-                    data: fileBase64.slice(i + k.length),
-                }
                 dispatch(undersupplyActions.loading(true))
-                await api
-                    .fetch(UNDERSUPPLY_EXCEL_UPLOAD, [], postParam)
-                    .then((resp) => {
-                        if (resp.resultCode === 0) {
-                            dispatch(
-                                undersupplyActions.getTableContent({
-                                    supplierCode: props.currentSupplier.id,
-                                    orderStatus: props.status.id,
-                                    startDate: props.startDate.dateString,
-                                    endDate: props.endDate.dateString,
-                                })
-                            )
-                        } else {
-                            dispatch(undersupplyActions.loading(false))
-                            message.error(resp.messages.toString())
-                        }
-                    })
-                    .catch((e) => {
-                        dispatch(undersupplyActions.loading(false))
-                        message.error(e)
-                    })
+                excelUploadPerformFetch({
+                    data: {
+                        isSupplier: true,
+                        data: fileBase64.slice(i + k.length),
+                    },
+                })
             })
             .catch((e) => {
                 dispatch(undersupplyActions.loading(false))
-                message.error(e)
+                openNotification('error', 'Ошибка', e)
             })
     }
 
@@ -173,7 +175,6 @@ function MenuTableSupplierContainer(
                 onChangeUpload={onChangeUpload}
                 uploadExcel={uploadExcel}
                 excelMimeTypes={excelMimeTypes}
-                downloadExcel={downloadExcel}
                 excelSubMenuDisabled={props.status.id !== 'undersupply'}
             />
             <NavLink

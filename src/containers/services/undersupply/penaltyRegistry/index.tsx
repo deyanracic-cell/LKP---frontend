@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
 import PenaltyRegistryForm from 'components/services/undersupply/penaltyRegistry'
-import api from 'modules/api'
 import {
     UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER,
     UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_SAVE,
@@ -224,41 +223,6 @@ function PenaltyRegistryContainer(props: any) {
             })
             penaltyRegistrySavePerformFetch({ data: requestData })
             setChangeProps({ recordKey: record.key, value: value })
-            // changeSupplierSolution(requestData).then((success) => {
-            //     if (success) saveSupplierSolution(record.key, value)
-            // })
-        }
-    }
-
-    async function changeSupplierSolution(requestData: any) {
-        let success = true
-        await api
-            .fetch(UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_SAVE, [], requestData)
-            .then((resp) => {
-                if (resp.resultCode === 1) {
-                    success = false
-                    message.error(resp.messages.toString())
-                }
-            })
-            .catch((e) => {
-                success = false
-                message.error(e)
-            })
-        return success
-    }
-
-    const saveSupplierSolution = async (key: React.Key, value: string) => {
-        try {
-            const newData = [...tableContent]
-            const index = newData.findIndex((item) => key === item.key)
-            if (index > -1) {
-                const item = newData[index]
-                item.supplierSolution = value
-                newData.splice(index, 1, item)
-                setTableContent(newData)
-            }
-        } catch (e) {
-            message.error(e)
         }
     }
 

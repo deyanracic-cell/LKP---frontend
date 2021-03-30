@@ -213,7 +213,6 @@ export type MenuFormPropsType = {
     setParametersVisible: (visible: boolean) => void
     handleClick: (event: any) => void
     excelMimeTypes: string[]
-    downloadExcel: () => void
     excelSubMenuDisabled: boolean
 }
 
