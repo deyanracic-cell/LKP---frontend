@@ -50,7 +50,14 @@ function* setAuthWorker(action: AuthActionsType) {
 
 function* signInWorker(action: AuthActionsType) {
     try {
-        const { data } = yield call(signIn as any, action.payload)
+        const { resultCode, messages, data } = yield call(
+            signIn as any,
+            action.payload
+        )
+        if (resultCode == 1) {
+            message.error('Ошибка при авторизации: ' + messages[0], 4)
+            return
+        }
 
         yield lsSaveToken({ data: data })
         yield put(authActions.setAuthInfo(_.pick(data, authInfo) as IAuth))
