@@ -14,7 +14,7 @@ import {
     SegmentsType,
 } from 'types'
 import { uuidv4 } from 'modules/undersupply'
-import { Form, message } from 'antd'
+import { Form } from 'antd'
 import { commonActions, servicesActions } from 'redux/actions'
 import moment from 'moment'
 import { useFetch } from 'hooks'

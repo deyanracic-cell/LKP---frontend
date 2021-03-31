@@ -88,8 +88,8 @@ function MenuTableSupplierContainer(
             undersupplyActions.getTableContent({
                 supplierCode: props.currentSupplier.id,
                 orderStatus: props.status.id,
-                startDate: props.startDate.dateString,
-                endDate: props.endDate.dateString,
+                startDate: props.period.startDate.dateString,
+                endDate: props.period.endDate.dateString,
             })
         )
         dispatch(undersupplyActions.loading(false))

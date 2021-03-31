@@ -36,12 +36,7 @@ function TableSupplierContainer() {
         (state: IRootState) => state.undersupply.tableContent
     )
     const status = useSelector((state: IRootState) => state.undersupply.status)
-    const startDate = useSelector(
-        (state: IRootState) => state.undersupply.startDate
-    )
-    const endDate = useSelector(
-        (state: IRootState) => state.undersupply.endDate
-    )
+    const period = useSelector((state: IRootState) => state.undersupply.period)
     const loading = useSelector(
         (state: IRootState) => state.undersupply.loading
     )
@@ -86,12 +81,12 @@ function TableSupplierContainer() {
                 undersupplyActions.getTableContent({
                     supplierCode: currentSupplier.id,
                     orderStatus: status.id,
-                    startDate: startDate.dateString,
-                    endDate: endDate.dateString,
+                    startDate: period.startDate.dateString,
+                    endDate: period.endDate.dateString,
                 })
             )
         }
-    }, [currentSupplier.id, status.id, startDate.moment, endDate.moment])
+    }, [currentSupplier.id, status.id, period])
 
     useEffect(() => {
         if (status.id === 'arrivalExpected') {
@@ -325,8 +320,8 @@ function TableSupplierContainer() {
         requestData.feature = 'allDocuments'
         requestData.productCode = rowProps.code
         requestData.receiptDate = rowProps.receiptDatePlan
-        requestData.periodStart = startDate.dateString
-        requestData.periodEnd = endDate.dateString
+        requestData.periodStart = period.startDate.dateString
+        requestData.periodEnd = period.endDate.dateString
         requestData.orderStatus = orderStatus
         requestData.reasonCode = reasonId
         requestData.comment = comment
@@ -363,8 +358,8 @@ function TableSupplierContainer() {
                 row.code,
                 status.id,
                 row.receiptDatePlan,
-                startDate.dateString,
-                endDate.dateString,
+                period.startDate.dateString,
+                period.endDate.dateString,
             ],
         })
         setActionType(type)
@@ -379,8 +374,7 @@ function TableSupplierContainer() {
                     <MenuTableSupplierContainer
                         currentSupplier={currentSupplier}
                         status={status}
-                        startDate={startDate}
-                        endDate={endDate}
+                        period={period}
                     />
                     <TableSupplierForm
                         tableContent={tableContent}
@@ -397,7 +391,6 @@ function TableSupplierContainer() {
                     rowProps={rowProps}
                     handleUserAction={handleUserAction}
                     actionType={actionType}
-                    openNotification={openNotification}
                 />
             </Spin>
         </Fragment>

@@ -22,12 +22,7 @@ function TableSupplierParametersContainer(
         (state: IRootState) => state.undersupply.currentSupplier
     )
     const status = useSelector((state: IRootState) => state.undersupply.status)
-    const startDate = useSelector(
-        (state: IRootState) => state.undersupply.startDate
-    )
-    const endDate = useSelector(
-        (state: IRootState) => state.undersupply.endDate
-    )
+    const period = useSelector((state: IRootState) => state.undersupply.period)
 
     const [newSupplier, setNewSupplier] = useState({
         id: '',
@@ -54,8 +49,8 @@ function TableSupplierParametersContainer(
             dispatch(undersupplyActions.changeStatus(newStatus))
         }
         if (
-            newStartDate.moment !== startDate.moment ||
-            newEndDate.moment !== endDate.moment
+            newStartDate.moment !== period.startDate.moment ||
+            newEndDate.moment !== period.endDate.moment
         ) {
             dispatch(
                 undersupplyActions.changePeriod({
@@ -80,7 +75,7 @@ function TableSupplierParametersContainer(
         form.setFieldsValue({
             supplier: currentSupplier.id,
             status: status.id,
-            period: [startDate.moment, endDate.moment],
+            period: [period.startDate.moment, period.endDate.moment],
         })
     }
 
@@ -96,8 +91,7 @@ function TableSupplierParametersContainer(
             status={status}
             statusList={statusList}
             setNewStatus={setNewStatus}
-            startDate={startDate}
-            endDate={endDate}
+            period={period}
             datePickerOnChangeHandler={datePickerOnChangeHandler}
             setDefaultParameters={setDefaultParameters}
         />

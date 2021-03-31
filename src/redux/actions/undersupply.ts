@@ -5,7 +5,7 @@ import {
     ReasonsType,
     CurrentSupplierType,
     StatusType,
-    DateType,
+    PeriodType,
 } from 'types'
 
 export enum UNDERSUPPLY_ACTIONS {
@@ -62,12 +62,12 @@ export const undersupplyActions = {
             type: UNDERSUPPLY_ACTIONS.SET_STATUS,
             payload,
         } as const),
-    changePeriod: (payload: { startDate: DateType; endDate: DateType }) =>
+    changePeriod: (payload: PeriodType) =>
         ({
             type: UNDERSUPPLY_ACTIONS.CHANGE_PERIOD,
             payload,
         } as const),
-    setPeriod: (payload: { startDate: DateType; endDate: DateType }) =>
+    setPeriod: (payload: PeriodType) =>
         ({
             type: UNDERSUPPLY_ACTIONS.SET_PERIOD,
             payload,

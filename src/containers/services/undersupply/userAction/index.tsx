@@ -3,6 +3,7 @@ import UserActionForm from 'components/services/undersupply/userAction'
 import { useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
 import { UserActionContainerPropsType } from 'types'
+import { openNotification } from 'modules/common'
 
 function UserActionContainer(props: UserActionContainerPropsType) {
     const reasons = useSelector(
@@ -23,7 +24,7 @@ function UserActionContainer(props: UserActionContainerPropsType) {
             if (props.actionType !== 'investigation') {
                 let failure = false
                 if (reasonId === null) {
-                    props.openNotification(
+                    openNotification(
                         'warning',
                         'Операция не выполнена',
                         'Укажите причину недопоставки'
@@ -34,7 +35,7 @@ function UserActionContainer(props: UserActionContainerPropsType) {
                     commentValue.length === 0 ||
                     commentValue.trim().length === 0
                 ) {
-                    props.openNotification(
+                    openNotification(
                         'warning',
                         'Операция не выполнена',
                         'Необходимо заполнить комментарий'

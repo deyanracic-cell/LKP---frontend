@@ -6,20 +6,22 @@ import {
     DateType,
     UndersupplyTableContentType,
 } from 'types'
-import moment from 'moment'
+
 import { UndersupplyActionsType, UNDERSUPPLY_ACTIONS } from 'redux/actions'
 
 const initialState: IUndersupply = {
     currentSupplier: { id: '', value: '' } as CurrentSupplierType,
     status: { id: '', value: '' } as StatusType,
-    startDate: {
-        moment: undefined,
-        dateString: '01.01.0001',
-    } as DateType,
-    endDate: {
-        moment: undefined,
-        dateString: '01.01.0001',
-    } as DateType,
+    period: {
+        startDate: {
+            moment: undefined,
+            dateString: '01.01.0001',
+        } as DateType,
+        endDate: {
+            moment: undefined,
+            dateString: '01.01.0001',
+        } as DateType,
+    },
     tableContent: [] as UndersupplyTableContentType[],
     reasons: [] as ReasonsType,
     loading: false,
@@ -55,8 +57,7 @@ export const undersupplyReducer = (
         case UNDERSUPPLY_ACTIONS.SET_PERIOD:
             return {
                 ...state,
-                startDate: action.payload.startDate,
-                endDate: action.payload.endDate,
+                period: action.payload,
             }
         case UNDERSUPPLY_ACTIONS.LOADING:
             return {

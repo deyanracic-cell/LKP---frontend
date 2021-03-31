@@ -26,7 +26,10 @@ function TableSupplierParametersForm(
                 initialValues={{
                     supplier: props.currentSupplier.id,
                     status: props.status.id,
-                    period: [props.startDate.moment, props.endDate.moment],
+                    period: [
+                        props.period.startDate.moment,
+                        props.period.endDate.moment,
+                    ],
                 }}
             >
                 <Row gutter={16}>

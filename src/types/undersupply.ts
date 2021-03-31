@@ -4,8 +4,7 @@ import { FormInstance } from 'antd'
 export interface IUndersupply {
     currentSupplier: CurrentSupplierType
     status: StatusType
-    startDate: DateType
-    endDate: DateType
+    period: PeriodType
     tableContent: UndersupplyTableContentType[]
     reasons: ReasonsType
     loading: boolean
@@ -17,14 +16,8 @@ export type DateType = {
 }
 
 export type PeriodType = {
-    startDate: {
-        moment: any
-        dateString: string
-    }
-    endDate: {
-        moment: any
-        dateString: string
-    }
+    startDate: DateType
+    endDate: DateType
 }
 
 export type UndersupplyTableContentParametersType = {
@@ -115,7 +108,7 @@ export type SetStatusActionType = {
 
 export type SetPeriodActionType = {
     type: string
-    payload: { startDate: DateType; endDate: DateType }
+    payload: PeriodType
 }
 
 export type SetCurrentSupplierActionType = {
@@ -152,11 +145,6 @@ export type UserActionContainerPropsType = {
         comment: string
     ) => void
     actionType: string
-    openNotification: (
-        type: string,
-        message: string,
-        description: string
-    ) => void
 }
 
 export type UserActionFormPropsType = {
@@ -219,8 +207,7 @@ export type MenuFormPropsType = {
 export type MenuTableSupplierContainerPropsType = {
     currentSupplier: CurrentSupplierType
     status: StatusType
-    startDate: DateType
-    endDate: DateType
+    period: PeriodType
 }
 
 export type ParametersTableSupplierFormPropsType = {
@@ -235,8 +222,7 @@ export type ParametersTableSupplierFormPropsType = {
     statusList: { id: string; value: string }[]
     setNewStatus: Dispatch<SetStateAction<{ id: string; value: string }>>
     setDefaultParameters: () => void
-    startDate: DateType
-    endDate: DateType
+    period: PeriodType
     datePickerOnChangeHandler: (date: any, dateString: string[]) => void
 }
 
