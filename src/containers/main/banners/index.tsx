@@ -25,8 +25,8 @@ export const BannersContainer: React.FC = () => {
                     <Title type="secondary" level={4} className="banner-title">
                         Уважаемые партнеры!
                     </Title>
-                    <Space direction="vertical" className="banner-text">
-                        <Paragraph style={{ fontSize: 12 }}>
+                    <div className="banner-container">
+                        <Paragraph className="banner-text">
                             Сообщаем вам, что в личном кабинете разработан
                             сервис: {<Text mark>диспетчер документов</Text>}. С
                             помощью данного сервиса Вы можете: {<br />} {tab}-
@@ -62,18 +62,19 @@ export const BannersContainer: React.FC = () => {
                             , при каких ошибках и какие документы необходимо
                             предоставлять.
                         </Paragraph>
-                    </Space>
+                    </div>
                 </div>
                 <div className="banner">
                     <img src={background} />
                     <Title type="secondary" level={4} className="banner-title">
                         Уважаемые партнеры!
                     </Title>
-                    <Space direction="vertical" className="banner-text">
-                        <Paragraph style={{ fontSize: 12 }}>
+                    <div className="banner-container">
+                        <Paragraph className="banner-text">
                             Ставим Вас в известность о том, что с 6 ноября 2020
-                            г. меняется процесс установки{<Text> </Text>}
+                            г. меняется процесс установки{space}
                             {<Text mark>дополнительных мест продажи</Text>}
+                            {space}
                             (стойки, холодильники и проч.) в магазинах
                             "Самбери". Новый алгоритм работы отражен в памятке
                             для поставщика. Все ДМП должны быть представлены в
@@ -90,7 +91,7 @@ export const BannersContainer: React.FC = () => {
                             {<br />}Требуйте от сотрудников зоны приёмки подпись
                             и комментарии на packing-листе.
                         </Paragraph>
-                    </Space>
+                    </div>
                 </div>
             </Carousel>
         </div>

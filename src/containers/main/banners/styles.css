@@ -25,8 +25,13 @@
     bottom: 210px;
     color: beige;
 }
-.banner-text {
+.banner-container {
     position: relative;
     bottom: 220px;
-    margin-left: 30px;
+    margin-left: 25px;
+}
+
+.banner-text {
+    font-size: 12;
+    margin-right: 15px;
 }
