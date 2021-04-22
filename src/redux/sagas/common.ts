@@ -2,10 +2,11 @@ import { put, takeLatest } from 'redux-saga/effects'
 import { commonActions, COMMON_ACTIONS } from 'redux/actions'
 import api from 'modules/api'
 import { COMMON_SHOPS, COMMON_SEGMENTS } from 'modules/endpoints'
+import { ResponseShopsType, ResponseSegmentsType } from 'types'
 
 function* ShopsWorker() {
     try {
-        const response = yield api.fetch(COMMON_SHOPS)
+        const response: ResponseShopsType = yield api.fetch(COMMON_SHOPS)
         yield put(commonActions.loadShops(response.data))
     } catch (e) {
         alert(`Error: ${e.message}`)
@@ -14,7 +15,7 @@ function* ShopsWorker() {
 
 function* SegmentsWorker() {
     try {
-        const response = yield api.fetch(COMMON_SEGMENTS)
+        const response: ResponseSegmentsType = yield api.fetch(COMMON_SEGMENTS)
         yield put(commonActions.loadSegments(response.data))
     } catch (e) {
         alert(`Error: ${e.message}`)

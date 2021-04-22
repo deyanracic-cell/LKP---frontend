@@ -1,5 +1,5 @@
 import { InferActionsTypes } from 'redux/store'
-import { ShopsType, SegmentsType } from 'types'
+import { ShopType, SegmentType } from 'types'
 
 export enum COMMON_ACTIONS {
     GET_SHOPS = 'LKP/COMMON/GET_SHOPS',
@@ -13,7 +13,7 @@ export const commonActions = {
         ({
             type: COMMON_ACTIONS.GET_SHOPS,
         } as const),
-    loadShops: (payload: ShopsType) =>
+    loadShops: (payload: ShopType[]) =>
         ({
             type: COMMON_ACTIONS.LOAD_SHOPS,
             payload,
@@ -22,7 +22,7 @@ export const commonActions = {
         ({
             type: COMMON_ACTIONS.GET_SEGMENTS,
         } as const),
-    loadSegments: (payload: SegmentsType) =>
+    loadSegments: (payload: SegmentType[]) =>
         ({
             type: COMMON_ACTIONS.LOAD_SEGMENTS,
             payload,

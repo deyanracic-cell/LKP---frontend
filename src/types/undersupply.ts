@@ -232,6 +232,10 @@ export type MenuPenaltyRegistryContainerPropsType = {
 }
 
 export type PenaltyRegistryFormPropsType = {
+    onConfirmHandler: (
+        e: React.MouseEvent<HTMLElement> | undefined,
+        record: PenaltyRegistrySupplierTableContentType
+    ) => void
     tableContent: PenaltyRegistrySupplierTableContentType[]
     handleSearch: (
         selectedKeys: string[],
@@ -308,6 +312,7 @@ export type PenaltyRegistrySupplierTableContentType = {
     amountToPay: string
     comment: string
     supplierSolution: string
+    isAvailable: boolean
 }
 
 export type PenaltyRegistrySupplierTableContentApiType = {
@@ -323,6 +328,7 @@ export type PenaltyRegistrySupplierTableContentApiType = {
     penaltyAmount: { id: string; value: number }
     penaltyPercentage: { id: string; value: number }
     pureServiceLevel: { id: string; value: number }
+    isAvailable: { id: string; value: boolean }
 }
 
 export type BatchParametersApiType = {

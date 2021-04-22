@@ -24,6 +24,7 @@ export const UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER =
 export const UNDERSUPPLY_PENALTY_SUPPLIER_PAYMENT_OPTIONS =
     '/comm/undersupply/penalty/supplier/paymentoptions'
 export const UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_SAVE = ''
+export const UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_CONFIRM = ''
 export const COMMON_SEGMENTS = '/comm/core/segments'
 
 export const ENDPOINTS: IEndpoints = {
@@ -127,6 +128,11 @@ export const ENDPOINTS: IEndpoints = {
     },
     [UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_SAVE]: {
         uri: '/comm/undersupply/penalty/registry/supplier/save',
+        method: 'POST',
+        parameters: [],
+    },
+    [UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_CONFIRM]: {
+        uri: '/comm/undersupply/penalty/registry/supplier/confirm',
         method: 'POST',
         parameters: [],
     },

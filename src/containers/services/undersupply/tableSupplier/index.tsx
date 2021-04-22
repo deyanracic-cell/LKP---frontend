@@ -2,7 +2,7 @@ import React, { useState, useEffect, Fragment } from 'react'
 import 'antd/dist/antd.css'
 import {
     UndersupplyTableContentType,
-    ShopsType,
+    ShopType,
     BatchParametersApiType,
 } from 'types'
 import TableSupplierForm from 'components/services/undersupply/tableSupplier'
@@ -247,8 +247,8 @@ function TableSupplierContainer() {
         comment: string,
         orderStatus: string
     ) => {
-        const shop: ShopsType | undefined = shops.find(
-            (el: ShopsType) => el.value === rowProps.shop
+        const shop: ShopType | undefined = shops.find(
+            (el: ShopType) => el.value === rowProps.shop
         )
         if (shop === undefined) return
 
@@ -291,8 +291,8 @@ function TableSupplierContainer() {
         comment: string,
         orderStatus: string
     ) => {
-        const shop: ShopsType | undefined = shops.find(
-            (el: ShopsType) => el.value === rowProps.shop
+        const shop: ShopType | undefined = shops.find(
+            (el: ShopType) => el.value === rowProps.shop
         )
         if (shop === undefined) return
 

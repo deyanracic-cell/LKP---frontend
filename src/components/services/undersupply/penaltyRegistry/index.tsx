@@ -1,7 +1,16 @@
 import React from 'react'
 import 'antd/dist/antd.css'
 import './styles.css'
-import { Button, Form, Input, Select, Space, Spin, Table } from 'antd'
+import {
+    Button,
+    Form,
+    Input,
+    Popconfirm,
+    Select,
+    Space,
+    Spin,
+    Table,
+} from 'antd'
 import { SearchOutlined } from '@ant-design/icons'
 import {
     PenaltyRegistryFormPropsType,
@@ -220,20 +229,52 @@ function PenaltyRegistryForm(props: PenaltyRegistryFormPropsType) {
         },
         {
             title: 'Решение поставщика',
-            dataIndex: 'supplierSolution',
-            key: 'supplierSolution',
-            align: 'left',
-            editable: true,
-            responsive: ['sm'],
-            onCell: (record: PenaltyRegistrySupplierTableContentType) => ({
-                record,
-                inputType: 'text',
-                // dataIndex: col.dataIndex,
-                // title: col.title,
-                editing: props.isEditing(record),
-            }),
+            children: [
+                {
+                    title: 'Статус',
+                    dataIndex: 'supplierSolution',
+                    key: 'supplierSolution',
+                    align: 'left',
+                    editable: true,
+                    responsive: ['sm'],
+                    onCell: (
+                        record: PenaltyRegistrySupplierTableContentType
+                    ) => ({
+                        record,
+                        inputType: 'text',
+                        // dataIndex: col.dataIndex,
+                        // title: col.title,
+                        editing: props.isEditing(record),
+                    }),
+                },
+                {
+                    title: 'Действие',
+                    dataIndex: 'action',
+                    //render: () => <a>Оформить</a>,
+                    render: (
+                        _: any,
+                        record: PenaltyRegistrySupplierTableContentType
+                    ) => getSupplierAction(record),
+                },
+            ],
         },
     ]
+
+    function getSupplierAction(
+        record: PenaltyRegistrySupplierTableContentType
+    ) {
+        if (record.isAvailable)
+            return (
+                <Popconfirm
+                    title="Вы уверены?"
+                    okText="Да"
+                    cancelText="Отмена"
+                    onConfirm={(e) => props.onConfirmHandler(e, record)}
+                >
+                    <a>Оформить</a>
+                </Popconfirm>
+            )
+    }
 
     return (
         <Form form={props.form} component={false}>

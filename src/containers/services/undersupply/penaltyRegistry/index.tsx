@@ -6,12 +6,13 @@ import {
     UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER,
     UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_SAVE,
     UNDERSUPPLY_PENALTY_SUPPLIER_PAYMENT_OPTIONS,
+    UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_CONFIRM,
 } from 'modules/endpoints'
 import {
     PenaltyRegistrySupplierTableContentType,
     PenaltyRegistrySupplierTableContentApiType,
     TypePaymentOptions,
-    SegmentsType,
+    SegmentType,
 } from 'types'
 import { uuidv4 } from 'modules/undersupply'
 import { Form } from 'antd'
@@ -74,6 +75,11 @@ function PenaltyRegistryContainer(props: any) {
         response: penaltyRegistrySaveResponse,
         performFetch: penaltyRegistrySavePerformFetch,
     } = useFetch(UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_SAVE)
+    const {
+        response: penaltyRegistryConfirmResponse,
+        performFetch: penaltyRegistryConfirmPerformFetch,
+    } = useFetch(UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_CONFIRM)
+
     const [form] = Form.useForm()
 
     useEffect(() => {
@@ -130,8 +136,30 @@ function PenaltyRegistryContainer(props: any) {
         }
     }, [penaltyRegistrySaveResponse])
 
+    useEffect(() => {
+        const checkResult = checkFetchResponse(penaltyRegistryConfirmResponse)
+        if (checkResult.loading) return
+        if (checkResult.error) {
+            openNotification('error', 'Ошибка', checkResult.message)
+            return
+        }
+        if (checkResult.data === undefined) return
+        /*const newData = [...tableContent]
+        const index = newData.findIndex(
+            (item) => changeProps.recordKey === item.key
+        )
+        if (index > -1) {
+            const item = newData[index]
+            item.supplierSolution = changeProps.value
+            newData.splice(index, 1, item)
+            setTableContent(newData)
+        }*/
+        console.log(1)
+    }, [penaltyRegistryConfirmResponse])
+
+    // TODO: разрешено редактировать только со статусом "Выставлен штраф"!
     const isEditing = (record: PenaltyRegistrySupplierTableContentType) =>
-        record.managerSolution === 'На рассмотрении'
+        record.isAvailable
 
     function getPenaltyRegistry() {
         if (currentSupplier.id !== '') {
@@ -183,6 +211,7 @@ function PenaltyRegistryContainer(props: any) {
                 amountToPay: element.amountToPay.value,
                 comment: element.comment.value,
                 supplierSolution: element.supplierSolution.value,
+                isAvailable: element.isAvailable.value,
             })
         })
         setTableContent(result)
@@ -209,8 +238,8 @@ function PenaltyRegistryContainer(props: any) {
         record: PenaltyRegistrySupplierTableContentType
     ) => {
         if (value !== record.supplierSolution) {
-            const segment: SegmentsType | undefined = segments.find(
-                (el: SegmentsType) => el.value === record.segment
+            const segment: SegmentType | undefined = segments.find(
+                (el: SegmentType) => el.value === record.segment
             )
             if (segment === undefined) return
 
@@ -221,13 +250,33 @@ function PenaltyRegistryContainer(props: any) {
                 segment: segment.id,
                 supplierSolution: value,
             })
+            console.log(requestData)
             penaltyRegistrySavePerformFetch({ data: requestData })
             setChangeProps({ recordKey: record.key, value: value })
         }
     }
 
-    function onCloseHandler() {
+    const onCloseHandler = () => {
         dispatch(servicesActions.setPenaltyRegistryVisible(false))
+    }
+
+    function onConfirmHandler(
+        e: React.MouseEvent<HTMLElement> | undefined,
+        record: PenaltyRegistrySupplierTableContentType
+    ) {
+        const segment: SegmentType | undefined = segments.find(
+            (el: SegmentType) => el.value === record.segment
+        )
+        if (segment === undefined) return
+
+        let requestData: any = []
+        requestData.push({
+            supplierCode: currentSupplier.id,
+            date: record.date,
+            segmentCode: segment.id,
+        })
+        console.log(requestData)
+        penaltyRegistryConfirmPerformFetch({ data: requestData })
     }
 
     return (
@@ -240,6 +289,7 @@ function PenaltyRegistryContainer(props: any) {
             supplierSolutionOnChangeHandler={supplierSolutionOnChangeHandler}
             penaltyRegistryVisible={penaltyRegistryVisible}
             onCloseHandler={onCloseHandler}
+            onConfirmHandler={onConfirmHandler}
             paymentOptions={paymentOptions}
             period={period}
             setPeriod={setPeriod}
