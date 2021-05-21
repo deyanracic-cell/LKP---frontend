@@ -37,6 +37,14 @@ const defaultPeriod = () => {
     }
 }
 
+const getSupplierSolutions = () => {
+    return {
+        offsetting: 'Взаиморасчет',
+        payInvoice: 'Оплатить счет',
+        promoDiscount: 'Скидка на промо',
+    }
+}
+
 function PenaltyRegistryContainer(props: any) {
     const dispatch = useDispatch()
     const currentSupplier = useSelector(
@@ -61,7 +69,7 @@ function PenaltyRegistryContainer(props: any) {
         value: '',
     } as {
         recordKey: React.Key
-        value: string
+        value?: string
     })
     const {
         response: penaltyRegistryResponse,
@@ -128,7 +136,7 @@ function PenaltyRegistryContainer(props: any) {
         const index = newData.findIndex(
             (item) => changeProps.recordKey === item.key
         )
-        if (index > -1) {
+        if (index > -1 && changeProps.value != undefined) {
             const item = newData[index]
             item.supplierSolution = changeProps.value
             newData.splice(index, 1, item)
@@ -144,17 +152,19 @@ function PenaltyRegistryContainer(props: any) {
             return
         }
         if (checkResult.data === undefined) return
-        /*const newData = [...tableContent]
+        const newData = [...tableContent]
         const index = newData.findIndex(
             (item) => changeProps.recordKey === item.key
         )
         if (index > -1) {
+            const supplierSolutions = getSupplierSolutions()
             const item = newData[index]
-            item.supplierSolution = changeProps.value
+            item.isAvailable = false
+            // @ts-ignore
+            item.supplierSolution = supplierSolutions[item.supplierSolution]
             newData.splice(index, 1, item)
             setTableContent(newData)
-        }*/
-        console.log(1)
+        }
     }, [penaltyRegistryConfirmResponse])
 
     // TODO: разрешено редактировать только со статусом "Выставлен штраф"!
@@ -250,9 +260,21 @@ function PenaltyRegistryContainer(props: any) {
                 segment: segment.id,
                 supplierSolution: value,
             })
-            console.log(requestData)
-            penaltyRegistrySavePerformFetch({ data: requestData })
             setChangeProps({ recordKey: record.key, value: value })
+            penaltyRegistrySavePerformFetch({ data: requestData })
+        }
+    }
+
+    const supplierSolutionOnClear = (
+        record: PenaltyRegistrySupplierTableContentType
+    ) => {
+        const newData = [...tableContent]
+        const index = newData.findIndex((item) => record.key === item.key)
+        if (index > -1) {
+            const item = newData[index]
+            item.supplierSolution = ''
+            newData.splice(index, 1, item)
+            setTableContent(newData)
         }
     }
 
@@ -275,7 +297,7 @@ function PenaltyRegistryContainer(props: any) {
             date: record.date,
             segmentCode: segment.id,
         })
-        console.log(requestData)
+        setChangeProps({ recordKey: record.key })
         penaltyRegistryConfirmPerformFetch({ data: requestData })
     }
 
@@ -287,6 +309,7 @@ function PenaltyRegistryContainer(props: any) {
             form={form}
             isEditing={isEditing}
             supplierSolutionOnChangeHandler={supplierSolutionOnChangeHandler}
+            supplierSolutionOnClear={supplierSolutionOnClear}
             penaltyRegistryVisible={penaltyRegistryVisible}
             onCloseHandler={onCloseHandler}
             onConfirmHandler={onConfirmHandler}

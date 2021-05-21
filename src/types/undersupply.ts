@@ -249,6 +249,9 @@ export type PenaltyRegistryFormPropsType = {
         value: string,
         record: PenaltyRegistrySupplierTableContentType
     ) => void
+    supplierSolutionOnClear: (
+        record: PenaltyRegistrySupplierTableContentType
+    ) => void
     penaltyRegistryVisible: boolean
     onCloseHandler: () => void
     paymentOptions: TypePaymentOptions[]

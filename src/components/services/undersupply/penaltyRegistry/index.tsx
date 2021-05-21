@@ -44,6 +44,9 @@ function PenaltyRegistryForm(props: PenaltyRegistryFormPropsType) {
                             size="small"
                             allowClear={true}
                             placeholder="Решение"
+                            onClear={() => {
+                                props.supplierSolutionOnClear(record)
+                            }}
                             onChange={(value) => {
                                 props.supplierSolutionOnChangeHandler(
                                     // @ts-ignore
@@ -55,7 +58,7 @@ function PenaltyRegistryForm(props: PenaltyRegistryFormPropsType) {
                             {props.paymentOptions.map(
                                 (option: TypePaymentOptions) => (
                                     // @ts-ignore
-                                    <Option key={option.id}>
+                                    <Option key={option.id} value={option.id}>
                                         {option.value}
                                     </Option>
                                 )
@@ -263,7 +266,11 @@ function PenaltyRegistryForm(props: PenaltyRegistryFormPropsType) {
     function getSupplierAction(
         record: PenaltyRegistrySupplierTableContentType
     ) {
-        if (record.isAvailable)
+        if (
+            record.isAvailable &&
+            record.supplierSolution != undefined &&
+            record.supplierSolution != ''
+        )
             return (
                 <Popconfirm
                     title="Вы уверены?"

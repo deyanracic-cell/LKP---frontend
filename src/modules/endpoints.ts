@@ -23,8 +23,10 @@ export const UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER =
     '/comm/undersupply/penalty/registry/supplier'
 export const UNDERSUPPLY_PENALTY_SUPPLIER_PAYMENT_OPTIONS =
     '/comm/undersupply/penalty/supplier/paymentoptions'
-export const UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_SAVE = ''
-export const UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_CONFIRM = ''
+export const UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_SAVE =
+    '/comm/undersupply/penalty/registry/supplier/save'
+export const UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_CONFIRM =
+    '/comm/undersupply/penalty/registry/supplier/confirm'
 export const COMMON_SEGMENTS = '/comm/core/segments'
 
 export const ENDPOINTS: IEndpoints = {
