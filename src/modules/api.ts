@@ -3,7 +3,8 @@ import { IEndpoints } from 'types'
 import store from 'redux/store'
 import { authActions } from 'redux/actions'
 
-const BASE_URL = 'http://rn-lkp-fe01-test.samberi.com'
+// const BASE_URL = 'http://rn-lkp-fe01-test.samberi.com'
+const BASE_URL = 'http://127.0.0.1:8000'
 
 function sleep(ms: number) {
     return new Promise((resolve) => setTimeout(resolve, ms))

@@ -6,6 +6,7 @@ export const AUTH_LOGOUT = 'auth/logout'
 export const AUTH_REFRESH_TOKEN = 'auth/tokenrefresh'
 export const HOME_TEST = 'home/test'
 export const HOME_TEST2 = 'home/test2'
+export const BANNERS = 'banners/get'
 export const UNDERSUPPLY_TABLE_CONTENT =
     'comm/undersupply/supplier/tablecomposition'
 export const UNDERSUPPLY_REASONS = 'comm/undersupply/reason/all'
@@ -62,6 +63,14 @@ export const ENDPOINTS: IEndpoints = {
     },
     [HOME_TEST2]: {
         uri: '/test',
+        method: 'GET',
+        parameters: [],
+    },
+
+    //---------------------------------------------------------
+    //Banners
+    [BANNERS]: {
+        uri: '/api/banners',
         method: 'GET',
         parameters: [],
     },

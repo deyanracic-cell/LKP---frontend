@@ -1,0 +1,41 @@
+.banner {
+    height: 220px;
+    color: '#fff';
+
+    background-color: '#fff';
+    position: relative;
+    display: inline-block;
+}
+
+.banner-container {
+    margin: -5px;
+}
+
+.banner img {
+    width: inherit;
+    height: inherit;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.banner-text-font {
+    font-size: 14;
+    color: '#fff';
+}
+
+.banner-title {
+    text-align: center;
+    position: relative;
+    bottom: 210px;
+    color: beige;
+}
+.banner-container {
+    position: relative;
+    bottom: 220px;
+    margin-left: 25px;
+}
+
+.banner-text {
+    font-size: 12;
+    margin-right: 15px;
+}
