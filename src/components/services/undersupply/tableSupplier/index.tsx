@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { Fragment } from 'react'
 import 'antd/dist/antd.css'
 import './styles.css'
 import { Button, Input, Space, Table, Tooltip } from 'antd'
@@ -191,29 +191,40 @@ function TableSupplierForm(props: TableSupplierFormPropsType) {
         if (props.actionComposition.length > 0) {
             const columnsProps = getColumnsProps()
             let actionsColumns: ActionsColumnsType[] = []
-            props.actionComposition.map((action: string) => {
-                // @ts-ignore
-                let columnProps = columnsProps[action]
-                actionsColumns.push({
-                    key: action,
-                    width: columnProps.width,
-                    align: 'center',
-                    render: (row) => (
-                        <Tooltip title={columnProps.name}>
-                            <Button
-                                icon={columnProps.icon}
-                                ghost={true}
-                                shape="circle"
-                                onClick={() => {
-                                    props.handleActionOnClick(row, action)
-                                }}
-                            />
-                        </Tooltip>
-                    ),
-                })
+            actionsColumns.push({
+                key: 'gre',
+                responsive: ['xs'],
+                align: 'center',
+                render: (row) => {
+                    const actionElement: JSX.Element[] = props.actionComposition.map(
+                        (action: string) => {
+                            // @ts-ignore
+                            let columnProps = columnsProps[action]
+                            return (
+                                <Tooltip title={columnProps.name}>
+                                    <Button
+                                        className="button-action"
+                                        icon={columnProps.icon}
+                                        ghost={true}
+                                        shape="circle"
+                                        onClick={() => {
+                                            props.handleActionOnClick(
+                                                row,
+                                                action
+                                            )
+                                        }}
+                                    />
+                                </Tooltip>
+                            )
+                        }
+                    )
+                    return <Fragment>{actionElement}</Fragment>
+                },
             })
+
             commonColumns.push({
                 title: 'Действие',
+                align: 'center',
                 // @ts-ignore
                 children: actionsColumns,
             })

@@ -1,5 +1,6 @@
 import React, { Dispatch, SetStateAction } from 'react'
 import { FormInstance } from 'antd'
+import { Breakpoint } from 'antd/lib/_util/responsiveObserve'
 
 export interface IUndersupply {
     currentSupplier: CurrentSupplierType
@@ -188,7 +189,7 @@ export type MenuPenaltyRegistryFormPropsType = {
 
 export type ActionsColumnsType = {
     key: string
-    width: number
+    responsive: Breakpoint[]
     align: string
     render: (row: UndersupplyTableContentType) => JSX.Element
 }
