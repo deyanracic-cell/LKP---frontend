@@ -1,9 +1,12 @@
 import React from 'react'
 import 'antd/dist/antd.css'
 import './styles.css'
-import { Button, Input, Space, Table } from 'antd'
+import { Button, Input, Space, Table, Tooltip } from 'antd'
 import { SearchOutlined } from '@ant-design/icons'
 import { ActionsColumnsType, TableSupplierFormPropsType } from 'types'
+import { ReactComponent as AcceptIcon } from 'icons/accept.svg'
+import { ReactComponent as CanselIcon } from 'icons/cancel.svg'
+import { ReactComponent as QuestionIcon } from 'icons/question.svg'
 
 function TableSupplierForm(props: TableSupplierFormPropsType) {
     let searchInput: any
@@ -196,13 +199,16 @@ function TableSupplierForm(props: TableSupplierFormPropsType) {
                     width: columnProps.width,
                     align: 'center',
                     render: (row) => (
-                        <a
-                            onClick={() => {
-                                props.handleActionOnClick(row, action)
-                            }}
-                        >
-                            {columnProps.name}
-                        </a>
+                        <Tooltip title={columnProps.name}>
+                            <Button
+                                icon={columnProps.icon}
+                                ghost={true}
+                                shape="circle"
+                                onClick={() => {
+                                    props.handleActionOnClick(row, action)
+                                }}
+                            />
+                        </Tooltip>
                     ),
                 })
             })
@@ -221,14 +227,17 @@ function TableSupplierForm(props: TableSupplierFormPropsType) {
             accept: {
                 name: 'Подтвердить',
                 responsive: ['xs'],
+                icon: <AcceptIcon />,
             },
             reject: {
                 name: 'Оспорить',
                 responsive: ['xs'],
+                icon: <CanselIcon />,
             },
             investigation: {
                 name: 'Выяснение причин',
                 responsive: ['xs'],
+                icon: <QuestionIcon />,
             },
         }
     }
