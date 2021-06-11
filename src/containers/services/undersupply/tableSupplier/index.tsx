@@ -8,7 +8,7 @@ import {
 import TableSupplierForm from 'components/services/undersupply/tableSupplier'
 import UserActionContainer from '../userAction'
 import MenuTableSupplierContainer from '../menuTableSupplier'
-import { Spin } from 'antd'
+import { Spin, PageHeader, Button } from 'antd'
 import {
     UNDERSUPPLY_BATCH_PARAMETERS,
     UNDERSUPPLY_CHANGE_ORDER_STATUS,
@@ -19,6 +19,8 @@ import './styles.css'
 import { useDispatch, useSelector } from 'react-redux'
 import { useFetch } from 'hooks'
 import { checkFetchResponse, openNotification } from 'modules/common'
+import PageHeaderTableSupplierContainer from '../pageHeaderTableSupplier'
+import ParametersTableSupplierContainer from '../parametersTableSupplier'
 
 // @ts-ignore
 // import Highlighter from 'react-highlight-words'
@@ -42,6 +44,7 @@ function TableSupplierContainer() {
     )
 
     const [actionVisible, setActionVisible] = useState(false)
+    const [parametersVisible, setParametersVisible] = useState(false)
     const [actionType, setActionType] = useState('')
     const [batchParameters, setActionBatchParameters] = useState(
         defaultBatchParameters()
@@ -367,15 +370,26 @@ function TableSupplierContainer() {
         setRowProps(row)
     }
 
+    function handleParametersOnClick() {
+        //props.parametersVisible
+    }
+
     return (
         <Fragment>
             <Spin size="large" spinning={loading} delay={300}>
                 <div className="div-table">
-                    <MenuTableSupplierContainer
-                        currentSupplier={currentSupplier}
-                        status={status}
-                        period={period}
+                    <PageHeaderTableSupplierContainer
+                        setParametersVisible={setParametersVisible}
                     />
+                    <ParametersTableSupplierContainer
+                        parametersVisible={parametersVisible}
+                        setParametersVisible={setParametersVisible}
+                    />
+                    {/*<MenuTableSupplierContainer*/}
+                    {/*    currentSupplier={currentSupplier}*/}
+                    {/*    status={status}*/}
+                    {/*    period={period}*/}
+                    {/*/>*/}
                     <TableSupplierForm
                         tableContent={tableContent}
                         actionComposition={actionComposition}

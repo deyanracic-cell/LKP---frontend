@@ -11,7 +11,7 @@
     font-size: 8pt;
 }
 .select-solution {
-    font-size: 8pt;
+    font-size: 11pt;
     width: 100%;
 }
 
@@ -31,4 +31,20 @@
 
 .div-search {
     padding: 8px
+}
+
+.ant-table {
+    font-family: "Roboto Light";
+}
+
+.ant-table-thead > tr > th {
+    font-size: 14px;
+    font-weight: bold;
+    /*text-transform: uppercase;*/
+    /*text-align: center;*/
+}
+
+.ant-table-tbody > tr > td {
+    font-size: 14px;
+    /*text-align: left;*/
 }

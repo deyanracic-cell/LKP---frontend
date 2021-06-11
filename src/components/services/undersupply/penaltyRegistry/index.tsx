@@ -18,7 +18,7 @@ import {
     TypePaymentOptions,
     IEditableCellProps,
 } from 'types'
-import MenuPenaltyRegistryContainer from 'containers/services/undersupply/menuPenaltyRegistry'
+import PageHeaderPenaltyRegistryContainer from 'containers/services/undersupply/pageHeaderPenaltyRegistry'
 
 const { Option } = Select
 
@@ -142,7 +142,7 @@ function PenaltyRegistryForm(props: PenaltyRegistryFormPropsType) {
 
     const columns = [
         {
-            title: 'Период',
+            title: 'ПЕРИОД',
             dataIndex: 'date',
             key: 'date',
             align: 'left',
@@ -150,7 +150,7 @@ function PenaltyRegistryForm(props: PenaltyRegistryFormPropsType) {
             ...getColumnSearchProps('period'),
         },
         {
-            title: 'Сегмент',
+            title: 'СЕГМЕНТ',
             dataIndex: 'segment',
             key: 'segment',
             align: 'left',
@@ -158,14 +158,14 @@ function PenaltyRegistryForm(props: PenaltyRegistryFormPropsType) {
             ...getColumnSearchProps('segment'),
         },
         {
-            title: 'Уровень сервиса (чистый, %)',
+            title: 'УРОВЕНЬ СЕРВИСА',
             dataIndex: 'serviceLevel',
             key: 'serviceLevel',
             align: 'right',
             responsive: ['sm'],
         },
         {
-            title: 'Недопоставка',
+            title: 'НЕДОПОСТАВКА',
             children: [
                 {
                     title: 'Количество',
@@ -184,7 +184,7 @@ function PenaltyRegistryForm(props: PenaltyRegistryFormPropsType) {
             ],
         },
         {
-            title: 'Штраф',
+            title: 'ШТРАФ',
             children: [
                 {
                     title: 'Процент',
@@ -203,7 +203,7 @@ function PenaltyRegistryForm(props: PenaltyRegistryFormPropsType) {
             ],
         },
         {
-            title: 'Решение ООО "Невада-Восток"',
+            title: 'РЕШЕНИЕ ООО "НЕВАДА-ВОСТОК"',
             children: [
                 {
                     title: 'Статус',
@@ -231,7 +231,7 @@ function PenaltyRegistryForm(props: PenaltyRegistryFormPropsType) {
             ],
         },
         {
-            title: 'Решение поставщика',
+            title: 'РЕШЕНИЕ ПОСТАВЩИКА',
             children: [
                 {
                     title: 'Статус',
@@ -253,6 +253,7 @@ function PenaltyRegistryForm(props: PenaltyRegistryFormPropsType) {
                 {
                     title: 'Действие',
                     dataIndex: 'action',
+                    align: 'left',
                     //render: () => <a>Оформить</a>,
                     render: (
                         _: any,
@@ -287,12 +288,13 @@ function PenaltyRegistryForm(props: PenaltyRegistryFormPropsType) {
         <Form form={props.form} component={false}>
             <Spin size="large" spinning={props.loading} delay={300}>
                 <div className="div-table">
-                    <MenuPenaltyRegistryContainer
+                    {/*<MenuPenaltyRegistryContainer
                         period={props.period}
                         setPeriod={props.setPeriod}
-                    />
+                    />*/}
+                    <PageHeaderPenaltyRegistryContainer />
                     <Table
-                        className="penalty-registry"
+                        //className="ant-table.ant-table-small"
                         components={{
                             body: {
                                 cell: EditableCell,

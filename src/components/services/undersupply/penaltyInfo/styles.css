@@ -1,17 +1,28 @@
 
 .undersupply-penalty-info {
+    /*font-family: "Roboto Medium";*/
     width: 350px;
     font-size: 9pt;
     font-weight: 700;
     margin: 30px;
     border: 1px solid gray;
+
 }
 
-.undersupply-penalty-info-href{
+.div-heading{
+    text-align: center;
+}
+
+.div-heading-name{
+    font-size: 11pt;
+}
+
+.button-detail{
+    margin-top: 15px;
     font-size: 8pt;
-    font-weight: 600;
-    /*margin-right: 3px;*/
-    /*border-bottom: 10px;*/
-;
+}
+
+.td-value{
+    color: #007112;
 }
 

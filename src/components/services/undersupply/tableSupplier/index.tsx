@@ -7,6 +7,9 @@ import { ActionsColumnsType, TableSupplierFormPropsType } from 'types'
 import { ReactComponent as AcceptIcon } from 'icons/accept.svg'
 import { ReactComponent as CanselIcon } from 'icons/cancel.svg'
 import { ReactComponent as QuestionIcon } from 'icons/question.svg'
+import ruRU from 'antd/lib/locale-provider/ru_RU'
+import { ConfigProvider } from 'antd'
+import { uuidv4 } from '../../../../modules/undersupply'
 
 function TableSupplierForm(props: TableSupplierFormPropsType) {
     let searchInput: any
@@ -82,7 +85,7 @@ function TableSupplierForm(props: TableSupplierFormPropsType) {
     function getColumns() {
         const commonColumns = [
             {
-                title: 'Заказ',
+                title: 'ЗАКАЗ',
                 children: [
                     {
                         title: 'Дата',
@@ -118,7 +121,7 @@ function TableSupplierForm(props: TableSupplierFormPropsType) {
                 ...getColumnSearchProps('ttnNumber'),
             },
             {
-                title: 'Дата поступления',
+                title: 'ДАТА ПОСТУПЛЕНИЯ',
                 children: [
                     {
                         title: 'План',
@@ -137,7 +140,7 @@ function TableSupplierForm(props: TableSupplierFormPropsType) {
                 ],
             },
             {
-                title: 'Номенклатура',
+                title: 'НОМЕНКЛАТУРА',
                 children: [
                     {
                         title: 'Код',
@@ -168,7 +171,7 @@ function TableSupplierForm(props: TableSupplierFormPropsType) {
                 ],
             },
             {
-                title: 'Остаток',
+                title: 'ОСТАТОК',
                 children: [
                     {
                         title: 'Количество',
@@ -201,7 +204,11 @@ function TableSupplierForm(props: TableSupplierFormPropsType) {
                             // @ts-ignore
                             let columnProps = columnsProps[action]
                             return (
-                                <Tooltip title={columnProps.name}>
+                                <Tooltip
+                                    title={columnProps.name}
+                                    key={uuidv4()}
+                                >
+                                    {' '}
                                     <Button
                                         className="button-action"
                                         icon={columnProps.icon}
@@ -256,19 +263,21 @@ function TableSupplierForm(props: TableSupplierFormPropsType) {
     const columns = getColumns()
 
     return (
-        <Table
-            className="undersupply-table"
-            // @ts-ignore
-            columns={columns}
-            // @ts-ignore
-            dataSource={props.tableContent}
-            bordered
-            size="small"
-            pagination={{ position: ['bottomRight'], responsive: true }}
-            rowClassName={(record, index) =>
-                index % 2 === 0 ? 'table-row-light' : 'table-row-dark'
-            }
-        />
+        <ConfigProvider locale={ruRU}>
+            <Table
+                className="undersupply-table"
+                // @ts-ignore
+                columns={columns}
+                // @ts-ignore
+                dataSource={props.tableContent}
+                bordered
+                size="small"
+                pagination={{ position: ['bottomRight'], responsive: true }}
+                rowClassName={(record, index) =>
+                    index % 2 === 0 ? 'table-row-light' : 'table-row-dark'
+                }
+            />
+        </ConfigProvider>
     )
 }
 
