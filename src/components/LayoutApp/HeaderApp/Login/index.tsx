@@ -4,6 +4,8 @@ import { ILoginProps } from 'types'
 import { NavLink } from 'react-router-dom'
 import { Avatar } from 'antd'
 import { UserOutlined } from '@ant-design/icons'
+import exit from 'assets/images/exit.svg'
+import 'exit.svg'
 import './styles.css'
 
 export const HeaderLogin: React.FC<ILoginProps> = (props) => {
@@ -18,16 +20,15 @@ export const HeaderLogin: React.FC<ILoginProps> = (props) => {
             </Col>
             <Col flex="none">
                 {props.user.login ? (
-                    <div>
+                    <div className="user">
                         {props.user.login}
-                        <Button
-                            className="font-smaller"
-                            title="Выйти"
-                            type={'link'}
+
+                        <img
+                            src={exit}
+                            alt=""
                             onClick={props.logout}
-                        >
-                            Выйти
-                        </Button>
+                            title="Выйти"
+                        />
                     </div>
                 ) : (
                     <NavLink

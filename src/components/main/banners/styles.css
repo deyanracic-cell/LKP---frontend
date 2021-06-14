@@ -1,17 +1,14 @@
+@import 'const/styles.css';
+
 .banner {
-    height: 220px;
-    color: '#fff';
-
-    background-color: '#fff';
-    position: relative;
-    display: inline-block;
+    height: 300px;
+    width: 700px;
+    min-width: 700px;
+    max-width: 850px;
+    background: var(--LAYOUT_COLOR);
 }
 
-.banner-container {
-    margin: -5px;
-}
-
-.banner img {
+.banner .img {
     width: inherit;
     height: inherit;
     -webkit-user-select: none;
@@ -19,23 +16,54 @@
 }
 
 .banner-text-font {
-    font-size: 14;
-    color: '#fff';
+    font-family: var(--BASE_FONT);
+    font-style: normal;
+    font-size: 14px;
+    line-height: 20px;
 }
 
 .banner-title {
+    padding-top: 5px;
     text-align: center;
-    position: relative;
-    bottom: 210px;
-    color: beige;
-}
-.banner-container {
-    position: relative;
-    bottom: 220px;
-    margin-left: 25px;
 }
 
-.banner-text {
-    font-size: 12;
-    margin-right: 15px;
+.banner-container {
+    margin-left: 15px;
+}
+
+.banner-highlight {
+    color: var(--TEXT_HIGHLIGHT_COLOR);
+    font-family: var(--BASE_FONT);
+    font-style: normal;
+    font-size: 13px;
+    font-weight: bold;
+    line-height: 20px;
+}
+
+.banner-link {
+    color: #25a4ff;
+    text-decoration: underline;
+}
+
+.ant-carousel .slick-dots li button {
+    background: lightgray;
+    height: 5px;
+    border-radius: 50%/10%;
+    position: relative;
+}
+
+/* .ant-carousel {
+    width: 750px;
+    min-width: 750px;
+} */
+
+.ant-carousel .slick-dots li.slick-active button {
+    background: lightgray;
+    height: 5px;
+    border-radius: 50%/10%;
+    position: relative;
+}
+
+.ant-carousel .slick-list {
+    box-shadow: var(--BORDER_SHADOW);
 }

@@ -1,13 +1,12 @@
-import React from 'react'
 import { Card } from 'antd'
 import './styles.css'
 import { ReactComponent as UndersupplyIcon } from 'icons/undersupply.svg'
 import { ReactComponent as DocumentManagerIcon } from 'icons/documentManager.svg'
 import { NavLink } from 'react-router-dom'
 
-function ServicesListForm() {
+function ServicesList() {
     return (
-        <Card size="small" type="inner" className="undersupply-penalty-info">
+        <Card size="small" type="inner" className="services-list">
             <div className="div-heading-name">
                 <p>СЕРВИСЫ</p>
             </div>
@@ -56,4 +55,4 @@ function ServicesListForm() {
     )
 }
 
-export default ServicesListForm
+export default ServicesList

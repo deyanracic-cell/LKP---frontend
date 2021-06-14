@@ -1,8 +1,8 @@
 .login {
-    margin: 0px -45px 0px 0px;
+    margin: -6px -0px 0px -35px;
     position: relative;
-    bottom: 9px;
-    float: 'right';
+    bottom: 5px;
+    float: left;
     font-size: smaller;
 }
 
@@ -13,4 +13,11 @@
 
 .font-smaller {
     font-size: smaller;
+}
+
+.user {
+}
+
+.user img {
+    margin-left: 5px;
 }

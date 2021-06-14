@@ -4,7 +4,7 @@ import { NavLink } from 'react-router-dom'
 import { MenuUnfoldOutlined, MenuFoldOutlined } from '@ant-design/icons'
 import { IMenu } from 'types'
 import './styles.css'
-import { LAYOUT_COLOR } from 'const/constants'
+import { LAYOUT_COLOR, LEFT_MENU_WIDTH } from 'const/constants'
 
 const { Sider } = Layout
 
@@ -16,7 +16,7 @@ export const ServicesMenu: React.FC<IMenu> = (props: IMenu) => {
         <Sider
             theme="light"
             collapsed={collapsed}
-            width="160"
+            width={LEFT_MENU_WIDTH}
             style={{ backgroundColor: LAYOUT_COLOR }}
         >
             <div className="services-menu">
@@ -34,7 +34,7 @@ export const ServicesMenu: React.FC<IMenu> = (props: IMenu) => {
                     defaultSelectedKeys={[props.selectedKeys]}
                     mode="inline"
                     theme="light"
-                    style={{ backgroundColor: LAYOUT_COLOR }}
+                    // style={{ backgroundColor: LAYOUT_COLOR }}
                 >
                     {menuItems.map(({ key, link, title, icon }) => (
                         <Menu.Item key={key} icon={React.createElement(icon)}>

@@ -13,7 +13,7 @@ export const menuItems = (roles: string[]): IMenuItem[] => {
         menu.push({
             key: 'supplier-undersupply',
             link: '/services/undersupply',
-            title: 'Недопоставки',
+            title: 'НЕДОПОСТАВКИ',
             icon: CarOutlined,
         })
 

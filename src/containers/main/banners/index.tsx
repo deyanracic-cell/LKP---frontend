@@ -1,5 +1,4 @@
 import React, { useEffect } from 'react'
-import './styles.css'
 import { Banner } from 'components/main/banners'
 import { BANNERS } from 'modules/endpoints'
 import { useFetch } from 'hooks'

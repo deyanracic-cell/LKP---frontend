@@ -1,4 +1,3 @@
-import React from 'react'
 import { connect } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
 import { IRouter, IRouterProps } from 'types/route'
@@ -13,7 +12,11 @@ function ServicesRouter(props: IRouter) {
         authorizedZone: authorizedZone(props.roles),
     }
 
-    return <Router {...routerProps} />
+    return (
+        <div style={{ marginLeft: '5px' }}>
+            <Router {...routerProps} />
+        </div>
+    )
 }
 
 const mapStateToProps = (state: IRootState): IRouter => ({

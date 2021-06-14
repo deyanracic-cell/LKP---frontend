@@ -1,6 +1,0 @@
-@import '/src/const/styles.css';
-
-.services-layout-content {
-    min-height: var(--LAYOUT_HEIGHT);
-    background: var(--SERVICE_LAYOUT_COLOR);
-}

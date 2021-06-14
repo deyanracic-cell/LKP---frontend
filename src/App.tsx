@@ -8,13 +8,15 @@ import './App.css'
 import { ConnectedRouter } from 'connected-react-router'
 
 const App: React.FC = () => {
-  return <Provider store={store}>
-      <BrowserRouter>
-        <ConnectedRouter history={history}>
-          <AppContainer />
-        </ConnectedRouter>
-      </BrowserRouter>
-    </Provider>
-}        
-        
+    return (
+        <Provider store={store}>
+            <BrowserRouter>
+                <ConnectedRouter history={history}>
+                    <AppContainer />
+                </ConnectedRouter>
+            </BrowserRouter>
+        </Provider>
+    )
+}
+
 export default App

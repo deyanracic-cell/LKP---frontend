@@ -1,8 +1,7 @@
 @import '/src/const/styles.css';
 
 .site-layout-content {
-    min-height: 94vh;
-    padding: 5px;
+    min-height: vat(--LAYOUT_HEIGHT);
     background: var(--LAYOUT_COLOR);
 }
 
@@ -11,4 +10,16 @@
     border: solid 1px transparent;
     height: 20px;
     margin-top: 10px;
+}
+
+/* .ant-row {
+    background: rgba(211, 213, 226, 0.685);
+} */
+
+.llll {
+    background: rgba(74, 104, 240, 0.685);
+    border: 2px;
+    width: 350px;
+    min-width: 350px;
+    border-style: solid;
 }

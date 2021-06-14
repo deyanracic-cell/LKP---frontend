@@ -20,7 +20,7 @@ export const Banner: React.FC<IBannerProps> = (props: IBannerProps) => {
         speed: 2000,
         autoplay: true,
         fade: true,
-        dotPosition: dotPositions.right,
+        dotPosition: dotPositions.bottom,
         autoplaySpeed: 10000,
     }
 
@@ -28,7 +28,7 @@ export const Banner: React.FC<IBannerProps> = (props: IBannerProps) => {
         return <Fragment />
 
     return (
-        <div style={{ margin: '-5px' }}>
+        <div className="banner">
             <Carousel {...settings}>
                 {props.banners.map(({ title, background, lines }) => (
                     <div className="banner">
@@ -45,10 +45,12 @@ export const Banner: React.FC<IBannerProps> = (props: IBannerProps) => {
                                 <Fragment>
                                     {link && (
                                         <Link
+                                            className="banner-link"
                                             href={link}
                                             target="_blank"
                                             style={{
-                                                color: 'darkblue',
+                                                color: '#25A4FF',
+                                                textDecoration: 'underline',
                                             }}
                                         >
                                             {text}
@@ -56,7 +58,7 @@ export const Banner: React.FC<IBannerProps> = (props: IBannerProps) => {
                                     )}
 
                                     {highlight && (
-                                        <Text style={{ background: 'green' }}>
+                                        <Text className="banner-highlight">
                                             {text}
                                         </Text>
                                     )}
@@ -64,7 +66,9 @@ export const Banner: React.FC<IBannerProps> = (props: IBannerProps) => {
                                     {!link &&
                                         !highlight &&
                                         text !== '{<br />}' && (
-                                            <Text>{text}</Text>
+                                            <Text className="banner-text-font">
+                                                {text}
+                                            </Text>
                                         )}
                                     {text === '{<br />}' && (
                                         <Text>{<br />}</Text>

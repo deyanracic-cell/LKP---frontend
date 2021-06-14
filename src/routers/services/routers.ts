@@ -1,7 +1,7 @@
 import React from 'react'
 import { IRoute } from 'types/route'
 
-const MainServicePage = React.lazy(() => import('pages/mainService'))
+// const MainServicePage = React.lazy(() => import('pages/mainService'))
 const UndersupplyPage = React.lazy(() => import('pages/undersupply'))
 const PenaltyRegistry = React.lazy(() => import('pages/penaltyRegistry'))
 
@@ -12,12 +12,12 @@ export const unauthorizedZone = (): IRoute[] => {
 export const authorizedZone = (roles: string[]): IRoute[] => {
     const routers: IRoute[] = []
 
-    routers.push({
-        key: 0,
-        exact: true,
-        path: '/services',
-        component: MainServicePage,
-    })
+    // routers.push({
+    //     key: 0,
+    //     exact: true,
+    //     path: '/services',
+    //     component: MainServicePage,
+    // })
 
     if (roles.indexOf('supplier-undersupply') > -1) {
         routers.push({

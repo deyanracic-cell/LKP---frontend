@@ -1,5 +1,9 @@
 :root {
-    --LAYOUT_COLOR: rgb(243, 243, 243);
-    --SERVICE_LAYOUT_COLOR: #fff;
-    --LAYOUT_HEIGHT: 94vh;
+    --LAYOUT_COLOR: white;
+    --SERVICE_LAYOUT_COLOR: white;
+    --LAYOUT_HEIGHT: 92vh;
+    --LEFT_MENU_WIDTH: 250px;
+    --TEXT_HIGHLIGHT_COLOR: #007112;
+    --BASE_FONT: 'Roboto';
+    --BORDER_SHADOW: 0px 2px 7px rgba(0, 0, 0, 0.25);
 }

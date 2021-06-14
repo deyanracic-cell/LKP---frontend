@@ -6,11 +6,13 @@
 }
 
 .services-menu {
-    width: 160px;
+    width: var(--LEFT_MENU_WIDTH);
+    box-shadow: 7px 0 7px -7px rgba(221, 221, 221, 1);
+    height: var(--LAYOUT_HEIGHT);
 }
 
 .collapsed-btn {
     transform: scale(0.6, 0.6);
     background-color: var(--LAYOUT_COLOR);
-    margin-left: -10px;
+    margin-left: -5px;
 }
