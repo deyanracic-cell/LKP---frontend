@@ -2,10 +2,10 @@
 
 .banner {
     height: 300px;
-    width: 700px;
     min-width: 700px;
-    max-width: 850px;
+    max-width: 760px;
     background: var(--LAYOUT_COLOR);
+    box-shadow: var(--BORDER_SHADOW);
 }
 
 .banner .img {
@@ -20,11 +20,13 @@
     font-style: normal;
     font-size: 14px;
     line-height: 20px;
+    padding-right: 2px;
 }
 
 .banner-title {
-    padding-top: 5px;
+    padding-top: 15px;
     text-align: center;
+    font-size: large;
 }
 
 .banner-container {
@@ -64,6 +66,9 @@
     position: relative;
 }
 
-.ant-carousel .slick-list {
-    box-shadow: var(--BORDER_SHADOW);
+.banner h4 {
+    font-size: 15px;
+    font-family: 'Lato';
+    line-height: 19px;
+    color: #000000;
 }

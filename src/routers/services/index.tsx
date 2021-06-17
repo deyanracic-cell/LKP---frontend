@@ -12,11 +12,7 @@ function ServicesRouter(props: IRouter) {
         authorizedZone: authorizedZone(props.roles),
     }
 
-    return (
-        <div style={{ marginLeft: '5px' }}>
-            <Router {...routerProps} />
-        </div>
-    )
+    return <Router {...routerProps} />
 }
 
 const mapStateToProps = (state: IRootState): IRouter => ({

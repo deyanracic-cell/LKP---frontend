@@ -2,6 +2,7 @@ import { IRootState } from 'redux/reducers/state'
 import { IMenu, IMenuItem, MenuKeys } from 'types'
 import { createSelector } from 'reselect'
 import { CarOutlined } from '@ant-design/icons'
+import { ReactComponent as UndersupplyIcon } from 'icons/undersupply_mini.svg'
 
 const selectLocationPath = (state: IRootState) => state.router.location.pathname
 const selectRoles = (state: IRootState) => state.user.roles
@@ -14,7 +15,7 @@ export const menuItems = (roles: string[]): IMenuItem[] => {
             key: 'supplier-undersupply',
             link: '/services/undersupply',
             title: 'НЕДОПОСТАВКИ',
-            icon: CarOutlined,
+            icon: UndersupplyIcon,
         })
 
     return menu

@@ -21,7 +21,7 @@ export const HeaderLogin: React.FC<ILoginProps> = (props) => {
             <Col flex="none">
                 {props.user.login ? (
                     <div className="user">
-                        {props.user.login}
+                        {props.user.name}
 
                         <img
                             src={exit}

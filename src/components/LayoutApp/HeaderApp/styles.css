@@ -1,8 +1,5 @@
 .logo {
-    /* float: left; */
-    /* margin: 0px 20px 20px -40px; */
-    /* position: relative;
-    bottom: 9px; */
+    margin-left: -15px;
 }
 
 .logo img {
@@ -18,14 +15,38 @@
     font-size: 12px;
     font-weight: bold;
     position: relative;
-    margin-left: -10px;
+    margin-left: -0px;
     bottom: 8px;
 }
 
 .subtitle {
     font-size: 12px;
-    margin-left: -53px;
-    position: relative;
-    bottom: -35px;
+    /* margin-left: -23px; */
+    position: fixed;
+    top: 20px;
+    left: 53px;
     color: gray;
+    z-index: 1000;
+}
+
+.hr-line {
+    position: relative;
+    margin: 25px -35px;
+    padding: 0;
+    height: 1px;
+    border: none;
+    border-top: 1px solid #a6a6a6;
+    width: 250px;
+    z-index: 1;
+}
+
+.menu-line {
+    position: absolute;
+    width: 255px;
+    height: 1px;
+    left: 267px;
+    top: 5px;
+
+    background: #a6a6a6;
+    transform: rotate(-180deg);
 }

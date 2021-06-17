@@ -3,8 +3,8 @@ import { Layout, Row, Col } from 'antd'
 import { ISupplierInfo } from 'types'
 import LoginContainer from 'containers/login'
 import logo from 'assets/images/logo.png'
-// import MenuContainer from 'containers/layout/menu'
 import './styles.css'
+import { LEFT_MENU_WIDTH } from 'const/constants'
 
 const { Header } = Layout
 
@@ -12,14 +12,12 @@ export const HeaderApp: React.FC<ISupplierInfo> = (props: ISupplierInfo) => {
     return (
         <Header className="header" title={'Личный кабинет поставщика'}>
             <Row>
-                <Col flex="none">
+                <Col flex={LEFT_MENU_WIDTH}>
                     <LoginContainer />
-                </Col>
-
-                <Col flex="none">
                     <div className="subtitle">{props.name}</div>
                 </Col>
-                <Col flex={10}>
+
+                <Col flex={'none'}>
                     <div className="logo">
                         <img src={logo} alt="logo" />
                     </div>
@@ -28,6 +26,7 @@ export const HeaderApp: React.FC<ISupplierInfo> = (props: ISupplierInfo) => {
                     <MenuContainer />
                 </Col> */}
             </Row>
+            <div className="hr-line"></div>
         </Header>
     )
 }

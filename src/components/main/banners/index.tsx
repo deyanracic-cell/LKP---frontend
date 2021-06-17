@@ -37,6 +37,7 @@ export const Banner: React.FC<IBannerProps> = (props: IBannerProps) => {
                             type="secondary"
                             level={4}
                             className="banner-title"
+                            style={{ color: 'black' }}
                         >
                             {title}
                         </Title>

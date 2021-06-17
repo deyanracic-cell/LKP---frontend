@@ -7,7 +7,7 @@ import { NavLink } from 'react-router-dom'
 function ServicesList() {
     return (
         <Card size="small" type="inner" className="services-list">
-            <div className="div-heading-name">
+            <div className="service-heading-name">
                 <p>СЕРВИСЫ</p>
             </div>
             <table cellPadding={4}>

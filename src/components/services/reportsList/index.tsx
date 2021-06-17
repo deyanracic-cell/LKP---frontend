@@ -6,7 +6,7 @@ import { ReactComponent as DocumentManagerIcon } from 'icons/documentManager.svg
 function ReportsList() {
     return (
         <Card size="small" type="inner" className="report-list">
-            <div className="div-heading-name">
+            <div className="report-heading-name">
                 <p>ОТЧЁТЫ</p>
             </div>
             <table cellPadding={4}>

@@ -3,8 +3,8 @@
 .report-list {
     /*font-family: "Roboto Medium";*/
     height: 300px;
-    width: 350px;
-    min-width: 350px;
+    min-width: 354px;
+    max-width: 360px;
     font-size: 9pt;
     font-weight: 700;
     box-shadow: var(--BORDER_SHADOW);
@@ -14,9 +14,13 @@
     text-align: center;
 }
 
-.div-heading-name {
+.report-heading-name {
+    padding-top: 5px;
     text-align: center;
-    font-size: 11pt;
+    font-size: 15px;
+    font-family: 'Lato';
+    line-height: 19px;
+    color: #000000;
 }
 
 .button-detail {
