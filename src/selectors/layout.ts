@@ -1,7 +1,7 @@
 import { IRootState } from 'redux/reducers/state'
 import { IMenu, IMenuItem, MenuKeys } from 'types'
 import { createSelector } from 'reselect'
-import { CarOutlined } from '@ant-design/icons'
+import { HomeOutlined } from '@ant-design/icons'
 import { ReactComponent as UndersupplyIcon } from 'icons/undersupply_mini.svg'
 
 const selectLocationPath = (state: IRootState) => state.router.location.pathname
@@ -10,6 +10,12 @@ const selectRoles = (state: IRootState) => state.user.roles
 export const menuItems = (roles: string[]): IMenuItem[] => {
     const menu = []
 
+    menu.push({
+        key: 'main',
+        link: '/',
+        title: 'ГЛАВНАЯ',
+        icon: HomeOutlined,
+    })
     if (roles.indexOf('supplier-undersupply') > -1)
         menu.push({
             key: 'supplier-undersupply',
@@ -24,6 +30,10 @@ export const menuItems = (roles: string[]): IMenuItem[] => {
 //Жесткая залепа для проверки функционала. Необходимо реализовать соответствие с типами
 const selectMenu = (pathname: string, roles: string[]): IMenu => {
     const _menu = menuItems(roles)
+
+    console.debug('pathname:', pathname)
+    if (pathname === '/')
+        return { selectedKeys: MenuKeys.Main, menuItems: _menu }
 
     if (pathname === '/services/undersupply')
         return { selectedKeys: MenuKeys.SupplierUndersupply, menuItems: _menu }

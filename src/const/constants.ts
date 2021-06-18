@@ -1,7 +1,11 @@
 export const LAYOUT_COLOR = 'white'
 export const SERVICE_LAYOUT_COLOR = 'white'
-export const LAYOUT_HEIGHT = '91vh'
-export const LEFT_MENU_WIDTH: string = '277px'
+export const LAYOUT_HEIGHT =
+    'calc(100vh - var(--HEAD_HEIGHT) - var(--FOOTER_HEIGHT))'
+export const LEFT_MENU_WIDTH = '277px'
+export const HEAD_HEIGHT = '80px'
+export const LEFT_MENU_HEGHT = 'calc(100vh - var(--HEAD_HEIGHT))'
+export const FOOTER_HEIGHT = '70px'
 export const TEXT_HIGHLIGHT_COLOR: string = '#007112'
 export const BASE_FONT: string = 'Roboto'
 export const BORDER_SHADOW = '0px 2px 7px rgba(0, 0, 0, 0.25)'

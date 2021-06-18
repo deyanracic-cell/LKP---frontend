@@ -1,12 +1,13 @@
-import { IUser } from "./user"
+import { IUser } from './user'
 
 export interface ISupplierInfo {
     name: string
 }
 
-export enum MenuKeys{
+export enum MenuKeys {
+    Main = 'main',
     SupplierTasks = 'supplier-tasks',
-    SupplierUndersupply = 'supplier-undersupply'
+    SupplierUndersupply = 'supplier-undersupply',
 }
 
 export interface IMenuItem {

@@ -3,8 +3,8 @@ import { Menu, Button, Layout } from 'antd'
 import { NavLink } from 'react-router-dom'
 import { MenuUnfoldOutlined, MenuFoldOutlined } from '@ant-design/icons'
 import { IMenu } from 'types'
+import { LEFT_MENU_WIDTH } from 'const/constants'
 import './styles.css'
-import { LAYOUT_COLOR, LEFT_MENU_WIDTH } from 'const/constants'
 
 const { Sider } = Layout
 
@@ -13,13 +13,8 @@ export const ServicesMenu: React.FC<IMenu> = (props: IMenu) => {
     const menuItems = props.menuItems
 
     return (
-        <Sider
-            theme="light"
-            collapsed={collapsed}
-            width={LEFT_MENU_WIDTH}
-            style={{ backgroundColor: LAYOUT_COLOR }}
-        >
-            <div className="services-menu">
+        <div className="services-menu">
+            <Sider theme="light" collapsed={collapsed} width={LEFT_MENU_WIDTH}>
                 <Button
                     className="collapsed-btn"
                     onClick={() => {
@@ -34,7 +29,6 @@ export const ServicesMenu: React.FC<IMenu> = (props: IMenu) => {
                     defaultSelectedKeys={[props.selectedKeys]}
                     mode="inline"
                     theme="light"
-                    // style={{ backgroundColor: LAYOUT_COLOR }}
                 >
                     {menuItems.map(({ key, link, title, icon }) => (
                         <Menu.Item key={key} icon={React.createElement(icon)}>
@@ -42,7 +36,7 @@ export const ServicesMenu: React.FC<IMenu> = (props: IMenu) => {
                         </Menu.Item>
                     ))}
                 </Menu>
-            </div>
-        </Sider>
+            </Sider>
+        </div>
     )
 }

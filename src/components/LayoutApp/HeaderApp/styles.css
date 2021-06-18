@@ -1,13 +1,11 @@
-.logo {
-    margin-left: -15px;
-}
+@import '/src/const/styles.css';
 
 .logo img {
     width: 151px;
 }
 
 .header {
-    background-color: white;
+    background: white;
     height: 80px;
 }
 
@@ -21,7 +19,6 @@
 
 .subtitle {
     font-size: 12px;
-    /* margin-left: -23px; */
     position: fixed;
     top: 20px;
     left: 53px;
@@ -31,22 +28,11 @@
 
 .hr-line {
     position: relative;
-    margin: 25px -35px;
+    margin: 18px -40px;
     padding: 0;
     height: 1px;
     border: none;
     border-top: 1px solid #a6a6a6;
-    width: 250px;
-    z-index: 1;
-}
-
-.menu-line {
-    position: absolute;
     width: 255px;
-    height: 1px;
-    left: 267px;
-    top: 5px;
-
-    background: #a6a6a6;
-    transform: rotate(-180deg);
+    z-index: 1;
 }

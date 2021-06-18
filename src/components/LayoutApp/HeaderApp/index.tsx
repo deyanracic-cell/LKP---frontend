@@ -1,16 +1,24 @@
 import React from 'react'
-import { Layout, Row, Col } from 'antd'
 import { ISupplierInfo } from 'types'
 import LoginContainer from 'containers/login'
 import logo from 'assets/images/logo.png'
+import {
+    HEAD_HEIGHT,
+    LEFT_MENU_WIDTH,
+    SERVICE_LAYOUT_COLOR,
+} from 'const/constants'
+import { Layout, Row, Col } from 'antd'
 import './styles.css'
-import { LEFT_MENU_WIDTH } from 'const/constants'
 
 const { Header } = Layout
 
 export const HeaderApp: React.FC<ISupplierInfo> = (props: ISupplierInfo) => {
     return (
-        <Header className="header" title={'Личный кабинет поставщика'}>
+        <Header
+            className="header"
+            title={'Личный кабинет поставщика'}
+            style={{ background: SERVICE_LAYOUT_COLOR, height: HEAD_HEIGHT }}
+        >
             <Row>
                 <Col flex={LEFT_MENU_WIDTH}>
                     <LoginContainer />
@@ -22,9 +30,6 @@ export const HeaderApp: React.FC<ISupplierInfo> = (props: ISupplierInfo) => {
                         <img src={logo} alt="logo" />
                     </div>
                 </Col>
-                {/* <Col flex={2}>
-                    <MenuContainer />
-                </Col> */}
             </Row>
             <div className="hr-line"></div>
         </Header>

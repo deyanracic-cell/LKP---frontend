@@ -1,17 +1,17 @@
 @import '/src/const/styles.css';
 
-.site-layout-content {
-    min-height: vat(--LAYOUT_HEIGHT);
-    background: var(--LAYOUT_COLOR);
+.a-content {
+    min-height: var(--LAYOUT_HEIGHT);
 }
 
 .footer {
-    margin-left: 280px;
-    text-align: center;
-    border: solid 1px transparent;
-    /* height: 20px; */
-    margin-top: -100px;
+    height: var(--FOOTER_HEIGHT);
     background: #779548;
+}
+
+.logo-footer img {
+    width: 52px;
+    margin-top: -15px;
 }
 
 .footer div {
@@ -58,10 +58,4 @@
     z-index: 100;
     width: 0.1em;
     box-shadow: 0.2em 0.2em 4px rgba(0, 0, 0, 0.25);
-}
-
-.logo img {
-    width: 72px;
-    margin-top: -15px;
-    margin-right: -20px;
 }
