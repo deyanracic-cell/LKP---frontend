@@ -9,7 +9,7 @@
     height: 80px;
 }
 
-.title {
+.header .title {
     font-size: 12px;
     font-weight: bold;
     position: relative;
@@ -17,22 +17,42 @@
     bottom: 8px;
 }
 
-.subtitle {
+.header .subtitle {
     font-size: 12px;
-    position: fixed;
-    top: 20px;
-    left: 53px;
+    position: relative;
+    margin-left: 5px;
+    margin-top: -40px;
     color: gray;
-    z-index: 1000;
+    z-index: 1;
 }
 
-.hr-line {
+.header .hr-line {
     position: relative;
-    margin: 18px -40px;
+    margin: -5px -40px;
     padding: 0;
     height: 1px;
     border: none;
     border-top: 1px solid #a6a6a6;
     width: 255px;
     z-index: 1;
+}
+
+.header .call-centre-title {
+    width: 200px;
+    font-family: var(--BASE_FONT);
+    font-style: normal;
+    font-weight: bold;
+    font-size: 12px;
+    line-height: 20px;
+    text-align: right;
+}
+
+.header .call-centre-phone {
+    width: 200px;
+    font-family: var(--BASE_FONT);
+    font-style: normal;
+    font-weight: bold;
+    font-size: 16px;
+    line-height: 20px;
+    text-align: right;
 }

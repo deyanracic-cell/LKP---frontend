@@ -1,7 +1,8 @@
 import { Carousel, Typography } from 'antd'
 import React, { Fragment } from 'react'
-import './styles.css'
 import { IBannerProps } from 'types/banner'
+import './styles.css'
+
 const { Title, Link, Text } = Typography
 
 enum dotPositions {
@@ -67,7 +68,10 @@ export const Banner: React.FC<IBannerProps> = (props: IBannerProps) => {
                                     {!link &&
                                         !highlight &&
                                         text !== '{<br />}' && (
-                                            <Text className="banner-text-font">
+                                            <Text
+                                                style={{ textAlign: 'justify' }}
+                                                className="banner-text-font"
+                                            >
                                                 {text}
                                             </Text>
                                         )}

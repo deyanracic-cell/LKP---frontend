@@ -31,7 +31,11 @@ export const ServicesMenu: React.FC<IMenu> = (props: IMenu) => {
                     theme="light"
                 >
                     {menuItems.map(({ key, link, title, icon }) => (
-                        <Menu.Item key={key} icon={React.createElement(icon)}>
+                        <Menu.Item
+                            style={{ marginTop: '-15px' }}
+                            key={key}
+                            icon={React.createElement(icon)}
+                        >
                             <NavLink to={link}>{title}</NavLink>
                         </Menu.Item>
                     ))}

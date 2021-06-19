@@ -1,5 +1,5 @@
 .div-table {
-    overflow: auto
+    overflow: auto;
 }
 
 .table-row-light {
@@ -30,11 +30,11 @@
 }
 
 .div-search {
-    padding: 8px
+    padding: 8px;
 }
 
 .ant-table {
-    font-family: "Roboto Light";
+    font-family: 'Roboto Light';
 }
 
 .ant-table-thead > tr > th {
@@ -46,5 +46,6 @@
 
 .ant-table-tbody > tr > td {
     font-size: 14px;
+    font-family: var(--BASE_FONT);
     /*text-align: left;*/
 }

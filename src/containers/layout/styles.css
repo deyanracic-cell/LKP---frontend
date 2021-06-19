@@ -4,40 +4,6 @@
     min-height: var(--LAYOUT_HEIGHT);
 }
 
-.footer {
-    height: var(--FOOTER_HEIGHT);
-    background: #779548;
-}
-
-.logo-footer img {
-    width: 52px;
-    margin-top: -15px;
-}
-
-.footer div {
-    font-family: 'Lato';
-    font-style: normal;
-    font-weight: 300;
-    font-size: 13px;
-    line-height: 19px;
-    letter-spacing: 0.05em;
-
-    color: #ffffff;
-    text-align: left;
-}
-
-.upper-case {
-    text-transform: uppercase;
-}
-
-.padding-bottom-5 {
-    padding-top: 5px;
-}
-
-/* .ant-row {
-    background: rgba(211, 213, 226, 0.685);
-} */
-
 .llll {
     background: rgba(253, 253, 253, 0.685);
     border: 2px;

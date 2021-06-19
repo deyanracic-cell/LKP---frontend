@@ -28,15 +28,14 @@
 }
 
 .div-search {
-    padding: 8px
+    padding: 8px;
 }
 
 .button-action {
-
 }
 
 .ant-table {
-    font-family: "Roboto Light";
+    font-family: 'Roboto Light';
 }
 
 .ant-table-thead > tr > th {
@@ -48,5 +47,6 @@
 
 .ant-table-tbody > tr > td {
     font-size: 14px;
+    font-family: var(--BASE_FONT);
     /*text-align: left;*/
 }

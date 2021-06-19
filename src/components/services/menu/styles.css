@@ -1,8 +1,8 @@
 @import 'const/styles.css';
 
 .ant-menu .ant-menu-light .ant-menu-item-selected.menuSelected {
-    height: 10px;
-    top: -15px;
+    /* height: 10px;
+    top: -15px; */
 }
 
 .services-menu {
