@@ -32,7 +32,7 @@ export const HeaderLogin: React.FC<ILoginProps> = (props) => {
                     </div>
                 ) : (
                     <NavLink
-                        className="font-smaller"
+                        className="font-smaller user"
                         to={'/login'}
                         title="Авторизация в ЛКП"
                     >
