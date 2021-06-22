@@ -10,7 +10,7 @@
     synchronize:
       mode: push
       src: ./
-      dest: /var/www/lkp_front
+      dest: /home/dev/projects/lkp_front
       delete: yes
       recursive: yes
       rsync_opts:
@@ -20,4 +20,9 @@
   
   - name: Shell
     shell: |
+      rm -rf build
+      rm -rf /home/dev/www/
+      yarn install
+      yarn run build
+      cp -r build 
       echo "Hello world!"
