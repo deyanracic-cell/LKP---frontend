@@ -7,7 +7,7 @@ import { UserOutlined } from '@ant-design/icons'
 import exit from 'assets/images/exit.svg'
 import 'exit.svg'
 import './styles.css'
-//test
+
 export const HeaderLogin: React.FC<ILoginProps> = (props) => {
     return (
         <Row className="login">
