@@ -1,7 +1,7 @@
 image: node:16.3.0
 
 GIT_STRATEGY:
-  - clone
+    - clone
 
 stages:
     - build
