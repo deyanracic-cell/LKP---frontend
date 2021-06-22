@@ -21,7 +21,8 @@
   - name: Shell
     shell: |
       rm -rf build
-      rm -rf /home/dev/www/
+      rm -rf /home/dev/www/build
+      cd /home/dev/projects/lkp_front
       yarn install
       yarn run build
       cp -r build 
