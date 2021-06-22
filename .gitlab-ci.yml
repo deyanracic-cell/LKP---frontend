@@ -1,0 +1,38 @@
+image: node:16.3.0
+
+stages:
+    - build
+    - deploy
+
+cache:
+  paths:
+    - node_modules/
+
+before_script:
+  - rm -rf build
+  - CI=false npm install
+
+build-pages:
+  stage: build
+  script:
+    - rm -rf build
+    - CI=false npm run install
+    - CI=false npm run build
+    - rm -rf public
+    - cp build/index.html build/404.html
+    - mv build public
+  artifacts:
+    paths:
+      - public
+  only:
+    - develop
+    
+build-pages:
+  stage: deploy
+  script:
+    - ls
+  artifacts:
+    paths:
+      - public
+  only:
+    - develop
