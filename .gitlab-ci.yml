@@ -1,5 +1,9 @@
 image: node:16.3.0
 
+variables:
+  GIT_STRATEGY:
+    - clone
+
 stages:
     - build
     - deploy
