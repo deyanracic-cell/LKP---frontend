@@ -1,44 +1,10 @@
-image: node:16.3.0
-
-variables:
-  GIT_STRATEGY: clone
-
 stages:
-    - build
-    - deploy
-
-cache:
-  paths:
-    - node_modules/
-
-before_script:
-  - rm -rf build
-  - CI=false npm i
-
-build-pages:
-  stage: build
-  script:
-    - become: yes
-    - become_user: dev
-    - become_method: sudo
-    - rm -rf build
-    - CI=false npm run install
-    - CI=false npm run build
-    - rm -rf public
-    - cp build/index.html build/404.html
-    - mv build public
-  artifacts:
-    paths:
-      - public
-  only:
-    - develop
-    
-build-pages:
-  stage: deploy
-  script:
-    - ls
-  artifacts:
-    paths:
-      - public
-  only:
-    - develop
+- deploy
+variables:
+ GIT_STRATEGY: clone
+deploy:
+ stage: deploy
+ script:
+ - ansible-playbook -i .inventory .playbook.yml -e "ansible_ssh_user=$SSH_USER ansible_ssh_pass=$SSH_PSWD ansible_sudo_pass=$SSH_PSWD"
+ only:
+ - develop

@@ -25,5 +25,5 @@
       cd /home/dev/projects/lkp_front
       yarn install
       yarn run build
-      cp -r build 
+      cp -r /home/dev/projects/lkp_front\build /home/dev/www/lkp_front
       echo "Hello world!"
