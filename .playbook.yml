@@ -24,7 +24,7 @@
 
   - name: Install packages based on package.json.
     yarn:
-    path: /home/dev/projects/lkp_front
+      path: /home/dev/projects/lkp_front
 
   - name: Build project
     command: yarn build
