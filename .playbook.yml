@@ -23,7 +23,7 @@
       path: /home/dev/www/build
 
   - name: Install packages based on package.json.
-    npm:
+    yarn:
       path: /home/dev/projects/lkp_front
 
   - name: Build project
