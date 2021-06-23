@@ -18,7 +18,7 @@
       - "--exclude-from=.gitignore"
       - "--chmod=F777,D777"
   - name: yarn install
-      command: yarn install
+      command: npm install
   - name: Shell
     shell: |
       echo "RUN rm -rf build"
