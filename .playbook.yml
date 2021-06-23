@@ -20,10 +20,16 @@
   
   - name: Shell
     shell: |
+      echo "RUN rm -rf build"
       rm -rf build
+      echo "RUN rm -rf /home/dev/www/build"
       rm -rf /home/dev/www/build
+      echo "RUN cd /home/dev/projects/lkp_front"
       cd /home/dev/projects/lkp_front
+      echo "RUN yarn install"
       yarn install
+      echo "RUN yarn run build"
       yarn run build
+      echo "RUN cp -r /home/dev/projects/lkp_front\build /home/dev/www/lkp_front"
       cp -r /home/dev/projects/lkp_front\build /home/dev/www/lkp_front
       echo "Hello world!"
