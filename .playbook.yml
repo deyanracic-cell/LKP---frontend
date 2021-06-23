@@ -17,10 +17,6 @@
       - "--exclude=.*"
       - "--exclude-from=.gitignore"
       - "--chmod=F777,D777"
-  - name: RUN rm -rf /home/dev/www/lkp_front/build
-    file:
-      state: absent
-      path: /home/dev/www/lkp_front/build
 
   - name: Install packages based on package.json.
     yarn:
@@ -30,6 +26,11 @@
     command: yarn build
     args:
         chdir: "/home/dev/projects/lkp_front"
+    
+  - name: RUN rm -rf /home/dev/www/lkp_front/build
+    file:
+      state: absent
+      path: /home/dev/www/lkp_front/build    
     
   - name: Copy build to live directory
     command: cp -Rv build /home/dev/www/lkp_front
