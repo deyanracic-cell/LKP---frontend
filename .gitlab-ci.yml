@@ -18,6 +18,9 @@ before_script:
 build-pages:
   stage: build
   script:
+    - become: yes
+    - become_user: dev
+    - become_method: sudo
     - rm -rf build
     - CI=false npm run install
     - CI=false npm run build
