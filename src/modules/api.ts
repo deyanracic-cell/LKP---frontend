@@ -78,7 +78,12 @@ class Api {
 
             const result = await response.json()
             if (!response.ok)
-                throw result.message || result.detail || 'неизвестная ошибка'
+                throw (
+                    result.message ||
+                    result.detail ||
+                    result.messages[0] ||
+                    'неизвестная ошибка'
+                )
 
             return result
         } catch (e) {
