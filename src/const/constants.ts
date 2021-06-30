@@ -3,6 +3,7 @@ export const SERVICE_LAYOUT_COLOR = 'white'
 export const LAYOUT_HEIGHT =
     'calc(100vh - var(--HEAD_HEIGHT) - var(--FOOTER_HEIGHT))'
 export const LEFT_MENU_WIDTH = '277px'
+export const LEFT_MENU_COLLAPSED_WIDTH = '80px'
 export const HEAD_HEIGHT = '80px'
 export const LEFT_MENU_HEGHT = 'calc(100vh - var(--HEAD_HEIGHT))'
 export const FOOTER_HEIGHT = '70px'
