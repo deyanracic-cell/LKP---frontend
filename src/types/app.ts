@@ -1,3 +1,4 @@
 export interface IApp {
-    Initialized: boolean
+    Initialized: boolean,
+    MenuFold: boolean
 }
