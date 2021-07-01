@@ -15,11 +15,13 @@ import {
     SegmentType,
 } from 'types'
 import { uuidv4 } from 'modules/undersupply'
-import { Form } from 'antd'
+import { Form, Spin } from 'antd'
 import { commonActions, servicesActions } from 'redux/actions'
 import moment from 'moment'
 import { useFetch } from 'hooks'
 import { checkFetchResponse, openNotification } from 'modules/common'
+import PageHeaderPenaltyRegistryContainer from '../pageHeaderPenaltyRegistry'
+import ParametersPenaltyRegistryContainer from '../parametersPenaltyRegistry'
 
 const defaultPeriod = () => {
     const startYear = moment().startOf('year')
@@ -60,6 +62,7 @@ function PenaltyRegistryContainer(props: any) {
     const [paymentOptions, setPaymentOptions] = useState(
         [] as TypePaymentOptions[]
     )
+    const [parametersVisible, setParametersVisible] = useState(false)
     const [period, setPeriod] = useState(defaultPeriod)
     const [loading, setLoading] = useState(false)
     const [searchText, setSearchText] = useState('')
@@ -302,22 +305,36 @@ function PenaltyRegistryContainer(props: any) {
     }
 
     return (
-        <PenaltyRegistryForm
-            tableContent={tableContent}
-            handleSearch={handleSearch}
-            handleReset={handleReset}
-            form={form}
-            isEditing={isEditing}
-            supplierSolutionOnChangeHandler={supplierSolutionOnChangeHandler}
-            supplierSolutionOnClear={supplierSolutionOnClear}
-            penaltyRegistryVisible={penaltyRegistryVisible}
-            onCloseHandler={onCloseHandler}
-            onConfirmHandler={onConfirmHandler}
-            paymentOptions={paymentOptions}
-            period={period}
-            setPeriod={setPeriod}
-            loading={loading}
-        />
+        <div className="div-table">
+            <PageHeaderPenaltyRegistryContainer
+                setParametersVisible={setParametersVisible}
+                refreshTableContent={getPenaltyRegistry}
+            />
+            <ParametersPenaltyRegistryContainer
+                parametersVisible={parametersVisible}
+                setParametersVisible={setParametersVisible}
+                period={period}
+                setPeriod={setPeriod}
+            />
+            <PenaltyRegistryForm
+                tableContent={tableContent}
+                handleSearch={handleSearch}
+                handleReset={handleReset}
+                form={form}
+                isEditing={isEditing}
+                supplierSolutionOnChangeHandler={
+                    supplierSolutionOnChangeHandler
+                }
+                supplierSolutionOnClear={supplierSolutionOnClear}
+                penaltyRegistryVisible={penaltyRegistryVisible}
+                onCloseHandler={onCloseHandler}
+                onConfirmHandler={onConfirmHandler}
+                paymentOptions={paymentOptions}
+                period={period}
+                setPeriod={setPeriod}
+                loading={loading}
+            />
+        </div>
     )
 }
 

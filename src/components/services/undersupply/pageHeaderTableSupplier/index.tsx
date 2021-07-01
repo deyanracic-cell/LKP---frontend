@@ -6,8 +6,11 @@ import { ReactComponent as FilterIcon } from 'icons/filter.svg'
 import { ReactComponent as RefreshIcon } from 'icons/refresh.svg'
 import { ReactComponent as ExcelIcon } from 'icons/excel.svg'
 import { ReactComponent as ManualIcon } from 'icons/manual.svg'
+import { PageHeaderTableSupplierContainerPropsType } from 'types'
 
-function PageHeaderTableSupplierForm(props: any) {
+function PageHeaderTableSupplierForm(
+    props: PageHeaderTableSupplierContainerPropsType
+) {
     return (
         <PageHeader
             className="site-page-header"
@@ -40,7 +43,9 @@ function PageHeaderTableSupplierForm(props: any) {
                         icon={<RefreshIcon />}
                         ghost={true}
                         shape="circle"
-                        onClick={() => {}}
+                        onClick={() => {
+                            props.refreshTableContent()
+                        }}
                     />
                 </Tooltip>,
                 <Tooltip title="Инструкция" key="manual">

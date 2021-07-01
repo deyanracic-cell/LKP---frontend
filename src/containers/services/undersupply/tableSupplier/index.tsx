@@ -79,6 +79,10 @@ function TableSupplierContainer() {
     }, [])
 
     useEffect(() => {
+        refreshTableContent()
+    }, [currentSupplier.id, status.id, period])
+
+    const refreshTableContent = () => {
         if (currentSupplier.id !== '' && status.id !== '') {
             dispatch(
                 undersupplyActions.getTableContent({
@@ -89,7 +93,7 @@ function TableSupplierContainer() {
                 })
             )
         }
-    }, [currentSupplier.id, status.id, period])
+    }
 
     useEffect(() => {
         if (status.id === 'arrivalExpected') {
@@ -370,26 +374,20 @@ function TableSupplierContainer() {
         setRowProps(row)
     }
 
-    function handleParametersOnClick() {
-        //props.parametersVisible
-    }
-
     return (
         <Fragment>
             <Spin size="large" spinning={loading} delay={300}>
                 <div className="div-table">
                     <PageHeaderTableSupplierContainer
                         setParametersVisible={setParametersVisible}
+                        refreshTableContent={refreshTableContent}
                     />
                     <ParametersTableSupplierContainer
                         parametersVisible={parametersVisible}
                         setParametersVisible={setParametersVisible}
+                        status={status}
+                        period={period}
                     />
-                    {/*<MenuTableSupplierContainer*/}
-                    {/*    currentSupplier={currentSupplier}*/}
-                    {/*    status={status}*/}
-                    {/*    period={period}*/}
-                    {/*/>*/}
                     <TableSupplierForm
                         tableContent={tableContent}
                         actionComposition={actionComposition}
