@@ -6,9 +6,7 @@ import './styles.css'
 
 const { Option } = Select
 
-function TableSupplierParametersForm(
-    props: ParametersTableSupplierFormPropsType
-) {
+function TableSupplierParametersForm(props: any) {
     return (
         <Drawer
             title="Параметры"

@@ -4,9 +4,7 @@ import { Form } from 'antd'
 import { DateType, ParametersPenaltyRegistryContainerPropsType } from 'types'
 import { emptyDate } from 'modules/undersupply'
 
-function ParametersPenaltyRegistryContainer(
-    props: ParametersPenaltyRegistryContainerPropsType
-) {
+function ParametersPenaltyRegistryContainer1(props: any) {
     const [form] = Form.useForm()
     const [newStartDate, setNewStartDate] = useState(emptyDate as DateType)
     const [newEndDate, setNewEndDate] = useState(emptyDate as DateType)
@@ -52,4 +50,4 @@ function ParametersPenaltyRegistryContainer(
     )
 }
 
-export default ParametersPenaltyRegistryContainer
+export default ParametersPenaltyRegistryContainer1

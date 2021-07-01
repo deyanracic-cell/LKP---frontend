@@ -5,8 +5,11 @@ import { Button, PageHeader, Tooltip } from 'antd'
 import { ReactComponent as FilterIcon } from 'icons/filter.svg'
 import { ReactComponent as RefreshIcon } from 'icons/refresh.svg'
 import { ReactComponent as ManualIcon } from 'icons/manual.svg'
+import { PageHeaderTableSupplierContainerPropsType } from 'types'
 
-function PageHeaderPenaltyRegistryForm(props: any) {
+function PageHeaderPenaltyRegistryForm(
+    props: PageHeaderTableSupplierContainerPropsType
+) {
     return (
         <PageHeader
             className="site-page-header"
@@ -19,7 +22,9 @@ function PageHeaderPenaltyRegistryForm(props: any) {
                         icon={<FilterIcon />}
                         ghost={true}
                         shape="circle"
-                        onClick={() => {}}
+                        onClick={() => {
+                            props.setParametersVisible(true)
+                        }}
                     />
                 </Tooltip>,
                 <Tooltip title="Обновить" key="refresh">
@@ -28,7 +33,9 @@ function PageHeaderPenaltyRegistryForm(props: any) {
                         icon={<RefreshIcon />}
                         ghost={true}
                         shape="circle"
-                        onClick={() => {}}
+                        onClick={() => {
+                            props.refreshTableContent()
+                        }}
                     />
                 </Tooltip>,
                 <Tooltip title="Инструкция" key="manual">

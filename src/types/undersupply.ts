@@ -170,13 +170,15 @@ export type UserActionFormPropsType = {
 export type ParametersTableSupplierContainerPropsType = {
     parametersVisible: boolean
     setParametersVisible: (visible: boolean) => void
+    status: StatusType
+    period: PeriodType
 }
 
 export type ParametersPenaltyRegistryContainerPropsType = {
     parametersVisible: boolean
     setParametersVisible: (visible: boolean) => void
     period: PeriodType
-    setPeriod: Dispatch<SetStateAction<PeriodType>>
+    setPeriod: (period: PeriodType) => void
 }
 
 export type MenuPenaltyRegistryFormPropsType = {
@@ -185,6 +187,11 @@ export type MenuPenaltyRegistryFormPropsType = {
     handleClick: (event: any) => void
     period: PeriodType
     setPeriod: Dispatch<SetStateAction<PeriodType>>
+}
+
+export type PageHeaderTableSupplierContainerPropsType = {
+    setParametersVisible: (visible: boolean) => void
+    refreshTableContent: () => void
 }
 
 export type ActionsColumnsType = {
@@ -205,23 +212,14 @@ export type MenuFormPropsType = {
     excelSubMenuDisabled: boolean
 }
 
-export type MenuTableSupplierContainerPropsType = {
-    currentSupplier: CurrentSupplierType
-    status: StatusType
-    period: PeriodType
-}
-
 export type ParametersTableSupplierFormPropsType = {
     form: FormInstance<any>
     parametersVisible: boolean
     setParametersVisible: (visible: boolean) => void
-    suppliers: { id: string; value: string }[]
-    currentSupplier: { id: string; value: string }
     applyParameters: () => void
-    setNewSupplier: Dispatch<SetStateAction<{ id: string; value: string }>>
-    status: { id: string; value: string }
-    statusList: { id: string; value: string }[]
-    setNewStatus: Dispatch<SetStateAction<{ id: string; value: string }>>
+    status?: { id: string; value: string }
+    statusList?: { id: string; value: string }[]
+    setNewStatus?: Dispatch<SetStateAction<{ id: string; value: string }>>
     setDefaultParameters: () => void
     period: PeriodType
     datePickerOnChangeHandler: (date: any, dateString: string[]) => void
