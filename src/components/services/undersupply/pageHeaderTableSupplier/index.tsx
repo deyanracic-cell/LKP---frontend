@@ -1,16 +1,40 @@
 import { NavLink } from 'react-router-dom'
 import React from 'react'
 import './style.css'
-import { Button, PageHeader, Tooltip } from 'antd'
+import { Button, PageHeader, Tooltip, Menu, Dropdown, Upload } from 'antd'
 import { ReactComponent as FilterIcon } from 'icons/filter.svg'
 import { ReactComponent as RefreshIcon } from 'icons/refresh.svg'
 import { ReactComponent as ExcelIcon } from 'icons/excel.svg'
 import { ReactComponent as ManualIcon } from 'icons/manual.svg'
-import { PageHeaderTableSupplierContainerPropsType } from 'types'
+import { PageHeaderTableSupplierFormPropsType } from 'types'
+import { DownloadOutlined, UploadOutlined } from '@ant-design/icons'
 
 function PageHeaderTableSupplierForm(
-    props: PageHeaderTableSupplierContainerPropsType
+    props: PageHeaderTableSupplierFormPropsType
 ) {
+    const menu = (
+        <Menu
+            onClick={(e) => {
+                props.handleClickExcel(e)
+            }}
+        >
+            <Menu.Item key="excelDownload" icon={<DownloadOutlined />}>
+                Выгрузить
+            </Menu.Item>
+            <Menu.Item key="excelUpload" icon={<UploadOutlined />}>
+                <Upload
+                    accept={props.excelMimeTypes.toString()}
+                    customRequest={props.uploadExcel}
+                    beforeUpload={props.beforeUpload}
+                    onChange={props.onChangeUpload}
+                    showUploadList={false}
+                >
+                    Загрузить
+                </Upload>
+            </Menu.Item>
+        </Menu>
+    )
+
     return (
         <PageHeader
             className="site-page-header"
@@ -29,13 +53,14 @@ function PageHeaderTableSupplierForm(
                     />
                 </Tooltip>,
                 <Tooltip title="Excel" key="excel">
-                    <Button
-                        className="button-excel"
-                        icon={<ExcelIcon />}
-                        ghost={true}
-                        shape="circle"
-                        onClick={() => {}}
-                    />
+                    <Dropdown overlay={menu} trigger={['click']}>
+                        <Button
+                            className="button-excel"
+                            icon={<ExcelIcon />}
+                            ghost={true}
+                            shape="circle"
+                        ></Button>
+                    </Dropdown>
                 </Tooltip>,
                 <Tooltip title="Обновить" key="refresh">
                     <Button
@@ -57,6 +82,13 @@ function PageHeaderTableSupplierForm(
                         onClick={() => {}}
                     />
                 </Tooltip>,
+                <a
+                    key="ref"
+                    hidden={true}
+                    download
+                    href="# top"
+                    id="undersupplyDownloadExcel"
+                ></a>,
             ]}
             extra={[
                 <NavLink

@@ -381,6 +381,9 @@ function TableSupplierContainer() {
                     <PageHeaderTableSupplierContainer
                         setParametersVisible={setParametersVisible}
                         refreshTableContent={refreshTableContent}
+                        currentSupplier={currentSupplier}
+                        status={status}
+                        period={period}
                     />
                     <ParametersTableSupplierContainer
                         parametersVisible={parametersVisible}

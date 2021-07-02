@@ -181,17 +181,23 @@ export type ParametersPenaltyRegistryContainerPropsType = {
     setPeriod: (period: PeriodType) => void
 }
 
-export type MenuPenaltyRegistryFormPropsType = {
-    parametersVisible: boolean
-    setParametersVisible: (visible: boolean) => void
-    handleClick: (event: any) => void
-    period: PeriodType
-    setPeriod: Dispatch<SetStateAction<PeriodType>>
-}
-
 export type PageHeaderTableSupplierContainerPropsType = {
     setParametersVisible: (visible: boolean) => void
     refreshTableContent: () => void
+    currentSupplier: CurrentSupplierType
+    status: StatusType
+    period: PeriodType
+}
+
+export type PageHeaderTableSupplierFormPropsType = {
+    setParametersVisible: (visible: boolean) => void
+    refreshTableContent: () => void
+    handleClickExcel: (e: any) => void
+    beforeUpload: any
+    uploadExcel: any
+    onChangeUpload: (info: any) => void
+    excelMimeTypes: string[]
+    excelSubMenuDisabled: boolean
 }
 
 export type ActionsColumnsType = {
@@ -199,17 +205,6 @@ export type ActionsColumnsType = {
     responsive: Breakpoint[]
     align: string
     render: (row: UndersupplyTableContentType) => JSX.Element
-}
-
-export type MenuFormPropsType = {
-    beforeUpload: any
-    uploadExcel: any
-    onChangeUpload: (info: any) => void
-    parametersVisible: boolean
-    setParametersVisible: (visible: boolean) => void
-    handleClick: (event: any) => void
-    excelMimeTypes: string[]
-    excelSubMenuDisabled: boolean
 }
 
 export type ParametersTableSupplierFormPropsType = {
