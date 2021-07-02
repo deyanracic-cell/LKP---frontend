@@ -212,9 +212,9 @@ export type ParametersTableSupplierFormPropsType = {
     parametersVisible: boolean
     setParametersVisible: (visible: boolean) => void
     applyParameters: () => void
-    status?: { id: string; value: string }
-    statusList?: { id: string; value: string }[]
-    setNewStatus?: Dispatch<SetStateAction<{ id: string; value: string }>>
+    status: { id: string; value: string }
+    statusList: { id: string; value: string }[]
+    setNewStatus: Dispatch<SetStateAction<{ id: string; value: string }>>
     setDefaultParameters: () => void
     period: PeriodType
     datePickerOnChangeHandler: (date: any, dateString: string[]) => void
