@@ -3,6 +3,7 @@ import './styles.css'
 import { ReactComponent as UndersupplyIcon } from 'icons/undersupply.svg'
 import { ReactComponent as DocumentManagerIcon } from 'icons/documentManager.svg'
 import { NavLink } from 'react-router-dom'
+import React from 'react'
 
 function ServicesList() {
     return (

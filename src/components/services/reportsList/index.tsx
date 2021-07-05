@@ -2,6 +2,7 @@ import { Card } from 'antd'
 import './styles.css'
 import { ReactComponent as UndersupplyIcon } from 'icons/undersupply.svg'
 import { ReactComponent as DocumentManagerIcon } from 'icons/documentManager.svg'
+import React from 'react'
 
 function ReportsList() {
     return (
