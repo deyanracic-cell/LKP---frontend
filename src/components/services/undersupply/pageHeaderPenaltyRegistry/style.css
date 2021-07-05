@@ -2,3 +2,6 @@
     font-family: "Roboto Light";
     font-size: 14px;
 }
+.site-page-header{
+    padding: var(--PADDING_MAIN);
+}

@@ -7,6 +7,7 @@
 .header {
     background: white;
     height: 80px;
+    padding: 0 50px 0 0;
 }
 
 .header .title {
@@ -20,20 +21,7 @@
 .header .subtitle {
     font-size: 12px;
     position: relative;
-    margin-left: 5px;
-    margin-top: -40px;
     color: gray;
-    z-index: 1;
-}
-
-.header .hr-line {
-    position: relative;
-    margin: -5px -40px;
-    padding: 0;
-    height: 1px;
-    border: none;
-    border-top: 1px solid #a6a6a6;
-    width: 255px;
     z-index: 1;
 }
 
@@ -55,4 +43,18 @@
     font-size: 16px;
     line-height: 20px;
     text-align: right;
+}
+
+.header.collapsed .subtitle { 
+    display: none;
+}
+
+.loginContainer {
+    width: var(--LEFT_MENU_WIDTH);
+    box-shadow: var(--BORDER_SHADOW_MENU);
+    transition: all 0.2s;
+    flex-direction: row;
+}
+.header.collapsed .loginContainer {
+    width: var(--LEFT_MENU_COLLAPSED_WIDTH);
 }

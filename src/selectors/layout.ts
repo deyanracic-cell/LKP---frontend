@@ -29,7 +29,7 @@ export const menuItems = (roles: string[]): IMenuItem[] => {
 }
 
 //Жесткая залепа для проверки функционала. Необходимо реализовать соответствие с типами
-const selectMenu = (pathname: string, roles: string[], menuFold: boolean): any => {
+const selectMenu = (pathname: string, roles: string[], menuFold: boolean): IMenu => {
     const _menu = menuItems(roles)
 
     console.debug('pathname:', pathname)
