@@ -4,6 +4,7 @@ import LoginContainer from 'containers/login'
 import logo from 'assets/images/logo.png'
 import { HEAD_HEIGHT, SERVICE_LAYOUT_COLOR } from 'const/constants'
 import { Layout, Row, Col } from 'antd'
+import { MARGIN_MAIN } from 'const/constants'
 import './styles.css'
 
 const { Header } = Layout
@@ -11,26 +12,17 @@ const { Header } = Layout
 export const HeaderApp: React.FC<ISupplierInfo> = (props: ISupplierInfo) => {
     return (
         <Header
-            className="header"
+            className={props.menuFold ? "header collapsed" : "header"}
             title={'Личный кабинет поставщика'}
             style={{ background: SERVICE_LAYOUT_COLOR, height: HEAD_HEIGHT }}
         >
             <Row>
-                <Col flex={1}>
-                    <Row>
-                        <Col flex={1}>
-                            <LoginContainer />
-                        </Col>
-                    </Row>
-                    <Row>
-                        <Col flex={1}>
-                            <div className="subtitle">{props.name}</div>
-                        </Col>
-                    </Row>
+                <Col flex={'none'} className="loginContainer">
+                    <LoginContainer />
                 </Col>
 
                 <Col flex={50}>
-                    <div className="logo">
+                    <div className="logo" style={{ margin: MARGIN_MAIN}}>
                         <img src={logo} alt="logo" />
                     </div>
                 </Col>
@@ -58,8 +50,6 @@ export const HeaderApp: React.FC<ISupplierInfo> = (props: ISupplierInfo) => {
                     </Row>
                 </Col>
             </Row>
-
-            <div className="hr-line"></div>
         </Header>
     )
 }

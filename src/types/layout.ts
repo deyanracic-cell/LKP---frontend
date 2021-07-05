@@ -21,7 +21,6 @@ export interface IMenu {
     menuItems: IMenuItem[]
     selectedKeys: MenuKeys
     menuFold: boolean
-    editCollapsed: () => void
 }
 
 export interface ILayout {
@@ -32,4 +31,5 @@ export interface ILoginProps {
     user: IUser
     menuFold: boolean
     logout: () => void
+    editCollapsed: () => void
 }

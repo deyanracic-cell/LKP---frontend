@@ -49,3 +49,7 @@
     font-family: var(--BASE_FONT);
     /*text-align: left;*/
 }
+
+.penalty-table{    
+    padding: var(--PADDING_MAIN);
+}

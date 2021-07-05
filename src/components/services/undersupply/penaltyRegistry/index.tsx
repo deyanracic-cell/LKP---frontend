@@ -294,7 +294,7 @@ function PenaltyRegistryForm(props: PenaltyRegistryFormPropsType) {
                     />*/}
                     <PageHeaderPenaltyRegistryContainer />
                     <Table
-                        //className="ant-table.ant-table-small"
+                        className="penalty-table"
                         components={{
                             body: {
                                 cell: EditableCell,
