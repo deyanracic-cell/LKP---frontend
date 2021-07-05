@@ -288,36 +288,27 @@ function PenaltyRegistryForm(props: PenaltyRegistryFormPropsType) {
     return (
         <Form form={props.form} component={false}>
             <Spin size="large" spinning={props.loading} delay={300}>
-                <div className="div-table">
-                    {/*<MenuPenaltyRegistryContainer
-                        period={props.period}
-                        setPeriod={props.setPeriod}
-                    />*/}
-                    <PageHeaderPenaltyRegistryContainer />
-                    <Table
-                        className="penalty-table"
-                        components={{
-                            body: {
-                                cell: EditableCell,
-                            },
-                        }}
-                        // @ts-ignore
-                        columns={columns}
-                        dataSource={props.tableContent}
-                        bordered
-                        size="small"
-                        pagination={{
-                            position: ['bottomRight'],
-                            responsive: true,
-                            pageSize: 7,
-                        }}
-                        rowClassName={(record, index) =>
-                            index % 2 === 0
-                                ? 'table-row-light'
-                                : 'table-row-dark'
-                        }
-                    />
-                </div>
+                <Table
+                    className="penalty-table"
+                    components={{
+                        body: {
+                            cell: EditableCell,
+                        },
+                    }}
+                    // @ts-ignore
+                    columns={columns}
+                    dataSource={props.tableContent}
+                    bordered
+                    size="small"
+                    pagination={{
+                        position: ['bottomRight'],
+                        responsive: true,
+                        pageSize: 7,
+                    }}
+                    rowClassName={(record, index) =>
+                        index % 2 === 0 ? 'table-row-light' : 'table-row-dark'
+                    }
+                />
             </Spin>
         </Form>
     )
