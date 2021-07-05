@@ -1,7 +1,8 @@
 import { IUser } from './user'
 
 export interface ISupplierInfo {
-    name: string
+    name: string,
+    menuFold: boolean
 }
 
 export enum MenuKeys {
@@ -19,6 +20,7 @@ export interface IMenuItem {
 export interface IMenu {
     menuItems: IMenuItem[]
     selectedKeys: MenuKeys
+    menuFold: boolean
 }
 
 export interface ILayout {
@@ -27,5 +29,7 @@ export interface ILayout {
 
 export interface ILoginProps {
     user: IUser
+    menuFold: boolean
     logout: () => void
+    editCollapsed: () => void
 }

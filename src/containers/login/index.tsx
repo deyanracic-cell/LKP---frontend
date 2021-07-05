@@ -1,18 +1,25 @@
-import React, { useCallback } from 'react'
+import React, { useCallback, useState } from 'react'
 import { shallowEqual, useDispatch, useSelector } from 'react-redux'
-import { selectUserState } from 'selectors/layout'
+import { selectUserState, selectMenuFoldState } from 'selectors/layout'
 import { HeaderLogin } from 'components/LayoutApp/HeaderApp/Login'
-import { authActions } from 'redux/actions'
+import { authActions, appActions } from 'redux/actions'
 
 const LoginContainer: React.FC = (props) => {
     const userState = useSelector(selectUserState, shallowEqual)
+    const menuFoldState = useSelector(selectMenuFoldState, shallowEqual)
     const dispatch = useDispatch()
 
     const logoutCallback = useCallback(() => {
         dispatch(authActions.logout())
     }, [dispatch])
+    const [collapsed, setCollapsed] = useState(false)
 
-    return <HeaderLogin user={userState} logout={logoutCallback} />
+    const collapsedCallBack = useCallback(() => {
+        setCollapsed(!collapsed)
+        dispatch(appActions.menuFold(!collapsed))
+    }, [collapsed, dispatch])
+
+    return <HeaderLogin user={userState} logout={logoutCallback} menuFold={menuFoldState} editCollapsed={collapsedCallBack}/>
 }
 
 export default LoginContainer

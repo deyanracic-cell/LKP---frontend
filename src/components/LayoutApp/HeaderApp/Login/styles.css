@@ -1,15 +1,22 @@
 .login {
-    /* margin: -0px -0px 0px -35px; */
     position: relative;
+    padding-left: 24px;
     bottom: 5px;
-    left: -38px;
     float: left;
     font-size: smaller;
+    width: var(--LEFT_MENU_WIDTH);
 }
 
-.avatar {
-    /* margin: 0px 10px 0px 0px;
-    position: relative; */
+.header.collapsed .login{
+    padding-left: 0;
+    justify-content: center;
+}
+
+.header.collapsed .login div {
+    max-width: var(--LEFT_MENU_COLLAPSED_WIDTH);
+    width: var(--LEFT_MENU_COLLAPSED_WIDTH);
+    flex-direction: column;
+    text-align: center;
 }
 
 .font-smaller {
@@ -17,17 +24,39 @@
 }
 
 .user {
-    bottom: -20px;
     position: relative;
-    left: 10px;
     font-family: Lato;
     font-style: normal;
     font-weight: bold;
     font-size: 12px;
     line-height: 17px;
     color: #181818;
+    word-wrap: break-word;
+    margin-top: 7px;
 }
 
 .user img {
     margin-left: 5px;
 }
+
+.header.collapsed .user img {
+    margin-left: 0;
+}
+
+.link-logout {
+    color: black;
+    padding-left: 3px;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.header.collapsed .link-logout {
+    padding: 0;
+    font-size: 18px;
+}
+
+.link-logout:hover {
+    color: #40a9ff;
+}
+
+

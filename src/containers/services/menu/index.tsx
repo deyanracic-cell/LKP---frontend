@@ -5,5 +5,5 @@ import { ServicesMenu } from 'components/services/menu'
 
 export const MenuContainer: React.FC = () => {
     const menuState = useSelector(menuSelector, shallowEqual)
-    return <ServicesMenu {...menuState} />
+    return <ServicesMenu {...menuState}/>
 }

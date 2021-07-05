@@ -6,6 +6,7 @@ import { ReactComponent as UndersupplyIcon } from 'icons/undersupply_mini.svg'
 
 const selectLocationPath = (state: IRootState) => state.router.location.pathname
 const selectRoles = (state: IRootState) => state.user.roles
+export const selectMenuFoldState = (state: IRootState) => state.app.MenuFold
 
 export const menuItems = (roles: string[]): IMenuItem[] => {
     const menu = []
@@ -28,21 +29,21 @@ export const menuItems = (roles: string[]): IMenuItem[] => {
 }
 
 //Жесткая залепа для проверки функционала. Необходимо реализовать соответствие с типами
-const selectMenu = (pathname: string, roles: string[]): IMenu => {
+const selectMenu = (pathname: string, roles: string[], menuFold: boolean): IMenu => {
     const _menu = menuItems(roles)
 
     console.debug('pathname:', pathname)
     if (pathname === '/')
-        return { selectedKeys: MenuKeys.Main, menuItems: _menu }
+        return { selectedKeys: MenuKeys.Main, menuItems: _menu, menuFold: menuFold }
 
     if (pathname === '/services/undersupply')
-        return { selectedKeys: MenuKeys.SupplierUndersupply, menuItems: _menu }
+        return { selectedKeys: MenuKeys.SupplierUndersupply, menuItems: _menu, menuFold: menuFold }
 
-    return { selectedKeys: MenuKeys.SupplierTasks, menuItems: _menu }
+    return { selectedKeys: MenuKeys.SupplierTasks, menuItems: _menu, menuFold: menuFold }
 }
 
 export const menuSelector = createSelector(
-    [selectLocationPath, selectRoles],
-    (pathname, roles) => selectMenu(pathname, roles)
+    [selectLocationPath, selectRoles, selectMenuFoldState],
+    (pathname, roles, menuFold) => selectMenu(pathname, roles, menuFold)
 )
 export const selectUserState = (state: IRootState) => state.user

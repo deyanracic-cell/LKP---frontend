@@ -6,11 +6,42 @@
 }
 
 .services-menu {
-    box-shadow: 7px 0px 7px -7px rgba(221, 221, 221, 1);
+    box-shadow: var(--BORDER_SHADOW_MENU);
+    text-align: end;
+}
+.services-menu.collapsed {
+    margin-top: 60px;
 }
 
 .collapsed-btn {
-    transform: scale(0.6, 0.6);
+    transform: scale(0.8, 0.8);
     background-color: var(--LAYOUT_COLOR);
-    top: -30px;
+    right: 3px;
+}
+
+.header.collapsed .collapsed-btn {
+    right: 0;
+}
+
+
+.services-menu .hr-line {
+    position: relative;
+    margin: -5px 10px;
+    padding: 0 0 5px 0;
+    height: 1px;
+    border: none;
+    border-top: 1px solid #a6a6a6;
+    z-index: 1;
+}
+
+.ant-menu:not(.ant-menu-horizontal) .ant-menu-item-selected {
+    background-color: #ececec;
+    color: rgba(0, 0, 0, 0.85);
+}
+.ant-menu-item-selected a, .ant-menu-item-selected a:hover{
+    color: rgba(0, 0, 0, 0.85);
+}
+
+.ant-menu-vertical .ant-menu-item::after, .ant-menu-vertical-left .ant-menu-item::after, .ant-menu-vertical-right .ant-menu-item::after, .ant-menu-inline .ant-menu-item::after{
+    border-right: 0;
 }
