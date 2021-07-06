@@ -18,8 +18,8 @@ import {
     TypePaymentOptions,
     IEditableCellProps,
 } from 'types'
-import PageHeaderPenaltyRegistryContainer from 'containers/services/undersupply/pageHeaderPenaltyRegistry'
-import ParametersTableSupplierContainer from '../../../../containers/services/undersupply/parametersTableSupplier'
+// import PageHeaderPenaltyRegistryContainer from 'containers/services/undersupply/pageHeaderPenaltyRegistry'
+// import ParametersTableSupplierContainer from '../../../../containers/services/undersupply/parametersTableSupplier'
 
 const { Option } = Select
 

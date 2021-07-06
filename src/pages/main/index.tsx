@@ -1,3 +1,4 @@
+import React from 'react'
 import { MainInfoContainer } from 'containers/main/info'
 import { BannersContainer } from 'containers/main/banners'
 import PenaltyInfoContainer from 'containers/services/undersupply/penaltyInfo'

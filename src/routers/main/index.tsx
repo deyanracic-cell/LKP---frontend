@@ -1,3 +1,4 @@
+import React from 'react'
 import { connect } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
 import { IRouter, IRouterProps } from 'types/route'
