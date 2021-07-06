@@ -65,11 +65,12 @@ function ParametersTableSupplierForm(
                         placeholder="Укажите статус заказа"
                         onChange={(
                             value: string,
-                            optionData: {
-                                key: string
-                                value: string
-                                children: string
-                            }
+                            optionData: any
+                            // {
+                            //     key: string
+                            //     value: string
+                            //     children: string
+                            // }
                         ) => {
                             if ('children' in optionData) {
                                 props.setNewStatus({
