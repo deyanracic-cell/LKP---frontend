@@ -1,9 +1,9 @@
 import React from 'react'
 import PageHeaderPenaltyRegistryForm from 'components/services/undersupply/pageHeaderPenaltyRegistry'
-import { PageHeaderTableSupplierContainerPropsType } from 'types'
+import { PageHeaderPenaltyRegistryPropsType } from 'types'
 
 function PageHeaderPenaltyRegistryContainer(
-    props: PageHeaderTableSupplierContainerPropsType
+    props: PageHeaderPenaltyRegistryPropsType
 ) {
     return (
         <PageHeaderPenaltyRegistryForm

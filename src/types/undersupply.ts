@@ -189,6 +189,11 @@ export type PageHeaderTableSupplierContainerPropsType = {
     period: PeriodType
 }
 
+export type PageHeaderPenaltyRegistryPropsType = {
+    setParametersVisible: (visible: boolean) => void
+    refreshTableContent: () => void
+}
+
 export type PageHeaderTableSupplierFormPropsType = {
     setParametersVisible: (visible: boolean) => void
     refreshTableContent: () => void

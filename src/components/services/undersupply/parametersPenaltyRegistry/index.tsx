@@ -3,10 +3,10 @@ import { Modal, Button, Tooltip, DatePicker, Form } from 'antd'
 import { ReactComponent as ButtonOkIcon } from 'icons/button_ok.svg'
 import './style.css'
 import locale from 'antd/es/date-picker/locale/ru_RU'
-import { ParametersTableSupplierFormPropsType } from 'types'
+import { ParametersPenaltyRegistryFormPropsType } from 'types'
 
 function ParametersPenaltyRegistryForm(
-    props: ParametersTableSupplierFormPropsType
+    props: ParametersPenaltyRegistryFormPropsType
 ) {
     return (
         <Modal

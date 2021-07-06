@@ -5,10 +5,10 @@ import { Button, PageHeader, Tooltip } from 'antd'
 import { ReactComponent as FilterIcon } from 'icons/filter.svg'
 import { ReactComponent as RefreshIcon } from 'icons/refresh.svg'
 import { ReactComponent as ManualIcon } from 'icons/manual.svg'
-import { PageHeaderTableSupplierContainerPropsType } from 'types'
+import { PageHeaderPenaltyRegistryPropsType } from 'types'
 
 function PageHeaderPenaltyRegistryForm(
-    props: PageHeaderTableSupplierContainerPropsType
+    props: PageHeaderPenaltyRegistryPropsType
 ) {
     return (
         <PageHeader
