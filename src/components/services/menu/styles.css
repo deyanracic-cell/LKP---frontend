@@ -14,13 +14,25 @@
 }
 
 .collapsed-btn {
-    transform: scale(0.8, 0.8);
+    transform: scale(1, 1);
     background-color: var(--LAYOUT_COLOR);
     right: 3px;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+    float: right;
+    height: auto;
+    margin-top: 14px;
 }
+.collapsed-btn:hover, .collapsed-btn:focus{
+    border: 0;
+}
+
 
 .header.collapsed .collapsed-btn {
     right: 0;
+    float: none;
+    font-size: 18px;
 }
 
 

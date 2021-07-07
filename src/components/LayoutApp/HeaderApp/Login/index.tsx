@@ -10,7 +10,7 @@ import './styles.css'
 export const HeaderLogin: React.FC<ILoginProps> = (props) => {
     return (
         <Row>
-            <Row className="login" align="middle">
+            <Row className="login">
                 <Col className="avatar" span={4}>
                     <Avatar
                         style={{ backgroundColor: '#d0e6f0' }}
@@ -59,6 +59,7 @@ export const HeaderLogin: React.FC<ILoginProps> = (props) => {
                     <Button
                         className="collapsed-btn"
                         onClick={props.editCollapsed}
+                        title={props.menuFold ? 'Развернуть' : 'Свернуть'}
                     >
                         {React.createElement(
                             props.menuFold ? MenuUnfoldOutlined : MenuFoldOutlined
