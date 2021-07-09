@@ -10,6 +10,7 @@ const { Sider } = Layout
 export const ServicesMenu: React.FC<IMenu> = (props: IMenu) => {
     const menuItems = props.menuItems
     const collapsed = props.menuFold
+    const locationPath = props.pathname
     return (
         <div className={collapsed ? ("services-menu collapsed") : ("services-menu")}>
             <div className="hr-line"></div>
@@ -24,7 +25,7 @@ export const ServicesMenu: React.FC<IMenu> = (props: IMenu) => {
                             key={key}
                             icon={React.createElement(icon)}
                         >
-                            <NavLink to={link}>{title}<i className="ant-menu-submenu-arrow"></i></NavLink>
+                            <NavLink to={link}>{title}{locationPath === link ? (<i className="ant-menu-submenu-arrow"></i>) : ('')}</NavLink>
                         </Menu.Item>
                     ))}
                 </Menu>

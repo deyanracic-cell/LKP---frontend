@@ -20,7 +20,8 @@ export interface IMenuItem {
 export interface IMenu {
     menuItems: IMenuItem[]
     selectedKeys: MenuKeys
-    menuFold: boolean
+    menuFold: boolean,
+    pathname: string
 }
 
 export interface ILayout {

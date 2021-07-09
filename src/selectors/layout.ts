@@ -34,12 +34,12 @@ const selectMenu = (pathname: string, roles: string[], menuFold: boolean): IMenu
 
     console.debug('pathname:', pathname)
     if (pathname === '/')
-        return { selectedKeys: MenuKeys.Main, menuItems: _menu, menuFold: menuFold }
+        return { selectedKeys: MenuKeys.Main, menuItems: _menu, menuFold: menuFold, pathname:pathname }
 
     if (pathname === '/services/undersupply')
-        return { selectedKeys: MenuKeys.SupplierUndersupply, menuItems: _menu, menuFold: menuFold }
+        return { selectedKeys: MenuKeys.SupplierUndersupply, menuItems: _menu, menuFold: menuFold, pathname:pathname }
 
-    return { selectedKeys: MenuKeys.SupplierTasks, menuItems: _menu, menuFold: menuFold }
+    return { selectedKeys: MenuKeys.SupplierTasks, menuItems: _menu, menuFold: menuFold, pathname:pathname }
 }
 
 export const menuSelector = createSelector(
