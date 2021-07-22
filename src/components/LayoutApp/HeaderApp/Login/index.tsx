@@ -47,17 +47,15 @@ export const HeaderLogin: React.FC<ILoginProps> = (props) => {
                             </div>
                         </div>
                     ) : (
-                        <div>
-                            <div>
-                                <span>{!props.menuFold ? 'Войти' : ''}</span>
-                                <NavLink
-                                    className="link-logout"
-                                    to={'/login'}
-                                    title="Авторизация в ЛКП"
-                                >
-                                    {React.createElement(ImportOutlined)}
-                                </NavLink>
-                            </div>
+                        <div className="header-login">
+                            <span>{!props.menuFold ? 'Войти' : ''}</span>
+                            <NavLink
+                                className="link-logout"
+                                to={'/login'}
+                                title="Авторизация в ЛКП"
+                            >
+                                {React.createElement(ImportOutlined)}
+                            </NavLink>
                         </div>
                     )}
                 </Col>
