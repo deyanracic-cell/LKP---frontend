@@ -18,23 +18,38 @@ async function waitTokenRefresh() {
     }
 }
 
+// async function refreshToken() {
+//     waitTokenRefresh()
+//     const storeAuth = store.getState().auth
+
+//     if (!storeAuth) return ''
+
+//     const auth = storeAuth
+//     if (auth.expires_in) {
+//         if (Date.now() - 100 * 1000 >= auth.expires_in) {
+//             try {
+//                 await store.dispatch(
+//                     authActions.refreshToken(auth.refresh_token as string)
+//                 )
+//             } catch (e) {
+//                 throw Error('Ошибка при обновлении токена: ' + e)
+//             }
+//         }
+//     }
+// }
+
 async function refreshToken() {
     waitTokenRefresh()
     const storeAuth = store.getState().auth
 
     if (!storeAuth) return ''
 
-    const auth = storeAuth
-    if (auth.expires_in) {
-        if (Date.now() - 100 * 1000 >= auth.expires_in) {
-            try {
-                await store.dispatch(
-                    authActions.refreshToken(auth.refresh_token as string)
-                )
-            } catch (e) {
-                throw 'Ошибка при обновлении токена: ' + e
-            }
-        }
+    try {
+        await store.dispatch(
+            authActions.refreshToken(storeAuth.refresh_token as string)
+        )
+    } catch (e) {
+        throw Error('Ошибка при обновлении токена: ' + e)
     }
 }
 
@@ -51,14 +66,7 @@ class Api {
         this.endpoints = endpoints
     }
 
-    async _fetch(
-        endpoint: string,
-        access_token: string | null,
-        parameters: string[],
-        data: any
-    ) {
-        const { method, uri } = this.endpoints[endpoint]
-
+    _header(access_token: string | null) {
         let headers: {} = {
             'Content-Type': 'application/json',
         }
@@ -66,15 +74,83 @@ class Api {
             ? { ...headers, Authorization: `JWT ${access_token}` }
             : headers
 
+        return headers
+    }
+
+    async _fetch(endpoint: string, parameters: string[], data: any) {
+        const access_token = await jwtToken()
+        const { method, uri } = this.endpoints[endpoint]
+        const headers = this._header(access_token)
+
+        const res = await fetch(
+            `${this.baseUrl}${uri}/${parameters.join('/')}`,
+            {
+                method,
+                body: JSON.stringify(data),
+                headers,
+            }
+        )
+        return res
+
+        // try {
+        //     const response = await fetch(
+        //         `${this.baseUrl}${uri}/${parameters.join('/')}`,
+        //         {
+        //             method,
+        //             body: JSON.stringify(data),
+        //             headers
+        //         }
+        //     )
+
+        //     if (response.status === 401) {
+        //         await refreshToken()
+        //     }
+
+        //     const result = await response.json()
+        //     if (!response.ok)
+        //         throw (
+        //             result.message ||
+        //             result.detail ||
+        //             result.messages[0] ||
+        //             'неизвестная ошибка'
+        //         )
+
+        //     return result
+        // } catch (e) {
+        //     throw e
+        // }
+    }
+
+    async fetchWithoutAuth(
+        endpoint: string,
+        parameters: string[] = [],
+        data: any = undefined
+    ) {
+        const f = this._fetch(endpoint, parameters, data)
+        return f
+    }
+
+    async fetch(
+        endpoint: string,
+        parameters: string[] = [],
+        data: any = undefined
+    ) {
+        // await refreshToken()
+        // const access_token = await jwtToken()
+        // return await this._fetch(
+        //     endpoint,
+        //     access_token as string,
+        //     parameters,
+        //     data
+        // )
+
         try {
-            const response = await fetch(
-                `${this.baseUrl}${uri}/${parameters.join('/')}`,
-                {
-                    method,
-                    body: JSON.stringify(data),
-                    headers,
-                }
-            )
+            let response = await this._fetch(endpoint, parameters, data)
+
+            if (response.status === 401) {
+                await refreshToken()
+                response = await this._fetch(endpoint, parameters, data)
+            }
 
             const result = await response.json()
             if (!response.ok)
@@ -89,29 +165,6 @@ class Api {
         } catch (e) {
             throw e
         }
-    }
-
-    async fetchWithoutAuth(
-        endpoint: string,
-        parameters: string[] = [],
-        data: any = undefined
-    ) {
-        return this._fetch(endpoint, null, parameters, data)
-    }
-
-    async fetch(
-        endpoint: string,
-        parameters: string[] = [],
-        data: any = undefined
-    ) {
-        await refreshToken()
-        const access_token = await jwtToken()
-        return await this._fetch(
-            endpoint,
-            access_token as string,
-            parameters,
-            data
-        )
     }
 }
 
