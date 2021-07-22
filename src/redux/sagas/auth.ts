@@ -54,7 +54,7 @@ function* signInWorker(action: AuthActionsType) {
             signIn as any,
             action.payload
         )
-        if (resultCode == 1) {
+        if (resultCode === 1) {
             message.error('Ошибка при авторизации: ' + messages[0], 4)
             return
         }

@@ -1,13 +1,13 @@
 .login {
     position: relative;
-    padding-left: 24px;
+    padding-left: 16px;
     bottom: 5px;
     float: left;
     font-size: smaller;
     width: var(--LEFT_MENU_WIDTH);
 }
 
-.header.collapsed .login{
+.header.collapsed .login {
     padding-left: 0;
     justify-content: center;
 }
@@ -44,7 +44,7 @@
 
 .link-logout {
     color: black;
-    padding-left: 3px;
+    padding-left: 5px;
     font-size: 14px;
     vertical-align: middle;
 }
@@ -58,4 +58,6 @@
     color: #40a9ff;
 }
 
-
+/* .collapsed-btn {
+    margin-right: 2px;
+} */

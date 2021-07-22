@@ -4,7 +4,7 @@ import store from 'redux/store'
 import { authActions } from 'redux/actions'
 
 const BASE_URL = 'https://rn-lkp-fe01-test.samberi.com'
-//const BASE_URL = 'http://127.0.0.1:8000'
+// const BASE_URL = 'http://127.0.0.1:8000'
 
 function sleep(ms: number) {
     return new Promise((resolve) => setTimeout(resolve, ms))
@@ -18,28 +18,8 @@ async function waitTokenRefresh() {
     }
 }
 
-// async function refreshToken() {
-//     waitTokenRefresh()
-//     const storeAuth = store.getState().auth
-
-//     if (!storeAuth) return ''
-
-//     const auth = storeAuth
-//     if (auth.expires_in) {
-//         if (Date.now() - 100 * 1000 >= auth.expires_in) {
-//             try {
-//                 await store.dispatch(
-//                     authActions.refreshToken(auth.refresh_token as string)
-//                 )
-//             } catch (e) {
-//                 throw Error('Ошибка при обновлении токена: ' + e)
-//             }
-//         }
-//     }
-// }
-
 async function refreshToken() {
-    waitTokenRefresh()
+    // waitTokenRefresh()
     const storeAuth = store.getState().auth
 
     if (!storeAuth) return ''
@@ -82,43 +62,16 @@ class Api {
         const { method, uri } = this.endpoints[endpoint]
         const headers = this._header(access_token)
 
-        const res = await fetch(
-            `${this.baseUrl}${uri}/${parameters.join('/')}`,
+        return await fetch(
+            `${this.baseUrl}${uri}${
+                parameters.length > 0 ? '/' : ''
+            }${parameters.join('/')}`,
             {
                 method,
                 body: JSON.stringify(data),
                 headers,
             }
         )
-        return res
-
-        // try {
-        //     const response = await fetch(
-        //         `${this.baseUrl}${uri}/${parameters.join('/')}`,
-        //         {
-        //             method,
-        //             body: JSON.stringify(data),
-        //             headers
-        //         }
-        //     )
-
-        //     if (response.status === 401) {
-        //         await refreshToken()
-        //     }
-
-        //     const result = await response.json()
-        //     if (!response.ok)
-        //         throw (
-        //             result.message ||
-        //             result.detail ||
-        //             result.messages[0] ||
-        //             'неизвестная ошибка'
-        //         )
-
-        //     return result
-        // } catch (e) {
-        //     throw e
-        // }
     }
 
     async fetchWithoutAuth(
@@ -126,8 +79,17 @@ class Api {
         parameters: string[] = [],
         data: any = undefined
     ) {
-        const f = this._fetch(endpoint, parameters, data)
-        return f
+        const response = await this._fetch(endpoint, parameters, data)
+        const result = await response.json()
+        if (!response.ok)
+            throw (
+                result.message ||
+                result.detail ||
+                result.messages[0] ||
+                'неизвестная ошибка'
+            )
+
+        return result
     }
 
     async fetch(
@@ -135,15 +97,6 @@ class Api {
         parameters: string[] = [],
         data: any = undefined
     ) {
-        // await refreshToken()
-        // const access_token = await jwtToken()
-        // return await this._fetch(
-        //     endpoint,
-        //     access_token as string,
-        //     parameters,
-        //     data
-        // )
-
         try {
             let response = await this._fetch(endpoint, parameters, data)
 
