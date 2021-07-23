@@ -8,8 +8,8 @@ import {
 } from './local_storage/token'
 import api from 'modules/api'
 
-// const BASE_URL = 'https://rn-lkp-fe01-test.samberi.com'
-const BASE_URL = 'http://127.0.0.1:8000'
+const BASE_URL = 'https://rn-lkp-fe01-test.samberi.com'
+// const BASE_URL = 'http://127.0.0.1:8000'
 
 // function sleep(ms: number) {
 //     return new Promise((resolve) => setTimeout(resolve, ms))
