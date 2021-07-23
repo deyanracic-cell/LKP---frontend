@@ -30,8 +30,10 @@ const logout = () => {
     return api.fetch(AUTH_LOGOUT, [], null)
 }
 
-const refreshToken = (payload: string) => {
-    return api.fetchWithoutAuth(AUTH_REFRESH_TOKEN, [], { refresh: payload })
+function refreshToken(payload: string) {
+    return api.fetchWithoutAuth(AUTH_REFRESH_TOKEN, [], {
+        refresh: payload,
+    })
 }
 
 function* setAuthWorker(action: AuthActionsType) {

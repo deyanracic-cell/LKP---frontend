@@ -1,40 +1,48 @@
-import { ENDPOINTS } from 'modules/endpoints'
+import { AUTH_REFRESH_TOKEN, ENDPOINTS } from 'modules/endpoints'
 import { IEndpoints } from 'types'
 import store from 'redux/store'
-import { authActions } from 'redux/actions'
+import {
+    lsAccessToken,
+    lsRefreshToken,
+    lsSaveToken,
+} from './local_storage/token'
+import api from 'modules/api'
 
-const BASE_URL = 'https://rn-lkp-fe01-test.samberi.com'
-// const BASE_URL = 'http://127.0.0.1:8000'
+// const BASE_URL = 'https://rn-lkp-fe01-test.samberi.com'
+const BASE_URL = 'http://127.0.0.1:8000'
 
-function sleep(ms: number) {
-    return new Promise((resolve) => setTimeout(resolve, ms))
-}
+// function sleep(ms: number) {
+//     return new Promise((resolve) => setTimeout(resolve, ms))
+// }
 
-async function waitTokenRefresh() {
-    for (let i = 0; i < 4; i++) {
-        const storeAuth = store.getState().auth
-        if (!storeAuth || storeAuth.tokenIsRefresh) await sleep(100)
-        else return
-    }
-}
+// async function waitTokenRefresh() {
+//     for (let i = 0; i < 4; i++) {
+//         const storeAuth = store.getState().auth
+//         if (!storeAuth || storeAuth.tokenIsRefresh) await sleep(200)
+//         else return
+//     }
+// }
 
-async function refreshToken() {
-    // waitTokenRefresh()
-    const storeAuth = store.getState().auth
+const refreshToken = async () => {
+    const refresh = lsRefreshToken()
 
-    if (!storeAuth) return ''
+    if (!refresh) return
 
+    let data
     try {
-        await store.dispatch(
-            authActions.refreshToken(storeAuth.refresh_token as string)
-        )
-    } catch (e) {
-        throw Error('Ошибка при обновлении токена: ' + e)
+        data = (
+            await api.fetchWithoutAuth(AUTH_REFRESH_TOKEN, [], {
+                refresh: refresh,
+            })
+        ).data
+    } catch (e) {}
+    if (data) {
+        lsSaveToken({ data: data })
     }
 }
 
 async function jwtToken() {
-    return store.getState().auth.access_token
+    return lsAccessToken()
 }
 
 class Api {
@@ -100,7 +108,7 @@ class Api {
         try {
             let response = await this._fetch(endpoint, parameters, data)
 
-            if (response.status === 401) {
+            if (response.status === 401 || response.status === 403) {
                 await refreshToken()
                 response = await this._fetch(endpoint, parameters, data)
             }
