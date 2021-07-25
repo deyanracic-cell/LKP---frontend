@@ -1,16 +1,16 @@
 import {
-    CurrentSupplierType,
     IUndersupply,
     ReasonsType,
     StatusType,
     DateType,
     UndersupplyTableContentType,
+    ISupplier,
 } from 'types'
 
 import { UndersupplyActionsType, UNDERSUPPLY_ACTIONS } from 'redux/actions'
 
 const initialState: IUndersupply = {
-    currentSupplier: { id: '', value: '' } as CurrentSupplierType,
+    currentSupplier: { id: '', value: '' } as ISupplier,
     status: { id: '', value: '' } as StatusType,
     period: {
         startDate: {

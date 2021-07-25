@@ -1,9 +1,10 @@
 import React, { Dispatch, SetStateAction } from 'react'
 import { FormInstance } from 'antd'
 import { Breakpoint } from 'antd/lib/_util/responsiveObserve'
+import { ISupplier } from 'types'
 
 export interface IUndersupply {
-    currentSupplier: CurrentSupplierType
+    currentSupplier: ISupplier
     status: StatusType
     period: PeriodType
     tableContent: UndersupplyTableContentType[]
@@ -62,11 +63,6 @@ export type ReasonsType = {
     id: string
     value: string
 }[]
-
-export type CurrentSupplierType = {
-    id: string
-    value: string
-}
 
 export type StatusType = {
     id: string
@@ -184,7 +180,7 @@ export type ParametersPenaltyRegistryContainerPropsType = {
 export type PageHeaderTableSupplierContainerPropsType = {
     setParametersVisible: (visible: boolean) => void
     refreshTableContent: () => void
-    currentSupplier: CurrentSupplierType
+    currentSupplier: ISupplier
     status: StatusType
     period: PeriodType
 }

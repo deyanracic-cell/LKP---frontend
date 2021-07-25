@@ -19,10 +19,9 @@
 }
 
 .header .subtitle {
+    margin-top: 2px;
     font-size: 12px;
-    position: relative;
     color: gray;
-    z-index: 1;
 }
 
 .header .call-centre-title {
@@ -45,7 +44,7 @@
     text-align: right;
 }
 
-.header.collapsed .subtitle { 
+.header.collapsed .subtitle {
     display: none;
 }
 

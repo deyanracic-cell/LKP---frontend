@@ -1,7 +1,7 @@
-import { IUser } from './user'
+import { IUser, ISupplier } from 'types'
 
 export interface ISupplierInfo {
-    name: string,
+    name: string
     menuFold: boolean
 }
 
@@ -20,7 +20,7 @@ export interface IMenuItem {
 export interface IMenu {
     menuItems: IMenuItem[]
     selectedKeys: MenuKeys
-    menuFold: boolean,
+    menuFold: boolean
     pathname: string
 }
 
@@ -33,4 +33,5 @@ export interface ILoginProps {
     menuFold: boolean
     logout: () => void
     editCollapsed: () => void
+    editSupplier: (supplier: ISupplier) => void
 }

@@ -3,9 +3,9 @@ import {
     UndersupplyTableContentParametersType,
     UndersupplyTableContentType,
     ReasonsType,
-    CurrentSupplierType,
     StatusType,
     PeriodType,
+    ISupplier,
 } from 'types'
 
 export enum UNDERSUPPLY_ACTIONS {
@@ -42,12 +42,12 @@ export const undersupplyActions = {
             type: UNDERSUPPLY_ACTIONS.LOAD_REASONS,
             payload,
         } as const),
-    changeCurrentSupplier: (payload: CurrentSupplierType) =>
+    changeCurrentSupplier: (payload: ISupplier) =>
         ({
             type: UNDERSUPPLY_ACTIONS.CHANGE_CURRENT_SUPPLIER,
             payload,
         } as const),
-    setCurrentSupplier: (payload: CurrentSupplierType) =>
+    setCurrentSupplier: (payload: ISupplier) =>
         ({
             type: UNDERSUPPLY_ACTIONS.SET_CURRENT_SUPPLIER,
             payload,

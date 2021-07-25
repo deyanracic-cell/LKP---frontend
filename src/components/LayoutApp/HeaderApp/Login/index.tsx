@@ -2,7 +2,7 @@ import React from 'react'
 import { Col, Row, Button } from 'antd'
 import { ILoginProps } from 'types'
 import { NavLink } from 'react-router-dom'
-import { Avatar } from 'antd'
+import { Avatar, Menu, Dropdown } from 'antd'
 import {
     UserOutlined,
     MenuUnfoldOutlined,
@@ -12,8 +12,21 @@ import {
 } from '@ant-design/icons'
 import 'exit.svg'
 import './styles.css'
-//t
+import { selectSupplierWithIdState } from 'selectors'
+
 export const HeaderLogin: React.FC<ILoginProps> = (props) => {
+    const supplierOnClick = ({ key }: { key: string }) => {
+        props.editSupplier(selectSupplierWithIdState(props.user, key))
+    }
+
+    const supplierList = (
+        <Menu onClick={supplierOnClick}>
+            {props.user.suppliers.map(({ id, value }) => (
+                <Menu.Item key={id}>{value}</Menu.Item>
+            ))}
+        </Menu>
+    )
+
     return (
         <Row>
             <Row className="login">
@@ -27,24 +40,25 @@ export const HeaderLogin: React.FC<ILoginProps> = (props) => {
                 <Col span={16} className="user">
                     {props.user.login ? (
                         <div>
-                            <div>
-                                <span>
-                                    {!props.menuFold ? props.user.name : ''}
-                                </span>
-                                <NavLink
-                                    className="link-logout"
-                                    title="Выйти"
-                                    to={'#'}
-                                    onClick={props.logout}
-                                >
-                                    {React.createElement(ExportOutlined)}
-                                </NavLink>
-                                <br />
-
-                                <span className="subtitle">
-                                    {props.user.current_supplier.value}
-                                </span>
-                            </div>
+                            <span>
+                                {!props.menuFold ? props.user.name : ''}
+                            </span>
+                            <NavLink
+                                className="link-logout"
+                                title="Выйти"
+                                to={'#'}
+                                onClick={props.logout}
+                            >
+                                {React.createElement(ExportOutlined)}
+                            </NavLink>
+                            <br />
+                            <Dropdown overlay={supplierList}>
+                                <div className="subtitle">
+                                    <span>
+                                        {props.user.current_supplier.value}
+                                    </span>
+                                </div>
+                            </Dropdown>
                         </div>
                     ) : (
                         <div className="header-login">
