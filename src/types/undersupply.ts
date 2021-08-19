@@ -46,17 +46,17 @@ export type UndersupplyTableContentType = {
 
 export type UndersupplyTableContentApiType = {
     shop: { id: string; value: string }
-    receiptDate: { id: string; value: string }
+    receiptDate: string
     supplierOrder: { id: string; value: string }
     nomenclature: { id: string; value: string }
     manufacturer: { id: string; value: string }
-    quantity: { id: string; value: number }
-    sum: { id: string; value: number }
-    reason: { id: string; value: string }
-    managerСomment: { id: string; value: string }
-    numberTTN: { id: string; value: string }
-    documentDate: { id: string; value: string }
-    barcode: { id: string; value: string }
+    quantity: number
+    sum: number
+    reason: string
+    managerСomment: string
+    numberTTN: string
+    documentDate: string
+    barcode: string
 }
 
 export type ReasonsType = {
@@ -307,7 +307,7 @@ export type PenaltyRegistrySupplierTableContentType = {
     penaltyPercentage: number
     penaltySum: number
     managerSolution: string
-    amountToPay: string
+    amountToPay: number
     comment: string
     supplierSolution: string
     isAvailable: boolean
@@ -315,18 +315,18 @@ export type PenaltyRegistrySupplierTableContentType = {
 
 export type PenaltyRegistrySupplierTableContentApiType = {
     supplier: { id: string; value: string }
-    date: { id: string; value: string }
+    date: string
     segment: { id: string; value: string }
-    managerSolution: { id: string; value: string }
-    amountToPay: { id: string; value: string }
-    comment: { id: string; value: string }
-    supplierSolution: { id: string; value: string }
-    undersupplyQuantity: { id: string; value: number }
-    undersupplySum: { id: string; value: number }
-    penaltyAmount: { id: string; value: number }
-    penaltyPercentage: { id: string; value: number }
-    pureServiceLevel: { id: string; value: number }
-    isAvailable: { id: string; value: boolean }
+    managerSolution: string
+    amountToPay: number
+    comment: string
+    supplierSolution: string
+    undersupplyQuantity: number
+    undersupplySum: number
+    penaltyAmount: number
+    penaltyPercentage: number
+    pureServiceLevel: number
+    isAvailable: boolean
 }
 
 export type BatchParametersApiType = {

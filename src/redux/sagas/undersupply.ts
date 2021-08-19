@@ -23,14 +23,14 @@ const getTableContent = (data: UndersupplyTableContentApiType[]) => {
             orderDate: element.supplierOrder.value,
             orderNumber: element.supplierOrder.id,
             shop: element.shop.value,
-            ttnNumber: element.numberTTN.value,
-            receiptDatePlan: element.receiptDate.value,
-            receiptDateFact: element.documentDate.value,
+            ttnNumber: element.numberTTN,
+            receiptDatePlan: element.receiptDate,
+            receiptDateFact: element.documentDate,
             name: element.nomenclature.value,
             code: element.nomenclature.id,
             manufacturer: element.manufacturer.value,
-            quantity: element.quantity.value,
-            sum: element.sum.value,
+            quantity: element.quantity,
+            sum: element.sum,
         })
     })
     return tableContent

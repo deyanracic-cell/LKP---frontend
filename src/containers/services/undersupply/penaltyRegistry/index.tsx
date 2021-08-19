@@ -213,18 +213,18 @@ function PenaltyRegistryContainer(props: any) {
         data.forEach((element: PenaltyRegistrySupplierTableContentApiType) => {
             result.push({
                 key: uuidv4(),
-                date: element.date.value,
+                date: element.date,
                 segment: element.segment.value,
-                serviceLevel: element.pureServiceLevel.value,
-                quantity: element.undersupplyQuantity.value,
-                sum: element.undersupplySum.value,
-                penaltyPercentage: element.penaltyPercentage.value,
-                penaltySum: element.undersupplySum.value,
-                managerSolution: element.managerSolution.value,
-                amountToPay: element.amountToPay.value,
-                comment: element.comment.value,
-                supplierSolution: element.supplierSolution.value,
-                isAvailable: element.isAvailable.value,
+                serviceLevel: element.pureServiceLevel,
+                quantity: element.undersupplyQuantity,
+                sum: element.undersupplySum,
+                penaltyPercentage: element.penaltyPercentage,
+                penaltySum: element.undersupplySum,
+                managerSolution: element.managerSolution,
+                amountToPay: element.amountToPay,
+                comment: element.comment,
+                supplierSolution: element.supplierSolution,
+                isAvailable: element.isAvailable,
             })
         })
         setTableContent(result)
