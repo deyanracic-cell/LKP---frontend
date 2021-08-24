@@ -201,6 +201,12 @@ export type PageHeaderTableSupplierFormPropsType = {
     excelSubMenuDisabled: boolean
 }
 
+
+export type PageHeaderReportSupplierFormPropsType = {    
+    refreshTableContent: () => void
+    datePickerOnChangeHandler: (date: any, dateString: string[]) => void
+}
+
 export type ActionsColumnsType = {
     key: string
     responsive: Breakpoint[]
@@ -339,3 +345,10 @@ export type TypePaymentOptions = {
     id: string
     value: string
 }
+
+
+export type UndersupplyInfoFormPropsType = {
+    data: any
+    loading: boolean
+}
+

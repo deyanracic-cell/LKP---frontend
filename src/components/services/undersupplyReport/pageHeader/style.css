@@ -1,0 +1,12 @@
+@import 'const/styles.css';
+
+.undersupplyrep-page-header{
+    padding: 0;
+}
+.ant-picker-range{
+    margin-left: 5px;
+    margin-right: 8px;
+}
+.a-content{
+    height: var(--LAYOUT_HEIGHT);
+}

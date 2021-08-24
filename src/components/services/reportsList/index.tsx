@@ -2,6 +2,7 @@ import { Card } from 'antd'
 import './styles.css'
 import { ReactComponent as UndersupplyIcon } from 'icons/undersupply.svg'
 import { ReactComponent as DocumentManagerIcon } from 'icons/documentManager.svg'
+import { NavLink } from 'react-router-dom'
 import React from 'react'
 
 function ReportsList() {
@@ -35,6 +36,30 @@ function ReportsList() {
                                             <DocumentManagerIcon />
                                         </td>
                                         <td>Анализ причин недопоставок</td>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            {' '}
+                            <table cellPadding={4}>
+                                <thead>
+                                    <tr>
+                                        <td>
+                                            <NavLink to="/services/undersupplyReport">
+                                                <UndersupplyIcon />
+                                            </NavLink>
+                                        </td>
+                                        <td>
+                                            <NavLink
+                                                className="nav-link"
+                                                to="/services/undersupplyReport"
+                                            >
+                                                Недопоставки
+                                            </NavLink>
+                                        </td>
                                     </tr>
                                 </thead>
                             </table>

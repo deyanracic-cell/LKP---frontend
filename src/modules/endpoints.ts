@@ -29,6 +29,7 @@ export const UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_SAVE =
 export const UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_CONFIRM =
     '/comm/undersupply/penalty/registry/supplier/confirm'
 export const COMMON_SEGMENTS = '/comm/core/segments'
+export const UNDERSUPPLY_REPORT = '/api/undersupply/reports/actual_service_level'
 
 export const ENDPOINTS: IEndpoints = {
     //---------------------------------------------------------
@@ -164,5 +165,13 @@ export const ENDPOINTS: IEndpoints = {
         uri: '/comm/core/segments',
         method: 'GET',
         parameters: [],
+    },
+
+    //---------------------------------------------------------
+    //REPORT
+    [UNDERSUPPLY_REPORT]: {
+        uri: '/api/undersupply/reports/actual_service_level',
+        method: 'GET',
+        parameters: ['supplierCode'],
     },
 }

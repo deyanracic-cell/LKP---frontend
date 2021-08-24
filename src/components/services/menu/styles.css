@@ -15,7 +15,7 @@
 }
 
 .services-menu.collapsed {
-    margin-top: 60px;
+    margin-top: 80px;
 }
 
 .collapsed-btn {
@@ -39,6 +39,7 @@
     right: 0;
     float: none;
     font-size: 18px;
+    margin: 0;
 }
 
 .services-menu .hr-line {
