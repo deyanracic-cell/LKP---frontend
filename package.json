@@ -5,11 +5,13 @@
     "dependencies": {
         "antd": "^4.16.6",
         "connected-react-router": "^6.9.1",
+        "flexmonster-cli": "^2.9.0",
         "history": "^4.10.0",
         "lodash": "^4.17.21",
         "moment": "^2.29.1",
         "react": "^17.0.2",
         "react-dom": "^17.0.2",
+        "react-flexmonster": "^2.9.6",
         "react-google-font-loader": "^1.1.0",
         "react-redux": "^7.2.4",
         "react-router-dom": "^5.2.0",

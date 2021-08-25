@@ -1,7 +1,10 @@
 import React from 'react'
 import { Spin } from 'antd'
-import * as WebDataRocksReact from "webdatarocks/webdatarocks.react"
+// import * as WebDataRocksReact from "webdatarocks/webdatarocks.react"
+import * as FlexmonsterReact from 'react-flexmonster';
 import { UndersupplyInfoFormPropsType } from 'types'
+import 'flexmonster/flexmonster.css';
+import 'flexmonster';
 import './styles.css'
 
 function UndersupplyInfoForm(props: UndersupplyInfoFormPropsType) {
@@ -9,11 +12,87 @@ function UndersupplyInfoForm(props: UndersupplyInfoFormPropsType) {
         <Spin size="large" spinning={props.loading} delay={300}>           
         <div id = "wdr-component" >
         {!props.loading ? (
-            <WebDataRocksReact.Pivot 
+            <FlexmonsterReact.Pivot 
             toolbar={true}  
-            height= {"100%"}   
+            height= {"100%"}  
             report={{
-                dataSource: {data: props.data},
+                dataSource: {
+                    data: props.data,
+                    mapping:{     //для группировки, но выглядит неочень                   
+                        category: {
+                            caption: "категория",
+                            parent: "segment",
+                            hierarchy: "Wares"
+                        },
+                        shop:{
+                            caption: "Магазин"
+                        },
+                        segment:{
+                            caption: "Сегмент",
+                            hierarchy: "Wares"
+                        },
+                        itemCode:{
+                            caption: "Код",
+                            parent: "family",
+                            hierarchy: "Wares"
+                        },
+                        item:{
+                            caption: "Номенклатура",
+                            parent: "itemCode",
+                            hierarchy: "Wares"
+                        },
+                        quantityOrdered:{
+                            caption: "Заказано \n(Кол-во)",
+                            type: "number"
+                        },
+                        sumOrdered:{
+                            caption: "Заказ (Руб)",
+                            type: "number"
+                        },
+                        quantityBrought:{
+                            caption: "Приход \n(Кол-во)",
+                            type: "number"
+                        },
+                        sumBrought:{
+                            caption: "Приход (Руб)",
+                            type: "number"
+                        },
+                        quantityUnderdelivery:{
+                            caption: "Недопоставка \n(Кол-во)",
+                            type: "number"
+                        },
+                        sumUnderdelivery:{
+                            caption: "Недопоставка \n(Руб)",
+                            type: "number"
+                        },
+                        family:{
+                            caption: "Семья",
+                            parent: "category",
+                            hierarchy: "Wares"
+                        },
+                        vendoreCode:{
+                            caption: ""
+                        },
+                        manufacturer:{
+                            caption: "Производитель"
+                        },
+                        orderNumber:{
+                            caption: "№ заказа"
+                        },
+                        orderDate:{
+                            caption: "Дата заказа"
+                        },
+                        receiptDate:{
+                            caption: ""
+                        },
+                        documentDate:{
+                            caption: ""
+                        },
+                        numberTTN:{
+                            caption: "№ ТТН"
+                        }      
+                    },
+                },
                 tableSizes: {
                     columns: [
                         {
@@ -25,125 +104,92 @@ function UndersupplyInfoForm(props: UndersupplyInfoFormPropsType) {
                         width: 140
                         },
                         {
-                        idx: 2,
-                        width: 140
-                        },
-                        {
                         idx: 3,
-                        width: 140
+                        width: 160
                         }
                     ]
                 },
                 formats: [{
-                    name: "calories",
-                    maxDecimalPlaces: 2,
-                    maxSymbols: 20,
+                    name: "fnumber",
+                    // maxDecimalPlaces: 2,
+                    decimalPlaces: 2,
                     textAlign: "right"
                 }],
-                slice: {                
-                    // reportFilters: [
-                    //     {
-                    //         uniqueName: "shop",
-                    //         caption: "Магазин"
-                    //     },
-                    // ],
+                slice: {        
                     rows: [
                         {
-                            uniqueName: "shop",
-                            caption: "Магазин"
+                            uniqueName: "shop"
                         },
                         {
-                            uniqueName: "segment",
-                            caption: "Сегмент"
-                        },
-                        {
-                            uniqueName: "itemCode",
-                            caption: "Код"
-                        },
-                        {
-                            uniqueName: "item",
+                            uniqueName: "[Wares]",
                             caption: "Номенклатура"
                         },
-                        {
-                            uniqueName: "item",
-                            caption: "Номенклатура"
-                        }
+                        // {
+                        //     uniqueName: "segment"
+                        // },
+                        // {
+                        //     uniqueName: "itemCode"
+                        // },
+                        // {
+                        //     uniqueName: "item"
+                        // }
                     ],
-                    columns: [],
-                    // columns: [
-                    //     {
-                    //         uniqueName: "quantityOrdered",
-                    //         caption:"Кол-во в заказе"
-                    //     },
-                    //     {
-                    //         uniqueName: "sumOrdered",
-                    //         caption:"Сумма в заказе"
-                    //     },
-                    //     {
-                    //         uniqueName: "quantityBrought",
-                    //         caption:"Кол-во в Приходе"
-                    //     },
-                    //     {
-                    //         uniqueName: "sumBrought",
-                    //         caption:"Сумма в приходе"
-                    //     },
-                    //     {
-                    //         uniqueName: "quantityUnderdelivery",
-                    //         caption:"Кол-во недопоставки"
-                    //     },
-                    //     {
-                    //         uniqueName: "sumUnderdelivery",
-                    //         caption:"Сумма недопоставки"
-                    //     }
-                    // ],
-                    measures: [ // такая структура, потому что не ртображались caption. но в таком случае не работает фильтрация
+                    columns: [{
+                        "uniqueName": "[Measures]"
+                      }],
+                    measures: [ 
                         {
-                            uniqueName: "quantityOrdered2",
-                            formula: "sum('quantityOrdered')",
-                    		caption:"Кол-во в заказе",
-                            // aggregation: "sum",
-                            active: true
+                            uniqueName: "quantityOrdered",
+                    		// caption:"Заказано \n(Кол-во)",
+                            aggregation: "sum",
+                            active: true,
+                            format: "fnumber"
                         },
                         {
                             uniqueName: "sumOrdered",
-                    		caption:"Сумма в заказе",
-                            aggregation: "sum"
+                    		// caption:"Заказ (Руб)",
+                            aggregation: "sum",
+                            format: "fnumber"
                         },
                         {
                             uniqueName: "quantityBrought",
-                    		caption:"Кол-во в Приходе",
-                            aggregation: "sum"
+                    		// caption:"Приход (ЕИ)",
+                            aggregation: "sum",
+                            format: "fnumber"
                         },
                         {
                             uniqueName: "sumBrought",
-                    		caption:"Сумма в приходе",
-                            aggregation: "sum"
+                    		// caption:"Приход (Руб)",
+                            aggregation: "sum",
+                            format: "fnumber"
                         },
                         {
                             uniqueName: "quantityUnderdelivery",
-                            caption:"Кол-во недопоставки",
-                            aggregation: "sum"
+                            // caption:"Недопоставка (ЕИ)",
+                            aggregation: "sum",
+                            format: "fnumber"
                         },
                         {
                             uniqueName: "sumUnderdelivery",
-                            caption:"Сумма недопоставки",
-                            aggregation: "sum"
+                            // caption:"Недопоставка (Руб)",
+                            aggregation: "sum",
+                            format: "fnumber"
                         }
                     ]
                 },
                 options: {
                     "grid": {
-                    "type":"flat",
-                    
-                // showGrandTotals: true,
-                    showHeaders: false,
-                // showHierarchies?: boolean,
-                // showHierarchyCaptions?: boolean,
-                // showReportFiltersArea?: boolean,
-                    showTotals: false,
-                // title?: string,
-                // type?: string
-                    //    showHierarchyCaptions: false //возможность скрыть наименование вложимости 
+                        "type":"flat",
+                        
+                    // showGrandTotals: true,
+                        showHeaders: false,
+                    // showHierarchies?: boolean,
+                    // showHierarchyCaptions?: boolean,
+                    // showReportFiltersArea?: boolean,
+                        showTotals: false,
+                    // title?: string,
+                    // type?: string
+                        //    showHierarchyCaptions: false //возможность скрыть наименование вложимости 
                     },
                     showAggregationLabels: false
                 }
@@ -151,7 +197,7 @@ function UndersupplyInfoForm(props: UndersupplyInfoFormPropsType) {
             global={{
                 localization: "https://cdn.webdatarocks.com/loc/ru.json"
             }}  
-            beforetoolbarcreated={(toolbar)=> 
+            beforetoolbarcreated={(toolbar: Flexmonster.Toolbar)=> 
                 {
                     var tabs = toolbar.getTabs(); // get all tabs from the toolbar
                     toolbar.getTabs = function() {

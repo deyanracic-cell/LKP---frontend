@@ -16,7 +16,7 @@ function PageHeaderReportSupplierForm(
         <PageHeader
             className="undersupplyrep-page-header"
             backIcon={false}
-            title="Отчет по недопоставкам"
+            title="Уровень сервиса"
             subTitle={[                
                 <Tooltip title="Период" key="filter">
                     <ConfigProvider locale={ruRU}>
