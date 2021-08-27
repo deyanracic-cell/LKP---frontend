@@ -6,6 +6,7 @@ import { UndersupplyInfoFormPropsType } from 'types'
 import 'flexmonster/flexmonster.css';
 import 'flexmonster';
 import './styles.css'
+import locales from 'assets/localesFlex/ru.json'
 
 function UndersupplyInfoForm(props: UndersupplyInfoFormPropsType) {
     return (        
@@ -80,13 +81,17 @@ function UndersupplyInfoForm(props: UndersupplyInfoFormPropsType) {
                             caption: "№ заказа"
                         },
                         orderDate:{
-                            caption: "Дата заказа"
+                            caption: "Дата заказа",
+                            // type: "date"
                         },
                         receiptDate:{
-                            caption: ""
+                            caption: "Дата",
+                            // type: "date"
                         },
                         documentDate:{
-                            caption: ""
+                            caption: "Дата документа",
+                            // type: "date string",
+                            // format: "dd/MM/yyyy"
                         },
                         numberTTN:{
                             caption: "№ ТТН"
@@ -117,6 +122,9 @@ function UndersupplyInfoForm(props: UndersupplyInfoFormPropsType) {
                 }],
                 slice: {        
                     rows: [
+                        // {
+                        //     uniqueName: "documentDate"
+                        // },
                         {
                             uniqueName: "shop"
                         },
@@ -195,7 +203,8 @@ function UndersupplyInfoForm(props: UndersupplyInfoFormPropsType) {
                 }
             }}
             global={{
-                localization: "https://cdn.webdatarocks.com/loc/ru.json"
+                localization: locales
+                // localization: "https://cdn.webdatarocks.com/loc/ru.json"
             }}  
             beforetoolbarcreated={(toolbar: Flexmonster.Toolbar)=> 
                 {
