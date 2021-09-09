@@ -1,5 +1,5 @@
 import { InferActionsTypes } from 'redux/store'
-import { IAuth, ILogin } from 'types'
+import { IAuth, ILogin, ICheckLogin, ISendSms, IConfirmSms } from 'types'
 
 export enum AUTH_ACTIONS {
     SIGN_IN = 'LKP/AUTH/SIGN_IN',
@@ -8,6 +8,9 @@ export enum AUTH_ACTIONS {
     SET_AUTH = 'LKP/AUTH/SET_AUTH',
     REFRESH_TOKEN = 'LKP/AUTH/REFRESH_TOKEN',
     TOKEN_IS_REFRESH = 'LKP/AUTH/TOKEN_IS_REFRESH',
+    CHECK_LOGIN = 'LKP/AUTH/CHECK_LOGIN',
+    SEND_SMS = 'SEND_SMS',
+    CONFIRM_SMS = 'CONFIRM_SMS',
 }
 
 export const authActions = {
@@ -34,6 +37,21 @@ export const authActions = {
     logout: (payload?: any) =>
         ({
             type: AUTH_ACTIONS.LOGOUT,
+            payload,
+        } as const),
+    checkLogin: (payload: ICheckLogin) =>
+        ({
+            type: AUTH_ACTIONS.CHECK_LOGIN,
+            payload,
+        } as const),
+    sendSms: (payload: ISendSms) =>
+        ({
+            type: AUTH_ACTIONS.SEND_SMS,
+            payload,
+        } as const),
+    confirmSms: (payload: IConfirmSms) =>
+        ({
+            type: AUTH_ACTIONS.CONFIRM_SMS,
             payload,
         } as const),
 }

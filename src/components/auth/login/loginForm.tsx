@@ -1,5 +1,5 @@
 import { Form, Input, Button, Checkbox, notification } from 'antd'
-import { UserOutlined, LockOutlined } from '@ant-design/icons'
+import { UserOutlined, LockOutlined, EyeInvisibleOutlined, EyeTwoTone } from '@ant-design/icons'
 import { ILogin } from 'types/handlers/ILogin'
 import './styles.css'
 import React from 'react'
@@ -47,10 +47,11 @@ export default function LoginForm(props: ILoginFormProps) {
                 name="password"
                 rules={[{ required: true, message: 'Пожалуйста, введите пароль!' }]}
                 >
-                <Input
+                <Input.Password
                     prefix={<LockOutlined className="site-form-item-icon" />}
-                    type="password"
+                    // type="password"
                     placeholder="Пароль"
+                    iconRender={visible => (visible ? <EyeTwoTone /> : <EyeInvisibleOutlined />)}
                 />
             </Form.Item>
             <Form.Item>

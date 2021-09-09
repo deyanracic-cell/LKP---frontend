@@ -4,8 +4,19 @@ export interface IAuth {
     expires_in: number,
     tokenIsRefresh: boolean
 }
-
 export interface ILogin {
-    email: string
+    login: string
     password: string
+}
+export interface ICheckLogin {
+    login: string
+}
+export interface ISendSms {
+    login: string
+    phone: string
+}
+export interface IConfirmSms {
+    login: string
+    phone: string
+    code: string
 }
