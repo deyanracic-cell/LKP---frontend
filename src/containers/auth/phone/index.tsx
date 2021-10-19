@@ -1,10 +1,13 @@
 import React, { useState, useEffect }  from 'react';
-import { connect } from 'react-redux'
+import { connect, useSelector } from 'react-redux'
 import {IRootState} from 'redux/reducers/state'
 import './styles.css';
 import { Dispatch } from 'redux'
 import { ISendSms, IConfirmSms } from 'types/auth'
 import { authActions } from 'redux/actions'
+import { useFetch } from 'hooks'
+import { checkFetchResponse, openNotification } from 'modules/common'
+import { AUTH_SMS_RESULT } from 'modules/endpoints'
 import PhoneForm from 'components/auth/phone/PhoneForm'
 
 type ILoginContainerProps = ReturnType<typeof mapDispatchToProps> 
@@ -18,6 +21,37 @@ function PhoneContainer(props: IContainerProps) {
   const [time, setTime] = useState(10000);
   const [timerOn, setTimerOn] = useState(false);
   const [code, setCode] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  const {
+      response: smsResultResponse,
+      performFetch: smsResultPerformFetch,
+  } = useFetch(AUTH_SMS_RESULT)
+
+  useEffect(() => {
+      getsmsResult()
+  }, [props.userState.unauth.login, props.userState.unauth.phone])
+
+  useEffect(() => {
+      const checkResult = checkFetchResponse(smsResultResponse)
+      if (checkResult.loading) return
+      if (checkResult.error) {
+          setLoading(false)
+          openNotification('error', 'Ошибка', checkResult.message)
+          return
+      }
+      if (checkResult.data === undefined) return
+      setLoading(false)
+  }, [smsResultResponse])
+
+  const getsmsResult = () => {
+      if (props.userState.unauth.login && props.userState.unauth.phone) {
+          setLoading(true)
+          smsResultPerformFetch({
+              parameters: [props.userState.unauth.login, props.userState.unauth.phone],
+          })
+      } 
+  }
 
   useEffect(() => {
     let interval: any = null;
@@ -33,15 +67,14 @@ function PhoneContainer(props: IContainerProps) {
     return () => clearInterval(interval);
   }, [timerOn]);
 
-    // const userState = useSelector(selectUserState, shallowEqual)
-    return (
-        <div className="login-form-container">
-            <PhoneForm submit={props.submit} confirm={props.confirm}
-            code={code} setCode={setCode}
-            // time={time} setTime={setTime} timerOn={timerOn} setTimerOn={setTimerOn}
-            user={props.userState} handleError={console.error} />
-        </div>
-    )
+  return (
+      <div className="login-form-container">
+          <PhoneForm submit={props.submit} confirm={props.confirm}
+          code={code} setCode={setCode}
+          // time={time} setTime={setTime} timerOn={timerOn} setTimerOn={setTimerOn}
+          user={props.userState} handleError={console.error} loading={loading} />
+      </div>
+  )
 }
 
 const mapStateToProps = (state: IRootState) => ({

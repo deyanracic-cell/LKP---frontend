@@ -1,5 +1,5 @@
 import React from 'react'
-import { Form, Input, Button, notification, Row } from 'antd'
+import { Form, Input, Button, notification, Row, Spin } from 'antd'
 import InputMask from 'react-input-mask'
 import { PhoneOutlined} from '@ant-design/icons'
 import { SendSms } from 'types/handlers/ILogin'
@@ -14,6 +14,7 @@ interface PhoneFormProps{
     user: IUser,
     code: any,
     setCode: any,
+    loading: boolean
     // time:any,
     // setTime:any,
     // timerOn:any,
@@ -84,7 +85,11 @@ export default function PhoneForm(props: PhoneFormProps) {
                     name="code"
                     rules={[{ required: false, message: 'Пожалуйста, введите пароль!' }]}
                     >
-                    <ReactCodeInput name="code" inputMode="numeric"  fields={4} onChange={e => props.setCode(e)}/>
+                    <Spin size="large" spinning={props.loading}>
+                        {!props.loading ? 
+                        <ReactCodeInput name="code" inputMode="numeric"  fields={4} onChange={e => props.setCode(e)}/>   
+                        : ''}          
+                    </Spin>    
                     {/* Надо доделать блок с повторной отправкой смс */}
                     {/* <Row>
                         {props.time > 0 ? 
@@ -96,7 +101,7 @@ export default function PhoneForm(props: PhoneFormProps) {
                         <Row className="timer"></Row>
                     </Row> */}
                 </Form.Item>
-             : ''}
+             : ''}      
 
             <Form.Item>
                 <Button type="primary" htmlType="submit" className="login-form-button">

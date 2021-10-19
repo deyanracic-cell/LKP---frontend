@@ -6,6 +6,7 @@ export const AUTH_LOGOUT = 'auth/logout'
 export const AUTH_REFRESH_TOKEN = 'auth/tokenrefresh'
 export const AUTH_CHECK_FORM = 'auth/check_form'
 export const AUTH_SEND_SMS = 'auth/send_sms'
+export const AUTH_SMS_RESULT = 'auth/sms_result'
 export const AUTH_CONFIRM_SMS = 'auth/confirm_sms'
 export const HOME_TEST = 'home/test'
 export const HOME_TEST2 = 'home/test2'
@@ -76,6 +77,11 @@ export const ENDPOINTS: IEndpoints = {
         uri: '/auth/confirm_sms',
         method: 'POST',
         parameters: [],
+    },
+    [AUTH_SMS_RESULT]: {
+        uri: '/auth/sms_result',
+        method: 'GET',
+        parameters: ['login', 'phone' ],
     },
     //---------------------------------------------------------
     //Home

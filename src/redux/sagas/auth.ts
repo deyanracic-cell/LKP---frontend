@@ -15,7 +15,6 @@ import { authMe } from 'modules/auth'
 import { push } from 'connected-react-router'
 
 const authInfo = ['access_token', 'refresh_token', 'expires_in']
-const authUser = ['login', 'not_use_phone', 'phone']
 const sendSmsUser = ['login', 'phone']
 const unAuthUser = ['login', 'phone', 'not_use_phone', 'sms_was_send', 'show_password', 'show_phone']
 const getUnauth = (state: any) => state.user.unauth;
@@ -42,7 +41,6 @@ const checkLogin = (payload: ICheckLogin) => {
 
 const sendSms = (payload: ISendSms) => {
     return api.fetch(AUTH_SEND_SMS, [payload.login, payload.phone])
-    // return api.fetch(AUTH_SEND_SMS, [], userPhone(payload))
 }
 
 const confirmSms = (payload: IConfirmSms) => {
@@ -114,7 +112,6 @@ function* checkLoginWorker(action: AuthActionsType) {
         if (data.phone && !data.not_use_phone){
             // если телефон подтвержден, авторизуем через код
             yield put(authActions.sendSms(_.pick(data, sendSmsUser) as ISendSms))
-            yield put(userActions.showPhone(true))
         }
         else{
             yield put(userActions.showPassword(true))
@@ -138,15 +135,16 @@ function* sendSmsWorker(action: AuthActionsType) {
         )
         if (resultCode === 1) {
             message.error('Ошибка при отправке sms: ' + messages[0], 4)
+            yield put(userActions.showPhone(false))
             return
         }
-        // const store = yield select(getUnauth);
-        // if (!store.phone)
+        yield put(userActions.showPhone(true))
         yield put(userActions.setUnAuthUserPhone(action.payload.phone))
         yield put(userActions.smsWasSend(true))
 
     } catch (error) {
         message.error('Ошибка при отправке sms: ' + error, 4)
+        yield put(userActions.showPhone(false))
     }
 }
 
