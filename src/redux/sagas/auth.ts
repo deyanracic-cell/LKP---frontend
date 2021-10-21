@@ -129,7 +129,7 @@ function* sendSmsWorker(action: AuthActionsType) {
             yield put(push('/login'))
             return
         }
-        const { resultCode, messages, data } = yield call(
+        const { resultCode, messages } = yield call(
             sendSms as any,
             action.payload
         )

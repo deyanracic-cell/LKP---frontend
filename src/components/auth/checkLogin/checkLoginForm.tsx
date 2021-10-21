@@ -2,8 +2,6 @@ import { Form, Input, Button, Checkbox, notification } from 'antd'
 import { UserOutlined, LockOutlined, EyeInvisibleOutlined, EyeTwoTone } from '@ant-design/icons'
 import { CheckLogin, ILogin } from 'types/handlers/ILogin'
 import { IUser} from 'types'
-import './styles.css'
-import React from 'react'
 
 interface CheckLoginFormProps{
     checkLogin(values: CheckLogin): void,
@@ -69,7 +67,7 @@ export default function CheckLoginForm(props: CheckLoginFormProps) {
              : ''}
              
             <Form.Item>
-                <Form.Item name="remember" valuePropName="checked" noStyle>
+                <Form.Item name="remember" valuePropName="checked" style={{textAlign: 'left'}} >
                     <Checkbox>Запомнить меня</Checkbox>
                 </Form.Item>
             </Form.Item>

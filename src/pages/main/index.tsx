@@ -7,8 +7,6 @@ import ReportsListContainer from 'containers/services/reportsList'
 import { Col, Row } from 'antd'
 import { MARGIN_MAIN } from 'const/constants'
 import './styles.css'
-// import { MenuContainer } from 'containers/services/menu'
-import { Fragment } from 'react'
 
 export default function MainPage() {
     return (

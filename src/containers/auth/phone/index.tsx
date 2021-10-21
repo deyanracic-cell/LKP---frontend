@@ -1,5 +1,5 @@
 import React, { useState, useEffect }  from 'react';
-import { connect, useSelector } from 'react-redux'
+import { connect } from 'react-redux'
 import {IRootState} from 'redux/reducers/state'
 import './styles.css';
 import { Dispatch } from 'redux'
@@ -17,9 +17,10 @@ interface IContainerProps extends ILoginContainerProps, IStateProps{
 }
 
 function PhoneContainer(props: IContainerProps) {
+  const timeMs = 10;
     
-  const [time, setTime] = useState(10000);
-  const [timerOn, setTimerOn] = useState(false);
+  const [time, setTime] = useState(timeMs);
+  const [timerOn, setTimerOn] = useState(true);
   const [code, setCode] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -30,7 +31,7 @@ function PhoneContainer(props: IContainerProps) {
 
   useEffect(() => {
       getsmsResult()
-  }, [props.userState.unauth.login, props.userState.unauth.phone])
+  }, [props.userState.unauth.login, props.userState.unauth.phone, props.userState.unauth.sms_was_send])
 
   useEffect(() => {
       const checkResult = checkFetchResponse(smsResultResponse)
@@ -55,13 +56,13 @@ function PhoneContainer(props: IContainerProps) {
 
   useEffect(() => {
     let interval: any = null;
-
     if (timerOn) {
       interval = setInterval(() => {
-        setTime((prevTime) => prevTime - 10);
-      }, 10);
+        setTime((prevTime) => prevTime - 1);
+      }, 1000);
     } else if (!timerOn) {
       clearInterval(interval);
+      setTime(timeMs);
     }
 
     return () => clearInterval(interval);
@@ -71,7 +72,7 @@ function PhoneContainer(props: IContainerProps) {
       <div className="login-form-container">
           <PhoneForm submit={props.submit} confirm={props.confirm}
           code={code} setCode={setCode}
-          // time={time} setTime={setTime} timerOn={timerOn} setTimerOn={setTimerOn}
+          time={time} setTime={setTime} timerOn={timerOn} setTimerOn={setTimerOn}
           user={props.userState} handleError={console.error} loading={loading} />
       </div>
   )

@@ -1,4 +1,3 @@
-import React from 'react';
 import { connect } from 'react-redux'
 import { shallowEqual, useSelector } from 'react-redux'
 import { selectUserState } from 'selectors/layout'
@@ -7,7 +6,6 @@ import './styles.css';
 import { Dispatch } from 'redux'
 import { ILogin, ICheckLogin } from 'types/auth'
 import { authActions } from 'redux/actions'
-import LoginForm from 'components/auth/login/loginForm'
 import CheckLoginForm from 'components/auth/checkLogin/checkLoginForm'
 
 type ILoginContainerProps = ReturnType<typeof mapDispatchToProps>

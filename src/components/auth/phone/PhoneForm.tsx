@@ -1,24 +1,23 @@
-import React from 'react'
 import { Form, Input, Button, notification, Row, Spin } from 'antd'
 import InputMask from 'react-input-mask'
 import { PhoneOutlined} from '@ant-design/icons'
-import { SendSms } from 'types/handlers/ILogin'
+import { ISendSms } from 'types/auth'
 import ReactCodeInput from 'react-code-input'
 import { IUser, IConfirmSms} from 'types'
 import './styles.css'
 
 interface PhoneFormProps{
-    submit(values: SendSms): void,
+    submit(values: ISendSms): void,
     confirm(values: IConfirmSms): void,
     handleError(error: any): void,
     user: IUser,
     code: any,
     setCode: any,
     loading: boolean
-    // time:any,
-    // setTime:any,
-    // timerOn:any,
-    // setTimerOn:any
+    time:number,
+    setTime:any,
+    timerOn:boolean,
+    setTimerOn:any
 }
 const openNotification = (type: string, message: string, description: string) => {
     // @ts-ignore
@@ -52,7 +51,25 @@ export default function PhoneForm(props: PhoneFormProps) {
         let count = 0;
         let matches = [2,3,4,5,6,7]
         return str.replace(/\d/g, (d:any) => matches.includes(++count) ? '*' : d);
-      };
+    };
+    const timeCount = (sec:number) => {
+        let mod = Math.floor(sec/60)
+        let str = ''
+        if (mod < 1){
+            str = '00:'+ (sec <10 ? '0'+sec : sec)
+        }
+        else{
+            sec = sec - mod*60
+            str = (mod <10 ? '0'+mod : mod) + ':' + (sec <10 ? '0'+sec : sec)
+        }
+        return str
+    };
+    const reSendSms = () => {
+        if (props.user.unauth.phone && props.user.unauth.login){
+            props.submit({phone: props.user.unauth.phone, login: props.user.unauth.login})
+            props.setTimerOn(true)
+        }
+    }
 
     return (
         <Form
@@ -83,23 +100,20 @@ export default function PhoneForm(props: PhoneFormProps) {
             {props.user && props.user.unauth.sms_was_send ? 
                 <Form.Item
                     name="code"
-                    rules={[{ required: false, message: 'Пожалуйста, введите пароль!' }]}
+                    rules={[{ required: false, message: 'Пожалуйста, введите код!' }]}
                     >
+                    <br/>
                     <Spin size="large" spinning={props.loading}>
                         {!props.loading ? 
                         <ReactCodeInput name="code" inputMode="numeric"  fields={4} onChange={e => props.setCode(e)}/>   
                         : ''}          
                     </Spin>    
-                    {/* Надо доделать блок с повторной отправкой смс */}
-                    {/* <Row>
-                        {props.time > 0 ? 
-                            <Row className="counter">Выслать код через {props.time}</Row> 
-                            :
-                            // props.setTimerOn(false)
-                            <Row className="counter">Получить новый код</Row>                        
-                        }
-                        <Row className="timer"></Row>
-                    </Row> */}
+                    <br/>
+                    {props.time > 0 && props.timerOn ? 
+                        <span className="counter">Выслать код через {timeCount(props.time)}</span> 
+                        :     
+                        <span>{props.setTimerOn(false)}<Button type="link" onClick={() => { reSendSms() }}> Получить новый код</Button> </span>
+                    }   
                 </Form.Item>
              : ''}      
 
