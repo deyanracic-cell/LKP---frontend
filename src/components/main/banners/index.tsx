@@ -31,7 +31,7 @@ export const Banner: React.FC<IBannerProps> = (props: IBannerProps) => {
     return (
         <div className="banner">
             <Carousel {...settings}>
-                {props.banners.map(({ title, background, lines }) => (
+                {props.banners.map(({ title, background, innerHTML }) => (
                     <div className="banner">
                         <img src={background} alt="" />
                         <Title
@@ -43,43 +43,9 @@ export const Banner: React.FC<IBannerProps> = (props: IBannerProps) => {
                             {title}
                         </Title>
                         <div className="banner-container">
-                            {lines.map(({ text, bold, highlight, link }) => (
-                                <Fragment>
-                                    {link && (
-                                        <Link
-                                            className="banner-link"
-                                            href={link}
-                                            target="_blank"
-                                            style={{
-                                                color: '#25A4FF',
-                                                textDecoration: 'underline',
-                                            }}
-                                        >
-                                            {text}
-                                        </Link>
-                                    )}
-
-                                    {highlight && (
-                                        <Text className="banner-highlight">
-                                            {text}
-                                        </Text>
-                                    )}
-
-                                    {!link &&
-                                        !highlight &&
-                                        text !== '{<br />}' && (
-                                            <Text
-                                                style={{ textAlign: 'justify' }}
-                                                className="banner-text-font"
-                                            >
-                                                {text}
-                                            </Text>
-                                        )}
-                                    {text === '{<br />}' && (
-                                        <Text>{<br />}</Text>
-                                    )}
-                                </Fragment>
-                            ))}
+                            <Fragment>
+                                <div dangerouslySetInnerHTML={{ __html:innerHTML}}></div>
+                            </Fragment>                            
                         </div>
                     </div>
                 ))}

@@ -1,14 +1,7 @@
-export interface IBannerLine {
-    text: string
-    bold: boolean
-    highlight: boolean
-    link: string
-}
-
 export interface IBanner {
     background: string
     title: string
-    lines: IBannerLine[]
+    innerHTML: string
 }
 
 enum dotPositions {
