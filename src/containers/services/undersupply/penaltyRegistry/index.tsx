@@ -50,7 +50,7 @@ const getSupplierSolutions = () => {
 function PenaltyRegistryContainer(props: any) {
     const dispatch = useDispatch()
     const currentSupplier = useSelector(
-        (state: IRootState) => state.user.current_supplier
+        (state: IRootState) => state.user.currentSupplier
     )
     const penaltyRegistryVisible = useSelector(
         (state: IRootState) => state.services.penaltyRegistryVisible

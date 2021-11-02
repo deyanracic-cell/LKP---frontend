@@ -97,7 +97,7 @@ export default function PhoneForm(props: PhoneFormProps) {
                 </Form.Item> 
             }
             
-            {props.user && props.user.unauth.sms_was_send ? 
+            {props.user && props.user.unauth.smsWasSend ? 
                 <Form.Item
                     name="code"
                     rules={[{ required: false, message: 'Пожалуйста, введите код!' }]}

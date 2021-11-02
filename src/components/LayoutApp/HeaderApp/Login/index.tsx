@@ -55,7 +55,7 @@ export const HeaderLogin: React.FC<ILoginProps> = (props) => {
                             <Dropdown overlay={supplierList}>
                                 <div className="subtitle">
                                     <span>
-                                        {props.user.current_supplier.value}
+                                        {props.user.currentSupplier.value}
                                     </span>
                                 </div>
                             </Dropdown>

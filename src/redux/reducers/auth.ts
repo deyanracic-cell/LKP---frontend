@@ -2,9 +2,9 @@ import { IAuth } from "types"
 import { AuthActionsType, AUTH_ACTIONS } from "redux/actions"
 
 export const authInitialState : IAuth  = {
-    access_token: null as string | null,
-    refresh_token: null as string | null,
-    expires_in: 0 as number,
+    accessToken: null as string | null,
+    refreshToken: null as string | null,
+    expiresIn: 0 as number,
     tokenIsRefresh: false
 }
 

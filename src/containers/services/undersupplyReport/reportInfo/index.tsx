@@ -11,7 +11,7 @@ import { checkFetchResponse, openNotification } from 'modules/common'
 
 function UndersupplyReportContainer() {
     const currentSupplier = useSelector(
-        (state: IRootState) => state.user.current_supplier
+        (state: IRootState) => state.user.currentSupplier
     )
     const [undersupplyInfo, setUndersupplyInfo] = useState({})
     const [loading, setLoading] = useState(false)

@@ -31,7 +31,7 @@ function PhoneContainer(props: IContainerProps) {
 
   useEffect(() => {
       getsmsResult()
-  }, [props.userState.unauth.login, props.userState.unauth.phone, props.userState.unauth.sms_was_send])
+  }, [props.userState.unauth.login, props.userState.unauth.phone, props.userState.unauth.smsWasSend])
 
   useEffect(() => {
       const checkResult = checkFetchResponse(smsResultResponse)

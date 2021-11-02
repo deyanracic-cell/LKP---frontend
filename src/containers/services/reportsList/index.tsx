@@ -5,7 +5,7 @@ import ReportsListForm from 'components/services/reportsList'
 
 function ReportsListContainer() {
     const currentSupplier = useSelector(
-        (state: IRootState) => state.user.current_supplier
+        (state: IRootState) => state.user.currentSupplier
     )
     return <Fragment>{currentSupplier.value && <ReportsListForm />}</Fragment>
 }

@@ -8,7 +8,7 @@ import { checkFetchResponse, openNotification } from 'modules/common'
 
 function PenaltyInfoContainer() {
     const currentSupplier = useSelector(
-        (state: IRootState) => state.user.current_supplier
+        (state: IRootState) => state.user.currentSupplier
     )
     const [penaltyInfo, setPenaltyInfo] = useState(penaltyInfoDefault)
     const [loading, setLoading] = useState(false)

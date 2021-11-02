@@ -7,22 +7,24 @@ const initialState: IUser = {
     avatar: null as string | null,
     name: null as string | null,
     roles: [] as string[],
-    not_use_phone: null as boolean | null,
+    notUsePhone: null as boolean | null,
     phone: null as string | null,
     suppliers: [],
-    current_supplier: {
+    currentSupplier: {
         id: '',
         value: '',
     },
-    sms_was_send: null as boolean | null,
+    smsWasSend: null as boolean | null,
     unauth:  {
         login: '',
-        not_use_phone: null,
+        notUsePhone: null,
         phone: '',
-        sms_was_send: null as boolean | null,
+        smsWasSend: null as boolean | null,
         show_password: null as boolean | null,
         show_phone: null as boolean | null
     },
+    objLegitimacy: [] ,
+    needChkLegitimacy: false as boolean
 }
 
 export interface IMainRouterProps {
@@ -46,7 +48,7 @@ export const userReducer = (
         case USER_ACTIONS.SET_CURRENT_SUPPLIER:
             return {
                 ...state,
-                current_supplier: action.payload,
+                currentSupplier: action.payload,
             }
         case USER_ACTIONS.CLEAR_USER:
             return initialState
@@ -56,7 +58,7 @@ export const userReducer = (
                 unauth: 
                     {
                         ...state.unauth,
-                        sms_was_send: action.payload
+                        smsWasSend: action.payload
                     }
             }
         case USER_ACTIONS.SET_UNAUTH_USER_PHONE:

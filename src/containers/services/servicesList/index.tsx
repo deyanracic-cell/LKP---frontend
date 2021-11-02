@@ -6,7 +6,7 @@ import ServicesList from 'components/services/servicesList'
 
 function ServicesListContainer() {
     const currentSupplier = useSelector(
-        (state: IRootState) => state.user.current_supplier
+        (state: IRootState) => state.user.currentSupplier
     )
     return <Fragment>{currentSupplier.value && <ServicesList />}</Fragment>
 }

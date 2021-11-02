@@ -28,7 +28,7 @@ import ParametersTableSupplierContainer from '../parametersTableSupplier'
 function TableSupplierContainer() {
     const dispatch = useDispatch()
     const userCurrentSupplier = useSelector(
-        (state: IRootState) => state.user.current_supplier
+        (state: IRootState) => state.user.currentSupplier
     )
     const currentSupplier = useSelector(
         (state: IRootState) => state.undersupply.currentSupplier

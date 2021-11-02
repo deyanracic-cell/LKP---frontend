@@ -8,12 +8,12 @@ const tokenStorageName: string = 'smb_lkp_fBqaSaXy81OonoZ2'
 const mapToken = () => {
     const map = new Map()
 
-    map.set(lsAccess_token, 'access_token')
-    map.set(lsRefresh_token, 'refresh_token')
-    map.set(lsExpires_in, 'expires_in')
-    map.set('access_token', lsAccess_token)
-    map.set('refresh_token', lsRefresh_token)
-    map.set('expires_in', lsExpires_in)
+    map.set(lsAccess_token, 'accessToken')
+    map.set(lsRefresh_token, 'refreshToken')
+    map.set(lsExpires_in, 'expiresIn')
+    map.set('accessToken', lsAccess_token)
+    map.set('refreshToken', lsRefresh_token)
+    map.set('expiresIn', lsExpires_in)
 
     return map
 }
@@ -24,9 +24,9 @@ const tokenFromStorage = (tokenData: string) => {
 
     return {
         data: {
-            access_token: lsData.data[map.get('access_token')],
-            refresh_token: lsData.data[map.get('refresh_token')],
-            expires_in: lsData.data[map.get('expires_in')]
+            accessToken: lsData.data[map.get('accessToken')],
+            refreshToken: lsData.data[map.get('refreshToken')],
+            expiresIn: lsData.data[map.get('expiresIn')]
         }
     }
 }
@@ -35,21 +35,21 @@ export let lsToken = (): IToken => {
     const tokenData = localStorage.getItem(tokenStorageName)
     try {
         return tokenData ? tokenFromStorage(tokenData) :
-                            {data: {access_token: null, refresh_token: null, expires_in: 0}}
+                            {data: {accessToken: null, refreshToken: null, expiresIn: 0}}
     }
     catch (error){
-        return {data:{access_token: null, refresh_token: null, expires_in: 0}}
+        return {data:{accessToken: null, refreshToken: null, expiresIn: 0}}
     }
 }
 
 export let lsAccessToken = (): string | null => {
     const tokenData = lsToken()
-    return tokenData.data.access_token
+    return tokenData.data.accessToken
 }
 
 export let lsRefreshToken = (): string | null => {
     const tokenData = lsToken()
-    return tokenData.data.refresh_token
+    return tokenData.data.refreshToken
 }
 
 export const lsSaveToken = (token: IToken) => {
@@ -57,9 +57,9 @@ export const lsSaveToken = (token: IToken) => {
 
     localStorage.setItem(tokenStorageName, JSON.stringify({
         data: {
-            [map.get('access_token')]: token.data.access_token,
-            [map.get('refresh_token')]: token.data.refresh_token,
-            [map.get('expires_in')]: token.data.expires_in,
+            [map.get('accessToken')]: token.data.accessToken,
+            [map.get('refreshToken')]: token.data.refreshToken,
+            [map.get('expiresIn')]: token.data.expiresIn,
         }
     }))
 }

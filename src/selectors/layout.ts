@@ -67,7 +67,7 @@ export const menuSelector = createSelector(
 )
 export const selectUserState = (state: IRootState) => state.user
 export const selectSupplierState = (state: IRootState) =>
-    state.user.current_supplier
+    state.user.currentSupplier
 
 export const selectRootrState = (state: IRootState) => state
 
@@ -76,5 +76,5 @@ export const selectSupplierWithIdState = (
     id: string
 ): ISupplier => {
     const supplier = state.suppliers.find((supplier) => supplier.id === id)
-    return supplier ? supplier : state.current_supplier
+    return supplier ? supplier : state.currentSupplier
 }
