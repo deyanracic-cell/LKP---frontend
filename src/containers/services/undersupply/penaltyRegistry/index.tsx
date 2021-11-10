@@ -220,10 +220,10 @@ function PenaltyRegistryContainer(props: any) {
                 sum: element.undersupplySum,
                 penaltyPercentage: element.penaltyPercentage,
                 penaltySum: element.undersupplySum,
-                managerSolution: element.managerSolution,
+                managerSolution: element.managerSolution.value,
                 amountToPay: element.amountToPay,
                 comment: element.comment,
-                supplierSolution: element.supplierSolution,
+                supplierSolution: element.supplierSolution.value,
                 isAvailable: element.isAvailable,
             })
         })

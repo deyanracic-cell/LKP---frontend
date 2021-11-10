@@ -323,10 +323,10 @@ export type PenaltyRegistrySupplierTableContentApiType = {
     supplier: { id: string; value: string }
     date: string
     segment: { id: string; value: string }
-    managerSolution: string
+    managerSolution: { id: string; value: string }
     amountToPay: number
     comment: string
-    supplierSolution: string
+    supplierSolution: { id: string; value: string }
     undersupplyQuantity: number
     undersupplySum: number
     penaltyAmount: number
