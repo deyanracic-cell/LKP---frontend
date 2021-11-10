@@ -3,7 +3,9 @@ import { RouteProps } from "react-router-dom"
 export interface IRouter extends RouteProps {
     accessToken: string | null
     appInitialized: boolean
-    roles: string[],
+    roles: string[]
+    needChkLegitimacy: boolean
+
 }
 
 export interface IRouterProps extends IRouter {

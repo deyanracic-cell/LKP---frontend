@@ -11,10 +11,16 @@ export const unauthorizedZone = (): IRoute[] => {
     ]
 }
 
-export const authorizedZone = (roles: string[]): IRoute[] => {
-    const routers: IRoute[] = [
-        { key: 0, exact: true, path: '/', component: MainPage },
-    ]
+export const authorizedZone = (roles: string[], needChkLegitimacy: boolean): IRoute[] => {
+    const routers: IRoute[] = []
+    // if(!needChkLegitimacy){
+        routers.push({
+            key: 0,
+            exact: true,
+            path: '/',
+            component: MainPage,
+        })
+    // }
 
     return routers
 }

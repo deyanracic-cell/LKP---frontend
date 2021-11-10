@@ -5,9 +5,9 @@ export interface ISupplier {
 
 export interface IUnAuthUser {
     login: string | null
-    not_use_phone: boolean | null
+    notUsePhone: boolean | null
     phone: string | null
-    sms_was_send: boolean | null
+    smsWasSend: boolean | null
     show_phone: boolean | null
     show_password: boolean | null
 }
@@ -19,9 +19,11 @@ export interface IUser {
     name: string | null
     roles: string[]
     suppliers: ISupplier[]
-    current_supplier: ISupplier
-    not_use_phone: boolean | null
+    currentSupplier: ISupplier
+    notUsePhone: boolean | null
     phone: string | null
-    sms_was_send: boolean | null
+    smsWasSend: boolean | null
     unauth: IUnAuthUser
+    objLegitimacy: [] 
+    needChkLegitimacy: boolean 
 }

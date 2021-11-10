@@ -1,0 +1,34 @@
+import { Card } from 'antd'
+import { NavLink } from 'react-router-dom'
+import './styles.css'
+
+interface LegatimacyProps{
+    setVisibleModal(e: boolean): any
+}
+
+export default function BannerLegitimacy(props: LegatimacyProps) {
+    const space = <span>&nbsp;</span>
+    return (            
+        <Card size="small" type="inner" className="report-list">
+            <div className="report-heading-name">
+                <p>ЮРИДИЧЕСКАЯ ЛЕГИТИМНОСТЬ</p>
+            </div>
+            <table cellPadding={4}>
+                <thead>
+                    <tr>
+                        <td>
+                            Для доступа во все сервисы необходимо указать соответствующие {space} 
+                            <NavLink
+                                className="link"
+                                to={'#'}
+                                onClick={() => props.setVisibleModal(true)}
+                            >
+                                разрешения
+                            </NavLink>
+                        </td>
+                    </tr>
+                </thead>
+            </table>
+        </Card>
+    )
+}

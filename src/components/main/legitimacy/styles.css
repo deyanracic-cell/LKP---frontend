@@ -1,0 +1,74 @@
+@import 'const/styles.css';
+
+.banner {
+    height: 300px;
+    min-width: 700px;
+    max-width: 760px;
+    background: var(--LAYOUT_COLOR);
+    box-shadow: var(--BORDER_SHADOW);
+}
+
+.banner .img {
+    width: inherit;
+    height: inherit;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.banner-text-font {
+    font-family: var(--BASE_FONT);
+    font-style: normal;
+    font-size: 14px;
+    line-height: 20px;
+    padding-right: 2px;
+}
+
+.banner-title {
+    padding-top: 15px;
+    text-align: center;
+    font-size: large;
+}
+
+.banner-container {
+    margin-left: 15px;
+}
+
+.banner-highlight {
+    color: var(--TEXT_HIGHLIGHT_COLOR);
+    font-family: var(--BASE_FONT);
+    font-style: normal;
+    font-size: 13px;
+    font-weight: bold;
+    line-height: 20px;
+}
+
+.banner-link {
+    color: #25a4ff;
+    text-decoration: underline;
+}
+
+.ant-carousel .slick-dots li button {
+    background: lightgray;
+    height: 5px;
+    border-radius: 50%/10%;
+    position: relative;
+}
+
+/* .ant-carousel {
+    width: 750px;
+    min-width: 750px;
+} */
+
+.ant-carousel .slick-dots li.slick-active button {
+    background: lightgray;
+    height: 5px;
+    border-radius: 50%/10%;
+    position: relative;
+}
+
+.banner h4 {
+    font-size: 15px;
+    font-family: 'Lato';
+    line-height: 19px;
+    color: #000000;
+}

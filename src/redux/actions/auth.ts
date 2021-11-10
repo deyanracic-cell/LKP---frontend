@@ -11,6 +11,7 @@ export enum AUTH_ACTIONS {
     CHECK_LOGIN = 'LKP/AUTH/CHECK_LOGIN',
     SEND_SMS = 'SEND_SMS',
     CONFIRM_SMS = 'CONFIRM_SMS',
+    SEND_LEGITIMACY = 'SEND_LEGITIMACY',
 }
 
 export const authActions = {
@@ -52,6 +53,11 @@ export const authActions = {
     confirmSms: (payload: IConfirmSms) =>
         ({
             type: AUTH_ACTIONS.CONFIRM_SMS,
+            payload,
+        } as const),
+    sendLegitimacy: (payload: any) =>
+        ({
+            type: AUTH_ACTIONS.SEND_LEGITIMACY,
             payload,
         } as const),
 }

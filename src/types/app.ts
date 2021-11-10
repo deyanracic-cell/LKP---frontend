@@ -1,4 +1,5 @@
 export interface IApp {
     Initialized: boolean,
-    MenuFold: boolean
+    MenuFold: boolean,
+    ModalLegitimacy: boolean
 }

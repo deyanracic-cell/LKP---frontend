@@ -1,0 +1,9 @@
+@import 'const/styles.css';
+.ant-checkbox-group-item{
+    padding-right: 8px;
+    margin: 0;
+    width: 50%;
+}
+.captcha{    
+    text-align: -webkit-right;
+}

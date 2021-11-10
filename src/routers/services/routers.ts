@@ -10,8 +10,8 @@ export const unauthorizedZone = (): IRoute[] => {
     return []
 }
 
-export const authorizedZone = (roles: string[]): IRoute[] => {
-    const routers: IRoute[] = []
+export const authorizedZone = (roles: string[], needChkLegitimacy: boolean): IRoute[] => {
+    const services: IRoute[] = []
 
     // routers.push({
     //     key: 0,
@@ -20,20 +20,21 @@ export const authorizedZone = (roles: string[]): IRoute[] => {
     //     component: MainServicePage,
     // })
 
+    // if (!needChkLegitimacy && roles.indexOf('supplier-undersupply') > -1) {
     if (roles.indexOf('supplier-undersupply') > -1) {
-        routers.push({
+        services.push({
             key: 1,
             exact: true,
             path: '/services/undersupply',
             component: UndersupplyPage,
         })
-        routers.push({
+        services.push({
             key: 2,
             exact: true,
             path: '/services/undersupply/penaltyregistry',
             component: PenaltyRegistry,
         })
-        routers.push({
+        services.push({
             key: 3,
             exact: true,
             path: '/services/undersupplyReport',
@@ -41,5 +42,5 @@ export const authorizedZone = (roles: string[]): IRoute[] => {
         })
     }
 
-    return routers
+    return services
 }

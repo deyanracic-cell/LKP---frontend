@@ -9,7 +9,7 @@ import {
 import api from 'modules/api'
 
 const BASE_URL = 'https://rn-lkp-fe01-test.samberi.com'
-// const BASE_URL = 'http://127.0.0.1:8000'
+// const BASE_URL = 'http://127.0.0.1:8080'
 
 // function sleep(ms: number) {
 //     return new Promise((resolve) => setTimeout(resolve, ms))
@@ -32,7 +32,7 @@ const refreshToken = async () => {
     try {
         data = (
             await api.fetchWithoutAuth(AUTH_REFRESH_TOKEN, [], {
-                refresh: refresh,
+                refreshToken: refresh,
             })
         ).data
     } catch (e) {}
@@ -54,21 +54,21 @@ class Api {
         this.endpoints = endpoints
     }
 
-    _header(access_token: string | null) {
+    _header(accessToken: string | null) {
         let headers: {} = {
             'Content-Type': 'application/json',
         }
-        headers = access_token
-            ? { ...headers, Authorization: `JWT ${access_token}` }
+        headers = accessToken
+            ? { ...headers, Authorization: `JWT ${accessToken}` }
             : headers
 
         return headers
     }
 
     async _fetch(endpoint: string, parameters: string[], data: any) {
-        const access_token = await jwtToken()
+        const accessToken = await jwtToken()
         const { method, uri } = this.endpoints[endpoint]
-        const headers = this._header(access_token)
+        const headers = this._header(accessToken)
 
         return await fetch(
             `${this.baseUrl}${uri}${

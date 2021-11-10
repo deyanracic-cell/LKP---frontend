@@ -5,9 +5,10 @@ export const AUTH_LOGIN = 'auth/login'
 export const AUTH_LOGOUT = 'auth/logout'
 export const AUTH_REFRESH_TOKEN = 'auth/tokenrefresh'
 export const AUTH_CHECK_FORM = 'auth/check_form'
-export const AUTH_SEND_SMS = 'auth/send_sms'
+export const AUTH_SEND_SMS = 'auth/sms'
 export const AUTH_SMS_RESULT = 'auth/sms_result'
 export const AUTH_CONFIRM_SMS = 'auth/confirm_sms'
+export const AUTH_SEND_LEGITIMACY = 'auth/send_legitimacy'
 export const HOME_TEST = 'home/test'
 export const HOME_TEST2 = 'home/test2'
 export const BANNERS = 'banners/get'
@@ -66,11 +67,11 @@ export const ENDPOINTS: IEndpoints = {
         ],
     },
     [AUTH_SEND_SMS]: {
-        uri: '/auth/send_sms',
-        method: 'GET',
+        uri: '/auth/sms',
+        method: 'POST',
         parameters: [
-            'login',
-            'phone'
+            // 'login',
+            // 'phone'
         ],
     },
     [AUTH_CONFIRM_SMS]: {
@@ -82,6 +83,11 @@ export const ENDPOINTS: IEndpoints = {
         uri: '/auth/sms_result',
         method: 'GET',
         parameters: ['login', 'phone' ],
+    },
+    [AUTH_SEND_LEGITIMACY]: {
+        uri: '/auth/send_legitimacy',
+        method: 'POST',
+        parameters: [],
     },
     //---------------------------------------------------------
     //Home

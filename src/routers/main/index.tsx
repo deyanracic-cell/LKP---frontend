@@ -10,16 +10,17 @@ function MainRouter(props: IRouter) {
     const routerProps: IRouterProps = {
         ...props,
         unauthorizedZone: unauthorizedZone(),
-        authorizedZone: authorizedZone(props.roles),
+        authorizedZone: authorizedZone(props.roles, props.needChkLegitimacy),
+        // authorizedZone: authorizedServices(props.roles)
     }
-
     return <Router {...routerProps} />
 }
 
 const mapStateToProps = (state: IRootState): IRouter => ({
-    accessToken: state.auth.access_token,
+    accessToken: state.auth.accessToken,
     appInitialized: state.app.Initialized,
     roles: state.user.roles,
+    needChkLegitimacy: state.user.needChkLegitimacy,
 })
 
 export default connect(mapStateToProps)(MainRouter)
