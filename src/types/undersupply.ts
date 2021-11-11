@@ -189,6 +189,7 @@ export type PageHeaderTableSupplierContainerPropsType = {
 export type PageHeaderPenaltyRegistryPropsType = {
     setParametersVisible: (visible: boolean) => void
     refreshTableContent: () => void
+    user: IUser
 }
 
 export type PageHeaderTableSupplierFormPropsType = {

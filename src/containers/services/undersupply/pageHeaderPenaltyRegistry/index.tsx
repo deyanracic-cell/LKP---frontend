@@ -9,6 +9,7 @@ function PageHeaderPenaltyRegistryContainer(
         <PageHeaderPenaltyRegistryForm
             setParametersVisible={props.setParametersVisible}
             refreshTableContent={props.refreshTableContent}
+            user={props.user}
         />
     )
 }

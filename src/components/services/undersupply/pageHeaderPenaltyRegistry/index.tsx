@@ -6,10 +6,12 @@ import { ReactComponent as FilterIcon } from 'icons/filter.svg'
 import { ReactComponent as RefreshIcon } from 'icons/refresh.svg'
 import { ReactComponent as ManualIcon } from 'icons/manual.svg'
 import { PageHeaderPenaltyRegistryPropsType } from 'types'
+import {authorizedServices, Services} from 'base/router' 
 
 function PageHeaderPenaltyRegistryForm(
     props: PageHeaderPenaltyRegistryPropsType
 ) {
+    let authServices = authorizedServices(props.user.roles)
     return (
         <PageHeader
             className="site-page-header"
@@ -48,15 +50,17 @@ function PageHeaderPenaltyRegistryForm(
                     />
                 </Tooltip>,
             ]}
-            extra={[
+            extra={
+                authServices.has(Services.supplierUndersupply) ?  [
                 <NavLink
                     key="undersupply-href"
                     className="undersupply-href"
-                    to="/services/undersupply"
+                    to={authServices.get(Services.supplierUndersupply).path}
                 >
-                    Недопоставки
+                    {authServices.get(Services.supplierUndersupply).title}
                 </NavLink>,
-            ]}
+            ] 
+            : []}
         />
     )
 }

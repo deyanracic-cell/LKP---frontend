@@ -1,5 +1,6 @@
 import React from 'react'
 import { IRoute } from 'types/route'
+import { ReactComponent as UndersupplyIcon } from 'icons/undersupply_mini.svg'
 
 const UndersupplyPage = React.lazy(() => import('pages/undersupply'))
 const PenaltyRegistry = React.lazy(() => import('pages/penaltyRegistry'))
@@ -21,7 +22,8 @@ export const authorizedServices = (roles: string[])  => {
             exact: true,
             path: '/services/undersupply',
             component: UndersupplyPage,
-            title: 'Недопоставки'
+            title: 'Недопоставки',
+            icon: UndersupplyIcon
         });
         arr.set(Services.penaltyregistry,{
             key: 2,

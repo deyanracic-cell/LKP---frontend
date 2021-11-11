@@ -2,27 +2,28 @@ import { IRootState } from 'redux/reducers/state'
 import { IMenu, IMenuItem, ISupplier, IUser, MenuKeys } from 'types'
 import { createSelector } from 'reselect'
 import { HomeOutlined } from '@ant-design/icons'
-import { ReactComponent as UndersupplyIcon } from 'icons/undersupply_mini.svg'
+import {authorizedServices, Services} from 'base/router' 
 
 const selectLocationPath = (state: IRootState) => state.router.location.pathname
 const selectRoles = (state: IRootState) => state.user.roles
 export const selectMenuFoldState = (state: IRootState) => state.app.MenuFold
 
+
 export const menuItems = (roles: string[]): IMenuItem[] => {
     const menu = []
-
+    let authServices = authorizedServices(roles)
     menu.push({
         key: 'main',
         link: '/',
         title: 'ГЛАВНАЯ',
         icon: HomeOutlined,
     })
-    if (roles.indexOf('supplier-undersupply') > -1)
+    if (authServices.has(Services.supplierUndersupply))
         menu.push({
-            key: 'supplier-undersupply',
-            link: '/services/undersupply',
-            title: 'НЕДОПОСТАВКИ',
-            icon: UndersupplyIcon,
+            key: MenuKeys.SupplierUndersupply,
+            link: authServices.get(Services.supplierUndersupply).path,
+            title: authServices.get(Services.supplierUndersupply).title.toUpperCase(),
+            icon: authServices.get(Services.supplierUndersupply).icon,
         })
 
     return menu
@@ -35,8 +36,8 @@ const selectMenu = (
     menuFold: boolean
 ): IMenu => {
     const _menu = menuItems(roles)
+    let authServices = authorizedServices(roles)
 
-    console.debug('pathname:', pathname)
     if (pathname === '/')
         return {
             selectedKeys: MenuKeys.Main,
@@ -45,7 +46,7 @@ const selectMenu = (
             pathname: pathname,
         }
 
-    if (pathname === '/services/undersupply')
+    if (authServices.has(Services.supplierUndersupply) && pathname === authServices.get(Services.supplierUndersupply).path)
         return {
             selectedKeys: MenuKeys.SupplierUndersupply,
             menuItems: _menu,

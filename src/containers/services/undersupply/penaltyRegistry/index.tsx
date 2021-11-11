@@ -49,8 +49,8 @@ const getSupplierSolutions = () => {
 
 function PenaltyRegistryContainer(props: any) {
     const dispatch = useDispatch()
-    const currentSupplier = useSelector(
-        (state: IRootState) => state.user.currentSupplier
+    const user = useSelector(
+        (state: IRootState) => state.user
     )
     const penaltyRegistryVisible = useSelector(
         (state: IRootState) => state.services.penaltyRegistryVisible
@@ -95,7 +95,7 @@ function PenaltyRegistryContainer(props: any) {
 
     useEffect(() => {
         getPenaltyRegistry()
-    }, [currentSupplier.id, period])
+    }, [user.currentSupplier.id, period])
 
     useEffect(() => {
         // TODO: перенести получение (помещение в редакс) сегментов во что-нибудь "общее"
@@ -175,11 +175,11 @@ function PenaltyRegistryContainer(props: any) {
         record.isAvailable
 
     function getPenaltyRegistry() {
-        if (currentSupplier.id !== '') {
+        if (user.currentSupplier.id !== '') {
             setLoading(true)
             penaltyRegistryPerformFetch({
                 parameters: [
-                    currentSupplier.id,
+                    user.currentSupplier.id,
                     period.startDate.dateString,
                     period.endDate.dateString,
                 ],
@@ -258,7 +258,7 @@ function PenaltyRegistryContainer(props: any) {
 
             let requestData: any = []
             requestData.push({
-                supplier: currentSupplier.id,
+                supplier: user.currentSupplier.id,
                 date: record.date,
                 segment: segment.id,
                 supplierSolution: value,
@@ -296,7 +296,7 @@ function PenaltyRegistryContainer(props: any) {
 
         let requestData: any = []
         requestData.push({
-            supplierCode: currentSupplier.id,
+            supplierCode: user.currentSupplier.id,
             date: record.date,
             segmentCode: segment.id,
         })
@@ -309,6 +309,8 @@ function PenaltyRegistryContainer(props: any) {
             <PageHeaderPenaltyRegistryContainer
                 setParametersVisible={setParametersVisible}
                 refreshTableContent={getPenaltyRegistry}
+                user= {user}
+
             />
             <ParametersPenaltyRegistryContainer
                 parametersVisible={parametersVisible}
