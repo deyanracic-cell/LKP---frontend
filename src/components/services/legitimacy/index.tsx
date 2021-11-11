@@ -52,10 +52,11 @@ export default function LegitimacyComponent(props: LegatimacyModalProps) {
          <CheckboxGroup options={props.plainOptions} value={props.checkedList} onChange={props.onChange} >
          </CheckboxGroup>
          <div className="captcha">
-                  <ReCAPTCHA
-                    sitekey="6LfOavQcAAAAAD7x7Jcm1dIvN1oSFQ4DBmsVe3KL"
-                    onChange={props.setReCapthca}
-                  />
+          <br/>
+          <ReCAPTCHA
+            sitekey="6LfOavQcAAAAAD7x7Jcm1dIvN1oSFQ4DBmsVe3KL"
+            onChange={props.setReCapthca}
+          />
           </div>
         </Modal>
     )
