@@ -18,7 +18,6 @@ export const authorizedServices = (roles: string[])  => {
     var arr= new Map();
     if (roles.indexOf('supplier-undersupply') > -1) {
         arr.set(Services.supplierUndersupply,{
-            key: 1,
             exact: true,
             path: '/services/undersupply',
             component: UndersupplyPage,
@@ -26,14 +25,12 @@ export const authorizedServices = (roles: string[])  => {
             icon: UndersupplyIcon
         });
         arr.set(Services.penaltyregistry,{
-            key: 2,
             exact: true,
             path: '/services/undersupply/penaltyregistry',
             component: PenaltyRegistry,
             title: 'Реестр штрафов'
         });
         arr.set(Services.undersupplyReport,{
-            key: 3,
             exact: true,
             path: '/services/undersupplyReport',
             component: UndersupplyReport,
@@ -46,9 +43,11 @@ export const authorizedServices = (roles: string[])  => {
 export const authorizedServicesIroute = (roles: string[]): IRoute[]  => {    
     const services: IRoute[] = []
     var arr = authorizedServices(roles)
-    arr.forEach(function(value,key) {        
+    let i = 0
+    arr.forEach(function(value,key) {     
+        i++   
         services.push({
-            key: value.key,
+            key: i,
             exact: value.exact,
             path: value.path,
             component: value.component,

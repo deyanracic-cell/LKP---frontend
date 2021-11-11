@@ -54,8 +54,6 @@ export const ModalLegitimacy: React.FC = () => {
         dispatch(appActions.modalLegitimacy(e))
     }, [dispatch])
 
-    // dispatch(appActions.modalLegitimacy(true))
-    // setVisibleModal(true)
     return <LegitimacyComponent user={userState}
     setCheckedList={setCheckedList} checkedList={checkedList} 
     indeterminate={indeterminate} checkAll={checkAll} 
@@ -63,7 +61,6 @@ export const ModalLegitimacy: React.FC = () => {
     onCheckAllChange={onCheckAllChange}
     plainOptions={plainOptions} onSubmit={onSubmit}
     setReCapthca={setReCapthca} reCapthca={reCapthca}
-    // logout={logoutCallback}
     visibleModal={visibleModal} setVisibleModal={setVisibleModal}
     />
 }
