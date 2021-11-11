@@ -5,10 +5,11 @@ import { UNDERSUPPLY_PENALTY_INFORMATION_SUPPLIER } from 'modules/endpoints'
 import PenaltyInfoForm from 'components/services/undersupply/penaltyInfo'
 import { useFetch } from 'hooks'
 import { checkFetchResponse, openNotification } from 'modules/common'
+import {authorizedServices, Services} from 'base/router' 
 
 function PenaltyInfoContainer() {
-    const currentSupplier = useSelector(
-        (state: IRootState) => state.user.currentSupplier
+    const user = useSelector(
+        (state: IRootState) => state.user
     )
     const [penaltyInfo, setPenaltyInfo] = useState(penaltyInfoDefault)
     const [loading, setLoading] = useState(false)
@@ -20,7 +21,7 @@ function PenaltyInfoContainer() {
 
     useEffect(() => {
         getPenaltyInformation()
-    }, [currentSupplier.id])
+    }, [user.currentSupplier.id])
 
     useEffect(() => {
         const checkResult = checkFetchResponse(penaltyInformationResponse)
@@ -45,18 +46,19 @@ function PenaltyInfoContainer() {
     }
 
     const getPenaltyInformation = () => {
-        if (currentSupplier.id !== '') {
+        if (user.currentSupplier.id !== '') {
             setLoading(true)
             penaltyInformationPerformFetch({
-                parameters: [currentSupplier.id],
+                parameters: [user.currentSupplier.id],
             })
         } else setPenaltyInfo(penaltyInfoDefault)
     }
 
+    let authServices = authorizedServices(user.roles)
     return (
         <Fragment>
-            {currentSupplier.value && (
-                <PenaltyInfoForm penaltyInfo={penaltyInfo} loading={loading} />
+            {user.currentSupplier.value && authServices.has(Services.penaltyregistry)  && (
+                <PenaltyInfoForm penaltyInfo={penaltyInfo} loading={loading} user={user} />
             )}
         </Fragment>
     )

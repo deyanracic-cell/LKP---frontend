@@ -33,6 +33,9 @@ function TableSupplierContainer() {
     const currentSupplier = useSelector(
         (state: IRootState) => state.undersupply.currentSupplier
     )
+    const user = useSelector(
+        (state: IRootState) => state.user
+    )
     const shops = useSelector((state: IRootState) => state.common.shops)
     const tableContent = useSelector(
         (state: IRootState) => state.undersupply.tableContent
@@ -384,6 +387,7 @@ function TableSupplierContainer() {
                         currentSupplier={currentSupplier}
                         status={status}
                         period={period}
+                        user={user}
                     />
                     <ParametersTableSupplierContainer
                         parametersVisible={parametersVisible}

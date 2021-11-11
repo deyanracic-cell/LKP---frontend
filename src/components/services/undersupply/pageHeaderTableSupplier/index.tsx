@@ -6,6 +6,7 @@ import { ReactComponent as FilterIcon } from 'icons/filter.svg'
 import { ReactComponent as RefreshIcon } from 'icons/refresh.svg'
 import { ReactComponent as ExcelIcon } from 'icons/excel.svg'
 import { ReactComponent as ManualIcon } from 'icons/manual.svg'
+import {authorizedServices, Services} from 'base/router' 
 import { PageHeaderTableSupplierFormPropsType } from 'types'
 import { DownloadOutlined, UploadOutlined } from '@ant-design/icons'
 
@@ -34,6 +35,7 @@ function PageHeaderTableSupplierForm(
             </Menu.Item>
         </Menu>
     )
+    let authServices = authorizedServices(props.user.roles)
 
     return (
         <PageHeader
@@ -90,15 +92,17 @@ function PageHeaderTableSupplierForm(
                     id="undersupplyDownloadExcel"
                 ></a>,
             ]}
-            extra={[
+            extra={
+                authServices.has(Services.penaltyregistry) ?  [
                 <NavLink
                     key="penalty-info-href"
                     className="undersupply-penalty-info-href"
-                    to="/services/undersupply/penaltyregistry"
+                    to={authServices.get(Services.penaltyregistry).path}
                 >
-                    Реестр штрафов
+                    {authServices.get(Services.penaltyregistry).title}
                 </NavLink>,
-            ]}
+            ] 
+            : []}
         />
     )
 }

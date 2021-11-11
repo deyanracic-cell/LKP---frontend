@@ -5,10 +5,10 @@ import { IRootState } from 'redux/reducers/state'
 import ServicesList from 'components/services/servicesList'
 
 function ServicesListContainer() {
-    const currentSupplier = useSelector(
-        (state: IRootState) => state.user.currentSupplier
+    const user = useSelector(
+        (state: IRootState) => state.user
     )
-    return <Fragment>{currentSupplier.value && <ServicesList />}</Fragment>
+    return <Fragment>{user.currentSupplier.value && <ServicesList user = {user} />}</Fragment>
 }
 
 export default ServicesListContainer

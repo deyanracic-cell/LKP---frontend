@@ -5,7 +5,7 @@ const UndersupplyPage = React.lazy(() => import('pages/undersupply'))
 const PenaltyRegistry = React.lazy(() => import('pages/penaltyRegistry'))
 const UndersupplyReport = React.lazy(() => import('pages/undersupplyReport'))
 
-enum Services {
+export enum Services {
    supplierUndersupply = 'undersupply',
    penaltyregistry = 'penaltyregistry',
    undersupplyReport = 'undersupplyReport'
@@ -13,32 +13,44 @@ enum Services {
 export const test: never[] = []
 
 
-export const authorizedServices = (roles: string[]) : IRoute[] => {
-    // var arr: never[] = []
+export const authorizedServices = (roles: string[])  => {
+    var arr= new Map();
     if (roles.indexOf('supplier-undersupply') > -1) {
-        // @ts-ignore
-        test[Services.supplierUndersupply] = {
+        arr.set(Services.supplierUndersupply,{
             key: 1,
             exact: true,
             path: '/services/undersupply',
             component: UndersupplyPage,
             title: 'Недопоставки'
-        }
-        // @ts-ignore
-        test[Services.penaltyregistry] = {
+        });
+        arr.set(Services.penaltyregistry,{
             key: 2,
             exact: true,
             path: '/services/undersupply/penaltyregistry',
             component: PenaltyRegistry,
-        }
-        // @ts-ignore
-        test[Services.undersupplyReport] = {
+            title: 'Реестр штрафов'
+        });
+        arr.set(Services.undersupplyReport,{
             key: 3,
             exact: true,
             path: '/services/undersupplyReport',
             component: UndersupplyReport,
-        }
+            title: 'Уровень сервиса'
+        });
     }
-    // test = arr
-    return test
+    return arr
+}
+
+export const authorizedServicesIroute = (roles: string[]): IRoute[]  => {    
+    const services: IRoute[] = []
+    var arr = authorizedServices(roles)
+    arr.forEach(function(value,key) {        
+        services.push({
+            key: value.key,
+            exact: value.exact,
+            path: value.path,
+            component: value.component,
+        })
+      });
+    return services
 }

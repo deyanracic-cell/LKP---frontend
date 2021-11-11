@@ -1,7 +1,7 @@
 import React, { Dispatch, SetStateAction } from 'react'
 import { FormInstance } from 'antd'
 import { Breakpoint } from 'antd/lib/_util/responsiveObserve'
-import { ISupplier } from 'types'
+import { ISupplier, IUser } from 'types'
 
 export interface IUndersupply {
     currentSupplier: ISupplier
@@ -183,6 +183,7 @@ export type PageHeaderTableSupplierContainerPropsType = {
     currentSupplier: ISupplier
     status: StatusType
     period: PeriodType
+    user: IUser
 }
 
 export type PageHeaderPenaltyRegistryPropsType = {
@@ -199,6 +200,7 @@ export type PageHeaderTableSupplierFormPropsType = {
     onChangeUpload: (info: any) => void
     excelMimeTypes: string[]
     excelSubMenuDisabled: boolean
+    user: IUser
 }
 
 
@@ -301,6 +303,7 @@ export type PenaltyInfoFormPropsType = {
         pureServiceLevel: string
     }
     loading: boolean
+    user: IUser
 }
 
 export type PenaltyRegistrySupplierTableContentType = {

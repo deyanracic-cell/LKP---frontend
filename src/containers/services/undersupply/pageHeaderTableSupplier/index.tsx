@@ -169,6 +169,7 @@ function PageHeaderTableSupplierContainer(
             uploadExcel={uploadExcel}
             excelMimeTypes={excelMimeTypes}
             excelSubMenuDisabled={props.status.id !== 'undersupply'}
+            user={props.user}
         />
     )
 }

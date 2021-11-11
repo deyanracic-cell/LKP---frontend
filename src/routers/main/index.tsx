@@ -10,7 +10,7 @@ function MainRouter(props: IRouter) {
     const routerProps: IRouterProps = {
         ...props,
         unauthorizedZone: unauthorizedZone(),
-        authorizedZone: authorizedZone(props.roles, props.needChkLegitimacy),
+        authorizedZone: authorizedZone(props.roles),
         // authorizedZone: authorizedServices(props.roles)
     }
     return <Router {...routerProps} />

@@ -3,8 +3,10 @@ import { Button, Card } from 'antd'
 import './styles.css'
 import { PenaltyInfoFormPropsType } from 'types'
 import { NavLink } from 'react-router-dom'
+import {authorizedServices, Services} from 'base/router' 
 
 function PenaltyInfoForm(props: PenaltyInfoFormPropsType) {
+    let authServices = authorizedServices(props.user.roles)
     return (
         <Card
             size="small"
@@ -38,7 +40,8 @@ function PenaltyInfoForm(props: PenaltyInfoFormPropsType) {
                     </tr>
                 </thead>
             </table>
-            <NavLink to="/services/undersupply/penaltyregistry">
+            {authServices.has(Services.penaltyregistry) ?
+            <NavLink to={authServices.get(Services.penaltyregistry).path}>
                 <Button
                     className="button-detail"
                     type="primary"
@@ -47,7 +50,8 @@ function PenaltyInfoForm(props: PenaltyInfoFormPropsType) {
                 >
                     Подробнее
                 </Button>
-            </NavLink>
+            </NavLink> 
+            : ''}
         </Card>
     )
 }

@@ -1,10 +1,17 @@
 import { Card } from 'antd'
 import './styles.css'
 import { ReactComponent as UndersupplyIcon } from 'icons/undersupply.svg'
+import {authorizedServices, Services} from 'base/router' 
 import { NavLink } from 'react-router-dom'
+import { IUser } from 'types'
 import React from 'react'
 
-function ReportsList() {
+interface Props {
+    user: IUser
+}
+
+function ReportsList(props: Props) {
+    let authServices = authorizedServices(props.user.roles)
     return (
         <Card size="small" type="inner" className="report-list">
             <div className="report-heading-name">
@@ -13,28 +20,30 @@ function ReportsList() {
             <table cellPadding={4}>
                 <thead>
                     <tr>
+                        {authServices.has(Services.undersupplyReport) ?  
                         <td>
                             {' '}
                             <table cellPadding={4}>
                                 <thead>
                                     <tr>
                                         <td>
-                                            <NavLink to="/services/undersupplyReport">
+                                            <NavLink to={authServices.get(Services.undersupplyReport).path}>
                                                 <UndersupplyIcon />
                                             </NavLink>
                                         </td>
                                         <td>
                                             <NavLink
                                                 className="nav-link"
-                                                to="/services/undersupplyReport"
+                                                to={authServices.get(Services.undersupplyReport).path}
                                             >
-                                                Уровень сервиса
+                                                {authServices.get(Services.undersupplyReport).title}
                                             </NavLink>
                                         </td>
                                     </tr>
                                 </thead>
                             </table>
                         </td>
+                        : ''}
                     </tr>
                 </thead>
             </table>

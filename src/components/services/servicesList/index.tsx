@@ -2,10 +2,16 @@ import { Card } from 'antd'
 import './styles.css'
 import { ReactComponent as UndersupplyIcon } from 'icons/undersupply.svg'
 import { ReactComponent as DocumentManagerIcon } from 'icons/documentManager.svg'
+import {authorizedServices, Services} from 'base/router' 
 import { NavLink } from 'react-router-dom'
+import { IUser } from 'types'
 import React from 'react'
 
-function ServicesList() {
+interface Props {
+    user: IUser
+}
+function ServicesList(props: Props) {
+    let authServices = authorizedServices(props.user.roles)
     return (
         <Card size="small" type="inner" className="services-list">
             <div className="service-heading-name">
@@ -14,29 +20,31 @@ function ServicesList() {
             <table cellPadding={4}>
                 <thead>
                     <tr>
+                        {authServices.has(Services.supplierUndersupply) ?                          
                         <td>
                             {' '}
                             <table cellPadding={3}>
                                 <thead>
                                     <tr>
                                         <td>
-                                            <NavLink to="/services/undersupply">
+                                            <NavLink to={authServices.get(Services.supplierUndersupply).path}>
                                                 <UndersupplyIcon />
                                             </NavLink>
                                         </td>
                                         <td>
                                             <NavLink
                                                 className="nav-link"
-                                                to="/services/undersupply"
+                                                to={authServices.get(Services.supplierUndersupply).path}
                                             >
-                                                Недопоставки
+                                                {authServices.get(Services.supplierUndersupply).title}
                                             </NavLink>
                                         </td>
                                     </tr>
                                 </thead>
                             </table>
                         </td>
-                        <td>
+                        : ''}
+                        {/* <td>
                             {' '}
                             <table cellPadding={3}>
                                 <thead>
@@ -48,7 +56,7 @@ function ServicesList() {
                                     </tr>
                                 </thead>
                             </table>
-                        </td>
+                        </td> */}
                     </tr>
                 </thead>
             </table>

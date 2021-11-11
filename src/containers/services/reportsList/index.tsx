@@ -4,10 +4,10 @@ import { IRootState } from 'redux/reducers/state'
 import ReportsListForm from 'components/services/reportsList'
 
 function ReportsListContainer() {
-    const currentSupplier = useSelector(
-        (state: IRootState) => state.user.currentSupplier
+    const user = useSelector(
+        (state: IRootState) => state.user
     )
-    return <Fragment>{currentSupplier.value && <ReportsListForm />}</Fragment>
+    return <Fragment>{user.currentSupplier.value && <ReportsListForm user={user}/>}</Fragment>
 }
 
 export default ReportsListContainer
