@@ -1,15 +1,18 @@
 import React from 'react'
 import { IRoute } from 'types/route'
-import { ReactComponent as UndersupplyIcon } from 'icons/undersupply_mini.svg'
+import { ReactComponent as UndersupplyIcon } from 'icons/undersupply.svg'
+import { ReactComponent as UndersupplyIconMini } from 'icons/undersupply_mini.svg'
 
 const UndersupplyPage = React.lazy(() => import('pages/undersupply'))
 const PenaltyRegistry = React.lazy(() => import('pages/penaltyRegistry'))
 const UndersupplyReport = React.lazy(() => import('pages/undersupplyReport'))
+const SheduleDelivery = React.lazy(() => import('pages/sheduleDelivery'))
 
 export enum Services {
    supplierUndersupply = 'undersupply',
    penaltyregistry = 'penaltyregistry',
-   undersupplyReport = 'undersupplyReport'
+   undersupplyReport = 'undersupplyReport',
+   sheduleDelivery = 'sheduleDelivery'
 }
 export const test: never[] = []
 
@@ -22,7 +25,8 @@ export const authorizedServices = (roles: string[])  => {
             path: '/services/undersupply',
             component: UndersupplyPage,
             title: 'Недопоставки',
-            icon: UndersupplyIcon
+            icon: UndersupplyIcon,
+            icon_mini: UndersupplyIconMini
         });
         arr.set(Services.penaltyregistry,{
             exact: true,
@@ -34,7 +38,16 @@ export const authorizedServices = (roles: string[])  => {
             exact: true,
             path: '/services/undersupplyReport',
             component: UndersupplyReport,
+            icon: UndersupplyIcon,
             title: 'Уровень сервиса'
+        });
+        arr.set(Services.sheduleDelivery,{
+            exact: true,
+            path: '/services/sheduleDelivery',
+            component: SheduleDelivery,
+            title: 'График доставки',
+            icon: UndersupplyIcon,
+            icon_mini: UndersupplyIconMini
         });
     }
     return arr

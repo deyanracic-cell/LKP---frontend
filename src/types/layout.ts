@@ -9,6 +9,7 @@ export enum MenuKeys {
     Main = 'main',
     SupplierTasks = 'supplier-tasks',
     SupplierUndersupply = 'supplier-undersupply',
+    SheduleDelivery = 'shedule-delivery',
 }
 
 export interface IMenuItem {

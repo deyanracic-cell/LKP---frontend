@@ -23,7 +23,14 @@ export const menuItems = (roles: string[]): IMenuItem[] => {
             key: MenuKeys.SupplierUndersupply,
             link: authServices.get(Services.supplierUndersupply).path,
             title: authServices.get(Services.supplierUndersupply).title.toUpperCase(),
-            icon: authServices.get(Services.supplierUndersupply).icon,
+            icon: authServices.get(Services.supplierUndersupply).icon_mini,
+        })
+    if (authServices.has(Services.sheduleDelivery))
+        menu.push({
+            key: MenuKeys.SheduleDelivery,
+            link: authServices.get(Services.sheduleDelivery).path,
+            title: authServices.get(Services.sheduleDelivery).title.toUpperCase(),
+            icon: authServices.get(Services.sheduleDelivery).icon_mini,
         })
 
     return menu
@@ -49,6 +56,14 @@ const selectMenu = (
     if (authServices.has(Services.supplierUndersupply) && pathname === authServices.get(Services.supplierUndersupply).path)
         return {
             selectedKeys: MenuKeys.SupplierUndersupply,
+            menuItems: _menu,
+            menuFold: menuFold,
+            pathname: pathname,
+        }
+
+    if (authServices.has(Services.sheduleDelivery) && pathname === authServices.get(Services.sheduleDelivery).path)
+        return {
+            selectedKeys: MenuKeys.SheduleDelivery,
             menuItems: _menu,
             menuFold: menuFold,
             pathname: pathname,

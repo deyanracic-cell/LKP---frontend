@@ -13,7 +13,6 @@ import { AUTH_LOGIN, AUTH_LOGOUT, AUTH_REFRESH_TOKEN, AUTH_CHECK_FORM, AUTH_SEND
 import { lsDeleteToken, lsSaveToken } from 'modules/local_storage/token'
 import { authMe } from 'modules/auth'
 import { push } from 'connected-react-router'
-import {authorizedServices, test} from 'base/router' 
 
 const authInfo = ['accessToken', 'refreshToken', 'expiresIn']
 const sendSmsUser = ['login', 'phone']
@@ -79,9 +78,6 @@ function* setAuthWorker(action: AuthActionsType) {
         if (action.payload.accessToken) {
             const { data } = yield call(authMe as any)
             yield put(userActions.setUser(_.omit(data, authInfo) as IUser))
-            const t =  authorizedServices(data.roles)
-            console.log(test)
-            // console.log(t)
         } else {
             yield lsDeleteToken()
             yield put(userActions.clearUser())

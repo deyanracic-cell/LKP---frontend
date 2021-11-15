@@ -1,7 +1,5 @@
 import { Card } from 'antd'
 import './styles.css'
-import { ReactComponent as UndersupplyIcon } from 'icons/undersupply.svg'
-import { ReactComponent as DocumentManagerIcon } from 'icons/documentManager.svg'
 import {authorizedServices, Services} from 'base/router' 
 import { NavLink } from 'react-router-dom'
 import { IUser } from 'types'
@@ -28,7 +26,7 @@ function ServicesList(props: Props) {
                                     <tr>
                                         <td>
                                             <NavLink to={authServices.get(Services.supplierUndersupply).path}>
-                                                <UndersupplyIcon />
+                                                {React.createElement(authServices.get(Services.supplierUndersupply).icon)}
                                             </NavLink>
                                         </td>
                                         <td>
@@ -37,6 +35,30 @@ function ServicesList(props: Props) {
                                                 to={authServices.get(Services.supplierUndersupply).path}
                                             >
                                                 {authServices.get(Services.supplierUndersupply).title}
+                                            </NavLink>
+                                        </td>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </td>
+                        : ''}
+                        {authServices.has(Services.sheduleDelivery) ?                          
+                        <td>
+                            {' '}
+                            <table cellPadding={3}>
+                                <thead>
+                                    <tr>
+                                        <td>
+                                            <NavLink to={authServices.get(Services.sheduleDelivery).path}>
+                                                {React.createElement(authServices.get(Services.sheduleDelivery).icon)}
+                                            </NavLink>
+                                        </td>
+                                        <td>
+                                            <NavLink
+                                                className="nav-link"
+                                                to={authServices.get(Services.sheduleDelivery).path}
+                                            >
+                                                {authServices.get(Services.sheduleDelivery).title}
                                             </NavLink>
                                         </td>
                                     </tr>

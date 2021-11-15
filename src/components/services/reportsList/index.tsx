@@ -1,6 +1,5 @@
 import { Card } from 'antd'
 import './styles.css'
-import { ReactComponent as UndersupplyIcon } from 'icons/undersupply.svg'
 import {authorizedServices, Services} from 'base/router' 
 import { NavLink } from 'react-router-dom'
 import { IUser } from 'types'
@@ -28,7 +27,7 @@ function ReportsList(props: Props) {
                                     <tr>
                                         <td>
                                             <NavLink to={authServices.get(Services.undersupplyReport).path}>
-                                                <UndersupplyIcon />
+                                                {React.createElement(authServices.get(Services.undersupplyReport).icon)}
                                             </NavLink>
                                         </td>
                                         <td>
