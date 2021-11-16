@@ -6,13 +6,13 @@ import { ReactComponent as UndersupplyIconMini } from 'icons/undersupply_mini.sv
 const UndersupplyPage = React.lazy(() => import('pages/undersupply'))
 const PenaltyRegistry = React.lazy(() => import('pages/penaltyRegistry'))
 const UndersupplyReport = React.lazy(() => import('pages/undersupplyReport'))
-const SheduleDelivery = React.lazy(() => import('pages/sheduleDelivery'))
+const ScheduleDelivery = React.lazy(() => import('pages/scheduleDelivery'))
 
 export enum Services {
    supplierUndersupply = 'undersupply',
    penaltyregistry = 'penaltyregistry',
    undersupplyReport = 'undersupplyReport',
-   sheduleDelivery = 'sheduleDelivery'
+   scheduleDelivery = 'scheduleDelivery'
 }
 export const test: never[] = []
 
@@ -41,10 +41,10 @@ export const authorizedServices = (roles: string[])  => {
             icon: UndersupplyIcon,
             title: 'Уровень сервиса'
         });
-        arr.set(Services.sheduleDelivery,{
+        arr.set(Services.scheduleDelivery,{
             exact: true,
-            path: '/services/sheduleDelivery',
-            component: SheduleDelivery,
+            path: '/services/scheduleDelivery',
+            component: ScheduleDelivery,
             title: 'График доставки',
             icon: UndersupplyIcon,
             icon_mini: UndersupplyIconMini

@@ -1,13 +1,13 @@
 import React from 'react'
 import { PADDING_MAIN, LAYOUT_HEIGHT } from 'const/constants'
-import SheduleDeliveryContainer from 'containers/services/sheduledelivery'
+import ScheduleDeliveryContainer from 'containers/services/scheduledelivery'
 
 
-function SheduleDelivery() {
+function ScheduleDelivery() {
 
     return <div style={{ padding: PADDING_MAIN, height: LAYOUT_HEIGHT}}>        
-        <SheduleDeliveryContainer />
+        <ScheduleDeliveryContainer />
         </div>
 }
 
-export default SheduleDelivery
+export default ScheduleDelivery

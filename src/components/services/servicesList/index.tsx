@@ -42,23 +42,23 @@ function ServicesList(props: Props) {
                             </table>
                         </td>
                         : ''}
-                        {authServices.has(Services.sheduleDelivery) ?                          
+                        {authServices.has(Services.scheduleDelivery) ?                          
                         <td>
                             {' '}
                             <table cellPadding={3}>
                                 <thead>
                                     <tr>
                                         <td>
-                                            <NavLink to={authServices.get(Services.sheduleDelivery).path}>
-                                                {React.createElement(authServices.get(Services.sheduleDelivery).icon)}
+                                            <NavLink to={authServices.get(Services.scheduleDelivery).path}>
+                                                {React.createElement(authServices.get(Services.scheduleDelivery).icon)}
                                             </NavLink>
                                         </td>
                                         <td>
                                             <NavLink
                                                 className="nav-link"
-                                                to={authServices.get(Services.sheduleDelivery).path}
+                                                to={authServices.get(Services.scheduleDelivery).path}
                                             >
-                                                {authServices.get(Services.sheduleDelivery).title}
+                                                {authServices.get(Services.scheduleDelivery).title}
                                             </NavLink>
                                         </td>
                                     </tr>

@@ -1,6 +1,6 @@
 import React, { Fragment} from 'react'
 
-function SheduleDeliveryContainer() {    
+function ScheduleDeliveryContainer() {    
     return (        
         <Fragment>
         </Fragment>
@@ -8,5 +8,5 @@ function SheduleDeliveryContainer() {
 }
 
 
-export default SheduleDeliveryContainer
+export default ScheduleDeliveryContainer
 
