@@ -27,3 +27,14 @@ export interface IUser {
     objLegitimacy: [] 
     needChkLegitimacy: boolean 
 }
+
+export type SetUserCurrentSupplierActionType = {
+    type: string
+    payload: ISupplier
+}
+
+export type SetUserActionType = {
+    type: string
+    payload: IUser
+}
+

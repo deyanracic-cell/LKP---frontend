@@ -6,6 +6,7 @@ import {
     IUndersupply,
     ICommon,
     IServices,
+    IScheduleDelivery,
 } from 'types'
 
 export interface IRootState {
@@ -18,4 +19,5 @@ export interface IRootState {
     undersupply: IUndersupply
     common: ICommon
     services: IServices
+    schedule: IScheduleDelivery
 }
