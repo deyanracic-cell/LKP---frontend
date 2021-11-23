@@ -1,5 +1,5 @@
 .undersupply-penalty-info-href {
-    font-family: "Roboto Light";
+    font-family: var(--BASE_FONT);
     font-size: 14px;
 }
 .site-page-header{

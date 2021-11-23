@@ -68,7 +68,7 @@
 
 .banner h4 {
     font-size: 15px;
-    font-family: 'Lato';
+    font-family: var(--BASE_FONT);
     line-height: 19px;
     color: #000000;
 }

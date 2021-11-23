@@ -1,22 +1,19 @@
 import { InferActionsTypes } from 'redux/store'
 import {
-    PeriodType, AvailableShops, ISupplier
+    PeriodScheduleType, AvailableShops, ISupplier, ICity, IFormat
 } from 'types'
 
 export enum SCHEDULE_DELIVERY_ACTIONS {
-    CHANGE_PERIOD = 'LKP/SCHEDULE_DELIVERY/CHANGE_PERIOD',
+    // CHANGE_PERIOD = 'LKP/SCHEDULE_DELIVERY/CHANGE_PERIOD',
     SET_PERIOD = 'LKP/SCHEDULE_DELIVERY/SET_PERIOD',
     AVAILABLE_SHOPS = 'LKP/SCHEDULE_DELIVERY/AVAILABLE_SHOPS',
     LOAD_AVAILABLE_SHOPS = 'LKP/SCHEDULE_DELIVERY/LOAD_AVAILABLE_SHOPS',
+    LOAD_FORMATS = 'LKP/SCHEDULE_DELIVERY/LOAD_FORMATS',
+    LOAD_CITIES = 'LKP/SCHEDULE_DELIVERY/LOAD_CITIES',
 }
 
 export const scheduleDeliveryActions = {
-    changePeriod: (payload: PeriodType) =>
-        ({
-            type: SCHEDULE_DELIVERY_ACTIONS.CHANGE_PERIOD,
-            payload,
-        } as const),
-    setPeriod: (payload: PeriodType) =>
+    setPeriod: (payload: PeriodScheduleType) =>
         ({
             type: SCHEDULE_DELIVERY_ACTIONS.SET_PERIOD,
             payload,
@@ -29,6 +26,16 @@ export const scheduleDeliveryActions = {
     loadAvailableShops: (payload: AvailableShops[]) =>
         ({
             type: SCHEDULE_DELIVERY_ACTIONS.LOAD_AVAILABLE_SHOPS,
+            payload,
+        } as const),
+    loadAvailableCities: (payload: ICity[]) =>
+        ({
+            type: SCHEDULE_DELIVERY_ACTIONS.LOAD_CITIES,
+            payload,
+        } as const),
+    loadAvailableFormats: (payload: IFormat[]) =>
+        ({
+            type: SCHEDULE_DELIVERY_ACTIONS.LOAD_FORMATS,
             payload,
         } as const),
 }

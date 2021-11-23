@@ -1,0 +1,4 @@
+.site-page-header{
+    padding: var(--PADDING_MAIN);
+    padding-left: 0 !important;
+}

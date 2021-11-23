@@ -1,22 +1,25 @@
 import {
     IScheduleDelivery,
-    DateType,AvailableShops
+    DateType,AvailableShops, ICity, IFormat
 } from 'types'
 
 import { ScheduleDeliveryActionsType, SCHEDULE_DELIVERY_ACTIONS } from 'redux/actions'
+import moment from 'moment'
 
 const initialState: IScheduleDelivery = {
     period: {
         startDate: {
-            moment: undefined,
-            dateString: '01.01.2021',
+            moment: moment().add(-21, 'days'),
+            dateString: moment().add(-21, 'days').format('DD-MM-YYYY'),
         } as DateType,
         endDate: {
-            moment: undefined,
-            dateString: '01.01.2021',
+            moment: moment().add(-10, 'days'),
+            dateString: moment().add(-10, 'days').format('DD-MM-YYYY'),
         } as DateType,
     },
     availableShops: [] as AvailableShops[],
+    availableCities: [] as ICity[],
+    availableFormats: [] as IFormat[]
 }
 
 export type InitialStateType = typeof initialState
@@ -35,6 +38,16 @@ export const scheduleReducer = (
             return {
                 ...state,
                 availableShops: action.payload,
+            }
+        case SCHEDULE_DELIVERY_ACTIONS.LOAD_CITIES:
+            return {
+                ...state,
+                availableCities: action.payload,
+            }
+        case SCHEDULE_DELIVERY_ACTIONS.LOAD_FORMATS:
+            return {
+                ...state,
+                availableFormats: action.payload,
             }
         default:
             return state

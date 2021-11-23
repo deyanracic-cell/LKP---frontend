@@ -34,7 +34,7 @@
 }
 
 .ant-table {
-    font-family: 'Roboto Light';
+    font-family: var(--BASE_FONT);
 }
 
 .ant-table-thead > tr > th {

@@ -11,7 +11,7 @@
 }
 
 .footer div {
-    font-family: 'Roboto';
+    font-family: var(--BASE_FONT);
     font-style: normal;
     font-weight: 300;
     font-size: 13px;

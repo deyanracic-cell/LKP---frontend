@@ -1,0 +1,19 @@
+.div-table {
+    overflow: auto;
+    height: 100%;
+}
+.ant-spin-nested-loading, .ant-spin-container{
+    /* height: 100%; */
+}
+.schedule-table{
+    /* height: 80%; */
+}
+.schedule-td {
+    background-color: #bbda87;
+    height: 100%;
+    width: 100%;
+}
+tbody .schedule-datetd{    
+    height: 1px;
+    padding: 0 !important;
+}
