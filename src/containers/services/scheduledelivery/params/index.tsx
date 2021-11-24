@@ -28,6 +28,11 @@ function ParamsScheduleDeliveryContainer(
         setCheckShopsValue(props.stateSchedule.filterShops.map((param) => (param.id)))
     }, [props.stateSchedule.filterShops])
 
+    useEffect(() => {
+        setNewStartDate(props.period.startDate)
+        setNewEndDate(props.period.endDate)
+    }, [props.period])
+
     const applyParameters = () => { 
         let tableContent: AvailableShops[] =[]
         props.stateSchedule.filterShops.forEach((element: AvailableShops) => {
@@ -68,7 +73,10 @@ function ParamsScheduleDeliveryContainer(
             formats: props.stateSchedule.availableFormats.map((param) => (param.id)),
             cities: props.stateSchedule.availableCities.map((param) => (param.id)),
             shops: props.stateSchedule.availableShops.map((param) => (param.id))
-        })
+        }) 
+        dispatch(
+            scheduleDeliveryActions.loadFilterShops(props.stateSchedule.availableShops)
+        )  
     }
     return (
         <ParamsScheduleDeliveryForm

@@ -96,17 +96,18 @@ export const ScheduleDeliveryContainer: React.FC = () => {
         var day1 = period.startDate.moment.clone();
         var day2 = period.endDate.moment.clone();
 
-        while(day1.date() <= day2.date()){
+        while(day1 <= day2){
             columns.push(
                 {
-                    title: day1.format('DD.MM.YYYY'),
+                    title: day1.format('DD.MM'),
+                    align: 'center',
                     children: [
                         {
                             title: getWeekDay(day1.isoWeekday())?.toUpperCase(),
                             dataIndex: day1.format('YYYY-MM-DD'),
                             align: 'center',
                             className: 'schedule-datetd',
-                            width: 100,
+                            width: 70,
                             render: (row:IScheduleDeliveryComm) => {
                                 if (row){    
                                     let content = getPopover(row.waresGroups)

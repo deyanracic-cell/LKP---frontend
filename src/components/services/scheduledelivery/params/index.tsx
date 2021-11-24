@@ -1,8 +1,7 @@
 import React from 'react'
-import { Modal, Button, Tooltip, Select, DatePicker, Form } from 'antd'
+import { Modal, Button, Tooltip, Select, Form } from 'antd'
 import { ReactComponent as ButtonOkIcon } from 'icons/button_ok.svg'
 import './style.css'
-import locale from 'antd/es/date-picker/locale/ru_RU'
 import { ParamsScheduleDeliveryFormPropsType } from 'types'
 
 const { Option } = Select
@@ -53,7 +52,7 @@ function ParamsScheduleDeliveryForm(
                     // shops: props.stateSchedule.checkShops.map((param) => (param.id))
                 }}
             >
-                <Form.Item name="period" label="Период">
+                {/* <Form.Item name="period" label="Период">
                     <DatePicker.RangePicker
                         className="range-picker"
                         format="DD.MM.YYYY"
@@ -62,7 +61,7 @@ function ParamsScheduleDeliveryForm(
                         getPopupContainer={(trigger) => trigger.parentElement}
                         onChange={props.datePickerOnChangeHandler}
                     />
-                </Form.Item>
+                </Form.Item> */}
                 <Form.Item name="formats" label="Форматы">
                     <Select 
                         mode="multiple" 

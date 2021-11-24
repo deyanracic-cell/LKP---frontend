@@ -17,3 +17,6 @@ tbody .schedule-datetd{
     height: 1px;
     padding: 0 !important;
 }
+th.schedule-datetd{    
+    font-size: 12px !important;
+}

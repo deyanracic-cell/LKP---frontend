@@ -85,7 +85,7 @@ function TableScheduleForm(props: TableScheduleFormPropsType) {
                 key: 'shop',
                 align: 'left',
                 fixed: 'left',
-                width: 200,
+                width: 500,
                 //@ts-ignore
                 sorter: (a, b) => a.shop.localeCompare(b.shop),
                 // responsive: ['xs'],

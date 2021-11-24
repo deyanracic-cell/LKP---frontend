@@ -1,22 +1,14 @@
 import {
     IScheduleDelivery,
-    DateType,AvailableShops, ICity, IFormat
+    DateType,AvailableShops, ICity, IFormat,
+    PeriodsSchedule, mapPeriodsSchedule
 } from 'types'
 
 import { ScheduleDeliveryActionsType, SCHEDULE_DELIVERY_ACTIONS } from 'redux/actions'
-import moment from 'moment'
+
 
 const initialState: IScheduleDelivery = {
-    period: {
-        startDate: {
-            moment: moment().add(-21, 'days'),
-            dateString: moment().add(-21, 'days').format('DD-MM-YYYY'),
-        } as DateType,
-        endDate: {
-            moment: moment().add(-10, 'days'),
-            dateString: moment().add(-10, 'days').format('DD-MM-YYYY'),
-        } as DateType,
-    },
+    period: mapPeriodsSchedule().get(PeriodsSchedule.week),
     availableShops: [] as AvailableShops[],
     availableCities: [] as ICity[],
     availableFormats: [] as IFormat[],

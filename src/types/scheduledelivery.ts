@@ -1,5 +1,6 @@
 import { FormInstance } from 'antd'
 import { DateType, ISupplier, IUser } from 'types'
+import moment from 'moment'
 
 export interface ICity {
     id: string
@@ -36,8 +37,9 @@ export interface IScheduleDelivery {
 export type PageHeaderScheduleDeliveryFormPropsType = {
     setParametersVisible: (visible: boolean) => void
     refreshTableContent: () => void
-    onChangeUpload: (info: any) => void
     user: IUser
+    handleChangeTagsPeriod: any
+    selectedTags: any
 }
 
 export type PageHeaderScheduleDeliveryContainerPropsType = {
@@ -129,4 +131,56 @@ export type ScheduleTableContentApiType = {
     city: ICity
     format: IFormat
     scheduleDelivery: IScheduleDeliveryComm[]
+}
+
+export enum PeriodsSchedule {
+    week = 'Неделя',
+    twoweek = '2 Недели',
+    month = 'Месяц',
+    test = 'Тестовый'
+}
+
+export const mapPeriodsSchedule = ()  => {
+    var arr= new Map();
+    arr.set(PeriodsSchedule.week,{
+        startDate: {
+            moment: moment(),
+            dateString: moment().format('DD-MM-YYYY'),
+        } as DateType,
+        endDate: {
+            moment: moment().add(7, 'days'),
+            dateString: moment().add(7, 'days').format('DD-MM-YYYY'),
+        } as DateType,
+    } as PeriodScheduleType);
+    arr.set(PeriodsSchedule.twoweek,{
+        startDate: {
+            moment: moment(),
+            dateString: moment().format('DD-MM-YYYY'),
+        } as DateType,
+        endDate: {
+            moment: moment().add(14, 'days'),
+            dateString: moment().add(14, 'days').format('DD-MM-YYYY'),
+        } as DateType,
+    } as PeriodScheduleType);
+    arr.set(PeriodsSchedule.month,{
+        startDate: {
+            moment: moment(),
+            dateString: moment().format('DD-MM-YYYY'),
+        } as DateType,
+        endDate: {
+            moment: moment().add(1, 'month'),
+            dateString: moment().add(1, 'month').format('DD-MM-YYYY'),
+        } as DateType,
+    } as PeriodScheduleType);
+    arr.set(PeriodsSchedule.test,{
+        startDate: {
+            moment: moment().add(-1, 'month'),
+            dateString: moment().add(-1, 'month').format('DD-MM-YYYY'),
+        } as DateType,
+        endDate: {
+            moment: moment(),
+            dateString: moment().format('DD-MM-YYYY'),
+        } as DateType,
+    } as PeriodScheduleType);
+    return arr
 }

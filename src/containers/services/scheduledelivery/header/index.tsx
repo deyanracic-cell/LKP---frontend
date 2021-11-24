@@ -1,24 +1,35 @@
+import React, { useState } from 'react'
 import PageHeaderScheduleDeliveryForm from 'components/services/scheduledelivery/header'
 import {
     PageHeaderScheduleDeliveryContainerPropsType,
+    mapPeriodsSchedule, PeriodsSchedule
 } from 'types'
 import { useDispatch } from 'react-redux'
+import { scheduleDeliveryActions } from 'redux/actions'
 
 function PageHeaderScheduleDeliveryContainer(
     props: PageHeaderScheduleDeliveryContainerPropsType
 ) {
     const dispatch = useDispatch()
+    const [selectedTags, setSelectedTags] = useState(PeriodsSchedule.week)
 
-    const onChangeUpload = (info: any) => {
-        info.fileList.length = 0
+    const handleChangeTagsPeriod = (e:any) => {
+        // if (checked)  { 
+        //@ts-ignore
+            setSelectedTags(e.target.value)  
+            dispatch(
+                scheduleDeliveryActions.setPeriod((mapPeriodsSchedule().get(e.target.value)))
+            )
+        // }
     }
 
     return (
         <PageHeaderScheduleDeliveryForm
             setParametersVisible={props.setParametersVisible}
             refreshTableContent={props.refreshTableContent}
-            onChangeUpload={onChangeUpload}
             user={props.user}
+            handleChangeTagsPeriod={handleChangeTagsPeriod}
+            selectedTags={selectedTags}
         />
     )
 }

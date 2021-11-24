@@ -2,6 +2,8 @@ import React from 'react'
 import { IRoute } from 'types/route'
 import { ReactComponent as UndersupplyIcon } from 'icons/undersupply.svg'
 import { ReactComponent as UndersupplyIconMini } from 'icons/undersupply_mini.svg'
+import { ReactComponent as ScheduleDeliveryIcon } from 'icons/schedule_delivery.svg'
+import { ReactComponent as ScheduleDeliveryIconMini } from 'icons/schedule_delivery_mini.svg'
 
 const UndersupplyPage = React.lazy(() => import('pages/undersupply'))
 const PenaltyRegistry = React.lazy(() => import('pages/penaltyRegistry'))
@@ -46,8 +48,8 @@ export const authorizedServices = (roles: string[])  => {
             path: '/services/scheduleDelivery',
             component: ScheduleDelivery,
             title: 'График доставки',
-            icon: UndersupplyIcon,
-            icon_mini: UndersupplyIconMini
+            icon: ScheduleDeliveryIcon,
+            icon_mini: ScheduleDeliveryIconMini
         });
     }
     return arr
