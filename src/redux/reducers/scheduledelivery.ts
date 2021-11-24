@@ -19,7 +19,9 @@ const initialState: IScheduleDelivery = {
     },
     availableShops: [] as AvailableShops[],
     availableCities: [] as ICity[],
-    availableFormats: [] as IFormat[]
+    availableFormats: [] as IFormat[],
+    filterShops: [] as AvailableShops[],
+    checkShops: [] as AvailableShops[]
 }
 
 export type InitialStateType = typeof initialState
@@ -48,6 +50,16 @@ export const scheduleReducer = (
             return {
                 ...state,
                 availableFormats: action.payload,
+            }
+        case SCHEDULE_DELIVERY_ACTIONS.LOAD_FILTER_SHOPS:
+            return {
+                ...state,
+                filterShops: action.payload,
+            }
+        case SCHEDULE_DELIVERY_ACTIONS.LOAD_CHECK_SHOPS:
+            return {
+                ...state,
+                checkShops: action.payload,
             }
         default:
             return state

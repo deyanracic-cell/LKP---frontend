@@ -50,6 +50,7 @@ function ParamsScheduleDeliveryForm(
                     ],
                     formats: props.formatsParamsValue ? props.formatsParamsValue : props.stateSchedule.availableFormats.map((param) => (param.id)),
                     cities: props.citiesParamsValue ? props.citiesParamsValue : props.stateSchedule.availableCities.map((param) => (param.id)),
+                    // shops: props.stateSchedule.checkShops.map((param) => (param.id))
                 }}
             >
                 <Form.Item name="period" label="Период">
@@ -66,7 +67,11 @@ function ParamsScheduleDeliveryForm(
                     <Select 
                         mode="multiple" 
                         maxTagCount="responsive" 
-                        placeholder="Укажите форматы"
+                        placeholder="Укажите форматы"                        
+                        optionFilterProp="children"
+                        filterOption={(input, option) =>
+                            option ? option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0 : false
+                        }
                         onChange={(value) => {
                             props.setFormatsParamsValue(value)
                         }}
@@ -82,7 +87,11 @@ function ParamsScheduleDeliveryForm(
                     <Select 
                         mode="multiple" 
                         maxTagCount="responsive" 
-                        placeholder="Укажите города"
+                        placeholder="Укажите города"                        
+                        optionFilterProp="children"
+                        filterOption={(input, option) =>
+                            option ? option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0 : false
+                        }
                         onChange={(value) => {
                             props.setCitiesParamsValue(value)
                         }}
@@ -98,17 +107,21 @@ function ParamsScheduleDeliveryForm(
                     <Select 
                         mode="multiple" 
                         maxTagCount="responsive" 
-                        placeholder="Укажите магазины"
-                        // onChange={(value) => {
-                        //     props.setCitiesParamsValue(value)
-                        // }}
-                    >                        
-                        {props.stateSchedule.availableShops.map((param) => (
+                        placeholder="Укажите магазины"                        
+                        optionFilterProp="children"
+                        filterOption={(input, option) =>
+                            option ? option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0 : false
+                        }
+                        onChange={(value) => {
+                            props.setCheckShopsValue(value)
+                        }}
+                    >                 
+                        {props.stateSchedule.filterShops.map((param) => (
                             <Option key={param.id} value={param.id}>
                                 {param.value}
                             </Option>
                         ))}
-                    </Select>    
+                    </Select>   
                 </Form.Item>
             </Form>
         </Modal>

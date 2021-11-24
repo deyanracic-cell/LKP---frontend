@@ -1,13 +1,13 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import ParamsScheduleDeliveryForm from 'components/services/scheduledelivery/params'
 import { useDispatch } from 'react-redux'
 import {
-    DateType,
     ParamsScheduleDeliveryContainerPropsType,
     PeriodScheduleType,
+    AvailableShops
 } from 'types'
-import { emptyDate } from 'modules/undersupply'
 import { scheduleDeliveryActions } from 'redux/actions'
+import { openNotification } from 'modules/common'
 import { Form } from 'antd'
 
 function ParamsScheduleDeliveryContainer(
@@ -15,23 +15,38 @@ function ParamsScheduleDeliveryContainer(
 ) {
     const dispatch = useDispatch()
 
-    const [newStartDate, setNewStartDate] = useState(emptyDate as DateType)
-    const [newEndDate, setNewEndDate] = useState(emptyDate as DateType)
+    const [newStartDate, setNewStartDate] = useState(props.period.startDate)
+    const [newEndDate, setNewEndDate] = useState(props.period.endDate)
+    const [newChkShops, setCheckShopsValue] = useState([''])
 
     const [form] = Form.useForm()
 
-    const applyParameters = () => {
-        if (
-            newStartDate.moment !== props.period.startDate.moment ||
-            newEndDate.moment !== props.period.endDate.moment
-        ) {
-            dispatch(
-                scheduleDeliveryActions.setPeriod({
-                    startDate: newStartDate,
-                    endDate: newEndDate,
-                } as PeriodScheduleType)
-            )
-        }
+    useEffect(() => {
+        form.setFieldsValue({
+            shops: props.stateSchedule.filterShops.map((param) => (param.id))
+        })
+        setCheckShopsValue(props.stateSchedule.filterShops.map((param) => (param.id)))
+    }, [props.stateSchedule.filterShops])
+
+    const applyParameters = () => { 
+        let tableContent: AvailableShops[] =[]
+        props.stateSchedule.filterShops.forEach((element: AvailableShops) => {
+            if (newChkShops.includes(element.id))
+                tableContent.push(element)
+        })     
+        if (tableContent.length === 0) {
+            openNotification('error', 'Ошибка', 'Не выбраны магазины!')
+            return
+        }   
+        dispatch(
+            scheduleDeliveryActions.loadCheckShops(tableContent)
+        )   
+        dispatch(
+            scheduleDeliveryActions.setPeriod({
+                startDate: newStartDate,
+                endDate: newEndDate,
+            } as PeriodScheduleType)
+        )
     }
 
     const datePickerOnChangeHandler = (date: any, dateString: string[]) => {
@@ -51,7 +66,8 @@ function ParamsScheduleDeliveryContainer(
                 props.period.endDate.moment,
             ],
             formats: props.stateSchedule.availableFormats.map((param) => (param.id)),
-            cities: props.stateSchedule.availableCities.map((param) => (param.id))
+            cities: props.stateSchedule.availableCities.map((param) => (param.id)),
+            shops: props.stateSchedule.availableShops.map((param) => (param.id))
         })
     }
     return (
@@ -68,6 +84,7 @@ function ParamsScheduleDeliveryContainer(
             setFormatsParamsValue={props.setFormatsParamsValue}
             citiesParamsValue={props.citiesParamsValue}
             setCitiesParamsValue={props.setCitiesParamsValue}
+            setCheckShopsValue={setCheckShopsValue}
         />
     )
 }

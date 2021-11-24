@@ -1,32 +1,26 @@
-import { call, put, takeLatest} from 'redux-saga/effects'
+import { call, put, takeLatest, select} from 'redux-saga/effects'
 import { scheduleDeliveryActions, SCHEDULE_DELIVERY_ACTIONS, ScheduleDeliveryActionsType } from 'redux/actions'
 import api from 'modules/api'
-import {ISupplier, PeriodScheduleType, 
+import {ISupplier,
     AvailableShops,
     ICity, IFormat
 } from 'types'
 import { message } from 'antd'
+import { IRootState } from 'redux/reducers/state'
 import { AVAILABLE_SHOPS } from 'modules/endpoints'
+
+const getSchedule = (state: IRootState) => state.schedule;
 
 const getAvailable = (payload: ISupplier) => {
     return api.fetch(AVAILABLE_SHOPS, [payload.id])
 }
-
-// function* PeriodWorker(action: ScheduleDeliveryActionsType) {
-//     try {
-//         yield put(scheduleDeliveryActions.setPeriod(action.payload as PeriodScheduleType))
-//     } catch (error) {
-//         alert(`Error: ${error}`)
-//     }
-// }
-
 
 const getAvailableCitiesContent = (data: AvailableShops[]) => {
     let tableContent: ICity[] = []
     if (data.length > 0){
       tableContent = data.reduce((acc, element: AvailableShops) => {    
           //@ts-ignore
-          if (element.city.id === '' || acc.map[element.city.id]) // если данный город уже был
+          if (acc.map[element.city.id]) // если данный город уже был
             return acc; // ничего не делаем, возвращаем уже собранное    
           //@ts-ignore
           acc.map[element.city.id] = true; // помечаем город, как обработанный
@@ -76,12 +70,31 @@ function* GetAvailableShops(action: ScheduleDeliveryActionsType) {
         yield put(scheduleDeliveryActions.loadAvailableShops((data)))
         yield put(scheduleDeliveryActions.loadAvailableCities(getAvailableCitiesContent(data)))
         yield put(scheduleDeliveryActions.loadAvailableFormats(getAvailableFormatsContent(data)))
+        yield put(scheduleDeliveryActions.loadFilterShops((data)))
+        yield put(scheduleDeliveryActions.loadCheckShops((data)))
+    } catch (error) {
+        alert(`Error: ${error}`)
+    }
+}
+
+function* GetFilterShops(action: ScheduleDeliveryActionsType) {
+    try {  
+        const store = yield select(getSchedule); 
+        let formats = action.payload.formats
+        let cities = action.payload.cities
+        let tableContent: AvailableShops[] = []
+        tableContent = store.availableShops.filter((element: AvailableShops) => {    
+            if ((cities===false || cities.includes(element.city.id)) && (formats===false || formats.includes(element.format.id))){
+              return element;
+            } 
+        })
+        yield put(scheduleDeliveryActions.loadFilterShops((tableContent)))
     } catch (error) {
         alert(`Error: ${error}`)
     }
 }
 
 export default function* watchScheduleDelivery() {
-    // yield takeLatest(SCHEDULE_DELIVERY_ACTIONS.CHANGE_PERIOD, PeriodWorker)
+    yield takeLatest(SCHEDULE_DELIVERY_ACTIONS.FILTER_SHOPS, GetFilterShops)
     yield takeLatest(SCHEDULE_DELIVERY_ACTIONS.AVAILABLE_SHOPS, GetAvailableShops)
 }

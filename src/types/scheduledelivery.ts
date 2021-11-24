@@ -28,6 +28,8 @@ export interface IScheduleDelivery {
     availableShops: AvailableShops[]
     availableCities: ICity[]
     availableFormats: IFormat[]
+    filterShops: AvailableShops[]
+    checkShops: AvailableShops[]
 }
 
 
@@ -76,6 +78,7 @@ export type ParamsScheduleDeliveryFormPropsType = {
     setFormatsParamsValue: (value: any) => void
     citiesParamsValue: any
     setCitiesParamsValue: (value: any) => void
+    setCheckShopsValue: (value: any) => void
 }
 
 export type ScheduleTableContentType = {

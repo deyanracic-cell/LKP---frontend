@@ -10,6 +10,7 @@ import { useFetch } from 'hooks'
 import { checkFetchResponse, openNotification } from 'modules/common'
 import ParamsScheduleDeliveryContainer from './params'
 import { SCHEDULE_DELIVERY_TABLE } from 'modules/endpoints'
+import { scheduleDeliveryActions } from 'redux/actions'
 
 export const ScheduleDeliveryContainer: React.FC = () => {
     const dispatch = useDispatch()   
@@ -31,10 +32,9 @@ export const ScheduleDeliveryContainer: React.FC = () => {
     const [searchedColumn, setSearchedColumn] = useState('')
     const [columnsAdd, setColumnsAdd] = useState([])
 
-    //  ТАк нЕ РАБОТАЕТ
-    // const [formatsParamsValue, setFormatsParamsValue] = useState(stateSchedule.availableFormats.map((param) => (param.id)))
     const [formatsParamsValue, setFormatsParamsValue] = useState(false)
     const [citiesParamsValue, setCitiesParamsValue] = useState(false)
+    // const [citiesParamsValue, setCitiesParamsValue] = useState(stateSchedule.availableCities.map((param) => (param.id)))
     const [loading, setLoading] = useState(false);
   
     const {
@@ -44,13 +44,19 @@ export const ScheduleDeliveryContainer: React.FC = () => {
 
     useEffect(() => {
         refreshTableContent()
-    }, [currentSupplier.id, period, stateSchedule.availableShops])
+    }, [currentSupplier.id, period, stateSchedule.checkShops])
+
+
+    useEffect(() => {
+        dispatch(
+            scheduleDeliveryActions.getFilterShops(({formats: formatsParamsValue, cities: citiesParamsValue}))
+        )
+    }, [formatsParamsValue, citiesParamsValue, dispatch])
 
     const refreshTableContent = () => {
-        if (user.currentSupplier.id !== '' && stateSchedule.availableShops.length > 0) {
+        if (user.currentSupplier.id !== '' && stateSchedule.checkShops.length > 0 && period.startDate.moment && period.endDate.moment) {
             setLoading(true)
-            //ПЕРЕДЕЛАТЬ НА СПИСОК ГОРОДОВ ПО ФИЛЬТРУ
-            let t =stateSchedule.availableShops.map((param) => (param.id)).join(',')
+            let t =stateSchedule.checkShops.map((param) => (param.id)).join(',')
             scheduleCommPerformFetch({
                 parameters: [user.currentSupplier.id, period.startDate.moment.format('DD.MM.YYYY'), period.endDate.moment.format('DD.MM.YYYY'), t],
             })

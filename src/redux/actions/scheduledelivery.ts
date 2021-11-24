@@ -10,6 +10,9 @@ export enum SCHEDULE_DELIVERY_ACTIONS {
     LOAD_AVAILABLE_SHOPS = 'LKP/SCHEDULE_DELIVERY/LOAD_AVAILABLE_SHOPS',
     LOAD_FORMATS = 'LKP/SCHEDULE_DELIVERY/LOAD_FORMATS',
     LOAD_CITIES = 'LKP/SCHEDULE_DELIVERY/LOAD_CITIES',
+    FILTER_SHOPS = 'LKP/SCHEDULE_DELIVERY/FILTER_SHOPS',
+    LOAD_FILTER_SHOPS = 'LKP/SCHEDULE_DELIVERY/LOAD_FILTER_SHOPS',
+    LOAD_CHECK_SHOPS = 'LKP/SCHEDULE_DELIVERY/LOAD_CHECK_SHOPS',
 }
 
 export const scheduleDeliveryActions = {
@@ -36,6 +39,21 @@ export const scheduleDeliveryActions = {
     loadAvailableFormats: (payload: IFormat[]) =>
         ({
             type: SCHEDULE_DELIVERY_ACTIONS.LOAD_FORMATS,
+            payload,
+        } as const),
+    getFilterShops: (payload: any) =>
+        ({
+            type: SCHEDULE_DELIVERY_ACTIONS.FILTER_SHOPS,
+            payload,
+        } as const),
+    loadFilterShops: (payload: AvailableShops[]) =>
+        ({
+            type: SCHEDULE_DELIVERY_ACTIONS.LOAD_FILTER_SHOPS,
+            payload,
+        } as const),
+    loadCheckShops: (payload: AvailableShops[]) =>
+        ({
+            type: SCHEDULE_DELIVERY_ACTIONS.LOAD_CHECK_SHOPS,
             payload,
         } as const),
 }
