@@ -1,6 +1,6 @@
 import {
     IScheduleDelivery,
-    DateType,AvailableShops, ICity, IFormat,
+    AvailableShops, ICity, IFormat,
     PeriodsSchedule, mapPeriodsSchedule
 } from 'types'
 

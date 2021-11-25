@@ -1,4 +1,4 @@
-import { MainActionsType, MAIN_ACTIONS } from "redux/actions"
+import { MainActionsType } from "redux/actions"
 
 const initialState = {
     

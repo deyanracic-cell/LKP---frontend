@@ -3,7 +3,7 @@ import React, { Fragment } from 'react'
 import { IBannerProps } from 'types/banner'
 import './styles.css'
 
-const { Title, Link, Text } = Typography
+const { Title } = Typography
 
 enum dotPositions {
     right = 'right',
@@ -13,8 +13,6 @@ enum dotPositions {
 }
 
 export const Banner: React.FC<IBannerProps> = (props: IBannerProps) => {
-    const space = <span>&nbsp;</span>
-    const tab = <span>&nbsp;&nbsp;&nbsp;&nbsp;</span>
     const settings = {
         dots: true,
         infinite: true,

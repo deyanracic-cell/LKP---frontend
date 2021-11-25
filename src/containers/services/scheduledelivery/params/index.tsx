@@ -26,7 +26,7 @@ function ParamsScheduleDeliveryContainer(
             shops: props.stateSchedule.filterShops.map((param) => (param.id))
         })
         setCheckShopsValue(props.stateSchedule.filterShops.map((param) => (param.id)))
-    }, [props.stateSchedule.filterShops])
+    }, [form, props.stateSchedule.filterShops])
 
     useEffect(() => {
         setNewStartDate(props.period.startDate)

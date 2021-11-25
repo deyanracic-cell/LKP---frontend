@@ -1,5 +1,5 @@
 // import React, {createRef, useRef } from 'react'
-import { Modal, Button, Checkbox, Row, Col } from 'antd'
+import { Modal, Button, Checkbox } from 'antd'
 import { IUser } from 'types'
 import './styles.css'
 import ReCAPTCHA from "react-google-recaptcha"
