@@ -98,6 +98,16 @@ function TableScheduleForm(props: TableScheduleFormPropsType) {
     }
 
     const columns = getColumns()
+
+    function getTableScroll() {
+        let divCom= document.getElementById('div-common')
+        let hgScroll = 0
+        if(divCom && divCom.getElementsByClassName("site-page-header") && divCom.getElementsByClassName("ant-table-thead"))
+            hgScroll = divCom.clientHeight - divCom.getElementsByClassName("site-page-header")[0].clientHeight - divCom.getElementsByClassName("ant-table-thead")[0].clientHeight
+        
+        let height = `${hgScroll}px`
+        return height
+    }
     return (
         <ConfigProvider locale={ruRU}>
             <Table
@@ -106,10 +116,11 @@ function TableScheduleForm(props: TableScheduleFormPropsType) {
                 dataSource={props.tableContent}
                 bordered
                 // size="small"
-                pagination={{ position: ['bottomRight'], responsive: true }}
-                scroll={{ x: 'max-content', y: 'auto' }} 
+                pagination={false}
+                // pagination={{ position: ['bottomRight'], responsive: true }}
+                scroll={{ x: 'max-content', y: getTableScroll() }} 
                 rowClassName={(record, index) =>
-                    index % 2 === 0 ? 'table-row-light' : 'table-row-dark'
+                    index % 2 === 0 ? 'table-row-light schedule-tr' : 'table-row-dark schedule-tr'
                 }
             />
         </ConfigProvider>

@@ -26,7 +26,7 @@ function PageHeaderScheduleDeliveryContainer(
     return (
         <PageHeaderScheduleDeliveryForm
             setParametersVisible={props.setParametersVisible}
-            refreshTableContent={props.refreshTableContent}
+            refreshTableScheduleCommon={props.refreshTableScheduleCommon}
             user={props.user}
             handleChangeTagsPeriod={handleChangeTagsPeriod}
             selectedTags={selectedTags}

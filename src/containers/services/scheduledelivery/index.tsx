@@ -1,17 +1,20 @@
-import React, { useState, useEffect, Fragment } from 'react'
-import { Spin, Popover} from 'antd'
+import React, { useState, useEffect, Fragment, useRef } from 'react'
+import { Spin, Popover, PageHeader, Collapse} from 'antd'
 import TableScheduleForm from 'components/services/scheduledelivery/body'
+import TableScheduleConditions from 'components/services/scheduledelivery/body/scheduleConditions'
 import PageHeaderScheduleDeliveryContainer from './header'
 import { IRootState } from 'redux/reducers/state'
-import { IScheduleDeliveryWaresGroup, ScheduleTableContentApiType, IScheduleDeliveryComm } from 'types'
+import { IScheduleDeliveryWaresGroup, ScheduleTableContentApiType, 
+    IScheduleDeliveryComm,ScheduleTableConditionsContentApiType, AvailableShops, ScheduleTableConditionsContentType } from 'types'
 import './styles.css'
 import { useDispatch, useSelector } from 'react-redux'
 import { useFetch } from 'hooks'
 import { checkFetchResponse, openNotification } from 'modules/common'
 import ParamsScheduleDeliveryContainer from './params'
-import { SCHEDULE_DELIVERY_TABLE } from 'modules/endpoints'
+import ScheduleDeliveryConditionsContainer from './conditions'
+import { SCHEDULE_DELIVERY_TABLE, SCHEDULE_CONDITIONS_TABLE } from 'modules/endpoints'
 import { scheduleDeliveryActions } from 'redux/actions'
-
+const { Panel } = Collapse;
 export const ScheduleDeliveryContainer: React.FC = () => {
     const dispatch = useDispatch()   
     const currentSupplier = useSelector(
@@ -22,6 +25,7 @@ export const ScheduleDeliveryContainer: React.FC = () => {
     )
     const [parametersVisible, setParametersVisible] = useState(false)
     const [tableContent, setTableContent] = useState([])
+    const [tableConditionsContent, setTableConditionsContent] = useState([])
     const period = useSelector(
         (state: IRootState) => state.schedule.period
         )
@@ -36,14 +40,21 @@ export const ScheduleDeliveryContainer: React.FC = () => {
     const [citiesParamsValue, setCitiesParamsValue] = useState(false)
     // const [citiesParamsValue, setCitiesParamsValue] = useState(stateSchedule.availableCities.map((param) => (param.id)))
     const [loading, setLoading] = useState(false);
+    const [loadingConditions, setLoadingConditions] = useState(false);
   
     const {
         response: scheduleCommResponse,
         performFetch: scheduleCommPerformFetch,
     } = useFetch(SCHEDULE_DELIVERY_TABLE)
+  
+    const {
+        response: scheduleConditionsResponse,
+        performFetch: scheduleConditionsPerformFetch,
+    } = useFetch(SCHEDULE_CONDITIONS_TABLE)
 
     useEffect(() => {
-        refreshTableContent()
+        refreshTableScheduleCommon()
+        refreshTableScheduleConditions()
     }, [currentSupplier.id, period, stateSchedule.checkShops])
 
 
@@ -53,11 +64,21 @@ export const ScheduleDeliveryContainer: React.FC = () => {
         )
     }, [formatsParamsValue, citiesParamsValue, dispatch])
 
-    const refreshTableContent = () => {
+    const refreshTableScheduleCommon = () => {
         if (user.currentSupplier.id !== '' && stateSchedule.checkShops.length > 0 && period.startDate.moment && period.endDate.moment) {
             setLoading(true)
             let t =stateSchedule.checkShops.map((param) => (param.id)).join(',')
             scheduleCommPerformFetch({
+                parameters: [user.currentSupplier.id, period.startDate.moment.format('DD.MM.YYYY'), period.endDate.moment.format('DD.MM.YYYY'), t],
+            })
+        }
+    }
+
+    const refreshTableScheduleConditions = () => {
+        if (user.currentSupplier.id !== '' && stateSchedule.checkShops.length > 0 && period.startDate.moment && period.endDate.moment) {
+            setLoadingConditions(true)
+            let t =stateSchedule.checkShops.map((param) => (param.id)).join(',')
+            scheduleConditionsPerformFetch({
                 parameters: [user.currentSupplier.id, period.startDate.moment.format('DD.MM.YYYY'), period.endDate.moment.format('DD.MM.YYYY'), t],
             })
         }
@@ -100,6 +121,7 @@ export const ScheduleDeliveryContainer: React.FC = () => {
             columns.push(
                 {
                     title: day1.format('DD.MM'),
+                    className: "head-dt",
                     align: 'center',
                     children: [
                         {
@@ -107,7 +129,7 @@ export const ScheduleDeliveryContainer: React.FC = () => {
                             dataIndex: day1.format('YYYY-MM-DD'),
                             align: 'center',
                             className: 'schedule-datetd',
-                            width: 70,
+                            width: 50,
                             render: (row:IScheduleDeliveryComm) => {
                                 if (row){    
                                     let content = getPopover(row.waresGroups)
@@ -126,7 +148,7 @@ export const ScheduleDeliveryContainer: React.FC = () => {
         setColumnsAdd(columns)
     } 
 
-    const getTableContent = (data:any[]) => {
+    const getTableContent = (data:ScheduleTableContentApiType[]) => {
         let tableContent: any[] =[]
         data.forEach((element: ScheduleTableContentApiType) => {
             //@ts-ignore
@@ -140,6 +162,41 @@ export const ScheduleDeliveryContainer: React.FC = () => {
                     obj[d.date] = d
                 }
             })
+            tableContent.push(obj)
+        })
+        return tableContent
+    }
+
+    const getTableConditionsContent = (data:ScheduleTableConditionsContentApiType[]) => {
+        let tableContent: ScheduleTableConditionsContentType[] =[]
+        data.forEach((element: ScheduleTableConditionsContentApiType) => {
+            //@ts-ignore
+            let arrShops: string[] = []
+            let arrCities: string[] = []
+            let arrFormats: string[] = []
+            element.shopList.forEach((d: AvailableShops) => {
+                arrShops.push(d.value);
+                if (!arrCities.includes(d.city.value)){
+                    arrCities.push(d.city.value);
+                }
+                if (!arrFormats.includes(d.format.value)){
+                    arrFormats.push(d.format.value);
+                }
+            })            
+            let obj = {
+                arrShops: arrShops,
+                arrCities: arrCities,
+                arrFormats: arrFormats,
+                waresGroups: element.waresGroups,
+                producer: element.producer.map((p)=> p.value),
+                periodicity: element.periodicity,
+                weekendsOrder: element.weekendsOrder.join(', '),
+                timeOrder: element.timeOrder,
+                sending: element.sending,
+                countDaysDelivery: element.countDaysDelivery,
+                dayDelivery: element.dayDelivery.join(', '),
+                weekendsDelivery: element.weekendsDelivery.join(', ')
+            }
             tableContent.push(obj)
         })
         return tableContent
@@ -160,6 +217,20 @@ export const ScheduleDeliveryContainer: React.FC = () => {
         setLoading(false)
     }, [scheduleCommResponse])
 
+    useEffect(() => {
+        const checkResult = checkFetchResponse(scheduleConditionsResponse)
+        if (checkResult.loading) return
+        if (checkResult.error) {
+            setLoadingConditions(false)
+            openNotification('error', 'Ошибка', checkResult.message)
+            return
+        }
+        if (checkResult.data === undefined) return
+        //@ts-ignore
+        setTableConditionsContent(getTableConditionsContent(checkResult.data))
+        setLoadingConditions(false)
+    }, [scheduleConditionsResponse])
+
     const handleSearch = (
         selectedKeys: string[],
         confirm: () => void,
@@ -173,16 +244,15 @@ export const ScheduleDeliveryContainer: React.FC = () => {
     const handleReset = (clearFilters: () => void) => {
         clearFilters()
         setSearchText('')
-    }
+    }   
 
 
     return (      
-        <Fragment >
-            <Spin size="large" spinning={loading} delay={300}>
-                <div className="div-table">
+        <Fragment>
+                <div id="div-common" className="div-table">
                     <PageHeaderScheduleDeliveryContainer
                         setParametersVisible={setParametersVisible}
-                        refreshTableContent={refreshTableContent}
+                        refreshTableScheduleCommon={refreshTableScheduleCommon}
                         currentSupplier={currentSupplier}
                         period={period}
                         user={user}
@@ -197,14 +267,23 @@ export const ScheduleDeliveryContainer: React.FC = () => {
                         period={period}
                         stateSchedule={stateSchedule}
                     />
-                    <TableScheduleForm
-                        tableContent={tableContent}
+                    <Spin size="large" spinning={loading} delay={300}>
+                        <TableScheduleForm
+                            tableContent={tableContent}
+                            handleSearch={handleSearch}
+                            handleReset={handleReset}
+                            columnsAdd={columnsAdd}
+                        />
+                    </Spin>
+                </div>
+                <div id="div-conditions">
+                    <ScheduleDeliveryConditionsContainer
+                        tableConditionsContent={tableConditionsContent}
                         handleSearch={handleSearch}
                         handleReset={handleReset}
-                        columnsAdd={columnsAdd}
+                        loadingConditions={loadingConditions}
                     />
                 </div>
-            </Spin>
         </Fragment>
     )
 }

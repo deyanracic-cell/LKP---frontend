@@ -5,7 +5,7 @@ import {ScheduleDeliveryContainer} from 'containers/services/scheduledelivery'
 
 function ScheduleDelivery() {
 
-    return <div style={{ padding: PADDING_MAIN, height: LAYOUT_HEIGHT}}>        
+    return <div id="schedule-content" style={{ padding: PADDING_MAIN, height: LAYOUT_HEIGHT, overflow:"auto"}}>        
         <ScheduleDeliveryContainer />
         </div>
 }

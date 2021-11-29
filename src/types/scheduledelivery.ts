@@ -4,12 +4,12 @@ import moment from 'moment'
 
 export interface ICity {
     id: string
-    value: string | null
+    value: string
 }
 
 export interface IFormat {
     id: string
-    value: string | null
+    value: string
 }
 
 export type AvailableShops = {
@@ -36,7 +36,7 @@ export interface IScheduleDelivery {
 
 export type PageHeaderScheduleDeliveryFormPropsType = {
     setParametersVisible: (visible: boolean) => void
-    refreshTableContent: () => void
+    refreshTableScheduleCommon: () => void
     user: IUser
     handleChangeTagsPeriod: any
     selectedTags: any
@@ -44,7 +44,7 @@ export type PageHeaderScheduleDeliveryFormPropsType = {
 
 export type PageHeaderScheduleDeliveryContainerPropsType = {
     setParametersVisible: (visible: boolean) => void
-    refreshTableContent: () => void
+    refreshTableScheduleCommon: () => void
     currentSupplier: ISupplier
     // status: StatusType
     period: PeriodScheduleType
@@ -111,6 +111,33 @@ export type TableScheduleFormPropsType = {
 }
 
 
+export type TableScheduleConditionsFormPropsType = {
+    tableContent: ScheduleTableContentType[]
+    // columnsAdd: any
+    handleSearch: (
+        selectedKeys: string[],
+        confirm: () => void,
+        dataIndex: string
+    ) => void
+    handleReset: (clearFilters: () => void) => void
+    loading: boolean
+    // myRef: any
+}
+
+
+export type ScheduleConditionsPropsType = {
+    tableConditionsContent: ScheduleTableContentType[]
+    handleSearch: (
+        selectedKeys: string[],
+        confirm: () => void,
+        dataIndex: string
+    ) => void
+    handleReset: (clearFilters: () => void) => void
+    loadingConditions: boolean
+    // myRef: any
+}
+
+
 export type IScheduleDeliveryWaresGroup = {
     id: string
     value: string
@@ -131,6 +158,34 @@ export type ScheduleTableContentApiType = {
     city: ICity
     format: IFormat
     scheduleDelivery: IScheduleDeliveryComm[]
+}
+
+export type ScheduleTableConditionsContentApiType = {
+    shopList: AvailableShops[]
+    waresGroups: IScheduleDeliveryWaresGroup[]
+    producer: {id: string, value: string}[]
+    periodicity: string
+    weekendsOrder: string[]
+    timeOrder: TimeRanges
+    sending: string
+    countDaysDelivery: number
+    dayDelivery: string[]
+    weekendsDelivery: string[]
+}
+
+export type ScheduleTableConditionsContentType = {
+    arrShops: string[]
+    arrCities: string[]
+    arrFormats: string[]
+    waresGroups: IScheduleDeliveryWaresGroup[]
+    producer: string[]
+    periodicity: string
+    weekendsOrder: string
+    timeOrder: TimeRanges
+    sending: string
+    countDaysDelivery: number
+    dayDelivery: string
+    weekendsDelivery: string
 }
 
 export enum PeriodsSchedule {

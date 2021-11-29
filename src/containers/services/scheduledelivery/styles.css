@@ -1,22 +1,48 @@
 .div-table {
-    overflow: auto;
-    height: 100%;
+    /* overflow: auto; */
+    height: calc(100% - 72px);
 }
-.ant-spin-nested-loading, .ant-spin-container{
-    /* height: 100%; */
-}
-.schedule-table{
-    /* height: 80%; */
+.head-conditions {
+    height: 72px;
 }
 .schedule-td {
     background-color: #bbda87;
     height: 100%;
     width: 100%;
 }
-tbody .schedule-datetd{    
+.schedule-table tbody .schedule-datetd{    
     height: 1px;
     padding: 0 !important;
 }
-th.schedule-datetd{    
+.schedule-table tbody .schedule-tr td{    
+    height: 1px;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+.schedule-table th.schedule-datetd{    
     font-size: 12px !important;
 }
+
+.schedule-table thead th.head-dt, .schedule-table thead th.schedule-datetd{    
+    padding: 0 !important;
+}
+#div-conditions .ant-collapse-header{
+    width: 250px;
+    padding: 0 !important;
+}
+#div-conditions .ant-collapse-content-box {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+/* #div-conditions, #div-conditions .ant-collapse, .ant-collapse-item {
+    height:100%
+}
+#div-conditions .ant-collapse-content {
+    height: calc(100% - 72px);
+
+}
+.schedule-conditions-table{
+    height: 500px
+
+} */

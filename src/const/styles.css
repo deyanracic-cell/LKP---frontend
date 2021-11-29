@@ -13,4 +13,6 @@
     --BORDER_SHADOW_MENU: 7px 0px 7px -7px rgba(221, 221, 221, 1);
     --MARGIN_MAIN: 0 0 0 35px;
     --PADDING_MAIN: 16px 24px 16px 35px;
+    --PAGE_HEADER_HEIGHT: 72px;
+    --PAGE_TABLE_HEIGHT: calc(100vh - var(--HEAD_HEIGHT) - var(--FOOTER_HEIGHT)- var(--PAGE_HEADER_HEIGHT));
 }

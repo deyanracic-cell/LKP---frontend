@@ -39,7 +39,7 @@ function PageHeaderScheduleDeliveryForm(
                         ghost={true}
                         shape="circle"
                         onClick={() => {
-                            props.refreshTableContent()
+                            props.refreshTableScheduleCommon()
                         }}
                     />
                 </Tooltip>,

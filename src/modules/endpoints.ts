@@ -38,6 +38,7 @@ export const UNDERSUPPLY_REPORT = '/api/undersupply/reports/actual_service_level
 
 export const AVAILABLE_SHOPS = '/comm/available_shops'
 export const SCHEDULE_DELIVERY_TABLE = '/schedule_delivery/comm'
+export const SCHEDULE_CONDITIONS_TABLE = '/schedule_delivery/conditions'
 
 export const ENDPOINTS: IEndpoints = {
     //---------------------------------------------------------
@@ -221,6 +222,11 @@ export const ENDPOINTS: IEndpoints = {
     },
     [SCHEDULE_DELIVERY_TABLE]: {
         uri: '/schedule_delivery/comm',
+        method: 'GET',
+        parameters: ['supplierCode', 'dateFrom', 'dateTo', 'shops' ],
+    },
+    [SCHEDULE_CONDITIONS_TABLE]: {
+        uri: '/schedule_delivery/conditions',
         method: 'GET',
         parameters: ['supplierCode', 'dateFrom', 'dateTo', 'shops' ],
     },
