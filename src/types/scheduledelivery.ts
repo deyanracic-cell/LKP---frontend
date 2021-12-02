@@ -108,6 +108,7 @@ export type TableScheduleFormPropsType = {
         dataIndex: string
     ) => void
     handleReset: (clearFilters: () => void) => void
+    getHeightSCroll:(idTbl:string)=>number
 }
 
 
@@ -121,6 +122,7 @@ export type TableScheduleConditionsFormPropsType = {
     ) => void
     handleReset: (clearFilters: () => void) => void
     loading: boolean
+    getHeightSCroll:(idTbl:string)=>number
     // myRef: any
 }
 
@@ -163,22 +165,23 @@ export type ScheduleTableContentApiType = {
 export type ScheduleTableConditionsContentApiType = {
     shopList: AvailableShops[]
     waresGroups: IScheduleDeliveryWaresGroup[]
-    producer: {id: string, value: string}[]
+    producers: {id: string, value: string}[]
     periodicity: string
-    weekendsOrder: string[]
+    weekendsOrder: string
     timeOrder: TimeRanges
     sending: string
     countDaysDelivery: number
-    dayDelivery: string[]
-    weekendsDelivery: string[]
+    dayDelivery: string
+    weekendsDelivery: string
 }
 
 export type ScheduleTableConditionsContentType = {
+    key: number
     arrShops: string[]
     arrCities: string[]
     arrFormats: string[]
     waresGroups: IScheduleDeliveryWaresGroup[]
-    producer: string[]
+    producers: string[]
     periodicity: string
     weekendsOrder: string
     timeOrder: TimeRanges

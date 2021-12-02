@@ -1,5 +1,5 @@
-import React, { useState, useEffect, Fragment, useRef } from 'react'
-import { Spin, Popover, PageHeader, Collapse} from 'antd'
+import React, { useState, useEffect, Fragment } from 'react'
+import { Spin, Popover, Tabs} from 'antd'
 import TableScheduleForm from 'components/services/scheduledelivery/body'
 import TableScheduleConditions from 'components/services/scheduledelivery/body/scheduleConditions'
 import PageHeaderScheduleDeliveryContainer from './header'
@@ -11,10 +11,9 @@ import { useDispatch, useSelector } from 'react-redux'
 import { useFetch } from 'hooks'
 import { checkFetchResponse, openNotification } from 'modules/common'
 import ParamsScheduleDeliveryContainer from './params'
-import ScheduleDeliveryConditionsContainer from './conditions'
 import { SCHEDULE_DELIVERY_TABLE, SCHEDULE_CONDITIONS_TABLE } from 'modules/endpoints'
 import { scheduleDeliveryActions } from 'redux/actions'
-const { Panel } = Collapse;
+const { TabPane } = Tabs;
 export const ScheduleDeliveryContainer: React.FC = () => {
     const dispatch = useDispatch()   
     const currentSupplier = useSelector(
@@ -150,26 +149,28 @@ export const ScheduleDeliveryContainer: React.FC = () => {
 
     const getTableContent = (data:ScheduleTableContentApiType[]) => {
         let tableContent: any[] =[]
-        data.forEach((element: ScheduleTableContentApiType) => {
-            //@ts-ignore
-            let obj = {
-                key: element.id,
-                shop: element.value,
-            }
-            element.scheduleDelivery.forEach((d: IScheduleDeliveryComm) => {
-                if (d.activity === true){
+        // let i=0
+        // while(i<10){
+        //     i++
+            data.forEach((element: ScheduleTableContentApiType) => {
                 //@ts-ignore
-                    obj[d.date] = d
+                let obj = {
+                    key: element.id,
+                    shop: element.value,
                 }
+                element.scheduleDelivery.forEach((d: IScheduleDeliveryComm) => {
+                    //@ts-ignore
+                        obj[d.date] = d
+                })
+                tableContent.push(obj)
             })
-            tableContent.push(obj)
-        })
-        return tableContent
+        // }
+            return tableContent
     }
 
     const getTableConditionsContent = (data:ScheduleTableConditionsContentApiType[]) => {
         let tableContent: ScheduleTableConditionsContentType[] =[]
-        data.forEach((element: ScheduleTableConditionsContentApiType) => {
+        data.forEach((element: ScheduleTableConditionsContentApiType, index) => {
             //@ts-ignore
             let arrShops: string[] = []
             let arrCities: string[] = []
@@ -184,18 +185,19 @@ export const ScheduleDeliveryContainer: React.FC = () => {
                 }
             })            
             let obj = {
+                key: index,
                 arrShops: arrShops,
                 arrCities: arrCities,
                 arrFormats: arrFormats,
                 waresGroups: element.waresGroups,
-                producer: element.producer.map((p)=> p.value),
+                producers: element.producers.map((p)=> p.value),
                 periodicity: element.periodicity,
-                weekendsOrder: element.weekendsOrder.join(', '),
+                weekendsOrder: element.weekendsOrder,
                 timeOrder: element.timeOrder,
                 sending: element.sending,
                 countDaysDelivery: element.countDaysDelivery,
-                dayDelivery: element.dayDelivery.join(', '),
-                weekendsDelivery: element.weekendsDelivery.join(', ')
+                dayDelivery: element.dayDelivery,
+                weekendsDelivery: element.weekendsDelivery
             }
             tableContent.push(obj)
         })
@@ -246,6 +248,23 @@ export const ScheduleDeliveryContainer: React.FC = () => {
         setSearchText('')
     }   
 
+    const getHeightSCroll = (idTbl: string) =>{
+        let divCom= document.getElementById('div-common')
+        let divTbl= document.getElementById(idTbl)
+        let hgScroll = 0
+
+        if(divCom && divTbl && divCom.getElementsByClassName("site-page-header") && divTbl.getElementsByClassName("ant-table-thead") 
+            && divCom.getElementsByClassName("ant-tabs-nav"))
+        { 
+            let hDivCom = divCom.clientHeight
+            let hSiteHead = divCom.getElementsByClassName("site-page-header")[0].clientHeight
+            let hTabs = divCom.getElementsByClassName("ant-tabs-nav")[0].clientHeight
+            let hTableHead = divTbl.getElementsByClassName("ant-table-thead")[0].clientHeight
+            hgScroll = hDivCom - hSiteHead-hTabs-hTableHead
+        }    
+        return hgScroll
+    }
+
 
     return (      
         <Fragment>
@@ -256,7 +275,7 @@ export const ScheduleDeliveryContainer: React.FC = () => {
                         currentSupplier={currentSupplier}
                         period={period}
                         user={user}
-                    />
+                    />                    
                     <ParamsScheduleDeliveryContainer
                         parametersVisible={parametersVisible}
                         setParametersVisible={setParametersVisible}
@@ -267,22 +286,29 @@ export const ScheduleDeliveryContainer: React.FC = () => {
                         period={period}
                         stateSchedule={stateSchedule}
                     />
-                    <Spin size="large" spinning={loading} delay={300}>
-                        <TableScheduleForm
-                            tableContent={tableContent}
-                            handleSearch={handleSearch}
-                            handleReset={handleReset}
-                            columnsAdd={columnsAdd}
-                        />
-                    </Spin>
-                </div>
-                <div id="div-conditions">
-                    <ScheduleDeliveryConditionsContainer
-                        tableConditionsContent={tableConditionsContent}
-                        handleSearch={handleSearch}
-                        handleReset={handleReset}
-                        loadingConditions={loadingConditions}
-                    />
+                    
+                    <Tabs defaultActiveKey="1">
+                        <TabPane tab="ГРАФИК" key="1">
+                            <Spin size="large" spinning={loading} delay={300}>
+                                <TableScheduleForm
+                                    tableContent={tableContent}
+                                    handleSearch={handleSearch}
+                                    handleReset={handleReset}
+                                    columnsAdd={columnsAdd}
+                                    getHeightSCroll={getHeightSCroll}
+                                />
+                            </Spin>
+                        </TabPane>
+                        <TabPane tab="УСЛОВИЯ" key="2">
+                                <TableScheduleConditions
+                                    tableContent={tableConditionsContent}
+                                    handleSearch={handleSearch}
+                                    handleReset={handleReset}
+                                    loading={loadingConditions}
+                                    getHeightSCroll={getHeightSCroll}
+                                />
+                        </TabPane>
+                    </Tabs>
                 </div>
         </Fragment>
     )

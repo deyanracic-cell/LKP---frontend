@@ -5,6 +5,7 @@ import { SearchOutlined } from '@ant-design/icons'
 import { TableScheduleFormPropsType } from 'types'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { ConfigProvider } from 'antd'
+import { useEffect, useState } from 'react'
 
 function TableScheduleForm(props: TableScheduleFormPropsType) {
     let searchInput: any
@@ -99,26 +100,23 @@ function TableScheduleForm(props: TableScheduleFormPropsType) {
 
     const columns = getColumns()
 
-    function getTableScroll() {
-        let divCom= document.getElementById('div-common')
-        let hgScroll = 0
-        if(divCom && divCom.getElementsByClassName("site-page-header") && divCom.getElementsByClassName("ant-table-thead"))
-            hgScroll = divCom.clientHeight - divCom.getElementsByClassName("site-page-header")[0].clientHeight - divCom.getElementsByClassName("ant-table-thead")[0].clientHeight
-        
-        let height = `${hgScroll}px`
-        return height
-    }
+    const [scroll, setScroll] = useState(0);
+    useEffect(() => {
+        let hgScroll = props.getHeightSCroll('schedule-table')       
+        setScroll(hgScroll)
+    })
     return (
         <ConfigProvider locale={ruRU}>
             <Table
                 className="schedule-table"
+                id="schedule-table"
                 columns={columns}
                 dataSource={props.tableContent}
                 bordered
                 // size="small"
                 pagination={false}
                 // pagination={{ position: ['bottomRight'], responsive: true }}
-                scroll={{ x: 'max-content', y: getTableScroll() }} 
+                scroll={{ x: 'max-content', y: scroll }} 
                 rowClassName={(record, index) =>
                     index % 2 === 0 ? 'table-row-light schedule-tr' : 'table-row-dark schedule-tr'
                 }

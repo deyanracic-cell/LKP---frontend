@@ -5,6 +5,7 @@ import { SearchOutlined } from '@ant-design/icons'
 import { IScheduleDeliveryWaresGroup, TableScheduleConditionsFormPropsType } from 'types'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { ConfigProvider } from 'antd'
+import { useEffect, useState } from 'react'
 
 function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
     let searchInput: any
@@ -81,15 +82,17 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
     function getColumns() {
         const commonColumns = [
             {
-                title: <div>Формат <br/> магазина</div>,
+                title: 'Формат магазина',
+                // title: <div>Формат магазина</div>,
                 dataIndex: 'arrFormats',
+                key: 'arrFormats',
                 align: 'left',
                 fixed: 'left',
                 // width: 500,
                 render: (arrFormats:string[]) => {   
                     return<span>
-                        {arrFormats.map((key:string) => 
-                        <p>{key}</p>
+                        {arrFormats.map((i:string) => 
+                        <p key={i}>{i}</p>
                         )}
                     </span>
                 },
@@ -100,13 +103,14 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
             {
                 title: 'Город',
                 dataIndex: 'arrCities',
+                key: 'arrCities',
                 align: 'left',
                 fixed: 'left',
                 // width: 500,
                 render: (arrCities:string[]) => {   
                     return<span>
-                        {arrCities.map((key:string) => 
-                        <p>{key}</p>
+                        {arrCities.map((i:string) => 
+                        <p key={i}>{i}</p>
                         )}
                     </span>
                 },
@@ -115,14 +119,15 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
             {
                 title: 'Магазин',
                 dataIndex: 'arrShops',
+                key: 'arrShops',
                 align: 'left',
                 fixed: 'left',
                 // width: 200,
                 // textWrap : 'word-break' , 
                 render: (arrShops:string[]) => {   
                     return<span>
-                        {arrShops.map((key:string) => 
-                        <p>{key}</p>
+                        {arrShops.map((i:string) => 
+                        <p key={i}>{i}</p>
                         )}
                     </span>
                 },
@@ -131,13 +136,14 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
             {
                 title: 'Товарная группа',
                 dataIndex: 'waresGroups',
+                key: 'waresGroups',
                 align: 'left',
                 // fixed: 'left',
                 width: 200,
                 render: (waresGroups:IScheduleDeliveryWaresGroup[]) => {   
                     return<span>
-                        {waresGroups.map((key:IScheduleDeliveryWaresGroup) => 
-                        <p>{key.value}</p>
+                        {waresGroups.map((i:IScheduleDeliveryWaresGroup) => 
+                        <p key={i.id}>{i.value}</p>
                         )}
                     </span>
                 },
@@ -145,14 +151,15 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
             },
             {
                 title: 'Производитель',
-                dataIndex: 'producer',
+                dataIndex: 'producers',
+                key: 'producers',
                 align: 'left',
                 width: 160,
                 //@ts-ignore
-                render: (producer:string[]) => {   
+                render: (producers:string[]) => {   
                     return<span>
-                        {producer.map((key:string) => 
-                        <p>{key}</p>
+                        {producers.map((i:string) => 
+                        <p key={i}>{i}</p>
                         )}
                     </span>
                 },
@@ -161,24 +168,28 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
             {
                 title: 'Периодичность поставки',
                 dataIndex: 'periodicity',
+                key: 'periodicity',
                 align: 'left',
                 width: 140,
             },
             {
                 title: 'Выходные дни для заказа',
                 dataIndex: 'weekendsOrder',
+                key: 'weekendsOrder',
                 align: 'left',
                 width: 110,
             },
             {
                 title: 'Время заказа, до',
                 dataIndex: 'timeOrder',
+                key: 'timeOrder',
                 align: 'left',
                 width: 100,
             },
             {
                 title: 'Способ отправки',
                 dataIndex: 'sending',
+                key: 'sending',
                 align: 'left',
                 width: 100,
                 //@ts-ignore
@@ -188,6 +199,7 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
             {
                 title: 'Срок поставки, дн',
                 dataIndex: 'countDaysDelivery',
+                key: 'countDaysDelivery',
                 align: 'left',
                 width: 100,
                 sorter: {
@@ -199,6 +211,7 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
             {
                 title: <span>Дни <br/> поставки</span>,
                 dataIndex: 'dayDelivery',
+                key: 'dayDelivery',
                 align: 'left',
                 width: 110,
             },
@@ -206,6 +219,7 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
                 // title: <div ref={props.myRef}>Выходные дни для отгрузки</div>,
                 title: 'Выходные дни для отгрузки',
                 dataIndex: 'weekendsDelivery',
+                key: 'weekendsDelivery',
                 align: 'left',
                 width: 110,
             }
@@ -213,25 +227,19 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
 
         return commonColumns
     }
+    const [scroll, setScroll] = useState(0);
+    
+    useEffect(() => {
+        let hgScroll = props.getHeightSCroll('schedule-conditions-table')      
+        setScroll(hgScroll)
+    })
     
     const columns = getColumns()
-    function getTableScroll() {
-        //@ts-ignore
-        let tHeader = document.getElementById('div-conditions').getElementsByClassName("ant-table-thead")[0]
-        let tHeaderBottom = 0
-        if (tHeader) {
-          tHeaderBottom = tHeader.getBoundingClientRect().bottom
-        }
-        //@ts-ignore
-        let content = document.getElementById('schedule-content').clientHeight
-        // let height = `calc(100vh - ${tHeaderBottom +10}px)`
-        let height = `${content - 182}px`
-        return height
-      }
+
     return (
         <ConfigProvider locale={ruRU}>
             <Table
-                className="schedule-conditions-table"
+                id="schedule-conditions-table"
                 loading={props.loading}
                 //@ts-ignore
                 columns={columns}
@@ -240,7 +248,7 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
                 size={"small"}
                 // pagination={{ position: ['bottomRight'], responsive: true }}
                 pagination={false}
-                scroll={{ x: 'max-content', y: getTableScroll() }} 
+                scroll={{ x: 'max-content', y: scroll }} 
                 rowClassName={(record, index) =>
                     index % 2 === 0 ? 'table-row-light' : 'table-row-dark'
                 }

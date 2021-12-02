@@ -3,7 +3,7 @@
     "version": "0.1.0",
     "private": true,
     "dependencies": {
-        "antd": "^4.16.6",
+        "antd": "^4.17.1",
         "connected-react-router": "^6.9.1",
         "flexmonster-cli": "^2.9.0",
         "history": "^4.10.0",

@@ -19,7 +19,7 @@ function PageHeaderScheduleDeliveryForm(
         <PageHeader
             className="site-page-header"
             backIcon={false}
-            title="ГРАФИК ДОСТАВКИ"
+            title="ДОСТАВКА"
             subTitle={[
                 <Tooltip title="Фильтры" key="filter">
                     <Button
