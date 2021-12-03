@@ -25,36 +25,6 @@
 .div-search {
     padding: 8px;
 }
-
-.button-action {
-}
-
 .ant-table {
     font-family: var(--BASE_FONT);
-}
-
-.ant-table-thead > tr > th {
-    font-size: 14px;
-    font-weight: bold;
-    /*text-transform: uppercase;*/
-    /*text-align: center;*/
-}
-
-.ant-table-tbody > tr > td {
-    font-size: 14px;
-    font-family: var(--BASE_FONT);
-    /*text-align: left;*/
-}
-
-
-/* ЧТОБЫ ПРАВИЛЬНО РАССЧИТЫВАЛСЯ SCROLL */
-#schedule-conditions-table thead.ant-table-thead th{
-    padding-top: 0 !important;
-    padding-bottom: 0!important;
-    height: 80px;
-}
-
-#schedule-content .ant-tabs-nav{
-    margin-bottom: 0 !important;
-    padding-bottom: 16px;
 }

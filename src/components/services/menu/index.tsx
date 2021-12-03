@@ -16,7 +16,7 @@ export const ServicesMenu: React.FC<IMenu> = (props: IMenu) => {
             <div className="hr-line"></div>
             <Sider theme="light" collapsed={collapsed} width={LEFT_MENU_WIDTH} collapsedWidth={LEFT_MENU_COLLAPSED_WIDTH}>
                 <Menu
-                    defaultSelectedKeys={[props.selectedKeys]}
+                    selectedKeys={[props.selectedKeys]}
                     mode="inline"
                     theme="light"
                 >
@@ -25,7 +25,11 @@ export const ServicesMenu: React.FC<IMenu> = (props: IMenu) => {
                             key={key}
                             icon={React.createElement(icon)}
                         >
-                            <NavLink to={link}>{title}{locationPath === link ? (<i className="ant-menu-submenu-arrow"></i>) : ('')}</NavLink>
+                            <NavLink to={link} 
+                            isActive={() => locationPath === link}
+                            >
+                                {title}{locationPath === link ? (<i className="ant-menu-submenu-arrow"></i>) : ('')}
+                            </NavLink>
                         </Menu.Item>
                     ))}
                 </Menu>

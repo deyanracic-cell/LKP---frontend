@@ -1,0 +1,24 @@
+#schedule-content .ant-table-thead > tr > th {
+    font-size: 14px;
+    font-weight: bold;
+    /*text-transform: uppercase;*/
+    /*text-align: center;*/
+}
+
+#schedule-content .ant-table-tbody > tr > td {
+    font-size: 14px;
+    /*text-align: left;*/
+}
+
+
+/* ЧТОБЫ ПРАВИЛЬНО РАССЧИТЫВАЛСЯ SCROLL */
+#schedule-conditions-table thead.ant-table-thead th{
+    padding-top: 0 !important;
+    padding-bottom: 0!important;
+    height: 80px;
+}
+
+#schedule-content .ant-tabs-nav{
+    margin-bottom: 0 !important;
+    padding-bottom: 16px;
+}

@@ -1,4 +1,3 @@
-import './style.css'
 import { Button, PageHeader, Tooltip, Radio} from 'antd'
 import { ReactComponent as FilterIcon } from 'icons/filter.svg'
 import { ReactComponent as RefreshIcon } from 'icons/refresh.svg'

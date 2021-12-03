@@ -1,5 +1,6 @@
 import 'antd/dist/antd.css'
 import './styles.css'
+import './stylesSchdComm.css'
 import { Button, Input, Space, Table } from 'antd'
 import { SearchOutlined } from '@ant-design/icons'
 import { TableScheduleFormPropsType } from 'types'

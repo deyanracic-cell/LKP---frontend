@@ -1,5 +1,5 @@
 import 'antd/dist/antd.css'
-import './styles.css'
+import './stylesConditions.css'
 import { Button, Input, Space, Table } from 'antd'
 import { SearchOutlined } from '@ant-design/icons'
 import { IScheduleDeliveryWaresGroup, TableScheduleConditionsFormPropsType } from 'types'
