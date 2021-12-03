@@ -1,4 +1,4 @@
-import React, { Fragment } from 'react'
+import React, { Fragment, useEffect, useState } from 'react'
 import 'antd/dist/antd.css'
 import './styles.css'
 import { Button, Input, Space, Table, Tooltip } from 'antd'
@@ -118,24 +118,28 @@ function TableSupplierForm(props: TableSupplierFormPropsType) {
                 dataIndex: 'ttnNumber',
                 key: 'ttnNumber',
                 align: 'left',
+                width: 70,
                 ...getColumnSearchProps('ttnNumber'),
             },
             {
                 title: 'ДАТА ПОСТУПЛЕНИЯ',
+                width: 180,
                 children: [
                     {
                         title: 'План',
                         dataIndex: 'receiptDatePlan',
                         key: 'receiptDatePlan',
                         align: 'left',
-                        responsive: ['xs'],
+                        width:90
+                        // responsive: ['xs'],
                     },
                     {
                         title: 'Факт',
                         dataIndex: 'receiptDateFact',
                         key: 'receiptDateFact',
                         align: 'left',
-                        responsive: ['xs'],
+                        width:90
+                        // responsive: ['xs'],
                     },
                 ],
             },
@@ -174,10 +178,11 @@ function TableSupplierForm(props: TableSupplierFormPropsType) {
                 title: 'ОСТАТОК',
                 children: [
                     {
-                        title: 'Количество',
+                        title: 'Кол-во',
                         dataIndex: 'quantity',
                         key: 'quantity',
                         align: 'right',
+                        width: 70,
                         responsive: ['xs'],
                     },
                     {
@@ -261,18 +266,43 @@ function TableSupplierForm(props: TableSupplierFormPropsType) {
     }
 
     const columns = getColumns()
+    const [scroll, setScroll] = useState(0);
+    const [pageSize, setPageSize] = useState(10);
+    
+    useEffect(() => {        
+        let divCom= document.getElementsByClassName('a-content')[0]
+        let divTbl= document.getElementById("undersupply-table")
+        let yTblHead = 0
+        let yDivComm = 0
+        let divTr
+        if(divTbl){
+            yTblHead = divTbl.getElementsByClassName("ant-table-thead")[0].getBoundingClientRect().bottom  
+            divTr= divTbl.getElementsByClassName("ant-table-row")
+        }  
+        if(divCom){
+            yDivComm = divCom.getBoundingClientRect().bottom  
+        }
+        let heightScroll = yDivComm-yTblHead-56
+        setScroll(heightScroll)
+        if (divTr && divTr?.length ){
+            let hTr = divTr[0].clientHeight
+            setPageSize(Math.floor((heightScroll-10)/hTr))
+        }
+    })
 
     return (
         <ConfigProvider locale={ruRU}>
             <Table
                 className="undersupply-table"
+                id="undersupply-table"
                 // @ts-ignore
                 columns={columns}
                 // @ts-ignore
                 dataSource={props.tableContent}
                 bordered
                 size="small"
-                pagination={{ position: ['bottomRight'], responsive: true }}
+                pagination={{ position: ['bottomRight'], responsive: true, hideOnSinglePage:true, pageSize:pageSize}}
+                scroll={{x:"max-content", y:scroll}}
                 rowClassName={(record, index) =>
                     index % 2 === 0 ? 'table-row-light' : 'table-row-dark'
                 }

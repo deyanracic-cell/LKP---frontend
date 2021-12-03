@@ -2,6 +2,7 @@
 
 .a-content {
     min-height: var(--LAYOUT_HEIGHT);
+    height: var(--LAYOUT_HEIGHT);
 }
 
 .llll {

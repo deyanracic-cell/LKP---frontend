@@ -13,9 +13,9 @@
 
 /* ЧТОБЫ ПРАВИЛЬНО РАССЧИТЫВАЛСЯ SCROLL */
 #schedule-conditions-table thead.ant-table-thead th{
-    padding-top: 0 !important;
-    padding-bottom: 0!important;
-    height: 80px;
+    /* padding-top: 0 !important;
+    padding-bottom: 0!important; */
+    /* height: 80px; */
 }
 
 #schedule-content .ant-tabs-nav{

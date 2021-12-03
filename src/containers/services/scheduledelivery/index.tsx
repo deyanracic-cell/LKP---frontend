@@ -251,18 +251,15 @@ export const ScheduleDeliveryContainer: React.FC = () => {
     const getHeightSCroll = (idTbl: string) =>{
         let divCom= document.getElementById('div-common')
         let divTbl= document.getElementById(idTbl)
-        let hgScroll = 0
-
-        if(divCom && divTbl && divCom.getElementsByClassName("site-page-header") && divTbl.getElementsByClassName("ant-table-thead") 
-            && divCom.getElementsByClassName("ant-tabs-nav"))
-        { 
-            let hDivCom = divCom.clientHeight
-            let hSiteHead = divCom.getElementsByClassName("site-page-header")[0].clientHeight
-            let hTabs = divCom.getElementsByClassName("ant-tabs-nav")[0].clientHeight
-            let hTableHead = divTbl.getElementsByClassName("ant-table-thead")[0].clientHeight
-            hgScroll = hDivCom - hSiteHead-hTabs-hTableHead
-        }    
-        return hgScroll
+        let yTblHead = 0
+        let yDivComm = 0
+        if(divTbl){
+            yTblHead = divTbl.getElementsByClassName("ant-table-thead")[0].getBoundingClientRect().bottom  
+        }  
+        if(divCom){
+            yDivComm = divCom.getBoundingClientRect().bottom  
+        }
+        return yDivComm-yTblHead
     }
 
 

@@ -230,7 +230,7 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
     const [scroll, setScroll] = useState(0);
     
     useEffect(() => {
-        let hgScroll = props.getHeightSCroll('schedule-conditions-table')      
+        let hgScroll = props.getHeightSCroll('schedule-conditions-table')  
         setScroll(hgScroll)
     })
     
