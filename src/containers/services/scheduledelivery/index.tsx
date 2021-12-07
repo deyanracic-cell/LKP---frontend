@@ -5,7 +5,7 @@ import TableScheduleConditions from 'components/services/scheduledelivery/body/s
 import PageHeaderScheduleDeliveryContainer from './header'
 import { IRootState } from 'redux/reducers/state'
 import { IScheduleDeliveryWaresGroup, ScheduleTableContentApiType, 
-    IScheduleDeliveryComm,ScheduleTableConditionsContentApiType, AvailableShops, ScheduleTableConditionsContentType } from 'types'
+    IScheduleDeliveryComm,ScheduleTableConditionsContentApiType, AvailableShops, ScheduleTableConditionsContentType, IScheduleDeliveryPropsData } from 'types'
 import './styles.css'
 import { useDispatch, useSelector } from 'react-redux'
 import { useFetch } from 'hooks'
@@ -13,6 +13,7 @@ import { checkFetchResponse, openNotification } from 'modules/common'
 import ParamsScheduleDeliveryContainer from './params'
 import { SCHEDULE_DELIVERY_TABLE, SCHEDULE_CONDITIONS_TABLE } from 'modules/endpoints'
 import { scheduleDeliveryActions } from 'redux/actions'
+import moment from 'moment'
 const { TabPane } = Tabs;
 export const ScheduleDeliveryContainer: React.FC = () => {
     const dispatch = useDispatch()   
@@ -83,11 +84,21 @@ export const ScheduleDeliveryContainer: React.FC = () => {
         }
     }
 
-    const getPopover = (arrWG:IScheduleDeliveryWaresGroup[]) =>{
-        let frf= <div>
-            {arrWG.map((el: IScheduleDeliveryWaresGroup) => (
-                <p>{el.value}</p>
-            ))}
+    const getPopover = (arr:IScheduleDeliveryPropsData[]) =>{
+        let frf= <div style={{maxHeight:500, overflowY:'auto'}}>
+            {arr.map(function(el: IScheduleDeliveryPropsData)
+                {
+                    let momentDate= moment(el.dateOrder, 'YYYY-MM-DD').format('DD.MM')
+                    let props = <Fragment><b>Заказ {momentDate} до {el.timeOrder}</b><br/>
+                    <u>Способ отправки:</u> {el.sending}<br/>
+                    <u>Товарные группы: </u><br/>
+                    {el.waresGroups.map((wg: IScheduleDeliveryWaresGroup) =>(<span>{wg.value} <br/></span>))}
+                    <u>Производители: </u><br/>
+                    {el.producers.map((pr) =>(<span>{pr.value} <br/></span>))}
+                    </Fragment>
+                    return props
+                }
+            )}
         </div>
         return frf     
     }
@@ -131,8 +142,8 @@ export const ScheduleDeliveryContainer: React.FC = () => {
                             width: 50,
                             render: (row:IScheduleDeliveryComm) => {
                                 if (row){    
-                                    let content = getPopover(row.waresGroups)
-                                    return<Popover content={content} title="Товарные группы">
+                                    let content = getPopover(row.propsData)
+                                    return<Popover content={content} title="Условия доставки">
                                       <div className="schedule-td"></div>
                                     </Popover>
                                 }

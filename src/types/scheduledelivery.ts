@@ -146,12 +146,21 @@ export type IScheduleDeliveryWaresGroup = {
 }
 
 
+export type IScheduleDeliveryPropsData = {
+    dateOrder: string
+    timeOrder: string
+    sending: string
+    waresGroups: IScheduleDeliveryWaresGroup[]
+    producers: {id: string, value: string}[]
+}
+
+
 export type IScheduleDeliveryComm = {
     date: string
     // date: DateType
-    activity: boolean
-    dayOfWeek: string
-    waresGroups: IScheduleDeliveryWaresGroup[]
+    // activity: boolean
+    // dayOfWeek: string
+    propsData: IScheduleDeliveryPropsData[]
 }
 
 export type ScheduleTableContentApiType = {

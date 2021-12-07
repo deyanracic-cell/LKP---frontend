@@ -92,7 +92,7 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
                 render: (arrFormats:string[]) => {   
                     return<span>
                         {arrFormats.map((i:string) => 
-                        <p key={i}>{i}</p>
+                        <span key={i}>{i} <br/></span>
                         )}
                     </span>
                 },
@@ -110,7 +110,7 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
                 render: (arrCities:string[]) => {   
                     return<span>
                         {arrCities.map((i:string) => 
-                        <p key={i}>{i}</p>
+                        <span key={i}>{i} <br/></span>
                         )}
                     </span>
                 },
@@ -122,12 +122,12 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
                 key: 'arrShops',
                 align: 'left',
                 fixed: 'left',
-                // width: 200,
+                // width: 300,
                 // textWrap : 'word-break' , 
                 render: (arrShops:string[]) => {   
                     return<span>
                         {arrShops.map((i:string) => 
-                        <p key={i}>{i}</p>
+                        <span key={i}>{i} <br/></span>
                         )}
                     </span>
                 },
@@ -143,7 +143,7 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
                 render: (waresGroups:IScheduleDeliveryWaresGroup[]) => {   
                     return<span>
                         {waresGroups.map((i:IScheduleDeliveryWaresGroup) => 
-                        <p key={i.id}>{i.value}</p>
+                        <span key={i.id}>{i.value} <br/></span>
                         )}
                     </span>
                 },
@@ -159,7 +159,7 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
                 render: (producers:string[]) => {   
                     return<span>
                         {producers.map((i:string) => 
-                        <p key={i}>{i}</p>
+                        <span key={i}>{i} <br/></span>
                         )}
                     </span>
                 },
@@ -249,6 +249,7 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
                 // pagination={{ position: ['bottomRight'], responsive: true }}
                 pagination={false}
                 scroll={{ x: 'max-content', y: scroll }} 
+                // scroll={{ y: scroll }} 
                 rowClassName={(record, index) =>
                     index % 2 === 0 ? 'table-row-light' : 'table-row-dark'
                 }
