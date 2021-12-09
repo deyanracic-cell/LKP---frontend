@@ -1,11 +1,8 @@
 import React, { useState, useEffect, Fragment } from 'react'
-import { Spin, Popover, Tabs} from 'antd'
-import TableScheduleForm from 'components/services/scheduledelivery/body'
-import TableScheduleConditions from 'components/services/scheduledelivery/body/scheduleConditions'
 import PageHeaderScheduleDeliveryContainer from './header'
 import { IRootState } from 'redux/reducers/state'
-import { IScheduleDeliveryWaresGroup, ScheduleTableContentApiType, 
-    IScheduleDeliveryComm,ScheduleTableConditionsContentApiType, AvailableShops, ScheduleTableConditionsContentType, IScheduleDeliveryPropsData } from 'types'
+import { ScheduleTableContentApiType, 
+    IScheduleDeliveryComm,ScheduleTableConditionsContentApiType, AvailableShops, ScheduleTableConditionsContentType } from 'types'
 import './styles.css'
 import { useDispatch, useSelector } from 'react-redux'
 import { useFetch } from 'hooks'
@@ -13,8 +10,7 @@ import { checkFetchResponse, openNotification } from 'modules/common'
 import ParamsScheduleDeliveryContainer from './params'
 import { SCHEDULE_DELIVERY_TABLE, SCHEDULE_CONDITIONS_TABLE } from 'modules/endpoints'
 import { scheduleDeliveryActions } from 'redux/actions'
-import moment from 'moment'
-const { TabPane } = Tabs;
+import { TabsScheduleDeliveryContainer } from './body'
 export const ScheduleDeliveryContainer: React.FC = () => {
     const dispatch = useDispatch()   
     const currentSupplier = useSelector(
@@ -32,14 +28,11 @@ export const ScheduleDeliveryContainer: React.FC = () => {
     const stateSchedule = useSelector(
         (state: IRootState) => state.schedule
         )
-    const [searchText, setSearchText] = useState('')
-    const [searchedColumn, setSearchedColumn] = useState('')
-    const [columnsAdd, setColumnsAdd] = useState([])
 
     const [formatsParamsValue, setFormatsParamsValue] = useState(false)
     const [citiesParamsValue, setCitiesParamsValue] = useState(false)
     // const [citiesParamsValue, setCitiesParamsValue] = useState(stateSchedule.availableCities.map((param) => (param.id)))
-    const [loading, setLoading] = useState(false);
+    const [loadingComm, setLoadingComm] = useState(false);
     const [loadingConditions, setLoadingConditions] = useState(false);
   
     const {
@@ -52,9 +45,12 @@ export const ScheduleDeliveryContainer: React.FC = () => {
         performFetch: scheduleConditionsPerformFetch,
     } = useFetch(SCHEDULE_CONDITIONS_TABLE)
 
-    useEffect(() => {
+    const refreshTbls = () => {
         refreshTableScheduleCommon()
         refreshTableScheduleConditions()
+    }
+    useEffect(() => {
+        refreshTbls()
     }, [currentSupplier.id, period, stateSchedule.checkShops])
 
 
@@ -66,7 +62,7 @@ export const ScheduleDeliveryContainer: React.FC = () => {
 
     const refreshTableScheduleCommon = () => {
         if (user.currentSupplier.id !== '' && stateSchedule.checkShops.length > 0 && period.startDate.moment && period.endDate.moment) {
-            setLoading(true)
+            setLoadingComm(true)
             let t =stateSchedule.checkShops.map((param) => (param.id)).join(',')
             scheduleCommPerformFetch({
                 parameters: [user.currentSupplier.id, period.startDate.moment.format('DD.MM.YYYY'), period.endDate.moment.format('DD.MM.YYYY'), t],
@@ -83,81 +79,6 @@ export const ScheduleDeliveryContainer: React.FC = () => {
             })
         }
     }
-
-    const getPopover = (arr:IScheduleDeliveryPropsData[]) =>{
-        let frf= <div style={{maxHeight:500, overflowY:'auto'}}>
-            {arr.map(function(el: IScheduleDeliveryPropsData)
-                {
-                    let momentDate= moment(el.dateOrder, 'YYYY-MM-DD').format('DD.MM')
-                    let props = <Fragment><b>Заказ {momentDate} до {el.timeOrder}</b><br/>
-                    <u>Способ отправки:</u> {el.sending}<br/>
-                    <u>Товарные группы: </u><br/>
-                    {el.waresGroups.map((wg: IScheduleDeliveryWaresGroup) =>(<span>{wg.value} <br/></span>))}
-                    <u>Производители: </u><br/>
-                    {el.producers.map((pr) =>(<span>{pr.value} <br/></span>))}
-                    </Fragment>
-                    return props
-                }
-            )}
-        </div>
-        return frf     
-    }
-
-    const getWeekDay = (num: number) => {
-        switch (num){
-            case 1:
-                return 'Пн'
-            case 2:
-                return 'Вт'
-            case 3:
-                return 'Ср'
-            case 4:
-                return 'Чт'
-            case 5:
-                return 'Пт'
-            case 6:
-                return 'Сб'
-            case 7:
-                return 'Вс'
-        }
-    }
-
-    const getColumnsAdd = () => {
-        let columns = []
-        var day1 = period.startDate.moment.clone();
-        var day2 = period.endDate.moment.clone();
-
-        while(day1 <= day2){
-            columns.push(
-                {
-                    title: day1.format('DD.MM'),
-                    className: "head-dt",
-                    align: 'center',
-                    children: [
-                        {
-                            title: getWeekDay(day1.isoWeekday())?.toUpperCase(),
-                            dataIndex: day1.format('YYYY-MM-DD'),
-                            align: 'center',
-                            className: 'schedule-datetd',
-                            width: 50,
-                            render: (row:IScheduleDeliveryComm) => {
-                                if (row){    
-                                    let content = getPopover(row.propsData)
-                                    return<Popover content={content} title="Условия доставки">
-                                      <div className="schedule-td"></div>
-                                    </Popover>
-                                }
-                            }
-                        }
-                    ],
-                    // responsive: ['xs'],
-                })
-            day1.add(1, 'day');
-        }
-        //@ts-ignore
-        setColumnsAdd(columns)
-    } 
-
     const getTableContent = (data:ScheduleTableContentApiType[]) => {
         let tableContent: any[] =[]
         // let i=0
@@ -219,15 +140,15 @@ export const ScheduleDeliveryContainer: React.FC = () => {
         const checkResult = checkFetchResponse(scheduleCommResponse)
         if (checkResult.loading) return
         if (checkResult.error) {
-            setLoading(false)
+            setLoadingComm(false)
             openNotification('error', 'Ошибка', checkResult.message)
             return
         }
         if (checkResult.data === undefined) return
         //@ts-ignore
         setTableContent(getTableContent(checkResult.data))
-        getColumnsAdd()
-        setLoading(false)
+        // getColumnsAdd()
+        setLoadingComm(false)
     }, [scheduleCommResponse])
 
     useEffect(() => {
@@ -244,42 +165,13 @@ export const ScheduleDeliveryContainer: React.FC = () => {
         setLoadingConditions(false)
     }, [scheduleConditionsResponse])
 
-    const handleSearch = (
-        selectedKeys: string[],
-        confirm: () => void,
-        dataIndex: string
-    ) => {
-        confirm()
-        setSearchText(selectedKeys[0])
-        setSearchedColumn(dataIndex)
-    }
-
-    const handleReset = (clearFilters: () => void) => {
-        clearFilters()
-        setSearchText('')
-    }   
-
-    const getHeightSCroll = (idTbl: string) =>{
-        let divCom= document.getElementById('div-common')
-        let divTbl= document.getElementById(idTbl)
-        let yTblHead = 0
-        let yDivComm = 0
-        if(divTbl){
-            yTblHead = divTbl.getElementsByClassName("ant-table-thead")[0].getBoundingClientRect().bottom  
-        }  
-        if(divCom){
-            yDivComm = divCom.getBoundingClientRect().bottom  
-        }
-        return yDivComm-yTblHead
-    }
-
 
     return (      
         <Fragment>
                 <div id="div-common" className="div-table">
                     <PageHeaderScheduleDeliveryContainer
                         setParametersVisible={setParametersVisible}
-                        refreshTableScheduleCommon={refreshTableScheduleCommon}
+                        refreshTbls={refreshTbls}
                         currentSupplier={currentSupplier}
                         period={period}
                         user={user}
@@ -294,29 +186,14 @@ export const ScheduleDeliveryContainer: React.FC = () => {
                         period={period}
                         stateSchedule={stateSchedule}
                     />
-                    
-                    <Tabs defaultActiveKey="1">
-                        <TabPane tab="ГРАФИК" key="1">
-                            <Spin size="large" spinning={loading} delay={300}>
-                                <TableScheduleForm
-                                    tableContent={tableContent}
-                                    handleSearch={handleSearch}
-                                    handleReset={handleReset}
-                                    columnsAdd={columnsAdd}
-                                    getHeightSCroll={getHeightSCroll}
-                                />
-                            </Spin>
-                        </TabPane>
-                        <TabPane tab="УСЛОВИЯ" key="2">
-                                <TableScheduleConditions
-                                    tableContent={tableConditionsContent}
-                                    handleSearch={handleSearch}
-                                    handleReset={handleReset}
-                                    loading={loadingConditions}
-                                    getHeightSCroll={getHeightSCroll}
-                                />
-                        </TabPane>
-                    </Tabs>
+                    <TabsScheduleDeliveryContainer
+                        tableCommContent={tableContent}
+                        tableConditionsContent={tableConditionsContent}
+                        loadingComm={loadingComm}
+                        loadingConditions={loadingConditions}
+                        period={period}
+
+                    />
                 </div>
         </Fragment>
     )

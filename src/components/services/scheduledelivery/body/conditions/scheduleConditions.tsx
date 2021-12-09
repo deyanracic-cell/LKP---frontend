@@ -1,83 +1,11 @@
 import 'antd/dist/antd.css'
 import './stylesConditions.css'
-import { Button, Input, Space, Table } from 'antd'
-import { SearchOutlined } from '@ant-design/icons'
+import { Table } from 'antd'
 import { IScheduleDeliveryWaresGroup, TableScheduleConditionsFormPropsType } from 'types'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { ConfigProvider } from 'antd'
-import { useEffect, useState } from 'react'
 
 function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
-    let searchInput: any
-
-    const getColumnSearchProps = (dataIndex: string, title: string) => ({
-        // @ts-ignore
-        filterDropdown: ({
-            // @ts-ignore
-            setSelectedKeys,
-            // @ts-ignore
-            selectedKeys,
-            // @ts-ignore
-            confirm,
-            // @ts-ignore
-            clearFilters,
-        }) => (
-            <div className="div-search">
-                <Input
-                    className="input-search"
-                    ref={(node) => {
-                        searchInput = node
-                    }}
-                    placeholder={`Поиск ${title}`}
-                    value={selectedKeys[0]}
-                    onChange={(e) =>
-                        setSelectedKeys(e.target.value ? [e.target.value] : [])
-                    }
-                    onPressEnter={() =>
-                        props.handleSearch(selectedKeys, confirm, dataIndex)
-                    }
-                />
-                <Space>
-                    <Button
-                        className="button-search"
-                        type="primary"
-                        onClick={() =>
-                            props.handleSearch(selectedKeys, confirm, dataIndex)
-                        }
-                        icon={<SearchOutlined />}
-                        size="small"
-                    >
-                        Поиск
-                    </Button>
-                    <Button
-                        className="button-search"
-                        onClick={() => props.handleReset(clearFilters)}
-                        size="small"
-                    >
-                        Сбросить
-                    </Button>
-                </Space>
-            </div>
-        ),
-        filterIcon: (filtered: boolean) => (
-            <SearchOutlined
-                className={filtered ? 'search-outlined' : undefined}
-            />
-        ),
-        //@ts-ignore
-        onFilter: (value: string, record: any) =>
-            record[dataIndex]
-                ? record[dataIndex]
-                      .toString()
-                      .toLowerCase()
-                      .includes(value.toLowerCase())
-                : '',
-        onFilterDropdownVisibleChange: (visible: boolean) => {
-            if (visible) {
-                setTimeout(() => searchInput.select(), 100)
-            }
-        },
-    })
 
     function getColumns() {
         const commonColumns = [
@@ -98,7 +26,7 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
                 },
                 //@ts-ignore
                 // sorter: (a, b) => a.arrFormats.localeCompare(b.shop),
-                ...getColumnSearchProps('arrFormats', 'по форматам'),
+                ...props.getColumnSearchProps('arrFormats', 'по форматам'),
             },
             {
                 title: 'Город',
@@ -114,7 +42,7 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
                         )}
                     </span>
                 },
-                ...getColumnSearchProps('arrCities', 'по городам'),
+                ...props.getColumnSearchProps('arrCities', 'по городам'),
             },
             {
                 title: 'Магазин',
@@ -131,7 +59,7 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
                         )}
                     </span>
                 },
-                ...getColumnSearchProps('arrShops', 'по магазинам'),
+                ...props.getColumnSearchProps('arrShops', 'по магазинам'),
             },
             {
                 title: 'Товарная группа',
@@ -147,7 +75,7 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
                         )}
                     </span>
                 },
-                ...getColumnSearchProps('waresGroups', 'по товарным группам'),
+                // ...props.getColumnSearchProps('waresGroups', 'по товарным группам'),
             },
             {
                 title: 'Производитель',
@@ -163,7 +91,7 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
                         )}
                     </span>
                 },
-                ...getColumnSearchProps('producer', 'по производителям'),
+                // ...props.getColumnSearchProps('producer', 'по производителям'),
             },
             {
                 title: 'Периодичность поставки',
@@ -194,7 +122,7 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
                 width: 100,
                 //@ts-ignore
                 sorter: (a, b) => a.sending.localeCompare(b.sending),
-                ...getColumnSearchProps('sending', 'по способам отправки'),
+                ...props.getColumnSearchProps('sending', 'по способам отправки'),
             },
             {
                 title: 'Срок поставки, дн',
@@ -227,12 +155,6 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
 
         return commonColumns
     }
-    const [scroll, setScroll] = useState(0);
-    
-    useEffect(() => {
-        let hgScroll = props.getHeightSCroll('schedule-conditions-table')  
-        setScroll(hgScroll)
-    })
     
     const columns = getColumns()
 
@@ -246,10 +168,8 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
                 dataSource={props.tableContent}
                 bordered
                 size={"small"}
-                // pagination={{ position: ['bottomRight'], responsive: true }}
                 pagination={false}
-                scroll={{ x: 'max-content', y: scroll }} 
-                // scroll={{ y: scroll }} 
+                scroll={{ x: 'max-content', y: props.scroll }} 
                 rowClassName={(record, index) =>
                     index % 2 === 0 ? 'table-row-light' : 'table-row-dark'
                 }

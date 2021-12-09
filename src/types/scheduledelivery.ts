@@ -36,7 +36,7 @@ export interface IScheduleDelivery {
 
 export type PageHeaderScheduleDeliveryFormPropsType = {
     setParametersVisible: (visible: boolean) => void
-    refreshTableScheduleCommon: () => void
+    refreshTbls: () => void
     user: IUser
     handleChangeTagsPeriod: any
     selectedTags: any
@@ -44,7 +44,7 @@ export type PageHeaderScheduleDeliveryFormPropsType = {
 
 export type PageHeaderScheduleDeliveryContainerPropsType = {
     setParametersVisible: (visible: boolean) => void
-    refreshTableScheduleCommon: () => void
+    refreshTbls: () => void
     currentSupplier: ISupplier
     // status: StatusType
     period: PeriodScheduleType
@@ -61,7 +61,14 @@ export type ParamsScheduleDeliveryContainerPropsType = {
     citiesParamsValue: any
     setCitiesParamsValue: (value: any) => void
 }
-
+export type TabsScheduleDeliveryContainerPropsType = {
+    tableCommContent: ScheduleTableContentType[]
+    tableConditionsContent: ScheduleTableContentType[]
+    // columnsAddComm: any
+    loadingComm: boolean
+    loadingConditions: boolean
+    period: PeriodScheduleType
+}
 
 export type ParamsScheduleDeliveryFormPropsType = {
     form: FormInstance<any>
@@ -102,28 +109,36 @@ export type ScheduleTableContentType = {
 export type TableScheduleFormPropsType = {
     tableContent: ScheduleTableContentType[]
     columnsAdd: any
-    handleSearch: (
-        selectedKeys: string[],
-        confirm: () => void,
-        dataIndex: string
-    ) => void
-    handleReset: (clearFilters: () => void) => void
     getHeightSCroll:(idTbl:string)=>number
+    loading: boolean
+    getColumnSearchProps: any
+    scroll: number
+}
+
+
+export type TableScheduleFormContainerPropsType = {
+    tableContent: ScheduleTableContentType[]
+    getHeightSCroll:(idTbl:string)=>number
+    loading: boolean
+    getColumnSearchProps: any
+    period: PeriodScheduleType
+}
+
+
+export type TableScheduleCondContainerPropsType = {
+    tableContent: ScheduleTableContentType[]
+    getHeightSCroll:(idTbl:string)=>number
+    loading: boolean
+    getColumnSearchProps: any
 }
 
 
 export type TableScheduleConditionsFormPropsType = {
     tableContent: ScheduleTableContentType[]
-    // columnsAdd: any
-    handleSearch: (
-        selectedKeys: string[],
-        confirm: () => void,
-        dataIndex: string
-    ) => void
-    handleReset: (clearFilters: () => void) => void
     loading: boolean
     getHeightSCroll:(idTbl:string)=>number
-    // myRef: any
+    getColumnSearchProps: any
+    scroll: number
 }
 
 
@@ -134,7 +149,10 @@ export type ScheduleConditionsPropsType = {
         confirm: () => void,
         dataIndex: string
     ) => void
-    handleReset: (clearFilters: () => void) => void
+    handleReset: (
+        clearFilters: () => void,
+        confirm: () => void
+        ) => void
     loadingConditions: boolean
     // myRef: any
 }

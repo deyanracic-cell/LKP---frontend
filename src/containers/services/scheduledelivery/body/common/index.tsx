@@ -1,0 +1,106 @@
+import { Fragment, useEffect, useState} from 'react'
+import { Popover} from 'antd'
+import TableScheduleForm from 'components/services/scheduledelivery/body/common'
+import {  IScheduleDeliveryComm, IScheduleDeliveryPropsData, IScheduleDeliveryWaresGroup, TableScheduleFormContainerPropsType } from 'types'
+import moment from 'moment'
+export function TableScheduleFormContainer (
+    props: TableScheduleFormContainerPropsType
+    ) {
+    const [columnsAdd, setColumnsAdd] = useState([])
+    const [scroll, setScroll] = useState(0)
+
+    useEffect(() => {
+        getColumnsAdd()
+    }, [props.tableContent])
+    
+    useEffect(() => {
+        let hgScroll = props.getHeightSCroll('schedule-table')       
+        setScroll(hgScroll)
+    })
+
+    const getPopover = (arr:IScheduleDeliveryPropsData[]) =>{
+        let frf= <div style={{maxHeight:500, overflowY:'auto'}}>
+            {arr.map(function(el: IScheduleDeliveryPropsData)
+                {
+                    let momentDate= moment(el.dateOrder, 'YYYY-MM-DD').format('DD.MM')
+                    let props = <Fragment><b>Заказ {momentDate} до {el.timeOrder}</b><br/>
+                    <u>Способ отправки:</u> {el.sending}<br/>
+                    <u>Товарные группы: </u><br/>
+                    {el.waresGroups.map((wg: IScheduleDeliveryWaresGroup) =>(<span>{wg.value} <br/></span>))}
+                    <u>Производители: </u><br/>
+                    {el.producers.map((pr) =>(<span>{pr.value} <br/></span>))}
+                    </Fragment>
+                    return props
+                }
+            )}
+        </div>
+        return frf     
+    }
+
+    const getWeekDay = (num: number) => {
+        switch (num){
+            case 1:
+                return 'Пн'
+            case 2:
+                return 'Вт'
+            case 3:
+                return 'Ср'
+            case 4:
+                return 'Чт'
+            case 5:
+                return 'Пт'
+            case 6:
+                return 'Сб'
+            case 7:
+                return 'Вс'
+        }
+    }
+
+    const getColumnsAdd = () => {
+        let columns = []
+        var day1 = props.period.startDate.moment.clone();
+        var day2 = props.period.endDate.moment.clone();
+
+        while(day1 <= day2){
+            columns.push(
+                {
+                    title: day1.format('DD.MM'),
+                    className: "head-dt",
+                    align: 'center',
+                    children: [
+                        {
+                            title: getWeekDay(day1.isoWeekday())?.toUpperCase(),
+                            dataIndex: day1.format('YYYY-MM-DD'),
+                            align: 'center',
+                            className: 'schedule-datetd',
+                            width: 50,
+                            render: (row:IScheduleDeliveryComm) => {
+                                if (row){    
+                                    let content = getPopover(row.propsData)
+                                    return<Popover content={content} title="Условия доставки">
+                                      <div className="schedule-td"></div>
+                                    </Popover>
+                                }
+                            }
+                        }
+                    ],
+                    // responsive: ['xs'],
+                })
+            day1.add(1, 'day');
+        }
+        //@ts-ignore
+        setColumnsAdd(columns)
+    }
+
+    return (        
+            <TableScheduleForm
+                tableContent={props.tableContent}
+                columnsAdd={columnsAdd}
+                getHeightSCroll={props.getHeightSCroll}
+                loading={props.loading}
+                getColumnSearchProps={props.getColumnSearchProps}
+                scroll={scroll}
+            />
+    )
+}
+
