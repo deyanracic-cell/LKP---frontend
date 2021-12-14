@@ -1,15 +1,10 @@
 import React, { useState, useEffect, Fragment } from 'react'
 import PageHeaderScheduleDeliveryContainer from './header'
 import { IRootState } from 'redux/reducers/state'
-import { ScheduleTableContentApiType, 
-    IScheduleDeliveryComm,ScheduleTableConditionsContentApiType, AvailableShops, ScheduleTableConditionsContentType } from 'types'
 import './styles.css'
 import { useDispatch, useSelector } from 'react-redux'
-import { useFetch } from 'hooks'
-import { checkFetchResponse, openNotification } from 'modules/common'
 import ParamsScheduleDeliveryContainer from './params'
-import { SCHEDULE_DELIVERY_TABLE, SCHEDULE_CONDITIONS_TABLE } from 'modules/endpoints'
-import { scheduleDeliveryActions } from 'redux/actions'
+import { scheduleDeliveryActions, userActions } from 'redux/actions'
 import { TabsScheduleDeliveryContainer } from './body'
 export const ScheduleDeliveryContainer: React.FC = () => {
     const dispatch = useDispatch()   
@@ -20,8 +15,6 @@ export const ScheduleDeliveryContainer: React.FC = () => {
         (state: IRootState) => state.user
     )
     const [parametersVisible, setParametersVisible] = useState(false)
-    const [tableContent, setTableContent] = useState([])
-    const [tableConditionsContent, setTableConditionsContent] = useState([])
     const period = useSelector(
         (state: IRootState) => state.schedule.period
         )
@@ -31,140 +24,18 @@ export const ScheduleDeliveryContainer: React.FC = () => {
 
     const [formatsParamsValue, setFormatsParamsValue] = useState(false)
     const [citiesParamsValue, setCitiesParamsValue] = useState(false)
-    // const [citiesParamsValue, setCitiesParamsValue] = useState(stateSchedule.availableCities.map((param) => (param.id)))
-    const [loadingComm, setLoadingComm] = useState(false);
-    const [loadingConditions, setLoadingConditions] = useState(false);
-  
-    const {
-        response: scheduleCommResponse,
-        performFetch: scheduleCommPerformFetch,
-    } = useFetch(SCHEDULE_DELIVERY_TABLE)
-  
-    const {
-        response: scheduleConditionsResponse,
-        performFetch: scheduleConditionsPerformFetch,
-    } = useFetch(SCHEDULE_CONDITIONS_TABLE)
 
     const refreshTbls = () => {
-        refreshTableScheduleCommon()
-        refreshTableScheduleConditions()
+        // refreshTableScheduleCommon()
+        // refreshTableScheduleConditions()
+        dispatch(userActions.setCurrentSupplier(currentSupplier))
     }
-    useEffect(() => {
-        refreshTbls()
-    }, [currentSupplier.id, period, stateSchedule.checkShops])
-
 
     useEffect(() => {
         dispatch(
             scheduleDeliveryActions.getFilterShops(({formats: formatsParamsValue, cities: citiesParamsValue}))
         )
     }, [formatsParamsValue, citiesParamsValue, dispatch])
-
-    const refreshTableScheduleCommon = () => {
-        if (user.currentSupplier.id !== '' && stateSchedule.checkShops.length > 0 && period.startDate.moment && period.endDate.moment) {
-            setLoadingComm(true)
-            let t =stateSchedule.checkShops.map((param) => (param.id)).join(',')
-            scheduleCommPerformFetch({
-                parameters: [user.currentSupplier.id, period.startDate.moment.format('DD.MM.YYYY'), period.endDate.moment.format('DD.MM.YYYY'), t],
-            })
-        }
-    }
-
-    const refreshTableScheduleConditions = () => {
-        if (user.currentSupplier.id !== '' && stateSchedule.checkShops.length > 0 && period.startDate.moment && period.endDate.moment) {
-            setLoadingConditions(true)
-            let t =stateSchedule.checkShops.map((param) => (param.id)).join(',')
-            scheduleConditionsPerformFetch({
-                parameters: [user.currentSupplier.id, period.startDate.moment.format('DD.MM.YYYY'), period.endDate.moment.format('DD.MM.YYYY'), t],
-            })
-        }
-    }
-    const getTableContent = (data:ScheduleTableContentApiType[]) => {
-        let tableContent: any[] =[]
-        // let i=0
-        // while(i<10){
-        //     i++
-            data.forEach((element: ScheduleTableContentApiType) => {
-                //@ts-ignore
-                let obj = {
-                    key: element.id,
-                    shop: element.value,
-                }
-                element.scheduleDelivery.forEach((d: IScheduleDeliveryComm) => {
-                    //@ts-ignore
-                        obj[d.date] = d
-                })
-                tableContent.push(obj)
-            })
-        // }
-            return tableContent
-    }
-
-    const getTableConditionsContent = (data:ScheduleTableConditionsContentApiType[]) => {
-        let tableContent: ScheduleTableConditionsContentType[] =[]
-        data.forEach((element: ScheduleTableConditionsContentApiType, index) => {
-            //@ts-ignore
-            let arrShops: string[] = []
-            let arrCities: string[] = []
-            let arrFormats: string[] = []
-            element.shopList.forEach((d: AvailableShops) => {
-                arrShops.push(d.value);
-                if (!arrCities.includes(d.city.value)){
-                    arrCities.push(d.city.value);
-                }
-                if (!arrFormats.includes(d.format.value)){
-                    arrFormats.push(d.format.value);
-                }
-            })            
-            let obj = {
-                key: index,
-                arrShops: arrShops,
-                arrCities: arrCities,
-                arrFormats: arrFormats,
-                waresGroups: element.waresGroups,
-                producers: element.producers.map((p)=> p.value),
-                periodicity: element.periodicity,
-                weekendsOrder: element.weekendsOrder,
-                timeOrder: element.timeOrder,
-                sending: element.sending,
-                countDaysDelivery: element.countDaysDelivery,
-                dayDelivery: element.dayDelivery,
-                weekendsDelivery: element.weekendsDelivery
-            }
-            tableContent.push(obj)
-        })
-        return tableContent
-    }
-
-    useEffect(() => {
-        const checkResult = checkFetchResponse(scheduleCommResponse)
-        if (checkResult.loading) return
-        if (checkResult.error) {
-            setLoadingComm(false)
-            openNotification('error', 'Ошибка', checkResult.message)
-            return
-        }
-        if (checkResult.data === undefined) return
-        //@ts-ignore
-        setTableContent(getTableContent(checkResult.data))
-        // getColumnsAdd()
-        setLoadingComm(false)
-    }, [scheduleCommResponse])
-
-    useEffect(() => {
-        const checkResult = checkFetchResponse(scheduleConditionsResponse)
-        if (checkResult.loading) return
-        if (checkResult.error) {
-            setLoadingConditions(false)
-            openNotification('error', 'Ошибка', checkResult.message)
-            return
-        }
-        if (checkResult.data === undefined) return
-        //@ts-ignore
-        setTableConditionsContent(getTableConditionsContent(checkResult.data))
-        setLoadingConditions(false)
-    }, [scheduleConditionsResponse])
-
 
     return (      
         <Fragment>
@@ -187,12 +58,10 @@ export const ScheduleDeliveryContainer: React.FC = () => {
                         stateSchedule={stateSchedule}
                     />
                     <TabsScheduleDeliveryContainer
-                        tableCommContent={tableContent}
-                        tableConditionsContent={tableConditionsContent}
-                        loadingComm={loadingComm}
-                        loadingConditions={loadingConditions}
                         period={period}
-
+                        currentSupplier={currentSupplier}
+                        user={user}
+                        stateSchedule={stateSchedule}
                     />
                 </div>
         </Fragment>

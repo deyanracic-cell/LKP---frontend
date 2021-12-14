@@ -38,8 +38,6 @@ export type PageHeaderScheduleDeliveryFormPropsType = {
     setParametersVisible: (visible: boolean) => void
     refreshTbls: () => void
     user: IUser
-    handleChangeTagsPeriod: any
-    selectedTags: any
 }
 
 export type PageHeaderScheduleDeliveryContainerPropsType = {
@@ -62,12 +60,10 @@ export type ParamsScheduleDeliveryContainerPropsType = {
     setCitiesParamsValue: (value: any) => void
 }
 export type TabsScheduleDeliveryContainerPropsType = {
-    tableCommContent: ScheduleTableContentType[]
-    tableConditionsContent: ScheduleTableContentType[]
-    // columnsAddComm: any
-    loadingComm: boolean
-    loadingConditions: boolean
     period: PeriodScheduleType
+    currentSupplier: ISupplier
+    user: IUser
+    stateSchedule: IScheduleDelivery  
 }
 
 export type ParamsScheduleDeliveryFormPropsType = {
@@ -75,14 +71,10 @@ export type ParamsScheduleDeliveryFormPropsType = {
     parametersVisible: boolean
     setParametersVisible: (visible: boolean) => void
     applyParameters: () => void
-    // status: { id: string; value: string }
-    // statusList: { id: string; value: string }[]
-    // setNewStatus: Dispatch<SetStateAction<{ id: string; value: string }>>
     setDefaultParameters: () => void
     period: PeriodScheduleType
     datePickerOnChangeHandler: (date: any, dateString: string[]) => void
-    stateSchedule: IScheduleDelivery
-                        
+    stateSchedule: IScheduleDelivery                        
     formatsParamsValue: any
     setFormatsParamsValue: (value: any) => void
     citiesParamsValue: any
@@ -115,21 +107,20 @@ export type TableScheduleFormPropsType = {
     scroll: number
 }
 
-
 export type TableScheduleFormContainerPropsType = {
-    tableContent: ScheduleTableContentType[]
     getHeightSCroll:(idTbl:string)=>number
-    loading: boolean
     getColumnSearchProps: any
     period: PeriodScheduleType
+    user: IUser
+    stateSchedule: IScheduleDelivery 
 }
 
 
 export type TableScheduleCondContainerPropsType = {
-    tableContent: ScheduleTableContentType[]
     getHeightSCroll:(idTbl:string)=>number
-    loading: boolean
     getColumnSearchProps: any
+    user: IUser
+    stateSchedule: IScheduleDelivery 
 }
 
 
@@ -140,7 +131,6 @@ export type TableScheduleConditionsFormPropsType = {
     getColumnSearchProps: any
     scroll: number
 }
-
 
 export type ScheduleConditionsPropsType = {
     tableConditionsContent: ScheduleTableContentType[]
@@ -154,7 +144,6 @@ export type ScheduleConditionsPropsType = {
         confirm: () => void
         ) => void
     loadingConditions: boolean
-    // myRef: any
 }
 
 
@@ -175,9 +164,6 @@ export type IScheduleDeliveryPropsData = {
 
 export type IScheduleDeliveryComm = {
     date: string
-    // date: DateType
-    // activity: boolean
-    // dayOfWeek: string
     propsData: IScheduleDeliveryPropsData[]
 }
 
@@ -268,4 +254,59 @@ export const mapPeriodsSchedule = ()  => {
         } as DateType,
     } as PeriodScheduleType);
     return arr
+}
+
+
+
+    //---------------------------------------------------------
+    //Schedule APPLICATION
+
+export type ScheduleTableApplicationType = {
+    key: number
+    name: string
+    date: string
+    status: {value: string, class: string}
+    fromName: string
+    comment: string
+    statusClass: string
+}
+
+export type ScheduleTableApplicationContentApiType = {
+    name: string
+    date: string
+    status: {id: string, value: string}
+    fromName: {id: string, value: string}
+    comment: string
+}
+
+
+export type TableScheduleAppPropsType = {
+    tableContent: ScheduleTableApplicationType[]
+    getHeightSCroll:(idTbl:string)=>number
+    loading: boolean
+    getColumnSearchProps: any
+    scroll: number    
+    newStartDate: DateType
+    newEndDate: DateType
+    datePickerOnChangeHandler: (date: any, dateString: string[]) => void
+    appStatuses: {id: string, value: string}[]    
+    appFrom: {id: string, value: string}[]    
+    statusParamsValue: string
+    statusOnChange: any
+    fromParamsValue:string
+    fromOnChange: any
+    spinDate: boolean
+    spinStatus: boolean
+    spinFrom: boolean
+
+}
+
+
+export type ScheduleApplicationContainerPropsType = {
+    getHeightSCroll:(idTbl:string)=>number
+    getColumnSearchProps: any
+    period: PeriodScheduleType
+    currentSupplier: ISupplier
+    user: IUser
+    stateSchedule: IScheduleDelivery 
 }

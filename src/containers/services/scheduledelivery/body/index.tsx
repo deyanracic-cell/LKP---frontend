@@ -4,6 +4,7 @@ import { SearchOutlined } from '@ant-design/icons'
 import {  TabsScheduleDeliveryContainerPropsType } from 'types'
 import { TableScheduleFormContainer } from './common'
 import { TableScheduleConditionsContainer } from './conditions'
+import { ScheduleApplicationContainer } from './applications'
 const { TabPane } = Tabs;
 export function TabsScheduleDeliveryContainer (
     props: TabsScheduleDeliveryContainerPropsType
@@ -34,13 +35,18 @@ export function TabsScheduleDeliveryContainer (
         let divTbl= document.getElementById(idTbl)
         let yTblHead = 0
         let yDivComm = 0
+        let yTblFooter = 0
         if(divTbl){
             yTblHead = divTbl.getElementsByClassName("ant-table-thead")[0].getBoundingClientRect().bottom  
+            let tblFooter = divTbl.getElementsByClassName("ant-table-footer")
+            if(tblFooter && tblFooter.length > 0){
+                yTblFooter = tblFooter[0].getBoundingClientRect().height                  
+            } 
         }  
         if(divCom){
             yDivComm = divCom.getBoundingClientRect().bottom  
         }
-        return yDivComm-yTblHead
+        return yDivComm-yTblHead-yTblFooter
     }
     let searchInput: any
 
@@ -118,19 +124,29 @@ export function TabsScheduleDeliveryContainer (
             <Tabs defaultActiveKey="1">
                 <TabPane tab="ГРАФИК" key="1">
                     <TableScheduleFormContainer
-                        tableContent={props.tableCommContent}
                         getHeightSCroll={getHeightSCroll}
-                        loading={props.loadingComm}
                         getColumnSearchProps={getColumnSearchProps}
                         period={props.period}
+                        user={props.user}
+                        stateSchedule={props.stateSchedule}
                     />
                 </TabPane>
                 <TabPane tab="УСЛОВИЯ" key="2">
                     <TableScheduleConditionsContainer
-                        tableContent={props.tableConditionsContent}
-                        loading={props.loadingConditions}
                         getHeightSCroll={getHeightSCroll}
                         getColumnSearchProps={getColumnSearchProps}
+                        user={props.user}
+                        stateSchedule={props.stateSchedule}
+                    />
+                </TabPane>
+                <TabPane tab="ЗАЯВКИ" key="3">
+                    <ScheduleApplicationContainer
+                        getHeightSCroll={getHeightSCroll}
+                        getColumnSearchProps={getColumnSearchProps}
+                        period={props.period}
+                        currentSupplier={props.currentSupplier}
+                        user={props.user}
+                        stateSchedule={props.stateSchedule}
                     />
                 </TabPane>
             </Tabs>

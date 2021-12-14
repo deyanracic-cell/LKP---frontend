@@ -1,0 +1,17 @@
+
+.expects{
+    background: #828282 !important;
+    color: white;
+}
+.in-work{
+    background: #25A4FF !important;
+    color: white;
+}
+.ok{
+    background: #19BB4F !important;
+    color: white;
+}
+.error{
+    background: #DC4B3E !important;
+    color: white;
+}

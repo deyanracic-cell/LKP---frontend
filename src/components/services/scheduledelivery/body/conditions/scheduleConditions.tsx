@@ -1,4 +1,5 @@
 import 'antd/dist/antd.css'
+import '../styles.css'
 import './stylesConditions.css'
 import { Table } from 'antd'
 import { IScheduleDeliveryWaresGroup, TableScheduleConditionsFormPropsType } from 'types'
@@ -11,7 +12,6 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
         const commonColumns = [
             {
                 title: 'Формат магазина',
-                // title: <div>Формат магазина</div>,
                 dataIndex: 'arrFormats',
                 key: 'arrFormats',
                 align: 'left',
@@ -24,8 +24,6 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
                         )}
                     </span>
                 },
-                //@ts-ignore
-                // sorter: (a, b) => a.arrFormats.localeCompare(b.shop),
                 ...props.getColumnSearchProps('arrFormats', 'по форматам'),
             },
             {
@@ -51,7 +49,6 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
                 align: 'left',
                 fixed: 'left',
                 // width: 300,
-                // textWrap : 'word-break' , 
                 render: (arrShops:string[]) => {   
                     return<span>
                         {arrShops.map((i:string) => 
@@ -75,7 +72,6 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
                         )}
                     </span>
                 },
-                // ...props.getColumnSearchProps('waresGroups', 'по товарным группам'),
             },
             {
                 title: 'Производитель',
@@ -91,7 +87,6 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
                         )}
                     </span>
                 },
-                // ...props.getColumnSearchProps('producer', 'по производителям'),
             },
             {
                 title: 'Периодичность поставки',
@@ -144,7 +139,6 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
                 width: 110,
             },
             {
-                // title: <div ref={props.myRef}>Выходные дни для отгрузки</div>,
                 title: 'Выходные дни для отгрузки',
                 dataIndex: 'weekendsDelivery',
                 key: 'weekendsDelivery',

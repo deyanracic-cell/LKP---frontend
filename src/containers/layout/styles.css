@@ -26,3 +26,23 @@
     width: 0.1em;
     box-shadow: 0.2em 0.2em 4px rgba(0, 0, 0, 0.25);
 }
+
+button.green{
+    background: var(--COLOR_GREEN_BUTTON) !important;
+    color: white !important;
+}
+
+button.primary{
+    background: var(--COLOR_PRIMARY_BUTTON) !important;
+    color: white !important;
+}
+
+button.red{
+    background: var(--COLOR_RED_BUTTON) !important;
+    color: white !important;
+}
+.ant-select-item-option-selected:not(.ant-select-item-option-disabled){
+    background: var(--COLOR_SELECTED_ITEMS) !important;
+    color: white !important;
+}
+

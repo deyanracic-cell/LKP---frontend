@@ -1,0 +1,120 @@
+import 'antd/dist/antd.css'
+import '../styles.css'
+import './styles.css'
+import { Button, Col, DatePicker, Row, Select, Spin, Table, Tag } from 'antd'
+import {  TableScheduleAppPropsType } from 'types'
+import ruRU from 'antd/lib/locale-provider/ru_RU'
+import { ConfigProvider } from 'antd'
+import locale from 'antd/es/date-picker/locale/ru_RU'
+import { Fragment } from 'react'
+import { LoadingOutlined } from '@ant-design/icons'
+
+function TableScheduleApplication(props: TableScheduleAppPropsType) {
+    const { Option } = Select;
+    const antIcon = <LoadingOutlined style={{ fontSize: 16 }} spin />;
+
+    function getColumns() {
+        const commonColumns = [
+            {
+                title: 'Наименование',
+                dataIndex: 'name',
+                key: 'name',
+                align: 'left',
+                //@ts-ignore
+                sorter: (a, b) => a.name.localeCompare(b.name),
+                ...props.getColumnSearchProps('name', 'Заявок'),
+            },
+            {
+                title: <Fragment>
+                        <DatePicker.RangePicker
+                            className="range-picker"
+                            format="DD.MM.YYYY"
+                            size="small"
+                            style={{width: '90%'}}
+                            locale={locale}
+                            allowClear={false}
+                            onChange={props.datePickerOnChangeHandler}
+                            defaultValue={[props.newStartDate.moment, props.newEndDate.moment]}
+                        />
+                        <Spin style={{marginLeft: '4px'}} indicator={antIcon} spinning={props.spinDate}/>
+                        </Fragment>,
+                dataIndex: 'date',
+                key: 'date',
+                align: 'left',
+            },
+            {
+                title: <Fragment>
+                        <Select
+                            style={{ width: "90%" }}
+                            placeholder="Статус"
+                            size="small"
+                            defaultValue={props.statusParamsValue}
+                            onChange={props.statusOnChange}
+                            >
+                                <Option value="None">Все статусы</Option>
+                                {props.appStatuses.map((e:{id:string, value:string}) => (
+                                    <Option value={e.id}>{e.value}</Option>
+                                ))}
+                            </Select>
+                            <Spin style={{marginLeft: '4px'}} indicator={antIcon} spinning={props.spinStatus}/>
+                        </Fragment>,
+                dataIndex: 'status',
+                key: 'status',
+                align: 'left',
+                render: (status:{value: string, class: string}) => {
+                    return <Tag className={status.class}>{status.value}</Tag>
+                },
+            },
+            {
+                title: <Fragment>
+                        <Select
+                            style={{ width: "90%" }}
+                            placeholder="Кем создано"
+                            size="small"
+                            defaultValue={props.fromParamsValue}
+                            onChange={props.fromOnChange}
+                            >
+                                <Option value="None">Все создатели</Option>
+                                {props.appFrom.map((e:{id:string, value:string}) => (
+                                    <Option value={e.id}>{e.value}</Option>
+                                ))}
+                        </Select>
+                        <Spin style={{marginLeft: '4px'}} indicator={antIcon} spinning={props.spinFrom}/>
+                        </Fragment>,
+                dataIndex: 'fromName',
+                key: 'fromName',
+                align: 'left',
+            },
+            {
+                title: 'Комментарий',
+                dataIndex: 'comment',
+                key: 'comment',
+                align: 'left',
+            },
+        ]
+
+        return commonColumns
+    }
+
+    const columns = getColumns()
+
+    return (
+        <ConfigProvider locale={ruRU}>
+            <Table
+                id="application-table"
+                loading={props.loading}
+                columns={columns}
+                dataSource={props.tableContent}
+                bordered
+                pagination={false}
+                scroll={{y: props.scroll }} 
+                footer={() => <Row justify="end" align="middle">
+                    <Col><Button className="green">Изменить общие правила</Button></Col>
+                    <Col><Button className="primary">Добавить заявку по индивидуальному графику</Button></Col>
+                </Row>}
+            />
+        </ConfigProvider>
+    )
+}
+
+export default TableScheduleApplication

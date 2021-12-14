@@ -1,5 +1,5 @@
 import 'antd/dist/antd.css'
-import './styles.css'
+import '../styles.css'
 import './stylesSchdComm.css'
 import { Table } from 'antd'
 import { TableScheduleFormPropsType } from 'types'
@@ -18,7 +18,6 @@ function TableScheduleForm(props: TableScheduleFormPropsType) {
                 width: 500,
                 //@ts-ignore
                 sorter: (a, b) => a.shop.localeCompare(b.shop),
-                // responsive: ['xs'],
                 ...props.getColumnSearchProps('shop', 'Магазинов'),
             },
             ...props.columnsAdd
@@ -38,9 +37,7 @@ function TableScheduleForm(props: TableScheduleFormPropsType) {
                 columns={columns}
                 dataSource={props.tableContent}
                 bordered
-                // size="small"
                 pagination={false}
-                // pagination={{ position: ['bottomRight'], responsive: true }}
                 scroll={{ x: 'max-content', y: props.scroll }} 
                 rowClassName={(record, index) =>
                     index % 2 === 0 ? 'table-row-light schedule-tr' : 'table-row-dark schedule-tr'
