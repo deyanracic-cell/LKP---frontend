@@ -109,8 +109,8 @@ function TableScheduleApplication(props: TableScheduleAppPropsType) {
                 pagination={false}
                 scroll={{y: props.scroll }} 
                 footer={() => <Row justify="end" align="middle">
-                    <Col><Button className="green">Изменить общие правила</Button></Col>
-                    <Col><Button className="primary">Добавить заявку по индивидуальному графику</Button></Col>
+                    <Col><Button onClick={()=> {props.setCommonModalMode(true); props.setVisible(true)}} className="green">Изменить общие правила</Button></Col>
+                    <Col><Button onClick={()=> {props.setCommonModalMode(false); props.setVisible(true)}} className="primary">Добавить заявку по индивидуальному графику</Button></Col>
                 </Row>}
             />
         </ConfigProvider>

@@ -36,12 +36,16 @@ export const UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_CONFIRM =
 export const COMMON_SEGMENTS = '/comm/core/segments'
 export const UNDERSUPPLY_REPORT = '/api/undersupply/reports/actual_service_level'
 
-export const AVAILABLE_SHOPS = '/comm/available_shops'
+export const AVAILABLE_SHOPS = '/comm/available_wares_groups'
+export const AVAILABLE_WARES_GROUPS = '/comm/available_shops'
+export const AVAILABLE_PRODUCERS = '/comm/available_producers'
+export const AVAILABLE_TEMP_MODE = '/comm/available_temp_mode'
 export const SCHEDULE_DELIVERY_TABLE = '/schedule_delivery/comm'
 export const SCHEDULE_CONDITIONS_TABLE = '/schedule_delivery/conditions'
 export const SCHEDULE_APPLICATIONS_TABLE = '/schedule_delivery/applications'
 export const SCHEDULE_APPLICATIONS_STATUS = '/schedule_delivery/application_status'
 export const SCHEDULE_APPLICATIONS_FROM = '/schedule_delivery/application_from'
+export const SCHEDULE_APPLICATION_ADD = '/schedule_delivery/application_add'
 
 export const ENDPOINTS: IEndpoints = {
     //---------------------------------------------------------
@@ -223,6 +227,21 @@ export const ENDPOINTS: IEndpoints = {
         method: 'GET',
         parameters: ['supplierCode'],
     },
+    [AVAILABLE_WARES_GROUPS]: {
+        uri: '/comm/available_wares_groups',
+        method: 'GET',
+        parameters: ['supplierCode'],
+    },
+    [AVAILABLE_PRODUCERS]: {
+        uri: '/comm/available_producers',
+        method: 'GET',
+        parameters: ['supplierCode'],
+    },
+    [AVAILABLE_TEMP_MODE]: {
+        uri: '/comm/available_temp_mode',
+        method: 'GET',
+        parameters: ['supplierCode'],
+    },
     [SCHEDULE_DELIVERY_TABLE]: {
         uri: '/schedule_delivery/comm',
         method: 'GET',
@@ -248,4 +267,9 @@ export const ENDPOINTS: IEndpoints = {
         method: 'GET',
         parameters: ['supplierCode'],
     },
+    [SCHEDULE_APPLICATION_ADD]: {
+        uri: '/schedule_delivery/application_add',
+        method: 'POST',
+        parameters: [],
+    }
 }

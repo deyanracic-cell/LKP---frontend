@@ -31,6 +31,9 @@ export interface IScheduleDelivery {
     availableFormats: IFormat[]
     filterShops: AvailableShops[]
     checkShops: AvailableShops[]
+    availableProducers: IScheduleDeliveryProducer[]
+    availableWaresGroups: IScheduleDeliveryWaresGroup[]
+    availableTempMode: IScheduleDeliveryTempMode[]
 }
 
 
@@ -153,12 +156,24 @@ export type IScheduleDeliveryWaresGroup = {
 }
 
 
+export type IScheduleDeliveryProducer = {
+    id: string
+    value: string
+}
+
+
+export type IScheduleDeliveryTempMode = {
+    id: string
+    value: string
+}
+
 export type IScheduleDeliveryPropsData = {
     dateOrder: string
     timeOrder: string
     sending: string
     waresGroups: IScheduleDeliveryWaresGroup[]
-    producers: {id: string, value: string}[]
+    producers: IScheduleDeliveryProducer[]
+    tempMode: {id: string, value: string}[]
 }
 
 
@@ -178,7 +193,7 @@ export type ScheduleTableContentApiType = {
 export type ScheduleTableConditionsContentApiType = {
     shopList: AvailableShops[]
     waresGroups: IScheduleDeliveryWaresGroup[]
-    producers: {id: string, value: string}[]
+    producers: IScheduleDeliveryProducer[]
     periodicity: string
     weekendsOrder: string
     timeOrder: TimeRanges
@@ -186,6 +201,7 @@ export type ScheduleTableConditionsContentApiType = {
     countDaysDelivery: number
     dayDelivery: string
     weekendsDelivery: string
+    tempMode: {id: string, value: string}[]
 }
 
 export type ScheduleTableConditionsContentType = {
@@ -202,6 +218,7 @@ export type ScheduleTableConditionsContentType = {
     countDaysDelivery: number
     dayDelivery: string
     weekendsDelivery: string
+    tempMode: string[]
 }
 
 export enum PeriodsSchedule {
@@ -270,7 +287,6 @@ export type ScheduleTableApplicationType = {
     comment: string
     statusClass: string
 }
-
 export type ScheduleTableApplicationContentApiType = {
     name: string
     date: string
@@ -278,7 +294,6 @@ export type ScheduleTableApplicationContentApiType = {
     fromName: {id: string, value: string}
     comment: string
 }
-
 
 export type TableScheduleAppPropsType = {
     tableContent: ScheduleTableApplicationType[]
@@ -298,9 +313,10 @@ export type TableScheduleAppPropsType = {
     spinDate: boolean
     spinStatus: boolean
     spinFrom: boolean
+    setVisible: (visible: boolean) => void
+    setCommonModalMode: (visible: boolean) => void
 
 }
-
 
 export type ScheduleApplicationContainerPropsType = {
     getHeightSCroll:(idTbl:string)=>number
@@ -309,4 +325,37 @@ export type ScheduleApplicationContainerPropsType = {
     currentSupplier: ISupplier
     user: IUser
     stateSchedule: IScheduleDelivery 
+}
+
+export type ModalChangeApplicationContainerPropsType = {
+    visible: boolean
+    setVisible: (visible: boolean) => void
+    commonModalMode: boolean
+    // setParametersVisible: (visible: boolean) => void
+    stateSchedule: IScheduleDelivery     
+    currentSupplier: ISupplier                   
+    // formatsParamsValue: any
+    // setFormatsParamsValue: (value: any) => void
+    // citiesParamsValue: any
+    // setCitiesParamsValue: (value: any) => void
+}
+
+export type ModalChangeApplicationFormPropsType = {
+    visible: boolean
+    upsertLoad: boolean
+    form: FormInstance<any>
+    setVisible: (visible: boolean) => void
+    applyParameters: () => void
+    setDefaultParameters: () => void
+    stateSchedule: IScheduleDelivery                        
+    formatsParamsValue: any
+    setFormatsParamsValue: (value: any) => void
+    citiesParamsValue: any
+    setCitiesParamsValue: (value: any) => void
+    setCheckShopsValue: (value: any) => void
+
+    filterShops: AvailableShops[]
+    newChkShops:string[]
+    commanModalMode: boolean
+
 }

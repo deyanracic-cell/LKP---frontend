@@ -74,6 +74,21 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
                 },
             },
             {
+                title: 'Температурный режим',
+                dataIndex: 'tempMode',
+                key: 'tempMode',
+                align: 'left',
+                width: 130,
+                //@ts-ignore
+                render: (tempMode:string[]) => {   
+                    return<span>
+                        {tempMode.map((i:string) => 
+                        <span key={i}>{i} <br/></span>
+                        )}
+                    </span>
+                },
+            },
+            {
                 title: 'Производитель',
                 dataIndex: 'producers',
                 key: 'producers',

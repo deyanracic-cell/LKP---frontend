@@ -59,7 +59,8 @@ export function TableScheduleConditionsContainer (
                 sending: element.sending,
                 countDaysDelivery: element.countDaysDelivery,
                 dayDelivery: element.dayDelivery,
-                weekendsDelivery: element.weekendsDelivery
+                weekendsDelivery: element.weekendsDelivery,
+                tempMode: element.tempMode.map((p)=> p.value)
             }
             tableContent.push(obj)
         })

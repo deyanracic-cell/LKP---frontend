@@ -1,7 +1,7 @@
 import {
     IScheduleDelivery,
     AvailableShops, ICity, IFormat,
-    PeriodsSchedule, mapPeriodsSchedule
+    PeriodsSchedule, mapPeriodsSchedule, IScheduleDeliveryWaresGroup, IScheduleDeliveryProducer, IScheduleDeliveryTempMode
 } from 'types'
 
 import { ScheduleDeliveryActionsType, SCHEDULE_DELIVERY_ACTIONS } from 'redux/actions'
@@ -13,7 +13,10 @@ const initialState: IScheduleDelivery = {
     availableCities: [] as ICity[],
     availableFormats: [] as IFormat[],
     filterShops: [] as AvailableShops[],
-    checkShops: [] as AvailableShops[]
+    checkShops: [] as AvailableShops[],
+    availableProducers: [] as IScheduleDeliveryProducer[],
+    availableWaresGroups: [] as IScheduleDeliveryWaresGroup[],
+    availableTempMode: [] as IScheduleDeliveryTempMode[]
 }
 
 export type InitialStateType = typeof initialState
@@ -52,6 +55,21 @@ export const scheduleReducer = (
             return {
                 ...state,
                 checkShops: action.payload,
+            }
+        case SCHEDULE_DELIVERY_ACTIONS.LOAD_AVAILABLE_PRODUCERS:
+            return {
+                ...state,
+                availableProducers: action.payload,
+            }
+        case SCHEDULE_DELIVERY_ACTIONS.LOAD_AVAILABLE_WARES_GROUPS:
+            return {
+                ...state,
+                availableWaresGroups: action.payload,
+            }
+        case SCHEDULE_DELIVERY_ACTIONS.LOAD_AVAILABLE_TEMP_MODE:
+            return {
+                ...state,
+                availableTempMode: action.payload,
             }
         default:
             return state

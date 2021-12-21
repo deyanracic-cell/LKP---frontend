@@ -9,6 +9,7 @@ import { scheduleDeliveryActions } from 'redux/actions'
 import { SCHEDULE_DELIVERY_TABLE } from 'modules/endpoints'
 import { useFetch } from 'hooks'
 import { checkFetchResponse, openNotification } from 'modules/common'
+import { getWeekDay } from 'modules/weeksday'
 export function TableScheduleFormContainer (
     props: TableScheduleFormContainerPropsType
     ) {
@@ -72,10 +73,6 @@ export function TableScheduleFormContainer (
         setLoadingComm(false)
     }, [scheduleCommResponse])
 
-
-    // useEffect(() => {
-    //     getColumnsAdd()
-    // }, [props.tableContent])
     
     useEffect(() => {
         let hgScroll = props.getHeightSCroll('schedule-table')       
@@ -94,9 +91,11 @@ export function TableScheduleFormContainer (
         let frf= <div style={{maxHeight:500, overflowY:'auto'}}>
             {arr.map(function(el: IScheduleDeliveryPropsData)
                 {
-                    let momentDate= moment(el.dateOrder, 'YYYY-MM-DD').format('DD.MM')
+                    let momentDate= el.dateOrder !== '' ? moment(el.dateOrder, 'YYYY-MM-DD').format('DD.MM') : ''
                     let props = <Fragment><b>Заказ {momentDate} до {el.timeOrder}</b><br/>
                     <u>Способ отправки:</u> {el.sending}<br/>
+                    <u>Температурные режимы: </u><br/>
+                    {el.tempMode.map((tm) =>(<span>{tm.value} <br/></span>))}
                     <u>Товарные группы: </u><br/>
                     {el.waresGroups.map((wg: IScheduleDeliveryWaresGroup) =>(<span>{wg.value} <br/></span>))}
                     <u>Производители: </u><br/>
@@ -107,27 +106,7 @@ export function TableScheduleFormContainer (
             )}
         </div>
         return frf     
-    }
-
-    const getWeekDay = (num: number) => {
-        switch (num){
-            case 1:
-                return 'Пн'
-            case 2:
-                return 'Вт'
-            case 3:
-                return 'Ср'
-            case 4:
-                return 'Чт'
-            case 5:
-                return 'Пт'
-            case 6:
-                return 'Сб'
-            case 7:
-                return 'Вс'
-        }
-    }
-    
+    }    
 
     const getColumnsAdd = () => {
         let columns :any = []

@@ -1,6 +1,6 @@
 import { InferActionsTypes } from 'redux/store'
 import {
-    PeriodScheduleType, AvailableShops, ISupplier, ICity, IFormat
+    PeriodScheduleType, AvailableShops, ISupplier, ICity, IFormat, IScheduleDeliveryProducer, IScheduleDeliveryWaresGroup, IScheduleDeliveryTempMode
 } from 'types'
 
 export enum SCHEDULE_DELIVERY_ACTIONS {
@@ -13,6 +13,14 @@ export enum SCHEDULE_DELIVERY_ACTIONS {
     FILTER_SHOPS = 'LKP/SCHEDULE_DELIVERY/FILTER_SHOPS',
     LOAD_FILTER_SHOPS = 'LKP/SCHEDULE_DELIVERY/LOAD_FILTER_SHOPS',
     LOAD_CHECK_SHOPS = 'LKP/SCHEDULE_DELIVERY/LOAD_CHECK_SHOPS',
+
+    AVAILABLE_PRODUCERS = 'LKP/SCHEDULE_DELIVERY/AVAILABLE_PRODUCERS',
+    LOAD_AVAILABLE_PRODUCERS = 'LKP/SCHEDULE_DELIVERY/LOAD_AVAILABLE_PRODUCERS',
+    AVAILABLE_WARES_GROUPS = 'LKP/SCHEDULE_DELIVERY/AVAILABLE_WARES_GROUPS',
+    LOAD_AVAILABLE_WARES_GROUPS = 'LKP/SCHEDULE_DELIVERY/LOAD_AVAILABLE_WARES_GROUPS',
+
+    AVAILABLE_TEMP_MODE = 'LKP/SCHEDULE_DELIVERY/AVAILABLE_TEMP_MODE',
+    LOAD_AVAILABLE_TEMP_MODE = 'LKP/SCHEDULE_DELIVERY/LOAD_AVAILABLE_TEMP_MODE',
 }
 
 export const scheduleDeliveryActions = {
@@ -54,6 +62,39 @@ export const scheduleDeliveryActions = {
     loadCheckShops: (payload: AvailableShops[]) =>
         ({
             type: SCHEDULE_DELIVERY_ACTIONS.LOAD_CHECK_SHOPS,
+            payload,
+        } as const),
+
+    getAvailableProducers: (payload: ISupplier) =>
+        ({
+            type: SCHEDULE_DELIVERY_ACTIONS.AVAILABLE_PRODUCERS,
+            payload,
+        } as const),
+    loadAvailableProducers: (payload: IScheduleDeliveryProducer[]) =>
+        ({
+            type: SCHEDULE_DELIVERY_ACTIONS.LOAD_AVAILABLE_PRODUCERS,
+            payload,
+        } as const),
+
+    getAvailableWaresGroups: (payload: ISupplier) =>
+        ({
+            type: SCHEDULE_DELIVERY_ACTIONS.AVAILABLE_WARES_GROUPS,
+            payload,
+        } as const),
+    loadAvailableWaresGroups: (payload: IScheduleDeliveryWaresGroup[]) =>
+        ({
+            type: SCHEDULE_DELIVERY_ACTIONS.LOAD_AVAILABLE_WARES_GROUPS,
+            payload,
+        } as const),
+
+    getAvailableTempMode: (payload: ISupplier) =>
+        ({
+            type: SCHEDULE_DELIVERY_ACTIONS.AVAILABLE_TEMP_MODE,
+            payload,
+        } as const),
+    loadAvailableTempMode: (payload: IScheduleDeliveryTempMode[]) =>
+        ({
+            type: SCHEDULE_DELIVERY_ACTIONS.LOAD_AVAILABLE_TEMP_MODE,
             payload,
         } as const),
 }

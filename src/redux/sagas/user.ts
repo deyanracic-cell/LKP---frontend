@@ -5,12 +5,19 @@ import { SetUserActionType, ISupplier, SetUserCurrentSupplierActionType, IUser }
 
 function* SetCurrentSupplier(action: SetUserCurrentSupplierActionType) {
     yield put(scheduleDeliveryActions.getAvailableShops(action.payload as ISupplier))
+    yield put(scheduleDeliveryActions.getAvailableProducers(action.payload as ISupplier))
+    yield put(scheduleDeliveryActions.getAvailableWaresGroups(action.payload as ISupplier))
+    yield put(scheduleDeliveryActions.getAvailableTempMode(action.payload as ISupplier))
 }
 
 function* SetUser(action: SetUserActionType) {
     let user = action.payload as IUser
-    if (user.currentSupplier.id !== '')
+    if (user.currentSupplier.id !== ''){
         yield put(scheduleDeliveryActions.getAvailableShops(user.currentSupplier))
+        yield put(scheduleDeliveryActions.getAvailableProducers(user.currentSupplier))
+        yield put(scheduleDeliveryActions.getAvailableWaresGroups(user.currentSupplier))
+        yield put(scheduleDeliveryActions.getAvailableTempMode(user.currentSupplier))
+    }
 }
 
 export default function* watchCommon() {

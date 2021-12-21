@@ -7,12 +7,24 @@ import {ISupplier,
 } from 'types'
 import { message } from 'antd'
 import { IRootState } from 'redux/reducers/state'
-import { AVAILABLE_SHOPS } from 'modules/endpoints'
+import { AVAILABLE_PRODUCERS, AVAILABLE_SHOPS, AVAILABLE_TEMP_MODE, AVAILABLE_WARES_GROUPS } from 'modules/endpoints'
 
 const getSchedule = (state: IRootState) => state.schedule;
 
-const getAvailable = (payload: ISupplier) => {
+const getAvailableShops = (payload: ISupplier) => {
     return api.fetch(AVAILABLE_SHOPS, [payload.id])
+}
+
+const getAvailableProducers = (payload: ISupplier) => {
+    return api.fetch(AVAILABLE_PRODUCERS, [payload.id])
+}
+
+const getAvailableTempMode = (payload: ISupplier) => {
+    return api.fetch(AVAILABLE_TEMP_MODE, [payload.id])
+}
+
+const getAvailableWaresGroups = (payload: ISupplier) => {
+    return api.fetch(AVAILABLE_WARES_GROUPS, [payload.id])
 }
 
 const getAvailableCitiesContent = (data: AvailableShops[]) => {
@@ -62,7 +74,7 @@ const getAvailableFormatsContent = (data: AvailableShops[]) => {
 
 function* GetAvailableShops(action: ScheduleDeliveryActionsType) {
     try {    
-        const { resultCode, messages, data } = yield call(getAvailable as any, action.payload)        
+        const { resultCode, messages, data } = yield call(getAvailableShops as any, action.payload)        
         if (resultCode === 1) {
             message.error('Ошибка при загрузке доступных магазинов: ' + messages[0], 4)
             return
@@ -72,6 +84,47 @@ function* GetAvailableShops(action: ScheduleDeliveryActionsType) {
         yield put(scheduleDeliveryActions.loadAvailableFormats(getAvailableFormatsContent(data)))
         yield put(scheduleDeliveryActions.loadFilterShops((data)))
         yield put(scheduleDeliveryActions.loadCheckShops((data)))
+    } catch (error) {
+        alert(`Error: ${error}`)
+    }
+}
+
+
+function* GetAvailableProducers(action: ScheduleDeliveryActionsType) {
+    try {    
+        const { resultCode, messages, data } = yield call(getAvailableProducers as any, action.payload)        
+        if (resultCode === 1) {
+            message.error('Ошибка при загрузке доступных производителей: ' + messages[0], 4)
+            return
+        }
+        yield put(scheduleDeliveryActions.loadAvailableProducers((data)))
+    } catch (error) {
+        alert(`Error: ${error}`)
+    }
+}
+
+
+function* GetAvailableTempMode(action: ScheduleDeliveryActionsType) {
+    try {    
+        const { resultCode, messages, data } = yield call(getAvailableTempMode as any, action.payload)        
+        if (resultCode === 1) {
+            message.error('Ошибка при загрузке доступных температурных режимов: ' + messages[0], 4)
+            return
+        }
+        yield put(scheduleDeliveryActions.loadAvailableTempMode((data)))
+    } catch (error) {
+        alert(`Error: ${error}`)
+    }
+}
+
+function* GetAvailableWaresGroups(action: ScheduleDeliveryActionsType) {
+    try {    
+        const { resultCode, messages, data } = yield call(getAvailableWaresGroups as any, action.payload)        
+        if (resultCode === 1) {
+            message.error('Ошибка при загрузке доступных товарных групп: ' + messages[0], 4)
+            return
+        }
+        yield put(scheduleDeliveryActions.loadAvailableWaresGroups((data)))
     } catch (error) {
         alert(`Error: ${error}`)
     }
@@ -97,4 +150,7 @@ function* GetFilterShops(action: ScheduleDeliveryActionsType) {
 export default function* watchScheduleDelivery() {
     yield takeLatest(SCHEDULE_DELIVERY_ACTIONS.FILTER_SHOPS, GetFilterShops)
     yield takeLatest(SCHEDULE_DELIVERY_ACTIONS.AVAILABLE_SHOPS, GetAvailableShops)
+    yield takeLatest(SCHEDULE_DELIVERY_ACTIONS.AVAILABLE_PRODUCERS, GetAvailableProducers)
+    yield takeLatest(SCHEDULE_DELIVERY_ACTIONS.AVAILABLE_WARES_GROUPS, GetAvailableWaresGroups)
+    yield takeLatest(SCHEDULE_DELIVERY_ACTIONS.AVAILABLE_TEMP_MODE, GetAvailableTempMode)
 }
