@@ -46,6 +46,7 @@ export const SCHEDULE_APPLICATIONS_TABLE = '/schedule_delivery/applications'
 export const SCHEDULE_APPLICATIONS_STATUS = '/schedule_delivery/application_status'
 export const SCHEDULE_APPLICATIONS_FROM = '/schedule_delivery/application_from'
 export const SCHEDULE_APPLICATION_ADD = '/schedule_delivery/application_add'
+export const SCHEDULE_APPLICATIONS_SENDING = '/schedule_delivery/application_sending'
 
 export const ENDPOINTS: IEndpoints = {
     //---------------------------------------------------------
@@ -271,5 +272,10 @@ export const ENDPOINTS: IEndpoints = {
         uri: '/schedule_delivery/application_add',
         method: 'POST',
         parameters: [],
-    }
+    },
+    [SCHEDULE_APPLICATIONS_SENDING]: {
+        uri: '/schedule_delivery/application_sending',
+        method: 'GET',
+        parameters: ['supplierCode'],
+    },
 }

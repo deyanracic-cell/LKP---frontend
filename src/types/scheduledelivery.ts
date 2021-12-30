@@ -124,6 +124,7 @@ export type TableScheduleCondContainerPropsType = {
     getColumnSearchProps: any
     user: IUser
     stateSchedule: IScheduleDelivery 
+    editScheduleDelivery: (row:ScheduleTableConditionsContentType) => void
 }
 
 
@@ -133,6 +134,7 @@ export type TableScheduleConditionsFormPropsType = {
     getHeightSCroll:(idTbl:string)=>number
     getColumnSearchProps: any
     scroll: number
+    editScheduleDelivery: (row:ScheduleTableConditionsContentType) => void
 }
 
 export type ScheduleConditionsPropsType = {
@@ -170,7 +172,7 @@ export type IScheduleDeliveryTempMode = {
 export type IScheduleDeliveryPropsData = {
     dateOrder: string
     timeOrder: string
-    sending: string
+    sending: {id: string, value: string}
     waresGroups: IScheduleDeliveryWaresGroup[]
     producers: IScheduleDeliveryProducer[]
     tempMode: {id: string, value: string}[]
@@ -195,9 +197,10 @@ export type ScheduleTableConditionsContentApiType = {
     waresGroups: IScheduleDeliveryWaresGroup[]
     producers: IScheduleDeliveryProducer[]
     periodicity: string
+    periodicityValue: {number: number, even: number}
     weekendsOrder: string
-    timeOrder: TimeRanges
-    sending: string
+    timeOrder: string
+    sending: {id: string, value: string}
     countDaysDelivery: number
     dayDelivery: string
     weekendsDelivery: string
@@ -210,15 +213,20 @@ export type ScheduleTableConditionsContentType = {
     arrCities: string[]
     arrFormats: string[]
     waresGroups: IScheduleDeliveryWaresGroup[]
-    producers: string[]
+    producers: IScheduleDeliveryProducer[]
     periodicity: string
+    periodicityValue: {number: number, even: number}
     weekendsOrder: string
-    timeOrder: TimeRanges
-    sending: string
+    timeOrder: string
+    sending: {id: string, value: string}
+    sendingValue: string
     countDaysDelivery: number
     dayDelivery: string
     weekendsDelivery: string
-    tempMode: string[]
+    tempMode: {id: string, value: string}[]
+    arrObjCities: ICity[],
+    arrObjFormats: IFormat[],
+    shopList: AvailableShops[]
 }
 
 export enum PeriodsSchedule {
@@ -262,8 +270,8 @@ export const mapPeriodsSchedule = ()  => {
     } as PeriodScheduleType);
     arr.set(PeriodsSchedule.test,{
         startDate: {
-            moment: moment().add(-1, 'month'),
-            dateString: moment().add(-1, 'month').format('DD-MM-YYYY'),
+            moment: moment().add(-2, 'month'),
+            dateString: moment().add(-2, 'month').format('DD-MM-YYYY'),
         } as DateType,
         endDate: {
             moment: moment(),
@@ -325,19 +333,18 @@ export type ScheduleApplicationContainerPropsType = {
     currentSupplier: ISupplier
     user: IUser
     stateSchedule: IScheduleDelivery 
+    visibleModalChg: boolean
+    setVisibleModalChg: (visible: boolean) => void
+    setCommonModalMode: (visible: boolean) => void
 }
 
 export type ModalChangeApplicationContainerPropsType = {
     visible: boolean
     setVisible: (visible: boolean) => void
     commonModalMode: boolean
-    // setParametersVisible: (visible: boolean) => void
     stateSchedule: IScheduleDelivery     
-    currentSupplier: ISupplier                   
-    // formatsParamsValue: any
-    // setFormatsParamsValue: (value: any) => void
-    // citiesParamsValue: any
-    // setCitiesParamsValue: (value: any) => void
+    currentSupplier: ISupplier 
+    initialModalValue: any
 }
 
 export type ModalChangeApplicationFormPropsType = {
@@ -352,10 +359,10 @@ export type ModalChangeApplicationFormPropsType = {
     setFormatsParamsValue: (value: any) => void
     citiesParamsValue: any
     setCitiesParamsValue: (value: any) => void
-    setCheckShopsValue: (value: any) => void
-
     filterShops: AvailableShops[]
-    newChkShops:string[]
     commanModalMode: boolean
+    sending: {id: string, value: string}[]  
+    needEvenWeek: boolean
+    setNeedEvenWeek: (visible: boolean) => void
 
 }

@@ -93,7 +93,7 @@ export function TableScheduleFormContainer (
                 {
                     let momentDate= el.dateOrder !== '' ? moment(el.dateOrder, 'YYYY-MM-DD').format('DD.MM') : ''
                     let props = <Fragment><b>Заказ {momentDate} до {el.timeOrder}</b><br/>
-                    <u>Способ отправки:</u> {el.sending}<br/>
+                    <u>Способ отправки:</u> {el.sending.value}<br/>
                     <u>Температурные режимы: </u><br/>
                     {el.tempMode.map((tm) =>(<span>{tm.value} <br/></span>))}
                     <u>Товарные группы: </u><br/>

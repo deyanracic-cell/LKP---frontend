@@ -1,6 +1,6 @@
 import 'antd/dist/antd.css'
 import '../styles.css'
-import { Button, Form, Input, Modal, Select, Spin, TimePicker} from 'antd'
+import { Button, Form, Input, Modal, Radio, Select, Spin, TimePicker} from 'antd'
 import {  ModalChangeApplicationFormPropsType } from 'types'
 import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button_ok_white.svg'
 import { ReactComponent as ButtonCancelWhiteIcon } from 'icons/button_cancel_white.svg'
@@ -9,6 +9,7 @@ import { arrWeeksDay } from 'modules/weeksday'
 import { Fragment } from 'react'
 
 const { Option } = Select
+const { TextArea } = Input
 const weeksday = arrWeeksDay()
 
 export default function ModalChangeApplicationForm(props: ModalChangeApplicationFormPropsType) {
@@ -16,6 +17,10 @@ export default function ModalChangeApplicationForm(props: ModalChangeApplication
         <Modal
             className="modal"
             width="700px"
+            centered
+            keyboard={false}
+            maskClosable={false}
+            getContainer={false}
             title={props.commanModalMode ? "Добавить общий график  поставки" : "Добавить график  поставки на индивидуальных условиях"}
             visible={props.visible}
             onCancel={() => {
@@ -30,11 +35,16 @@ export default function ModalChangeApplicationForm(props: ModalChangeApplication
                             props.setDefaultParameters()
                         }}
                     ><ButtonCancelWhiteIcon /><span style={{verticalAlign: "text-bottom", marginLeft:"10px"}}>Отмена</span></Button>
+                    <Button className="primary"
+                        onClick={() => {
+                            props.applyParameters()
+                        }}
+                    ><ButtonOkWhiteIcon /><span style={{verticalAlign: "text-bottom", marginLeft:"10px"}}>Сохранить</span></Button>
                     <Button className="green"
                         onClick={() => {
                             props.applyParameters()
                         }}
-                    ><ButtonOkWhiteIcon /><span style={{verticalAlign: "text-bottom", marginLeft:"10px"}}>Отправить</span></Button>
+                    ><ButtonOkWhiteIcon /><span style={{verticalAlign: "text-bottom", marginLeft:"10px"}}>Сохранить и Отправить</span></Button>
                 </div>}
         >
             <Form
@@ -133,13 +143,13 @@ export default function ModalChangeApplicationForm(props: ModalChangeApplication
                             //@ts-ignore                     
                             if (value.includes('all')) {
                                 let fr = props.filterShops.map((param) => (param.id))
-                                props.setCheckShopsValue(fr)                                
+                                // props.setCheckShopsValue(fr)                                
                                 props.form.setFieldsValue({
                                     shops: fr
                                 })
                             }
                             else{
-                                props.setCheckShopsValue(value)
+                                // props.setCheckShopsValue(value)
                             }
                         }}
                     >   
@@ -152,7 +162,7 @@ export default function ModalChangeApplicationForm(props: ModalChangeApplication
                     </Select>   
                 </Form.Item>
                 <Form.Item
-                    name="waresgroup"
+                    name="waresGroups"
                     label="Товарная группа"
                     rules={[{ required: true, message: '' }]}
                 >
@@ -184,7 +194,7 @@ export default function ModalChangeApplicationForm(props: ModalChangeApplication
                     </Select> 
                 </Form.Item>
                 <Form.Item
-                    name="producer"
+                    name="producers"
                     label="Производители"
                     rules={[{ required: true, message: '' }]}
                 >
@@ -216,7 +226,7 @@ export default function ModalChangeApplicationForm(props: ModalChangeApplication
                     </Select> 
                 </Form.Item>
                 <Form.Item
-                    name="temp_mode"
+                    name="tempMode"
                     label="Температурный режим"
                     rules={[{ required: true, message: '' }]}
                 >
@@ -234,7 +244,7 @@ export default function ModalChangeApplicationForm(props: ModalChangeApplication
                             if (value.includes('all')) {
                                 let fr = props.stateSchedule.availableTempMode.map((param) => (param.id))                               
                                 props.form.setFieldsValue({
-                                    temp_mode: fr
+                                    tempMode: fr
                                 })
                             }
                         }}
@@ -254,16 +264,55 @@ export default function ModalChangeApplicationForm(props: ModalChangeApplication
                     label="Периодичность поставки"
                     rules={[{ required: true, message: '' }]}
                 >
-                    <Input placeholder=""
-                    />
+                <Input.Group compact>
+                    <Form.Item
+                        name={['periodicity', 'number']}
+                        noStyle
+                        rules={[{ required: true, message: '' }]}
+                    >
+                        <Input type="number" min="1" addonBefore="каждые" addonAfter="недели" style={{ width: '50%' }}
+                        onChange={(e) => {        
+                            //@ts-ignore             
+                            if (e.target.valueAsNumber > 1) {
+                                props.setNeedEvenWeek(true);
+                            }
+                            else{
+                                props.setNeedEvenWeek(false);
+                            }
+                        }}
+                        />
+                    </Form.Item>
+                    {props.needEvenWeek ? 
+                    <Form.Item
+                        name={['periodicity', 'value']}
+                        noStyle
+                        rules={[{ required: true, message: '' }]}
+                    >
+                        <Radio.Group style={{paddingLeft: '3px'}}>
+                            <Radio value={1}>Нечет</Radio>
+                            <Radio value={2}>Чет</Radio>
+                        </Radio.Group>
+                    </Form.Item>
+                    : ''}
+                </Input.Group>
+                    
                 </Form.Item>
+                
                 <Form.Item
                     name="sending"
                     label="Способ отправки"
                     rules={[{ required: true, message: '' }]}
                 >
-                    <Input placeholder=""
-                    />
+                    <Select 
+                        placeholder="Укажите способ отправки"       
+                        allowClear={true}
+                    >                      
+                        {props.sending.map((param) => (
+                            <Option key={param.id} value={param.id}>
+                                {param.value}
+                            </Option>
+                        ))}
+                    </Select> 
                 </Form.Item>
                 <Form.Item
                     name="weekendsOrder"
@@ -279,7 +328,7 @@ export default function ModalChangeApplicationForm(props: ModalChangeApplication
                         onChange={(value) => {       
                             //@ts-ignore                     
                             if (value.includes('all')) {
-                                let fr = weeksday.map((param) => (param.number))                              
+                                let fr = weeksday.map((param) => (param.name))                              
                                 props.form.setFieldsValue({
                                     weekendsOrder: fr
                                 })
@@ -288,7 +337,7 @@ export default function ModalChangeApplicationForm(props: ModalChangeApplication
                     >        
                     <Option value="all">Выбрать всё</Option>                     
                     {weeksday.map((param) => (
-                        <Option key={param.key} value={param.number}>
+                        <Option key={param.key} value={param.name}>
                             {param.name}
                         </Option>
                     ))}
@@ -326,7 +375,7 @@ export default function ModalChangeApplicationForm(props: ModalChangeApplication
                         onChange={(value) => {       
                             //@ts-ignore                     
                             if (value.includes('all')) {
-                                let fr = weeksday.map((param) => (param.number))                               
+                                let fr = weeksday.map((param) => (param.name))                               
                                 props.form.setFieldsValue({
                                     dayDelivery: fr
                                 })
@@ -335,7 +384,7 @@ export default function ModalChangeApplicationForm(props: ModalChangeApplication
                     >         
                     <Option value="all">Выбрать всё</Option>                    
                     {weeksday.map((param) => (
-                        <Option key={param.key} value={param.number}>
+                        <Option key={param.key} value={param.name}>
                             {param.name}
                         </Option>
                     ))}
@@ -343,7 +392,7 @@ export default function ModalChangeApplicationForm(props: ModalChangeApplication
                 </Form.Item>
                 <Form.Item
                     name="weekendsDelivery"
-                    label="Выходные дни для отгрузки"
+                    label="Выходные дни отгрузки"
                     rules={[{ required: true, message: '' }]}
                 >
                     <Select 
@@ -355,7 +404,7 @@ export default function ModalChangeApplicationForm(props: ModalChangeApplication
                         onChange={(value) => {       
                             //@ts-ignore                     
                             if (value.includes('all')) {
-                                let fr = weeksday.map((param) => (param.number))                                
+                                let fr = weeksday.map((param) => (param.name))                                
                                 props.form.setFieldsValue({
                                     weekendsDelivery: fr
                                 })
@@ -364,11 +413,19 @@ export default function ModalChangeApplicationForm(props: ModalChangeApplication
                     >        
                     <Option value="all">Выбрать всё</Option>                     
                     {weeksday.map((param) => (
-                        <Option key={param.key} value={param.number}>
+                        <Option key={param.key} value={param.name}>
                             {param.name}
                         </Option>
                     ))}
                     </Select> 
+                </Form.Item>
+                <Form.Item
+                    name="comment"
+                    label="Комментарий"
+                >
+                    <TextArea
+                        rows={2}
+                    />
                 </Form.Item>
                 </Spin>
             </Form>

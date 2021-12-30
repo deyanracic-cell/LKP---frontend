@@ -1,16 +1,21 @@
 import { useState} from 'react'
 import { Button, Input, Space, Tabs} from 'antd'
 import { SearchOutlined } from '@ant-design/icons'
-import {  TabsScheduleDeliveryContainerPropsType } from 'types'
+import {  ScheduleTableConditionsContentType, TabsScheduleDeliveryContainerPropsType } from 'types'
 import { TableScheduleFormContainer } from './common'
 import { TableScheduleConditionsContainer } from './conditions'
 import { ScheduleApplicationContainer } from './applications'
+import { ModalChangeApplicationContainer } from './upsertApplication'
+import moment from 'moment'
 const { TabPane } = Tabs;
 export function TabsScheduleDeliveryContainer (
     props: TabsScheduleDeliveryContainerPropsType
     ) {
     const [searchText, setSearchText] = useState('')
-    const [searchedColumn, setSearchedColumn] = useState('')        
+    const [searchedColumn, setSearchedColumn] = useState('') 
+    const [visibleModalChg, setVisibleModalChg] = useState(false)      
+    const [initialModalValue, setInitialModalValue] = useState(false)    
+    const [commonModalMode, setCommonModalMode] = useState(false)     
 
     const handleSearch = (
         selectedKeys: string[],
@@ -119,6 +124,28 @@ export function TabsScheduleDeliveryContainer (
         },
     })
 
+    const editScheduleDelivery = (row:ScheduleTableConditionsContentType) => {
+        setInitialModalValue({
+            //@ts-ignore
+            formats: row.arrObjFormats.map((param) => (param.id)),
+            cities: row.arrObjCities.map((param) => (param.id)),
+            shops: row.shopList.map((param) => (param.id)),
+            waresGroups: row.waresGroups.map((param) => (param.id)),
+            producers: row.producers.map((param) => (param.id)),
+            tempMode: row.tempMode.map((param) => (param.id)),
+            // periodicity: row.periodicity,
+            sending: row.sending.id,
+            weekendsOrder: row.weekendsOrder.split(', '),
+            timeOrder: moment(row.timeOrder, 'HH:mm:ss'),
+            countDaysDelivery: row.countDaysDelivery,
+            dayDelivery: row.dayDelivery.split(', '),
+            weekendsDelivery: row.weekendsDelivery.split(', '),
+            periodicity: {number: row.periodicityValue.number, value: row.periodicityValue.even}
+        })
+        setCommonModalMode(false)
+        setVisibleModalChg(true)
+    }
+
 
     return (        
             <Tabs defaultActiveKey="1">
@@ -137,6 +164,7 @@ export function TabsScheduleDeliveryContainer (
                         getColumnSearchProps={getColumnSearchProps}
                         user={props.user}
                         stateSchedule={props.stateSchedule}
+                        editScheduleDelivery={editScheduleDelivery}
                     />
                 </TabPane>
                 <TabPane tab="ЗАЯВКИ" key="3">
@@ -147,9 +175,20 @@ export function TabsScheduleDeliveryContainer (
                         currentSupplier={props.currentSupplier}
                         user={props.user}
                         stateSchedule={props.stateSchedule}
+                        visibleModalChg={visibleModalChg}
+                        setVisibleModalChg={setVisibleModalChg}
+                        setCommonModalMode={setCommonModalMode}
+                
                     />
                 </TabPane>
+                <ModalChangeApplicationContainer 
+                    visible={visibleModalChg}
+                    setVisible={setVisibleModalChg}
+                    stateSchedule={props.stateSchedule}
+                    commonModalMode={commonModalMode}
+                    currentSupplier={props.user.currentSupplier}
+                    initialModalValue={initialModalValue}
+                />
             </Tabs>
     )
 }
-

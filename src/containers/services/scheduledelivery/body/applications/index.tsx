@@ -5,7 +5,7 @@ import { checkFetchResponse, openNotification } from 'modules/common';
 import { SCHEDULE_APPLICATIONS_FROM, SCHEDULE_APPLICATIONS_STATUS, SCHEDULE_APPLICATIONS_TABLE } from 'modules/endpoints';
 import { useFetch } from 'hooks';
 import moment from 'moment';
-import { ModalChangeApplicationContainer } from '../upsertApplication';
+
 export function ScheduleApplicationContainer (
     props: ScheduleApplicationContainerPropsType
     ) {
@@ -32,8 +32,6 @@ export function ScheduleApplicationContainer (
     const [spinDate, setSpinDate] = useState(true)    
     const [spinStatus, setSpinStatus] = useState(true) 
     const [spinFrom, setSpinFrom] = useState(true) 
-    const [visibleModalChg, setVisibleModalChg] = useState(false) 
-    const [commonModalMode, setCommonModalMode] = useState(false) 
   
     const {
         response: scheduleApplicationsResponse,
@@ -49,7 +47,7 @@ export function ScheduleApplicationContainer (
         response: scheduleApplicationsFromResponse,
         performFetch: scheduleApplicationsFromPerformFetch,
     } = useFetch(SCHEDULE_APPLICATIONS_FROM)
-    
+
     useEffect(() => {
         let hgScroll = props.getHeightSCroll('application-table')       
         setScroll(hgScroll)
@@ -212,15 +210,8 @@ export function ScheduleApplicationContainer (
                 spinDate={spinDate}
                 spinStatus={spinStatus}
                 spinFrom={spinFrom}
-                setVisible={setVisibleModalChg}
-                setCommonModalMode={setCommonModalMode}
-            />
-            <ModalChangeApplicationContainer 
-                visible={visibleModalChg}
-                setVisible={setVisibleModalChg}
-                stateSchedule={props.stateSchedule}
-                commonModalMode={commonModalMode}
-                currentSupplier={props.user.currentSupplier}
+                setVisible={props.setVisibleModalChg}
+                setCommonModalMode={props.setCommonModalMode}
             />
         </Fragment>      
     )

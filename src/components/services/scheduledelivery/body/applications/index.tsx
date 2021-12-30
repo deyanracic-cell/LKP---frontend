@@ -51,9 +51,9 @@ function TableScheduleApplication(props: TableScheduleAppPropsType) {
                             defaultValue={props.statusParamsValue}
                             onChange={props.statusOnChange}
                             >
-                                <Option value="None">Все статусы</Option>
+                                <Option key="None" value="None">Все статусы</Option>
                                 {props.appStatuses.map((e:{id:string, value:string}) => (
-                                    <Option value={e.id}>{e.value}</Option>
+                                    <Option  key={e.id} value={e.id}>{e.value}</Option>
                                 ))}
                             </Select>
                             <Spin style={{marginLeft: '4px'}} indicator={antIcon} spinning={props.spinStatus}/>
@@ -74,9 +74,9 @@ function TableScheduleApplication(props: TableScheduleAppPropsType) {
                             defaultValue={props.fromParamsValue}
                             onChange={props.fromOnChange}
                             >
-                                <Option value="None">Все создатели</Option>
+                                <Option key="None" value="None">Все создатели</Option>
                                 {props.appFrom.map((e:{id:string, value:string}) => (
-                                    <Option value={e.id}>{e.value}</Option>
+                                    <Option key={e.id} value={e.id}>{e.value}</Option>
                                 ))}
                         </Select>
                         <Spin style={{marginLeft: '4px'}} indicator={antIcon} spinning={props.spinFrom}/>

@@ -1,10 +1,13 @@
 import 'antd/dist/antd.css'
 import '../styles.css'
 import './stylesConditions.css'
-import { Table } from 'antd'
-import { IScheduleDeliveryWaresGroup, TableScheduleConditionsFormPropsType } from 'types'
+import { Button, Table, Tooltip } from 'antd'
+import { IScheduleDeliveryProducer, IScheduleDeliveryWaresGroup, ScheduleTableConditionsContentType, TableScheduleConditionsFormPropsType } from 'types'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { ConfigProvider } from 'antd'
+import { Fragment } from 'react'
+import { EditOutlined} from '@ant-design/icons'
+import { COLOR_GREEN_BUTTON } from 'const/constants'
 
 function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
 
@@ -80,10 +83,10 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
                 align: 'left',
                 width: 130,
                 //@ts-ignore
-                render: (tempMode:string[]) => {   
+                render: (tempMode:{id: string, value: string}[]) => {   
                     return<span>
-                        {tempMode.map((i:string) => 
-                        <span key={i}>{i} <br/></span>
+                        {tempMode.map((i:{id: string, value: string}) => 
+                        <span key={i.id}>{i.value} <br/></span>
                         )}
                     </span>
                 },
@@ -95,10 +98,10 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
                 align: 'left',
                 width: 160,
                 //@ts-ignore
-                render: (producers:string[]) => {   
+                render: (producers:IScheduleDeliveryProducer[]) => {   
                     return<span>
-                        {producers.map((i:string) => 
-                        <span key={i}>{i} <br/></span>
+                        {producers.map((i:IScheduleDeliveryProducer) => 
+                        <span key={i.id}>{i.value} <br/></span>
                         )}
                     </span>
                 },
@@ -126,12 +129,12 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
             },
             {
                 title: 'Способ отправки',
-                dataIndex: 'sending',
-                key: 'sending',
+                dataIndex: 'sendingValue',
+                key: 'sendingValue',
                 align: 'left',
                 width: 100,
                 //@ts-ignore
-                sorter: (a, b) => a.sending.localeCompare(b.sending),
+                sorter: (a, b) => a.sendingValue.localeCompare(b.sendingValue),
                 ...props.getColumnSearchProps('sending', 'по способам отправки'),
             },
             {
@@ -159,6 +162,35 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
                 key: 'weekendsDelivery',
                 align: 'left',
                 width: 110,
+            },
+            {
+                title: '',
+                dataIndex: 'key',
+                key: 'key',
+                align: 'left',
+                fixed: 'right',
+                // width: 200,
+                render: (text:string, record:ScheduleTableConditionsContentType) => {                    
+                    return <Fragment>
+                        <Tooltip
+                            title="Редактировать условия поставки"
+                            key={record.key}
+                        >
+                        <Button
+                            className="button-action"
+                            icon={<EditOutlined/>}
+                            style={{backgroundColor: COLOR_GREEN_BUTTON, color: 'white'}}
+                            // ghost={true}
+                            shape="circle"
+                            onClick={() => {
+                                props.editScheduleDelivery(
+                                    record
+                                )
+                            }}
+                        />
+                        </Tooltip> 
+                </Fragment>
+                },
             }
         ]
 

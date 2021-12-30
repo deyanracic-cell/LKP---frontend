@@ -1,5 +1,5 @@
 import { useEffect, useState} from 'react'
-import { AvailableShops, ScheduleTableConditionsContentApiType, ScheduleTableConditionsContentType, TableScheduleCondContainerPropsType } from 'types'
+import { AvailableShops, ICity, IFormat, ScheduleTableConditionsContentApiType, ScheduleTableConditionsContentType, TableScheduleCondContainerPropsType } from 'types'
 import TableScheduleConditions from 'components/services/scheduledelivery/body/conditions/scheduleConditions'
 import { checkFetchResponse, openNotification } from 'modules/common';
 import { SCHEDULE_CONDITIONS_TABLE } from 'modules/endpoints';
@@ -36,14 +36,18 @@ export function TableScheduleConditionsContainer (
             //@ts-ignore
             let arrShops: string[] = []
             let arrCities: string[] = []
+            let arrObjCities: ICity[] = []
             let arrFormats: string[] = []
+            let arrObjFormats: IFormat[] = []
             element.shopList.forEach((d: AvailableShops) => {
                 arrShops.push(d.value);
                 if (!arrCities.includes(d.city.value)){
                     arrCities.push(d.city.value);
+                    arrObjCities.push(d.city);
                 }
                 if (!arrFormats.includes(d.format.value)){
                     arrFormats.push(d.format.value);
+                    arrObjFormats.push(d.format);
                 }
             })            
             let obj = {
@@ -52,15 +56,20 @@ export function TableScheduleConditionsContainer (
                 arrCities: arrCities,
                 arrFormats: arrFormats,
                 waresGroups: element.waresGroups,
-                producers: element.producers.map((p)=> p.value),
+                producers: element.producers,
                 periodicity: element.periodicity,
                 weekendsOrder: element.weekendsOrder,
                 timeOrder: element.timeOrder,
                 sending: element.sending,
+                sendingValue: element.sending.value,
                 countDaysDelivery: element.countDaysDelivery,
                 dayDelivery: element.dayDelivery,
                 weekendsDelivery: element.weekendsDelivery,
-                tempMode: element.tempMode.map((p)=> p.value)
+                tempMode: element.tempMode,
+                arrObjCities: arrObjCities,
+                arrObjFormats: arrObjFormats,
+                shopList: element.shopList,
+                periodicityValue: element.periodicityValue
             }
             tableContent.push(obj)
         })
@@ -93,6 +102,7 @@ export function TableScheduleConditionsContainer (
                 loading={loadingConditions}
                 getColumnSearchProps={props.getColumnSearchProps}
                 scroll={scroll}
+                editScheduleDelivery={props.editScheduleDelivery}
             />
     )
 }
