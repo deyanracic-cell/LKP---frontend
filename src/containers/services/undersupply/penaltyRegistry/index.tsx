@@ -15,7 +15,7 @@ import {
     SegmentType,
 } from 'types'
 import { uuidv4 } from 'modules/undersupply'
-import { Form, Spin } from 'antd'
+import { Form } from 'antd'
 import { commonActions, servicesActions } from 'redux/actions'
 import moment from 'moment'
 import { useFetch } from 'hooks'
@@ -49,9 +49,7 @@ const getSupplierSolutions = () => {
 
 function PenaltyRegistryContainer(props: any) {
     const dispatch = useDispatch()
-    const user = useSelector(
-        (state: IRootState) => state.user
-    )
+    const user = useSelector((state: IRootState) => state.user)
     const penaltyRegistryVisible = useSelector(
         (state: IRootState) => state.services.penaltyRegistryVisible
     )
@@ -309,8 +307,7 @@ function PenaltyRegistryContainer(props: any) {
             <PageHeaderPenaltyRegistryContainer
                 setParametersVisible={setParametersVisible}
                 refreshTableContent={getPenaltyRegistry}
-                user= {user}
-
+                user={user}
             />
             <ParametersPenaltyRegistryContainer
                 parametersVisible={parametersVisible}

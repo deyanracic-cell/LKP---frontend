@@ -1,4 +1,5 @@
 import { Input, Button, Modal, Select, Typography } from 'antd'
+import { inputContainOption } from 'modules/antd/utils'
 import React from 'react'
 import { UserActionFormPropsType } from 'types'
 import './styles.css'
@@ -84,15 +85,20 @@ function UserActionForm(props: UserActionFormPropsType) {
                     placeholder="Укажите причину"
                     optionFilterProp="children"
                     filterOption={(input, option) =>
-                        // @ts-ignore
-                        option.children
-                            .toLowerCase()
-                            .indexOf(input.toLowerCase()) >= 0
+                        inputContainOption(input, option)
                     }
                     filterSort={(optionA, optionB) =>
-                        optionA.children
-                            .toLowerCase()
-                            .localeCompare(optionB.children.toLowerCase())
+                        optionA &&
+                        optionB &&
+                        optionA.children &&
+                        optionB.children
+                            ? optionA.children
+                                  .toString()
+                                  .toLowerCase()
+                                  .localeCompare(
+                                      optionB.children.toString().toLowerCase()
+                                  )
+                            : 0
                     }
                     value={props.reasonId}
                     onChange={(value) => props.setReasonValue(value)}
