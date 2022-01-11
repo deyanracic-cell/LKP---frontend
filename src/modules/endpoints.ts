@@ -1,41 +1,33 @@
 import { IEndpoints } from 'types'
 
-export const AUTH_ME = 'auth/me'
-export const AUTH_LOGIN = 'auth/login'
-export const AUTH_LOGOUT = 'auth/logout'
-export const AUTH_REFRESH_TOKEN = 'auth/tokenrefresh'
-export const AUTH_CHECK_FORM = 'auth/check_form'
-export const AUTH_SEND_SMS = 'auth/sms'
-export const AUTH_SMS_RESULT = 'auth/sms_result'
-export const AUTH_CONFIRM_SMS = 'auth/confirm_sms'
-export const AUTH_SEND_LEGITIMACY = 'auth/send_legitimacy'
-export const HOME_TEST = 'home/test'
-export const HOME_TEST2 = 'home/test2'
-export const BANNERS = 'banners/get'
-export const UNDERSUPPLY_TABLE_CONTENT =
-    'comm/undersupply/supplier/tablecomposition'
-export const UNDERSUPPLY_REASONS = 'comm/undersupply/reason/all'
-export const UNDERSUPPLY_BATCH_PARAMETERS =
-    'comm/undersupply/operations/batch/parameters'
-export const UNDERSUPPLY_CHANGE_ORDER_STATUS = 'comm/undersupply/order/status'
-export const UNDERSUPPLY_EXCEL_UPLOAD = '/comm/undersupply/excel'
-export const UNDERSUPPLY_EXCEL_SUPPLIER_DOWNLOAD =
-    '/comm/undersupply/excel/supplier'
-export const COMMON_SUPPLIERS = 'comm/core/user/suppliers'
-export const COMMON_SHOPS = 'comm/core/shops'
-export const UNDERSUPPLY_PENALTY_INFORMATION_SUPPLIER =
-    '/comm/undersupply/penalty/information/supplier'
-export const UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER =
-    '/comm/undersupply/penalty/registry/supplier'
-export const UNDERSUPPLY_PENALTY_SUPPLIER_PAYMENT_OPTIONS =
-    '/comm/undersupply/penalty/supplier/paymentoptions'
-export const UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_SAVE =
-    '/comm/undersupply/penalty/registry/supplier/save'
-export const UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_CONFIRM =
-    '/comm/undersupply/penalty/registry/supplier/confirm'
+const API_VERSION = '/api'
+export const AUTH_ME = '/auth/me'
+export const AUTH_LOGIN = '/auth/login'
+export const AUTH_LOGOUT = '/auth/logout'
+export const AUTH_REFRESH_TOKEN = '/auth/tokenrefresh'
+export const AUTH_CHECK_FORM = '/auth/check_form'
+export const AUTH_SEND_SMS = '/auth/sms'
+export const AUTH_SMS_RESULT = '/auth/sms_result'
+export const AUTH_CONFIRM_SMS = '/auth/confirm_sms'
+export const AUTH_SEND_LEGITIMACY = '/auth/send_legitimacy'
+export const HOME_TEST = '/home/test'
+export const HOME_TEST2 = '/home/test2'
+export const BANNERS = `${API_VERSION}/banners`
+export const UNDERSUPPLY_TABLE_CONTENT = `${API_VERSION}/undersupply/supplier/tablecomposition`
+export const UNDERSUPPLY_REASONS = `${API_VERSION}/undersupply/reason/all`
+export const UNDERSUPPLY_BATCH_PARAMETERS = `${API_VERSION}undersupply/operations/batch/parameters`
+export const UNDERSUPPLY_CHANGE_ORDER_STATUS = `${API_VERSION}/undersupply/order/status`
+export const UNDERSUPPLY_EXCEL_UPLOAD = `${API_VERSION}/undersupply/excel/upload`
+export const UNDERSUPPLY_EXCEL_SUPPLIER_DOWNLOAD = `${API_VERSION}/undersupply/excel/supplier`
+export const COMMON_SUPPLIERS = '/comm/core/user/suppliers'
+export const COMMON_SHOPS = '/comm/core/shops'
+export const UNDERSUPPLY_PENALTY_INFORMATION_SUPPLIER = `${API_VERSION}/undersupply/penalty/information/supplier`
+export const UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER = `${API_VERSION}/undersupply/penalty/registry/supplier`
+export const UNDERSUPPLY_PENALTY_SUPPLIER_PAYMENT_OPTIONS = `${API_VERSION}/undersupply/penalty/supplier/paymentoptions`
+export const UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_SAVE = `${API_VERSION}/undersupply/penalty/registry/supplier/save`
+export const UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_CONFIRM = `${API_VERSION}/undersupply/penalty/registry/supplier/confirm`
 export const COMMON_SEGMENTS = '/comm/core/segments'
-export const UNDERSUPPLY_REPORT = '/api/undersupply/reports/actual_service_level'
-
+export const UNDERSUPPLY_REPORT = `${API_VERSION}/undersupply/reports/actual_service_level`
 export const AVAILABLE_SHOPS = '/comm/available_shops'
 export const SCHEDULE_DELIVERY_TABLE = '/schedule_delivery/comm'
 export const SCHEDULE_CONDITIONS_TABLE = '/schedule_delivery/conditions'
@@ -44,34 +36,32 @@ export const ENDPOINTS: IEndpoints = {
     //---------------------------------------------------------
     //Authentication
     [AUTH_ME]: {
-        uri: '/auth/me',
+        uri: AUTH_ME,
         method: 'GET',
         parameters: [],
     },
     [AUTH_LOGIN]: {
-        uri: '/auth/login',
+        uri: AUTH_LOGIN,
         method: 'POST',
         parameters: [],
     },
     [AUTH_LOGOUT]: {
-        uri: '/auth/login',
+        uri: AUTH_LOGOUT,
         method: 'DELETE',
         parameters: [],
     },
     [AUTH_REFRESH_TOKEN]: {
-        uri: '/auth/tokenrefresh',
+        uri: AUTH_REFRESH_TOKEN,
         method: 'POST',
         parameters: [],
     },
     [AUTH_CHECK_FORM]: {
-        uri: '/auth/check_form',
+        uri: AUTH_CHECK_FORM,
         method: 'GET',
-        parameters: [
-            'login'
-        ],
+        parameters: ['login'],
     },
     [AUTH_SEND_SMS]: {
-        uri: '/auth/sms',
+        uri: AUTH_SEND_SMS,
         method: 'POST',
         parameters: [
             // 'login',
@@ -79,29 +69,29 @@ export const ENDPOINTS: IEndpoints = {
         ],
     },
     [AUTH_CONFIRM_SMS]: {
-        uri: '/auth/confirm_sms',
+        uri: AUTH_CONFIRM_SMS,
         method: 'POST',
         parameters: [],
     },
     [AUTH_SMS_RESULT]: {
-        uri: '/auth/sms_result',
+        uri: AUTH_SMS_RESULT,
         method: 'GET',
-        parameters: ['login', 'phone' ],
+        parameters: ['login', 'phone'],
     },
     [AUTH_SEND_LEGITIMACY]: {
-        uri: '/auth/send_legitimacy',
+        uri: AUTH_SEND_LEGITIMACY,
         method: 'POST',
         parameters: [],
     },
     //---------------------------------------------------------
     //Home
     [HOME_TEST]: {
-        uri: '/test',
+        uri: HOME_TEST,
         method: 'GET',
         parameters: [],
     },
     [HOME_TEST2]: {
-        uri: '/test',
+        uri: HOME_TEST2,
         method: 'GET',
         parameters: [],
     },
@@ -109,7 +99,7 @@ export const ENDPOINTS: IEndpoints = {
     //---------------------------------------------------------
     //Banners
     [BANNERS]: {
-        uri: '/api/banners',
+        uri: BANNERS,
         method: 'GET',
         parameters: [],
     },
@@ -117,17 +107,17 @@ export const ENDPOINTS: IEndpoints = {
     //---------------------------------------------------------
     //Undersupply
     [UNDERSUPPLY_TABLE_CONTENT]: {
-        uri: '/comm/undersupply/supplier/tablecomposition',
+        uri: UNDERSUPPLY_TABLE_CONTENT,
         method: 'GET',
         parameters: ['supplierCode', 'orderStatus'],
     },
     [UNDERSUPPLY_REASONS]: {
-        uri: '/comm/undersupply/reason/all',
+        uri: UNDERSUPPLY_REASONS,
         method: 'GET',
         parameters: [],
     },
     [UNDERSUPPLY_BATCH_PARAMETERS]: {
-        uri: '/comm/undersupply/operations/batch/parameters',
+        uri: UNDERSUPPLY_BATCH_PARAMETERS,
         method: 'GET',
         parameters: [
             'orderNumber',
@@ -140,17 +130,17 @@ export const ENDPOINTS: IEndpoints = {
         ],
     },
     [UNDERSUPPLY_CHANGE_ORDER_STATUS]: {
-        uri: '/comm/undersupply/order/status',
+        uri: UNDERSUPPLY_CHANGE_ORDER_STATUS,
         method: 'POST',
         parameters: [],
     },
     [UNDERSUPPLY_EXCEL_UPLOAD]: {
-        uri: '/comm/undersupply/excel',
+        uri: UNDERSUPPLY_EXCEL_UPLOAD,
         method: 'POST',
         parameters: [],
     },
     [UNDERSUPPLY_EXCEL_SUPPLIER_DOWNLOAD]: {
-        uri: '/comm/undersupply/excel/supplier',
+        uri: UNDERSUPPLY_EXCEL_SUPPLIER_DOWNLOAD,
         method: 'GET',
         parameters: [
             'orderStatus',
@@ -162,27 +152,27 @@ export const ENDPOINTS: IEndpoints = {
         ],
     },
     [UNDERSUPPLY_PENALTY_INFORMATION_SUPPLIER]: {
-        uri: '/comm/undersupply/penalty/information/supplier',
+        uri: UNDERSUPPLY_PENALTY_INFORMATION_SUPPLIER,
         method: 'GET',
         parameters: ['supplierCode'],
     },
     [UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER]: {
-        uri: '/comm/undersupply/penalty/registry/supplier',
+        uri: UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER,
         method: 'GET',
         parameters: ['supplierCode', 'periodStart', 'periodEnd'],
     },
     [UNDERSUPPLY_PENALTY_SUPPLIER_PAYMENT_OPTIONS]: {
-        uri: '/comm/undersupply/penalty/supplier/paymentoptions',
+        uri: UNDERSUPPLY_PENALTY_SUPPLIER_PAYMENT_OPTIONS,
         method: 'GET',
         parameters: [],
     },
     [UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_SAVE]: {
-        uri: '/comm/undersupply/penalty/registry/supplier/save',
+        uri: UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_SAVE,
         method: 'POST',
         parameters: [],
     },
     [UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_CONFIRM]: {
-        uri: '/comm/undersupply/penalty/registry/supplier/confirm',
+        uri: UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_CONFIRM,
         method: 'POST',
         parameters: [],
     },
@@ -190,17 +180,17 @@ export const ENDPOINTS: IEndpoints = {
     //---------------------------------------------------------
     //Common
     [COMMON_SUPPLIERS]: {
-        uri: '/comm/core/user/suppliers',
+        uri: COMMON_SUPPLIERS,
         method: 'GET',
         parameters: [],
     },
     [COMMON_SHOPS]: {
-        uri: '/comm/core/shops',
+        uri: COMMON_SHOPS,
         method: 'GET',
         parameters: [],
     },
     [COMMON_SEGMENTS]: {
-        uri: '/comm/core/segments',
+        uri: COMMON_SEGMENTS,
         method: 'GET',
         parameters: [],
     },
@@ -208,7 +198,7 @@ export const ENDPOINTS: IEndpoints = {
     //---------------------------------------------------------
     //REPORT
     [UNDERSUPPLY_REPORT]: {
-        uri: '/api/undersupply/reports/actual_service_level',
+        uri: UNDERSUPPLY_REPORT,
         method: 'GET',
         parameters: ['supplierCode'],
     },
@@ -216,18 +206,18 @@ export const ENDPOINTS: IEndpoints = {
     //---------------------------------------------------------
     //Schedule delivwry
     [AVAILABLE_SHOPS]: {
-        uri: '/comm/available_shops',
+        uri: AVAILABLE_SHOPS,
         method: 'GET',
         parameters: ['supplierCode'],
     },
     [SCHEDULE_DELIVERY_TABLE]: {
-        uri: '/schedule_delivery/comm',
+        uri: SCHEDULE_DELIVERY_TABLE,
         method: 'GET',
-        parameters: ['supplierCode', 'dateFrom', 'dateTo', 'shops' ],
+        parameters: ['supplierCode', 'dateFrom', 'dateTo', 'shops'],
     },
     [SCHEDULE_CONDITIONS_TABLE]: {
-        uri: '/schedule_delivery/conditions',
+        uri: SCHEDULE_CONDITIONS_TABLE,
         method: 'GET',
-        parameters: ['supplierCode', 'dateFrom', 'dateTo', 'shops' ],
+        parameters: ['supplierCode', 'dateFrom', 'dateTo', 'shops'],
     },
 }
