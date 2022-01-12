@@ -1,14 +1,33 @@
 import React from 'react'
-import { Modal, Button, Tooltip, Select, Form } from 'antd'
+import {
+    Modal,
+    Button,
+    Tooltip,
+    Select,
+    Form
+} from 'antd'
 import { ReactComponent as ButtonOkIcon } from 'icons/button_ok.svg'
 import './style.css'
 import { ParamsScheduleDeliveryFormPropsType } from 'types'
+import { DefaultOptionType } from 'antd/lib/select'
 
 const { Option } = Select
 
 function ParamsScheduleDeliveryForm(
     props: ParamsScheduleDeliveryFormPropsType
 ) {
+    const inputContainOption = (
+        input: string,
+        option: DefaultOptionType | undefined
+    ) => {
+        return option && option.children
+            ? option.children
+                  .toString()
+                  .toLowerCase()
+                  .indexOf(input.toLowerCase()) >= 0
+            : false
+    }
+
     return (
         <Modal
             className="modal"
@@ -47,8 +66,16 @@ function ParamsScheduleDeliveryForm(
                         props.period.startDate.moment,
                         props.period.endDate.moment,
                     ],
-                    formats: props.formatsParamsValue ? props.formatsParamsValue : props.stateSchedule.availableFormats.map((param) => (param.id)),
-                    cities: props.citiesParamsValue ? props.citiesParamsValue : props.stateSchedule.availableCities.map((param) => (param.id)),
+                    formats: props.formatsParamsValue
+                        ? props.formatsParamsValue
+                        : props.stateSchedule.availableFormats.map(
+                              (param) => param.id
+                          ),
+                    cities: props.citiesParamsValue
+                        ? props.citiesParamsValue
+                        : props.stateSchedule.availableCities.map(
+                              (param) => param.id
+                          ),
                     // shops: props.stateSchedule.checkShops.map((param) => (param.id))
                 }}
             >
@@ -63,64 +90,64 @@ function ParamsScheduleDeliveryForm(
                     />
                 </Form.Item> */}
                 <Form.Item name="formats" label="Форматы">
-                    <Select 
-                        mode="multiple" 
-                        maxTagCount="responsive" 
-                        placeholder="Укажите форматы"                        
+                    <Select
+                        mode="multiple"
+                        maxTagCount="responsive"
+                        placeholder="Укажите форматы"
                         optionFilterProp="children"
                         filterOption={(input, option) =>
-                            option ? option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0 : false
+                            inputContainOption(input, option)
                         }
                         onChange={(value) => {
                             props.setFormatsParamsValue(value)
                         }}
-                    >                        
+                    >
                         {props.stateSchedule.availableFormats.map((param) => (
                             <Option key={param.id} value={param.id}>
-                                {param.id ? param.value: "Формат не настроен"}
+                                {param.id ? param.value : 'Формат не настроен'}
                             </Option>
                         ))}
-                    </Select>    
+                    </Select>
                 </Form.Item>
                 <Form.Item name="cities" label="Города">
-                    <Select 
-                        mode="multiple" 
-                        maxTagCount="responsive" 
-                        placeholder="Укажите города"                        
+                    <Select
+                        mode="multiple"
+                        maxTagCount="responsive"
+                        placeholder="Укажите города"
                         optionFilterProp="children"
                         filterOption={(input, option) =>
-                            option ? option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0 : false
+                            inputContainOption(input, option)
                         }
                         onChange={(value) => {
                             props.setCitiesParamsValue(value)
                         }}
-                    >                        
+                    >
                         {props.stateSchedule.availableCities.map((param) => (
                             <Option key={param.id} value={param.id}>
-                                {param.id ? param.value: "Город неопределен"}
+                                {param.id ? param.value : 'Город неопределен'}
                             </Option>
                         ))}
-                    </Select>    
+                    </Select>
                 </Form.Item>
                 <Form.Item name="shops" label="Магазины">
-                    <Select 
-                        mode="multiple" 
-                        maxTagCount="responsive" 
-                        placeholder="Укажите магазины"                        
+                    <Select
+                        mode="multiple"
+                        maxTagCount="responsive"
+                        placeholder="Укажите магазины"
                         optionFilterProp="children"
                         filterOption={(input, option) =>
-                            option ? option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0 : false
+                            inputContainOption(input, option)
                         }
                         onChange={(value) => {
                             props.setCheckShopsValue(value)
                         }}
-                    >                 
+                    >
                         {props.stateSchedule.filterShops.map((param) => (
                             <Option key={param.id} value={param.id}>
                                 {param.value}
                             </Option>
                         ))}
-                    </Select>   
+                    </Select>
                 </Form.Item>
             </Form>
         </Modal>

@@ -3,10 +3,9 @@
     "version": "0.1.0",
     "private": true,
     "dependencies": {
-        "antd": "^4.17.1",
-        "connected-react-router": "^6.9.1",
+        "antd": "^4.18.2",
+        "connected-react-router": "^6.9.2",
         "flexmonster-cli": "^2.9.0",
-        "history": "^4.10.0",
         "lodash": "^4.17.21",
         "moment": "^2.29.1",
         "react": "^17.0.2",
@@ -16,14 +15,14 @@
         "react-google-font-loader": "^1.1.0",
         "react-google-recaptcha": "^2.1.0",
         "react-input-mask": "^2.0.4",
-        "react-redux": "^7.2.4",
-        "react-router-dom": "^5.2.0",
+        "react-redux": "^7.2.6",
+        "react-router-dom": "^5.3.0",
         "react-scripts": "4.0.1",
-        "redux": "^4.1.0",
+        "redux": "^4.1.2",
         "redux-saga": "^1.1.3",
-        "reselect": "^4.0.0",
+        "reselect": "^4.1.5",
         "start": "^5.1.0",
-        "web-vitals": "^1.0.1",
+        "web-vitals": "^2.1.3",
         "webdatarocks": "^1.3.3"
     },
     "scripts": {
@@ -61,9 +60,9 @@
         "@types/react-dom": "^17.0.7",
         "@types/react-google-recaptcha": "^2.1.2",
         "@types/react-input-mask": "^3.0.1",
-        "@types/react-redux": "^7.1.16",
-        "@types/react-router-dom": "^5.1.7",
-        "prettier": "^2.2.1",
+        "@types/react-redux": "^7.1.20",
+        "@types/react-router-dom": "^5.3.2",
+        "prettier": "^2.5.1",
         "typescript": "4.1.3"
     }
 }
