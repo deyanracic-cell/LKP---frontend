@@ -1,6 +1,5 @@
 import { IEndpoints } from 'types'
 
-<<<<<<< HEAD
 const API_VERSION = '/api/v1.0'
 export const AUTH_ME = `${API_VERSION}/auth/me`
 export const AUTH_LOGIN = `${API_VERSION}/auth/login`
@@ -11,18 +10,6 @@ export const AUTH_SEND_SMS = `${API_VERSION}/auth/sms`
 export const AUTH_SMS_RESULT = `${API_VERSION}/auth/sms_result`
 export const AUTH_CONFIRM_SMS = `${API_VERSION}/auth/confirm_sms`
 export const AUTH_SEND_LEGITIMACY = `${API_VERSION}/auth/send_legitimacy`
-=======
-const API_VERSION = '/api'
-export const AUTH_ME = '/auth/me'
-export const AUTH_LOGIN = '/auth/login'
-export const AUTH_LOGOUT = '/auth/logout'
-export const AUTH_REFRESH_TOKEN = '/auth/tokenrefresh'
-export const AUTH_CHECK_FORM = '/auth/check_form'
-export const AUTH_SEND_SMS = '/auth/sms'
-export const AUTH_SMS_RESULT = '/auth/sms_result'
-export const AUTH_CONFIRM_SMS = '/auth/confirm_sms'
-export const AUTH_SEND_LEGITIMACY = '/auth/send_legitimacy'
->>>>>>> 3c0932e4a7a65b7055b30995442874abc71b0aca
 export const HOME_TEST = '/home/test'
 export const HOME_TEST2 = '/home/test2'
 export const BANNERS = `${API_VERSION}/banners`
@@ -32,31 +19,18 @@ export const UNDERSUPPLY_BATCH_PARAMETERS = `${API_VERSION}undersupply/operation
 export const UNDERSUPPLY_CHANGE_ORDER_STATUS = `${API_VERSION}/undersupply/order/status`
 export const UNDERSUPPLY_EXCEL_UPLOAD = `${API_VERSION}/undersupply/excel/upload`
 export const UNDERSUPPLY_EXCEL_SUPPLIER_DOWNLOAD = `${API_VERSION}/undersupply/excel/supplier`
-<<<<<<< HEAD
 export const COMMON_SUPPLIERS = `${API_VERSION}/comm/core/user/suppliers`
 export const COMMON_SHOPS = `${API_VERSION}/comm/core/shops`
-=======
-export const COMMON_SUPPLIERS = '/comm/core/user/suppliers'
-export const COMMON_SHOPS = '/comm/core/shops'
->>>>>>> 3c0932e4a7a65b7055b30995442874abc71b0aca
 export const UNDERSUPPLY_PENALTY_INFORMATION_SUPPLIER = `${API_VERSION}/undersupply/penalty/information/supplier`
 export const UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER = `${API_VERSION}/undersupply/penalty/registry/supplier`
 export const UNDERSUPPLY_PENALTY_SUPPLIER_PAYMENT_OPTIONS = `${API_VERSION}/undersupply/penalty/supplier/paymentoptions`
 export const UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_SAVE = `${API_VERSION}/undersupply/penalty/registry/supplier/save`
 export const UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_CONFIRM = `${API_VERSION}/undersupply/penalty/registry/supplier/confirm`
-<<<<<<< HEAD
 export const COMMON_SEGMENTS = `${API_VERSION}/comm/core/segments`
 export const UNDERSUPPLY_REPORT = `${API_VERSION}/undersupply/reports/actual_service_level`
 export const AVAILABLE_SHOPS = `${API_VERSION}/comm/available_shops`
 export const SCHEDULE_DELIVERY_TABLE = `${API_VERSION}/schedule_delivery/comm`
 export const SCHEDULE_CONDITIONS_TABLE = `${API_VERSION}/schedule_delivery/conditions`
-=======
-export const COMMON_SEGMENTS = '/comm/core/segments'
-export const UNDERSUPPLY_REPORT = `${API_VERSION}/undersupply/reports/actual_service_level`
-export const AVAILABLE_SHOPS = '/comm/available_shops'
-export const SCHEDULE_DELIVERY_TABLE = '/schedule_delivery/comm'
-export const SCHEDULE_CONDITIONS_TABLE = '/schedule_delivery/conditions'
->>>>>>> 3c0932e4a7a65b7055b30995442874abc71b0aca
 
 export const ENDPOINTS: IEndpoints = {
     //---------------------------------------------------------
