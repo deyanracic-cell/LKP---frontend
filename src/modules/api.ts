@@ -1,6 +1,5 @@
 import { AUTH_REFRESH_TOKEN, ENDPOINTS } from 'modules/endpoints'
 import { IEndpoints } from 'types'
-import store from 'redux/store'
 import {
     lsAccessToken,
     lsRefreshToken,
@@ -8,13 +7,8 @@ import {
 } from './local_storage/token'
 import api from 'modules/api'
 
-<<<<<<< HEAD
-// const BASE_URL = 'https://rn-lkp-fe01-test.samberi.com'
-const BASE_URL = 'http://127.0.0.1:8000'
-=======
 const BASE_URL = 'https://rn-lkp-fe01-test.samberi.com'
-// const BASE_URL = 'http://127.0.0.1:8000'
->>>>>>> 3c0932e4a7a65b7055b30995442874abc71b0aca
+// const BASE_URL = 'http://127.0.0.1:8080'
 
 // function sleep(ms: number) {
 //     return new Promise((resolve) => setTimeout(resolve, ms))

@@ -9,24 +9,25 @@ import {
 import { ReactComponent as ButtonOkIcon } from 'icons/button_ok.svg'
 import './style.css'
 import { ParamsScheduleDeliveryFormPropsType } from 'types'
-import { DefaultOptionType } from 'antd/lib/select'
+// import  {DefaultOptionType}  from 'antd/lib/select'
+import { inputContainOption } from 'modules/antd/utils'
 
 const { Option } = Select
 
 function ParamsScheduleDeliveryForm(
     props: ParamsScheduleDeliveryFormPropsType
 ) {
-    const inputContainOption = (
-        input: string,
-        option: DefaultOptionType | undefined
-    ) => {
-        return option && option.children
-            ? option.children
-                  .toString()
-                  .toLowerCase()
-                  .indexOf(input.toLowerCase()) >= 0
-            : false
-    }
+    // const inputContainOption = (
+    //     input: string,
+    //     option: DefaultOptionType | undefined
+    // ) => {
+    //     return option && option.children
+    //         ? option.children
+    //               .toString()
+    //               .toLowerCase()
+    //               .indexOf(input.toLowerCase()) >= 0
+    //         : false
+    // }
 
     return (
         <Modal
@@ -95,10 +96,10 @@ function ParamsScheduleDeliveryForm(
                         maxTagCount="responsive"
                         placeholder="Укажите форматы"
                         optionFilterProp="children"
-                        filterOption={(input, option) =>
+                        filterOption={(input: string, option: any) =>
                             inputContainOption(input, option)
                         }
-                        onChange={(value) => {
+                        onChange={(value: any) => {
                             props.setFormatsParamsValue(value)
                         }}
                     >
@@ -115,10 +116,10 @@ function ParamsScheduleDeliveryForm(
                         maxTagCount="responsive"
                         placeholder="Укажите города"
                         optionFilterProp="children"
-                        filterOption={(input, option) =>
+                        filterOption={(input: string, option: any) =>
                             inputContainOption(input, option)
                         }
-                        onChange={(value) => {
+                        onChange={(value: any) => {
                             props.setCitiesParamsValue(value)
                         }}
                     >
@@ -135,10 +136,10 @@ function ParamsScheduleDeliveryForm(
                         maxTagCount="responsive"
                         placeholder="Укажите магазины"
                         optionFilterProp="children"
-                        filterOption={(input, option) =>
+                        filterOption={(input: string, option: any) =>
                             inputContainOption(input, option)
                         }
-                        onChange={(value) => {
+                        onChange={(value: any) => {
                             props.setCheckShopsValue(value)
                         }}
                     >

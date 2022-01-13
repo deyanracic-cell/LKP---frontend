@@ -70,10 +70,10 @@ export default function ModalChangeApplicationForm(props: ModalChangeApplication
                         placeholder="Укажите форматы"                        
                         optionFilterProp="children"
                         allowClear={true}
-                        filterOption={(input, option) =>
+                        filterOption={(input: string, option: { children: string }| undefined) =>
                             option ? option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0 : false
                         }
-                        onChange={(value) => {       
+                        onChange={(value: string | string[]) => {       
                             //@ts-ignore                     
                             if (value.includes('all')) {
                                 let fr = props.stateSchedule.availableFormats.map((param) => (param.id))
@@ -103,10 +103,10 @@ export default function ModalChangeApplicationForm(props: ModalChangeApplication
                         placeholder="Укажите города"                        
                         optionFilterProp="children"
                         allowClear={true}
-                        filterOption={(input, option) =>
+                        filterOption={(input: string, option: { children: string }| undefined) =>
                             option ? option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0 : false
                         }
-                        onChange={(value) => {       
+                        onChange={(value: string | string[]) => {       
                             //@ts-ignore                     
                             if (value.includes('all')) {
                                 let fr = props.stateSchedule.availableCities.map((param) => (param.id))
@@ -136,10 +136,10 @@ export default function ModalChangeApplicationForm(props: ModalChangeApplication
                         placeholder="Укажите магазины"   
                         allowClear={true}                     
                         optionFilterProp="children"
-                        filterOption={(input, option) =>
+                        filterOption={(input: string, option: { children: string }| undefined) =>
                             option ? option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0 : false
                         }                        
-                        onChange={(value) => {       
+                        onChange={(value: string | string[]) => {       
                             //@ts-ignore                     
                             if (value.includes('all')) {
                                 let fr = props.filterShops.map((param) => (param.id))
@@ -172,10 +172,10 @@ export default function ModalChangeApplicationForm(props: ModalChangeApplication
                         placeholder="Укажите товарные группы"
                         allowClear={true}                        
                         optionFilterProp="children"
-                        filterOption={(input, option) =>
+                        filterOption={(input: string, option: { children: string }| undefined) =>
                             option ? option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0 : false
                         }                    
-                        onChange={(value) => {       
+                        onChange={(value: string | string[]) => {       
                             //@ts-ignore                     
                             if (value.includes('all')) {
                                 let fr = props.stateSchedule.availableWaresGroups.map((param) => (param.id))                               
@@ -204,10 +204,10 @@ export default function ModalChangeApplicationForm(props: ModalChangeApplication
                         placeholder="Укажите производителей"                        
                         optionFilterProp="children"
                         allowClear={true}
-                        filterOption={(input, option) =>
+                        filterOption={(input: string, option: { children: string }| undefined) =>
                             option ? option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0 : false
                         }                    
-                        onChange={(value) => {       
+                        onChange={(value: string | string[]) => {       
                             //@ts-ignore                     
                             if (value.includes('all')) {
                                 let fr = props.stateSchedule.availableProducers.map((param) => (param.id))                             
@@ -236,10 +236,10 @@ export default function ModalChangeApplicationForm(props: ModalChangeApplication
                         placeholder="Укажите температурные режимы"                        
                         optionFilterProp="children"
                         allowClear={true}
-                        filterOption={(input, option) =>
+                        filterOption={(input: string, option: { children: string }| undefined) =>
                             option ? option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0 : false
                         }                    
-                        onChange={(value) => {       
+                        onChange={(value: string | string[]) => {       
                             //@ts-ignore                     
                             if (value.includes('all')) {
                                 let fr = props.stateSchedule.availableTempMode.map((param) => (param.id))                               
@@ -325,7 +325,7 @@ export default function ModalChangeApplicationForm(props: ModalChangeApplication
                         placeholder="Укажите выходные дни для заказа"                        
                         optionFilterProp="children"
                         allowClear={true}                    
-                        onChange={(value) => {       
+                        onChange={(value: string | string[]) => {       
                             //@ts-ignore                     
                             if (value.includes('all')) {
                                 let fr = weeksday.map((param) => (param.name))                              
@@ -372,7 +372,7 @@ export default function ModalChangeApplicationForm(props: ModalChangeApplication
                         placeholder="Укажите дни поставки"                        
                         optionFilterProp="children"
                         allowClear={true}                    
-                        onChange={(value) => {       
+                        onChange={(value: string | string[]) => {       
                             //@ts-ignore                     
                             if (value.includes('all')) {
                                 let fr = weeksday.map((param) => (param.name))                               
@@ -401,7 +401,7 @@ export default function ModalChangeApplicationForm(props: ModalChangeApplication
                         placeholder="Укажите выходные дни для отгрузки"                        
                         optionFilterProp="children"
                         allowClear={true}                    
-                        onChange={(value) => {       
+                        onChange={(value: string | string[]) => {       
                             //@ts-ignore                     
                             if (value.includes('all')) {
                                 let fr = weeksday.map((param) => (param.name))                                
