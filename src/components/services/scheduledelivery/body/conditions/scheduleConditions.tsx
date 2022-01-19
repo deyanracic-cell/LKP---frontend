@@ -1,7 +1,7 @@
 import 'antd/dist/antd.css'
 import '../styles.css'
 import './stylesConditions.css'
-import { Button, Table, Tooltip } from 'antd'
+import { Button, Table, Tag, Tooltip } from 'antd'
 import { IScheduleDeliveryProducer, IScheduleDeliveryWaresGroup, ScheduleTableConditionsContentType, TableScheduleConditionsFormPropsType } from 'types'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { ConfigProvider } from 'antd'
@@ -71,7 +71,7 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
                 render: (waresGroups:IScheduleDeliveryWaresGroup[]) => {   
                     return<span>
                         {waresGroups.map((i:IScheduleDeliveryWaresGroup) => 
-                        <span key={i.id}>{i.value} <br/></span>
+                        <span><Tag className="waresroup-tag" key={i.id}>{i.value}</Tag><br/></span>
                         )}
                     </span>
                 },
@@ -108,8 +108,8 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
             },
             {
                 title: 'Периодичность поставки',
-                dataIndex: 'periodicity',
-                key: 'periodicity',
+                dataIndex: 'periodicityString',
+                key: 'periodicityString',
                 align: 'left',
                 width: 140,
             },

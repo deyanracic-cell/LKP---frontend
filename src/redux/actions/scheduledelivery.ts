@@ -19,8 +19,8 @@ export enum SCHEDULE_DELIVERY_ACTIONS {
     AVAILABLE_WARES_GROUPS = 'LKP/SCHEDULE_DELIVERY/AVAILABLE_WARES_GROUPS',
     LOAD_AVAILABLE_WARES_GROUPS = 'LKP/SCHEDULE_DELIVERY/LOAD_AVAILABLE_WARES_GROUPS',
 
-    AVAILABLE_TEMP_MODE = 'LKP/SCHEDULE_DELIVERY/AVAILABLE_TEMP_MODE',
-    LOAD_AVAILABLE_TEMP_MODE = 'LKP/SCHEDULE_DELIVERY/LOAD_AVAILABLE_TEMP_MODE',
+    AVAILABLE_TEMP_MODES = 'LKP/SCHEDULE_DELIVERY/AVAILABLE_TEMP_MODES',
+    LOAD_AVAILABLE_TEMP_MODES = 'LKP/SCHEDULE_DELIVERY/LOAD_AVAILABLE_TEMP_MODES',
 }
 
 export const scheduleDeliveryActions = {
@@ -87,14 +87,14 @@ export const scheduleDeliveryActions = {
             payload,
         } as const),
 
-    getAvailableTempMode: (payload: ISupplier) =>
+    getAvailableTempModes: (payload: ISupplier) =>
         ({
-            type: SCHEDULE_DELIVERY_ACTIONS.AVAILABLE_TEMP_MODE,
+            type: SCHEDULE_DELIVERY_ACTIONS.AVAILABLE_TEMP_MODES,
             payload,
         } as const),
-    loadAvailableTempMode: (payload: IScheduleDeliveryTempMode[]) =>
+    loadAvailableTempModes: (payload: IScheduleDeliveryTempMode[]) =>
         ({
-            type: SCHEDULE_DELIVERY_ACTIONS.LOAD_AVAILABLE_TEMP_MODE,
+            type: SCHEDULE_DELIVERY_ACTIONS.LOAD_AVAILABLE_TEMP_MODES,
             payload,
         } as const),
 }

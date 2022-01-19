@@ -1,13 +1,14 @@
 import 'antd/dist/antd.css'
 import '../styles.css'
 import './styles.css'
-import { Button, Col, DatePicker, Row, Select, Spin, Table, Tag } from 'antd'
-import {  TableScheduleAppPropsType } from 'types'
+import { Button, Col, DatePicker, Row, Select, Spin, Table, Tag, Tooltip } from 'antd'
+import {  ScheduleTableStatusType, TableScheduleAppPropsType } from 'types'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { ConfigProvider } from 'antd'
 import locale from 'antd/es/date-picker/locale/ru_RU'
 import { Fragment } from 'react'
-import { LoadingOutlined } from '@ant-design/icons'
+import { LoadingOutlined, EditOutlined, InfoCircleOutlined} from '@ant-design/icons'
+import { COLOR_GREEN_BUTTON, COLOR_PRIMARY_BUTTON } from 'const/constants'
 
 function TableScheduleApplication(props: TableScheduleAppPropsType) {
     const { Option } = Select;
@@ -61,7 +62,7 @@ function TableScheduleApplication(props: TableScheduleAppPropsType) {
                 dataIndex: 'status',
                 key: 'status',
                 align: 'left',
-                render: (status:{value: string, class: string}) => {
+                render: (status:ScheduleTableStatusType) => {
                     return <Tag className={status.class}>{status.value}</Tag>
                 },
             },
@@ -81,8 +82,8 @@ function TableScheduleApplication(props: TableScheduleAppPropsType) {
                         </Select>
                         <Spin style={{marginLeft: '4px'}} indicator={antIcon} spinning={props.spinFrom}/>
                         </Fragment>,
-                dataIndex: 'fromName',
-                key: 'fromName',
+                dataIndex: 'applicant',
+                key: 'applicant',
                 align: 'left',
             },
             {
@@ -90,6 +91,54 @@ function TableScheduleApplication(props: TableScheduleAppPropsType) {
                 dataIndex: 'comment',
                 key: 'comment',
                 align: 'left',
+            },
+            {
+                title: '',
+                dataIndex: 'status',
+                key: 'status',
+                align: 'left',
+                fixed: 'right',
+                width: 100,
+                render: (status:ScheduleTableStatusType) => {
+                    return <Fragment>
+                        <Tooltip
+                        title="Информация по заявке на изменение условий поставки"
+                        key={status.value}
+                        >
+                            <Button
+                                className="button-action"
+                                icon={<InfoCircleOutlined />}
+                                style={{backgroundColor: COLOR_PRIMARY_BUTTON, color: 'white'}}
+                                // ghost={true}
+                                shape="circle"
+                                // onClick={() => {
+                                //     props.editScheduleDelivery(
+                                //         record
+                                //     )
+                                // }}
+                            />
+                        </Tooltip> 
+                        {status.editable ? 
+                        <Tooltip
+                        title="Редактировать условия поставки"
+                        key={status.value}
+                        >
+                            <Button
+                                className="button-action"
+                                icon={<EditOutlined/>}
+                                style={{backgroundColor: COLOR_GREEN_BUTTON, color: 'white'}}
+                                // ghost={true}
+                                shape="circle"
+                                // onClick={() => {
+                                //     props.editScheduleDelivery(
+                                //         record
+                                //     )
+                                // }}
+                            />
+                        </Tooltip> 
+                        : ''}
+                    </Fragment>
+                },
             },
         ]
 

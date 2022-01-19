@@ -32,9 +32,9 @@ export const AVAILABLE_SHOPS = `${API_VERSION}/comm/available_shops`
 export const SCHEDULE_DELIVERY_TABLE = `${API_VERSION}/schedule_delivery/comm`
 export const SCHEDULE_CONDITIONS_TABLE = `${API_VERSION}/schedule_delivery/conditions`
 
-export const AVAILABLE_WARES_GROUPS = `${API_VERSION}/comm/available_shops`
+export const AVAILABLE_WARES_GROUPS = `${API_VERSION}/comm/available_wares_groups`
 export const AVAILABLE_PRODUCERS = `${API_VERSION}/comm/available_producers`
-export const AVAILABLE_TEMP_MODE = `${API_VERSION}/comm/available_temp_mode`
+export const AVAILABLE_TEMP_MODES = `${API_VERSION}/comm/available_temp_modes`
 export const SCHEDULE_APPLICATIONS_TABLE = `${API_VERSION}/schedule_delivery/applications`
 export const SCHEDULE_APPLICATIONS_STATUS = `${API_VERSION}/schedule_delivery/application_status`
 export const SCHEDULE_APPLICATIONS_FROM = `${API_VERSION}/schedule_delivery/application_from`
@@ -229,8 +229,8 @@ export const ENDPOINTS: IEndpoints = {
         method: 'GET',
         parameters: ['supplierCode'],
     },
-    [AVAILABLE_TEMP_MODE]: {
-        uri: AVAILABLE_TEMP_MODE,
+    [AVAILABLE_TEMP_MODES]: {
+        uri: AVAILABLE_TEMP_MODES,
         method: 'GET',
         parameters: ['supplierCode'],
     },

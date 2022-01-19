@@ -7,7 +7,7 @@ function* SetCurrentSupplier(action: SetUserCurrentSupplierActionType) {
     yield put(scheduleDeliveryActions.getAvailableShops(action.payload as ISupplier))
     yield put(scheduleDeliveryActions.getAvailableProducers(action.payload as ISupplier))
     yield put(scheduleDeliveryActions.getAvailableWaresGroups(action.payload as ISupplier))
-    yield put(scheduleDeliveryActions.getAvailableTempMode(action.payload as ISupplier))
+    yield put(scheduleDeliveryActions.getAvailableTempModes(action.payload as ISupplier))
 }
 
 function* SetUser(action: SetUserActionType) {
@@ -16,7 +16,7 @@ function* SetUser(action: SetUserActionType) {
         yield put(scheduleDeliveryActions.getAvailableShops(user.currentSupplier))
         yield put(scheduleDeliveryActions.getAvailableProducers(user.currentSupplier))
         yield put(scheduleDeliveryActions.getAvailableWaresGroups(user.currentSupplier))
-        yield put(scheduleDeliveryActions.getAvailableTempMode(user.currentSupplier))
+        yield put(scheduleDeliveryActions.getAvailableTempModes(user.currentSupplier))
     }
 }
 

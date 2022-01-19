@@ -124,14 +124,14 @@ export function ScheduleApplicationContainer (
 
     const statusClass = (code: string) =>{
         switch (code){
-            case '0':
-                return 'expects'
-            case '1':
-                return 'in-work'
-            case '2':
-                return 'ok'
-            case '3':
-                return 'error'
+            case 'creation':
+                return 'creation'
+            case 'isUnderAccept':
+                return 'isUnderAccept'
+            case 'accepted':
+                return 'accepted'
+            case 'rejected':
+                return 'rejected'
             default:
                 return ''
         }
@@ -145,8 +145,8 @@ export function ScheduleApplicationContainer (
                 key: index,
                 name: element.name,
                 date: moment(element.date).format("DD.MM.YY"),
-                status: {value: element.status.value, class: statusClass(element.status.id)},
-                fromName: element.fromName.value,
+                status: {value: element.status.value, class: statusClass(element.status.id), editable: element.status.editable},
+                applicant: element.applicant.value,
                 comment: element.comment,
                 statusClass: statusClass(element.status.id)
             }

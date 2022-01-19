@@ -1,7 +1,7 @@
-import { useState} from 'react'
+import { useEffect, useState} from 'react'
 import { Button, Input, Space, Tabs} from 'antd'
 import { SearchOutlined } from '@ant-design/icons'
-import {  ScheduleTableConditionsContentType, TabsScheduleDeliveryContainerPropsType } from 'types'
+import {  ScheduleInitialModalContentType, ScheduleTableConditionsContentType, TabsScheduleDeliveryContainerPropsType } from 'types'
 import { TableScheduleFormContainer } from './common'
 import { TableScheduleConditionsContainer } from './conditions'
 import { ScheduleApplicationContainer } from './applications'
@@ -14,8 +14,15 @@ export function TabsScheduleDeliveryContainer (
     const [searchText, setSearchText] = useState('')
     const [searchedColumn, setSearchedColumn] = useState('') 
     const [visibleModalChg, setVisibleModalChg] = useState(false)      
-    const [initialModalValue, setInitialModalValue] = useState(false)    
-    const [commonModalMode, setCommonModalMode] = useState(false)     
+    const [initialModalValue, setInitialModalValue] = useState(null as ScheduleInitialModalContentType | null)    
+    const [commonModalMode, setCommonModalMode] = useState(false)   
+    
+
+    useEffect(()=> {
+        if (!visibleModalChg && initialModalValue){
+            setInitialModalValue(null)
+        }
+    }, [initialModalValue, visibleModalChg])  
 
     const handleSearch = (
         selectedKeys: string[],
@@ -133,15 +140,14 @@ export function TabsScheduleDeliveryContainer (
             waresGroups: row.waresGroups.map((param) => (param.id)),
             producers: row.producers.map((param) => (param.id)),
             tempMode: row.tempMode.map((param) => (param.id)),
-            // periodicity: row.periodicity,
+            periodicity: row.periodicity.value,
             sending: row.sending.id,
             weekendsOrder: row.weekendsOrder.split(', '),
-            timeOrder: moment(row.timeOrder, 'HH:mm:ss'),
+            timeOrder: row.timeOrder !== '' ? moment(row.timeOrder, 'HH:mm:ss') : null,
             countDaysDelivery: row.countDaysDelivery,
             dayDelivery: row.dayDelivery.split(', '),
-            weekendsDelivery: row.weekendsDelivery.split(', '),
-            periodicity: {number: row.periodicityValue.number, value: row.periodicityValue.even}
-        })
+            weekendsDelivery: row.weekendsDelivery.split(', ')
+        } as ScheduleInitialModalContentType)
         setCommonModalMode(false)
         setVisibleModalChg(true)
     }

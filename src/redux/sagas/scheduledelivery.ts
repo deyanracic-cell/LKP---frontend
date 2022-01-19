@@ -7,7 +7,7 @@ import {ISupplier,
 } from 'types'
 import { message } from 'antd'
 import { IRootState } from 'redux/reducers/state'
-import { AVAILABLE_PRODUCERS, AVAILABLE_SHOPS, AVAILABLE_TEMP_MODE, AVAILABLE_WARES_GROUPS } from 'modules/endpoints'
+import { AVAILABLE_PRODUCERS, AVAILABLE_SHOPS, AVAILABLE_TEMP_MODES, AVAILABLE_WARES_GROUPS } from 'modules/endpoints'
 
 const getSchedule = (state: IRootState) => state.schedule;
 
@@ -19,8 +19,8 @@ const getAvailableProducers = (payload: ISupplier) => {
     return api.fetch(AVAILABLE_PRODUCERS, [payload.id])
 }
 
-const getAvailableTempMode = (payload: ISupplier) => {
-    return api.fetch(AVAILABLE_TEMP_MODE, [payload.id])
+const getAvailableTempModes = (payload: ISupplier) => {
+    return api.fetch(AVAILABLE_TEMP_MODES, [payload.id])
 }
 
 const getAvailableWaresGroups = (payload: ISupplier) => {
@@ -104,14 +104,14 @@ function* GetAvailableProducers(action: ScheduleDeliveryActionsType) {
 }
 
 
-function* GetAvailableTempMode(action: ScheduleDeliveryActionsType) {
+function* GetAvailableTempModes(action: ScheduleDeliveryActionsType) {
     try {    
-        const { resultCode, messages, data } = yield call(getAvailableTempMode as any, action.payload)        
+        const { resultCode, messages, data } = yield call(getAvailableTempModes as any, action.payload)        
         if (resultCode === 1) {
             message.error('Ошибка при загрузке доступных температурных режимов: ' + messages[0], 4)
             return
         }
-        yield put(scheduleDeliveryActions.loadAvailableTempMode((data)))
+        yield put(scheduleDeliveryActions.loadAvailableTempModes((data)))
     } catch (error) {
         alert(`Error: ${error}`)
     }
@@ -152,5 +152,5 @@ export default function* watchScheduleDelivery() {
     yield takeLatest(SCHEDULE_DELIVERY_ACTIONS.AVAILABLE_SHOPS, GetAvailableShops)
     yield takeLatest(SCHEDULE_DELIVERY_ACTIONS.AVAILABLE_PRODUCERS, GetAvailableProducers)
     yield takeLatest(SCHEDULE_DELIVERY_ACTIONS.AVAILABLE_WARES_GROUPS, GetAvailableWaresGroups)
-    yield takeLatest(SCHEDULE_DELIVERY_ACTIONS.AVAILABLE_TEMP_MODE, GetAvailableTempMode)
+    yield takeLatest(SCHEDULE_DELIVERY_ACTIONS.AVAILABLE_TEMP_MODES, GetAvailableTempModes)
 }

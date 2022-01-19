@@ -1,17 +1,17 @@
 
-.expects{
+.creation{
     background: #828282 !important;
     color: white;
 }
-.in-work{
+.isUnderAccept{
     background: #25A4FF !important;
     color: white;
 }
-.ok{
+.accepted{
     background: #19BB4F !important;
     color: white;
 }
-.error{
+.rejected{
     background: #DC4B3E !important;
     color: white;
 }

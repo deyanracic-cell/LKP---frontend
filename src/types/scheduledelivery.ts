@@ -1,6 +1,6 @@
 import { FormInstance } from 'antd'
 import { DateType, ISupplier, IUser } from 'types'
-import moment from 'moment'
+import moment, { Moment } from 'moment'
 
 export interface ICity {
     id: string
@@ -33,7 +33,7 @@ export interface IScheduleDelivery {
     checkShops: AvailableShops[]
     availableProducers: IScheduleDeliveryProducer[]
     availableWaresGroups: IScheduleDeliveryWaresGroup[]
-    availableTempMode: IScheduleDeliveryTempMode[]
+    availableTempModes: IScheduleDeliveryTempMode[]
 }
 
 
@@ -196,8 +196,8 @@ export type ScheduleTableConditionsContentApiType = {
     shopList: AvailableShops[]
     waresGroups: IScheduleDeliveryWaresGroup[]
     producers: IScheduleDeliveryProducer[]
-    periodicity: string
-    periodicityValue: {number: number, even: number}
+    // periodicity: string
+    periodicity: {value: number, name: string}
     weekendsOrder: string
     timeOrder: string
     sending: {id: string, value: string}
@@ -214,8 +214,8 @@ export type ScheduleTableConditionsContentType = {
     arrFormats: string[]
     waresGroups: IScheduleDeliveryWaresGroup[]
     producers: IScheduleDeliveryProducer[]
-    periodicity: string
-    periodicityValue: {number: number, even: number}
+    periodicityString: string
+    periodicity: {value: number, name: string}
     weekendsOrder: string
     timeOrder: string
     sending: {id: string, value: string}
@@ -290,16 +290,22 @@ export type ScheduleTableApplicationType = {
     key: number
     name: string
     date: string
-    status: {value: string, class: string}
-    fromName: string
+    status: ScheduleTableStatusType
+    applicant: string
     comment: string
     statusClass: string
+}
+
+export type ScheduleTableStatusType = {
+    value: string, 
+    class: string,
+    editable: boolean
 }
 export type ScheduleTableApplicationContentApiType = {
     name: string
     date: string
-    status: {id: string, value: string}
-    fromName: {id: string, value: string}
+    status: {id: string, value: string, editable: boolean}
+    applicant: {id: string, value: string}
     comment: string
 }
 
@@ -344,7 +350,7 @@ export type ModalChangeApplicationContainerPropsType = {
     commonModalMode: boolean
     stateSchedule: IScheduleDelivery     
     currentSupplier: ISupplier 
-    initialModalValue: any
+    initialModalValue: null | ScheduleInitialModalContentType
 }
 
 export type ModalChangeApplicationFormPropsType = {
@@ -362,7 +368,51 @@ export type ModalChangeApplicationFormPropsType = {
     filterShops: AvailableShops[]
     commanModalMode: boolean
     sending: {id: string, value: string}[]  
-    needEvenWeek: boolean
-    setNeedEvenWeek: (visible: boolean) => void
+    formChange: boolean
+    setFormChange: (visible: boolean) => void
+    initialModalValue: null | ScheduleInitialModalContentType
+}
 
+export type ScheduleInitialModalContentType = {
+    formats: string[]
+    cities: string[]
+    shops: string[]
+    waresGroups: string[]
+    producers: string[]
+    tempMode: string[]
+    periodicity: number
+    sending: string
+    weekendsOrder: string[]
+    timeOrder: Moment
+    countDaysDelivery: number
+    dayDelivery: string[]
+    weekendsDelivery: string[]
+}
+
+export type ScheduleApplicationDataAddApiType = {
+    shopList: string,
+    waresGroups: string,
+    producers: string,
+    tempMode: string,
+    periodicity: number,
+    weekendsOrder: string,
+    timeOrder: string,
+    sending: string,
+    countDaysDelivery: number,
+    dayDelivery: string,
+    weekendsDelivery: string,
+    comment: string,
+    dateFrom: string
+}
+
+export type ScheduleApplicationAddApiType = {
+    old_data: ScheduleApplicationDataAddApiType | null,
+    new_data: ScheduleApplicationDataAddApiType,
+    supplierCode: string
+    applicationId: string
+
+}
+
+export enum NotCompareWithInitial{
+        // названия полей, которые не нужно проверять на изменение при сохранении заявки
 }

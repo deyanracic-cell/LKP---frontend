@@ -58,6 +58,7 @@ export function TableScheduleConditionsContainer (
                 waresGroups: element.waresGroups,
                 producers: element.producers,
                 periodicity: element.periodicity,
+                periodicityString: element.periodicity.name,
                 weekendsOrder: element.weekendsOrder,
                 timeOrder: element.timeOrder,
                 sending: element.sending,
@@ -69,7 +70,7 @@ export function TableScheduleConditionsContainer (
                 arrObjCities: arrObjCities,
                 arrObjFormats: arrObjFormats,
                 shopList: element.shopList,
-                periodicityValue: element.periodicityValue
+                // periodicityValue: element.periodicityValue
             }
             tableContent.push(obj)
         })

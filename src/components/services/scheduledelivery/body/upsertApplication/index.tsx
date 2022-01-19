@@ -1,6 +1,6 @@
 import 'antd/dist/antd.css'
 import '../styles.css'
-import { Button, Form, Input, Modal, Radio, Select, Spin, TimePicker} from 'antd'
+import { Button, DatePicker, Form, Input, Modal, Select, Spin, TimePicker} from 'antd'
 import {  ModalChangeApplicationFormPropsType } from 'types'
 import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button_ok_white.svg'
 import { ReactComponent as ButtonCancelWhiteIcon } from 'icons/button_cancel_white.svg'
@@ -13,6 +13,10 @@ const { TextArea } = Input
 const weeksday = arrWeeksDay()
 
 export default function ModalChangeApplicationForm(props: ModalChangeApplicationFormPropsType) {
+    const closeModal = ()  => {    
+        props.setVisible(false)
+        props.setDefaultParameters()
+    }
     return (
         <Modal
             className="modal"
@@ -23,27 +27,17 @@ export default function ModalChangeApplicationForm(props: ModalChangeApplication
             getContainer={false}
             title={props.commanModalMode ? "Добавить общий график  поставки" : "Добавить график  поставки на индивидуальных условиях"}
             visible={props.visible}
-            onCancel={() => {
-                props.setVisible(false)
-                props.setDefaultParameters()
-            }}
+            onCancel={closeModal}
             footer={
                 <div>
                     <Button className="red"
-                        onClick={() => {
-                            props.setVisible(false)
-                            props.setDefaultParameters()
-                        }}
+                        onClick={closeModal}
                     ><ButtonCancelWhiteIcon /><span style={{verticalAlign: "text-bottom", marginLeft:"10px"}}>Отмена</span></Button>
-                    <Button className="primary"
-                        onClick={() => {
-                            props.applyParameters()
-                        }}
+                    <Button className="primary" disabled={!props.formChange}
+                        onClick={ props.applyParameters}
                     ><ButtonOkWhiteIcon /><span style={{verticalAlign: "text-bottom", marginLeft:"10px"}}>Сохранить</span></Button>
-                    <Button className="green"
-                        onClick={() => {
-                            props.applyParameters()
-                        }}
+                    <Button className="green" disabled={!props.formChange}
+                        onClick={props.applyParameters}
                     ><ButtonOkWhiteIcon /><span style={{verticalAlign: "text-bottom", marginLeft:"10px"}}>Сохранить и Отправить</span></Button>
                 </div>}
         >
@@ -52,7 +46,6 @@ export default function ModalChangeApplicationForm(props: ModalChangeApplication
                 form={props.form}
                 layout="horizontal"
                 size="small"
-                // hideRequiredMark
                 initialValues={{
                     formats: props.stateSchedule.availableFormats.map((param) => (param.id)),
                     cities: props.stateSchedule.availableCities.map((param) => (param.id)),
@@ -180,7 +173,7 @@ export default function ModalChangeApplicationForm(props: ModalChangeApplication
                             if (value.includes('all')) {
                                 let fr = props.stateSchedule.availableWaresGroups.map((param) => (param.id))                               
                                 props.form.setFieldsValue({
-                                    waresgroup: fr
+                                    waresGroups: fr
                                 })
                             }
                         }}
@@ -212,7 +205,7 @@ export default function ModalChangeApplicationForm(props: ModalChangeApplication
                             if (value.includes('all')) {
                                 let fr = props.stateSchedule.availableProducers.map((param) => (param.id))                             
                                 props.form.setFieldsValue({
-                                    producer: fr
+                                    producers: fr
                                 })
                             }
                         }}
@@ -242,7 +235,7 @@ export default function ModalChangeApplicationForm(props: ModalChangeApplication
                         onChange={(value: string | string[]) => {       
                             //@ts-ignore                     
                             if (value.includes('all')) {
-                                let fr = props.stateSchedule.availableTempMode.map((param) => (param.id))                               
+                                let fr = props.stateSchedule.availableTempModes.map((param) => (param.id))                               
                                 props.form.setFieldsValue({
                                     tempMode: fr
                                 })
@@ -250,7 +243,7 @@ export default function ModalChangeApplicationForm(props: ModalChangeApplication
                         }}
                     >       
                         <Option value="all">Выбрать всё</Option>                
-                        {props.stateSchedule.availableTempMode.map((param) => (
+                        {props.stateSchedule.availableTempModes.map((param) => (
                             <Option key={param.id} value={param.id}>
                                 {param.value}
                             </Option>
@@ -258,44 +251,26 @@ export default function ModalChangeApplicationForm(props: ModalChangeApplication
                     </Select> 
                 </Form.Item>
                 </Fragment>
-                }
+                }                                
+                <Form.Item
+                    name="dateFrom"
+                    label="Применить график с"
+                    rules={[{ required: true, message: '' }]}
+                >
+                    <DatePicker 
+                            format="DD.MM.YYYY"
+                            size="small"
+                            style={{width: '100%'}}
+                            locale={locale}
+                            />
+                </Form.Item>
+
                 <Form.Item
                     name="periodicity"
                     label="Периодичность поставки"
                     rules={[{ required: true, message: '' }]}
                 >
-                <Input.Group compact>
-                    <Form.Item
-                        name={['periodicity', 'number']}
-                        noStyle
-                        rules={[{ required: true, message: '' }]}
-                    >
-                        <Input type="number" min="1" addonBefore="каждые" addonAfter="недели" style={{ width: '50%' }}
-                        onChange={(e) => {        
-                            //@ts-ignore             
-                            if (e.target.valueAsNumber > 1) {
-                                props.setNeedEvenWeek(true);
-                            }
-                            else{
-                                props.setNeedEvenWeek(false);
-                            }
-                        }}
-                        />
-                    </Form.Item>
-                    {props.needEvenWeek ? 
-                    <Form.Item
-                        name={['periodicity', 'value']}
-                        noStyle
-                        rules={[{ required: true, message: '' }]}
-                    >
-                        <Radio.Group style={{paddingLeft: '3px'}}>
-                            <Radio value={1}>Нечет</Radio>
-                            <Radio value={2}>Чет</Radio>
-                        </Radio.Group>
-                    </Form.Item>
-                    : ''}
-                </Input.Group>
-                    
+                    <Input type="number" min="1" addonBefore="каждые" addonAfter="недели"/>                    
                 </Form.Item>
                 
                 <Form.Item
