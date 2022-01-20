@@ -14,6 +14,7 @@ export interface IUnAuthUser {
 
 export interface IUser {
     login: string | null
+    uuid: string | null
     email: string | null
     avatar: string | null
     name: string | null

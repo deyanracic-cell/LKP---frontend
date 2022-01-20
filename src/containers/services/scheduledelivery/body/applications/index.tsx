@@ -1,8 +1,8 @@
 import { useEffect, useState, useRef, Fragment } from 'react'
-import {DateType, ScheduleApplicationContainerPropsType, ScheduleTableApplicationContentApiType, ScheduleTableApplicationType } from 'types'
+import {AvailableShops, DateType, ScheduleApplicationContainerPropsType, ScheduleApplicationDataApiType, ScheduleInitialModalContentType, ScheduleTableApplicationContentApiType, ScheduleTableApplicationType, ScheduleTableConditionsContentApiType } from 'types'
 import TableScheduleApplication from 'components/services/scheduledelivery/body/applications'
 import { checkFetchResponse, openNotification } from 'modules/common';
-import { SCHEDULE_APPLICATIONS_FROM, SCHEDULE_APPLICATIONS_STATUS, SCHEDULE_APPLICATIONS_TABLE } from 'modules/endpoints';
+import { SCHEDULE_APPLICATIONS_FROM, SCHEDULE_APPLICATIONS_STATUS, SCHEDULE_APPLICATIONS_TABLE, SCHEDULE_APPLICATION_DATA } from 'modules/endpoints';
 import { useFetch } from 'hooks';
 import moment from 'moment';
 
@@ -47,6 +47,11 @@ export function ScheduleApplicationContainer (
         response: scheduleApplicationsFromResponse,
         performFetch: scheduleApplicationsFromPerformFetch,
     } = useFetch(SCHEDULE_APPLICATIONS_FROM)
+  
+    const {
+        response: scheduleApplicationDataResponse,
+        performFetch: scheduleApplicationDataPerformFetch,
+    } = useFetch(SCHEDULE_APPLICATION_DATA)
 
     useEffect(() => {
         let hgScroll = props.getHeightSCroll('application-table')       
@@ -106,6 +111,59 @@ export function ScheduleApplicationContainer (
         setSpinFrom(true)
     }, [props.stateSchedule.checkShops])
     
+    const scheduleApplicationEditData = (applicationId: string) => {
+        setLoading(true)
+        scheduleApplicationDataPerformFetch({
+            parameters: [applicationId],
+        })
+    }
+
+    const getContentOldNewData = (row: ScheduleTableConditionsContentApiType, applicationId?: string | null) =>{
+        let arrShops: string[] = []
+        let arrCities: string[] = []
+        let arrFormats: string[] = []
+        row.shopList.forEach((d: AvailableShops) => {
+            arrShops.push(d.id);
+            if (!arrCities.includes(d.city.id)){
+                arrCities.push(d.city.id);
+            }
+            if (!arrFormats.includes(d.format.id)){
+                arrFormats.push(d.format.id);
+            }
+        })    
+        return{
+            formats: arrFormats,
+            cities: arrCities,
+            shops: arrShops,
+            waresGroups: row.waresGroups.map((param) => (param.id)),
+            producers: row.producers.map((param) => (param.id)),
+            tempMode: row.tempMode.map((param) => (param.id)),
+            periodicity: row.periodicity.value,
+            sending: row.sending.id,
+            weekendsOrder: row.weekendsOrder.split(', '),
+            timeOrder: row.timeOrder !== '' ? moment(row.timeOrder, 'HH:mm:ss') : null,
+            countDaysDelivery: row.countDaysDelivery,
+            dayDelivery: row.dayDelivery.split(', '),
+            weekendsDelivery: row.weekendsDelivery.split(', '),
+            applicationId: applicationId
+        } as ScheduleInitialModalContentType
+    }
+    useEffect(() => {
+        const checkResult = checkFetchResponse(scheduleApplicationDataResponse)
+        if (checkResult.loading) return
+        if (checkResult.error) {
+            setLoading(false)
+            openNotification('error', 'Ошибка', checkResult.message)
+            return
+        }
+        if (checkResult.data === undefined) return
+        const result = checkResult.data as ScheduleApplicationDataApiType
+        props.setInitialModalValue(getContentOldNewData(result.oldData, result.applicationId))
+        props.setNewModalValue(getContentOldNewData(result.newData))
+        props.setVisibleModalChg(true)
+        setLoading(false)
+    }, [scheduleApplicationDataResponse])
+    
     const refreshTableScheduleApplications = () => {        
         setSpinDate(false)     
         setSpinStatus(false)     
@@ -143,12 +201,13 @@ export function ScheduleApplicationContainer (
         data.forEach((element: ScheduleTableApplicationContentApiType, index) => {           
             let obj = {
                 key: index,
-                name: element.name,
+                number: element.number,
                 date: moment(element.date).format("DD.MM.YY"),
                 status: {value: element.status.value, class: statusClass(element.status.id), editable: element.status.editable},
                 applicant: element.applicant.value,
                 comment: element.comment,
-                statusClass: statusClass(element.status.id)
+                statusClass: statusClass(element.status.id),
+                applicationId: element.id
             }
             tableContent.push(obj)
         })
@@ -212,6 +271,7 @@ export function ScheduleApplicationContainer (
                 spinFrom={spinFrom}
                 setVisible={props.setVisibleModalChg}
                 setCommonModalMode={props.setCommonModalMode}
+                scheduleApplicationEditData={scheduleApplicationEditData}
             />
         </Fragment>      
     )

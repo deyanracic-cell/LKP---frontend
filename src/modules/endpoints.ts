@@ -36,10 +36,11 @@ export const AVAILABLE_WARES_GROUPS = `${API_VERSION}/comm/available_wares_group
 export const AVAILABLE_PRODUCERS = `${API_VERSION}/comm/available_producers`
 export const AVAILABLE_TEMP_MODES = `${API_VERSION}/comm/available_temp_modes`
 export const SCHEDULE_APPLICATIONS_TABLE = `${API_VERSION}/schedule_delivery/applications`
+export const SCHEDULE_APPLICATION_DATA = `${API_VERSION}/schedule_delivery/application`
 export const SCHEDULE_APPLICATIONS_STATUS = `${API_VERSION}/schedule_delivery/application_status`
 export const SCHEDULE_APPLICATIONS_FROM = `${API_VERSION}/schedule_delivery/application_from`
 export const SCHEDULE_APPLICATION_ADD = `${API_VERSION}/schedule_delivery/application_add`
-export const SCHEDULE_APPLICATIONS_SENDING = `${API_VERSION}/schedule_delivery/application_sending`
+export const SCHEDULE_AVAILABLE_SENDING = `${API_VERSION}/schedule_delivery/available_sending`
 
 export const ENDPOINTS: IEndpoints = {
     //---------------------------------------------------------
@@ -249,6 +250,11 @@ export const ENDPOINTS: IEndpoints = {
         method: 'GET',
         parameters: ['supplierCode', 'dateFrom', 'dateTo', 'shops', 'status', 'from' ],
     },
+    [SCHEDULE_APPLICATION_DATA]: {
+        uri: SCHEDULE_APPLICATION_DATA,
+        method: 'GET',
+        parameters: ['applicationId'],
+    },
     [SCHEDULE_APPLICATIONS_STATUS]: {
         uri: SCHEDULE_APPLICATIONS_STATUS,
         method: 'GET',
@@ -264,8 +270,8 @@ export const ENDPOINTS: IEndpoints = {
         method: 'POST',
         parameters: [],
     },
-    [SCHEDULE_APPLICATIONS_SENDING]: {
-        uri: SCHEDULE_APPLICATIONS_SENDING,
+    [SCHEDULE_AVAILABLE_SENDING]: {
+        uri: SCHEDULE_AVAILABLE_SENDING,
         method: 'GET',
         parameters: ['supplierCode'],
     },

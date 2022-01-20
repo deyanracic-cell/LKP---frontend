@@ -14,7 +14,8 @@ export function TabsScheduleDeliveryContainer (
     const [searchText, setSearchText] = useState('')
     const [searchedColumn, setSearchedColumn] = useState('') 
     const [visibleModalChg, setVisibleModalChg] = useState(false)      
-    const [initialModalValue, setInitialModalValue] = useState(null as ScheduleInitialModalContentType | null)    
+    const [initialModalValue, setInitialModalValue] = useState(null as ScheduleInitialModalContentType | null)   
+    const [newModalValue, setNewModalValue] = useState(null as ScheduleInitialModalContentType | null)   
     const [commonModalMode, setCommonModalMode] = useState(false)   
     
 
@@ -184,6 +185,10 @@ export function TabsScheduleDeliveryContainer (
                         visibleModalChg={visibleModalChg}
                         setVisibleModalChg={setVisibleModalChg}
                         setCommonModalMode={setCommonModalMode}
+                        initialModalValue={initialModalValue}
+                        setInitialModalValue={setInitialModalValue}
+                        newModalValue={newModalValue}
+                        setNewModalValue={setNewModalValue}
                 
                     />
                 </TabPane>
@@ -194,6 +199,7 @@ export function TabsScheduleDeliveryContainer (
                     commonModalMode={commonModalMode}
                     currentSupplier={props.user.currentSupplier}
                     initialModalValue={initialModalValue}
+                    newModalValue={newModalValue}
                 />
             </Tabs>
     )

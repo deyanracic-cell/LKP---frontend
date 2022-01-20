@@ -2,7 +2,7 @@ import 'antd/dist/antd.css'
 import '../styles.css'
 import './styles.css'
 import { Button, Col, DatePicker, Row, Select, Spin, Table, Tag, Tooltip } from 'antd'
-import {  ScheduleTableStatusType, TableScheduleAppPropsType } from 'types'
+import {  ScheduleTableApplicationType, ScheduleTableStatusType, TableScheduleAppPropsType } from 'types'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { ConfigProvider } from 'antd'
 import locale from 'antd/es/date-picker/locale/ru_RU'
@@ -18,11 +18,14 @@ function TableScheduleApplication(props: TableScheduleAppPropsType) {
         const commonColumns = [
             {
                 title: 'Наименование',
-                dataIndex: 'name',
-                key: 'name',
+                dataIndex: 'number',
+                key: 'number',
                 align: 'left',
-                //@ts-ignore
-                sorter: (a, b) => a.name.localeCompare(b.name),
+                sorter: (a: { number: number }, b: { number: number }) =>
+                    a.number - b.number,
+                render: (number:number) => {
+                    return <span>Заявка №{number}</span>
+                },
                 ...props.getColumnSearchProps('name', 'Заявок'),
             },
             {
@@ -99,7 +102,7 @@ function TableScheduleApplication(props: TableScheduleAppPropsType) {
                 align: 'left',
                 fixed: 'right',
                 width: 100,
-                render: (status:ScheduleTableStatusType) => {
+                render: (status:ScheduleTableStatusType, record: ScheduleTableApplicationType) => {
                     return <Fragment>
                         <Tooltip
                         title="Информация по заявке на изменение условий поставки"
@@ -129,11 +132,11 @@ function TableScheduleApplication(props: TableScheduleAppPropsType) {
                                 style={{backgroundColor: COLOR_GREEN_BUTTON, color: 'white'}}
                                 // ghost={true}
                                 shape="circle"
-                                // onClick={() => {
-                                //     props.editScheduleDelivery(
-                                //         record
-                                //     )
-                                // }}
+                                onClick={() => {
+                                    props.scheduleApplicationEditData(
+                                        record.applicationId
+                                    )
+                                }}
                             />
                         </Tooltip> 
                         : ''}

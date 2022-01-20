@@ -1,10 +1,12 @@
 import { useEffect, useState} from 'react'
 import { Form, message} from 'antd'
-import {  AvailableShops, ModalChangeApplicationContainerPropsType, NotCompareWithInitial, ScheduleApplicationAddApiType, ScheduleApplicationDataAddApiType } from 'types'
+import {  AvailableShops, ModalChangeApplicationContainerPropsType, NotCompareWithInitial, ScheduleApplicationAddApiType, ScheduleApplicationDataAddApiType, ScheduleInitialModalContentType } from 'types'
 import ModalChangeApplicationForm from 'components/services/scheduledelivery/body/upsertApplication'
 import { checkFetchResponse, openNotification } from 'modules/common'
-import { SCHEDULE_APPLICATIONS_SENDING, SCHEDULE_APPLICATION_ADD } from 'modules/endpoints'
+import { SCHEDULE_AVAILABLE_SENDING, SCHEDULE_APPLICATION_ADD } from 'modules/endpoints'
 import { useFetch } from 'hooks'
+import { useSelector } from 'react-redux'
+import { IRootState } from 'redux/reducers/state'
 
 
 export function ModalChangeApplicationContainer (props: ModalChangeApplicationContainerPropsType) {    
@@ -16,20 +18,23 @@ export function ModalChangeApplicationContainer (props: ModalChangeApplicationCo
     const [upsertLoad, setUpsertLoad] = useState(false)
     const [sending, setSending] = useState([])
     const [formChange, setFormChange] = useState(true)
+    const currentUser = useSelector(
+        (state: IRootState) => state.user
+    )
   
     const {
-        response: scheduleApplicationsSendingResponse,
-        performFetch: scheduleApplicationsSendingPerformFetch,
-    } = useFetch(SCHEDULE_APPLICATIONS_SENDING)
+        response: scheduleAvailableSendingResponse,
+        performFetch: scheduleAvailableSendingPerformFetch,
+    } = useFetch(SCHEDULE_AVAILABLE_SENDING)
         
     useEffect(() => {
-        scheduleApplicationsSendingPerformFetch({
+        scheduleAvailableSendingPerformFetch({
             parameters: [props.currentSupplier.id]
           })
-    }, [scheduleApplicationsSendingPerformFetch, props.currentSupplier])
+    }, [scheduleAvailableSendingPerformFetch, props.currentSupplier])
 
     useEffect(() => {
-        const checkResult = checkFetchResponse(scheduleApplicationsSendingResponse)
+        const checkResult = checkFetchResponse(scheduleAvailableSendingResponse)
         if (checkResult.loading) return
         if (checkResult.error) {
             openNotification('error', 'Ошибка', checkResult.message)
@@ -38,7 +43,7 @@ export function ModalChangeApplicationContainer (props: ModalChangeApplicationCo
         if (checkResult.data === undefined) return
         //@ts-ignore
         setSending(checkResult.data)
-    }, [scheduleApplicationsSendingResponse])
+    }, [scheduleAvailableSendingResponse])
         
     useEffect(() => {
         //@ts-ignore
@@ -105,56 +110,63 @@ export function ModalChangeApplicationContainer (props: ModalChangeApplicationCo
     }, [addScheduleApplicationResponse])
 
     useEffect(()=> {
-        if (props.initialModalValue){
-            form.setFieldsValue(props.initialModalValue)
-            if ('formats' in props.initialModalValue) {
-                setFormatsParamsValue(props.initialModalValue.formats)
+        let values = props.newModalValue ? props.newModalValue : props.initialModalValue
+        if (values){
+            form.setFieldsValue(values)
+            if ('formats' in values) {
+                setFormatsParamsValue(values.formats)
             }
-            if ('cities' in props.initialModalValue) {
-                setCitiesParamsValue(props.initialModalValue.cities)
+            if ('cities' in values) {
+                setCitiesParamsValue(values.cities)
             }
-            if ('shops' in props.initialModalValue){
+            if ('shops' in values){
                 form.setFieldsValue({
-                    shops: props.initialModalValue.shops
+                    shops: values.shops
                 })
             }
         }
-    }, [form, props.initialModalValue])
+    }, [form, props.initialModalValue, props.newModalValue])
+
+    const checkChangeOnForm = (oldValues: ScheduleInitialModalContentType | null, values: any) => {
+        let bool = false
+        let count = (arr: any[], val: any) => arr.reduce((count, curr) => (curr === val ? 1:0) + count, 0);
+        for(let key in oldValues){
+            if (key in NotCompareWithInitial){
+                continue
+            }
+            let arraysHasSameElements 
+            //@ts-ignore
+            if(Array.isArray(oldValues[key])){
+                //@ts-ignore
+                arraysHasSameElements  =  oldValues[key].length === values[key].length 
+                //@ts-ignore
+                && oldValues[key].reduce((checks: any[], val: any) =>
+                //@ts-ignore
+                checks.concat(count(oldValues[key], val) === count(values[key], val)), []).every((check: any) => check);
+            }
+            else{
+                //@ts-ignore
+                arraysHasSameElements = oldValues[key] === values[key]
+            }
+            if (!arraysHasSameElements){
+                bool = true;
+                break;
+            }
+        }
+        return bool;
+        
+    }
 
     const applyParameters = async() => { 
         try {          
             setUpsertLoad(true)  
             const values = await form.validateFields();          
-            if (props.initialModalValue){
-                let bool = false
-                let count = (arr: any[], val: any) => arr.reduce((count, curr) => (curr === val ? 1:0) + count, 0);
-                for(let key in props.initialModalValue){
-                    if (key in NotCompareWithInitial){
-                        continue
-                    }
-                    let arraysHasSameElements 
-                    //@ts-ignore
-                    if(Array.isArray(props.initialModalValue[key])){
-                        //@ts-ignore
-                        arraysHasSameElements  =  props.initialModalValue[key].length === values[key].length 
-                        //@ts-ignore
-                        && props.initialModalValue[key].reduce((checks: any[], val: any) =>
-                        //@ts-ignore
-                        checks.concat(count(props.initialModalValue[key], val) === count(values[key], val)), []).every((check: any) => check);
-                    }
-                    else{
-                        //@ts-ignore
-                        arraysHasSameElements = props.initialModalValue[key] === values[key]
-                    }
-                    if (!arraysHasSameElements){
-                        bool = true;
-                        break;
-                    }
-                }
+            // if (props.initialModalValue){
+                let bool = checkChangeOnForm(props.newModalValue ? props.newModalValue : props.initialModalValue, values)
                 if(!bool){
                     throw new Error("Измените первоначальные данные, чтобы сохранить заявку'");              
                 }
-            }
+            // }
             
             let data: ScheduleApplicationDataAddApiType = {
                 shopList: '',
@@ -171,45 +183,46 @@ export function ModalChangeApplicationContainer (props: ModalChangeApplicationCo
                 comment: '',
                 dateFrom: ''
             }
-            let new_data: ScheduleApplicationDataAddApiType = {...data}
-            let old_data: ScheduleApplicationDataAddApiType = {...data}
+            let newDataObj: ScheduleApplicationDataAddApiType = {...data}
+            let oldDataObj: ScheduleApplicationDataAddApiType = {...data}
             if (!props.commonModalMode) {
-                new_data.shopList = values.shops.join(",")
-                new_data.waresGroups = values.waresGroups.join(",")
-                new_data.producers = values.producers.join(",")
-                new_data.tempMode = values.tempMode.join(",")
+                newDataObj.shopList = values.shops.join(",")
+                newDataObj.waresGroups = values.waresGroups.join(",")
+                newDataObj.producers = values.producers.join(",")
+                newDataObj.tempMode = values.tempMode.join(",")
             }
-            new_data.periodicity = values.periodicity
-            new_data.weekendsOrder = values.weekendsOrder.join(",")
-            new_data.timeOrder = values.timeOrder.format('HH:MM:SS')
-            new_data.sending = values.sending
-            new_data.countDaysDelivery = values.countDaysDelivery
-            new_data.dayDelivery = values.dayDelivery.join(",")
-            new_data.weekendsDelivery = values.weekendsDelivery.join(",")
-            new_data.comment = values.comment ? values.comment  : ''
-            new_data.dateFrom = values.dateFrom.format('YYYY-MM-DD')
+            newDataObj.periodicity = values.periodicity
+            newDataObj.weekendsOrder = values.weekendsOrder.join(",")
+            newDataObj.timeOrder = values.timeOrder.format('HH:MM:SS')
+            newDataObj.sending = values.sending
+            newDataObj.countDaysDelivery = values.countDaysDelivery
+            newDataObj.dayDelivery = values.dayDelivery.join(",")
+            newDataObj.weekendsDelivery = values.weekendsDelivery.join(",")
+            newDataObj.comment = values.comment ? values.comment  : ''
+            newDataObj.dateFrom = values.dateFrom.format('YYYY-MM-DD')
 
             if (props.initialModalValue){                
-                old_data.shopList = props.initialModalValue.shops.join(",")
-                old_data.waresGroups = props.initialModalValue.waresGroups.join(",")
-                old_data.producers = props.initialModalValue.producers.join(",")
-                old_data.tempMode = props.initialModalValue.tempMode.join(",")
-                old_data.periodicity = props.initialModalValue.periodicity
-                old_data.weekendsOrder = props.initialModalValue.weekendsOrder.join(",")
-                old_data.timeOrder = props.initialModalValue.timeOrder ? props.initialModalValue.timeOrder.format('HH:MM:SS') : ''
-                old_data.sending = props.initialModalValue.sending
-                old_data.countDaysDelivery = props.initialModalValue.countDaysDelivery
-                old_data.dayDelivery = props.initialModalValue.dayDelivery.join(",")
-                old_data.weekendsDelivery = props.initialModalValue.weekendsDelivery.join(",")
+                oldDataObj.shopList = props.initialModalValue.shops.join(",")
+                oldDataObj.waresGroups = props.initialModalValue.waresGroups.join(",")
+                oldDataObj.producers = props.initialModalValue.producers.join(",")
+                oldDataObj.tempMode = props.initialModalValue.tempMode.join(",")
+                oldDataObj.periodicity = props.initialModalValue.periodicity
+                oldDataObj.weekendsOrder = props.initialModalValue.weekendsOrder.join(",")
+                oldDataObj.timeOrder = props.initialModalValue.timeOrder ? props.initialModalValue.timeOrder.format('HH:MM:SS') : ''
+                oldDataObj.sending = props.initialModalValue.sending
+                oldDataObj.countDaysDelivery = props.initialModalValue.countDaysDelivery
+                oldDataObj.dayDelivery = props.initialModalValue.dayDelivery.join(",")
+                oldDataObj.weekendsDelivery = props.initialModalValue.weekendsDelivery.join(",")
 
                 // requestData.old_data.dateFrom = props.initialModalValue.dateFrom.format('DD-MM-YYYY')
             }
 
             let requestData: ScheduleApplicationAddApiType = {
-                old_data: props.initialModalValue ? {...old_data} : null,
-                new_data: {...new_data},
+                oldData: props.initialModalValue ? {...oldDataObj} : null,
+                newData: {...newDataObj},
                 supplierCode: props.currentSupplier.id,
-                applicationId: ''
+                applicationId: props.initialModalValue && props.initialModalValue.applicationId ? props.initialModalValue.applicationId : '',
+                applicantUuid: currentUser.uuid
             }
     
             addScheduleApplicationPerformFetch({

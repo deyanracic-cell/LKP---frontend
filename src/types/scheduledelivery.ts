@@ -287,8 +287,9 @@ export const mapPeriodsSchedule = ()  => {
     //Schedule APPLICATION
 
 export type ScheduleTableApplicationType = {
+    applicationId: string
     key: number
-    name: string
+    number: number
     date: string
     status: ScheduleTableStatusType
     applicant: string
@@ -302,7 +303,8 @@ export type ScheduleTableStatusType = {
     editable: boolean
 }
 export type ScheduleTableApplicationContentApiType = {
-    name: string
+    id: string
+    number: number
     date: string
     status: {id: string, value: string, editable: boolean}
     applicant: {id: string, value: string}
@@ -329,6 +331,7 @@ export type TableScheduleAppPropsType = {
     spinFrom: boolean
     setVisible: (visible: boolean) => void
     setCommonModalMode: (visible: boolean) => void
+    scheduleApplicationEditData: (applicationId: string) => void
 
 }
 
@@ -342,6 +345,10 @@ export type ScheduleApplicationContainerPropsType = {
     visibleModalChg: boolean
     setVisibleModalChg: (visible: boolean) => void
     setCommonModalMode: (visible: boolean) => void
+    initialModalValue: null | ScheduleInitialModalContentType
+    setInitialModalValue: (data: null | ScheduleInitialModalContentType) => void
+    newModalValue: null | ScheduleInitialModalContentType
+    setNewModalValue: (data: null | ScheduleInitialModalContentType) => void
 }
 
 export type ModalChangeApplicationContainerPropsType = {
@@ -351,6 +358,7 @@ export type ModalChangeApplicationContainerPropsType = {
     stateSchedule: IScheduleDelivery     
     currentSupplier: ISupplier 
     initialModalValue: null | ScheduleInitialModalContentType
+    newModalValue: null | ScheduleInitialModalContentType
 }
 
 export type ModalChangeApplicationFormPropsType = {
@@ -387,6 +395,7 @@ export type ScheduleInitialModalContentType = {
     countDaysDelivery: number
     dayDelivery: string[]
     weekendsDelivery: string[]
+    applicationId: string | null
 }
 
 export type ScheduleApplicationDataAddApiType = {
@@ -406,13 +415,20 @@ export type ScheduleApplicationDataAddApiType = {
 }
 
 export type ScheduleApplicationAddApiType = {
-    old_data: ScheduleApplicationDataAddApiType | null,
-    new_data: ScheduleApplicationDataAddApiType,
+    oldData: ScheduleApplicationDataAddApiType | null,
+    newData: ScheduleApplicationDataAddApiType,
     supplierCode: string
     applicationId: string
+    applicantUuid: string | null
 
 }
 
 export enum NotCompareWithInitial{
         // названия полей, которые не нужно проверять на изменение при сохранении заявки
+}
+
+export type ScheduleApplicationDataApiType = {
+    oldData: ScheduleTableConditionsContentApiType,
+    newData: ScheduleTableConditionsContentApiType,
+    applicationId: string
 }
