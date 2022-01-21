@@ -21,10 +21,11 @@ export function TabsScheduleDeliveryContainer (
     
 
     useEffect(()=> {
-        if (!visibleModalChg && initialModalValue){
+        if (!visibleModalChg && (initialModalValue || newModalValue)){
             setInitialModalValue(null)
+            setNewModalValue(null)
         }
-    }, [initialModalValue, visibleModalChg])  
+    }, [initialModalValue, newModalValue, visibleModalChg])  
 
     const handleSearch = (
         selectedKeys: string[],

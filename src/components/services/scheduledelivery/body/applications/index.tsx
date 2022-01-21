@@ -114,11 +114,12 @@ function TableScheduleApplication(props: TableScheduleAppPropsType) {
                                 style={{backgroundColor: COLOR_PRIMARY_BUTTON, color: 'white'}}
                                 // ghost={true}
                                 shape="circle"
-                                // onClick={() => {
-                                //     props.editScheduleDelivery(
-                                //         record
-                                //     )
-                                // }}
+                                onClick={() => {
+                                    props.scheduleApplicationInfo(
+                                        record.applicationId,
+                                        record.number
+                                    )
+                                }}
                             />
                         </Tooltip> 
                         {status.editable ? 

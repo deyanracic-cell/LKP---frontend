@@ -1,6 +1,7 @@
 import { FormInstance } from 'antd'
 import { DateType, ISupplier, IUser } from 'types'
 import moment, { Moment } from 'moment'
+import { ReactComponentElement, ReactNode } from 'react'
 
 export interface ICity {
     id: string
@@ -332,6 +333,7 @@ export type TableScheduleAppPropsType = {
     openNotCommon: () => void
     openCommon: () => void
     scheduleApplicationEditData: (applicationId: string, applicationNumber: number) => void
+    scheduleApplicationInfo: (applicationId: string, applicationNumber: number) => void
 
 }
 
@@ -418,7 +420,7 @@ export type ScheduleApplicationDataAddApiType = {
 }
 
 export type ScheduleApplicationAddApiType = {
-    oldData: ScheduleApplicationDataAddApiType | null,
+    oldData: ScheduleApplicationDataAddApiType | {},
     newData: ScheduleApplicationDataAddApiType,
     supplierCode: string
     applicationId: string
@@ -434,4 +436,26 @@ export type ScheduleApplicationDataApiType = {
     oldData: ScheduleTableConditionsContentApiType,
     newData: ScheduleTableConditionsContentApiType,
     applicationId: string
+}
+
+
+export type ModalInfoApplicationPropsType = {
+    visible: boolean
+    setVisible: (visible: boolean) => void
+    title: string
+    info: any
+}
+
+export type ScheduleTableApplicationInfoType = {
+    key: number
+    shops: JSX.Element
+    waresGroups: JSX.Element
+    producers: JSX.Element
+    periodicity: JSX.Element
+    weekendsOrder: JSX.Element
+    timeOrder: JSX.Element
+    sending: JSX.Element
+    dayDelivery: JSX.Element
+    weekendsDelivery: JSX.Element
+    tempMode: JSX.Element
 }

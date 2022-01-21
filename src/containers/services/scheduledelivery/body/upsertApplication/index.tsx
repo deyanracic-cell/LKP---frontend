@@ -161,12 +161,12 @@ export function ModalChangeApplicationContainer (props: ModalChangeApplicationCo
         try {          
             setUpsertLoad(true)  
             const values = await form.validateFields();          
-            // if (props.initialModalValue){
+            if (props.initialModalValue || props.newModalValue){
                 let bool = checkChangeOnForm(props.newModalValue ? props.newModalValue : props.initialModalValue, values)
                 if(!bool){
                     throw new Error("Измените первоначальные данные, чтобы сохранить заявку'");              
                 }
-            // }
+            }
             
             let data: ScheduleApplicationDataAddApiType = {
                 shopList: '',
@@ -218,7 +218,7 @@ export function ModalChangeApplicationContainer (props: ModalChangeApplicationCo
             }
 
             let requestData: ScheduleApplicationAddApiType = {
-                oldData: props.initialModalValue ? {...oldDataObj} : null,
+                oldData: props.initialModalValue ? {...oldDataObj} : {},
                 newData: {...newDataObj},
                 supplierCode: props.currentSupplier.id,
                 applicationId: props.initialModalValue && props.initialModalValue.applicationId ? props.initialModalValue.applicationId : '',
