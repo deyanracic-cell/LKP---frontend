@@ -262,6 +262,7 @@ export function ModalChangeApplicationContainer (props: ModalChangeApplicationCo
         formChange={formChange}
         setFormChange={setFormChange}
         initialModalValue={props.initialModalValue}
+        title={props.title}
         />
     )
 }

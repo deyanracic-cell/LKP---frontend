@@ -25,7 +25,7 @@ export default function ModalChangeApplicationForm(props: ModalChangeApplication
             keyboard={false}
             maskClosable={false}
             getContainer={false}
-            title={props.commanModalMode ? "Добавить общий график  поставки" : "Добавить график  поставки на индивидуальных условиях"}
+            title={props.title}
             visible={props.visible}
             onCancel={closeModal}
             footer={

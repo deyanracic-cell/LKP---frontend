@@ -111,11 +111,13 @@ export function ScheduleApplicationContainer (
         setSpinFrom(true)
     }, [props.stateSchedule.checkShops])
     
-    const scheduleApplicationEditData = (applicationId: string) => {
+    const scheduleApplicationEditData = (applicationId: string, applicationNumber: number) => {
         setLoading(true)
         scheduleApplicationDataPerformFetch({
             parameters: [applicationId],
         })
+        props.setVisibleModalChg(true)
+        props.setTitle('Редактирование заявки №'+applicationNumber)
     }
 
     const getContentOldNewData = (row: ScheduleTableConditionsContentApiType, applicationId?: string | null) =>{
@@ -160,7 +162,6 @@ export function ScheduleApplicationContainer (
         const result = checkResult.data as ScheduleApplicationDataApiType
         props.setInitialModalValue(getContentOldNewData(result.oldData, result.applicationId))
         props.setNewModalValue(getContentOldNewData(result.newData))
-        props.setVisibleModalChg(true)
         setLoading(false)
     }, [scheduleApplicationDataResponse])
     
@@ -249,6 +250,18 @@ export function ScheduleApplicationContainer (
         setSpinFrom(true)
     }
 
+    const openCommon = () => {
+        props.setCommonModalMode(true); 
+        props.setVisibleModalChg(true); 
+        props.setTitle('Добавить общий график поставки')
+    }
+
+    const openNotCommon = () => {
+        props.setCommonModalMode(false); 
+        props.setVisibleModalChg(true); 
+        props.setTitle('Добавить график поставки на индивидуальных условиях')
+    }
+
     return (
         <Fragment>  
             <TableScheduleApplication
@@ -269,8 +282,8 @@ export function ScheduleApplicationContainer (
                 spinDate={spinDate}
                 spinStatus={spinStatus}
                 spinFrom={spinFrom}
-                setVisible={props.setVisibleModalChg}
-                setCommonModalMode={props.setCommonModalMode}
+                openCommon={openCommon}
+                openNotCommon={openNotCommon}
                 scheduleApplicationEditData={scheduleApplicationEditData}
             />
         </Fragment>      

@@ -57,7 +57,7 @@ export const ENDPOINTS: IEndpoints = {
     },
     [AUTH_LOGOUT]: {
         uri: AUTH_LOGOUT,
-        method: 'DELETE',
+        method: 'GET',
         parameters: [],
     },
     [AUTH_REFRESH_TOKEN]: {

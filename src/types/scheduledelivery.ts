@@ -329,9 +329,9 @@ export type TableScheduleAppPropsType = {
     spinDate: boolean
     spinStatus: boolean
     spinFrom: boolean
-    setVisible: (visible: boolean) => void
-    setCommonModalMode: (visible: boolean) => void
-    scheduleApplicationEditData: (applicationId: string) => void
+    openNotCommon: () => void
+    openCommon: () => void
+    scheduleApplicationEditData: (applicationId: string, applicationNumber: number) => void
 
 }
 
@@ -349,6 +349,7 @@ export type ScheduleApplicationContainerPropsType = {
     setInitialModalValue: (data: null | ScheduleInitialModalContentType) => void
     newModalValue: null | ScheduleInitialModalContentType
     setNewModalValue: (data: null | ScheduleInitialModalContentType) => void
+    setTitle: (data: string) => void
 }
 
 export type ModalChangeApplicationContainerPropsType = {
@@ -359,6 +360,7 @@ export type ModalChangeApplicationContainerPropsType = {
     currentSupplier: ISupplier 
     initialModalValue: null | ScheduleInitialModalContentType
     newModalValue: null | ScheduleInitialModalContentType
+    title: string
 }
 
 export type ModalChangeApplicationFormPropsType = {
@@ -379,6 +381,7 @@ export type ModalChangeApplicationFormPropsType = {
     formChange: boolean
     setFormChange: (visible: boolean) => void
     initialModalValue: null | ScheduleInitialModalContentType
+    title: string
 }
 
 export type ScheduleInitialModalContentType = {

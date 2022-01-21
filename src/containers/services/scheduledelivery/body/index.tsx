@@ -17,6 +17,7 @@ export function TabsScheduleDeliveryContainer (
     const [initialModalValue, setInitialModalValue] = useState(null as ScheduleInitialModalContentType | null)   
     const [newModalValue, setNewModalValue] = useState(null as ScheduleInitialModalContentType | null)   
     const [commonModalMode, setCommonModalMode] = useState(false)   
+    const [title, setTitle] = useState('') 
     
 
     useEffect(()=> {
@@ -151,6 +152,7 @@ export function TabsScheduleDeliveryContainer (
         } as ScheduleInitialModalContentType)
         setCommonModalMode(false)
         setVisibleModalChg(true)
+        setTitle('Редактирование условий поставки')
     }
 
 
@@ -189,6 +191,7 @@ export function TabsScheduleDeliveryContainer (
                         setInitialModalValue={setInitialModalValue}
                         newModalValue={newModalValue}
                         setNewModalValue={setNewModalValue}
+                        setTitle={setTitle}
                 
                     />
                 </TabPane>
@@ -200,6 +203,7 @@ export function TabsScheduleDeliveryContainer (
                     currentSupplier={props.user.currentSupplier}
                     initialModalValue={initialModalValue}
                     newModalValue={newModalValue}
+                    title={title}
                 />
             </Tabs>
     )
