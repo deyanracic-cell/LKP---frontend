@@ -1,0 +1,41 @@
+.footer {
+    height: var(--FOOTER_HEIGHT);
+    background: #7e9952;
+}
+
+.footer .logo img {
+    width: 52px;
+    margin-top: -15px;
+    margin-right: -30px;
+    /* margin: 0px -10px; */
+}
+
+.footer div {
+    font-family: var(--BASE_FONT);
+    font-style: normal;
+    font-weight: 300;
+    font-size: 13px;
+    line-height: 19px;
+    letter-spacing: 0.05em;
+
+    color: #ffffff;
+    text-align: left;
+}
+
+.upper-case {
+    text-transform: uppercase;
+}
+
+.padding-bottom-5 {
+    padding-top: 5px;
+}
+
+.ant-layout .footer-link {
+    text-decoration: none;
+    color: white;
+}
+
+.ant-layout .footer-link:hover {
+    color: rgba(255, 255, 255, 0.726);
+    transition: all 1s;
+}

@@ -1,0 +1,28 @@
+@import '/src/const/styles.css';
+
+.a-content {
+    min-height: var(--LAYOUT_HEIGHT);
+    height: var(--LAYOUT_HEIGHT);
+}
+
+.llll {
+    background: rgba(253, 253, 253, 0.685);
+    border: 2px;
+    width: 350px;
+    min-width: 350px;
+    border-style: solid;
+}
+
+.vl {
+    /* border-left: 0px solid rgba(247, 244, 244, 0); */
+    /* border-style: solid; */
+    top: 50px;
+    height: var(--LAYOUT_HEIGHT)-20;
+    /* position: absolute; */
+    /* left: 50%; */
+    margin-left: 0px;
+    /* top: 0; */
+    z-index: 100;
+    width: 0.1em;
+    box-shadow: 0.2em 0.2em 4px rgba(0, 0, 0, 0.25);
+}

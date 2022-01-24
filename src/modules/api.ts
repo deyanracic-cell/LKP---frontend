@@ -1,71 +1,48 @@
-import { ENDPOINTS } from 'modules/endpoints'
-import { lsRefreshToken, lsSaveToken, lsToken } from 'modules/local_storage/token'
-import { IEndpoints, IToken } from 'types'
+import { AUTH_REFRESH_TOKEN, ENDPOINTS } from 'modules/endpoints'
+import { IEndpoints } from 'types'
+import store from 'redux/store'
+import {
+    lsAccessToken,
+    lsRefreshToken,
+    lsSaveToken,
+} from './local_storage/token'
+import api from 'modules/api'
 
-const BASE_URL = 'http://rn-lkp-fe01-test.samberi.com'
+const BASE_URL = 'https://rn-lkp-fe01-test.samberi.com'
+// const BASE_URL = 'http://127.0.0.1:8000'
 
-export async function updateRefreshToken() {
-    const refrToken: string | null = lsRefreshToken()
+// function sleep(ms: number) {
+//     return new Promise((resolve) => setTimeout(resolve, ms))
+// }
+
+// async function waitTokenRefresh() {
+//     for (let i = 0; i < 4; i++) {
+//         const storeAuth = store.getState().auth
+//         if (!storeAuth || storeAuth.tokenIsRefresh) await sleep(200)
+//         else return
+//     }
+// }
+
+const refreshToken = async () => {
+    const refresh = lsRefreshToken()
+
+    if (!refresh) return
+
+    let data
     try {
-        const response = await fetch(`${BASE_URL}${'/auth/tokenrefresh'}`, {
-            method: 'POST',
-            body: JSON.stringify({"refresh": refrToken}),
-            headers: {
-                'Content-Type': 'application/json'
-            }
-        })
-        
-        const result = await response.json()
-        
-        if(!response.ok)
-            throw result.message || result.detail || 'неизвестная ошибка'
-
-        return result
-
-    } catch(e) {
-        throw(e)
+        data = (
+            await api.fetchWithoutAuth(AUTH_REFRESH_TOKEN, [], {
+                refreshToken: refresh,
+            })
+        ).data
+    } catch (e) {}
+    if (data) {
+        lsSaveToken({ data: data })
     }
 }
 
-let refreshToken = (): IToken => {
-    updateRefreshToken()
-    .then(res => {
-        if (res && res.resultCode === 0) {
-            const token = {'data': res.data}
-            lsSaveToken(token)
-            return token
-        }
-        else
-            return null
-
-    })
-    .catch(error => {
-        return null
-    })
-
-    return lsToken()
-}
-
-let jwtToken = (): string => {
-    const token: IToken = lsToken()
-
-    if (!token.data.access_token)
-        return ''
-
-    if (token.data.expires_in) {
-        if (Date.now() - 300 * 1000 >= token.data.expires_in) {
-            try {
-                const refrToken = refreshToken()
-                if(refrToken && refrToken.data.access_token)
-                    return refrToken.data.access_token
-                else
-                   return ''
-            } catch {
-                return ''
-            }
-        }
-    }
-    return token.data.access_token
+async function jwtToken() {
+    return lsAccessToken()
 }
 
 class Api {
@@ -77,27 +54,77 @@ class Api {
         this.endpoints = endpoints
     }
 
-    async fetch(endpoint: string, data: any) {
-        const {method, uri} = this.endpoints[endpoint];
-        const access_token = jwtToken()
+    _header(accessToken: string | null) {
+        let headers: {} = {
+            'Content-Type': 'application/json',
+        }
+        headers = accessToken
+            ? { ...headers, Authorization: `JWT ${accessToken}` }
+            : headers
 
-        try {
-            const response = await fetch(`${this.baseUrl}${uri}`, {
+        return headers
+    }
+
+    async _fetch(endpoint: string, parameters: string[], data: any) {
+        const accessToken = await jwtToken()
+        const { method, uri } = this.endpoints[endpoint]
+        const headers = this._header(accessToken)
+
+        return await fetch(
+            `${this.baseUrl}${uri}${
+                parameters.length > 0 ? '/' : ''
+            }${parameters.join('/')}`,
+            {
                 method,
                 body: JSON.stringify(data),
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `JWT ${access_token}`
-                }
-            })
-            
+                headers,
+            }
+        )
+    }
+
+    async fetchWithoutAuth(
+        endpoint: string,
+        parameters: string[] = [],
+        data: any = undefined
+    ) {
+        const response = await this._fetch(endpoint, parameters, data)
+        const result = await response.json()
+        if (!response.ok)
+            throw (
+                result.message ||
+                result.detail ||
+                result.messages[0] ||
+                'неизвестная ошибка'
+            )
+
+        return result
+    }
+
+    async fetch(
+        endpoint: string,
+        parameters: string[] = [],
+        data: any = undefined
+    ) {
+        try {
+            let response = await this._fetch(endpoint, parameters, data)
+
+            if (response.status === 401 || response.status === 403) {
+                await refreshToken()
+                response = await this._fetch(endpoint, parameters, data)
+            }
+
             const result = await response.json()
-            if(!response.ok) 
-                throw result.message || result.detail || 'неизвестная ошибка'
+            if (!response.ok)
+                throw (
+                    result.message ||
+                    result.detail ||
+                    result.messages[0] ||
+                    'неизвестная ошибка'
+                )
 
             return result
-        } catch(e) {
-            throw(e)
+        } catch (e) {
+            throw e
         }
     }
 }

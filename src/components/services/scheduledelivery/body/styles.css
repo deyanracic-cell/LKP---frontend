@@ -1,0 +1,30 @@
+.table-row-light {
+    background-color: #ffffff;
+    font-size: 8pt;
+}
+
+.table-row-dark {
+    background-color: #f8f8f8;
+    font-size: 8pt;
+}
+
+.input-search {
+    width: 188px;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.button-search {
+    width: 90px;
+}
+
+.search-outlined {
+    color: #1890ff;
+}
+
+.div-search {
+    padding: 8px;
+}
+.ant-table {
+    font-family: var(--BASE_FONT);
+}

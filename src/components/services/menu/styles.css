@@ -1,0 +1,69 @@
+@import 'const/styles.css';
+
+.ant-menu {
+    margin-top: 5px;
+}
+
+.ant-menu .ant-menu-light .ant-menu-item-selected.menuSelected {
+    /* height: 10px;
+    top: -15px; */
+}
+
+.services-menu {
+    box-shadow: var(--BORDER_SHADOW_MENU);
+    text-align: end;
+}
+
+.services-menu.collapsed {
+    margin-top: 80px;
+}
+
+.collapsed-btn {
+    transform: scale(1, 1);
+    background-color: var(--LAYOUT_COLOR);
+    right: 3px;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+    float: right;
+    height: auto;
+    margin-top: 14px;
+    margin-right: 2px;
+}
+.collapsed-btn:hover,
+.collapsed-btn:focus {
+    border: 0;
+}
+
+.header.collapsed .collapsed-btn {
+    right: 0;
+    float: none;
+    font-size: 18px;
+    margin: 0;
+}
+
+.services-menu .hr-line {
+    position: relative;
+    margin: -5px 10px;
+    padding: 0 0 5px 0;
+    height: 1px;
+    border: none;
+    border-top: 1px solid #a6a6a6;
+    z-index: 1;
+}
+
+.ant-menu:not(.ant-menu-horizontal) .ant-menu-item-selected {
+    background-color: #ececec;
+    color: rgba(0, 0, 0, 0.85);
+}
+.ant-menu-item-selected a,
+.ant-menu-item-selected a:hover {
+    color: rgba(0, 0, 0, 0.85);
+}
+
+.ant-menu-vertical .ant-menu-item::after,
+.ant-menu-vertical-left .ant-menu-item::after,
+.ant-menu-vertical-right .ant-menu-item::after,
+.ant-menu-inline .ant-menu-item::after {
+    border-right: 0;
+}

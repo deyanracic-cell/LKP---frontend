@@ -2,9 +2,10 @@ import { IAuth } from "types"
 import { AuthActionsType, AUTH_ACTIONS } from "redux/actions"
 
 export const authInitialState : IAuth  = {
-    access_token: null as string | null,
-    refresh_token: null as string | null,
-    expires_in: 0 as number
+    accessToken: null as string | null,
+    refreshToken: null as string | null,
+    expiresIn: 0 as number,
+    tokenIsRefresh: false
 }
 
 export type InitialStateType = typeof authInitialState;
@@ -16,10 +17,10 @@ export const authReducer = (state = authInitialState, action: AuthActionsType): 
                 ...state,
                 ...action.payload
             }
-        case AUTH_ACTIONS.UPDATE_TOKEN_FROM_LS:
+        case AUTH_ACTIONS.TOKEN_IS_REFRESH:
             return {
                 ...state,
-                ...action.payload
+                tokenIsRefresh: action.payload
             }
         default:
             return state

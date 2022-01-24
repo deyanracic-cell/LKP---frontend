@@ -1,0 +1,8 @@
+.undersupply-penalty-info-href {
+    font-family: var(--BASE_FONT);
+    font-size: 14px;
+}
+
+.site-page-header{    
+    padding: var(--PADDING_MAIN);
+}

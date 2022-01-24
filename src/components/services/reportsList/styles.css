@@ -1,0 +1,37 @@
+@import 'const/styles.css';
+
+.report-list {
+    /*font-family: "Roboto Medium";*/
+    height: 300px;
+    min-width: 354px;
+    max-width: 360px;
+    font-size: 9pt;
+    font-weight: 700;
+    box-shadow: var(--BORDER_SHADOW);
+}
+
+.div-heading {
+    text-align: center;
+}
+
+.report-heading-name {
+    padding-top: 5px;
+    text-align: center;
+    font-size: 15px;
+    font-family: var(--BASE_FONT);
+    line-height: 19px;
+    color: #000000;
+}
+
+.button-detail {
+    margin-top: 15px;
+    font-size: 8pt;
+}
+
+.td-value {
+    color: var(--TEXT_HIGHLIGHT_COLOR);
+}
+
+.nav-link {
+    color: black;
+}

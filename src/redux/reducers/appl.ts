@@ -3,7 +3,9 @@ import { AppActionsType, APP_ACTIONS } from "redux/actions"
 
 
 const initialState: IApp = {
-    Initialized: false
+    Initialized: false,
+    MenuFold: false,
+    ModalLegitimacy: true
 };
 
 export type InitialStateType = typeof initialState;
@@ -18,6 +20,16 @@ export const appReducer = (state = initialState, action: AppActionsType): Initia
             return {
                 ...state,
                 Initialized: true
+            }
+        case APP_ACTIONS.MENU_FOLD:
+            return {
+                ...state,
+                MenuFold: action.payload
+            }
+        case APP_ACTIONS.MODAL_LEGITIMACY:
+            return {
+                ...state,
+                ModalLegitimacy: action.payload
             }
         default:
             return state;

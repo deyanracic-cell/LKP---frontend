@@ -1,0 +1,38 @@
+---
+- name: test
+  hosts: all
+  gather_facts: no
+  become: yes
+  become_user: dev
+  become_method: sudo
+  tasks:
+  - name: Synchronization using rsync protocol (pull)
+    synchronize:
+      mode: push
+      src: ./
+      dest: /home/dev/projects/lkp_front
+      delete: yes
+      recursive: yes
+      rsync_opts:
+      - "--exclude=.*"
+      - "--exclude-from=.gitignore"
+      - "--chmod=F777,D777"
+
+  - name: Install packages based on package.json.
+    yarn:
+      path: /home/dev/projects/lkp_front
+
+  - name: Build project
+    command: yarn build
+    args:
+        chdir: "/home/dev/projects/lkp_front"
+    
+  - name: RUN rm -rf /home/dev/www/lkp_front/build
+    file:
+      state: absent
+      path: /home/dev/www/lkp_front/build    
+    
+  - name: Copy build to live directory
+    command: cp -Rv build /home/dev/www/lkp_front
+    args:
+      chdir: "/home/dev/projects/lkp_front"

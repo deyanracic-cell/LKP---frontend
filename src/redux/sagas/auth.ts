@@ -1,64 +1,239 @@
-import { Action } from "history"
-import { call, put, takeLatest } from "redux-saga/effects"
-import { authActions, AuthActionsType, userActions, AUTH_ACTIONS } from "redux/actions"
-import { IAuth, ILogin, IUser } from "types";
+import { call, put, takeLatest, select} from 'redux-saga/effects'
+import {
+    authActions,
+    AuthActionsType,
+    userActions,
+    AUTH_ACTIONS,
+} from 'redux/actions'
+import { IAuth, ILogin, IUser, ICheckLogin, ISendSms, IConfirmSms, IUnAuthUser } from 'types'
 import * as _ from 'lodash'
-import { message } from "antd"
-import api from "modules/api"
-import { AUTH_LOGIN, AUTH_REFRESH_TOKEN } from "modules/endpoints"
-import { lsSaveToken } from "modules/local_storage/token"
-import { authMe } from "modules/auth"
+import { message } from 'antd'
+import api from 'modules/api'
+import { AUTH_LOGIN, AUTH_LOGOUT, AUTH_REFRESH_TOKEN, AUTH_CHECK_FORM, AUTH_SEND_SMS, AUTH_CONFIRM_SMS, AUTH_SEND_LEGITIMACY } from 'modules/endpoints'
+import { lsDeleteToken, lsSaveToken } from 'modules/local_storage/token'
+import { authMe } from 'modules/auth'
+import { push } from 'connected-react-router'
 
-const authInfo = ['access_token','refresh_token','expires_in']
+const authInfo = ['accessToken', 'refreshToken', 'expiresIn']
+const sendSmsUser = ['login', 'phone']
+const unAuthUser = ['login', 'phone', 'notUsePhone', 'smsWasSend', 'show_password', 'show_phone']
+const getUnauth = (state: any) => state.user.unauth;
 
 const user = (payload: ILogin) => {
     return {
-        user: payload
+        user: payload,
+    }
+}
+const userSms = (payload: IConfirmSms) => {
+    return {
+        ...payload
+    }
+}
+const userLegitimacy = (payload: []) => {
+    return {
+        legitimacy: payload,
+    }
+}
+const userSendSms = (payload: ISendSms) => {
+    return {
+        ...payload
     }
 }
 
+
+
+
 const signIn = (payload: ILogin) => {
-    return api.fetch(AUTH_LOGIN, user(payload))
+    return api.fetch(AUTH_LOGIN, [], user(payload))
 }
 
-const refreshToken = (payload: string) => {
-    return api.fetch(AUTH_REFRESH_TOKEN, {"refresh": payload})
+const checkLogin = (payload: ICheckLogin) => {
+    return api.fetch(AUTH_CHECK_FORM, [payload.login])
+}
+
+const sendSms = (payload: ISendSms) => {
+    return api.fetch(AUTH_SEND_SMS, [], userSendSms(payload))
+}
+
+const confirmSms = (payload: IConfirmSms) => {
+    return api.fetch(AUTH_CONFIRM_SMS,[], userSms(payload))
+}
+
+const logout = () => {
+    return api.fetch(AUTH_LOGOUT, [], null)
+}
+
+function refreshToken(payload: string) {
+    return api.fetchWithoutAuth(AUTH_REFRESH_TOKEN, [], {
+        refreshToken: payload,
+    })
+}
+
+const sendLegitimacy = (payload: []) => {
+    return api.fetch(AUTH_SEND_LEGITIMACY, [], userLegitimacy(payload))
 }
 
 function* setAuthWorker(action: AuthActionsType) {
     try {
-        const { data } = yield call(authMe as any)
-             
-        yield put(userActions.setUser(_.omit(data, authInfo) as IUser))
-    } catch (error) {        
+        if (action.payload.accessToken) {
+            const { data } = yield call(authMe as any)
+            yield put(userActions.setUser(_.omit(data, authInfo) as IUser))
+        } else {
+            yield lsDeleteToken()
+            yield put(userActions.clearUser())
+        }
+    } catch (error) {
         message.error('Ошибка при авторизации: ' + error, 4)
     }
 }
 
 function* signInWorker(action: AuthActionsType) {
     try {
-        const { data } = yield call(signIn as any, action.payload)
-        
-        lsSaveToken({'data': data})
-        yield call(authMe as any)
-        yield put(authActions.setAuthInfo(_.pick(data, authInfo) as IAuth))
+        const { resultCode, messages, data } = yield call(
+            signIn as any,
+            action.payload
+        )
+        if (resultCode === 1) {
+            message.error('Ошибка при авторизации: ' + messages[0], 4)
+            return
+        }
+        const store = yield select(getUnauth);
+        if(store.notUsePhone){
+            yield lsSaveToken({ data: data })
+            yield put(authActions.setAuthInfo(_.pick(data, authInfo) as IAuth))
+            yield call(authMe as any)
+            yield put(push('/'))
+        }
+        else{
+            // открываем страницу с вводом телефона
+            yield put(userActions.showPhone(true))
+        }
     } catch (error) {
         message.error('Ошибка при авторизации: ' + error, 4)
     }
 }
 
+function* checkLoginWorker(action: AuthActionsType) {
+    try {
+        const { resultCode, messages, data } = yield call(
+            checkLogin as any,
+            action.payload
+        )
+        if (resultCode === 1) {
+            message.error('Ошибка при авторизации: ' + messages[0], 4)
+            return
+        }
+
+        yield put(userActions.setUnAuthUser(_.pick(data, unAuthUser) as IUnAuthUser))
+        if (data.phone && !data.notUsePhone){
+            // если телефон подтвержден, авторизуем через код
+            yield put(authActions.sendSms(_.pick(data, sendSmsUser) as ISendSms))
+        }
+        else{
+            yield put(userActions.showPassword(true))
+        }
+    } catch (error) {
+        message.error('Ошибка при авторизации: ' + error, 4)
+    }
+}
+
+function* sendSmsWorker(action: AuthActionsType) {    
+    yield put(userActions.smsWasSend(false))
+    try {
+        if (!('login' in action.payload) || action.payload['login'] === ''){
+            yield put(userActions.clearUser())
+            yield put(push('/login'))
+            return
+        }
+        const { resultCode, messages } = yield call(
+            sendSms as any,
+            action.payload
+        )
+        if (resultCode === 1) {
+            message.error('Ошибка при отправке sms: ' + messages[0], 4)
+            yield put(userActions.showPhone(false))
+            return
+        }
+        yield put(userActions.showPhone(true))
+        yield put(userActions.setUnAuthUserPhone(action.payload.phone))
+        yield put(userActions.smsWasSend(true))
+
+    } catch (error) {
+        message.error('Ошибка при отправке sms: ' + error, 4)
+        yield put(userActions.showPhone(false))
+    }
+}
+
+function* confirmSmsWorker(action: AuthActionsType) {    
+    try {
+        const { resultCode, messages, data } = yield call(
+            confirmSms as any,
+            action.payload
+        )
+        if (resultCode === 1) {
+            message.error('Ошибка при подтверждении кода: ' + messages[0], 4)
+            return
+        }
+        yield put(userActions.smsWasSend(false))
+        
+        yield lsSaveToken({ data: data })
+        yield put(authActions.setAuthInfo(_.pick(data, authInfo) as IAuth))
+        yield call(authMe as any)
+        yield put(push('/'))
+    } catch (error) {
+        message.error('Ошибка при подтверждении кода: ' + error, 4)
+    }
+}
+
+function* logoutInWorker() {
+    try {
+        const { resultCode } = yield call(logout)
+
+        if (resultCode === 0) {
+            yield put(
+                authActions.setAuthInfo({
+                    accessToken: null,
+                    refreshToken: null,
+                    expiresIn: 0,
+                    tokenIsRefresh: false,
+                })
+            )
+            yield put(push('/'))
+        }
+    } catch (error) {}
+}
+
 function* refreshTokenWorker(action: AuthActionsType) {
     try {
+        yield put(authActions.tokenIsRefresh(true))
         const { data } = yield call(refreshToken as any, action.payload)
 
-        lsSaveToken({'data': data})
+        yield lsSaveToken({ data: data })
         yield put(authActions.setAuthInfo(_.pick(data, authInfo) as IAuth))
     } catch (error) {
+    } finally {
+        yield put(authActions.tokenIsRefresh(false))
+    }
+}
+
+function* sendLegitimacyWorker(action: AuthActionsType) {
+    try {
+        yield call(sendLegitimacy as any, action.payload)
+        const { data } = yield call(authMe as any)
+        yield put(userActions.setUser(_.omit(data, authInfo) as IUser))
+    } catch (error) {
+    } finally {
+        yield put(push('/'))
     }
 }
 
 export default function* watchAuth() {
     yield takeLatest(AUTH_ACTIONS.SET_AUTH, setAuthWorker)
     yield takeLatest(AUTH_ACTIONS.SIGN_IN, signInWorker)
+    yield takeLatest(AUTH_ACTIONS.LOGOUT, logoutInWorker)
     yield takeLatest(AUTH_ACTIONS.REFRESH_TOKEN, refreshTokenWorker)
+    yield takeLatest(AUTH_ACTIONS.CHECK_LOGIN, checkLoginWorker)
+    yield takeLatest(AUTH_ACTIONS.SEND_SMS, sendSmsWorker)
+    yield takeLatest(AUTH_ACTIONS.CONFIRM_SMS, confirmSmsWorker)
+    yield takeLatest(AUTH_ACTIONS.SEND_LEGITIMACY, sendLegitimacyWorker)
 }

@@ -1,59 +1,68 @@
 {
-  "name": "lkp",
-  "version": "0.1.0",
-  "private": true,
-  "dependencies": {
-    "@testing-library/jest-dom": "^5.11.9",
-    "@testing-library/react": "^11.2.3",
-    "@testing-library/user-event": "^12.6.0",
-    "antd": "^4.10.3",
-    "history": "^4.10.1",
-    "lodash": "^4.17.20",
-    "react": "^17.0.1",
-    "react-dom": "^17.0.1",
-    "react-redux": "^7.2.2",
-    "react-router-dom": "^5.2.0",
-    "react-router-redux": "^4.0.8",
-    "react-scripts": "4.0.1",
-    "redux": "^4.0.5",
-    "redux-saga": "^1.1.3",
-    "start": "^5.1.0",
-    "typescript": "^4.1.3",
-    "web-vitals": "^0.2.4"
-  },
-  "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
-  },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
-  },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
-  },
-  "devDependencies": {
-    "@types/jest": "^26.0.20",
-    "@types/lodash": "^4.14.168",
-    "@types/node": "^12.19.15",
-    "@types/react": "^16.14.2",
-    "@types/react-dom": "^16.9.10",
-    "@types/react-redux": "^7.1.15",
-    "@types/react-router-dom": "^5.1.7",
-    "@types/react-router-redux": "^5.0.18",
-    "prettier": "^2.2.1"
-  }
+    "name": "lkp",
+    "version": "0.1.0",
+    "private": true,
+    "dependencies": {
+        "antd": "^4.18.2",
+        "connected-react-router": "^6.9.2",
+        "flexmonster-cli": "^2.9.0",
+        "lodash": "^4.17.21",
+        "moment": "^2.29.1",
+        "react": "^17.0.2",
+        "react-code-input": "^3.10.1",
+        "react-dom": "^17.0.2",
+        "react-flexmonster": "^2.9.6",
+        "react-google-font-loader": "^1.1.0",
+        "react-google-recaptcha": "^2.1.0",
+        "react-input-mask": "^2.0.4",
+        "react-redux": "^7.2.6",
+        "react-router-dom": "^5.3.0",
+        "react-scripts": "4.0.1",
+        "redux": "^4.1.2",
+        "redux-saga": "^1.1.3",
+        "reselect": "^4.1.5",
+        "start": "^5.1.0",
+        "web-vitals": "^2.1.3",
+        "webdatarocks": "^1.3.3"
+    },
+    "scripts": {
+        "start": "react-scripts start",
+        "build": "react-scripts build --max-old-space-size=2048",
+        "test": "react-scripts test",
+        "eject": "react-scripts eject"
+    },
+    "eslintConfig": {
+        "extends": [
+            "react-app",
+            "react-app/jest"
+        ]
+    },
+    "browserslist": {
+        "production": [
+            ">0.2%",
+            "not dead",
+            "not op_mini all"
+        ],
+        "development": [
+            "last 1 chrome version",
+            "last 1 firefox version",
+            "last 1 safari version"
+        ]
+    },
+    "devDependencies": {
+        "@testing-library/jest-dom": "^5.11.4",
+        "@testing-library/react": "^11.1.0",
+        "@testing-library/user-event": "^12.1.10",
+        "@types/jest": "^26.0.23",
+        "@types/lodash": "^4.14.170",
+        "@types/node": "^15.12.2",
+        "@types/react": "^17.0.11",
+        "@types/react-dom": "^17.0.7",
+        "@types/react-google-recaptcha": "^2.1.2",
+        "@types/react-input-mask": "^3.0.1",
+        "@types/react-redux": "^7.1.20",
+        "@types/react-router-dom": "^5.3.2",
+        "prettier": "^2.5.1",
+        "typescript": "4.1.3"
+    }
 }

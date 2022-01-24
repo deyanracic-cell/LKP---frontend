@@ -1,0 +1,8 @@
+@import 'const/styles.css';
+
+#wdr-component {
+    height: 750px;
+}
+#wdr-component * {
+    font-family: var(--BASE_FONT) !important;
+}

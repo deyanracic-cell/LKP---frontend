@@ -1,0 +1,55 @@
+.div-table {
+    overflow: auto;
+}
+
+.table-row-light {
+    background-color: #ffffff;
+    font-size: 8pt;
+}
+.table-row-dark {
+    background-color: #f8f8f8;
+    font-size: 8pt;
+}
+.select-solution {
+    font-size: 11pt;
+    width: 100%;
+}
+
+.input-search {
+    width: 188px;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.button-search {
+    width: 90px;
+}
+
+.search-outlined {
+    color: #1890ff;
+}
+
+.div-search {
+    padding: 8px;
+}
+
+.ant-table {
+    font-family: var(--BASE_FONT);
+}
+
+.ant-table-thead > tr > th {
+    font-size: 14px;
+    font-weight: bold;
+    /*text-transform: uppercase;*/
+    /*text-align: center;*/
+}
+
+.ant-table-tbody > tr > td {
+    font-size: 14px;
+    font-family: var(--BASE_FONT);
+    /*text-align: left;*/
+}
+
+.penalty-table{    
+    padding: var(--PADDING_MAIN);
+}

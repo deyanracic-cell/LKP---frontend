@@ -1,0 +1,67 @@
+.login {
+    position: relative;
+    padding-left: 14px;
+    bottom: 5px;
+    float: left;
+    font-size: smaller;
+    width: var(--LEFT_MENU_WIDTH);
+}
+
+.header.collapsed .login {
+    padding-left: 0;
+    justify-content: center;
+}
+
+.header.collapsed .login div {
+    max-width: var(--LEFT_MENU_COLLAPSED_WIDTH);
+    width: var(--LEFT_MENU_COLLAPSED_WIDTH);
+    flex-direction: column;
+    text-align: center;
+}
+
+.font-smaller {
+    font-size: smaller;
+}
+
+.user {
+    font-family: Lato;
+    font-style: normal;
+    font-weight: bold;
+    font-size: 12px;
+    line-height: 17px;
+    color: #181818;
+    word-wrap: break-word;
+    margin-top: 15px;
+}
+
+.user img {
+    margin-left: 5px;
+}
+
+.header.collapsed .user img {
+    margin-left: 0;
+}
+
+.link-logout {
+    color: black;
+    padding-left: 5px;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.header.collapsed .link-logout {
+    padding: 0;
+    font-size: 18px;
+}
+
+.link-logout:hover {
+    color: #40a9ff;
+}
+
+.collapsed-btn {
+    margin-right: 2px;
+}
+
+.header-login {
+    margin-top: 10px;
+}

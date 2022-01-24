@@ -1,0 +1,22 @@
+.schedule-td {
+    background-color: #bbda87;
+    height: 100%;
+    width: 100%;
+}
+.schedule-table tbody .schedule-datetd{    
+    height: 1px;
+    padding: 0 !important;
+}
+.schedule-table tbody .schedule-tr td{    
+    height: 1px;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+.schedule-table th.schedule-datetd{    
+    font-size: 12px !important;
+}
+
+.schedule-table thead th.head-dt, .schedule-table thead th.schedule-datetd{    
+    padding: 0 !important;
+}

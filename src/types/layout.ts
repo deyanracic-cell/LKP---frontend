@@ -1,10 +1,38 @@
-import { IAuth } from "./auth";
+import { IUser, ISupplier } from 'types'
 
 export interface ISupplierInfo {
     name: string
+    menuFold: boolean
+}
+
+export enum MenuKeys {
+    Main = 'main',
+    SupplierTasks = 'supplier-tasks',
+    SupplierUndersupply = 'supplier-undersupply',
+    ScheduleDelivery = 'schedule-delivery',
+}
+
+export interface IMenuItem {
+    key: string
+    link: string
+    title: string
+    icon: any
+}
+export interface IMenu {
+    menuItems: IMenuItem[]
+    selectedKeys: MenuKeys
+    menuFold: boolean
+    pathname: string
 }
 
 export interface ILayout {
-    supplierInfo: ISupplierInfo
-    auth: IAuth
+    user: IUser
+}
+
+export interface ILoginProps {
+    user: IUser
+    menuFold: boolean
+    logout: () => void
+    editCollapsed: () => void
+    editSupplier: (supplier: ISupplier) => void
 }

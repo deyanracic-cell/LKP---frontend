@@ -1,7 +1,40 @@
+export interface ISupplier {
+    id: string
+    value: string
+}
+
+export interface IUnAuthUser {
+    login: string | null
+    notUsePhone: boolean | null
+    phone: string | null
+    smsWasSend: boolean | null
+    show_phone: boolean | null
+    show_password: boolean | null
+}
+
 export interface IUser {
     login: string | null
     email: string | null
     avatar: string | null
     name: string | null
-    roles: Array<string>
+    roles: string[]
+    suppliers: ISupplier[]
+    currentSupplier: ISupplier
+    notUsePhone: boolean | null
+    phone: string | null
+    smsWasSend: boolean | null
+    unauth: IUnAuthUser
+    objLegitimacy: [] 
+    needChkLegitimacy: boolean 
 }
+
+export type SetUserCurrentSupplierActionType = {
+    type: string
+    payload: ISupplier
+}
+
+export type SetUserActionType = {
+    type: string
+    payload: IUser
+}
+

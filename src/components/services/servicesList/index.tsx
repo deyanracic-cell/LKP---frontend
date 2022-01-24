@@ -1,0 +1,89 @@
+import { Card } from 'antd'
+import './styles.css'
+import {authorizedServices, Services} from 'base/router' 
+import { NavLink } from 'react-router-dom'
+import { IUser } from 'types'
+import React from 'react'
+
+interface Props {
+    user: IUser
+}
+function ServicesList(props: Props) {
+    let authServices = authorizedServices(props.user.roles)
+    return (
+        <Card size="small" type="inner" className="services-list">
+            <div className="service-heading-name">
+                <p>СЕРВИСЫ</p>
+            </div>
+            <table cellPadding={4}>
+                <thead>
+                    <tr>
+                        {authServices.has(Services.supplierUndersupply) ?                          
+                        <td>
+                            {' '}
+                            <table cellPadding={3}>
+                                <thead>
+                                    <tr>
+                                        <td>
+                                            <NavLink to={authServices.get(Services.supplierUndersupply).path}>
+                                                {React.createElement(authServices.get(Services.supplierUndersupply).icon)}
+                                            </NavLink>
+                                        </td>
+                                        <td>
+                                            <NavLink
+                                                className="nav-link"
+                                                to={authServices.get(Services.supplierUndersupply).path}
+                                            >
+                                                {authServices.get(Services.supplierUndersupply).title}
+                                            </NavLink>
+                                        </td>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </td>
+                        : ''}
+                        {authServices.has(Services.scheduleDelivery) ?                          
+                        <td>
+                            {' '}
+                            <table cellPadding={3}>
+                                <thead>
+                                    <tr>
+                                        <td>
+                                            <NavLink to={authServices.get(Services.scheduleDelivery).path}>
+                                                {React.createElement(authServices.get(Services.scheduleDelivery).icon)}
+                                            </NavLink>
+                                        </td>
+                                        <td>
+                                            <NavLink
+                                                className="nav-link"
+                                                to={authServices.get(Services.scheduleDelivery).path}
+                                            >
+                                                {authServices.get(Services.scheduleDelivery).title}
+                                            </NavLink>
+                                        </td>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </td>
+                        : ''}
+                        {/* <td>
+                            {' '}
+                            <table cellPadding={3}>
+                                <thead>
+                                    <tr>
+                                        <td>
+                                            <DocumentManagerIcon />
+                                        </td>
+                                        <td>Диспетчер документов</td>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </td> */}
+                    </tr>
+                </thead>
+            </table>
+        </Card>
+    )
+}
+
+export default ServicesList

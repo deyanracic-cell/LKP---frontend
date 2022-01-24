@@ -1,24 +1,99 @@
-import { IUser } from "types"
-import { UserActionsType, USER_ACTIONS } from "redux/actions"
+import { IUser } from 'types'
+import { UserActionsType, USER_ACTIONS } from 'redux/actions'
 
 const initialState: IUser = {
     login: null as string | null,
     email: null as string | null,
     avatar: null as string | null,
     name: null as string | null,
-    roles: [] as Array<string>
+    roles: [] as string[],
+    notUsePhone: null as boolean | null,
+    phone: null as string | null,
+    suppliers: [],
+    currentSupplier: {
+        id: '',
+        value: '',
+    },
+    smsWasSend: null as boolean | null,
+    unauth:  {
+        login: '',
+        notUsePhone: null,
+        phone: '',
+        smsWasSend: null as boolean | null,
+        show_password: null as boolean | null,
+        show_phone: null as boolean | null
+    },
+    objLegitimacy: [] ,
+    needChkLegitimacy: false as boolean
 }
 
-export type InitialStateType = typeof initialState;
+export interface IMainRouterProps {
+    accessToken: string | null
+    appInitialized: boolean
+    roles: string[]
+}
 
-export const userReducer = (state = initialState, action: UserActionsType): InitialStateType  => {
+export type InitialStateType = typeof initialState
+
+export const userReducer = (
+    state = initialState,
+    action: UserActionsType
+): InitialStateType => {
     switch (action.type) {
         case USER_ACTIONS.SET_USER:
             return {
                 ...state,
-                ...action.payload
+                ...action.payload,
+            }
+        case USER_ACTIONS.SET_CURRENT_SUPPLIER:
+            return {
+                ...state,
+                currentSupplier: action.payload,
+            }
+        case USER_ACTIONS.CLEAR_USER:
+            return initialState
+        case USER_ACTIONS.SMS_WAS_SEND:
+            return {
+                ...state,
+                unauth: 
+                    {
+                        ...state.unauth,
+                        smsWasSend: action.payload
+                    }
+            }
+        case USER_ACTIONS.SET_UNAUTH_USER_PHONE:
+            return {
+                ...state,
+                unauth: 
+                    {
+                        ...state.unauth,
+                        phone: action.payload
+                    }
+            }
+        case USER_ACTIONS.SET_UNAUTH_USER:
+            return {
+                ...state,
+                unauth: action.payload
+            }
+        case USER_ACTIONS.SHOW_PASSWORD:
+            return {
+                ...state,
+                unauth: 
+                    {
+                        ...state.unauth,
+                        show_password: action.payload
+                    }
+            }
+        case USER_ACTIONS.SHOW_PHONE:
+            return {
+                ...state,
+                unauth: 
+                    {
+                        ...state.unauth,
+                        show_phone: action.payload
+                    }
             }
         default:
             return state
-    } 
+    }
 }

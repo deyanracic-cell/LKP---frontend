@@ -1,29 +1,47 @@
-import {useCallback, useMemo} from 'react'
+import { useCallback, useMemo } from 'react'
 import camelCase from 'camelcase'
-import {useDispatch, useSelector, shallowEqual} from 'react-redux'
-import {apiActions} from 'redux/actions'
-import {selectApiState} from 'selectors'
+import { useDispatch, useSelector, shallowEqual } from 'react-redux'
+import { apiActions } from 'redux/actions'
+import { selectApiState } from 'selectors'
+
+type FetchParametersType = {
+    parameters?: (string | number)[]
+    data?: any
+}
 
 export const useFetch = (endpoint: string) => {
-    console.log('hooks.useFetch.useFetch', endpoint)
     const dispatch = useDispatch()
     const apiState = useSelector(selectApiState, shallowEqual)
-    console.log('hooks.useFetch.useFetch.apiState:', apiState)
-    
-    const performFetch = useCallback((data) => {
+    console.log(endpoint)
+    const performFetch = useCallback(
+        (data: FetchParametersType = {}) => {
+            dispatch(apiActions.fetch(endpoint, data))
+        },
+        [endpoint, dispatch]
+    )
 
-        console.log('hooks.useFetch.useFetch.performFetch = useCallback (', endpoint, data,')')
+    const response = useMemo(
+        () => apiState[camelCase(endpoint)],
+        [apiState, endpoint]
+    )
 
-        dispatch(apiActions.fetch(endpoint, data))
+    console.log({ response, performFetch })
 
-        console.log('hooks.useFetch.useFetch.performFetch = useCallback.dispatch.endpoint:', endpoint)
+    // endpoint = endpoint.substring(1)
+    // console.log(endpoint)
 
-        }, [endpoint, dispatch])
-        
-    const response = useMemo(() => apiState[camelCase(endpoint)],
-        [apiState, endpoint]);
+    // const performFetch1 = useCallback(
+    //     (data: FetchParametersType = {}) => {
+    //         dispatch(apiActions.fetch(endpoint, data))
+    //     },
+    //     [endpoint, dispatch]
+    // )
 
-    console.log('hooks.useFetch.useFetch.response - ', response)
-        
-    return {response, performFetch}
+    // const response1 = useMemo(
+    //     () => apiState[camelCase(endpoint)],
+    //     [apiState, endpoint]
+    // )
+    // console.log({ response1, performFetch1 })
+
+    return { response, performFetch }
 }

@@ -20,10 +20,7 @@ function initApiState() {
 const INITIAL_STATE = initApiState();
 
 export const apiReducer = (state = INITIAL_STATE, action: ApiActionsType) => {
-    console.log('redusers.api.apiReducer:' , action)
     if (action.type.startsWith(API_ACTIONS.FETCH_START)) {
-        console.log('redusers.api.apiReducer.API_ACTIONS.FETCH_START:' , action.type)
-
         const inner = camelCase(action.type.replace(API_ACTIONS.FETCH_START, ''));
 
         return {
@@ -37,8 +34,6 @@ export const apiReducer = (state = INITIAL_STATE, action: ApiActionsType) => {
     }
 
     if (action.type.startsWith(API_ACTIONS.FETCH_SUCCESS)) {
-        console.log('redusers.api.apiReducer.API_ACTIONS.FETCH_SUCCESS:' , action.type)
-
         const inner = camelCase(action.type.replace(API_ACTIONS.FETCH_SUCCESS, ''));
 
         return {
