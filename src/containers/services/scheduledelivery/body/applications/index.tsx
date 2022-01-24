@@ -6,6 +6,7 @@ import { SCHEDULE_APPLICATIONS_FROM, SCHEDULE_APPLICATIONS_STATUS, SCHEDULE_APPL
 import { useFetch } from 'hooks';
 import moment from 'moment';
 import ModalInfoApplicationContainer from 'components/services/scheduledelivery/body/applications/info';
+import { Tag } from 'antd';
 
 export function ScheduleApplicationContainer (
     props: ScheduleApplicationContainerPropsType
@@ -180,7 +181,9 @@ export function ScheduleApplicationContainer (
         }
         if (checkResult.data === undefined) return
         const result = checkResult.data as ScheduleApplicationDataApiType
-        props.setInitialModalValue(getContentOldNewData(result.oldData, result.applicationId))
+        if (Object.keys(result.oldData).length){
+            props.setInitialModalValue(getContentOldNewData(result.oldData, result.applicationId))
+        }
         props.setNewModalValue(getContentOldNewData(result.newData))
         setLoading(false)
     }, [scheduleApplicationEditDataResponse])
@@ -207,27 +210,65 @@ export function ScheduleApplicationContainer (
             arrShops: arrShops}
     }
 
+    const differentData = (newData: any, oldData: any) => {
+        let tag
+        if (Array.isArray(newData)){
+            tag = <Fragment>
+                {newData.map((params) => {return params ? (oldData.includes(params) ? <span>{params}<br/></span> : <Tag color="green">{params}</Tag>) : ''})}
+                {oldData.map((params: string) => {return params && !newData.includes(params) ? <Tag color="red">{params}</Tag> : ''})}            
+            </Fragment>
+        }
+        else{
+            tag = <Fragment>{newData !== oldData ? <Tag  color={newData ? "green" : "red"}>{newData ? newData : oldData}</Tag> : newData}
+                </Fragment>           
+
+        }
+        return tag
+
+    }
+
     const getContentInfoModal = (data: ScheduleApplicationDataApiType) =>{
         let tableContent: ScheduleTableApplicationInfoType[] =[]
-        let oldFormatCities = getUniqueFormatCities(data.oldData.shopList)
-        let obj = {
-            key: 0,
-            shops: <Fragment>{oldFormatCities.arrShops}</Fragment>,
-            formats: <Fragment>{oldFormatCities.arrFormats}</Fragment>,
-            cities: <Fragment>{oldFormatCities.arrCities}</Fragment>,
-            waresGroups: <Fragment>{data.oldData.waresGroups.map((params) => params.value )}</Fragment>,
-            producers: <Fragment>{data.oldData.producers.map((params) => params.value )}</Fragment>,
-            periodicity: <Fragment>{data.oldData.periodicity.name}</Fragment>,
-            weekendsOrder: <Fragment>{data.oldData.weekendsOrder}</Fragment>,
-            timeOrder: <Fragment>{data.oldData.timeOrder}</Fragment>,
-            sending: <Fragment>{data.oldData.sending.value}</Fragment>,
-            // countDaysDelivery: element.countDaysDelivery<Fragment>{data.oldData.waresGroups.map((params) => params.value )}</Fragment>,
-            dayDelivery: <Fragment>{data.oldData.dayDelivery}</Fragment>,
-            weekendsDelivery: <Fragment>{data.oldData.weekendsDelivery}</Fragment>,
-            tempMode: <Fragment>{data.oldData.tempMode}</Fragment>,
+        let newFormatCities = getUniqueFormatCities(data.newData.shopList)
+        let oldFormatCities
+        let oldDataNotEmpty = false
+        if (Object.keys(data.oldData).length){
+            oldDataNotEmpty = true
+            oldFormatCities = getUniqueFormatCities(data.oldData.shopList)
+            tableContent.push({
+                key: 0,
+                name: "текущие данные",
+                shops: <Fragment>{oldFormatCities.arrShops}</Fragment>,
+                formats: <Fragment>{oldFormatCities.arrFormats}</Fragment>,
+                cities: <Fragment>{oldFormatCities.arrCities}</Fragment>,
+                waresGroups: <Fragment>{data.oldData.waresGroups.map((params) => <span>{params.value}<br/></span> )}</Fragment>,
+                producers: <Fragment>{data.oldData.producers.map((params) => <span>{params.value}<br/></span> )}</Fragment>,
+                periodicity: <Fragment>{data.oldData.periodicity.name}</Fragment>,
+                weekendsOrder: <Fragment>{data.oldData.weekendsOrder}</Fragment>,
+                timeOrder: <Fragment>{data.oldData.timeOrder}</Fragment>,
+                sending: <Fragment>{data.oldData.sending.value}</Fragment>,
+                dayDelivery: <Fragment>{data.oldData.dayDelivery}</Fragment>,
+                weekendsDelivery: <Fragment>{data.oldData.weekendsDelivery}</Fragment>,
+                tempMode: <Fragment>{data.oldData.tempMode.map((params) => <span>{params.value}<br/></span> )}</Fragment>,
+            })
         }
-        tableContent.push(obj)
-        
+        tableContent.push({
+            key: 1,
+            name: "новые данные",
+            shops: differentData(newFormatCities.arrShops, oldFormatCities && oldFormatCities.arrShops ? oldFormatCities.arrShops : []),
+            formats: differentData(newFormatCities.arrFormats, oldFormatCities && oldFormatCities.arrFormats ? oldFormatCities.arrFormats : []),
+            cities: differentData(newFormatCities.arrCities, oldFormatCities && oldFormatCities.arrCities ? oldFormatCities.arrCities : []),
+            waresGroups: differentData(data.newData.waresGroups.map((params) => params.value), oldDataNotEmpty ? data.oldData.waresGroups.map((params) => params.value) : []),
+            producers: differentData(data.newData.producers.map((params) => params.value), oldDataNotEmpty ? data.oldData.producers.map((params) => params.value) : []),
+            periodicity: differentData(data.newData.periodicity.name, oldDataNotEmpty ? data.oldData.periodicity.name : ''),
+            weekendsOrder: differentData(data.newData.weekendsOrder.split(', '), oldDataNotEmpty ? data.oldData.weekendsOrder.split(', ') : []),
+            timeOrder: differentData(data.newData.timeOrder, oldDataNotEmpty ? data.oldData.timeOrder: ''),
+            sending: differentData(data.newData.sending.value, oldDataNotEmpty ? data.oldData.sending.value : ''),
+            dayDelivery: differentData(data.newData.dayDelivery.split(', '), oldDataNotEmpty ? data.oldData.dayDelivery.split(', ') : []),
+            weekendsDelivery: differentData(data.newData.weekendsDelivery.split(', '), oldDataNotEmpty ? data.oldData.weekendsDelivery.split(', ') : []),
+            tempMode: differentData(data.newData.tempMode.map((params) => params.value ), oldDataNotEmpty ? data.oldData.tempMode.map((params) => params.value ) : [])
+        })
+
         return tableContent
     }
 

@@ -52,6 +52,7 @@ function ParamsScheduleDeliveryContainer(
                 endDate: newEndDate,
             } as PeriodScheduleType)
         )
+        props.setParametersVisible(false)        
     }
 
     const datePickerOnChangeHandler = (date: any, dateString: string[]) => {

@@ -95,14 +95,14 @@ export function TableScheduleFormContainer (
                     let props = <Fragment><b>Заказ {momentDate} до {el.timeOrder}</b><br/>
                     <u>Способ отправки:</u> {el.sending.value}<br/>
                     <u>Температурные режимы: </u><br/>
-                    {el.tempMode.map((tm) =>(<span>{tm.value} <br/></span>))}
+                    {el.tempMode.length > 0 ? el.tempMode.map((tm) =>(<span>{tm.value} <br/></span>)) : <span>Общие<br/></span>}
                     <u>Товарные группы: </u><br/>
                     {el.waresGroups.map((wg: IScheduleDeliveryWaresGroup) =>(<span>{wg.value} <br/></span>))}
                     <u>Производители: </u><br/>
-                    {el.producers.map((pr) =>(<span>{pr.value} <br/></span>))}
+                    {el.producers.length > 0 ? el.producers.map((pr) =>(<span>{pr.value} <br/></span>)) : <span>Все<br/></span>}
                     </Fragment>
                     return props
-                }
+                }   
             )}
         </div>
         return frf     

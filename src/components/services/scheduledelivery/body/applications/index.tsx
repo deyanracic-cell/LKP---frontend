@@ -7,8 +7,8 @@ import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { ConfigProvider } from 'antd'
 import locale from 'antd/es/date-picker/locale/ru_RU'
 import { Fragment } from 'react'
-import { LoadingOutlined, EditOutlined, InfoCircleOutlined} from '@ant-design/icons'
-import { COLOR_GREEN_BUTTON, COLOR_PRIMARY_BUTTON } from 'const/constants'
+import { LoadingOutlined, EditOutlined,} from '@ant-design/icons'
+import { COLOR_GREEN_BUTTON, } from 'const/constants'
 
 function TableScheduleApplication(props: TableScheduleAppPropsType) {
     const { Option } = Select;
@@ -23,8 +23,14 @@ function TableScheduleApplication(props: TableScheduleAppPropsType) {
                 align: 'left',
                 sorter: (a: { number: number }, b: { number: number }) =>
                     a.number - b.number,
-                render: (number:number) => {
-                    return <span>Заявка №{number}</span>
+                render: (number:number, record: ScheduleTableApplicationType) => {
+                    return <Button type="link" 
+                    onClick={() => {
+                        props.scheduleApplicationInfo(
+                            record.applicationId,
+                            record.number
+                        )
+                    }}>Заявка №{number}</Button>
                 },
                 ...props.getColumnSearchProps('name', 'Заявок'),
             },
@@ -104,24 +110,6 @@ function TableScheduleApplication(props: TableScheduleAppPropsType) {
                 width: 100,
                 render: (status:ScheduleTableStatusType, record: ScheduleTableApplicationType) => {
                     return <Fragment>
-                        <Tooltip
-                        title="Информация по заявке на изменение условий поставки"
-                        key={status.value}
-                        >
-                            <Button
-                                className="button-action"
-                                icon={<InfoCircleOutlined />}
-                                style={{backgroundColor: COLOR_PRIMARY_BUTTON, color: 'white'}}
-                                // ghost={true}
-                                shape="circle"
-                                onClick={() => {
-                                    props.scheduleApplicationInfo(
-                                        record.applicationId,
-                                        record.number
-                                    )
-                                }}
-                            />
-                        </Tooltip> 
                         {status.editable ? 
                         <Tooltip
                         title="Редактировать условия поставки"

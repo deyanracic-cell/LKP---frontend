@@ -19,7 +19,7 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
                 key: 'arrFormats',
                 align: 'left',
                 fixed: 'left',
-                // width: 500,
+                width: 100,
                 render: (arrFormats:string[]) => {   
                     return<span>
                         {arrFormats.map((i:string) => 
@@ -35,7 +35,7 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
                 key: 'arrCities',
                 align: 'left',
                 fixed: 'left',
-                // width: 500,
+                width: 100,
                 render: (arrCities:string[]) => {   
                     return<span>
                         {arrCities.map((i:string) => 
@@ -51,7 +51,7 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
                 key: 'arrShops',
                 align: 'left',
                 fixed: 'left',
-                // width: 300,
+                width: 150,
                 render: (arrShops:string[]) => {   
                     return<span>
                         {arrShops.map((i:string) => 

@@ -42,6 +42,7 @@ export type PageHeaderScheduleDeliveryFormPropsType = {
     setParametersVisible: (visible: boolean) => void
     refreshTbls: () => void
     user: IUser
+    stateSchedule: IScheduleDelivery  
 }
 
 export type PageHeaderScheduleDeliveryContainerPropsType = {
@@ -51,6 +52,7 @@ export type PageHeaderScheduleDeliveryContainerPropsType = {
     // status: StatusType
     period: PeriodScheduleType
     user: IUser
+    stateSchedule: IScheduleDelivery  
 }
 
 export type ParamsScheduleDeliveryContainerPropsType = {
@@ -234,7 +236,7 @@ export enum PeriodsSchedule {
     week = 'Неделя',
     twoweek = '2 Недели',
     month = 'Месяц',
-    test = 'Тестовый'
+    // test = 'Тестовый'
 }
 
 export const mapPeriodsSchedule = ()  => {
@@ -269,16 +271,16 @@ export const mapPeriodsSchedule = ()  => {
             dateString: moment().add(1, 'month').format('DD-MM-YYYY'),
         } as DateType,
     } as PeriodScheduleType);
-    arr.set(PeriodsSchedule.test,{
-        startDate: {
-            moment: moment().add(-2, 'month'),
-            dateString: moment().add(-2, 'month').format('DD-MM-YYYY'),
-        } as DateType,
-        endDate: {
-            moment: moment(),
-            dateString: moment().format('DD-MM-YYYY'),
-        } as DateType,
-    } as PeriodScheduleType);
+    // arr.set(PeriodsSchedule.test,{
+    //     startDate: {
+    //         moment: moment().add(-2, 'month'),
+    //         dateString: moment().add(-2, 'month').format('DD-MM-YYYY'),
+    //     } as DateType,
+    //     endDate: {
+    //         moment: moment(),
+    //         dateString: moment().format('DD-MM-YYYY'),
+    //     } as DateType,
+    // } as PeriodScheduleType);
     return arr
 }
 
@@ -448,7 +450,10 @@ export type ModalInfoApplicationPropsType = {
 
 export type ScheduleTableApplicationInfoType = {
     key: number
+    name: string
     shops: JSX.Element
+    cities: JSX.Element
+    formats: JSX.Element
     waresGroups: JSX.Element
     producers: JSX.Element
     periodicity: JSX.Element

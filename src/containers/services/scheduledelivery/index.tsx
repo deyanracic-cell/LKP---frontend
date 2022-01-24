@@ -46,6 +46,7 @@ export const ScheduleDeliveryContainer: React.FC = () => {
                         currentSupplier={currentSupplier}
                         period={period}
                         user={user}
+                        stateSchedule={stateSchedule}
                     />                    
                     <ParamsScheduleDeliveryContainer
                         parametersVisible={parametersVisible}

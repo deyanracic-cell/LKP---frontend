@@ -164,7 +164,7 @@ export function ModalChangeApplicationContainer (props: ModalChangeApplicationCo
             if (props.initialModalValue || props.newModalValue){
                 let bool = checkChangeOnForm(props.newModalValue ? props.newModalValue : props.initialModalValue, values)
                 if(!bool){
-                    throw new Error("Измените первоначальные данные, чтобы сохранить заявку'");              
+                    throw new Error("Нет данных для изменения!'");              
                 }
             }
             

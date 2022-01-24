@@ -1,18 +1,9 @@
 import 'antd/dist/antd.css'
 import '../styles.css'
-import { Button, ConfigProvider, DatePicker, Form, Input, Modal, Select, Spin, Table, TimePicker} from 'antd'
-import {  ModalChangeApplicationFormPropsType, ModalInfoApplicationPropsType } from 'types'
-import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button_ok_white.svg'
-import { ReactComponent as ButtonCancelWhiteIcon } from 'icons/button_cancel_white.svg'
-import locale from 'antd/es/date-picker/locale/ru_RU'
+import { ConfigProvider, Modal, Table} from 'antd'
+import { ModalInfoApplicationPropsType } from 'types'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
-import { arrWeeksDay } from 'modules/weeksday'
-import { Fragment, ReactNode } from 'react'
-import React from 'react'
 
-const { Option } = Select
-const { TextArea } = Input
-const weeksday = arrWeeksDay()
 
 export default function ModalInfoApplicationContainer(props: ModalInfoApplicationPropsType) {
     const closeModal = ()  => {    
@@ -23,38 +14,50 @@ export default function ModalInfoApplicationContainer(props: ModalInfoApplicatio
     function getColumns() {
         const commonColumns = [
             {
+                title: '',
+                dataIndex: 'name',
+                key: 'name',
+                align: 'left',
+                // fixed: 'left',
+                // width: 100
+            },
+            {
                 title: 'Формат магазина',
                 dataIndex: 'formats',
-                key: 'formatsHtml',
+                key: 'formats',
                 align: 'left',
-                fixed: 'left',
+                // fixed: 'left',
+                width: 100
             },
             {
                 title: 'Город',
                 dataIndex: 'cities',
-                key: 'citiesHtml',
+                key: 'cities',
                 align: 'left',
-                fixed: 'left',
+                // fixed: 'left',
+                width: 80
             },
             {
                 title: 'Магазин',
                 dataIndex: 'shops',
-                key: 'shopsHtml',
+                key: 'shops',
                 align: 'left',
-                fixed: 'left',
+                // fixed: 'left',
+                width: 200
             },
             {
                 title: 'Товарная группа',
                 dataIndex: 'waresGroups',
                 key: 'waresGroups',
                 align: 'left',
+                width: 200
             },
             {
                 title: 'Температурный режим',
                 dataIndex: 'tempMode',
                 key: 'tempMode',
                 align: 'left',
-                width: 130,
+                // width: 130,
             },
             {
                 title: 'Производитель',
@@ -68,42 +71,42 @@ export default function ModalInfoApplicationContainer(props: ModalInfoApplicatio
                 dataIndex: 'periodicity',
                 key: 'periodicity',
                 align: 'left',
-                width: 140,
+                // width: 140,
             },
             {
                 title: 'Выходные дни для заказа',
                 dataIndex: 'weekendsOrder',
                 key: 'weekendsOrder',
                 align: 'left',
-                width: 110,
+                // width: 110,
             },
             {
                 title: 'Время заказа, до',
                 dataIndex: 'timeOrder',
                 key: 'timeOrder',
                 align: 'left',
-                width: 100,
+                // width: 100,
             },
             {
                 title: 'Способ отправки',
                 dataIndex: 'sending',
                 key: 'sending',
                 align: 'left',
-                width: 100,
+                // width: 100,
             },
             {
                 title: <span>Дни <br/> поставки</span>,
                 dataIndex: 'dayDelivery',
                 key: 'dayDelivery',
                 align: 'left',
-                width: 110,
+                // width: 110,
             },
             {
                 title: 'Выходные дни для отгрузки',
                 dataIndex: 'weekendsDelivery',
                 key: 'weekendsDelivery',
                 align: 'left',
-                width: 110,
+                // width: 110,
             }
         ]
 
@@ -144,9 +147,9 @@ export default function ModalInfoApplicationContainer(props: ModalInfoApplicatio
                 columns={columns}
                 dataSource={props.info}
                 bordered
-                // size={"small"}
+                size={"small"}
                 pagination={false}
-                // scroll={{ x: 'max-content', y: props.scroll }} 
+                scroll={{ x: 'max-content'}} 
                 rowClassName={(record, index) =>
                     index % 2 === 0 ? 'table-row-light' : 'table-row-dark'
                 }

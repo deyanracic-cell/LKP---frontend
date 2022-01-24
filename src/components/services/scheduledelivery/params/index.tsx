@@ -9,7 +9,6 @@ import {
 import { ReactComponent as ButtonOkIcon } from 'icons/button_ok.svg'
 import './style.css'
 import { ParamsScheduleDeliveryFormPropsType } from 'types'
-// import  {DefaultOptionType}  from 'antd/lib/select'
 import { inputContainOption } from 'modules/antd/utils'
 
 const { Option } = Select
@@ -17,17 +16,6 @@ const { Option } = Select
 function ParamsScheduleDeliveryForm(
     props: ParamsScheduleDeliveryFormPropsType
 ) {
-    // const inputContainOption = (
-    //     input: string,
-    //     option: DefaultOptionType | undefined
-    // ) => {
-    //     return option && option.children
-    //         ? option.children
-    //               .toString()
-    //               .toLowerCase()
-    //               .indexOf(input.toLowerCase()) >= 0
-    //         : false
-    // }
 
     return (
         <Modal
@@ -43,7 +31,7 @@ function ParamsScheduleDeliveryForm(
                             shape="circle"
                             onClick={() => {
                                 props.applyParameters()
-                                props.setParametersVisible(false)
+                                // props.setParametersVisible(false)
                             }}
                         />
                     </Tooltip>
@@ -130,19 +118,33 @@ function ParamsScheduleDeliveryForm(
                         ))}
                     </Select>
                 </Form.Item>
-                <Form.Item name="shops" label="Магазины">
+                <Form.Item name="shops" label="Магазины"
+                    rules={[{ required: true, message: '' }]}>
                     <Select
                         mode="multiple"
                         maxTagCount="responsive"
                         placeholder="Укажите магазины"
                         optionFilterProp="children"
+                        allowClear={true}  
                         filterOption={(input: string, option: any) =>
                             inputContainOption(input, option)
                         }
-                        onChange={(value: any) => {
-                            props.setCheckShopsValue(value)
+                        onChange={(value: string | string[]) => {                      
+                            if (value.includes('all')) {
+                                let fr = props.stateSchedule.availableShops.map((param) => (param.id))
+                                props.setCheckShopsValue(fr)                                
+                                props.form.setFieldsValue({
+                                    shops: fr
+                                })
+                            }
+                            else{
+                                props.setCheckShopsValue(value)
+                            }
                         }}
                     >
+                    <Option key="all"value="all">
+                        Выбрать все
+                    </Option>
                         {props.stateSchedule.filterShops.map((param) => (
                             <Option key={param.id} value={param.id}>
                                 {param.value}

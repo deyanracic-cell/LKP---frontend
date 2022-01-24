@@ -1,4 +1,5 @@
 import { Button, PageHeader, Tooltip} from 'antd'
+import './style.css'
 import { ReactComponent as FilterIcon } from 'icons/filter.svg'
 import { ReactComponent as RefreshIcon } from 'icons/refresh.svg'
 import { PageHeaderScheduleDeliveryFormPropsType } from 'types'
@@ -15,7 +16,7 @@ function PageHeaderScheduleDeliveryForm(
             subTitle={[
                 <Tooltip title="Фильтры" key="filter">
                     <Button
-                        className="button-filter"
+                        className={props.stateSchedule.checkShops.length !== props.stateSchedule.availableShops.length ? "button-active" : ""}
                         icon={<FilterIcon />}
                         ghost={true}
                         shape="circle"

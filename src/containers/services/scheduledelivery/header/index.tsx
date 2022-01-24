@@ -11,6 +11,7 @@ function PageHeaderScheduleDeliveryContainer(
             setParametersVisible={props.setParametersVisible}
             refreshTbls={props.refreshTbls}
             user={props.user}
+            stateSchedule={props.stateSchedule}
         />
     )
 }
