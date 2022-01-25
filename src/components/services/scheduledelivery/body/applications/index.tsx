@@ -1,14 +1,14 @@
 import 'antd/dist/antd.css'
 import '../styles.css'
 import './styles.css'
-import { Button, Col, DatePicker, Row, Select, Spin, Table, Tag, Tooltip } from 'antd'
+import { Button, Col, DatePicker, Popconfirm, Row, Select, Spin, Table, Tag, Tooltip } from 'antd'
 import {  ScheduleTableApplicationType, ScheduleTableStatusType, TableScheduleAppPropsType } from 'types'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { ConfigProvider } from 'antd'
 import locale from 'antd/es/date-picker/locale/ru_RU'
 import { Fragment } from 'react'
-import { LoadingOutlined, EditOutlined,} from '@ant-design/icons'
-import { COLOR_GREEN_BUTTON, } from 'const/constants'
+import { LoadingOutlined, EditOutlined, SendOutlined} from '@ant-design/icons'
+import { COLOR_GREEN_BUTTON, COLOR_PRIMARY_BUTTON, } from 'const/constants'
 
 function TableScheduleApplication(props: TableScheduleAppPropsType) {
     const { Option } = Select;
@@ -27,7 +27,7 @@ function TableScheduleApplication(props: TableScheduleAppPropsType) {
                     return <Button type="link" 
                     onClick={() => {
                         props.scheduleApplicationInfo(
-                            record.applicationId,
+                            record.sdApplicationId,
                             record.number
                         )
                     }}>Заявка №{number}</Button>
@@ -111,24 +111,50 @@ function TableScheduleApplication(props: TableScheduleAppPropsType) {
                 render: (status:ScheduleTableStatusType, record: ScheduleTableApplicationType) => {
                     return <Fragment>
                         {status.editable ? 
-                        <Tooltip
-                        title="Редактировать условия поставки"
-                        key={status.value}
-                        >
-                            <Button
-                                className="button-action"
-                                icon={<EditOutlined/>}
-                                style={{backgroundColor: COLOR_GREEN_BUTTON, color: 'white'}}
-                                // ghost={true}
-                                shape="circle"
-                                onClick={() => {
-                                    props.scheduleApplicationEditData(
-                                        record.applicationId,
-                                        record.number
+                        <Fragment>
+                            <Tooltip
+                            title="Редактировать условия поставки"
+                            key={status.value}
+                            >
+                                <Button
+                                    className="button-action"
+                                    icon={<EditOutlined/>}
+                                    style={{backgroundColor: COLOR_GREEN_BUTTON, color: 'white'}}
+                                    // ghost={true}
+                                    shape="circle"
+                                    onClick={() => {
+                                        props.scheduleApplicationEditData(
+                                            record.sdApplicationId,
+                                            record.number,
+                                            record.comment
+                                        )
+                                    }}
+                                />
+                            </Tooltip> 
+                            <Tooltip
+                            title="Отправить заявку на согласование"
+                            key={status.value}
+                            >
+                            <Popconfirm
+                                title="Отправить заявку на согласование?"
+                                okText="Да"
+                                cancelText="Отмена"
+                                onConfirm={() => {
+                                    props.sendSheduleApplication(
+                                        record.sdApplicationId
                                     )
                                 }}
-                            />
-                        </Tooltip> 
+                            >
+                                <Button
+                                    className="button-action"
+                                    icon={<SendOutlined />}
+                                    style={{backgroundColor: COLOR_PRIMARY_BUTTON, color: 'white'}}
+                                    // ghost={true}
+                                    shape="circle"
+                                />
+                            </Popconfirm>
+                            </Tooltip> 
+                        </Fragment>
                         : ''}
                     </Fragment>
                 },

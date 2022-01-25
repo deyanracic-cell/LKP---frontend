@@ -30,8 +30,10 @@ export function ScheduleApplicationContainer (
 
     const [newStartDate, setNewStartDate] = useState(initialDate.start)
     const [newEndDate, setNewEndDate] = useState(initialDate.end)
+    const [comment, setComment] = useState('')
     
     const timer = useRef(null);  
+    const timerMs = 1000;
     const [spinDate, setSpinDate] = useState(true)    
     const [spinStatus, setSpinStatus] = useState(true) 
     const [spinFrom, setSpinFrom] = useState(true) 
@@ -112,7 +114,7 @@ export function ScheduleApplicationContainer (
         //@ts-ignore
         timer.current = setTimeout(() => {
             refreshTableScheduleApplications()
-        }, 5000);
+        }, timerMs);
         //@ts-ignore
         return () => clearTimeout(timer.current);
 
@@ -124,25 +126,26 @@ export function ScheduleApplicationContainer (
         setSpinFrom(true)
     }, [props.stateSchedule.checkShops])
     
-    const scheduleApplicationEditData = (applicationId: string, applicationNumber: number) => {
+    const scheduleApplicationEditData = (sdApplicationId: string, applicationNumber: number, comment: string) => {
         setLoading(true)
+        setComment(comment)
         scheduleApplicationEditDataPerformFetch({
-            parameters: [applicationId],
+            parameters: [sdApplicationId],
         })
         props.setTitle('Редактирование заявки №'+applicationNumber)
         props.setVisibleModalChg(true)
     }
     
-    const scheduleApplicationInfo = (applicationId: string, applicationNumber: number) => {
+    const scheduleApplicationInfo = (sdApplicationId: string, applicationNumber: number) => {
         setLoadingInfoModal(true)
         setTitleInfoModal('Заявка №'+applicationNumber)
         setVisibleModalInfo(true)
         scheduleApplicationInfoDataPerformFetch({
-            parameters: [applicationId],
+            parameters: [sdApplicationId],
         })
     }
 
-    const getContentOldNewData = (row: ScheduleTableConditionsContentApiType, applicationId?: string | null) =>{
+    const getContentOldNewData = (row: ScheduleTableConditionsContentApiType, sdApplicationId?: string | null) =>{
         let arrShops: string[] = []
         let arrCities: string[] = []
         let arrFormats: string[] = []
@@ -169,7 +172,9 @@ export function ScheduleApplicationContainer (
             countDaysDelivery: row.countDaysDelivery,
             dayDelivery: row.dayDelivery.split(', '),
             weekendsDelivery: row.weekendsDelivery.split(', '),
-            applicationId: applicationId
+            sdApplicationId: sdApplicationId,
+            dateFrom: row.dateFrom && row.dateFrom !== '' ? moment(row.dateFrom) : null,
+            comment: comment
         } as ScheduleInitialModalContentType
     }
     useEffect(() => {
@@ -183,7 +188,7 @@ export function ScheduleApplicationContainer (
         if (checkResult.data === undefined) return
         const result = checkResult.data as ScheduleApplicationDataApiType
         if (Object.keys(result.oldData).length){
-            props.setInitialModalValue(getContentOldNewData(result.oldData, result.applicationId))
+            props.setInitialModalValue(getContentOldNewData(result.oldData, result.sdApplicationId))
         }
         let newData = getContentOldNewData(result.newData)
         props.setNewModalValue(newData)
@@ -335,16 +340,16 @@ export function ScheduleApplicationContainer (
 
     const getTableContent = (data:ScheduleTableApplicationContentApiType[]) => {
         let tableContent: ScheduleTableApplicationType[] =[]
-        data.forEach((element: ScheduleTableApplicationContentApiType, index) => {           
+        data.forEach((element: ScheduleTableApplicationContentApiType) => {           
             let obj = {
-                key: index,
+                key: element.id,
                 number: element.number,
                 date: moment(element.date).format("DD.MM.YY"),
                 status: {value: element.status.value, class: statusClass(element.status.id), editable: element.status.editable},
                 applicant: element.applicant.value,
                 comment: element.comment,
                 statusClass: statusClass(element.status.id),
-                applicationId: element.id
+                sdApplicationId: element.id
             }
             tableContent.push(obj)
         })
@@ -422,6 +427,7 @@ export function ScheduleApplicationContainer (
                 openNotCommon={openNotCommon}
                 scheduleApplicationEditData={scheduleApplicationEditData}
                 scheduleApplicationInfo={scheduleApplicationInfo}
+                sendSheduleApplication={props.sendSheduleApplication}
             />
             <ModalInfoApplicationContainer 
                 visible={visibleModalInfo}

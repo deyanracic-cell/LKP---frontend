@@ -254,7 +254,7 @@ export const ENDPOINTS: IEndpoints = {
     [SCHEDULE_APPLICATION_DATA]: {
         uri: SCHEDULE_APPLICATION_DATA,
         method: 'GET',
-        parameters: ['applicationId'],
+        parameters: ['sdApplicationId'],
     },
     [SCHEDULE_APPLICATIONS_STATUS]: {
         uri: SCHEDULE_APPLICATIONS_STATUS,

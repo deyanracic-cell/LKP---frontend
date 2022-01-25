@@ -1,12 +1,15 @@
 import { useEffect, useState} from 'react'
-import { Button, Input, Space, Tabs} from 'antd'
+import { Button, Input, message, Space, Tabs} from 'antd'
 import { SearchOutlined } from '@ant-design/icons'
-import {  ScheduleInitialModalContentType, ScheduleTableConditionsContentType, TabsScheduleDeliveryContainerPropsType } from 'types'
+import {  ScheduleApplicationSendApiType, ScheduleInitialModalContentType, ScheduleTableConditionsContentType, TabsScheduleDeliveryContainerPropsType } from 'types'
 import { TableScheduleFormContainer } from './common'
 import { TableScheduleConditionsContainer } from './conditions'
 import { ScheduleApplicationContainer } from './applications'
 import { ModalChangeApplicationContainer } from './upsertApplication'
 import moment from 'moment'
+import { SCHEDULE_APPLICATION_SEND } from 'modules/endpoints'
+import { useFetch } from 'hooks'
+import { checkFetchResponse } from 'modules/common'
 const { TabPane } = Tabs;
 export function TabsScheduleDeliveryContainer (
     props: TabsScheduleDeliveryContainerPropsType
@@ -156,6 +159,36 @@ export function TabsScheduleDeliveryContainer (
         setTitle('Редактирование условий поставки')
     }
 
+    
+    const {
+        response: sendScheduleApplicationResponse,
+        performFetch: sendScheduleApplicationPerformFetch,
+    } = useFetch(SCHEDULE_APPLICATION_SEND)
+    
+    useEffect(() => {
+        const checkResult = checkFetchResponse(sendScheduleApplicationResponse)
+        if (checkResult.loading) return
+        if (checkResult.error) {
+            // openNotification('error', 'Ошибка', checkResult.message)
+            message.error('Ошибка при отправлении на согласование заявки на изменение графика: ' + checkResult.message, 4)
+            return
+        }
+        if (checkResult.data === undefined) return
+        message.success('Заявка отправлена на согласование!', 4)
+    }, [sendScheduleApplicationResponse])
+    
+
+    const sendSheduleApplication = (sdApplicationId: string) => {
+        sendScheduleApplicationPerformFetch({
+            parameters: [],
+            data: {
+                app: {
+                    sdApplicationId: sdApplicationId
+                } as ScheduleApplicationSendApiType,
+            },
+        })
+    }
+
 
     return (        
             <Tabs defaultActiveKey="1">
@@ -193,6 +226,7 @@ export function TabsScheduleDeliveryContainer (
                         newModalValue={newModalValue}
                         setNewModalValue={setNewModalValue}
                         setTitle={setTitle}
+                        sendSheduleApplication={sendSheduleApplication}
                 
                     />
                 </TabPane>
@@ -205,6 +239,7 @@ export function TabsScheduleDeliveryContainer (
                     initialModalValue={initialModalValue}
                     newModalValue={newModalValue}
                     title={title}
+                    sendSheduleApplication={sendSheduleApplication}
                 />
             </Tabs>
     )

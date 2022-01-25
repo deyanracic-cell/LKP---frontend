@@ -96,10 +96,10 @@ export function ModalChangeApplicationContainer (props: ModalChangeApplicationCo
     } = useFetch(SCHEDULE_APPLICATION_ADD)
 
     
-    const {
-        response: sendScheduleApplicationResponse,
-        performFetch: sendScheduleApplicationPerformFetch,
-    } = useFetch(SCHEDULE_APPLICATION_SEND)
+    // const {
+    //     response: sendScheduleApplicationResponse,
+    //     performFetch: sendScheduleApplicationPerformFetch,
+    // } = useFetch(SCHEDULE_APPLICATION_SEND)
     
     useEffect(() => {
         const checkResult = checkFetchResponse(addScheduleApplicationResponse)
@@ -111,37 +111,28 @@ export function ModalChangeApplicationContainer (props: ModalChangeApplicationCo
             return
         }
         if (checkResult.data === undefined) return
-        if (sendApplication){      
-            sendScheduleApplicationPerformFetch({
-                parameters: [],
-                data: {
-                    app: {
-                        sdApplicationId: checkResult.data.id
-                    } as ScheduleApplicationSendApiType,
-                },
-            })
+        if (sendApplication){               
+            props.sendSheduleApplication(checkResult.data.id)   
         }
-        else{
-            props.setVisible(false)
-            setUpsertLoad(false)
-            setDefaultParameters()
-        }
-    }, [addScheduleApplicationResponse])
-    
-    useEffect(() => {
-        const checkResult = checkFetchResponse(sendScheduleApplicationResponse)
-        if (checkResult.loading) return
-        if (checkResult.error) {
-            setUpsertLoad(false)
-            // openNotification('error', 'Ошибка', checkResult.message)
-            message.error('Ошибка при отправлении на согласование заяки на изменение графика: ' + checkResult.message, 4)
-            return
-        }
-        if (checkResult.data === undefined) return
         props.setVisible(false)
         setUpsertLoad(false)
         setDefaultParameters()
-    }, [sendScheduleApplicationResponse])
+    }, [addScheduleApplicationResponse])
+    
+    // useEffect(() => {
+    //     const checkResult = checkFetchResponse(sendScheduleApplicationResponse)
+    //     if (checkResult.loading) return
+    //     if (checkResult.error) {
+    //         setUpsertLoad(false)
+    //         // openNotification('error', 'Ошибка', checkResult.message)
+    //         message.error('Ошибка при отправлении на согласование заявки на изменение графика: ' + checkResult.message, 4)
+    //         return
+    //     }
+    //     if (checkResult.data === undefined) return
+    //     props.setVisible(false)
+    //     setUpsertLoad(false)
+    //     setDefaultParameters()
+    // }, [sendScheduleApplicationResponse])
 
     useEffect(()=> {
         let values = props.newModalValue ? props.newModalValue : props.initialModalValue
@@ -256,7 +247,7 @@ export function ModalChangeApplicationContainer (props: ModalChangeApplicationCo
                 oldData: props.initialModalValue ? {...oldDataObj} : {},
                 newData: {...newDataObj},
                 supplierCode: props.currentSupplier.id,
-                applicationId: props.initialModalValue && props.initialModalValue.applicationId ? props.initialModalValue.applicationId : '',
+                sdApplicationId: props.initialModalValue && props.initialModalValue.sdApplicationId ? props.initialModalValue.sdApplicationId : '',
                 applicantUuid: currentUser.uuid
             }
     

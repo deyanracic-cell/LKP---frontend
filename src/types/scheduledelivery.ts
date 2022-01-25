@@ -208,6 +208,7 @@ export type ScheduleTableConditionsContentApiType = {
     dayDelivery: string
     weekendsDelivery: string
     tempMode: {id: string, value: string}[]
+    dateFrom: string
 }
 
 export type ScheduleTableConditionsContentType = {
@@ -290,8 +291,8 @@ export const mapPeriodsSchedule = ()  => {
     //Schedule APPLICATION
 
 export type ScheduleTableApplicationType = {
-    applicationId: string
-    key: number
+    sdApplicationId: string
+    key: string
     number: number
     date: string
     status: ScheduleTableStatusType
@@ -334,8 +335,9 @@ export type TableScheduleAppPropsType = {
     spinFrom: boolean
     openNotCommon: () => void
     openCommon: () => void
-    scheduleApplicationEditData: (applicationId: string, applicationNumber: number) => void
-    scheduleApplicationInfo: (applicationId: string, applicationNumber: number) => void
+    scheduleApplicationEditData: (sdApplicationId: string, applicationNumber: number, comment: string) => void
+    scheduleApplicationInfo: (sdApplicationId: string, applicationNumber: number) => void
+    sendSheduleApplication: (sdApplicationId: string) => void
 
 }
 
@@ -354,6 +356,7 @@ export type ScheduleApplicationContainerPropsType = {
     newModalValue: null | ScheduleInitialModalContentType
     setNewModalValue: (data: null | ScheduleInitialModalContentType) => void
     setTitle: (data: string) => void
+    sendSheduleApplication: (sdApplicationId: string) => void
 }
 
 export type ModalChangeApplicationContainerPropsType = {
@@ -365,6 +368,7 @@ export type ModalChangeApplicationContainerPropsType = {
     initialModalValue: null | ScheduleInitialModalContentType
     newModalValue: null | ScheduleInitialModalContentType
     title: string
+    sendSheduleApplication: (sdApplicationId: string) => void
 }
 
 export type ModalChangeApplicationFormPropsType = {
@@ -402,7 +406,8 @@ export type ScheduleInitialModalContentType = {
     countDaysDelivery: number
     dayDelivery: string[]
     weekendsDelivery: string[]
-    applicationId: string | null
+    sdApplicationId: string | null
+    dateFrom: Moment
 }
 
 export type ScheduleApplicationDataAddApiType = {
@@ -425,7 +430,7 @@ export type ScheduleApplicationAddApiType = {
     oldData: ScheduleApplicationDataAddApiType | {},
     newData: ScheduleApplicationDataAddApiType,
     supplierCode: string
-    applicationId: string
+    sdApplicationId: string
     applicantUuid: string | null
 }
 
@@ -434,13 +439,16 @@ export type ScheduleApplicationSendApiType = {
 }
 
 export enum NotCompareWithInitial{
+    'comment',
+    'dateFrom'
+
         // названия полей, которые не нужно проверять на изменение при сохранении заявки
 }
 
 export type ScheduleApplicationDataApiType = {
     oldData: ScheduleTableConditionsContentApiType,
     newData: ScheduleTableConditionsContentApiType,
-    applicationId: string
+    sdApplicationId: string
 }
 
 
