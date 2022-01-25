@@ -34,11 +34,11 @@ export default function ModalChangeApplicationForm(props: ModalChangeApplication
                         onClick={closeModal}
                     ><ButtonCancelWhiteIcon /><span style={{verticalAlign: "text-bottom", marginLeft:"10px"}}>Отмена</span></Button>
                     <Button className="primary" disabled={!props.formChange}
-                        onClick={ props.applyParameters}
+                        onClick={() =>  props.applyParameters(false)}
                     ><ButtonOkWhiteIcon /><span style={{verticalAlign: "text-bottom", marginLeft:"10px"}}>Сохранить</span></Button>
                     <Button className="green" disabled={!props.formChange}
-                        onClick={props.applyParameters}
-                    ><ButtonOkWhiteIcon /><span style={{verticalAlign: "text-bottom", marginLeft:"10px"}}>Сохранить и Отправить</span></Button>
+                        onClick={() => props.applyParameters(true)}
+                    ><ButtonOkWhiteIcon /><span style={{verticalAlign: "text-bottom", marginLeft:"10px"}}>Сохранить и отправить</span></Button>
                 </div>}
         >
             <Form

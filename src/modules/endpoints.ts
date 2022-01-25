@@ -40,6 +40,7 @@ export const SCHEDULE_APPLICATION_DATA = `${API_VERSION}/schedule_delivery/appli
 export const SCHEDULE_APPLICATIONS_STATUS = `${API_VERSION}/schedule_delivery/application_status`
 export const SCHEDULE_APPLICATIONS_FROM = `${API_VERSION}/schedule_delivery/application_from`
 export const SCHEDULE_APPLICATION_ADD = `${API_VERSION}/schedule_delivery/application_add`
+export const SCHEDULE_APPLICATION_SEND = `${API_VERSION}/schedule_delivery/application_send`
 export const SCHEDULE_AVAILABLE_SENDING = `${API_VERSION}/schedule_delivery/available_sending`
 
 export const ENDPOINTS: IEndpoints = {
@@ -57,7 +58,7 @@ export const ENDPOINTS: IEndpoints = {
     },
     [AUTH_LOGOUT]: {
         uri: AUTH_LOGOUT,
-        method: 'GET',
+        method: '',
         parameters: [],
     },
     [AUTH_REFRESH_TOKEN]: {
@@ -267,6 +268,11 @@ export const ENDPOINTS: IEndpoints = {
     },
     [SCHEDULE_APPLICATION_ADD]: {
         uri: SCHEDULE_APPLICATION_ADD,
+        method: 'POST',
+        parameters: [],
+    },
+    [SCHEDULE_APPLICATION_SEND]: {
+        uri: SCHEDULE_APPLICATION_SEND,
         method: 'POST',
         parameters: [],
     },

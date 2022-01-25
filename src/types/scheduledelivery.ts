@@ -372,7 +372,7 @@ export type ModalChangeApplicationFormPropsType = {
     upsertLoad: boolean
     form: FormInstance<any>
     setVisible: (visible: boolean) => void
-    applyParameters: () => void
+    applyParameters: (needSend: boolean) => void
     setDefaultParameters: () => void
     stateSchedule: IScheduleDelivery                        
     formatsParamsValue: any
@@ -427,7 +427,10 @@ export type ScheduleApplicationAddApiType = {
     supplierCode: string
     applicationId: string
     applicantUuid: string | null
+}
 
+export type ScheduleApplicationSendApiType = {
+    sdApplicationId: string
 }
 
 export enum NotCompareWithInitial{
@@ -446,6 +449,7 @@ export type ModalInfoApplicationPropsType = {
     setVisible: (visible: boolean) => void
     title: string
     info: any
+    loading: boolean
 }
 
 export type ScheduleTableApplicationInfoType = {

@@ -13,6 +13,7 @@ export function ScheduleApplicationContainer (
     ) {
     const [scroll, setScroll] = useState(0)
     const [loading, setLoading] = useState(false)
+    const [loadingInfoModal, setLoadingInfoModal] = useState(false)
     const [appStatuses, setAppStatuses] = useState([])
     const [appFrom, setAppFrom] = useState([])
     const [tableContent, setTableContent] = useState([])
@@ -133,12 +134,12 @@ export function ScheduleApplicationContainer (
     }
     
     const scheduleApplicationInfo = (applicationId: string, applicationNumber: number) => {
-        setLoading(true)
+        setLoadingInfoModal(true)
+        setTitleInfoModal('Заявка №'+applicationNumber)
+        setVisibleModalInfo(true)
         scheduleApplicationInfoDataPerformFetch({
             parameters: [applicationId],
         })
-        setTitleInfoModal('Заявка №'+applicationNumber)
-        setVisibleModalInfo(true)
     }
 
     const getContentOldNewData = (row: ScheduleTableConditionsContentApiType, applicationId?: string | null) =>{
@@ -184,7 +185,15 @@ export function ScheduleApplicationContainer (
         if (Object.keys(result.oldData).length){
             props.setInitialModalValue(getContentOldNewData(result.oldData, result.applicationId))
         }
-        props.setNewModalValue(getContentOldNewData(result.newData))
+        let newData = getContentOldNewData(result.newData)
+        props.setNewModalValue(newData)
+        
+        if (newData.shops.length === 0){
+            props.setCommonModalMode(true); 
+        }
+        else{
+            props.setCommonModalMode(false); 
+        }
         setLoading(false)
     }, [scheduleApplicationEditDataResponse])
 
@@ -232,6 +241,12 @@ export function ScheduleApplicationContainer (
         let newFormatCities = getUniqueFormatCities(data.newData.shopList)
         let oldFormatCities
         let oldDataNotEmpty = false
+        if (newFormatCities.arrShops.length === 0){
+            props.setCommonModalMode(true); 
+        }
+        else{
+            props.setCommonModalMode(false); 
+        }
         if (Object.keys(data.oldData).length){
             oldDataNotEmpty = true
             oldFormatCities = getUniqueFormatCities(data.oldData.shopList)
@@ -276,14 +291,14 @@ export function ScheduleApplicationContainer (
         const checkResult = checkFetchResponse(scheduleApplicationInfoDataResponse)
         if (checkResult.loading) return
         if (checkResult.error) {
-            setLoading(false)
+            setLoadingInfoModal(false)
             openNotification('error', 'Ошибка', checkResult.message)
             return
         }
         if (checkResult.data === undefined) return
         const result = checkResult.data as ScheduleApplicationDataApiType
         setInfoModal(getContentInfoModal(result))
-        setLoading(false)
+        setLoadingInfoModal(false)
     }, [scheduleApplicationInfoDataResponse])
     
     const refreshTableScheduleApplications = () => {        
@@ -413,6 +428,7 @@ export function ScheduleApplicationContainer (
                 setVisible={setVisibleModalInfo}
                 title={titleInfoModal}
                 info={infoModal}
+                loading={loadingInfoModal}
             />
         </Fragment>      
     )

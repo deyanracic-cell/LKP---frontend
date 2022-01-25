@@ -1,9 +1,9 @@
 import { useEffect, useState} from 'react'
 import { Form, message} from 'antd'
-import {  AvailableShops, ModalChangeApplicationContainerPropsType, NotCompareWithInitial, ScheduleApplicationAddApiType, ScheduleApplicationDataAddApiType, ScheduleInitialModalContentType } from 'types'
+import {  AvailableShops, ModalChangeApplicationContainerPropsType, NotCompareWithInitial, ScheduleApplicationAddApiType, ScheduleApplicationDataAddApiType, ScheduleApplicationSendApiType, ScheduleInitialModalContentType } from 'types'
 import ModalChangeApplicationForm from 'components/services/scheduledelivery/body/upsertApplication'
 import { checkFetchResponse, openNotification } from 'modules/common'
-import { SCHEDULE_AVAILABLE_SENDING, SCHEDULE_APPLICATION_ADD } from 'modules/endpoints'
+import { SCHEDULE_AVAILABLE_SENDING, SCHEDULE_APPLICATION_ADD, SCHEDULE_APPLICATION_SEND } from 'modules/endpoints'
 import { useFetch } from 'hooks'
 import { useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
@@ -18,6 +18,7 @@ export function ModalChangeApplicationContainer (props: ModalChangeApplicationCo
     const [upsertLoad, setUpsertLoad] = useState(false)
     const [sending, setSending] = useState([])
     const [formChange, setFormChange] = useState(true)
+    const [sendApplication, setSendApplication] = useState(false)
     const currentUser = useSelector(
         (state: IRootState) => state.user
     )
@@ -93,6 +94,12 @@ export function ModalChangeApplicationContainer (props: ModalChangeApplicationCo
         response: addScheduleApplicationResponse,
         performFetch: addScheduleApplicationPerformFetch,
     } = useFetch(SCHEDULE_APPLICATION_ADD)
+
+    
+    const {
+        response: sendScheduleApplicationResponse,
+        performFetch: sendScheduleApplicationPerformFetch,
+    } = useFetch(SCHEDULE_APPLICATION_SEND)
     
     useEffect(() => {
         const checkResult = checkFetchResponse(addScheduleApplicationResponse)
@@ -104,10 +111,37 @@ export function ModalChangeApplicationContainer (props: ModalChangeApplicationCo
             return
         }
         if (checkResult.data === undefined) return
+        if (sendApplication){      
+            sendScheduleApplicationPerformFetch({
+                parameters: [],
+                data: {
+                    app: {
+                        sdApplicationId: checkResult.data.id
+                    } as ScheduleApplicationSendApiType,
+                },
+            })
+        }
+        else{
+            props.setVisible(false)
+            setUpsertLoad(false)
+            setDefaultParameters()
+        }
+    }, [addScheduleApplicationResponse])
+    
+    useEffect(() => {
+        const checkResult = checkFetchResponse(sendScheduleApplicationResponse)
+        if (checkResult.loading) return
+        if (checkResult.error) {
+            setUpsertLoad(false)
+            // openNotification('error', 'Ошибка', checkResult.message)
+            message.error('Ошибка при отправлении на согласование заяки на изменение графика: ' + checkResult.message, 4)
+            return
+        }
+        if (checkResult.data === undefined) return
         props.setVisible(false)
         setUpsertLoad(false)
         setDefaultParameters()
-    }, [addScheduleApplicationResponse])
+    }, [sendScheduleApplicationResponse])
 
     useEffect(()=> {
         let values = props.newModalValue ? props.newModalValue : props.initialModalValue
@@ -157,9 +191,10 @@ export function ModalChangeApplicationContainer (props: ModalChangeApplicationCo
         
     }
 
-    const applyParameters = async() => { 
+    const applyParameters = async(needSend: boolean) => { 
         try {          
             setUpsertLoad(true)  
+            setSendApplication(needSend)
             const values = await form.validateFields();          
             if (props.initialModalValue || props.newModalValue){
                 let bool = checkChangeOnForm(props.newModalValue ? props.newModalValue : props.initialModalValue, values)

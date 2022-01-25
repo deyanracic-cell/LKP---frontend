@@ -136,7 +136,7 @@ export default function ModalInfoApplicationContainer(props: ModalInfoApplicatio
                     ><ButtonOkWhiteIcon /><span style={{verticalAlign: "text-bottom", marginLeft:"10px"}}>Сохранить</span></Button>
                     <Button className="green" disabled={!props.formChange}
                         onClick={props.applyParameters}
-                    ><ButtonOkWhiteIcon /><span style={{verticalAlign: "text-bottom", marginLeft:"10px"}}>Сохранить и Отправить</span></Button> */}
+                    ><ButtonOkWhiteIcon /><span style={{verticalAlign: "text-bottom", marginLeft:"10px"}}>Сохранить и отправить</span></Button> */}
                 </div>}
         >
         <ConfigProvider locale={ruRU}>
@@ -146,6 +146,7 @@ export default function ModalInfoApplicationContainer(props: ModalInfoApplicatio
                 //@ts-ignore
                 columns={columns}
                 dataSource={props.info}
+                loading={props.loading}
                 bordered
                 size={"small"}
                 pagination={false}
