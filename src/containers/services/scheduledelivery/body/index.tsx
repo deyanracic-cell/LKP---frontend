@@ -21,6 +21,7 @@ export function TabsScheduleDeliveryContainer (
     const [newModalValue, setNewModalValue] = useState(null as ScheduleInitialModalContentType | null)   
     const [commonModalMode, setCommonModalMode] = useState(false)   
     const [title, setTitle] = useState('') 
+    const [scroll, setScroll] = useState(0) 
     
 
     useEffect(()=> {
@@ -28,7 +29,13 @@ export function TabsScheduleDeliveryContainer (
             setInitialModalValue(null)
             setNewModalValue(null)
         }
-    }, [initialModalValue, newModalValue, visibleModalChg])  
+    }, [initialModalValue, newModalValue, visibleModalChg])      
+
+    
+    useEffect(() => {
+        setScroll(getHeightSCroll())
+    }, [])
+
 
     const handleSearch = (
         selectedKeys: string[],
@@ -48,24 +55,25 @@ export function TabsScheduleDeliveryContainer (
         setSearchText('')
     }   
 
-    const getHeightSCroll = (idTbl: string) =>{
+    const getHeightSCroll = () =>{
         let divCom= document.getElementById('div-common')
-        let divTbl= document.getElementById(idTbl)
-        let yTblHead = 0
-        let yDivComm = 0
-        let yTblFooter = 0
-        if(divTbl){
-            yTblHead = divTbl.getElementsByClassName("ant-table-thead")[0].getBoundingClientRect().bottom  
-            let tblFooter = divTbl.getElementsByClassName("ant-table-footer")
-            if(tblFooter && tblFooter.length > 0){
-                yTblFooter = tblFooter[0].getBoundingClientRect().height                  
-            } 
-        }  
+        let yDivComm = 0 
+        let yDivNav = 0 
+        let yDivHead = 0 
         if(divCom){
-            yDivComm = divCom.getBoundingClientRect().bottom  
+            yDivComm = divCom.getBoundingClientRect().height  
+            let divNav= divCom.getElementsByClassName('ant-tabs-nav')[0]
+            if (divNav)
+                yDivNav= divNav.getBoundingClientRect().height 
+            
+            let divHead= divCom.getElementsByClassName('schedule-page-header')[0]
+            if (divHead){
+                yDivHead= divHead.getBoundingClientRect().height 
+            }
         }
-        return yDivComm-yTblHead-yTblFooter
+        return yDivComm-yDivNav-yDivHead
     }
+
     let searchInput: any
 
     const getColumnSearchProps = (dataIndex: string, title: string) => ({
@@ -193,26 +201,28 @@ export function TabsScheduleDeliveryContainer (
     return (        
             <Tabs defaultActiveKey="1">
                 <TabPane tab="ГРАФИК" key="1">
+                    <div style={{ maxHeight:scroll, overflowY: "auto", overflowX: "hidden" }}>
                     <TableScheduleFormContainer
-                        getHeightSCroll={getHeightSCroll}
                         getColumnSearchProps={getColumnSearchProps}
                         period={props.period}
                         user={props.user}
                         stateSchedule={props.stateSchedule}
                     />
+                    </div>
                 </TabPane>
                 <TabPane tab="УСЛОВИЯ" key="2">
+                    <div style={{ maxHeight: scroll, overflowY: "auto"}}>
                     <TableScheduleConditionsContainer
-                        getHeightSCroll={getHeightSCroll}
                         getColumnSearchProps={getColumnSearchProps}
                         user={props.user}
                         stateSchedule={props.stateSchedule}
                         editScheduleDelivery={editScheduleDelivery}
                     />
+                    </div>
                 </TabPane>
                 <TabPane tab="ЗАЯВКИ" key="3">
+                    <div style={{ maxHeight: scroll, overflowY: "auto", overflowX: "hidden" }}>
                     <ScheduleApplicationContainer
-                        getHeightSCroll={getHeightSCroll}
                         getColumnSearchProps={getColumnSearchProps}
                         period={props.period}
                         currentSupplier={props.currentSupplier}
@@ -229,6 +239,7 @@ export function TabsScheduleDeliveryContainer (
                         sendSheduleApplication={sendSheduleApplication}
                 
                     />
+                    </div>
                 </TabPane>
                 <ModalChangeApplicationContainer 
                     visible={visibleModalChg}

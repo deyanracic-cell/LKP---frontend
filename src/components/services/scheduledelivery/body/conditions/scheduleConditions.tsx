@@ -210,10 +210,11 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
                 bordered
                 size={"small"}
                 pagination={false}
-                scroll={{ x: 'max-content', y: props.scroll }} 
+                scroll={{ x: 'max-content'}} 
                 rowClassName={(record, index) =>
                     index % 2 === 0 ? 'table-row-light' : 'table-row-dark'
                 }
+                sticky={true}
             />
         </ConfigProvider>
     )

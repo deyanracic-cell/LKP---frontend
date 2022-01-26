@@ -38,10 +38,12 @@ function TableScheduleForm(props: TableScheduleFormPropsType) {
                 dataSource={props.tableContent}
                 bordered
                 pagination={false}
-                scroll={{ x: 'max-content', y: props.scroll }} 
+                size={"small"}
+                scroll={{ x: 'max-content'}} 
                 rowClassName={(record, index) =>
                     index % 2 === 0 ? 'table-row-light schedule-tr' : 'table-row-dark schedule-tr'
-                }
+                }                
+                sticky={true}
             />
         </ConfigProvider>
     )

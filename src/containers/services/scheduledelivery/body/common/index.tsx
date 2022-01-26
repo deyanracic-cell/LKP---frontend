@@ -17,7 +17,6 @@ export function TableScheduleFormContainer (
     const dispatch = useDispatch()
     const [selectedTags, setSelectedTags] = useState(PeriodsSchedule.week)
     const [columnsAdd, setColumnsAdd] = useState([])
-    const [scroll, setScroll] = useState(0)
     const [tableContent, setTableContent] = useState([])
     const [loadingComm, setLoadingComm] = useState(false)
     
@@ -29,6 +28,7 @@ export function TableScheduleFormContainer (
     useEffect(() => {
         refreshTableScheduleCommon()
     }, [props.user.currentSupplier.id, props.period, props.stateSchedule.checkShops])
+
 
     const refreshTableScheduleCommon = () => {
         if (props.user.currentSupplier.id !== '' && props.stateSchedule.checkShops.length > 0 && props.period.startDate.moment && props.period.endDate.moment) {
@@ -73,11 +73,6 @@ export function TableScheduleFormContainer (
         setLoadingComm(false)
     }, [scheduleCommResponse])
 
-    
-    useEffect(() => {
-        let hgScroll = props.getHeightSCroll('schedule-table')       
-        setScroll(hgScroll)
-    })
 
     const handleChangeTagsPeriod = (e:any) => {
     //@ts-ignore
@@ -164,10 +159,8 @@ export function TableScheduleFormContainer (
             <TableScheduleForm
                 tableContent={tableContent}
                 columnsAdd={columnsAdd}
-                getHeightSCroll={props.getHeightSCroll}
                 loading={loadingComm}
                 getColumnSearchProps={props.getColumnSearchProps}
-                scroll={scroll}
             />
     )
 }

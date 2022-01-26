@@ -7,7 +7,6 @@ import { useFetch } from 'hooks';
 export function TableScheduleConditionsContainer (
     props: TableScheduleCondContainerPropsType
     ) {
-    const [scroll, setScroll] = useState(0);
     const [tableConditionsContent, setTableConditionsContent] = useState([])
     const [loadingConditions, setLoadingConditions] = useState(false)
   
@@ -91,18 +90,11 @@ export function TableScheduleConditionsContainer (
         setLoadingConditions(false)
     }, [scheduleConditionsResponse])
 
-    useEffect(() => {
-        let hgScroll = props.getHeightSCroll('schedule-conditions-table')  
-        setScroll(hgScroll)
-    })
-
     return (        
             <TableScheduleConditions
                 tableContent={tableConditionsContent}
-                getHeightSCroll={props.getHeightSCroll}
                 loading={loadingConditions}
                 getColumnSearchProps={props.getColumnSearchProps}
-                scroll={scroll}
                 editScheduleDelivery={props.editScheduleDelivery}
             />
     )

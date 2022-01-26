@@ -107,14 +107,11 @@ export type ScheduleTableContentType = {
 export type TableScheduleFormPropsType = {
     tableContent: ScheduleTableContentType[]
     columnsAdd: any
-    getHeightSCroll:(idTbl:string)=>number
     loading: boolean
     getColumnSearchProps: any
-    scroll: number
 }
 
 export type TableScheduleFormContainerPropsType = {
-    getHeightSCroll:(idTbl:string)=>number
     getColumnSearchProps: any
     period: PeriodScheduleType
     user: IUser
@@ -123,7 +120,6 @@ export type TableScheduleFormContainerPropsType = {
 
 
 export type TableScheduleCondContainerPropsType = {
-    getHeightSCroll:(idTbl:string)=>number
     getColumnSearchProps: any
     user: IUser
     stateSchedule: IScheduleDelivery 
@@ -134,9 +130,7 @@ export type TableScheduleCondContainerPropsType = {
 export type TableScheduleConditionsFormPropsType = {
     tableContent: ScheduleTableContentType[]
     loading: boolean
-    getHeightSCroll:(idTbl:string)=>number
     getColumnSearchProps: any
-    scroll: number
     editScheduleDelivery: (row:ScheduleTableConditionsContentType) => void
 }
 
@@ -317,10 +311,8 @@ export type ScheduleTableApplicationContentApiType = {
 
 export type TableScheduleAppPropsType = {
     tableContent: ScheduleTableApplicationType[]
-    getHeightSCroll:(idTbl:string)=>number
     loading: boolean
     getColumnSearchProps: any
-    scroll: number    
     newStartDate: DateType
     newEndDate: DateType
     datePickerOnChangeHandler: (date: any, dateString: string[]) => void
@@ -342,7 +334,6 @@ export type TableScheduleAppPropsType = {
 }
 
 export type ScheduleApplicationContainerPropsType = {
-    getHeightSCroll:(idTbl:string)=>number
     getColumnSearchProps: any
     period: PeriodScheduleType
     currentSupplier: ISupplier

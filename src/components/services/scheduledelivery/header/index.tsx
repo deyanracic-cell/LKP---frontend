@@ -10,7 +10,7 @@ function PageHeaderScheduleDeliveryForm(
 ) {
     return (
         <PageHeader
-            className="site-page-header"
+            className="schedule-page-header"
             backIcon={false}
             title="ДОСТАВКА"
             subTitle={[

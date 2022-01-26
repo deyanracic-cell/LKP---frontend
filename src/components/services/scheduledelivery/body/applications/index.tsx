@@ -173,13 +173,23 @@ function TableScheduleApplication(props: TableScheduleAppPropsType) {
                 loading={props.loading}
                 columns={columns}
                 dataSource={props.tableContent}
+                sticky={true}
                 bordered
                 pagination={false}
-                scroll={{y: props.scroll }} 
-                footer={() => <Row justify="end" align="middle">
-                    <Col><Button onClick={props.openCommon} className="green">Изменить общие правила</Button></Col>
-                    <Col><Button onClick={props.openNotCommon} className="primary">Добавить заявку по индивидуальному графику</Button></Col>
-                </Row>}
+                summary={pageData => (
+                    <Table.Summary fixed='bottom'>
+                    <Table.Summary.Row>
+                        <Table.Summary.Cell index={0} colSpan={3}>
+                        </Table.Summary.Cell>
+                        <Table.Summary.Cell index={3} colSpan={3} >
+                            <Row justify="end" align="middle">
+                                <Col><Button onClick={props.openCommon} className="green">Изменить общие правила</Button></Col>
+                                <Col><Button onClick={props.openNotCommon} className="primary">Добавить заявку по индивидуальному графику</Button></Col>
+                            </Row>
+                        </Table.Summary.Cell>
+                    </Table.Summary.Row>
+                    </Table.Summary>
+                )}
             />
         </ConfigProvider>
     )

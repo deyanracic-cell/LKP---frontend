@@ -11,7 +11,6 @@ import { Tag } from 'antd';
 export function ScheduleApplicationContainer (
     props: ScheduleApplicationContainerPropsType
     ) {
-    const [scroll, setScroll] = useState(0)
     const [loading, setLoading] = useState(false)
     const [loadingInfoModal, setLoadingInfoModal] = useState(false)
     const [appStatuses, setAppStatuses] = useState([])
@@ -67,11 +66,6 @@ export function ScheduleApplicationContainer (
         response: scheduleApplicationInfoDataResponse,
         performFetch: scheduleApplicationInfoDataPerformFetch,
     } = useFetch(SCHEDULE_APPLICATION_DATA)
-
-    useEffect(() => {
-        let hgScroll = props.getHeightSCroll('application-table')       
-        setScroll(hgScroll)
-    })
     
     useEffect(() => {
         scheduleApplicationsStatusPerformFetch()
@@ -407,10 +401,8 @@ export function ScheduleApplicationContainer (
         <Fragment>  
             <TableScheduleApplication
                 tableContent={tableContent}
-                getHeightSCroll={props.getHeightSCroll}
                 loading={loading}
                 getColumnSearchProps={props.getColumnSearchProps}
-                scroll={scroll}
                 newStartDate={newStartDate}
                 newEndDate={newEndDate}
                 datePickerOnChangeHandler={datePickerOnChangeHandler}
