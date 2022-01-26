@@ -9,7 +9,7 @@ import {
 import api from 'modules/api'
 
 //const BASE_URL = 'https://rn-lkp-fe01-test.samberi.com'
-const BASE_URL = 'http://rn-lkp02'
+const BASE_URL = ''
 
 // function sleep(ms: number) {
 //     return new Promise((resolve) => setTimeout(resolve, ms))
