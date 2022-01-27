@@ -37,6 +37,7 @@ export const AVAILABLE_PRODUCERS = `${API_VERSION}/comm/available_producers`
 export const AVAILABLE_TEMP_MODES = `${API_VERSION}/comm/available_temp_modes`
 export const SCHEDULE_APPLICATIONS_TABLE = `${API_VERSION}/schedule_delivery/applications`
 export const SCHEDULE_APPLICATION_DATA = `${API_VERSION}/schedule_delivery/application`
+export const SCHEDULE_APPLICATION_INFO_DATA = `${API_VERSION}/schedule_delivery/application_info`
 export const SCHEDULE_APPLICATIONS_STATUS = `${API_VERSION}/schedule_delivery/application_status`
 export const SCHEDULE_APPLICATIONS_FROM = `${API_VERSION}/schedule_delivery/application_from`
 export const SCHEDULE_APPLICATION_ADD = `${API_VERSION}/schedule_delivery/application_add`
@@ -255,6 +256,11 @@ export const ENDPOINTS: IEndpoints = {
         uri: SCHEDULE_APPLICATION_DATA,
         method: 'GET',
         parameters: ['sdApplicationId'],
+    },
+    [SCHEDULE_APPLICATION_INFO_DATA]: {
+        uri: SCHEDULE_APPLICATION_INFO_DATA,
+        method: 'GET',
+        parameters: ['supplierCode', 'sdApplicationId'],
     },
     [SCHEDULE_APPLICATIONS_STATUS]: {
         uri: SCHEDULE_APPLICATIONS_STATUS,

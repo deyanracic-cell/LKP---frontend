@@ -21,7 +21,8 @@ export function TabsScheduleDeliveryContainer (
     const [newModalValue, setNewModalValue] = useState(null as ScheduleInitialModalContentType | null)   
     const [commonModalMode, setCommonModalMode] = useState(false)   
     const [title, setTitle] = useState('') 
-    const [scroll, setScroll] = useState(0) 
+    const [scroll, setScroll] = useState(0)  
+    const [sdApplicationIdUpdateTbl, setSdApplicationIdUpdateTbl] = useState('') 
     
 
     useEffect(()=> {
@@ -182,6 +183,8 @@ export function TabsScheduleDeliveryContainer (
             return
         }
         if (checkResult.data === undefined) return
+        
+        setSdApplicationIdUpdateTbl(checkResult.data.id)
         message.success('Заявка отправлена на согласование!', 4)
     }, [sendScheduleApplicationResponse])
     
@@ -237,6 +240,8 @@ export function TabsScheduleDeliveryContainer (
                         setNewModalValue={setNewModalValue}
                         setTitle={setTitle}
                         sendSheduleApplication={sendSheduleApplication}
+                        sdApplicationIdUpdateTbl={sdApplicationIdUpdateTbl}
+                        setSdApplicationIdUpdateTbl={setSdApplicationIdUpdateTbl}
                 
                     />
                     </div>
@@ -251,6 +256,7 @@ export function TabsScheduleDeliveryContainer (
                     newModalValue={newModalValue}
                     title={title}
                     sendSheduleApplication={sendSheduleApplication}
+                    setSdApplicationIdUpdateTbl={setSdApplicationIdUpdateTbl}
                 />
             </Tabs>
     )

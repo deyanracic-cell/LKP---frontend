@@ -2,11 +2,13 @@ import { useEffect, useState, useRef, Fragment } from 'react'
 import {AvailableShops, DateType, ICity, IFormat, ScheduleApplicationContainerPropsType, ScheduleApplicationDataApiType, ScheduleInitialModalContentType, ScheduleTableApplicationContentApiType, ScheduleTableApplicationInfoType, ScheduleTableApplicationType, ScheduleTableConditionsContentApiType } from 'types'
 import TableScheduleApplication from 'components/services/scheduledelivery/body/applications'
 import { checkFetchResponse, openNotification } from 'modules/common';
-import { SCHEDULE_APPLICATIONS_FROM, SCHEDULE_APPLICATIONS_STATUS, SCHEDULE_APPLICATIONS_TABLE, SCHEDULE_APPLICATION_DATA } from 'modules/endpoints';
+import { SCHEDULE_APPLICATIONS_FROM, SCHEDULE_APPLICATIONS_STATUS, SCHEDULE_APPLICATIONS_TABLE, SCHEDULE_APPLICATION_DATA, SCHEDULE_APPLICATION_INFO_DATA } from 'modules/endpoints';
 import { useFetch } from 'hooks';
 import moment from 'moment';
 import ModalInfoApplicationContainer from 'components/services/scheduledelivery/body/applications/info';
 import { Tag } from 'antd';
+import { lte } from 'lodash';
+import scrollIntoView from 'scroll-into-view';
 
 export function ScheduleApplicationContainer (
     props: ScheduleApplicationContainerPropsType
@@ -66,6 +68,11 @@ export function ScheduleApplicationContainer (
         response: scheduleApplicationInfoDataResponse,
         performFetch: scheduleApplicationInfoDataPerformFetch,
     } = useFetch(SCHEDULE_APPLICATION_DATA)
+  
+    const {
+        response: scheduleApplicationDataResponse,
+        performFetch: scheduleApplicationDataPerformFetch,
+    } = useFetch(SCHEDULE_APPLICATION_INFO_DATA)
     
     useEffect(() => {
         scheduleApplicationsStatusPerformFetch()
@@ -119,6 +126,54 @@ export function ScheduleApplicationContainer (
         setSpinStatus(true)     
         setSpinFrom(true)
     }, [props.stateSchedule.checkShops])
+
+    useEffect(() => {        
+        if (props.sdApplicationIdUpdateTbl !== ''){
+            setLoading(true)
+            scheduleApplicationDataPerformFetch({
+                parameters: [props.currentSupplier.id, props.sdApplicationIdUpdateTbl],
+            })  
+            props.setSdApplicationIdUpdateTbl('')          
+        }
+    }, [props.currentSupplier.id, props.sdApplicationIdUpdateTbl, scheduleApplicationDataPerformFetch])
+
+    useEffect(() => {
+        const checkResult = checkFetchResponse(scheduleApplicationDataResponse)
+        if (checkResult.loading) return
+        if (checkResult.error) {
+            setLoading(false)
+            openNotification('error', 'Ошибка при обновлении данных в таблице', checkResult.message)
+            return
+        }
+        if (checkResult.data === undefined) return
+        let newData = getTableContent(checkResult.data)
+        let newTableContent = [...tableContent]
+        if (newData && newData.length >0){
+            let index = tableContent.findIndex((el: ScheduleTableApplicationType) => el.key === newData[0].key);
+            let scrollElement, top
+            if (index >=0){
+                //@ts-ignore
+                newTableContent[index] = Object.assign({}, newData[0])
+                scrollElement = document.getElementById("application-table")?.querySelectorAll("[data-row-key='"+newData[0].key+"']")[0]
+                top = 0.5
+            }
+            else{
+                //@ts-ignore
+                newTableContent = [...newTableContent, ...newData]
+                scrollElement = document.getElementById("application-table")
+                top = 1
+            }
+            //@ts-ignore
+            setTableContent(newTableContent)
+            //@ts-ignore      
+            scrollIntoView(scrollElement, {
+                align: {
+                top: top,
+                },
+            });
+        }
+        setLoading(false)
+    }, [scheduleApplicationDataResponse])
     
     const scheduleApplicationEditData = (sdApplicationId: string, applicationNumber: number, comment: string) => {
         setLoading(true)

@@ -348,6 +348,8 @@ export type ScheduleApplicationContainerPropsType = {
     setNewModalValue: (data: null | ScheduleInitialModalContentType) => void
     setTitle: (data: string) => void
     sendSheduleApplication: (sdApplicationId: string) => void
+    sdApplicationIdUpdateTbl: string
+    setSdApplicationIdUpdateTbl: (sdApplicationId: string) => void
 }
 
 export type ModalChangeApplicationContainerPropsType = {
@@ -360,6 +362,7 @@ export type ModalChangeApplicationContainerPropsType = {
     newModalValue: null | ScheduleInitialModalContentType
     title: string
     sendSheduleApplication: (sdApplicationId: string) => void
+    setSdApplicationIdUpdateTbl: (sdApplicationId: string) => void
 }
 
 export type ModalChangeApplicationFormPropsType = {

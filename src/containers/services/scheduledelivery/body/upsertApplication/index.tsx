@@ -86,7 +86,6 @@ export function ModalChangeApplicationContainer (props: ModalChangeApplicationCo
         form.setFieldsValue({
             shops: checkFilterShops
         })
-        // setCheckShopsValue(filterShops.map((param) => (param.id)))
     }, [form, filterShops])
 
     
@@ -94,12 +93,6 @@ export function ModalChangeApplicationContainer (props: ModalChangeApplicationCo
         response: addScheduleApplicationResponse,
         performFetch: addScheduleApplicationPerformFetch,
     } = useFetch(SCHEDULE_APPLICATION_ADD)
-
-    
-    // const {
-    //     response: sendScheduleApplicationResponse,
-    //     performFetch: sendScheduleApplicationPerformFetch,
-    // } = useFetch(SCHEDULE_APPLICATION_SEND)
     
     useEffect(() => {
         const checkResult = checkFetchResponse(addScheduleApplicationResponse)
@@ -117,22 +110,10 @@ export function ModalChangeApplicationContainer (props: ModalChangeApplicationCo
         props.setVisible(false)
         setUpsertLoad(false)
         setDefaultParameters()
+        //инициируем обновление записи в таблице заявок
+        props.setSdApplicationIdUpdateTbl(checkResult.data.id)
     }, [addScheduleApplicationResponse])
     
-    // useEffect(() => {
-    //     const checkResult = checkFetchResponse(sendScheduleApplicationResponse)
-    //     if (checkResult.loading) return
-    //     if (checkResult.error) {
-    //         setUpsertLoad(false)
-    //         // openNotification('error', 'Ошибка', checkResult.message)
-    //         message.error('Ошибка при отправлении на согласование заявки на изменение графика: ' + checkResult.message, 4)
-    //         return
-    //     }
-    //     if (checkResult.data === undefined) return
-    //     props.setVisible(false)
-    //     setUpsertLoad(false)
-    //     setDefaultParameters()
-    // }, [sendScheduleApplicationResponse])
 
     useEffect(()=> {
         let values = props.newModalValue ? props.newModalValue : props.initialModalValue
