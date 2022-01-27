@@ -145,7 +145,7 @@ function TableScheduleApplication(props: TableScheduleAppPropsType) {
                                     )
                                 }}
                             >
-                                <Button
+                                <Button 
                                     className="button-action"
                                     icon={<SendOutlined />}
                                     style={{backgroundColor: COLOR_PRIMARY_BUTTON, color: 'white'}}
@@ -179,12 +179,13 @@ function TableScheduleApplication(props: TableScheduleAppPropsType) {
                 summary={pageData => (
                     <Table.Summary fixed='bottom'>
                     <Table.Summary.Row>
-                        <Table.Summary.Cell index={0} colSpan={3}>
+                        <Table.Summary.Cell index={0} colSpan={2}>
                         </Table.Summary.Cell>
-                        <Table.Summary.Cell index={3} colSpan={3} >
+                        <Table.Summary.Cell index={2} colSpan={4} >
                             <Row justify="end" align="middle">
-                                <Col><Button onClick={props.openCommon} className="green">Изменить общие правила</Button></Col>
-                                <Col><Button onClick={props.openNotCommon} className="primary">Добавить заявку по индивидуальному графику</Button></Col>
+                                <Col>
+                                    <Button onClick={props.openCommon} className="green">Изменить общие правила</Button>
+                                    <Button style={{marginLeft: '8px'}} onClick={props.openNotCommon} className="primary">Добавить заявку по индивидуальному графику</Button></Col>
                             </Row>
                         </Table.Summary.Cell>
                     </Table.Summary.Row>

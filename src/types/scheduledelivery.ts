@@ -198,7 +198,7 @@ export type ScheduleTableConditionsContentApiType = {
     weekendsOrder: string
     timeOrder: string
     sending: {id: string, value: string}
-    countDaysDelivery: number
+    // countDaysDelivery: number
     dayDelivery: string
     weekendsDelivery: string
     tempMode: {id: string, value: string}[]
@@ -218,7 +218,7 @@ export type ScheduleTableConditionsContentType = {
     timeOrder: string
     sending: {id: string, value: string}
     sendingValue: string
-    countDaysDelivery: number
+    // countDaysDelivery: number
     dayDelivery: string
     weekendsDelivery: string
     tempMode: {id: string, value: string}[]
@@ -350,6 +350,7 @@ export type ScheduleApplicationContainerPropsType = {
     sendSheduleApplication: (sdApplicationId: string) => void
     sdApplicationIdUpdateTbl: string
     setSdApplicationIdUpdateTbl: (sdApplicationId: string) => void
+    setSdApplicationId: (sdApplicationId: string) => void
 }
 
 export type ModalChangeApplicationContainerPropsType = {
@@ -363,6 +364,7 @@ export type ModalChangeApplicationContainerPropsType = {
     title: string
     sendSheduleApplication: (sdApplicationId: string) => void
     setSdApplicationIdUpdateTbl: (sdApplicationId: string) => void
+    sdApplicationId: string
 }
 
 export type ModalChangeApplicationFormPropsType = {
@@ -397,10 +399,9 @@ export type ScheduleInitialModalContentType = {
     sending: string
     weekendsOrder: string[]
     timeOrder: Moment
-    countDaysDelivery: number
+    // countDaysDelivery: number
     dayDelivery: string[]
     weekendsDelivery: string[]
-    sdApplicationId: string | null
     dateFrom: Moment
 }
 
@@ -413,7 +414,7 @@ export type ScheduleApplicationDataAddApiType = {
     weekendsOrder: string,
     timeOrder: string,
     sending: string,
-    countDaysDelivery: number,
+    // countDaysDelivery: number,
     dayDelivery: string,
     weekendsDelivery: string,
     comment: string,

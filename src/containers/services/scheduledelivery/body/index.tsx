@@ -11,6 +11,7 @@ import { SCHEDULE_APPLICATION_SEND } from 'modules/endpoints'
 import { useFetch } from 'hooks'
 import { checkFetchResponse } from 'modules/common'
 const { TabPane } = Tabs;
+
 export function TabsScheduleDeliveryContainer (
     props: TabsScheduleDeliveryContainerPropsType
     ) {
@@ -23,12 +24,14 @@ export function TabsScheduleDeliveryContainer (
     const [title, setTitle] = useState('') 
     const [scroll, setScroll] = useState(0)  
     const [sdApplicationIdUpdateTbl, setSdApplicationIdUpdateTbl] = useState('') 
+    const [sdApplicationId, setSdApplicationId] = useState('') 
     
 
     useEffect(()=> {
         if (!visibleModalChg && (initialModalValue || newModalValue)){
             setInitialModalValue(null)
             setNewModalValue(null)
+            setSdApplicationId('')
         }
     }, [initialModalValue, newModalValue, visibleModalChg])      
 
@@ -159,7 +162,7 @@ export function TabsScheduleDeliveryContainer (
             sending: row.sending.id,
             weekendsOrder: row.weekendsOrder.split(', '),
             timeOrder: row.timeOrder !== '' ? moment(row.timeOrder, 'HH:mm:ss') : null,
-            countDaysDelivery: row.countDaysDelivery,
+            // countDaysDelivery: row.countDaysDelivery,
             dayDelivery: row.dayDelivery.split(', '),
             weekendsDelivery: row.weekendsDelivery.split(', ')
         } as ScheduleInitialModalContentType)
@@ -242,6 +245,7 @@ export function TabsScheduleDeliveryContainer (
                         sendSheduleApplication={sendSheduleApplication}
                         sdApplicationIdUpdateTbl={sdApplicationIdUpdateTbl}
                         setSdApplicationIdUpdateTbl={setSdApplicationIdUpdateTbl}
+                        setSdApplicationId={setSdApplicationId}
                 
                     />
                     </div>
@@ -257,6 +261,7 @@ export function TabsScheduleDeliveryContainer (
                     title={title}
                     sendSheduleApplication={sendSheduleApplication}
                     setSdApplicationIdUpdateTbl={setSdApplicationIdUpdateTbl}
+                    sdApplicationId={sdApplicationId}
                 />
             </Tabs>
     )

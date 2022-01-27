@@ -4,6 +4,7 @@ import TableScheduleConditions from 'components/services/scheduledelivery/body/c
 import { checkFetchResponse, openNotification } from 'modules/common';
 import { SCHEDULE_CONDITIONS_TABLE } from 'modules/endpoints';
 import { useFetch } from 'hooks';
+
 export function TableScheduleConditionsContainer (
     props: TableScheduleCondContainerPropsType
     ) {
@@ -62,7 +63,7 @@ export function TableScheduleConditionsContainer (
                 timeOrder: element.timeOrder,
                 sending: element.sending,
                 sendingValue: element.sending.value,
-                countDaysDelivery: element.countDaysDelivery,
+                // countDaysDelivery: element.countDaysDelivery,
                 dayDelivery: element.dayDelivery,
                 weekendsDelivery: element.weekendsDelivery,
                 tempMode: element.tempMode,

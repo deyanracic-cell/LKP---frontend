@@ -138,18 +138,6 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
                 ...props.getColumnSearchProps('sending', 'по способам отправки'),
             },
             {
-                title: 'Срок поставки, дн',
-                dataIndex: 'countDaysDelivery',
-                key: 'countDaysDelivery',
-                align: 'left',
-                width: 100,
-                sorter: {
-                //@ts-ignore
-                    compare: (a, b) => a.countDaysDelivery - b.countDaysDelivery,
-                    multiple: 3,
-                },
-            },
-            {
                 title: <span>Дни <br/> поставки</span>,
                 dataIndex: 'dayDelivery',
                 key: 'dayDelivery',

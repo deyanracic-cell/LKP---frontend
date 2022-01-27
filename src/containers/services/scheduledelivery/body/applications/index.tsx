@@ -7,7 +7,6 @@ import { useFetch } from 'hooks';
 import moment from 'moment';
 import ModalInfoApplicationContainer from 'components/services/scheduledelivery/body/applications/info';
 import { Tag } from 'antd';
-import { lte } from 'lodash';
 import scrollIntoView from 'scroll-into-view';
 
 export function ScheduleApplicationContainer (
@@ -194,7 +193,7 @@ export function ScheduleApplicationContainer (
         })
     }
 
-    const getContentOldNewData = (row: ScheduleTableConditionsContentApiType, sdApplicationId?: string | null) =>{
+    const getContentOldNewData = (row: ScheduleTableConditionsContentApiType) =>{
         let arrShops: string[] = []
         let arrCities: string[] = []
         let arrFormats: string[] = []
@@ -218,10 +217,9 @@ export function ScheduleApplicationContainer (
             sending: row.sending.id,
             weekendsOrder: row.weekendsOrder.split(', '),
             timeOrder: row.timeOrder !== '' ? moment(row.timeOrder, 'HH:mm:ss') : null,
-            countDaysDelivery: row.countDaysDelivery,
+            // countDaysDelivery: row.countDaysDelivery,
             dayDelivery: row.dayDelivery.split(', '),
             weekendsDelivery: row.weekendsDelivery.split(', '),
-            sdApplicationId: sdApplicationId,
             dateFrom: row.dateFrom && row.dateFrom !== '' ? moment(row.dateFrom) : null,
             comment: comment
         } as ScheduleInitialModalContentType
@@ -237,8 +235,9 @@ export function ScheduleApplicationContainer (
         if (checkResult.data === undefined) return
         const result = checkResult.data as ScheduleApplicationDataApiType
         if (Object.keys(result.oldData).length){
-            props.setInitialModalValue(getContentOldNewData(result.oldData, result.sdApplicationId))
+            props.setInitialModalValue(getContentOldNewData(result.oldData))
         }
+        props.setSdApplicationId(result.sdApplicationId)
         let newData = getContentOldNewData(result.newData)
         props.setNewModalValue(newData)
         

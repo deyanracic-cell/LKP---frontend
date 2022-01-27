@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import ParamsScheduleDeliveryForm from 'components/services/scheduledelivery/params'
 import { useDispatch } from 'react-redux'
 import {

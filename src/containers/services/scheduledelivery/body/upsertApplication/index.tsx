@@ -1,9 +1,9 @@
 import { useEffect, useState} from 'react'
 import { Form, message} from 'antd'
-import {  AvailableShops, ModalChangeApplicationContainerPropsType, NotCompareWithInitial, ScheduleApplicationAddApiType, ScheduleApplicationDataAddApiType, ScheduleApplicationSendApiType, ScheduleInitialModalContentType } from 'types'
+import { AvailableShops, ModalChangeApplicationContainerPropsType, NotCompareWithInitial, ScheduleApplicationAddApiType, ScheduleApplicationDataAddApiType, ScheduleInitialModalContentType } from 'types'
 import ModalChangeApplicationForm from 'components/services/scheduledelivery/body/upsertApplication'
 import { checkFetchResponse, openNotification } from 'modules/common'
-import { SCHEDULE_AVAILABLE_SENDING, SCHEDULE_APPLICATION_ADD, SCHEDULE_APPLICATION_SEND } from 'modules/endpoints'
+import { SCHEDULE_AVAILABLE_SENDING, SCHEDULE_APPLICATION_ADD } from 'modules/endpoints'
 import { useFetch } from 'hooks'
 import { useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
@@ -137,7 +137,7 @@ export function ModalChangeApplicationContainer (props: ModalChangeApplicationCo
         let bool = false
         let count = (arr: any[], val: any) => arr.reduce((count, curr) => (curr === val ? 1:0) + count, 0);
         for(let key in oldValues){
-            if (key in NotCompareWithInitial){
+            if (key in NotCompareWithInitial || !(key in values)){
                 continue
             }
             let arraysHasSameElements 
@@ -184,7 +184,7 @@ export function ModalChangeApplicationContainer (props: ModalChangeApplicationCo
                 weekendsOrder: '',
                 timeOrder: '',
                 sending: '',
-                countDaysDelivery: 0,
+                // countDaysDelivery: 0,
                 dayDelivery: '',
                 weekendsDelivery: '',
                 comment: '',
@@ -202,7 +202,7 @@ export function ModalChangeApplicationContainer (props: ModalChangeApplicationCo
             newDataObj.weekendsOrder = values.weekendsOrder.join(",")
             newDataObj.timeOrder = values.timeOrder.format('HH:MM:SS')
             newDataObj.sending = values.sending
-            newDataObj.countDaysDelivery = values.countDaysDelivery
+            // newDataObj.countDaysDelivery = values.countDaysDelivery
             newDataObj.dayDelivery = values.dayDelivery.join(",")
             newDataObj.weekendsDelivery = values.weekendsDelivery.join(",")
             newDataObj.comment = values.comment ? values.comment  : ''
@@ -217,7 +217,7 @@ export function ModalChangeApplicationContainer (props: ModalChangeApplicationCo
                 oldDataObj.weekendsOrder = props.initialModalValue.weekendsOrder.join(",")
                 oldDataObj.timeOrder = props.initialModalValue.timeOrder ? props.initialModalValue.timeOrder.format('HH:MM:SS') : ''
                 oldDataObj.sending = props.initialModalValue.sending
-                oldDataObj.countDaysDelivery = props.initialModalValue.countDaysDelivery
+                // oldDataObj.countDaysDelivery = props.initialModalValue.countDaysDelivery
                 oldDataObj.dayDelivery = props.initialModalValue.dayDelivery.join(",")
                 oldDataObj.weekendsDelivery = props.initialModalValue.weekendsDelivery.join(",")
 
@@ -228,7 +228,7 @@ export function ModalChangeApplicationContainer (props: ModalChangeApplicationCo
                 oldData: props.initialModalValue ? {...oldDataObj} : {},
                 newData: {...newDataObj},
                 supplierCode: props.currentSupplier.id,
-                sdApplicationId: props.initialModalValue && props.initialModalValue.sdApplicationId ? props.initialModalValue.sdApplicationId : '',
+                sdApplicationId: props.sdApplicationId ? props.sdApplicationId : '',
                 applicantUuid: currentUser.uuid
             }
     

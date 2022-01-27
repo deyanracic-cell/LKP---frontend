@@ -328,14 +328,14 @@ export default function ModalChangeApplicationForm(props: ModalChangeApplication
                             locale={locale}
                             />
                 </Form.Item>
-                <Form.Item
+                {/* <Form.Item
                     name="countDaysDelivery"
                     label="Срок поставки, дн"
                     rules={[{ required: true, message: '' }]}
                 >
                     <Input placeholder="" type="number"
                     />
-                </Form.Item>
+                </Form.Item> */}
                 <Form.Item
                     name="dayDelivery"
                     label="Дни поставки"
