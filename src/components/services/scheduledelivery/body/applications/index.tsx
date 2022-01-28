@@ -62,8 +62,8 @@ function TableScheduleApplication(props: TableScheduleAppPropsType) {
                             onChange={props.statusOnChange}
                             >
                                 <Option key="None" value="None">Все статусы</Option>
-                                {props.appStatuses.map((e:{id:string, value:string}) => (
-                                    <Option  key={e.id} value={e.id}>{e.value}</Option>
+                                {props.appStatuses.map((e:{id:string, value:string}, index: number) => (
+                                    <Option  key={index} value={e.id}>{e.value}</Option>
                                 ))}
                             </Select>
                             <Spin style={{marginLeft: '4px'}} indicator={antIcon} spinning={props.spinStatus}/>
@@ -114,7 +114,7 @@ function TableScheduleApplication(props: TableScheduleAppPropsType) {
                         <Fragment>
                             <Tooltip
                             title="Редактировать условия поставки"
-                            key={status.value}
+                            // key={status.value}
                             >
                                 <Button
                                     className="button-action"
@@ -133,7 +133,7 @@ function TableScheduleApplication(props: TableScheduleAppPropsType) {
                             </Tooltip> 
                             <Tooltip
                             title="Отправить заявку на согласование"
-                            key={status.value}
+                            // key={status.value}
                             >
                             <Popconfirm
                                 title="Отправить заявку на согласование?"

@@ -1,4 +1,3 @@
-import React from 'react'
 import { PADDING_MAIN, LAYOUT_HEIGHT } from 'const/constants'
 import {ScheduleDeliveryContainer} from 'containers/services/scheduledelivery'
 

@@ -5,9 +5,9 @@
 }
 
 .header {
-    background: white;
-    height: 80px;
     padding: 0 50px 0 0;
+    background: var(--SERVICE_LAYOUT_COLOR);
+    height: var(--HEAD_HEIGHT)
 }
 
 .header .title {
@@ -42,18 +42,4 @@
     font-size: 16px;
     line-height: 20px;
     text-align: right;
-}
-
-.header.collapsed .subtitle {
-    display: none;
-}
-
-.loginContainer {
-    width: var(--LEFT_MENU_WIDTH);
-    box-shadow: var(--BORDER_SHADOW_MENU);
-    transition: all 0.2s;
-    flex-direction: row;
-}
-.header.collapsed .loginContainer {
-    width: var(--LEFT_MENU_COLLAPSED_WIDTH);
 }

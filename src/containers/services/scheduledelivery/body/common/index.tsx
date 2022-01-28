@@ -123,6 +123,7 @@ export function TableScheduleFormContainer (
                         {
                             title: getWeekDay(day1.isoWeekday())?.toUpperCase(),
                             dataIndex: day1.format('YYYY-MM-DD'),
+                            key: day1.format('YYYY-MM-DD'),
                             align: 'center',
                             className: 'schedule-datetd',
                             width: 50,

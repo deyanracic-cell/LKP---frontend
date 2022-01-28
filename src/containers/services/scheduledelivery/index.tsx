@@ -1,4 +1,4 @@
-import React, { useState, useEffect, Fragment } from 'react'
+import React, { useState, useEffect} from 'react'
 import PageHeaderScheduleDeliveryContainer from './header'
 import { IRootState } from 'redux/reducers/state'
 import './styles.css'
@@ -39,7 +39,6 @@ export const ScheduleDeliveryContainer: React.FC = () => {
     }, [formatsParamsValue, citiesParamsValue, dispatch])
 
     return (      
-        <Fragment>
                 <div id="div-common" className="div-table">
                     <PageHeaderScheduleDeliveryContainer
                         setParametersVisible={setParametersVisible}
@@ -66,7 +65,6 @@ export const ScheduleDeliveryContainer: React.FC = () => {
                         stateSchedule={stateSchedule}
                     />
                 </div>
-        </Fragment>
     )
 }
 
