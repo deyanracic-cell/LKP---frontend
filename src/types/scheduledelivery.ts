@@ -471,3 +471,15 @@ export type ScheduleTableApplicationInfoType = {
     weekendsDelivery: JSX.Element
     tempMode: JSX.Element
 }
+
+export type ApplicationsInfoFormPropsType = {
+    applicationsInfo: {
+        // reportingDate: string
+        creating: string
+        toBeAgreed: string
+        overdue: string
+    }
+    loading: boolean
+    path: string
+    supplier: string
+}

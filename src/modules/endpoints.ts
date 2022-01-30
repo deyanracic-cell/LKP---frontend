@@ -43,6 +43,7 @@ export const SCHEDULE_APPLICATIONS_FROM = `${API_VERSION}/schedule_delivery/appl
 export const SCHEDULE_APPLICATION_ADD = `${API_VERSION}/schedule_delivery/application_add`
 export const SCHEDULE_APPLICATION_SEND = `${API_VERSION}/schedule_delivery/application_send`
 export const SCHEDULE_AVAILABLE_SENDING = `${API_VERSION}/schedule_delivery/available_sending`
+export const SCHEDULE_APPLICATIONS_INFORMATION_SUPPLIER = `${API_VERSION}/schedule_delivery/applications/statistics/supplier`
 
 export const ENDPOINTS: IEndpoints = {
     //---------------------------------------------------------
@@ -284,6 +285,11 @@ export const ENDPOINTS: IEndpoints = {
     },
     [SCHEDULE_AVAILABLE_SENDING]: {
         uri: SCHEDULE_AVAILABLE_SENDING,
+        method: 'GET',
+        parameters: ['supplierCode'],
+    },
+    [SCHEDULE_APPLICATIONS_INFORMATION_SUPPLIER]: {
+        uri: SCHEDULE_APPLICATIONS_INFORMATION_SUPPLIER,
         method: 'GET',
         parameters: ['supplierCode'],
     },

@@ -8,6 +8,7 @@ import ReportsListContainer from 'containers/services/reportsList'
 import { Col, Row } from 'antd'
 import { MARGIN_MAIN } from 'const/constants'
 import './styles.css'
+import ScheduleApplicationsInfoContainer from 'containers/services/scheduledelivery/applicationsInfo'
 
 export default function MainPage() {
     return (
@@ -26,11 +27,18 @@ export default function MainPage() {
                     <ReportsListContainer />
                 </Col>
             </Row>
-            <Row justify="space-between">
-                <Col span={24}>
+            <Row justify="start">
+                {/* <Col span={20}>
                     <MainInfoContainer />
-                </Col>
+                </Col> */}
+                <Col flex={3}>
                 <PenaltyInfoContainer />
+                </Col>
+                <Col flex={3}>
+                <ScheduleApplicationsInfoContainer />
+                </Col>
+                <Col flex={13}>
+                </Col>
             </Row>
         </div>
     )
