@@ -15,7 +15,7 @@ export const HOME_TEST2 = '/home/test2'
 export const BANNERS = `${API_VERSION}/banners`
 export const UNDERSUPPLY_TABLE_CONTENT = `${API_VERSION}/undersupply/supplier/tablecomposition`
 export const UNDERSUPPLY_REASONS = `${API_VERSION}/undersupply/reason/all`
-export const UNDERSUPPLY_BATCH_PARAMETERS = `${API_VERSION}undersupply/operations/batch/parameters`
+export const UNDERSUPPLY_BATCH_PARAMETERS = `${API_VERSION}/undersupply/operations/batch/parameters`
 export const UNDERSUPPLY_CHANGE_ORDER_STATUS = `${API_VERSION}/undersupply/order/status`
 export const UNDERSUPPLY_EXCEL_UPLOAD = `${API_VERSION}/undersupply/excel/upload`
 export const UNDERSUPPLY_EXCEL_SUPPLIER_DOWNLOAD = `${API_VERSION}/undersupply/excel/supplier`
@@ -242,17 +242,24 @@ export const ENDPOINTS: IEndpoints = {
     [SCHEDULE_DELIVERY_TABLE]: {
         uri: SCHEDULE_DELIVERY_TABLE,
         method: 'GET',
-        parameters: ['supplierCode', 'dateFrom', 'dateTo', 'shops' ],
+        parameters: ['supplierCode', 'dateFrom', 'dateTo', 'shops'],
     },
     [SCHEDULE_CONDITIONS_TABLE]: {
         uri: SCHEDULE_CONDITIONS_TABLE,
         method: 'GET',
-        parameters: ['supplierCode', 'shops' ],
+        parameters: ['supplierCode', 'shops'],
     },
     [SCHEDULE_APPLICATIONS_TABLE]: {
         uri: SCHEDULE_APPLICATIONS_TABLE,
         method: 'GET',
-        parameters: ['supplierCode', 'dateFrom', 'dateTo', 'shops', 'status', 'from' ],
+        parameters: [
+            'supplierCode',
+            'dateFrom',
+            'dateTo',
+            'shops',
+            'status',
+            'from',
+        ],
     },
     [SCHEDULE_APPLICATION_DATA]: {
         uri: SCHEDULE_APPLICATION_DATA,
