@@ -28,9 +28,10 @@ export const HeaderLogin: React.FC<ILoginProps> = (props) => {
     )
 
     return (
-        <Row>
+        <Row className='siderHeader'><Col className='loginContainer' flex={'none'}>
+            
             <Row className="login">
-                <Col span={4}>
+                <Col span={4} style={{ marginTop: '15px' }}>
                     <Avatar
                         style={{ backgroundColor: '#d0e6f0' }}
                         icon={<UserOutlined />}
@@ -87,6 +88,6 @@ export const HeaderLogin: React.FC<ILoginProps> = (props) => {
                     </Button>
                 </Col>
             </Row>
-        </Row>
+        </Col></Row>
     )
 }

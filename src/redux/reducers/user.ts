@@ -3,6 +3,7 @@ import { UserActionsType, USER_ACTIONS } from 'redux/actions'
 
 const initialState: IUser = {
     login: null as string | null,
+    uuid: null as string | null,
     email: null as string | null,
     avatar: null as string | null,
     name: null as string | null,

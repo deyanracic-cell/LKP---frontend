@@ -15,7 +15,7 @@ export const HOME_TEST2 = '/home/test2'
 export const BANNERS = `${API_VERSION}/banners`
 export const UNDERSUPPLY_TABLE_CONTENT = `${API_VERSION}/undersupply/supplier/tablecomposition`
 export const UNDERSUPPLY_REASONS = `${API_VERSION}/undersupply/reason/all`
-export const UNDERSUPPLY_BATCH_PARAMETERS = `${API_VERSION}undersupply/operations/batch/parameters`
+export const UNDERSUPPLY_BATCH_PARAMETERS = `${API_VERSION}/undersupply/operations/batch/parameters`
 export const UNDERSUPPLY_CHANGE_ORDER_STATUS = `${API_VERSION}/undersupply/order/status`
 export const UNDERSUPPLY_EXCEL_UPLOAD = `${API_VERSION}/undersupply/excel/upload`
 export const UNDERSUPPLY_EXCEL_SUPPLIER_DOWNLOAD = `${API_VERSION}/undersupply/excel/supplier`
@@ -32,6 +32,20 @@ export const AVAILABLE_SHOPS = `${API_VERSION}/comm/available_shops`
 export const SCHEDULE_DELIVERY_TABLE = `${API_VERSION}/schedule_delivery/comm`
 export const SCHEDULE_CONDITIONS_TABLE = `${API_VERSION}/schedule_delivery/conditions`
 
+export const AVAILABLE_WARES_GROUPS = `${API_VERSION}/comm/available_wares_groups`
+export const AVAILABLE_PRODUCERS = `${API_VERSION}/comm/available_producers`
+export const AVAILABLE_TEMP_MODES = `${API_VERSION}/comm/available_temp_modes`
+export const SCHEDULE_APPLICATIONS_TABLE = `${API_VERSION}/schedule_delivery/applications`
+export const SCHEDULE_APPLICATION_DATA = `${API_VERSION}/schedule_delivery/application`
+export const SCHEDULE_APPLICATION_INFO_DATA = `${API_VERSION}/schedule_delivery/application_info`
+export const SCHEDULE_APPLICATIONS_STATUS = `${API_VERSION}/schedule_delivery/application_status`
+export const SCHEDULE_APPLICATIONS_FROM = `${API_VERSION}/schedule_delivery/application_from`
+export const SCHEDULE_APPLICATION_ADD = `${API_VERSION}/schedule_delivery/application_add`
+export const SCHEDULE_APPLICATION_SEND = `${API_VERSION}/schedule_delivery/application_send`
+export const SCHEDULE_AVAILABLE_SENDING = `${API_VERSION}/schedule_delivery/available_sending`
+export const SCHEDULE_APPLICATIONS_INFORMATION_SUPPLIER = `${API_VERSION}/schedule_delivery/applications/statistics/supplier`
+export const SCHEDULE_APPLICATION_CHANGE_APPROVAL = `${API_VERSION}/schedule_delivery/application_change_approval`
+
 export const ENDPOINTS: IEndpoints = {
     //---------------------------------------------------------
     //Authentication
@@ -47,7 +61,7 @@ export const ENDPOINTS: IEndpoints = {
     },
     [AUTH_LOGOUT]: {
         uri: AUTH_LOGOUT,
-        method: 'DELETE',
+        method: 'GET',
         parameters: [],
     },
     [AUTH_REFRESH_TOKEN]: {
@@ -210,6 +224,21 @@ export const ENDPOINTS: IEndpoints = {
         method: 'GET',
         parameters: ['supplierCode'],
     },
+    [AVAILABLE_WARES_GROUPS]: {
+        uri: AVAILABLE_WARES_GROUPS,
+        method: 'GET',
+        parameters: ['supplierCode'],
+    },
+    [AVAILABLE_PRODUCERS]: {
+        uri: AVAILABLE_PRODUCERS,
+        method: 'GET',
+        parameters: ['supplierCode'],
+    },
+    [AVAILABLE_TEMP_MODES]: {
+        uri: AVAILABLE_TEMP_MODES,
+        method: 'GET',
+        parameters: ['supplierCode'],
+    },
     [SCHEDULE_DELIVERY_TABLE]: {
         uri: SCHEDULE_DELIVERY_TABLE,
         method: 'GET',
@@ -218,6 +247,63 @@ export const ENDPOINTS: IEndpoints = {
     [SCHEDULE_CONDITIONS_TABLE]: {
         uri: SCHEDULE_CONDITIONS_TABLE,
         method: 'GET',
-        parameters: ['supplierCode', 'dateFrom', 'dateTo', 'shops'],
+        parameters: ['supplierCode', 'shops'],
+    },
+    [SCHEDULE_APPLICATIONS_TABLE]: {
+        uri: SCHEDULE_APPLICATIONS_TABLE,
+        method: 'GET',
+        parameters: [
+            'supplierCode',
+            'dateFrom',
+            'dateTo',
+            'shops',
+            'status',
+            'from',
+        ],
+    },
+    [SCHEDULE_APPLICATION_DATA]: {
+        uri: SCHEDULE_APPLICATION_DATA,
+        method: 'GET',
+        parameters: ['sdApplicationId'],
+    },
+    [SCHEDULE_APPLICATION_INFO_DATA]: {
+        uri: SCHEDULE_APPLICATION_INFO_DATA,
+        method: 'GET',
+        parameters: ['supplierCode', 'sdApplicationId'],
+    },
+    [SCHEDULE_APPLICATIONS_STATUS]: {
+        uri: SCHEDULE_APPLICATIONS_STATUS,
+        method: 'GET',
+        parameters: [],
+    },
+    [SCHEDULE_APPLICATIONS_FROM]: {
+        uri: SCHEDULE_APPLICATIONS_FROM,
+        method: 'GET',
+        parameters: ['supplierCode'],
+    },
+    [SCHEDULE_APPLICATION_ADD]: {
+        uri: SCHEDULE_APPLICATION_ADD,
+        method: 'POST',
+        parameters: [],
+    },
+    [SCHEDULE_APPLICATION_SEND]: {
+        uri: SCHEDULE_APPLICATION_SEND,
+        method: 'POST',
+        parameters: [],
+    },
+    [SCHEDULE_AVAILABLE_SENDING]: {
+        uri: SCHEDULE_AVAILABLE_SENDING,
+        method: 'GET',
+        parameters: ['supplierCode'],
+    },
+    [SCHEDULE_APPLICATIONS_INFORMATION_SUPPLIER]: {
+        uri: SCHEDULE_APPLICATIONS_INFORMATION_SUPPLIER,
+        method: 'GET',
+        parameters: ['supplierCode'],
+    },
+    [SCHEDULE_APPLICATION_CHANGE_APPROVAL]: {
+        uri: SCHEDULE_APPLICATION_CHANGE_APPROVAL,
+        method: 'POST',
+        parameters: [],
     },
 }

@@ -2,7 +2,6 @@
 
 .a-content {
     min-height: var(--LAYOUT_HEIGHT);
-    height: var(--LAYOUT_HEIGHT);
 }
 
 .llll {
@@ -14,15 +13,29 @@
 }
 
 .vl {
-    /* border-left: 0px solid rgba(247, 244, 244, 0); */
-    /* border-style: solid; */
     top: 50px;
     height: var(--LAYOUT_HEIGHT)-20;
-    /* position: absolute; */
-    /* left: 50%; */
     margin-left: 0px;
-    /* top: 0; */
     z-index: 100;
     width: 0.1em;
     box-shadow: 0.2em 0.2em 4px rgba(0, 0, 0, 0.25);
+}
+
+button.green{
+    background: var(--COLOR_GREEN_BUTTON) !important;
+    color: white !important;
+}
+
+button.primary{
+    background: var(--COLOR_PRIMARY_BUTTON) !important;
+    color: white !important;
+}
+
+button.red{
+    background: var(--COLOR_RED_BUTTON) !important;
+    color: white !important;
+}
+.ant-select-item-option-selected:not(.ant-select-item-option-disabled){
+    background: var(--COLOR_SELECTED_ITEMS) !important;
+    color: white !important;
 }

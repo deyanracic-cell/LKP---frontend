@@ -60,7 +60,7 @@ const confirmSms = (payload: IConfirmSms) => {
 }
 
 const logout = () => {
-    return api.fetch(AUTH_LOGOUT, [], null)
+    return api.fetch(AUTH_LOGOUT, undefined)
 }
 
 function refreshToken(payload: string) {
@@ -200,7 +200,9 @@ function* logoutInWorker() {
             )
             yield put(push('/'))
         }
-    } catch (error) {}
+    } catch (error) {
+        message.error('Ошибка при разлогинивании: ' + error, 4)
+    }
 }
 
 function* refreshTokenWorker(action: AuthActionsType) {

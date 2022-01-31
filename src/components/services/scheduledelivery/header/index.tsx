@@ -1,28 +1,22 @@
-import { Button, PageHeader, Tooltip, Radio} from 'antd'
+import { Button, PageHeader, Tooltip} from 'antd'
+import './style.css'
 import { ReactComponent as FilterIcon } from 'icons/filter.svg'
 import { ReactComponent as RefreshIcon } from 'icons/refresh.svg'
-import { PageHeaderScheduleDeliveryFormPropsType,
-    mapPeriodsSchedule } from 'types'
+import { PageHeaderScheduleDeliveryFormPropsType } from 'types'
 
 
 function PageHeaderScheduleDeliveryForm(
     props: PageHeaderScheduleDeliveryFormPropsType
 ) {
-    const options :any = []
-    mapPeriodsSchedule().forEach((value, key) => {             
-        options.push({label: key.toUpperCase(), value: key})
-    })
-
-
     return (
         <PageHeader
-            className="site-page-header"
+            className="schedule-page-header"
             backIcon={false}
             title="ДОСТАВКА"
             subTitle={[
                 <Tooltip title="Фильтры" key="filter">
                     <Button
-                        className="button-filter"
+                        className={props.stateSchedule.checkShops.length !== props.stateSchedule.availableShops.length ? "button-active" : ""}
                         icon={<FilterIcon />}
                         ghost={true}
                         shape="circle"
@@ -38,20 +32,11 @@ function PageHeaderScheduleDeliveryForm(
                         ghost={true}
                         shape="circle"
                         onClick={() => {
-                            props.refreshTableScheduleCommon()
+                            props.refreshTbls()
                         }}
                     />
                 </Tooltip>,
             ]}
-            extra={
-                <Radio.Group
-                className="ant-page-header-heading-title"
-                options={options}
-                onChange={props.handleChangeTagsPeriod}
-                value={props.selectedTags}
-                optionType="button"
-                />
-            }
         />
     )
 }

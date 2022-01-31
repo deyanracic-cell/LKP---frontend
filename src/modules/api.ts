@@ -1,6 +1,5 @@
 import { AUTH_REFRESH_TOKEN, ENDPOINTS } from 'modules/endpoints'
 import { IEndpoints } from 'types'
-import store from 'redux/store'
 import {
     lsAccessToken,
     lsRefreshToken,
