@@ -1,19 +1,21 @@
 import { useEffect, useState, useRef, Fragment } from 'react'
-import {AvailableShops, DateType, ICity, IFormat, ScheduleApplicationContainerPropsType, ScheduleApplicationDataApiType, ScheduleInitialModalContentType, ScheduleTableApplicationContentApiType, ScheduleTableApplicationInfoType, ScheduleTableApplicationType, ScheduleTableConditionsContentApiType } from 'types'
+import {AvailableShops, DateType, ICity, IFormat, ScheduleApplicationContainerPropsType, ScheduleApplicationDataApiType, ScheduleApplicationDataChgApprovalApiType, ScheduleInitialModalContentType, ScheduleTableApplicationContentApiType, ScheduleTableApplicationInfoType, ScheduleTableApplicationType, ScheduleTableConditionsContentApiType } from 'types'
 import TableScheduleApplication from 'components/services/scheduledelivery/body/applications'
 import { checkFetchResponse, openNotification } from 'modules/common';
-import { SCHEDULE_APPLICATIONS_FROM, SCHEDULE_APPLICATIONS_STATUS, SCHEDULE_APPLICATIONS_TABLE, SCHEDULE_APPLICATION_DATA, SCHEDULE_APPLICATION_INFO_DATA } from 'modules/endpoints';
+import { SCHEDULE_APPLICATIONS_FROM, SCHEDULE_APPLICATIONS_STATUS, SCHEDULE_APPLICATIONS_TABLE, SCHEDULE_APPLICATION_CHANGE_APPROVAL, SCHEDULE_APPLICATION_DATA, SCHEDULE_APPLICATION_INFO_DATA } from 'modules/endpoints';
 import { useFetch } from 'hooks';
 import moment from 'moment';
-import ModalInfoApplicationContainer from 'components/services/scheduledelivery/body/applications/info';
-import { Tag } from 'antd';
+import ModalInfoApplicationComponent from 'components/services/scheduledelivery/body/applications/info';
+import { Form, message, Tag } from 'antd';
 import scrollIntoView from 'scroll-into-view';
+import ModalChangeApproval from 'components/services/scheduledelivery/body/applications/changeApproval';
 
 export function ScheduleApplicationContainer (
     props: ScheduleApplicationContainerPropsType
     ) {
     const [loading, setLoading] = useState(false)
     const [loadingInfoModal, setLoadingInfoModal] = useState(false)
+    const [visibleModalChangeApproval, setVisibleModalChangeApproval] = useState(false)
     const [appStatuses, setAppStatuses] = useState([])
     const [appFrom, setAppFrom] = useState([])
     const [tableContent, setTableContent] = useState([])
@@ -40,9 +42,15 @@ export function ScheduleApplicationContainer (
 
     const [visibleModalInfo, setVisibleModalInfo] = useState(false)
     const [titleInfoModal, setTitleInfoModal] = useState('')
+    const [sdApplicantId, setSdApplicantId] = useState('')
     const [infoModal, setInfoModal] = useState([] as ScheduleTableApplicationInfoType[] | [])
      
   
+    const [needApprovalSupplier, setNeedApprovalSupplier] = useState(false)
+    const [approval, setApproval] = useState(false)    
+    const [loadingChangeApproval, setLoadingChangeApproval] = useState(false)    
+    const [form] = Form.useForm()
+
     const {
         response: scheduleApplicationsResponse,
         performFetch: scheduleApplicationsPerformFetch,
@@ -351,6 +359,8 @@ export function ScheduleApplicationContainer (
         if (checkResult.data === undefined) return
         const result = checkResult.data as ScheduleApplicationDataApiType
         setInfoModal(getContentInfoModal(result))
+        setNeedApprovalSupplier(result.newData.needApprovalSupplier)
+        setSdApplicantId(result.sdApplicationId)
         setLoadingInfoModal(false)
     }, [scheduleApplicationInfoDataResponse])
     
@@ -451,6 +461,60 @@ export function ScheduleApplicationContainer (
         props.setTitle('Добавить график поставки на индивидуальных условиях')
     }
 
+    const applicationApproval = (approv: boolean) => {
+        setApproval(approv)
+        setVisibleModalChangeApproval(true)
+    }
+
+    
+    const {
+        response: chgApprovalScheduleApplicationResponse,
+        performFetch: chgApprovalScheduleApplicationPerformFetch,
+    } = useFetch(SCHEDULE_APPLICATION_CHANGE_APPROVAL)
+    
+    useEffect(() => {
+        const checkResult = checkFetchResponse(chgApprovalScheduleApplicationResponse)
+        if (checkResult.loading) return
+        if (checkResult.error) {
+            setLoadingChangeApproval(false)
+            message.error('Ошибка при изменении статуса заявки: ' + checkResult.message, 4)
+            return
+        }
+        if (checkResult.data === undefined) return
+        setVisibleModalChangeApproval(false)
+        setVisibleModalInfo(false)
+        setLoadingChangeApproval(false)
+        form.resetFields()
+        //инициируем обновление записи в таблице заявок
+        props.setSdApplicationIdUpdateTbl(checkResult.data.id)
+    }, [chgApprovalScheduleApplicationResponse])
+
+    const applyApproval = async() => {
+        try{
+            setLoadingChangeApproval(true)
+            const values = await form.validateFields(); 
+            let data: ScheduleApplicationDataChgApprovalApiType = {
+                sdApplicationId: sdApplicantId,
+                approval: approval,
+                comment: values.comment,
+                userUuid: props.user.uuid
+            }
+        
+            chgApprovalScheduleApplicationPerformFetch({
+                parameters: [],
+                data: {
+                    app: data,
+                },
+            })
+
+        } 
+        catch (error:any ) {
+            setLoadingChangeApproval(false)
+            if (error && 'message' in error)
+                message.error('Ошибка при изменении статуса заявки: ' + error.message, 4)
+        } 
+    }
+
     return (
         <Fragment>  
             <TableScheduleApplication
@@ -475,13 +539,25 @@ export function ScheduleApplicationContainer (
                 scheduleApplicationInfo={scheduleApplicationInfo}
                 sendSheduleApplication={props.sendSheduleApplication}
             />
-            <ModalInfoApplicationContainer 
+            <ModalInfoApplicationComponent 
                 visible={visibleModalInfo}
                 setVisible={setVisibleModalInfo}
                 title={titleInfoModal}
                 info={infoModal}
                 loading={loadingInfoModal}
+                needApprovalSupplier={needApprovalSupplier}
+                applicationApproval={applicationApproval}
             />
+            <ModalChangeApproval
+                visible={visibleModalChangeApproval}
+                setVisible={setVisibleModalChangeApproval}
+                approval={approval}
+                form={form}
+                applyApproval={applyApproval}
+                loading={loadingChangeApproval}
+                
+            />
+
         </Fragment>      
     )
 }

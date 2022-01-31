@@ -203,6 +203,7 @@ export type ScheduleTableConditionsContentApiType = {
     weekendsDelivery: string
     tempMode: {id: string, value: string}[]
     dateFrom: string
+    needApprovalSupplier: boolean
 }
 
 export type ScheduleTableConditionsContentType = {
@@ -451,7 +452,19 @@ export type ModalInfoApplicationPropsType = {
     visible: boolean
     setVisible: (visible: boolean) => void
     title: string
-    info: any
+    info: ScheduleTableApplicationInfoType[]
+    loading: boolean
+    needApprovalSupplier:boolean
+    applicationApproval: (approv: boolean) => void
+}
+
+
+export type ModalChangeApprovalPropsType = {
+    visible: boolean
+    setVisible: (visible: boolean) => void
+    approval:boolean
+    applyApproval: () => void
+    form: FormInstance<any>
     loading: boolean
 }
 
@@ -482,4 +495,11 @@ export type ApplicationsInfoFormPropsType = {
     loading: boolean
     path: string
     supplier: string
+}
+
+export type ScheduleApplicationDataChgApprovalApiType = {
+    sdApplicationId: string
+    approval: boolean
+    comment: string
+    userUuid: string| null
 }

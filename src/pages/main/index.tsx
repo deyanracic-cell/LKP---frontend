@@ -31,13 +31,13 @@ export default function MainPage() {
                 {/* <Col span={20}>
                     <MainInfoContainer />
                 </Col> */}
-                <Col flex={3}>
+                <Col flex={"auto"}>
                 <PenaltyInfoContainer />
                 </Col>
-                <Col flex={3}>
+                <Col flex={"auto"}>
                 <ScheduleApplicationsInfoContainer />
                 </Col>
-                <Col flex={13}>
+                <Col flex={21}>
                 </Col>
             </Row>
         </div>

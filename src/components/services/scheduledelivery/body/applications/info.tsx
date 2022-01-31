@@ -1,11 +1,13 @@
 import 'antd/dist/antd.css'
 import '../styles.css'
-import { ConfigProvider, Modal, Table} from 'antd'
+import { Button, ConfigProvider, Modal, Table} from 'antd'
 import { ModalInfoApplicationPropsType } from 'types'
+import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button_ok_white.svg'
+import { ReactComponent as ButtonCancelWhiteIcon } from 'icons/button_cancel_white.svg'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 
 
-export default function ModalInfoApplicationContainer(props: ModalInfoApplicationPropsType) {
+export default function ModalInfoApplicationComponent(props: ModalInfoApplicationPropsType) {
     const closeModal = ()  => {    
         props.setVisible(false)
         // props.setDefaultParameters()
@@ -127,17 +129,18 @@ export default function ModalInfoApplicationContainer(props: ModalInfoApplicatio
             visible={props.visible}
             onCancel={closeModal}
             footer={
+                props.needApprovalSupplier ? 
                 <div>
-                    {/* <Button className="red"
-                        onClick={closeModal}
-                    ><ButtonCancelWhiteIcon /><span style={{verticalAlign: "text-bottom", marginLeft:"10px"}}>Отмена</span></Button>
-                    <Button className="primary" disabled={!props.formChange}
-                        onClick={ props.applyParameters}
-                    ><ButtonOkWhiteIcon /><span style={{verticalAlign: "text-bottom", marginLeft:"10px"}}>Сохранить</span></Button>
-                    <Button className="green" disabled={!props.formChange}
-                        onClick={props.applyParameters}
-                    ><ButtonOkWhiteIcon /><span style={{verticalAlign: "text-bottom", marginLeft:"10px"}}>Сохранить и отправить</span></Button> */}
-                </div>}
+                    <Button className="red"
+                        onClick={() => props.applicationApproval(false)}
+                    ><ButtonCancelWhiteIcon /><span style={{verticalAlign: "text-bottom", marginLeft:"10px"}}>Отклонить</span></Button>
+
+                    <Button className="green"
+                        onClick={() => props.applicationApproval(true)}
+                    ><ButtonOkWhiteIcon /><span style={{verticalAlign: "text-bottom", marginLeft:"10px"}}>Согласовать</span></Button>
+                </div>
+                : ''    
+            }
         >
         <ConfigProvider locale={ruRU}>
             <Table
