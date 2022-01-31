@@ -1,14 +1,15 @@
 .schedule-td {
     background-color: #bbda87;
+    /* display: table-cell; */
     height: 100%;
     width: 100%;
 }
 .schedule-table tbody .schedule-datetd{    
-    height: 1px;
+    /* height: 23px; */
     padding: 0 !important;
 }
 .schedule-table tbody .schedule-tr td{    
-    height: 1px;
+    height: 24px;
     padding-top: 0 !important;
     padding-bottom: 0 !important;
 }
