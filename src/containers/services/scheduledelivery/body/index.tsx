@@ -197,7 +197,9 @@ export function TabsScheduleDeliveryContainer (
             parameters: [],
             data: {
                 app: {
-                    sdApplicationId: sdApplicationId
+                    sdApplicationId: sdApplicationId,
+                    userUuid: props.user.uuid
+
                 } as ScheduleApplicationSendApiType,
             },
         })

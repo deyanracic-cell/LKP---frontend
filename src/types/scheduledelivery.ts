@@ -427,11 +427,12 @@ export type ScheduleApplicationAddApiType = {
     newData: ScheduleApplicationDataAddApiType,
     supplierCode: string
     sdApplicationId: string
-    applicantUuid: string | null
+    userUuid: string | null
 }
 
 export type ScheduleApplicationSendApiType = {
     sdApplicationId: string
+    userUuid: string| null
 }
 
 export enum NotCompareWithInitial{

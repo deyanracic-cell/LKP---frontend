@@ -229,7 +229,7 @@ export function ModalChangeApplicationContainer (props: ModalChangeApplicationCo
                 newData: {...newDataObj},
                 supplierCode: props.currentSupplier.id,
                 sdApplicationId: props.sdApplicationId ? props.sdApplicationId : '',
-                applicantUuid: currentUser.uuid
+                userUuid: currentUser.uuid
             }
     
             addScheduleApplicationPerformFetch({
