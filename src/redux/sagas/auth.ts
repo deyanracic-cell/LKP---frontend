@@ -213,6 +213,9 @@ function* refreshTokenWorker(action: AuthActionsType) {
         yield lsSaveToken({ data: data })
         yield put(authActions.setAuthInfo(_.pick(data, authInfo) as IAuth))
     } catch (error) {
+        yield put(userActions.clearUser())
+        yield put(push('/'))
+        // message.error(`Ошибка: ${error}`)
     } finally {
         yield put(authActions.tokenIsRefresh(false))
     }

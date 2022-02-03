@@ -14,6 +14,7 @@ import {
     SetPeriodActionType,
 } from 'types'
 import { uuidv4 } from 'modules/undersupply'
+import { message } from 'antd'
 
 const getTableContent = (data: UndersupplyTableContentApiType[]) => {
     let tableContent: UndersupplyTableContentType[] = []
@@ -51,7 +52,7 @@ function* TableContentWorker(action: TableContentActionType) {
         yield put(undersupplyActions.loading(false))
     } catch (e) {
         yield put(undersupplyActions.loading(false))
-        alert(`Error: ${e.message}`)
+        message.error(`Error: ${e.message}`)
     }
 }
 
@@ -60,7 +61,7 @@ function* ReasonsWorker() {
         const response = yield api.fetch(UNDERSUPPLY_REASONS)
         yield put(undersupplyActions.loadReasons(response.data))
     } catch (e) {
-        alert(`Error: ${e.message}`)
+        message.error(`Error: ${e.message}`)
     }
 }
 
@@ -68,7 +69,7 @@ function* CurrentSupplierWorker(action: SetCurrentSupplierActionType) {
     try {
         yield put(undersupplyActions.setCurrentSupplier(action.payload))
     } catch (e) {
-        alert(`Error: ${e.message}`)
+        message.error(`Error: ${e.message}`)
     }
 }
 
@@ -76,7 +77,7 @@ function* StatusWorker(action: SetStatusActionType) {
     try {
         yield put(undersupplyActions.setStatus(action.payload))
     } catch (e) {
-        alert(`Error: ${e.message}`)
+        message.error(`Error: ${e.message}`)
     }
 }
 
@@ -84,7 +85,7 @@ function* PeriodWorker(action: SetPeriodActionType) {
     try {
         yield put(undersupplyActions.setPeriod(action.payload))
     } catch (e) {
-        alert(`Error: ${e.message}`)
+        message.error(`Error: ${e.message}`)
     }
 }
 

@@ -3,13 +3,14 @@ import { commonActions, COMMON_ACTIONS } from 'redux/actions'
 import api from 'modules/api'
 import { COMMON_SHOPS, COMMON_SEGMENTS } from 'modules/endpoints'
 import { ResponseShopsType, ResponseSegmentsType } from 'types'
+import { message } from 'antd'
 
 function* ShopsWorker() {
     try {
         const response: ResponseShopsType = yield api.fetch(COMMON_SHOPS)
         yield put(commonActions.loadShops(response.data))
     } catch (e) {
-        alert(`Error: ${e.message}`)
+        message.error(`Error: ${e.message}`)
     }
 }
 
@@ -18,7 +19,7 @@ function* SegmentsWorker() {
         const response: ResponseSegmentsType = yield api.fetch(COMMON_SEGMENTS)
         yield put(commonActions.loadSegments(response.data))
     } catch (e) {
-        alert(`Error: ${e.message}`)
+        message.error(`Error: ${e.message}`)
     }
 }
 

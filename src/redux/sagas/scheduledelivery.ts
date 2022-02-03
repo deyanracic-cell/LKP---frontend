@@ -85,7 +85,7 @@ function* GetAvailableShops(action: ScheduleDeliveryActionsType) {
         yield put(scheduleDeliveryActions.loadFilterShops((data)))
         yield put(scheduleDeliveryActions.loadCheckShops((data)))
     } catch (error) {
-        alert(`Error: ${error}`)
+        message.error(`Ошибка: ${error}`)
     }
 }
 
@@ -99,7 +99,7 @@ function* GetAvailableProducers(action: ScheduleDeliveryActionsType) {
         }
         yield put(scheduleDeliveryActions.loadAvailableProducers((data)))
     } catch (error) {
-        alert(`Error: ${error}`)
+        message.error(`Ошибка: ${error}`)
     }
 }
 
@@ -113,7 +113,7 @@ function* GetAvailableTempModes(action: ScheduleDeliveryActionsType) {
         }
         yield put(scheduleDeliveryActions.loadAvailableTempModes((data)))
     } catch (error) {
-        alert(`Error: ${error}`)
+        message.error(`Ошибка: ${error}`)
     }
 }
 
@@ -126,7 +126,7 @@ function* GetAvailableWaresGroups(action: ScheduleDeliveryActionsType) {
         }
         yield put(scheduleDeliveryActions.loadAvailableWaresGroups((data)))
     } catch (error) {
-        alert(`Error: ${error}`)
+        message.error(`Ошибка: ${error}`)
     }
 }
 
@@ -143,7 +143,7 @@ function* GetFilterShops(action: ScheduleDeliveryActionsType) {
         })
         yield put(scheduleDeliveryActions.loadFilterShops((tableContent)))
     } catch (error) {
-        alert(`Error: ${error}`)
+        message.error(`Ошибка: ${error}`)
     }
 }
 

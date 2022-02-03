@@ -9,7 +9,7 @@ import api from 'modules/api'
 
 const BASE_URL = 'https://rn-lkp-fe01-test.samberi.com'
 // const BASE_URL = ''
-//const Base_URL = 'http://127.0.0.1:8080'
+// const BASE_URL = 'http://127.0.0.1:8080'
 // function sleep(ms: number) {
 //     return new Promise((resolve) => setTimeout(resolve, ms))
 // }
@@ -34,7 +34,10 @@ const refreshToken = async () => {
                 refreshToken: refresh,
             })
         ).data
-    } catch (e) {}
+    } catch (e) {
+        // history.push('/login')
+        window.location.href = '/';
+    }
     if (data) {
         lsSaveToken({ data: data })
     }
