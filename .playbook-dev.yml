@@ -1,6 +1,6 @@
 ---
-- name: Deploy
-  hosts: all
+- name: DeployDev
+  hosts: dev
   gather_facts: no
   become: yes
   become_user: dev
@@ -17,29 +17,21 @@
           - "--exclude=.*"
           - "--exclude-from=.gitignore"
 
-    - name: Setting up NPM as a proxy service
-      command: "npm set registry {{ item }}"
-      with_items:
-        - https://nexus.samberi.com/
-        - https://nexus.samberi.com/repository/npm-group
-      args:
-        chdir: "/home/dev/projects/lkp_front"
-
-    - name: Install packages based on package.json
+    - name: Install packages based on package.json.
       yarn:
         path: /home/dev/projects/lkp_front
 
     - name: Build project
-      command: yarn run build
+      command: yarn build
       args:
         chdir: "/home/dev/projects/lkp_front"
 
-    - name: Delete build old prod directory
+    - name: RUN rm -rf /home/dev/www/lkp_front/build
       file:
         state: absent
-        path: /var/www/build
+        path: /home/dev/www/lkp_front/build
 
     - name: Copy build to live directory
-      command: cp -Rv build /var/www/
+      command: cp -Rv build /home/dev/www/lkp_front
       args:
         chdir: "/home/dev/projects/lkp_front"
