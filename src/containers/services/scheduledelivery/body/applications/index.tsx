@@ -41,7 +41,7 @@ export function ScheduleApplicationContainer (
     const [spinFrom, setSpinFrom] = useState(true) 
 
     const [visibleModalInfo, setVisibleModalInfo] = useState(false)
-    const [titleInfoModal, setTitleInfoModal] = useState('')
+    const [titleInfoModal, setTitleInfoModal] = useState(false as any)
     const [sdApplicantId, setSdApplicantId] = useState('')
     const [infoModal, setInfoModal] = useState([] as ScheduleTableApplicationInfoType[] | [])
      
@@ -50,6 +50,8 @@ export function ScheduleApplicationContainer (
     const [approval, setApproval] = useState(false)    
     const [loadingChangeApproval, setLoadingChangeApproval] = useState(false)    
     const [form] = Form.useForm()
+    const [modalStatusTeg, setModalStatusTeg] = useState(false)    
+
     
     const {
         response: scheduleApplicationsResponse,
@@ -193,9 +195,10 @@ export function ScheduleApplicationContainer (
         props.setVisibleModalChg(true)
     }
     
-    const scheduleApplicationInfo = (sdApplicationId: string, applicationNumber: number) => {
+    const scheduleApplicationInfo = (sdApplicationId: string, applicationNumber: number, statusTag: any) => {
         setLoadingInfoModal(true)
-        setTitleInfoModal('Заявка №'+applicationNumber)
+        setTitleInfoModal(<span>Заявка № {applicationNumber} {statusTag}</span>)
+        setModalStatusTeg(statusTag)
         setVisibleModalInfo(true)
         scheduleApplicationInfoDataPerformFetch({
             parameters: [sdApplicationId],
@@ -410,7 +413,8 @@ export function ScheduleApplicationContainer (
                 comment: element.comment,
                 statusClass: statusClass(element.status.id),
                 sdApplicationId: element.id,
-                needApprovalSupplier: element.needApprovalSupplier
+                needApprovalSupplier: element.needApprovalSupplier,
+                commentStatus: element.commentStatus
             }
             tableContent.push(obj)
         })

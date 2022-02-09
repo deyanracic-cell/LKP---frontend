@@ -125,7 +125,7 @@ export default function ModalInfoApplicationComponent(props: ModalInfoApplicatio
             keyboard={false}
             maskClosable={false}
             getContainer={false}
-            title={props.title}
+            title={props.title} 
             visible={props.visible}
             onCancel={closeModal}
             footer={

@@ -295,6 +295,7 @@ export type ScheduleTableApplicationType = {
     comment: string
     statusClass: string
     needApprovalSupplier: boolean
+    commentStatus: string
 }
 
 export type ScheduleTableStatusType = {
@@ -310,6 +311,7 @@ export type ScheduleTableApplicationContentApiType = {
     applicant: {id: string, value: string}
     comment: string
     needApprovalSupplier: boolean
+    commentStatus: string
 }
 
 export type TableScheduleAppPropsType = {
@@ -331,7 +333,7 @@ export type TableScheduleAppPropsType = {
     openNotCommon: () => void
     openCommon: () => void
     scheduleApplicationEditData: (sdApplicationId: string, applicationNumber: number, comment: string) => void
-    scheduleApplicationInfo: (sdApplicationId: string, applicationNumber: number) => void
+    scheduleApplicationInfo: (sdApplicationId: string, applicationNumber: number, statusTag: any) => void
     sendSheduleApplication: (sdApplicationId: string) => void
     setNeedApprovalSupplier: (needApprovalSupplier: boolean) => void
 

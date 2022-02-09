@@ -28,7 +28,8 @@ function TableScheduleApplication(props: TableScheduleAppPropsType) {
                     onClick={() => {
                         props.scheduleApplicationInfo(
                             record.sdApplicationId,
-                            record.number
+                            record.number,
+                            <Tooltip placement="topLeft" title={record.commentStatus}><Tag className={record.status.class}>{record.status.value}</Tag></Tooltip>
                         )
                         props.setNeedApprovalSupplier(record.needApprovalSupplier)
                     }}>Заявка №{number}</Button>
@@ -72,8 +73,8 @@ function TableScheduleApplication(props: TableScheduleAppPropsType) {
                 dataIndex: 'status',
                 key: 'status',
                 align: 'left',
-                render: (status:ScheduleTableStatusType) => {
-                    return <Tag className={status.class}>{status.value}</Tag>
+                render: (status:ScheduleTableStatusType, record: ScheduleTableApplicationType) => {
+                    return <Tooltip placement="topLeft" title={record.commentStatus}><Tag className={status.class}>{status.value}</Tag></Tooltip>
                 },
             },
             {
