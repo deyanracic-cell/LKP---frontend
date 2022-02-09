@@ -30,6 +30,7 @@ function TableScheduleApplication(props: TableScheduleAppPropsType) {
                             record.sdApplicationId,
                             record.number
                         )
+                        props.setNeedApprovalSupplier(record.needApprovalSupplier)
                     }}>Заявка №{number}</Button>
                 },
                 ...props.getColumnSearchProps('name', 'Заявок'),

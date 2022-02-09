@@ -254,6 +254,7 @@ export const ENDPOINTS: IEndpoints = {
         method: 'GET',
         parameters: [
             'supplierCode',
+            'userUuid',
             'dateFrom',
             'dateTo',
             'shops',
@@ -269,7 +270,7 @@ export const ENDPOINTS: IEndpoints = {
     [SCHEDULE_APPLICATION_INFO_DATA]: {
         uri: SCHEDULE_APPLICATION_INFO_DATA,
         method: 'GET',
-        parameters: ['supplierCode', 'sdApplicationId'],
+        parameters: ['supplierCode', 'userUuid', 'sdApplicationId'],
     },
     [SCHEDULE_APPLICATIONS_STATUS]: {
         uri: SCHEDULE_APPLICATIONS_STATUS,

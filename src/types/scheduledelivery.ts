@@ -203,7 +203,7 @@ export type ScheduleTableConditionsContentApiType = {
     weekendsDelivery: string
     tempMode: {id: string, value: string}[]
     dateFrom: string
-    needApprovalSupplier: boolean
+    // needApprovalSupplier: boolean
 }
 
 export type ScheduleTableConditionsContentType = {
@@ -294,6 +294,7 @@ export type ScheduleTableApplicationType = {
     applicant: string
     comment: string
     statusClass: string
+    needApprovalSupplier: boolean
 }
 
 export type ScheduleTableStatusType = {
@@ -308,6 +309,7 @@ export type ScheduleTableApplicationContentApiType = {
     status: {id: string, value: string, editable: boolean}
     applicant: {id: string, value: string}
     comment: string
+    needApprovalSupplier: boolean
 }
 
 export type TableScheduleAppPropsType = {
@@ -331,6 +333,7 @@ export type TableScheduleAppPropsType = {
     scheduleApplicationEditData: (sdApplicationId: string, applicationNumber: number, comment: string) => void
     scheduleApplicationInfo: (sdApplicationId: string, applicationNumber: number) => void
     sendSheduleApplication: (sdApplicationId: string) => void
+    setNeedApprovalSupplier: (needApprovalSupplier: boolean) => void
 
 }
 

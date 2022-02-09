@@ -50,7 +50,7 @@ export function ScheduleApplicationContainer (
     const [approval, setApproval] = useState(false)    
     const [loadingChangeApproval, setLoadingChangeApproval] = useState(false)    
     const [form] = Form.useForm()
-
+    
     const {
         response: scheduleApplicationsResponse,
         performFetch: scheduleApplicationsPerformFetch,
@@ -138,7 +138,8 @@ export function ScheduleApplicationContainer (
         if (props.sdApplicationIdUpdateTbl !== ''){
             setLoading(true)
             scheduleApplicationDataPerformFetch({
-                parameters: [props.currentSupplier.id, props.sdApplicationIdUpdateTbl],
+                //@ts-ignore
+                parameters: [props.currentSupplier.id, props.user.uuid,  props.sdApplicationIdUpdateTbl],
             })  
             props.setSdApplicationIdUpdateTbl('')          
         }
@@ -359,7 +360,7 @@ export function ScheduleApplicationContainer (
         if (checkResult.data === undefined) return
         const result = checkResult.data as ScheduleApplicationDataApiType
         setInfoModal(getContentInfoModal(result))
-        setNeedApprovalSupplier(result.newData.needApprovalSupplier)
+        // setNeedApprovalSupplier(result.newData.needApprovalSupplier)
         setSdApplicantId(result.sdApplicationId)
         setLoadingInfoModal(false)
     }, [scheduleApplicationInfoDataResponse])
@@ -372,6 +373,7 @@ export function ScheduleApplicationContainer (
             setLoading(true)
             scheduleApplicationsPerformFetch({
                 parameters: [props.user.currentSupplier.id, 
+                             props.user.uuid,
                              newStartDate.moment.format('DD.MM.YYYY'), newEndDate.moment.format('DD.MM.YYYY'), 
                              props.stateSchedule.checkShops.map((param) => (param.id)).join(','),
                              statusParamsValue, fromParamsValue
@@ -407,7 +409,8 @@ export function ScheduleApplicationContainer (
                 applicant: element.applicant.value,
                 comment: element.comment,
                 statusClass: statusClass(element.status.id),
-                sdApplicationId: element.id
+                sdApplicationId: element.id,
+                needApprovalSupplier: element.needApprovalSupplier
             }
             tableContent.push(obj)
         })
@@ -538,6 +541,7 @@ export function ScheduleApplicationContainer (
                 scheduleApplicationEditData={scheduleApplicationEditData}
                 scheduleApplicationInfo={scheduleApplicationInfo}
                 sendSheduleApplication={props.sendSheduleApplication}
+                setNeedApprovalSupplier={setNeedApprovalSupplier}
             />
             <ModalInfoApplicationComponent 
                 visible={visibleModalInfo}
