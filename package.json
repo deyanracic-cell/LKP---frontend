@@ -3,6 +3,9 @@
     "version": "0.1.0",
     "private": true,
     "dependencies": {
+        "ag-grid-community": "^26.2.1",
+        "ag-grid-enterprise": "^26.2.1",
+        "ag-grid-react": "^26.2.0",
         "antd": "^4.18.5",
         "connected-react-router": "^6.9.2",
         "flexmonster-cli": "^2.9.0",

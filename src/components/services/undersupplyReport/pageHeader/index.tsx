@@ -15,7 +15,7 @@ function PageHeaderReportSupplierForm(
             backIcon={false}
             title="Уровень сервиса"
             subTitle={[
-                <Tooltip title="Период" key="filter">
+                <Tooltip title="Период" key="period">
                     <ConfigProvider locale={ruRU}>
                         <RangePicker
                             format={'DD.MM.YYYY'}

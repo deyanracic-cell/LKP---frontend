@@ -8,12 +8,15 @@ import { useFetch } from 'hooks'
 import {DateType} from 'types'
 import { emptyDate } from 'modules/undersupply'
 import { checkFetchResponse, openNotification } from 'modules/common'
+// '/src/Webix.js'
+import Webix from 'Webix.js'
+// import Webix from './src/Webix';
 
 function UndersupplyReportContainer() {
     const currentSupplier = useSelector(
         (state: IRootState) => state.user.currentSupplier
     )
-    const [undersupplyInfo, setUndersupplyInfo] = useState({})
+    const [undersupplyInfo, setUndersupplyInfo] = useState([])
     const [loading, setLoading] = useState(false)
 
     const {
@@ -42,12 +45,12 @@ function UndersupplyReportContainer() {
 
     const refreshTableContent = () => {
         if (newStartDate === emptyDate || newStartDate === emptyDate){   
-            setUndersupplyInfo({})         
+            setUndersupplyInfo([])         
             openNotification('error', 'Ошибка', 'Выберите период!')
             return
         }
         else if (currentSupplier.id === '') {         
-            setUndersupplyInfo({})  
+            setUndersupplyInfo([])  
             openNotification('error', 'Ошибка', 'Не настроен поставщик!')   
             return         
         } 
@@ -68,20 +71,20 @@ function UndersupplyReportContainer() {
             setNewStartDate({ moment: date[0], dateString: dateString[0] })
             setNewEndDate({ moment: date[1], dateString: dateString[1] })
         }
-    }
-
+    }    
 
     return (        
-        <Fragment>
+        <div className="div-common">
             <PageHeaderReportSupplierForm 
                 refreshTableContent={refreshTableContent}
                 datePickerOnChangeHandler={datePickerOnChangeHandler}
             />
-
             {currentSupplier.value &&  (
+                <div style={{height: '300px'}}>
                 <UndersupplyInfoForm data={undersupplyInfo} loading={loading} />
+                </div>
             )}
-        </Fragment>
+        </div>
     )
 }
 
