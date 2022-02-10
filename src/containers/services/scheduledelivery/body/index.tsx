@@ -162,7 +162,7 @@ export function TabsScheduleDeliveryContainer (
             sending: row.sending.id,
             weekendsOrder: row.weekendsOrder.split(', '),
             timeOrder: row.timeOrder !== '' ? moment(row.timeOrder, 'HH:mm:ss') : null,
-            // countDaysDelivery: row.countDaysDelivery,
+            orderDays: row.orderDays,
             dayDelivery: row.dayDelivery.split(', '),
             weekendsDelivery: row.weekendsDelivery.split(', ')
         } as ScheduleInitialModalContentType)

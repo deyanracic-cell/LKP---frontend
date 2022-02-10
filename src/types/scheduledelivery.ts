@@ -203,6 +203,7 @@ export type ScheduleTableConditionsContentApiType = {
     weekendsDelivery: string
     tempMode: {id: string, value: string}[]
     dateFrom: string
+    orderDays: number
     // needApprovalSupplier: boolean
 }
 
@@ -226,6 +227,7 @@ export type ScheduleTableConditionsContentType = {
     arrObjCities: ICity[],
     arrObjFormats: IFormat[],
     shopList: AvailableShops[]
+    orderDays: number
 }
 
 export enum PeriodsSchedule {
@@ -296,6 +298,7 @@ export type ScheduleTableApplicationType = {
     statusClass: string
     needApprovalSupplier: boolean
     commentStatus: string
+    orderDays: number
 }
 
 export type ScheduleTableStatusType = {
@@ -312,6 +315,7 @@ export type ScheduleTableApplicationContentApiType = {
     comment: string
     needApprovalSupplier: boolean
     commentStatus: string
+    orderDays: number
 }
 
 export type TableScheduleAppPropsType = {
@@ -336,6 +340,7 @@ export type TableScheduleAppPropsType = {
     scheduleApplicationInfo: (sdApplicationId: string, applicationNumber: number, statusTag: any) => void
     sendSheduleApplication: (sdApplicationId: string) => void
     setNeedApprovalSupplier: (needApprovalSupplier: boolean) => void
+    deleteSheduleApplication: (sdApplicationId: string) => void
 
 }
 
@@ -409,6 +414,7 @@ export type ScheduleInitialModalContentType = {
     dayDelivery: string[]
     weekendsDelivery: string[]
     dateFrom: Moment
+    orderDays: number
 }
 
 export type ScheduleApplicationDataAddApiType = {
@@ -424,7 +430,9 @@ export type ScheduleApplicationDataAddApiType = {
     dayDelivery: string,
     weekendsDelivery: string,
     comment: string,
-    dateFrom: string
+    dateFrom: string,
+    orderDays: number
+    
 }
 
 export type ScheduleApplicationAddApiType = {
@@ -436,6 +444,11 @@ export type ScheduleApplicationAddApiType = {
 }
 
 export type ScheduleApplicationSendApiType = {
+    sdApplicationId: string
+    userUuid: string| null
+}
+
+export type ScheduleApplicationDeleteApiType = {
     sdApplicationId: string
     userUuid: string| null
 }
@@ -489,6 +502,7 @@ export type ScheduleTableApplicationInfoType = {
     dayDelivery: JSX.Element
     weekendsDelivery: JSX.Element
     tempMode: JSX.Element
+    orderDays: JSX.Element
 }
 
 export type ApplicationsInfoFormPropsType = {

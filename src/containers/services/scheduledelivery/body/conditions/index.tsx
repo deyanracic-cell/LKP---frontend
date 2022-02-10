@@ -70,6 +70,7 @@ export function TableScheduleConditionsContainer (
                 arrObjCities: arrObjCities,
                 arrObjFormats: arrObjFormats,
                 shopList: element.shopList,
+                orderDays: element.orderDays
                 // periodicityValue: element.periodicityValue
             }
             tableContent.push(obj)

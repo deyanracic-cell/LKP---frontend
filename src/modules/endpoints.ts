@@ -45,6 +45,7 @@ export const SCHEDULE_APPLICATION_SEND = `${API_VERSION}/schedule_delivery/appli
 export const SCHEDULE_AVAILABLE_SENDING = `${API_VERSION}/schedule_delivery/available_sending`
 export const SCHEDULE_APPLICATIONS_INFORMATION_SUPPLIER = `${API_VERSION}/schedule_delivery/applications/statistics/supplier`
 export const SCHEDULE_APPLICATION_CHANGE_APPROVAL = `${API_VERSION}/schedule_delivery/application_change_approval`
+export const SCHEDULE_APPLICATION_DELETE = `${API_VERSION}/schedule_delivery/application_delete`
 
 export const ENDPOINTS: IEndpoints = {
     //---------------------------------------------------------
@@ -304,6 +305,11 @@ export const ENDPOINTS: IEndpoints = {
     },
     [SCHEDULE_APPLICATION_CHANGE_APPROVAL]: {
         uri: SCHEDULE_APPLICATION_CHANGE_APPROVAL,
+        method: 'POST',
+        parameters: [],
+    },
+    [SCHEDULE_APPLICATION_DELETE]: {
+        uri: SCHEDULE_APPLICATION_DELETE,
         method: 'POST',
         parameters: [],
     },

@@ -97,6 +97,13 @@ export default function ModalInfoApplicationComponent(props: ModalInfoApplicatio
                 // width: 100,
             },
             {
+                title: <span>Кол-во дней <br/>до заказа</span>,
+                dataIndex: 'orderDays',
+                key: 'orderDays',
+                align: 'left',
+                // width: 110,
+            },
+            {
                 title: <span>Дни <br/> поставки</span>,
                 dataIndex: 'dayDelivery',
                 key: 'dayDelivery',
