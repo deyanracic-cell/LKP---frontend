@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
 import { UNDERSUPPLY_REPORT } from 'modules/endpoints'
@@ -8,9 +8,6 @@ import { useFetch } from 'hooks'
 import {DateType} from 'types'
 import { emptyDate } from 'modules/undersupply'
 import { checkFetchResponse, openNotification } from 'modules/common'
-// '/src/Webix.js'
-import Webix from 'Webix.js'
-// import Webix from './src/Webix';
 
 function UndersupplyReportContainer() {
     const currentSupplier = useSelector(

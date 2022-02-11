@@ -7,7 +7,6 @@ import 'flexmonster/flexmonster.css'
 import 'flexmonster'
 import './styles.css'
 import locales from 'assets/localesFlex/ru.json'
-import Webix from 'Webix.js'
 import { AgGridColumn, AgGridReact } from 'ag-grid-react';
 import 'ag-grid-enterprise';
 
