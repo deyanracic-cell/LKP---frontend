@@ -262,6 +262,9 @@ export default function ModalChangeApplicationForm(props: ModalChangeApplication
                             size="small"
                             style={{width: '100%'}}
                             locale={locale}
+                            disabledDate={(currentDate: Moment) => {
+                                return currentDate && currentDate < moment().startOf('day');
+                            }}
                             />
                 </Form.Item>
 
