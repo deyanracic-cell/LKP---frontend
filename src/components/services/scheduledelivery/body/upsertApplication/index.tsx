@@ -7,6 +7,7 @@ import { ReactComponent as ButtonCancelWhiteIcon } from 'icons/button_cancel_whi
 import locale from 'antd/es/date-picker/locale/ru_RU'
 import { arrWeeksDay } from 'modules/weeksday'
 import { Fragment } from 'react'
+import moment, { Moment } from 'moment'
 
 const { Option } = Select
 const { TextArea } = Input
