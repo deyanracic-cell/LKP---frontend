@@ -13,7 +13,7 @@ function PageHeaderReportSupplierForm(
         <PageHeader
             className="undersupplyrep-page-header"
             backIcon={false}
-            title="Уровень сервиса"
+            title="УРОВЕНЬ СЕРВИСА"
             subTitle={[
                 <Tooltip title="Период" key="period">
                     <ConfigProvider locale={ruRU}>

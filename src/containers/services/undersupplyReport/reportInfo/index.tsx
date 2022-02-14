@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
 import { UNDERSUPPLY_REPORT } from 'modules/endpoints'
@@ -14,7 +14,6 @@ function UndersupplyReportContainer() {
         (state: IRootState) => state.user.currentSupplier
     )
     const [undersupplyInfo, setUndersupplyInfo] = useState([])
-    const [loading, setLoading] = useState(false)
 
     const {
         response: undersupplyInformationResponse,
@@ -24,19 +23,22 @@ function UndersupplyReportContainer() {
     
     const [newStartDate, setNewStartDate] = useState(emptyDate as DateType)
     const [newEndDate, setNewEndDate] = useState(emptyDate as DateType)
+    const gridRef = useRef();
 
 
     useEffect(() => {
         const checkResult = checkFetchResponse(undersupplyInformationResponse)
         if (checkResult.loading) return
         if (checkResult.error) {
-            setLoading(false)
+            //@ts-ignore
+            gridRef.current.api.hideOverlay();
             openNotification('error', 'Ошибка', checkResult.message)
             return
         }
         if (checkResult.data === undefined) return
-        setUndersupplyInfo(checkResult.data)        
-        setLoading(false)
+        setUndersupplyInfo(checkResult.data)       
+        //@ts-ignore
+        gridRef.current.api.hideOverlay();
     }, [undersupplyInformationResponse])
 
 
@@ -52,7 +54,8 @@ function UndersupplyReportContainer() {
             return         
         } 
         else {
-            setLoading(true)
+            //@ts-ignore
+            gridRef.current.api.showLoadingOverlay();
             undersupplyInformationPerformFetch({
                 parameters: [currentSupplier.id + '?start='+newStartDate.moment.format('YYYY-MM-DD')+'&end='+newEndDate.moment.format('YYYY-MM-DD')],
                 // parameters: [currentSupplier.id + '?start=2021-07-19&end=2021-08-19'],
@@ -71,15 +74,13 @@ function UndersupplyReportContainer() {
     }    
 
     return (        
-        <div className="div-common">
+        <div className="div-common" style={{height: '100%'}}>
             <PageHeaderReportSupplierForm 
                 refreshTableContent={refreshTableContent}
                 datePickerOnChangeHandler={datePickerOnChangeHandler}
             />
             {currentSupplier.value &&  (
-                <div style={{height: '300px'}}>
-                <UndersupplyInfoForm data={undersupplyInfo} loading={loading} />
-                </div>
+                <UndersupplyInfoForm data={undersupplyInfo} gridRef={gridRef} />
             )}
         </div>
     )

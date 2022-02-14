@@ -353,6 +353,6 @@ export type TypePaymentOptions = {
 
 export type UndersupplyInfoFormPropsType = {
     data: any
-    loading: boolean
+    gridRef: any
 }
 
