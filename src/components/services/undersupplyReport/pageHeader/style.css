@@ -2,6 +2,7 @@
 
 .undersupplyrep-page-header{
     padding: 0;
+    height: var(--PAGE_HEAD_HEIGHT);
 }
 .ant-picker-range{
     margin-left: 5px;

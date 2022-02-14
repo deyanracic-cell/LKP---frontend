@@ -40,6 +40,12 @@
 }
 
 
+.iconMenuAnt{
+    color: #6B6B6B;
+    stroke-width: 20;
+    stroke: white ;
+}
+
 .services-menu .ant-menu.ant-menu-inline-collapsed > .ant-menu-item, .ant-menu.ant-menu-inline-collapsed > .ant-menu-item-group > .ant-menu-item-group-list > .ant-menu-item, .ant-menu.ant-menu-inline-collapsed > .ant-menu-item-group > .ant-menu-item-group-list > .ant-menu-submenu > .ant-menu-submenu-title, .ant-menu.ant-menu-inline-collapsed > .ant-menu-submenu > .ant-menu-submenu-title{
     padding: 0 calc(50% - 24px / 2);
 }
