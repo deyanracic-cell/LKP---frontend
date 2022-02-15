@@ -47,6 +47,8 @@ export const SCHEDULE_APPLICATIONS_INFORMATION_SUPPLIER = `${API_VERSION}/schedu
 export const SCHEDULE_APPLICATION_CHANGE_APPROVAL = `${API_VERSION}/schedule_delivery/application_change_approval`
 export const SCHEDULE_APPLICATION_DELETE = `${API_VERSION}/schedule_delivery/application_delete`
 
+export const DOCUMENTS = `${API_VERSION}/documents`
+
 export const ENDPOINTS: IEndpoints = {
     //---------------------------------------------------------
     //Authentication
@@ -117,6 +119,14 @@ export const ENDPOINTS: IEndpoints = {
         uri: BANNERS,
         method: 'GET',
         parameters: [],
+    },
+
+    //---------------------------------------------------------
+    //DOCUMENTS
+    [DOCUMENTS]: {
+        uri: DOCUMENTS,
+        method: 'GET',
+        parameters: ['codeDocument'],
     },
 
     //---------------------------------------------------------
