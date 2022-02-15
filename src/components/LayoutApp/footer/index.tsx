@@ -23,7 +23,7 @@ const FooterApp: React.FC = () => {
                     </Row>
                 </Col>
                 <Col flex={8}>
-                    <Link className="footer-link" href="/">
+                    <Link className="footer-link" href="/confidentiality">
                         Соглашение о конфиденциальности
                     </Link>
                 </Col>
