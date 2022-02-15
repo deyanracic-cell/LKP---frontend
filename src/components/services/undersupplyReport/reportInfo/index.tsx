@@ -1,232 +1,189 @@
-import React from 'react'
-import { Spin } from 'antd'
-// import * as WebDataRocksReact from "webdatarocks/webdatarocks.react"
-import * as FlexmonsterReact from 'react-flexmonster'
 import { UndersupplyInfoFormPropsType } from 'types'
-import 'flexmonster/flexmonster.css'
-import 'flexmonster'
 import './styles.css'
-import locales from 'assets/localesFlex/ru.json'
+import { AgGridReact } from 'ag-grid-react';
+import 'ag-grid-enterprise';
+
+import 'ag-grid-community/dist/styles/ag-grid.css';
+import 'ag-grid-community/dist/styles/ag-theme-balham.css';
+import MyLoadingOverlay from './customLoadingCellRenderer.jsx';
+import { AG_GRID_LOCALE_RU } from 'assets/locale/localeAG'
 
 function UndersupplyInfoForm(props: UndersupplyInfoFormPropsType) {
-    return (
-        <Spin size="large" spinning={props.loading} delay={300}>
-            <div id="wdr-component">
-                {!props.loading ? (
-                    <FlexmonsterReact.Pivot
-                        toolbar={true}
-                        height={'100%'}
-                        report={{
-                            dataSource: {
-                                data: props.data,
-                                mapping: {
-                                    //для группировки, но выглядит неочень
-                                    category: {
-                                        caption: 'категория',
-                                        parent: 'segment',
-                                        hierarchy: 'Wares',
-                                    },
-                                    shop: {
-                                        caption: 'Магазин',
-                                    },
-                                    segment: {
-                                        caption: 'Сегмент',
-                                        hierarchy: 'Wares',
-                                    },
-                                    itemCode: {
-                                        caption: 'Код',
-                                        parent: 'family',
-                                        hierarchy: 'Wares',
-                                    },
-                                    item: {
-                                        caption: 'Номенклатура',
-                                        parent: 'itemCode',
-                                        hierarchy: 'Wares',
-                                    },
-                                    quantityOrdered: {
-                                        caption: 'Заказано \n(Кол-во)',
-                                        type: 'number',
-                                    },
-                                    sumOrdered: {
-                                        caption: 'Заказ (Руб)',
-                                        type: 'number',
-                                    },
-                                    quantityBrought: {
-                                        caption: 'Приход \n(Кол-во)',
-                                        type: 'number',
-                                    },
-                                    sumBrought: {
-                                        caption: 'Приход (Руб)',
-                                        type: 'number',
-                                    },
-                                    quantityUnderdelivery: {
-                                        caption: 'Недопоставка \n(Кол-во)',
-                                        type: 'number',
-                                    },
-                                    sumUnderdelivery: {
-                                        caption: 'Недопоставка \n(Руб)',
-                                        type: 'number',
-                                    },
-                                    family: {
-                                        caption: 'Семья',
-                                        parent: 'category',
-                                        hierarchy: 'Wares',
-                                    },
-                                    vendoreCode: {
-                                        caption: '',
-                                    },
-                                    manufacturer: {
-                                        caption: 'Производитель',
-                                    },
-                                    orderNumber: {
-                                        caption: '№ заказа',
-                                    },
-                                    orderDate: {
-                                        caption: 'Дата заказа',
-                                        // type: "date"
-                                    },
-                                    receiptDate: {
-                                        caption: 'Дата',
-                                        // type: "date"
-                                    },
-                                    documentDate: {
-                                        caption: 'Дата документа',
-                                        // type: "date string",
-                                        // format: "dd/MM/yyyy"
-                                    },
-                                    numberTTN: {
-                                        caption: '№ ТТН',
-                                    },
-                                },
-                            },
-                            tableSizes: {
-                                columns: [
-                                    {
-                                        idx: 0,
-                                        width: 140,
-                                    },
-                                    {
-                                        idx: 1,
-                                        width: 140,
-                                    },
-                                    {
-                                        idx: 3,
-                                        width: 160,
-                                    },
-                                ],
-                            },
-                            formats: [
-                                {
-                                    name: 'fnumber',
-                                    // maxDecimalPlaces: 2,
-                                    decimalPlaces: 2,
-                                    textAlign: 'right',
-                                },
-                            ],
-                            slice: {
-                                rows: [
-                                    // {
-                                    //     uniqueName: "documentDate"
-                                    // },
-                                    {
-                                        uniqueName: 'shop',
-                                    },
-                                    {
-                                        uniqueName: '[Wares]',
-                                        caption: 'Номенклатура',
-                                    },
-                                    // {
-                                    //     uniqueName: "segment"
-                                    // },
-                                    // {
-                                    //     uniqueName: "itemCode"
-                                    // },
-                                    // {
-                                    //     uniqueName: "item"
-                                    // }
-                                ],
-                                columns: [
-                                    {
-                                        uniqueName: '[Measures]',
-                                    },
-                                ],
-                                measures: [
-                                    {
-                                        uniqueName: 'quantityOrdered',
-                                        // caption:"Заказано \n(Кол-во)",
-                                        aggregation: 'sum',
-                                        active: true,
-                                        format: 'fnumber',
-                                    },
-                                    {
-                                        uniqueName: 'sumOrdered',
-                                        // caption:"Заказ (Руб)",
-                                        aggregation: 'sum',
-                                        format: 'fnumber',
-                                    },
-                                    {
-                                        uniqueName: 'quantityBrought',
-                                        // caption:"Приход (ЕИ)",
-                                        aggregation: 'sum',
-                                        format: 'fnumber',
-                                    },
-                                    {
-                                        uniqueName: 'sumBrought',
-                                        // caption:"Приход (Руб)",
-                                        aggregation: 'sum',
-                                        format: 'fnumber',
-                                    },
-                                    {
-                                        uniqueName: 'quantityUnderdelivery',
-                                        // caption:"Недопоставка (ЕИ)",
-                                        aggregation: 'sum',
-                                        format: 'fnumber',
-                                    },
-                                    {
-                                        uniqueName: 'sumUnderdelivery',
-                                        // caption:"Недопоставка (Руб)",
-                                        aggregation: 'sum',
-                                        format: 'fnumber',
-                                    },
-                                ],
-                            },
-                            options: {
-                                grid: {
-                                    type: 'flat',
+    const columnDefs = [        
+            {
+              field: 'shop',
+              headerName: 'Магазин',
+              enableRowGroup: true,
+              enableValue: true
+            },
+            {
+                headerName: 'Номенклатура',            
+                children: [
+                    {
+                      field: 'segment',
+                      headerName: 'Сегмент',
+                      enableRowGroup: true,
+                      enableValue: true, 
+                      columnGroupShow: 'open'
+                    },
+                    {
+                      field: 'category',
+                      headerName: 'Категория',
+                      enableRowGroup: true,
+                      enableValue: true, 
+                      columnGroupShow: 'open'
+                    },
+                    {
+                      field: 'family',
+                      headerName: 'Семья',
+                      enableRowGroup: true,
+                      enableValue: true, 
+                      columnGroupShow: 'open'
+                    },
+                    {
+                      field: 'itemCode',
+                      headerName: 'Код',
+                      enableRowGroup: true,
+                      enableValue: true
+                    },
+                    {
+                      field: 'vendoreCode',
+                      headerName: 'Артикул',
+                      enableRowGroup: true,
+                      enableValue: true
+                    },
+                    {
+                      field: 'item',
+                      headerName: 'Номенклатура',
+                      enableRowGroup: true,
+                      enableValue: true
+                    },
+                    {
+                      field: 'manufacturer',
+                      headerName: 'Производитель',
+                      enableRowGroup: true,
+                      enableValue: true, 
+                      columnGroupShow: 'open'
+                    },
 
-                                    // showGrandTotals: true,
-                                    showHeaders: false,
-                                    // showHierarchies?: boolean,
-                                    // showHierarchyCaptions?: boolean,
-                                    // showReportFiltersArea?: boolean,
-                                    //    showTotals: false,
-                                    // title?: string,
-                                    // type?: string
-                                    //    showHierarchyCaptions: false //возможность скрыть наименование вложимости
-                                },
-                                showAggregationLabels: false,
-                            },
-                        }}
-                        global={{
-                            localization: locales,
-                            // localization: "https://cdn.webdatarocks.com/loc/ru.json"
-                        }}
-                        beforetoolbarcreated={(
-                            toolbar: Flexmonster.Toolbar
-                        ) => {
-                            var tabs = toolbar.getTabs() // get all tabs from the toolbar
-                            toolbar.getTabs = function () {
-                                delete tabs[0] // delete the first tab
-                                delete tabs[1] // delete the first tab
-                                return tabs
-                            }
-                        }}
-                    />
-                ) : (
-                    ''
-                )}
+            ]},
+            {
+                headerName: 'Заказано',            
+                children: [
+                    {
+                      field: 'quantityOrdered',
+                      headerName: 'Кол-во',
+                      enableRowGroup: true,
+                      enableValue: true
+                    },
+                    {
+                      field: 'sumOrdered',
+                      headerName: 'Руб',
+                      enableRowGroup: true,
+                      enableValue: true
+                    },
+                ]
+            },
+            {
+                headerName: 'Приход',            
+                children: [
+                    {
+                      field: 'quantityBrought',
+                      headerName: 'Кол-во',
+                      enableRowGroup: true,
+                      enableValue: true
+                    },
+                    {
+                      field: 'sumBrought',
+                      headerName: 'Руб',
+                      enableRowGroup: true,
+                      enableValue: true
+                    },
+                ]
+            },
+            {
+                headerName: 'Недопоставка',            
+                children: [
+                    {
+                      field: 'quantityUnderdelivery',
+                      headerName: 'Кол-во',
+                      enableRowGroup: true,
+                      enableValue: true
+                    },
+                    {
+                      field: 'sumUnderdelivery',
+                      headerName: 'Руб',
+                      enableRowGroup: true,
+                      enableValue: true
+                    },
+                ]
+            },
+            {
+                headerName: 'Документ',            
+                children: [
+                    {
+                      field: 'orderNumber',
+                      headerName: '№ заказа',
+                      enableRowGroup: true,
+                      enableValue: true
+                    },
+                    {
+                      field: 'orderDate',
+                      headerName: 'Дата заказа',
+                      enableRowGroup: true,
+                      enableValue: true
+                    },
+                    {
+                      field: 'documentDate',
+                      headerName: 'Дата документа',
+                      enableRowGroup: true,
+                      enableValue: true
+                    },
+                    {
+                      field: 'numberTTN',
+                      headerName: '№ ТТН',
+                      enableRowGroup: true,
+                      enableValue: true
+                    },
+                ]
+            }
+      ];
+    
+    return (    
+                <div
+                id="myGrid"
+                style={{
+                height: 'calc(100% - var(--PAGE_HEAD_HEIGHT))',
+                width: '100%',
+                }}
+                className="ag-theme-balham"
+            >
+                <div style={{height: '100%'}}>
+                <AgGridReact
+                    ref={props.gridRef}                    
+                    localeText={AG_GRID_LOCALE_RU}
+                    defaultColDef={{
+                        sortable: true,
+                        // flex: 1,
+                        minWidth: 100,
+                        filter: true,
+                        resizable: true,
+                    }}
+                    sideBar={true}
+                    pagination={true}
+                    rowGroupPanelShow={'always'}
+                    groupIncludeFooter={true}
+                    groupIncludeTotalFooter={true}
+                    paginationPageSize={500}
+                    enableRangeSelection={true}
+                    enableCharts={true}
+                    columnDefs={columnDefs}
+                    //@ts-ignore
+                    // loadingOverlayComponent={MyLoadingOverlay}
+                    rowData={props.data}>
+                </AgGridReact>
+                </div>            
             </div>
-        </Spin>
     )
 }
 

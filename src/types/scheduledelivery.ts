@@ -203,7 +203,8 @@ export type ScheduleTableConditionsContentApiType = {
     weekendsDelivery: string
     tempMode: {id: string, value: string}[]
     dateFrom: string
-    needApprovalSupplier: boolean
+    orderDays: number
+    // needApprovalSupplier: boolean
 }
 
 export type ScheduleTableConditionsContentType = {
@@ -226,6 +227,7 @@ export type ScheduleTableConditionsContentType = {
     arrObjCities: ICity[],
     arrObjFormats: IFormat[],
     shopList: AvailableShops[]
+    orderDays: number
 }
 
 export enum PeriodsSchedule {
@@ -294,6 +296,9 @@ export type ScheduleTableApplicationType = {
     applicant: string
     comment: string
     statusClass: string
+    needApprovalSupplier: boolean
+    commentStatus: string
+    orderDays: number
 }
 
 export type ScheduleTableStatusType = {
@@ -308,6 +313,9 @@ export type ScheduleTableApplicationContentApiType = {
     status: {id: string, value: string, editable: boolean}
     applicant: {id: string, value: string}
     comment: string
+    needApprovalSupplier: boolean
+    commentStatus: string
+    orderDays: number
 }
 
 export type TableScheduleAppPropsType = {
@@ -329,8 +337,10 @@ export type TableScheduleAppPropsType = {
     openNotCommon: () => void
     openCommon: () => void
     scheduleApplicationEditData: (sdApplicationId: string, applicationNumber: number, comment: string) => void
-    scheduleApplicationInfo: (sdApplicationId: string, applicationNumber: number) => void
+    scheduleApplicationInfo: (sdApplicationId: string, applicationNumber: number, statusTag: any) => void
     sendSheduleApplication: (sdApplicationId: string) => void
+    setNeedApprovalSupplier: (needApprovalSupplier: boolean) => void
+    deleteSheduleApplication: (sdApplicationId: string) => void
 
 }
 
@@ -404,6 +414,7 @@ export type ScheduleInitialModalContentType = {
     dayDelivery: string[]
     weekendsDelivery: string[]
     dateFrom: Moment
+    orderDays: number
 }
 
 export type ScheduleApplicationDataAddApiType = {
@@ -419,7 +430,9 @@ export type ScheduleApplicationDataAddApiType = {
     dayDelivery: string,
     weekendsDelivery: string,
     comment: string,
-    dateFrom: string
+    dateFrom: string,
+    orderDays: number
+    
 }
 
 export type ScheduleApplicationAddApiType = {
@@ -427,11 +440,17 @@ export type ScheduleApplicationAddApiType = {
     newData: ScheduleApplicationDataAddApiType,
     supplierCode: string
     sdApplicationId: string
-    applicantUuid: string | null
+    userUuid: string | null
 }
 
 export type ScheduleApplicationSendApiType = {
     sdApplicationId: string
+    userUuid: string| null
+}
+
+export type ScheduleApplicationDeleteApiType = {
+    sdApplicationId: string
+    userUuid: string| null
 }
 
 export enum NotCompareWithInitial{
@@ -483,6 +502,7 @@ export type ScheduleTableApplicationInfoType = {
     dayDelivery: JSX.Element
     weekendsDelivery: JSX.Element
     tempMode: JSX.Element
+    orderDays: JSX.Element
 }
 
 export type ApplicationsInfoFormPropsType = {

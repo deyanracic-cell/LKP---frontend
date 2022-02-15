@@ -19,7 +19,7 @@ export const ServicesMenu: React.FC<IMenu> = (props: IMenu) => {
                     {menuItems.map(({ key, link, title, icon }) => (
                         <Menu.Item
                             key={key}
-                            icon={React.createElement(icon, {className: 'iconMenu'})}
+                            icon={React.createElement(icon, {className:  key === 'main' ? 'iconMenu iconMenuAnt': 'iconMenu'})}
                         >
                             <NavLink to={link} 
                             isActive={() => locationPath === link}

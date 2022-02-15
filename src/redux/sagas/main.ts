@@ -1,3 +1,4 @@
+import { message } from "antd"
 import { put, takeLatest } from "redux-saga/effects"
 import {mainActions, MainActionsType, MAIN_ACTIONS} from "redux/actions"
 
@@ -6,7 +7,7 @@ function* HomeWorker(action: MainActionsType){
     try {
         yield put(mainActions.initializeApp(''))
     } catch(e) {  
-        alert(`Error: ${e.message}`) 
+        message.error(`Error: ${e.message}`) 
     }
 }
 

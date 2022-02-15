@@ -97,6 +97,13 @@ export default function ModalInfoApplicationComponent(props: ModalInfoApplicatio
                 // width: 100,
             },
             {
+                title: <span>Кол-во дней <br/>до заказа</span>,
+                dataIndex: 'orderDays',
+                key: 'orderDays',
+                align: 'left',
+                // width: 110,
+            },
+            {
                 title: <span>Дни <br/> поставки</span>,
                 dataIndex: 'dayDelivery',
                 key: 'dayDelivery',
@@ -125,7 +132,7 @@ export default function ModalInfoApplicationComponent(props: ModalInfoApplicatio
             keyboard={false}
             maskClosable={false}
             getContainer={false}
-            title={props.title}
+            title={props.title} 
             visible={props.visible}
             onCancel={closeModal}
             footer={

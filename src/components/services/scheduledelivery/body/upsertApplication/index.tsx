@@ -7,6 +7,7 @@ import { ReactComponent as ButtonCancelWhiteIcon } from 'icons/button_cancel_whi
 import locale from 'antd/es/date-picker/locale/ru_RU'
 import { arrWeeksDay } from 'modules/weeksday'
 import { Fragment } from 'react'
+import moment, { Moment } from 'moment'
 
 const { Option } = Select
 const { TextArea } = Input
@@ -262,6 +263,9 @@ export default function ModalChangeApplicationForm(props: ModalChangeApplication
                             size="small"
                             style={{width: '100%'}}
                             locale={locale}
+                            disabledDate={(currentDate: Moment) => {
+                                return currentDate && currentDate < moment().startOf('day');
+                            }}
                             />
                 </Form.Item>
 
@@ -328,14 +332,13 @@ export default function ModalChangeApplicationForm(props: ModalChangeApplication
                             locale={locale}
                             />
                 </Form.Item>
-                {/* <Form.Item
-                    name="countDaysDelivery"
-                    label="Срок поставки, дн"
+                <Form.Item
+                    name="orderDays"
+                    label="Заказ"
                     rules={[{ required: true, message: '' }]}
                 >
-                    <Input placeholder="" type="number"
-                    />
-                </Form.Item> */}
+                    <Input type="number" min="1" addonBefore="за" addonAfter="день"/>                    
+                </Form.Item>
                 <Form.Item
                     name="dayDelivery"
                     label="Дни поставки"

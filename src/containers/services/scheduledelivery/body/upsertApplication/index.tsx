@@ -188,7 +188,9 @@ export function ModalChangeApplicationContainer (props: ModalChangeApplicationCo
                 dayDelivery: '',
                 weekendsDelivery: '',
                 comment: '',
-                dateFrom: ''
+                dateFrom: '',
+                orderDays: 0 
+                
             }
             let newDataObj: ScheduleApplicationDataAddApiType = {...data}
             let oldDataObj: ScheduleApplicationDataAddApiType = {...data}
@@ -202,7 +204,7 @@ export function ModalChangeApplicationContainer (props: ModalChangeApplicationCo
             newDataObj.weekendsOrder = values.weekendsOrder.join(",")
             newDataObj.timeOrder = values.timeOrder.format('HH:MM:SS')
             newDataObj.sending = values.sending
-            // newDataObj.countDaysDelivery = values.countDaysDelivery
+            newDataObj.orderDays = values.orderDays
             newDataObj.dayDelivery = values.dayDelivery.join(",")
             newDataObj.weekendsDelivery = values.weekendsDelivery.join(",")
             newDataObj.comment = values.comment ? values.comment  : ''
@@ -217,7 +219,7 @@ export function ModalChangeApplicationContainer (props: ModalChangeApplicationCo
                 oldDataObj.weekendsOrder = props.initialModalValue.weekendsOrder.join(",")
                 oldDataObj.timeOrder = props.initialModalValue.timeOrder ? props.initialModalValue.timeOrder.format('HH:MM:SS') : ''
                 oldDataObj.sending = props.initialModalValue.sending
-                // oldDataObj.countDaysDelivery = props.initialModalValue.countDaysDelivery
+                oldDataObj.orderDays = props.initialModalValue.orderDays
                 oldDataObj.dayDelivery = props.initialModalValue.dayDelivery.join(",")
                 oldDataObj.weekendsDelivery = props.initialModalValue.weekendsDelivery.join(",")
 
@@ -229,7 +231,7 @@ export function ModalChangeApplicationContainer (props: ModalChangeApplicationCo
                 newData: {...newDataObj},
                 supplierCode: props.currentSupplier.id,
                 sdApplicationId: props.sdApplicationId ? props.sdApplicationId : '',
-                applicantUuid: currentUser.uuid
+                userUuid: currentUser.uuid
             }
     
             addScheduleApplicationPerformFetch({

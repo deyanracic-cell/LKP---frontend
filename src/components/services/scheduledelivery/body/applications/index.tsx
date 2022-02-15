@@ -7,8 +7,8 @@ import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { ConfigProvider } from 'antd'
 import locale from 'antd/es/date-picker/locale/ru_RU'
 import { Fragment } from 'react'
-import { LoadingOutlined, EditOutlined, SendOutlined} from '@ant-design/icons'
-import { COLOR_GREEN_BUTTON, COLOR_PRIMARY_BUTTON, } from 'const/constants'
+import { LoadingOutlined, EditOutlined, SendOutlined, DeleteOutlined} from '@ant-design/icons'
+import { COLOR_GREEN_BUTTON, COLOR_PRIMARY_BUTTON, COLOR_RED_BUTTON, } from 'const/constants'
 
 function TableScheduleApplication(props: TableScheduleAppPropsType) {
     const { Option } = Select;
@@ -28,8 +28,10 @@ function TableScheduleApplication(props: TableScheduleAppPropsType) {
                     onClick={() => {
                         props.scheduleApplicationInfo(
                             record.sdApplicationId,
-                            record.number
+                            record.number,
+                            <Tooltip placement="topLeft" title={record.commentStatus}><Tag className={record.status.class}>{record.status.value}</Tag></Tooltip>
                         )
+                        props.setNeedApprovalSupplier(record.needApprovalSupplier)
                     }}>Заявка №{number}</Button>
                 },
                 ...props.getColumnSearchProps('name', 'Заявок'),
@@ -71,8 +73,8 @@ function TableScheduleApplication(props: TableScheduleAppPropsType) {
                 dataIndex: 'status',
                 key: 'status',
                 align: 'left',
-                render: (status:ScheduleTableStatusType) => {
-                    return <Tag className={status.class}>{status.value}</Tag>
+                render: (status:ScheduleTableStatusType, record: ScheduleTableApplicationType) => {
+                    return <Tooltip placement="topLeft" title={record.commentStatus}><Tag className={status.class}>{status.value}</Tag></Tooltip>
                 },
             },
             {
@@ -100,6 +102,8 @@ function TableScheduleApplication(props: TableScheduleAppPropsType) {
                 dataIndex: 'comment',
                 key: 'comment',
                 align: 'left',
+                sorter: (a:ScheduleTableApplicationType, b:ScheduleTableApplicationType) =>a.comment.localeCompare(b.comment),
+                ...props.getColumnSearchProps('comment', 'по комментарию'),
             },
             {
                 title: '',
@@ -107,7 +111,7 @@ function TableScheduleApplication(props: TableScheduleAppPropsType) {
                 key: 'status',
                 align: 'left',
                 fixed: 'right',
-                width: 100,
+                width: 150,
                 render: (status:ScheduleTableStatusType, record: ScheduleTableApplicationType) => {
                     return <Fragment>
                         {status.editable ? 
@@ -149,6 +153,29 @@ function TableScheduleApplication(props: TableScheduleAppPropsType) {
                                     className="button-action"
                                     icon={<SendOutlined />}
                                     style={{backgroundColor: COLOR_PRIMARY_BUTTON, color: 'white'}}
+                                    // ghost={true}
+                                    shape="circle"
+                                />
+                            </Popconfirm>
+                            </Tooltip>  
+                            <Tooltip
+                            title=""
+                            // key={status.value}
+                            >
+                            <Popconfirm
+                                title="Удалить заявку?"
+                                okText="Да"
+                                cancelText="Отмена"
+                                onConfirm={() => {
+                                    props.deleteSheduleApplication(
+                                        record.sdApplicationId
+                                    )
+                                }}
+                            >
+                                <Button 
+                                    className="button-action"
+                                    icon={<DeleteOutlined />}
+                                    style={{backgroundColor: COLOR_RED_BUTTON, color: 'white'}}
                                     // ghost={true}
                                     shape="circle"
                                 />

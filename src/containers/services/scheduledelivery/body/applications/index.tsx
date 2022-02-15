@@ -1,8 +1,8 @@
 import { useEffect, useState, useRef, Fragment } from 'react'
-import {AvailableShops, DateType, ICity, IFormat, ScheduleApplicationContainerPropsType, ScheduleApplicationDataApiType, ScheduleApplicationDataChgApprovalApiType, ScheduleInitialModalContentType, ScheduleTableApplicationContentApiType, ScheduleTableApplicationInfoType, ScheduleTableApplicationType, ScheduleTableConditionsContentApiType } from 'types'
+import {AvailableShops, DateType, ICity, IFormat, ScheduleApplicationContainerPropsType, ScheduleApplicationDataApiType, ScheduleApplicationDataChgApprovalApiType, ScheduleApplicationDeleteApiType, ScheduleInitialModalContentType, ScheduleTableApplicationContentApiType, ScheduleTableApplicationInfoType, ScheduleTableApplicationType, ScheduleTableConditionsContentApiType } from 'types'
 import TableScheduleApplication from 'components/services/scheduledelivery/body/applications'
 import { checkFetchResponse, openNotification } from 'modules/common';
-import { SCHEDULE_APPLICATIONS_FROM, SCHEDULE_APPLICATIONS_STATUS, SCHEDULE_APPLICATIONS_TABLE, SCHEDULE_APPLICATION_CHANGE_APPROVAL, SCHEDULE_APPLICATION_DATA, SCHEDULE_APPLICATION_INFO_DATA } from 'modules/endpoints';
+import { SCHEDULE_APPLICATIONS_FROM, SCHEDULE_APPLICATIONS_STATUS, SCHEDULE_APPLICATIONS_TABLE, SCHEDULE_APPLICATION_CHANGE_APPROVAL, SCHEDULE_APPLICATION_DATA, SCHEDULE_APPLICATION_DELETE, SCHEDULE_APPLICATION_INFO_DATA } from 'modules/endpoints';
 import { useFetch } from 'hooks';
 import moment from 'moment';
 import ModalInfoApplicationComponent from 'components/services/scheduledelivery/body/applications/info';
@@ -41,7 +41,7 @@ export function ScheduleApplicationContainer (
     const [spinFrom, setSpinFrom] = useState(true) 
 
     const [visibleModalInfo, setVisibleModalInfo] = useState(false)
-    const [titleInfoModal, setTitleInfoModal] = useState('')
+    const [titleInfoModal, setTitleInfoModal] = useState(false as any)
     const [sdApplicantId, setSdApplicantId] = useState('')
     const [infoModal, setInfoModal] = useState([] as ScheduleTableApplicationInfoType[] | [])
      
@@ -50,7 +50,9 @@ export function ScheduleApplicationContainer (
     const [approval, setApproval] = useState(false)    
     const [loadingChangeApproval, setLoadingChangeApproval] = useState(false)    
     const [form] = Form.useForm()
+    const [modalStatusTeg, setModalStatusTeg] = useState(false)    
 
+    
     const {
         response: scheduleApplicationsResponse,
         performFetch: scheduleApplicationsPerformFetch,
@@ -138,7 +140,8 @@ export function ScheduleApplicationContainer (
         if (props.sdApplicationIdUpdateTbl !== ''){
             setLoading(true)
             scheduleApplicationDataPerformFetch({
-                parameters: [props.currentSupplier.id, props.sdApplicationIdUpdateTbl],
+                //@ts-ignore
+                parameters: [props.currentSupplier.id, props.user.uuid,  props.sdApplicationIdUpdateTbl],
             })  
             props.setSdApplicationIdUpdateTbl('')          
         }
@@ -192,9 +195,10 @@ export function ScheduleApplicationContainer (
         props.setVisibleModalChg(true)
     }
     
-    const scheduleApplicationInfo = (sdApplicationId: string, applicationNumber: number) => {
+    const scheduleApplicationInfo = (sdApplicationId: string, applicationNumber: number, statusTag: any) => {
         setLoadingInfoModal(true)
-        setTitleInfoModal('Заявка №'+applicationNumber)
+        setTitleInfoModal(<span>Заявка № {applicationNumber} {statusTag}</span>)
+        setModalStatusTeg(statusTag)
         setVisibleModalInfo(true)
         scheduleApplicationInfoDataPerformFetch({
             parameters: [sdApplicationId],
@@ -225,7 +229,7 @@ export function ScheduleApplicationContainer (
             sending: row.sending.id,
             weekendsOrder: row.weekendsOrder.split(', '),
             timeOrder: row.timeOrder !== '' ? moment(row.timeOrder, 'HH:mm:ss') : null,
-            // countDaysDelivery: row.countDaysDelivery,
+            orderDays: row.orderDays,
             dayDelivery: row.dayDelivery.split(', '),
             weekendsDelivery: row.weekendsDelivery.split(', '),
             dateFrom: row.dateFrom && row.dateFrom !== '' ? moment(row.dateFrom) : null,
@@ -320,6 +324,7 @@ export function ScheduleApplicationContainer (
                 waresGroups: <Fragment>{data.oldData.waresGroups.map((params) => <span>{params.value}<br/></span> )}</Fragment>,
                 producers: <Fragment>{data.oldData.producers.map((params) => <span>{params.value}<br/></span> )}</Fragment>,
                 periodicity: <Fragment>{data.oldData.periodicity.name}</Fragment>,
+                orderDays: <Fragment>{data.oldData.orderDays}</Fragment>,
                 weekendsOrder: <Fragment>{data.oldData.weekendsOrder}</Fragment>,
                 timeOrder: <Fragment>{data.oldData.timeOrder}</Fragment>,
                 sending: <Fragment>{data.oldData.sending.value}</Fragment>,
@@ -337,6 +342,7 @@ export function ScheduleApplicationContainer (
             waresGroups: differentData(data.newData.waresGroups.map((params) => params.value), oldDataNotEmpty ? data.oldData.waresGroups.map((params) => params.value) : []),
             producers: differentData(data.newData.producers.map((params) => params.value), oldDataNotEmpty ? data.oldData.producers.map((params) => params.value) : []),
             periodicity: differentData(data.newData.periodicity.name, oldDataNotEmpty ? data.oldData.periodicity.name : ''),
+            orderDays: differentData(data.newData.orderDays, oldDataNotEmpty ? data.oldData.orderDays : ''),
             weekendsOrder: differentData(data.newData.weekendsOrder.split(', '), oldDataNotEmpty ? data.oldData.weekendsOrder.split(', ') : []),
             timeOrder: differentData(data.newData.timeOrder, oldDataNotEmpty ? data.oldData.timeOrder: ''),
             sending: differentData(data.newData.sending.value, oldDataNotEmpty ? data.oldData.sending.value : ''),
@@ -359,7 +365,7 @@ export function ScheduleApplicationContainer (
         if (checkResult.data === undefined) return
         const result = checkResult.data as ScheduleApplicationDataApiType
         setInfoModal(getContentInfoModal(result))
-        setNeedApprovalSupplier(result.newData.needApprovalSupplier)
+        // setNeedApprovalSupplier(result.newData.needApprovalSupplier)
         setSdApplicantId(result.sdApplicationId)
         setLoadingInfoModal(false)
     }, [scheduleApplicationInfoDataResponse])
@@ -372,6 +378,7 @@ export function ScheduleApplicationContainer (
             setLoading(true)
             scheduleApplicationsPerformFetch({
                 parameters: [props.user.currentSupplier.id, 
+                             props.user.uuid,
                              newStartDate.moment.format('DD.MM.YYYY'), newEndDate.moment.format('DD.MM.YYYY'), 
                              props.stateSchedule.checkShops.map((param) => (param.id)).join(','),
                              statusParamsValue, fromParamsValue
@@ -407,7 +414,10 @@ export function ScheduleApplicationContainer (
                 applicant: element.applicant.value,
                 comment: element.comment,
                 statusClass: statusClass(element.status.id),
-                sdApplicationId: element.id
+                sdApplicationId: element.id,
+                needApprovalSupplier: element.needApprovalSupplier,
+                commentStatus: element.commentStatus,
+                orderDays: element.orderDays
             }
             tableContent.push(obj)
         })
@@ -515,6 +525,50 @@ export function ScheduleApplicationContainer (
         } 
     }
 
+    
+
+    
+    const {
+        response: deleteScheduleApplicationResponse,
+        performFetch: deleteScheduleApplicationPerformFetch,
+    } = useFetch(SCHEDULE_APPLICATION_DELETE)
+    
+    useEffect(() => {
+        const checkResult = checkFetchResponse(deleteScheduleApplicationResponse)
+        if (checkResult.loading) return
+        if (checkResult.error) {
+            message.error('Ошибка при удалении заявки на изменение графика: ' + checkResult.message, 4)
+            setLoading(false)
+            return
+        }
+        if (checkResult.data === undefined) return
+        
+        let newTableContent = [...tableContent]
+            let index = tableContent.findIndex((el: ScheduleTableApplicationType) => el.key === checkResult.data.id)
+            if (index >=0){
+                newTableContent.splice(index,1)                
+                //@ts-ignore
+                setTableContent(newTableContent)
+            }
+        setLoading(false)
+        message.success('Заявка удалена!', 4)
+    }, [deleteScheduleApplicationResponse])
+    
+
+    const deleteSheduleApplication = (sdApplicationId: string) => {
+        setLoading(true)
+        deleteScheduleApplicationPerformFetch({
+            parameters: [],
+            data: {
+                app: {
+                    sdApplicationId: sdApplicationId,
+                    userUuid: props.user.uuid
+
+                } as ScheduleApplicationDeleteApiType,
+            },
+        })
+    }
+
     return (
         <Fragment>  
             <TableScheduleApplication
@@ -538,6 +592,8 @@ export function ScheduleApplicationContainer (
                 scheduleApplicationEditData={scheduleApplicationEditData}
                 scheduleApplicationInfo={scheduleApplicationInfo}
                 sendSheduleApplication={props.sendSheduleApplication}
+                setNeedApprovalSupplier={setNeedApprovalSupplier}
+                deleteSheduleApplication={deleteSheduleApplication}
             />
             <ModalInfoApplicationComponent 
                 visible={visibleModalInfo}

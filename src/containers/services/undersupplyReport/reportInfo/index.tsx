@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
 import { UNDERSUPPLY_REPORT } from 'modules/endpoints'
@@ -13,8 +13,7 @@ function UndersupplyReportContainer() {
     const currentSupplier = useSelector(
         (state: IRootState) => state.user.currentSupplier
     )
-    const [undersupplyInfo, setUndersupplyInfo] = useState({})
-    const [loading, setLoading] = useState(false)
+    const [undersupplyInfo, setUndersupplyInfo] = useState([])
 
     const {
         response: undersupplyInformationResponse,
@@ -24,35 +23,39 @@ function UndersupplyReportContainer() {
     
     const [newStartDate, setNewStartDate] = useState(emptyDate as DateType)
     const [newEndDate, setNewEndDate] = useState(emptyDate as DateType)
+    const gridRef = useRef();
 
 
     useEffect(() => {
         const checkResult = checkFetchResponse(undersupplyInformationResponse)
         if (checkResult.loading) return
         if (checkResult.error) {
-            setLoading(false)
+            //@ts-ignore
+            gridRef.current.api.hideOverlay();
             openNotification('error', 'Ошибка', checkResult.message)
             return
         }
         if (checkResult.data === undefined) return
-        setUndersupplyInfo(checkResult.data)        
-        setLoading(false)
+        setUndersupplyInfo(checkResult.data)       
+        //@ts-ignore
+        gridRef.current.api.hideOverlay();
     }, [undersupplyInformationResponse])
 
 
     const refreshTableContent = () => {
         if (newStartDate === emptyDate || newStartDate === emptyDate){   
-            setUndersupplyInfo({})         
+            setUndersupplyInfo([])         
             openNotification('error', 'Ошибка', 'Выберите период!')
             return
         }
         else if (currentSupplier.id === '') {         
-            setUndersupplyInfo({})  
+            setUndersupplyInfo([])  
             openNotification('error', 'Ошибка', 'Не настроен поставщик!')   
             return         
         } 
         else {
-            setLoading(true)
+            //@ts-ignore
+            gridRef.current.api.showLoadingOverlay();
             undersupplyInformationPerformFetch({
                 parameters: [currentSupplier.id + '?start='+newStartDate.moment.format('YYYY-MM-DD')+'&end='+newEndDate.moment.format('YYYY-MM-DD')],
                 // parameters: [currentSupplier.id + '?start=2021-07-19&end=2021-08-19'],
@@ -68,20 +71,18 @@ function UndersupplyReportContainer() {
             setNewStartDate({ moment: date[0], dateString: dateString[0] })
             setNewEndDate({ moment: date[1], dateString: dateString[1] })
         }
-    }
-
+    }    
 
     return (        
-        <Fragment>
+        <div className="div-common" style={{height: '100%'}}>
             <PageHeaderReportSupplierForm 
                 refreshTableContent={refreshTableContent}
                 datePickerOnChangeHandler={datePickerOnChangeHandler}
             />
-
             {currentSupplier.value &&  (
-                <UndersupplyInfoForm data={undersupplyInfo} loading={loading} />
+                <UndersupplyInfoForm data={undersupplyInfo} gridRef={gridRef} />
             )}
-        </Fragment>
+        </div>
     )
 }
 
