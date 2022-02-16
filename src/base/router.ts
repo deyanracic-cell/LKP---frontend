@@ -43,6 +43,9 @@ export const authorizedServices = (roles: string[])  => {
             icon: UndersupplyIcon,
             title: 'Уровень сервиса'
         });
+    }
+    
+    if (roles.indexOf('supplier-schedule_delivery') > -1) {
         arr.set(Services.scheduleDelivery,{
             exact: true,
             path: '/services/scheduleDelivery',
