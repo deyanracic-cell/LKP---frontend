@@ -48,7 +48,7 @@
 }
 
 .ant-carousel .slick-dots li button {
-    background: lightgray;
+    background: #a1a1a1;
     height: 5px;
     border-radius: 50%/10%;
     position: relative;
@@ -60,7 +60,7 @@
 } */
 
 .ant-carousel .slick-dots li.slick-active button {
-    background: lightgray;
+    background: #a1a1a1;
     height: 5px;
     border-radius: 50%/10%;
     position: relative;
