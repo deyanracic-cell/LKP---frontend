@@ -12,7 +12,7 @@ type FetchParametersType = {
 export const useFetch = (endpoint: string) => {
     const dispatch = useDispatch()
     const apiState = useSelector(selectApiState, shallowEqual)
-    console.log(endpoint)
+    // console.log(endpoint)
     const performFetch = useCallback(
         (data: FetchParametersType = {}) => {
             dispatch(apiActions.fetch(endpoint, data))
@@ -25,7 +25,7 @@ export const useFetch = (endpoint: string) => {
         [apiState, endpoint]
     )
 
-    console.log({ response, performFetch })
+    // console.log({ response, performFetch })
 
     // endpoint = endpoint.substring(1)
     // console.log(endpoint)

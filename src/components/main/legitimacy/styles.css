@@ -47,25 +47,6 @@
     text-decoration: underline;
 }
 
-.ant-carousel .slick-dots li button {
-    background: lightgray;
-    height: 5px;
-    border-radius: 50%/10%;
-    position: relative;
-}
-
-/* .ant-carousel {
-    width: 750px;
-    min-width: 750px;
-} */
-
-.ant-carousel .slick-dots li.slick-active button {
-    background: lightgray;
-    height: 5px;
-    border-radius: 50%/10%;
-    position: relative;
-}
-
 .banner h4 {
     font-size: 15px;
     font-family: var(--BASE_FONT);
