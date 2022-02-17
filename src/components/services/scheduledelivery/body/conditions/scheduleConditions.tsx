@@ -51,7 +51,7 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
                 key: 'arrShops',
                 align: 'left',
                 fixed: 'left',
-                width: 150,
+                width: 350,
                 render: (arrShops:string[]) => {   
                     return<span>
                         {arrShops.map((i:string) => 
