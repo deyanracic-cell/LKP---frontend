@@ -20,7 +20,7 @@ function ServicesList(props: Props) {
                     <tr>
                         {authServices.has(Services.supplierUndersupply) ?                          
                         <td>
-                            {' '}
+                            {/* {' '} */}
                             <table cellPadding={3}>
                                 <thead>
                                     <tr>
@@ -44,7 +44,7 @@ function ServicesList(props: Props) {
                         : ''}
                         {authServices.has(Services.scheduleDelivery) ?                          
                         <td>
-                            {' '}
+                            {/* {' '} */}
                             <table cellPadding={3}>
                                 <thead>
                                     <tr>
