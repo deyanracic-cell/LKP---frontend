@@ -12,9 +12,10 @@ export const ModalLegitimacy: React.FC = () => {
     const visibleModal = useSelector(
         (state: IRootState) => state.app.ModalLegitimacy
     )
-    const chk = new Array()
-    const pln = new Array()
+    const chk: never[] = []
+    const pln: { value: never; label: JSX.Element }[] = []
     userState.objLegitimacy.map(({ id, innerHTML, check }) => (
+        // eslint-disable-next-line no-sequences
         check === true ? chk.push(id) : null,
         pln.push({value: id, label: <div dangerouslySetInnerHTML={{ __html:innerHTML}}></div>
         }) 

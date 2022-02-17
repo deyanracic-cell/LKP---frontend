@@ -1,5 +1,3 @@
-import React from 'react'
-import { MainInfoContainer } from 'containers/main/info'
 import { BannersContainer } from 'containers/main/banners'
 import { LegitimacyContainer } from 'containers/main/legitimacy'
 import PenaltyInfoContainer from 'containers/services/undersupply/penaltyInfo'
@@ -9,6 +7,8 @@ import { Col, Row } from 'antd'
 import { MARGIN_MAIN } from 'const/constants'
 import './styles.css'
 import ScheduleApplicationsInfoContainer from 'containers/services/scheduledelivery/applicationsInfo'
+import { Services } from 'base/router'
+import ContainerHasAccess from 'containers/main/hasAccess'
 
 export default function MainPage() {
     return (
@@ -32,10 +32,10 @@ export default function MainPage() {
                     <MainInfoContainer />
                 </Col> */}
                 <Col flex={"auto"}>
-                <PenaltyInfoContainer />
+                    <ContainerHasAccess service={Services.penaltyregistry} component={PenaltyInfoContainer} />
                 </Col>
                 <Col flex={"auto"}>
-                <ScheduleApplicationsInfoContainer />
+                    <ContainerHasAccess service={Services.scheduleDelivery} component={ScheduleApplicationsInfoContainer} />
                 </Col>
                 <Col flex={21}>
                 </Col>

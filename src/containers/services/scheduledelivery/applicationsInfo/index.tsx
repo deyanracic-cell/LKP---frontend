@@ -57,7 +57,7 @@ function ScheduleApplicationsInfoContainer() {
     let authServices = authorizedServices(user.roles)
     return (
         <Fragment>
-            {user.currentSupplier.value && authServices.has(Services.scheduleDelivery)  && (
+            {user.currentSupplier.value && (
                 <ApplicationsInfoForm 
                 applicationsInfo={applicationInfo} 
                 loading={loading}

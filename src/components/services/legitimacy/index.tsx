@@ -32,7 +32,7 @@ export default function LegitimacyComponent(props: LegatimacyModalProps) {
           width={'80%'}
           closable={false}
           footer={[
-            <Checkbox indeterminate={props.indeterminate} onChange={props.onCheckAllChange} checked={props.checkAll}>
+            <Checkbox key="all" indeterminate={props.indeterminate} onChange={props.onCheckAllChange} checked={props.checkAll}>
                 Выбрать все пункты
             </Checkbox>,
             <Button key="submit" type="primary" onClick={props.onSubmit}  
@@ -41,7 +41,7 @@ export default function LegitimacyComponent(props: LegatimacyModalProps) {
             >
               Подтвердить
             </Button>,
-            <Button key="submit" type="primary" onClick={() => props.setVisibleModal(false)}
+            <Button key="cancel" type="primary" onClick={() => props.setVisibleModal(false)}
             disabled={!props.reCapthca}
             title={!props.reCapthca ? 'Подтвердите, что вы не робот' : ''}
             >
