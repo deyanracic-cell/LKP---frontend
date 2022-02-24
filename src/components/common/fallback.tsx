@@ -5,9 +5,9 @@ import './styles.css';
 
  let Fallback: React.FC = () => {
     return (
-        <div className="router-lazy-spin">
-            <Spin tip="Загрузка..." />
-        </div>
+            <Spin size="large" tip="Загрузка..." >
+                <div className='router-lazy-spin'></div>
+            </Spin>
     )
 }
 
