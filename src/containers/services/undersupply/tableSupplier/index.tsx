@@ -25,12 +25,12 @@ import ParametersTableSupplierContainer from '../parametersTableSupplier'
 
 function TableSupplierContainer() {
     const dispatch = useDispatch()
-    const userCurrentSupplier = useSelector(
+    const currentSupplier = useSelector(
         (state: IRootState) => state.user.currentSupplier
     )
-    const currentSupplier = useSelector(
-        (state: IRootState) => state.undersupply.currentSupplier
-    )
+    // const currentSupplier = useSelector(
+    //     (state: IRootState) => state.undersupply.currentSupplier
+    // )
     const user = useSelector(
         (state: IRootState) => state.user
     )
@@ -69,7 +69,7 @@ function TableSupplierContainer() {
     useEffect(() => {
         // TODO: перенести получение (помещение в редакс) магазинов во что-нибудь "общее"
         dispatch(commonActions.getShops())
-        dispatch(undersupplyActions.changeCurrentSupplier(userCurrentSupplier))
+        // dispatch(undersupplyActions.changeCurrentSupplier(userCurrentSupplier))
         dispatch(undersupplyActions.getReasons())
         dispatch(
             undersupplyActions.changeStatus({
