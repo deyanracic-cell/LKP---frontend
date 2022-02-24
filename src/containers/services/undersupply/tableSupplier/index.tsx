@@ -1,4 +1,4 @@
-import React, { useState, useEffect, Fragment } from 'react'
+import { useState, useEffect, Fragment } from 'react'
 import 'antd/dist/antd.css'
 import {
     UndersupplyTableContentType,
@@ -22,8 +22,6 @@ import { checkFetchResponse, openNotification } from 'modules/common'
 import PageHeaderTableSupplierContainer from '../pageHeaderTableSupplier'
 import ParametersTableSupplierContainer from '../parametersTableSupplier'
 
-// @ts-ignore
-// import Highlighter from 'react-highlight-words'
 
 function TableSupplierContainer() {
     const dispatch = useDispatch()
@@ -106,7 +104,7 @@ function TableSupplierContainer() {
         } else {
             setActionComposition(['accept', 'reject', 'investigation'])
         }
-    }, [tableContent]) // status.id
+    }, [status.id, tableContent]) // status.id
 
     useEffect(() => {
         const checkResult = checkFetchResponse(batchParametersResponse)
@@ -199,13 +197,10 @@ function TableSupplierContainer() {
         switch (actionType) {
             case 'accept':
                 return 'confirmedBySupplier'
-                break
             case 'reject':
                 return 'notConfirmed'
-                break
             case 'investigation':
                 return 'investigation'
-                break
             default:
                 return ''
         }

@@ -15,8 +15,8 @@ const { TabPane } = Tabs;
 export function TabsScheduleDeliveryContainer (
     props: TabsScheduleDeliveryContainerPropsType
     ) {
-    const [searchText, setSearchText] = useState('')
-    const [searchedColumn, setSearchedColumn] = useState('') 
+    // const [searchText, setSearchText] = useState('')
+    // const [searchedColumn, setSearchedColumn] = useState('') 
     const [visibleModalChg, setVisibleModalChg] = useState(false)      
     const [initialModalValue, setInitialModalValue] = useState(null as ScheduleInitialModalContentType | null)   
     const [newModalValue, setNewModalValue] = useState(null as ScheduleInitialModalContentType | null)   
@@ -47,8 +47,8 @@ export function TabsScheduleDeliveryContainer (
         dataIndex: string
     ) => {
         confirm()
-        setSearchText(selectedKeys[0])
-        setSearchedColumn(dataIndex)
+        // setSearchText(selectedKeys[0])
+        // setSearchedColumn(dataIndex)
     }
 
     const handleReset = (
@@ -56,7 +56,7 @@ export function TabsScheduleDeliveryContainer (
         confirm: () => void) => {
         clearFilters()
         confirm()
-        setSearchText('')
+        // setSearchText('')
     }   
 
     const getHeightSCroll = () =>{
@@ -207,8 +207,8 @@ export function TabsScheduleDeliveryContainer (
 
 
     return (        
-            <Tabs defaultActiveKey="1">
-                <TabPane tab="ГРАФИК" key="1">
+            <Tabs defaultActiveKey={props.activeTab} onChange={(key: string)=> {props.setActiveTab(key)}}>
+                <TabPane tab="ГРАФИК" key="schedule">
                     <div style={{ maxHeight:scroll, overflowY: "auto", overflowX: "hidden" }}>
                     <TableScheduleFormContainer
                         getColumnSearchProps={getColumnSearchProps}
@@ -218,7 +218,7 @@ export function TabsScheduleDeliveryContainer (
                     />
                     </div>
                 </TabPane>
-                <TabPane tab="УСЛОВИЯ" key="2">
+                <TabPane tab="УСЛОВИЯ" key="conditions">
                     <div style={{ maxHeight: scroll, overflowY: "auto"}}>
                     <TableScheduleConditionsContainer
                         getColumnSearchProps={getColumnSearchProps}
@@ -228,7 +228,7 @@ export function TabsScheduleDeliveryContainer (
                     />
                     </div>
                 </TabPane>
-                <TabPane tab="ЗАЯВКИ" key="3">
+                <TabPane tab="ЗАЯВКИ" key="applications">
                     <div style={{ maxHeight: scroll, overflowY: "auto", overflowX: "hidden" }}>
                     <ScheduleApplicationContainer
                         getColumnSearchProps={getColumnSearchProps}

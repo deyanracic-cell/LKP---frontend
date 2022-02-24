@@ -13,6 +13,9 @@ export const SCHEDULE_AVAILABLE_SENDING = `${API_VERSION}/schedule_delivery/avai
 export const SCHEDULE_APPLICATIONS_INFORMATION_SUPPLIER = `${API_VERSION}/schedule_delivery/applications/statistics/supplier`
 export const SCHEDULE_APPLICATION_CHANGE_APPROVAL = `${API_VERSION}/schedule_delivery/application_change_approval`
 export const SCHEDULE_APPLICATION_DELETE = `${API_VERSION}/schedule_delivery/application_delete`
+export const SCHEDULE_EXCEL_DOWNLOAD = `${API_VERSION}/schedule_delivery/excel/comm`
+export const SCHEDULE_CONDITIONS_EXCEL_DOWNLOAD = `${API_VERSION}/schedule_delivery/excel/conditions`
+
 
 export const SCHEDULE_ENDPOINTS = {
     [SCHEDULE_DELIVERY_TABLE]: {
@@ -87,5 +90,15 @@ export const SCHEDULE_ENDPOINTS = {
         uri: SCHEDULE_APPLICATION_DELETE,
         method: 'POST',
         parameters: [],
+    },
+    [SCHEDULE_EXCEL_DOWNLOAD]: {
+        uri: SCHEDULE_EXCEL_DOWNLOAD,
+        method: 'GET',
+        parameters: ['supplierCode', 'dateFrom', 'dateTo', 'shops'],
+    },
+    [SCHEDULE_CONDITIONS_EXCEL_DOWNLOAD]: {
+        uri: SCHEDULE_CONDITIONS_EXCEL_DOWNLOAD,
+        method: 'GET',
+        parameters: ['supplierCode', 'shops'],
     },
 }

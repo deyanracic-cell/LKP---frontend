@@ -3,6 +3,7 @@ import './style.css'
 import { ReactComponent as FilterIcon } from 'icons/filter.svg'
 import { ReactComponent as RefreshIcon } from 'icons/refresh.svg'
 import { PageHeaderScheduleDeliveryFormPropsType } from 'types'
+import { ReactComponent as ExcelIcon } from 'icons/excel.svg'
 
 
 function PageHeaderScheduleDeliveryForm(
@@ -36,6 +37,24 @@ function PageHeaderScheduleDeliveryForm(
                         }}
                     />
                 </Tooltip>,
+                // <Tooltip title="Выгрузить" key="excel">
+                //     <Button
+                //             className="button-excel"
+                //             icon={<ExcelIcon />}
+                //             ghost={true}
+                //             onClick={(e) => {
+                //                 props.handleClickExcel(e)
+                //             }}
+                //             shape="circle"
+                //         ></Button>
+                // </Tooltip>,
+                // <a
+                //     key="ref"
+                //     hidden={true}
+                //     download
+                //     href="# top"
+                //     id="scheduleDownloadExcel"
+                // ></a>,
             ]}
         />
     )

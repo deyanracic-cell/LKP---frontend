@@ -48,15 +48,12 @@ export function TableScheduleFormContainer(
             props.period.endDate.moment
         ) {
             setLoadingComm(true)
-            let t = props.stateSchedule.checkShops
-                .map((param) => param.id)
-                .join(',')
             scheduleCommPerformFetch({
                 parameters: [
                     props.user.currentSupplier.id,
                     props.period.startDate.moment.format('DD.MM.YYYY'),
                     props.period.endDate.moment.format('DD.MM.YYYY'),
-                    t,
+                    props.stateSchedule.checkShops.map((param) => param.id).join(','),
                 ],
             })
         }

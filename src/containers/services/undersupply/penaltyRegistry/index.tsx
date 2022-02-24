@@ -63,8 +63,8 @@ function PenaltyRegistryContainer(props: any) {
     const [parametersVisible, setParametersVisible] = useState(false)
     const [period, setPeriod] = useState(defaultPeriod)
     const [loading, setLoading] = useState(false)
-    const [searchText, setSearchText] = useState('')
-    const [searchedColumn, setSearchedColumn] = useState('')
+    // const [searchText, setSearchText] = useState('')
+    // const [searchedColumn, setSearchedColumn] = useState('')
     const [changeProps, setChangeProps] = useState({
         recordKey: '',
         value: '',
@@ -137,7 +137,7 @@ function PenaltyRegistryContainer(props: any) {
         const index = newData.findIndex(
             (item) => changeProps.recordKey === item.key
         )
-        if (index > -1 && changeProps.value != undefined) {
+        if (index > -1 && changeProps.value !== undefined) {
             const item = newData[index]
             item.supplierSolution = changeProps.value
             newData.splice(index, 1, item)
@@ -235,13 +235,13 @@ function PenaltyRegistryContainer(props: any) {
         dataIndex: string
     ) => {
         confirm()
-        setSearchText(selectedKeys[0])
-        setSearchedColumn(dataIndex)
+        // setSearchText(selectedKeys[0])
+        // setSearchedColumn(dataIndex)
     }
 
     const handleReset = (clearFilters: () => void) => {
         clearFilters()
-        setSearchText('')
+        // setSearchText('')
     }
 
     const supplierSolutionOnChangeHandler = (

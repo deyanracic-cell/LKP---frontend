@@ -50,7 +50,7 @@ export function ScheduleApplicationContainer (
     const [approval, setApproval] = useState(false)    
     const [loadingChangeApproval, setLoadingChangeApproval] = useState(false)    
     const [form] = Form.useForm()
-    const [modalStatusTeg, setModalStatusTeg] = useState(false)    
+    // const [modalStatusTeg, setModalStatusTeg] = useState(false)    
 
     
     const {
@@ -145,7 +145,7 @@ export function ScheduleApplicationContainer (
             })  
             props.setSdApplicationIdUpdateTbl('')          
         }
-    }, [props.currentSupplier.id, props.sdApplicationIdUpdateTbl, scheduleApplicationDataPerformFetch])
+    }, [props, props.currentSupplier.id, props.sdApplicationIdUpdateTbl, scheduleApplicationDataPerformFetch])
 
     useEffect(() => {
         const checkResult = checkFetchResponse(scheduleApplicationDataResponse)
@@ -198,7 +198,7 @@ export function ScheduleApplicationContainer (
     const scheduleApplicationInfo = (sdApplicationId: string, applicationNumber: number, statusTag: any) => {
         setLoadingInfoModal(true)
         setTitleInfoModal(<span>Заявка № {applicationNumber} {statusTag}</span>)
-        setModalStatusTeg(statusTag)
+        // setModalStatusTeg(statusTag)
         setVisibleModalInfo(true)
         scheduleApplicationInfoDataPerformFetch({
             parameters: [sdApplicationId],
@@ -499,7 +499,7 @@ export function ScheduleApplicationContainer (
         form.resetFields()
         //инициируем обновление записи в таблице заявок
         props.setSdApplicationIdUpdateTbl(checkResult.data.id)
-    }, [chgApprovalScheduleApplicationResponse])
+    }, [chgApprovalScheduleApplicationResponse, form, props])
 
     const applyApproval = async() => {
         try{
@@ -554,7 +554,7 @@ export function ScheduleApplicationContainer (
             }
         setLoading(false)
         message.success('Заявка удалена!', 4)
-    }, [deleteScheduleApplicationResponse])
+    }, [deleteScheduleApplicationResponse, tableContent])
     
 
     const deleteSheduleApplication = (sdApplicationId: string) => {
