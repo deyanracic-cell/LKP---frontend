@@ -36,7 +36,7 @@ const refreshToken = async () => {
         ).data
     } catch (e) {
         // history.push('/login')
-        window.location.href = '/';
+        window.location.href = '/'
     }
     if (data) {
         lsSaveToken({ data: data })

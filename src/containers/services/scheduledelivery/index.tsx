@@ -6,6 +6,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import ParamsScheduleDeliveryContainer from './params'
 import { scheduleDeliveryActions, userActions } from 'redux/actions'
 import { TabsScheduleDeliveryContainer } from './body'
+import { Spin } from 'antd'
 
 export const ScheduleDeliveryContainer: React.FC = () => {
     const dispatch = useDispatch()   
@@ -25,11 +26,13 @@ export const ScheduleDeliveryContainer: React.FC = () => {
 
     const [formatsParamsValue, setFormatsParamsValue] = useState(false)
     const [citiesParamsValue, setCitiesParamsValue] = useState(false)
+    const [activeTab, setActiveTab] = useState('schedule')
 
     const refreshTbls = () => {
         // refreshTableScheduleCommon()
         // refreshTableScheduleConditions()
         dispatch(userActions.setCurrentSupplier(currentSupplier))
+        // dispatch(scheduleDeliveryActions.loadCheckShops(stateSchedule.checkShops))
     }
 
     useEffect(() => {
@@ -40,30 +43,35 @@ export const ScheduleDeliveryContainer: React.FC = () => {
 
     return (      
                 <div id="div-common" className="div-table">
-                    <PageHeaderScheduleDeliveryContainer
-                        setParametersVisible={setParametersVisible}
-                        refreshTbls={refreshTbls}
-                        currentSupplier={currentSupplier}
-                        period={period}
-                        user={user}
-                        stateSchedule={stateSchedule}
-                    />                    
-                    <ParamsScheduleDeliveryContainer
-                        parametersVisible={parametersVisible}
-                        setParametersVisible={setParametersVisible}
-                        formatsParamsValue={formatsParamsValue}
-                        setFormatsParamsValue={setFormatsParamsValue}
-                        citiesParamsValue={citiesParamsValue}
-                        setCitiesParamsValue={setCitiesParamsValue}
-                        period={period}
-                        stateSchedule={stateSchedule}
-                    />
-                    <TabsScheduleDeliveryContainer
-                        period={period}
-                        currentSupplier={currentSupplier}
-                        user={user}
-                        stateSchedule={stateSchedule}
-                    />
+                    <Spin size="large" spinning={stateSchedule.loading}>
+                        <PageHeaderScheduleDeliveryContainer
+                            setParametersVisible={setParametersVisible}
+                            refreshTbls={refreshTbls}
+                            currentSupplier={currentSupplier}
+                            period={period}
+                            user={user}
+                            stateSchedule={stateSchedule}
+                            activeTab={activeTab}
+                        />                    
+                        <ParamsScheduleDeliveryContainer
+                            parametersVisible={parametersVisible}
+                            setParametersVisible={setParametersVisible}
+                            formatsParamsValue={formatsParamsValue}
+                            setFormatsParamsValue={setFormatsParamsValue}
+                            citiesParamsValue={citiesParamsValue}
+                            setCitiesParamsValue={setCitiesParamsValue}
+                            period={period}
+                            stateSchedule={stateSchedule}
+                        />
+                        <TabsScheduleDeliveryContainer
+                            period={period}
+                            currentSupplier={currentSupplier}
+                            user={user}
+                            stateSchedule={stateSchedule}
+                            setActiveTab={setActiveTab}
+                            activeTab={activeTab}
+                        />
+                    </Spin>
                 </div>
     )
 }

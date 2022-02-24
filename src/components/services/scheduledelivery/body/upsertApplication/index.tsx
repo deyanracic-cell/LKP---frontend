@@ -330,6 +330,7 @@ export default function ModalChangeApplicationForm(props: ModalChangeApplication
                     <TimePicker 
                             style={{width: '100%'}}
                             locale={locale}
+                            format={'HH:mm'}
                             />
                 </Form.Item>
                 <Form.Item

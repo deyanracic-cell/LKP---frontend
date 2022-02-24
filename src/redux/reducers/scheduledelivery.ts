@@ -16,7 +16,8 @@ const initialState: IScheduleDelivery = {
     checkShops: [] as AvailableShops[],
     availableProducers: [] as IScheduleDeliveryProducer[],
     availableWaresGroups: [] as IScheduleDeliveryWaresGroup[],
-    availableTempModes: [] as IScheduleDeliveryTempMode[]
+    availableTempModes: [] as IScheduleDeliveryTempMode[],
+    loading: false
 }
 
 export type InitialStateType = typeof initialState
@@ -70,6 +71,11 @@ export const scheduleReducer = (
             return {
                 ...state,
                 availableTempModes: action.payload,
+            }
+        case SCHEDULE_DELIVERY_ACTIONS.LOADING:
+            return {
+                ...state,
+                loading: action.payload,
             }
         default:
             return state

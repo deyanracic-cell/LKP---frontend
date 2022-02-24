@@ -10,7 +10,7 @@ import {
 import { UndersupplyActionsType, UNDERSUPPLY_ACTIONS } from 'redux/actions'
 
 const initialState: IUndersupply = {
-    currentSupplier: { id: '', value: '' } as ISupplier,
+    // currentSupplier: { id: '', value: '' } as ISupplier,
     status: { id: '', value: '' } as StatusType,
     period: {
         startDate: {
@@ -44,11 +44,11 @@ export const undersupplyReducer = (
                 ...state,
                 reasons: action.payload,
             }
-        case UNDERSUPPLY_ACTIONS.SET_CURRENT_SUPPLIER:
-            return {
-                ...state,
-                currentSupplier: action.payload,
-            }
+        // case UNDERSUPPLY_ACTIONS.SET_CURRENT_SUPPLIER:
+        //     return {
+        //         ...state,
+        //         currentSupplier: action.payload,
+        //     }
         case UNDERSUPPLY_ACTIONS.SET_STATUS:
             return {
                 ...state,

@@ -50,7 +50,7 @@ export function ScheduleApplicationContainer (
     const [approval, setApproval] = useState(false)    
     const [loadingChangeApproval, setLoadingChangeApproval] = useState(false)    
     const [form] = Form.useForm()
-    const [modalStatusTeg, setModalStatusTeg] = useState(false)    
+    // const [modalStatusTeg, setModalStatusTeg] = useState(false)    
 
     
     const {
@@ -145,7 +145,7 @@ export function ScheduleApplicationContainer (
             })  
             props.setSdApplicationIdUpdateTbl('')          
         }
-    }, [props.currentSupplier.id, props.sdApplicationIdUpdateTbl, scheduleApplicationDataPerformFetch])
+    }, [props, props.currentSupplier.id, props.sdApplicationIdUpdateTbl, scheduleApplicationDataPerformFetch])
 
     useEffect(() => {
         const checkResult = checkFetchResponse(scheduleApplicationDataResponse)
@@ -198,7 +198,7 @@ export function ScheduleApplicationContainer (
     const scheduleApplicationInfo = (sdApplicationId: string, applicationNumber: number, statusTag: any) => {
         setLoadingInfoModal(true)
         setTitleInfoModal(<span>Заявка № {applicationNumber} {statusTag}</span>)
-        setModalStatusTeg(statusTag)
+        // setModalStatusTeg(statusTag)
         setVisibleModalInfo(true)
         scheduleApplicationInfoDataPerformFetch({
             parameters: [sdApplicationId],
@@ -312,6 +312,8 @@ export function ScheduleApplicationContainer (
         else{
             props.setCommonModalMode(false); 
         }
+        let newTimeOrder= data.newData.timeOrder !=='' ? moment(data.newData.timeOrder, 'HH:mm:ss').format('HH:mm') : ''
+        let oldTimeOrder= data.oldData.timeOrder !=='' ? moment(data.oldData.timeOrder, 'HH:mm:ss').format('HH:mm') : ''
         if (Object.keys(data.oldData).length){
             oldDataNotEmpty = true
             oldFormatCities = getUniqueFormatCities(data.oldData.shopList)
@@ -326,7 +328,7 @@ export function ScheduleApplicationContainer (
                 periodicity: <Fragment>{data.oldData.periodicity.name}</Fragment>,
                 orderDays: <Fragment>{data.oldData.orderDays}</Fragment>,
                 weekendsOrder: <Fragment>{data.oldData.weekendsOrder}</Fragment>,
-                timeOrder: <Fragment>{data.oldData.timeOrder}</Fragment>,
+                timeOrder: <Fragment>{oldTimeOrder}</Fragment>,
                 sending: <Fragment>{data.oldData.sending.value}</Fragment>,
                 dayDelivery: <Fragment>{data.oldData.dayDelivery}</Fragment>,
                 weekendsDelivery: <Fragment>{data.oldData.weekendsDelivery}</Fragment>,
@@ -344,7 +346,7 @@ export function ScheduleApplicationContainer (
             periodicity: differentData(data.newData.periodicity.name, oldDataNotEmpty ? data.oldData.periodicity.name : ''),
             orderDays: differentData(data.newData.orderDays, oldDataNotEmpty ? data.oldData.orderDays : ''),
             weekendsOrder: differentData(data.newData.weekendsOrder.split(', '), oldDataNotEmpty ? data.oldData.weekendsOrder.split(', ') : []),
-            timeOrder: differentData(data.newData.timeOrder, oldDataNotEmpty ? data.oldData.timeOrder: ''),
+            timeOrder: differentData(newTimeOrder, oldDataNotEmpty ? oldTimeOrder: ''),
             sending: differentData(data.newData.sending.value, oldDataNotEmpty ? data.oldData.sending.value : ''),
             dayDelivery: differentData(data.newData.dayDelivery.split(', '), oldDataNotEmpty ? data.oldData.dayDelivery.split(', ') : []),
             weekendsDelivery: differentData(data.newData.weekendsDelivery.split(', '), oldDataNotEmpty ? data.oldData.weekendsDelivery.split(', ') : []),
@@ -497,7 +499,7 @@ export function ScheduleApplicationContainer (
         form.resetFields()
         //инициируем обновление записи в таблице заявок
         props.setSdApplicationIdUpdateTbl(checkResult.data.id)
-    }, [chgApprovalScheduleApplicationResponse])
+    }, [chgApprovalScheduleApplicationResponse, form, props])
 
     const applyApproval = async() => {
         try{
@@ -552,7 +554,7 @@ export function ScheduleApplicationContainer (
             }
         setLoading(false)
         message.success('Заявка удалена!', 4)
-    }, [deleteScheduleApplicationResponse])
+    }, [deleteScheduleApplicationResponse, tableContent])
     
 
     const deleteSheduleApplication = (sdApplicationId: string) => {

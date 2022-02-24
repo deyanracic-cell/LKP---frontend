@@ -1,7 +1,6 @@
 import { FormInstance } from 'antd'
 import { DateType, ISupplier, IUser } from 'types'
 import moment, { Moment } from 'moment'
-import { ReactComponentElement, ReactNode } from 'react'
 
 export interface ICity {
     id: string
@@ -35,6 +34,7 @@ export interface IScheduleDelivery {
     availableProducers: IScheduleDeliveryProducer[]
     availableWaresGroups: IScheduleDeliveryWaresGroup[]
     availableTempModes: IScheduleDeliveryTempMode[]
+    loading: boolean
 }
 
 
@@ -43,6 +43,7 @@ export type PageHeaderScheduleDeliveryFormPropsType = {
     refreshTbls: () => void
     user: IUser
     stateSchedule: IScheduleDelivery  
+    handleClickExcel: (e: any) => void
 }
 
 export type PageHeaderScheduleDeliveryContainerPropsType = {
@@ -53,6 +54,7 @@ export type PageHeaderScheduleDeliveryContainerPropsType = {
     period: PeriodScheduleType
     user: IUser
     stateSchedule: IScheduleDelivery  
+    activeTab: string
 }
 
 export type ParamsScheduleDeliveryContainerPropsType = {
@@ -70,6 +72,8 @@ export type TabsScheduleDeliveryContainerPropsType = {
     currentSupplier: ISupplier
     user: IUser
     stateSchedule: IScheduleDelivery  
+    activeTab: string
+    setActiveTab: (activeTab: string) => void
 }
 
 export type ParamsScheduleDeliveryFormPropsType = {
@@ -510,6 +514,8 @@ export type ApplicationsInfoFormPropsType = {
         // reportingDate: string
         creating: string
         toBeAgreed: string
+        toBeAgreedSupplier: string
+        toBeAgreedManager: string
         overdue: string
     }
     loading: boolean

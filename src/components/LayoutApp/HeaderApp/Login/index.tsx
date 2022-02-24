@@ -9,6 +9,7 @@ import {
     MenuFoldOutlined,
     ExportOutlined,
     ImportOutlined,
+    DownOutlined
 } from '@ant-design/icons'
 import 'exit.svg'
 import './styles.css'
@@ -56,7 +57,7 @@ export const HeaderLogin: React.FC<ILoginProps> = (props) => {
                             <Dropdown overlay={supplierList}>
                                 <div className="subtitle">
                                     <span>
-                                        {props.user.currentSupplier.value}
+                                        {props.user.currentSupplier.value} <DownOutlined />
                                     </span>
                                 </div>
                             </Dropdown>

@@ -270,8 +270,8 @@ function PenaltyRegistryForm(props: PenaltyRegistryFormPropsType) {
     ) {
         if (
             record.isAvailable &&
-            record.supplierSolution != undefined &&
-            record.supplierSolution != ''
+            record.supplierSolution !== undefined &&
+            record.supplierSolution !== ''
         )
             return (
                 <Popconfirm
