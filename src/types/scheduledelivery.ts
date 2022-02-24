@@ -514,6 +514,8 @@ export type ApplicationsInfoFormPropsType = {
         // reportingDate: string
         creating: string
         toBeAgreed: string
+        toBeAgreedSupplier: string
+        toBeAgreedManager: string
         overdue: string
     }
     loading: boolean
