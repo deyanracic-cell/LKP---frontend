@@ -41,6 +41,8 @@ function ScheduleApplicationsInfoContainer() {
             // reportingDate: '--',
             creating: '--',
             toBeAgreed: '--',
+            toBeAgreedSupplier: '--',
+            toBeAgreedManager: '--',
             overdue: '--',
         }
     }

@@ -1,7 +1,8 @@
+@import '/src/const/styles.css';
 .router-lazy-spin {
-    width: 100vw;
-    height: 100vh;
-    display: flex;
+    width: 100%;
+    height: var(--LAYOUT_HEIGHT);
+    /* display: flex;
     justify-content: left;
-    align-items: left;
+    align-items: left; */
 }

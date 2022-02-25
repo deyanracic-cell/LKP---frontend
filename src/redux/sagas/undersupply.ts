@@ -8,7 +8,6 @@ import {
 import {
     SetStatusActionType,
     TableContentActionType,
-    SetCurrentSupplierActionType,
     UndersupplyTableContentType,
     UndersupplyTableContentApiType,
     SetPeriodActionType,
@@ -65,13 +64,13 @@ function* ReasonsWorker() {
     }
 }
 
-function* CurrentSupplierWorker(action: SetCurrentSupplierActionType) {
-    try {
-        yield put(undersupplyActions.setCurrentSupplier(action.payload))
-    } catch (e) {
-        message.error(`Error: ${e.message}`)
-    }
-}
+// function* CurrentSupplierWorker(action: SetCurrentSupplierActionType) {
+//     try {
+//         yield put(undersupplyActions.setCurrentSupplier(action.payload))
+//     } catch (e) {
+//         message.error(`Error: ${e.message}`)
+//     }
+// }
 
 function* StatusWorker(action: SetStatusActionType) {
     try {
@@ -92,10 +91,10 @@ function* PeriodWorker(action: SetPeriodActionType) {
 export default function* watchUndersupply() {
     yield takeLatest(UNDERSUPPLY_ACTIONS.GET_TABLE_CONTENT, TableContentWorker)
     yield takeLatest(UNDERSUPPLY_ACTIONS.GET_REASONS, ReasonsWorker)
-    yield takeLatest(
-        UNDERSUPPLY_ACTIONS.CHANGE_CURRENT_SUPPLIER,
-        CurrentSupplierWorker
-    )
+    // yield takeLatest(
+    //     UNDERSUPPLY_ACTIONS.CHANGE_CURRENT_SUPPLIER,
+    //     CurrentSupplierWorker
+    // )
     yield takeLatest(UNDERSUPPLY_ACTIONS.CHANGE_STATUS, StatusWorker)
     yield takeLatest(UNDERSUPPLY_ACTIONS.CHANGE_PERIOD, PeriodWorker)
 }

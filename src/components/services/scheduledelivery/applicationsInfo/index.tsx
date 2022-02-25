@@ -27,7 +27,7 @@ function ApplicationsInfoForm(props: ApplicationsInfoFormPropsType) {
                     <tr>
                         <td>На согласовании</td>
                         <td className="td-value">
-                            {props.applicationsInfo.toBeAgreed}
+                            {props.applicationsInfo.toBeAgreedSupplier} ({props.applicationsInfo.toBeAgreed})
                         </td>
                     </tr>
                     <tr>

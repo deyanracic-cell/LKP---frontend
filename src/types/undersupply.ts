@@ -4,7 +4,7 @@ import { Breakpoint } from 'antd/lib/_util/responsiveObserve'
 import { ISupplier, IUser } from 'types'
 
 export interface IUndersupply {
-    currentSupplier: ISupplier
+    // currentSupplier: ISupplier
     status: StatusType
     period: PeriodType
     tableContent: UndersupplyTableContentType[]
@@ -108,13 +108,13 @@ export type SetPeriodActionType = {
     payload: PeriodType
 }
 
-export type SetCurrentSupplierActionType = {
-    type: string
-    payload: {
-        id: string
-        value: string
-    }
-}
+// export type SetCurrentSupplierActionType = {
+//     type: string
+//     payload: {
+//         id: string
+//         value: string
+//     }
+// }
 
 export type TableSupplierFormPropsType = {
     tableContent: UndersupplyTableContentType[]
