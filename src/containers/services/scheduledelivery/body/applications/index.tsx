@@ -179,9 +179,9 @@ export function ScheduleApplicationContainer(
         if (props.sdApplicationIdUpdateTbl !== '') {
             setLoading(true)
             scheduleApplicationDataPerformFetch({
-                //@ts-ignore
                 parameters: [
                     props.currentSupplier.id,
+                    //@ts-ignore
                     props.user.uuid,
                     props.sdApplicationIdUpdateTbl,
                 ],
