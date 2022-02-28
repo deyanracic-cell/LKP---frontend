@@ -4,6 +4,8 @@ import { ReactComponent as UndersupplyIcon } from 'icons/undersupply.svg'
 import { ReactComponent as UndersupplyIconMini } from 'icons/undersupply_mini.svg'
 import { ReactComponent as ScheduleDeliveryIcon } from 'icons/schedule_delivery.svg'
 import { ReactComponent as ScheduleDeliveryIconMini } from 'icons/schedule_delivery_mini.svg'
+import { ReactComponent as DocumentManager } from 'icons/document_manager.svg'
+import { ReactComponent as DocumentManagerMini } from 'icons/document_manager_mini.svg'
 
 const UndersupplyPage = React.lazy(() => import('pages/undersupply'))
 const PenaltyRegistry = React.lazy(() => import('pages/penaltyRegistry'))
@@ -62,8 +64,8 @@ export const authorizedServices = (roles: string[]) => {
         path: '/services/invoice',
         component: Invoice,
         title: 'Диспетчер документов',
-        icon: ScheduleDeliveryIcon,
-        icon_mini: ScheduleDeliveryIconMini,
+        icon: DocumentManager,
+        icon_mini: DocumentManagerMini,
     })
     return arr
 }

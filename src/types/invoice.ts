@@ -31,3 +31,14 @@ export interface IInvoiceProps {
 export interface IRegisterProps {
     registers: [IRegister]
 }
+
+export type IRegisterInfoFormProps = {
+    registerInfo: {
+        sent: string
+        accepted: string
+        worked: string
+        invoiceTotal: string
+    }
+    loading: boolean
+    path: string
+}

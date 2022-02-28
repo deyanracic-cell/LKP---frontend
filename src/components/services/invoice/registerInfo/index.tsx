@@ -1,10 +1,13 @@
 import React from 'react'
 import { Button, Card } from 'antd'
 import './styles.css'
-import { ApplicationsInfoFormPropsType } from 'types'
-import { NavLink } from 'react-router-dom'
 
-function RegisterInfoForm(props: ApplicationsInfoFormPropsType) {
+import { NavLink } from 'react-router-dom'
+import { IRegisterInfoFormProps } from 'types'
+
+export const RegisterInfoForm: React.FC<IRegisterInfoFormProps> = (
+    props: IRegisterInfoFormProps
+) => {
     return (
         <Card
             size="small"
@@ -14,27 +17,25 @@ function RegisterInfoForm(props: ApplicationsInfoFormPropsType) {
         >
             <div className="div-heading">
                 <div className="div-heading-name">{`ДИСПЕТЧЕР ДОКУМЕНТОВ`}</div>
-                <p>{props.supplier}</p>
+                <p>Реестры СФ</p>
             </div>
             <table cellPadding={5} width={'100%'}>
                 <thead>
                     <tr>
-                        <td>реестров создано</td>
+                        <td>Реестров отправлено</td>
+                        <td className="td-value">{props.registerInfo.sent}</td>
+                    </tr>
+                    <tr>
+                        <td>Принято</td>
                         <td className="td-value">
-                            {props.applicationsInfo.creating}
+                            {props.registerInfo.accepted}
                         </td>
                     </tr>
                     <tr>
-                        <td>На согласовании</td>
+                        <td>Отработано документов</td>
                         <td className="td-value">
-                            {props.applicationsInfo.toBeAgreedSupplier} (
-                            {props.applicationsInfo.toBeAgreed})
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>Просрочено</td>
-                        <td className="td-value">
-                            {props.applicationsInfo.overdue}
+                            {props.registerInfo.worked} из
+                            {props.registerInfo.invoiceTotal}
                         </td>
                     </tr>
                 </thead>
@@ -52,5 +53,3 @@ function RegisterInfoForm(props: ApplicationsInfoFormPropsType) {
         </Card>
     )
 }
-
-export default ApplicationsInfoForm
