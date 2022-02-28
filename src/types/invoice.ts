@@ -1,6 +1,3 @@
-import { NullComparator } from 'ag-grid-community/dist/lib/filter/provided/scalarFilter'
-import { SrvRecord } from 'dns'
-
 export interface IInvoiceItem {
     line: number
     product_name: string
@@ -10,7 +7,7 @@ export interface IInvoiceItem {
 
 export interface IInvoice {
     id: string
-    number: number
+    number: string
     date: string
     sum: number
     vat_amount: number
@@ -29,4 +26,8 @@ export interface IRegister {
 
 export interface IInvoiceProps {
     invoices: [IInvoice]
+}
+
+export interface IRegisterProps {
+    registers: [IRegister]
 }

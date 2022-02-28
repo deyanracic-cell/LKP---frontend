@@ -1,0 +1,33 @@
+@import 'const/styles.css';
+
+.register-info {
+    /*font-family: "Roboto Medium";*/
+    width: 250px;
+    font-size: 9pt;
+    font-weight: 700;
+    margin-top: 30px;
+    box-shadow: var(--BORDER_SHADOW);
+}
+
+.div-heading {
+    text-align: center;
+}
+
+.div-heading-name {
+    font-size: 11pt;
+}
+
+.button-detail {
+    margin-top: 15px;
+    font-size: 8pt;
+}
+
+.td-value {
+    color: var(--TEXT_HIGHLIGHT_COLOR);
+}
+
+.ant-table-tbody > tr > td {
+    /* font-size: 24px; */
+    font-family: var(--BASE_FONT);
+    /*text-align: left;*/
+}

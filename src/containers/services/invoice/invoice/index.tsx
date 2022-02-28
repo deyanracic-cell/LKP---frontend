@@ -16,7 +16,7 @@ export const InvoiceContainer: React.FC = () => {
     const invoices: [IInvoice] = [
         {
             id: '',
-            number: 1,
+            number: '1',
             date: '',
             sum: 100,
             vat_amount: 10,
