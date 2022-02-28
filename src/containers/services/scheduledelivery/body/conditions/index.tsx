@@ -24,7 +24,8 @@ export function TableScheduleConditionsContainer (
     const refreshTableScheduleConditions = () => {
         if (props.user.currentSupplier.id !== '' && props.stateSchedule.checkShops.length > 0) {
             setLoadingConditions(true)
-            let t =props.stateSchedule.checkShops.map((param) => (param.id)).join(',')
+            let t = props.stateSchedule.checkShops.length !== props.stateSchedule.availableShops.length ? 
+                    props.stateSchedule.checkShops.map((param) => (param.id)).join(',') : 'None'
             scheduleConditionsPerformFetch({
                 parameters: [props.user.currentSupplier.id, t],
             })
@@ -71,7 +72,8 @@ export function TableScheduleConditionsContainer (
                 arrObjCities: arrObjCities,
                 arrObjFormats: arrObjFormats,
                 shopList: element.shopList,
-                orderDays: element.orderDays
+                orderDays: element.orderDays,
+                isCommon: element.isCommon
                 // periodicityValue: element.periodicityValue
             }
             tableContent.push(obj)

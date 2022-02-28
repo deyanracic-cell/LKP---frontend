@@ -29,7 +29,7 @@ export default function ModalInfoApplicationComponent(props: ModalInfoApplicatio
                 key: 'formats',
                 align: 'left',
                 // fixed: 'left',
-                width: 100
+                // width: 100
             },
             {
                 title: 'Город',
@@ -37,7 +37,7 @@ export default function ModalInfoApplicationComponent(props: ModalInfoApplicatio
                 key: 'cities',
                 align: 'left',
                 // fixed: 'left',
-                width: 80
+                // width: 80
             },
             {
                 title: 'Магазин',
@@ -45,7 +45,7 @@ export default function ModalInfoApplicationComponent(props: ModalInfoApplicatio
                 key: 'shops',
                 align: 'left',
                 // fixed: 'left',
-                width: 200
+                // width: 300
             },
             {
                 title: 'Товарная группа',

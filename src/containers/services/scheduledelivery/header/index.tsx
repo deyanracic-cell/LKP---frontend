@@ -73,7 +73,8 @@ function PageHeaderScheduleDeliveryContainer(
                         props.currentSupplier.id,
                         props.period.startDate.moment.format('DD.MM.YYYY'),
                         props.period.endDate.moment.format('DD.MM.YYYY'),
-                        props.stateSchedule.checkShops.map((param) => (param.id)).join(',')
+                        props.stateSchedule.checkShops.length !== props.stateSchedule.availableShops.length ? 
+                        props.stateSchedule.checkShops.map((param) => (param.id)).join(',') : 'None'    
                         
                     ],
                 })
@@ -83,7 +84,8 @@ function PageHeaderScheduleDeliveryContainer(
                 excelConditionsDownloadPerformFetch({
                     parameters: [
                         props.currentSupplier.id,
-                        props.stateSchedule.checkShops.map((param) => (param.id)).join(',')                        
+                        props.stateSchedule.checkShops.length !== props.stateSchedule.availableShops.length ? 
+                        props.stateSchedule.checkShops.map((param) => (param.id)).join(',') : 'None'                        
                     ],
                 })
                 break

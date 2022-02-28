@@ -196,9 +196,9 @@ export function ModalChangeApplicationContainer (props: ModalChangeApplicationCo
             let oldDataObj: ScheduleApplicationDataAddApiType = {...data}
             if (!props.commonModalMode) {
                 newDataObj.shopList = values.shops.join(",")
-                newDataObj.waresGroups = values.waresGroups.join(",")
-                newDataObj.producers = values.producers.join(",")
-                newDataObj.tempMode = values.tempMode.join(",")
+                newDataObj.waresGroups = values.waresGroups ? values.waresGroups.join(",") : ''
+                newDataObj.producers = values.producers ? values.producers.join(",") : ''
+                newDataObj.tempMode = values.tempMode ? values.tempMode.join(",") : ''
             }
             newDataObj.periodicity = values.periodicity
             newDataObj.weekendsOrder = values.weekendsOrder.join(",")
@@ -212,22 +212,22 @@ export function ModalChangeApplicationContainer (props: ModalChangeApplicationCo
 
             if (props.initialModalValue){                
                 oldDataObj.shopList = props.initialModalValue.shops.join(",")
-                oldDataObj.waresGroups = props.initialModalValue.waresGroups.join(",")
-                oldDataObj.producers = props.initialModalValue.producers.join(",")
-                oldDataObj.tempMode = props.initialModalValue.tempMode.join(",")
+                oldDataObj.waresGroups = props.initialModalValue.waresGroups ? props.initialModalValue.waresGroups.join(",") : ''
+                oldDataObj.producers = props.initialModalValue.producers ? props.initialModalValue.producers.join(",") : ''
+                oldDataObj.tempMode = props.initialModalValue.tempMode ? props.initialModalValue.tempMode.join(",") : ''
                 oldDataObj.periodicity = props.initialModalValue.periodicity
-                oldDataObj.weekendsOrder = props.initialModalValue.weekendsOrder.join(",")
+                oldDataObj.weekendsOrder = props.initialModalValue.weekendsOrder ? props.initialModalValue.weekendsOrder.join(",") : ''
                 oldDataObj.timeOrder = props.initialModalValue.timeOrder ? props.initialModalValue.timeOrder.format('HH:MM:SS') : ''
-                oldDataObj.sending = props.initialModalValue.sending
+                oldDataObj.sending = props.initialModalValue.sending ? props.initialModalValue.sending : ''
                 oldDataObj.orderDays = props.initialModalValue.orderDays
-                oldDataObj.dayDelivery = props.initialModalValue.dayDelivery.join(",")
-                oldDataObj.weekendsDelivery = props.initialModalValue.weekendsDelivery.join(",")
+                oldDataObj.dayDelivery = props.initialModalValue.dayDelivery ? props.initialModalValue.dayDelivery.join(",") : ''
+                oldDataObj.weekendsDelivery = props.initialModalValue.weekendsDelivery ? props.initialModalValue.weekendsDelivery.join(",") : ''
 
                 // requestData.old_data.dateFrom = props.initialModalValue.dateFrom.format('DD-MM-YYYY')
             }
 
             let requestData: ScheduleApplicationAddApiType = {
-                oldData: props.initialModalValue ? {...oldDataObj} : {},
+                oldData: props.initialModalValue ? {...oldDataObj} : null,
                 newData: {...newDataObj},
                 supplierCode: props.currentSupplier.id,
                 sdApplicationId: props.sdApplicationId ? props.sdApplicationId : '',

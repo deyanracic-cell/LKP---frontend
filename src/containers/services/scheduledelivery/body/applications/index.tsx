@@ -320,9 +320,9 @@ export function ScheduleApplicationContainer (
             tableContent.push({
                 key: 0,
                 name: "текущие данные",
-                shops: <Fragment>{oldFormatCities.arrShops}</Fragment>,
-                formats: <Fragment>{oldFormatCities.arrFormats}</Fragment>,
-                cities: <Fragment>{oldFormatCities.arrCities}</Fragment>,
+                shops: <Fragment>{oldFormatCities.arrShops.map((params) => <span>{params}<br/></span> )}</Fragment>,
+                formats: <Fragment>{oldFormatCities.arrFormats.map((params) => <span>{params}<br/></span> )}</Fragment>,
+                cities: <Fragment>{oldFormatCities.arrCities.map((params) => <span>{params}<br/></span> )}</Fragment>,
                 waresGroups: <Fragment>{data.oldData.waresGroups.map((params) => <span>{params.value}<br/></span> )}</Fragment>,
                 producers: <Fragment>{data.oldData.producers.map((params) => <span>{params.value}<br/></span> )}</Fragment>,
                 periodicity: <Fragment>{data.oldData.periodicity.name}</Fragment>,
@@ -382,7 +382,7 @@ export function ScheduleApplicationContainer (
                 parameters: [props.user.currentSupplier.id, 
                              props.user.uuid,
                              newStartDate.moment.format('DD.MM.YYYY'), newEndDate.moment.format('DD.MM.YYYY'), 
-                             props.stateSchedule.checkShops.map((param) => (param.id)).join(','),
+                             props.stateSchedule.checkShops.length !== props.stateSchedule.availableShops.length ? props.stateSchedule.checkShops.map((param) => (param.id)).join(',') : 'None',
                              statusParamsValue, fromParamsValue
                             ],
             })
@@ -554,7 +554,7 @@ export function ScheduleApplicationContainer (
             }
         setLoading(false)
         message.success('Заявка удалена!', 4)
-    }, [deleteScheduleApplicationResponse, tableContent])
+    }, [deleteScheduleApplicationResponse])
     
 
     const deleteSheduleApplication = (sdApplicationId: string) => {

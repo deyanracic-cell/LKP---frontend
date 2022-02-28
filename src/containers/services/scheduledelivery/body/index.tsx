@@ -149,7 +149,7 @@ export function TabsScheduleDeliveryContainer (
         },
     })
 
-    const editScheduleDelivery = (row:ScheduleTableConditionsContentType) => {
+    const editScheduleDelivery = (row:ScheduleTableConditionsContentType, isCommon: boolean) => {
         setInitialModalValue({
             //@ts-ignore
             formats: row.arrObjFormats.map((param) => (param.id)),
@@ -166,7 +166,7 @@ export function TabsScheduleDeliveryContainer (
             dayDelivery: row.dayDelivery.split(', '),
             weekendsDelivery: row.weekendsDelivery.split(', ')
         } as ScheduleInitialModalContentType)
-        setCommonModalMode(false)
+        setCommonModalMode(isCommon)
         setVisibleModalChg(true)
         setTitle('Редактирование условий поставки')
     }

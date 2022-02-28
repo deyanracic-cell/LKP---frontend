@@ -127,7 +127,7 @@ export type TableScheduleCondContainerPropsType = {
     getColumnSearchProps: any
     user: IUser
     stateSchedule: IScheduleDelivery 
-    editScheduleDelivery: (row:ScheduleTableConditionsContentType) => void
+    editScheduleDelivery: (row:ScheduleTableConditionsContentType, isCommon: boolean) => void
 }
 
 
@@ -135,7 +135,7 @@ export type TableScheduleConditionsFormPropsType = {
     tableContent: ScheduleTableContentType[]
     loading: boolean
     getColumnSearchProps: any
-    editScheduleDelivery: (row:ScheduleTableConditionsContentType) => void
+    editScheduleDelivery: (row:ScheduleTableConditionsContentType, isCommon: boolean) => void
 }
 
 export type ScheduleConditionsPropsType = {
@@ -208,6 +208,7 @@ export type ScheduleTableConditionsContentApiType = {
     tempMode: {id: string, value: string}[]
     dateFrom: string
     orderDays: number
+    isCommon: boolean
     // needApprovalSupplier: boolean
 }
 
@@ -232,6 +233,7 @@ export type ScheduleTableConditionsContentType = {
     arrObjFormats: IFormat[],
     shopList: AvailableShops[]
     orderDays: number
+    isCommon: boolean
 }
 
 export enum PeriodsSchedule {
@@ -440,7 +442,7 @@ export type ScheduleApplicationDataAddApiType = {
 }
 
 export type ScheduleApplicationAddApiType = {
-    oldData: ScheduleApplicationDataAddApiType | {},
+    oldData: ScheduleApplicationDataAddApiType | null,
     newData: ScheduleApplicationDataAddApiType,
     supplierCode: string
     sdApplicationId: string

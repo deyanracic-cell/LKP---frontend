@@ -11,22 +11,30 @@ import { COLOR_GREEN_BUTTON } from 'const/constants'
 
 function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
 
+    const sharedOnCell = (record:ScheduleTableConditionsContentType) => {
+        if (record.isCommon) {
+          return { colSpan: 0 };
+        }
+      };
     function getColumns() {
         const commonColumns = [
             {
                 title: 'Формат магазина',
                 dataIndex: 'arrFormats',
                 key: 'arrFormats',
-                align: 'left',
+                align: 'center',
                 fixed: 'left',
-                width: 100,
-                render: (arrFormats:string[]) => {   
-                    return<span>
+                // width: 100,
+                render: (arrFormats:string[], record:ScheduleTableConditionsContentType) => {   
+                    return record.isCommon ? <span>ОБЩИЕ УСЛОВИЯ ПОСТАВКИ</span> :<span>
                         {arrFormats.map((i:string) => 
                         <span key={i}>{i} <br/></span>
                         )}
                     </span>
                 },
+                onCell: (record:ScheduleTableConditionsContentType) => ({
+                  colSpan: record.isCommon ? 3: 1,
+                }),
                 ...props.getColumnSearchProps('arrFormats', 'по форматам'),
             },
             {
@@ -35,7 +43,7 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
                 key: 'arrCities',
                 align: 'left',
                 fixed: 'left',
-                width: 100,
+                // width: 100,
                 render: (arrCities:string[]) => {   
                     return<span>
                         {arrCities.map((i:string) => 
@@ -43,6 +51,7 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
                         )}
                     </span>
                 },
+                onCell: sharedOnCell,
                 ...props.getColumnSearchProps('arrCities', 'по городам'),
             },
             {
@@ -51,7 +60,7 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
                 key: 'arrShops',
                 align: 'left',
                 fixed: 'left',
-                width: 350,
+                // width: 350,
                 render: (arrShops:string[]) => {   
                     return<span>
                         {arrShops.map((i:string) => 
@@ -59,6 +68,7 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
                         )}
                     </span>
                 },
+                onCell: sharedOnCell,
                 ...props.getColumnSearchProps('arrShops', 'по магазинам'),
             },
             {
@@ -75,6 +85,7 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
                         )}
                     </span>
                 },
+                // onCell: sharedOnCell,
             },
             {
                 title: 'Температурный режим',
@@ -90,6 +101,7 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
                         )}
                     </span>
                 },
+                // onCell: sharedOnCell,
             },
             {
                 title: 'Производитель',
@@ -105,6 +117,7 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
                         )}
                     </span>
                 },
+                // onCell: sharedOnCell,
             },
             {
                 title: 'Периодичность поставки',
@@ -179,7 +192,8 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
                             shape="circle"
                             onClick={() => {
                                 props.editScheduleDelivery(
-                                    record
+                                    record,
+                                    record.isCommon
                                 )
                             }}
                         />

@@ -37,24 +37,24 @@ function PageHeaderScheduleDeliveryForm(
                         }}
                     />
                 </Tooltip>,
-                // <Tooltip title="Выгрузить" key="excel">
-                //     <Button
-                //             className="button-excel"
-                //             icon={<ExcelIcon />}
-                //             ghost={true}
-                //             onClick={(e) => {
-                //                 props.handleClickExcel(e)
-                //             }}
-                //             shape="circle"
-                //         ></Button>
-                // </Tooltip>,
-                // <a
-                //     key="ref"
-                //     hidden={true}
-                //     download
-                //     href="# top"
-                //     id="scheduleDownloadExcel"
-                // ></a>,
+                <Tooltip title="Выгрузить" key="excel">
+                    <Button
+                            className="button-excel"
+                            icon={<ExcelIcon />}
+                            ghost={true}
+                            onClick={(e) => {
+                                props.handleClickExcel(e)
+                            }}
+                            shape="circle"
+                        ></Button>
+                </Tooltip>,
+                <a
+                    key="ref"
+                    hidden={true}
+                    download
+                    href="# top"
+                    id="scheduleDownloadExcel"
+                ></a>,
             ]}
         />
     )

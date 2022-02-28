@@ -158,7 +158,7 @@ export default function ModalChangeApplicationForm(props: ModalChangeApplication
                 <Form.Item
                     name="waresGroups"
                     label="Товарная группа"
-                    rules={[{ required: true, message: '' }]}
+                    // rules={[{ required: true, message: '' }]}
                 >
                     <Select 
                         mode="multiple" 
@@ -190,7 +190,7 @@ export default function ModalChangeApplicationForm(props: ModalChangeApplication
                 <Form.Item
                     name="producers"
                     label="Производители"
-                    rules={[{ required: true, message: '' }]}
+                    // rules={[{ required: true, message: '' }]}
                 >
                     <Select 
                         mode="multiple" 
@@ -222,7 +222,7 @@ export default function ModalChangeApplicationForm(props: ModalChangeApplication
                 <Form.Item
                     name="tempMode"
                     label="Температурный режим"
-                    rules={[{ required: true, message: '' }]}
+                    // rules={[{ required: true, message: '' }]}
                 >
                     <Select 
                         mode="multiple" 
