@@ -7,12 +7,13 @@ import { Col, Row } from 'antd'
 import { MARGIN_MAIN } from 'const/constants'
 import './styles.css'
 import ScheduleApplicationsInfoContainer from 'containers/services/scheduledelivery/applicationsInfo'
+import { RegisterInfoContainer } from 'containers/services/invoice/registerInfo'
 import { Services } from 'base/router'
 import ContainerHasAccess from 'containers/main/hasAccess'
 
 export default function MainPage() {
     return (
-        <div style={{ margin: MARGIN_MAIN}}>
+        <div style={{ margin: MARGIN_MAIN }}>
             <Row justify="space-around" gutter={[0, 16]}>
                 <Col flex={6}>
                     <BannersContainer />
@@ -31,14 +32,25 @@ export default function MainPage() {
                 {/* <Col span={20}>
                     <MainInfoContainer />
                 </Col> */}
-                <Col flex={"auto"}>
-                    <ContainerHasAccess service={Services.penaltyregistry} component={PenaltyInfoContainer} />
+                <Col flex={'auto'}>
+                    <ContainerHasAccess
+                        service={Services.penaltyregistry}
+                        component={PenaltyInfoContainer}
+                    />
                 </Col>
-                <Col flex={"auto"}>
-                    <ContainerHasAccess service={Services.scheduleDelivery} component={ScheduleApplicationsInfoContainer} />
+                <Col flex={'auto'}>
+                    <ContainerHasAccess
+                        service={Services.scheduleDelivery}
+                        component={ScheduleApplicationsInfoContainer}
+                    />
                 </Col>
-                <Col flex={21}>
+                <Col flex={'auto'}>
+                    <ContainerHasAccess
+                        service={Services.invoice}
+                        component={RegisterInfoContainer}
+                    />
                 </Col>
+                <Col flex={20}></Col>
             </Row>
         </div>
     )
