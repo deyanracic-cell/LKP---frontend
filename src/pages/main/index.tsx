@@ -6,7 +6,7 @@ import ReportsListContainer from 'containers/services/reportsList'
 import { Col, Row } from 'antd'
 import { MARGIN_MAIN } from 'const/constants'
 import './styles.css'
-import ScheduleApplicationsInfoContainer from 'containers/services/scheduledelivery/applicationsInfo'
+import ScheduleApplicationsInfoContainer from 'containers/services/scheduleDelivery/applicationsInfo'
 import { Services } from 'base/router'
 import ContainerHasAccess from 'containers/main/hasAccess'
 

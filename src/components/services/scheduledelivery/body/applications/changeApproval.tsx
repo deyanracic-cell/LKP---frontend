@@ -1,13 +1,13 @@
 import 'antd/dist/antd.css'
 import '../styles.css'
 import { Button, Form, Input, Modal, Spin } from 'antd'
-import { ModalChangeApprovalPropsType } from 'types'
+import { IModalChangeApprovalProps } from 'types'
 import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button_ok_white.svg'
 import { ReactComponent as ButtonCancelWhiteIcon } from 'icons/button_cancel_white.svg'
 
 const { TextArea } = Input
 export default function ModalChangeApproval(
-    props: ModalChangeApprovalPropsType
+    props: IModalChangeApprovalProps
 ) {
     const closeModal = () => {
         props.setVisible(false)

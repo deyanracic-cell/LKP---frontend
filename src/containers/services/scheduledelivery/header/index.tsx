@@ -1,18 +1,18 @@
 import { message } from 'antd'
-import PageHeaderScheduleDeliveryForm from 'components/services/scheduledelivery/header'
+import PageHeaderScheduleDeliveryForm from 'components/services/scheduleDelivery/header'
 import { useFetch } from 'hooks'
 import { checkFetchResponse } from 'modules/common'
 import { SCHEDULE_EXCEL_DOWNLOAD, SCHEDULE_CONDITIONS_EXCEL_DOWNLOAD } from 'modules/endpoints'
 import { useEffect } from 'react'
 import {
-    PageHeaderScheduleDeliveryContainerPropsType
+    IPageHeaderScheduleDeliveryContainerProps
 } from 'types'
 import { base64ToBlob, excelMimeTypes } from 'containers/main/excel'
 import { useDispatch } from 'react-redux'
 import { scheduleDeliveryActions } from 'redux/actions'
 
 function PageHeaderScheduleDeliveryContainer(
-    props: PageHeaderScheduleDeliveryContainerPropsType
+    props: IPageHeaderScheduleDeliveryContainerProps
 ) {
 
     const {

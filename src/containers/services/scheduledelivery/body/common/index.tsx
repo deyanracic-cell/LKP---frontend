@@ -1,14 +1,14 @@
 import { Fragment, useEffect, useState } from 'react'
 import { Popover, Radio } from 'antd'
-import TableScheduleForm from 'components/services/scheduledelivery/body/common'
+import TableScheduleForm from 'components/services/scheduleDelivery/body/common'
 import {
     IScheduleDeliveryComm,
     IScheduleDeliveryPropsData,
-    IScheduleDeliveryWaresGroup,
+    IValue,
     mapPeriodsSchedule,
     PeriodsSchedule,
-    ScheduleTableContentApiType,
-    TableScheduleFormContainerPropsType,
+    IScheduleTableContentApi,
+    ITableScheduleFormContainerProps,
 } from 'types'
 import moment from 'moment'
 import { useDispatch } from 'react-redux'
@@ -19,7 +19,7 @@ import { checkFetchResponse, openNotification } from 'modules/common'
 import { getWeekDay } from 'modules/weeksday'
 
 export function TableScheduleFormContainer(
-    props: TableScheduleFormContainerPropsType
+    props: ITableScheduleFormContainerProps
 ) {
     const dispatch = useDispatch()
     const [selectedTags, setSelectedTags] = useState(PeriodsSchedule.week)
@@ -59,9 +59,9 @@ export function TableScheduleFormContainer(
         }
     }
 
-    const getTableContent = (data: ScheduleTableContentApiType[]) => {
+    const getTableContent = (data: IScheduleTableContentApi[]) => {
         let tableContent: any[] = []
-        data.forEach((element: ScheduleTableContentApiType) => {
+        data.forEach((element: IScheduleTableContentApi) => {
             //@ts-ignore
             let obj = {
                 key: element.id,
@@ -146,7 +146,7 @@ export function TableScheduleFormContainer(
                             <u>Товарные группы: </u>
                             <br />
                             {el.waresGroups.map(
-                                (wg: IScheduleDeliveryWaresGroup) => (
+                                (wg: IValue) => (
                                     <span>
                                         {wg.value} <br />
                                     </span>

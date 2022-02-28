@@ -7,13 +7,13 @@ import {
 } from 'antd'
 import { ReactComponent as ButtonOkIcon } from 'icons/button_ok.svg'
 import './style.css'
-import { ParamsScheduleDeliveryFormPropsType } from 'types'
+import { IParamsScheduleDeliveryFormProps } from 'types'
 import { inputContainOption } from 'modules/antd/utils'
 
 const { Option } = Select
 
 function ParamsScheduleDeliveryForm(
-    props: ParamsScheduleDeliveryFormPropsType
+    props: IParamsScheduleDeliveryFormProps
 ) {
 
     return (

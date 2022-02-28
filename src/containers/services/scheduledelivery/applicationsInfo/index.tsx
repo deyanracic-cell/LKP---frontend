@@ -5,7 +5,7 @@ import { SCHEDULE_APPLICATIONS_INFORMATION_SUPPLIER } from 'modules/endpoints'
 import { useFetch } from 'hooks'
 import { checkFetchResponse, openNotification } from 'modules/common'
 import {authorizedServices, Services} from 'base/router' 
-import ApplicationsInfoForm from 'components/services/scheduledelivery/applicationsInfo'
+import ApplicationsInfoForm from 'components/services/scheduleDelivery/applicationsInfo'
 
 function ScheduleApplicationsInfoContainer() {
     const user = useSelector(

@@ -1,7 +1,7 @@
 import 'antd/dist/antd.css'
 import '../styles.css'
 import { Button, DatePicker, Form, Input, Modal, Select, Spin, TimePicker} from 'antd'
-import {  ModalChangeApplicationFormPropsType } from 'types'
+import {  IModalChangeApplicationFormProps } from 'types'
 import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button_ok_white.svg'
 import { ReactComponent as ButtonCancelWhiteIcon } from 'icons/button_cancel_white.svg'
 import locale from 'antd/es/date-picker/locale/ru_RU'
@@ -13,7 +13,7 @@ const { Option } = Select
 const { TextArea } = Input
 const weeksday = arrWeeksDay()
 
-export default function ModalChangeApplicationForm(props: ModalChangeApplicationFormPropsType) {
+export default function ModalChangeApplicationForm(props: IModalChangeApplicationFormProps) {
     const closeModal = ()  => {    
         props.setVisible(false)
         props.setDefaultParameters()

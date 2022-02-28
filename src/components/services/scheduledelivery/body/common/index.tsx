@@ -2,11 +2,11 @@ import 'antd/dist/antd.css'
 import '../styles.css'
 import './stylesSchdComm.css'
 import { Table } from 'antd'
-import { TableScheduleFormPropsType } from 'types'
+import { ITableScheduleFormProps } from 'types'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { ConfigProvider } from 'antd'
 
-function TableScheduleForm(props: TableScheduleFormPropsType) {
+function TableScheduleForm(props: ITableScheduleFormProps) {
     function getColumns() {
         const commonColumns = [
             {

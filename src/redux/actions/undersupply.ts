@@ -5,7 +5,6 @@ import {
     ReasonsType,
     StatusType,
     PeriodType,
-    ISupplier,
 } from 'types'
 
 export enum UNDERSUPPLY_ACTIONS {

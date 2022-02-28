@@ -1,13 +1,13 @@
 import 'antd/dist/antd.css'
 import '../styles.css'
 import { Button, ConfigProvider, Modal, Table} from 'antd'
-import { ModalInfoApplicationPropsType } from 'types'
+import { IModalInfoApplicationProps } from 'types'
 import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button_ok_white.svg'
 import { ReactComponent as ButtonCancelWhiteIcon } from 'icons/button_cancel_white.svg'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 
 
-export default function ModalInfoApplicationComponent(props: ModalInfoApplicationPropsType) {
+export default function ModalInfoApplicationComponent(props: IModalInfoApplicationProps) {
     const closeModal = ()  => {    
         props.setVisible(false)
         // props.setDefaultParameters()

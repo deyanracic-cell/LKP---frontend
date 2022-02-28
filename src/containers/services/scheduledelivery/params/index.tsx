@@ -1,17 +1,17 @@
 import { useState, useEffect } from 'react'
-import ParamsScheduleDeliveryForm from 'components/services/scheduledelivery/params'
+import ParamsScheduleDeliveryForm from 'components/services/scheduleDelivery/params'
 import { useDispatch } from 'react-redux'
 import {
-    ParamsScheduleDeliveryContainerPropsType,
-    PeriodScheduleType,
-    AvailableShops
+    IParamsScheduleDeliveryContainerProps,
+    IPeriodSchedule,
+    IAvailableShops
 } from 'types'
 import { scheduleDeliveryActions } from 'redux/actions'
 import { openNotification } from 'modules/common'
 import { Form } from 'antd'
 
 function ParamsScheduleDeliveryContainer(
-    props: ParamsScheduleDeliveryContainerPropsType
+    props: IParamsScheduleDeliveryContainerProps
 ) {
     const dispatch = useDispatch()
 
@@ -34,8 +34,8 @@ function ParamsScheduleDeliveryContainer(
     }, [props.period])
 
     const applyParameters = () => { 
-        let tableContent: AvailableShops[] =[]
-        props.stateSchedule.filterShops.forEach((element: AvailableShops) => {
+        let tableContent: IAvailableShops[] =[]
+        props.stateSchedule.filterShops.forEach((element: IAvailableShops) => {
             if (newChkShops.includes(element.id))
                 tableContent.push(element)
         })     
@@ -50,7 +50,7 @@ function ParamsScheduleDeliveryContainer(
             scheduleDeliveryActions.setPeriod({
                 startDate: newStartDate,
                 endDate: newEndDate,
-            } as PeriodScheduleType)
+            } as IPeriodSchedule)
         )
         props.setParametersVisible(false)        
     }

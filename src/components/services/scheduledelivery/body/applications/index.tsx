@@ -2,7 +2,7 @@ import 'antd/dist/antd.css'
 import '../styles.css'
 import './styles.css'
 import { Button, Col, DatePicker, Popconfirm, Row, Select, Spin, Table, Tag, Tooltip } from 'antd'
-import {  ScheduleTableApplicationType, ScheduleTableStatusType, TableScheduleAppPropsType } from 'types'
+import {  IScheduleTableApplication, IScheduleTableStatus, ITableScheduleAppProps } from 'types'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { ConfigProvider } from 'antd'
 import locale from 'antd/es/date-picker/locale/ru_RU'
@@ -10,7 +10,7 @@ import { Fragment } from 'react'
 import { LoadingOutlined, EditOutlined, SendOutlined, DeleteOutlined} from '@ant-design/icons'
 import { COLOR_GREEN_BUTTON, COLOR_PRIMARY_BUTTON, COLOR_RED_BUTTON, } from 'const/constants'
 
-function TableScheduleApplication(props: TableScheduleAppPropsType) {
+function TableScheduleApplication(props: ITableScheduleAppProps) {
     const { Option } = Select;
     const antIcon = <LoadingOutlined style={{ fontSize: 16 }} spin />;
 
@@ -23,7 +23,7 @@ function TableScheduleApplication(props: TableScheduleAppPropsType) {
                 align: 'left',
                 sorter: (a: { number: number }, b: { number: number }) =>
                     a.number - b.number,
-                render: (number:number, record: ScheduleTableApplicationType) => {
+                render: (number:number, record: IScheduleTableApplication) => {
                     return <Button type="link" 
                     onClick={() => {
                         props.scheduleApplicationInfo(
@@ -73,7 +73,7 @@ function TableScheduleApplication(props: TableScheduleAppPropsType) {
                 dataIndex: 'status',
                 key: 'status',
                 align: 'left',
-                render: (status:ScheduleTableStatusType, record: ScheduleTableApplicationType) => {
+                render: (status:IScheduleTableStatus, record: IScheduleTableApplication) => {
                     return <Tooltip placement="topLeft" title={record.commentStatus}><Tag className={status.class}>{status.value}</Tag></Tooltip>
                 },
             },
@@ -102,7 +102,7 @@ function TableScheduleApplication(props: TableScheduleAppPropsType) {
                 dataIndex: 'comment',
                 key: 'comment',
                 align: 'left',
-                sorter: (a:ScheduleTableApplicationType, b:ScheduleTableApplicationType) =>a.comment.localeCompare(b.comment),
+                sorter: (a:IScheduleTableApplication, b:IScheduleTableApplication) =>a.comment.localeCompare(b.comment),
                 ...props.getColumnSearchProps('comment', 'по комментарию'),
             },
             {
@@ -112,7 +112,7 @@ function TableScheduleApplication(props: TableScheduleAppPropsType) {
                 align: 'left',
                 fixed: 'right',
                 width: 150,
-                render: (status:ScheduleTableStatusType, record: ScheduleTableApplicationType) => {
+                render: (status:IScheduleTableStatus, record: IScheduleTableApplication) => {
                     return <Fragment>
                         {status.editable ? 
                         <Fragment>

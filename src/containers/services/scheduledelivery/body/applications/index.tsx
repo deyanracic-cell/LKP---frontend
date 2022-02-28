@@ -1,20 +1,19 @@
 import { useEffect, useState, useRef, Fragment } from 'react'
 import {
-    AvailableShops,
+    IAvailableShops,
     DateType,
-    ICity,
-    IFormat,
-    ScheduleApplicationContainerPropsType,
-    ScheduleApplicationDataApiType,
-    ScheduleApplicationDataChgApprovalApiType,
-    ScheduleApplicationDeleteApiType,
-    ScheduleInitialModalContentType,
-    ScheduleTableApplicationContentApiType,
-    ScheduleTableApplicationInfoType,
-    ScheduleTableApplicationType,
-    ScheduleTableConditionsContentApiType,
+    IValue,
+    IScheduleApplicationContainerProps,
+    IScheduleApplicationDataApi,
+    IApplicationDataChgApprovalApi,
+    IScheduleApplicationDeleteApi,
+    IScheduleInitialModalContent,
+    IScheduleTableApplicationContentApi,
+    IScheduleTableApplicationInfo,
+    IScheduleTableApplication,
+    IScheduleTableConditionsContentApi,
 } from 'types'
-import TableScheduleApplication from 'components/services/scheduledelivery/body/applications'
+import TableScheduleApplication from 'components/services/scheduleDelivery/body/applications'
 import { checkFetchResponse, openNotification } from 'modules/common'
 import {
     SCHEDULE_APPLICATIONS_FROM,
@@ -27,13 +26,13 @@ import {
 } from 'modules/endpoints'
 import { useFetch } from 'hooks'
 import moment from 'moment'
-import ModalInfoApplicationComponent from 'components/services/scheduledelivery/body/applications/info'
+import ModalInfoApplicationComponent from 'components/services/scheduleDelivery/body/applications/info'
 import { Form, message, Tag } from 'antd'
 import scrollIntoView from 'scroll-into-view'
-import ModalChangeApproval from 'components/services/scheduledelivery/body/applications/changeApproval'
+import ModalChangeApproval from 'components/services/scheduleDelivery/body/applications/changeApproval'
 
 export function ScheduleApplicationContainer(
-    props: ScheduleApplicationContainerPropsType
+    props: IScheduleApplicationContainerProps
 ) {
     const [loading, setLoading] = useState(false)
     const [loadingInfoModal, setLoadingInfoModal] = useState(false)
@@ -69,7 +68,7 @@ export function ScheduleApplicationContainer(
     const [titleInfoModal, setTitleInfoModal] = useState(false as any)
     const [sdApplicantId, setSdApplicantId] = useState('')
     const [infoModal, setInfoModal] = useState(
-        [] as ScheduleTableApplicationInfoType[] | []
+        [] as IScheduleTableApplicationInfo[] | []
     )
 
     const [needApprovalSupplier, setNeedApprovalSupplier] = useState(false)
@@ -212,7 +211,7 @@ export function ScheduleApplicationContainer(
         let newTableContent = [...tableContent]
         if (newData && newData.length > 0) {
             let index = tableContent.findIndex(
-                (el: ScheduleTableApplicationType) => el.key === newData[0].key
+                (el: IScheduleTableApplication) => el.key === newData[0].key
             )
             let scrollElement, top
             if (index >= 0) {
@@ -275,12 +274,12 @@ export function ScheduleApplicationContainer(
     }
 
     const getContentOldNewData = (
-        row: ScheduleTableConditionsContentApiType
+        row: IScheduleTableConditionsContentApi
     ) => {
         let arrShops: string[] = []
         let arrCities: string[] = []
         let arrFormats: string[] = []
-        row.shopList.forEach((d: AvailableShops) => {
+        row.shopList.forEach((d: IAvailableShops) => {
             arrShops.push(d.id)
             if (!arrCities.includes(d.city.id)) {
                 arrCities.push(d.city.id)
@@ -309,7 +308,7 @@ export function ScheduleApplicationContainer(
                     ? moment(row.dateFrom)
                     : null,
             comment: comment,
-        } as ScheduleInitialModalContentType
+        } as IScheduleInitialModalContent
     }
     useEffect(() => {
         const checkResult = checkFetchResponse(
@@ -322,7 +321,7 @@ export function ScheduleApplicationContainer(
             return
         }
         if (checkResult.data === undefined) return
-        const result = checkResult.data as ScheduleApplicationDataApiType
+        const result = checkResult.data as IScheduleApplicationDataApi
         if (Object.keys(result.oldData).length) {
             props.setInitialModalValue(getContentOldNewData(result.oldData))
         }
@@ -338,13 +337,13 @@ export function ScheduleApplicationContainer(
         setLoading(false)
     }, [scheduleApplicationEditDataResponse])
 
-    const getUniqueFormatCities = (shopList: AvailableShops[]) => {
+    const getUniqueFormatCities = (shopList: IAvailableShops[]) => {
         let arrShops: string[] = []
         let arrCities: string[] = []
-        let arrObjCities: ICity[] = []
+        let arrObjCities: IValue[] = []
         let arrFormats: string[] = []
-        let arrObjFormats: IFormat[] = []
-        shopList.forEach((d: AvailableShops) => {
+        let arrObjFormats: IValue[] = []
+        shopList.forEach((d: IAvailableShops) => {
             arrShops.push(d.value)
             if (!arrCities.includes(d.city.value)) {
                 arrCities.push(d.city.value)
@@ -408,8 +407,8 @@ export function ScheduleApplicationContainer(
         return tag
     }
 
-    const getContentInfoModal = (data: ScheduleApplicationDataApiType) => {
-        let tableContent: ScheduleTableApplicationInfoType[] = []
+    const getContentInfoModal = (data: IScheduleApplicationDataApi) => {
+        let tableContent: IScheduleTableApplicationInfo[] = []
         let newFormatCities = getUniqueFormatCities(data.newData.shopList)
         let oldFormatCities
         let oldDataNotEmpty = false
@@ -590,7 +589,7 @@ export function ScheduleApplicationContainer(
             return
         }
         if (checkResult.data === undefined) return
-        const result = checkResult.data as ScheduleApplicationDataApiType
+        const result = checkResult.data as IScheduleApplicationDataApi
         setInfoModal(getContentInfoModal(result))
         // setNeedApprovalSupplier(result.newData.needApprovalSupplier)
         setSdApplicantId(result.sdApplicationId)
@@ -638,10 +637,10 @@ export function ScheduleApplicationContainer(
     }
 
     const getTableContent = (
-        data: ScheduleTableApplicationContentApiType[]
+        data: IScheduleTableApplicationContentApi[]
     ) => {
-        let tableContent: ScheduleTableApplicationType[] = []
-        data.forEach((element: ScheduleTableApplicationContentApiType) => {
+        let tableContent: IScheduleTableApplication[] = []
+        data.forEach((element: IScheduleTableApplicationContentApi) => {
             let obj = {
                 key: element.id,
                 number: element.number,
@@ -747,7 +746,7 @@ export function ScheduleApplicationContainer(
         try {
             setLoadingChangeApproval(true)
             const values = await form.validateFields()
-            let data: ScheduleApplicationDataChgApprovalApiType = {
+            let data: IApplicationDataChgApprovalApi = {
                 sdApplicationId: sdApplicantId,
                 approval: approval,
                 comment: values.comment,
@@ -793,7 +792,7 @@ export function ScheduleApplicationContainer(
 
         let newTableContent = [...tableContent]
         let index = tableContent.findIndex(
-            (el: ScheduleTableApplicationType) => el.key === checkResult.data.id
+            (el: IScheduleTableApplication) => el.key === checkResult.data.id
         )
         if (index >= 0) {
             newTableContent.splice(index, 1)
@@ -812,7 +811,7 @@ export function ScheduleApplicationContainer(
                 app: {
                     sdApplicationId: sdApplicationId,
                     userUuid: props.user.uuid,
-                } as ScheduleApplicationDeleteApiType,
+                } as IScheduleApplicationDeleteApi,
             },
         })
     }

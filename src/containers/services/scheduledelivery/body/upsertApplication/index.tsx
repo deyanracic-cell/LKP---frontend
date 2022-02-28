@@ -1,7 +1,7 @@
 import { useEffect, useState} from 'react'
 import { Form, message} from 'antd'
-import { AvailableShops, ModalChangeApplicationContainerPropsType, NotCompareWithInitial, ScheduleApplicationAddApiType, ScheduleApplicationDataAddApiType, ScheduleInitialModalContentType } from 'types'
-import ModalChangeApplicationForm from 'components/services/scheduledelivery/body/upsertApplication'
+import { IAvailableShops, IModalChangeApplicationContainerProps, NotCompareWithInitial, IScheduleApplicationAddApi, IScheduleApplicationDataAddApi, IScheduleInitialModalContent } from 'types'
+import ModalChangeApplicationForm from 'components/services/scheduleDelivery/body/upsertApplication'
 import { checkFetchResponse, openNotification } from 'modules/common'
 import { SCHEDULE_AVAILABLE_SENDING, SCHEDULE_APPLICATION_ADD } from 'modules/endpoints'
 import { useFetch } from 'hooks'
@@ -9,7 +9,7 @@ import { useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
 
 
-export function ModalChangeApplicationContainer (props: ModalChangeApplicationContainerPropsType) {    
+export function ModalChangeApplicationContainer (props: IModalChangeApplicationContainerProps) {    
     const [form] = Form.useForm()
     const [filterShops, setFilterShops] = useState(props.stateSchedule.availableShops)
 
@@ -58,8 +58,8 @@ export function ModalChangeApplicationContainer (props: ModalChangeApplicationCo
 
     
     useEffect(() => {
-        let tableContent: AvailableShops[] = []
-        tableContent = props.stateSchedule.availableShops.filter((element: AvailableShops) => { 
+        let tableContent: IAvailableShops[] = []
+        tableContent = props.stateSchedule.availableShops.filter((element: IAvailableShops) => { 
             if ((citiesParamsValue.includes(element.city.id)) && (formatsParamsValue.includes(element.format.id))){
                 return element;
             } 
@@ -133,7 +133,7 @@ export function ModalChangeApplicationContainer (props: ModalChangeApplicationCo
         }
     }, [form, props.initialModalValue, props.newModalValue])
 
-    const checkChangeOnForm = (oldValues: ScheduleInitialModalContentType | null, values: any) => {
+    const checkChangeOnForm = (oldValues: IScheduleInitialModalContent | null, values: any) => {
         let bool = false
         let count = (arr: any[], val: any) => arr.reduce((count, curr) => (curr === val ? 1:0) + count, 0);
         for(let key in oldValues){
@@ -175,7 +175,7 @@ export function ModalChangeApplicationContainer (props: ModalChangeApplicationCo
                 }
             }
             
-            let data: ScheduleApplicationDataAddApiType = {
+            let data: IScheduleApplicationDataAddApi = {
                 shopList: '',
                 waresGroups: '',
                 producers: '',
@@ -192,8 +192,8 @@ export function ModalChangeApplicationContainer (props: ModalChangeApplicationCo
                 orderDays: 0 
                 
             }
-            let newDataObj: ScheduleApplicationDataAddApiType = {...data}
-            let oldDataObj: ScheduleApplicationDataAddApiType = {...data}
+            let newDataObj: IScheduleApplicationDataAddApi = {...data}
+            let oldDataObj: IScheduleApplicationDataAddApi = {...data}
             if (!props.commonModalMode) {
                 newDataObj.shopList = values.shops.join(",")
                 newDataObj.waresGroups = values.waresGroups ? values.waresGroups.join(",") : ''
@@ -226,7 +226,7 @@ export function ModalChangeApplicationContainer (props: ModalChangeApplicationCo
                 // requestData.old_data.dateFrom = props.initialModalValue.dateFrom.format('DD-MM-YYYY')
             }
 
-            let requestData: ScheduleApplicationAddApiType = {
+            let requestData: IScheduleApplicationAddApi = {
                 oldData: props.initialModalValue ? {...oldDataObj} : null,
                 newData: {...newDataObj},
                 supplierCode: props.currentSupplier.id,

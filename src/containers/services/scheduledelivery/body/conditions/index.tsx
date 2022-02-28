@@ -1,13 +1,13 @@
 import { useEffect, useState} from 'react'
-import { AvailableShops, ICity, IFormat, ScheduleTableConditionsContentApiType, ScheduleTableConditionsContentType, TableScheduleCondContainerPropsType } from 'types'
-import TableScheduleConditions from 'components/services/scheduledelivery/body/conditions/scheduleConditions'
+import { IAvailableShops, IValue, IScheduleTableConditionsContentApi, IScheduleTableConditionsContent, ITableScheduleCondContainerProps } from 'types'
+import TableScheduleConditions from 'components/services/scheduleDelivery/body/conditions/scheduleConditions'
 import { checkFetchResponse, openNotification } from 'modules/common';
 import { SCHEDULE_CONDITIONS_TABLE } from 'modules/endpoints';
 import { useFetch } from 'hooks';
 import moment from 'moment';
 
 export function TableScheduleConditionsContainer (
-    props: TableScheduleCondContainerPropsType
+    props: ITableScheduleCondContainerProps
     ) {
     const [tableConditionsContent, setTableConditionsContent] = useState([])
     const [loadingConditions, setLoadingConditions] = useState(false)
@@ -32,16 +32,16 @@ export function TableScheduleConditionsContainer (
         }
     }
 
-    const getTableConditionsContent = (data:ScheduleTableConditionsContentApiType[]) => {
-        let tableContent: ScheduleTableConditionsContentType[] =[]
-        data.forEach((element: ScheduleTableConditionsContentApiType, index) => {
+    const getTableConditionsContent = (data:IScheduleTableConditionsContentApi[]) => {
+        let tableContent: IScheduleTableConditionsContent[] =[]
+        data.forEach((element: IScheduleTableConditionsContentApi, index) => {
             //@ts-ignore
             let arrShops: string[] = []
             let arrCities: string[] = []
-            let arrObjCities: ICity[] = []
+            let arrObjCities: IValue[] = []
             let arrFormats: string[] = []
-            let arrObjFormats: IFormat[] = []
-            element.shopList.forEach((d: AvailableShops) => {
+            let arrObjFormats: IValue[] = []
+            element.shopList.forEach((d: IAvailableShops) => {
                 arrShops.push(d.value);
                 if (!arrCities.includes(d.city.value)){
                     arrCities.push(d.city.value);

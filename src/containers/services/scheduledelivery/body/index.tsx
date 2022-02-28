@@ -1,11 +1,11 @@
 import { useEffect, useState} from 'react'
 import { Button, Input, message, Space, Tabs} from 'antd'
 import { SearchOutlined } from '@ant-design/icons'
-import {  ScheduleApplicationSendApiType, ScheduleInitialModalContentType, ScheduleTableConditionsContentType, TabsScheduleDeliveryContainerPropsType } from 'types'
-import { TableScheduleFormContainer } from './common'
-import { TableScheduleConditionsContainer } from './conditions'
-import { ScheduleApplicationContainer } from './applications'
-import { ModalChangeApplicationContainer } from './upsertApplication'
+import {  IScheduleApplicationSendApi, IScheduleInitialModalContent, IScheduleTableConditionsContent, ITabsScheduleDeliveryContainerProps } from 'types'
+import { TableScheduleFormContainer } from 'containers/services/scheduleDelivery/body/common'
+import { TableScheduleConditionsContainer } from 'containers/services/scheduleDelivery/body/conditions'
+import { ScheduleApplicationContainer } from 'containers/services/scheduleDelivery/body/applications'
+import { ModalChangeApplicationContainer } from 'containers/services/scheduleDelivery/body/upsertApplication'
 import moment from 'moment'
 import { SCHEDULE_APPLICATION_SEND } from 'modules/endpoints'
 import { useFetch } from 'hooks'
@@ -13,13 +13,13 @@ import { checkFetchResponse } from 'modules/common'
 const { TabPane } = Tabs;
 
 export function TabsScheduleDeliveryContainer (
-    props: TabsScheduleDeliveryContainerPropsType
+    props: ITabsScheduleDeliveryContainerProps
     ) {
     // const [searchText, setSearchText] = useState('')
     // const [searchedColumn, setSearchedColumn] = useState('') 
     const [visibleModalChg, setVisibleModalChg] = useState(false)      
-    const [initialModalValue, setInitialModalValue] = useState(null as ScheduleInitialModalContentType | null)   
-    const [newModalValue, setNewModalValue] = useState(null as ScheduleInitialModalContentType | null)   
+    const [initialModalValue, setInitialModalValue] = useState(null as IScheduleInitialModalContent | null)   
+    const [newModalValue, setNewModalValue] = useState(null as IScheduleInitialModalContent | null)   
     const [commonModalMode, setCommonModalMode] = useState(false)   
     const [title, setTitle] = useState('') 
     const [scroll, setScroll] = useState(0)  
@@ -149,7 +149,7 @@ export function TabsScheduleDeliveryContainer (
         },
     })
 
-    const editScheduleDelivery = (row:ScheduleTableConditionsContentType, isCommon: boolean) => {
+    const editScheduleDelivery = (row:IScheduleTableConditionsContent, isCommon: boolean) => {
         setInitialModalValue({
             //@ts-ignore
             formats: row.arrObjFormats.map((param) => (param.id)),
@@ -165,7 +165,7 @@ export function TabsScheduleDeliveryContainer (
             orderDays: row.orderDays,
             dayDelivery: row.dayDelivery.split(', '),
             weekendsDelivery: row.weekendsDelivery.split(', ')
-        } as ScheduleInitialModalContentType)
+        } as IScheduleInitialModalContent)
         setCommonModalMode(isCommon)
         setVisibleModalChg(true)
         setTitle('Редактирование условий поставки')
@@ -200,7 +200,7 @@ export function TabsScheduleDeliveryContainer (
                     sdApplicationId: sdApplicationId,
                     userUuid: props.user.uuid
 
-                } as ScheduleApplicationSendApiType,
+                } as IScheduleApplicationSendApi,
             },
         })
     }

@@ -1,10 +1,10 @@
 import React from 'react'
 import { Button, Card } from 'antd'
 import './styles.css'
-import { ApplicationsInfoFormPropsType } from 'types'
+import { IApplicationsInfoFormProps } from 'types'
 import { NavLink } from 'react-router-dom'
 
-function ApplicationsInfoForm(props: ApplicationsInfoFormPropsType) {
+function ApplicationsInfoForm(props: IApplicationsInfoFormProps) {
     return (
         <Card
             size="small"

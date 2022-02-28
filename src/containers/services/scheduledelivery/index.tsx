@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react'
-import PageHeaderScheduleDeliveryContainer from 'containers/services/scheduledelivery/header'
+import PageHeaderScheduleDeliveryContainer from 'containers/services/scheduleDelivery/header'
 import { IRootState } from 'redux/reducers/state'
 import './styles.css'
 import { useDispatch, useSelector } from 'react-redux'
-import ParamsScheduleDeliveryContainer from 'containers/services/scheduledelivery/params'
+import ParamsScheduleDeliveryContainer from 'containers/services/scheduleDelivery/params'
 import { scheduleDeliveryActions, userActions } from 'redux/actions'
-import { TabsScheduleDeliveryContainer } from 'containers/services/scheduledelivery/body'
+import { TabsScheduleDeliveryContainer } from 'containers/services/scheduleDelivery/body'
 import { Spin } from 'antd'
 
 export const ScheduleDeliveryContainer: React.FC = () => {

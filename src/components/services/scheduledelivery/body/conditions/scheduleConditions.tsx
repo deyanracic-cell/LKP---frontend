@@ -2,16 +2,16 @@ import 'antd/dist/antd.css'
 import '../styles.css'
 import './stylesConditions.css'
 import { Button, Table, Tag, Tooltip } from 'antd'
-import { IScheduleDeliveryProducer, IScheduleDeliveryWaresGroup, ScheduleTableConditionsContentType, TableScheduleConditionsFormPropsType } from 'types'
+import { IValue, IScheduleTableConditionsContent, ITableScheduleConditionsFormProps } from 'types'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { ConfigProvider } from 'antd'
 import { Fragment } from 'react'
 import { EditOutlined} from '@ant-design/icons'
 import { COLOR_GREEN_BUTTON } from 'const/constants'
 
-function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
+function TableScheduleConditions(props: ITableScheduleConditionsFormProps) {
 
-    const sharedOnCell = (record:ScheduleTableConditionsContentType) => {
+    const sharedOnCell = (record:IScheduleTableConditionsContent) => {
         if (record.isCommon) {
           return { colSpan: 0 };
         }
@@ -25,14 +25,14 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
                 align: 'center',
                 fixed: 'left',
                 // width: 100,
-                render: (arrFormats:string[], record:ScheduleTableConditionsContentType) => {   
+                render: (arrFormats:string[], record:IScheduleTableConditionsContent) => {   
                     return record.isCommon ? <span>ОБЩИЕ УСЛОВИЯ ПОСТАВКИ</span> :<span>
                         {arrFormats.map((i:string) => 
                         <span key={i}>{i} <br/></span>
                         )}
                     </span>
                 },
-                onCell: (record:ScheduleTableConditionsContentType) => ({
+                onCell: (record:IScheduleTableConditionsContent) => ({
                   colSpan: record.isCommon ? 3: 1,
                 }),
                 ...props.getColumnSearchProps('arrFormats', 'по форматам'),
@@ -78,9 +78,9 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
                 align: 'left',
                 // fixed: 'left',
                 width: 200,
-                render: (waresGroups:IScheduleDeliveryWaresGroup[]) => {   
+                render: (waresGroups:IValue[]) => {   
                     return<span>
-                        {waresGroups.map((i:IScheduleDeliveryWaresGroup) => 
+                        {waresGroups.map((i:IValue) => 
                         <span><Tag className="waresroup-tag" key={i.id}>{i.value}</Tag><br/></span>
                         )}
                     </span>
@@ -94,9 +94,9 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
                 align: 'left',
                 width: 130,
                 //@ts-ignore
-                render: (tempMode:{id: string, value: string}[]) => {   
+                render: (tempMode:IValue[]) => {   
                     return<span>
-                        {tempMode.map((i:{id: string, value: string}) => 
+                        {tempMode.map((i:IValue) => 
                         <span key={i.id}>{i.value} <br/></span>
                         )}
                     </span>
@@ -110,9 +110,9 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
                 align: 'left',
                 width: 160,
                 //@ts-ignore
-                render: (producers:IScheduleDeliveryProducer[]) => {   
+                render: (producers:IValue[]) => {   
                     return<span>
-                        {producers.map((i:IScheduleDeliveryProducer) => 
+                        {producers.map((i:IValue) => 
                         <span key={i.id}>{i.value} <br/></span>
                         )}
                     </span>
@@ -178,7 +178,7 @@ function TableScheduleConditions(props: TableScheduleConditionsFormPropsType) {
                 align: 'left',
                 fixed: 'right',
                 // width: 200,
-                render: (text:string, record:ScheduleTableConditionsContentType) => {                    
+                render: (text:string, record:IScheduleTableConditionsContent) => {                    
                     return <Fragment>
                         <Tooltip
                             title="Редактировать условия поставки"
