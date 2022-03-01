@@ -1,7 +1,7 @@
 import {
     IScheduleDelivery,
-    AvailableShops, ICity, IFormat,
-    PeriodsSchedule, mapPeriodsSchedule, IScheduleDeliveryWaresGroup, IScheduleDeliveryProducer, IScheduleDeliveryTempMode
+    IAvailableShops, IValue,
+    PeriodsSchedule, mapPeriodsSchedule
 } from 'types'
 
 import { ScheduleDeliveryActionsType, SCHEDULE_DELIVERY_ACTIONS } from 'redux/actions'
@@ -9,14 +9,14 @@ import { ScheduleDeliveryActionsType, SCHEDULE_DELIVERY_ACTIONS } from 'redux/ac
 
 const initialState: IScheduleDelivery = {
     period: mapPeriodsSchedule().get(PeriodsSchedule.week),
-    availableShops: [] as AvailableShops[],
-    availableCities: [] as ICity[],
-    availableFormats: [] as IFormat[],
-    filterShops: [] as AvailableShops[],
-    checkShops: [] as AvailableShops[],
-    availableProducers: [] as IScheduleDeliveryProducer[],
-    availableWaresGroups: [] as IScheduleDeliveryWaresGroup[],
-    availableTempModes: [] as IScheduleDeliveryTempMode[],
+    availableShops: [] as IAvailableShops[],
+    availableCities: [] as IValue[],
+    availableFormats: [] as IValue[],
+    filterShops: [] as IAvailableShops[],
+    checkShops: [] as IAvailableShops[],
+    availableProducers: [] as IValue[],
+    availableWaresGroups: [] as IValue[],
+    availableTempModes: [] as IValue[],
     loading: false
 }
 

@@ -1,9 +1,9 @@
-import { ICommon, SegmentType, ShopType } from 'types'
+import { ICommon, IValue } from 'types'
 import { CommonActionsType, COMMON_ACTIONS } from 'redux/actions'
 
 const initialState: ICommon = {
-    shops: [] as ShopType[],
-    segments: [] as SegmentType[],
+    shops: [] as IValue[],
+    segments: [] as IValue[],
 }
 
 export type InitialStateType = typeof initialState

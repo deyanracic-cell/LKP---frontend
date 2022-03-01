@@ -12,7 +12,7 @@ import {
     PenaltyRegistrySupplierTableContentType,
     PenaltyRegistrySupplierTableContentApiType,
     TypePaymentOptions,
-    SegmentType,
+    IValue,
 } from 'types'
 import { uuidv4 } from 'modules/undersupply'
 import { Form } from 'antd'
@@ -249,8 +249,8 @@ function PenaltyRegistryContainer(props: any) {
         record: PenaltyRegistrySupplierTableContentType
     ) => {
         if (value !== record.supplierSolution) {
-            const segment: SegmentType | undefined = segments.find(
-                (el: SegmentType) => el.value === record.segment
+            const segment: IValue | undefined = segments.find(
+                (el: IValue) => el.value === record.segment
             )
             if (segment === undefined) return
 
@@ -287,8 +287,8 @@ function PenaltyRegistryContainer(props: any) {
         e: React.MouseEvent<HTMLElement> | undefined,
         record: PenaltyRegistrySupplierTableContentType
     ) {
-        const segment: SegmentType | undefined = segments.find(
-            (el: SegmentType) => el.value === record.segment
+        const segment: IValue | undefined = segments.find(
+            (el: IValue) => el.value === record.segment
         )
         if (segment === undefined) return
 
