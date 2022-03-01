@@ -5,9 +5,7 @@ import './style.css'
 import locale from 'antd/es/date-picker/locale/ru_RU'
 import { ParametersPenaltyRegistryFormPropsType } from 'types'
 
-function ParametersPenaltyRegistryForm(
-    props: ParametersPenaltyRegistryFormPropsType
-) {
+export const ParametersPenaltyRegistryForm: React.FC<ParametersPenaltyRegistryFormPropsType> = (props) => {
     return (
         <Modal
             className="modal"
@@ -61,5 +59,3 @@ function ParametersPenaltyRegistryForm(
         </Modal>
     )
 }
-
-export default ParametersPenaltyRegistryForm

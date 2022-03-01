@@ -9,7 +9,7 @@ interface Props{
     component: any
 }
 
-function ContainerHasAccess(props:Props) {
+export const ContainerHasAccess: React.FC<Props> = (props) => {
     const user = useSelector(
         (state: IRootState) => state.user
     )
@@ -21,5 +21,3 @@ function ContainerHasAccess(props:Props) {
         )}
     </Fragment>
 }
-
-export default ContainerHasAccess

@@ -11,7 +11,7 @@ import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { ConfigProvider } from 'antd'
 import { uuidv4 } from 'modules/undersupply'
 
-function TableSupplierForm(props: TableSupplierFormPropsType) {
+export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (props) => {
     let searchInput: any
 
     const getColumnSearchProps = (dataIndex: string) => ({
@@ -316,5 +316,3 @@ function TableSupplierForm(props: TableSupplierFormPropsType) {
         </ConfigProvider>
     )
 }
-
-export default TableSupplierForm

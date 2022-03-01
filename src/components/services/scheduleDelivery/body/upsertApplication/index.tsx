@@ -13,7 +13,8 @@ const { Option } = Select
 const { TextArea } = Input
 const weeksday = arrWeeksDay()
 
-export default function ModalChangeApplicationForm(props: IModalChangeApplicationFormProps) {
+
+export const ModalChangeApplicationForm: React.FC<IModalChangeApplicationFormProps> = (props) => {
     const closeModal = ()  => {    
         props.setVisible(false)
         props.setDefaultParameters()

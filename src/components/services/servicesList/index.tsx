@@ -8,7 +8,8 @@ import React from 'react'
 interface Props {
     user: IUser
 }
-function ServicesList(props: Props) {
+
+export const ServicesList: React.FC<Props> = (props) => {
     let authServices = authorizedServices(props.user.roles)
     return (
         <Card size="small" type="inner" className="services-list">

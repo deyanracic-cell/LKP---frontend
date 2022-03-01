@@ -6,7 +6,8 @@ import { ITableScheduleFormProps } from 'types'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { ConfigProvider } from 'antd'
 
-function TableScheduleForm(props: ITableScheduleFormProps) {
+
+export const TableScheduleForm: React.FC<ITableScheduleFormProps> = (props) => {
     function getColumns() {
         const commonColumns = [
             {
@@ -48,5 +49,3 @@ function TableScheduleForm(props: ITableScheduleFormProps) {
         </ConfigProvider>
     )
 }
-
-export default TableScheduleForm

@@ -1,10 +1,8 @@
 import React from 'react'
-import PageHeaderPenaltyRegistryForm from 'components/services/undersupply/pageHeaderPenaltyRegistry'
+import {PageHeaderPenaltyRegistryForm} from 'components/services/undersupply/pageHeaderPenaltyRegistry'
 import { PageHeaderPenaltyRegistryPropsType } from 'types'
 
-function PageHeaderPenaltyRegistryContainer(
-    props: PageHeaderPenaltyRegistryPropsType
-) {
+export const PageHeaderPenaltyRegistryContainer: React.FC<PageHeaderPenaltyRegistryPropsType> = (props) => {
     return (
         <PageHeaderPenaltyRegistryForm
             setParametersVisible={props.setParametersVisible}
@@ -13,5 +11,3 @@ function PageHeaderPenaltyRegistryContainer(
         />
     )
 }
-
-export default PageHeaderPenaltyRegistryContainer

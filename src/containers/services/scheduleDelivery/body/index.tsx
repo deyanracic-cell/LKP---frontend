@@ -12,9 +12,8 @@ import { useFetch } from 'hooks'
 import { checkFetchResponse } from 'modules/common'
 const { TabPane } = Tabs;
 
-export function TabsScheduleDeliveryContainer (
-    props: ITabsScheduleDeliveryContainerProps
-    ) {
+
+export const TabsScheduleDeliveryContainer: React.FC<ITabsScheduleDeliveryContainerProps> = (props) => {
     // const [searchText, setSearchText] = useState('')
     // const [searchedColumn, setSearchedColumn] = useState('') 
     const [visibleModalChg, setVisibleModalChg] = useState(false)      

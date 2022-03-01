@@ -1,14 +1,12 @@
 import { useEffect, useState} from 'react'
 import { IAvailableShops, IValue, IScheduleTableConditionsContentApi, IScheduleTableConditionsContent, ITableScheduleCondContainerProps } from 'types'
-import TableScheduleConditions from 'components/services/scheduleDelivery/body/conditions/scheduleConditions'
+import {TableScheduleConditions} from 'components/services/scheduleDelivery/body/conditions/scheduleConditions'
 import { checkFetchResponse, openNotification } from 'modules/common';
 import { SCHEDULE_CONDITIONS_TABLE } from 'modules/endpoints';
 import { useFetch } from 'hooks';
 import moment from 'moment';
 
-export function TableScheduleConditionsContainer (
-    props: ITableScheduleCondContainerProps
-    ) {
+export const TableScheduleConditionsContainer: React.FC<ITableScheduleCondContainerProps> = (props) => {
     const [tableConditionsContent, setTableConditionsContent] = useState([])
     const [loadingConditions, setLoadingConditions] = useState(false)
   

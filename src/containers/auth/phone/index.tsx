@@ -8,7 +8,7 @@ import { authActions } from 'redux/actions'
 import { useFetch } from 'hooks'
 import { checkFetchResponse, openNotification } from 'modules/common'
 import { AUTH_SMS_RESULT } from 'modules/endpoints'
-import PhoneForm from 'components/auth/phone/PhoneForm'
+import {PhoneForm} from 'components/auth/phone/PhoneForm'
 
 type ILoginContainerProps = ReturnType<typeof mapDispatchToProps> 
 type IStateProps = ReturnType<typeof mapStateToProps> 
@@ -16,7 +16,7 @@ interface IContainerProps extends ILoginContainerProps, IStateProps{
   // тут можно расширить или переопределить базовые интерфейсы
 }
 
-function PhoneContainer(props: IContainerProps) {
+export const PhoneContainer: React.FC<IContainerProps> = (props) => {
   const timeMs = 10;
     
   const [time, setTime] = useState(timeMs);

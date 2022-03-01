@@ -6,9 +6,7 @@ import { IPageHeaderScheduleDeliveryForm } from 'types'
 import { ReactComponent as ExcelIcon } from 'icons/excel.svg'
 
 
-function PageHeaderScheduleDeliveryForm(
-    props: IPageHeaderScheduleDeliveryForm
-) {
+export const PageHeaderScheduleDeliveryForm: React.FC<IPageHeaderScheduleDeliveryForm> = (props) => {
     return (
         <PageHeader
             className="schedule-page-header"
@@ -59,5 +57,3 @@ function PageHeaderScheduleDeliveryForm(
         />
     )
 }
-
-export default PageHeaderScheduleDeliveryForm

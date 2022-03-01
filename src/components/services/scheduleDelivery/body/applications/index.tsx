@@ -10,7 +10,8 @@ import { Fragment } from 'react'
 import { LoadingOutlined, EditOutlined, SendOutlined, DeleteOutlined} from '@ant-design/icons'
 import { COLOR_GREEN_BUTTON, COLOR_PRIMARY_BUTTON, COLOR_RED_BUTTON, } from 'const/constants'
 
-function TableScheduleApplication(props: ITableScheduleAppProps) {
+
+export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (props) => {
     const { Option } = Select;
     const antIcon = <LoadingOutlined style={{ fontSize: 16 }} spin />;
 
@@ -222,5 +223,3 @@ function TableScheduleApplication(props: ITableScheduleAppProps) {
         </ConfigProvider>
     )
 }
-
-export default TableScheduleApplication

@@ -1,14 +1,15 @@
 import { BannersContainer } from 'containers/main/banners'
 import { LegitimacyContainer } from 'containers/main/legitimacy'
-import PenaltyInfoContainer from 'containers/services/undersupply/penaltyInfo'
-import ServicesListContainer from 'containers/services/servicesList'
-import ReportsListContainer from 'containers/services/reportsList'
+import {PenaltyInfoContainer} from 'containers/services/undersupply/penaltyInfo'
+import {ServicesListContainer} from 'containers/services/servicesList'
+import {ReportsListContainer} from 'containers/services/reportsList'
 import { Col, Row } from 'antd'
 import { MARGIN_MAIN } from 'const/constants'
 import './styles.css'
-import ScheduleApplicationsInfoContainer from 'containers/services/scheduleDelivery/applicationsInfo'
+import {ScheduleApplicationsInfoContainer} from 'containers/services/scheduleDelivery/applicationsInfo'
 import { Services } from 'base/router'
-import ContainerHasAccess from 'containers/main/hasAccess'
+import {ContainerHasAccess} from 'containers/main/hasAccess'
+
 
 export default function MainPage() {
     return (

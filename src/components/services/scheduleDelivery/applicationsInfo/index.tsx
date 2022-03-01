@@ -4,7 +4,8 @@ import './styles.css'
 import { IApplicationsInfoFormProps } from 'types'
 import { NavLink } from 'react-router-dom'
 
-function ApplicationsInfoForm(props: IApplicationsInfoFormProps) {
+
+export const ApplicationsInfoForm: React.FC<IApplicationsInfoFormProps> = (props) => {
     return (
         <Card
             size="small"

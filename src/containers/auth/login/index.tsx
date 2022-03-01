@@ -6,7 +6,7 @@ import './styles.css';
 import { Dispatch } from 'redux'
 import { ILogin, ICheckLogin } from 'types/auth'
 import { authActions } from 'redux/actions'
-import CheckLoginForm from 'components/auth/checkLogin/checkLoginForm'
+import {CheckLoginForm} from 'components/auth/checkLogin/checkLoginForm'
 
 type ILoginContainerProps = ReturnType<typeof mapDispatchToProps>
 

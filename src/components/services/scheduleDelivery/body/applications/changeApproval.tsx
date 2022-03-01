@@ -6,9 +6,8 @@ import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button_ok_white.svg'
 import { ReactComponent as ButtonCancelWhiteIcon } from 'icons/button_cancel_white.svg'
 
 const { TextArea } = Input
-export default function ModalChangeApproval(
-    props: IModalChangeApprovalProps
-) {
+
+export const ModalChangeApproval: React.FC<IModalChangeApprovalProps> = (props) => {
     const closeModal = () => {
         props.setVisible(false)
         // props.setDefaultParameters()
