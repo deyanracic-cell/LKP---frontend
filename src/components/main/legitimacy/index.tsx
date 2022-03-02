@@ -6,10 +6,10 @@ interface LegatimacyProps{
     setVisibleModal(e: boolean): any
 }
 
-export default function BannerLegitimacy(props: LegatimacyProps) {
+export const BannerLegitimacy: React.FC<LegatimacyProps> = (props) => {
     const space = <span>&nbsp;</span>
     return (            
-        <Card size="small" type="inner" className="report-list">
+        <Card size="small" type="inner" className="legitimacy">
             <div className="report-heading-name">
                 <p>ЮРИДИЧЕСКАЯ ЛЕГИТИМНОСТЬ</p>
             </div>

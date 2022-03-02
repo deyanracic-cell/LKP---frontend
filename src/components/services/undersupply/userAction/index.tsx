@@ -8,7 +8,7 @@ const { Option } = Select
 const { Title } = Typography
 const { TextArea } = Input
 
-function UserActionForm(props: UserActionFormPropsType) {
+export const UserActionForm: React.FC<UserActionFormPropsType> = (props) => {
     if (props.actionType === 'investigation') {
         return (
             <Modal
@@ -137,5 +137,3 @@ function UserActionForm(props: UserActionFormPropsType) {
         )
     }
 }
-
-export default UserActionForm

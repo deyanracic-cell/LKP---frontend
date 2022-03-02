@@ -7,7 +7,7 @@ import { ReactComponent as ButtonCancelWhiteIcon } from 'icons/button_cancel_whi
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 
 
-export default function ModalInfoApplicationComponent(props: IModalInfoApplicationProps) {
+export const ModalInfoApplicationComponent: React.FC<IModalInfoApplicationProps> = (props) => {
     const closeModal = ()  => {    
         props.setVisible(false)
         // props.setDefaultParameters()

@@ -9,7 +9,8 @@ import { Fragment } from 'react'
 import { EditOutlined} from '@ant-design/icons'
 import { COLOR_GREEN_BUTTON } from 'const/constants'
 
-function TableScheduleConditions(props: ITableScheduleConditionsFormProps) {
+
+export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps> = (props) => {
 
     const sharedOnCell = (record:IScheduleTableConditionsContent) => {
         if (record.isCommon) {
@@ -228,5 +229,3 @@ function TableScheduleConditions(props: ITableScheduleConditionsFormProps) {
         </ConfigProvider>
     )
 }
-
-export default TableScheduleConditions

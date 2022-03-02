@@ -2,11 +2,11 @@ import React, { Fragment, useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
 import { UNDERSUPPLY_PENALTY_INFORMATION_SUPPLIER } from 'modules/endpoints'
-import PenaltyInfoForm from 'components/services/undersupply/penaltyInfo'
+import {PenaltyInfoForm} from 'components/services/undersupply/penaltyInfo'
 import { useFetch } from 'hooks'
 import { checkFetchResponse, openNotification } from 'modules/common'
 
-function PenaltyInfoContainer() {
+export const PenaltyInfoContainer: React.FC = () => {
     const user = useSelector(
         (state: IRootState) => state.user
     )
@@ -61,5 +61,3 @@ function PenaltyInfoContainer() {
         </Fragment>
     )
 }
-
-export default PenaltyInfoContainer

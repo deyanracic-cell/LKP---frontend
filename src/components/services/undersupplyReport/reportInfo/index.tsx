@@ -8,7 +8,7 @@ import 'ag-grid-community/dist/styles/ag-theme-balham.css'
 // import MyLoadingOverlay from './customLoadingCellRenderer.jsx';
 import { AG_GRID_LOCALE_RU } from 'assets/locale/localeAG'
 
-function UndersupplyInfoForm(props: UndersupplyInfoFormPropsType) {
+export const UndersupplyInfoForm: React.FC<UndersupplyInfoFormPropsType> = (props) => {
     const columnDefs = [
         {
             field: 'shop',
@@ -184,5 +184,3 @@ function UndersupplyInfoForm(props: UndersupplyInfoFormPropsType) {
         </div>
     )
 }
-
-export default UndersupplyInfoForm

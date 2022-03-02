@@ -13,7 +13,7 @@ import {
     IScheduleTableApplication,
     IScheduleTableConditionsContentApi,
 } from 'types'
-import TableScheduleApplication from 'components/services/scheduleDelivery/body/applications'
+import {TableScheduleApplication} from 'components/services/scheduleDelivery/body/applications'
 import { checkFetchResponse, openNotification } from 'modules/common'
 import {
     SCHEDULE_APPLICATIONS_FROM,
@@ -26,14 +26,12 @@ import {
 } from 'modules/endpoints'
 import { useFetch } from 'hooks'
 import moment from 'moment'
-import ModalInfoApplicationComponent from 'components/services/scheduleDelivery/body/applications/info'
+import {ModalInfoApplicationComponent} from 'components/services/scheduleDelivery/body/applications/info'
 import { Form, message, Tag } from 'antd'
 import scrollIntoView from 'scroll-into-view'
-import ModalChangeApproval from 'components/services/scheduleDelivery/body/applications/changeApproval'
+import {ModalChangeApproval} from 'components/services/scheduleDelivery/body/applications/changeApproval'
 
-export function ScheduleApplicationContainer(
-    props: IScheduleApplicationContainerProps
-) {
+export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContainerProps> = (props) => {
     const [loading, setLoading] = useState(false)
     const [loadingInfoModal, setLoadingInfoModal] = useState(false)
     const [visibleModalChangeApproval, setVisibleModalChangeApproval] =

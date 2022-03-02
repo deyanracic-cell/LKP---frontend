@@ -12,10 +12,8 @@ import { inputContainOption } from 'modules/antd/utils'
 
 const { Option } = Select
 
-function ParamsScheduleDeliveryForm(
-    props: IParamsScheduleDeliveryFormProps
-) {
 
+export const ParamsScheduleDeliveryForm: React.FC<IParamsScheduleDeliveryFormProps> = (props) => {
     return (
         <Modal
             className="modal"
@@ -155,5 +153,3 @@ function ParamsScheduleDeliveryForm(
         </Modal>
     )
 }
-
-export default ParamsScheduleDeliveryForm

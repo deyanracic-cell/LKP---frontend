@@ -5,9 +5,7 @@ import { SearchOutlined } from '@ant-design/icons'
 import 'moment/locale/ru'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 
-function PageHeaderReportSupplierForm(
-    props: PageHeaderReportSupplierFormPropsType
-) {
+export const PageHeaderReportSupplierForm: React.FC<PageHeaderReportSupplierFormPropsType> = (props) => {
     const { RangePicker } = DatePicker
     return (
         <PageHeader
@@ -38,5 +36,3 @@ function PageHeaderReportSupplierForm(
         />
     )
 }
-
-export default PageHeaderReportSupplierForm

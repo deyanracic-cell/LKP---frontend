@@ -30,7 +30,7 @@ export const Banner: React.FC<IBannerProps> = (props: IBannerProps) => {
         <div className="banner">
             <Carousel {...settings}>
                 {props.banners.map(({ title, background, innerHTML }, index: number) => (
-                    <div key={index} className="banner">
+                    <div key={index}>
                         <img src={background} alt="" />
                         <Title
                             type="secondary"

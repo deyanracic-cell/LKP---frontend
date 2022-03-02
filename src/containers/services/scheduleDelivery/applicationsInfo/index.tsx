@@ -7,7 +7,7 @@ import { checkFetchResponse, openNotification } from 'modules/common'
 import {authorizedServices, Services} from 'base/router' 
 import ApplicationsInfoForm from 'components/services/scheduleDelivery/applicationsInfo'
 
-function ScheduleApplicationsInfoContainer() {
+export const ScheduleApplicationsInfoContainer: React.FC = () => {
     const user = useSelector(
         (state: IRootState) => state.user
     )
@@ -70,5 +70,3 @@ function ScheduleApplicationsInfoContainer() {
         </Fragment>
     )
 }
-
-export default ScheduleApplicationsInfoContainer

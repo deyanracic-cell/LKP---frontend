@@ -7,9 +7,7 @@ import { ParametersTableSupplierFormPropsType } from 'types'
 
 const { Option } = Select
 
-function ParametersTableSupplierForm(
-    props: ParametersTableSupplierFormPropsType
-) {
+export const ParametersTableSupplierForm: React.FC<ParametersTableSupplierFormPropsType> = (props) => {
     return (
         <Modal
             className="modal"
@@ -102,5 +100,3 @@ function ParametersTableSupplierForm(
         </Modal>
     )
 }
-
-export default ParametersTableSupplierForm

@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react'
-import PageHeaderTableSupplierForm from 'components/services/undersupply/pageHeaderTableSupplier'
+import {PageHeaderTableSupplierForm} from 'components/services/undersupply/pageHeaderTableSupplier'
 import {
     PageHeaderTableSupplierContainerPropsType,
     UploadCustomRequestType,
@@ -48,9 +48,7 @@ import { base64ToBlob, excelMimeTypes, fileToBase64 } from 'containers/main/exce
 //         return reader
 //     })
 
-function PageHeaderTableSupplierContainer(
-    props: PageHeaderTableSupplierContainerPropsType
-) {
+export const PageHeaderTableSupplierContainer: React.FC<PageHeaderTableSupplierContainerPropsType> = (props) => {
     const dispatch = useDispatch()
 
     const {
@@ -174,5 +172,3 @@ function PageHeaderTableSupplierContainer(
         />
     )
 }
-
-export default PageHeaderTableSupplierContainer

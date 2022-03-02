@@ -10,9 +10,8 @@ import {authorizedServices, Services} from 'base/router'
 import { PageHeaderTableSupplierFormPropsType } from 'types'
 import { DownloadOutlined, UploadOutlined } from '@ant-design/icons'
 
-function PageHeaderTableSupplierForm(
-    props: PageHeaderTableSupplierFormPropsType
-) {
+
+export const PageHeaderTableSupplierForm: React.FC<PageHeaderTableSupplierFormPropsType> = (props) => {
     const menu = (
         <Menu
             onClick={(e) => {
@@ -106,5 +105,3 @@ function PageHeaderTableSupplierForm(
         />
     )
 }
-
-export default PageHeaderTableSupplierForm

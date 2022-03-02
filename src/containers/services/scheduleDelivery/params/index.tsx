@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import ParamsScheduleDeliveryForm from 'components/services/scheduleDelivery/params'
+import {ParamsScheduleDeliveryForm} from 'components/services/scheduleDelivery/params'
 import { useDispatch } from 'react-redux'
 import {
     IParamsScheduleDeliveryContainerProps,
@@ -10,9 +10,8 @@ import { scheduleDeliveryActions } from 'redux/actions'
 import { openNotification } from 'modules/common'
 import { Form } from 'antd'
 
-function ParamsScheduleDeliveryContainer(
-    props: IParamsScheduleDeliveryContainerProps
-) {
+
+export const ParamsScheduleDeliveryContainer: React.FC<IParamsScheduleDeliveryContainerProps> = (props) => {
     const dispatch = useDispatch()
 
     const [newStartDate, setNewStartDate] = useState(props.period.startDate)

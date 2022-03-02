@@ -5,7 +5,7 @@ import { PenaltyInfoFormPropsType } from 'types'
 import { NavLink } from 'react-router-dom'
 import {authorizedServices, Services} from 'base/router' 
 
-function PenaltyInfoForm(props: PenaltyInfoFormPropsType) {
+export const PenaltyInfoForm: React.FC<PenaltyInfoFormPropsType> = (props) => {
     let authServices = authorizedServices(props.user.roles)
     return (
         <Card
@@ -55,5 +55,3 @@ function PenaltyInfoForm(props: PenaltyInfoFormPropsType) {
         </Card>
     )
 }
-
-export default PenaltyInfoForm

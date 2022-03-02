@@ -1,7 +1,7 @@
 import { useEffect, useState} from 'react'
 import { Form, message} from 'antd'
 import { IAvailableShops, IModalChangeApplicationContainerProps, NotCompareWithInitial, IScheduleApplicationAddApi, IScheduleApplicationDataAddApi, IScheduleInitialModalContent } from 'types'
-import ModalChangeApplicationForm from 'components/services/scheduleDelivery/body/upsertApplication'
+import {ModalChangeApplicationForm} from 'components/services/scheduleDelivery/body/upsertApplication'
 import { checkFetchResponse, openNotification } from 'modules/common'
 import { SCHEDULE_AVAILABLE_SENDING, SCHEDULE_APPLICATION_ADD } from 'modules/endpoints'
 import { useFetch } from 'hooks'
@@ -9,7 +9,7 @@ import { useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
 
 
-export function ModalChangeApplicationContainer (props: IModalChangeApplicationContainerProps) {    
+export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationContainerProps> = (props) => {  
     const [form] = Form.useForm()
     const [filterShops, setFilterShops] = useState(props.stateSchedule.availableShops)
 

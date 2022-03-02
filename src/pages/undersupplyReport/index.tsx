@@ -1,6 +1,6 @@
 import React from 'react'
 import { PADDING_MAIN, LAYOUT_HEIGHT } from 'const/constants'
-import UndersupplyReportContainer from 'containers/services/undersupplyReport/reportInfo'
+import {UndersupplyReportContainer} from 'containers/services/undersupplyReport/reportInfo'
 
 
 function UndersupplyReport() {

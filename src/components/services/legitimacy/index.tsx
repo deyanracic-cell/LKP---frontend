@@ -24,7 +24,7 @@ interface LegatimacyModalProps{
     setVisibleModal(e: boolean): any
 }
 
-export default function LegitimacyComponent(props: LegatimacyModalProps) {
+export const LegitimacyComponent: React.FC<LegatimacyModalProps> = (props) => {
     return (
         <Modal
           visible={props.visibleModal}

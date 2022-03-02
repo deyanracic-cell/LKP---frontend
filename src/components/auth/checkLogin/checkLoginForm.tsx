@@ -17,7 +17,7 @@ const openNotification = (type: string, message: string, description: string) =>
     })
 }
 
-export default function CheckLoginForm(props: CheckLoginFormProps) {
+export const CheckLoginForm: React.FC<CheckLoginFormProps> = (props) => {
 
     const onFinish = (values: any) => {
         if ('password' in values){

@@ -1,31 +1,31 @@
 import { BannersContainer } from 'containers/main/banners'
 import { LegitimacyContainer } from 'containers/main/legitimacy'
-import PenaltyInfoContainer from 'containers/services/undersupply/penaltyInfo'
-import ServicesListContainer from 'containers/services/servicesList'
-import ReportsListContainer from 'containers/services/reportsList'
+import { PenaltyInfoContainer } from 'containers/services/undersupply/penaltyInfo'
+import { ServicesListContainer } from 'containers/services/servicesList'
+import { ReportsListContainer } from 'containers/services/reportsList'
 import { Col, Row } from 'antd'
 import { MARGIN_MAIN } from 'const/constants'
 import './styles.css'
-import ScheduleApplicationsInfoContainer from 'containers/services/scheduleDelivery/applicationsInfo'
+import { ScheduleApplicationsInfoContainer } from 'containers/services/scheduleDelivery/applicationsInfo'
 import { RegisterInfoContainer } from 'containers/services/invoice/registerInfo'
 import { Services } from 'base/router'
-import ContainerHasAccess from 'containers/main/hasAccess'
+import { ContainerHasAccess } from 'containers/main/hasAccess'
 
 export default function MainPage() {
     return (
         <div style={{ margin: MARGIN_MAIN }}>
-            <Row justify="space-around" gutter={[0, 16]}>
-                <Col flex={6}>
+            <Row justify="start" gutter={[0, 16]}>
+                <Col flex="1 0 760px" style={{ width: '200px' }}>
                     <BannersContainer />
                 </Col>
-                <Col flex={4}>
-                    <LegitimacyContainer />
-                </Col>
-                <Col flex={4}>
+                <Col flex="1 0 400px" style={{ maxWidth: '420px' }}>
                     <ServicesListContainer />
                 </Col>
-                <Col flex={4}>
+                <Col flex="1 0 380px" style={{ maxWidth: '380px' }}>
                     <ReportsListContainer />
+                </Col>
+                <Col flex={0} style={{ maxWidth: '400px' }}>
+                    <LegitimacyContainer />
                 </Col>
             </Row>
             <Row justify="start">

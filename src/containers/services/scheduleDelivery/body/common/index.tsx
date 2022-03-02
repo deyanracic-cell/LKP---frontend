@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useState } from 'react'
 import { Popover, Radio } from 'antd'
-import TableScheduleForm from 'components/services/scheduleDelivery/body/common'
+import {TableScheduleForm} from 'components/services/scheduleDelivery/body/common'
 import {
     IScheduleDeliveryComm,
     IScheduleDeliveryPropsData,
@@ -18,9 +18,7 @@ import { useFetch } from 'hooks'
 import { checkFetchResponse, openNotification } from 'modules/common'
 import { getWeekDay } from 'modules/weeksday'
 
-export function TableScheduleFormContainer(
-    props: ITableScheduleFormContainerProps
-) {
+export const TableScheduleFormContainer: React.FC<ITableScheduleFormContainerProps> = (props) => {
     const dispatch = useDispatch()
     const [selectedTags, setSelectedTags] = useState(PeriodsSchedule.week)
     const [columnsAdd, setColumnsAdd] = useState([])
