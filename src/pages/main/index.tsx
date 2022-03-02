@@ -14,18 +14,18 @@ import {ContainerHasAccess} from 'containers/main/hasAccess'
 export default function MainPage() {
     return (
         <div style={{ margin: MARGIN_MAIN}}>
-            <Row justify="space-around" gutter={[0, 16]}>
-                <Col flex={6}>
+            <Row justify="start" gutter={[0, 16]}>
+                <Col flex="1 0 760px" style={{width: '200px'}}>
                     <BannersContainer />
                 </Col>
-                <Col flex={4}>
-                    <LegitimacyContainer />
-                </Col>
-                <Col flex={4}>
+                <Col flex="1 0 400px" style={{maxWidth: '420px'}}>
                     <ServicesListContainer />
                 </Col>
-                <Col flex={4}>
+                <Col flex="1 0 380px" style={{maxWidth: '380px'}}>
                     <ReportsListContainer />
+                </Col>
+                <Col flex={0} style={{maxWidth: '400px'}}>
+                    <LegitimacyContainer />
                 </Col>
             </Row>
             <Row justify="start">
