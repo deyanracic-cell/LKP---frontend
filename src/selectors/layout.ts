@@ -85,6 +85,17 @@ const selectMenu = (
             pathname: pathname,
         }
 
+    if (
+        authServices.has(Services.invoice) &&
+        pathname === authServices.get(Services.invoice).path
+    )
+        return {
+            selectedKeys: MenuKeys.Invoice,
+            menuItems: _menu,
+            menuFold: menuFold,
+            pathname: pathname,
+        }
+
     return {
         selectedKeys: MenuKeys.SupplierTasks,
         menuItems: _menu,
