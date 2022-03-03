@@ -59,14 +59,16 @@ export const authorizedServices = (roles: string[]) => {
         })
     }
 
-    arr.set(Services.invoice, {
-        exact: true,
-        path: '/services/invoice',
-        component: Invoice,
-        title: 'Диспетчер документов',
-        icon: DocumentManager,
-        icon_mini: DocumentManagerMini,
-    })
+    if (roles.indexOf('supplier-invoice') > -1) {
+        arr.set(Services.invoice, {
+            exact: true,
+            path: '/services/invoice',
+            component: Invoice,
+            title: 'Диспетчер документов',
+            icon: DocumentManager,
+            icon_mini: DocumentManagerMini,
+        })
+    }
     return arr
 }
 
