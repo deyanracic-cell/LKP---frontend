@@ -146,7 +146,7 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                 dataIndex: 'sendingValue',
                 key: 'sendingValue',
                 align: 'left',
-                width: 100,
+                // width: 100,
                 //@ts-ignore
                 sorter: (a, b) => a.sendingValue.localeCompare(b.sendingValue),
                 ...props.getColumnSearchProps('sending', 'по способам отправки'),

@@ -37,7 +37,7 @@ export const menuItems = (roles: string[]): IMenuItem[] => {
         })
     if (authServices.has(Services.invoice))
         menu.push({
-            key: MenuKeys.ScheduleDelivery,
+            key: MenuKeys.Invoice,
             link: authServices.get(Services.invoice).path,
             title: authServices.get(Services.invoice).title.toUpperCase(),
             icon: authServices.get(Services.invoice).icon_mini,
