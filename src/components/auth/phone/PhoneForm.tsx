@@ -27,7 +27,8 @@ const openNotification = (type: string, message: string, description: string) =>
     })
 }
 
-export default function PhoneForm(props: PhoneFormProps) {
+
+export const PhoneForm: React.FC<PhoneFormProps> = (props) => {
 
     const onFinish = (values: any) => {
         values.login = props.user.unauth.login ? props.user.unauth.login : ""

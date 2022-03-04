@@ -2,14 +2,14 @@ import React, { useEffect, useRef, useState } from 'react'
 import { useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
 import { UNDERSUPPLY_REPORT } from 'modules/endpoints'
-import PageHeaderReportSupplierForm from 'components/services/undersupplyReport/pageHeader'
-import UndersupplyInfoForm from 'components/services/undersupplyReport/reportInfo'
+import {PageHeaderReportSupplierForm} from 'components/services/undersupplyReport/pageHeader'
+import {UndersupplyInfoForm} from 'components/services/undersupplyReport/reportInfo'
 import { useFetch } from 'hooks'
 import {DateType} from 'types'
 import { emptyDate } from 'modules/undersupply'
 import { checkFetchResponse, openNotification } from 'modules/common'
 
-function UndersupplyReportContainer() {
+export const UndersupplyReportContainer: React.FC = () => {
     const currentSupplier = useSelector(
         (state: IRootState) => state.user.currentSupplier
     )
@@ -85,7 +85,4 @@ function UndersupplyReportContainer() {
         </div>
     )
 }
-
-
-export default UndersupplyReportContainer
 

@@ -1,5 +1,5 @@
 import React, {useCallback, Fragment } from 'react'
-import BannerLegitimacy from "components/main/legitimacy"
+import {BannerLegitimacy} from "components/main/legitimacy"
 import { useDispatch, useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
 import { appActions } from 'redux/actions'

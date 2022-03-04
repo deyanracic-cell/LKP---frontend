@@ -9,7 +9,7 @@ interface Props {
     user: IUser
 }
 
-function ReportsList(props: Props) {
+export const ReportsListForm: React.FC<Props> = (props) => {
     let authServices = authorizedServices(props.user.roles)
     return (
         <Card size="small" type="inner" className="report-list">
@@ -49,5 +49,3 @@ function ReportsList(props: Props) {
         </Card>
     )
 }
-
-export default ReportsList

@@ -1,11 +1,9 @@
 import React, { useState } from 'react'
 import { ParametersPenaltyRegistryContainerPropsType } from 'types'
 import { Form } from 'antd'
-import ParametersPenaltyRegistryForm from 'components/services/undersupply/parametersPenaltyRegistry'
+import {ParametersPenaltyRegistryForm} from 'components/services/undersupply/parametersPenaltyRegistry'
 
-function ParametersPenaltyRegistryContainer(
-    props: ParametersPenaltyRegistryContainerPropsType
-) {
+export const ParametersPenaltyRegistryContainer: React.FC<ParametersPenaltyRegistryContainerPropsType> = (props) => {
     const [form] = Form.useForm()
     const [newPeriod, setNewPeriod] = useState(props.period)
 
@@ -47,5 +45,3 @@ function ParametersPenaltyRegistryContainer(
         />
     )
 }
-
-export default ParametersPenaltyRegistryContainer

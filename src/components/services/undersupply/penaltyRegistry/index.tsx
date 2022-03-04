@@ -23,7 +23,7 @@ import {
 
 const { Option } = Select
 
-function PenaltyRegistryForm(props: PenaltyRegistryFormPropsType) {
+export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (props) => {
     let searchInput: any
 
     const EditableCell: React.FC<IEditableCellProps> = ({
@@ -313,5 +313,3 @@ function PenaltyRegistryForm(props: PenaltyRegistryFormPropsType) {
         </Form>
     )
 }
-
-export default PenaltyRegistryForm

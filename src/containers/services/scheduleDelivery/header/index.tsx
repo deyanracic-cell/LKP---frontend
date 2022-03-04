@@ -1,0 +1,107 @@
+import { message } from 'antd'
+import {PageHeaderScheduleDeliveryForm} from 'components/services/scheduleDelivery/header'
+import { useFetch } from 'hooks'
+import { checkFetchResponse } from 'modules/common'
+import { SCHEDULE_EXCEL_DOWNLOAD, SCHEDULE_CONDITIONS_EXCEL_DOWNLOAD } from 'modules/endpoints'
+import { useEffect } from 'react'
+import {
+    IPageHeaderScheduleDeliveryContainerProps
+} from 'types'
+import { base64ToBlob, excelMimeTypes } from 'containers/main/excel'
+import { useDispatch } from 'react-redux'
+import { scheduleDeliveryActions } from 'redux/actions'
+
+
+export const PageHeaderScheduleDeliveryContainer: React.FC<IPageHeaderScheduleDeliveryContainerProps> = (props) => {
+    const {
+        response: excelScheduleDownloadResponse,
+        performFetch: excelScheduleDownloadPerformFetch,
+    } = useFetch(SCHEDULE_EXCEL_DOWNLOAD)
+
+    const {
+        response: excelConditionsDownloadResponse,
+        performFetch: excelConditionsDownloadPerformFetch,
+    } = useFetch(SCHEDULE_CONDITIONS_EXCEL_DOWNLOAD)
+    const dispatch = useDispatch()
+    
+
+    const downloadExcel = (data: string, fileName: string) => {      
+        const blob = base64ToBlob(data, excelMimeTypes[1])
+        const blobUrl = URL.createObjectURL(blob)
+        const link: any = document.getElementById('scheduleDownloadExcel')
+        if (link === null) return
+        link.href = blobUrl
+        link.download = `${fileName}_${props.currentSupplier.value}.xlsx`
+        link.click()
+        URL.revokeObjectURL(blobUrl)
+    }
+
+    useEffect(() => {
+        const checkResult = checkFetchResponse(excelScheduleDownloadResponse)
+        if (checkResult.loading) return
+        if (checkResult.error) {
+            dispatch(scheduleDeliveryActions.loading(false))
+            message.error(checkResult.message)
+            return
+        }
+        if (checkResult.data === undefined) return
+        downloadExcel(checkResult.data, 'ГрафикДоставки')
+        dispatch(scheduleDeliveryActions.loading(false))
+    }, [excelScheduleDownloadResponse])
+
+    useEffect(() => {
+        const checkResult = checkFetchResponse(excelConditionsDownloadResponse)
+        if (checkResult.loading) return
+        if (checkResult.error) {
+            dispatch(scheduleDeliveryActions.loading(false))
+            message.error(checkResult.message)
+            return
+        }
+        if (checkResult.data === undefined) return
+        downloadExcel(checkResult.data, 'УсловияПоставки')
+        dispatch(scheduleDeliveryActions.loading(false))
+    }, [excelConditionsDownloadResponse])
+
+    const handleClickExcel = (event: any) => {
+        switch (props.activeTab) {
+            case 'schedule':
+                dispatch(scheduleDeliveryActions.loading(true))        
+                excelScheduleDownloadPerformFetch({
+                    parameters: [
+                        props.currentSupplier.id,
+                        props.period.startDate.moment.format('DD.MM.YYYY'),
+                        props.period.endDate.moment.format('DD.MM.YYYY'),
+                        props.stateSchedule.checkShops.length !== props.stateSchedule.availableShops.length ? 
+                        props.stateSchedule.checkShops.map((param) => (param.id)).join(',') : 'None'    
+                        
+                    ],
+                })
+                break
+            case 'conditions':       
+                dispatch(scheduleDeliveryActions.loading(true)) 
+                excelConditionsDownloadPerformFetch({
+                    parameters: [
+                        props.currentSupplier.id,
+                        props.stateSchedule.checkShops.length !== props.stateSchedule.availableShops.length ? 
+                        props.stateSchedule.checkShops.map((param) => (param.id)).join(',') : 'None'                        
+                    ],
+                })
+                break
+            default:
+                message.error('Для выбранной вкладки нет отчета')
+                break
+        }
+    }
+
+    return (
+        <PageHeaderScheduleDeliveryForm
+            setParametersVisible={props.setParametersVisible}
+            refreshTbls={props.refreshTbls}
+            user={props.user}
+            stateSchedule={props.stateSchedule}
+            handleClickExcel={handleClickExcel}
+        />
+    )
+}
+
+export default PageHeaderScheduleDeliveryContainer

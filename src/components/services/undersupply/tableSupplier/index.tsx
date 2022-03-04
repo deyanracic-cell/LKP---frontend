@@ -9,9 +9,9 @@ import { ReactComponent as CanselIcon } from 'icons/cancel.svg'
 import { ReactComponent as QuestionIcon } from 'icons/question.svg'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { ConfigProvider } from 'antd'
-import { uuidv4 } from '../../../../modules/undersupply'
+import { uuidv4 } from 'modules/undersupply'
 
-function TableSupplierForm(props: TableSupplierFormPropsType) {
+export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (props) => {
     let searchInput: any
 
     const getColumnSearchProps = (dataIndex: string) => ({
@@ -130,7 +130,7 @@ function TableSupplierForm(props: TableSupplierFormPropsType) {
                         dataIndex: 'receiptDatePlan',
                         key: 'receiptDatePlan',
                         align: 'left',
-                        width:90
+                        width: 90,
                         // responsive: ['xs'],
                     },
                     {
@@ -138,7 +138,7 @@ function TableSupplierForm(props: TableSupplierFormPropsType) {
                         dataIndex: 'receiptDateFact',
                         key: 'receiptDateFact',
                         align: 'left',
-                        width:90
+                        width: 90,
                         // responsive: ['xs'],
                     },
                 ],
@@ -204,8 +204,8 @@ function TableSupplierForm(props: TableSupplierFormPropsType) {
                 responsive: ['xs'],
                 align: 'center',
                 render: (row) => {
-                    const actionElement: JSX.Element[] = props.actionComposition.map(
-                        (action: string) => {
+                    const actionElement: JSX.Element[] =
+                        props.actionComposition.map((action: string) => {
                             // @ts-ignore
                             let columnProps = columnsProps[action]
                             return (
@@ -228,8 +228,7 @@ function TableSupplierForm(props: TableSupplierFormPropsType) {
                                     />
                                 </Tooltip>
                             )
-                        }
-                    )
+                        })
                     return <Fragment>{actionElement}</Fragment>
                 },
             })
@@ -266,27 +265,29 @@ function TableSupplierForm(props: TableSupplierFormPropsType) {
     }
 
     const columns = getColumns()
-    const [scroll, setScroll] = useState(0);
-    const [pageSize, setPageSize] = useState(10);
-    
-    useEffect(() => {        
-        let divCom= document.getElementsByClassName('a-content')[0]
-        let divTbl= document.getElementById("undersupply-table")
+    const [scroll, setScroll] = useState(0)
+    const [pageSize, setPageSize] = useState(10)
+
+    useEffect(() => {
+        let divCom = document.getElementsByClassName('a-content')[0]
+        let divTbl = document.getElementById('undersupply-table')
         let yTblHead = 0
         let yDivComm = 0
         let divTr
-        if(divTbl){
-            yTblHead = divTbl.getElementsByClassName("ant-table-thead")[0].getBoundingClientRect().bottom  
-            divTr= divTbl.getElementsByClassName("ant-table-row")
-        }  
-        if(divCom){
-            yDivComm = divCom.getBoundingClientRect().bottom  
+        if (divTbl) {
+            yTblHead = divTbl
+                .getElementsByClassName('ant-table-thead')[0]
+                .getBoundingClientRect().bottom
+            divTr = divTbl.getElementsByClassName('ant-table-row')
         }
-        let heightScroll = yDivComm-yTblHead-56
+        if (divCom) {
+            yDivComm = divCom.getBoundingClientRect().bottom
+        }
+        let heightScroll = yDivComm - yTblHead - 56
         setScroll(heightScroll)
-        if (divTr && divTr?.length ){
+        if (divTr && divTr?.length) {
             let hTr = divTr[0].clientHeight
-            setPageSize(Math.floor((heightScroll-10)/hTr))
+            setPageSize(Math.floor((heightScroll - 10) / hTr))
         }
     })
 
@@ -301,8 +302,13 @@ function TableSupplierForm(props: TableSupplierFormPropsType) {
                 dataSource={props.tableContent}
                 bordered
                 size="small"
-                pagination={{ position: ['bottomRight'], responsive: true, hideOnSinglePage:true, pageSize:pageSize}}
-                scroll={{x:"max-content", y:scroll}}
+                pagination={{
+                    position: ['bottomRight'],
+                    responsive: true,
+                    hideOnSinglePage: true,
+                    pageSize: pageSize,
+                }}
+                scroll={{ x: 'max-content', y: scroll }}
                 rowClassName={(record, index) =>
                     index % 2 === 0 ? 'table-row-light' : 'table-row-dark'
                 }
@@ -310,5 +316,3 @@ function TableSupplierForm(props: TableSupplierFormPropsType) {
         </ConfigProvider>
     )
 }
-
-export default TableSupplierForm

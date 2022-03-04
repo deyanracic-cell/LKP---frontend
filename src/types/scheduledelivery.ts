@@ -1,44 +1,32 @@
 import { FormInstance } from 'antd'
-import { DateType, ISupplier, IUser } from 'types'
+import { DateType, ISupplier, IUser, IValue } from 'types'
 import moment, { Moment } from 'moment'
 
-export interface ICity {
-    id: string
-    value: string
+export interface IAvailableShops extends IValue {
+    city: IValue
+    format: IValue
 }
 
-export interface IFormat {
-    id: string
-    value: string
-}
-
-export type AvailableShops = {
-    id: string
-    value: string
-    city: ICity
-    format: IFormat
-}
-
-export type PeriodScheduleType = {
+export interface IPeriodSchedule {
     startDate: DateType
     endDate: DateType
 }
 
 export interface IScheduleDelivery {
-    period: PeriodScheduleType
-    availableShops: AvailableShops[]
-    availableCities: ICity[]
-    availableFormats: IFormat[]
-    filterShops: AvailableShops[]
-    checkShops: AvailableShops[]
-    availableProducers: IScheduleDeliveryProducer[]
-    availableWaresGroups: IScheduleDeliveryWaresGroup[]
-    availableTempModes: IScheduleDeliveryTempMode[]
+    period: IPeriodSchedule
+    availableShops: IAvailableShops[]
+    availableCities: IValue[]
+    availableFormats: IValue[]
+    filterShops: IAvailableShops[]
+    checkShops: IAvailableShops[]
+    availableProducers: IValue[]
+    availableWaresGroups: IValue[]
+    availableTempModes: IValue[]
     loading: boolean
 }
 
 
-export type PageHeaderScheduleDeliveryFormPropsType = {
+export interface IPageHeaderScheduleDeliveryForm {
     setParametersVisible: (visible: boolean) => void
     refreshTbls: () => void
     user: IUser
@@ -46,29 +34,29 @@ export type PageHeaderScheduleDeliveryFormPropsType = {
     handleClickExcel: (e: any) => void
 }
 
-export type PageHeaderScheduleDeliveryContainerPropsType = {
+export interface IPageHeaderScheduleDeliveryContainerProps {
     setParametersVisible: (visible: boolean) => void
     refreshTbls: () => void
     currentSupplier: ISupplier
     // status: StatusType
-    period: PeriodScheduleType
+    period: IPeriodSchedule
     user: IUser
     stateSchedule: IScheduleDelivery  
     activeTab: string
 }
 
-export type ParamsScheduleDeliveryContainerPropsType = {
+export interface IParamsScheduleDeliveryContainerProps {
     parametersVisible: boolean
     setParametersVisible: (visible: boolean) => void
-    period: PeriodScheduleType
+    period: IPeriodSchedule
     stateSchedule: IScheduleDelivery                        
     formatsParamsValue: any
     setFormatsParamsValue: (value: any) => void
     citiesParamsValue: any
     setCitiesParamsValue: (value: any) => void
 }
-export type TabsScheduleDeliveryContainerPropsType = {
-    period: PeriodScheduleType
+export interface ITabsScheduleDeliveryContainerProps {
+    period: IPeriodSchedule
     currentSupplier: ISupplier
     user: IUser
     stateSchedule: IScheduleDelivery  
@@ -76,13 +64,13 @@ export type TabsScheduleDeliveryContainerPropsType = {
     setActiveTab: (activeTab: string) => void
 }
 
-export type ParamsScheduleDeliveryFormPropsType = {
+export interface IParamsScheduleDeliveryFormProps {
     form: FormInstance<any>
     parametersVisible: boolean
     setParametersVisible: (visible: boolean) => void
     applyParameters: () => void
     setDefaultParameters: () => void
-    period: PeriodScheduleType
+    period: IPeriodSchedule
     datePickerOnChangeHandler: (date: any, dateString: string[]) => void
     stateSchedule: IScheduleDelivery                        
     formatsParamsValue: any
@@ -92,7 +80,7 @@ export type ParamsScheduleDeliveryFormPropsType = {
     setCheckShopsValue: (value: any) => void
 }
 
-export type ScheduleTableContentType = {
+export interface IScheduleTableContent {
     key: string
     orderDate: string
     orderNumber: string
@@ -108,38 +96,38 @@ export type ScheduleTableContentType = {
 }
 
 
-export type TableScheduleFormPropsType = {
-    tableContent: ScheduleTableContentType[]
+export interface ITableScheduleFormProps {
+    tableContent: IScheduleTableContent[]
     columnsAdd: any
     loading: boolean
     getColumnSearchProps: any
 }
 
-export type TableScheduleFormContainerPropsType = {
+export interface ITableScheduleFormContainerProps {
     getColumnSearchProps: any
-    period: PeriodScheduleType
+    period: IPeriodSchedule
     user: IUser
     stateSchedule: IScheduleDelivery 
 }
 
 
-export type TableScheduleCondContainerPropsType = {
+export interface ITableScheduleCondContainerProps {
     getColumnSearchProps: any
     user: IUser
     stateSchedule: IScheduleDelivery 
-    editScheduleDelivery: (row:ScheduleTableConditionsContentType) => void
+    editScheduleDelivery: (row:IScheduleTableConditionsContent, isCommon: boolean) => void
 }
 
 
-export type TableScheduleConditionsFormPropsType = {
-    tableContent: ScheduleTableContentType[]
+export interface ITableScheduleConditionsFormProps {
+    tableContent: IScheduleTableContent[]
     loading: boolean
     getColumnSearchProps: any
-    editScheduleDelivery: (row:ScheduleTableConditionsContentType) => void
+    editScheduleDelivery: (row:IScheduleTableConditionsContent, isCommon: boolean) => void
 }
 
-export type ScheduleConditionsPropsType = {
-    tableConditionsContent: ScheduleTableContentType[]
+export interface IScheduleConditionsProps {
+    tableConditionsContent: IScheduleTableContent[]
     handleSearch: (
         selectedKeys: string[],
         confirm: () => void,
@@ -153,85 +141,65 @@ export type ScheduleConditionsPropsType = {
 }
 
 
-export type IScheduleDeliveryWaresGroup = {
-    id: string
-    value: string
-}
-
-
-export type IScheduleDeliveryProducer = {
-    id: string
-    value: string
-}
-
-
-export type IScheduleDeliveryTempMode = {
-    id: string
-    value: string
-}
-
-export type IScheduleDeliveryPropsData = {
+export interface IScheduleDeliveryPropsData {
     dateOrder: string
     timeOrder: string
-    sending: {id: string, value: string}
-    waresGroups: IScheduleDeliveryWaresGroup[]
-    producers: IScheduleDeliveryProducer[]
-    tempMode: {id: string, value: string}[]
+    sending: IValue
+    waresGroups: IValue[]
+    producers: IValue[]
+    tempMode: IValue[]
 }
 
 
-export type IScheduleDeliveryComm = {
+export interface IScheduleDeliveryComm {
     date: string
     propsData: IScheduleDeliveryPropsData[]
 }
 
-export type ScheduleTableContentApiType = {
-    id: string
-    value: string
-    city: ICity
-    format: IFormat
+export interface IScheduleTableContentApi extends IValue {
+    city: IValue
+    format: IValue
     scheduleDelivery: IScheduleDeliveryComm[]
 }
 
-export type ScheduleTableConditionsContentApiType = {
-    shopList: AvailableShops[]
-    waresGroups: IScheduleDeliveryWaresGroup[]
-    producers: IScheduleDeliveryProducer[]
-    // periodicity: string
+export interface IScheduleTableConditionsContentApi {
+    shopList: IAvailableShops[]
+    waresGroups: IValue[]
+    producers: IValue[]
     periodicity: {value: number, name: string}
     weekendsOrder: string
     timeOrder: string
-    sending: {id: string, value: string}
-    // countDaysDelivery: number
+    sending: IValue
     dayDelivery: string
     weekendsDelivery: string
-    tempMode: {id: string, value: string}[]
+    tempMode: IValue[]
     dateFrom: string
     orderDays: number
-    // needApprovalSupplier: boolean
+    isCommon: boolean
 }
 
-export type ScheduleTableConditionsContentType = {
+export interface IScheduleTableConditionsContent {
     key: number
     arrShops: string[]
     arrCities: string[]
     arrFormats: string[]
-    waresGroups: IScheduleDeliveryWaresGroup[]
-    producers: IScheduleDeliveryProducer[]
+    waresGroups: IValue[]
+    producers: IValue[]
     periodicityString: string
     periodicity: {value: number, name: string}
     weekendsOrder: string
     timeOrder: string
-    sending: {id: string, value: string}
+    sending: IValue
     sendingValue: string
     // countDaysDelivery: number
     dayDelivery: string
     weekendsDelivery: string
-    tempMode: {id: string, value: string}[]
-    arrObjCities: ICity[],
-    arrObjFormats: IFormat[],
-    shopList: AvailableShops[]
+    tempMode: IValue[]
+    arrObjCities: IValue[],
+    arrObjFormats: IValue[],
+    shopList: IAvailableShops[]
     orderDays: number
+    isCommon: boolean
 }
 
 export enum PeriodsSchedule {
@@ -252,7 +220,7 @@ export const mapPeriodsSchedule = ()  => {
             moment: moment().add(7, 'days'),
             dateString: moment().add(7, 'days').format('DD-MM-YYYY'),
         } as DateType,
-    } as PeriodScheduleType);
+    } as IPeriodSchedule);
     arr.set(PeriodsSchedule.twoweek,{
         startDate: {
             moment: moment(),
@@ -262,7 +230,7 @@ export const mapPeriodsSchedule = ()  => {
             moment: moment().add(14, 'days'),
             dateString: moment().add(14, 'days').format('DD-MM-YYYY'),
         } as DateType,
-    } as PeriodScheduleType);
+    } as IPeriodSchedule);
     arr.set(PeriodsSchedule.month,{
         startDate: {
             moment: moment(),
@@ -272,31 +240,19 @@ export const mapPeriodsSchedule = ()  => {
             moment: moment().add(1, 'month'),
             dateString: moment().add(1, 'month').format('DD-MM-YYYY'),
         } as DateType,
-    } as PeriodScheduleType);
-    // arr.set(PeriodsSchedule.test,{
-    //     startDate: {
-    //         moment: moment().add(-2, 'month'),
-    //         dateString: moment().add(-2, 'month').format('DD-MM-YYYY'),
-    //     } as DateType,
-    //     endDate: {
-    //         moment: moment(),
-    //         dateString: moment().format('DD-MM-YYYY'),
-    //     } as DateType,
-    // } as PeriodScheduleType);
+    } as IPeriodSchedule);
     return arr
 }
 
+//---------------------------------------------------------
+//Schedule APPLICATION
 
-
-    //---------------------------------------------------------
-    //Schedule APPLICATION
-
-export type ScheduleTableApplicationType = {
+export interface IScheduleTableApplication {
     sdApplicationId: string
     key: string
     number: number
     date: string
-    status: ScheduleTableStatusType
+    status: IScheduleTableStatus
     applicant: string
     comment: string
     statusClass: string
@@ -305,32 +261,32 @@ export type ScheduleTableApplicationType = {
     orderDays: number
 }
 
-export type ScheduleTableStatusType = {
+export interface IScheduleTableStatus {
     value: string, 
     class: string,
     editable: boolean
 }
-export type ScheduleTableApplicationContentApiType = {
+export interface IScheduleTableApplicationContentApi {
     id: string
     number: number
     date: string
     status: {id: string, value: string, editable: boolean}
-    applicant: {id: string, value: string}
+    applicant: IValue
     comment: string
     needApprovalSupplier: boolean
     commentStatus: string
     orderDays: number
 }
 
-export type TableScheduleAppPropsType = {
-    tableContent: ScheduleTableApplicationType[]
+export interface ITableScheduleAppProps {
+    tableContent: IScheduleTableApplication[]
     loading: boolean
     getColumnSearchProps: any
     newStartDate: DateType
     newEndDate: DateType
     datePickerOnChangeHandler: (date: any, dateString: string[]) => void
-    appStatuses: {id: string, value: string}[]    
-    appFrom: {id: string, value: string}[]    
+    appStatuses: IValue[]    
+    appFrom: IValue[]    
     statusParamsValue: string
     statusOnChange: any
     fromParamsValue:string
@@ -348,19 +304,19 @@ export type TableScheduleAppPropsType = {
 
 }
 
-export type ScheduleApplicationContainerPropsType = {
+export interface IScheduleApplicationContainerProps {
     getColumnSearchProps: any
-    period: PeriodScheduleType
+    period: IPeriodSchedule
     currentSupplier: ISupplier
     user: IUser
     stateSchedule: IScheduleDelivery 
     visibleModalChg: boolean
     setVisibleModalChg: (visible: boolean) => void
     setCommonModalMode: (visible: boolean) => void
-    initialModalValue: null | ScheduleInitialModalContentType
-    setInitialModalValue: (data: null | ScheduleInitialModalContentType) => void
-    newModalValue: null | ScheduleInitialModalContentType
-    setNewModalValue: (data: null | ScheduleInitialModalContentType) => void
+    initialModalValue: null | IScheduleInitialModalContent
+    setInitialModalValue: (data: null | IScheduleInitialModalContent) => void
+    newModalValue: null | IScheduleInitialModalContent
+    setNewModalValue: (data: null | IScheduleInitialModalContent) => void
     setTitle: (data: string) => void
     sendSheduleApplication: (sdApplicationId: string) => void
     sdApplicationIdUpdateTbl: string
@@ -368,21 +324,21 @@ export type ScheduleApplicationContainerPropsType = {
     setSdApplicationId: (sdApplicationId: string) => void
 }
 
-export type ModalChangeApplicationContainerPropsType = {
+export interface IModalChangeApplicationContainerProps {
     visible: boolean
     setVisible: (visible: boolean) => void
     commonModalMode: boolean
     stateSchedule: IScheduleDelivery     
     currentSupplier: ISupplier 
-    initialModalValue: null | ScheduleInitialModalContentType
-    newModalValue: null | ScheduleInitialModalContentType
+    initialModalValue: null | IScheduleInitialModalContent
+    newModalValue: null | IScheduleInitialModalContent
     title: string
     sendSheduleApplication: (sdApplicationId: string) => void
     setSdApplicationIdUpdateTbl: (sdApplicationId: string) => void
     sdApplicationId: string
 }
 
-export type ModalChangeApplicationFormPropsType = {
+export interface IModalChangeApplicationFormProps {
     visible: boolean
     upsertLoad: boolean
     form: FormInstance<any>
@@ -394,16 +350,16 @@ export type ModalChangeApplicationFormPropsType = {
     setFormatsParamsValue: (value: any) => void
     citiesParamsValue: any
     setCitiesParamsValue: (value: any) => void
-    filterShops: AvailableShops[]
+    filterShops: IAvailableShops[]
     commanModalMode: boolean
-    sending: {id: string, value: string}[]  
+    sending: IValue[]  
     formChange: boolean
     setFormChange: (visible: boolean) => void
-    initialModalValue: null | ScheduleInitialModalContentType
+    initialModalValue: null | IScheduleInitialModalContent
     title: string
 }
 
-export type ScheduleInitialModalContentType = {
+export interface IScheduleInitialModalContent {
     formats: string[]
     cities: string[]
     shops: string[]
@@ -421,7 +377,7 @@ export type ScheduleInitialModalContentType = {
     orderDays: number
 }
 
-export type ScheduleApplicationDataAddApiType = {
+export interface IScheduleApplicationDataAddApi {
     shopList: string,
     waresGroups: string,
     producers: string,
@@ -439,20 +395,20 @@ export type ScheduleApplicationDataAddApiType = {
     
 }
 
-export type ScheduleApplicationAddApiType = {
-    oldData: ScheduleApplicationDataAddApiType | {},
-    newData: ScheduleApplicationDataAddApiType,
+export interface IScheduleApplicationAddApi {
+    oldData: IScheduleApplicationDataAddApi | null,
+    newData: IScheduleApplicationDataAddApi,
     supplierCode: string
     sdApplicationId: string
     userUuid: string | null
 }
 
-export type ScheduleApplicationSendApiType = {
+export interface IScheduleApplicationSendApi {
     sdApplicationId: string
     userUuid: string| null
 }
 
-export type ScheduleApplicationDeleteApiType = {
+export interface IScheduleApplicationDeleteApi {
     sdApplicationId: string
     userUuid: string| null
 }
@@ -464,25 +420,25 @@ export enum NotCompareWithInitial{
         // названия полей, которые не нужно проверять на изменение при сохранении заявки
 }
 
-export type ScheduleApplicationDataApiType = {
-    oldData: ScheduleTableConditionsContentApiType,
-    newData: ScheduleTableConditionsContentApiType,
+export interface IScheduleApplicationDataApi {
+    oldData: IScheduleTableConditionsContentApi,
+    newData: IScheduleTableConditionsContentApi,
     sdApplicationId: string
 }
 
 
-export type ModalInfoApplicationPropsType = {
+export interface IModalInfoApplicationProps {
     visible: boolean
     setVisible: (visible: boolean) => void
     title: string
-    info: ScheduleTableApplicationInfoType[]
+    info: IScheduleTableApplicationInfo[]
     loading: boolean
     needApprovalSupplier:boolean
     applicationApproval: (approv: boolean) => void
 }
 
 
-export type ModalChangeApprovalPropsType = {
+export interface IModalChangeApprovalProps {
     visible: boolean
     setVisible: (visible: boolean) => void
     approval:boolean
@@ -491,7 +447,7 @@ export type ModalChangeApprovalPropsType = {
     loading: boolean
 }
 
-export type ScheduleTableApplicationInfoType = {
+export interface IScheduleTableApplicationInfo {
     key: number
     name: string
     shops: JSX.Element
@@ -509,7 +465,7 @@ export type ScheduleTableApplicationInfoType = {
     orderDays: JSX.Element
 }
 
-export type ApplicationsInfoFormPropsType = {
+export interface IApplicationsInfoFormProps {
     applicationsInfo: {
         // reportingDate: string
         creating: string
@@ -523,7 +479,7 @@ export type ApplicationsInfoFormPropsType = {
     supplier: string
 }
 
-export type ScheduleApplicationDataChgApprovalApiType = {
+export interface IApplicationDataChgApprovalApi {
     sdApplicationId: string
     approval: boolean
     comment: string

@@ -8,9 +8,8 @@ import { ReactComponent as ManualIcon } from 'icons/manual.svg'
 import { PageHeaderPenaltyRegistryPropsType } from 'types'
 import {authorizedServices, Services} from 'base/router' 
 
-function PageHeaderPenaltyRegistryForm(
-    props: PageHeaderPenaltyRegistryPropsType
-) {
+
+export const PageHeaderPenaltyRegistryForm: React.FC<PageHeaderPenaltyRegistryPropsType> = (props) => {
     let authServices = authorizedServices(props.user.roles)
     return (
         <PageHeader
@@ -64,5 +63,3 @@ function PageHeaderPenaltyRegistryForm(
         />
     )
 }
-
-export default PageHeaderPenaltyRegistryForm

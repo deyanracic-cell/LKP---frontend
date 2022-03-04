@@ -4,72 +4,86 @@ import { ReactComponent as UndersupplyIcon } from 'icons/undersupply.svg'
 import { ReactComponent as UndersupplyIconMini } from 'icons/undersupply_mini.svg'
 import { ReactComponent as ScheduleDeliveryIcon } from 'icons/schedule_delivery.svg'
 import { ReactComponent as ScheduleDeliveryIconMini } from 'icons/schedule_delivery_mini.svg'
+import { ReactComponent as DocumentManager } from 'icons/document_manager.svg'
+import { ReactComponent as DocumentManagerMini } from 'icons/document_manager_mini.svg'
 
 const UndersupplyPage = React.lazy(() => import('pages/undersupply'))
 const PenaltyRegistry = React.lazy(() => import('pages/penaltyRegistry'))
 const UndersupplyReport = React.lazy(() => import('pages/undersupplyReport'))
 const ScheduleDelivery = React.lazy(() => import('pages/scheduleDelivery'))
+const Invoice = React.lazy(() => import('pages/invoice'))
 
 export enum Services {
-   supplierUndersupply = 'undersupply',
-   penaltyregistry = 'penaltyregistry',
-   undersupplyReport = 'undersupplyReport',
-   scheduleDelivery = 'scheduleDelivery'
+    supplierUndersupply = 'undersupply',
+    penaltyregistry = 'penaltyregistry',
+    undersupplyReport = 'undersupplyReport',
+    scheduleDelivery = 'scheduleDelivery',
+    invoice = 'invoice',
 }
 export const test: never[] = []
 
-
-export const authorizedServices = (roles: string[])  => {
-    var arr= new Map();
+export const authorizedServices = (roles: string[]) => {
+    var arr = new Map()
     if (roles.indexOf('supplier-undersupply') > -1) {
-        arr.set(Services.supplierUndersupply,{
+        arr.set(Services.supplierUndersupply, {
             exact: true,
             path: '/services/undersupply',
             component: UndersupplyPage,
             title: 'Недопоставки',
             icon: UndersupplyIcon,
-            icon_mini: UndersupplyIconMini
-        });
-        arr.set(Services.penaltyregistry,{
+            icon_mini: UndersupplyIconMini,
+        })
+        arr.set(Services.penaltyregistry, {
             exact: true,
             path: '/services/undersupply/penaltyregistry',
             component: PenaltyRegistry,
-            title: 'Реестр штрафов'
-        });
-        arr.set(Services.undersupplyReport,{
+            title: 'Реестр штрафов',
+        })
+        arr.set(Services.undersupplyReport, {
             exact: true,
             path: '/services/undersupplyReport',
             component: UndersupplyReport,
             icon: UndersupplyIcon,
-            title: 'Уровень сервиса'
-        });
+            title: 'Уровень сервиса',
+        })
     }
-    
+
     if (roles.indexOf('supplier-schedule_delivery') > -1) {
-        arr.set(Services.scheduleDelivery,{
+        arr.set(Services.scheduleDelivery, {
             exact: true,
             path: '/services/scheduleDelivery',
             component: ScheduleDelivery,
             title: 'График доставки',
             icon: ScheduleDeliveryIcon,
-            icon_mini: ScheduleDeliveryIconMini
-        });
+            icon_mini: ScheduleDeliveryIconMini,
+        })
+    }
+
+    if (roles.indexOf('supplier-invoice') > -1) {
+        arr.set(Services.invoice, {
+            exact: true,
+            path: '/services/invoice',
+            component: Invoice,
+            title: 'Диспетчер документов',
+            icon: DocumentManager,
+            icon_mini: DocumentManagerMini,
+        })
     }
     return arr
 }
 
-export const authorizedServicesIroute = (roles: string[]): IRoute[]  => {    
+export const authorizedServicesIroute = (roles: string[]): IRoute[] => {
     const services: IRoute[] = []
     var arr = authorizedServices(roles)
     let i = 0
-    arr.forEach(function(value,key) {     
-        i++   
+    arr.forEach(function (value, key) {
+        i++
         services.push({
             key: i,
             exact: value.exact,
             path: value.path,
             component: value.component,
         })
-      });
+    })
     return services
 }

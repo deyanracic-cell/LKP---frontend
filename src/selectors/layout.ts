@@ -2,12 +2,11 @@ import { IRootState } from 'redux/reducers/state'
 import { IMenu, IMenuItem, ISupplier, IUser, MenuKeys } from 'types'
 import { createSelector } from 'reselect'
 import { HomeOutlined } from '@ant-design/icons'
-import {authorizedServices, Services} from 'base/router' 
+import { authorizedServices, Services } from 'base/router'
 
 const selectLocationPath = (state: IRootState) => state.router.location.pathname
 const selectRoles = (state: IRootState) => state.user.roles
 export const selectMenuFoldState = (state: IRootState) => state.app.MenuFold
-
 
 export const menuItems = (roles: string[]): IMenuItem[] => {
     const menu = []
@@ -22,15 +21,26 @@ export const menuItems = (roles: string[]): IMenuItem[] => {
         menu.push({
             key: MenuKeys.SupplierUndersupply,
             link: authServices.get(Services.supplierUndersupply).path,
-            title: authServices.get(Services.supplierUndersupply).title.toUpperCase(),
+            title: authServices
+                .get(Services.supplierUndersupply)
+                .title.toUpperCase(),
             icon: authServices.get(Services.supplierUndersupply).icon_mini,
         })
     if (authServices.has(Services.scheduleDelivery))
         menu.push({
             key: MenuKeys.ScheduleDelivery,
             link: authServices.get(Services.scheduleDelivery).path,
-            title: authServices.get(Services.scheduleDelivery).title.toUpperCase(),
+            title: authServices
+                .get(Services.scheduleDelivery)
+                .title.toUpperCase(),
             icon: authServices.get(Services.scheduleDelivery).icon_mini,
+        })
+    if (authServices.has(Services.invoice))
+        menu.push({
+            key: MenuKeys.Invoice,
+            link: authServices.get(Services.invoice).path,
+            title: authServices.get(Services.invoice).title.toUpperCase(),
+            icon: authServices.get(Services.invoice).icon_mini,
         })
 
     return menu
@@ -53,7 +63,10 @@ const selectMenu = (
             pathname: pathname,
         }
 
-    if (authServices.has(Services.supplierUndersupply) && pathname === authServices.get(Services.supplierUndersupply).path)
+    if (
+        authServices.has(Services.supplierUndersupply) &&
+        pathname === authServices.get(Services.supplierUndersupply).path
+    )
         return {
             selectedKeys: MenuKeys.SupplierUndersupply,
             menuItems: _menu,
@@ -61,9 +74,23 @@ const selectMenu = (
             pathname: pathname,
         }
 
-    if (authServices.has(Services.scheduleDelivery) && pathname === authServices.get(Services.scheduleDelivery).path)
+    if (
+        authServices.has(Services.scheduleDelivery) &&
+        pathname === authServices.get(Services.scheduleDelivery).path
+    )
         return {
             selectedKeys: MenuKeys.ScheduleDelivery,
+            menuItems: _menu,
+            menuFold: menuFold,
+            pathname: pathname,
+        }
+
+    if (
+        authServices.has(Services.invoice) &&
+        pathname === authServices.get(Services.invoice).path
+    )
+        return {
+            selectedKeys: MenuKeys.Invoice,
             menuItems: _menu,
             menuFold: menuFold,
             pathname: pathname,

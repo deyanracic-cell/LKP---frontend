@@ -2,11 +2,11 @@ import { useState, useEffect, Fragment } from 'react'
 import 'antd/dist/antd.css'
 import {
     UndersupplyTableContentType,
-    ShopType,
+    IValue,
     BatchParametersApiType,
 } from 'types'
-import TableSupplierForm from 'components/services/undersupply/tableSupplier'
-import UserActionContainer from '../userAction'
+import {TableSupplierForm} from 'components/services/undersupply/tableSupplier'
+import {UserActionContainer} from '../userAction'
 // import MenuTableSupplierContainer from '../menuTableSupplier'
 import { Spin } from 'antd'
 import {
@@ -19,11 +19,11 @@ import './styles.css'
 import { useDispatch, useSelector } from 'react-redux'
 import { useFetch } from 'hooks'
 import { checkFetchResponse, openNotification } from 'modules/common'
-import PageHeaderTableSupplierContainer from '../pageHeaderTableSupplier'
-import ParametersTableSupplierContainer from '../parametersTableSupplier'
+import {PageHeaderTableSupplierContainer} from '../pageHeaderTableSupplier'
+import {ParametersTableSupplierContainer} from '../parametersTableSupplier'
 
 
-function TableSupplierContainer() {
+export const TableSupplierContainer: React.FC = () => {
     const dispatch = useDispatch()
     const currentSupplier = useSelector(
         (state: IRootState) => state.user.currentSupplier
@@ -252,8 +252,8 @@ function TableSupplierContainer() {
         comment: string,
         orderStatus: string
     ) => {
-        const shop: ShopType | undefined = shops.find(
-            (el: ShopType) => el.value === rowProps.shop
+        const shop: IValue | undefined = shops.find(
+            (el: IValue) => el.value === rowProps.shop
         )
         if (shop === undefined) return
 
@@ -296,8 +296,8 @@ function TableSupplierContainer() {
         comment: string,
         orderStatus: string
     ) => {
-        const shop: ShopType | undefined = shops.find(
-            (el: ShopType) => el.value === rowProps.shop
+        const shop: IValue | undefined = shops.find(
+            (el: IValue) => el.value === rowProps.shop
         )
         if (shop === undefined) return
 
@@ -410,5 +410,3 @@ function TableSupplierContainer() {
         </Fragment>
     )
 }
-
-export default TableSupplierContainer

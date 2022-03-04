@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
-import PenaltyRegistryForm from 'components/services/undersupply/penaltyRegistry'
+import {PenaltyRegistryForm} from 'components/services/undersupply/penaltyRegistry'
 import {
     UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER,
     UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_SAVE,
@@ -12,7 +12,7 @@ import {
     PenaltyRegistrySupplierTableContentType,
     PenaltyRegistrySupplierTableContentApiType,
     TypePaymentOptions,
-    SegmentType,
+    IValue,
 } from 'types'
 import { uuidv4 } from 'modules/undersupply'
 import { Form } from 'antd'
@@ -20,8 +20,8 @@ import { commonActions, servicesActions } from 'redux/actions'
 import moment from 'moment'
 import { useFetch } from 'hooks'
 import { checkFetchResponse, openNotification } from 'modules/common'
-import PageHeaderPenaltyRegistryContainer from '../pageHeaderPenaltyRegistry'
-import ParametersPenaltyRegistryContainer from '../parametersPenaltyRegistry'
+import {PageHeaderPenaltyRegistryContainer} from '../pageHeaderPenaltyRegistry'
+import {ParametersPenaltyRegistryContainer} from '../parametersPenaltyRegistry'
 
 const defaultPeriod = () => {
     const startYear = moment().startOf('year')
@@ -47,7 +47,7 @@ const getSupplierSolutions = () => {
     }
 }
 
-function PenaltyRegistryContainer(props: any) {
+export const PenaltyRegistryContainer: React.FC<any> = (props) => {
     const dispatch = useDispatch()
     const user = useSelector((state: IRootState) => state.user)
     const penaltyRegistryVisible = useSelector(
@@ -249,8 +249,8 @@ function PenaltyRegistryContainer(props: any) {
         record: PenaltyRegistrySupplierTableContentType
     ) => {
         if (value !== record.supplierSolution) {
-            const segment: SegmentType | undefined = segments.find(
-                (el: SegmentType) => el.value === record.segment
+            const segment: IValue | undefined = segments.find(
+                (el: IValue) => el.value === record.segment
             )
             if (segment === undefined) return
 
@@ -287,8 +287,8 @@ function PenaltyRegistryContainer(props: any) {
         e: React.MouseEvent<HTMLElement> | undefined,
         record: PenaltyRegistrySupplierTableContentType
     ) {
-        const segment: SegmentType | undefined = segments.find(
-            (el: SegmentType) => el.value === record.segment
+        const segment: IValue | undefined = segments.find(
+            (el: IValue) => el.value === record.segment
         )
         if (segment === undefined) return
 
@@ -336,5 +336,3 @@ function PenaltyRegistryContainer(props: any) {
         </div>
     )
 }
-
-export default PenaltyRegistryContainer

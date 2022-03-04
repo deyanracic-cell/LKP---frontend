@@ -1,5 +1,5 @@
 import React from 'react'
-import PenaltyRegistryContainer from 'containers/services/undersupply/penaltyRegistry'
+import {PenaltyRegistryContainer} from 'containers/services/undersupply/penaltyRegistry'
 
 function PenaltyRegistryPage() {
     return (

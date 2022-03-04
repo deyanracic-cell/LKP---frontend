@@ -1,11 +1,11 @@
 import React, { useState } from 'react'
-import UserActionForm from 'components/services/undersupply/userAction'
+import {UserActionForm} from 'components/services/undersupply/userAction'
 import { useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
 import { UserActionContainerPropsType } from 'types'
 import { openNotification } from 'modules/common'
 
-function UserActionContainer(props: UserActionContainerPropsType) {
+export const UserActionContainer: React.FC<UserActionContainerPropsType> = (props) => {
     const reasons = useSelector(
         (state: IRootState) => state.undersupply.reasons
     )
@@ -67,5 +67,3 @@ function UserActionContainer(props: UserActionContainerPropsType) {
         />
     )
 }
-
-export default UserActionContainer

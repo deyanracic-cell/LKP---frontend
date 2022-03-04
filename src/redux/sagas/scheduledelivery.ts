@@ -2,8 +2,8 @@ import { call, put, takeLatest, select} from 'redux-saga/effects'
 import { scheduleDeliveryActions, SCHEDULE_DELIVERY_ACTIONS, ScheduleDeliveryActionsType } from 'redux/actions'
 import api from 'modules/api'
 import {ISupplier,
-    AvailableShops,
-    ICity, IFormat
+    IAvailableShops,
+    IValue
 } from 'types'
 import { message } from 'antd'
 import { IRootState } from 'redux/reducers/state'
@@ -27,10 +27,10 @@ const getAvailableWaresGroups = (payload: ISupplier) => {
     return api.fetch(AVAILABLE_WARES_GROUPS, [payload.id])
 }
 
-const getAvailableCitiesContent = (data: AvailableShops[]) => {
-    let tableContent: ICity[] = []
+const getAvailableCitiesContent = (data: IAvailableShops[]) => {
+    let tableContent: IValue[] = []
     if (data.length > 0){
-      tableContent = data.reduce((acc, element: AvailableShops) => {    
+      tableContent = data.reduce((acc, element: IAvailableShops) => {    
           //@ts-ignore
           if (acc.map[element.city.id]) // если данный город уже был
             return acc; // ничего не делаем, возвращаем уже собранное    
@@ -49,10 +49,10 @@ const getAvailableCitiesContent = (data: AvailableShops[]) => {
 }
 
 
-const getAvailableFormatsContent = (data: AvailableShops[]) => {
-    let tableContent: IFormat[] = []
+const getAvailableFormatsContent = (data: IAvailableShops[]) => {
+    let tableContent: IValue[] = []
     if (data.length > 0){
-      tableContent = data.reduce((acc, element: AvailableShops) => {    
+      tableContent = data.reduce((acc, element: IAvailableShops) => {    
           //@ts-ignore
           if (acc.map[element.format.id]) // если данный город уже был
             return acc; // ничего не делаем, возвращаем уже собранное    
@@ -135,8 +135,8 @@ function* GetFilterShops(action: ScheduleDeliveryActionsType) {
         const store = yield select(getSchedule); 
         let formats = action.payload.formats
         let cities = action.payload.cities
-        let tableContent: AvailableShops[] = []
-        tableContent = store.availableShops.filter((element: AvailableShops) => {    
+        let tableContent: IAvailableShops[] = []
+        tableContent = store.availableShops.filter((element: IAvailableShops) => {    
             if ((cities===false || cities.includes(element.city.id)) && (formats===false || formats.includes(element.format.id))){
               return element;
             } 

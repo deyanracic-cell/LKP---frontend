@@ -4,7 +4,7 @@ import { useEffect } from 'react'
 import { appActions } from 'redux/actions'
 import LayoutContainer from 'containers/layout'
 
-export default function AppContainer() {
+export const AppContainer: React.FC = () => {
     const dispatch = useDispatch()
 
     useEffect(() => {

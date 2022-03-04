@@ -1,6 +1,6 @@
 import { InferActionsTypes } from 'redux/store'
 import {
-    PeriodScheduleType, AvailableShops, ISupplier, ICity, IFormat, IScheduleDeliveryProducer, IScheduleDeliveryWaresGroup, IScheduleDeliveryTempMode
+    IPeriodSchedule, IAvailableShops, ISupplier, IValue
 } from 'types'
 
 export enum SCHEDULE_DELIVERY_ACTIONS {
@@ -25,7 +25,7 @@ export enum SCHEDULE_DELIVERY_ACTIONS {
 }
 
 export const scheduleDeliveryActions = {
-    setPeriod: (payload: PeriodScheduleType) =>
+    setPeriod: (payload: IPeriodSchedule) =>
         ({
             type: SCHEDULE_DELIVERY_ACTIONS.SET_PERIOD,
             payload,
@@ -35,17 +35,17 @@ export const scheduleDeliveryActions = {
             type: SCHEDULE_DELIVERY_ACTIONS.AVAILABLE_SHOPS,
             payload,
         } as const),
-    loadAvailableShops: (payload: AvailableShops[]) =>
+    loadAvailableShops: (payload: IAvailableShops[]) =>
         ({
             type: SCHEDULE_DELIVERY_ACTIONS.LOAD_AVAILABLE_SHOPS,
             payload,
         } as const),
-    loadAvailableCities: (payload: ICity[]) =>
+    loadAvailableCities: (payload: IValue[]) =>
         ({
             type: SCHEDULE_DELIVERY_ACTIONS.LOAD_CITIES,
             payload,
         } as const),
-    loadAvailableFormats: (payload: IFormat[]) =>
+    loadAvailableFormats: (payload: IValue[]) =>
         ({
             type: SCHEDULE_DELIVERY_ACTIONS.LOAD_FORMATS,
             payload,
@@ -55,12 +55,12 @@ export const scheduleDeliveryActions = {
             type: SCHEDULE_DELIVERY_ACTIONS.FILTER_SHOPS,
             payload,
         } as const),
-    loadFilterShops: (payload: AvailableShops[]) =>
+    loadFilterShops: (payload: IAvailableShops[]) =>
         ({
             type: SCHEDULE_DELIVERY_ACTIONS.LOAD_FILTER_SHOPS,
             payload,
         } as const),
-    loadCheckShops: (payload: AvailableShops[]) =>
+    loadCheckShops: (payload: IAvailableShops[]) =>
         ({
             type: SCHEDULE_DELIVERY_ACTIONS.LOAD_CHECK_SHOPS,
             payload,
@@ -71,7 +71,7 @@ export const scheduleDeliveryActions = {
             type: SCHEDULE_DELIVERY_ACTIONS.AVAILABLE_PRODUCERS,
             payload,
         } as const),
-    loadAvailableProducers: (payload: IScheduleDeliveryProducer[]) =>
+    loadAvailableProducers: (payload: IValue[]) =>
         ({
             type: SCHEDULE_DELIVERY_ACTIONS.LOAD_AVAILABLE_PRODUCERS,
             payload,
@@ -82,7 +82,7 @@ export const scheduleDeliveryActions = {
             type: SCHEDULE_DELIVERY_ACTIONS.AVAILABLE_WARES_GROUPS,
             payload,
         } as const),
-    loadAvailableWaresGroups: (payload: IScheduleDeliveryWaresGroup[]) =>
+    loadAvailableWaresGroups: (payload: IValue[]) =>
         ({
             type: SCHEDULE_DELIVERY_ACTIONS.LOAD_AVAILABLE_WARES_GROUPS,
             payload,
@@ -93,7 +93,7 @@ export const scheduleDeliveryActions = {
             type: SCHEDULE_DELIVERY_ACTIONS.AVAILABLE_TEMP_MODES,
             payload,
         } as const),
-    loadAvailableTempModes: (payload: IScheduleDeliveryTempMode[]) =>
+    loadAvailableTempModes: (payload: IValue[]) =>
         ({
             type: SCHEDULE_DELIVERY_ACTIONS.LOAD_AVAILABLE_TEMP_MODES,
             payload,

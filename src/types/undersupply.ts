@@ -1,7 +1,7 @@
 import React, { Dispatch, SetStateAction } from 'react'
 import { FormInstance } from 'antd'
 import { Breakpoint } from 'antd/lib/_util/responsiveObserve'
-import { ISupplier, IUser } from 'types'
+import { ISupplier, IUser, IValue } from 'types'
 
 export interface IUndersupply {
     // currentSupplier: ISupplier
@@ -45,11 +45,11 @@ export type UndersupplyTableContentType = {
 }
 
 export type UndersupplyTableContentApiType = {
-    shop: { id: string; value: string }
+    shop: IValue
     receiptDate: string
-    supplierOrder: { id: string; value: string }
-    nomenclature: { id: string; value: string }
-    manufacturer: { id: string; value: string }
+    supplierOrder: IValue
+    nomenclature: IValue
+    manufacturer: IValue
     quantity: number
     sum: number
     reason: string
@@ -97,10 +97,7 @@ export type TableContentActionType = {
 
 export type SetStatusActionType = {
     type: string
-    payload: {
-        id: string
-        value: string
-    }
+    payload: IValue
 }
 
 export type SetPeriodActionType = {
@@ -133,7 +130,7 @@ export type TableSupplierFormPropsType = {
 
 export type UserActionContainerPropsType = {
     actionVisible: boolean
-    batchParameters: { id: string; value: string }[]
+    batchParameters: IValue[]
     setActionVisible: (visible: boolean) => void
     rowProps: UndersupplyTableContentType
     handleUserAction: (
@@ -147,8 +144,8 @@ export type UserActionContainerPropsType = {
 export type UserActionFormPropsType = {
     actionVisible: boolean
     actionType: string
-    batchParameters: { id: string; value: string }[]
-    reasons: { id: string; value: string }[]
+    batchParameters: IValue[]
+    reasons: IValue[]
     reasonId: string
     setReasonValue: (value: string) => void
     commentValue: string
@@ -222,9 +219,9 @@ export type ParametersTableSupplierFormPropsType = {
     parametersVisible: boolean
     setParametersVisible: (visible: boolean) => void
     applyParameters: () => void
-    status: { id: string; value: string }
-    statusList: { id: string; value: string }[]
-    setNewStatus: Dispatch<SetStateAction<{ id: string; value: string }>>
+    status: IValue
+    statusList: IValue[]
+    setNewStatus: Dispatch<SetStateAction<IValue>>
     setDefaultParameters: () => void
     period: PeriodType
     datePickerOnChangeHandler: (date: any, dateString: string[]) => void
@@ -324,13 +321,13 @@ export type PenaltyRegistrySupplierTableContentType = {
 }
 
 export type PenaltyRegistrySupplierTableContentApiType = {
-    supplier: { id: string; value: string }
+    supplier: IValue
     date: string
-    segment: { id: string; value: string }
-    managerSolution: { id: string; value: string }
+    segment: IValue
+    managerSolution: IValue
     amountToPay: number
     comment: string
-    supplierSolution: { id: string; value: string }
+    supplierSolution: IValue
     undersupplyQuantity: number
     undersupplySum: number
     penaltyAmount: number
