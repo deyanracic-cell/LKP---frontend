@@ -97,7 +97,6 @@ export const TableScheduleConditionsContainer: React.FC<ITableScheduleCondContai
             <TableScheduleConditions
                 tableContent={tableConditionsContent}
                 loading={loadingConditions}
-                getColumnSearchProps={props.getColumnSearchProps}
                 editScheduleDelivery={props.editScheduleDelivery}
             />
     )

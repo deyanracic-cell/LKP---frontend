@@ -7,6 +7,7 @@ import {
     ICommon,
     IServices,
     IScheduleDelivery,
+    IStateInvoices
 } from 'types'
 
 export interface IRootState {
@@ -20,4 +21,5 @@ export interface IRootState {
     common: ICommon
     services: IServices
     schedule: IScheduleDelivery
+    invoices: IStateInvoices
 }

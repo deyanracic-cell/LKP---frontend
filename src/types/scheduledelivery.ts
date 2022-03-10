@@ -100,11 +100,9 @@ export interface ITableScheduleFormProps {
     tableContent: IScheduleTableContent[]
     columnsAdd: any
     loading: boolean
-    getColumnSearchProps: any
 }
 
 export interface ITableScheduleFormContainerProps {
-    getColumnSearchProps: any
     period: IPeriodSchedule
     user: IUser
     stateSchedule: IScheduleDelivery 
@@ -112,7 +110,6 @@ export interface ITableScheduleFormContainerProps {
 
 
 export interface ITableScheduleCondContainerProps {
-    getColumnSearchProps: any
     user: IUser
     stateSchedule: IScheduleDelivery 
     editScheduleDelivery: (row:IScheduleTableConditionsContent, isCommon: boolean) => void
@@ -122,7 +119,6 @@ export interface ITableScheduleCondContainerProps {
 export interface ITableScheduleConditionsFormProps {
     tableContent: IScheduleTableContent[]
     loading: boolean
-    getColumnSearchProps: any
     editScheduleDelivery: (row:IScheduleTableConditionsContent, isCommon: boolean) => void
 }
 
@@ -281,7 +277,6 @@ export interface IScheduleTableApplicationContentApi {
 export interface ITableScheduleAppProps {
     tableContent: IScheduleTableApplication[]
     loading: boolean
-    getColumnSearchProps: any
     newStartDate: DateType
     newEndDate: DateType
     datePickerOnChangeHandler: (date: any, dateString: string[]) => void
@@ -305,7 +300,6 @@ export interface ITableScheduleAppProps {
 }
 
 export interface IScheduleApplicationContainerProps {
-    getColumnSearchProps: any
     period: IPeriodSchedule
     currentSupplier: ISupplier
     user: IUser

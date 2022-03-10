@@ -9,6 +9,7 @@ import locale from 'antd/es/date-picker/locale/ru_RU'
 import { Fragment } from 'react'
 import { LoadingOutlined, EditOutlined, SendOutlined, DeleteOutlined} from '@ant-design/icons'
 import { COLOR_GREEN_BUTTON, COLOR_PRIMARY_BUTTON, COLOR_RED_BUTTON, } from 'const/constants'
+import { getColumnSearchProps } from 'modules/utils'
 
 
 export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (props) => {
@@ -35,7 +36,7 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (props
                         props.setNeedApprovalSupplier(record.needApprovalSupplier)
                     }}>Заявка №{number}</Button>
                 },
-                ...props.getColumnSearchProps('name', 'Заявок'),
+                ...getColumnSearchProps('name', 'Заявок'),
             },
             {
                 title: <Fragment>
@@ -104,7 +105,7 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (props
                 key: 'comment',
                 align: 'left',
                 sorter: (a:IScheduleTableApplication, b:IScheduleTableApplication) =>a.comment.localeCompare(b.comment),
-                ...props.getColumnSearchProps('comment', 'по комментарию'),
+                ...getColumnSearchProps('comment', 'по комментарию'),
             },
             {
                 title: '',
@@ -199,6 +200,7 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (props
             <Table
                 id="application-table"
                 loading={props.loading}
+                //@ts-ignore
                 columns={columns}
                 dataSource={props.tableContent}
                 sticky={true}

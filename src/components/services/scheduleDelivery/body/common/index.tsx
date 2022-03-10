@@ -5,6 +5,7 @@ import { Table } from 'antd'
 import { ITableScheduleFormProps } from 'types'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { ConfigProvider } from 'antd'
+import { getColumnSearchProps } from 'modules/utils'
 
 
 export const TableScheduleForm: React.FC<ITableScheduleFormProps> = (props) => {
@@ -19,7 +20,7 @@ export const TableScheduleForm: React.FC<ITableScheduleFormProps> = (props) => {
                 width: 500,
                 //@ts-ignore
                 sorter: (a, b) => a.shop.localeCompare(b.shop),
-                ...props.getColumnSearchProps('shop', 'Магазинов'),
+                ...getColumnSearchProps('shop', 'Магазинов'),
             },
             ...props.columnsAdd
         ]

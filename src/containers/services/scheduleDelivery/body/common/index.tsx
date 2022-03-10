@@ -239,7 +239,6 @@ export const TableScheduleFormContainer: React.FC<ITableScheduleFormContainerPro
             tableContent={tableContent}
             columnsAdd={columnsAdd}
             loading={loadingComm}
-            getColumnSearchProps={props.getColumnSearchProps}
         />
     )
 }

@@ -11,6 +11,7 @@ import { appReducer } from './appl'
 import { connectRouter } from 'connected-react-router'
 import { History } from 'history'
 import { scheduleReducer } from 'redux/reducers/scheduledelivery'
+import { invoicesReducer } from './invoices'
 
 const rootReducer = (history: History) =>
     combineReducers<IRootState>({
@@ -23,7 +24,8 @@ const rootReducer = (history: History) =>
         undersupply: undersupplyReducer,
         common: commonReducer,
         services: servicesReducer,
-        schedule: scheduleReducer
+        schedule: scheduleReducer,
+        invoices: invoicesReducer,
     })
 
 export default rootReducer

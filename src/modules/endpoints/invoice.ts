@@ -1,42 +1,43 @@
 import { API_VERSION } from './base'
 
-export const INVOICE_INVOICES = `${API_VERSION}/invoices`
-export const INVOICE_INVOICE = `${API_VERSION}/invoices`
-export const INVOICE_REGISTERS = `${API_VERSION}/invoices/register`
-export const INVOICE_REGISTER = `${API_VERSION}/invoices/register`
-export const INVOICE_REGISTER_ADD_EDIT = `${API_VERSION}/invoices/register`
-export const INVOICE_REGISTER_DELETE = `${API_VERSION}/invoices/register`
-export const INVOICE_REGISTER_SEND = `${API_VERSION}/register/send`
-export const INVOICE_REGISTER_INFORMATION = `${API_VERSION}/register/statistic`
+export const INVOICE_INVOICES = `${API_VERSION}/invoices/documents/invoices`
+export const INVOICE_INVOICE = `${API_VERSION}/invoices/documents/invoice`
+export const INVOICE_REGISTERS = `${API_VERSION}/invoices/documents/registers`
+export const INVOICE_REGISTER = `${API_VERSION}/invoices/documents/register`
+export const INVOICE_REGISTER_ADD_EDIT = `${API_VERSION}/invoices/documents/registers/post`
+export const INVOICE_REGISTER_DELETE = `${API_VERSION}/invoices/documents/registers/delete`
+export const INVOICE_REGISTER_SEND = `${API_VERSION}/invoices/documents/registers/send`
+export const INVOICE_REGISTER_INFORMATION = `${API_VERSION}/invoices/documents/registers/statistic`
 
 export const INVOICE_ENDPOINTS = {
     [INVOICE_INVOICES]: {
-        uri: INVOICE_INVOICES,
+        uri: `${API_VERSION}/invoices/documents/invoices`,
         method: 'GET',
         parameters: [],
+        // parameters: ['supplierCode', 'dateFrom', 'dateTo', 'error'],
     },
     [INVOICE_INVOICE]: {
-        uri: INVOICE_INVOICE,
+        uri: `${API_VERSION}/invoices/documents/invoices`,
         method: 'GET',
         parameters: ['id'],
     },
     [INVOICE_REGISTERS]: {
-        uri: INVOICE_REGISTERS,
+        uri: `${API_VERSION}/invoices/documents/registers`,
         method: 'GET',
         parameters: [],
     },
     [INVOICE_REGISTER]: {
-        uri: INVOICE_REGISTER,
+        uri: `${API_VERSION}/invoices/documents/registers`,
         method: 'GET',
         parameters: ['id'],
     },
     [INVOICE_REGISTER_ADD_EDIT]: {
-        uri: INVOICE_REGISTER_ADD_EDIT,
+        uri: `${API_VERSION}/invoices/documents/registers`,
         method: 'POST',
         parameters: [],
     },
     [INVOICE_REGISTER_DELETE]: {
-        uri: INVOICE_REGISTER_DELETE,
+        uri: `${API_VERSION}/invoices/documents/registers`,
         method: 'DELETE',
         parameters: ['id'],
     },

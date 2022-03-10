@@ -1,0 +1,93 @@
+import { InferActionsTypes } from 'redux/store'
+import {
+    IPeriod, IInvoice, IRegister
+} from 'types'
+
+export enum INVOICES_ACTIONS {
+    // CHANGE_PERIOD = 'LKP/SCHEDULE_DELIVERY/CHANGE_PERIOD',
+    SET_PERIOD = 'LKP/INVOICES/SET_PERIOD',
+    LOADING_INVOICES = 'LKP/INVOICES/LOADING_INVOICES',
+    LOADING_INVOICE = 'LKP/INVOICES/LOADING_INVOICE',
+    SET_INVOICES = 'LKP/INVOICES/SET_INVOICES',
+    GET_INVOICE_DATA = 'LKP/INVOICES/SET_INVOICE_DATA',
+    LOAD_INVOICE_DATA = 'LKP/INVOICES/LOAD_INVOICE_DATA',
+    SET_REGISTERS = 'LKP/INVOICES/SET_REGISTERS',
+    GET_REGISTER_DATA = 'LKP/INVOICES/GET_REGISTER_DATA',
+    LOAD_REGISTER_DATA = 'LKP/INVOICES/LOAD_REGISTER_DATA',
+    LOADING_REGISTERS = 'LKP/INVOICES/LOADING_REGISTERS',
+    LOADING_REGISTER = 'LKP/INVOICES/LOADING_REGISTER',
+    RE_LOADING_INVOICES = 'LKP/INVOICES/RE_LOADING_INVOICES',
+    RE_LOADING_REGISTERS = 'LKP/INVOICES/RE_LOADING_REGISTERS',
+}    
+
+export const invoicesActions = {
+    setPeriod: (payload: IPeriod) =>
+        ({
+            type: INVOICES_ACTIONS.SET_PERIOD,
+            payload,
+        } as const),
+    loadingInvoices: (payload: boolean) =>
+        ({
+            type: INVOICES_ACTIONS.LOADING_INVOICES,
+            payload,
+        } as const),
+    loadingInvoice: (payload: boolean) =>
+        ({
+            type: INVOICES_ACTIONS.LOADING_INVOICE,
+            payload,
+        } as const),
+    setInvoices: (payload: IInvoice[]) =>
+        ({
+            type: INVOICES_ACTIONS.SET_INVOICES,
+            payload,
+        } as const),
+    getInvoiceData: (payload: any) =>
+        ({
+            type: INVOICES_ACTIONS.GET_INVOICE_DATA,
+            payload,
+        } as const),
+    loadInvoiceData: (payload: IInvoice) =>
+        ({
+            type: INVOICES_ACTIONS.LOAD_INVOICE_DATA,
+            payload,
+        } as const),
+    setRegisters: (payload: IRegister[]) =>
+        ({
+            type: INVOICES_ACTIONS.SET_REGISTERS,
+            payload,
+        } as const),
+    getRegisterData: (payload: any) =>
+        ({
+            type: INVOICES_ACTIONS.GET_REGISTER_DATA,
+            payload,
+        } as const),
+    loadRegisterData: (payload: IRegister) =>
+        ({
+            type: INVOICES_ACTIONS.LOAD_REGISTER_DATA,
+            payload,
+        } as const),
+    loadingRegisters: (payload: boolean) =>
+        ({
+            type: INVOICES_ACTIONS.LOADING_REGISTERS,
+            payload,
+        } as const),
+    loadingRegister: (payload: boolean) =>
+        ({
+            type: INVOICES_ACTIONS.LOADING_REGISTER,
+            payload,
+        } as const),
+    reLoadInvoices: (payload: boolean) =>
+        ({
+            type: INVOICES_ACTIONS.RE_LOADING_INVOICES,
+            payload,
+        } as const),
+    reLoadRegisters: (payload: boolean) =>
+        ({
+            type: INVOICES_ACTIONS.RE_LOADING_REGISTERS,
+            payload,
+        } as const),
+}
+
+export type InvoicesActionsType = InferActionsTypes<
+    typeof invoicesActions
+>

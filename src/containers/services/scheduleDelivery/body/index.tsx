@@ -14,8 +14,6 @@ const { TabPane } = Tabs;
 
 
 export const TabsScheduleDeliveryContainer: React.FC<ITabsScheduleDeliveryContainerProps> = (props) => {
-    // const [searchText, setSearchText] = useState('')
-    // const [searchedColumn, setSearchedColumn] = useState('') 
     const [visibleModalChg, setVisibleModalChg] = useState(false)      
     const [initialModalValue, setInitialModalValue] = useState(null as IScheduleInitialModalContent | null)   
     const [newModalValue, setNewModalValue] = useState(null as IScheduleInitialModalContent | null)   
@@ -40,24 +38,6 @@ export const TabsScheduleDeliveryContainer: React.FC<ITabsScheduleDeliveryContai
     }, [])
 
 
-    const handleSearch = (
-        selectedKeys: string[],
-        confirm: () => void,
-        dataIndex: string
-    ) => {
-        confirm()
-        // setSearchText(selectedKeys[0])
-        // setSearchedColumn(dataIndex)
-    }
-
-    const handleReset = (
-        clearFilters: () => void,
-        confirm: () => void) => {
-        clearFilters()
-        confirm()
-        // setSearchText('')
-    }   
-
     const getHeightSCroll = () =>{
         let divCom= document.getElementById('div-common')
         let yDivComm = 0 
@@ -76,77 +56,6 @@ export const TabsScheduleDeliveryContainer: React.FC<ITabsScheduleDeliveryContai
         }
         return yDivComm-yDivNav-yDivHead
     }
-
-    let searchInput: any
-
-    const getColumnSearchProps = (dataIndex: string, title: string) => ({
-        // @ts-ignore
-        filterDropdown: ({
-            // @ts-ignore
-            setSelectedKeys,
-            // @ts-ignore
-            selectedKeys,
-            // @ts-ignore
-            confirm,
-            // @ts-ignore
-            clearFilters,
-        }) => (
-            <div className="div-search">
-                <Input
-                    className="input-search"
-                    ref={(node) => {
-                        searchInput = node
-                    }}
-                    placeholder={`Поиск ${title}`}
-                    value={selectedKeys[0]}
-                    onChange={(e) =>
-                        setSelectedKeys(e.target.value ? [e.target.value] : [])
-                    }
-                    onPressEnter={() =>
-                        handleSearch(selectedKeys, confirm, dataIndex)
-                    }
-                />
-                <Space>
-                    <Button
-                        className="button-search"
-                        type="primary"
-                        onClick={() =>
-                            handleSearch(selectedKeys, confirm, dataIndex)
-                        }
-                        icon={<SearchOutlined />}
-                        size="small"
-                    >
-                        Поиск
-                    </Button>
-                    <Button
-                        className="button-search"
-                        onClick={() => handleReset(clearFilters, confirm)}
-                        size="small"
-                    >
-                        Сбросить
-                    </Button>
-                </Space>
-            </div>
-        ),
-        filterIcon: (filtered: boolean) => (
-            <SearchOutlined
-                className={filtered ? 'search-outlined' : undefined}
-            />
-        ),
-        //@ts-ignore
-        onFilter: (value: string, record: any) =>
-            record[dataIndex]
-                ? record[dataIndex]
-                      .toString()
-                      .toLowerCase()
-                      .includes(value.toLowerCase())
-                : '',
-        onFilterDropdownVisibleChange: (visible: boolean) => {
-            if (visible) {
-                setTimeout(() => searchInput.select(), 100)
-            }
-        },
-    })
 
     const editScheduleDelivery = (row:IScheduleTableConditionsContent, isCommon: boolean) => {
         setInitialModalValue({
@@ -210,7 +119,6 @@ export const TabsScheduleDeliveryContainer: React.FC<ITabsScheduleDeliveryContai
                 <TabPane tab="ГРАФИК" key="schedule">
                     <div style={{ maxHeight:scroll, overflowY: "auto", overflowX: "hidden" }}>
                     <TableScheduleFormContainer
-                        getColumnSearchProps={getColumnSearchProps}
                         period={props.period}
                         user={props.user}
                         stateSchedule={props.stateSchedule}
@@ -220,7 +128,6 @@ export const TabsScheduleDeliveryContainer: React.FC<ITabsScheduleDeliveryContai
                 <TabPane tab="УСЛОВИЯ" key="conditions">
                     <div style={{ maxHeight: scroll, overflowY: "auto"}}>
                     <TableScheduleConditionsContainer
-                        getColumnSearchProps={getColumnSearchProps}
                         user={props.user}
                         stateSchedule={props.stateSchedule}
                         editScheduleDelivery={editScheduleDelivery}
@@ -230,7 +137,6 @@ export const TabsScheduleDeliveryContainer: React.FC<ITabsScheduleDeliveryContai
                 <TabPane tab="ЗАЯВКИ" key="applications">
                     <div style={{ maxHeight: scroll, overflowY: "auto", overflowX: "hidden" }}>
                     <ScheduleApplicationContainer
-                        getColumnSearchProps={getColumnSearchProps}
                         period={props.period}
                         currentSupplier={props.currentSupplier}
                         user={props.user}

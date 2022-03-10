@@ -1,0 +1,106 @@
+import {
+    IStateInvoices, DateType, IInvoiceApi, IInvoice, IRegister
+} from 'types'
+import moment from 'moment'
+import { InvoicesActionsType, INVOICES_ACTIONS } from 'redux/actions/invoices'
+
+
+const initialState: IStateInvoices = {
+    period: {
+        startDate: {
+            moment: moment().add(-1, 'month'),
+            dateString: moment().add(-1, 'month').format('DD-MM-YYYY'),
+        } as DateType,
+        endDate: {
+            moment: moment(),
+            dateString: moment().format('DD-MM-YYYY'),
+        } as DateType,
+    },
+    periodRegisters: {
+        startDate: {
+            moment: moment().add(-3, 'month'),
+            dateString: moment().add(-3, 'month').format('DD-MM-YYYY'),
+        } as DateType,
+        endDate: {
+            moment: moment(),
+            dateString: moment().format('DD-MM-YYYY'),
+        } as DateType,
+    },
+    invoices: [] as IInvoice[],
+    invoiceData: null,
+    loadingInvoices: false,
+    loadingInvoice: false,
+    registers: [] as IRegister[],
+    registerData: null,
+    loadingRegisters: false,
+    loadingRegister: false,
+    reLoadRegisters: false,
+    reLoadInvoices: false,
+}
+
+export type InitialStateType = typeof initialState
+
+export const invoicesReducer = (
+    state = initialState,
+    action: InvoicesActionsType
+): InitialStateType => {
+    switch (action.type) {
+        case INVOICES_ACTIONS.SET_PERIOD:
+            return {
+                ...state,
+                period: action.payload,
+            }
+        case INVOICES_ACTIONS.LOADING_INVOICES:
+            return {
+                ...state,
+                loadingInvoices: action.payload,
+            }
+        case INVOICES_ACTIONS.LOADING_INVOICE:
+            return {
+                ...state,
+                loadingInvoice: action.payload,
+            }
+        case INVOICES_ACTIONS.SET_INVOICES:
+            return {
+                ...state,
+                invoices: action.payload,
+            }
+        case INVOICES_ACTIONS.LOAD_INVOICE_DATA:
+            return {
+                ...state,
+                invoiceData: action.payload,
+            }
+        case INVOICES_ACTIONS.SET_REGISTERS:
+            return {
+                ...state,
+                registers: action.payload,
+            }
+        case INVOICES_ACTIONS.LOAD_REGISTER_DATA:
+            return {
+                ...state,
+                registerData: action.payload,
+            }
+        case INVOICES_ACTIONS.LOADING_REGISTERS:
+            return {
+                ...state,
+                loadingRegisters: action.payload,
+            }
+        case INVOICES_ACTIONS.LOADING_REGISTER:
+            return {
+                ...state,
+                loadingRegister: action.payload,
+            }
+        case INVOICES_ACTIONS.RE_LOADING_INVOICES:
+            return {
+                ...state,
+                reLoadInvoices: action.payload,
+            }
+        case INVOICES_ACTIONS.RE_LOADING_REGISTERS:
+            return {
+                ...state,
+                reLoadRegisters: action.payload,
+            }
+        default:
+            return state
+    }
+}
