@@ -12,7 +12,7 @@ export default function InvoicePage() {
             <HeaderContainer/>
 
             <Row style={{maxHeight: 'var(--CONTENT_WITHOUT_HEAD_HEIGHT)', height: 'var(--CONTENT_WITHOUT_HEAD_HEIGHT)'}}>
-               <Col flex="1 0 70%" style={{ maxHeight: '70%', overflowY: "auto"}}>
+               <Col flex="1 0 70%" className='invoices' style={{ maxHeight: '70%', height: '70%', overflowY: "auto"}}>
                {/* <Col flex="1 0 70%" style={{marginRight: '0px', height: '250px'}}> */}
                     <InvoicesContainer />                   
                 </Col> 
@@ -21,7 +21,7 @@ export default function InvoicePage() {
                 </Col>  */}
                <Col flex="1 0 30%" style={{ maxHeight: '70%', overflowY: "auto", paddingLeft: '16px'}}>  
                     <InvoiceDataContainer />                 
-                    {/* <RegisterDataContainer />                  */}
+                    <RegisterDataContainer />                 
                 </Col> 
                <Col flex="1 0 100%" className="registers" style={{ height: '30%', paddingTop: '16px'}}>
                     <RegisterContainer />                    

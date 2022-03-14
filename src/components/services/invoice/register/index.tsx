@@ -1,9 +1,10 @@
 import React from 'react'
 import './styles.css'
 import { IRegister, IRegistersProps } from 'types/invoice'
-import { ConfigProvider, Table } from 'antd'
+import { ConfigProvider, Table, Typography } from 'antd'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 
+const { Text,  } = Typography;
 export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
     
     function getColumns() {
@@ -46,6 +47,9 @@ export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
                 dataIndex: 'errors',
                 key: 'errors',
                 align: 'left',
+                render: (errors: boolean, record: IRegister) => {
+                    return errors ? <Text type="danger">Да</Text> : '' 
+                }
             }
         ]
 
@@ -85,10 +89,10 @@ export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
                     }
                 }}
                 rowClassName={(record, index) =>
-                    index  ===  props.selectedRowIndex ? 'ant-table-row-selected' : ''
+                    record.key  ===  props.selectedRowKey ? 'ant-table-row-selected' : ''
                 }
 
-                sticky={true}
+                // sticky={true}
             />
         </ConfigProvider>
     )

@@ -115,7 +115,7 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 }
             },
             {
-                title: 'Категория ошибки',
+                title: <span style={{whiteSpace: "nowrap"}}>Категория ошибки</span>,
                 dataIndex: 'errors',
                 key: 'errors',
                 align: 'left',
@@ -140,7 +140,31 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
         return commonColumns
     }
     
-    const columns = getColumns()
+    const columns = getColumns()    
+
+    // function getHeightScroll() {
+    //     let divCom= document.getElementsByClassName('invoices')[0]
+    //     let yDivComm = 0 
+    //     // let yDivBefore = 0 
+    //     let yDivAfter = 0 
+    //     let tHeaderBottom = 0
+    //     if(divCom){
+    //         let tHeader = divCom.getElementsByClassName("ant-table-thead")[0]
+    //         if (tHeader) {
+    //             tHeaderBottom = tHeader.getBoundingClientRect().height
+    //         }
+    //         yDivComm = divCom.getBoundingClientRect().height  
+    //         // let divBefore= divCom.getElementsByClassName('div-before')[0]
+    //         // if (divBefore)
+    //         //     yDivBefore= divBefore.getBoundingClientRect().height 
+            
+    //         let divAfter= divCom.getElementsByClassName('ant-table-pagination')[0]
+    //         if (divAfter){
+    //             yDivAfter= divAfter.getBoundingClientRect().height 
+    //         }
+    //     }
+    //     return yDivComm-tHeaderBottom-yDivAfter-5 
+    // } 
 
     return (
         <ConfigProvider locale={ruRU}>
@@ -152,17 +176,27 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 dataSource={props.invoices}
                 bordered
                 size={"small"}
-                pagination={false}
-                scroll={{ x: 'max-content'}} 
+                pagination={{
+                    position: ['bottomRight'],                    
+                    showSizeChanger: true,
+                    // onShowSizeChange: (_, pageSize) => {
+                    //     setPageSize(pageSize)
+                    // },
+                    // responsive: true,
+                    hideOnSinglePage: true,
+                    size:"small"
+                    // pageSize:pageSize,
+                }}
+                scroll={{ x: 'max-content', y: props.scroll}} 
                 onRow={(record, rowIndex) => {
                     return {
                       onClick: event => {props.rowOnClick(record, rowIndex as number)}, // click row
                     }
                 }}
                 rowClassName={(record, index) =>
-                    index  ===  props.selectedRowIndex ? 'ant-table-row-selected' : ''
+                    record.key  ===  props.selectedRowKey ? 'ant-table-row-selected' : ''
                 }
-                sticky={true}
+                // sticky={true}
             />
         </ConfigProvider>
     )

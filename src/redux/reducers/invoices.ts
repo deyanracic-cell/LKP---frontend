@@ -36,6 +36,8 @@ const initialState: IStateInvoices = {
     loadingRegister: false,
     reLoadRegisters: false,
     reLoadInvoices: false,
+    showInvoiceData: false,
+    showRegisterData: false
 }
 
 export type InitialStateType = typeof initialState
@@ -99,6 +101,16 @@ export const invoicesReducer = (
             return {
                 ...state,
                 reLoadRegisters: action.payload,
+            }
+        case INVOICES_ACTIONS.SHOW_INVOICE_DATA:
+            return {
+                ...state,
+                showInvoiceData: action.payload,
+            }
+        case INVOICES_ACTIONS.SHOW_REGISTER_DATA:
+            return {
+                ...state,
+                showRegisterData: action.payload,
             }
         default:
             return state

@@ -18,6 +18,8 @@ export enum INVOICES_ACTIONS {
     LOADING_REGISTER = 'LKP/INVOICES/LOADING_REGISTER',
     RE_LOADING_INVOICES = 'LKP/INVOICES/RE_LOADING_INVOICES',
     RE_LOADING_REGISTERS = 'LKP/INVOICES/RE_LOADING_REGISTERS',
+    SHOW_INVOICE_DATA = 'LKP/INVOICES/SHOW_INVOICE_DATA',
+    SHOW_REGISTER_DATA = 'LKP/INVOICES/SHOW_REGISTER_DATA',
 }    
 
 export const invoicesActions = {
@@ -46,7 +48,7 @@ export const invoicesActions = {
             type: INVOICES_ACTIONS.GET_INVOICE_DATA,
             payload,
         } as const),
-    loadInvoiceData: (payload: IInvoice) =>
+    loadInvoiceData: (payload: IInvoice | null) =>
         ({
             type: INVOICES_ACTIONS.LOAD_INVOICE_DATA,
             payload,
@@ -84,6 +86,16 @@ export const invoicesActions = {
     reLoadRegisters: (payload: boolean) =>
         ({
             type: INVOICES_ACTIONS.RE_LOADING_REGISTERS,
+            payload,
+        } as const),
+    showInvoiceData: (payload: boolean) =>
+        ({
+            type: INVOICES_ACTIONS.SHOW_INVOICE_DATA,
+            payload,
+        } as const),
+    showRegisterData: (payload: boolean) =>
+        ({
+            type: INVOICES_ACTIONS.SHOW_REGISTER_DATA,
             payload,
         } as const),
 }

@@ -47,8 +47,10 @@ export interface IRegisterApi {
 
 export interface IRegisterItemsData {
     invoiceId: string
-    number: string
+    invoiceNumber: string
+    invoiceDate: string
     supplierInvoiceNumber: string
+    errors: boolean    
 }
 
 export interface IRegister {
@@ -69,7 +71,8 @@ export interface IInvoicesProps {
     invoices: IInvoice[]
     loading: boolean
     rowOnClick: (record: IInvoice, rowIndex: number) => void 
-    selectedRowIndex: number
+    selectedRowKey: string
+    scroll: number
 }
 
 export interface IInvoiceProps {
@@ -80,7 +83,7 @@ export interface IRegistersProps {
     registers: IRegister[]
     loading: boolean
     rowOnClick: (record: IRegister, rowIndex: number) => void 
-    selectedRowIndex: number
+    selectedRowKey: string
 }
 
 export type IRegisterInfoFormProps = {
@@ -105,14 +108,15 @@ export interface IHeaderComponent {
     refreshTbls: () => void
 }
 
-export interface IRegisterData {
-    key: string
-    number: string
-    numberTtn: string
-}
+// export interface IRegisterData {
+//     key: string
+//     number: string
+//     numberTtn: string
+// }
 
 export interface IRegisterDataComponent {
-    data: IRegisterData[]
+    register: IRegister
+    loading: boolean
 }
 
 
@@ -147,6 +151,8 @@ export interface IStateInvoices {
     loadingRegister: boolean
     reLoadInvoices: boolean
     reLoadRegisters: boolean
+    showInvoiceData: boolean
+    showRegisterData: boolean
 }
 
 

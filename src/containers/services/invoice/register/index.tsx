@@ -15,7 +15,7 @@ export const RegisterContainer: React.FC = () => {
     const currentSupplier = useSelector((state: IRootState) => state.user.currentSupplier)
     const stateInvoices = useSelector((state: IRootState) => state.invoices)
     
-    const [selectedRowIndex, setSelectedRowIndex] = useState(-1)
+    const [selectedRowKey, setSelectedRowKey] = useState('None')
 
     const {
         response: registersResponse,
@@ -49,11 +49,19 @@ export const RegisterContainer: React.FC = () => {
     }
 
     const getRowData = (element:IRegisterApi) => {           
-        return Object.assign(element, {
+        return {
                 key: element.id,
-                date: moment(element.date, moment.ISO_8601).format('DD.MM.YYYY HH:mm:ss'),
-                percentReady: Math.round(element.completed / element.numberDocuments * 100) + '%'
-            }) as IRegister
+                id: element.id,
+                number: element.number,
+                date: moment(element.date, moment.ISO_8601).format('DD.MM.YYYY'),
+                status: element.status,
+                completed: element.completed,
+                numberDocuments: element.numberDocuments,
+                errors: element.errors,
+                dateStart: element.dateStart,
+                percentReady: Math.round(element.completed / element.numberDocuments * 100) + '%',
+                items: element.items
+            } as IRegister
     }
 
     const getTableContent = (data:IRegisterApi[]) => {
@@ -79,7 +87,9 @@ export const RegisterContainer: React.FC = () => {
     }, [registersResponse])
     
     const rowOnClick = useCallback((record: IRegister, rowIndex: number) => {
-        setSelectedRowIndex(rowIndex)
+        setSelectedRowKey(record.key)     
+        dispatch(invoicesActions.showInvoiceData(false))   
+        dispatch(invoicesActions.showRegisterData(true))
         dispatch(invoicesActions.getRegisterData(record.id))
     }, [dispatch])
 
@@ -89,7 +99,7 @@ export const RegisterContainer: React.FC = () => {
                     registers={stateInvoices.registers} 
                     loading={stateInvoices.loadingRegisters} 
                     rowOnClick={rowOnClick}
-                    selectedRowIndex={selectedRowIndex}
+                    selectedRowKey={selectedRowKey}
                 />
             </Fragment>
     )

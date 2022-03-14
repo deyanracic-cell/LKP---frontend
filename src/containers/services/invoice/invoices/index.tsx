@@ -16,7 +16,7 @@ export const InvoicesContainer: React.FC = () => {
     const stateInvoices = useSelector((state: IRootState) => state.invoices)
     
     const [loading, setLoading] = useState(false)    
-    const [selectedRowIndex, setSelectedRowIndex] = useState(-1)
+    const [selectedRowKey, setSelectedRowKey] = useState('None')
 
     const {
         response: invoicesResponse,
@@ -26,6 +26,40 @@ export const InvoicesContainer: React.FC = () => {
     useEffect(() => {
         refreshTableInvoices()
     }, [currentSupplier.id, stateInvoices.period])
+
+    
+    const [scroll, setScroll] = useState(10)
+
+    useEffect(() => {       
+        //т.к. блок с пагинацией отсраивается в самый последний момент, скролл рассчитывается только так 
+        let divCom= document.getElementsByClassName('invoices')[0]
+        let divTbl = document.getElementById('invoice-table')
+        let yDivComm = 0 
+        let tHeaderBottom = 0
+        let yDivPag = 0 
+        // let divTr
+        let divPag
+        if(divCom){
+            if (divTbl) {
+                let tHeader = divTbl.getElementsByClassName("ant-table-thead")[0]
+                // divTr = divTbl.getElementsByClassName('ant-table-row')
+                if (tHeader) {
+                    tHeaderBottom = tHeader.getBoundingClientRect().height
+                }
+                divPag = divCom.getElementsByClassName('ant-table-pagination')[0]
+                if (divPag) {
+                    yDivPag = divPag.getBoundingClientRect().height
+                }
+            }
+            yDivComm = divCom.getBoundingClientRect().height  
+        }
+        let heightScroll = yDivComm-tHeaderBottom-yDivPag-5
+        // if (divTr && divTr?.length) {
+        //     let hTr = divTr[0].clientHeight
+        //     setPageSize(Math.floor((heightScroll) / hTr))
+        // }
+        setScroll(heightScroll)
+    })
 
     useEffect(() => {
         if (stateInvoices.reLoadInvoices) {
@@ -50,11 +84,26 @@ export const InvoicesContainer: React.FC = () => {
     }
 
     const getRowData = (element:IInvoiceApi) => {           
-        return Object.assign(element, {
+        return {
                 key: element.id,
+                id: element.id,
+                number: element.number,
                 date: moment(element.date, moment.ISO_8601).format('DD.MM.YYYY'),
-                supplierInvoiceDate: moment(element.date, moment.ISO_8601).format('DD.MM.YYYY')
-            }) as IInvoice
+                sum: element.sum,
+                vatAmount: element.vatAmount,
+                supplierInvoiceNumber: element.number,
+                supplierInvoiceDate: moment(element.date, moment.ISO_8601).format('DD.MM.YYYY'),
+                supplierInvoiceSum: element.supplierInvoiceSum,
+                supplierInvoiceVatAmount: element.supplierInvoiceVatAmount,
+                firm: element.firm,
+                city: element.city,
+                store: element.store,
+                storeFormat: element.storeFormat,
+                storage: element.storage,
+                errors: element.errors,
+                status: element.status,
+                paymentOrders: element.paymentOrders,
+                items: element.items} as IInvoice
     }
 
     const getTableContent = (data:IInvoiceApi[]) => {
@@ -80,17 +129,20 @@ export const InvoicesContainer: React.FC = () => {
     }, [invoicesResponse])
     
     const rowOnClick = useCallback((record: IInvoice, rowIndex: number) => {
-        setSelectedRowIndex(rowIndex)
+        setSelectedRowKey(record.key) 
+        dispatch(invoicesActions.showRegisterData(false))
+        dispatch(invoicesActions.showInvoiceData(true))
         dispatch(invoicesActions.getInvoiceData(record.id))
     }, [dispatch])
     
 
     return (
-                <Invoices 
-                    invoices={stateInvoices.invoices}
-                    rowOnClick={rowOnClick}
-                    loading={loading}
-                    selectedRowIndex={selectedRowIndex}
-                />
+            <Invoices 
+                invoices={stateInvoices.invoices}
+                rowOnClick={rowOnClick}
+                loading={loading}
+                selectedRowKey={selectedRowKey}
+                scroll={scroll}
+            />
     )
 }

@@ -1,0 +1,12 @@
+.title-register{
+    background-color: #25A4FF !important;
+    color: white !important;
+}
+
+
+#register-data {
+    height: 100%;
+    max-height: 100%;
+    box-shadow: 0px 0px 20px 0px rgba(135, 135, 135, 0.15);
+    padding-left: 5px;
+}

@@ -8,11 +8,26 @@ import moment from 'moment'
 
 
 const getTableContent = (element:IInvoiceApi) => {
-    return Object.assign(element, {
-            key: element.id,
-            date: moment(element.date, moment.ISO_8601).format('DD.MM.YYYY'),
-            supplierInvoiceDate: moment(element.date, moment.ISO_8601).format('DD.MM.YYYY')
-        }) as IInvoice
+    return {
+        key: element.id,
+        id: element.id,
+        number: element.number,
+        date: moment(element.date, moment.ISO_8601).format('DD.MM.YYYY'),
+        sum: element.sum,
+        vatAmount: element.vatAmount,
+        supplierInvoiceNumber: element.number,
+        supplierInvoiceDate: moment(element.date, moment.ISO_8601).format('DD.MM.YYYY'),
+        supplierInvoiceSum: element.supplierInvoiceSum,
+        supplierInvoiceVatAmount: element.supplierInvoiceVatAmount,
+        firm: element.firm,
+        city: element.city,
+        store: element.store,
+        storeFormat: element.storeFormat,
+        storage: element.storage,
+        errors: element.errors,
+        status: element.status,
+        paymentOrders: element.paymentOrders,
+        items: element.items} as IInvoice
 }
 
 const getInvoiceData = (payload: any) => {
@@ -39,10 +54,19 @@ function* GetInvoiceData(action: InvoicesActionsType) {
 
 
 const getTableRegisterContent = (element:IRegisterApi) => {
-    return Object.assign(element, {
-            key: element.id,
-            date: moment(element.date, moment.ISO_8601).format('DD.MM.YYYY HH:mm:ss'),
-        }) as IRegister
+    return {
+        key: element.id,
+        id: element.id,
+        number: element.number,
+        date: moment(element.date, moment.ISO_8601).format('DD.MM.YYYY'),
+        status: element.status,
+        completed: element.completed,
+        numberDocuments: element.numberDocuments,
+        errors: element.errors,
+        dateStart: element.dateStart,
+        percentReady: Math.round(element.completed / element.numberDocuments * 100) + '%',
+        items: element.items
+    } as IRegister
 }
 
 const getRegisterData = (payload: any) => {
@@ -67,7 +91,16 @@ function* GetRegisterData(action: InvoicesActionsType) {
     }
 }
 
+function* SetInvoices(action: InvoicesActionsType) {
+    try {
+        yield put(invoicesActions.loadInvoiceData(null))
+    } catch (error) {
+        message.error(`Ошибка: ${error}`)
+    }
+}
+
 export default function* watchScheduleDelivery() {
     yield takeLatest(INVOICES_ACTIONS.GET_INVOICE_DATA, GetInvoiceData)
     yield takeLatest(INVOICES_ACTIONS.GET_REGISTER_DATA, GetRegisterData)
+    yield takeLatest(INVOICES_ACTIONS.SET_INVOICES, SetInvoices)
 }
