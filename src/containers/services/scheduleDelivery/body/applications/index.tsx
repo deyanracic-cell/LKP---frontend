@@ -738,7 +738,7 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
         form.resetFields()
         //инициируем обновление записи в таблице заявок
         props.setSdApplicationIdUpdateTbl(checkResult.data.id)
-    }, [chgApprovalScheduleApplicationResponse, form, props])
+    }, [chgApprovalScheduleApplicationResponse])
 
     const applyApproval = async () => {
         try {
