@@ -32,6 +32,8 @@ export const HeaderContainer: React.FC = () => {
             } as IPeriod)
         )
         // dispatch(invoicesActions.reLoadRegisters(true))
+        let value = form.getFieldValue('error')
+        dispatch(invoicesActions.setErrorsChk(value))
         dispatch(invoicesActions.reLoadInvoices(true))
         setParametersVisible(false)        
     }
@@ -57,7 +59,8 @@ export const HeaderContainer: React.FC = () => {
             period: [
                 stateInvoices.period.startDate.moment,
                 stateInvoices.period.endDate.moment,
-            ]
+            ],
+            error: true
         }) 
     }
 

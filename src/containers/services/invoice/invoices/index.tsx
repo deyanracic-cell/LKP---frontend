@@ -75,7 +75,7 @@ export const InvoicesContainer: React.FC = () => {
                 supplier_id: currentSupplier.id,
                 date_from: stateInvoices.period.startDate.moment.format("YYYY-MM-DD"),
                 date_to: stateInvoices.period.endDate.moment.format("YYYY-MM-DD"),
-                error: 'true'
+                error: stateInvoices.errorsChk
             });
             invoicesPerformFetch({
                 parameters: ['/?'+queryString]

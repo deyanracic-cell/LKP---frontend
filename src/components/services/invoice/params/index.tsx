@@ -3,7 +3,8 @@ import {
     Button,
     Tooltip,
     Form,
-    DatePicker
+    DatePicker,
+    Checkbox
 } from 'antd'
 import { ReactComponent as ButtonOkIcon } from 'icons/button_ok.svg'
 import './style.css'
@@ -49,6 +50,7 @@ export const ParamsInvoiceForm: React.FC<IParamsInvoiceFormProps> = (props: IPar
                         props.period.startDate.moment,
                         props.period.endDate.moment,
                     ],
+                    error: true
                 }}
             >
                 <Form.Item name="period" label="Период">
@@ -60,6 +62,9 @@ export const ParamsInvoiceForm: React.FC<IParamsInvoiceFormProps> = (props: IPar
                         getPopupContainer={(trigger) => trigger.parentElement}
                         onChange={props.datePickerOnChangeHandler}
                     />
+                </Form.Item>
+                <Form.Item name="error" label="С ошибками" valuePropName="checked">
+                    <Checkbox ></Checkbox>
                 </Form.Item>
             </Form>
         </Modal>

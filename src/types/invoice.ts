@@ -153,6 +153,7 @@ export interface IStateInvoices {
     reLoadRegisters: boolean
     showInvoiceData: boolean
     showRegisterData: boolean
+    errorsChk: boolean
 }
 
 

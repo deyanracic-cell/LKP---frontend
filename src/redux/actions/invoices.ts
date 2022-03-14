@@ -20,6 +20,7 @@ export enum INVOICES_ACTIONS {
     RE_LOADING_REGISTERS = 'LKP/INVOICES/RE_LOADING_REGISTERS',
     SHOW_INVOICE_DATA = 'LKP/INVOICES/SHOW_INVOICE_DATA',
     SHOW_REGISTER_DATA = 'LKP/INVOICES/SHOW_REGISTER_DATA',
+    SET_ERRORS_CHK = 'LKP/INVOICES/SET_ERRORS_CHK',
 }    
 
 export const invoicesActions = {
@@ -96,6 +97,11 @@ export const invoicesActions = {
     showRegisterData: (payload: boolean) =>
         ({
             type: INVOICES_ACTIONS.SHOW_REGISTER_DATA,
+            payload,
+        } as const),
+    setErrorsChk: (payload: boolean) =>
+        ({
+            type: INVOICES_ACTIONS.SET_ERRORS_CHK,
             payload,
         } as const),
 }
