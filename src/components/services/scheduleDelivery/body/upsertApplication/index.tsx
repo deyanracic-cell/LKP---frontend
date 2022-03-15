@@ -6,7 +6,7 @@ import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button_ok_white.svg'
 import { ReactComponent as ButtonCancelWhiteIcon } from 'icons/button_cancel_white.svg'
 import locale from 'antd/es/date-picker/locale/ru_RU'
 import { arrWeeksDay } from 'modules/weeksday'
-import { Fragment } from 'react'
+import { Fragment, useState } from 'react'
 import moment, { Moment } from 'moment'
 
 const { Option } = Select
@@ -19,10 +19,12 @@ export const ModalChangeApplicationForm: React.FC<IModalChangeApplicationFormPro
         props.setVisible(false)
         props.setDefaultParameters()
     }
+
     return (
         <Modal
-            className="modal"
+            className="modal chg-application"
             width="700px"
+            bodyStyle={{ overflowY: 'auto' }}
             centered
             keyboard={false}
             maskClosable={false}
@@ -334,13 +336,13 @@ export const ModalChangeApplicationForm: React.FC<IModalChangeApplicationFormPro
                             format={'HH:mm'}
                             />
                 </Form.Item>
-                <Form.Item
+                {/* <Form.Item
                     name="orderDays"
                     label="Заказ"
                     rules={[{ required: true, message: '' }]}
                 >
                     <Input type="number" min="1" addonBefore="за" addonAfter="день"/>                    
-                </Form.Item>
+                </Form.Item> */}
                 <Form.Item
                     name="dayDelivery"
                     label="Дни поставки"
@@ -351,7 +353,21 @@ export const ModalChangeApplicationForm: React.FC<IModalChangeApplicationFormPro
                         maxTagCount="responsive" 
                         placeholder="Укажите дни поставки"                        
                         optionFilterProp="children"
-                        allowClear={true}                    
+                        // allowClear={true}           
+                        //@ts-ignore
+                        onSelect={( value: any, option: Option) =>{   
+                            //@ts-ignore                     
+                            if (value.includes('all')) {
+                                props.handleAddFullClick()
+                            }
+                            else{
+                                props.handleAddClick(value, option.number)
+                            }
+                        }}             
+                        onDeselect={( value: any) =>{   
+                            //@ts-ignore                     
+                            props.handleRemoveClick(value)
+                        }}                 
                         onChange={(value: string | string[]) => {       
                             //@ts-ignore                     
                             if (value.includes('all')) {
@@ -364,12 +380,35 @@ export const ModalChangeApplicationForm: React.FC<IModalChangeApplicationFormPro
                     >         
                     <Option value="all">Выбрать всё</Option>                    
                     {weeksday.map((param) => (
-                        <Option key={param.key} value={param.name}>
+                        <Option key={param.key} number={param.number} value={param.name}>
                             {param.name}
                         </Option>
                     ))}
                     </Select> 
                 </Form.Item>
+                <Form.List
+                    name="orderDays"
+                >
+                    {() => (
+                        <>
+                        {//@ts-ignore
+                        props.inputList.map((value: { name: string, number: number , orderDays:number}, i) => (                   
+                            <Form.Item
+                                name={value.name}
+                                label={value.name}
+                                key={value.name}
+                                rules={[{ required: true, message: '' }]}
+                            >
+                                <Input type="number" 
+                                    value={value.orderDays}                                     
+                                    onChange={e => props.handleInputChange(e, i)}
+                                    min="1" addonBefore="заказ за" addonAfter="день"/>                    
+                            </Form.Item>
+                        ))}
+
+                        </>
+                    )}
+                </Form.List>
                 <Form.Item
                     name="weekendsDelivery"
                     label="Выходные дни отгрузки"
