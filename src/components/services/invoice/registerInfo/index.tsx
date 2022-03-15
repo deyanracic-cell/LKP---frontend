@@ -34,8 +34,7 @@ export const RegisterInfoForm: React.FC<IRegisterInfoFormProps> = (
                     <tr>
                         <td>Отработано документов</td>
                         <td className="td-value">
-                            {props.registerInfo.worked} из
-                            {props.registerInfo.invoiceTotal}
+                            {props.registerInfo.completed} из {props.registerInfo.numberDocuments}
                         </td>
                     </tr>
                 </thead>

@@ -7,7 +7,7 @@ export const INVOICE_REGISTER = `${API_VERSION}/invoices/documents/register`
 export const INVOICE_REGISTER_ADD_EDIT = `${API_VERSION}/invoices/documents/registers/post`
 export const INVOICE_REGISTER_DELETE = `${API_VERSION}/invoices/documents/registers/delete`
 export const INVOICE_REGISTER_SEND = `${API_VERSION}/invoices/documents/registers/send`
-export const INVOICE_REGISTER_INFORMATION = `${API_VERSION}/invoices/documents/registers/statistic`
+export const INVOICE_REGISTER_INFORMATION = `${API_VERSION}/invoices/statistic`
 
 export const INVOICE_ENDPOINTS = {
     [INVOICE_INVOICES]: {
@@ -49,6 +49,6 @@ export const INVOICE_ENDPOINTS = {
     [INVOICE_REGISTER_INFORMATION]: {
         uri: INVOICE_REGISTER_INFORMATION,
         method: 'GET',
-        parameters: ['supplierCode'],
+        parameters: [],
     },
 }

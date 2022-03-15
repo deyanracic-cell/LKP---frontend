@@ -158,6 +158,11 @@ export interface IScheduleTableContentApi extends IValue {
     scheduleDelivery: IScheduleDeliveryComm[]
 }
 
+export interface IScheduleDeliveryDays {
+    day:string
+    orderDays: number
+}
+
 export interface IScheduleTableConditionsContentApi {
     shopList: IAvailableShops[]
     waresGroups: IValue[]
@@ -166,12 +171,13 @@ export interface IScheduleTableConditionsContentApi {
     weekendsOrder: string
     timeOrder: string
     sending: IValue
-    dayDelivery: string
+    // dayDelivery: string
     weekendsDelivery: string
     tempMode: IValue[]
     dateFrom: string
-    orderDays: number
+    // orderDays: number
     isCommon: boolean
+    deliveryDays: IScheduleDeliveryDays[]
 }
 
 export interface IScheduleTableConditionsContent {
@@ -188,14 +194,15 @@ export interface IScheduleTableConditionsContent {
     sending: IValue
     sendingValue: string
     // countDaysDelivery: number
-    dayDelivery: string
+    // dayDelivery: string
     weekendsDelivery: string
     tempMode: IValue[]
     arrObjCities: IValue[],
     arrObjFormats: IValue[],
     shopList: IAvailableShops[]
-    orderDays: number
+    // orderDays: number
     isCommon: boolean
+    deliveryDays: IScheduleDeliveryDays[]
 }
 
 export enum PeriodsSchedule {
@@ -254,7 +261,7 @@ export interface IScheduleTableApplication {
     statusClass: string
     needApprovalSupplier: boolean
     commentStatus: string
-    orderDays: number
+    // orderDays: number
 }
 
 export interface IScheduleTableStatus {
@@ -271,7 +278,7 @@ export interface IScheduleTableApplicationContentApi {
     comment: string
     needApprovalSupplier: boolean
     commentStatus: string
-    orderDays: number
+    // orderDays: number
 }
 
 export interface ITableScheduleAppProps {
@@ -351,6 +358,11 @@ export interface IModalChangeApplicationFormProps {
     setFormChange: (visible: boolean) => void
     initialModalValue: null | IScheduleInitialModalContent
     title: string
+    inputList: { name: string, number: number, orderDays:number}[] |[]
+    handleAddFullClick: () => void
+    handleAddClick: (name:string, number:string) => void
+    handleRemoveClick: (name:string) => void
+    handleInputChange: (e: any, index:number) => void
 }
 
 export interface IScheduleInitialModalContent {
@@ -368,7 +380,8 @@ export interface IScheduleInitialModalContent {
     dayDelivery: string[]
     weekendsDelivery: string[]
     dateFrom: Moment
-    orderDays: number
+    orderDays: {}
+    deliveryDays: IScheduleDeliveryDays[]
 }
 
 export interface IScheduleApplicationDataAddApi {
@@ -381,11 +394,12 @@ export interface IScheduleApplicationDataAddApi {
     timeOrder: string,
     sending: string,
     // countDaysDelivery: number,
-    dayDelivery: string,
+    // dayDelivery: string,
     weekendsDelivery: string,
     comment: string,
     dateFrom: string,
-    orderDays: number
+    // orderDays: number
+    deliveryDays: IScheduleDeliveryDays[]
     
 }
 
@@ -457,6 +471,7 @@ export interface IScheduleTableApplicationInfo {
     weekendsDelivery: JSX.Element
     tempMode: JSX.Element
     orderDays: JSX.Element
+    // deliveryDays: JSX.Element
 }
 
 export interface IApplicationsInfoFormProps {

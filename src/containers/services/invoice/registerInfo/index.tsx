@@ -2,7 +2,7 @@ import React, { Fragment, useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
 import { INVOICE_REGISTER_INFORMATION } from 'modules/endpoints'
-import { useFetch } from 'hooks'
+import { objToQueryString, useFetch } from 'hooks'
 import { checkFetchResponse, openNotification } from 'modules/common'
 import { authorizedServices, Services } from 'base/router'
 import { RegisterInfoForm } from 'components/services/invoice/registerInfo'
@@ -38,16 +38,21 @@ export const RegisterInfoContainer: React.FC = () => {
         return {
             sent: '--',
             accepted: '--',
-            worked: '--',
-            invoiceTotal: '--',
+            completed: '--',
+            numberDocuments: '--',
+            reportingDate: '--',
         }
     }
 
     const getRegisterInformation = () => {
         if (user.currentSupplier.id !== '') {
             setLoading(true)
+            
+            const queryString = objToQueryString({
+                supplier_id: user.currentSupplier.id
+            });
             registerInformationPerformFetch({
-                parameters: [user.currentSupplier.id],
+                parameters: ['/?'+queryString],
             })
         } else setRegisterInfo(registerInfoDefault)
     }
