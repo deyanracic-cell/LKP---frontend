@@ -6,3 +6,23 @@
     justify-content: left;
     align-items: left; */
 }
+
+
+.ant-table {
+    font-family: var(--BASE_FONT);
+}
+
+.ant-table-thead > tr > th {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.ant-table-tbody > tr > td {
+    font-size: 14px;
+    font-family: var(--BASE_FONT);
+}
+
+.ant-table-pagination.ant-pagination {
+    margin: 0 !important;
+    padding: 16px 0;
+}

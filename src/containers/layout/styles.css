@@ -39,8 +39,3 @@ button.red{
     background: var(--COLOR_SELECTED_ITEMS) !important;
     color: white !important;
 }
-
-.ant-table-pagination.ant-pagination {
-    margin: 0 !important;
-    padding: 16px 0;
-}

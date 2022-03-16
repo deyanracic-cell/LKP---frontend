@@ -25,9 +25,7 @@
 .div-search {
     padding: 8px;
 }
-.ant-table {
-    font-family: var(--BASE_FONT);
-}
+
 .chg-application .ant-modal-content {
     height: 100%;
     display: flex;
