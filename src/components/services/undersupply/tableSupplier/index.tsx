@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useState } from 'react'
+import React, { Fragment } from 'react'
 import 'antd/dist/antd.css'
 import './styles.css'
 import { Button, Input, Space, Table, Tooltip } from 'antd'
@@ -265,31 +265,6 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (props) =
     }
 
     const columns = getColumns()
-    const [scroll, setScroll] = useState(0)
-    const [pageSize, setPageSize] = useState(10)
-
-    useEffect(() => {
-        let divCom = document.getElementsByClassName('a-content')[0]
-        let divTbl = document.getElementById('undersupply-table')
-        let yTblHead = 0
-        let yDivComm = 0
-        let divTr
-        if (divTbl) {
-            yTblHead = divTbl
-                .getElementsByClassName('ant-table-thead')[0]
-                .getBoundingClientRect().bottom
-            divTr = divTbl.getElementsByClassName('ant-table-row')
-        }
-        if (divCom) {
-            yDivComm = divCom.getBoundingClientRect().bottom
-        }
-        let heightScroll = yDivComm - yTblHead - 56
-        setScroll(heightScroll)
-        if (divTr && divTr?.length) {
-            let hTr = divTr[0].clientHeight
-            setPageSize(Math.floor((heightScroll - 10) / hTr))
-        }
-    })
 
     return (
         <ConfigProvider locale={ruRU}>
@@ -306,9 +281,9 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (props) =
                     position: ['bottomRight'],
                     responsive: true,
                     hideOnSinglePage: true,
-                    pageSize: pageSize,
+                    pageSize: props.pageSize,
                 }}
-                scroll={{ x: 'max-content', y: scroll }}
+                scroll={{ x: 'max-content' }}
                 rowClassName={(record, index) =>
                     index % 2 === 0 ? 'table-row-light' : 'table-row-dark'
                 }
