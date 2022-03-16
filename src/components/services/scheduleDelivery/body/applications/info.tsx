@@ -29,7 +29,7 @@ export const ModalInfoApplicationComponent: React.FC<IModalInfoApplicationProps>
                 key: 'formats',
                 align: 'left',
                 // fixed: 'left',
-                // width: 100
+                width: 100
             },
             {
                 title: 'Город',
@@ -37,7 +37,7 @@ export const ModalInfoApplicationComponent: React.FC<IModalInfoApplicationProps>
                 key: 'cities',
                 align: 'left',
                 // fixed: 'left',
-                // width: 80
+                width: 80
             },
             {
                 title: 'Магазин',
@@ -45,7 +45,7 @@ export const ModalInfoApplicationComponent: React.FC<IModalInfoApplicationProps>
                 key: 'shops',
                 align: 'left',
                 // fixed: 'left',
-                // width: 300
+                // width: 600
             },
             {
                 title: 'Товарная группа',
@@ -97,16 +97,16 @@ export const ModalInfoApplicationComponent: React.FC<IModalInfoApplicationProps>
                 // width: 100,
             },
             {
-                title: <span>Кол-во дней <br/>до заказа</span>,
-                dataIndex: 'orderDays',
-                key: 'orderDays',
+                title: <span>Дни <br/> поставки</span>,
+                dataIndex: 'dayDelivery',
+                key: 'dayDelivery',
                 align: 'left',
                 // width: 110,
             },
             {
-                title: <span>Дни <br/> поставки</span>,
-                dataIndex: 'dayDelivery',
-                key: 'dayDelivery',
+                title: <span>Кол-во дней <br/>до заказа</span>,
+                dataIndex: 'orderDays',
+                key: 'orderDays',
                 align: 'left',
                 // width: 110,
             },

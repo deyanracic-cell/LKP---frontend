@@ -2,7 +2,7 @@ import 'antd/dist/antd.css'
 import '../styles.css'
 import './stylesConditions.css'
 import { Button, Table, Tag, Tooltip } from 'antd'
-import { IValue, IScheduleTableConditionsContent, ITableScheduleConditionsFormProps } from 'types'
+import { IValue, IScheduleTableConditionsContent, ITableScheduleConditionsFormProps, IScheduleDeliveryDays } from 'types'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { ConfigProvider } from 'antd'
 import { Fragment } from 'react'
@@ -82,7 +82,7 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                 render: (waresGroups:IValue[]) => {   
                     return<span>
                         {waresGroups.map((i:IValue) => 
-                        <span><Tag className="waresroup-tag" key={i.id}>{i.value}</Tag><br/></span>
+                        <span key={i.id}><Tag className="waresroup-tag" key={i.id}>{i.value}</Tag><br/></span>
                         )}
                     </span>
                 },
@@ -153,17 +153,31 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
             },
             {
                 title: <span>Кол-во дней <br/>до заказа</span>,
-                dataIndex: 'orderDays',
-                key: 'orderDays',
+                dataIndex: 'deliveryDays',
+                key: 'deliveryDays',
                 align: 'left',
                 width: 110,
+                render: (deliveryDays:IScheduleDeliveryDays[]) => {   
+                    return<span>
+                        {deliveryDays.map((i:IScheduleDeliveryDays) => 
+                        <span key={i.day}>{i.day} - {i.orderDays} <br/></span>
+                        )}
+                    </span>
+                },
             },
             {
                 title: <span>Дни <br/> поставки</span>,
-                dataIndex: 'dayDelivery',
-                key: 'dayDelivery',
+                dataIndex: 'deliveryDays',
+                key: 'deliveryDays',
                 align: 'left',
                 width: 110,
+                render: (deliveryDays:IScheduleDeliveryDays[]) => {   
+                    return<span>
+                        {deliveryDays.map((i:IScheduleDeliveryDays) => 
+                        <span key={i.day}>{i.day} <br/></span>
+                        )}
+                    </span>
+                },
             },
             {
                 title: 'Выходные дни для отгрузки',

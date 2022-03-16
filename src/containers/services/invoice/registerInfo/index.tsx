@@ -38,8 +38,9 @@ export const RegisterInfoContainer: React.FC = () => {
         return {
             sent: '--',
             accepted: '--',
-            worked: '--',
-            invoiceTotal: '--',
+            completed: '--',
+            numberDocuments: '--',
+            reportingDate: '--',
         }
     }
 
@@ -47,7 +48,7 @@ export const RegisterInfoContainer: React.FC = () => {
         if (user.currentSupplier.id !== '') {
             setLoading(true)
             registerInformationPerformFetch({
-                parameters: [user.currentSupplier.id],
+                parameters: ['/?supplier_id='+user.currentSupplier.id],
             })
         } else setRegisterInfo(registerInfoDefault)
     }
