@@ -150,7 +150,6 @@ export const TabsScheduleDeliveryContainer: React.FC<ITabsScheduleDeliveryContai
 
     const editScheduleDelivery = (row:IScheduleTableConditionsContent, isCommon: boolean) => {
         let orderDays = {};
-        // row.deliveryDays = [{day: 'Пн', orderDays: 3}, {day: 'Вт', orderDays: 2}]
         row.deliveryDays.map((p: IScheduleDeliveryDays)=> (//@ts-ignore
              orderDays[p.day]= p.orderDays))
 
@@ -167,7 +166,7 @@ export const TabsScheduleDeliveryContainer: React.FC<ITabsScheduleDeliveryContai
             sending: row.sending.id,
             weekendsOrder: row.weekendsOrder !== '' ? row.weekendsOrder.split(', ') : [],
             timeOrder: row.timeOrder !== '' ? moment(row.timeOrder, 'HH:mm') : null,
-            orderDays: orderDays,
+            itemsOrderDays: orderDays,
             dayDelivery: row.deliveryDays.map((p: IScheduleDeliveryDays)=> (p.day)),
             weekendsDelivery: row.weekendsDelivery !== '' ? row.weekendsDelivery.split(', ') : [],
             deliveryDays: row.deliveryDays,

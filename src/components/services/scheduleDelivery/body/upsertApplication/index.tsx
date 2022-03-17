@@ -1,6 +1,6 @@
 import 'antd/dist/antd.css'
 import '../styles.css'
-import { Button, DatePicker, Form, Input, Modal, Select, Spin, TimePicker} from 'antd'
+import { Button, DatePicker, Form, Input, Modal, Select, Space, Spin, TimePicker} from 'antd'
 import {  IModalChangeApplicationFormProps } from 'types'
 import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button_ok_white.svg'
 import { ReactComponent as ButtonCancelWhiteIcon } from 'icons/button_cancel_white.svg'
@@ -387,26 +387,35 @@ export const ModalChangeApplicationForm: React.FC<IModalChangeApplicationFormPro
                     </Select> 
                 </Form.Item>
                 <Form.List
-                    name="orderDays"
+                    name="itemsOrderDays"
                 >
-                    {() => (
+                    {() => (props.inputList.length ?
                         <>
+                                           
+                    <Form.Item
+                        label="Кол-во дней до заказа"
+                        style={{marginBottom: 0 }}
+                    >
+                    <Space size={[8, 0]} direction="horizontal" wrap>
                         {//@ts-ignore
                         props.inputList.map((value: { name: string, number: number , orderDays:number}, i) => (                   
                             <Form.Item
                                 name={value.name}
                                 label={value.name}
                                 key={value.name}
+                                className="order-day-item"
                                 rules={[{ required: true, message: '' }]}
                             >
                                 <Input type="number" 
                                     value={value.orderDays}                                     
                                     onChange={e => props.handleInputChange(e, i)}
-                                    min="1" addonBefore="заказ за" addonAfter="день"/>                    
+                                    min="1"/>                    
                             </Form.Item>
                         ))}
-
+                    </Space>
+                    </Form.Item>
                         </>
+                        : ''
                     )}
                 </Form.List>
                 <Form.Item
@@ -441,6 +450,7 @@ export const ModalChangeApplicationForm: React.FC<IModalChangeApplicationFormPro
                 <Form.Item
                     name="comment"
                     label="Комментарий"
+                    style={{marginBottom: 0 }}
                 >
                     <TextArea
                         rows={2}

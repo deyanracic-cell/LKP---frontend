@@ -387,7 +387,7 @@ export interface IScheduleInitialModalContent {
     dayDelivery: string[]
     weekendsDelivery: string[]
     dateFrom: Moment
-    orderDays: {}
+    itemsOrderDays: {}
     deliveryDays: IScheduleDeliveryDays[]
 }
 
