@@ -155,11 +155,11 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                 ...props.getColumnSearchProps('sending', 'по способам отправки'),
             },
             {
-                title: <span>Кол-во дней <br/>до заказа</span>,
+                title: <span>Дни поставки --{'>'} <br/> Дней до заказа </span>,
                 dataIndex: 'deliveryDays',
                 key: 'deliveryDays',
                 align: 'left',
-                width: 110,
+                width: 130,
                 render: (deliveryDays:IScheduleDeliveryDays[]) => {   
                     return<span>
                         {deliveryDays.map((i:IScheduleDeliveryDays) => 
@@ -168,20 +168,20 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                     </span>
                 },
             },
-            {
-                title: <span>Дни <br/> поставки</span>,
-                dataIndex: 'deliveryDays',
-                key: 'deliveryDays',
-                align: 'left',
-                width: 110,
-                render: (deliveryDays:IScheduleDeliveryDays[]) => {   
-                    return<span>
-                        {deliveryDays.map((i:IScheduleDeliveryDays) => 
-                        <span key={i.day}>{i.day} <br/></span>
-                        )}
-                    </span>
-                },
-            },
+            // {
+            //     title: <span>Дни <br/> поставки</span>,
+            //     dataIndex: 'deliveryDays',
+            //     key: 'deliveryDays',
+            //     align: 'left',
+            //     width: 110,
+            //     render: (deliveryDays:IScheduleDeliveryDays[]) => {   
+            //         return<span>
+            //             {deliveryDays.map((i:IScheduleDeliveryDays) => 
+            //             <span key={i.day}>{i.day} <br/></span>
+            //             )}
+            //         </span>
+            //     },
+            // },
             {
                 title: <span style={{whiteSpace: 'nowrap'}}>Выходные дни <br/>для отгрузки</span>,
                 dataIndex: 'weekendsDelivery',

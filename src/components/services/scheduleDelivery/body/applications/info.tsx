@@ -130,7 +130,7 @@ export const ModalInfoApplicationComponent: React.FC<IModalInfoApplicationProps>
             visible={props.visible}
             onCancel={closeModal}
             footer={
-                true ? 
+                props.needApprovalSupplier ? 
                 <div>
                     <Button className="red"
                         onClick={() => props.applicationApproval(false)}
