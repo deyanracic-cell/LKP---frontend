@@ -55,7 +55,7 @@ export const ModalInfoApplicationComponent: React.FC<IModalInfoApplicationProps>
                 width: 200
             },
             {
-                title: <span>&deg; Т режим</span>,
+                title: <span>&deg;Т режим</span>,
                 dataIndex: 'tempMode',
                 key: 'tempMode',
                 align: 'left',

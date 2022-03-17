@@ -26,7 +26,10 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                 align: 'center',
                 fixed: 'left',
                 // width: 100,
-                render: (arrFormats:string[], record:IScheduleTableConditionsContent) => {   
+                render: (arrFormats:string[], record:IScheduleTableConditionsContent) => {
+                    if (record.isCommon){
+                        console.log('gf')
+                    }   
                     return record.isCommon ? <span>ОБЩИЕ УСЛОВИЯ ПОСТАВКИ</span> :<span>
                         {arrFormats.map((i:string) => 
                         <span key={i}>{i} <br/></span>
@@ -89,11 +92,11 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                 // onCell: sharedOnCell,
             },
             {
-                title: 'Температурный режим',
+                title: <span>&deg;Т режим</span>,
                 dataIndex: 'tempMode',
                 key: 'tempMode',
                 align: 'left',
-                width: 130,
+                width: 100,
                 //@ts-ignore
                 render: (tempMode:IValue[]) => {   
                     return<span>
@@ -128,11 +131,11 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                 width: 140,
             },
             {
-                title: 'Выходные дни для заказа',
+                title: <span style={{whiteSpace: 'nowrap'}}>Выходные дни <br/> для заказа</span>,
                 dataIndex: 'weekendsOrder',
                 key: 'weekendsOrder',
                 align: 'left',
-                width: 110,
+                width: 120,
             },
             {
                 title: 'Время заказа, до',
@@ -180,11 +183,11 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                 },
             },
             {
-                title: 'Выходные дни для отгрузки',
+                title: <span style={{whiteSpace: 'nowrap'}}>Выходные дни <br/>для отгрузки</span>,
                 dataIndex: 'weekendsDelivery',
                 key: 'weekendsDelivery',
                 align: 'left',
-                width: 110,
+                width: 120,
             },
             {
                 title: '',
@@ -233,8 +236,13 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                 dataSource={props.tableContent}
                 bordered
                 size={"small"}
-                pagination={false}
-                scroll={{ x: 'max-content'}} 
+                pagination={{
+                    position: ['bottomRight'],
+                    responsive: true,
+                    hideOnSinglePage: true,
+                    pageSize: 10,
+                }}
+                scroll={{ x: 'max-content', y: props.scroll}} 
                 rowClassName={(record, index) =>
                     index % 2 === 0 ? 'table-row-light' : 'table-row-dark'
                 }

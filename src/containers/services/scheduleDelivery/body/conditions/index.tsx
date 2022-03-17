@@ -5,10 +5,12 @@ import { checkFetchResponse, openNotification } from 'modules/common';
 import { SCHEDULE_CONDITIONS_TABLE } from 'modules/endpoints';
 import { useFetch } from 'hooks';
 import moment from 'moment';
+import { getScrollPaginationTable } from 'modules/utils';
 
 export const TableScheduleConditionsContainer: React.FC<ITableScheduleCondContainerProps> = (props) => {
     const [tableConditionsContent, setTableConditionsContent] = useState([])
     const [loadingConditions, setLoadingConditions] = useState(false)
+    const [scroll, setScroll] = useState(0)
   
     const {
         response: scheduleConditionsResponse,
@@ -18,6 +20,14 @@ export const TableScheduleConditionsContainer: React.FC<ITableScheduleCondContai
     useEffect(() => {
         refreshTableScheduleConditions()
     }, [props.user.currentSupplier.id, props.stateSchedule.checkShops])
+    
+
+    useEffect(() => {
+        let scroll = getScrollPaginationTable('conditions-div', 'schedule-conditions-table').scroll
+        if (scroll){
+            setScroll(scroll)    
+        }
+    },[tableConditionsContent])
 
     const refreshTableScheduleConditions = () => {
         if (props.user.currentSupplier.id !== '' && props.stateSchedule.checkShops.length > 0) {
@@ -100,6 +110,7 @@ export const TableScheduleConditionsContainer: React.FC<ITableScheduleCondContai
                 loading={loadingConditions}
                 getColumnSearchProps={props.getColumnSearchProps}
                 editScheduleDelivery={props.editScheduleDelivery}
+                scroll={scroll}
             />
     )
 }

@@ -22,7 +22,7 @@ import { useFetch } from 'hooks'
 import { checkFetchResponse, openNotification } from 'modules/common'
 import {PageHeaderPenaltyRegistryContainer} from '../pageHeaderPenaltyRegistry'
 import {ParametersPenaltyRegistryContainer} from '../parametersPenaltyRegistry'
-import { getPaginationTable } from 'modules/utils'
+import { getScrollPaginationTable } from 'modules/utils'
 
 const defaultPeriod = () => {
     const startYear = moment().startOf('year')
@@ -104,7 +104,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
     }, [])
 
     useEffect(() => {
-        let pagePagination = getPaginationTable('a-content', 'penalty-table')
+        let pagePagination = getScrollPaginationTable('a-content', 'penalty-table').pagination
         if (pagePagination){
             setPageSize(pagePagination)    
         }

@@ -21,7 +21,7 @@ import { useFetch } from 'hooks'
 import { checkFetchResponse, openNotification } from 'modules/common'
 import {PageHeaderTableSupplierContainer} from '../pageHeaderTableSupplier'
 import {ParametersTableSupplierContainer} from '../parametersTableSupplier'
-import { getPaginationTable } from 'modules/utils'
+import { getScrollPaginationTable } from 'modules/utils'
 
 
 export const TableSupplierContainer: React.FC = () => {
@@ -70,7 +70,7 @@ export const TableSupplierContainer: React.FC = () => {
     
 
     useEffect(() => {
-        let pagePagination = getPaginationTable('a-content', 'undersupply-table')
+        let pagePagination = getScrollPaginationTable('a-content', 'undersupply-table').pagination
         if (pagePagination){
             setPageSize(pagePagination)    
         }

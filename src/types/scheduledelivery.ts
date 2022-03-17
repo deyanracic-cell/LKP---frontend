@@ -124,6 +124,7 @@ export interface ITableScheduleConditionsFormProps {
     loading: boolean
     getColumnSearchProps: any
     editScheduleDelivery: (row:IScheduleTableConditionsContent, isCommon: boolean) => void
+    scroll: number
 }
 
 export interface IScheduleConditionsProps {

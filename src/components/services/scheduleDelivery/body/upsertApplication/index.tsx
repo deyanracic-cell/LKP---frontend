@@ -224,7 +224,7 @@ export const ModalChangeApplicationForm: React.FC<IModalChangeApplicationFormPro
                 </Form.Item>
                 <Form.Item
                     name="tempMode"
-                    label="Температурный режим"
+                    label={<span>&deg;Т режим</span>}
                     // rules={[{ required: true, message: '' }]}
                 >
                     <Select 

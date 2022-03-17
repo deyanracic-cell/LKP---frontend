@@ -225,7 +225,7 @@ export const TabsScheduleDeliveryContainer: React.FC<ITabsScheduleDeliveryContai
                     </div>
                 </TabPane>
                 <TabPane tab="УСЛОВИЯ" key="conditions">
-                    <div style={{ maxHeight: scroll, overflowY: "auto"}}>
+                    <div className='conditions-div' style={{ height: scroll}}>
                     <TableScheduleConditionsContainer
                         getColumnSearchProps={getColumnSearchProps}
                         user={props.user}

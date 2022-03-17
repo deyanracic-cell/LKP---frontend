@@ -1,4 +1,4 @@
-export function getPaginationTable(classParent: string, idTable: string){
+export function getScrollPaginationTable(classParent: string, idTable: string){
     let divCom = document.getElementsByClassName(classParent)[0]
     let divTbl = document.getElementById(idTable)
     let yTblHead = 0
@@ -6,6 +6,7 @@ export function getPaginationTable(classParent: string, idTable: string){
     let yDivAfter = 0
     let divTr
     let pagination 
+    let heightScroll
     if (divCom) {
         yDivComm = divCom.getBoundingClientRect().bottom
         if (divTbl) {
@@ -18,12 +19,12 @@ export function getPaginationTable(classParent: string, idTable: string){
         if (divAfter){
             yDivAfter= divAfter.getBoundingClientRect().height 
         }
-        let heightScroll = yDivComm - yTblHead - yDivAfter
+        heightScroll = yDivComm - yTblHead - yDivAfter
         // setScroll(heightScroll)
         if (divTr && divTr?.length) {
             let hTr = divTr[0].clientHeight
             pagination = Math.floor((heightScroll - 10) / hTr)
         }
     }
-    return pagination
+    return {pagination: pagination, scroll: heightScroll}
 }
