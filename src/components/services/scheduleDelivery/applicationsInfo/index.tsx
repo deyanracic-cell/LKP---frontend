@@ -15,7 +15,7 @@ export const ApplicationsInfoForm: React.FC<IApplicationsInfoFormProps> = (props
         >
             <div className="div-heading">
                 <div className="div-heading-name">{`ГРАФИК ДОСТАВКИ`}</div>
-                <p>{props.supplier}</p>
+                <p>{`Заявки на изменение условий`}</p>
             </div>
             <table cellPadding={5} width={'100%'}>
                 <thead>
