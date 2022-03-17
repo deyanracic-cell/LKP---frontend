@@ -281,7 +281,7 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (props) =
                     position: ['bottomRight'],
                     responsive: true,
                     hideOnSinglePage: true,
-                    pageSize: props.pageSize,
+                    defaultPageSize: props.pageSize,
                 }}
                 scroll={{ x: 'max-content' }}
                 rowClassName={(record, index) =>

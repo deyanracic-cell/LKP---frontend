@@ -302,7 +302,7 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (prop
                         position: ['bottomRight'],
                         responsive: true,
                         hideOnSinglePage: true,
-                        pageSize: props.pageSize,
+                        defaultPageSize: props.pageSize,
                     }}
                     rowClassName={(record, index) =>
                         index % 2 === 0 ? 'table-row-light' : 'table-row-dark'

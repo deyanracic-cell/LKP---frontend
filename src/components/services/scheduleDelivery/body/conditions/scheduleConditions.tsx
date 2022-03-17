@@ -240,7 +240,7 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                     position: ['bottomRight'],
                     responsive: true,
                     hideOnSinglePage: true,
-                    pageSize: 10,
+                    defaultPageSize: 10,
                 }}
                 scroll={{ x: 'max-content', y: props.scroll}} 
                 rowClassName={(record, index) =>
