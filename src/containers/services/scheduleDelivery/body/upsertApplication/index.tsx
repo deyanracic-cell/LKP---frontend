@@ -212,7 +212,7 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
             }
             newDataObj.periodicity = values.periodicity
             newDataObj.weekendsOrder = values.weekendsOrder.join(",")
-            newDataObj.timeOrder = values.timeOrder.format('HH:MM')
+            newDataObj.timeOrder = values.timeOrder.format('HH:mm')
             newDataObj.sending = values.sending
             // newDataObj.orderDays = values.orderDays
             // newDataObj.dayDelivery = values.dayDelivery.join(",")
@@ -230,7 +230,7 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
                 oldDataObj.tempMode = props.initialModalValue.tempMode ? props.initialModalValue.tempMode.join(",") : ''
                 oldDataObj.periodicity = props.initialModalValue.periodicity
                 oldDataObj.weekendsOrder = props.initialModalValue.weekendsOrder ? props.initialModalValue.weekendsOrder.join(",") : ''
-                oldDataObj.timeOrder = props.initialModalValue.timeOrder ? props.initialModalValue.timeOrder.format('HH:MM') : ''
+                oldDataObj.timeOrder = props.initialModalValue.timeOrder ? props.initialModalValue.timeOrder.format('HH:mm') : ''
                 oldDataObj.sending = props.initialModalValue.sending ? props.initialModalValue.sending : ''
                 // oldDataObj.orderDays = props.initialModalValue.orderDays
                 // oldDataObj.dayDelivery = props.initialModalValue.dayDelivery ? props.initialModalValue.dayDelivery.join(",") : ''
