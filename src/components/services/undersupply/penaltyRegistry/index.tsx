@@ -215,6 +215,7 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (prop
             <Spin size="large" spinning={props.loading} delay={300}>
                 <Table
                     className="penalty-table"
+                    id="penalty-table"
                     components={{
                         body: {
                             cell: EditableCell,
@@ -228,7 +229,8 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (prop
                     pagination={{
                         position: ['bottomRight'],
                         responsive: true,
-                        pageSize: 7,
+                        hideOnSinglePage: true,
+                        defaultPageSize: props.pageSize,
                     }}
                     rowClassName={(record, index) =>
                         index % 2 === 0 ? 'table-row-light' : 'table-row-dark'

@@ -127,7 +127,7 @@ export const TableScheduleFormContainer: React.FC<ITableScheduleFormContainerPro
                             <br />
                             <u>Способ отправки:</u> {el.sending.value}
                             <br />
-                            <u>Температурные режимы: </u>
+                            <u>&deg;Т режимы: </u>
                             <br />
                             {el.tempMode.length > 0 ? (
                                 el.tempMode.map((tm) => (
