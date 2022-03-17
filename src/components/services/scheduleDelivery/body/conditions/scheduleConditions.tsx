@@ -2,7 +2,7 @@ import 'antd/dist/antd.css'
 import '../styles.css'
 import './stylesConditions.css'
 import { Button, Table, Tag, Tooltip } from 'antd'
-import { IValue, IScheduleTableConditionsContent, ITableScheduleConditionsFormProps } from 'types'
+import { IValue, IScheduleTableConditionsContent, ITableScheduleConditionsFormProps, IScheduleDeliveryDays } from 'types'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { ConfigProvider } from 'antd'
 import { Fragment } from 'react'
@@ -26,7 +26,10 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                 align: 'center',
                 fixed: 'left',
                 // width: 100,
-                render: (arrFormats:string[], record:IScheduleTableConditionsContent) => {   
+                render: (arrFormats:string[], record:IScheduleTableConditionsContent) => {
+                    if (record.isCommon){
+                        console.log('gf')
+                    }   
                     return record.isCommon ? <span>ОБЩИЕ УСЛОВИЯ ПОСТАВКИ</span> :<span>
                         {arrFormats.map((i:string) => 
                         <span key={i}>{i} <br/></span>
@@ -82,18 +85,18 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                 render: (waresGroups:IValue[]) => {   
                     return<span>
                         {waresGroups.map((i:IValue) => 
-                        <span><Tag className="waresroup-tag" key={i.id}>{i.value}</Tag><br/></span>
+                        <span key={i.id}><Tag className="waresroup-tag" key={i.id}>{i.value}</Tag><br/></span>
                         )}
                     </span>
                 },
                 // onCell: sharedOnCell,
             },
             {
-                title: 'Температурный режим',
+                title: <span>&deg;Т режим</span>,
                 dataIndex: 'tempMode',
                 key: 'tempMode',
                 align: 'left',
-                width: 130,
+                width: 100,
                 //@ts-ignore
                 render: (tempMode:IValue[]) => {   
                     return<span>
@@ -128,11 +131,11 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                 width: 140,
             },
             {
-                title: 'Выходные дни для заказа',
+                title: <span style={{whiteSpace: 'nowrap'}}>Выходные дни <br/> для заказа</span>,
                 dataIndex: 'weekendsOrder',
                 key: 'weekendsOrder',
                 align: 'left',
-                width: 110,
+                width: 120,
             },
             {
                 title: 'Время заказа, до',
@@ -152,25 +155,39 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                 ...props.getColumnSearchProps('sending', 'по способам отправки'),
             },
             {
-                title: <span>Кол-во дней <br/>до заказа</span>,
-                dataIndex: 'orderDays',
-                key: 'orderDays',
+                title: <span>Дни поставки --{'>'} <br/> Дней до заказа </span>,
+                dataIndex: 'deliveryDays',
+                key: 'deliveryDays',
                 align: 'left',
-                width: 110,
+                width: 130,
+                render: (deliveryDays:IScheduleDeliveryDays[]) => {   
+                    return<span>
+                        {deliveryDays.map((i:IScheduleDeliveryDays) => 
+                        <span key={i.day}>{i.day} - {i.orderDays} <br/></span>
+                        )}
+                    </span>
+                },
             },
+            // {
+            //     title: <span>Дни <br/> поставки</span>,
+            //     dataIndex: 'deliveryDays',
+            //     key: 'deliveryDays',
+            //     align: 'left',
+            //     width: 110,
+            //     render: (deliveryDays:IScheduleDeliveryDays[]) => {   
+            //         return<span>
+            //             {deliveryDays.map((i:IScheduleDeliveryDays) => 
+            //             <span key={i.day}>{i.day} <br/></span>
+            //             )}
+            //         </span>
+            //     },
+            // },
             {
-                title: <span>Дни <br/> поставки</span>,
-                dataIndex: 'dayDelivery',
-                key: 'dayDelivery',
-                align: 'left',
-                width: 110,
-            },
-            {
-                title: 'Выходные дни для отгрузки',
+                title: <span style={{whiteSpace: 'nowrap'}}>Выходные дни <br/>для отгрузки</span>,
                 dataIndex: 'weekendsDelivery',
                 key: 'weekendsDelivery',
                 align: 'left',
-                width: 110,
+                width: 120,
             },
             {
                 title: '',
@@ -219,8 +236,13 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                 dataSource={props.tableContent}
                 bordered
                 size={"small"}
-                pagination={false}
-                scroll={{ x: 'max-content'}} 
+                pagination={{
+                    position: ['bottomRight'],
+                    responsive: true,
+                    hideOnSinglePage: true,
+                    defaultPageSize: 10,
+                }}
+                scroll={{ x: 'max-content', y: props.scroll}} 
                 rowClassName={(record, index) =>
                     index % 2 === 0 ? 'table-row-light' : 'table-row-dark'
                 }

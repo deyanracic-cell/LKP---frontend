@@ -1,12 +1,13 @@
 import { useEffect, useState} from 'react'
 import { Form, message} from 'antd'
-import { IAvailableShops, IModalChangeApplicationContainerProps, NotCompareWithInitial, IScheduleApplicationAddApi, IScheduleApplicationDataAddApi, IScheduleInitialModalContent } from 'types'
+import { IAvailableShops, IModalChangeApplicationContainerProps, NotCompareWithInitial, IScheduleApplicationAddApi, IScheduleApplicationDataAddApi, IScheduleInitialModalContent, IScheduleDeliveryDays } from 'types'
 import {ModalChangeApplicationForm} from 'components/services/scheduleDelivery/body/upsertApplication'
 import { checkFetchResponse, openNotification } from 'modules/common'
 import { SCHEDULE_AVAILABLE_SENDING, SCHEDULE_APPLICATION_ADD } from 'modules/endpoints'
 import { useFetch } from 'hooks'
 import { useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
+import { arrWeeksDay } from 'modules/weeksday'
 
 
 export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationContainerProps> = (props) => {  
@@ -130,6 +131,14 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
                     shops: values.shops
                 })
             }
+            if ('deliveryDays' in values){
+                let t = values.deliveryDays.map((p: IScheduleDeliveryDays, i)=>({ name: p.day, number: i, orderDays:p.orderDays}))
+                //@ts-ignore
+                setInputList(t)
+            }
+        }
+        else{
+            setInputList([])
         }
     }, [form, props.initialModalValue, props.newModalValue])
 
@@ -185,11 +194,12 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
                 timeOrder: '',
                 sending: '',
                 // countDaysDelivery: 0,
-                dayDelivery: '',
+                // dayDelivery: '',
                 weekendsDelivery: '',
                 comment: '',
                 dateFrom: '',
-                orderDays: 0 
+                // orderDays: 0 ,
+                deliveryDays: []
                 
             }
             let newDataObj: IScheduleApplicationDataAddApi = {...data}
@@ -202,13 +212,16 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
             }
             newDataObj.periodicity = values.periodicity
             newDataObj.weekendsOrder = values.weekendsOrder.join(",")
-            newDataObj.timeOrder = values.timeOrder.format('HH:MM:SS')
+            newDataObj.timeOrder = values.timeOrder.format('HH:mm')
             newDataObj.sending = values.sending
-            newDataObj.orderDays = values.orderDays
-            newDataObj.dayDelivery = values.dayDelivery.join(",")
+            // newDataObj.orderDays = values.orderDays
+            // newDataObj.dayDelivery = values.dayDelivery.join(",")
             newDataObj.weekendsDelivery = values.weekendsDelivery.join(",")
             newDataObj.comment = values.comment ? values.comment  : ''
             newDataObj.dateFrom = values.dateFrom.format('YYYY-MM-DD')
+            let deliveryDays: IScheduleDeliveryDays[] = []
+            values.dayDelivery.map((i: string)=> (deliveryDays.push({day: i, orderDays: values.itemsOrderDays[i]} as IScheduleDeliveryDays)))            
+            newDataObj.deliveryDays = deliveryDays
 
             if (props.initialModalValue){                
                 oldDataObj.shopList = props.initialModalValue.shops.join(",")
@@ -217,11 +230,12 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
                 oldDataObj.tempMode = props.initialModalValue.tempMode ? props.initialModalValue.tempMode.join(",") : ''
                 oldDataObj.periodicity = props.initialModalValue.periodicity
                 oldDataObj.weekendsOrder = props.initialModalValue.weekendsOrder ? props.initialModalValue.weekendsOrder.join(",") : ''
-                oldDataObj.timeOrder = props.initialModalValue.timeOrder ? props.initialModalValue.timeOrder.format('HH:MM:SS') : ''
+                oldDataObj.timeOrder = props.initialModalValue.timeOrder ? props.initialModalValue.timeOrder.format('HH:mm') : ''
                 oldDataObj.sending = props.initialModalValue.sending ? props.initialModalValue.sending : ''
-                oldDataObj.orderDays = props.initialModalValue.orderDays
-                oldDataObj.dayDelivery = props.initialModalValue.dayDelivery ? props.initialModalValue.dayDelivery.join(",") : ''
+                // oldDataObj.orderDays = props.initialModalValue.orderDays
+                // oldDataObj.dayDelivery = props.initialModalValue.dayDelivery ? props.initialModalValue.dayDelivery.join(",") : ''
                 oldDataObj.weekendsDelivery = props.initialModalValue.weekendsDelivery ? props.initialModalValue.weekendsDelivery.join(",") : ''
+                oldDataObj.deliveryDays = props.initialModalValue.deliveryDays ? props.initialModalValue.deliveryDays : []
 
                 // requestData.old_data.dateFrom = props.initialModalValue.dateFrom.format('DD-MM-YYYY')
             }
@@ -249,8 +263,36 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
     }
 
     const setDefaultParameters = () => {
-        form.resetFields()
+        form.resetFields()        
+        setInputList([])
     }
+    const [inputList, setInputList] = useState([]);
+    
+    const handleInputChange = (e: any, index:number) => {
+      const { value } = e.target;
+      const list = [...inputList];
+      //@ts-ignore
+      list[index].orderDays = value;
+      setInputList(list);
+    };
+  
+    const handleRemoveClick = (name: string) => {
+      const list = [...inputList];
+      setInputList(list.filter((l: { name: string, number: number, orderDays:number})=> l.name !== name));
+    };
+  
+    const handleAddClick = (name:string, number:string) => {
+      let newList = [...inputList, { name: name, number: number, orderDays:1}].sort((a,b) => {return a.number > b.number ? 1 : -1})
+        //@ts-ignore
+      setInputList(newList);
+    };
+  
+    const handleAddFullClick = () => {
+      const weeksday = arrWeeksDay()
+      let fr = weeksday.map((param) => ({name: param.name, number: param.number, orderDays: 1}));
+      //@ts-ignore
+      setInputList(fr);
+    };
 
     return (
         <ModalChangeApplicationForm  
@@ -272,6 +314,11 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
         setFormChange={setFormChange}
         initialModalValue={props.initialModalValue}
         title={props.title}
+        inputList={inputList}
+        handleAddFullClick={handleAddFullClick}
+        handleAddClick={handleAddClick}
+        handleRemoveClick={handleRemoveClick}
+        handleInputChange={handleInputChange}
         />
     )
 }

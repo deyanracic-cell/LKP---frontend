@@ -25,9 +25,3 @@
 .td-value {
     color: var(--TEXT_HIGHLIGHT_COLOR);
 }
-
-.ant-table-tbody > tr > td {
-    /* font-size: 24px; */
-    font-family: var(--BASE_FONT);
-    /*text-align: left;*/
-}

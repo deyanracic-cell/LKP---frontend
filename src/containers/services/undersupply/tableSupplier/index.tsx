@@ -21,6 +21,7 @@ import { useFetch } from 'hooks'
 import { checkFetchResponse, openNotification } from 'modules/common'
 import {PageHeaderTableSupplierContainer} from '../pageHeaderTableSupplier'
 import {ParametersTableSupplierContainer} from '../parametersTableSupplier'
+import { getScrollPaginationTable } from 'modules/utils'
 
 
 export const TableSupplierContainer: React.FC = () => {
@@ -56,6 +57,7 @@ export const TableSupplierContainer: React.FC = () => {
     const [actionComposition, setActionComposition] = useState([] as string[])
     const [searchText, setSearchText] = useState('')
     const [searchedColumn, setSearchedColumn] = useState('')
+    const [pageSize, setPageSize] = useState(10)
 
     const {
         response: batchParametersResponse,
@@ -65,6 +67,14 @@ export const TableSupplierContainer: React.FC = () => {
         response: changeOrderStatusResponse,
         performFetch: changeOrderStatusPerformFetch,
     } = useFetch(UNDERSUPPLY_CHANGE_ORDER_STATUS)
+    
+
+    useEffect(() => {
+        let pagePagination = getScrollPaginationTable('a-content', 'undersupply-table').pagination
+        if (pagePagination){
+            setPageSize(pagePagination)    
+        }
+    })
 
     useEffect(() => {
         // TODO: перенести получение (помещение в редакс) магазинов во что-нибудь "общее"
@@ -375,7 +385,7 @@ export const TableSupplierContainer: React.FC = () => {
     return (
         <Fragment>
             <Spin size="large" spinning={loading} delay={300}>
-                <div className="div-table">
+                <div className="div-table"  style={{height: 'var(--LAYOUT_HEIGHT)'}}>
                     <PageHeaderTableSupplierContainer
                         setParametersVisible={setParametersVisible}
                         refreshTableContent={refreshTableContent}
@@ -396,6 +406,7 @@ export const TableSupplierContainer: React.FC = () => {
                         handleSearch={handleSearch}
                         handleReset={handleReset}
                         handleActionOnClick={handleActionOnClick}
+                        pageSize={pageSize}
                     />
                 </div>
                 <UserActionContainer

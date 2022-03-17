@@ -1,7 +1,7 @@
 import { useEffect, useState} from 'react'
 import { Button, Input, message, Space, Tabs} from 'antd'
 import { SearchOutlined } from '@ant-design/icons'
-import {  IScheduleApplicationSendApi, IScheduleInitialModalContent, IScheduleTableConditionsContent, ITabsScheduleDeliveryContainerProps } from 'types'
+import {  IScheduleApplicationSendApi, IScheduleDeliveryDays, IScheduleInitialModalContent, IScheduleTableConditionsContent, ITabsScheduleDeliveryContainerProps } from 'types'
 import { TableScheduleFormContainer } from 'containers/services/scheduleDelivery/body/common'
 import { TableScheduleConditionsContainer } from 'containers/services/scheduleDelivery/body/conditions'
 import { ScheduleApplicationContainer } from 'containers/services/scheduleDelivery/body/applications'
@@ -149,6 +149,11 @@ export const TabsScheduleDeliveryContainer: React.FC<ITabsScheduleDeliveryContai
     })
 
     const editScheduleDelivery = (row:IScheduleTableConditionsContent, isCommon: boolean) => {
+        let orderDays = {};
+        row.deliveryDays.map((p: IScheduleDeliveryDays)=> (//@ts-ignore
+             orderDays[p.day]= p.orderDays))
+
+        
         setInitialModalValue({
             //@ts-ignore
             formats: row.arrObjFormats.map((param) => (param.id)),
@@ -159,11 +164,12 @@ export const TabsScheduleDeliveryContainer: React.FC<ITabsScheduleDeliveryContai
             tempMode: row.tempMode.map((param) => (param.id)),
             periodicity: row.periodicity.value,
             sending: row.sending.id,
-            weekendsOrder: row.weekendsOrder.split(', '),
-            timeOrder: row.timeOrder !== '' ? moment(row.timeOrder, 'HH:mm:ss') : null,
-            orderDays: row.orderDays,
-            dayDelivery: row.dayDelivery.split(', '),
-            weekendsDelivery: row.weekendsDelivery.split(', ')
+            weekendsOrder: row.weekendsOrder !== '' ? row.weekendsOrder.split(', ') : [],
+            timeOrder: row.timeOrder !== '' ? moment(row.timeOrder, 'HH:mm') : null,
+            itemsOrderDays: orderDays,
+            dayDelivery: row.deliveryDays.map((p: IScheduleDeliveryDays)=> (p.day)),
+            weekendsDelivery: row.weekendsDelivery !== '' ? row.weekendsDelivery.split(', ') : [],
+            deliveryDays: row.deliveryDays,
         } as IScheduleInitialModalContent)
         setCommonModalMode(isCommon)
         setVisibleModalChg(true)
@@ -218,7 +224,7 @@ export const TabsScheduleDeliveryContainer: React.FC<ITabsScheduleDeliveryContai
                     </div>
                 </TabPane>
                 <TabPane tab="УСЛОВИЯ" key="conditions">
-                    <div style={{ maxHeight: scroll, overflowY: "auto"}}>
+                    <div className='conditions-div' style={{ height: scroll}}>
                     <TableScheduleConditionsContainer
                         getColumnSearchProps={getColumnSearchProps}
                         user={props.user}

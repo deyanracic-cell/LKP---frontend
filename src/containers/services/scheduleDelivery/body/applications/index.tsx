@@ -12,6 +12,7 @@ import {
     IScheduleTableApplicationInfo,
     IScheduleTableApplication,
     IScheduleTableConditionsContentApi,
+    IScheduleDeliveryDays,
 } from 'types'
 import {TableScheduleApplication} from 'components/services/scheduleDelivery/body/applications'
 import { checkFetchResponse, openNotification } from 'modules/common'
@@ -27,7 +28,7 @@ import {
 import { useFetch } from 'hooks'
 import moment from 'moment'
 import {ModalInfoApplicationComponent} from 'components/services/scheduleDelivery/body/applications/info'
-import { Form, message, Tag } from 'antd'
+import { Form, message, Space, Tag } from 'antd'
 import scrollIntoView from 'scroll-into-view'
 import {ModalChangeApproval} from 'components/services/scheduleDelivery/body/applications/changeApproval'
 
@@ -286,6 +287,9 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
                 arrFormats.push(d.format.id)
             }
         })
+        let orderDays = {};
+        row.deliveryDays.map((p: IScheduleDeliveryDays)=> (//@ts-ignore
+             orderDays[p.day]= p.orderDays))
         return {
             formats: arrFormats,
             cities: arrCities,
@@ -295,17 +299,17 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
             tempMode: row.tempMode.map((param) => param.id),
             periodicity: row.periodicity.value,
             sending: row.sending.id,
-            weekendsOrder: row.weekendsOrder.split(', '),
-            timeOrder:
-                row.timeOrder !== '' ? moment(row.timeOrder, 'HH:mm:ss') : null,
-            orderDays: row.orderDays,
-            dayDelivery: row.dayDelivery.split(', '),
-            weekendsDelivery: row.weekendsDelivery.split(', '),
+            weekendsOrder: row.weekendsOrder !== '' ? row.weekendsOrder.split(', ') : [],
+            timeOrder: row.timeOrder !== '' ? moment(row.timeOrder, 'HH:mm') : null,
+            itemsOrderDays: orderDays,
+            dayDelivery: row.deliveryDays.map((p: IScheduleDeliveryDays)=> (p.day)),
+            weekendsDelivery: row.weekendsDelivery !== '' ? row.weekendsDelivery.split(', ') : [],
             dateFrom:
                 row.dateFrom && row.dateFrom !== ''
                     ? moment(row.dateFrom)
                     : null,
             comment: comment,
+            deliveryDays: row.deliveryDays
         } as IScheduleInitialModalContent
     }
     useEffect(() => {
@@ -365,14 +369,11 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
         let tag
         if (Array.isArray(newData)) {
             tag = (
-                <Fragment>
+                <Space direction='vertical'>
                     {newData.map((params) => {
                         return params ? (
                             oldData.includes(params) ? (
-                                <span>
-                                    {params}
-                                    <br />
-                                </span>
+                                params
                             ) : (
                                 <Tag color="green">{params}</Tag>
                             )
@@ -387,7 +388,7 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
                             ''
                         )
                     })}
-                </Fragment>
+                </Space>
             )
         } else {
             tag = (
@@ -402,6 +403,37 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
                 </Fragment>
             )
         }
+        return tag
+    }
+
+    const differentDeliveryDaysData = (newData: IScheduleDeliveryDays[], oldData: IScheduleDeliveryDays[]) => {
+        let tag = (
+                <Space direction='vertical'>
+                    {newData.map((params: IScheduleDeliveryDays) => {
+                        let old = oldData.find(i => i.day === params.day)
+                        return old ? (
+                                <Space>
+                                    {params.day} - {(old.orderDays !== params.orderDays ? <Tag color="green">{params.orderDays}</Tag> : params.orderDays)}
+                                </Space>
+                            ) : (
+                                <Space>
+                                    <Tag color="green">{params.day}</Tag>-<Tag color="green">{params.orderDays}</Tag>
+                                </Space>
+                            )
+                        
+                    })}
+                    {oldData.map((params: IScheduleDeliveryDays) => {
+                        let v = newData.find(i => i.day === params.day)
+                        return !v ? (
+                            <Space>
+                                <Tag color="red">{params.day} - {params.orderDays}</Tag>
+                            </Space>
+                        ) : (
+                            ''
+                        )
+                    })}
+                </Space>
+            )
         return tag
     }
 
@@ -430,77 +462,58 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
                 key: 0,
                 name: 'текущие данные',
                 shops: (
-                    <Fragment>
-                        {oldFormatCities.arrShops.map((params) => 
-                            <span>
-                                {params}
-                                <br/>
-                            </span> 
-                        )}
-                    </Fragment>
+                    <Space direction='vertical'>
+                        {oldFormatCities.arrShops.map((params) => params)}
+                    </Space>
                     ),
                 formats: (
-                    <Fragment>
-                        {oldFormatCities.arrFormats.map((params) => 
-                            <span>
-                                {params}
-                                <br/>
-                            </span> 
-                        )}
-                    </Fragment>
+                    <Space direction='vertical'>
+                        {oldFormatCities.arrFormats.map((params) => params)}
+                    </Space>
                     ),
                 cities: (
-                    <Fragment>
-                        {oldFormatCities.arrCities.map((params) => 
-                            <span>
-                                {params}
-                                <br/>
-                            </span> 
-                        )}
-                    </Fragment>
+                    <Space direction='vertical'>
+                        {oldFormatCities.arrCities.map((params) => params)}
+                    </Space>
                     ),
                 waresGroups: (
-                    <Fragment>
-                        {data.oldData.waresGroups.map((params) => (
-                            <span>
-                                {params.value}
-                                <br />
-                            </span>
-                        ))}
-                    </Fragment>
+                    <Space direction='vertical'>
+                        {data.oldData.waresGroups.map((params) => params.value)}
+                    </Space>
                 ),
                 producers: (
-                    <Fragment>
-                        {data.oldData.producers.map((params) => (
-                            <span>
-                                {params.value}
-                                <br />
-                            </span>
-                        ))}
-                    </Fragment>
+                    <Space direction='vertical'>
+                        {data.oldData.producers.map((params) => params.value)}
+                    </Space>
                 ),
                 periodicity: (
                     <Fragment>{data.oldData.periodicity.name}</Fragment>
                 ),
-                orderDays: <Fragment>{data.oldData.orderDays}</Fragment>,
                 weekendsOrder: (
-                    <Fragment>{data.oldData.weekendsOrder}</Fragment>
+                    <Space direction='vertical'>
+                        {data.oldData.weekendsOrder.split(', ').map((i) => i)}
+                    </Space>
                 ),
                 timeOrder: <Fragment>{oldTimeOrder}</Fragment>,
                 sending: <Fragment>{data.oldData.sending.value}</Fragment>,
-                dayDelivery: <Fragment>{data.oldData.dayDelivery}</Fragment>,
                 weekendsDelivery: (
-                    <Fragment>{data.oldData.weekendsDelivery}</Fragment>
+                    <Space direction='vertical'>
+                        {data.oldData.weekendsDelivery.split(', ').map((i) => i)}
+                    </Space>
                 ),
                 tempMode: (
-                    <Fragment>
-                        {data.oldData.tempMode.map((params) => (
-                            <span>
-                                {params.value}
-                                <br />
-                            </span>
+                    <Space direction='vertical'>
+                        {data.oldData.tempMode.map((params) => params.value)}
+                    </Space>
+                ),
+                deliveryDays: (
+                    <Space direction='vertical'>
+                        {data.oldData.deliveryDays.map((i: IScheduleDeliveryDays) => (
+                        <span key={i.day}>
+                            {i.day} - {i.orderDays}
+                        </span>
                         ))}
-                    </Fragment>
+                    </Space>
                 ),
             })
         }
@@ -541,10 +554,6 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
                 data.newData.periodicity.name,
                 oldDataNotEmpty ? data.oldData.periodicity.name : ''
             ),
-            orderDays: differentData(
-                data.newData.orderDays,
-                oldDataNotEmpty ? data.oldData.orderDays : ''
-            ),
             weekendsOrder: differentData(
                 data.newData.weekendsOrder.split(', '),
                 oldDataNotEmpty ? data.oldData.weekendsOrder.split(', ') : []
@@ -557,10 +566,6 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
                 data.newData.sending.value,
                 oldDataNotEmpty ? data.oldData.sending.value : ''
             ),
-            dayDelivery: differentData(
-                data.newData.dayDelivery.split(', '),
-                oldDataNotEmpty ? data.oldData.dayDelivery.split(', ') : []
-            ),
             weekendsDelivery: differentData(
                 data.newData.weekendsDelivery.split(', '),
                 oldDataNotEmpty ? data.oldData.weekendsDelivery.split(', ') : []
@@ -569,6 +574,12 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
                 data.newData.tempMode.map((params) => params.value),
                 oldDataNotEmpty
                     ? data.oldData.tempMode.map((params) => params.value)
+                    : []
+            ),
+            deliveryDays: differentDeliveryDaysData(
+                data.newData.deliveryDays,
+                oldDataNotEmpty
+                    ? data.oldData.deliveryDays
                     : []
             ),
         })
@@ -654,7 +665,7 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
                 sdApplicationId: element.id,
                 needApprovalSupplier: element.needApprovalSupplier,
                 commentStatus: element.commentStatus,
-                orderDays: element.orderDays,
+                // orderDays: element.orderDays,
             }
             tableContent.push(obj)
         })
@@ -738,7 +749,7 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
         form.resetFields()
         //инициируем обновление записи в таблице заявок
         props.setSdApplicationIdUpdateTbl(checkResult.data.id)
-    }, [chgApprovalScheduleApplicationResponse, form, props])
+    }, [chgApprovalScheduleApplicationResponse])
 
     const applyApproval = async () => {
         try {

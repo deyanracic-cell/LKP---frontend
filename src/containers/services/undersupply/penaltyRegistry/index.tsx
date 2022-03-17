@@ -22,6 +22,7 @@ import { useFetch } from 'hooks'
 import { checkFetchResponse, openNotification } from 'modules/common'
 import {PageHeaderPenaltyRegistryContainer} from '../pageHeaderPenaltyRegistry'
 import {ParametersPenaltyRegistryContainer} from '../parametersPenaltyRegistry'
+import { getScrollPaginationTable } from 'modules/utils'
 
 const defaultPeriod = () => {
     const startYear = moment().startOf('year')
@@ -63,8 +64,6 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
     const [parametersVisible, setParametersVisible] = useState(false)
     const [period, setPeriod] = useState(defaultPeriod)
     const [loading, setLoading] = useState(false)
-    // const [searchText, setSearchText] = useState('')
-    // const [searchedColumn, setSearchedColumn] = useState('')
     const [changeProps, setChangeProps] = useState({
         recordKey: '',
         value: '',
@@ -72,6 +71,9 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
         recordKey: React.Key
         value?: string
     })
+    const [pageSize, setPageSize] = useState(10)
+
+
     const {
         response: penaltyRegistryResponse,
         performFetch: penaltyRegistryPerformFetch,
@@ -100,6 +102,13 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
         dispatch(commonActions.getSegments())
         paymentOptionsPerformFetch({ parameters: [] })
     }, [])
+
+    useEffect(() => {
+        let pagePagination = getScrollPaginationTable('a-content', 'penalty-table').pagination
+        if (pagePagination){
+            setPageSize(pagePagination)    
+        }
+    })
 
     useEffect(() => {
         const checkResult = checkFetchResponse(penaltyRegistryResponse)
@@ -303,7 +312,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
     }
 
     return (
-        <div className="div-table">
+        <div className="div-table" style={{height: 'var(--LAYOUT_HEIGHT)'}}>
             <PageHeaderPenaltyRegistryContainer
                 setParametersVisible={setParametersVisible}
                 refreshTableContent={getPenaltyRegistry}
@@ -332,6 +341,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
                 period={period}
                 setPeriod={setPeriod}
                 loading={loading}
+                pageSize={pageSize}
             />
         </div>
     )

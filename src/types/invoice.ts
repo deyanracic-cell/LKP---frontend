@@ -36,8 +36,9 @@ export type IRegisterInfoFormProps = {
     registerInfo: {
         sent: string
         accepted: string
-        worked: string
-        invoiceTotal: string
+        completed: string
+        numberDocuments: string
+        reportingDate: string
     }
     loading: boolean
     path: string
