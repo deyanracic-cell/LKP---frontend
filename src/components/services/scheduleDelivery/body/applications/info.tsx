@@ -55,11 +55,11 @@ export const ModalInfoApplicationComponent: React.FC<IModalInfoApplicationProps>
                 width: 200
             },
             {
-                title: 'Температурный режим',
+                title: <span>&deg;Т режим</span>,
                 dataIndex: 'tempMode',
                 key: 'tempMode',
                 align: 'left',
-                // width: 130,
+                width: 80,
             },
             {
                 title: 'Производитель',
@@ -73,49 +73,42 @@ export const ModalInfoApplicationComponent: React.FC<IModalInfoApplicationProps>
                 dataIndex: 'periodicity',
                 key: 'periodicity',
                 align: 'left',
-                // width: 140,
+                width: 140,
             },
             {
-                title: 'Выходные дни для заказа',
+                title: <span>Выходные дни <br/> для заказа</span>,
                 dataIndex: 'weekendsOrder',
                 key: 'weekendsOrder',
                 align: 'left',
-                // width: 110,
+                width: 120,
             },
             {
                 title: 'Время заказа, до',
                 dataIndex: 'timeOrder',
                 key: 'timeOrder',
                 align: 'left',
-                // width: 100,
+                width: 100,
             },
             {
                 title: 'Способ отправки',
                 dataIndex: 'sending',
                 key: 'sending',
                 align: 'left',
-                // width: 100,
+                width: 100,
             },
             {
-                title: <span>Дни <br/> поставки</span>,
-                dataIndex: 'dayDelivery',
-                key: 'dayDelivery',
+                title: <span>Дни поставки --{'>'} <br/> Дней до заказа </span>,
+                dataIndex: 'deliveryDays',
+                key: 'deliveryDays',
                 align: 'left',
-                // width: 110,
+                width: 130,
             },
             {
-                title: <span>Кол-во дней <br/>до заказа</span>,
-                dataIndex: 'orderDays',
-                key: 'orderDays',
-                align: 'left',
-                // width: 110,
-            },
-            {
-                title: 'Выходные дни для отгрузки',
+                title: <span>Выходные дни <br/> для отгрузки</span>,
                 dataIndex: 'weekendsDelivery',
                 key: 'weekendsDelivery',
                 align: 'left',
-                // width: 110,
+                width: 120,
             }
         ]
 
@@ -126,10 +119,11 @@ export const ModalInfoApplicationComponent: React.FC<IModalInfoApplicationProps>
 
     return (
         <Modal
-            className="modal"
+            className="modal info-application"
             width="calc(90vw)"
             centered
             keyboard={false}
+            bodyStyle={{ overflowY: 'auto' }}
             maskClosable={false}
             getContainer={false}
             title={props.title} 
@@ -151,8 +145,6 @@ export const ModalInfoApplicationComponent: React.FC<IModalInfoApplicationProps>
         >
         <ConfigProvider locale={ruRU}>
             <Table
-                // id="schedule-conditions-table"
-                // loading={props.loading}
                 //@ts-ignore
                 columns={columns}
                 dataSource={props.info}
@@ -163,10 +155,10 @@ export const ModalInfoApplicationComponent: React.FC<IModalInfoApplicationProps>
                 scroll={{ x: 'max-content'}} 
                 rowClassName={(record, index) =>
                     index % 2 === 0 ? 'table-row-light' : 'table-row-dark'
-                }
+                } 
+                sticky={true}
             />
-        </ConfigProvider>
-            
+        </ConfigProvider>            
         </Modal>
     )
 }

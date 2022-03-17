@@ -33,23 +33,3 @@
 .div-search {
     padding: 8px;
 }
-
-.button-action {
-}
-
-.ant-table {
-    font-family: var(--BASE_FONT);
-}
-
-.ant-table-thead > tr > th {
-    font-size: 14px;
-    font-weight: bold;
-    /*text-transform: uppercase;*/
-    /*text-align: center;*/
-}
-
-.ant-table-tbody > tr > td {
-    font-size: 14px;
-    font-family: var(--BASE_FONT);
-    /*text-align: left;*/
-}

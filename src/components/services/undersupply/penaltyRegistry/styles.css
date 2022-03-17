@@ -1,6 +1,13 @@
 .div-table {
     overflow: auto;
 }
+/* .penalty-table { */
+    /* padding-left: 5px; */
+    /* padding: var(--PADDING_MAIN);
+    padding-top: 0 !important; */
+    /* margin: var(--MARGIN_MAIN); */
+    /* width: auto;
+} */
 
 .table-row-light {
     background-color: #ffffff;
@@ -33,23 +40,7 @@
     padding: 8px;
 }
 
-.ant-table {
-    font-family: var(--BASE_FONT);
-}
-
-.ant-table-thead > tr > th {
-    font-size: 14px;
-    font-weight: bold;
-    /*text-transform: uppercase;*/
-    /*text-align: center;*/
-}
-
-.ant-table-tbody > tr > td {
-    font-size: 14px;
-    font-family: var(--BASE_FONT);
-    /*text-align: left;*/
-}
-
 .penalty-table{    
     padding: var(--PADDING_MAIN);
+    padding-top: 0 !important;
 }

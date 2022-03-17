@@ -124,6 +124,7 @@ export interface ITableScheduleConditionsFormProps {
     loading: boolean
     getColumnSearchProps: any
     editScheduleDelivery: (row:IScheduleTableConditionsContent, isCommon: boolean) => void
+    scroll: number
 }
 
 export interface IScheduleConditionsProps {
@@ -386,7 +387,7 @@ export interface IScheduleInitialModalContent {
     dayDelivery: string[]
     weekendsDelivery: string[]
     dateFrom: Moment
-    orderDays: {}
+    itemsOrderDays: {}
     deliveryDays: IScheduleDeliveryDays[]
 }
 
@@ -473,11 +474,11 @@ export interface IScheduleTableApplicationInfo {
     weekendsOrder: JSX.Element
     timeOrder: JSX.Element
     sending: JSX.Element
-    dayDelivery: JSX.Element
+    // dayDelivery: JSX.Element
     weekendsDelivery: JSX.Element
     tempMode: JSX.Element
-    orderDays: JSX.Element
-    // deliveryDays: JSX.Element
+    // orderDays: JSX.Element
+    deliveryDays: JSX.Element
 }
 
 export interface IApplicationsInfoFormProps {

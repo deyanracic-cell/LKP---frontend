@@ -50,7 +50,7 @@ export default function MainPage() {
                         component={RegisterInfoContainer}
                     />
                 </Col>
-                <Col flex={20}></Col>
+                <Col flex={19}></Col>
             </Row>
         </div>
     )

@@ -220,7 +220,7 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
             newDataObj.comment = values.comment ? values.comment  : ''
             newDataObj.dateFrom = values.dateFrom.format('YYYY-MM-DD')
             let deliveryDays: IScheduleDeliveryDays[] = []
-            values.dayDelivery.map((i: string)=> (deliveryDays.push({day: i, orderDays: values.orderDays[i]} as IScheduleDeliveryDays)))            
+            values.dayDelivery.map((i: string)=> (deliveryDays.push({day: i, orderDays: values.itemsOrderDays[i]} as IScheduleDeliveryDays)))            
             newDataObj.deliveryDays = deliveryDays
 
             if (props.initialModalValue){                
