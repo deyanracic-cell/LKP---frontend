@@ -490,12 +490,16 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
                     <Fragment>{data.oldData.periodicity.name}</Fragment>
                 ),
                 weekendsOrder: (
-                    <Fragment>{data.oldData.weekendsOrder}</Fragment>
+                    <Space direction='vertical'>
+                        {data.oldData.weekendsOrder.split(', ').map((i) => i)}
+                    </Space>
                 ),
                 timeOrder: <Fragment>{oldTimeOrder}</Fragment>,
                 sending: <Fragment>{data.oldData.sending.value}</Fragment>,
                 weekendsDelivery: (
-                    <Fragment>{data.oldData.weekendsDelivery}</Fragment>
+                    <Space direction='vertical'>
+                        {data.oldData.weekendsDelivery.split(', ').map((i) => i)}
+                    </Space>
                 ),
                 tempMode: (
                     <Space direction='vertical'>
