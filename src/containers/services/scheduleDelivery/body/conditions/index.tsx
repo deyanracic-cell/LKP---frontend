@@ -73,17 +73,12 @@ export const TableScheduleConditionsContainer: React.FC<ITableScheduleCondContai
                 timeOrder: element.timeOrder !=='' ? moment(element.timeOrder, 'HH:mm:ss').format('HH:mm') : '',
                 sending: element.sending,
                 sendingValue: element.sending.value,
-                // countDaysDelivery: element.countDaysDelivery,
-                // dayDelivery: element.dayDelivery,
-                weekendsDelivery: element.weekendsDelivery,
                 tempMode: element.tempMode,
                 arrObjCities: arrObjCities,
                 arrObjFormats: arrObjFormats,
                 shopList: element.shopList,
-                // orderDays: element.orderDays,
                 isCommon: element.isCommon,
                 deliveryDays: element.deliveryDays ? element.deliveryDays : []
-                // periodicityValue: element.periodicityValue
             }
             tableContent.push(obj)
         })

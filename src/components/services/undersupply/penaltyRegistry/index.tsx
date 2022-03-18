@@ -15,6 +15,8 @@ import {
     IEditableCellProps,
 } from 'types'
 import { getColumnSearchProps } from 'modules/utils'
+import ruRU from 'antd/lib/locale-provider/ru_RU'
+import { ConfigProvider } from 'antd'
 const { Option } = Select
 
 export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (props) => {
@@ -212,10 +214,12 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (prop
 
     return (
         <Form form={props.form} component={false}>
-            <Spin size="large" spinning={props.loading} delay={300}>
+            <ConfigProvider locale={ruRU}>
+            {/* <Spin size="large" spinning={props.loading} delay={300}> */}
                 <Table
                     className="penalty-table"
                     id="penalty-table"
+                    loading={props.loading}
                     components={{
                         body: {
                             cell: EditableCell,
@@ -230,13 +234,16 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (prop
                         position: ['bottomRight'],
                         responsive: true,
                         hideOnSinglePage: true,
-                        defaultPageSize: props.pageSize,
+                        onShowSizeChange: (current, size)=> props.setPageSize(size),
+                        pageSize: props.pageSize,
+                        // defaultPageSize: props.pageSize
                     }}
                     rowClassName={(record, index) =>
                         index % 2 === 0 ? 'table-row-light' : 'table-row-dark'
                     }
                 />
-            </Spin>
+            {/* </Spin> */}
+            </ConfigProvider>
         </Form>
     )
 }

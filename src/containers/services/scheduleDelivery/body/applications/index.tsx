@@ -303,7 +303,6 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
             timeOrder: row.timeOrder !== '' ? moment(row.timeOrder, 'HH:mm') : null,
             itemsOrderDays: orderDays,
             dayDelivery: row.deliveryDays.map((p: IScheduleDeliveryDays)=> (p.day)),
-            weekendsDelivery: row.weekendsDelivery !== '' ? row.weekendsDelivery.split(', ') : [],
             dateFrom:
                 row.dateFrom && row.dateFrom !== ''
                     ? moment(row.dateFrom)
@@ -490,13 +489,12 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
                     <Fragment>{data.oldData.periodicity.name}</Fragment>
                 ),
                 weekendsOrder: (
-                    <Fragment>{data.oldData.weekendsOrder}</Fragment>
+                    <Space direction='vertical'>
+                        {data.oldData.weekendsOrder.split(', ').map((i) => i)}
+                    </Space>
                 ),
                 timeOrder: <Fragment>{oldTimeOrder}</Fragment>,
                 sending: <Fragment>{data.oldData.sending.value}</Fragment>,
-                weekendsDelivery: (
-                    <Fragment>{data.oldData.weekendsDelivery}</Fragment>
-                ),
                 tempMode: (
                     <Space direction='vertical'>
                         {data.oldData.tempMode.map((params) => params.value)}
@@ -561,10 +559,6 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
             sending: differentData(
                 data.newData.sending.value,
                 oldDataNotEmpty ? data.oldData.sending.value : ''
-            ),
-            weekendsDelivery: differentData(
-                data.newData.weekendsDelivery.split(', '),
-                oldDataNotEmpty ? data.oldData.weekendsDelivery.split(', ') : []
             ),
             tempMode: differentData(
                 data.newData.tempMode.map((params) => params.value),
