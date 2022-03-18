@@ -74,7 +74,7 @@ export const TableSupplierContainer: React.FC = () => {
         if (pagePagination){
             setPageSize(pagePagination)    
         }
-    })
+    }, [tableContent])
 
     useEffect(() => {
         // TODO: перенести получение (помещение в редакс) магазинов во что-нибудь "общее"
@@ -407,6 +407,7 @@ export const TableSupplierContainer: React.FC = () => {
                         handleReset={handleReset}
                         handleActionOnClick={handleActionOnClick}
                         pageSize={pageSize}
+                        setPageSize={setPageSize}
                     />
                 </div>
                 <UserActionContainer
