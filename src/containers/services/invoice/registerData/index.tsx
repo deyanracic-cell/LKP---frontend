@@ -8,7 +8,8 @@ export const RegisterDataContainer: React.FC = () => {
     const stateInvoices = useSelector((state: IRootState) => state.invoices)
     return (
         <Fragment>
-            {stateInvoices.showRegisterData && stateInvoices.registerData  && (
+            {stateInvoices.showRegisterData  && (
+            // {stateInvoices.showRegisterData && stateInvoices.registerData  && (
                 <RegisterData 
                     register={stateInvoices.registerData}
                     loading={stateInvoices.loadingRegister}

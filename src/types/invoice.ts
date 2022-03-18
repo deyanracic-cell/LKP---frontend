@@ -73,6 +73,8 @@ export interface IInvoicesProps {
     rowOnClick: (record: IInvoice, rowIndex: number) => void 
     selectedRowKey: string
     scroll: number
+    totalPages: number
+    handleChange: (pagination:any, filters:any, sorter:any) => void 
 }
 
 export interface IInvoiceProps {
@@ -84,6 +86,7 @@ export interface IRegistersProps {
     loading: boolean
     rowOnClick: (record: IRegister, rowIndex: number) => void 
     selectedRowKey: string
+    createRegister: () => void 
 }
 
 export type IRegisterInfoFormProps = {
@@ -116,7 +119,7 @@ export interface IHeaderComponent {
 // }
 
 export interface IRegisterDataComponent {
-    register: IRegister
+    register: IRegister | null
     loading: boolean
 }
 

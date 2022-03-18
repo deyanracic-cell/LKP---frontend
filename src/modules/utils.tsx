@@ -90,12 +90,14 @@ export const getColumnSearchProps = (dataIndex: string, title?: string) => ({
         }
     },
 })
-export function getScrollPaginationTable(classParent: string, idTable: string){
+export function getScrollPaginationTable(classParent: string, idTable: string, classAfter?: string){
     let divCom = document.getElementsByClassName(classParent)[0]
     let divTbl = document.getElementById(idTable)
     let yTblHead = 0
     let yDivComm = 0
     let yDivAfter = 0
+    let yDivPag = 0
+    let yDivSummary = 0
     let divTr
     let pagination 
     let heightScroll
@@ -107,11 +109,21 @@ export function getScrollPaginationTable(classParent: string, idTable: string){
                 .getBoundingClientRect().bottom
             divTr = divTbl.getElementsByClassName('ant-table-row')
         }
-        let divAfter= divCom.getElementsByClassName('ant-table-pagination')[0]
-        if (divAfter){
-            yDivAfter= divAfter.getBoundingClientRect().height 
+        let divPag= divCom.getElementsByClassName('ant-table-pagination')[0]
+        if (divPag){
+            yDivPag= divPag.getBoundingClientRect().height 
         }
-        heightScroll = yDivComm - yTblHead - yDivAfter
+        let divSummary= divCom.getElementsByClassName('ant-table-summary')[0]
+        if (divSummary){
+            yDivSummary= divSummary.getBoundingClientRect().height 
+        }
+        if (classAfter){
+            let divAfter= divCom.getElementsByClassName(classAfter)[0]
+            if (divAfter){
+                yDivAfter= divAfter.getBoundingClientRect().height 
+            }
+        }
+        heightScroll = yDivComm - yTblHead - yDivPag-yDivAfter-yDivSummary
         // setScroll(heightScroll)
         if (divTr && divTr?.length) {
             let hTr = divTr[0].clientHeight

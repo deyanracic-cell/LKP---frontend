@@ -41,19 +41,19 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (props: IRegisterD
         return commonColumns
     }
 
-    function getHeightScroll() {
-        let divCom= document.getElementById('register-data')
-        let yDivComm = 0 
-        let tHeaderBottom = 0
-        if(divCom){
-            let tHeader = divCom.getElementsByClassName("ant-table-thead")[0]
-            if (tHeader) {
-                tHeaderBottom = tHeader.getBoundingClientRect().height
-            }
-            yDivComm = divCom.getBoundingClientRect().height 
-        }
-        return yDivComm-tHeaderBottom
-    } 
+    // function getHeightScroll() {
+    //     let divCom= document.getElementById('register-data')
+    //     let yDivComm = 0 
+    //     let tHeaderBottom = 0
+    //     if(divCom){
+    //         let tHeader = divCom.getElementsByClassName("ant-table-thead")[0]
+    //         if (tHeader) {
+    //             tHeaderBottom = tHeader.getBoundingClientRect().height
+    //         }
+    //         yDivComm = divCom.getBoundingClientRect().height 
+    //     }
+    //     return yDivComm-tHeaderBottom
+    // } 
     
     const columns = getColumns()
 
@@ -64,12 +64,12 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (props: IRegisterD
                 loading={props.loading}
                 //@ts-ignore
                 columns={columns}
-                dataSource={props.register.items}
+                dataSource={props.register ? props.register.items : []}
                 bordered
                 size={"small"}
                 pagination={false}
                 // scroll={{ x: 'max-content', }}
-                // sticky={true}
+                sticky={true}
             />
         </ConfigProvider>
     )

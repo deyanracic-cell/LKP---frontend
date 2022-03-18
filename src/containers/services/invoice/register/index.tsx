@@ -92,6 +92,16 @@ export const RegisterContainer: React.FC = () => {
         dispatch(invoicesActions.showRegisterData(true))
         dispatch(invoicesActions.getRegisterData(record.id))
     }, [dispatch])
+    
+    const createRegister = useCallback(() => {
+        dispatch(invoicesActions.showInvoiceData(false)) 
+        dispatch(invoicesActions.showRegisterData(true))
+        dispatch(invoicesActions.loadRegisterData(null))
+        // setSelectedRowKey(record.key)     
+        // dispatch(invoicesActions.showInvoiceData(false))   
+        // dispatch(invoicesActions.showRegisterData(true))
+        // dispatch(invoicesActions.getRegisterData(record.id))
+    }, [dispatch])
 
     return (
             <Fragment>
@@ -100,6 +110,7 @@ export const RegisterContainer: React.FC = () => {
                     loading={stateInvoices.loadingRegisters} 
                     rowOnClick={rowOnClick}
                     selectedRowKey={selectedRowKey}
+                    createRegister={createRegister}
                 />
             </Fragment>
     )

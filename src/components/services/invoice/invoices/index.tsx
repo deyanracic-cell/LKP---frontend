@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import './styles.css'
 import { IInvoice, IInvoicesProps } from 'types/invoice'
 import { ConfigProvider, Table, Tag } from 'antd';
@@ -14,6 +14,7 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 key: 'date',
                 align: 'left',
                 className: 'min-width',
+                sorter:  true,
             },
             {
                 title: 'Дата ТТН',
@@ -165,7 +166,7 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
     //     }
     //     return yDivComm-tHeaderBottom-yDivAfter-5 
     // } 
-
+    
     return (
         <ConfigProvider locale={ruRU}>
             <Table
@@ -176,6 +177,7 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 dataSource={props.invoices}
                 bordered
                 size={"small"}
+                onChange={props.handleChange}
                 pagination={{
                     position: ['bottomRight'],                    
                     showSizeChanger: true,
@@ -184,7 +186,8 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                     // },
                     // responsive: true,
                     hideOnSinglePage: true,
-                    size:"small"
+                    size:"small",
+                    total: props.totalPages,
                     // pageSize:pageSize,
                 }}
                 scroll={{ x: 'max-content', y: props.scroll}} 

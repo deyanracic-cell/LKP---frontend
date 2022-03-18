@@ -24,11 +24,13 @@ export const InvoicesContainer: React.FC = () => {
     } = useFetch(INVOICE_INVOICES)
 
     useEffect(() => {
-        refreshTableInvoices()
+        refreshTableInvoices(1,10)
     }, [currentSupplier.id, stateInvoices.period])
 
     
     const [scroll, setScroll] = useState(10)
+    const [totalPages, setTotalPages] = useState(1);
+    // const [loading, setLoading] = useState(false);
 
     useEffect(() => {       
         //т.к. блок с пагинацией отсраивается в самый последний момент, скролл рассчитывается только так 
@@ -63,25 +65,39 @@ export const InvoicesContainer: React.FC = () => {
 
     useEffect(() => {
         if (stateInvoices.reLoadInvoices) {
-            refreshTableInvoices()
+            refreshTableInvoices(1,10)
             dispatch(invoicesActions.reLoadInvoices(false))
         }
     }, [stateInvoices.reLoadInvoices])
 
-    const refreshTableInvoices = () => {
+    const refreshTableInvoices = (offset:any, limit:any, params:any = false) => {
         if (currentSupplier.id !== '') {
             setLoading(true)
             const queryString = objToQueryString({
                 supplier_id: currentSupplier.id,
                 date_from: stateInvoices.period.startDate.moment.format("YYYY-MM-DD"),
                 date_to: stateInvoices.period.endDate.moment.format("YYYY-MM-DD"),
-                error: stateInvoices.errorsChk
+                error: stateInvoices.errorsChk,
+                offset: offset,
+                limit: limit
             });
             invoicesPerformFetch({
                 parameters: ['/?'+queryString]
             })
         }
     }
+    const handleChange = (pagination:any, filters:any, sorter:any) => {
+        const offset = pagination.current * pagination.pageSize - pagination.pageSize;
+        const limit = pagination.pageSize;
+        const params = {};
+      
+        if (sorter.hasOwnProperty("column")) {
+            //@ts-ignore
+          params.order = { field: sorter.field, dir: sorter.order };
+        }
+      
+        refreshTableInvoices(offset, limit, params);
+      };
 
     const getRowData = (element:IInvoiceApi) => {           
         return {
@@ -125,6 +141,7 @@ export const InvoicesContainer: React.FC = () => {
         }
         if (checkResult.data === undefined) return
         dispatch(invoicesActions.setInvoices(getTableContent(checkResult.data as IInvoiceApi[])))
+        setTotalPages(1000);
         setLoading(false)
     }, [invoicesResponse])
     
@@ -143,6 +160,8 @@ export const InvoicesContainer: React.FC = () => {
                 loading={loading}
                 selectedRowKey={selectedRowKey}
                 scroll={scroll}
+                totalPages={totalPages}
+                handleChange={handleChange}
             />
     )
 }

@@ -64,7 +64,7 @@ export const invoicesActions = {
             type: INVOICES_ACTIONS.GET_REGISTER_DATA,
             payload,
         } as const),
-    loadRegisterData: (payload: IRegister) =>
+    loadRegisterData: (payload: IRegister | null) =>
         ({
             type: INVOICES_ACTIONS.LOAD_REGISTER_DATA,
             payload,

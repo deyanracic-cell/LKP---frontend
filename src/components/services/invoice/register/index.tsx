@@ -1,8 +1,9 @@
 import React from 'react'
 import './styles.css'
 import { IRegister, IRegistersProps } from 'types/invoice'
-import { ConfigProvider, Table, Typography } from 'antd'
+import { Button, Col, ConfigProvider, Row, Table, Typography } from 'antd'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
+import { getScrollPaginationTable } from 'modules/utils'
 
 const { Text,  } = Typography;
 export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
@@ -77,12 +78,13 @@ export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
             <Table
                 //@ts-ignore
                 columns={columns}
+                id="register-list"
                 dataSource={props.registers}
                 loading={props.loading}
                 bordered
                 size={"small"}
                 pagination={false}
-                scroll={{ y: getHeightScroll()}} 
+                scroll={{ y: getScrollPaginationTable('registers', 'register-list').scroll}} 
                 onRow={(record, rowIndex) => {
                     return {
                       onClick: event => {props.rowOnClick(record, rowIndex as number)}, // click row
@@ -91,6 +93,21 @@ export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
                 rowClassName={(record, index) =>
                     record.key  ===  props.selectedRowKey ? 'ant-table-row-selected' : ''
                 }
+                summary={pageData => (
+                    <Table.Summary fixed='bottom'>
+                    <Table.Summary.Row>
+                        <Table.Summary.Cell index={0} colSpan={4}>
+                        </Table.Summary.Cell>
+                        <Table.Summary.Cell index={0} colSpan={2} >
+                            <Row justify="end" align="middle">
+                                <Col>
+                                    <Button onClick={props.createRegister} className="green">Сформировать реестр</Button>
+                                </Col>
+                            </Row>
+                        </Table.Summary.Cell>
+                    </Table.Summary.Row>
+                    </Table.Summary>
+                )}
 
                 // sticky={true}
             />
