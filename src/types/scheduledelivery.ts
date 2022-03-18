@@ -176,11 +176,8 @@ export interface IScheduleTableConditionsContentApi {
     weekendsOrder: string
     timeOrder: string
     sending: IValue
-    // dayDelivery: string
-    weekendsDelivery: string
     tempMode: IValue[]
     dateFrom: string
-    // orderDays: number
     isCommon: boolean
     deliveryDays: IScheduleDeliveryDays[]
 }
@@ -198,14 +195,10 @@ export interface IScheduleTableConditionsContent {
     timeOrder: string
     sending: IValue
     sendingValue: string
-    // countDaysDelivery: number
-    // dayDelivery: string
-    weekendsDelivery: string
     tempMode: IValue[]
     arrObjCities: IValue[],
     arrObjFormats: IValue[],
     shopList: IAvailableShops[]
-    // orderDays: number
     isCommon: boolean
     deliveryDays: IScheduleDeliveryDays[]
 }
@@ -385,7 +378,6 @@ export interface IScheduleInitialModalContent {
     timeOrder: Moment
     // countDaysDelivery: number
     dayDelivery: string[]
-    weekendsDelivery: string[]
     dateFrom: Moment
     itemsOrderDays: {}
     deliveryDays: IScheduleDeliveryDays[]
@@ -400,12 +392,8 @@ export interface IScheduleApplicationDataAddApi {
     weekendsOrder: string,
     timeOrder: string,
     sending: string,
-    // countDaysDelivery: number,
-    // dayDelivery: string,
-    weekendsDelivery: string,
     comment: string,
     dateFrom: string,
-    // orderDays: number
     deliveryDays: IScheduleDeliveryDays[]
     
 }
@@ -474,10 +462,7 @@ export interface IScheduleTableApplicationInfo {
     weekendsOrder: JSX.Element
     timeOrder: JSX.Element
     sending: JSX.Element
-    // dayDelivery: JSX.Element
-    weekendsDelivery: JSX.Element
     tempMode: JSX.Element
-    // orderDays: JSX.Element
     deliveryDays: JSX.Element
 }
 

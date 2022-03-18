@@ -193,12 +193,8 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
                 weekendsOrder: '',
                 timeOrder: '',
                 sending: '',
-                // countDaysDelivery: 0,
-                // dayDelivery: '',
-                weekendsDelivery: '',
                 comment: '',
                 dateFrom: '',
-                // orderDays: 0 ,
                 deliveryDays: []
                 
             }
@@ -214,9 +210,6 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
             newDataObj.weekendsOrder = values.weekendsOrder.join(",")
             newDataObj.timeOrder = values.timeOrder.format('HH:mm')
             newDataObj.sending = values.sending
-            // newDataObj.orderDays = values.orderDays
-            // newDataObj.dayDelivery = values.dayDelivery.join(",")
-            newDataObj.weekendsDelivery = values.weekendsDelivery.join(",")
             newDataObj.comment = values.comment ? values.comment  : ''
             newDataObj.dateFrom = values.dateFrom.format('YYYY-MM-DD')
             let deliveryDays: IScheduleDeliveryDays[] = []
@@ -232,9 +225,6 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
                 oldDataObj.weekendsOrder = props.initialModalValue.weekendsOrder ? props.initialModalValue.weekendsOrder.join(",") : ''
                 oldDataObj.timeOrder = props.initialModalValue.timeOrder ? props.initialModalValue.timeOrder.format('HH:mm') : ''
                 oldDataObj.sending = props.initialModalValue.sending ? props.initialModalValue.sending : ''
-                // oldDataObj.orderDays = props.initialModalValue.orderDays
-                // oldDataObj.dayDelivery = props.initialModalValue.dayDelivery ? props.initialModalValue.dayDelivery.join(",") : ''
-                oldDataObj.weekendsDelivery = props.initialModalValue.weekendsDelivery ? props.initialModalValue.weekendsDelivery.join(",") : ''
                 oldDataObj.deliveryDays = props.initialModalValue.deliveryDays ? props.initialModalValue.deliveryDays : []
 
                 // requestData.old_data.dateFrom = props.initialModalValue.dateFrom.format('DD-MM-YYYY')

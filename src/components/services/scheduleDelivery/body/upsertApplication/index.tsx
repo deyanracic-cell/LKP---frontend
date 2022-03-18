@@ -271,14 +271,6 @@ export const ModalChangeApplicationForm: React.FC<IModalChangeApplicationFormPro
                             }}
                             />
                 </Form.Item>
-
-                <Form.Item
-                    name="periodicity"
-                    label="Периодичность поставки"
-                    rules={[{ required: true, message: '' }]}
-                >
-                    <Input type="number" min="1" addonBefore="каждые" addonAfter="недели"/>                    
-                </Form.Item>
                 
                 <Form.Item
                     name="sending"
@@ -297,52 +289,13 @@ export const ModalChangeApplicationForm: React.FC<IModalChangeApplicationFormPro
                     </Select> 
                 </Form.Item>
                 <Form.Item
-                    name="weekendsOrder"
-                    label="Выходные дни для заказа"
+                    name="periodicity"
+                    label="Периодичность поставки"
                     rules={[{ required: true, message: '' }]}
                 >
-                    <Select 
-                        mode="multiple" 
-                        maxTagCount="responsive" 
-                        placeholder="Укажите выходные дни для заказа"                        
-                        optionFilterProp="children"
-                        allowClear={true}                    
-                        onChange={(value: string | string[]) => {       
-                            //@ts-ignore                     
-                            if (value.includes('all')) {
-                                let fr = weeksday.map((param) => (param.name))                              
-                                props.form.setFieldsValue({
-                                    weekendsOrder: fr
-                                })
-                            }
-                        }}
-                    >        
-                    <Option value="all">Выбрать всё</Option>                     
-                    {weeksday.map((param) => (
-                        <Option key={param.key} value={param.name}>
-                            {param.name}
-                        </Option>
-                    ))}
-                    </Select> 
+                    <Input type="number" min="1" addonBefore="каждые" addonAfter="недели"/>                    
                 </Form.Item>
-                <Form.Item
-                    name="timeOrder"
-                    label="Время заказа, до"
-                    rules={[{ required: true, message: '' }]}
-                >
-                    <TimePicker 
-                            style={{width: '100%'}}
-                            locale={locale}
-                            format={'HH:mm'}
-                            />
-                </Form.Item>
-                {/* <Form.Item
-                    name="orderDays"
-                    label="Заказ"
-                    rules={[{ required: true, message: '' }]}
-                >
-                    <Input type="number" min="1" addonBefore="за" addonAfter="день"/>                    
-                </Form.Item> */}
+
                 <Form.Item
                     name="dayDelivery"
                     label="Дни поставки"
@@ -418,23 +371,36 @@ export const ModalChangeApplicationForm: React.FC<IModalChangeApplicationFormPro
                         : ''
                     )}
                 </Form.List>
+
                 <Form.Item
-                    name="weekendsDelivery"
-                    label="Выходные дни отгрузки"
+                    name="timeOrder"
+                    label="Время заказа, до"
+                    rules={[{ required: true, message: '' }]}
+                >
+                    <TimePicker 
+                            style={{width: '100%'}}
+                            locale={locale}
+                            format={'HH:mm'}
+                            />
+                </Form.Item>
+
+                <Form.Item
+                    name="weekendsOrder"
+                    label="Выходные дни для заказа"
                     rules={[{ required: true, message: '' }]}
                 >
                     <Select 
                         mode="multiple" 
                         maxTagCount="responsive" 
-                        placeholder="Укажите выходные дни для отгрузки"                        
+                        placeholder="Укажите выходные дни для заказа"                        
                         optionFilterProp="children"
                         allowClear={true}                    
                         onChange={(value: string | string[]) => {       
                             //@ts-ignore                     
                             if (value.includes('all')) {
-                                let fr = weeksday.map((param) => (param.name))                                
+                                let fr = weeksday.map((param) => (param.name))                              
                                 props.form.setFieldsValue({
-                                    weekendsDelivery: fr
+                                    weekendsOrder: fr
                                 })
                             }
                         }}
@@ -447,6 +413,13 @@ export const ModalChangeApplicationForm: React.FC<IModalChangeApplicationFormPro
                     ))}
                     </Select> 
                 </Form.Item>
+                {/* <Form.Item
+                    name="orderDays"
+                    label="Заказ"
+                    rules={[{ required: true, message: '' }]}
+                >
+                    <Input type="number" min="1" addonBefore="за" addonAfter="день"/>                    
+                </Form.Item> */}
                 <Form.Item
                     name="comment"
                     label="Комментарий"

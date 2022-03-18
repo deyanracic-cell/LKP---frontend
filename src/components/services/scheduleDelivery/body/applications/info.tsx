@@ -69,32 +69,18 @@ export const ModalInfoApplicationComponent: React.FC<IModalInfoApplicationProps>
                 width: 160,
             },
             {
-                title: 'Периодичность поставки',
-                dataIndex: 'periodicity',
-                key: 'periodicity',
-                align: 'left',
-                width: 140,
-            },
-            {
-                title: <span>Выходные дни <br/> для заказа</span>,
-                dataIndex: 'weekendsOrder',
-                key: 'weekendsOrder',
-                align: 'left',
-                width: 120,
-            },
-            {
-                title: 'Время заказа, до',
-                dataIndex: 'timeOrder',
-                key: 'timeOrder',
-                align: 'left',
-                width: 100,
-            },
-            {
                 title: 'Способ отправки',
                 dataIndex: 'sending',
                 key: 'sending',
                 align: 'left',
                 width: 100,
+            },
+            {
+                title: 'Периодичность поставки',
+                dataIndex: 'periodicity',
+                key: 'periodicity',
+                align: 'left',
+                width: 140,
             },
             {
                 title: <span>Дни поставки --{'>'} <br/> Дней до заказа </span>,
@@ -104,12 +90,19 @@ export const ModalInfoApplicationComponent: React.FC<IModalInfoApplicationProps>
                 width: 130,
             },
             {
-                title: <span>Выходные дни <br/> для отгрузки</span>,
-                dataIndex: 'weekendsDelivery',
-                key: 'weekendsDelivery',
+                title: 'Время заказа, до',
+                dataIndex: 'timeOrder',
+                key: 'timeOrder',
+                align: 'left',
+                width: 100,
+            },
+            {
+                title: <span>Выходные дни <br/> для заказа</span>,
+                dataIndex: 'weekendsOrder',
+                key: 'weekendsOrder',
                 align: 'left',
                 width: 120,
-            }
+            },
         ]
 
         return commonColumns

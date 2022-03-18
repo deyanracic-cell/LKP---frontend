@@ -124,27 +124,6 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                 // onCell: sharedOnCell,
             },
             {
-                title: 'Периодичность поставки',
-                dataIndex: 'periodicityString',
-                key: 'periodicityString',
-                align: 'left',
-                width: 140,
-            },
-            {
-                title: <span style={{whiteSpace: 'nowrap'}}>Выходные дни <br/> для заказа</span>,
-                dataIndex: 'weekendsOrder',
-                key: 'weekendsOrder',
-                align: 'left',
-                width: 120,
-            },
-            {
-                title: 'Время заказа, до',
-                dataIndex: 'timeOrder',
-                key: 'timeOrder',
-                align: 'left',
-                width: 100,
-            },
-            {
                 title: 'Способ отправки',
                 dataIndex: 'sendingValue',
                 key: 'sendingValue',
@@ -153,6 +132,13 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                 //@ts-ignore
                 sorter: (a, b) => a.sendingValue.localeCompare(b.sendingValue),
                 ...props.getColumnSearchProps('sending', 'по способам отправки'),
+            },
+            {
+                title: 'Периодичность поставки',
+                dataIndex: 'periodicityString',
+                key: 'periodicityString',
+                align: 'left',
+                width: 140,
             },
             {
                 title: <span>Дни поставки --{'>'} <br/> Дней до заказа </span>,
@@ -168,24 +154,17 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                     </span>
                 },
             },
-            // {
-            //     title: <span>Дни <br/> поставки</span>,
-            //     dataIndex: 'deliveryDays',
-            //     key: 'deliveryDays',
-            //     align: 'left',
-            //     width: 110,
-            //     render: (deliveryDays:IScheduleDeliveryDays[]) => {   
-            //         return<span>
-            //             {deliveryDays.map((i:IScheduleDeliveryDays) => 
-            //             <span key={i.day}>{i.day} <br/></span>
-            //             )}
-            //         </span>
-            //     },
-            // },
             {
-                title: <span style={{whiteSpace: 'nowrap'}}>Выходные дни <br/>для отгрузки</span>,
-                dataIndex: 'weekendsDelivery',
-                key: 'weekendsDelivery',
+                title: 'Время заказа, до',
+                dataIndex: 'timeOrder',
+                key: 'timeOrder',
+                align: 'left',
+                width: 100,
+            },
+            {
+                title: <span style={{whiteSpace: 'nowrap'}}>Выходные дни <br/> для заказа</span>,
+                dataIndex: 'weekendsOrder',
+                key: 'weekendsOrder',
                 align: 'left',
                 width: 120,
             },
