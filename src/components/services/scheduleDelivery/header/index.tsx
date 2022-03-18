@@ -4,6 +4,7 @@ import { ReactComponent as FilterIcon } from 'icons/filter.svg'
 import { ReactComponent as RefreshIcon } from 'icons/refresh.svg'
 import { IPageHeaderScheduleDeliveryForm } from 'types'
 import { ReactComponent as ExcelIcon } from 'icons/excel.svg'
+import { ReactComponent as ManualIcon } from 'icons/manual.svg'
 
 
 export const PageHeaderScheduleDeliveryForm: React.FC<IPageHeaderScheduleDeliveryForm> = (props) => {
@@ -45,6 +46,15 @@ export const PageHeaderScheduleDeliveryForm: React.FC<IPageHeaderScheduleDeliver
                             }}
                             shape="circle"
                         ></Button>
+                </Tooltip>,
+                <Tooltip title="Инструкция" key="manual">
+                    <Button
+                        className="button-manual"
+                        icon={<ManualIcon />}
+                        ghost={true}
+                        shape="circle"
+                        onClick={() => {}}
+                    />
                 </Tooltip>,
                 <a
                     key="ref"
