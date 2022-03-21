@@ -168,7 +168,6 @@ export const TabsScheduleDeliveryContainer: React.FC<ITabsScheduleDeliveryContai
             timeOrder: row.timeOrder !== '' ? moment(row.timeOrder, 'HH:mm') : null,
             itemsOrderDays: orderDays,
             dayDelivery: row.deliveryDays.map((p: IScheduleDeliveryDays)=> (p.day)),
-            weekendsDelivery: row.weekendsDelivery !== '' ? row.weekendsDelivery.split(', ') : [],
             deliveryDays: row.deliveryDays,
         } as IScheduleInitialModalContent)
         setCommonModalMode(isCommon)

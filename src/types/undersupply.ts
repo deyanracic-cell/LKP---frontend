@@ -127,6 +127,7 @@ export type TableSupplierFormPropsType = {
         type: string
     ) => void
     pageSize: number
+    setPageSize: (pageSize: number) => void
 }
 
 export type UserActionContainerPropsType = {
@@ -261,6 +262,7 @@ export type PenaltyRegistryFormPropsType = {
     setPeriod: Dispatch<SetStateAction<PeriodType>>
     loading: boolean
     pageSize: number
+    setPageSize: (pageSize: number) => void
 }
 
 export type ParametersPenaltyRegistryFormPropsType = {

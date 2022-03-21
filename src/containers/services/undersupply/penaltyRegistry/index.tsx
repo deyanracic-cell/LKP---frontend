@@ -108,7 +108,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
         if (pagePagination){
             setPageSize(pagePagination)    
         }
-    })
+    },[tableContent])
 
     useEffect(() => {
         const checkResult = checkFetchResponse(penaltyRegistryResponse)
@@ -342,6 +342,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
                 setPeriod={setPeriod}
                 loading={loading}
                 pageSize={pageSize}
+                setPageSize={setPageSize}
             />
         </div>
     )
