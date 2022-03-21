@@ -394,14 +394,6 @@ export const ModalChangeApplicationForm: React.FC<IModalChangeApplicationFormPro
                         </Option>
                     ))}
                     </Select> 
-                </Form.Item>
-                <Form.Item
-                    name="comment"
-                    label="Комментарий"
-                >
-                    <TextArea
-                        rows={2}
-                    />
                 </Form.Item>                                
                 <Form.Item
                     name="dateFrom"
@@ -422,7 +414,6 @@ export const ModalChangeApplicationForm: React.FC<IModalChangeApplicationFormPro
                         return Promise.reject(new Error('Выберите дату применения графика в соответствии с днями поставок'));
                       },
                     }),]}
-                    style={{marginBottom: 0 }}
                 >
                     <DatePicker 
                             format="DD.MM.YYYY"
@@ -437,6 +428,15 @@ export const ModalChangeApplicationForm: React.FC<IModalChangeApplicationFormPro
                                 return currentDate < moment().startOf('day') || disabledWeekDay;
                             }}
                             />
+                </Form.Item>
+                <Form.Item
+                    name="comment"
+                    label="Комментарий"
+                    style={{marginBottom: 0 }}
+                >
+                    <TextArea
+                        rows={2}
+                    />
                 </Form.Item>
                 </Spin>
             </Form>
