@@ -6,7 +6,7 @@ import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button_ok_white.svg'
 import { ReactComponent as ButtonCancelWhiteIcon } from 'icons/button_cancel_white.svg'
 import locale from 'antd/es/date-picker/locale/ru_RU'
 import { arrWeeksDay } from 'modules/weeksday'
-import { Fragment, useState } from 'react'
+import { Fragment } from 'react'
 import moment, { Moment } from 'moment'
 
 const { Option } = Select
@@ -255,23 +255,7 @@ export const ModalChangeApplicationForm: React.FC<IModalChangeApplicationFormPro
                     </Select> 
                 </Form.Item>
                 </Fragment>
-                }                                
-                <Form.Item
-                    name="dateFrom"
-                    label="Применить график с"
-                    rules={[{ required: true, message: '' }]}
-                >
-                    <DatePicker 
-                            format="DD.MM.YYYY"
-                            size="small"
-                            style={{width: '100%'}}
-                            locale={locale}
-                            disabledDate={(currentDate: Moment) => {
-                                return currentDate && currentDate < moment().startOf('day');
-                            }}
-                            />
-                </Form.Item>
-                
+                }                
                 <Form.Item
                     name="sending"
                     label="Способ отправки"
@@ -312,6 +296,10 @@ export const ModalChangeApplicationForm: React.FC<IModalChangeApplicationFormPro
                             //@ts-ignore                     
                             if (value.includes('all')) {
                                 props.handleAddFullClick()
+                                let fr = weeksday.map((param) => (param.name))                               
+                                props.form.setFieldsValue({
+                                    dayDelivery: fr
+                                })
                             }
                             else{
                                 props.handleAddClick(value, option.number)
@@ -320,15 +308,9 @@ export const ModalChangeApplicationForm: React.FC<IModalChangeApplicationFormPro
                         onDeselect={( value: any) =>{   
                             //@ts-ignore                     
                             props.handleRemoveClick(value)
-                        }}                 
-                        onChange={(value: string | string[]) => {       
-                            //@ts-ignore                     
-                            if (value.includes('all')) {
-                                let fr = weeksday.map((param) => (param.name))                               
-                                props.form.setFieldsValue({
-                                    dayDelivery: fr
-                                })
-                            }
+                        }}  
+                        onChange={(value: string | string[]) => {
+                            props.form.validateFields(['dateFrom'])
                         }}
                     >         
                     <Option value="all">Выбрать всё</Option>                    
@@ -413,21 +395,48 @@ export const ModalChangeApplicationForm: React.FC<IModalChangeApplicationFormPro
                     ))}
                     </Select> 
                 </Form.Item>
-                {/* <Form.Item
-                    name="orderDays"
-                    label="Заказ"
-                    rules={[{ required: true, message: '' }]}
-                >
-                    <Input type="number" min="1" addonBefore="за" addonAfter="день"/>                    
-                </Form.Item> */}
                 <Form.Item
                     name="comment"
                     label="Комментарий"
-                    style={{marginBottom: 0 }}
                 >
                     <TextArea
                         rows={2}
                     />
+                </Form.Item>                                
+                <Form.Item
+                    name="dateFrom"
+                    label="Применить график с"
+                    rules={[{ required: true, message: '' },
+                    ({ getFieldValue }) => ({
+                      validator(_, value) {
+                        let dayDelivery = props.form.getFieldValue('dayDelivery')
+                        if (!value){
+                            return Promise.resolve();
+                        }
+                        let currentWeekDay = value.format('ddd')
+                        currentWeekDay = currentWeekDay[0].toUpperCase() + currentWeekDay.slice(1)
+                        if (!dayDelivery || dayDelivery.includes(currentWeekDay)) {
+                          return Promise.resolve();
+                        }
+          
+                        return Promise.reject(new Error('Выберите дату применения графика в соответствии с днями поставок'));
+                      },
+                    }),]}
+                    style={{marginBottom: 0 }}
+                >
+                    <DatePicker 
+                            format="DD.MM.YYYY"
+                            size="small"
+                            style={{width: '100%'}}
+                            locale={locale}
+                            disabledDate={(currentDate: Moment) => {
+                                let dayDelivery = props.form.getFieldValue('dayDelivery')
+                                let currentWeekDay = currentDate.format('ddd')
+                                currentWeekDay = currentWeekDay[0].toUpperCase() + currentWeekDay.slice(1)
+                                let disabledWeekDay = dayDelivery ? !dayDelivery.includes(currentWeekDay) : false
+                                return currentDate < moment().startOf('day') || disabledWeekDay;
+                            }}
+                            />
                 </Form.Item>
                 </Spin>
             </Form>
