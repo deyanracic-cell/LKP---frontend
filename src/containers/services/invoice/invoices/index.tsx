@@ -1,5 +1,5 @@
 import { Invoices } from 'components/services/invoice/invoices'
-import { IInvoice, IInvoiceApi } from 'types/invoice'
+import { IInvoice, IInvoiceApi, IInvoicesApi } from 'types/invoice'
 import React, { useState, useEffect, useCallback } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
@@ -24,7 +24,7 @@ export const InvoicesContainer: React.FC = () => {
     } = useFetch(INVOICE_INVOICES)
 
     useEffect(() => {
-        refreshTableInvoices(1,10)
+        refreshTableInvoices(0,10)
     }, [currentSupplier.id, stateInvoices.period])
 
     
@@ -61,11 +61,11 @@ export const InvoicesContainer: React.FC = () => {
         //     setPageSize(Math.floor((heightScroll) / hTr))
         // }
         setScroll(heightScroll)
-    })
+    }, [stateInvoices.invoices])
 
     useEffect(() => {
         if (stateInvoices.reLoadInvoices) {
-            refreshTableInvoices(1,10)
+            refreshTableInvoices(0,10)
             dispatch(invoicesActions.reLoadInvoices(false))
         }
     }, [stateInvoices.reLoadInvoices])
@@ -122,9 +122,9 @@ export const InvoicesContainer: React.FC = () => {
                 items: element.items} as IInvoice
     }
 
-    const getTableContent = (data:IInvoiceApi[]) => {
+    const getTableContent = (data:IInvoicesApi) => {
         let tableContent: IInvoice[] =[]
-        data.forEach((element: IInvoiceApi, index) => {   
+        data.invoices.forEach((element: IInvoiceApi, index) => {   
             tableContent.push(getRowData(element))
         })
         return tableContent
@@ -140,8 +140,9 @@ export const InvoicesContainer: React.FC = () => {
             return
         }
         if (checkResult.data === undefined) return
-        dispatch(invoicesActions.setInvoices(getTableContent(checkResult.data as IInvoiceApi[])))
-        setTotalPages(1000);
+        let data = checkResult.data as IInvoicesApi
+        dispatch(invoicesActions.setInvoices(getTableContent(data)))
+        setTotalPages(data.totalCount);
         setLoading(false)
     }, [invoicesResponse])
     

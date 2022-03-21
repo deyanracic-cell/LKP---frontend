@@ -8,6 +8,11 @@ export interface IInvoiceItem {
     price: number
 }
 
+export interface IInvoicesApi {
+    invoices: IInvoiceApi[]
+    totalCount: number
+}
+
 export interface IInvoiceApi {
     id: string
     number: string
