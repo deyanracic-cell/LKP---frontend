@@ -404,6 +404,7 @@ export interface IScheduleApplicationAddApi {
     supplierCode: string
     sdApplicationId: string
     userUuid: string | null
+    isCommon: boolean
 }
 
 export interface IScheduleApplicationSendApi {
@@ -464,6 +465,7 @@ export interface IScheduleTableApplicationInfo {
     sending: JSX.Element
     tempMode: JSX.Element
     deliveryDays: JSX.Element
+    isCommon: boolean
 }
 
 export interface IApplicationsInfoFormProps {
