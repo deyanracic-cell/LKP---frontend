@@ -31,6 +31,7 @@ export interface IInvoiceApi {
     errors: string
     status: string
     paymentOrders: string
+    payer: string
     items: IInvoiceItem[]
 }
 

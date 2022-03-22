@@ -1,5 +1,5 @@
 .invoices .min-width{
-    min-width: 90px;
+    min-width: 100px;
 }
 
 .invoices .ant-table-wrapper, .invoices .ant-spin-nested-loading, .invoices .ant-spin-container{

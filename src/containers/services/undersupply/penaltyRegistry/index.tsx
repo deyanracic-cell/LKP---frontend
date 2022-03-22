@@ -226,7 +226,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
                 quantity: element.undersupplyQuantity,
                 sum: element.undersupplySum,
                 penaltyPercentage: element.penaltyPercentage,
-                penaltySum: element.undersupplySum,
+                penaltySum: element.penaltyAmount,
                 managerSolution: element.managerSolution.value,
                 amountToPay: element.amountToPay,
                 comment: element.comment,

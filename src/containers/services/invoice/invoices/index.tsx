@@ -73,14 +73,19 @@ export const InvoicesContainer: React.FC = () => {
     const refreshTableInvoices = (offset:any, limit:any, params:any = false) => {
         if (currentSupplier.id !== '') {
             setLoading(true)
-            const queryString = objToQueryString({
+            let query = {
                 supplier_id: currentSupplier.id,
                 date_from: stateInvoices.period.startDate.moment.format("YYYY-MM-DD"),
                 date_to: stateInvoices.period.endDate.moment.format("YYYY-MM-DD"),
                 error: stateInvoices.errorsChk,
                 offset: offset,
                 limit: limit
-            });
+            };
+            if(params && params.order) {
+                //@ts-ignore
+                query.sort = params.order.field+'+'+params.order.dir;
+              }
+            const queryString = objToQueryString(query)
             invoicesPerformFetch({
                 parameters: ['/?'+queryString]
             })
@@ -93,7 +98,7 @@ export const InvoicesContainer: React.FC = () => {
       
         if (sorter.hasOwnProperty("column")) {
             //@ts-ignore
-          params.order = { field: sorter.field, dir: sorter.order };
+          params.order = { field: sorter.field, dir: sorter.order === 'ascend' ? 'asc' : 'desc' };
         }
       
         refreshTableInvoices(offset, limit, params);
@@ -107,8 +112,8 @@ export const InvoicesContainer: React.FC = () => {
                 date: moment(element.date, moment.ISO_8601).format('DD.MM.YYYY'),
                 sum: element.sum,
                 vatAmount: element.vatAmount,
-                supplierInvoiceNumber: element.number,
-                supplierInvoiceDate: moment(element.date, moment.ISO_8601).format('DD.MM.YYYY'),
+                supplierInvoiceNumber: element.supplierInvoiceNumber,
+                supplierInvoiceDate: moment(element.supplierInvoiceDate, moment.ISO_8601).format('DD.MM.YYYY'),
                 supplierInvoiceSum: element.supplierInvoiceSum,
                 supplierInvoiceVatAmount: element.supplierInvoiceVatAmount,
                 firm: element.firm,
@@ -119,6 +124,7 @@ export const InvoicesContainer: React.FC = () => {
                 errors: element.errors,
                 status: element.status,
                 paymentOrders: element.paymentOrders,
+                payer: element.payer,
                 items: element.items} as IInvoice
     }
 

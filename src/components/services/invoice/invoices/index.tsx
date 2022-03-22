@@ -1,15 +1,19 @@
-import React, { useEffect, useState } from 'react'
+import React from 'react'
 import './styles.css'
 import { IInvoice, IInvoicesProps } from 'types/invoice'
 import { ConfigProvider, Table, Tag } from 'antd';
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 
 export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
-    
+    function noWrapTitle(title: string){
+        return <span style={{whiteSpace: "nowrap"}}>{title}</span>
+    }
     function getColumns() {
+
+
         const commonColumns = [
             {
-                title: 'Дата',
+                title: noWrapTitle('Дата'),
                 dataIndex: 'date',
                 key: 'date',
                 align: 'left',
@@ -17,82 +21,86 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 sorter:  true,
             },
             {
-                title: 'Дата ТТН',
+                title: noWrapTitle('Дата ТТН'),
                 dataIndex: 'supplierInvoiceDate',
                 key: 'supplierInvoiceDate',
                 align: 'left',
                 className: 'min-width',
+                sorter:  true,
             },
             {
-                title: 'Номер',
+                title: noWrapTitle('Номер'),
                 dataIndex: 'number',
                 key: 'number',
                 align: 'left',
                 className: 'min-width',
+                sorter:  true,
             },
             {
-                title: 'Номер ТТН',
+                title: noWrapTitle('Номер ТТН'),
                 dataIndex: 'supplierInvoiceNumber',
                 key: 'supplierInvoiceNumber',
                 align: 'left',
                 className: 'min-width',
+                sorter:  true,
             },
             {
-                title: 'Организация',
+                title: noWrapTitle('Организация'),
                 dataIndex: 'firm',
                 key: 'firm',
                 align: 'left',
                 className: 'min-width',
+                sorter:  true,
             },
             {
-                title: 'Город',
+                title: noWrapTitle('Город'),
                 dataIndex: 'city',
                 key: 'city',
                 align: 'left',
                 className: 'min-width',
+                sorter:  true,
             },
             {
-                title: 'Формат',
+                title: noWrapTitle('Формат'),
                 dataIndex: 'storeFormat',
                 key: 'storeFormat',
                 align: 'left',
                 className: 'min-width',
+                sorter:  true,
             },
             {
-                title: 'Магазин',
+                title: noWrapTitle('Магазин'),
                 dataIndex: 'store',
                 key: 'store',
                 align: 'left',
-                // minWidth: 120,
                 className: 'min-width',
-                // onHeaderCell: (column: any) => ({
-                //   style: {width: column.minWidth},
-                // }),
+                sorter:  true,
 
             },
             {
-                title: 'Склад',
+                title: noWrapTitle('Склад'),
                 dataIndex: 'storage',
                 key: 'storage',
                 align: 'left',
                 className: 'min-width',
+                sorter:  true,
             },
             {
-                title: 'Сумма',
+                title: noWrapTitle('Сумма'),
                 dataIndex: 'sum',
                 key: 'sum',
                 align: 'left',
                 className: 'min-width',
             },
             {
-                title: 'Сумма НДС',
+                title: noWrapTitle('Сумма НДС'),
                 dataIndex: 'vatAmount',
                 key: 'vatAmount',
                 align: 'left',
                 className: 'min-width',
             },
             {
-                title: 'Сумма ТТН',
+                title: noWrapTitle('Сумма ТТН'),
                 dataIndex: 'supplierInvoiceSum',
                 key: 'supplierInvoiceSum',
                 align: 'left',
@@ -104,7 +112,7 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 }
             },
             {
-                title: 'НДС ТТН',
+                title: noWrapTitle('НДС ТТН'),
                 dataIndex: 'supplierInvoiceVatAmount',
                 key: 'supplierInvoiceVatAmount',
                 align: 'left',
@@ -116,23 +124,31 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 }
             },
             {
-                title: <span style={{whiteSpace: "nowrap"}}>Категория ошибки</span>,
+                title: noWrapTitle('Категория ошибки'),
                 dataIndex: 'errors',
                 key: 'errors',
                 align: 'left',
                 className: 'min-width',
             },
             {
-                title: 'Статус',
+                title: noWrapTitle('Статус'),
                 dataIndex: 'status',
                 key: 'status',
                 align: 'left',
                 className: 'min-width',
+                sorter:  true,
             },
             {
-                title: 'Номера ПП',
+                title: noWrapTitle('Номера ПП'),
                 dataIndex: 'paymentOrders',
                 key: 'paymentOrders',
+                align: 'left',
+                className: 'min-width',
+            },
+            {
+                title: noWrapTitle('Плательщик'),
+                dataIndex: 'payer',
+                key: 'payer',
                 align: 'left',
                 className: 'min-width',
             },
