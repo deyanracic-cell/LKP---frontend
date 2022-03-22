@@ -10,8 +10,11 @@ import { Layout } from 'antd'
 import FooterApp from 'components/LayoutApp/footer'
 import './styles.css'
 import 'components/main/banners/styles.css'
+import moment from 'moment'
+import 'moment/locale/ru';
 
 const { Content } = Layout
+moment().locale('ru')
 
 const LayoutContainer: React.FC = () => {
     const userState = useSelector(selectUserState, shallowEqual)

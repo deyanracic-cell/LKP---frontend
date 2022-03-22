@@ -26,7 +26,7 @@ export const ApplicationsInfoForm: React.FC<IApplicationsInfoFormProps> = (props
                         </td>
                     </tr>
                     <tr>
-                        <td>На согласовании</td>
+                        <td>На согласовании у меня (всего)</td>
                         <td className="td-value">
                             {props.applicationsInfo.toBeAgreedSupplier} ({props.applicationsInfo.toBeAgreed})
                         </td>
