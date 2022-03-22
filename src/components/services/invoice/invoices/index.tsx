@@ -1,13 +1,22 @@
 import React from 'react'
 import './styles.css'
 import { IInvoice, IInvoicesProps } from 'types/invoice'
-import { ConfigProvider, Table, Tag } from 'antd';
+import { ConfigProvider, Spin, Table, Tag } from 'antd';
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 
 export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
     function noWrapTitle(title: string){
         return <span style={{whiteSpace: "nowrap"}}>{title}</span>
     }
+    const filterSearch = (input:any, record:any) => {
+        return record.value.indexOf(input) > -1
+    }
+    const filterList = (arrayValues: string[]) => {
+        return !props.invoicesFilters.loading && arrayValues ? 
+                    arrayValues.map((t) => ({text: t, value: t})) : 
+                    [{text:<Spin size="small" spinning={true}></Spin>}]
+    }
+
     function getColumns() {
 
 
@@ -51,6 +60,8 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 align: 'left',
                 className: 'min-width',
                 sorter:  true,
+                filters: filterList(props.invoicesFilters.firms),
+                filterSearch:(input:any, record:any) =>filterSearch(input, record),
             },
             {
                 title: noWrapTitle('Город'),
@@ -59,6 +70,8 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 align: 'left',
                 className: 'min-width',
                 sorter:  true,
+                filters: filterList(props.invoicesFilters.cities),
+                filterSearch:(input:any, record:any) =>filterSearch(input, record),
             },
             {
                 title: noWrapTitle('Формат'),
@@ -67,6 +80,8 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 align: 'left',
                 className: 'min-width',
                 sorter:  true,
+                filters: filterList(props.invoicesFilters.storeFormats),
+                filterSearch:(input:any, record:any) =>filterSearch(input, record),
             },
             {
                 title: noWrapTitle('Магазин'),
@@ -75,6 +90,8 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 align: 'left',
                 className: 'min-width',
                 sorter:  true,
+                filters: filterList(props.invoicesFilters.stores),
+                filterSearch:(input:any, record:any) =>filterSearch(input, record),
 
             },
             {
@@ -84,6 +101,8 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 align: 'left',
                 className: 'min-width',
                 sorter:  true,
+                filters: filterList(props.invoicesFilters.storages),
+                filterSearch:(input:any, record:any) =>filterSearch(input, record),
             },
             {
                 title: noWrapTitle('Сумма'),
@@ -129,6 +148,8 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 key: 'errors',
                 align: 'left',
                 className: 'min-width',
+                filters: filterList(props.invoicesFilters.errors),
+                filterSearch:(input:any, record:any) =>filterSearch(input, record),
             },
             {
                 title: noWrapTitle('Статус'),
@@ -137,6 +158,8 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 align: 'left',
                 className: 'min-width',
                 sorter:  true,
+                filters: filterList(props.invoicesFilters.statuses),
+                filterSearch:(input:any, record:any) =>filterSearch(input, record),
             },
             {
                 title: noWrapTitle('Номера ПП'),

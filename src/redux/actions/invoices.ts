@@ -1,6 +1,6 @@
 import { InferActionsTypes } from 'redux/store'
 import {
-    IPeriod, IInvoice, IRegister
+    IPeriod, IInvoice, IRegister, IInvoicesFilters
 } from 'types'
 
 export enum INVOICES_ACTIONS {
@@ -21,6 +21,8 @@ export enum INVOICES_ACTIONS {
     SHOW_INVOICE_DATA = 'LKP/INVOICES/SHOW_INVOICE_DATA',
     SHOW_REGISTER_DATA = 'LKP/INVOICES/SHOW_REGISTER_DATA',
     SET_ERRORS_CHK = 'LKP/INVOICES/SET_ERRORS_CHK',
+    SET_INVOICES_FILTERS = 'LKP/INVOICES/SET_INVOICES_FILTERS',
+    SET_INVOICES_FILTERS_LOADING = 'LKP/INVOICES/SET_INVOICES_FILTERS_LOADING',
 }    
 
 export const invoicesActions = {
@@ -102,6 +104,16 @@ export const invoicesActions = {
     setErrorsChk: (payload: boolean) =>
         ({
             type: INVOICES_ACTIONS.SET_ERRORS_CHK,
+            payload,
+        } as const),
+    setInvoicesFiltersLoading: (payload: boolean) =>
+        ({
+            type: INVOICES_ACTIONS.SET_INVOICES_FILTERS_LOADING,
+            payload,
+        } as const),
+    setInvoicesFilters: (payload: IInvoicesFilters) =>
+        ({
+            type: INVOICES_ACTIONS.SET_INVOICES_FILTERS,
             payload,
         } as const),
 }

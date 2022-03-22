@@ -1,5 +1,5 @@
 import {
-    IStateInvoices, DateType, IInvoiceApi, IInvoice, IRegister
+    IStateInvoices, DateType, IInvoice, IRegister, IInvoicesFilters
 } from 'types'
 import moment from 'moment'
 import { InvoicesActionsType, INVOICES_ACTIONS } from 'redux/actions/invoices'
@@ -35,10 +35,11 @@ const initialState: IStateInvoices = {
     loadingRegisters: false,
     loadingRegister: false,
     reLoadRegisters: false,
-    reLoadInvoices: false,
+    reLoadInvoices: true,
     showInvoiceData: false,
     showRegisterData: false,
-    errorsChk: true
+    errorsChk: true,
+    invoicesFilters: {} as IInvoicesFilters
 }
 
 export type InitialStateType = typeof initialState
@@ -117,6 +118,19 @@ export const invoicesReducer = (
             return {
                 ...state,
                 errorsChk: action.payload,
+            }
+        case INVOICES_ACTIONS.SET_INVOICES_FILTERS:
+            return {
+                ...state,
+                invoicesFilters: action.payload,
+            }
+        case INVOICES_ACTIONS.SET_INVOICES_FILTERS_LOADING:
+            return {
+                ...state,
+                invoicesFilters: {
+                    ...state.invoicesFilters,
+                    loading: action.payload
+                },
             }
         default:
             return state

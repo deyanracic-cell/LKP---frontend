@@ -1,11 +1,11 @@
 import { Invoices } from 'components/services/invoice/invoices'
-import { IInvoice, IInvoiceApi, IInvoicesApi } from 'types/invoice'
+import { IInvoice, IInvoiceApi, IInvoicesApi, IInvoicesFiltersApi } from 'types/invoice'
 import React, { useState, useEffect, useCallback } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
 import './styles.css'
 import { objToQueryString, useFetch } from 'hooks'
-import { INVOICE_INVOICES } from 'modules/endpoints'
+import { INVOICE_INVOICES, INVOICE_INVOICES_FILTERS } from 'modules/endpoints'
 import { checkFetchResponse, openNotification } from 'modules/common'
 import { invoicesActions } from 'redux/actions/invoices'
 import moment from 'moment'
@@ -23,9 +23,10 @@ export const InvoicesContainer: React.FC = () => {
         performFetch: invoicesPerformFetch,
     } = useFetch(INVOICE_INVOICES)
 
-    useEffect(() => {
-        refreshTableInvoices(0,10)
-    }, [currentSupplier.id, stateInvoices.period])
+    const {
+        response: invoicesFiltersResponse,
+        performFetch: invoicesFiltersPerformFetch,
+    } = useFetch(INVOICE_INVOICES_FILTERS)
 
     
     const [scroll, setScroll] = useState(10)
@@ -65,12 +66,27 @@ export const InvoicesContainer: React.FC = () => {
 
     useEffect(() => {
         if (stateInvoices.reLoadInvoices) {
-            refreshTableInvoices(0,10)
+            refreshTableInvoices()
             dispatch(invoicesActions.reLoadInvoices(false))
         }
     }, [stateInvoices.reLoadInvoices])
 
-    const refreshTableInvoices = (offset:any, limit:any, params:any = false) => {
+    const refreshTableInvoices = () => {
+        dispatch(invoicesActions.setInvoicesFiltersLoading(true))
+        const queryString = objToQueryString({
+            supplier_id: currentSupplier.id,
+            date_from: stateInvoices.period.startDate.moment.format("YYYY-MM-DD"),
+            date_to: stateInvoices.period.endDate.moment.format("YYYY-MM-DD"),
+            error: stateInvoices.errorsChk,
+        })
+        invoicesFiltersPerformFetch({
+            parameters: ['/?'+queryString]
+        })
+
+        refreshTablePageInvoices(0,10)
+    }
+
+    const refreshTablePageInvoices = (offset:any, limit:any, params:any = false) => {
         if (currentSupplier.id !== '') {
             setLoading(true)
             let query = {
@@ -101,7 +117,7 @@ export const InvoicesContainer: React.FC = () => {
           params.order = { field: sorter.field, dir: sorter.order === 'ascend' ? 'asc' : 'desc' };
         }
       
-        refreshTableInvoices(offset, limit, params);
+        refreshTablePageInvoices(offset, limit, params);
       };
 
     const getRowData = (element:IInvoiceApi) => {           
@@ -142,7 +158,7 @@ export const InvoicesContainer: React.FC = () => {
         if (checkResult.loading) return
         if (checkResult.error) {
             setLoading(false)
-            openNotification('error', 'Ошибка', checkResult.message)
+            openNotification('error', 'Ошибка получения списка Приходных накладных', checkResult.message)
             return
         }
         if (checkResult.data === undefined) return
@@ -151,6 +167,20 @@ export const InvoicesContainer: React.FC = () => {
         setTotalPages(data.totalCount);
         setLoading(false)
     }, [invoicesResponse])
+
+
+    useEffect(() => {
+        const checkResult = checkFetchResponse(invoicesFiltersResponse)
+        if (checkResult.loading) return
+        if (checkResult.error) {
+            dispatch(invoicesActions.setInvoicesFiltersLoading(false))
+            openNotification('error', 'Ошибка получения фильтров', checkResult.message)
+            return
+        }
+        if (checkResult.data === undefined) return
+        let data = checkResult.data as IInvoicesFiltersApi
+        dispatch(invoicesActions.setInvoicesFilters({...data, loading: false}))
+    }, [invoicesFiltersResponse])
     
     const rowOnClick = useCallback((record: IInvoice, rowIndex: number) => {
         setSelectedRowKey(record.key) 
@@ -163,6 +193,7 @@ export const InvoicesContainer: React.FC = () => {
     return (
             <Invoices 
                 invoices={stateInvoices.invoices}
+                invoicesFilters={stateInvoices.invoicesFilters}
                 rowOnClick={rowOnClick}
                 loading={loading}
                 selectedRowKey={selectedRowKey}

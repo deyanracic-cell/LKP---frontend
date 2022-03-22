@@ -81,6 +81,7 @@ export interface IInvoicesProps {
     scroll: number
     totalPages: number
     handleChange: (pagination:any, filters:any, sorter:any) => void 
+    invoicesFilters: IInvoicesFilters
 }
 
 export interface IInvoiceProps {
@@ -145,8 +146,25 @@ export interface IParamsInvoiceFormProps {
     // setCitiesParamsValue: (value: any) => void
     // setCheckShopsValue: (value: any) => void
 }
-
-
+export interface IInvoicesFiltersApi {
+    firms: string[]
+    cities: string[]
+    stores: string[]
+    storeFormats: string[]
+    storages: string[]
+    errors: string[]
+    statuses: string[]
+}
+export interface IInvoicesFilters {
+    loading: boolean
+    firms: string[]
+    cities: string[]
+    stores: string[]
+    storeFormats: string[]
+    storages: string[]
+    errors: string[]
+    statuses: string[]
+}
 
 export interface IStateInvoices {
     period: IPeriod
@@ -164,6 +182,7 @@ export interface IStateInvoices {
     showInvoiceData: boolean
     showRegisterData: boolean
     errorsChk: boolean
+    invoicesFilters: IInvoicesFilters
 }
 
 
