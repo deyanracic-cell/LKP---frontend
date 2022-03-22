@@ -28,9 +28,6 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                 fixed: 'left',
                 // width: 100,
                 render: (arrFormats:string[], record:IScheduleTableConditionsContent) => {
-                    if (record.isCommon){
-                        console.log('gf')
-                    }   
                     return record.isCommon ? <span>ОБЩИЕ УСЛОВИЯ ПОСТАВКИ</span> :<span>
                         {arrFormats.map((i:string) => 
                         <span key={i}>{i} <br/></span>
