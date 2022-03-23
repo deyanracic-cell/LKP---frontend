@@ -35,6 +35,7 @@ export const HeaderContainer: React.FC = () => {
         let value = form.getFieldValue('error')
         dispatch(invoicesActions.setErrorsChk(value))
         dispatch(invoicesActions.reLoadInvoices(true))
+        dispatch(invoicesActions.reLoadRegisters(true))
         setParametersVisible(false)        
     }
 

@@ -22,9 +22,9 @@ export const RegisterContainer: React.FC = () => {
         performFetch: registersPerformFetch,
     } = useFetch(INVOICE_REGISTERS)
 
-    useEffect(() => {
-        refreshTableRegisters()
-    }, [currentSupplier.id, stateInvoices.period])
+    // useEffect(() => {
+    //     refreshTableRegisters()
+    // }, [currentSupplier.id, stateInvoices.period])
     
 
     useEffect(() => {

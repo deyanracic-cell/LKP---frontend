@@ -132,3 +132,7 @@ export function getScrollPaginationTable(classParent: string, idTable: string, c
     }
     return {pagination: pagination, scroll: heightScroll}
 }
+
+export function noWrapTitle(title: string){
+    return <span style={{whiteSpace: "nowrap"}}>{title}</span>
+}

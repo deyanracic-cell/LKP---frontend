@@ -5,6 +5,7 @@ import { message } from 'antd'
 import { INVOICE_INVOICE, INVOICE_REGISTER } from 'modules/endpoints'
 import { invoicesActions, InvoicesActionsType, INVOICES_ACTIONS } from 'redux/actions/invoices'
 import moment from 'moment'
+import { USER_ACTIONS } from 'redux/actions/user'
 
 
 const getTableContent = (element:IInvoiceApi) => {
@@ -99,8 +100,18 @@ function* SetInvoices(action: InvoicesActionsType) {
     }
 }
 
+function* SetReload(action: InvoicesActionsType) {
+    try {
+        yield put(invoicesActions.reLoadInvoices(true))
+        yield put(invoicesActions.reLoadRegisters(true))
+    } catch (error) {
+        message.error(`Ошибка: ${error}`)
+    }
+}
+
 export default function* watchScheduleDelivery() {
     yield takeLatest(INVOICES_ACTIONS.GET_INVOICE_DATA, GetInvoiceData)
     yield takeLatest(INVOICES_ACTIONS.GET_REGISTER_DATA, GetRegisterData)
     yield takeLatest(INVOICES_ACTIONS.SET_INVOICES, SetInvoices)
+    yield takeLatest(USER_ACTIONS.SET_CURRENT_SUPPLIER, SetReload)
 }

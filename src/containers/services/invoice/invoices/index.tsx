@@ -1,5 +1,5 @@
 import { Invoices } from 'components/services/invoice/invoices'
-import { IInvoice, IInvoiceApi, IInvoicesApi, IInvoicesFiltersApi } from 'types/invoice'
+import { IInvoice, IInvoiceApi, IInvoicesApi, IInvoicesFiltersApi, IInvoicesTableFilters } from 'types/invoice'
 import React, { useState, useEffect, useCallback } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
@@ -31,38 +31,9 @@ export const InvoicesContainer: React.FC = () => {
     
     const [scroll, setScroll] = useState(10)
     const [totalPages, setTotalPages] = useState(1);
-    // const [loading, setLoading] = useState(false);
-
-    useEffect(() => {       
-        //т.к. блок с пагинацией отсраивается в самый последний момент, скролл рассчитывается только так 
-        let divCom= document.getElementsByClassName('invoices')[0]
-        let divTbl = document.getElementById('invoice-table')
-        let yDivComm = 0 
-        let tHeaderBottom = 0
-        let yDivPag = 0 
-        // let divTr
-        let divPag
-        if(divCom){
-            if (divTbl) {
-                let tHeader = divTbl.getElementsByClassName("ant-table-thead")[0]
-                // divTr = divTbl.getElementsByClassName('ant-table-row')
-                if (tHeader) {
-                    tHeaderBottom = tHeader.getBoundingClientRect().height
-                }
-                divPag = divCom.getElementsByClassName('ant-table-pagination')[0]
-                if (divPag) {
-                    yDivPag = divPag.getBoundingClientRect().height
-                }
-            }
-            yDivComm = divCom.getBoundingClientRect().height  
-        }
-        let heightScroll = yDivComm-tHeaderBottom-yDivPag-5
-        // if (divTr && divTr?.length) {
-        //     let hTr = divTr[0].clientHeight
-        //     setPageSize(Math.floor((heightScroll) / hTr))
-        // }
-        setScroll(heightScroll)
-    }, [stateInvoices.invoices])
+    const [pageSize, setPageSize] = useState(1);
+    const [filteredValue, setFilteredValue] = useState(null as null | IInvoicesTableFilters);
+    const [sortInfo, setSortInfo] = useState(null as null | any);
 
     useEffect(() => {
         if (stateInvoices.reLoadInvoices) {
@@ -70,6 +41,7 @@ export const InvoicesContainer: React.FC = () => {
             dispatch(invoicesActions.reLoadInvoices(false))
         }
     }, [stateInvoices.reLoadInvoices])
+
 
     const refreshTableInvoices = () => {
         dispatch(invoicesActions.setInvoicesFiltersLoading(true))
@@ -83,10 +55,39 @@ export const InvoicesContainer: React.FC = () => {
             parameters: ['/?'+queryString]
         })
 
-        refreshTablePageInvoices(0,10)
+        let divCom= document.getElementsByClassName('invoices')[0]
+        let divTbl = document.getElementById('invoice-table')
+        let yDivComm = 0 
+        let tHeaderBottom = 0
+        let yDivPag = 0 
+        let divPag
+        if(divCom){
+            if (divTbl) {
+                let tHeader = divTbl.getElementsByClassName("ant-table-thead")[0]
+                if (tHeader) {
+                    tHeaderBottom = tHeader.getBoundingClientRect().height
+                }
+                divPag = divCom.getElementsByClassName('ant-table-pagination')[0]
+                if (divPag) {
+                    yDivPag = divPag.getBoundingClientRect().height
+                }
+                else{
+                    yDivPag = 56
+                }
+            }
+            yDivComm = divCom.getBoundingClientRect().height  
+        }
+        let heightScroll = yDivComm-tHeaderBottom-yDivPag-5
+        let page = Math.floor(heightScroll/39)
+
+        setPageSize(page)
+        setScroll(heightScroll)
+        setFilteredValue(null)
+        setSortInfo(null)
+        refreshTablePageInvoices(0,page, false)
     }
 
-    const refreshTablePageInvoices = (offset:any, limit:any, params:any = false) => {
+    const refreshTablePageInvoices = (offset:any, limit:any, params: {filters: IInvoicesTableFilters, order: {field:string, dir: string} | null} | false) => {
         if (currentSupplier.id !== '') {
             setLoading(true)
             let query = {
@@ -95,28 +96,59 @@ export const InvoicesContainer: React.FC = () => {
                 date_to: stateInvoices.period.endDate.moment.format("YYYY-MM-DD"),
                 error: stateInvoices.errorsChk,
                 offset: offset,
-                limit: limit
+                limit: limit,
             };
             if(params && params.order) {
                 //@ts-ignore
                 query.sort = params.order.field+'+'+params.order.dir;
-              }
+            }
+            if(params && params.filters) {
+                if (params.filters.firm){
+                    //@ts-ignore
+                    query.firms = params.filters.firm.join(',');
+                }
+                if (params.filters.city){
+                    //@ts-ignore
+                    query.cities = params.filters.city.join(',');
+                }
+                if (params.filters.store){
+                    //@ts-ignore
+                    query.stores = params.filters.store.join(',');
+                }
+                if (params.filters.storeFormat){
+                    //@ts-ignore
+                    query.store_formats = params.filters.storeFormat.join(',');
+                }
+                if (params.filters.storage){
+                    //@ts-ignore
+                    query.storages = params.filters.storage.join(';');
+                }
+                if (params.filters.errors){
+                    //@ts-ignore
+                    query.errors = params.filters.errors.join(',');
+                }
+                if (params.filters.status){
+                    //@ts-ignore
+                    query.statuses = params.filters.status.join(',');
+                }
+            }
             const queryString = objToQueryString(query)
             invoicesPerformFetch({
                 parameters: ['/?'+queryString]
             })
         }
     }
-    const handleChange = (pagination:any, filters:any, sorter:any) => {
+    const handleChange = (pagination:any, filters:IInvoicesTableFilters, sorter:any) => {
         const offset = pagination.current * pagination.pageSize - pagination.pageSize;
         const limit = pagination.pageSize;
-        const params = {};
+        setFilteredValue(filters)
+        setSortInfo(sorter)
+        const params = {filters: filters, order: null as {field:string, dir: string} | null};        
       
         if (sorter.hasOwnProperty("column")) {
-            //@ts-ignore
           params.order = { field: sorter.field, dir: sorter.order === 'ascend' ? 'asc' : 'desc' };
         }
-      
+
         refreshTablePageInvoices(offset, limit, params);
       };
 
@@ -200,6 +232,10 @@ export const InvoicesContainer: React.FC = () => {
                 scroll={scroll}
                 totalPages={totalPages}
                 handleChange={handleChange}
+                pageSize={pageSize}
+                setPageSize={setPageSize}
+                filteredValue={filteredValue}
+                sortInfo={sortInfo}
             />
     )
 }

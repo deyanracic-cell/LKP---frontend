@@ -1,5 +1,5 @@
 import { FormInstance } from 'antd'
-import { IPeriod } from './common'
+import { IPeriod, IValue } from './common'
 export interface IInvoiceItem {
     line: number
     productName: string
@@ -82,6 +82,10 @@ export interface IInvoicesProps {
     totalPages: number
     handleChange: (pagination:any, filters:any, sorter:any) => void 
     invoicesFilters: IInvoicesFilters
+    pageSize: number
+    setPageSize: (pageSize: number) => void
+    filteredValue: null|IInvoicesTableFilters
+    sortInfo: null | any
 }
 
 export interface IInvoiceProps {
@@ -147,23 +151,32 @@ export interface IParamsInvoiceFormProps {
     // setCheckShopsValue: (value: any) => void
 }
 export interface IInvoicesFiltersApi {
-    firms: string[]
-    cities: string[]
-    stores: string[]
-    storeFormats: string[]
-    storages: string[]
-    errors: string[]
-    statuses: string[]
+    firms: IValue[]
+    cities: IValue[]
+    stores: IValue[]
+    storeFormats: IValue[]
+    storages: IValue[]
+    errors: IValue[]
+    statuses: IValue[]
 }
 export interface IInvoicesFilters {
     loading: boolean
-    firms: string[]
-    cities: string[]
-    stores: string[]
-    storeFormats: string[]
-    storages: string[]
-    errors: string[]
-    statuses: string[]
+    firms: IValue[]
+    cities: IValue[]
+    stores: IValue[]
+    storeFormats: IValue[]
+    storages: IValue[]
+    errors: IValue[]
+    statuses: IValue[]
+}
+export interface IInvoicesTableFilters {
+    firm: string[] | null
+    city: string[] | null
+    store: string[] | null
+    storeFormat: string[] | null
+    storage: string[] | null
+    errors: string[] | null
+    status: string[] | null
 }
 
 export interface IStateInvoices {
