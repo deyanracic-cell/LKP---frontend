@@ -201,7 +201,7 @@ export const TableScheduleFormContainer: React.FC<ITableScheduleFormContainerPro
                                 return (
                                     <Popover
                                         content={content}
-                                        title="Условия доставки"
+                                        title="Условия поставки"
                                     >
                                         <div className="schedule-td"></div>
                                     </Popover>

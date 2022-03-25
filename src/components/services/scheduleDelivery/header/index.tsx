@@ -12,7 +12,7 @@ export const PageHeaderScheduleDeliveryForm: React.FC<IPageHeaderScheduleDeliver
         <PageHeader
             className="schedule-page-header"
             backIcon={false}
-            title="ДОСТАВКА"
+            title="ПОСТАВКА"
             subTitle={[
                 <Tooltip title="Фильтры" key="filter">
                     <Button
