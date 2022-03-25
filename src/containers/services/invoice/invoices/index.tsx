@@ -1,5 +1,5 @@
 import { Invoices } from 'components/services/invoice/invoices'
-import { IInvoice, IInvoiceApi, IInvoicesApi, IInvoicesFiltersApi, IInvoicesTableFilters } from 'types/invoice'
+import { IInvoice, IInvoiceApi, IInvoicesApi, IInvoicesFiltersApi, IInvoicesTableFilters, IRegisterItemsData } from 'types/invoice'
 import React, { useState, useEffect, useCallback } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
@@ -216,10 +216,36 @@ export const InvoicesContainer: React.FC = () => {
     
     const rowOnClick = useCallback((record: IInvoice, rowIndex: number) => {
         setSelectedRowKey(record.key) 
-        dispatch(invoicesActions.showRegisterData(false))
-        dispatch(invoicesActions.showInvoiceData(true))
-        dispatch(invoicesActions.getInvoiceData(record.id))
-    }, [dispatch])
+        if (stateInvoices.createRegister){
+            //если режим создания реестра - переносим документ
+            let newData = stateInvoices.newRegisterData
+            newData.push({
+                    invoiceId: record.id,
+                    invoiceNumber: record.number,
+                    invoiceDate: record.date,
+                    supplierInvoiceNumber: record.supplierInvoiceNumber,
+                    errors: true 
+                } as IRegisterItemsData)
+            console.log('')    
+            dispatch(invoicesActions.loadNewRegisterData(newData))  
+
+        }
+        else{
+            //режим просмотра ТТН
+            dispatch(invoicesActions.showRegisterData(false))
+            dispatch(invoicesActions.showInvoiceData(true))
+            dispatch(invoicesActions.getInvoiceData(record.id))
+        }
+    }, [dispatch, stateInvoices.createRegister, stateInvoices.newRegisterData])
+    
+    
+    // const rowOnDoubleClick = useCallback((record: IInvoice, rowIndex: number) => {
+    //     if (stateInvoices.createRegister){
+    //         let newData = {...stateInvoices.newRegisterData, record}
+    //         dispatch(invoicesActions.loadNewRegisterData(newData))  
+
+    //     }
+    // }, [dispatch])
     
 
     return (
@@ -236,6 +262,7 @@ export const InvoicesContainer: React.FC = () => {
                 setPageSize={setPageSize}
                 filteredValue={filteredValue}
                 sortInfo={sortInfo}
+                // rowOnDoubleClick={rowOnDoubleClick}
             />
     )
 }

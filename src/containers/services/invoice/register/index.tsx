@@ -87,7 +87,8 @@ export const RegisterContainer: React.FC = () => {
     }, [registersResponse])
     
     const rowOnClick = useCallback((record: IRegister, rowIndex: number) => {
-        setSelectedRowKey(record.key)     
+        setSelectedRowKey(record.key)   
+        dispatch(invoicesActions.createRegister(false))  
         dispatch(invoicesActions.showInvoiceData(false))   
         dispatch(invoicesActions.showRegisterData(true))
         dispatch(invoicesActions.getRegisterData(record.id))
@@ -95,12 +96,9 @@ export const RegisterContainer: React.FC = () => {
     
     const createRegister = useCallback(() => {
         dispatch(invoicesActions.showInvoiceData(false)) 
+        dispatch(invoicesActions.createRegister(true))
         dispatch(invoicesActions.showRegisterData(true))
-        dispatch(invoicesActions.loadRegisterData(null))
-        // setSelectedRowKey(record.key)     
-        // dispatch(invoicesActions.showInvoiceData(false))   
-        // dispatch(invoicesActions.showRegisterData(true))
-        // dispatch(invoicesActions.getRegisterData(record.id))
+        // dispatch(invoicesActions.loadRegisterData(null))
     }, [dispatch])
 
     return (

@@ -39,7 +39,9 @@ const initialState: IStateInvoices = {
     showInvoiceData: false,
     showRegisterData: false,
     errorsChk: true,
-    invoicesFilters: {} as IInvoicesFilters
+    invoicesFilters: {} as IInvoicesFilters,
+    createRegister: false,
+    newRegisterData: [],
 }
 
 export type InitialStateType = typeof initialState
@@ -131,6 +133,16 @@ export const invoicesReducer = (
                     ...state.invoicesFilters,
                     loading: action.payload
                 },
+            }
+        case INVOICES_ACTIONS.LOAD_NEW_REGISTER_DATA:
+            return {
+                ...state,
+                newRegisterData: action.payload,
+            }
+        case INVOICES_ACTIONS.CREATE_REGISTER:
+            return {
+                ...state,
+                createRegister: action.payload,
             }
         default:
             return state

@@ -243,6 +243,7 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 onRow={(record, rowIndex) => {
                     return {
                       onClick: event => {props.rowOnClick(record, rowIndex as number)}, // click row
+                    //   onDoubleClick: event => {props.rowOnDoubleClick(record, rowIndex as number)}, // click row
                     }
                 }}
                 rowClassName={(record, index) =>

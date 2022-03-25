@@ -1,16 +1,19 @@
 import React from 'react'
 import './styles.css'
 import { IRegisterDataComponent } from 'types/invoice'
-import { ConfigProvider, Table } from 'antd'
+import { Button, Col, ConfigProvider, Popconfirm, Row, Space, Table } from 'antd'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 import moment from 'moment'
+import { ReactComponent as PrintIcon } from 'icons/print.svg'
+import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button_ok_white.svg'
+import { ReactComponent as ButtonCancelWhiteIcon } from 'icons/button_cancel_white.svg'
 
 export const RegisterData: React.FC<IRegisterDataComponent> = (props: IRegisterDataComponent) => {
     
     function getColumns() {
         const commonColumns = [
             {
-                title:'РЕЕСТР ПРИХОДНЫХ НАКЛАДНЫХ',
+                title: props.createRegister ? 'СОЗДАНИЕ РЕЕСТРА ПРИХОДНЫХ НАКЛАДНЫХ' : 'РЕЕСТР ПРИХОДНЫХ НАКЛАДНЫХ',
                 className: 'title-register',
                 children: [
                     {
@@ -40,20 +43,6 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (props: IRegisterD
 
         return commonColumns
     }
-
-    // function getHeightScroll() {
-    //     let divCom= document.getElementById('register-data')
-    //     let yDivComm = 0 
-    //     let tHeaderBottom = 0
-    //     if(divCom){
-    //         let tHeader = divCom.getElementsByClassName("ant-table-thead")[0]
-    //         if (tHeader) {
-    //             tHeaderBottom = tHeader.getBoundingClientRect().height
-    //         }
-    //         yDivComm = divCom.getBoundingClientRect().height 
-    //     }
-    //     return yDivComm-tHeaderBottom
-    // } 
     
     const columns = getColumns()
 
@@ -64,12 +53,89 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (props: IRegisterD
                 loading={props.loading}
                 //@ts-ignore
                 columns={columns}
-                dataSource={props.register ? props.register.items : []}
+                dataSource={props.data}
                 bordered
                 size={"small"}
                 pagination={false}
-                // scroll={{ x: 'max-content', }}
-                sticky={true}
+                sticky={true}                
+                rowClassName={(record, index) =>
+                    record.errors ? 'error' : ''
+                }
+                summary={pageData => (
+                    <Table.Summary fixed='bottom'>
+                    <Table.Summary.Row>
+                        <Table.Summary.Cell index={0} colSpan={3} >
+                            <Row justify="start" align="middle">
+                                <Col>
+                                {props.createRegister ? 
+                                <Space align="baseline">
+                                    <Popconfirm
+                                        title="Сохранить реестр приходных накладных?"
+                                        okText="Да"
+                                        cancelText="Отмена"
+                                        // onConfirm={() => {
+                                        //     props.sendSheduleApplication(
+                                        //         record.sdApplicationId
+                                        //     )
+                                        // }}
+                                    >
+                                        <Button 
+                                            className="green"
+                                        >
+                                            <Space align="baseline">
+                                                <ButtonOkWhiteIcon /> Отправить
+                                            </Space>
+                                        </Button>
+                                    </Popconfirm>
+                                    <Popconfirm
+                                        title="Удалить несохраненные данные?"
+                                        okText="Да"
+                                        cancelText="Отмена"
+                                        // onConfirm={() => {
+                                        //     props.sendSheduleApplication(
+                                        //         record.sdApplicationId
+                                        //     )
+                                        // }}
+                                    >
+                                        <Button 
+                                            className="red"
+                                        >
+                                            <Space align="baseline">
+                                                <ButtonCancelWhiteIcon /> Отмена
+                                            </Space>
+                                        </Button>
+                                    </Popconfirm>
+                                    <Popconfirm
+                                        title="Сохранить и отправить на печать реестр приходных накладных?"
+                                        okText="Да"
+                                        cancelText="Отмена"
+                                        // onConfirm={() => {
+                                        //     props.sendSheduleApplication(
+                                        //         record.sdApplicationId
+                                        //     )
+                                        // }}
+                                    >
+                                        <Button className="primary">
+                                            <Space align="baseline">
+                                                <PrintIcon /> Отправить и напечатать
+                                            </Space>
+                                        </Button>
+                                    </Popconfirm>
+                                </Space>
+                                
+                                :
+                                    <Button className="primary">
+                                        <Space align="baseline">
+                                            <PrintIcon /> Напечатать
+                                        </Space>
+                                    </Button>
+                                }
+                                </Col>
+                            </Row>
+                        </Table.Summary.Cell>
+                    </Table.Summary.Row>
+                    </Table.Summary>
+                )}
             />
         </ConfigProvider>
     )

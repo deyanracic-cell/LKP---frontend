@@ -77,6 +77,7 @@ export interface IInvoicesProps {
     invoices: IInvoice[]
     loading: boolean
     rowOnClick: (record: IInvoice, rowIndex: number) => void 
+    // rowOnDoubleClick: (record: IInvoice, rowIndex: number) => void 
     selectedRowKey: string
     scroll: number
     totalPages: number
@@ -130,8 +131,11 @@ export interface IHeaderComponent {
 // }
 
 export interface IRegisterDataComponent {
-    register: IRegister | null
+    // register: IRegister | null
     loading: boolean
+    createRegister: boolean
+    // newRegisterData: IRegisterItemsData[]
+    data: IRegisterItemsData[] | undefined
 }
 
 
@@ -196,6 +200,8 @@ export interface IStateInvoices {
     showRegisterData: boolean
     errorsChk: boolean
     invoicesFilters: IInvoicesFilters
+    createRegister: boolean
+    newRegisterData: IRegisterItemsData[]
 }
 
 

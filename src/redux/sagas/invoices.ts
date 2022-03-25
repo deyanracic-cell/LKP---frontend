@@ -104,6 +104,7 @@ function* SetReload(action: InvoicesActionsType) {
     try {
         yield put(invoicesActions.reLoadInvoices(true))
         yield put(invoicesActions.reLoadRegisters(true))
+        yield put(invoicesActions.loadNewRegisterData([]))
     } catch (error) {
         message.error(`Ошибка: ${error}`)
     }

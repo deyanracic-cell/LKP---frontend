@@ -57,22 +57,8 @@ export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
         return commonColumns
     }
     
-    const columns = getColumns()
-    
+    const columns = getColumns()    
 
-    function getHeightScroll() {
-        let divCom= document.getElementsByClassName('registers')[0]
-        let yDivComm = 0 
-        let tHeaderBottom = 0
-        if(divCom){
-            let tHeader = divCom.getElementsByClassName("ant-table-thead")[0]
-            if (tHeader) {
-                tHeaderBottom = tHeader.getBoundingClientRect().height
-            }
-            yDivComm = divCom.getBoundingClientRect().height  
-        }
-        return yDivComm-tHeaderBottom-16
-    } 
     return (
         <ConfigProvider locale={ruRU}>
             <Table
