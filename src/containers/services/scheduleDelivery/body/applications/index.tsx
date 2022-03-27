@@ -459,6 +459,7 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
             oldFormatCities = getUniqueFormatCities(data.oldData.shopList)
             tableContent.push({
                 key: 0,
+                isCommon: data.oldData.isCommon,
                 name: 'текущие данные',
                 shops: (
                     <Space direction='vertical'>
@@ -513,6 +514,7 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
         }
         tableContent.push({
             key: 1,
+            isCommon: data.newData.isCommon,
             name: 'новые данные',
             shops: differentData(
                 newFormatCities.arrShops,

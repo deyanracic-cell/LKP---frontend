@@ -6,6 +6,7 @@ import { ReactComponent as ScheduleDeliveryIcon } from 'icons/schedule_delivery.
 import { ReactComponent as ScheduleDeliveryIconMini } from 'icons/schedule_delivery_mini.svg'
 import { ReactComponent as DocumentManager } from 'icons/document_manager.svg'
 import { ReactComponent as DocumentManagerMini } from 'icons/document_manager_mini.svg'
+import { ScheduleOutlined } from '@ant-design/icons';
 
 const UndersupplyPage = React.lazy(() => import('pages/undersupply'))
 const PenaltyRegistry = React.lazy(() => import('pages/penaltyRegistry'))
@@ -53,9 +54,9 @@ export const authorizedServices = (roles: string[]) => {
             exact: true,
             path: '/services/scheduleDelivery',
             component: ScheduleDelivery,
-            title: 'График доставки',
+            title: 'График поставки',
             icon: ScheduleDeliveryIcon,
-            icon_mini: ScheduleDeliveryIconMini,
+            icon_mini: ScheduleOutlined,
         })
     }
 

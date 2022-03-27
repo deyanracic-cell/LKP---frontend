@@ -8,6 +8,8 @@ import { useFetch } from 'hooks'
 import { useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
 import { arrWeeksDay } from 'modules/weeksday'
+import moment from 'moment'
+import _ from 'lodash'
 
 
 export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationContainerProps> = (props) => {  
@@ -151,17 +153,18 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
             }
             let arraysHasSameElements 
             //@ts-ignore
-            if(Array.isArray(oldValues[key])){
-                //@ts-ignore
-                arraysHasSameElements  =  oldValues[key].length === values[key].length 
-                //@ts-ignore
-                && oldValues[key].reduce((checks: any[], val: any) =>
-                //@ts-ignore
-                checks.concat(count(oldValues[key], val) === count(values[key], val)), []).every((check: any) => check);
+            let oldValue = oldValues[key]
+            let newValue = values[key]
+            if(Array.isArray(oldValue)){
+                arraysHasSameElements  =  oldValue.length === newValue.length 
+                && oldValue.reduce((checks: any[], val: any) =>
+                checks.concat(count(oldValue, val) === count(newValue, val)), []).every((check: any) => check);
+            }
+            else if (Object.prototype.toString.call(oldValue) === '[object Object]'){
+                arraysHasSameElements = _.isEqual(oldValue, newValue)
             }
             else{
-                //@ts-ignore
-                arraysHasSameElements = oldValues[key] === values[key]
+                arraysHasSameElements = oldValue === newValue
             }
             if (!arraysHasSameElements){
                 bool = true;
@@ -235,7 +238,8 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
                 newData: {...newDataObj},
                 supplierCode: props.currentSupplier.id,
                 sdApplicationId: props.sdApplicationId ? props.sdApplicationId : '',
-                userUuid: currentUser.uuid
+                userUuid: currentUser.uuid,
+                isCommon: props.commonModalMode
             }
     
             addScheduleApplicationPerformFetch({

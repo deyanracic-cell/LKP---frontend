@@ -1,9 +1,9 @@
+import React from 'react'
 import { Card } from 'antd'
 import './styles.css'
 import { authorizedServices, Services } from 'base/router'
 import { NavLink } from 'react-router-dom'
 import { IUser } from 'types'
-import React from 'react'
 
 interface Props {
     user: IUser
@@ -80,7 +80,8 @@ export const ServicesList: React.FC<Props> = (props) => {
                                                     {React.createElement(
                                                         authServices.get(
                                                             Services.scheduleDelivery
-                                                        ).icon
+                                                        ).icon,
+                                                        {className: 'iconAnt'}
                                                     )}
                                                 </NavLink>
                                             </td>

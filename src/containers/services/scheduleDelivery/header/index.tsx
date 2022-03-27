@@ -45,7 +45,7 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<IPageHeaderScheduleDe
             return
         }
         if (checkResult.data === undefined) return
-        downloadExcel(checkResult.data, 'ГрафикДоставки')
+        downloadExcel(checkResult.data, 'ГрафикПоставки')
         dispatch(scheduleDeliveryActions.loading(false))
     }, [excelScheduleDownloadResponse])
 
