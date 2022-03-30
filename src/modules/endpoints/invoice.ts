@@ -4,11 +4,11 @@ export const INVOICE_INVOICES = `${API_VERSION}/invoices/documents/invoices`
 export const INVOICE_INVOICE = `${API_VERSION}/invoices/documents/invoice`
 export const INVOICE_REGISTERS = `${API_VERSION}/invoices/documents/registers`
 export const INVOICE_REGISTER = `${API_VERSION}/invoices/documents/register`
-export const INVOICE_REGISTER_ADD_EDIT = `${API_VERSION}/invoices/documents/registers/post`
-export const INVOICE_REGISTER_DELETE = `${API_VERSION}/invoices/documents/registers/delete`
-export const INVOICE_REGISTER_SEND = `${API_VERSION}/invoices/documents/registers/send`
 export const INVOICE_REGISTER_INFORMATION = `${API_VERSION}/invoices/statistic`
 export const INVOICE_INVOICES_FILTERS = `${API_VERSION}/invoices/filters`
+export const INVOICE_REGISTER_SAVE = `${API_VERSION}/invoices/documents/registers/save`
+export const INVOICE_REGISTER_EDIT = `${API_VERSION}/invoices/documents/registers/edit`
+export const INVOICE_REGISTER_DELETE = `${API_VERSION}/invoices/documents/registers/delete`
 
 export const INVOICE_ENDPOINTS = {
     [INVOICE_INVOICES]: {
@@ -37,20 +37,20 @@ export const INVOICE_ENDPOINTS = {
         method: 'GET',
         parameters: ['id'],
     },
-    [INVOICE_REGISTER_ADD_EDIT]: {
+    [INVOICE_REGISTER_SAVE]: {
         uri: `${API_VERSION}/invoices/documents/registers`,
         method: 'POST',
         parameters: [],
+    },
+    [INVOICE_REGISTER_EDIT]: {
+        uri: `${API_VERSION}/invoices/documents/registers`,
+        method: 'PUT',
+        parameters: ['id'],
     },
     [INVOICE_REGISTER_DELETE]: {
         uri: `${API_VERSION}/invoices/documents/registers`,
         method: 'DELETE',
         parameters: ['id'],
-    },
-    [INVOICE_REGISTER_SEND]: {
-        uri: INVOICE_REGISTER_SEND,
-        method: 'POST',
-        parameters: [],
     },
     [INVOICE_REGISTER_INFORMATION]: {
         uri: INVOICE_REGISTER_INFORMATION,

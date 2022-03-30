@@ -29,6 +29,7 @@ export interface IInvoiceApi {
     storeFormat: string
     storage: string
     errors: string
+    paymentSuspended: boolean
     status: string
     paymentOrders: string
     payer: string
@@ -37,9 +38,10 @@ export interface IInvoiceApi {
 
 export interface IInvoice extends  IInvoiceApi{
     key: string
+    fullDate: string
 }
 
-export interface IRegisterApi {
+export interface IRegisterHeaderApi {
     id: string
     number: string
     date: string
@@ -48,6 +50,10 @@ export interface IRegisterApi {
     numberDocuments: number
     errors: string
     dateStart: string
+    editable: boolean
+}
+
+export interface IRegisterDataApi extends IRegisterHeaderApi{
     items: IRegisterItemsData[]
 }
 
@@ -59,7 +65,7 @@ export interface IRegisterItemsData {
     errors: boolean    
 }
 
-export interface IRegister {
+export interface IRegisterHeader {
     key: string
     id: string
     number: string
@@ -69,8 +75,12 @@ export interface IRegister {
     numberDocuments: number
     errors: string
     dateStart: string
-    items: IRegisterItemsData[]
+    editable: boolean
     percentReady: string
+}
+
+export interface IRegisterData extends  IRegisterHeader{
+    items: IRegisterItemsData[]
 }
 
 export interface IInvoicesProps {
@@ -94,9 +104,9 @@ export interface IInvoiceProps {
     loading: boolean
 }
 export interface IRegistersProps {
-    registers: IRegister[]
+    registers: IRegisterHeader[]
     loading: boolean
-    rowOnClick: (record: IRegister, rowIndex: number) => void 
+    rowOnClick: (record: IRegisterHeader, rowIndex: number) => void 
     selectedRowKey: string
     createRegister: () => void 
 }
@@ -136,6 +146,11 @@ export interface IRegisterDataComponent {
     createRegister: boolean
     // newRegisterData: IRegisterItemsData[]
     data: IRegisterItemsData[] | undefined
+    rowDelClick: (record: IRegisterItemsData) => void
+    cancelRegisterClick: () => void
+    sendRegisterClick: () => void
+    setNeedPrintAfterSave: (needPrintAfterSave: boolean) => void
+    printStateRegisterDataClick: () => void
 }
 
 
@@ -184,14 +199,15 @@ export interface IInvoicesTableFilters {
 }
 
 export interface IStateInvoices {
+    loadingCommon: boolean
     period: IPeriod
     periodRegisters: IPeriod
     loadingInvoices: boolean
     loadingInvoice: boolean
     invoices: IInvoice[]
     invoiceData: IInvoice | null
-    registers: IRegister[]
-    registerData: IRegister | null
+    registers: IRegisterHeader[]
+    registerData: IRegisterData | null
     loadingRegisters: boolean
     loadingRegister: boolean
     reLoadInvoices: boolean
@@ -202,6 +218,22 @@ export interface IStateInvoices {
     invoicesFilters: IInvoicesFilters
     createRegister: boolean
     newRegisterData: IRegisterItemsData[]
+    selectedRowRegistersKey: string
+}
+
+
+export interface IRegisterItemBodyApi {
+    invoiceId: string
+}
+
+export interface IRegisterAddBodyApi {
+    items: IRegisterItemBodyApi[]
+    supplierId: string
+}
+
+export interface IRegisterStatusDataApi {
+    id: string
+    status: string
 }
 
 

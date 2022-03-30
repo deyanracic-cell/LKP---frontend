@@ -3,12 +3,18 @@ import { InvoicesContainer } from 'containers/services/invoice/invoices'
 import { RegisterContainer } from 'containers/services/invoice/register'
 import { LAYOUT_HEIGHT, PADDING_MAIN } from 'const/constants'
 import { HeaderContainer } from 'containers/services/invoice/header'
-import { Col, Row } from 'antd'
+import { Col, Row, Spin } from 'antd'
 import { RegisterDataContainer } from 'containers/services/invoice/registerData'
 import { InvoiceDataContainer } from 'containers/services/invoice/invoice'
+import { useSelector } from 'react-redux'
+import { IRootState } from 'redux/reducers/state'
 
 export default function InvoicePage() {
+    const stateLoadingCommon = useSelector(
+        (state: IRootState) => state.invoices.loadingCommon
+    )
     return (<div id="invoice-content" style={{ padding: PADDING_MAIN, height: LAYOUT_HEIGHT, overflow:"auto"}}> 
+            <Spin size='large' spinning={stateLoadingCommon}>
             <HeaderContainer/>
 
             <Row style={{maxHeight: 'var(--CONTENT_WITHOUT_HEAD_HEIGHT)', height: 'var(--CONTENT_WITHOUT_HEAD_HEIGHT)'}}>
@@ -27,6 +33,7 @@ export default function InvoicePage() {
                     <RegisterContainer />                    
                 </Col> 
             </Row>
+            </Spin>
         </div>
     )
 }

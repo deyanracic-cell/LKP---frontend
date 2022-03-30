@@ -1,12 +1,16 @@
-import { call, put, takeLatest} from 'redux-saga/effects'
+import { call, put, select, takeLatest} from 'redux-saga/effects'
 import api from 'modules/api'
-import {IInvoice, IInvoiceApi, IRegister, IRegisterApi} from 'types'
+import {IInvoice, IInvoiceApi, IRegisterData, IRegisterDataApi, IRegisterHeader, IRegisterItemsData} from 'types'
 import { message } from 'antd'
 import { INVOICE_INVOICE, INVOICE_REGISTER } from 'modules/endpoints'
 import { invoicesActions, InvoicesActionsType, INVOICES_ACTIONS } from 'redux/actions/invoices'
 import moment from 'moment'
 import { USER_ACTIONS } from 'redux/actions/user'
+import { IRootState } from 'redux/reducers/state'
+import { printRegisterData } from 'modules/print/register'
 
+const getInvoices = (state: IRootState) => state.invoices;
+    
 
 const getTableContent = (element:IInvoiceApi) => {
     return {
@@ -54,7 +58,7 @@ function* GetInvoiceData(action: InvoicesActionsType) {
 }
 
 
-const getTableRegisterContent = (element:IRegisterApi) => {
+const getTableRegisterContent = (element:IRegisterDataApi) => {
     return {
         key: element.id,
         id: element.id,
@@ -66,8 +70,26 @@ const getTableRegisterContent = (element:IRegisterApi) => {
         errors: element.errors,
         dateStart: element.dateStart,
         percentReady: Math.round(element.completed / element.numberDocuments * 100) + '%',
+        editable: element.editable,
         items: element.items
-    } as IRegister
+    } as IRegisterData
+}
+
+
+const getTableRegistersHeaderContent = (element:IRegisterDataApi) => {
+    return {
+        key: element.id,
+        id: element.id,
+        number: element.number,
+        date: moment(element.date, moment.ISO_8601).format('DD.MM.YYYY'),
+        status: element.status,
+        completed: element.completed,
+        numberDocuments: element.numberDocuments,
+        errors: element.errors,
+        dateStart: element.dateStart,
+        percentReady: Math.round(element.completed / element.numberDocuments * 100) + '%',
+        editable: element.editable
+    } as IRegisterHeader
 }
 
 const getRegisterData = (payload: any) => {
@@ -110,9 +132,70 @@ function* SetReload(action: InvoicesActionsType) {
     }
 }
 
+function* AddNewRegisterData(action: InvoicesActionsType) {
+    try {
+        yield put(invoicesActions.loadingRegister(true))
+        let newData = action.payload as IRegisterItemsData
+        let store = yield select(getInvoices)
+        if (store.newRegisterData.some((st: IRegisterItemsData) => st.invoiceId === newData.invoiceId)){
+            yield put(invoicesActions.loadingRegister(false))
+            message.error('Документ уже добавлен в реестр')
+            return
+        }
+        let stateNewData = [...store.newRegisterData, newData]
+        yield put(invoicesActions.loadNewRegisterData(stateNewData))
+        yield put(invoicesActions.loadingRegister(false))
+    } catch (error) {
+        yield put(invoicesActions.loadingRegister(false))
+        message.error(`Ошибка: ${error}`)
+    }
+}
+
+function* DelNewRegisterData(action: InvoicesActionsType) {
+    try {
+        yield put(invoicesActions.loadingRegister(true))
+        let newData = action.payload as IRegisterItemsData
+        let store = yield select(getInvoices)
+        let newState = store.newRegisterData.slice().filter((st: IRegisterItemsData) => st.invoiceId !== newData.invoiceId)
+        yield put(invoicesActions.loadNewRegisterData(newState))
+        yield put(invoicesActions.loadingRegister(false))
+    } catch (error) {
+        yield put(invoicesActions.loadingRegister(false))
+        message.error(`Ошибка: ${error}`)
+    }
+}
+
+function* AfterSendNewRegister(action: InvoicesActionsType) {
+    try {        
+        yield put(invoicesActions.loadNewRegisterData([]))
+            
+        const { resultCode, messages, data } = yield call(getRegisterData as any, action.payload.id)        
+        if (resultCode === 1) {
+            message.error('Ошибка при загрузке документов реестра: ' + messages[0], 4)
+            yield put(invoicesActions.loadingRegister(false))
+            return
+        }
+        let registerContent = getTableRegisterContent(data)
+        let registerHeaderContent = getTableRegistersHeaderContent(data)
+        yield put(invoicesActions.loadRegisterData(registerContent))
+
+        yield put(invoicesActions.addRegisters(registerHeaderContent))
+        yield put(invoicesActions.createRegister(false))
+        yield put(invoicesActions.setSelectedRowKeyRegisters(registerHeaderContent.key)) 
+        if (action.payload.needPrintAfterSave){
+            printRegisterData(registerContent.items, registerHeaderContent.number, registerHeaderContent.date)
+        }
+    } catch (error) {
+        message.error(`Ошибка: ${error}`)
+    }
+}
+
 export default function* watchScheduleDelivery() {
     yield takeLatest(INVOICES_ACTIONS.GET_INVOICE_DATA, GetInvoiceData)
     yield takeLatest(INVOICES_ACTIONS.GET_REGISTER_DATA, GetRegisterData)
     yield takeLatest(INVOICES_ACTIONS.SET_INVOICES, SetInvoices)
     yield takeLatest(USER_ACTIONS.SET_CURRENT_SUPPLIER, SetReload)
+    yield takeLatest(INVOICES_ACTIONS.ADD_NEW_REGISTER_DATA, AddNewRegisterData)
+    yield takeLatest(INVOICES_ACTIONS.DEL_NEW_REGISTER_DATA, DelNewRegisterData)
+    yield takeLatest(INVOICES_ACTIONS.AFTER_SEND_NEW_REGISTER, AfterSendNewRegister)
 }

@@ -1,6 +1,6 @@
 import React from 'react'
 import './styles.css'
-import { IRegister, IRegistersProps } from 'types/invoice'
+import { IRegisterHeader, IRegistersProps } from 'types/invoice'
 import { Button, Col, ConfigProvider, Row, Table, Typography } from 'antd'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { getScrollPaginationTable } from 'modules/utils'
@@ -15,25 +15,28 @@ export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
                 dataIndex: 'number',
                 key: 'number',
                 align: 'left',
+                sorter: (a:any, b:any) => a.number.localeCompare(b.number),
             },
             {
                 title: 'Дата', 
                 dataIndex: 'date',
                 key: 'date',
                 align: 'left',
+                sorter: (a:any, b:any) => a.date.localeCompare(b.date),
             },
             {
                 title: 'Статус',
                 dataIndex: 'status',
                 key: 'status',
                 align: 'left',
+                sorter: (a:any, b:any) => a.status.localeCompare(b.status),
             },
             {
                 title: 'Отработано',
                 dataIndex: 'completed',
                 key: 'completed',
                 align: 'left',
-                render: (completed: number, record: IRegister) => {
+                render: (completed: number, record: IRegisterHeader) => {
                     return <span>{completed} из {record.numberDocuments}</span>
                 }
             },
@@ -48,7 +51,7 @@ export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
                 dataIndex: 'errors',
                 key: 'errors',
                 align: 'left',
-                render: (errors: boolean, record: IRegister) => {
+                render: (errors: boolean, record: IRegisterHeader) => {
                     return errors ? <Text type="danger">Да</Text> : '' 
                 }
             }

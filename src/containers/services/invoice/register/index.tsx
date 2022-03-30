@@ -1,13 +1,13 @@
 import { Register } from 'components/services/invoice/register'
-import { IRegister, IRegisterApi } from 'types/invoice'
-import React, { useState, useEffect, Fragment, useCallback } from 'react'
+import { IRegisterHeader, IRegisterHeaderApi } from 'types/invoice'
+import React, { useEffect, Fragment, useCallback } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
-import './styles.css'
 import { INVOICE_REGISTERS } from 'modules/endpoints'
 import { objToQueryString, useFetch } from 'hooks'
 import { checkFetchResponse, openNotification } from 'modules/common'
 import { invoicesActions } from 'redux/actions/invoices'
+import scrollIntoView from 'scroll-into-view'
 import moment from 'moment'
 
 export const RegisterContainer: React.FC = () => {
@@ -15,17 +15,10 @@ export const RegisterContainer: React.FC = () => {
     const currentSupplier = useSelector((state: IRootState) => state.user.currentSupplier)
     const stateInvoices = useSelector((state: IRootState) => state.invoices)
     
-    const [selectedRowKey, setSelectedRowKey] = useState('None')
-
     const {
         response: registersResponse,
         performFetch: registersPerformFetch,
-    } = useFetch(INVOICE_REGISTERS)
-
-    // useEffect(() => {
-    //     refreshTableRegisters()
-    // }, [currentSupplier.id, stateInvoices.period])
-    
+    } = useFetch(INVOICE_REGISTERS)    
 
     useEffect(() => {
         if (stateInvoices.reLoadRegisters) {
@@ -33,6 +26,22 @@ export const RegisterContainer: React.FC = () => {
             dispatch(invoicesActions.reLoadRegisters(false))
         }
     }, [stateInvoices.reLoadRegisters])
+
+    useEffect(() => {        
+        let scrollElement, top
+        scrollElement = document
+            .getElementById('register-list')
+            ?.querySelectorAll(
+                "[data-row-key='" + stateInvoices.selectedRowRegistersKey + "']"
+            )[0]
+        top = 0.5
+        //@ts-ignore
+        scrollIntoView(scrollElement, {
+            align: {
+                top: top,
+            },
+        })
+    }, [stateInvoices.selectedRowRegistersKey])
 
     const refreshTableRegisters = () => {
         if (currentSupplier.id !== '') {
@@ -48,7 +57,7 @@ export const RegisterContainer: React.FC = () => {
         }
     }
 
-    const getRowData = (element:IRegisterApi) => {           
+    const getRowData = (element:IRegisterHeaderApi) => {           
         return {
                 key: element.id,
                 id: element.id,
@@ -60,13 +69,14 @@ export const RegisterContainer: React.FC = () => {
                 errors: element.errors,
                 dateStart: element.dateStart,
                 percentReady: Math.round(element.completed / element.numberDocuments * 100) + '%',
-                items: element.items
-            } as IRegister
+                editable: element.editable,
+                // items: element.items
+            } as IRegisterHeader
     }
 
-    const getTableContent = (data:IRegisterApi[]) => {
-        let tableContent: IRegister[] =[]
-        data.forEach((element: IRegisterApi, index) => {   
+    const getTableContent = (data:IRegisterHeaderApi[]) => {
+        let tableContent: IRegisterHeader[] =[]
+        data.forEach((element: IRegisterHeaderApi, index) => {   
             tableContent.push(getRowData(element))
         })
         return tableContent
@@ -82,12 +92,12 @@ export const RegisterContainer: React.FC = () => {
             return
         }
         if (checkResult.data === undefined) return
-        dispatch(invoicesActions.setRegisters(getTableContent(checkResult.data as IRegisterApi[])))
+        dispatch(invoicesActions.setRegisters(getTableContent(checkResult.data as IRegisterHeaderApi[])))
         dispatch(invoicesActions.loadingRegisters(false))
     }, [registersResponse])
     
-    const rowOnClick = useCallback((record: IRegister, rowIndex: number) => {
-        setSelectedRowKey(record.key)   
+    const rowOnClick = useCallback((record: IRegisterHeader, rowIndex: number) => {
+        dispatch(invoicesActions.setSelectedRowKeyRegisters(record.key)) 
         dispatch(invoicesActions.createRegister(false))  
         dispatch(invoicesActions.showInvoiceData(false))   
         dispatch(invoicesActions.showRegisterData(true))
@@ -107,7 +117,7 @@ export const RegisterContainer: React.FC = () => {
                     registers={stateInvoices.registers} 
                     loading={stateInvoices.loadingRegisters} 
                     rowOnClick={rowOnClick}
-                    selectedRowKey={selectedRowKey}
+                    selectedRowKey={stateInvoices.selectedRowRegistersKey}
                     createRegister={createRegister}
                 />
             </Fragment>

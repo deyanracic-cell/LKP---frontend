@@ -1,11 +1,12 @@
 import {
-    IStateInvoices, DateType, IInvoice, IRegister, IInvoicesFilters
+    IStateInvoices, DateType, IInvoice, IRegisterHeader, IInvoicesFilters
 } from 'types'
 import moment from 'moment'
 import { InvoicesActionsType, INVOICES_ACTIONS } from 'redux/actions/invoices'
 
 
 const initialState: IStateInvoices = {
+    loadingCommon: false,
     period: {
         startDate: {
             moment: moment().add(-1, 'month'),
@@ -30,11 +31,11 @@ const initialState: IStateInvoices = {
     invoiceData: null,
     loadingInvoices: false,
     loadingInvoice: false,
-    registers: [] as IRegister[],
+    registers: [] as IRegisterHeader[],
     registerData: null,
     loadingRegisters: false,
     loadingRegister: false,
-    reLoadRegisters: false,
+    reLoadRegisters: true,
     reLoadInvoices: true,
     showInvoiceData: false,
     showRegisterData: false,
@@ -42,6 +43,7 @@ const initialState: IStateInvoices = {
     invoicesFilters: {} as IInvoicesFilters,
     createRegister: false,
     newRegisterData: [],
+    selectedRowRegistersKey: ''
 }
 
 export type InitialStateType = typeof initialState
@@ -60,6 +62,11 @@ export const invoicesReducer = (
             return {
                 ...state,
                 loadingInvoices: action.payload,
+            }
+        case INVOICES_ACTIONS.LOADING_COMMON:
+            return {
+                ...state,
+                loadingCommon: action.payload,
             }
         case INVOICES_ACTIONS.LOADING_INVOICE:
             return {
@@ -80,6 +87,11 @@ export const invoicesReducer = (
             return {
                 ...state,
                 registers: action.payload,
+            }
+        case INVOICES_ACTIONS.ADD_REGISTERS:
+            return {
+                ...state,
+                registers: [...state.registers, action.payload],
             }
         case INVOICES_ACTIONS.LOAD_REGISTER_DATA:
             return {
@@ -143,6 +155,11 @@ export const invoicesReducer = (
             return {
                 ...state,
                 createRegister: action.payload,
+            }
+        case INVOICES_ACTIONS.SELECTED_ROW_KEY_REGISTERS:
+            return {
+                ...state,
+                selectedRowRegistersKey: action.payload,
             }
         default:
             return state

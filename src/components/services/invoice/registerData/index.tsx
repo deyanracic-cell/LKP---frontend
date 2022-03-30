@@ -1,10 +1,11 @@
 import React from 'react'
 import './styles.css'
-import { IRegisterDataComponent } from 'types/invoice'
+import { IRegisterDataComponent, IRegisterItemsData } from 'types/invoice'
 import { Button, Col, ConfigProvider, Popconfirm, Row, Space, Table } from 'antd'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 import moment from 'moment'
 import { ReactComponent as PrintIcon } from 'icons/print.svg'
+import { ReactComponent as DeleteIcon } from 'icons/delete.svg'
 import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button_ok_white.svg'
 import { ReactComponent as ButtonCancelWhiteIcon } from 'icons/button_cancel_white.svg'
 
@@ -36,6 +37,35 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (props: IRegisterD
                         dataIndex: 'supplierInvoiceNumber',
                         key: 'supplierInvoiceNumber',
                         align: 'left',
+                        onCell: (record:IRegisterItemsData) => ({
+                          colSpan: props.createRegister ? 1: 2,
+                        }),
+                    },
+                    {
+                        title: '',
+                        dataIndex: 'invoiceId',
+                        key: 'invoiceId',
+                        align: 'center',
+                        width: 50,
+                        onCell: (record:IRegisterItemsData) => ({
+                          colSpan: props.createRegister ? 1: 0,
+                        }),
+                        render: (invoiceId: string, record: IRegisterItemsData) => {
+                            return <Popconfirm
+                                title="Удалить документ из реестра?"
+                                okText="Да"
+                                cancelText="Отмена"
+                                onConfirm={() => {
+                                    props.rowDelClick(record)
+                                }}
+                            >
+                                <Button 
+                                    className="button-action"
+                                    icon={<DeleteIcon />}
+                                    ghost={true}
+                                />
+                            </Popconfirm>
+                        }
                     }
                 ]
             }
@@ -64,7 +94,7 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (props: IRegisterD
                 summary={pageData => (
                     <Table.Summary fixed='bottom'>
                     <Table.Summary.Row>
-                        <Table.Summary.Cell index={0} colSpan={3} >
+                        <Table.Summary.Cell index={0} colSpan={4} >
                             <Row justify="start" align="middle">
                                 <Col>
                                 {props.createRegister ? 
@@ -73,11 +103,9 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (props: IRegisterD
                                         title="Сохранить реестр приходных накладных?"
                                         okText="Да"
                                         cancelText="Отмена"
-                                        // onConfirm={() => {
-                                        //     props.sendSheduleApplication(
-                                        //         record.sdApplicationId
-                                        //     )
-                                        // }}
+                                        onConfirm={() => {
+                                            props.sendRegisterClick()
+                                        }}
                                     >
                                         <Button 
                                             className="green"
@@ -91,11 +119,9 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (props: IRegisterD
                                         title="Удалить несохраненные данные?"
                                         okText="Да"
                                         cancelText="Отмена"
-                                        // onConfirm={() => {
-                                        //     props.sendSheduleApplication(
-                                        //         record.sdApplicationId
-                                        //     )
-                                        // }}
+                                        onConfirm={() => {
+                                            props.cancelRegisterClick()
+                                        }}
                                     >
                                         <Button 
                                             className="red"
@@ -109,11 +135,10 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (props: IRegisterD
                                         title="Сохранить и отправить на печать реестр приходных накладных?"
                                         okText="Да"
                                         cancelText="Отмена"
-                                        // onConfirm={() => {
-                                        //     props.sendSheduleApplication(
-                                        //         record.sdApplicationId
-                                        //     )
-                                        // }}
+                                        onConfirm={() => {
+                                            props.setNeedPrintAfterSave(true)
+                                            props.sendRegisterClick()
+                                        }}
                                     >
                                         <Button className="primary">
                                             <Space align="baseline">
@@ -124,7 +149,11 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (props: IRegisterD
                                 </Space>
                                 
                                 :
-                                    <Button className="primary">
+                                    <Button className="primary" 
+                                        onClick={() => {
+                                            props.printStateRegisterDataClick()
+                                        }}
+                                    >
                                         <Space align="baseline">
                                             <PrintIcon /> Напечатать
                                         </Space>

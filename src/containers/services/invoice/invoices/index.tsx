@@ -3,12 +3,12 @@ import { IInvoice, IInvoiceApi, IInvoicesApi, IInvoicesFiltersApi, IInvoicesTabl
 import React, { useState, useEffect, useCallback } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
-import './styles.css'
 import { objToQueryString, useFetch } from 'hooks'
 import { INVOICE_INVOICES, INVOICE_INVOICES_FILTERS } from 'modules/endpoints'
 import { checkFetchResponse, openNotification } from 'modules/common'
 import { invoicesActions } from 'redux/actions/invoices'
 import moment from 'moment'
+import { message } from 'antd'
 
 export const InvoicesContainer: React.FC = () => {
     const dispatch = useDispatch()
@@ -158,6 +158,7 @@ export const InvoicesContainer: React.FC = () => {
                 id: element.id,
                 number: element.number,
                 date: moment(element.date, moment.ISO_8601).format('DD.MM.YYYY'),
+                fullDate: element.date,
                 sum: element.sum,
                 vatAmount: element.vatAmount,
                 supplierInvoiceNumber: element.supplierInvoiceNumber,
@@ -172,6 +173,7 @@ export const InvoicesContainer: React.FC = () => {
                 errors: element.errors,
                 status: element.status,
                 paymentOrders: element.paymentOrders,
+                paymentSuspended: element.paymentSuspended,
                 payer: element.payer,
                 items: element.items} as IInvoice
     }
@@ -218,16 +220,20 @@ export const InvoicesContainer: React.FC = () => {
         setSelectedRowKey(record.key) 
         if (stateInvoices.createRegister){
             //если режим создания реестра - переносим документ
-            let newData = stateInvoices.newRegisterData
-            newData.push({
+            if (!record.paymentSuspended){
+                message.error('Документ без ошибок в реестр добавить нельзя!');
+                return false;
+            }
+            let newData = {
                     invoiceId: record.id,
                     invoiceNumber: record.number,
-                    invoiceDate: record.date,
+                    invoiceDate: record.fullDate,
                     supplierInvoiceNumber: record.supplierInvoiceNumber,
-                    errors: true 
-                } as IRegisterItemsData)
-            console.log('')    
-            dispatch(invoicesActions.loadNewRegisterData(newData))  
+                    //проверяем все документы чтоб с ошибкой, но чтоб красным не подсвечивались в таблице 
+                    errors: false
+                    // errors: record.paymentSuspended 
+                } as IRegisterItemsData  
+            dispatch(invoicesActions.addNewRegisterData(newData))  
 
         }
         else{
