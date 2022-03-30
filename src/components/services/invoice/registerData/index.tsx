@@ -104,7 +104,7 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (props: IRegisterD
                                         okText="Да"
                                         cancelText="Отмена"
                                         onConfirm={() => {
-                                            props.sendRegisterClick()
+                                            props.sendNewRegisterClick()
                                         }}
                                     >
                                         <Button 
@@ -137,7 +137,7 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (props: IRegisterD
                                         cancelText="Отмена"
                                         onConfirm={() => {
                                             props.setNeedPrintAfterSave(true)
-                                            props.sendRegisterClick()
+                                            props.sendNewRegisterClick()
                                         }}
                                     >
                                         <Button className="primary">

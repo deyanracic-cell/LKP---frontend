@@ -50,7 +50,7 @@ export const RegisterDataContainer: React.FC = () => {
         printRegisterData(stateInvoices.registerData.items, stateInvoices.registerData.number, stateInvoices.registerData.date)
     }
     
-    const sendRegisterClick = () => {
+    const sendNewRegisterClick = () => {
         try {
             if (stateInvoices.newRegisterData.length === 0){
                 message.error('Список документов пуст!')
@@ -102,7 +102,7 @@ export const RegisterDataContainer: React.FC = () => {
                     data={data}
                     rowDelClick={rowDelClick}
                     cancelRegisterClick={cancelRegisterClick}
-                    sendRegisterClick={sendRegisterClick}
+                    sendNewRegisterClick={sendNewRegisterClick}
                     printStateRegisterDataClick={printStateRegisterDataClick}
                     setNeedPrintAfterSave={setNeedPrintAfterSave}
                 />

@@ -148,7 +148,7 @@ export interface IRegisterDataComponent {
     data: IRegisterItemsData[] | undefined
     rowDelClick: (record: IRegisterItemsData) => void
     cancelRegisterClick: () => void
-    sendRegisterClick: () => void
+    sendNewRegisterClick: () => void
     setNeedPrintAfterSave: (needPrintAfterSave: boolean) => void
     printStateRegisterDataClick: () => void
 }
