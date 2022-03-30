@@ -106,8 +106,14 @@ function* GetRegisterData(action: InvoicesActionsType) {
             yield put(invoicesActions.loadingRegister(false))
             return
         }
-        yield put(invoicesActions.loadRegisterData(getTableRegisterContent(data)))
+        let content = getTableRegisterContent(data)
+        yield put(invoicesActions.loadRegisterData(content))
         yield put(invoicesActions.loadingRegister(false))
+        yield put(invoicesActions.editRegister(content.editable))
+        if(content.editable){
+            //если реестр можно редактировать, то загружаем в стейт для редактирования
+            yield put(invoicesActions.loadNewRegisterData(content.items))
+        }
     } catch (error) {
         message.error(`Ошибка: ${error}`)
         yield put(invoicesActions.loadingRegister(false))
@@ -185,6 +191,32 @@ function* AfterSendNewRegister(action: InvoicesActionsType) {
         if (action.payload.needPrintAfterSave){
             printRegisterData(registerContent.items, registerHeaderContent.number, registerHeaderContent.date)
         }
+        message.success('Данные реестра сохранены!')
+    } catch (error) {
+        message.error(`Ошибка: ${error}`)
+    }
+}
+
+function* AfterSendChgRegister(action: InvoicesActionsType) {
+    try {                    
+        const { resultCode, messages, data } = yield call(getRegisterData as any, action.payload)        
+        if (resultCode === 1) {
+            message.error('Ошибка при загрузке документов реестра: ' + messages[0], 4)
+            yield put(invoicesActions.loadingRegister(false))
+            return
+        }
+        let registerContent = getTableRegisterContent(data)
+        let registerHeaderContent = getTableRegistersHeaderContent(data)
+        yield put(invoicesActions.loadRegisterData(registerContent))
+        yield put(invoicesActions.editRegister(registerHeaderContent.editable))
+
+        let store = yield select(getInvoices)
+        let stateNewRegisters = store.registers.map((st: IRegisterHeader) => {
+            return st.id === registerHeaderContent.id ? registerHeaderContent : st
+        })
+
+        yield put(invoicesActions.setRegisters(stateNewRegisters))
+        message.success('Данные реестра сохранены!')
     } catch (error) {
         message.error(`Ошибка: ${error}`)
     }
@@ -198,4 +230,5 @@ export default function* watchScheduleDelivery() {
     yield takeLatest(INVOICES_ACTIONS.ADD_NEW_REGISTER_DATA, AddNewRegisterData)
     yield takeLatest(INVOICES_ACTIONS.DEL_NEW_REGISTER_DATA, DelNewRegisterData)
     yield takeLatest(INVOICES_ACTIONS.AFTER_SEND_NEW_REGISTER, AfterSendNewRegister)
+    yield takeLatest(INVOICES_ACTIONS.AFTER_SEND_CHG_REGISTER, AfterSendChgRegister)
 }

@@ -2,10 +2,10 @@ import React, { Fragment, useCallback, useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
 import { RegisterData } from 'components/services/invoice/registerData'
-import { IRegisterAddBodyApi, IRegisterItemsData, IRegisterStatusDataApi } from 'types'
+import { IRegisterAddBodyApi, IRegisterChgBodyApi, IRegisterItemsData, IRegisterStatusDataApi } from 'types'
 import { invoicesActions } from 'redux/actions/invoices'
 import { useFetch } from 'hooks'
-import {  INVOICE_REGISTER_SAVE } from 'modules/endpoints'
+import {  INVOICE_REGISTER_EDIT, INVOICE_REGISTER_SAVE } from 'modules/endpoints'
 import { message } from 'antd'
 import { checkFetchResponse } from 'modules/common'
 import { printRegisterData } from 'modules/print/register'
@@ -22,15 +22,20 @@ export const RegisterDataContainer: React.FC = () => {
         performFetch: saveRegisterPerformFetch,
     } = useFetch(INVOICE_REGISTER_SAVE)
 
+    const {
+        response: saveChgRegisterResponse,
+        performFetch: saveChgRegisterPerformFetch,
+    } = useFetch(INVOICE_REGISTER_EDIT)
+
     useEffect(() => {
-        if(stateInvoices.createRegister){
+        if(stateInvoices.createRegister || stateInvoices.editRegister){
             setData(stateInvoices.newRegisterData.length > 0 ? stateInvoices.newRegisterData : undefined)
         }
         else{
             setData(stateInvoices.registerData ? stateInvoices.registerData.items : undefined)
         }
 
-    }, [stateInvoices.createRegister, stateInvoices.newRegisterData, stateInvoices.registerData])
+    }, [stateInvoices.createRegister, stateInvoices.editRegister, stateInvoices.newRegisterData, stateInvoices.registerData])
     
     const rowDelClick = useCallback((record: IRegisterItemsData) => {
         dispatch(invoicesActions.delNewRegisterData(record))
@@ -41,6 +46,11 @@ export const RegisterDataContainer: React.FC = () => {
         dispatch(invoicesActions.showRegisterData(false))
         dispatch(invoicesActions.createRegister(false))
     }, [dispatch])
+    
+    const cancelChgRegisterClick = useCallback(() => {
+        dispatch(invoicesActions.getRegisterData(stateInvoices.registerData?.id))
+    }, [dispatch, stateInvoices.registerData?.id])
+    
     
     const printStateRegisterDataClick = () => {
         if (!stateInvoices.registerData){
@@ -92,12 +102,56 @@ export const RegisterDataContainer: React.FC = () => {
         dispatch(invoicesActions.afterSendNewRegister({id: data.id, needPrintAfterSave: needPrintAfterSave}))
         dispatch(invoicesActions.loadingCommon(false))
     }, [dispatch, saveRegisterResponse])
+    
+    const sendChgRegisterClick = () => {
+        try {
+            if (stateInvoices.newRegisterData.length === 0){
+                message.error('Список документов пуст!')
+                return;
+            }
+            dispatch(invoicesActions.loadingCommon(true))
+            let data: IRegisterChgBodyApi = {
+                items: stateInvoices.newRegisterData.map((i: IRegisterItemsData) => ({invoiceId: i.invoiceId}))
+            }
+
+            saveChgRegisterPerformFetch({
+                //@ts-ignore
+                parameters: [stateInvoices.registerData?.id],
+                data: {
+                    body: data,
+                },
+            })
+        } catch (error: any) {
+            dispatch(invoicesActions.loadingCommon(false))
+            if (error && 'message' in error)
+                message.error(
+                    'Ошибка при редактировании реестра: ' + error.message,
+                    4
+                )
+        }
+
+    }
+
+    useEffect(() => {
+        const checkResult = checkFetchResponse(saveChgRegisterResponse)
+        if (checkResult.loading) return
+        if (checkResult.error) {
+            dispatch(invoicesActions.loadingCommon(false))
+            message.error('Ошибка при редактировании реестра:' + checkResult.message)
+            return
+        }
+        if (checkResult.data === undefined) return
+        let data = checkResult.data as IRegisterStatusDataApi            
+        dispatch(invoicesActions.afterSendChgRegister(data.id))
+        dispatch(invoicesActions.loadingCommon(false))
+    }, [dispatch, saveChgRegisterResponse])
 
     return (
         <Fragment>
             {stateInvoices.showRegisterData  && (
                 <RegisterData 
                     createRegister={stateInvoices.createRegister}
+                    editRegister={stateInvoices.editRegister}
                     loading={stateInvoices.loadingRegister}
                     data={data}
                     rowDelClick={rowDelClick}
@@ -105,6 +159,8 @@ export const RegisterDataContainer: React.FC = () => {
                     sendNewRegisterClick={sendNewRegisterClick}
                     printStateRegisterDataClick={printStateRegisterDataClick}
                     setNeedPrintAfterSave={setNeedPrintAfterSave}
+                    cancelChgRegisterClick={cancelChgRegisterClick}
+                    sendChgRegisterClick={sendChgRegisterClick}
                 />
             )}
         </Fragment>

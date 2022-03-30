@@ -26,11 +26,13 @@ export enum INVOICES_ACTIONS {
     SET_INVOICES_FILTERS = 'LKP/INVOICES/SET_INVOICES_FILTERS',
     SET_INVOICES_FILTERS_LOADING = 'LKP/INVOICES/SET_INVOICES_FILTERS_LOADING',
     CREATE_REGISTER = 'LKP/INVOICES/CREATE_REGISTER',
+    EDIT_REGISTER = 'LKP/INVOICES/EDIT_REGISTER',
     LOAD_NEW_REGISTER_DATA = 'LKP/INVOICES/LOAD_NEW_REGISTER_DATA',
     ADD_NEW_REGISTER_DATA = 'LKP/INVOICES/ADD_NEW_REGISTER_DATA',
     DEL_NEW_REGISTER_DATA = 'LKP/INVOICES/DEL_NEW_REGISTER_DATA',
     AFTER_SEND_NEW_REGISTER = 'LKP/INVOICES/AFTER_SEND_NEW_REGISTER',
     SELECTED_ROW_KEY_REGISTERS = 'LKP/INVOICES/SELECTED_ROW_KEY_REGISTERS',
+    AFTER_SEND_CHG_REGISTER = 'LKP/INVOICES/AFTER_SEND_CHG_REGISTER',
 }    
 
 export const invoicesActions = {
@@ -154,6 +156,11 @@ export const invoicesActions = {
             type: INVOICES_ACTIONS.CREATE_REGISTER,
             payload,
         } as const),
+    editRegister: (payload: boolean) =>
+        ({
+            type: INVOICES_ACTIONS.EDIT_REGISTER,
+            payload,
+        } as const),
     afterSendNewRegister: (payload: {id: string, needPrintAfterSave: boolean}) =>
         ({
             type: INVOICES_ACTIONS.AFTER_SEND_NEW_REGISTER,
@@ -162,6 +169,11 @@ export const invoicesActions = {
     setSelectedRowKeyRegisters: (payload: string) =>
     ({
         type: INVOICES_ACTIONS.SELECTED_ROW_KEY_REGISTERS,
+        payload,
+    } as const),
+    afterSendChgRegister: (payload: string) =>
+    ({
+        type: INVOICES_ACTIONS.AFTER_SEND_CHG_REGISTER,
         payload,
     } as const),
 }

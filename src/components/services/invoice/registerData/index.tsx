@@ -38,7 +38,7 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (props: IRegisterD
                         key: 'supplierInvoiceNumber',
                         align: 'left',
                         onCell: (record:IRegisterItemsData) => ({
-                          colSpan: props.createRegister ? 1: 2,
+                          colSpan: props.createRegister || props.editRegister ? 1: 2,
                         }),
                     },
                     {
@@ -48,7 +48,7 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (props: IRegisterD
                         align: 'center',
                         width: 50,
                         onCell: (record:IRegisterItemsData) => ({
-                          colSpan: props.createRegister ? 1: 0,
+                          colSpan: props.createRegister || props.editRegister ? 1: 0,
                         }),
                         render: (invoiceId: string, record: IRegisterItemsData) => {
                             return <Popconfirm
@@ -149,15 +149,61 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (props: IRegisterD
                                 </Space>
                                 
                                 :
-                                    <Button className="primary" 
-                                        onClick={() => {
-                                            props.printStateRegisterDataClick()
-                                        }}
-                                    >
-                                        <Space align="baseline">
-                                            <PrintIcon /> Напечатать
-                                        </Space>
-                                    </Button>
+                                    props.editRegister ?
+                                    <Space align="baseline">
+                                        <Popconfirm
+                                            title="Сохранить реестр приходных накладных?"
+                                            okText="Да"
+                                            cancelText="Отмена"
+                                            onConfirm={() => {
+                                                props.sendChgRegisterClick()
+                                            }}
+                                        >
+                                            <Button 
+                                                className="green"
+                                            >
+                                                <Space align="baseline">
+                                                    <ButtonOkWhiteIcon /> Сохранить
+                                                </Space>
+                                            </Button>
+                                        </Popconfirm>
+                                        <Button className="primary" 
+                                            onClick={() => {
+                                                props.printStateRegisterDataClick()
+                                            }}
+                                        >
+                                            <Space align="baseline">
+                                                <PrintIcon /> Напечатать
+                                            </Space>
+                                        </Button>
+                                        <Popconfirm
+                                            title="Отменить изменения в реестре?"
+                                            okText="Да"
+                                            cancelText="Отмена"
+                                            onConfirm={() => {
+                                                props.cancelChgRegisterClick()
+                                            }}
+                                        >
+                                            <Button 
+                                                className="red"
+                                            >
+                                                <Space align="baseline">
+                                                    <ButtonCancelWhiteIcon /> Отмена
+                                                </Space>
+                                            </Button>
+                                        </Popconfirm>
+                                    </Space>
+                                    :
+                                        <Button className="primary" 
+                                            onClick={() => {
+                                                props.printStateRegisterDataClick()
+                                            }}
+                                        >
+                                            <Space align="baseline">
+                                                <PrintIcon /> Напечатать
+                                            </Space>
+                                        </Button>
+
                                 }
                                 </Col>
                             </Row>

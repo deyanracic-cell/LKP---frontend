@@ -144,6 +144,7 @@ export interface IRegisterDataComponent {
     // register: IRegister | null
     loading: boolean
     createRegister: boolean
+    editRegister: boolean
     // newRegisterData: IRegisterItemsData[]
     data: IRegisterItemsData[] | undefined
     rowDelClick: (record: IRegisterItemsData) => void
@@ -151,6 +152,8 @@ export interface IRegisterDataComponent {
     sendNewRegisterClick: () => void
     setNeedPrintAfterSave: (needPrintAfterSave: boolean) => void
     printStateRegisterDataClick: () => void
+    cancelChgRegisterClick: () => void
+    sendChgRegisterClick: () => void
 }
 
 
@@ -217,6 +220,7 @@ export interface IStateInvoices {
     errorsChk: boolean
     invoicesFilters: IInvoicesFilters
     createRegister: boolean
+    editRegister: boolean
     newRegisterData: IRegisterItemsData[]
     selectedRowRegistersKey: string
 }
@@ -229,6 +233,10 @@ export interface IRegisterItemBodyApi {
 export interface IRegisterAddBodyApi {
     items: IRegisterItemBodyApi[]
     supplierId: string
+}
+
+export interface IRegisterChgBodyApi {
+    items: IRegisterItemBodyApi[]
 }
 
 export interface IRegisterStatusDataApi {

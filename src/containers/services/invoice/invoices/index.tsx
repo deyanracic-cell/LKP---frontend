@@ -218,7 +218,7 @@ export const InvoicesContainer: React.FC = () => {
     
     const rowOnClick = useCallback((record: IInvoice, rowIndex: number) => {
         setSelectedRowKey(record.key) 
-        if (stateInvoices.createRegister){
+        if (stateInvoices.createRegister || stateInvoices.editRegister){
             //если режим создания реестра - переносим документ
             if (!record.paymentSuspended){
                 message.error('Документ без ошибок в реестр добавить нельзя!');
@@ -230,8 +230,8 @@ export const InvoicesContainer: React.FC = () => {
                     invoiceDate: record.fullDate,
                     supplierInvoiceNumber: record.supplierInvoiceNumber,
                     //проверяем все документы чтоб с ошибкой, но чтоб красным не подсвечивались в таблице 
-                    errors: false
-                    // errors: record.paymentSuspended 
+                    // errors: false
+                    errors: record.paymentSuspended 
                 } as IRegisterItemsData  
             dispatch(invoicesActions.addNewRegisterData(newData))  
 

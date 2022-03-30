@@ -42,6 +42,7 @@ const initialState: IStateInvoices = {
     errorsChk: true,
     invoicesFilters: {} as IInvoicesFilters,
     createRegister: false,
+    editRegister: false,
     newRegisterData: [],
     selectedRowRegistersKey: ''
 }
@@ -155,6 +156,11 @@ export const invoicesReducer = (
             return {
                 ...state,
                 createRegister: action.payload,
+            }
+        case INVOICES_ACTIONS.EDIT_REGISTER:
+            return {
+                ...state,
+                editRegister: action.payload,
             }
         case INVOICES_ACTIONS.SELECTED_ROW_KEY_REGISTERS:
             return {
