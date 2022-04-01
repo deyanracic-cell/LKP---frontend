@@ -28,6 +28,7 @@ const initialState: IStateInvoices = {
         } as DateType,
     },
     invoices: [] as IInvoice[],
+    selectedRowInvoicesKey: '',
     invoiceData: null,
     loadingInvoices: false,
     loadingInvoice: false,
@@ -37,14 +38,15 @@ const initialState: IStateInvoices = {
     loadingRegister: false,
     reLoadRegisters: true,
     reLoadInvoices: true,
-    showInvoiceData: false,
+    showInvoiceData: true,
     showRegisterData: false,
     errorsChk: true,
     invoicesFilters: {} as IInvoicesFilters,
     createRegister: false,
     editRegister: false,
     newRegisterData: [],
-    selectedRowRegistersKey: ''
+    selectedRowRegistersKey: '',
+    selectedRowRegisterItemsKey: ''
 }
 
 export type InitialStateType = typeof initialState
@@ -152,6 +154,11 @@ export const invoicesReducer = (
                 ...state,
                 newRegisterData: action.payload,
             }
+        case INVOICES_ACTIONS.ADD_REGISTER_ITEM:
+            return {
+                ...state,
+                newRegisterData: [...state.newRegisterData, action.payload],
+            }
         case INVOICES_ACTIONS.CREATE_REGISTER:
             return {
                 ...state,
@@ -166,6 +173,16 @@ export const invoicesReducer = (
             return {
                 ...state,
                 selectedRowRegistersKey: action.payload,
+            }
+        case INVOICES_ACTIONS.SELECTED_ROW_KEY_REGISTER_ITEMS:
+            return {
+                ...state,
+                selectedRowRegisterItemsKey: action.payload,
+            }
+        case INVOICES_ACTIONS.SELECTED_ROW_KEY_INVOICES:
+            return {
+                ...state,
+                selectedRowInvoicesKey: action.payload,
             }
         default:
             return state

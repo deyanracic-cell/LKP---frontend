@@ -7,7 +7,7 @@ export const InvoiceDataContainer: React.FC = () => {
     const stateInvoices = useSelector((state: IRootState) => state.invoices)
     return (
         <Fragment>
-            {stateInvoices.showInvoiceData && stateInvoices.invoiceData  && (
+            {stateInvoices.showInvoiceData  && (
                 <Invoice 
                     invoice={stateInvoices.invoiceData}
                     loading={stateInvoices.loadingInvoice}

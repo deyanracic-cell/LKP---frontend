@@ -1,10 +1,12 @@
 import React from 'react'
 import './styles.css'
 import { IInvoice, IInvoicesProps } from 'types/invoice'
-import { ConfigProvider, Spin, Table, Tag } from 'antd';
+import { Anchor, Button, ConfigProvider, Space, Spin, Table, Tag } from 'antd';
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { IValue } from 'types';
 import { noWrapTitle } from 'modules/utils';
+import { InfoCircleOutlined } from '@ant-design/icons'
+const { Link } = Anchor;
 
 export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
     const filterSearch = (input:any, record:any) => {
@@ -49,6 +51,16 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 sorter:  true,
                 sortOrder: props.sortInfo && props.sortInfo.columnKey === 'number' && props.sortInfo.order,
                 ellipsis: true,
+                render: (number: string, record: IInvoice) => {
+                    return <a
+                    onClick={(event)=>{
+                        // If you don't want click extra trigger collapse, you can prevent this:
+                        event.stopPropagation();
+                    }
+                    }><Space>{number} 
+                    {<InfoCircleOutlined />}
+                    </Space></a>
+                },
             },
             {
                 title: noWrapTitle('Номер ТТН'),
@@ -130,7 +142,7 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 title: noWrapTitle('Сумма'),
                 dataIndex: 'sum',
                 key: 'sum',
-                align: 'left',
+                align: 'right',
                 className: 'min-width',
                 ellipsis: true,
             },
@@ -138,7 +150,7 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 title: noWrapTitle('Сумма НДС'),
                 dataIndex: 'vatAmount',
                 key: 'vatAmount',
-                align: 'left',
+                align: 'right',
                 className: 'min-width',
                 ellipsis: true,
             },
@@ -146,7 +158,7 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 title: noWrapTitle('Сумма ТТН'),
                 dataIndex: 'supplierInvoiceSum',
                 key: 'supplierInvoiceSum',
-                align: 'left',
+                align: 'right',
                 className: 'min-width',
                 render: (supplierInvoiceSum: number, record: IInvoice) => {
                     let key = "sum_ttn_"+record.id
@@ -159,7 +171,7 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 title: noWrapTitle('НДС ТТН'),
                 dataIndex: 'supplierInvoiceVatAmount',
                 key: 'supplierInvoiceVatAmount',
-                align: 'left',
+                align: 'right',
                 className: 'min-width',
                 render: (supplierInvoiceVatAmount: number, record: IInvoice) => {
                     let key = "ndc_ttn_"+record.id

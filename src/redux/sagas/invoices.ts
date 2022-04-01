@@ -123,6 +123,7 @@ function* GetRegisterData(action: InvoicesActionsType) {
 function* SetInvoices(action: InvoicesActionsType) {
     try {
         yield put(invoicesActions.loadInvoiceData(null))
+        yield put(invoicesActions.setSelectedRowKeyInvoices(''))
     } catch (error) {
         message.error(`Ошибка: ${error}`)
     }
@@ -148,8 +149,8 @@ function* AddNewRegisterData(action: InvoicesActionsType) {
             message.error('Документ уже добавлен в реестр')
             return
         }
-        let stateNewData = [...store.newRegisterData, newData]
-        yield put(invoicesActions.loadNewRegisterData(stateNewData))
+        yield put(invoicesActions.addRegisterItem(newData))
+        yield put(invoicesActions.setSelectedRowKeyRegisterItems(newData.invoiceId))
         yield put(invoicesActions.loadingRegister(false))
     } catch (error) {
         yield put(invoicesActions.loadingRegister(false))

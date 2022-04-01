@@ -1,9 +1,13 @@
 import React from 'react'
 import './styles.css'
 import { IRegisterHeader, IRegistersProps } from 'types/invoice'
-import { Button, Col, ConfigProvider, Row, Table, Typography } from 'antd'
+import { Button, Col, ConfigProvider, Row, Space, Table, Tooltip, Typography } from 'antd'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { getScrollPaginationTable } from 'modules/utils'
+import { Collapse } from 'antd';
+import { PlusCircleOutlined } from '@ant-design/icons'
+
+const { Panel } = Collapse;
 
 const { Text,  } = Typography;
 export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
@@ -35,7 +39,7 @@ export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
                 title: 'Отработано',
                 dataIndex: 'completed',
                 key: 'completed',
-                align: 'left',
+                align: 'right',
                 render: (completed: number, record: IRegisterHeader) => {
                     return <span>{completed} из {record.numberDocuments}</span>
                 }
@@ -44,7 +48,7 @@ export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
                 title: 'Готовность',
                 dataIndex: 'percentReady',
                 key: 'percentReady',
-                align: 'left',
+                align: 'right',
             },
             {
                 title: 'Ошибки',
@@ -53,6 +57,15 @@ export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
                 align: 'left',
                 render: (errors: boolean, record: IRegisterHeader) => {
                     return errors ? <Text type="danger">Да</Text> : '' 
+                }
+            },
+            {
+                title: 'Редактировать УБРАТЬ',
+                dataIndex: 'editable',
+                key: 'editable',
+                align: 'left',
+                render: (editable: boolean, record: IRegisterHeader) => {
+                    return editable ? <Text type="danger">Да</Text> : '' 
                 }
             }
         ]
@@ -63,43 +76,58 @@ export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
     const columns = getColumns()    
 
     return (
-        <ConfigProvider locale={ruRU}>
-            <Table
-                //@ts-ignore
-                columns={columns}
-                id="register-list"
-                dataSource={props.registers}
-                loading={props.loading}
-                bordered
-                size={"small"}
-                pagination={false}
-                scroll={{ y: getScrollPaginationTable('registers', 'register-list').scroll}} 
-                onRow={(record, rowIndex) => {
-                    return {
-                      onClick: event => {props.rowOnClick(record, rowIndex as number)}, // click row
-                    }
-                }}
-                rowClassName={(record, index) =>
-                    record.key  ===  props.selectedRowKey ? 'ant-table-row-selected' : ''
-                }
-                summary={pageData => (
-                    <Table.Summary fixed='bottom'>
-                    <Table.Summary.Row>
-                        <Table.Summary.Cell index={0} colSpan={4}>
-                        </Table.Summary.Cell>
-                        <Table.Summary.Cell index={0} colSpan={2} >
-                            <Row justify="end" align="middle">
-                                <Col>
-                                    <Button onClick={props.createRegister} className="green">Сформировать реестр</Button>
-                                </Col>
-                            </Row>
-                        </Table.Summary.Cell>
-                    </Table.Summary.Row>
-                    </Table.Summary>
-                )}
+        <Collapse defaultActiveKey={['1']} ghost>
+            <Panel header={<Space>СПИСОК РЕЕСТРОВ
+                <Tooltip title="Сформировать реестр">
+                <Button className="green-plus" type="link"
+                    icon={<PlusCircleOutlined />}
+                    onClick={(event)=>{
+                        // If you don't want click extra trigger collapse, you can prevent this:
+                        event.stopPropagation();
+                        props.createRegister()}
+                    }></Button>
+                    </Tooltip>
+                </Space>} key="1"
+                >
+                <ConfigProvider locale={ruRU}>
+                    <Table
+                        //@ts-ignore
+                        columns={columns}
+                        id="register-list"
+                        dataSource={props.registers}
+                        loading={props.loading}
+                        bordered
+                        size={"small"}
+                        pagination={false}
+                        scroll={{ y: getScrollPaginationTable('registers', 'register-list').scroll}} 
+                        onRow={(record, rowIndex) => {
+                            return {
+                            onClick: event => {props.rowOnClick(record, rowIndex as number)}, // click row
+                            }
+                        }}
+                        rowClassName={(record, index) =>
+                            record.key  ===  props.selectedRowKey ? 'ant-table-row-selected' : ''
+                        }
+                        // summary={pageData => (
+                        //     <Table.Summary fixed='bottom'>
+                        //     <Table.Summary.Row>
+                        //         <Table.Summary.Cell index={0} colSpan={4}>
+                        //         </Table.Summary.Cell>
+                        //         <Table.Summary.Cell index={0} colSpan={2} >
+                        //             <Row justify="end" align="middle">
+                        //                 <Col>
+                        //                     <Button onClick={props.createRegister} className="green">Сформировать реестр</Button>
+                        //                 </Col>
+                        //             </Row>
+                        //         </Table.Summary.Cell>
+                        //     </Table.Summary.Row>
+                        //     </Table.Summary>
+                        // )}
 
-                // sticky={true}
-            />
-        </ConfigProvider>
+                        // sticky={true}
+                    />
+                </ConfigProvider>
+            </Panel>
+        </Collapse>
     )
 }

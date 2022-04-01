@@ -26,20 +26,20 @@ export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {
             dataIndex: 'amount',
             key: 'amount',
             width: 70,
-            align: 'left',
+            align: 'right',
         },
         {
             title: 'ЕИ',
             dataIndex: 'unit',
             key: 'unit',
-            align: 'left',
+            align: 'right',
             width: 40,
         },
         {
             title: 'Цена',
             dataIndex: 'price',
             key: 'price',
-            align: 'left',
+            align: 'right',
             width: 70,
         },
     ]
@@ -75,25 +75,25 @@ export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {
                 <Row className='header-ttn'>ТОВАРНАЯ НАКЛАДНАЯ</Row>
                 <Row align="middle">
                     <Col span={4}><Text strong>Номер</Text></Col>
-                    <Col span={8}><InputNumber value={props.invoice.supplierInvoiceNumber} readOnly={true} /></Col>
+                    <Col span={8}><InputNumber value={props.invoice?.supplierInvoiceNumber} readOnly={true} /></Col>
                     <Col span={4}><Text strong>Дата</Text></Col>
-                    <Col span={8}><InputNumber value={props.invoice.supplierInvoiceDate} readOnly={true} /></Col>
+                    <Col span={8}><InputNumber value={props.invoice?.supplierInvoiceDate} readOnly={true} /></Col>
                 
                     <Col span={4}><Text strong>Сумма</Text></Col>
-                    <Col span={8}><InputNumber value={props.invoice.supplierInvoiceSum} readOnly={true} /></Col>
+                    <Col span={8}><InputNumber style={{textAlign: 'right'}} value={props.invoice?.supplierInvoiceSum} readOnly={true} /></Col>
                     <Col span={4}><Text strong>Сумма <br/> НДС</Text></Col>
-                    <Col span={8}><InputNumber value={props.invoice.supplierInvoiceVatAmount} readOnly={true} /></Col>
+                    <Col span={8}><InputNumber value={props.invoice?.supplierInvoiceVatAmount} readOnly={true} /></Col>
                 </Row>
                 <hr/>
                 <Row>
                     <Col span={12}><Text strong>Организация</Text></Col>
                     <Col span={12}><Text strong>Склад</Text></Col>
-                    <Col span={12}>{props.invoice.firm}</Col>
-                    <Col span={12}>{props.invoice.storage}</Col>
+                    <Col span={12}>{props.invoice?.firm}</Col>
+                    <Col span={12}>{props.invoice?.storage}</Col>
                 </Row>
                 <Row>
                     <Col span={24}><Text strong>Категория ошибки</Text></Col>
-                    <Col span={24}><Text type="danger">{props.invoice.errors}</Text></Col>
+                    <Col span={24}><Text type="danger">{props.invoice?.errors}</Text></Col>
                 </Row>
             </div>
 
@@ -102,7 +102,7 @@ export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {
                 <Table
                     //@ts-ignore
                     columns={columns}
-                    dataSource={props.invoice.items}
+                    dataSource={props.invoice?.items}
                     bordered
                     size={"small"}
                     pagination={false}
@@ -111,9 +111,9 @@ export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {
             </ConfigProvider>
             <Row className="div-after">
                 <Col span={10}><Text strong>Сумма документа</Text></Col>
-                <Col span={14}>{props.invoice.sum}</Col>
+                <Col span={14}>{props.invoice?.sum}</Col>
                 <Col span={10}><Text strong>Сумма НДС документа</Text></Col>
-                <Col span={14}>{props.invoice.vatAmount}</Col>
+                <Col span={14}>{props.invoice?.vatAmount}</Col>
             </Row>
             </Spin>
         </div>

@@ -8,6 +8,7 @@ import { ReactComponent as PrintIcon } from 'icons/print.svg'
 import { ReactComponent as DeleteIcon } from 'icons/delete.svg'
 import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button_ok_white.svg'
 import { ReactComponent as ButtonCancelWhiteIcon } from 'icons/button_cancel_white.svg'
+import { InfoCircleOutlined } from '@ant-design/icons'
 
 export const RegisterData: React.FC<IRegisterDataComponent> = (props: IRegisterDataComponent) => {
     
@@ -22,6 +23,12 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (props: IRegisterD
                         dataIndex: 'invoiceNumber',
                         key: 'invoiceNumber',
                         align: 'left',
+                        render: (invoiceNumber: string) => {
+                            return <Space>{invoiceNumber} 
+                            <a>{<InfoCircleOutlined />}</a>
+                            </Space>
+                        },
+                        
                     },
                     {
                         title: 'Дата приходной',
@@ -87,9 +94,9 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (props: IRegisterD
                 bordered
                 size={"small"}
                 pagination={false}
+                rowKey="invoiceId"
                 sticky={true}                
-                rowClassName={(record, index) =>
-                    record.errors ? 'error' : ''
+                rowClassName={(record, index) => record.errors ? 'error' : ''
                 }
                 summary={pageData => (
                     <Table.Summary fixed='bottom'>

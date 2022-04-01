@@ -1,4 +1,4 @@
-import React, { Fragment } from 'react'
+import React from 'react'
 import { InvoicesContainer } from 'containers/services/invoice/invoices'
 import { RegisterContainer } from 'containers/services/invoice/register'
 import { LAYOUT_HEIGHT, PADDING_MAIN } from 'const/constants'
@@ -29,11 +29,34 @@ export default function InvoicePage() {
                     <InvoiceDataContainer />                 
                     <RegisterDataContainer />                 
                 </Col> 
-               <Col flex="1 0 100%" className="registers" style={{ height: '30%', paddingTop: '16px'}}>
+               <Col flex="1 0 100%" className="registers" style={{ height: '30%'}}>
                     <RegisterContainer />                    
                 </Col> 
             </Row>
             </Spin>
         </div>
+
+/* <div id="invoice-content" style={{ padding: PADDING_MAIN, height: LAYOUT_HEIGHT, overflow:"auto"}}> 
+<Spin size='large' spinning={stateLoadingCommon}>
+<HeaderContainer/>
+
+<Row style={{maxHeight: 'var(--CONTENT_WITHOUT_HEAD_HEIGHT)', height: 'var(--CONTENT_WITHOUT_HEAD_HEIGHT)'}}>
+    <Row style={{ minHeight: '70%', width: '100%'}}>
+        <Col flex="1 0 70%" className='invoices' style={{ maxHeight: '100%', height: '100%', overflowY: "auto"}}>
+                <InvoicesContainer />                   
+            </Col> 
+        <Col flex="1 0 30%" style={{ maxHeight: '100%', overflowY: "auto", paddingLeft: '16px'}}>  
+                <InvoiceDataContainer />                 
+                <RegisterDataContainer />                 
+            </Col> 
+    </Row>
+    <Row style={{ maxHeight: '30%', width: '100%'}}>
+        <Col flex="1 0 100%" className="registers" style={{ height: '100%', paddingTop: '16px'}}>
+                <RegisterContainer />                    
+        </Col> 
+    </Row>
+</Row>
+</Spin>
+</div> */
     )
 }

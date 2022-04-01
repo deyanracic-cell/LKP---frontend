@@ -29,10 +29,13 @@ export enum INVOICES_ACTIONS {
     EDIT_REGISTER = 'LKP/INVOICES/EDIT_REGISTER',
     LOAD_NEW_REGISTER_DATA = 'LKP/INVOICES/LOAD_NEW_REGISTER_DATA',
     ADD_NEW_REGISTER_DATA = 'LKP/INVOICES/ADD_NEW_REGISTER_DATA',
+    ADD_REGISTER_ITEM = 'LKP/INVOICES/ADD_REGISTER_ITEM',
     DEL_NEW_REGISTER_DATA = 'LKP/INVOICES/DEL_NEW_REGISTER_DATA',
     AFTER_SEND_NEW_REGISTER = 'LKP/INVOICES/AFTER_SEND_NEW_REGISTER',
     SELECTED_ROW_KEY_REGISTERS = 'LKP/INVOICES/SELECTED_ROW_KEY_REGISTERS',
     AFTER_SEND_CHG_REGISTER = 'LKP/INVOICES/AFTER_SEND_CHG_REGISTER',
+    SELECTED_ROW_KEY_REGISTER_ITEMS = 'LKP/INVOICES/SELECTED_ROW_KEY_REGISTER_ITEMS',
+    SELECTED_ROW_KEY_INVOICES = 'LKP/INVOICES/SELECTED_ROW_KEY_INVOICES',
 }    
 
 export const invoicesActions = {
@@ -146,6 +149,11 @@ export const invoicesActions = {
             type: INVOICES_ACTIONS.ADD_NEW_REGISTER_DATA,
             payload,
         } as const),
+    addRegisterItem: (payload: IRegisterItemsData) =>
+        ({
+            type: INVOICES_ACTIONS.ADD_REGISTER_ITEM,
+            payload,
+        } as const),
     delNewRegisterData: (payload: IRegisterItemsData) =>
         ({
             type: INVOICES_ACTIONS.DEL_NEW_REGISTER_DATA,
@@ -174,6 +182,16 @@ export const invoicesActions = {
     afterSendChgRegister: (payload: string) =>
     ({
         type: INVOICES_ACTIONS.AFTER_SEND_CHG_REGISTER,
+        payload,
+    } as const),
+    setSelectedRowKeyRegisterItems: (payload: string) =>
+    ({
+        type: INVOICES_ACTIONS.SELECTED_ROW_KEY_REGISTER_ITEMS,
+        payload,
+    } as const),
+    setSelectedRowKeyInvoices: (payload: string) =>
+    ({
+        type: INVOICES_ACTIONS.SELECTED_ROW_KEY_INVOICES,
         payload,
     } as const),
 }

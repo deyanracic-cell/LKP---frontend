@@ -9,6 +9,7 @@ import {  INVOICE_REGISTER_EDIT, INVOICE_REGISTER_SAVE } from 'modules/endpoints
 import { message } from 'antd'
 import { checkFetchResponse } from 'modules/common'
 import { printRegisterData } from 'modules/print/register'
+import scrollIntoView from 'scroll-into-view'
 
 export const RegisterDataContainer: React.FC = () => {
     const stateInvoices = useSelector((state: IRootState) => state.invoices)
@@ -36,6 +37,24 @@ export const RegisterDataContainer: React.FC = () => {
         }
 
     }, [stateInvoices.createRegister, stateInvoices.editRegister, stateInvoices.newRegisterData, stateInvoices.registerData])
+
+   
+
+    useEffect(() => {        
+        let scrollElement, top
+        scrollElement = document
+            .getElementById('register-data')
+            ?.querySelectorAll(
+                "[data-row-key='" + stateInvoices.selectedRowRegisterItemsKey + "']"
+            )[0]
+        top = 0.5
+        //@ts-ignore
+        scrollIntoView(scrollElement, {
+            align: {
+                top: top,
+            },
+        })
+    }, [data, stateInvoices.selectedRowRegisterItemsKey])
     
     const rowDelClick = useCallback((record: IRegisterItemsData) => {
         dispatch(invoicesActions.delNewRegisterData(record))
@@ -74,9 +93,7 @@ export const RegisterDataContainer: React.FC = () => {
 
             saveRegisterPerformFetch({
                 parameters: [],
-                data: {
-                    body: data,
-                },
+                data: data,
             })
         } catch (error: any) {
             dispatch(invoicesActions.loadingCommon(false))
@@ -117,9 +134,7 @@ export const RegisterDataContainer: React.FC = () => {
             saveChgRegisterPerformFetch({
                 //@ts-ignore
                 parameters: [stateInvoices.registerData?.id],
-                data: {
-                    body: data,
-                },
+                data: data,
             })
         } catch (error: any) {
             dispatch(invoicesActions.loadingCommon(false))

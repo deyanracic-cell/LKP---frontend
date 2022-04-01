@@ -106,6 +106,7 @@ export const RegisterContainer: React.FC = () => {
     
     const createRegister = useCallback(() => {
         dispatch(invoicesActions.showInvoiceData(false)) 
+        dispatch(invoicesActions.loadNewRegisterData([]))
         dispatch(invoicesActions.createRegister(true))
         dispatch(invoicesActions.showRegisterData(true))
         // dispatch(invoicesActions.loadRegisterData(null))

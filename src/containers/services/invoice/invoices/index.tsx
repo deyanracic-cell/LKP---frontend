@@ -16,7 +16,6 @@ export const InvoicesContainer: React.FC = () => {
     const stateInvoices = useSelector((state: IRootState) => state.invoices)
     
     const [loading, setLoading] = useState(false)    
-    const [selectedRowKey, setSelectedRowKey] = useState('None')
 
     const {
         response: invoicesResponse,
@@ -217,11 +216,11 @@ export const InvoicesContainer: React.FC = () => {
     }, [invoicesFiltersResponse])
     
     const rowOnClick = useCallback((record: IInvoice, rowIndex: number) => {
-        setSelectedRowKey(record.key) 
+        dispatch(invoicesActions.setSelectedRowKeyInvoices(record.key))  
         if (stateInvoices.createRegister || stateInvoices.editRegister){
             //если режим создания реестра - переносим документ
             if (!record.paymentSuspended){
-                message.error('Документ без ошибок в реестр добавить нельзя!');
+                message.error('Пожалуйста, добавьте в реестр Приходную накладную с ошибками!');
                 return false;
             }
             let newData = {
@@ -260,7 +259,7 @@ export const InvoicesContainer: React.FC = () => {
                 invoicesFilters={stateInvoices.invoicesFilters}
                 rowOnClick={rowOnClick}
                 loading={loading}
-                selectedRowKey={selectedRowKey}
+                selectedRowKey={stateInvoices.selectedRowInvoicesKey}
                 scroll={scroll}
                 totalPages={totalPages}
                 handleChange={handleChange}

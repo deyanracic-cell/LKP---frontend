@@ -62,7 +62,7 @@ export interface IRegisterItemsData {
     invoiceNumber: string
     invoiceDate: string
     supplierInvoiceNumber: string
-    errors: boolean    
+    errors: boolean
 }
 
 export interface IRegisterHeader {
@@ -100,7 +100,7 @@ export interface IInvoicesProps {
 }
 
 export interface IInvoiceProps {
-    invoice: IInvoice
+    invoice: IInvoice | null 
     loading: boolean
 }
 export interface IRegistersProps {
@@ -209,6 +209,7 @@ export interface IStateInvoices {
     loadingInvoice: boolean
     invoices: IInvoice[]
     invoiceData: IInvoice | null
+    selectedRowInvoicesKey: string
     registers: IRegisterHeader[]
     registerData: IRegisterData | null
     loadingRegisters: boolean
@@ -223,6 +224,7 @@ export interface IStateInvoices {
     editRegister: boolean
     newRegisterData: IRegisterItemsData[]
     selectedRowRegistersKey: string
+    selectedRowRegisterItemsKey: string
 }
 
 
