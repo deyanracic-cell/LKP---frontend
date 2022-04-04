@@ -2,6 +2,7 @@ import { call, delay, put, takeLatest } from "redux-saga/effects"
 import { authActions, APP_ACTIONS, appActions } from "redux/actions"
 import { message } from "antd"
 import { lsToken } from "modules/local_storage/token";
+import { openNotification } from "modules/common";
 
 
 function *refreshToken() {
@@ -16,7 +17,7 @@ function* appIntializeWorker() {
         yield delay(200)
         yield put(appActions.initializedSuccess(true))
     } catch (error) {
-        message.error('Ошибка при инициализации приложения: ' + error, 4)
+        openNotification('error', 'Ошибка', 'при инициализации приложения')
     }
 }
 

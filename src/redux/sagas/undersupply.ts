@@ -14,6 +14,8 @@ import {
 } from 'types'
 import { uuidv4 } from 'modules/undersupply'
 import { message } from 'antd'
+import moment from 'moment'
+import { openNotification } from 'modules/common'
 
 const getTableContent = (data: UndersupplyTableContentApiType[]) => {
     let tableContent: UndersupplyTableContentType[] = []
@@ -24,7 +26,7 @@ const getTableContent = (data: UndersupplyTableContentApiType[]) => {
             orderNumber: element.supplierOrder.id,
             shop: element.shop.value,
             ttnNumber: element.numberTTN,
-            receiptDatePlan: element.receiptDate,
+            receiptDatePlan: moment(element.receiptDate, moment.ISO_8601).format('DD.MM.YYYY'),
             receiptDateFact: element.documentDate,
             name: element.nomenclature.value,
             code: element.nomenclature.id,
@@ -51,7 +53,7 @@ function* TableContentWorker(action: TableContentActionType) {
         yield put(undersupplyActions.loading(false))
     } catch (e) {
         yield put(undersupplyActions.loading(false))
-        message.error(`Error: ${e.message}`)
+        openNotification('error', 'Ошибка', `${e.message}`)
     }
 }
 
@@ -60,7 +62,7 @@ function* ReasonsWorker() {
         const response = yield api.fetch(UNDERSUPPLY_REASONS)
         yield put(undersupplyActions.loadReasons(response.data))
     } catch (e) {
-        message.error(`Error: ${e.message}`)
+        openNotification('error', 'Ошибка', `${e.message}`)
     }
 }
 
@@ -76,7 +78,7 @@ function* StatusWorker(action: SetStatusActionType) {
     try {
         yield put(undersupplyActions.setStatus(action.payload))
     } catch (e) {
-        message.error(`Error: ${e.message}`)
+        openNotification('error', 'Ошибка', `${e.message}`)
     }
 }
 
@@ -84,7 +86,7 @@ function* PeriodWorker(action: SetPeriodActionType) {
     try {
         yield put(undersupplyActions.setPeriod(action.payload))
     } catch (e) {
-        message.error(`Error: ${e.message}`)
+        openNotification('error', 'Ошибка', `${e.message}`)
     }
 }
 
