@@ -56,6 +56,7 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                     onClick={(event)=>{
                         // If you don't want click extra trigger collapse, you can prevent this:
                         event.stopPropagation();
+                        props.rowInfoClick(record);
                     }
                     }><Space>{number} 
                     {<InfoCircleOutlined />}

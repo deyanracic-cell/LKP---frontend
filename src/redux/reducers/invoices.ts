@@ -39,6 +39,7 @@ const initialState: IStateInvoices = {
     reLoadRegisters: true,
     reLoadInvoices: true,
     showInvoiceData: true,
+    showModalInvoiceData: false,
     showRegisterData: false,
     errorsChk: true,
     invoicesFilters: {} as IInvoicesFilters,
@@ -125,6 +126,11 @@ export const invoicesReducer = (
             return {
                 ...state,
                 showInvoiceData: action.payload,
+            }
+        case INVOICES_ACTIONS.SHOW_MODAL_INVOICE_DATA:
+            return {
+                ...state,
+                showModalInvoiceData: action.payload,
             }
         case INVOICES_ACTIONS.SHOW_REGISTER_DATA:
             return {

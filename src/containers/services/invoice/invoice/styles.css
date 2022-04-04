@@ -1,0 +1,11 @@
+
+
+.info-invoice .ant-modal-content, .info-invoice .ant-modal-body {
+    height: 100%;
+    /* display: flex;
+    flex-direction: column; */
+}
+
+.info-invoice{
+    height: 90%;
+}

@@ -87,6 +87,7 @@ export interface IInvoicesProps {
     invoices: IInvoice[]
     loading: boolean
     rowOnClick: (record: IInvoice, rowIndex: number) => void 
+    rowInfoClick: (record: IInvoice) => void 
     // rowOnDoubleClick: (record: IInvoice, rowIndex: number) => void 
     selectedRowKey: string
     scroll: number
@@ -217,6 +218,7 @@ export interface IStateInvoices {
     reLoadInvoices: boolean
     reLoadRegisters: boolean
     showInvoiceData: boolean
+    showModalInvoiceData: boolean
     showRegisterData: boolean
     errorsChk: boolean
     invoicesFilters: IInvoicesFilters

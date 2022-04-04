@@ -21,6 +21,7 @@ export enum INVOICES_ACTIONS {
     RE_LOADING_INVOICES = 'LKP/INVOICES/RE_LOADING_INVOICES',
     RE_LOADING_REGISTERS = 'LKP/INVOICES/RE_LOADING_REGISTERS',
     SHOW_INVOICE_DATA = 'LKP/INVOICES/SHOW_INVOICE_DATA',
+    SHOW_MODAL_INVOICE_DATA = 'LKP/INVOICES/SHOW_MODAL_INVOICE_DATA',
     SHOW_REGISTER_DATA = 'LKP/INVOICES/SHOW_REGISTER_DATA',
     SET_ERRORS_CHK = 'LKP/INVOICES/SET_ERRORS_CHK',
     SET_INVOICES_FILTERS = 'LKP/INVOICES/SET_INVOICES_FILTERS',
@@ -117,6 +118,11 @@ export const invoicesActions = {
     showInvoiceData: (payload: boolean) =>
         ({
             type: INVOICES_ACTIONS.SHOW_INVOICE_DATA,
+            payload,
+        } as const),
+    showModalInvoiceData: (payload: boolean) =>
+        ({
+            type: INVOICES_ACTIONS.SHOW_MODAL_INVOICE_DATA,
             payload,
         } as const),
     showRegisterData: (payload: boolean) =>

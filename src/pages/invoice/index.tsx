@@ -3,11 +3,12 @@ import { InvoicesContainer } from 'containers/services/invoice/invoices'
 import { RegisterContainer } from 'containers/services/invoice/register'
 import { LAYOUT_HEIGHT, PADDING_MAIN } from 'const/constants'
 import { HeaderContainer } from 'containers/services/invoice/header'
-import { Col, Row, Spin } from 'antd'
+import { Col, Modal, Row, Spin } from 'antd'
 import { RegisterDataContainer } from 'containers/services/invoice/registerData'
 import { InvoiceDataContainer } from 'containers/services/invoice/invoice'
 import { useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
+import { InvoiceDataModalContainer } from 'containers/services/invoice/invoice/modal'
 
 export default function InvoicePage() {
     const stateLoadingCommon = useSelector(
@@ -34,6 +35,7 @@ export default function InvoicePage() {
                 </Col> 
             </Row>
             </Spin>
+            <InvoiceDataModalContainer />   
         </div>
 
 /* <div id="invoice-content" style={{ padding: PADDING_MAIN, height: LAYOUT_HEIGHT, overflow:"auto"}}> 

@@ -241,7 +241,18 @@ export const InvoicesContainer: React.FC = () => {
             dispatch(invoicesActions.showInvoiceData(true))
             dispatch(invoicesActions.getInvoiceData(record.id))
         }
-    }, [dispatch, stateInvoices.createRegister, stateInvoices.newRegisterData])
+    }, [dispatch, stateInvoices.createRegister, stateInvoices.editRegister])
+    
+    const rowInfoClick = useCallback((record: IInvoice) => {
+        dispatch(invoicesActions.getInvoiceData(record.id))
+        if (stateInvoices.createRegister || stateInvoices.editRegister){
+            dispatch(invoicesActions.showModalInvoiceData(true))
+        }
+        else{
+            dispatch(invoicesActions.showRegisterData(false))
+            dispatch(invoicesActions.showInvoiceData(true))
+        }
+    }, [dispatch, stateInvoices.createRegister, stateInvoices.editRegister])
     
     
     // const rowOnDoubleClick = useCallback((record: IInvoice, rowIndex: number) => {
@@ -267,6 +278,7 @@ export const InvoicesContainer: React.FC = () => {
                 setPageSize={setPageSize}
                 filteredValue={filteredValue}
                 sortInfo={sortInfo}
+                rowInfoClick={rowInfoClick}
                 // rowOnDoubleClick={rowOnDoubleClick}
             />
     )
