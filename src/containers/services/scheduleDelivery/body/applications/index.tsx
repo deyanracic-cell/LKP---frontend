@@ -728,10 +728,8 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
         if (checkResult.loading) return
         if (checkResult.error) {
             setLoadingChangeApproval(false)
-            message.error(
-                'Ошибка при изменении статуса заявки: ' + checkResult.message,
-                4
-            )
+        
+            openNotification('error', 'Ошибка при изменении статуса заявки', checkResult.message)
             return
         }
         if (checkResult.data === undefined) return
@@ -762,11 +760,8 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
             })
         } catch (error: any) {
             setLoadingChangeApproval(false)
-            if (error && 'message' in error)
-                message.error(
-                    'Ошибка при изменении статуса заявки: ' + error.message,
-                    4
-                )
+            if (error && 'message' in error)        
+                openNotification('error', 'Ошибка при изменении статуса заявки', error.message)
         }
     }
 
@@ -781,11 +776,7 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
         )
         if (checkResult.loading) return
         if (checkResult.error) {
-            message.error(
-                'Ошибка при удалении заявки на изменение графика: ' +
-                    checkResult.message,
-                4
-            )
+            openNotification('error', 'Ошибка при удалении заявки на изменение графика', checkResult.message)
             setLoading(false)
             return
         }
@@ -801,7 +792,7 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
             setTableContent(newTableContent)
         }
         setLoading(false)
-        message.success('Заявка удалена!', 4)
+        openNotification('success', 'Готово', 'Заявка удалена!')
     }, [deleteScheduleApplicationResponse])
 
     const deleteSheduleApplication = (sdApplicationId: string) => {

@@ -9,7 +9,7 @@ import { ModalChangeApplicationContainer } from 'containers/services/scheduleDel
 import moment from 'moment'
 import { SCHEDULE_APPLICATION_SEND } from 'modules/endpoints'
 import { useFetch } from 'hooks'
-import { checkFetchResponse } from 'modules/common'
+import { checkFetchResponse, openNotification } from 'modules/common'
 const { TabPane } = Tabs;
 
 
@@ -94,14 +94,14 @@ export const TabsScheduleDeliveryContainer: React.FC<ITabsScheduleDeliveryContai
         const checkResult = checkFetchResponse(sendScheduleApplicationResponse)
         if (checkResult.loading) return
         if (checkResult.error) {
-            // openNotification('error', 'Ошибка', checkResult.message)
-            message.error('Ошибка при отправлении на согласование заявки на изменение графика: ' + checkResult.message, 4)
+            openNotification('error', 'Ошибка при отправлении на согласование заявки на изменение графика: ', checkResult.message)
             return
         }
         if (checkResult.data === undefined) return
         
         setSdApplicationIdUpdateTbl(checkResult.data.id)
-        message.success('Заявка отправлена на согласование!', 4)
+        
+        openNotification('success', 'Готово', 'Заявка отправлена на согласование!')
     }, [sendScheduleApplicationResponse])
     
 

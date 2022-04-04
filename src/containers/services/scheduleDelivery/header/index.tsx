@@ -1,7 +1,7 @@
 import { message } from 'antd'
 import {PageHeaderScheduleDeliveryForm} from 'components/services/scheduleDelivery/header'
 import { useFetch } from 'hooks'
-import { checkFetchResponse } from 'modules/common'
+import { checkFetchResponse, openNotification } from 'modules/common'
 import { SCHEDULE_EXCEL_DOWNLOAD, SCHEDULE_CONDITIONS_EXCEL_DOWNLOAD } from 'modules/endpoints'
 import { useEffect } from 'react'
 import {
@@ -41,7 +41,7 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<IPageHeaderScheduleDe
         if (checkResult.loading) return
         if (checkResult.error) {
             dispatch(scheduleDeliveryActions.loading(false))
-            message.error(checkResult.message)
+            openNotification('error', 'Ошибка', checkResult.message)
             return
         }
         if (checkResult.data === undefined) return
@@ -54,7 +54,7 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<IPageHeaderScheduleDe
         if (checkResult.loading) return
         if (checkResult.error) {
             dispatch(scheduleDeliveryActions.loading(false))
-            message.error(checkResult.message)
+            openNotification('error', 'Ошибка', checkResult.message)
             return
         }
         if (checkResult.data === undefined) return
@@ -88,7 +88,7 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<IPageHeaderScheduleDe
                 })
                 break
             default:
-                message.error('Для выбранной вкладки нет отчета')
+                openNotification('error', 'Ошибка', 'Для выбранной вкладки нет отчета')
                 break
         }
     }
