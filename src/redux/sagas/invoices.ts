@@ -8,6 +8,7 @@ import moment from 'moment'
 import { USER_ACTIONS } from 'redux/actions/user'
 import { IRootState } from 'redux/reducers/state'
 import { printRegisterData } from 'modules/print/register'
+import { openNotification } from 'modules/common'
 
 const getInvoices = (state: IRootState) => state.invoices;
     
@@ -45,14 +46,14 @@ function* GetInvoiceData(action: InvoicesActionsType) {
             
         const { resultCode, messages, data } = yield call(getInvoiceData as any, action.payload)        
         if (resultCode === 1) {
-            message.error('Ошибка при загрузке данных по товарной накладной: ' + messages[0], 4)
+            openNotification('error', 'Ошибка при загрузке данных по товарной накладной',messages[0])
             yield put(invoicesActions.loadingInvoice(false))
             return
         }
         yield put(invoicesActions.loadInvoiceData(getTableContent(data)))
         yield put(invoicesActions.loadingInvoice(false))
     } catch (error) {
-        message.error(`Ошибка: ${error}`)
+        openNotification('error', 'Ошибка', `${error}`)
         yield put(invoicesActions.loadingInvoice(false))
     }
 }
@@ -102,7 +103,7 @@ function* GetRegisterData(action: InvoicesActionsType) {
             
         const { resultCode, messages, data } = yield call(getRegisterData as any, action.payload)        
         if (resultCode === 1) {
-            message.error('Ошибка при загрузке документов реестра: ' + messages[0], 4)
+            openNotification('error', 'Ошибка при загрузке документов реестра', messages[0])
             yield put(invoicesActions.loadingRegister(false))
             return
         }
@@ -115,7 +116,7 @@ function* GetRegisterData(action: InvoicesActionsType) {
             yield put(invoicesActions.loadNewRegisterData(content.items))
         }
     } catch (error) {
-        message.error(`Ошибка: ${error}`)
+        openNotification('error', 'Ошибка', `${error}`)
         yield put(invoicesActions.loadingRegister(false))
     }
 }
@@ -125,7 +126,7 @@ function* SetInvoices(action: InvoicesActionsType) {
         yield put(invoicesActions.loadInvoiceData(null))
         yield put(invoicesActions.setSelectedRowKeyInvoices(''))
     } catch (error) {
-        message.error(`Ошибка: ${error}`)
+        openNotification('error', 'Ошибка', `${error}`)
     }
 }
 
@@ -135,7 +136,7 @@ function* SetReload(action: InvoicesActionsType) {
         yield put(invoicesActions.reLoadRegisters(true))
         yield put(invoicesActions.loadNewRegisterData([]))
     } catch (error) {
-        message.error(`Ошибка: ${error}`)
+        openNotification('error', 'Ошибка', `${error}`)
     }
 }
 
@@ -146,7 +147,7 @@ function* AddNewRegisterData(action: InvoicesActionsType) {
         let store = yield select(getInvoices)
         if (store.newRegisterData.some((st: IRegisterItemsData) => st.invoiceId === newData.invoiceId)){
             yield put(invoicesActions.loadingRegister(false))
-            message.error('Документ уже добавлен в реестр')
+            openNotification('error', 'Ошибка', 'Документ уже добавлен в реестр')
             return
         }
         yield put(invoicesActions.addRegisterItem(newData))
@@ -154,7 +155,7 @@ function* AddNewRegisterData(action: InvoicesActionsType) {
         yield put(invoicesActions.loadingRegister(false))
     } catch (error) {
         yield put(invoicesActions.loadingRegister(false))
-        message.error(`Ошибка: ${error}`)
+        openNotification('error', 'Ошибка', `${error}`)
     }
 }
 
@@ -168,7 +169,7 @@ function* DelNewRegisterData(action: InvoicesActionsType) {
         yield put(invoicesActions.loadingRegister(false))
     } catch (error) {
         yield put(invoicesActions.loadingRegister(false))
-        message.error(`Ошибка: ${error}`)
+        openNotification('error', 'Ошибка', `${error}`)
     }
 }
 
@@ -178,7 +179,7 @@ function* AfterSendNewRegister(action: InvoicesActionsType) {
             
         const { resultCode, messages, data } = yield call(getRegisterData as any, action.payload.id)        
         if (resultCode === 1) {
-            message.error('Ошибка при загрузке документов реестра: ' + messages[0], 4)
+            openNotification('error', 'Ошибка при загрузке документов реестра', messages[0])
             yield put(invoicesActions.loadingRegister(false))
             return
         }
@@ -192,9 +193,9 @@ function* AfterSendNewRegister(action: InvoicesActionsType) {
         if (action.payload.needPrintAfterSave){
             printRegisterData(registerContent.items, registerHeaderContent.number, registerHeaderContent.date)
         }
-        message.success('Данные реестра сохранены!')
+        openNotification('success', 'Готово', 'Данные реестра сохранены!')
     } catch (error) {
-        message.error(`Ошибка: ${error}`)
+        openNotification('error', 'Ошибка', `${error}`)
     }
 }
 
@@ -202,7 +203,7 @@ function* AfterSendChgRegister(action: InvoicesActionsType) {
     try {                    
         const { resultCode, messages, data } = yield call(getRegisterData as any, action.payload)        
         if (resultCode === 1) {
-            message.error('Ошибка при загрузке документов реестра: ' + messages[0], 4)
+            openNotification('error', 'Ошибка при загрузке документов реестра', messages[0])
             yield put(invoicesActions.loadingRegister(false))
             return
         }
@@ -217,9 +218,9 @@ function* AfterSendChgRegister(action: InvoicesActionsType) {
         })
 
         yield put(invoicesActions.setRegisters(stateNewRegisters))
-        message.success('Данные реестра сохранены!')
+        openNotification('success', 'Готово', 'Данные реестра сохранены!')
     } catch (error) {
-        message.error(`Ошибка: ${error}`)
+        openNotification('error', 'Ошибка', `${error}`)
     }
 }
 

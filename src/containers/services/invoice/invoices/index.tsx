@@ -220,7 +220,7 @@ export const InvoicesContainer: React.FC = () => {
         if (stateInvoices.createRegister || stateInvoices.editRegister){
             //если режим создания реестра - переносим документ
             if (!record.paymentSuspended){
-                message.error('Пожалуйста, добавьте в реестр Приходную накладную с ошибками!');
+                openNotification('error', 'Ошибка','Пожалуйста, добавьте в реестр Приходную накладную с ошибками!')
                 return false;
             }
             let newData = {

@@ -7,7 +7,7 @@ import { invoicesActions } from 'redux/actions/invoices'
 import { useFetch } from 'hooks'
 import {  INVOICE_REGISTER_EDIT, INVOICE_REGISTER_SAVE } from 'modules/endpoints'
 import { message } from 'antd'
-import { checkFetchResponse } from 'modules/common'
+import { checkFetchResponse, openNotification } from 'modules/common'
 import { printRegisterData } from 'modules/print/register'
 import scrollIntoView from 'scroll-into-view'
 
@@ -73,7 +73,7 @@ export const RegisterDataContainer: React.FC = () => {
     
     const printStateRegisterDataClick = () => {
         if (!stateInvoices.registerData){
-            message.error('Нет данных для печати!')
+            openNotification('error', 'Ошибка','Нет данных для печати!')
             return;
         }
         printRegisterData(stateInvoices.registerData.items, stateInvoices.registerData.number, stateInvoices.registerData.date)
@@ -82,7 +82,7 @@ export const RegisterDataContainer: React.FC = () => {
     const sendNewRegisterClick = () => {
         try {
             if (stateInvoices.newRegisterData.length === 0){
-                message.error('Список документов пуст!')
+                openNotification('error', 'Ошибка','Список документов пуст!')
                 return;
             }
             dispatch(invoicesActions.loadingCommon(true))
@@ -98,10 +98,7 @@ export const RegisterDataContainer: React.FC = () => {
         } catch (error: any) {
             dispatch(invoicesActions.loadingCommon(false))
             if (error && 'message' in error)
-                message.error(
-                    'Ошибка при создании реестра: ' + error.message,
-                    4
-                )
+                openNotification('error', 'Ошибка при создании реестра',error.message)
         }
 
     }
@@ -111,7 +108,7 @@ export const RegisterDataContainer: React.FC = () => {
         if (checkResult.loading) return
         if (checkResult.error) {
             dispatch(invoicesActions.loadingCommon(false))
-            message.error('Ошибка при создании реестра:' + checkResult.message)
+            openNotification('error', 'Ошибка при создании реестра',checkResult.message)
             return
         }
         if (checkResult.data === undefined) return
@@ -123,7 +120,7 @@ export const RegisterDataContainer: React.FC = () => {
     const sendChgRegisterClick = () => {
         try {
             if (stateInvoices.newRegisterData.length === 0){
-                message.error('Список документов пуст!')
+                openNotification('error', 'Ошибка', 'Список документов пуст!')
                 return;
             }
             dispatch(invoicesActions.loadingCommon(true))
@@ -139,10 +136,7 @@ export const RegisterDataContainer: React.FC = () => {
         } catch (error: any) {
             dispatch(invoicesActions.loadingCommon(false))
             if (error && 'message' in error)
-                message.error(
-                    'Ошибка при редактировании реестра: ' + error.message,
-                    4
-                )
+                openNotification('error', 'Ошибка при редактировании реестра',error.message)
         }
 
     }
@@ -152,7 +146,7 @@ export const RegisterDataContainer: React.FC = () => {
         if (checkResult.loading) return
         if (checkResult.error) {
             dispatch(invoicesActions.loadingCommon(false))
-            message.error('Ошибка при редактировании реестра:' + checkResult.message)
+            openNotification('error', 'Ошибка при редактировании реестра',checkResult.message)
             return
         }
         if (checkResult.data === undefined) return
