@@ -102,8 +102,7 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
         if (checkResult.loading) return
         if (checkResult.error) {
             setUpsertLoad(false)
-            // openNotification('error', 'Ошибка', checkResult.message)
-            message.error('Ошибка при сохранении заяки на изменение графика: ' + checkResult.message, 4)
+            openNotification('error', 'Ошибка при сохранении заявки на изменение графика', checkResult.message)
             return
         }
         if (checkResult.data === undefined) return
@@ -252,7 +251,7 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
         } catch (error:any ) {
             setUpsertLoad(false)
             if (error && 'message' in error)
-                message.error('Ошибка при сохранении заявки: ' + error.message, 4)
+                openNotification('error', 'Ошибка при сохранении заявки', error.message)
         } 
     }
 

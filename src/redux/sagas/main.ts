@@ -1,4 +1,5 @@
 import { message } from "antd"
+import { openNotification } from "modules/common"
 import { put, takeLatest } from "redux-saga/effects"
 import {mainActions, MainActionsType, MAIN_ACTIONS} from "redux/actions"
 
@@ -7,7 +8,7 @@ function* HomeWorker(action: MainActionsType){
     try {
         yield put(mainActions.initializeApp(''))
     } catch(e) {  
-        message.error(`Error: ${e.message}`) 
+        openNotification('error', 'Ошибка', `${e.message}`)
     }
 }
 

@@ -13,6 +13,7 @@ import { AUTH_LOGIN, AUTH_LOGOUT, AUTH_REFRESH_TOKEN, AUTH_CHECK_FORM, AUTH_SEND
 import { lsDeleteToken, lsSaveToken } from 'modules/local_storage/token'
 import { authMe } from 'modules/auth'
 import { push } from 'connected-react-router'
+import { openNotification } from 'modules/common'
 
 const authInfo = ['accessToken', 'refreshToken', 'expiresIn']
 const sendSmsUser = ['login', 'phone']
@@ -83,7 +84,7 @@ function* setAuthWorker(action: AuthActionsType) {
             yield put(userActions.clearUser())
         }
     } catch (error) {
-        message.error('Ошибка при авторизации: ' + error, 4)
+        openNotification('error', 'Ошибка при авторизации ', ''+error)
     }
 }
 
@@ -94,7 +95,7 @@ function* signInWorker(action: AuthActionsType) {
             action.payload
         )
         if (resultCode === 1) {
-            message.error('Ошибка при авторизации: ' + messages[0], 4)
+            openNotification('error', 'Ошибка при авторизации ', messages[0])
             return
         }
         const store = yield select(getUnauth);
@@ -109,7 +110,7 @@ function* signInWorker(action: AuthActionsType) {
             yield put(userActions.showPhone(true))
         }
     } catch (error) {
-        message.error('Ошибка при авторизации: ' + error, 4)
+        openNotification('error', 'Ошибка при авторизации ', ''+error)
     }
 }
 
@@ -120,7 +121,7 @@ function* checkLoginWorker(action: AuthActionsType) {
             action.payload
         )
         if (resultCode === 1) {
-            message.error('Ошибка при авторизации: ' + messages[0], 4)
+            openNotification('error', 'Ошибка при авторизации', messages[0])
             return
         }
 
@@ -133,7 +134,7 @@ function* checkLoginWorker(action: AuthActionsType) {
             yield put(userActions.showPassword(true))
         }
     } catch (error) {
-        message.error('Ошибка при авторизации: ' + error, 4)
+        openNotification('error', 'Ошибка при авторизации ', ''+error)
     }
 }
 
@@ -150,7 +151,7 @@ function* sendSmsWorker(action: AuthActionsType) {
             action.payload
         )
         if (resultCode === 1) {
-            message.error('Ошибка при отправке sms: ' + messages[0], 4)
+            openNotification('error', 'Ошибка при отправке sms ', messages[0])
             yield put(userActions.showPhone(false))
             return
         }
@@ -159,7 +160,7 @@ function* sendSmsWorker(action: AuthActionsType) {
         yield put(userActions.smsWasSend(true))
 
     } catch (error) {
-        message.error('Ошибка при отправке sms: ' + error, 4)
+        openNotification('error', 'Ошибка при отправке sms ', ''+error)
         yield put(userActions.showPhone(false))
     }
 }
@@ -171,7 +172,7 @@ function* confirmSmsWorker(action: AuthActionsType) {
             action.payload
         )
         if (resultCode === 1) {
-            message.error('Ошибка при подтверждении кода: ' + messages[0], 4)
+            openNotification('error', 'Ошибка при подтверждении кода ', messages[0])
             return
         }
         yield put(userActions.smsWasSend(false))
@@ -181,7 +182,7 @@ function* confirmSmsWorker(action: AuthActionsType) {
         yield call(authMe as any)
         yield put(push('/'))
     } catch (error) {
-        message.error('Ошибка при подтверждении кода: ' + error, 4)
+        openNotification('error', 'Ошибка при подтверждении кода ', ''+error)
     }
 }
 
@@ -201,7 +202,7 @@ function* logoutInWorker() {
             yield put(push('/'))
         }
     } catch (error) {
-        message.error('Ошибка при разлогинивании: ' + error, 4)
+        openNotification('error', 'Ошибка при разлогинивании', ''+error)
     }
 }
 
@@ -215,7 +216,6 @@ function* refreshTokenWorker(action: AuthActionsType) {
     } catch (error) {
         yield put(userActions.clearUser())
         yield put(push('/'))
-        // message.error(`Ошибка: ${error}`)
     } finally {
         yield put(authActions.tokenIsRefresh(false))
     }

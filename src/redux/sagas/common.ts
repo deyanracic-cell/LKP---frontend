@@ -4,13 +4,14 @@ import api from 'modules/api'
 import { COMMON_SHOPS, COMMON_SEGMENTS } from 'modules/endpoints'
 import { ResponseShopsType, ResponseSegmentsType } from 'types'
 import { message } from 'antd'
+import { openNotification } from 'modules/common'
 
 function* ShopsWorker() {
     try {
         const response: ResponseShopsType = yield api.fetch(COMMON_SHOPS)
         yield put(commonActions.loadShops(response.data))
     } catch (e) {
-        message.error(`Error: ${e.message}`)
+        openNotification('error', 'Ошибка', `${e.message}`)
     }
 }
 
@@ -19,7 +20,7 @@ function* SegmentsWorker() {
         const response: ResponseSegmentsType = yield api.fetch(COMMON_SEGMENTS)
         yield put(commonActions.loadSegments(response.data))
     } catch (e) {
-        message.error(`Error: ${e.message}`)
+        openNotification('error', 'Ошибка', `${e.message}`)
     }
 }
 

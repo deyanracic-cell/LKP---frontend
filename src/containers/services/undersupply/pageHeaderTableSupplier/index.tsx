@@ -82,16 +82,10 @@ export const PageHeaderTableSupplierContainer: React.FC<PageHeaderTableSupplierC
             return
         }
         if (checkResult.data === undefined) return
-        dispatch(
-            undersupplyActions.getTableContent({
-                supplierCode: props.currentSupplier.id,
-                orderStatus: props.status.id,
-                startDate: props.period.startDate.dateString,
-                endDate: props.period.endDate.dateString,
-            })
-        )
-        dispatch(undersupplyActions.loading(false))
-    }, [excelUploadResponse])
+        props.refreshTableContent()
+        openNotification('success', 'Готово', 'Файл загружен')
+        // dispatch(undersupplyActions.loading(false))
+    }, [dispatch, excelUploadResponse])
 
     const handleClickExcel = (event: any) => {
         switch (event.key) {
@@ -116,7 +110,7 @@ export const PageHeaderTableSupplierContainer: React.FC<PageHeaderTableSupplierC
     const beforeUpload = (file: any) => {
         const isExcel = excelMimeTypes.find((item) => item === file.type)
         if (isExcel === undefined) {
-            message.error('Указан некорректный формат файла.')
+            openNotification('error', 'Ошибка', 'Указан некорректный формат файла.')
         }
         return isExcel
     }
