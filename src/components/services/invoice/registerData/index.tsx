@@ -8,14 +8,21 @@ import { ReactComponent as PrintIcon } from 'icons/print.svg'
 import { ReactComponent as DeleteIcon } from 'icons/delete.svg'
 import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button_ok_white.svg'
 import { ReactComponent as ButtonCancelWhiteIcon } from 'icons/button_cancel_white.svg'
-import { InfoCircleOutlined } from '@ant-design/icons'
+import { InfoCircleOutlined, CloseOutlined } from '@ant-design/icons'
 
 export const RegisterData: React.FC<IRegisterDataComponent> = (props: IRegisterDataComponent) => {
     
     function getColumns() {
         const commonColumns = [
             {
-                title: props.createRegister ? 'СОЗДАНИЕ РЕЕСТРА ПРИХОДНЫХ НАКЛАДНЫХ' : 'РЕЕСТР ПРИХОДНЫХ НАКЛАДНЫХ',
+                title: <Space>{props.createRegister ? 'СОЗДАНИЕ РЕЕСТРА ПРИХОДНЫХ НАКЛАДНЫХ' : 'РЕЕСТР ПРИХОДНЫХ НАКЛАДНЫХ'}
+                        <Button 
+                            className="close-button"
+                            icon={<CloseOutlined />}
+                            ghost={true}
+                            onClick={()=> props.closeRegisterData()}
+                        />                
+                </Space>,
                 className: 'title-register',
                 children: [
                     {

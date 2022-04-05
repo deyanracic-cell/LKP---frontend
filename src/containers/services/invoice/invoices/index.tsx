@@ -249,6 +249,7 @@ export const InvoicesContainer: React.FC = () => {
             dispatch(invoicesActions.showModalInvoiceData(true))
         }
         else{
+            dispatch(invoicesActions.setSelectedRowKeyInvoices(record.key))  
             dispatch(invoicesActions.showRegisterData(false))
             dispatch(invoicesActions.showInvoiceData(true))
         }

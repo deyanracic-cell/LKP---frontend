@@ -1,25 +1,30 @@
-#invoice-data .min-width{
+.invoice-data .min-width{
     min-width: 90px;
 }
 
 
-#invoice-data {
+.invoice-data {
     height: 100%;
     max-height: 100%;
     box-shadow: 0px 0px 20px 0px rgba(135, 135, 135, 0.15);
     padding-left: 5px;
 }
 
-#invoice-data .ant-input-number{
+.invoice-data .ant-input-number{
     width: 90%;
 }
 
-#invoice-data .header-ttn{
+.invoice-data .header-ttn{
    background-color: var(--COLOR_SELECTED_ITEMS);
    color: white;
    padding: 9px 0 10px 14px;
    margin-bottom: 10px;
    font-weight: 700;
 }
+
+.invoice-data .close-button:hover {
+    color: white !important;
+    border-color: white !important;
+  }
 /* .invoice-data .ant-table-body { overflow-x: auto !important} */
 

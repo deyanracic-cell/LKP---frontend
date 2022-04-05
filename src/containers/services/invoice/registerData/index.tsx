@@ -70,6 +70,11 @@ export const RegisterDataContainer: React.FC = () => {
         dispatch(invoicesActions.getRegisterData(stateInvoices.registerData?.id))
     }, [dispatch, stateInvoices.registerData?.id])
     
+    const closeRegisterData = useCallback(() => {
+        dispatch(invoicesActions.showInvoiceData(true))
+        dispatch(invoicesActions.showRegisterData(false))
+    }, [dispatch])
+    
     
     const printStateRegisterDataClick = () => {
         if (!stateInvoices.registerData){
@@ -170,6 +175,7 @@ export const RegisterDataContainer: React.FC = () => {
                     setNeedPrintAfterSave={setNeedPrintAfterSave}
                     cancelChgRegisterClick={cancelChgRegisterClick}
                     sendChgRegisterClick={sendChgRegisterClick}
+                    closeRegisterData={closeRegisterData}
                 />
             )}
         </Fragment>

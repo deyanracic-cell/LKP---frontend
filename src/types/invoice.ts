@@ -103,6 +103,8 @@ export interface IInvoicesProps {
 export interface IInvoiceProps {
     invoice: IInvoice | null 
     loading: boolean
+    divId: string
+    closeInvoiceData: () => void 
 }
 export interface IRegistersProps {
     registers: IRegisterHeader[]
@@ -155,6 +157,7 @@ export interface IRegisterDataComponent {
     printStateRegisterDataClick: () => void
     cancelChgRegisterClick: () => void
     sendChgRegisterClick: () => void
+    closeRegisterData: () => void
 }
 
 

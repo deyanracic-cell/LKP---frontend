@@ -224,6 +224,17 @@ function* AfterSendChgRegister(action: InvoicesActionsType) {
     }
 }
 
+function* ShowRegisterData(action: InvoicesActionsType) {
+    try { 
+        if (!action.payload){           
+            yield put(invoicesActions.editRegister(false)) 
+            yield put(invoicesActions.createRegister(false)) 
+        }
+    } catch (error) {
+        openNotification('error', 'Ошибка', `${error}`)
+    }
+}
+
 export default function* watchScheduleDelivery() {
     yield takeLatest(INVOICES_ACTIONS.GET_INVOICE_DATA, GetInvoiceData)
     yield takeLatest(INVOICES_ACTIONS.GET_REGISTER_DATA, GetRegisterData)
@@ -233,4 +244,5 @@ export default function* watchScheduleDelivery() {
     yield takeLatest(INVOICES_ACTIONS.DEL_NEW_REGISTER_DATA, DelNewRegisterData)
     yield takeLatest(INVOICES_ACTIONS.AFTER_SEND_NEW_REGISTER, AfterSendNewRegister)
     yield takeLatest(INVOICES_ACTIONS.AFTER_SEND_CHG_REGISTER, AfterSendChgRegister)
+    yield takeLatest(INVOICES_ACTIONS.SHOW_REGISTER_DATA, ShowRegisterData)
 }

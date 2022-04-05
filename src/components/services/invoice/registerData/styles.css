@@ -13,3 +13,7 @@
 #register-data tr.error, #register-data tr.error td.ant-table-cell-row-hover{
     background-color: #FFC7C7 !important;
 }
+#register-data .close-button:hover {
+    color: white !important;
+    border-color: white !important;
+  }

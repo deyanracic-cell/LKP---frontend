@@ -1,8 +1,9 @@
 import React from 'react'
 import './styles.css'
 import { IInvoiceProps } from 'types/invoice'
-import { Col, ConfigProvider, InputNumber, Row, Spin, Table, Typography } from 'antd';
+import { Button, Col, ConfigProvider, InputNumber, Row, Space, Spin, Table, Typography } from 'antd';
 import ruRU from 'antd/lib/locale-provider/ru_RU'
+import { CloseOutlined } from '@ant-design/icons'
 
 const { Text } = Typography;
 export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {
@@ -45,7 +46,7 @@ export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {
     ]
 
     function getHeightScroll() {
-        let divCom= document.getElementById('invoice-data')
+        let divCom= document.getElementById(props.divId)
         let yDivComm = 0 
         let yDivBefore = 0 
         let yDivAfter = 0 
@@ -69,10 +70,16 @@ export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {
     } 
 
     return (
-        <div id="invoice-data">
+        <div id={props.divId} className="invoice-data">
             <Spin size="large" spinning={props.loading}>
             <div className="div-before">
-                <Row className='header-ttn'>ТОВАРНАЯ НАКЛАДНАЯ</Row>
+                <Row className='header-ttn'> <Space>ТОВАРНАЯ НАКЛАДНАЯ 
+                        <Button 
+                            className="close-button"
+                            icon={<CloseOutlined />}
+                            ghost={true}
+                            onClick={()=> props.closeInvoiceData()}
+                        /> </Space></Row>
                 <Row align="middle">
                     <Col span={4}><Text strong>Номер</Text></Col>
                     <Col span={8}><InputNumber value={props.invoice?.supplierInvoiceNumber} readOnly={true} /></Col>
