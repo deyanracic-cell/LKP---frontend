@@ -159,7 +159,7 @@ export const TabsScheduleDeliveryContainer: React.FC<ITabsScheduleDeliveryContai
         row.deliveryDays.map((p: IScheduleDeliveryDays)=> (//@ts-ignore
              orderDays[p.day]= p.orderDays))        
         
-        dispatch(scheduleDeliveryActions.setNewModalValue({
+        dispatch(scheduleDeliveryActions.setInitialModalValue({
             formats: row.arrObjFormats.map((param) => (param.id)),
             cities: row.arrObjCities.map((param) => (param.id)),
             shops: row.shopList.map((param) => (param.id)),
