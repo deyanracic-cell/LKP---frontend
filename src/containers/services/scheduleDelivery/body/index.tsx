@@ -1,4 +1,4 @@
-import { useEffect, useState} from 'react'
+import { useCallback, useEffect, useState} from 'react'
 import { Button, Input, message, Space, Tabs} from 'antd'
 import { SearchOutlined } from '@ant-design/icons'
 import {  IScheduleApplicationSendApi, IScheduleDeliveryDays, IScheduleInitialModalContent, IScheduleTableConditionsContent, ITabsScheduleDeliveryContainerProps } from 'types'
@@ -10,29 +10,36 @@ import moment from 'moment'
 import { SCHEDULE_APPLICATION_SEND } from 'modules/endpoints'
 import { useFetch } from 'hooks'
 import { checkFetchResponse, openNotification } from 'modules/common'
+import { useDispatch, useSelector } from 'react-redux'
+import { scheduleDeliveryActions } from 'redux/actions'
+import { IRootState } from 'redux/reducers/state'
 const { TabPane } = Tabs;
 
 
 export const TabsScheduleDeliveryContainer: React.FC<ITabsScheduleDeliveryContainerProps> = (props) => {
-    // const [searchText, setSearchText] = useState('')
-    // const [searchedColumn, setSearchedColumn] = useState('') 
-    const [visibleModalChg, setVisibleModalChg] = useState(false)      
-    const [initialModalValue, setInitialModalValue] = useState(null as IScheduleInitialModalContent | null)   
-    const [newModalValue, setNewModalValue] = useState(null as IScheduleInitialModalContent | null)   
+    const [visibleModalChg, setVisibleModalChg] = useState(false)          
+    const newModalValue = useSelector(
+        (state: IRootState) => state.schedule.newModalValue
+    )          
+    const initialModalValue = useSelector(
+        (state: IRootState) => state.schedule.initialModalValue
+    )   
     const [commonModalMode, setCommonModalMode] = useState(false)   
     const [title, setTitle] = useState('') 
     const [scroll, setScroll] = useState(0)  
     const [sdApplicationIdUpdateTbl, setSdApplicationIdUpdateTbl] = useState('') 
     const [sdApplicationId, setSdApplicationId] = useState('') 
     
+    const dispatch = useDispatch()
+    
 
     useEffect(()=> {
         if (!visibleModalChg && (initialModalValue || newModalValue)){
-            setInitialModalValue(null)
-            setNewModalValue(null)
+            dispatch(scheduleDeliveryActions.setInitialModalValue(null))
+            dispatch(scheduleDeliveryActions.setNewModalValue(null))
             setSdApplicationId('')
         }
-    }, [initialModalValue, newModalValue, visibleModalChg])      
+    }, [dispatch, initialModalValue, newModalValue, visibleModalChg])      
 
     
     useEffect(() => {
@@ -147,15 +154,12 @@ export const TabsScheduleDeliveryContainer: React.FC<ITabsScheduleDeliveryContai
             }
         },
     })
-
-    const editScheduleDelivery = (row:IScheduleTableConditionsContent, isCommon: boolean) => {
+    const editScheduleDelivery = useCallback((row:IScheduleTableConditionsContent, isCommon: boolean) => {
         let orderDays = {};
         row.deliveryDays.map((p: IScheduleDeliveryDays)=> (//@ts-ignore
-             orderDays[p.day]= p.orderDays))
-
+             orderDays[p.day]= p.orderDays))        
         
-        setInitialModalValue({
-            //@ts-ignore
+        dispatch(scheduleDeliveryActions.setInitialModalValue({
             formats: row.arrObjFormats.map((param) => (param.id)),
             cities: row.arrObjCities.map((param) => (param.id)),
             shops: row.shopList.map((param) => (param.id)),
@@ -169,11 +173,12 @@ export const TabsScheduleDeliveryContainer: React.FC<ITabsScheduleDeliveryContai
             itemsOrderDays: orderDays,
             dayDelivery: row.deliveryDays.map((p: IScheduleDeliveryDays)=> (p.day)),
             deliveryDays: row.deliveryDays,
-        } as IScheduleInitialModalContent)
+        } as IScheduleInitialModalContent))
         setCommonModalMode(isCommon)
         setVisibleModalChg(true)
         setTitle('Редактирование условий поставки')
-    }
+    }, [dispatch])
+
 
     
     const {
@@ -243,10 +248,6 @@ export const TabsScheduleDeliveryContainer: React.FC<ITabsScheduleDeliveryContai
                         visibleModalChg={visibleModalChg}
                         setVisibleModalChg={setVisibleModalChg}
                         setCommonModalMode={setCommonModalMode}
-                        initialModalValue={initialModalValue}
-                        setInitialModalValue={setInitialModalValue}
-                        newModalValue={newModalValue}
-                        setNewModalValue={setNewModalValue}
                         setTitle={setTitle}
                         sendSheduleApplication={sendSheduleApplication}
                         sdApplicationIdUpdateTbl={sdApplicationIdUpdateTbl}
@@ -262,8 +263,6 @@ export const TabsScheduleDeliveryContainer: React.FC<ITabsScheduleDeliveryContai
                     stateSchedule={props.stateSchedule}
                     commonModalMode={commonModalMode}
                     currentSupplier={props.user.currentSupplier}
-                    initialModalValue={initialModalValue}
-                    newModalValue={newModalValue}
                     title={title}
                     sendSheduleApplication={sendSheduleApplication}
                     setSdApplicationIdUpdateTbl={setSdApplicationIdUpdateTbl}

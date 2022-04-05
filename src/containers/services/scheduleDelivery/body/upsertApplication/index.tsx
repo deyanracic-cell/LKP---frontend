@@ -25,6 +25,9 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
     const currentUser = useSelector(
         (state: IRootState) => state.user
     )
+    const scheduleState = useSelector(
+        (state: IRootState) => state.schedule
+    )
   
     const {
         response: scheduleAvailableSendingResponse,
@@ -118,7 +121,7 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
     
 
     useEffect(()=> {
-        let values = props.newModalValue ? props.newModalValue : props.initialModalValue
+        let values = scheduleState.newModalValue ? scheduleState.newModalValue : scheduleState.initialModalValue
         if (values){
             form.setFieldsValue(values)
             if ('formats' in values) {
@@ -141,7 +144,7 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
         else{
             setInputList([])
         }
-    }, [form, props.initialModalValue, props.newModalValue])
+    }, [form, scheduleState.initialModalValue, scheduleState.newModalValue])
 
     const checkChangeOnForm = (oldValues: IScheduleInitialModalContent | null, values: any) => {
         let bool = false
@@ -179,8 +182,8 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
             setUpsertLoad(true)  
             setSendApplication(needSend)
             const values = await form.validateFields();          
-            if (props.initialModalValue || props.newModalValue){
-                let bool = checkChangeOnForm(props.newModalValue ? props.newModalValue : props.initialModalValue, values)
+            if (scheduleState.initialModalValue || scheduleState.newModalValue){
+                let bool = checkChangeOnForm(scheduleState.newModalValue ? scheduleState.newModalValue : scheduleState.initialModalValue, values)
                 if(!bool){
                     throw new Error("Нет данных для изменения!'");              
                 }
@@ -218,22 +221,21 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
             values.dayDelivery.map((i: string)=> (deliveryDays.push({day: i, orderDays: values.itemsOrderDays[i]} as IScheduleDeliveryDays)))            
             newDataObj.deliveryDays = deliveryDays
 
-            if (props.initialModalValue){                
-                oldDataObj.shopList = props.initialModalValue.shops.join(",")
-                oldDataObj.waresGroups = props.initialModalValue.waresGroups ? props.initialModalValue.waresGroups.join(",") : ''
-                oldDataObj.producers = props.initialModalValue.producers ? props.initialModalValue.producers.join(",") : ''
-                oldDataObj.tempMode = props.initialModalValue.tempMode ? props.initialModalValue.tempMode.join(",") : ''
-                oldDataObj.periodicity = props.initialModalValue.periodicity
-                oldDataObj.weekendsOrder = props.initialModalValue.weekendsOrder ? props.initialModalValue.weekendsOrder.join(",") : ''
-                oldDataObj.timeOrder = props.initialModalValue.timeOrder ? props.initialModalValue.timeOrder.format('HH:mm') : ''
-                oldDataObj.sending = props.initialModalValue.sending ? props.initialModalValue.sending : ''
-                oldDataObj.deliveryDays = props.initialModalValue.deliveryDays ? props.initialModalValue.deliveryDays : []
+            if (scheduleState.initialModalValue){                
+                oldDataObj.shopList = scheduleState.initialModalValue.shops.join(",")
+                oldDataObj.waresGroups = scheduleState.initialModalValue.waresGroups ? scheduleState.initialModalValue.waresGroups.join(",") : ''
+                oldDataObj.producers = scheduleState.initialModalValue.producers ? scheduleState.initialModalValue.producers.join(",") : ''
+                oldDataObj.tempMode = scheduleState.initialModalValue.tempMode ? scheduleState.initialModalValue.tempMode.join(",") : ''
+                oldDataObj.periodicity = scheduleState.initialModalValue.periodicity
+                oldDataObj.weekendsOrder = scheduleState.initialModalValue.weekendsOrder ? scheduleState.initialModalValue.weekendsOrder.join(",") : ''
+                oldDataObj.timeOrder = scheduleState.initialModalValue.timeOrder ? scheduleState.initialModalValue.timeOrder.format('HH:mm') : ''
+                oldDataObj.sending = scheduleState.initialModalValue.sending ? scheduleState.initialModalValue.sending : ''
+                oldDataObj.deliveryDays = scheduleState.initialModalValue.deliveryDays ? scheduleState.initialModalValue.deliveryDays : []
 
-                // requestData.old_data.dateFrom = props.initialModalValue.dateFrom.format('DD-MM-YYYY')
             }
 
             let requestData: IScheduleApplicationAddApi = {
-                oldData: props.initialModalValue ? {...oldDataObj} : null,
+                oldData: scheduleState.initialModalValue ? {...oldDataObj} : null,
                 newData: {...newDataObj},
                 supplierCode: props.currentSupplier.id,
                 sdApplicationId: props.sdApplicationId ? props.sdApplicationId : '',
@@ -305,7 +307,6 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
         sending={sending}
         formChange={formChange}
         setFormChange={setFormChange}
-        initialModalValue={props.initialModalValue}
         title={props.title}
         inputList={inputList}
         handleAddFullClick={handleAddFullClick}

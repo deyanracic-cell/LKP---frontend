@@ -23,6 +23,8 @@ export interface IScheduleDelivery {
     availableWaresGroups: IValue[]
     availableTempModes: IValue[]
     loading: boolean
+    initialModalValue: null | IScheduleInitialModalContent
+    newModalValue: null | IScheduleInitialModalContent
 }
 
 
@@ -314,10 +316,6 @@ export interface IScheduleApplicationContainerProps {
     visibleModalChg: boolean
     setVisibleModalChg: (visible: boolean) => void
     setCommonModalMode: (visible: boolean) => void
-    initialModalValue: null | IScheduleInitialModalContent
-    setInitialModalValue: (data: null | IScheduleInitialModalContent) => void
-    newModalValue: null | IScheduleInitialModalContent
-    setNewModalValue: (data: null | IScheduleInitialModalContent) => void
     setTitle: (data: string) => void
     sendSheduleApplication: (sdApplicationId: string) => void
     sdApplicationIdUpdateTbl: string
@@ -331,8 +329,6 @@ export interface IModalChangeApplicationContainerProps {
     commonModalMode: boolean
     stateSchedule: IScheduleDelivery     
     currentSupplier: ISupplier 
-    initialModalValue: null | IScheduleInitialModalContent
-    newModalValue: null | IScheduleInitialModalContent
     title: string
     sendSheduleApplication: (sdApplicationId: string) => void
     setSdApplicationIdUpdateTbl: (sdApplicationId: string) => void
@@ -356,7 +352,6 @@ export interface IModalChangeApplicationFormProps {
     sending: IValue[]  
     formChange: boolean
     setFormChange: (visible: boolean) => void
-    initialModalValue: null | IScheduleInitialModalContent
     title: string
     inputList: { name: string, number: number, orderDays:number}[] |[]
     handleAddFullClick: () => void
