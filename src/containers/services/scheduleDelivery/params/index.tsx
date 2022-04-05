@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import {ParamsScheduleDeliveryForm} from 'components/services/scheduleDelivery/params'
 import { useDispatch } from 'react-redux'
 import {
@@ -17,22 +17,28 @@ export const ParamsScheduleDeliveryContainer: React.FC<IParamsScheduleDeliveryCo
     const [newStartDate, setNewStartDate] = useState(props.period.startDate)
     const [newEndDate, setNewEndDate] = useState(props.period.endDate)
     const [newChkShops, setCheckShopsValue] = useState([''])
+    const [needReload, setNeedReload] = useState(false)
 
     const [form] = Form.useForm()
 
     useEffect(() => {
+        let shops = props.stateSchedule.filterShops.map((param) => (param.id))
         form.setFieldsValue({
-            shops: props.stateSchedule.filterShops.map((param) => (param.id))
+            shops: shops
         })
-        setCheckShopsValue(props.stateSchedule.filterShops.map((param) => (param.id)))
-    }, [form, props.stateSchedule.filterShops])
+        setCheckShopsValue(shops)
+        if (needReload){
+            applyParameters()
+            setNeedReload(false)
+        }
+    }, [form, needReload, props.stateSchedule.filterShops])
 
     useEffect(() => {
         setNewStartDate(props.period.startDate)
         setNewEndDate(props.period.endDate)
     }, [props.period])
 
-    const applyParameters = () => { 
+    const applyParameters = useCallback(() => {
         let tableContent: IAvailableShops[] =[]
         props.stateSchedule.filterShops.forEach((element: IAvailableShops) => {
             if (newChkShops.includes(element.id))
@@ -51,8 +57,8 @@ export const ParamsScheduleDeliveryContainer: React.FC<IParamsScheduleDeliveryCo
                 endDate: newEndDate,
             } as IPeriodSchedule)
         )
-        props.setParametersVisible(false)        
-    }
+        props.setParametersVisible(false)   
+    }, [dispatch, newChkShops, newEndDate, newStartDate, props])
 
     const datePickerOnChangeHandler = (date: any, dateString: string[]) => {
         if (date === null) {
@@ -73,10 +79,12 @@ export const ParamsScheduleDeliveryContainer: React.FC<IParamsScheduleDeliveryCo
             formats: props.stateSchedule.availableFormats.map((param) => (param.id)),
             cities: props.stateSchedule.availableCities.map((param) => (param.id)),
             shops: props.stateSchedule.availableShops.map((param) => (param.id))
-        }) 
+        })
+        setCheckShopsValue(props.stateSchedule.availableShops.map((param) => (param.id)))
         dispatch(
             scheduleDeliveryActions.loadFilterShops(props.stateSchedule.availableShops)
         )  
+        setNeedReload(true)
     }
     return (
         <ParamsScheduleDeliveryForm

@@ -36,7 +36,7 @@ export const ParamsScheduleDeliveryForm: React.FC<IParamsScheduleDeliveryFormPro
             }
             visible={props.parametersVisible}
             onCancel={() => {
-                props.setParametersVisible(false)
+                // props.setParametersVisible(false)
                 props.setDefaultParameters()
             }}
             footer={null}
@@ -75,7 +75,8 @@ export const ParamsScheduleDeliveryForm: React.FC<IParamsScheduleDeliveryFormPro
                         onChange={props.datePickerOnChangeHandler}
                     />
                 </Form.Item> */}
-                <Form.Item name="formats" label="Форматы">
+                <Form.Item name="formats" label="Форматы"
+                rules={[{ required: true, message: '' }]}>
                     <Select
                         mode="multiple"
                         maxTagCount="responsive"
@@ -87,6 +88,7 @@ export const ParamsScheduleDeliveryForm: React.FC<IParamsScheduleDeliveryFormPro
                         onChange={(value: any) => {
                             props.setFormatsParamsValue(value)
                         }}
+                        allowClear={true}  
                     >
                         {props.stateSchedule.availableFormats.map((param) => (
                             <Option key={param.id} value={param.id}>
@@ -95,7 +97,8 @@ export const ParamsScheduleDeliveryForm: React.FC<IParamsScheduleDeliveryFormPro
                         ))}
                     </Select>
                 </Form.Item>
-                <Form.Item name="cities" label="Города">
+                <Form.Item name="cities" label="Города"
+                rules={[{ required: true, message: '' }]}>
                     <Select
                         mode="multiple"
                         maxTagCount="responsive"
@@ -107,6 +110,7 @@ export const ParamsScheduleDeliveryForm: React.FC<IParamsScheduleDeliveryFormPro
                         onChange={(value: any) => {
                             props.setCitiesParamsValue(value)
                         }}
+                        allowClear={true}  
                     >
                         {props.stateSchedule.availableCities.map((param) => (
                             <Option key={param.id} value={param.id}>
