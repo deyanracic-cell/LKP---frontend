@@ -50,11 +50,11 @@ export const ModalChangeApplicationForm: React.FC<IModalChangeApplicationFormPro
                 form={props.form}
                 layout="horizontal"
                 size="small"
-                initialValues={{
-                    formats: props.stateSchedule.availableFormats.map((param) => (param.id)),
-                    cities: props.stateSchedule.availableCities.map((param) => (param.id)),
-                    shops: props.stateSchedule.availableShops.map((param) => (param.id))
-                }}
+                // initialValues={{
+                //     formats: props.stateSchedule.availableFormats.map((param) => (param.id)),
+                //     cities: props.stateSchedule.availableCities.map((param) => (param.id)),
+                //     shops: props.stateSchedule.availableShops.map((param) => (param.id))
+                // }}
             >
             <Spin spinning={props.upsertLoad} delay={300}>
                 {props.commanModalMode ? '' : 
