@@ -1,4 +1,4 @@
-import { useEffect, useState} from 'react'
+import { useCallback, useEffect, useState} from 'react'
 import { Button, Input, message, Space, Tabs} from 'antd'
 import { SearchOutlined } from '@ant-design/icons'
 import {  IScheduleApplicationSendApi, IScheduleDeliveryDays, IScheduleInitialModalContent, IScheduleTableConditionsContent, ITabsScheduleDeliveryContainerProps } from 'types'
@@ -10,53 +10,43 @@ import moment from 'moment'
 import { SCHEDULE_APPLICATION_SEND } from 'modules/endpoints'
 import { useFetch } from 'hooks'
 import { checkFetchResponse, openNotification } from 'modules/common'
+import { useDispatch, useSelector } from 'react-redux'
+import { scheduleDeliveryActions } from 'redux/actions'
+import { IRootState } from 'redux/reducers/state'
 const { TabPane } = Tabs;
 
 
 export const TabsScheduleDeliveryContainer: React.FC<ITabsScheduleDeliveryContainerProps> = (props) => {
-    // const [searchText, setSearchText] = useState('')
-    // const [searchedColumn, setSearchedColumn] = useState('') 
-    const [visibleModalChg, setVisibleModalChg] = useState(false)      
-    const [initialModalValue, setInitialModalValue] = useState(null as IScheduleInitialModalContent | null)   
-    const [newModalValue, setNewModalValue] = useState(null as IScheduleInitialModalContent | null)   
+    const [visibleModalChg, setVisibleModalChg] = useState(false)          
+    const newModalValue = useSelector(
+        (state: IRootState) => state.schedule.newModalValue
+    )          
+    const initialModalValue = useSelector(
+        (state: IRootState) => state.schedule.initialModalValue
+    )   
     const [commonModalMode, setCommonModalMode] = useState(false)   
     const [title, setTitle] = useState('') 
     const [scroll, setScroll] = useState(0)  
     const [sdApplicationIdUpdateTbl, setSdApplicationIdUpdateTbl] = useState('') 
-    const [sdApplicationId, setSdApplicationId] = useState('') 
+    const [sdApplicationId, setSdApplicationId] = useState('')
+    const [needSetDefaultParams, setNeedSetDefaultParams] = useState(false)     
+    
+    const dispatch = useDispatch()
     
 
     useEffect(()=> {
         if (!visibleModalChg && (initialModalValue || newModalValue)){
-            setInitialModalValue(null)
-            setNewModalValue(null)
+            dispatch(scheduleDeliveryActions.setInitialModalValue(null))
+            dispatch(scheduleDeliveryActions.setNewModalValue(null))
             setSdApplicationId('')
         }
-    }, [initialModalValue, newModalValue, visibleModalChg])      
+    }, [dispatch, initialModalValue, newModalValue, visibleModalChg])      
 
     
     useEffect(() => {
         setScroll(getHeightSCroll())
     }, [])
 
-
-    const handleSearch = (
-        selectedKeys: string[],
-        confirm: () => void,
-        dataIndex: string
-    ) => {
-        confirm()
-        // setSearchText(selectedKeys[0])
-        // setSearchedColumn(dataIndex)
-    }
-
-    const handleReset = (
-        clearFilters: () => void,
-        confirm: () => void) => {
-        clearFilters()
-        confirm()
-        // setSearchText('')
-    }   
 
     const getHeightSCroll = () =>{
         let divCom= document.getElementById('div-common')
@@ -77,85 +67,12 @@ export const TabsScheduleDeliveryContainer: React.FC<ITabsScheduleDeliveryContai
         return yDivComm-yDivNav-yDivHead
     }
 
-    let searchInput: any
-
-    const getColumnSearchProps = (dataIndex: string, title: string) => ({
-        // @ts-ignore
-        filterDropdown: ({
-            // @ts-ignore
-            setSelectedKeys,
-            // @ts-ignore
-            selectedKeys,
-            // @ts-ignore
-            confirm,
-            // @ts-ignore
-            clearFilters,
-        }) => (
-            <div className="div-search">
-                <Input
-                    className="input-search"
-                    ref={(node) => {
-                        searchInput = node
-                    }}
-                    placeholder={`Поиск ${title}`}
-                    value={selectedKeys[0]}
-                    onChange={(e) =>
-                        setSelectedKeys(e.target.value ? [e.target.value] : [])
-                    }
-                    onPressEnter={() =>
-                        handleSearch(selectedKeys, confirm, dataIndex)
-                    }
-                />
-                <Space>
-                    <Button
-                        className="button-search"
-                        type="primary"
-                        onClick={() =>
-                            handleSearch(selectedKeys, confirm, dataIndex)
-                        }
-                        icon={<SearchOutlined />}
-                        size="small"
-                    >
-                        Поиск
-                    </Button>
-                    <Button
-                        className="button-search"
-                        onClick={() => handleReset(clearFilters, confirm)}
-                        size="small"
-                    >
-                        Сбросить
-                    </Button>
-                </Space>
-            </div>
-        ),
-        filterIcon: (filtered: boolean) => (
-            <SearchOutlined
-                className={filtered ? 'search-outlined' : undefined}
-            />
-        ),
-        //@ts-ignore
-        onFilter: (value: string, record: any) =>
-            record[dataIndex]
-                ? record[dataIndex]
-                      .toString()
-                      .toLowerCase()
-                      .includes(value.toLowerCase())
-                : '',
-        onFilterDropdownVisibleChange: (visible: boolean) => {
-            if (visible) {
-                setTimeout(() => searchInput.select(), 100)
-            }
-        },
-    })
-
-    const editScheduleDelivery = (row:IScheduleTableConditionsContent, isCommon: boolean) => {
+    const editScheduleDelivery = useCallback((row:IScheduleTableConditionsContent, isCommon: boolean) => {
         let orderDays = {};
         row.deliveryDays.map((p: IScheduleDeliveryDays)=> (//@ts-ignore
-             orderDays[p.day]= p.orderDays))
-
+             orderDays[p.day]= p.orderDays))        
         
-        setInitialModalValue({
-            //@ts-ignore
+        dispatch(scheduleDeliveryActions.setInitialModalValue({
             formats: row.arrObjFormats.map((param) => (param.id)),
             cities: row.arrObjCities.map((param) => (param.id)),
             shops: row.shopList.map((param) => (param.id)),
@@ -169,11 +86,12 @@ export const TabsScheduleDeliveryContainer: React.FC<ITabsScheduleDeliveryContai
             itemsOrderDays: orderDays,
             dayDelivery: row.deliveryDays.map((p: IScheduleDeliveryDays)=> (p.day)),
             deliveryDays: row.deliveryDays,
-        } as IScheduleInitialModalContent)
+        } as IScheduleInitialModalContent))
         setCommonModalMode(isCommon)
         setVisibleModalChg(true)
         setTitle('Редактирование условий поставки')
-    }
+    }, [dispatch])
+
 
     
     const {
@@ -215,7 +133,6 @@ export const TabsScheduleDeliveryContainer: React.FC<ITabsScheduleDeliveryContai
                 <TabPane tab="ГРАФИК" key="schedule">
                     <div style={{ maxHeight:scroll, overflowY: "auto", overflowX: "hidden" }}>
                     <TableScheduleFormContainer
-                        getColumnSearchProps={getColumnSearchProps}
                         period={props.period}
                         user={props.user}
                         stateSchedule={props.stateSchedule}
@@ -225,7 +142,6 @@ export const TabsScheduleDeliveryContainer: React.FC<ITabsScheduleDeliveryContai
                 <TabPane tab="УСЛОВИЯ" key="conditions">
                     <div className='conditions-div' style={{ height: scroll}}>
                     <TableScheduleConditionsContainer
-                        getColumnSearchProps={getColumnSearchProps}
                         user={props.user}
                         stateSchedule={props.stateSchedule}
                         editScheduleDelivery={editScheduleDelivery}
@@ -235,7 +151,6 @@ export const TabsScheduleDeliveryContainer: React.FC<ITabsScheduleDeliveryContai
                 <TabPane tab="ЗАЯВКИ" key="applications">
                     <div style={{ maxHeight: scroll, overflowY: "auto", overflowX: "hidden" }}>
                     <ScheduleApplicationContainer
-                        getColumnSearchProps={getColumnSearchProps}
                         period={props.period}
                         currentSupplier={props.currentSupplier}
                         user={props.user}
@@ -243,15 +158,12 @@ export const TabsScheduleDeliveryContainer: React.FC<ITabsScheduleDeliveryContai
                         visibleModalChg={visibleModalChg}
                         setVisibleModalChg={setVisibleModalChg}
                         setCommonModalMode={setCommonModalMode}
-                        initialModalValue={initialModalValue}
-                        setInitialModalValue={setInitialModalValue}
-                        newModalValue={newModalValue}
-                        setNewModalValue={setNewModalValue}
                         setTitle={setTitle}
                         sendSheduleApplication={sendSheduleApplication}
                         sdApplicationIdUpdateTbl={sdApplicationIdUpdateTbl}
                         setSdApplicationIdUpdateTbl={setSdApplicationIdUpdateTbl}
                         setSdApplicationId={setSdApplicationId}
+                        setNeedSetDefaultParams={setNeedSetDefaultParams}
                 
                     />
                     </div>
@@ -262,12 +174,12 @@ export const TabsScheduleDeliveryContainer: React.FC<ITabsScheduleDeliveryContai
                     stateSchedule={props.stateSchedule}
                     commonModalMode={commonModalMode}
                     currentSupplier={props.user.currentSupplier}
-                    initialModalValue={initialModalValue}
-                    newModalValue={newModalValue}
                     title={title}
                     sendSheduleApplication={sendSheduleApplication}
                     setSdApplicationIdUpdateTbl={setSdApplicationIdUpdateTbl}
                     sdApplicationId={sdApplicationId}
+                    needSetDefaultParams={needSetDefaultParams}
+                    setNeedSetDefaultParams={setNeedSetDefaultParams}
                 />
             </Tabs>
     )

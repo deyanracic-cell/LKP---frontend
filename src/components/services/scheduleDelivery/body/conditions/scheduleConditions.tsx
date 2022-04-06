@@ -8,6 +8,7 @@ import { ConfigProvider } from 'antd'
 import { Fragment } from 'react'
 import { EditOutlined} from '@ant-design/icons'
 import { COLOR_GREEN_BUTTON } from 'const/constants'
+import { getColumnSearchProps } from 'modules/utils'
 
 
 export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps> = (props) => {
@@ -36,7 +37,7 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                 onCell: (record:IScheduleTableConditionsContent) => ({
                   colSpan: record.isCommon ? 3: 1,
                 }),
-                ...props.getColumnSearchProps('arrFormats', 'по форматам'),
+                ...getColumnSearchProps('arrFormats', 'по форматам'),
             },
             {
                 title: 'Город',
@@ -53,7 +54,7 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                     </span>
                 },
                 onCell: sharedOnCell,
-                ...props.getColumnSearchProps('arrCities', 'по городам'),
+                ...getColumnSearchProps('arrCities', 'по городам'),
             },
             {
                 title: 'Магазин',
@@ -70,7 +71,7 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                     </span>
                 },
                 onCell: sharedOnCell,
-                ...props.getColumnSearchProps('arrShops', 'по магазинам'),
+                ...getColumnSearchProps('arrShops', 'по магазинам'),
             },
             {
                 title: 'Товарная группа',
@@ -128,7 +129,7 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                 // width: 100,
                 //@ts-ignore
                 sorter: (a, b) => a.sendingValue.localeCompare(b.sendingValue),
-                ...props.getColumnSearchProps('sending', 'по способам отправки'),
+                ...getColumnSearchProps('sending', 'по способам отправки'),
             },
             {
                 title: 'Периодичность поставки',
@@ -209,6 +210,7 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                 loading={props.loading}
                 //@ts-ignore
                 columns={columns}
+                //@ts-ignore
                 dataSource={props.tableContent}
                 bordered
                 size={"small"}

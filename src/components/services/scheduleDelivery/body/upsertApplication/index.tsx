@@ -36,13 +36,13 @@ export const ModalChangeApplicationForm: React.FC<IModalChangeApplicationFormPro
                 <div>
                     <Button className="red"
                         onClick={closeModal}
-                    ><ButtonCancelWhiteIcon /><span style={{verticalAlign: "text-bottom", marginLeft:"10px"}}>Отмена</span></Button>
+                    ><ButtonCancelWhiteIcon /><span style={{ marginLeft:"10px"}}>Отмена</span></Button>
                     <Button className="primary" disabled={!props.formChange}
                         onClick={() =>  props.applyParameters(false)}
-                    ><ButtonOkWhiteIcon /><span style={{verticalAlign: "text-bottom", marginLeft:"10px"}}>Сохранить</span></Button>
+                    ><ButtonOkWhiteIcon /><span style={{marginLeft:"10px"}}>Сохранить</span></Button>
                     <Button className="green" disabled={!props.formChange}
                         onClick={() => props.applyParameters(true)}
-                    ><ButtonOkWhiteIcon /><span style={{verticalAlign: "text-bottom", marginLeft:"10px"}}>Сохранить и отправить</span></Button>
+                    ><ButtonOkWhiteIcon /><span style={{ marginLeft:"10px"}}>Сохранить и отправить</span></Button>
                 </div>}
         >
             <Form
@@ -50,11 +50,11 @@ export const ModalChangeApplicationForm: React.FC<IModalChangeApplicationFormPro
                 form={props.form}
                 layout="horizontal"
                 size="small"
-                initialValues={{
-                    formats: props.stateSchedule.availableFormats.map((param) => (param.id)),
-                    cities: props.stateSchedule.availableCities.map((param) => (param.id)),
-                    shops: props.stateSchedule.availableShops.map((param) => (param.id))
-                }}
+                // initialValues={{
+                //     formats: props.stateSchedule.availableFormats.map((param) => (param.id)),
+                //     cities: props.stateSchedule.availableCities.map((param) => (param.id)),
+                //     shops: props.stateSchedule.availableShops.map((param) => (param.id))
+                // }}
             >
             <Spin spinning={props.upsertLoad} delay={300}>
                 {props.commanModalMode ? '' : 

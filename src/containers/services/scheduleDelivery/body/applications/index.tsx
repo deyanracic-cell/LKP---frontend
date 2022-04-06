@@ -31,8 +31,12 @@ import {ModalInfoApplicationComponent} from 'components/services/scheduleDeliver
 import { Form, message, Space, Tag } from 'antd'
 import scrollIntoView from 'scroll-into-view'
 import {ModalChangeApproval} from 'components/services/scheduleDelivery/body/applications/changeApproval'
+import { scheduleDeliveryActions } from 'redux/actions'
+import { useDispatch } from 'react-redux'
 
 export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContainerProps> = (props) => {
+    
+    const dispatch = useDispatch()
     const [loading, setLoading] = useState(false)
     const [loadingInfoModal, setLoadingInfoModal] = useState(false)
     const [visibleModalChangeApproval, setVisibleModalChangeApproval] =
@@ -323,12 +327,13 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
         }
         if (checkResult.data === undefined) return
         const result = checkResult.data as IScheduleApplicationDataApi
-        if (Object.keys(result.oldData).length) {
-            props.setInitialModalValue(getContentOldNewData(result.oldData))
+        if (Object.keys(result.oldData).length) {            
+            dispatch(scheduleDeliveryActions.setInitialModalValue(getContentOldNewData(result.oldData)))
         }
         props.setSdApplicationId(result.sdApplicationId)
         let newData = getContentOldNewData(result.newData)
-        props.setNewModalValue(newData)
+        
+        dispatch(scheduleDeliveryActions.setNewModalValue(newData))
 
         if (newData.shops.length === 0) {
             props.setCommonModalMode(true)
@@ -699,13 +704,15 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
         setSpinFrom(true)
     }
 
-    const openCommon = () => {
+    const openCommon = () => {        
+        props.setNeedSetDefaultParams(true)
         props.setCommonModalMode(true)
         props.setVisibleModalChg(true)
         props.setTitle('Добавить общий график поставки')
     }
 
-    const openNotCommon = () => {
+    const openNotCommon = () => {        
+        props.setNeedSetDefaultParams(true)
         props.setCommonModalMode(false)
         props.setVisibleModalChg(true)
         props.setTitle('Добавить график поставки на индивидуальных условиях')
@@ -813,7 +820,6 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
             <TableScheduleApplication
                 tableContent={tableContent}
                 loading={loading}
-                getColumnSearchProps={props.getColumnSearchProps}
                 newStartDate={newStartDate}
                 newEndDate={newEndDate}
                 datePickerOnChangeHandler={datePickerOnChangeHandler}

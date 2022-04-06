@@ -1,6 +1,6 @@
 import { InferActionsTypes } from 'redux/store'
 import {
-    IPeriodSchedule, IAvailableShops, ISupplier, IValue
+    IPeriodSchedule, IAvailableShops, ISupplier, IValue, IScheduleInitialModalContent
 } from 'types'
 
 export enum SCHEDULE_DELIVERY_ACTIONS {
@@ -22,6 +22,8 @@ export enum SCHEDULE_DELIVERY_ACTIONS {
     AVAILABLE_TEMP_MODES = 'LKP/SCHEDULE_DELIVERY/AVAILABLE_TEMP_MODES',
     LOAD_AVAILABLE_TEMP_MODES = 'LKP/SCHEDULE_DELIVERY/LOAD_AVAILABLE_TEMP_MODES',
     LOADING = 'LKP/SCHEDULE_DELIVERY/LOADING',
+    SET_INITIAL_MODAL_VALUE = 'LKP/SCHEDULE_DELIVERY/SET_INITIAL_MODAL_VALUE',
+    SET_NEW_MODAL_VALUE = 'LKP/SCHEDULE_DELIVERY/SET_NEW_MODAL_VALUE',
 }
 
 export const scheduleDeliveryActions = {
@@ -101,6 +103,16 @@ export const scheduleDeliveryActions = {
     loading: (payload: boolean) =>
         ({
             type: SCHEDULE_DELIVERY_ACTIONS.LOADING,
+            payload,
+        } as const),
+    setInitialModalValue: (payload: null | IScheduleInitialModalContent) =>
+        ({
+            type: SCHEDULE_DELIVERY_ACTIONS.SET_INITIAL_MODAL_VALUE,
+            payload,
+        } as const),
+    setNewModalValue: (payload: null | IScheduleInitialModalContent) =>
+        ({
+            type: SCHEDULE_DELIVERY_ACTIONS.SET_NEW_MODAL_VALUE,
             payload,
         } as const),
 }

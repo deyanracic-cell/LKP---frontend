@@ -23,6 +23,8 @@ export interface IScheduleDelivery {
     availableWaresGroups: IValue[]
     availableTempModes: IValue[]
     loading: boolean
+    initialModalValue: null | IScheduleInitialModalContent
+    newModalValue: null | IScheduleInitialModalContent
 }
 
 
@@ -100,11 +102,9 @@ export interface ITableScheduleFormProps {
     tableContent: IScheduleTableContent[]
     columnsAdd: any
     loading: boolean
-    getColumnSearchProps: any
 }
 
 export interface ITableScheduleFormContainerProps {
-    getColumnSearchProps: any
     period: IPeriodSchedule
     user: IUser
     stateSchedule: IScheduleDelivery 
@@ -112,7 +112,6 @@ export interface ITableScheduleFormContainerProps {
 
 
 export interface ITableScheduleCondContainerProps {
-    getColumnSearchProps: any
     user: IUser
     stateSchedule: IScheduleDelivery 
     editScheduleDelivery: (row:IScheduleTableConditionsContent, isCommon: boolean) => void
@@ -122,7 +121,6 @@ export interface ITableScheduleCondContainerProps {
 export interface ITableScheduleConditionsFormProps {
     tableContent: IScheduleTableContent[]
     loading: boolean
-    getColumnSearchProps: any
     editScheduleDelivery: (row:IScheduleTableConditionsContent, isCommon: boolean) => void
     scroll: number
 }
@@ -282,7 +280,6 @@ export interface IScheduleTableApplicationContentApi {
 export interface ITableScheduleAppProps {
     tableContent: IScheduleTableApplication[]
     loading: boolean
-    getColumnSearchProps: any
     newStartDate: DateType
     newEndDate: DateType
     datePickerOnChangeHandler: (date: any, dateString: string[]) => void
@@ -306,7 +303,6 @@ export interface ITableScheduleAppProps {
 }
 
 export interface IScheduleApplicationContainerProps {
-    getColumnSearchProps: any
     period: IPeriodSchedule
     currentSupplier: ISupplier
     user: IUser
@@ -314,15 +310,12 @@ export interface IScheduleApplicationContainerProps {
     visibleModalChg: boolean
     setVisibleModalChg: (visible: boolean) => void
     setCommonModalMode: (visible: boolean) => void
-    initialModalValue: null | IScheduleInitialModalContent
-    setInitialModalValue: (data: null | IScheduleInitialModalContent) => void
-    newModalValue: null | IScheduleInitialModalContent
-    setNewModalValue: (data: null | IScheduleInitialModalContent) => void
     setTitle: (data: string) => void
     sendSheduleApplication: (sdApplicationId: string) => void
     sdApplicationIdUpdateTbl: string
     setSdApplicationIdUpdateTbl: (sdApplicationId: string) => void
     setSdApplicationId: (sdApplicationId: string) => void
+    setNeedSetDefaultParams: (needSetDefaultParams: boolean) => void
 }
 
 export interface IModalChangeApplicationContainerProps {
@@ -331,12 +324,12 @@ export interface IModalChangeApplicationContainerProps {
     commonModalMode: boolean
     stateSchedule: IScheduleDelivery     
     currentSupplier: ISupplier 
-    initialModalValue: null | IScheduleInitialModalContent
-    newModalValue: null | IScheduleInitialModalContent
     title: string
     sendSheduleApplication: (sdApplicationId: string) => void
     setSdApplicationIdUpdateTbl: (sdApplicationId: string) => void
     sdApplicationId: string
+    needSetDefaultParams: boolean
+    setNeedSetDefaultParams: (needSetDefaultParams: boolean) => void
 }
 
 export interface IModalChangeApplicationFormProps {
@@ -356,7 +349,6 @@ export interface IModalChangeApplicationFormProps {
     sending: IValue[]  
     formChange: boolean
     setFormChange: (visible: boolean) => void
-    initialModalValue: null | IScheduleInitialModalContent
     title: string
     inputList: { name: string, number: number, orderDays:number}[] |[]
     handleAddFullClick: () => void

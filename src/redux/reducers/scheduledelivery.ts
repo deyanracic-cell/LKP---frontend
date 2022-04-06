@@ -17,7 +17,9 @@ const initialState: IScheduleDelivery = {
     availableProducers: [] as IValue[],
     availableWaresGroups: [] as IValue[],
     availableTempModes: [] as IValue[],
-    loading: false
+    loading: false,
+    newModalValue: null,
+    initialModalValue: null,
 }
 
 export type InitialStateType = typeof initialState
@@ -76,6 +78,16 @@ export const scheduleReducer = (
             return {
                 ...state,
                 loading: action.payload,
+            }
+        case SCHEDULE_DELIVERY_ACTIONS.SET_INITIAL_MODAL_VALUE:
+            return {
+                ...state,
+                initialModalValue: action.payload,
+            }
+        case SCHEDULE_DELIVERY_ACTIONS.SET_NEW_MODAL_VALUE:
+            return {
+                ...state,
+                newModalValue: action.payload,
             }
         default:
             return state
