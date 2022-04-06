@@ -48,17 +48,14 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
             return
         }
         if (checkResult.data === undefined) return
-        //@ts-ignore
         setSending(checkResult.data)
     }, [scheduleAvailableSendingResponse])
         
     useEffect(() => {
-        //@ts-ignore
         setFormatsParamsValue(props.stateSchedule.availableFormats.map((param) => (param.id)))
     }, [props.stateSchedule.availableFormats])
     
     useEffect(() => {
-        //@ts-ignore
         setCitiesParamsValue(props.stateSchedule.availableCities.map((param) => (param.id)))
     }, [props.stateSchedule.availableCities])
 
@@ -258,7 +255,17 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
     }
 
     const setDefaultParameters = () => {
-        form.resetFields()        
+        form.resetFields()
+        let arrCities= props.stateSchedule.availableCities.map((param) => (param.id))
+        let arrFormats = props.stateSchedule.availableFormats.map((param) => (param.id))
+        setCitiesParamsValue(arrCities) 
+        setFormatsParamsValue(arrFormats)   
+        form.setFieldsValue( 
+        {
+            formats: arrFormats,
+            cities: arrCities,
+            shops: props.stateSchedule.availableShops.map((param) => (param.id))
+        })   
         setInputList([])
     }
     const [inputList, setInputList] = useState([]);
