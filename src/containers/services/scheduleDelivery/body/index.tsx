@@ -28,7 +28,8 @@ export const TabsScheduleDeliveryContainer: React.FC<ITabsScheduleDeliveryContai
     const [title, setTitle] = useState('') 
     const [scroll, setScroll] = useState(0)  
     const [sdApplicationIdUpdateTbl, setSdApplicationIdUpdateTbl] = useState('') 
-    const [sdApplicationId, setSdApplicationId] = useState('') 
+    const [sdApplicationId, setSdApplicationId] = useState('')
+    const [needSetDefaultParams, setNeedSetDefaultParams] = useState(false)     
     
     const dispatch = useDispatch()
     
@@ -162,6 +163,7 @@ export const TabsScheduleDeliveryContainer: React.FC<ITabsScheduleDeliveryContai
                         sdApplicationIdUpdateTbl={sdApplicationIdUpdateTbl}
                         setSdApplicationIdUpdateTbl={setSdApplicationIdUpdateTbl}
                         setSdApplicationId={setSdApplicationId}
+                        setNeedSetDefaultParams={setNeedSetDefaultParams}
                 
                     />
                     </div>
@@ -176,6 +178,8 @@ export const TabsScheduleDeliveryContainer: React.FC<ITabsScheduleDeliveryContai
                     sendSheduleApplication={sendSheduleApplication}
                     setSdApplicationIdUpdateTbl={setSdApplicationIdUpdateTbl}
                     sdApplicationId={sdApplicationId}
+                    needSetDefaultParams={needSetDefaultParams}
+                    setNeedSetDefaultParams={setNeedSetDefaultParams}
                 />
             </Tabs>
     )

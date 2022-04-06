@@ -1,5 +1,5 @@
 import { useEffect, useState} from 'react'
-import { Form, message} from 'antd'
+import { Form } from 'antd'
 import { IAvailableShops, IModalChangeApplicationContainerProps, NotCompareWithInitial, IScheduleApplicationAddApi, IScheduleApplicationDataAddApi, IScheduleInitialModalContent, IScheduleDeliveryDays } from 'types'
 import {ModalChangeApplicationForm} from 'components/services/scheduleDelivery/body/upsertApplication'
 import { checkFetchResponse, openNotification } from 'modules/common'
@@ -8,7 +8,6 @@ import { useFetch } from 'hooks'
 import { useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
 import { arrWeeksDay } from 'modules/weeksday'
-import moment from 'moment'
 import _ from 'lodash'
 
 
@@ -54,6 +53,15 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
     useEffect(() => {
         setFormatsParamsValue(props.stateSchedule.availableFormats.map((param) => (param.id)))
     }, [props.stateSchedule.availableFormats])
+        
+    useEffect(() => {
+        if (props.needSetDefaultParams){
+            setDefaultParameters()
+        }
+        else{
+            props.setNeedSetDefaultParams(false)
+        }
+    }, [props.needSetDefaultParams])
     
     useEffect(() => {
         setCitiesParamsValue(props.stateSchedule.availableCities.map((param) => (param.id)))

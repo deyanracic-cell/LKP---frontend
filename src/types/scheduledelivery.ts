@@ -315,6 +315,7 @@ export interface IScheduleApplicationContainerProps {
     sdApplicationIdUpdateTbl: string
     setSdApplicationIdUpdateTbl: (sdApplicationId: string) => void
     setSdApplicationId: (sdApplicationId: string) => void
+    setNeedSetDefaultParams: (needSetDefaultParams: boolean) => void
 }
 
 export interface IModalChangeApplicationContainerProps {
@@ -327,6 +328,8 @@ export interface IModalChangeApplicationContainerProps {
     sendSheduleApplication: (sdApplicationId: string) => void
     setSdApplicationIdUpdateTbl: (sdApplicationId: string) => void
     sdApplicationId: string
+    needSetDefaultParams: boolean
+    setNeedSetDefaultParams: (needSetDefaultParams: boolean) => void
 }
 
 export interface IModalChangeApplicationFormProps {

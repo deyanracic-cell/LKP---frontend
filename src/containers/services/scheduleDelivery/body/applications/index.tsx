@@ -704,13 +704,15 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
         setSpinFrom(true)
     }
 
-    const openCommon = () => {
+    const openCommon = () => {        
+        props.setNeedSetDefaultParams(true)
         props.setCommonModalMode(true)
         props.setVisibleModalChg(true)
         props.setTitle('Добавить общий график поставки')
     }
 
-    const openNotCommon = () => {
+    const openNotCommon = () => {        
+        props.setNeedSetDefaultParams(true)
         props.setCommonModalMode(false)
         props.setVisibleModalChg(true)
         props.setTitle('Добавить график поставки на индивидуальных условиях')
