@@ -1,0 +1,11 @@
+button.green-plus {
+    color: var(--COLOR_GREEN_BUTTON) !important;
+    font-size: 18px;
+} 
+.registers .ant-collapse-header {
+    align-items: center !important;
+}
+
+.registers .ant-collapse-header, .registers .ant-collapse-content-box {
+    padding-left: 0 !important;
+}

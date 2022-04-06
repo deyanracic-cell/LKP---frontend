@@ -1,35 +1,117 @@
+import { FormInstance } from 'antd'
+import { IPeriod, IValue } from './common'
 export interface IInvoiceItem {
     line: number
-    product_name: string
+    productName: string
     amount: number
     unit: string
+    price: number
 }
 
-export interface IInvoice {
+export interface IInvoicesApi {
+    invoices: IInvoiceApi[]
+    totalCount: number
+}
+
+export interface IInvoiceApi {
     id: string
     number: string
     date: string
     sum: number
-    vat_amount: number
+    vatAmount: number
+    supplierInvoiceNumber: string
+    supplierInvoiceDate: string
+    supplierInvoiceSum: number
+    supplierInvoiceVatAmount: number
     firm: string
-    items: [IInvoiceItem] | null
+    city: string
+    store: string
+    storeFormat: string
+    storage: string
+    errors: string
+    paymentSuspended: boolean
+    status: string
+    paymentOrders: string
+    payer: string
+    items: IInvoiceItem[]
 }
 
-export interface IRegister {
+export interface IInvoice extends  IInvoiceApi{
+    key: string
+    fullDate: string
+}
+
+export interface IRegisterHeaderApi {
     id: string
     number: string
     date: string
     status: string
     completed: number
+    numberDocuments: number
     errors: string
+    dateStart: string
+    editable: boolean
+}
+
+export interface IRegisterDataApi extends IRegisterHeaderApi{
+    items: IRegisterItemsData[]
+}
+
+export interface IRegisterItemsData {
+    invoiceId: string
+    invoiceNumber: string
+    invoiceDate: string
+    supplierInvoiceNumber: string
+    errors: boolean
+}
+
+export interface IRegisterHeader {
+    key: string
+    id: string
+    number: string
+    date: string
+    status: string
+    completed: number
+    numberDocuments: number
+    errors: string
+    dateStart: string
+    editable: boolean
+    percentReady: string
+}
+
+export interface IRegisterData extends  IRegisterHeader{
+    items: IRegisterItemsData[]
+}
+
+export interface IInvoicesProps {
+    invoices: IInvoice[]
+    loading: boolean
+    rowOnClick: (record: IInvoice, rowIndex: number) => void 
+    rowInfoClick: (record: IInvoice) => void 
+    // rowOnDoubleClick: (record: IInvoice, rowIndex: number) => void 
+    selectedRowKey: string
+    scroll: number
+    totalPages: number
+    handleChange: (pagination:any, filters:any, sorter:any) => void 
+    invoicesFilters: IInvoicesFilters
+    pageSize: number
+    setPageSize: (pageSize: number) => void
+    filteredValue: null|IInvoicesTableFilters
+    sortInfo: null | any
 }
 
 export interface IInvoiceProps {
-    invoices: [IInvoice]
+    invoice: IInvoice | null 
+    loading: boolean
+    divId: string
+    closeInvoiceData: () => void 
 }
-
-export interface IRegisterProps {
-    registers: [IRegister]
+export interface IRegistersProps {
+    registers: IRegisterHeader[]
+    loading: boolean
+    rowOnClick: (record: IRegisterHeader, rowIndex: number) => void 
+    selectedRowKey: string
+    createRegister: () => void 
 }
 
 export type IRegisterInfoFormProps = {
@@ -43,3 +125,130 @@ export type IRegisterInfoFormProps = {
     loading: boolean
     path: string
 }
+
+
+// export interface IHeaderContainer {
+//     setParametersVisible: (visible: boolean) => void
+//     refreshTbls: () => void
+// }
+
+export interface IHeaderComponent {
+    setParametersVisible: (visible: boolean) => void
+    refreshTbls: () => void
+}
+
+// export interface IRegisterData {
+//     key: string
+//     number: string
+//     numberTtn: string
+// }
+
+export interface IRegisterDataComponent {
+    // register: IRegister | null
+    loading: boolean
+    createRegister: boolean
+    editRegister: boolean
+    // newRegisterData: IRegisterItemsData[]
+    data: IRegisterItemsData[] | undefined
+    rowDelClick: (record: IRegisterItemsData) => void
+    cancelRegisterClick: () => void
+    sendNewRegisterClick: () => void
+    setNeedPrintAfterSave: (needPrintAfterSave: boolean) => void
+    printStateRegisterDataClick: () => void
+    cancelChgRegisterClick: () => void
+    sendChgRegisterClick: () => void
+    closeRegisterData: () => void
+}
+
+
+export interface IParamsInvoiceFormProps {
+    form: FormInstance<any>
+    parametersVisible: boolean
+    setParametersVisible: (visible: boolean) => void
+    applyParameters: () => void
+    setDefaultParameters: () => void
+    period: IPeriod
+    datePickerOnChangeHandler: (date: any, dateString: string[]) => void
+    // stateSchedule: IScheduleDelivery                        
+    // formatsParamsValue: any
+    // setFormatsParamsValue: (value: any) => void
+    // citiesParamsValue: any
+    // setCitiesParamsValue: (value: any) => void
+    // setCheckShopsValue: (value: any) => void
+}
+export interface IInvoicesFiltersApi {
+    firms: IValue[]
+    cities: IValue[]
+    stores: IValue[]
+    storeFormats: IValue[]
+    storages: IValue[]
+    errors: IValue[]
+    statuses: IValue[]
+}
+export interface IInvoicesFilters {
+    loading: boolean
+    firms: IValue[]
+    cities: IValue[]
+    stores: IValue[]
+    storeFormats: IValue[]
+    storages: IValue[]
+    errors: IValue[]
+    statuses: IValue[]
+}
+export interface IInvoicesTableFilters {
+    firm: string[] | null
+    city: string[] | null
+    store: string[] | null
+    storeFormat: string[] | null
+    storage: string[] | null
+    errors: string[] | null
+    status: string[] | null
+}
+
+export interface IStateInvoices {
+    loadingCommon: boolean
+    period: IPeriod
+    periodRegisters: IPeriod
+    loadingInvoices: boolean
+    loadingInvoice: boolean
+    invoices: IInvoice[]
+    invoiceData: IInvoice | null
+    selectedRowInvoicesKey: string
+    registers: IRegisterHeader[]
+    registerData: IRegisterData | null
+    loadingRegisters: boolean
+    loadingRegister: boolean
+    reLoadInvoices: boolean
+    reLoadRegisters: boolean
+    showInvoiceData: boolean
+    showModalInvoiceData: boolean
+    showRegisterData: boolean
+    errorsChk: boolean
+    invoicesFilters: IInvoicesFilters
+    createRegister: boolean
+    editRegister: boolean
+    newRegisterData: IRegisterItemsData[]
+    selectedRowRegistersKey: string
+    selectedRowRegisterItemsKey: string
+}
+
+
+export interface IRegisterItemBodyApi {
+    invoiceId: string
+}
+
+export interface IRegisterAddBodyApi {
+    items: IRegisterItemBodyApi[]
+    supplierId: string
+}
+
+export interface IRegisterChgBodyApi {
+    items: IRegisterItemBodyApi[]
+}
+
+export interface IRegisterStatusDataApi {
+    id: string
+    status: string
+}
+
+

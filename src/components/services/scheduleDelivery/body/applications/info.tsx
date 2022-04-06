@@ -145,11 +145,11 @@ export const ModalInfoApplicationComponent: React.FC<IModalInfoApplicationProps>
                 <div>
                     <Button className="red"
                         onClick={() => props.applicationApproval(false)}
-                    ><ButtonCancelWhiteIcon /><span style={{verticalAlign: "text-bottom", marginLeft:"10px"}}>Отклонить</span></Button>
+                    ><ButtonCancelWhiteIcon /><span style={{marginLeft:"10px"}}>Отклонить</span></Button>
 
                     <Button className="green"
                         onClick={() => props.applicationApproval(true)}
-                    ><ButtonOkWhiteIcon /><span style={{verticalAlign: "text-bottom", marginLeft:"10px"}}>Согласовать</span></Button>
+                    ><ButtonOkWhiteIcon /><span style={{marginLeft:"10px"}}>Согласовать</span></Button>
                 </div>
                 : ''    
             }

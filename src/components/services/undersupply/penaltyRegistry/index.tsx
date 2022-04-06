@@ -2,28 +2,24 @@ import React from 'react'
 import 'antd/dist/antd.css'
 import './styles.css'
 import {
-    Button,
     Form,
-    Input,
     Popconfirm,
     Select,
-    Space,
     Spin,
     Table,
 } from 'antd'
-import { SearchOutlined } from '@ant-design/icons'
 import {
     PenaltyRegistryFormPropsType,
     PenaltyRegistrySupplierTableContentType,
     TypePaymentOptions,
     IEditableCellProps,
 } from 'types'
+import { getColumnSearchProps } from 'modules/utils'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { ConfigProvider } from 'antd'
 const { Option } = Select
 
 export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (props) => {
-    let searchInput: any
 
     const EditableCell: React.FC<IEditableCellProps> = ({
         editing,
@@ -72,74 +68,6 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (prop
         )
     }
 
-    const getColumnSearchProps = (dataIndex: string) => ({
-        // @ts-ignore
-        filterDropdown: ({
-            // @ts-ignore
-            setSelectedKeys,
-            // @ts-ignore
-            selectedKeys,
-            // @ts-ignore
-            confirm,
-            // @ts-ignore
-            clearFilters,
-        }) => (
-            <div className="div-search">
-                <Input
-                    className="input-search"
-                    ref={(node) => {
-                        searchInput = node
-                    }}
-                    placeholder={`Поиск ${dataIndex}`}
-                    value={selectedKeys[0]}
-                    onChange={(e) =>
-                        setSelectedKeys(e.target.value ? [e.target.value] : [])
-                    }
-                    onPressEnter={() =>
-                        props.handleSearch(selectedKeys, confirm, dataIndex)
-                    }
-                />
-                <Space>
-                    <Button
-                        className="button-search"
-                        type="primary"
-                        onClick={() =>
-                            props.handleSearch(selectedKeys, confirm, dataIndex)
-                        }
-                        icon={<SearchOutlined />}
-                        size="small"
-                    >
-                        Поиск
-                    </Button>
-                    <Button
-                        className="button-search"
-                        onClick={() => props.handleReset(clearFilters)}
-                        size="small"
-                    >
-                        Сбросить
-                    </Button>
-                </Space>
-            </div>
-        ),
-        filterIcon: (filtered: boolean) => (
-            <SearchOutlined
-                className={filtered ? 'search-outlined' : undefined}
-            />
-        ),
-        onFilter: (value: string, record: any) =>
-            record[dataIndex]
-                ? record[dataIndex]
-                      .toString()
-                      .toLowerCase()
-                      .includes(value.toLowerCase())
-                : '',
-        onFilterDropdownVisibleChange: (visible: boolean) => {
-            if (visible) {
-                setTimeout(() => searchInput.select(), 100)
-            }
-        },
-    })
-
     const columns = [
         {
             title: 'ПЕРИОД',
@@ -147,7 +75,7 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (prop
             key: 'date',
             align: 'left',
             responsive: ['sm'],
-            ...getColumnSearchProps('period'),
+            ...getColumnSearchProps('period', 'по периоду'),
         },
         {
             title: 'СЕГМЕНТ',
@@ -155,7 +83,7 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (prop
             key: 'segment',
             align: 'left',
             responsive: ['sm'],
-            ...getColumnSearchProps('segment'),
+            ...getColumnSearchProps('segment', 'по сегменту'),
         },
         {
             title: 'УРОВЕНЬ СЕРВИСА',
@@ -211,7 +139,7 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (prop
                     key: 'managerSolution',
                     align: 'left',
                     responsive: ['xs'],
-                    ...getColumnSearchProps('period'),
+                    ...getColumnSearchProps('managerSolution', 'по статусу'),
                 },
                 {
                     title: 'К оплате',
@@ -226,7 +154,7 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (prop
                     key: 'comment',
                     align: 'left',
                     responsive: ['xs'],
-                    ...getColumnSearchProps('period'),
+                    ...getColumnSearchProps('comment', 'по комментарию'),
                 },
             ],
         },

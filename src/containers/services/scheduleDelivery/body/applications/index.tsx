@@ -818,7 +818,6 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
             <TableScheduleApplication
                 tableContent={tableContent}
                 loading={loading}
-                getColumnSearchProps={props.getColumnSearchProps}
                 newStartDate={newStartDate}
                 newEndDate={newEndDate}
                 datePickerOnChangeHandler={datePickerOnChangeHandler}

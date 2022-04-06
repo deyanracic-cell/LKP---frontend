@@ -34,7 +34,6 @@ export const ModalChangeApproval: React.FC<IModalChangeApprovalProps> = (props) 
                         <ButtonCancelWhiteIcon />
                         <span
                             style={{
-                                verticalAlign: 'text-bottom',
                                 marginLeft: '10px',
                             }}
                         >
@@ -49,7 +48,6 @@ export const ModalChangeApproval: React.FC<IModalChangeApprovalProps> = (props) 
                         <ButtonOkWhiteIcon />
                         <span
                             style={{
-                                verticalAlign: 'text-bottom',
                                 marginLeft: '10px',
                             }}
                         >

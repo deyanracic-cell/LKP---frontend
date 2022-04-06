@@ -10,78 +10,10 @@ import { ReactComponent as QuestionIcon } from 'icons/question.svg'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { ConfigProvider } from 'antd'
 import { uuidv4 } from 'modules/undersupply'
+import { getColumnSearchProps } from 'modules/utils'
 
 export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (props) => {
-    let searchInput: any
-
-    const getColumnSearchProps = (dataIndex: string) => ({
-        // @ts-ignore
-        filterDropdown: ({
-            // @ts-ignore
-            setSelectedKeys,
-            // @ts-ignore
-            selectedKeys,
-            // @ts-ignore
-            confirm,
-            // @ts-ignore
-            clearFilters,
-        }) => (
-            <div className="div-search">
-                <Input
-                    className="input-search"
-                    ref={(node) => {
-                        searchInput = node
-                    }}
-                    placeholder={`Поиск ${dataIndex}`}
-                    value={selectedKeys[0]}
-                    onChange={(e) =>
-                        setSelectedKeys(e.target.value ? [e.target.value] : [])
-                    }
-                    onPressEnter={() =>
-                        props.handleSearch(selectedKeys, confirm, dataIndex)
-                    }
-                />
-                <Space>
-                    <Button
-                        className="button-search"
-                        type="primary"
-                        onClick={() =>
-                            props.handleSearch(selectedKeys, confirm, dataIndex)
-                        }
-                        icon={<SearchOutlined />}
-                        size="small"
-                    >
-                        Поиск
-                    </Button>
-                    <Button
-                        className="button-search"
-                        onClick={() => props.handleReset(clearFilters)}
-                        size="small"
-                    >
-                        Сбросить
-                    </Button>
-                </Space>
-            </div>
-        ),
-        filterIcon: (filtered: boolean) => (
-            <SearchOutlined
-                className={filtered ? 'search-outlined' : undefined}
-            />
-        ),
-        onFilter: (value: string, record: any) =>
-            record[dataIndex]
-                ? record[dataIndex]
-                      .toString()
-                      .toLowerCase()
-                      .includes(value.toLowerCase())
-                : '',
-        onFilterDropdownVisibleChange: (visible: boolean) => {
-            if (visible) {
-                setTimeout(() => searchInput.select(), 100)
-            }
-        },
-    })
-
+   
     function getColumns() {
         const commonColumns = [
             {
@@ -93,7 +25,7 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (props) =
                         key: 'orderDate',
                         align: 'left',
                         responsive: ['xs'],
-                        ...getColumnSearchProps('orderDate'),
+                        ...getColumnSearchProps('orderDate', 'по дате заказа'),
                     },
                     {
                         title: 'Номер',
@@ -101,7 +33,7 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (props) =
                         key: 'orderNumber',
                         align: 'left',
                         responsive: ['xs'],
-                        ...getColumnSearchProps('orderNumber'),
+                        ...getColumnSearchProps('orderNumber', 'по номеру заказа'),
                     },
                     {
                         title: 'Магазин',
@@ -109,7 +41,7 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (props) =
                         key: 'shop',
                         align: 'left',
                         responsive: ['xs'],
-                        ...getColumnSearchProps('shop'),
+                        ...getColumnSearchProps('shop', 'по магазину'),
                     },
                 ],
             },
@@ -119,7 +51,7 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (props) =
                 key: 'ttnNumber',
                 align: 'left',
                 width: 70,
-                ...getColumnSearchProps('ttnNumber'),
+                ...getColumnSearchProps('ttnNumber', 'по номеру ТТН'),
             },
             {
                 title: 'ДАТА ПОСТУПЛЕНИЯ',
@@ -154,7 +86,7 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (props) =
                         responsive: ['xs'],
                         sorter: (a: { code: number }, b: { code: number }) =>
                             a.code - b.code,
-                        ...getColumnSearchProps('code'),
+                        ...getColumnSearchProps('code', 'по коду'),
                     },
                     {
                         title: 'Наименование',
@@ -163,14 +95,14 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (props) =
                         align: 'left',
                         // @ts-ignore
                         sorter: (a, b) => a.name - b.name,
-                        ...getColumnSearchProps('name'),
+                        ...getColumnSearchProps('name', 'по наименованию'),
                     },
                     {
                         title: 'Производитель',
                         dataIndex: 'manufacturer',
                         key: 'manufacturer',
                         align: 'left',
-                        ...getColumnSearchProps('manufacturer'),
+                        ...getColumnSearchProps('manufacturer', 'по производителю'),
                     },
                 ],
             },
