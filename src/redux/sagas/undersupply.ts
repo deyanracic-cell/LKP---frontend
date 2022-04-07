@@ -9,24 +9,27 @@ import {
     SetStatusActionType,
     TableContentActionType,
     UndersupplyTableContentType,
-    UndersupplyTableContentApiType,
+    IUndersupplyTableContent,
+    IUndersupplyTableItem,
     SetPeriodActionType,
 } from 'types'
 import { uuidv4 } from 'modules/undersupply'
-import { message } from 'antd'
 import moment from 'moment'
 import { openNotification } from 'modules/common'
 
-const getTableContent = (data: UndersupplyTableContentApiType[]) => {
+const getTableContent = (data: IUndersupplyTableContent) => {
     let tableContent: UndersupplyTableContentType[] = []
-    data.forEach((element: UndersupplyTableContentApiType) => {
+    data.orders.forEach((element: IUndersupplyTableItem) => {
         tableContent.push({
             key: uuidv4(),
             orderDate: element.supplierOrder.value,
             orderNumber: element.supplierOrder.id,
             shop: element.shop.value,
             ttnNumber: element.numberTTN,
-            receiptDatePlan: moment(element.receiptDate, moment.ISO_8601).format('DD.MM.YYYY'),
+            receiptDatePlan: moment(
+                element.receiptDate,
+                moment.ISO_8601
+            ).format('DD.MM.YYYY'),
             receiptDateFact: element.documentDate,
             name: element.nomenclature.value,
             code: element.nomenclature.id,
@@ -66,14 +69,6 @@ function* ReasonsWorker() {
     }
 }
 
-// function* CurrentSupplierWorker(action: SetCurrentSupplierActionType) {
-//     try {
-//         yield put(undersupplyActions.setCurrentSupplier(action.payload))
-//     } catch (e) {
-//         message.error(`Error: ${e.message}`)
-//     }
-// }
-
 function* StatusWorker(action: SetStatusActionType) {
     try {
         yield put(undersupplyActions.setStatus(action.payload))
@@ -93,10 +88,6 @@ function* PeriodWorker(action: SetPeriodActionType) {
 export default function* watchUndersupply() {
     yield takeLatest(UNDERSUPPLY_ACTIONS.GET_TABLE_CONTENT, TableContentWorker)
     yield takeLatest(UNDERSUPPLY_ACTIONS.GET_REASONS, ReasonsWorker)
-    // yield takeLatest(
-    //     UNDERSUPPLY_ACTIONS.CHANGE_CURRENT_SUPPLIER,
-    //     CurrentSupplierWorker
-    // )
     yield takeLatest(UNDERSUPPLY_ACTIONS.CHANGE_STATUS, StatusWorker)
     yield takeLatest(UNDERSUPPLY_ACTIONS.CHANGE_PERIOD, PeriodWorker)
 }

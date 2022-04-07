@@ -44,7 +44,7 @@ export type UndersupplyTableContentType = {
     sum: number
 }
 
-export type UndersupplyTableContentApiType = {
+export interface IUndersupplyTableItem {
     shop: IValue
     receiptDate: string
     supplierOrder: IValue
@@ -57,6 +57,11 @@ export type UndersupplyTableContentApiType = {
     numberTTN: string
     documentDate: string
     barcode: string
+}
+
+export interface IUndersupplyTableContent {
+    totalCount: number
+    orders: IUndersupplyTableItem[]
 }
 
 export type ReasonsType = {
@@ -203,8 +208,7 @@ export type PageHeaderTableSupplierFormPropsType = {
     user: IUser
 }
 
-
-export type PageHeaderReportSupplierFormPropsType = {    
+export type PageHeaderReportSupplierFormPropsType = {
     refreshTableContent: () => void
     datePickerOnChangeHandler: (date: any, dateString: string[]) => void
 }
@@ -351,9 +355,7 @@ export type TypePaymentOptions = {
     value: string
 }
 
-
 export type UndersupplyInfoFormPropsType = {
     data: any
     gridRef: any
 }
-

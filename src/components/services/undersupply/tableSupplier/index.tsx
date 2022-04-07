@@ -1,8 +1,7 @@
 import React, { Fragment } from 'react'
 import 'antd/dist/antd.css'
 import './styles.css'
-import { Button, Input, Space, Table, Tooltip } from 'antd'
-import { SearchOutlined } from '@ant-design/icons'
+import { Button, Table, Tooltip } from 'antd'
 import { ActionsColumnsType, TableSupplierFormPropsType } from 'types'
 import { ReactComponent as AcceptIcon } from 'icons/accept.svg'
 import { ReactComponent as CanselIcon } from 'icons/cancel.svg'
@@ -12,8 +11,9 @@ import { ConfigProvider } from 'antd'
 import { uuidv4 } from 'modules/undersupply'
 import { getColumnSearchProps } from 'modules/utils'
 
-export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (props) => {
-   
+export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
+    props
+) => {
     function getColumns() {
         const commonColumns = [
             {
@@ -33,7 +33,10 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (props) =
                         key: 'orderNumber',
                         align: 'left',
                         responsive: ['xs'],
-                        ...getColumnSearchProps('orderNumber', 'по номеру заказа'),
+                        ...getColumnSearchProps(
+                            'orderNumber',
+                            'по номеру заказа'
+                        ),
                     },
                     {
                         title: 'Магазин',
@@ -102,7 +105,10 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (props) =
                         dataIndex: 'manufacturer',
                         key: 'manufacturer',
                         align: 'left',
-                        ...getColumnSearchProps('manufacturer', 'по производителю'),
+                        ...getColumnSearchProps(
+                            'manufacturer',
+                            'по производителю'
+                        ),
                     },
                 ],
             },
@@ -213,7 +219,8 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (props) =
                     position: ['bottomRight'],
                     responsive: true,
                     hideOnSinglePage: true,
-                    onShowSizeChange: (current, size)=> props.setPageSize(size),
+                    onShowSizeChange: (current, size) =>
+                        props.setPageSize(size),
                     pageSize: props.pageSize,
                 }}
                 scroll={{ x: 'max-content' }}
