@@ -44,7 +44,7 @@ export type UndersupplyTableContentType = {
     sum: number
 }
 
-export interface IUndersupplyTableItem {
+export interface IUndersupplyTableItemApi {
     shop: IValue
     receiptDate: string
     supplierOrder: IValue
@@ -59,9 +59,9 @@ export interface IUndersupplyTableItem {
     barcode: string
 }
 
-export interface IUndersupplyTableContent {
+export interface IUndersupplyTableContentApi {
     totalCount: number
-    orders: IUndersupplyTableItem[]
+    orders: IUndersupplyTableItemApi[]
 }
 
 export type ReasonsType = {
@@ -110,14 +110,6 @@ export type SetPeriodActionType = {
     payload: PeriodType
 }
 
-// export type SetCurrentSupplierActionType = {
-//     type: string
-//     payload: {
-//         id: string
-//         value: string
-//     }
-// }
-
 export type TableSupplierFormPropsType = {
     tableContent: UndersupplyTableContentType[]
     actionComposition: string[]
@@ -131,6 +123,7 @@ export type TableSupplierFormPropsType = {
         row: UndersupplyTableContentType,
         type: string
     ) => void
+    totalPages: number
     pageSize: number
     setPageSize: (pageSize: number) => void
 }

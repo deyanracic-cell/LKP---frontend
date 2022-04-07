@@ -50,6 +50,7 @@ export const TableSupplierContainer: React.FC = () => {
     const [actionComposition, setActionComposition] = useState([] as string[])
     const [searchText, setSearchText] = useState('')
     const [searchedColumn, setSearchedColumn] = useState('')
+    const [totalPages, setTotalPages] = useState(1)
     const [pageSize, setPageSize] = useState(10)
 
     const {
@@ -404,6 +405,7 @@ export const TableSupplierContainer: React.FC = () => {
                         handleSearch={handleSearch}
                         handleReset={handleReset}
                         handleActionOnClick={handleActionOnClick}
+                        totalPages={totalPages}
                         pageSize={pageSize}
                         setPageSize={setPageSize}
                     />
