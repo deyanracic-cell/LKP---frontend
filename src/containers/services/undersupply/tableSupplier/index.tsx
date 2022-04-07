@@ -5,9 +5,8 @@ import {
     IValue,
     BatchParametersApiType,
 } from 'types'
-import {TableSupplierForm} from 'components/services/undersupply/tableSupplier'
-import {UserActionContainer} from '../userAction'
-// import MenuTableSupplierContainer from '../menuTableSupplier'
+import { TableSupplierForm } from 'components/services/undersupply/tableSupplier'
+import { UserActionContainer } from '../userAction'
 import { Spin } from 'antd'
 import {
     UNDERSUPPLY_BATCH_PARAMETERS,
@@ -19,22 +18,16 @@ import './styles.css'
 import { useDispatch, useSelector } from 'react-redux'
 import { useFetch } from 'hooks'
 import { checkFetchResponse, openNotification } from 'modules/common'
-import {PageHeaderTableSupplierContainer} from '../pageHeaderTableSupplier'
-import {ParametersTableSupplierContainer} from '../parametersTableSupplier'
+import { PageHeaderTableSupplierContainer } from '../pageHeaderTableSupplier'
+import { ParametersTableSupplierContainer } from '../parametersTableSupplier'
 import { getScrollPaginationTable } from 'modules/utils'
-
 
 export const TableSupplierContainer: React.FC = () => {
     const dispatch = useDispatch()
     const currentSupplier = useSelector(
         (state: IRootState) => state.user.currentSupplier
     )
-    // const currentSupplier = useSelector(
-    //     (state: IRootState) => state.undersupply.currentSupplier
-    // )
-    const user = useSelector(
-        (state: IRootState) => state.user
-    )
+    const user = useSelector((state: IRootState) => state.user)
     const shops = useSelector((state: IRootState) => state.common.shops)
     const tableContent = useSelector(
         (state: IRootState) => state.undersupply.tableContent
@@ -67,12 +60,14 @@ export const TableSupplierContainer: React.FC = () => {
         response: changeOrderStatusResponse,
         performFetch: changeOrderStatusPerformFetch,
     } = useFetch(UNDERSUPPLY_CHANGE_ORDER_STATUS)
-    
 
     useEffect(() => {
-        let pagePagination = getScrollPaginationTable('a-content', 'undersupply-table').pagination
-        if (pagePagination){
-            setPageSize(pagePagination)    
+        let pagePagination = getScrollPaginationTable(
+            'a-content',
+            'undersupply-table'
+        ).pagination
+        if (pagePagination) {
+            setPageSize(pagePagination)
         }
     }, [tableContent])
 
@@ -385,7 +380,10 @@ export const TableSupplierContainer: React.FC = () => {
     return (
         <Fragment>
             <Spin size="large" spinning={loading} delay={300}>
-                <div className="div-table"  style={{height: 'var(--LAYOUT_HEIGHT)'}}>
+                <div
+                    className="div-table"
+                    style={{ height: 'var(--LAYOUT_HEIGHT)' }}
+                >
                     <PageHeaderTableSupplierContainer
                         setParametersVisible={setParametersVisible}
                         refreshTableContent={refreshTableContent}
