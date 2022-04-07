@@ -41,17 +41,15 @@ export const RegisterDataContainer: React.FC = () => {
    
 
     useEffect(() => {        
-        let scrollElement, top
-        scrollElement = document
+        const scrollElement = document
             .getElementById('register-data')
             ?.querySelectorAll(
                 "[data-row-key='" + stateInvoices.selectedRowRegisterItemsKey + "']"
             )[0]
-        top = 0.5
         //@ts-ignore
         scrollIntoView(scrollElement, {
             align: {
-                top: top,
+                top: 0.5,
             },
         })
     }, [data, stateInvoices.selectedRowRegisterItemsKey])
@@ -91,7 +89,7 @@ export const RegisterDataContainer: React.FC = () => {
                 return;
             }
             dispatch(invoicesActions.loadingCommon(true))
-            let data: IRegisterAddBodyApi = {
+            const data: IRegisterAddBodyApi = {
                 supplierId: currentSupplier.id,
                 items: stateInvoices.newRegisterData.map((i: IRegisterItemsData) => ({invoiceId: i.invoiceId}))
             }
@@ -117,7 +115,7 @@ export const RegisterDataContainer: React.FC = () => {
             return
         }
         if (checkResult.data === undefined) return
-        let data = checkResult.data as IRegisterStatusDataApi            
+        const data = checkResult.data as IRegisterStatusDataApi            
         dispatch(invoicesActions.afterSendNewRegister({id: data.id, needPrintAfterSave: needPrintAfterSave}))
         dispatch(invoicesActions.loadingCommon(false))
     }, [dispatch, saveRegisterResponse])
@@ -129,7 +127,7 @@ export const RegisterDataContainer: React.FC = () => {
                 return;
             }
             dispatch(invoicesActions.loadingCommon(true))
-            let data: IRegisterChgBodyApi = {
+            const data: IRegisterChgBodyApi = {
                 items: stateInvoices.newRegisterData.map((i: IRegisterItemsData) => ({invoiceId: i.invoiceId}))
             }
 
@@ -155,7 +153,7 @@ export const RegisterDataContainer: React.FC = () => {
             return
         }
         if (checkResult.data === undefined) return
-        let data = checkResult.data as IRegisterStatusDataApi            
+        const data = checkResult.data as IRegisterStatusDataApi            
         dispatch(invoicesActions.afterSendChgRegister(data.id))
         dispatch(invoicesActions.loadingCommon(false))
     }, [dispatch, saveChgRegisterResponse])

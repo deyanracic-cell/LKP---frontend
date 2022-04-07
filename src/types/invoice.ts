@@ -90,6 +90,7 @@ export interface IInvoicesProps {
     rowInfoClick: (record: IInvoice) => void 
     // rowOnDoubleClick: (record: IInvoice, rowIndex: number) => void 
     selectedRowKey: string
+    selectedRowKeyForRegisterData: string[]
     scroll: number
     totalPages: number
     handleChange: (pagination:any, filters:any, sorter:any) => void 
@@ -98,6 +99,12 @@ export interface IInvoicesProps {
     setPageSize: (pageSize: number) => void
     filteredValue: null|IInvoicesTableFilters
     sortInfo: null | any
+    createRegister: boolean
+    editRegister: boolean
+}
+
+export interface ITransferProps {
+    addInvoicesRowsRegister: () => void 
 }
 
 export interface IInvoiceProps {
@@ -214,6 +221,8 @@ export interface IStateInvoices {
     invoices: IInvoice[]
     invoiceData: IInvoice | null
     selectedRowInvoicesKey: string
+    selectedRowInvoicesKeyForRegisterData: string[]
+    selectedRowInvoicesForNewRegisterData: IRegisterItemsData[]
     registers: IRegisterHeader[]
     registerData: IRegisterData | null
     loadingRegisters: boolean
@@ -249,6 +258,36 @@ export interface IRegisterChgBodyApi {
 export interface IRegisterStatusDataApi {
     id: string
     status: string
+}
+
+export interface IInvoicesQueryApi {
+    supplierId: string,
+    dateFrom: string,
+    dateTo: string,
+    error: boolean,
+    offset: string,
+    limit: string,
+    sort: string,
+    firms: string,
+    cities: string,
+    stores: string,
+    storeFormat: string,
+    storages: string,
+    errors: string,
+    statuses: string,
+}
+
+export interface IRegistersQueryApi {
+    supplierId: string,
+    dateFrom: string,
+    dateTo: string,
+}
+
+export interface IInvoicesFiltersQueryApi {
+    supplierId: string,
+    dateFrom: string,
+    dateTo: string,
+    error: boolean,
 }
 
 

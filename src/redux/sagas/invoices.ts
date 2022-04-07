@@ -124,7 +124,7 @@ function* GetRegisterData(action: InvoicesActionsType) {
 function* SetInvoices(action: InvoicesActionsType) {
     try {
         yield put(invoicesActions.loadInvoiceData(null))
-        yield put(invoicesActions.setSelectedRowKeyInvoices(''))
+        // yield put(invoicesActions.setSelectedRowKeyInvoices([]))
     } catch (error) {
         openNotification('error', 'Ошибка', `${error}`)
     }
@@ -143,15 +143,16 @@ function* SetReload(action: InvoicesActionsType) {
 function* AddNewRegisterData(action: InvoicesActionsType) {
     try {
         yield put(invoicesActions.loadingRegister(true))
-        let newData = action.payload as IRegisterItemsData
-        let store = yield select(getInvoices)
-        if (store.newRegisterData.some((st: IRegisterItemsData) => st.invoiceId === newData.invoiceId)){
+        let newData = action.payload as IRegisterItemsData[]
+        if (newData.length === 0){
             yield put(invoicesActions.loadingRegister(false))
-            openNotification('error', 'Ошибка', 'Документ уже добавлен в реестр')
+            openNotification('error', 'Ошибка', 'Не выбраны приходные накладные для добавление в реестр')
             return
         }
         yield put(invoicesActions.addRegisterItem(newData))
-        yield put(invoicesActions.setSelectedRowKeyRegisterItems(newData.invoiceId))
+        yield put(invoicesActions.setSelectedRowKeyRegisterItems(newData[newData.length-1].invoiceId))
+        yield put(invoicesActions.setSelectedRowInvoiceRegisterItem([]))
+        yield put(invoicesActions.setSelectedRowKeyInvoicesForRegisterData([]))
         yield put(invoicesActions.loadingRegister(false))
     } catch (error) {
         yield put(invoicesActions.loadingRegister(false))
@@ -235,6 +236,17 @@ function* ShowRegisterData(action: InvoicesActionsType) {
     }
 }
 
+function* DelSelectedRowInvoice(action: InvoicesActionsType) {
+    try {
+        let newData = action.payload as IRegisterItemsData
+        let store = yield select(getInvoices)
+        let newState = store.selectedRowInvoicesForNewRegisterData.slice().filter((st: IRegisterItemsData) => st.invoiceId !== newData.invoiceId)
+        yield put(invoicesActions.setSelectedRowInvoiceRegisterItem(newState))
+    } catch (error) {
+        openNotification('error', 'Ошибка', `${error}`)
+    }
+}
+
 export default function* watchScheduleDelivery() {
     yield takeLatest(INVOICES_ACTIONS.GET_INVOICE_DATA, GetInvoiceData)
     yield takeLatest(INVOICES_ACTIONS.GET_REGISTER_DATA, GetRegisterData)
@@ -245,4 +257,5 @@ export default function* watchScheduleDelivery() {
     yield takeLatest(INVOICES_ACTIONS.AFTER_SEND_NEW_REGISTER, AfterSendNewRegister)
     yield takeLatest(INVOICES_ACTIONS.AFTER_SEND_CHG_REGISTER, AfterSendChgRegister)
     yield takeLatest(INVOICES_ACTIONS.SHOW_REGISTER_DATA, ShowRegisterData)
+    yield takeLatest(INVOICES_ACTIONS.DEL_SELECTED_ROW_INVOICE_REGISTER_ITEM, DelSelectedRowInvoice)
 }

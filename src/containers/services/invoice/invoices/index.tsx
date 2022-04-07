@@ -1,5 +1,5 @@
 import { Invoices } from 'components/services/invoice/invoices'
-import { IInvoice, IInvoiceApi, IInvoicesApi, IInvoicesFiltersApi, IInvoicesTableFilters, IRegisterItemsData } from 'types/invoice'
+import { IInvoice, IInvoiceApi, IInvoicesApi, IInvoicesFiltersApi, IInvoicesFiltersQueryApi, IInvoicesQueryApi, IInvoicesTableFilters, IRegisterItemsData } from 'types/invoice'
 import React, { useState, useEffect, useCallback } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
@@ -8,7 +8,6 @@ import { INVOICE_INVOICES, INVOICE_INVOICES_FILTERS } from 'modules/endpoints'
 import { checkFetchResponse, openNotification } from 'modules/common'
 import { invoicesActions } from 'redux/actions/invoices'
 import moment from 'moment'
-import { message } from 'antd'
 
 export const InvoicesContainer: React.FC = () => {
     const dispatch = useDispatch()
@@ -44,25 +43,25 @@ export const InvoicesContainer: React.FC = () => {
 
     const refreshTableInvoices = () => {
         dispatch(invoicesActions.setInvoicesFiltersLoading(true))
-        const queryString = objToQueryString({
-            supplier_id: currentSupplier.id,
-            date_from: stateInvoices.period.startDate.moment.format("YYYY-MM-DD"),
-            date_to: stateInvoices.period.endDate.moment.format("YYYY-MM-DD"),
+        const queryParams: IInvoicesFiltersQueryApi = {
+            supplierId: currentSupplier.id,
+            dateFrom: stateInvoices.period.startDate.moment.format("YYYY-MM-DD"),
+            dateTo: stateInvoices.period.endDate.moment.format("YYYY-MM-DD"),
             error: stateInvoices.errorsChk,
-        })
+        }
         invoicesFiltersPerformFetch({
-            parameters: ['/?'+queryString]
+            parameters: ['/?'+objToQueryString(queryParams)]
         })
 
-        let divCom= document.getElementsByClassName('invoices')[0]
-        let divTbl = document.getElementById('invoice-table')
+        const divCom= document.getElementsByClassName('invoices')[0]
+        const divTbl = document.getElementById('invoice-table')
         let yDivComm = 0 
         let tHeaderBottom = 0
         let yDivPag = 0 
         let divPag
         if(divCom){
             if (divTbl) {
-                let tHeader = divTbl.getElementsByClassName("ant-table-thead")[0]
+                const tHeader = divTbl.getElementsByClassName("ant-table-thead")[0]
                 if (tHeader) {
                     tHeaderBottom = tHeader.getBoundingClientRect().height
                 }
@@ -76,8 +75,8 @@ export const InvoicesContainer: React.FC = () => {
             }
             yDivComm = divCom.getBoundingClientRect().height  
         }
-        let heightScroll = yDivComm-tHeaderBottom-yDivPag-5
-        let page = Math.floor(heightScroll/39)
+        const heightScroll = yDivComm-tHeaderBottom-yDivPag-5
+        const page = Math.floor(heightScroll/39)
 
         setPageSize(page)
         setScroll(heightScroll)
@@ -86,57 +85,32 @@ export const InvoicesContainer: React.FC = () => {
         refreshTablePageInvoices(0,page, false)
     }
 
-    const refreshTablePageInvoices = (offset:any, limit:any, params: {filters: IInvoicesTableFilters, order: {field:string, dir: string} | null} | false) => {
+    const refreshTablePageInvoices = useCallback((offset:any, limit:any, params: {filters: IInvoicesTableFilters, order: {field:string, dir: string} | null} | false) => {
         if (currentSupplier.id !== '') {
             setLoading(true)
-            let query = {
-                supplier_id: currentSupplier.id,
-                date_from: stateInvoices.period.startDate.moment.format("YYYY-MM-DD"),
-                date_to: stateInvoices.period.endDate.moment.format("YYYY-MM-DD"),
+            const query: IInvoicesQueryApi = {
+                supplierId: currentSupplier.id,
+                dateFrom: stateInvoices.period.startDate.moment.format("YYYY-MM-DD"),
+                dateTo: stateInvoices.period.endDate.moment.format("YYYY-MM-DD"),
                 error: stateInvoices.errorsChk,
                 offset: offset,
                 limit: limit,
+                sort: (params && params.order ? params.order.field+'+'+params.order.dir : ''),
+                firms: (params && params.filters && params.filters.firm ? params.filters.firm.join(',') : ''),
+                cities: (params && params.filters && params.filters.city ? params.filters.city.join(',') : ''),
+                stores: (params && params.filters && params.filters.store ? params.filters.store.join(',') : ''),
+                storeFormat: (params && params.filters && params.filters.storeFormat ? params.filters.storeFormat.join(',') : ''),
+                storages: (params && params.filters && params.filters.storage ? params.filters.storage.join(',') : ''),
+                errors: (params && params.filters && params.filters.errors ? params.filters.errors.join(',') : ''),
+                statuses: (params && params.filters && params.filters.status ? params.filters.status.join(',') : ''),
             };
-            if(params && params.order) {
-                //@ts-ignore
-                query.sort = params.order.field+'+'+params.order.dir;
-            }
-            if(params && params.filters) {
-                if (params.filters.firm){
-                    //@ts-ignore
-                    query.firms = params.filters.firm.join(',');
-                }
-                if (params.filters.city){
-                    //@ts-ignore
-                    query.cities = params.filters.city.join(',');
-                }
-                if (params.filters.store){
-                    //@ts-ignore
-                    query.stores = params.filters.store.join(',');
-                }
-                if (params.filters.storeFormat){
-                    //@ts-ignore
-                    query.store_formats = params.filters.storeFormat.join(',');
-                }
-                if (params.filters.storage){
-                    //@ts-ignore
-                    query.storages = params.filters.storage.join(';');
-                }
-                if (params.filters.errors){
-                    //@ts-ignore
-                    query.errors = params.filters.errors.join(',');
-                }
-                if (params.filters.status){
-                    //@ts-ignore
-                    query.statuses = params.filters.status.join(',');
-                }
-            }
             const queryString = objToQueryString(query)
             invoicesPerformFetch({
                 parameters: ['/?'+queryString]
             })
         }
-    }
+    },[currentSupplier.id, invoicesPerformFetch, stateInvoices.errorsChk, stateInvoices.period.endDate.moment, stateInvoices.period.startDate.moment])
+    
     const handleChange = (pagination:any, filters:IInvoicesTableFilters, sorter:any) => {
         const offset = pagination.current * pagination.pageSize - pagination.pageSize;
         const limit = pagination.pageSize;
@@ -152,7 +126,7 @@ export const InvoicesContainer: React.FC = () => {
       };
 
     const getRowData = (element:IInvoiceApi) => {           
-        return {
+        const data: IInvoice = {
                 key: element.id,
                 id: element.id,
                 number: element.number,
@@ -174,11 +148,13 @@ export const InvoicesContainer: React.FC = () => {
                 paymentOrders: element.paymentOrders,
                 paymentSuspended: element.paymentSuspended,
                 payer: element.payer,
-                items: element.items} as IInvoice
+                items: element.items
+            }
+        return data
     }
 
     const getTableContent = (data:IInvoicesApi) => {
-        let tableContent: IInvoice[] =[]
+        const tableContent: IInvoice[] =[]
         data.invoices.forEach((element: IInvoiceApi, index) => {   
             tableContent.push(getRowData(element))
         })
@@ -195,7 +171,7 @@ export const InvoicesContainer: React.FC = () => {
             return
         }
         if (checkResult.data === undefined) return
-        let data = checkResult.data as IInvoicesApi
+        const data = checkResult.data as IInvoicesApi
         dispatch(invoicesActions.setInvoices(getTableContent(data)))
         setTotalPages(data.totalCount);
         setLoading(false)
@@ -211,37 +187,48 @@ export const InvoicesContainer: React.FC = () => {
             return
         }
         if (checkResult.data === undefined) return
-        let data = checkResult.data as IInvoicesFiltersApi
+        const data = checkResult.data as IInvoicesFiltersApi
         dispatch(invoicesActions.setInvoicesFilters({...data, loading: false}))
     }, [invoicesFiltersResponse])
     
-    const rowOnClick = useCallback((record: IInvoice, rowIndex: number) => {
-        dispatch(invoicesActions.setSelectedRowKeyInvoices(record.key))  
+    const rowOnClick = useCallback((record: IInvoice, rowIndex: number) => { 
         if (stateInvoices.createRegister || stateInvoices.editRegister){
-            //если режим создания реестра - переносим документ
             if (!record.paymentSuspended){
-                openNotification('error', 'Ошибка','Пожалуйста, добавьте в реестр Приходную накладную с ошибками!')
+                openNotification('error', 'Ошибка','Пожалуйста, выберите для добавления в реестр Приходную накладную с ошибками!')
                 return false;
             }
-            let newData = {
+            const index = stateInvoices.selectedRowInvoicesKeyForRegisterData.indexOf(record.key)
+            const newArr=[...stateInvoices.selectedRowInvoicesKeyForRegisterData]
+            const newData = {
                     invoiceId: record.id,
                     invoiceNumber: record.number,
                     invoiceDate: record.fullDate,
                     supplierInvoiceNumber: record.supplierInvoiceNumber,
-                    //проверяем все документы чтоб с ошибкой, но чтоб красным не подсвечивались в таблице 
-                    // errors: false
                     errors: record.paymentSuspended 
                 } as IRegisterItemsData  
-            dispatch(invoicesActions.addNewRegisterData(newData))  
-
+            if (index !== -1){
+                newArr.splice(index,1)
+                dispatch(invoicesActions.delSelectedRowInvoiceRegisterItem(newData)) 
+                
+            }
+            else{
+                if (stateInvoices.newRegisterData.some((st: IRegisterItemsData) => st.invoiceId === newData.invoiceId)){
+                    openNotification('error', 'Ошибка', 'Документ уже добавлен в реестр')
+                    return
+                }
+                dispatch(invoicesActions.addSelectedRowInvoiceRegisterItem(newData)) 
+                newArr.push(record.key)
+            }
+            dispatch(invoicesActions.setSelectedRowKeyInvoicesForRegisterData(newArr)) 
         }
         else{
             //режим просмотра ТТН
+            dispatch(invoicesActions.setSelectedRowKeyInvoices(record.key)) 
             dispatch(invoicesActions.showRegisterData(false))
             dispatch(invoicesActions.showInvoiceData(true))
             dispatch(invoicesActions.getInvoiceData(record.id))
         }
-    }, [dispatch, stateInvoices.createRegister, stateInvoices.editRegister])
+    }, [dispatch, stateInvoices.createRegister, stateInvoices.editRegister, stateInvoices.newRegisterData, stateInvoices.selectedRowInvoicesKeyForRegisterData])
     
     const rowInfoClick = useCallback((record: IInvoice) => {
         dispatch(invoicesActions.getInvoiceData(record.id))
@@ -249,21 +236,12 @@ export const InvoicesContainer: React.FC = () => {
             dispatch(invoicesActions.showModalInvoiceData(true))
         }
         else{
-            dispatch(invoicesActions.setSelectedRowKeyInvoices(record.key))  
+            // dispatch(invoicesActions.setSelectedRowKeyInvoices(record.key))  
             dispatch(invoicesActions.showRegisterData(false))
             dispatch(invoicesActions.showInvoiceData(true))
         }
-    }, [dispatch, stateInvoices.createRegister, stateInvoices.editRegister])
-    
-    
-    // const rowOnDoubleClick = useCallback((record: IInvoice, rowIndex: number) => {
-    //     if (stateInvoices.createRegister){
-    //         let newData = {...stateInvoices.newRegisterData, record}
-    //         dispatch(invoicesActions.loadNewRegisterData(newData))  
+    }, [dispatch, stateInvoices.createRegister, stateInvoices.editRegister])    
 
-    //     }
-    // }, [dispatch])
-    
 
     return (
             <Invoices 
@@ -272,6 +250,9 @@ export const InvoicesContainer: React.FC = () => {
                 rowOnClick={rowOnClick}
                 loading={loading}
                 selectedRowKey={stateInvoices.selectedRowInvoicesKey}
+                selectedRowKeyForRegisterData={stateInvoices.selectedRowInvoicesKeyForRegisterData}
+                createRegister={stateInvoices.createRegister}
+                editRegister={stateInvoices.editRegister}
                 scroll={scroll}
                 totalPages={totalPages}
                 handleChange={handleChange}
@@ -280,7 +261,6 @@ export const InvoicesContainer: React.FC = () => {
                 filteredValue={filteredValue}
                 sortInfo={sortInfo}
                 rowInfoClick={rowInfoClick}
-                // rowOnDoubleClick={rowOnDoubleClick}
             />
     )
 }
