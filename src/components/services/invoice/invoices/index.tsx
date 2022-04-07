@@ -1,12 +1,11 @@
 import React from 'react'
 import './styles.css'
 import { IInvoice, IInvoicesProps } from 'types/invoice'
-import { Anchor, Button, ConfigProvider, Space, Spin, Table, Tag } from 'antd';
+import { ConfigProvider, Space, Spin, Table, Tag } from 'antd';
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { IValue } from 'types';
 import { noWrapTitle } from 'modules/utils';
 import { InfoCircleOutlined } from '@ant-design/icons'
-const { Link } = Anchor;
 
 export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
     const filterSearch = (input:any, record:any) => {
@@ -242,10 +241,6 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 pagination={{
                     position: ['bottomRight'],                    
                     showSizeChanger: true,
-                    // onShowSizeChange: (_, pageSize) => {
-                    //     setPageSize(pageSize)
-                    // },
-                    // responsive: true,
                     hideOnSinglePage: true,
                     size:"small",
                     total: props.totalPages,
@@ -256,13 +251,14 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 onRow={(record, rowIndex) => {
                     return {
                       onClick: event => {props.rowOnClick(record, rowIndex as number)}, // click row
-                    //   onDoubleClick: event => {props.rowOnDoubleClick(record, rowIndex as number)}, // click row
                     }
                 }}
-                rowClassName={(record, index) =>
-                    record.key  ===  props.selectedRowKey ? 'ant-table-row-selected' : ''
+                rowClassName={(record, index) =>(
+                    (props.createRegister || props.editRegister) ? 
+                        (props.selectedRowKeyForRegisterData.includes(record.key) ? 'ant-table-row-selected' : '') :
+                        (props.selectedRowKey === record.key ?  'ant-table-row-selected' : '')
+                )                    
                 }
-                // sticky={true}
             />
         </ConfigProvider>
     )

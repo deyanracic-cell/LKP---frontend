@@ -49,7 +49,7 @@ export const RegisterInfoContainer: React.FC = () => {
             setLoading(true)
             
             const queryString = objToQueryString({
-                supplier_id: user.currentSupplier.id
+                supplierId: user.currentSupplier.id
             });
             registerInformationPerformFetch({
                 parameters: ['/?'+queryString],

@@ -1,5 +1,5 @@
 import { Form} from 'antd'
-import { Fragment, useEffect, useState } from 'react'
+import { Fragment, useCallback, useEffect, useState } from 'react'
 import { HeaderComponent } from 'components/services/invoice/header'
 import { IPeriod } from 'types'
 import { ParamsInvoiceForm } from 'components/services/invoice/params'
@@ -24,28 +24,26 @@ export const HeaderContainer: React.FC = () => {
         setNewEndDate(stateInvoices.period.endDate)
     }, [stateInvoices.period])
 
-    const applyParameters = () => {   
+    const applyParameters = useCallback(() => {   
         dispatch(
             invoicesActions.setPeriod({
                 startDate: newStartDate,
                 endDate: newEndDate,
             } as IPeriod)
         )
-        // dispatch(invoicesActions.reLoadRegisters(true))
         let value = form.getFieldValue('error')
         dispatch(invoicesActions.setErrorsChk(value))
         dispatch(invoicesActions.reLoadInvoices(true))
         dispatch(invoicesActions.reLoadRegisters(true))
         setParametersVisible(false)        
-    }
+    },[dispatch, form, newEndDate, newStartDate])
 
-    const refreshTbls = () => {  
+    const refreshTbls = useCallback(() => {  
         dispatch(invoicesActions.reLoadInvoices(true))
-        dispatch(invoicesActions.reLoadRegisters(true))
-        // setParametersVisible(false)        
-    }
+        dispatch(invoicesActions.reLoadRegisters(true))   
+    },[dispatch])
 
-    const datePickerOnChangeHandler = (date: any, dateString: string[]) => {
+    const datePickerOnChangeHandler = useCallback((date: any, dateString: string[]) => {
         if (date === null) {
             setNewStartDate(stateInvoices.period.startDate)
             setNewEndDate(stateInvoices.period.endDate)
@@ -53,9 +51,9 @@ export const HeaderContainer: React.FC = () => {
             setNewStartDate({ moment: date[0], dateString: dateString[0] })
             setNewEndDate({ moment: date[1], dateString: dateString[1] })
         }
-    }
+    },[stateInvoices.period.endDate, stateInvoices.period.startDate])
 
-    const setDefaultParameters = () => {
+    const setDefaultParameters = useCallback(() => {
         form.setFieldsValue({
             period: [
                 stateInvoices.period.startDate.moment,
@@ -63,7 +61,7 @@ export const HeaderContainer: React.FC = () => {
             ],
             error: true
         }) 
-    }
+    },[form, stateInvoices.period.endDate.moment, stateInvoices.period.startDate.moment])
 
     return (<Fragment>
         <HeaderComponent

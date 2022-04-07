@@ -1,7 +1,7 @@
 import React from 'react'
 import './styles.css'
 import { IRegisterHeader, IRegistersProps } from 'types/invoice'
-import { Button, Col, ConfigProvider, Row, Space, Table, Tooltip, Typography } from 'antd'
+import { Button, ConfigProvider, Space, Table, Tooltip, Typography } from 'antd'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { getScrollPaginationTable } from 'modules/utils'
 import { Collapse } from 'antd';
@@ -108,23 +108,6 @@ export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
                         rowClassName={(record, index) =>
                             record.key  ===  props.selectedRowKey ? 'ant-table-row-selected' : ''
                         }
-                        // summary={pageData => (
-                        //     <Table.Summary fixed='bottom'>
-                        //     <Table.Summary.Row>
-                        //         <Table.Summary.Cell index={0} colSpan={4}>
-                        //         </Table.Summary.Cell>
-                        //         <Table.Summary.Cell index={0} colSpan={2} >
-                        //             <Row justify="end" align="middle">
-                        //                 <Col>
-                        //                     <Button onClick={props.createRegister} className="green">Сформировать реестр</Button>
-                        //                 </Col>
-                        //             </Row>
-                        //         </Table.Summary.Cell>
-                        //     </Table.Summary.Row>
-                        //     </Table.Summary>
-                        // )}
-
-                        // sticky={true}
                     />
                 </ConfigProvider>
             </Panel>

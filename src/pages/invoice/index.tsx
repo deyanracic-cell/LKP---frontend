@@ -9,6 +9,7 @@ import { InvoiceDataContainer } from 'containers/services/invoice/invoice'
 import { useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
 import { InvoiceDataModalContainer } from 'containers/services/invoice/invoice/modal'
+import { TransferContainer } from 'containers/services/invoice/transfer'
 
 export default function InvoicePage() {
     const stateLoadingCommon = useSelector(
@@ -19,14 +20,14 @@ export default function InvoicePage() {
             <HeaderContainer/>
 
             <Row style={{maxHeight: 'var(--CONTENT_WITHOUT_HEAD_HEIGHT)', height: 'var(--CONTENT_WITHOUT_HEAD_HEIGHT)'}}>
-               <Col flex="1 0 70%" className='invoices' style={{ maxHeight: '70%', height: '70%', overflowY: "auto"}}>
+               <Col flex="1 0 68%" className='invoices' style={{ maxHeight: '70%', height: '70%', overflowY: "auto"}}>
                {/* <Col flex="1 0 70%" style={{marginRight: '0px', height: '250px'}}> */}
                     <InvoicesContainer />                   
                 </Col> 
-               {/* <Col flex="1 0 1%" style={{backgroundColor: "green"}}>  
-                    <Fragment></Fragment>                
-                </Col>  */}
-               <Col flex="1 0 30%" style={{ maxHeight: '70%', overflowY: "auto", paddingLeft: '16px'}}>  
+               <Col flex="1 0 2%" style={{ maxHeight: '70%', height: '70%', paddingLeft: '6px'}}>  
+                    <TransferContainer/>                
+                </Col> 
+               <Col flex="1 0 30%" style={{ maxHeight: '70%', overflowY: "auto", paddingLeft: '6px'}}>  
                     <InvoiceDataContainer />                 
                     <RegisterDataContainer />                 
                 </Col> 

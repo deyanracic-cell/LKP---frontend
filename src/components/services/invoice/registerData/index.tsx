@@ -16,12 +16,24 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (props: IRegisterD
         const commonColumns = [
             {
                 title: <Space>{props.createRegister ? 'СОЗДАНИЕ РЕЕСТРА ПРИХОДНЫХ НАКЛАДНЫХ' : 'РЕЕСТР ПРИХОДНЫХ НАКЛАДНЫХ'}
+                
+                        <Popconfirm
+                            title="Отменить изменения в реестре?"
+                            okText="Да"
+                            disabled={!props.createRegister && !props.editRegister}
+                            cancelText="Отмена"
+                            onConfirm={() => {
+                                props.cancelChgRegisterClick()
+                                props.closeRegisterData()
+                            }}
+                        >
                         <Button 
                             className="close-button"
                             icon={<CloseOutlined />}
                             ghost={true}
-                            onClick={()=> props.closeRegisterData()}
-                        />                
+                            onClick={()=> !props.createRegister && !props.editRegister ? props.closeRegisterData() :  false}
+                        /> 
+                        </Popconfirm>               
                 </Space>,
                 className: 'title-register',
                 children: [

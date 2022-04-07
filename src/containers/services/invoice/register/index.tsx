@@ -1,5 +1,5 @@
 import { Register } from 'components/services/invoice/register'
-import { IRegisterHeader, IRegisterHeaderApi } from 'types/invoice'
+import { IRegisterHeader, IRegisterHeaderApi, IRegistersQueryApi } from 'types/invoice'
 import React, { useEffect, Fragment, useCallback } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
@@ -28,34 +28,32 @@ export const RegisterContainer: React.FC = () => {
     }, [stateInvoices.reLoadRegisters])
 
     useEffect(() => {        
-        let scrollElement, top
-        scrollElement = document
+        const scrollElement = document
             .getElementById('register-list')
             ?.querySelectorAll(
                 "[data-row-key='" + stateInvoices.selectedRowRegistersKey + "']"
             )[0]
-        top = 0.5
         //@ts-ignore
         scrollIntoView(scrollElement, {
             align: {
-                top: top,
+                top: 0.5,
             },
         })
     }, [stateInvoices.selectedRowRegistersKey])
 
-    const refreshTableRegisters = () => {
+    const refreshTableRegisters = useCallback(() => {
         if (currentSupplier.id !== '') {
             dispatch(invoicesActions.loadingRegisters(true))
-            const queryString = objToQueryString({
-                supplier_id: currentSupplier.id,
-                date_from: stateInvoices.periodRegisters.startDate.moment.format("YYYY-MM-DD"),
-                date_to: stateInvoices.periodRegisters.endDate.moment.format("YYYY-MM-DD")
-            });
+            const queryApi: IRegistersQueryApi = {
+                supplierId: currentSupplier.id,
+                dateFrom: stateInvoices.periodRegisters.startDate.moment.format("YYYY-MM-DD"),
+                dateTo: stateInvoices.periodRegisters.endDate.moment.format("YYYY-MM-DD")
+            };
             registersPerformFetch({
-                parameters: ['/?'+queryString]
+                parameters: ['/?'+objToQueryString(queryApi)]
             })
         }
-    }
+    },[currentSupplier.id, dispatch, registersPerformFetch, stateInvoices.periodRegisters.endDate.moment, stateInvoices.periodRegisters.startDate.moment])
 
     const getRowData = (element:IRegisterHeaderApi) => {           
         return {
@@ -75,7 +73,7 @@ export const RegisterContainer: React.FC = () => {
     }
 
     const getTableContent = (data:IRegisterHeaderApi[]) => {
-        let tableContent: IRegisterHeader[] =[]
+        const tableContent: IRegisterHeader[] =[]
         data.forEach((element: IRegisterHeaderApi, index) => {   
             tableContent.push(getRowData(element))
         })
