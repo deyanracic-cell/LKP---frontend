@@ -23,7 +23,7 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (props: IRegisterD
                             disabled={!props.createRegister && !props.editRegister}
                             cancelText="Отмена"
                             onConfirm={() => {
-                                props.cancelChgRegisterClick()
+                                props.cancelRegisterClick()
                                 props.closeRegisterData()
                             }}
                         >
@@ -31,7 +31,7 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (props: IRegisterD
                             className="close-button"
                             icon={<CloseOutlined />}
                             ghost={true}
-                            onClick={()=> !props.createRegister && !props.editRegister ? props.closeRegisterData() :  false}
+                            onClick={()=> !props.createRegister && !props.editRegister ? props.cancelRegisterClick() :  false}
                         /> 
                         </Popconfirm>               
                 </Space>,

@@ -112,6 +112,7 @@ export interface IInvoiceProps {
     loading: boolean
     divId: string
     closeInvoiceData: () => void 
+    scroll :number
 }
 export interface IRegistersProps {
     registers: IRegisterHeader[]

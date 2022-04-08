@@ -44,31 +44,7 @@ export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {
             width: 70,
         },
     ]
-
-    function getHeightScroll() {
-        let divCom= document.getElementById(props.divId)
-        let yDivComm = 0 
-        let yDivBefore = 0 
-        let yDivAfter = 0 
-        let tHeaderBottom = 0
-        if(divCom){
-            let tHeader = divCom.getElementsByClassName("ant-table-thead")[0]
-            if (tHeader) {
-                tHeaderBottom = tHeader.getBoundingClientRect().height
-            }
-            yDivComm = divCom.getBoundingClientRect().height  
-            let divBefore= divCom.getElementsByClassName('div-before')[0]
-            if (divBefore)
-                yDivBefore= divBefore.getBoundingClientRect().height 
-            
-            let divAfter= divCom.getElementsByClassName('div-after')[0]
-            if (divAfter){
-                yDivAfter= divAfter.getBoundingClientRect().height 
-            }
-        }
-        return yDivComm-yDivBefore-tHeaderBottom-yDivAfter-10
-    } 
-
+    
     return (
         <div id={props.divId} className="invoice-data">
             <Spin size="large" spinning={props.loading}>
@@ -109,11 +85,13 @@ export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {
                 <Table
                     //@ts-ignore
                     columns={columns}
+                    id={props.divId+'table'}
                     dataSource={props.invoice?.items}
                     bordered
                     size={"small"}
                     pagination={false}
-                    scroll={{ y: getHeightScroll()}} 
+                    scroll={{ y: props.scroll}} 
+                    rowKey={'line'}
                 />
             </ConfigProvider>
             <Row className="div-after">
