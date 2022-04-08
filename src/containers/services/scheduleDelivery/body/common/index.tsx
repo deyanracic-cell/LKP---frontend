@@ -58,7 +58,7 @@ export const TableScheduleFormContainer: React.FC<ITableScheduleFormContainerPro
     }
 
     const getTableContent = (data: IScheduleTableContentApi[]) => {
-        let tableContent: any[] = []
+        const tableContent: any[] = []
         data.forEach((element: IScheduleTableContentApi) => {
             //@ts-ignore
             let obj = {
@@ -100,27 +100,22 @@ export const TableScheduleFormContainer: React.FC<ITableScheduleFormContainerPro
     }
 
     const getPopover = (arr: IScheduleDeliveryPropsData[]) => {
-        let frf = (
-            <div style={{ maxHeight: 500, overflowY: 'auto' }}>
+        return <div style={{ maxHeight: 500, overflowY: 'auto' }}>
                 {arr.map(function (el: IScheduleDeliveryPropsData) {
-                    let momentDate =
+                    const momentDate =
                         el.dateOrder !== ''
                             ? moment(el.dateOrder, 'YYYY-MM-DD').format('DD.MM')
                             : ''
-                    let time = <span></span>
-                    if (el.timeOrder !== '') {
-                        time = (
-                            <span>
-                                до{' '}
-                                {moment(el.timeOrder, 'HH:mm:ss').format(
-                                    'HH:mm'
-                                )}
-                            </span>
-                        )
-                    }
+                    const time = el.timeOrder === '' ?  
+                                <span></span> :
+                                <span>
+                                    до{' '}
+                                    {moment(el.timeOrder, 'HH:mm:ss').format(
+                                        'HH:mm'
+                                    )}
+                                </span>
 
-                    let props = (
-                        <Fragment>
+                    return <Fragment>
                             <b>
                                 Заказ {momentDate} {time}{' '}
                             </b>
@@ -165,18 +160,14 @@ export const TableScheduleFormContainer: React.FC<ITableScheduleFormContainerPro
                                 </span>
                             )}
                         </Fragment>
-                    )
-                    return props
                 })}
             </div>
-        )
-        return frf
     }
 
     const getColumnsAdd = () => {
-        let columns: any = []
-        var day1 = props.period.startDate.moment.clone()
-        var day2 = props.period.endDate.moment.clone()
+        const columns: any = []
+        let day1 = props.period.startDate.moment.clone()
+        let day2 = props.period.endDate.moment.clone()
 
         const options: any = []
         mapPeriodsSchedule().forEach((value, key) => {
@@ -197,10 +188,9 @@ export const TableScheduleFormContainer: React.FC<ITableScheduleFormContainerPro
                         width: 50,
                         render: (row: IScheduleDeliveryComm) => {
                             if (row) {
-                                let content = getPopover(row.propsData)
                                 return (
                                     <Popover
-                                        content={content}
+                                        content={getPopover(row.propsData)}
                                         title="Условия поставки"
                                     >
                                         <div className="schedule-td"></div>
@@ -214,7 +204,7 @@ export const TableScheduleFormContainer: React.FC<ITableScheduleFormContainerPro
             })
             day1.add(1, 'day')
         }
-        let header = [
+        const header = [
             {
                 title: (
                     <Radio.Group

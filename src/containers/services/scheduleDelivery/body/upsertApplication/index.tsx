@@ -69,20 +69,18 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
 
     
     useEffect(() => {
-        let tableContent: IAvailableShops[] = []
-        tableContent = props.stateSchedule.availableShops.filter((element: IAvailableShops) => { 
+        const tableContent: IAvailableShops[] = props.stateSchedule.availableShops.filter((element: IAvailableShops) => { 
             if ((citiesParamsValue.includes(element.city.id)) && (formatsParamsValue.includes(element.format.id))){
                 return element;
             } 
         })
-        //@ts-ignore
         setFilterShops(tableContent)
     }, [form, formatsParamsValue, citiesParamsValue, props.stateSchedule.availableShops])
 
   
     useEffect(() => {
-        let value = form.getFieldValue('shops')
-        let filterShopsId = filterShops.map((param) => (param.id))
+        const value = form.getFieldValue('shops')
+        const filterShopsId = filterShops.map((param) => (param.id))
         let checkFilterShops
         if(value && value.length > 0){
             checkFilterShops = value.filter((key:string) => {
@@ -126,7 +124,7 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
     
 
     useEffect(()=> {
-        let values = scheduleState.newModalValue ? scheduleState.newModalValue : scheduleState.initialModalValue
+        const values = scheduleState.newModalValue ? scheduleState.newModalValue : scheduleState.initialModalValue
         if (values){
             form.setFieldsValue(values)
             if ('formats' in values) {
@@ -141,7 +139,7 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
                 })
             }
             if ('deliveryDays' in values){
-                let t = values.deliveryDays.map((p: IScheduleDeliveryDays, i)=>({ name: p.day, number: i, orderDays:p.orderDays}))
+                const t = values.deliveryDays.map((p: IScheduleDeliveryDays, i)=>({ name: p.day, number: i, orderDays:p.orderDays}))
                 //@ts-ignore
                 setInputList(t)
             }
@@ -153,15 +151,15 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
 
     const checkChangeOnForm = (oldValues: IScheduleInitialModalContent | null, values: any) => {
         let bool = false
-        let count = (arr: any[], val: any) => arr.reduce((count, curr) => (curr === val ? 1:0) + count, 0);
+        const count = (arr: any[], val: any) => arr.reduce((count, curr) => (curr === val ? 1:0) + count, 0);
         for(let key in oldValues){
             if (key in NotCompareWithInitial || !(key in values)){
                 continue
             }
             let arraysHasSameElements 
             //@ts-ignore
-            let oldValue = oldValues[key]
-            let newValue = values[key]
+            const oldValue = oldValues[key]
+            const newValue = values[key]
             if(Array.isArray(oldValue)){
                 arraysHasSameElements  =  oldValue.length === newValue.length 
                 && oldValue.reduce((checks: any[], val: any) =>
@@ -188,13 +186,13 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
             setSendApplication(needSend)
             const values = await form.validateFields();          
             if (scheduleState.initialModalValue || scheduleState.newModalValue){
-                let bool = checkChangeOnForm(scheduleState.newModalValue ? scheduleState.newModalValue : scheduleState.initialModalValue, values)
+                const bool = checkChangeOnForm(scheduleState.newModalValue ? scheduleState.newModalValue : scheduleState.initialModalValue, values)
                 if(!bool){
                     throw new Error("Нет данных для изменения!'");              
                 }
             }
             
-            let data: IScheduleApplicationDataAddApi = {
+            const data: IScheduleApplicationDataAddApi = {
                 shopList: '',
                 waresGroups: '',
                 producers: '',
@@ -208,8 +206,8 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
                 deliveryDays: []
                 
             }
-            let newDataObj: IScheduleApplicationDataAddApi = {...data}
-            let oldDataObj: IScheduleApplicationDataAddApi = {...data}
+            const newDataObj: IScheduleApplicationDataAddApi = {...data}
+            const oldDataObj: IScheduleApplicationDataAddApi = {...data}
             if (!props.commonModalMode) {
                 newDataObj.shopList = values.shops.join(",")
                 newDataObj.waresGroups = values.waresGroups ? values.waresGroups.join(",") : ''
@@ -222,7 +220,7 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
             newDataObj.sending = values.sending
             newDataObj.comment = values.comment ? values.comment  : ''
             newDataObj.dateFrom = values.dateFrom.format('YYYY-MM-DD')
-            let deliveryDays: IScheduleDeliveryDays[] = []
+            const deliveryDays: IScheduleDeliveryDays[] = []
             values.dayDelivery.map((i: string)=> (deliveryDays.push({day: i, orderDays: values.itemsOrderDays[i]} as IScheduleDeliveryDays)))            
             newDataObj.deliveryDays = deliveryDays
 
@@ -239,7 +237,7 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
 
             }
 
-            let requestData: IScheduleApplicationAddApi = {
+            const requestData: IScheduleApplicationAddApi = {
                 oldData: scheduleState.initialModalValue ? {...oldDataObj} : null,
                 newData: {...newDataObj},
                 supplierCode: props.currentSupplier.id,
@@ -264,8 +262,8 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
 
     const setDefaultParameters = () => {
         form.resetFields()
-        let arrCities= props.stateSchedule.availableCities.map((param) => (param.id))
-        let arrFormats = props.stateSchedule.availableFormats.map((param) => (param.id))
+        const arrCities= props.stateSchedule.availableCities.map((param) => (param.id))
+        const arrFormats = props.stateSchedule.availableFormats.map((param) => (param.id))
         setCitiesParamsValue(arrCities) 
         setFormatsParamsValue(arrFormats)   
         form.setFieldsValue( 
@@ -292,14 +290,14 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
     };
   
     const handleAddClick = (name:string, number:string) => {
-      let newList = [...inputList, { name: name, number: number, orderDays:1}].sort((a,b) => {return a.number > b.number ? 1 : -1})
+        const newList = [...inputList, { name: name, number: number, orderDays:1}].sort((a,b) => {return a.number > b.number ? 1 : -1})
         //@ts-ignore
-      setInputList(newList);
+        setInputList(newList);
     };
   
     const handleAddFullClick = () => {
       const weeksday = arrWeeksDay()
-      let fr = weeksday.map((param) => ({name: param.name, number: param.number, orderDays: 1}));
+      const fr = weeksday.map((param) => ({name: param.name, number: param.number, orderDays: 1}));
       //@ts-ignore
       setInputList(fr);
     };

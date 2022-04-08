@@ -43,7 +43,7 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
         useState(false)
     const [appStatuses, setAppStatuses] = useState([])
     const [appFrom, setAppFrom] = useState([])
-    const [tableContent, setTableContent] = useState([])
+    const [tableContent, setTableContent] = useState([] as IScheduleTableApplication[])
     const [statusParamsValue, setStatusParamsValue] = useState('None')
     const [fromParamsValue, setFromParamsValue] = useState('None')
     const initialDate = {
@@ -210,10 +210,10 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
             return
         }
         if (checkResult.data === undefined) return
-        let newData = getTableContent(checkResult.data)
+        const newData = getTableContent(checkResult.data)
         let newTableContent = [...tableContent]
         if (newData && newData.length > 0) {
-            let index = tableContent.findIndex(
+            const index = tableContent.findIndex(
                 (el: IScheduleTableApplication) => el.key === newData[0].key
             )
             let scrollElement, top
@@ -227,12 +227,10 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
                     )[0]
                 top = 0.5
             } else {
-                //@ts-ignore
                 newTableContent = [...newTableContent, ...newData]
                 scrollElement = document.getElementById('application-table')
                 top = 1
             }
-            //@ts-ignore
             setTableContent(newTableContent)
             //@ts-ignore
             scrollIntoView(scrollElement, {
@@ -279,9 +277,9 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
     const getContentOldNewData = (
         row: IScheduleTableConditionsContentApi
     ) => {
-        let arrShops: string[] = []
-        let arrCities: string[] = []
-        let arrFormats: string[] = []
+        const arrShops: string[] = []
+        const arrCities: string[] = []
+        const arrFormats: string[] = []
         row.shopList.forEach((d: IAvailableShops) => {
             arrShops.push(d.id)
             if (!arrCities.includes(d.city.id)) {
@@ -331,7 +329,7 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
             dispatch(scheduleDeliveryActions.setInitialModalValue(getContentOldNewData(result.oldData)))
         }
         props.setSdApplicationId(result.sdApplicationId)
-        let newData = getContentOldNewData(result.newData)
+        const newData = getContentOldNewData(result.newData)
         
         dispatch(scheduleDeliveryActions.setNewModalValue(newData))
 
@@ -344,11 +342,11 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
     }, [scheduleApplicationEditDataResponse])
 
     const getUniqueFormatCities = (shopList: IAvailableShops[]) => {
-        let arrShops: string[] = []
-        let arrCities: string[] = []
-        let arrObjCities: IValue[] = []
-        let arrFormats: string[] = []
-        let arrObjFormats: IValue[] = []
+        const arrShops: string[] = []
+        const arrCities: string[] = []
+        const arrObjCities: IValue[] = []
+        const arrFormats: string[] = []
+        const arrObjFormats: IValue[] = []
         shopList.forEach((d: IAvailableShops) => {
             arrShops.push(d.value)
             if (!arrCities.includes(d.city.value)) {
@@ -411,10 +409,9 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
     }
 
     const differentDeliveryDaysData = (newData: IScheduleDeliveryDays[], oldData: IScheduleDeliveryDays[]) => {
-        let tag = (
-                <Space direction='vertical'>
+        return <Space direction='vertical'>
                     {newData.map((params: IScheduleDeliveryDays) => {
-                        let old = oldData.find(i => i.day === params.day)
+                        const old = oldData.find(i => i.day === params.day)
                         return old ? (
                                 <Space>
                                     {params.day} - {(old.orderDays !== params.orderDays ? <Tag color="green">{params.orderDays}</Tag> : params.orderDays)}
@@ -427,7 +424,7 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
                         
                     })}
                     {oldData.map((params: IScheduleDeliveryDays) => {
-                        let v = newData.find(i => i.day === params.day)
+                        const v = newData.find(i => i.day === params.day)
                         return !v ? (
                             <Space>
                                 <Tag color="red">{params.day} - {params.orderDays}</Tag>
@@ -436,14 +433,13 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
                             ''
                         )
                     })}
-                </Space>
-            )
-        return tag
+                </Space>           
+        
     }
 
     const getContentInfoModal = (data: IScheduleApplicationDataApi) => {
-        let tableContent: IScheduleTableApplicationInfo[] = []
-        let newFormatCities = getUniqueFormatCities(data.newData.shopList)
+        const tableContent: IScheduleTableApplicationInfo[] = []
+        const newFormatCities = getUniqueFormatCities(data.newData.shopList)
         let oldFormatCities
         let oldDataNotEmpty = false
         if (newFormatCities.arrShops.length === 0) {
@@ -451,11 +447,11 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
         } else {
             props.setCommonModalMode(false)
         }
-        let newTimeOrder =
+        const newTimeOrder =
             data.newData.timeOrder !== ''
                 ? moment(data.newData.timeOrder, 'HH:mm:ss').format('HH:mm')
                 : ''
-        let oldTimeOrder =
+        const oldTimeOrder =
             data.oldData.timeOrder !== ''
                 ? moment(data.oldData.timeOrder, 'HH:mm:ss').format('HH:mm')
                 : ''
@@ -645,9 +641,9 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
     const getTableContent = (
         data: IScheduleTableApplicationContentApi[]
     ) => {
-        let tableContent: IScheduleTableApplication[] = []
+        const tableContent: IScheduleTableApplication[] = []
         data.forEach((element: IScheduleTableApplicationContentApi) => {
-            let obj = {
+            const obj: IScheduleTableApplication = {
                 key: element.id,
                 number: element.number,
                 date: moment(element.date).format('DD.MM.YY'),
@@ -752,7 +748,7 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
         try {
             setLoadingChangeApproval(true)
             const values = await form.validateFields()
-            let data: IApplicationDataChgApprovalApi = {
+            const data: IApplicationDataChgApprovalApi = {
                 sdApplicationId: sdApplicantId,
                 approval: approval,
                 comment: values.comment,
@@ -789,13 +785,12 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
         }
         if (checkResult.data === undefined) return
 
-        let newTableContent = [...tableContent]
-        let index = tableContent.findIndex(
+        const newTableContent = [...tableContent]
+        const index = tableContent.findIndex(
             (el: IScheduleTableApplication) => el.key === checkResult.data.id
         )
         if (index >= 0) {
             newTableContent.splice(index, 1)
-            //@ts-ignore
             setTableContent(newTableContent)
         }
         setLoading(false)

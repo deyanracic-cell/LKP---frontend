@@ -49,17 +49,17 @@ export const TabsScheduleDeliveryContainer: React.FC<ITabsScheduleDeliveryContai
 
 
     const getHeightSCroll = () =>{
-        let divCom= document.getElementById('div-common')
+        const divCom= document.getElementById('div-common')
         let yDivComm = 0 
         let yDivNav = 0 
         let yDivHead = 0 
         if(divCom){
             yDivComm = divCom.getBoundingClientRect().height  
-            let divNav= divCom.getElementsByClassName('ant-tabs-nav')[0]
+            const divNav= divCom.getElementsByClassName('ant-tabs-nav')[0]
             if (divNav)
                 yDivNav= divNav.getBoundingClientRect().height 
             
-            let divHead= divCom.getElementsByClassName('schedule-page-header')[0]
+            const divHead= divCom.getElementsByClassName('schedule-page-header')[0]
             if (divHead){
                 yDivHead= divHead.getBoundingClientRect().height 
             }

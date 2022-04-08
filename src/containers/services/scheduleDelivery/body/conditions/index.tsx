@@ -23,7 +23,7 @@ export const TableScheduleConditionsContainer: React.FC<ITableScheduleCondContai
     
 
     useEffect(() => {
-        let scroll = getScrollPaginationTable('conditions-div', 'schedule-conditions-table').scroll
+        const scroll = getScrollPaginationTable('conditions-div', 'schedule-conditions-table').scroll
         if (scroll){
             setScroll(scroll)    
         }
@@ -32,23 +32,22 @@ export const TableScheduleConditionsContainer: React.FC<ITableScheduleCondContai
     const refreshTableScheduleConditions = () => {
         if (props.user.currentSupplier.id !== '' && props.stateSchedule.checkShops.length > 0) {
             setLoadingConditions(true)
-            let t = props.stateSchedule.checkShops.length !== props.stateSchedule.availableShops.length ? 
+            const checkShops = props.stateSchedule.checkShops.length !== props.stateSchedule.availableShops.length ? 
                     props.stateSchedule.checkShops.map((param) => (param.id)).join(',') : 'None'
             scheduleConditionsPerformFetch({
-                parameters: [props.user.currentSupplier.id, t],
+                parameters: [props.user.currentSupplier.id, checkShops],
             })
         }
     }
 
     const getTableConditionsContent = (data:IScheduleTableConditionsContentApi[]) => {
-        let tableContent: IScheduleTableConditionsContent[] =[]
+        const tableContent: IScheduleTableConditionsContent[] =[]
         data.forEach((element: IScheduleTableConditionsContentApi, index) => {
-            //@ts-ignore
-            let arrShops: string[] = []
-            let arrCities: string[] = []
-            let arrObjCities: IValue[] = []
-            let arrFormats: string[] = []
-            let arrObjFormats: IValue[] = []
+            const arrShops: string[] = []
+            const arrCities: string[] = []
+            const arrObjCities: IValue[] = []
+            const arrFormats: string[] = []
+            const arrObjFormats: IValue[] = []
             element.shopList.forEach((d: IAvailableShops) => {
                 arrShops.push(d.value);
                 if (!arrCities.includes(d.city.value)){
@@ -59,8 +58,8 @@ export const TableScheduleConditionsContainer: React.FC<ITableScheduleCondContai
                     arrFormats.push(d.format.value);
                     arrObjFormats.push(d.format);
                 }
-            })            
-            let obj = {
+            })     
+            tableContent.push({
                 key: index,
                 arrShops: arrShops,
                 arrCities: arrCities,
@@ -79,8 +78,7 @@ export const TableScheduleConditionsContainer: React.FC<ITableScheduleCondContai
                 shopList: element.shopList,
                 isCommon: element.isCommon,
                 deliveryDays: element.deliveryDays ? element.deliveryDays : []
-            }
-            tableContent.push(obj)
+            })
         })
         return tableContent
     }

@@ -22,7 +22,7 @@ export const ParamsScheduleDeliveryContainer: React.FC<IParamsScheduleDeliveryCo
     const [form] = Form.useForm()
 
     useEffect(() => {
-        let shops = props.stateSchedule.filterShops.map((param) => (param.id))
+        const shops = props.stateSchedule.filterShops.map((param) => (param.id))
         form.setFieldsValue({
             shops: shops
         })
@@ -39,7 +39,7 @@ export const ParamsScheduleDeliveryContainer: React.FC<IParamsScheduleDeliveryCo
     }, [props.period])
 
     const applyParameters = useCallback(() => {
-        let tableContent: IAvailableShops[] =[]
+        const tableContent: IAvailableShops[] =[]
         props.stateSchedule.filterShops.forEach((element: IAvailableShops) => {
             if (newChkShops.includes(element.id))
                 tableContent.push(element)
