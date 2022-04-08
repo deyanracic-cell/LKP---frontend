@@ -130,7 +130,6 @@ export function getScrollPaginationTable(classParent: string, idTable: string, c
             pagination = Math.floor((heightScroll - 10) / hTr)
         }
     }
-    console.log(heightScroll)
     return {pagination: pagination, scroll: heightScroll}
 }
 

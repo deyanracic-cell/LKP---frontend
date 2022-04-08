@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useState } from 'react'
-import { Popover, Radio } from 'antd'
+import { Popover, Radio, Space } from 'antd'
 import {TableScheduleForm} from 'components/services/scheduleDelivery/body/common'
 import {
     IScheduleDeliveryComm,
@@ -101,7 +101,7 @@ export const TableScheduleFormContainer: React.FC<ITableScheduleFormContainerPro
 
     const getPopover = (arr: IScheduleDeliveryPropsData[]) => {
         return <div style={{ maxHeight: 500, overflowY: 'auto' }}>
-                {arr.map(function (el: IScheduleDeliveryPropsData) {
+                {arr.map(function (el: IScheduleDeliveryPropsData, index: number) {
                     const momentDate =
                         el.dateOrder !== ''
                             ? moment(el.dateOrder, 'YYYY-MM-DD').format('DD.MM')
@@ -115,50 +115,31 @@ export const TableScheduleFormContainer: React.FC<ITableScheduleFormContainerPro
                                     )}
                                 </span>
 
-                    return <Fragment>
-                            <b>
-                                Заказ {momentDate} {time}{' '}
-                            </b>
-                            <br />
-                            <u>Способ отправки:</u> {el.sending.value}
-                            <br />
-                            <u>&deg;Т режимы: </u>
-                            <br />
-                            {el.tempMode.length > 0 ? (
-                                el.tempMode.map((tm) => (
-                                    <span>
-                                        {tm.value} <br />
-                                    </span>
-                                ))
-                            ) : (
-                                <span>
-                                    Общие
-                                    <br />
-                                </span>
-                            )}
-                            <u>Товарные группы: </u>
-                            <br />
-                            {el.waresGroups.map(
-                                (wg: IValue) => (
-                                    <span>
-                                        {wg.value} <br />
-                                    </span>
-                                )
-                            )}
-                            <u>Производители: </u>
-                            <br />
-                            {el.producers.length > 0 ? (
-                                el.producers.map((pr) => (
-                                    <span>
-                                        {pr.value} <br />
-                                    </span>
-                                ))
-                            ) : (
-                                <span>
-                                    Все
-                                    <br />
-                                </span>
-                            )}
+                    return <Fragment key={index}>
+                            <Space size={2} direction='vertical'>
+                                <b>Заказ {momentDate} {time}{' '}</b>
+                                <Fragment><u>Способ отправки:</u> {el.sending.value}</Fragment>
+                                <u>&deg;Т режимы: </u>
+                                <Space size={1} direction='vertical'>
+                                    {el.tempMode.length > 0 ? (
+                                        el.tempMode.map((tm: IValue) => tm.value)
+                                    ) : (
+                                        'Общие'
+                                    )}
+                                </Space>
+                                <u>Товарные группы: </u>
+                                <Space size={1} direction='vertical'>
+                                    {el.waresGroups.map((wg: IValue) => wg.value)}
+                                </Space>
+                                <u>Производители: </u>
+                                <Space size={1} direction='vertical'>
+                                    {el.producers.length > 0 ? (
+                                        el.producers.map((pr: IValue) => pr.value)
+                                    ) : (
+                                        'Все'
+                                    )}
+                                </Space>
+                            </Space>
                         </Fragment>
                 })}
             </div>

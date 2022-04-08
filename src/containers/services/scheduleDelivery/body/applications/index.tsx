@@ -263,9 +263,9 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
     ) => {
         setLoadingInfoModal(true)
         setTitleInfoModal(
-            <span>
+            <Space size={1} direction='horizontal'>
                 Заявка № {applicationNumber} {statusTag}
-            </span>
+            </Space>
         )
         // setModalStatusTeg(statusTag)
         setVisibleModalInfo(true)

@@ -33,17 +33,17 @@ export const ModalChangeApplicationForm: React.FC<IModalChangeApplicationFormPro
             visible={props.visible}
             onCancel={closeModal}
             footer={
-                <div>
-                    <Button className="red"
+                <Space direction='horizontal' size={2}>
+                    <Button className="red" key={'close'}
                         onClick={closeModal}
                     ><ButtonCancelWhiteIcon /><span style={{ marginLeft:"10px"}}>Отмена</span></Button>
-                    <Button className="primary" disabled={!props.formChange}
+                    <Button className="primary" disabled={!props.formChange} key={'save'}
                         onClick={() =>  props.applyParameters(false)}
                     ><ButtonOkWhiteIcon /><span style={{marginLeft:"10px"}}>Сохранить</span></Button>
-                    <Button className="green" disabled={!props.formChange}
+                    <Button className="green" disabled={!props.formChange} key={'send'}
                         onClick={() => props.applyParameters(true)}
                     ><ButtonOkWhiteIcon /><span style={{ marginLeft:"10px"}}>Сохранить и отправить</span></Button>
-                </div>}
+                </Space>}
         >
             <Form
                 labelCol={{ span: 7 }}

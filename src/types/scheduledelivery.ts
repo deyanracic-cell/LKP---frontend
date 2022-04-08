@@ -367,10 +367,10 @@ export interface IScheduleInitialModalContent {
     periodicity: number
     sending: string
     weekendsOrder: string[]
-    timeOrder: Moment
+    timeOrder: Moment | null
     // countDaysDelivery: number
     dayDelivery: string[]
-    dateFrom: Moment
+    // dateFrom: Moment
     itemsOrderDays: {}
     deliveryDays: IScheduleDeliveryDays[]
 }

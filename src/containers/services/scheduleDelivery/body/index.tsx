@@ -71,8 +71,7 @@ export const TabsScheduleDeliveryContainer: React.FC<ITabsScheduleDeliveryContai
         let orderDays = {};
         row.deliveryDays.map((p: IScheduleDeliveryDays)=> (//@ts-ignore
              orderDays[p.day]= p.orderDays))        
-        
-        dispatch(scheduleDeliveryActions.setInitialModalValue({
+        const data : IScheduleInitialModalContent = {
             formats: row.arrObjFormats.map((param) => (param.id)),
             cities: row.arrObjCities.map((param) => (param.id)),
             shops: row.shopList.map((param) => (param.id)),
@@ -86,7 +85,8 @@ export const TabsScheduleDeliveryContainer: React.FC<ITabsScheduleDeliveryContai
             itemsOrderDays: orderDays,
             dayDelivery: row.deliveryDays.map((p: IScheduleDeliveryDays)=> (p.day)),
             deliveryDays: row.deliveryDays,
-        } as IScheduleInitialModalContent))
+        }
+        dispatch(scheduleDeliveryActions.setInitialModalValue(data))
         setCommonModalMode(isCommon)
         setVisibleModalChg(true)
         setTitle('Редактирование условий поставки')
