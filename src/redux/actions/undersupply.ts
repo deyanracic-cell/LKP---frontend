@@ -1,7 +1,7 @@
 import { InferActionsTypes } from 'redux/store'
 import {
     UndersupplyTableContentParametersType,
-    UndersupplyTableContentType,
+    IUndersupplyTableContent,
     ReasonsType,
     StatusType,
     PeriodType,
@@ -25,7 +25,7 @@ export const undersupplyActions = {
             type: UNDERSUPPLY_ACTIONS.GET_TABLE_CONTENT,
             payload,
         } as const),
-    loadTableContent: (payload: UndersupplyTableContentType[]) =>
+    loadTableContent: (payload: IUndersupplyTableContent) =>
         ({
             type: UNDERSUPPLY_ACTIONS.LOAD_TABLE_CONTENT,
             payload: payload,

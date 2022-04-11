@@ -8,7 +8,7 @@ import {
 import {
     SetStatusActionType,
     TableContentActionType,
-    UndersupplyTableContentType,
+    IUndersupplyTableContent,
     IUndersupplyTableContentApi,
     IUndersupplyTableItemApi,
     SetPeriodActionType,
@@ -18,9 +18,12 @@ import moment from 'moment'
 import { openNotification } from 'modules/common'
 
 const getTableContent = (data: IUndersupplyTableContentApi) => {
-    let tableContent: UndersupplyTableContentType[] = []
+    let tableContent: IUndersupplyTableContent = {
+        orders: [],
+        totalCount: data.totalCount,
+    }
     data.orders.forEach((element: IUndersupplyTableItemApi) => {
-        tableContent.push({
+        tableContent.orders.push({
             key: uuidv4(),
             orderDate: element.supplierOrder.value,
             orderNumber: element.supplierOrder.id,

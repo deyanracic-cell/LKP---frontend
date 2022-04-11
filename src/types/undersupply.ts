@@ -7,7 +7,7 @@ export interface IUndersupply {
     // currentSupplier: ISupplier
     status: StatusType
     period: PeriodType
-    tableContent: UndersupplyTableContentType[]
+    tableContent: IUndersupplyTableContent
     reasons: ReasonsType
     loading: boolean
 }
@@ -29,7 +29,7 @@ export type UndersupplyTableContentParametersType = {
     endDate: string
 }
 
-export type UndersupplyTableContentType = {
+export type IUndersupplyTableItem = {
     key: string
     orderDate: string
     orderNumber: string
@@ -43,7 +43,10 @@ export type UndersupplyTableContentType = {
     quantity: number
     sum: number
 }
-
+export interface IUndersupplyTableContent {
+    totalCount: number
+    orders: IUndersupplyTableItem[]
+}
 export interface IUndersupplyTableItemApi {
     shop: IValue
     receiptDate: string
@@ -111,7 +114,7 @@ export type SetPeriodActionType = {
 }
 
 export type TableSupplierFormPropsType = {
-    tableContent: UndersupplyTableContentType[]
+    tableContent: IUndersupplyTableContent
     actionComposition: string[]
     handleSearch: (
         selectedKeys: string[],
@@ -119,10 +122,7 @@ export type TableSupplierFormPropsType = {
         dataIndex: string
     ) => void
     handleReset: (clearFilters: () => void) => void
-    handleActionOnClick: (
-        row: UndersupplyTableContentType,
-        type: string
-    ) => void
+    handleActionOnClick: (row: IUndersupplyTableItem, type: string) => void
     totalPages: number
     pageSize: number
     setPageSize: (pageSize: number) => void
@@ -132,7 +132,7 @@ export type UserActionContainerPropsType = {
     actionVisible: boolean
     batchParameters: IValue[]
     setActionVisible: (visible: boolean) => void
-    rowProps: UndersupplyTableContentType
+    rowProps: IUndersupplyTableItem
     handleUserAction: (
         batchParameter: string,
         reason: string,
@@ -210,7 +210,7 @@ export type ActionsColumnsType = {
     key: string
     responsive: Breakpoint[]
     align: string
-    render: (row: UndersupplyTableContentType) => JSX.Element
+    render: (row: IUndersupplyTableItem) => JSX.Element
 }
 
 export type ParametersTableSupplierFormPropsType = {

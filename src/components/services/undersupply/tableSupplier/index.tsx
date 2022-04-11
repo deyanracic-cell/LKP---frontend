@@ -212,16 +212,18 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                 // @ts-ignore
                 columns={columns}
                 // @ts-ignore
-                dataSource={props.tableContent}
+                dataSource={props.tableContent.orders}
                 bordered
                 size="small"
                 pagination={{
                     position: ['bottomRight'],
                     responsive: true,
+                    showSizeChanger: true,
                     hideOnSinglePage: true,
+                    total: props.totalPages,
+                    pageSize: props.pageSize,
                     onShowSizeChange: (current, size) =>
                         props.setPageSize(size),
-                    pageSize: props.pageSize,
                 }}
                 scroll={{ x: 'max-content' }}
                 rowClassName={(record, index) =>

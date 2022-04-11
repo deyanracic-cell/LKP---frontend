@@ -1,10 +1,6 @@
 import { useState, useEffect, Fragment } from 'react'
 import 'antd/dist/antd.css'
-import {
-    UndersupplyTableContentType,
-    IValue,
-    BatchParametersApiType,
-} from 'types'
+import { IUndersupplyTableItem, IValue, BatchParametersApiType } from 'types'
 import { TableSupplierForm } from 'components/services/undersupply/tableSupplier'
 import { UserActionContainer } from '../userAction'
 import { Spin } from 'antd'
@@ -45,7 +41,7 @@ export const TableSupplierContainer: React.FC = () => {
         defaultBatchParameters()
     )
     const [batchParameter, setBatchParameter] = useState('')
-    const [rowProps, setRowProps] = useState({} as UndersupplyTableContentType)
+    const [rowProps, setRowProps] = useState({} as IUndersupplyTableItem)
 
     const [actionComposition, setActionComposition] = useState([] as string[])
     const [searchText, setSearchText] = useState('')
@@ -70,6 +66,7 @@ export const TableSupplierContainer: React.FC = () => {
         if (pagePagination) {
             setPageSize(pagePagination)
         }
+        setTotalPages(tableContent.totalCount)
     }, [tableContent])
 
     useEffect(() => {
@@ -147,31 +144,46 @@ export const TableSupplierContainer: React.FC = () => {
 
     const changeOrderStatus = () => {
         if (batchParameter === 'default') {
-            const newTableContent = tableContent.filter(
-                (el: UndersupplyTableContentType) => el.key !== rowProps.key
+            const newTableContent = tableContent.orders.filter(
+                (el: IUndersupplyTableItem) => el.key !== rowProps.key
             )
-            dispatch(undersupplyActions.loadTableContent(newTableContent))
+            dispatch(
+                undersupplyActions.loadTableContent({
+                    orders: newTableContent,
+                    totalCount: tableContent.totalCount,
+                })
+            )
         } else if (batchParameter === 'document') {
-            const newTableContent = tableContent.filter(
-                (el: UndersupplyTableContentType) =>
+            const newTableContent = tableContent.orders.filter(
+                (el: IUndersupplyTableItem) =>
                     !(
                         el.orderNumber === rowProps.orderNumber &&
                         el.orderDate === rowProps.orderDate
                     )
             )
-            dispatch(undersupplyActions.loadTableContent(newTableContent))
+            dispatch(
+                undersupplyActions.loadTableContent({
+                    orders: newTableContent,
+                    totalCount: tableContent.totalCount,
+                })
+            )
         } else if (
             batchParameter === 'shops' ||
             batchParameter === 'allDocuments'
         ) {
-            const newTableContent = tableContent.filter(
-                (el: UndersupplyTableContentType) =>
+            const newTableContent = tableContent.orders.filter(
+                (el: IUndersupplyTableItem) =>
                     !(
                         el.code === rowProps.code &&
                         el.receiptDatePlan === rowProps.receiptDatePlan
                     )
             )
-            dispatch(undersupplyActions.loadTableContent(newTableContent))
+            dispatch(
+                undersupplyActions.loadTableContent({
+                    orders: newTableContent,
+                    totalCount: tableContent.totalCount,
+                })
+            )
         }
     }
 
@@ -358,10 +370,7 @@ export const TableSupplierContainer: React.FC = () => {
         setSearchText('')
     }
 
-    const handleActionOnClick = (
-        row: UndersupplyTableContentType,
-        type: string
-    ) => {
+    const handleActionOnClick = (row: IUndersupplyTableItem, type: string) => {
         batchParametersPerformFetch({
             parameters: [
                 row.orderNumber,

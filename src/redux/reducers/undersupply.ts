@@ -3,7 +3,7 @@ import {
     ReasonsType,
     StatusType,
     DateType,
-    UndersupplyTableContentType,
+    IUndersupplyTableContent,
     ISupplier,
 } from 'types'
 
@@ -22,7 +22,7 @@ const initialState: IUndersupply = {
             dateString: '01.01.0001',
         } as DateType,
     },
-    tableContent: [] as UndersupplyTableContentType[],
+    tableContent: {} as IUndersupplyTableContent,
     reasons: [] as ReasonsType,
     loading: false,
 }
@@ -44,11 +44,6 @@ export const undersupplyReducer = (
                 ...state,
                 reasons: action.payload,
             }
-        // case UNDERSUPPLY_ACTIONS.SET_CURRENT_SUPPLIER:
-        //     return {
-        //         ...state,
-        //         currentSupplier: action.payload,
-        //     }
         case UNDERSUPPLY_ACTIONS.SET_STATUS:
             return {
                 ...state,
