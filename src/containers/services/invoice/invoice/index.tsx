@@ -11,7 +11,8 @@ export const InvoiceDataContainer: React.FC = () => {
     const [scroll, setScroll] = useState(0)
     
     const closeInvoiceData = useCallback(() => {
-        // dispatch(invoicesActions.showModalInvoiceData(false))
+        dispatch(invoicesActions.showInvoiceData(false))
+        dispatch(invoicesActions.setSelectedRowKeyInvoices(''))
     }, [dispatch])
     
     const divId= "invoice-data"

@@ -158,6 +158,12 @@ export const RegisterDataContainer: React.FC = () => {
         dispatch(invoicesActions.loadingCommon(false))
     }, [dispatch, saveChgRegisterResponse])
 
+        
+    const showInvoiceInfo = useCallback((record: IRegisterItemsData) => {
+        dispatch(invoicesActions.getInvoiceData(record.invoiceId))
+        dispatch(invoicesActions.showModalInvoiceData(true))
+    }, [dispatch])    
+
     return (
         <Fragment>
             {stateInvoices.showRegisterData  && (
@@ -174,6 +180,7 @@ export const RegisterDataContainer: React.FC = () => {
                     cancelChgRegisterClick={cancelChgRegisterClick}
                     sendChgRegisterClick={sendChgRegisterClick}
                     closeRegisterData={closeRegisterData}
+                    showInvoiceInfo={showInvoiceInfo}
                 />
             )}
         </Fragment>

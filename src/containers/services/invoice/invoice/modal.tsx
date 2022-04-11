@@ -1,7 +1,7 @@
 import { Modal } from 'antd'
 import { Invoice } from 'components/services/invoice/invoice'
 import { getScrollPaginationTable } from 'modules/utils'
-import React, { Fragment, useCallback, useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { invoicesActions } from 'redux/actions/invoices'
 import { IRootState } from 'redux/reducers/state'

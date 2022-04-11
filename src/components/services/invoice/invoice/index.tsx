@@ -49,13 +49,13 @@ export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {
         <div id={props.divId} className="invoice-data">
             <Spin size="large" spinning={props.loading}>
             <div className="div-before">
-                <Row className='header-ttn'> <Space>ТОВАРНАЯ НАКЛАДНАЯ 
+                <Row align='middle' className='header-ttn' justify='center'><Col span={24} style={{textAlign: 'center'}}><Space>ТОВАРНАЯ НАКЛАДНАЯ 
                         <Button 
                             className="close-button"
                             icon={<CloseOutlined />}
                             ghost={true}
                             onClick={()=> props.closeInvoiceData()}
-                        /> </Space></Row>
+                        /> </Space></Col></Row>
                 <Row align="middle">
                     <Col span={4}><Text strong>Номер</Text></Col>
                     <Col span={8}><InputNumber value={props.invoice?.supplierInvoiceNumber} readOnly={true} /></Col>

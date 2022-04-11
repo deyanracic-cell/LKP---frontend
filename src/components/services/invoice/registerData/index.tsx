@@ -41,13 +41,18 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (props: IRegisterD
                         title: '№ приходной',
                         dataIndex: 'invoiceNumber',
                         key: 'invoiceNumber',
-                        align: 'left',
-                        render: (invoiceNumber: string) => {
-                            return <Space>{invoiceNumber} 
-                            <a>{<InfoCircleOutlined />}</a>
-                            </Space>
-                        },
-                        
+                        align: 'left',                        
+                        render: (invoiceNumber: string, record: IRegisterItemsData) => {
+                            return <a
+                            onClick={(event)=>{
+                                // If you don't want click extra trigger collapse, you can prevent this:
+                                event.stopPropagation();
+                                props.showInvoiceInfo(record);
+                            }
+                            }><Space>{invoiceNumber} 
+                            {<InfoCircleOutlined />}
+                            </Space></a>
+                        }                        
                     },
                     {
                         title: 'Дата приходной',

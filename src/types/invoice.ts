@@ -166,6 +166,7 @@ export interface IRegisterDataComponent {
     cancelChgRegisterClick: () => void
     sendChgRegisterClick: () => void
     closeRegisterData: () => void
+    showInvoiceInfo: (record: IRegisterItemsData) => void
 }
 
 
