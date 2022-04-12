@@ -87,6 +87,7 @@ export interface IInvoicesProps {
     invoices: IInvoice[]
     loading: boolean
     rowOnClick: (record: IInvoice, rowIndex: number) => void 
+    rowOnDoubleClick: (record: IInvoice) => void 
     rowInfoClick: (record: IInvoice) => void 
     // rowOnDoubleClick: (record: IInvoice, rowIndex: number) => void 
     selectedRowKey: string
@@ -101,6 +102,8 @@ export interface IInvoicesProps {
     sortInfo: null | any
     createRegister: boolean
     editRegister: boolean
+    currentPage: number
+    
 }
 
 export interface ITransferProps {
@@ -120,6 +123,9 @@ export interface IRegistersProps {
     rowOnClick: (record: IRegisterHeader, rowIndex: number) => void 
     selectedRowKey: string
     createRegister: () => void 
+    chgCollapse: () => void 
+    scroll: number | undefined
+    refreshTbls: () => void 
 }
 
 export type IRegisterInfoFormProps = {
@@ -241,6 +247,7 @@ export interface IStateInvoices {
     newRegisterData: IRegisterItemsData[]
     selectedRowRegistersKey: string
     selectedRowRegisterItemsKey: string
+    collapseRegisters: boolean
 }
 
 

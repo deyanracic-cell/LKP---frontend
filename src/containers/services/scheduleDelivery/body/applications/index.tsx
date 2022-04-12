@@ -28,7 +28,7 @@ import {
 import { useFetch } from 'hooks'
 import moment from 'moment'
 import {ModalInfoApplicationComponent} from 'components/services/scheduleDelivery/body/applications/info'
-import { Form, message, Space, Tag } from 'antd'
+import { Form, Space, Tag } from 'antd'
 import scrollIntoView from 'scroll-into-view'
 import {ModalChangeApproval} from 'components/services/scheduleDelivery/body/applications/changeApproval'
 import { scheduleDeliveryActions } from 'redux/actions'

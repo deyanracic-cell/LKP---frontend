@@ -30,6 +30,7 @@ export const InvoicesContainer: React.FC = () => {
     const [scroll, setScroll] = useState(10)
     const [totalPages, setTotalPages] = useState(1);
     const [pageSize, setPageSize] = useState(1);
+    const [currentPage, setCurrentPage] = useState(1);
     const [filteredValue, setFilteredValue] = useState(null as null | IInvoicesTableFilters);
     const [sortInfo, setSortInfo] = useState(null as null | any);
 
@@ -40,20 +41,8 @@ export const InvoicesContainer: React.FC = () => {
         }
     }, [stateInvoices.reLoadInvoices])
 
-
-    const refreshTableInvoices = () => {
-        dispatch(invoicesActions.setInvoicesFiltersLoading(true))
-        const queryParams: IInvoicesFiltersQueryApi = {
-            supplierId: currentSupplier.id,
-            dateFrom: stateInvoices.period.startDate.moment.format("YYYY-MM-DD"),
-            dateTo: stateInvoices.period.endDate.moment.format("YYYY-MM-DD"),
-            error: stateInvoices.errorsChk,
-        }
-        invoicesFiltersPerformFetch({
-            parameters: ['/?'+objToQueryString(queryParams)]
-        })
-
-        const divCom= document.getElementsByClassName('invoices')[0]
+    const refreshPageSizeScroll = useCallback(() => {
+        const divCom= document.getElementsByClassName('col-invoices')[0]
         const divTbl = document.getElementById('invoice-table')
         let yDivComm = 0 
         let tHeaderBottom = 0
@@ -80,12 +69,54 @@ export const InvoicesContainer: React.FC = () => {
 
         setPageSize(page)
         setScroll(heightScroll)
+        return {pageSize: page, scroll: heightScroll}       
+    },[])
+
+    useEffect(() => {
+        if (!stateInvoices.reLoadInvoices) {
+            const page = refreshPageSizeScroll().pageSize
+
+            const params = {filters: filteredValue, order: null as {field:string, dir: string} | null};        
+        
+            if (sortInfo) {
+            params.order = { field: sortInfo.field, dir: sortInfo.order === 'ascend' ? 'asc' : 'desc' };
+            }
+            let indexTr = 0
+            if(stateInvoices.selectedRowInvoicesKey ){
+                const trs = document.getElementById('invoice-table')?.querySelectorAll('tbody tr[data-row-key]')
+                trs?.forEach((tr:any, index: number) => {
+                    if (tr.dataset.rowKey === stateInvoices.selectedRowInvoicesKey){
+                        indexTr= index
+                    }  
+                })
+            }
+            const indexElement = currentPage*pageSize - pageSize +indexTr
+            const offset = Math.floor(indexElement/page)*page
+            setCurrentPage(indexElement ? Math.ceil(indexElement/page) : 1)
+            refreshTablePageInvoices(offset,page, params)
+        }
+    }, [stateInvoices.collapseRegisters])
+
+    const refreshTableInvoices = () => {
+        dispatch(invoicesActions.setInvoicesFiltersLoading(true))
+        const queryParams: IInvoicesFiltersQueryApi = {
+            supplierId: currentSupplier.id,
+            dateFrom: stateInvoices.period.startDate.moment.format("YYYY-MM-DD"),
+            dateTo: stateInvoices.period.endDate.moment.format("YYYY-MM-DD"),
+            error: stateInvoices.errorsChk,
+        }
+        invoicesFiltersPerformFetch({
+            parameters: ['/?'+objToQueryString(queryParams)]
+        })
+
+        const page = refreshPageSizeScroll().pageSize
         setFilteredValue(null)
         setSortInfo(null)
+        setCurrentPage(1)
         refreshTablePageInvoices(0,page, false)
     }
 
-    const refreshTablePageInvoices = useCallback((offset:any, limit:any, params: {filters: IInvoicesTableFilters, order: {field:string, dir: string} | null} | false) => {
+    const refreshTablePageInvoices = useCallback((offset:any, limit:any, params: {filters: IInvoicesTableFilters | null, order: {field:string, dir: string} | null} | false) => {
         if (currentSupplier.id !== '') {
             setLoading(true)
             const query: IInvoicesQueryApi = {
@@ -114,11 +145,12 @@ export const InvoicesContainer: React.FC = () => {
     const handleChange = (pagination:any, filters:IInvoicesTableFilters, sorter:any) => {
         const offset = pagination.current * pagination.pageSize - pagination.pageSize;
         const limit = pagination.pageSize;
+        setCurrentPage(pagination.current)
         setFilteredValue(filters)
         setSortInfo(sorter)
         const params = {filters: filters, order: null as {field:string, dir: string} | null};        
       
-        if (sorter.hasOwnProperty("column")) {
+        if (sorter.hasOwnProperty("column") && sorter.order) {
           params.order = { field: sorter.field, dir: sorter.order === 'ascend' ? 'asc' : 'desc' };
         }
 
@@ -191,14 +223,59 @@ export const InvoicesContainer: React.FC = () => {
         dispatch(invoicesActions.setInvoicesFilters({...data, loading: false}))
     }, [invoicesFiltersResponse])
     
+    const addRowInvoiceRegisterItem = useCallback((record: IInvoice) => { 
+        if (!record.paymentSuspended){
+            openNotification('error', 'Ошибка','Пожалуйста, выберите для добавления в реестр Приходную накладную с ошибками!')
+            return false;
+        }
+        const index = stateInvoices.selectedRowInvoicesKeyForRegisterData.indexOf(record.key)
+        const newArr=[...stateInvoices.selectedRowInvoicesKeyForRegisterData]
+        const newData = {
+                invoiceId: record.id,
+                invoiceNumber: record.number,
+                invoiceDate: record.fullDate,
+                supplierInvoiceNumber: record.supplierInvoiceNumber,
+                errors: record.paymentSuspended 
+            } as IRegisterItemsData  
+        if (index !== -1){
+            newArr.splice(index,1)
+            dispatch(invoicesActions.delSelectedRowInvoiceRegisterItem(newData)) 
+            
+        }
+        else{
+            if (stateInvoices.newRegisterData.some((st: IRegisterItemsData) => st.invoiceId === newData.invoiceId)){
+                openNotification('error', 'Ошибка', 'Документ уже добавлен в реестр')
+                return
+            }
+            dispatch(invoicesActions.addSelectedRowInvoiceRegisterItem(newData)) 
+            newArr.push(record.key)
+        }
+        dispatch(invoicesActions.setSelectedRowKeyInvoicesForRegisterData(newArr)) 
+    }, [dispatch, stateInvoices.newRegisterData, stateInvoices.selectedRowInvoicesKeyForRegisterData])
+    
+    
     const rowOnClick = useCallback((record: IInvoice, rowIndex: number) => { 
+        // console.log('on')
+        if (stateInvoices.createRegister || stateInvoices.editRegister){
+            addRowInvoiceRegisterItem(record)
+        }
+        else{
+            //режим просмотра ТТН
+            dispatch(invoicesActions.setSelectedRowKeyInvoices(record.key))
+            dispatch(invoicesActions.showRegisterData(false))
+            dispatch(invoicesActions.showInvoiceData(true))
+            dispatch(invoicesActions.getInvoiceData(record.id))
+        }
+    }, [addRowInvoiceRegisterItem, dispatch, stateInvoices.createRegister, stateInvoices.editRegister])
+    
+    
+    const rowOnDoubleClick = useCallback((record: IInvoice) => { 
+        // console.log('dbl')
         if (stateInvoices.createRegister || stateInvoices.editRegister){
             if (!record.paymentSuspended){
                 openNotification('error', 'Ошибка','Пожалуйста, выберите для добавления в реестр Приходную накладную с ошибками!')
                 return false;
             }
-            const index = stateInvoices.selectedRowInvoicesKeyForRegisterData.indexOf(record.key)
-            const newArr=[...stateInvoices.selectedRowInvoicesKeyForRegisterData]
             const newData = {
                     invoiceId: record.id,
                     invoiceNumber: record.number,
@@ -206,29 +283,13 @@ export const InvoicesContainer: React.FC = () => {
                     supplierInvoiceNumber: record.supplierInvoiceNumber,
                     errors: record.paymentSuspended 
                 } as IRegisterItemsData  
-            if (index !== -1){
-                newArr.splice(index,1)
-                dispatch(invoicesActions.delSelectedRowInvoiceRegisterItem(newData)) 
-                
+            if (stateInvoices.newRegisterData.some((st: IRegisterItemsData) => st.invoiceId === newData.invoiceId)){
+                openNotification('error', 'Ошибка', 'Документ уже добавлен в реестр')
+                return
             }
-            else{
-                if (stateInvoices.newRegisterData.some((st: IRegisterItemsData) => st.invoiceId === newData.invoiceId)){
-                    openNotification('error', 'Ошибка', 'Документ уже добавлен в реестр')
-                    return
-                }
-                dispatch(invoicesActions.addSelectedRowInvoiceRegisterItem(newData)) 
-                newArr.push(record.key)
-            }
-            dispatch(invoicesActions.setSelectedRowKeyInvoicesForRegisterData(newArr)) 
+            dispatch(invoicesActions.addNewRegisterData([newData]))
         }
-        else{
-            //режим просмотра ТТН
-            dispatch(invoicesActions.setSelectedRowKeyInvoices(record.key)) 
-            dispatch(invoicesActions.showRegisterData(false))
-            dispatch(invoicesActions.showInvoiceData(true))
-            dispatch(invoicesActions.getInvoiceData(record.id))
-        }
-    }, [dispatch, stateInvoices.createRegister, stateInvoices.editRegister, stateInvoices.newRegisterData, stateInvoices.selectedRowInvoicesKeyForRegisterData])
+    }, [dispatch, stateInvoices.createRegister, stateInvoices.editRegister, stateInvoices.newRegisterData])
     
     const rowInfoClick = useCallback((record: IInvoice) => {
         dispatch(invoicesActions.getInvoiceData(record.id))
@@ -248,6 +309,7 @@ export const InvoicesContainer: React.FC = () => {
                 invoices={stateInvoices.invoices}
                 invoicesFilters={stateInvoices.invoicesFilters}
                 rowOnClick={rowOnClick}
+                rowOnDoubleClick={rowOnDoubleClick}
                 loading={loading}
                 selectedRowKey={stateInvoices.selectedRowInvoicesKey}
                 selectedRowKeyForRegisterData={stateInvoices.selectedRowInvoicesKeyForRegisterData}
@@ -261,6 +323,8 @@ export const InvoicesContainer: React.FC = () => {
                 filteredValue={filteredValue}
                 sortInfo={sortInfo}
                 rowInfoClick={rowInfoClick}
+                currentPage={currentPage}
+                // setCurrentPage={setCurrentPage}
             />
     )
 }

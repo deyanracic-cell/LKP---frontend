@@ -1,5 +1,5 @@
 import { TransferComponent } from 'components/services/invoice/transfer'
-import React, { useCallback } from 'react'
+import React, { Fragment, useCallback } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { invoicesActions } from 'redux/actions/invoices'
 import { IRootState } from 'redux/reducers/state'
@@ -12,8 +12,12 @@ export const TransferContainer: React.FC = () => {
         dispatch(invoicesActions.addNewRegisterData(stateInvoices.selectedRowInvoicesForNewRegisterData)) 
     }, [dispatch, stateInvoices.selectedRowInvoicesForNewRegisterData])
 
-    return (<TransferComponent 
-                addInvoicesRowsRegister={addInvoicesRowsRegister}
-                />
-    )
+    return <Fragment>
+                {(stateInvoices.createRegister || stateInvoices.editRegister)  && (
+                    <TransferComponent 
+                    addInvoicesRowsRegister={addInvoicesRowsRegister}
+                    />
+                )}
+                </Fragment>
+    
 }

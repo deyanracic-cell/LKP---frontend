@@ -1,7 +1,6 @@
 import { call, put, select, takeLatest} from 'redux-saga/effects'
 import api from 'modules/api'
 import {IInvoice, IInvoiceApi, IRegisterData, IRegisterDataApi, IRegisterHeader, IRegisterItemsData} from 'types'
-import { message } from 'antd'
 import { INVOICE_INVOICE, INVOICE_REGISTER } from 'modules/endpoints'
 import { invoicesActions, InvoicesActionsType, INVOICES_ACTIONS } from 'redux/actions/invoices'
 import moment from 'moment'
@@ -121,14 +120,14 @@ function* GetRegisterData(action: InvoicesActionsType) {
     }
 }
 
-function* SetInvoices(action: InvoicesActionsType) {
-    try {
-        yield put(invoicesActions.loadInvoiceData(null))
-        // yield put(invoicesActions.setSelectedRowKeyInvoices([]))
-    } catch (error) {
-        openNotification('error', 'Ошибка', `${error}`)
-    }
-}
+// function* SetInvoices(action: InvoicesActionsType) {
+//     try {
+//         // yield put(invoicesActions.loadInvoiceData(null))
+//         // yield put(invoicesActions.setSelectedRowKeyInvoices([]))
+//     } catch (error) {
+//         openNotification('error', 'Ошибка', `${error}`)
+//     }
+// }
 
 function* SetReload(action: InvoicesActionsType) {
     try {
@@ -250,7 +249,7 @@ function* DelSelectedRowInvoice(action: InvoicesActionsType) {
 export default function* watchScheduleDelivery() {
     yield takeLatest(INVOICES_ACTIONS.GET_INVOICE_DATA, GetInvoiceData)
     yield takeLatest(INVOICES_ACTIONS.GET_REGISTER_DATA, GetRegisterData)
-    yield takeLatest(INVOICES_ACTIONS.SET_INVOICES, SetInvoices)
+    // yield takeLatest(INVOICES_ACTIONS.SET_INVOICES, SetInvoices)
     yield takeLatest(USER_ACTIONS.SET_CURRENT_SUPPLIER, SetReload)
     yield takeLatest(INVOICES_ACTIONS.ADD_NEW_REGISTER_DATA, AddNewRegisterData)
     yield takeLatest(INVOICES_ACTIONS.DEL_NEW_REGISTER_DATA, DelNewRegisterData)

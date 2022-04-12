@@ -4,6 +4,6 @@ import { ITransferProps } from 'types'
 
 export const TransferComponent: React.FC<ITransferProps> = (props: ITransferProps) => {
 
-    return (<ArrowRightIcon onClick={props.addInvoicesRowsRegister} style={{verticalAlign: 'middle', height: '100%'}}/>
+    return (<ArrowRightIcon onClick={props.addInvoicesRowsRegister} style={{verticalAlign: 'middle', height: '100%', color: '#2B2B2B'}}/>
     )
 }
