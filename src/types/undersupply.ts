@@ -1,7 +1,8 @@
 import React, { Dispatch, SetStateAction } from 'react'
 import { FormInstance } from 'antd'
 import { Breakpoint } from 'antd/lib/_util/responsiveObserve'
-import { ISupplier, IUser, IValue } from 'types'
+import { IPeriod, ISupplier, IUser, IValue } from 'types'
+import { ICommon } from './common'
 
 export interface IUndersupply {
     // currentSupplier: ISupplier
@@ -204,6 +205,9 @@ export type PageHeaderTableSupplierFormPropsType = {
 export type PageHeaderReportSupplierFormPropsType = {
     refreshTableContent: () => void
     datePickerOnChangeHandler: (date: any, dateString: string[]) => void
+    setParametersVisible: (visible: boolean) => void  
+    startDate: DateType
+    endDate: DateType
 }
 
 export type ActionsColumnsType = {
@@ -351,4 +355,24 @@ export type TypePaymentOptions = {
 export type UndersupplyInfoFormPropsType = {
     data: any
     gridRef: any
+}
+
+
+export interface IParamsUndersupplyReportFormProps {
+    form: FormInstance<any>
+    parametersVisible: boolean
+    setParametersVisible: (visible: boolean) => void
+    refreshTableContent: () => void
+    setDefaultParameters: () => void    
+    // startDate: DateType
+    // endDate: DateType
+    datePickerOnChangeHandler: (date: any, dateString: string[]) => void
+    stateCommon: ICommon
+
+    // stateSchedule: IPeriod                        
+    formatsParamsValue: any
+    setFormatsParamsValue: (value: any) => void
+    citiesParamsValue: any
+    setCitiesParamsValue: (value: any) => void
+    // setCheckShopsValue: (value: any) => void
 }

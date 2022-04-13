@@ -11,12 +11,13 @@ import {
     ITableScheduleFormContainerProps,
 } from 'types'
 import moment from 'moment'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { scheduleDeliveryActions } from 'redux/actions'
 import { SCHEDULE_DELIVERY_TABLE } from 'modules/endpoints'
 import { useFetch } from 'hooks'
 import { checkFetchResponse, openNotification } from 'modules/common'
 import { getWeekDay } from 'modules/weeksday'
+import { IRootState } from 'redux/reducers/state'
 
 export const TableScheduleFormContainer: React.FC<ITableScheduleFormContainerProps> = (props) => {
     const dispatch = useDispatch()
@@ -24,6 +25,8 @@ export const TableScheduleFormContainer: React.FC<ITableScheduleFormContainerPro
     const [columnsAdd, setColumnsAdd] = useState([])
     const [tableContent, setTableContent] = useState([])
     const [loadingComm, setLoadingComm] = useState(false)
+    
+    const stateCommon = useSelector((state: IRootState) => state.common)
 
     const {
         response: scheduleCommResponse,
@@ -35,13 +38,13 @@ export const TableScheduleFormContainer: React.FC<ITableScheduleFormContainerPro
     }, [
         props.user.currentSupplier.id,
         props.period,
-        props.stateSchedule.checkShops,
+        stateCommon.checkShops,
     ])
 
     const refreshTableScheduleCommon = () => {
         if (
             props.user.currentSupplier.id !== '' &&
-            props.stateSchedule.checkShops.length > 0 &&
+            stateCommon.checkShops.length > 0 &&
             props.period.startDate.moment &&
             props.period.endDate.moment
         ) {
@@ -51,7 +54,7 @@ export const TableScheduleFormContainer: React.FC<ITableScheduleFormContainerPro
                     props.user.currentSupplier.id,
                     props.period.startDate.moment.format('DD.MM.YYYY'),
                     props.period.endDate.moment.format('DD.MM.YYYY'),
-                    props.stateSchedule.checkShops.length !== props.stateSchedule.availableShops.length ? props.stateSchedule.checkShops.map((param) => param.id).join(',') : 'None',
+                    stateCommon.checkShops.length !== stateCommon.availableShops.length ? stateCommon.checkShops.map((param) => param.id).join(',') : 'None',
                 ],
             })
         }

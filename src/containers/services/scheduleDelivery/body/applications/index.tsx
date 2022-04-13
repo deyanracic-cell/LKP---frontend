@@ -32,11 +32,13 @@ import { Form, Space, Tag } from 'antd'
 import scrollIntoView from 'scroll-into-view'
 import {ModalChangeApproval} from 'components/services/scheduleDelivery/body/applications/changeApproval'
 import { scheduleDeliveryActions } from 'redux/actions'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
+import { IRootState } from 'redux/reducers/state'
 
 export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContainerProps> = (props) => {
     
     const dispatch = useDispatch()
+    const stateCommon = useSelector((state: IRootState) => state.common)
     const [loading, setLoading] = useState(false)
     const [loadingInfoModal, setLoadingInfoModal] = useState(false)
     const [visibleModalChangeApproval, setVisibleModalChangeApproval] =
@@ -166,7 +168,7 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
         props.currentSupplier.id,
         newStartDate,
         newEndDate,
-        props.stateSchedule.checkShops,
+        stateCommon.checkShops,
         statusParamsValue,
         fromParamsValue,
     ])
@@ -175,7 +177,7 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
         setSpinDate(true)
         setSpinStatus(true)
         setSpinFrom(true)
-    }, [props.stateSchedule.checkShops])
+    }, [stateCommon.checkShops])
 
     useEffect(() => {
         if (props.sdApplicationIdUpdateTbl !== '') {
@@ -604,7 +606,7 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
         setSpinFrom(false)
         if (
             props.user.currentSupplier.id !== '' &&
-            props.stateSchedule.checkShops.length > 0
+            stateCommon.checkShops.length > 0
         ) {
             setLoading(true)
             scheduleApplicationsPerformFetch({
@@ -613,7 +615,7 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
                     props.user.uuid,
                     newStartDate.moment.format('DD.MM.YYYY'),
                     newEndDate.moment.format('DD.MM.YYYY'),
-                    props.stateSchedule.checkShops.length !== props.stateSchedule.availableShops.length ? props.stateSchedule.checkShops
+                    stateCommon.checkShops.length !== stateCommon.availableShops.length ? stateCommon.checkShops
                         .map((param) => param.id)
                         .join(',') : 'None',
                     statusParamsValue,

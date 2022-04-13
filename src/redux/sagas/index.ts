@@ -5,7 +5,6 @@ import authSaga from "./auth"
 import mainSaga from "./main"
 import undersupplySaga from './undersupply'
 import commonSaga from './common'
-import scheduleSaga from './scheduledelivery'
 import userSaga from './user'
 import invoicesSaga from './invoices'
 
@@ -17,7 +16,6 @@ export default function* rootSaga() {
         commonSaga(),
         mainSaga(),
         undersupplySaga(),
-        scheduleSaga(),
         userSaga(),
         invoicesSaga()
     ]);

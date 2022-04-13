@@ -6,11 +6,14 @@ import { SCHEDULE_CONDITIONS_TABLE } from 'modules/endpoints';
 import { useFetch } from 'hooks';
 import moment from 'moment';
 import { getScrollPaginationTable } from 'modules/utils';
+import { IRootState } from 'redux/reducers/state';
+import { useSelector } from 'react-redux';
 
 export const TableScheduleConditionsContainer: React.FC<ITableScheduleCondContainerProps> = (props) => {
     const [tableConditionsContent, setTableConditionsContent] = useState([])
     const [loadingConditions, setLoadingConditions] = useState(false)
     const [scroll, setScroll] = useState(0)
+    const stateCommon = useSelector((state: IRootState) => state.common)
   
     const {
         response: scheduleConditionsResponse,
@@ -19,7 +22,7 @@ export const TableScheduleConditionsContainer: React.FC<ITableScheduleCondContai
 
     useEffect(() => {
         refreshTableScheduleConditions()
-    }, [props.user.currentSupplier.id, props.stateSchedule.checkShops])
+    }, [props.user.currentSupplier.id, stateCommon.checkShops])
     
 
     useEffect(() => {
@@ -30,10 +33,10 @@ export const TableScheduleConditionsContainer: React.FC<ITableScheduleCondContai
     },[tableConditionsContent])
 
     const refreshTableScheduleConditions = () => {
-        if (props.user.currentSupplier.id !== '' && props.stateSchedule.checkShops.length > 0) {
+        if (props.user.currentSupplier.id !== '' && stateCommon.checkShops.length > 0) {
             setLoadingConditions(true)
-            const checkShops = props.stateSchedule.checkShops.length !== props.stateSchedule.availableShops.length ? 
-                    props.stateSchedule.checkShops.map((param) => (param.id)).join(',') : 'None'
+            const checkShops = stateCommon.checkShops.length !== stateCommon.availableShops.length ? 
+            stateCommon.checkShops.map((param) => (param.id)).join(',') : 'None'
             scheduleConditionsPerformFetch({
                 parameters: [props.user.currentSupplier.id, checkShops],
             })

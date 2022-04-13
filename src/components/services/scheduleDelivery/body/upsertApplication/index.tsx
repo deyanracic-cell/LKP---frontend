@@ -51,9 +51,9 @@ export const ModalChangeApplicationForm: React.FC<IModalChangeApplicationFormPro
                 layout="horizontal"
                 size="small"
                 // initialValues={{
-                //     formats: props.stateSchedule.availableFormats.map((param) => (param.id)),
-                //     cities: props.stateSchedule.availableCities.map((param) => (param.id)),
-                //     shops: props.stateSchedule.availableShops.map((param) => (param.id))
+                //     formats: props.stateCommon.availableFormats.map((param) => (param.id)),
+                //     cities: props.stateCommon.availableCities.map((param) => (param.id)),
+                //     shops: props.stateCommon.availableShops.map((param) => (param.id))
                 // }}
             >
             <Spin spinning={props.upsertLoad} delay={300}>
@@ -73,7 +73,7 @@ export const ModalChangeApplicationForm: React.FC<IModalChangeApplicationFormPro
                         onChange={(value: string | string[]) => {       
                             //@ts-ignore                     
                             if (value.includes('all')) {
-                                let fr = props.stateSchedule.availableFormats.map((param) => (param.id))
+                                let fr = props.stateCommon.availableFormats.map((param) => (param.id))
                                 props.setFormatsParamsValue(fr)                                
                                 props.form.setFieldsValue({
                                     formats: fr
@@ -85,7 +85,7 @@ export const ModalChangeApplicationForm: React.FC<IModalChangeApplicationFormPro
                         }}
                     >   
                     <Option value="all">Выбрать всё</Option>                
-                        {props.stateSchedule.availableFormats.map((param) => (
+                        {props.stateCommon.availableFormats.map((param) => (
                             <Option key={param.id} value={param.id}>
                                 {param.id ? param.value: "Формат не настроен"}
                             </Option>
@@ -106,7 +106,7 @@ export const ModalChangeApplicationForm: React.FC<IModalChangeApplicationFormPro
                         onChange={(value: string | string[]) => {       
                             //@ts-ignore                     
                             if (value.includes('all')) {
-                                let fr = props.stateSchedule.availableCities.map((param) => (param.id))
+                                let fr = props.stateCommon.availableCities.map((param) => (param.id))
                                 props.setCitiesParamsValue(fr)                                
                                 props.form.setFieldsValue({
                                     cities: fr
@@ -118,7 +118,7 @@ export const ModalChangeApplicationForm: React.FC<IModalChangeApplicationFormPro
                         }}
                     >   
                     <Option value="all">Выбрать всё</Option>                         
-                        {props.stateSchedule.availableCities.map((param) => (
+                        {props.stateCommon.availableCities.map((param) => (
                             <Option key={param.id} value={param.id}>
                                 {param.id ? param.value: "Город неопределен"}
                             </Option>
@@ -175,7 +175,7 @@ export const ModalChangeApplicationForm: React.FC<IModalChangeApplicationFormPro
                         onChange={(value: string | string[]) => {       
                             //@ts-ignore                     
                             if (value.includes('all')) {
-                                let fr = props.stateSchedule.availableWaresGroups.map((param) => (param.id))                               
+                                let fr = props.stateCommon.availableWaresGroups.map((param) => (param.id))                               
                                 props.form.setFieldsValue({
                                     waresGroups: fr
                                 })
@@ -183,7 +183,7 @@ export const ModalChangeApplicationForm: React.FC<IModalChangeApplicationFormPro
                         }}
                     >      
                         <Option value="all">Выбрать всё</Option>            
-                        {props.stateSchedule.availableWaresGroups.map((param) => (
+                        {props.stateCommon.availableWaresGroups.map((param) => (
                             <Option key={param.id} value={param.id}>
                                 {param.value}
                             </Option>
@@ -207,7 +207,7 @@ export const ModalChangeApplicationForm: React.FC<IModalChangeApplicationFormPro
                         onChange={(value: string | string[]) => {       
                             //@ts-ignore                     
                             if (value.includes('all')) {
-                                let fr = props.stateSchedule.availableProducers.map((param) => (param.id))                             
+                                let fr = props.stateCommon.availableProducers.map((param) => (param.id))                             
                                 props.form.setFieldsValue({
                                     producers: fr
                                 })
@@ -215,7 +215,7 @@ export const ModalChangeApplicationForm: React.FC<IModalChangeApplicationFormPro
                         }}
                     >       
                         <Option value="all">Выбрать всё</Option>                
-                        {props.stateSchedule.availableProducers.map((param) => (
+                        {props.stateCommon.availableProducers.map((param) => (
                             <Option key={param.id} value={param.id}>
                                 {param.value}
                             </Option>
@@ -239,7 +239,7 @@ export const ModalChangeApplicationForm: React.FC<IModalChangeApplicationFormPro
                         onChange={(value: string | string[]) => {       
                             //@ts-ignore                     
                             if (value.includes('all')) {
-                                let fr = props.stateSchedule.availableTempModes.map((param) => (param.id))                               
+                                let fr = props.stateCommon.availableTempModes.map((param) => (param.id))                               
                                 props.form.setFieldsValue({
                                     tempMode: fr
                                 })
@@ -247,7 +247,7 @@ export const ModalChangeApplicationForm: React.FC<IModalChangeApplicationFormPro
                         }}
                     >       
                         <Option value="all">Выбрать всё</Option>                
-                        {props.stateSchedule.availableTempModes.map((param) => (
+                        {props.stateCommon.availableTempModes.map((param) => (
                             <Option key={param.id} value={param.id}>
                                 {param.value}
                             </Option>

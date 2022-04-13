@@ -54,15 +54,14 @@ export const ParamsScheduleDeliveryForm: React.FC<IParamsScheduleDeliveryFormPro
                     ],
                     formats: props.formatsParamsValue
                         ? props.formatsParamsValue
-                        : props.stateSchedule.availableFormats.map(
+                        : props.stateCommon.availableFormats.map(
                               (param) => param.id
                           ),
                     cities: props.citiesParamsValue
                         ? props.citiesParamsValue
-                        : props.stateSchedule.availableCities.map(
+                        : props.stateCommon.availableCities.map(
                               (param) => param.id
                           ),
-                    // shops: props.stateSchedule.checkShops.map((param) => (param.id))
                 }}
             >
                 {/* <Form.Item name="period" label="Период">
@@ -90,7 +89,7 @@ export const ParamsScheduleDeliveryForm: React.FC<IParamsScheduleDeliveryFormPro
                         }}
                         allowClear={true}  
                     >
-                        {props.stateSchedule.availableFormats.map((param) => (
+                        {props.stateCommon.availableFormats.map((param) => (
                             <Option key={param.id} value={param.id}>
                                 {param.id ? param.value : 'Формат не настроен'}
                             </Option>
@@ -112,7 +111,7 @@ export const ParamsScheduleDeliveryForm: React.FC<IParamsScheduleDeliveryFormPro
                         }}
                         allowClear={true}  
                     >
-                        {props.stateSchedule.availableCities.map((param) => (
+                        {props.stateCommon.availableCities.map((param) => (
                             <Option key={param.id} value={param.id}>
                                 {param.id ? param.value : 'Город неопределен'}
                             </Option>
@@ -132,7 +131,7 @@ export const ParamsScheduleDeliveryForm: React.FC<IParamsScheduleDeliveryFormPro
                         }
                         onChange={(value: string | string[]) => {                      
                             if (value.includes('all')) {
-                                let fr = props.stateSchedule.availableShops.map((param) => (param.id))
+                                let fr = props.stateCommon.availableShops.map((param) => (param.id))
                                 props.setCheckShopsValue(fr)                                
                                 props.form.setFieldsValue({
                                     shops: fr
@@ -146,7 +145,7 @@ export const ParamsScheduleDeliveryForm: React.FC<IParamsScheduleDeliveryFormPro
                     <Option key="all"value="all">
                         Выбрать все
                     </Option>
-                        {props.stateSchedule.filterShops.map((param) => (
+                        {props.stateCommon.filterShops.map((param) => (
                             <Option key={param.id} value={param.id}>
                                 {param.value}
                             </Option>
