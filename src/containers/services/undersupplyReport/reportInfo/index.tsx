@@ -32,8 +32,8 @@ export const UndersupplyReportContainer: React.FC = () => {
         performFetch: undersupplyInformationPerformFetch,
     } = useFetch(UNDERSUPPLY_REPORT) 
     const defaultStartDate ={
-        moment: moment().add(-1, 'month'),
-        dateString: moment().add(-1, 'month').format('DD-MM-YYYY'),
+        moment: moment().startOf('month') ,
+        dateString: moment().startOf('month').format('DD-MM-YYYY'),
     } as DateType  
     const defaultEndDate = {
         moment: moment(),
