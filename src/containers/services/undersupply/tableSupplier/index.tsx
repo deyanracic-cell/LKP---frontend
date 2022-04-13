@@ -1,13 +1,8 @@
 import { useState, useEffect, Fragment } from 'react'
 import 'antd/dist/antd.css'
-import {
-    UndersupplyTableContentType,
-    IValue,
-    BatchParametersApiType,
-} from 'types'
-import {TableSupplierForm} from 'components/services/undersupply/tableSupplier'
-import {UserActionContainer} from '../userAction'
-// import MenuTableSupplierContainer from '../menuTableSupplier'
+import { IUndersupplyTableItem, IValue, BatchParametersApiType } from 'types'
+import { TableSupplierForm } from 'components/services/undersupply/tableSupplier'
+import { UserActionContainer } from '../userAction'
 import { Spin } from 'antd'
 import {
     UNDERSUPPLY_BATCH_PARAMETERS,
@@ -19,22 +14,16 @@ import './styles.css'
 import { useDispatch, useSelector } from 'react-redux'
 import { useFetch } from 'hooks'
 import { checkFetchResponse, openNotification } from 'modules/common'
-import {PageHeaderTableSupplierContainer} from '../pageHeaderTableSupplier'
-import {ParametersTableSupplierContainer} from '../parametersTableSupplier'
+import { PageHeaderTableSupplierContainer } from '../pageHeaderTableSupplier'
+import { ParametersTableSupplierContainer } from '../parametersTableSupplier'
 import { getScrollPaginationTable } from 'modules/utils'
-
 
 export const TableSupplierContainer: React.FC = () => {
     const dispatch = useDispatch()
     const currentSupplier = useSelector(
         (state: IRootState) => state.user.currentSupplier
     )
-    // const currentSupplier = useSelector(
-    //     (state: IRootState) => state.undersupply.currentSupplier
-    // )
-    const user = useSelector(
-        (state: IRootState) => state.user
-    )
+    const user = useSelector((state: IRootState) => state.user)
     const shops = useSelector((state: IRootState) => state.common.shops)
     const tableContent = useSelector(
         (state: IRootState) => state.undersupply.tableContent
@@ -52,11 +41,12 @@ export const TableSupplierContainer: React.FC = () => {
         defaultBatchParameters()
     )
     const [batchParameter, setBatchParameter] = useState('')
-    const [rowProps, setRowProps] = useState({} as UndersupplyTableContentType)
+    const [rowProps, setRowProps] = useState({} as IUndersupplyTableItem)
 
     const [actionComposition, setActionComposition] = useState([] as string[])
     const [searchText, setSearchText] = useState('')
     const [searchedColumn, setSearchedColumn] = useState('')
+    const [totalPages, setTotalPages] = useState(1)
     const [pageSize, setPageSize] = useState(10)
 
     const {
@@ -67,13 +57,16 @@ export const TableSupplierContainer: React.FC = () => {
         response: changeOrderStatusResponse,
         performFetch: changeOrderStatusPerformFetch,
     } = useFetch(UNDERSUPPLY_CHANGE_ORDER_STATUS)
-    
 
     useEffect(() => {
-        let pagePagination = getScrollPaginationTable('a-content', 'undersupply-table').pagination
-        if (pagePagination){
-            setPageSize(pagePagination)    
+        let pagePagination = getScrollPaginationTable(
+            'a-content',
+            'undersupply-table'
+        ).pagination
+        if (pagePagination) {
+            setPageSize(pagePagination)
         }
+        setTotalPages(tableContent.totalCount)
     }, [tableContent])
 
     useEffect(() => {
@@ -151,31 +144,46 @@ export const TableSupplierContainer: React.FC = () => {
 
     const changeOrderStatus = () => {
         if (batchParameter === 'default') {
-            const newTableContent = tableContent.filter(
-                (el: UndersupplyTableContentType) => el.key !== rowProps.key
+            const newTableContent = tableContent.orders.filter(
+                (el: IUndersupplyTableItem) => el.key !== rowProps.key
             )
-            dispatch(undersupplyActions.loadTableContent(newTableContent))
+            dispatch(
+                undersupplyActions.loadTableContent({
+                    orders: newTableContent,
+                    totalCount: tableContent.totalCount,
+                })
+            )
         } else if (batchParameter === 'document') {
-            const newTableContent = tableContent.filter(
-                (el: UndersupplyTableContentType) =>
+            const newTableContent = tableContent.orders.filter(
+                (el: IUndersupplyTableItem) =>
                     !(
                         el.orderNumber === rowProps.orderNumber &&
                         el.orderDate === rowProps.orderDate
                     )
             )
-            dispatch(undersupplyActions.loadTableContent(newTableContent))
+            dispatch(
+                undersupplyActions.loadTableContent({
+                    orders: newTableContent,
+                    totalCount: tableContent.totalCount,
+                })
+            )
         } else if (
             batchParameter === 'shops' ||
             batchParameter === 'allDocuments'
         ) {
-            const newTableContent = tableContent.filter(
-                (el: UndersupplyTableContentType) =>
+            const newTableContent = tableContent.orders.filter(
+                (el: IUndersupplyTableItem) =>
                     !(
                         el.code === rowProps.code &&
                         el.receiptDatePlan === rowProps.receiptDatePlan
                     )
             )
-            dispatch(undersupplyActions.loadTableContent(newTableContent))
+            dispatch(
+                undersupplyActions.loadTableContent({
+                    orders: newTableContent,
+                    totalCount: tableContent.totalCount,
+                })
+            )
         }
     }
 
@@ -362,10 +370,7 @@ export const TableSupplierContainer: React.FC = () => {
         setSearchText('')
     }
 
-    const handleActionOnClick = (
-        row: UndersupplyTableContentType,
-        type: string
-    ) => {
+    const handleActionOnClick = (row: IUndersupplyTableItem, type: string) => {
         batchParametersPerformFetch({
             parameters: [
                 row.orderNumber,
@@ -385,7 +390,10 @@ export const TableSupplierContainer: React.FC = () => {
     return (
         <Fragment>
             <Spin size="large" spinning={loading} delay={300}>
-                <div className="div-table"  style={{height: 'var(--LAYOUT_HEIGHT)'}}>
+                <div
+                    className="div-table"
+                    style={{ height: 'var(--LAYOUT_HEIGHT)' }}
+                >
                     <PageHeaderTableSupplierContainer
                         setParametersVisible={setParametersVisible}
                         refreshTableContent={refreshTableContent}
@@ -406,6 +414,7 @@ export const TableSupplierContainer: React.FC = () => {
                         handleSearch={handleSearch}
                         handleReset={handleReset}
                         handleActionOnClick={handleActionOnClick}
+                        totalPages={totalPages}
                         pageSize={pageSize}
                         setPageSize={setPageSize}
                     />

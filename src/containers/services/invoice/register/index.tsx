@@ -1,6 +1,6 @@
 import { Register } from 'components/services/invoice/register'
-import { IRegisterHeader, IRegisterHeaderApi } from 'types/invoice'
-import React, { useEffect, Fragment, useCallback } from 'react'
+import { IRegisterHeader, IRegisterHeaderApi, IRegistersQueryApi } from 'types/invoice'
+import React, { useEffect, useCallback, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
 import { INVOICE_REGISTERS } from 'modules/endpoints'
@@ -9,12 +9,13 @@ import { checkFetchResponse, openNotification } from 'modules/common'
 import { invoicesActions } from 'redux/actions/invoices'
 import scrollIntoView from 'scroll-into-view'
 import moment from 'moment'
+import { getScrollPaginationTable } from 'modules/utils'
 
 export const RegisterContainer: React.FC = () => {
     const dispatch = useDispatch()
     const currentSupplier = useSelector((state: IRootState) => state.user.currentSupplier)
     const stateInvoices = useSelector((state: IRootState) => state.invoices)
-    
+    const [scroll, setScroll] = useState(undefined as number | undefined)
     const {
         response: registersResponse,
         performFetch: registersPerformFetch,
@@ -28,34 +29,32 @@ export const RegisterContainer: React.FC = () => {
     }, [stateInvoices.reLoadRegisters])
 
     useEffect(() => {        
-        let scrollElement, top
-        scrollElement = document
+        const scrollElement = document
             .getElementById('register-list')
             ?.querySelectorAll(
                 "[data-row-key='" + stateInvoices.selectedRowRegistersKey + "']"
             )[0]
-        top = 0.5
         //@ts-ignore
         scrollIntoView(scrollElement, {
             align: {
-                top: top,
+                top: 0.5,
             },
         })
     }, [stateInvoices.selectedRowRegistersKey])
 
-    const refreshTableRegisters = () => {
+    const refreshTableRegisters = useCallback(() => {
         if (currentSupplier.id !== '') {
             dispatch(invoicesActions.loadingRegisters(true))
-            const queryString = objToQueryString({
-                supplier_id: currentSupplier.id,
-                date_from: stateInvoices.periodRegisters.startDate.moment.format("YYYY-MM-DD"),
-                date_to: stateInvoices.periodRegisters.endDate.moment.format("YYYY-MM-DD")
-            });
+            const queryApi: IRegistersQueryApi = {
+                supplierId: currentSupplier.id,
+                dateFrom: stateInvoices.periodRegisters.startDate.moment.format("YYYY-MM-DD"),
+                dateTo: stateInvoices.periodRegisters.endDate.moment.format("YYYY-MM-DD")
+            };
             registersPerformFetch({
-                parameters: ['/?'+queryString]
+                parameters: ['/?'+objToQueryString(queryApi)]
             })
         }
-    }
+    },[currentSupplier.id, dispatch, registersPerformFetch, stateInvoices.periodRegisters.endDate.moment, stateInvoices.periodRegisters.startDate.moment])
 
     const getRowData = (element:IRegisterHeaderApi) => {           
         return {
@@ -75,7 +74,7 @@ export const RegisterContainer: React.FC = () => {
     }
 
     const getTableContent = (data:IRegisterHeaderApi[]) => {
-        let tableContent: IRegisterHeader[] =[]
+        const tableContent: IRegisterHeader[] =[]
         data.forEach((element: IRegisterHeaderApi, index) => {   
             tableContent.push(getRowData(element))
         })
@@ -94,6 +93,7 @@ export const RegisterContainer: React.FC = () => {
         if (checkResult.data === undefined) return
         dispatch(invoicesActions.setRegisters(getTableContent(checkResult.data as IRegisterHeaderApi[])))
         dispatch(invoicesActions.loadingRegisters(false))
+        setScroll(getScrollPaginationTable('col-registers', 'register-list').scroll)
     }, [registersResponse])
     
     const rowOnClick = useCallback((record: IRegisterHeader, rowIndex: number) => {
@@ -111,16 +111,24 @@ export const RegisterContainer: React.FC = () => {
         dispatch(invoicesActions.showRegisterData(true))
         // dispatch(invoicesActions.loadRegisterData(null))
     }, [dispatch])
+    
+    const chgCollapse = useCallback(() => {
+        dispatch(invoicesActions.setCollapseRegisters(!stateInvoices.collapseRegisters)) 
+    }, [dispatch, stateInvoices.collapseRegisters])
+    
+    const refreshTbls = useCallback(() => {
+        dispatch(invoicesActions.reLoadRegisters(true))
+    }, [dispatch])
 
-    return (
-            <Fragment>
-                <Register 
+    return (<Register 
                     registers={stateInvoices.registers} 
                     loading={stateInvoices.loadingRegisters} 
                     rowOnClick={rowOnClick}
                     selectedRowKey={stateInvoices.selectedRowRegistersKey}
                     createRegister={createRegister}
+                    chgCollapse={chgCollapse}
+                    scroll={scroll}
+                    refreshTbls={refreshTbls}
                 />
-            </Fragment>
     )
 }

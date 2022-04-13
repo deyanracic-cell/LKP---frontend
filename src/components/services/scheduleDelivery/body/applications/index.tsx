@@ -1,7 +1,7 @@
 import 'antd/dist/antd.css'
 import '../styles.css'
 import './styles.css'
-import { Button, Col, DatePicker, Popconfirm, Row, Select, Spin, Table, Tag, Tooltip } from 'antd'
+import { Button, Col, DatePicker, Popconfirm, Row, Select, Space, Spin, Table, Tag, Tooltip } from 'antd'
 import {  IScheduleTableApplication, IScheduleTableStatus, ITableScheduleAppProps } from 'types'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { ConfigProvider } from 'antd'
@@ -115,9 +115,9 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (props
                 fixed: 'right',
                 width: 150,
                 render: (status:IScheduleTableStatus, record: IScheduleTableApplication) => {
-                    return <Fragment>
+                    return <Fragment key={'action'+record.key}>
                         {status.editable ? 
-                        <Fragment>
+                        <Space size={2} direction='horizontal'>
                             <Tooltip
                             title="Редактировать условия поставки"
                             // key={status.value}
@@ -183,7 +183,7 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (props
                                 />
                             </Popconfirm>
                             </Tooltip> 
-                        </Fragment>
+                        </Space>
                         : ''}
                     </Fragment>
                 },

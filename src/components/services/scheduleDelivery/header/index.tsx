@@ -16,7 +16,7 @@ export const PageHeaderScheduleDeliveryForm: React.FC<IPageHeaderScheduleDeliver
             subTitle={[
                 <Tooltip title="Фильтры" key="filter">
                     <Button
-                        className={props.stateSchedule.checkShops.length !== props.stateSchedule.availableShops.length ? "button-active" : ""}
+                        className={props.stateCommon.checkShops.length !== props.stateCommon.availableShops.length ? "button-active" : ""}
                         icon={<FilterIcon />}
                         ghost={true}
                         shape="circle"

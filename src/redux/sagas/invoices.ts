@@ -1,7 +1,6 @@
 import { call, put, select, takeLatest} from 'redux-saga/effects'
 import api from 'modules/api'
 import {IInvoice, IInvoiceApi, IRegisterData, IRegisterDataApi, IRegisterHeader, IRegisterItemsData} from 'types'
-import { message } from 'antd'
 import { INVOICE_INVOICE, INVOICE_REGISTER } from 'modules/endpoints'
 import { invoicesActions, InvoicesActionsType, INVOICES_ACTIONS } from 'redux/actions/invoices'
 import moment from 'moment'
@@ -121,14 +120,14 @@ function* GetRegisterData(action: InvoicesActionsType) {
     }
 }
 
-function* SetInvoices(action: InvoicesActionsType) {
-    try {
-        yield put(invoicesActions.loadInvoiceData(null))
-        yield put(invoicesActions.setSelectedRowKeyInvoices(''))
-    } catch (error) {
-        openNotification('error', 'Ошибка', `${error}`)
-    }
-}
+// function* SetInvoices(action: InvoicesActionsType) {
+//     try {
+//         // yield put(invoicesActions.loadInvoiceData(null))
+//         // yield put(invoicesActions.setSelectedRowKeyInvoices([]))
+//     } catch (error) {
+//         openNotification('error', 'Ошибка', `${error}`)
+//     }
+// }
 
 function* SetReload(action: InvoicesActionsType) {
     try {
@@ -143,15 +142,16 @@ function* SetReload(action: InvoicesActionsType) {
 function* AddNewRegisterData(action: InvoicesActionsType) {
     try {
         yield put(invoicesActions.loadingRegister(true))
-        let newData = action.payload as IRegisterItemsData
-        let store = yield select(getInvoices)
-        if (store.newRegisterData.some((st: IRegisterItemsData) => st.invoiceId === newData.invoiceId)){
+        let newData = action.payload as IRegisterItemsData[]
+        if (newData.length === 0){
             yield put(invoicesActions.loadingRegister(false))
-            openNotification('error', 'Ошибка', 'Документ уже добавлен в реестр')
+            openNotification('error', 'Ошибка', 'Не выбраны приходные накладные для добавление в реестр')
             return
         }
         yield put(invoicesActions.addRegisterItem(newData))
-        yield put(invoicesActions.setSelectedRowKeyRegisterItems(newData.invoiceId))
+        yield put(invoicesActions.setSelectedRowKeyRegisterItems(newData[newData.length-1].invoiceId))
+        yield put(invoicesActions.setSelectedRowInvoiceRegisterItem([]))
+        yield put(invoicesActions.setSelectedRowKeyInvoicesForRegisterData([]))
         yield put(invoicesActions.loadingRegister(false))
     } catch (error) {
         yield put(invoicesActions.loadingRegister(false))
@@ -235,14 +235,26 @@ function* ShowRegisterData(action: InvoicesActionsType) {
     }
 }
 
+function* DelSelectedRowInvoice(action: InvoicesActionsType) {
+    try {
+        let newData = action.payload as IRegisterItemsData
+        let store = yield select(getInvoices)
+        let newState = store.selectedRowInvoicesForNewRegisterData.slice().filter((st: IRegisterItemsData) => st.invoiceId !== newData.invoiceId)
+        yield put(invoicesActions.setSelectedRowInvoiceRegisterItem(newState))
+    } catch (error) {
+        openNotification('error', 'Ошибка', `${error}`)
+    }
+}
+
 export default function* watchScheduleDelivery() {
     yield takeLatest(INVOICES_ACTIONS.GET_INVOICE_DATA, GetInvoiceData)
     yield takeLatest(INVOICES_ACTIONS.GET_REGISTER_DATA, GetRegisterData)
-    yield takeLatest(INVOICES_ACTIONS.SET_INVOICES, SetInvoices)
+    // yield takeLatest(INVOICES_ACTIONS.SET_INVOICES, SetInvoices)
     yield takeLatest(USER_ACTIONS.SET_CURRENT_SUPPLIER, SetReload)
     yield takeLatest(INVOICES_ACTIONS.ADD_NEW_REGISTER_DATA, AddNewRegisterData)
     yield takeLatest(INVOICES_ACTIONS.DEL_NEW_REGISTER_DATA, DelNewRegisterData)
     yield takeLatest(INVOICES_ACTIONS.AFTER_SEND_NEW_REGISTER, AfterSendNewRegister)
     yield takeLatest(INVOICES_ACTIONS.AFTER_SEND_CHG_REGISTER, AfterSendChgRegister)
     yield takeLatest(INVOICES_ACTIONS.SHOW_REGISTER_DATA, ShowRegisterData)
+    yield takeLatest(INVOICES_ACTIONS.DEL_SELECTED_ROW_INVOICE_REGISTER_ITEM, DelSelectedRowInvoice)
 }

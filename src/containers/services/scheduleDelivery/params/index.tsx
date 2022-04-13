@@ -6,7 +6,7 @@ import {
     IPeriodSchedule,
     IAvailableShops
 } from 'types'
-import { scheduleDeliveryActions } from 'redux/actions'
+import { commonActions, scheduleDeliveryActions } from 'redux/actions'
 import { openNotification } from 'modules/common'
 import { Form } from 'antd'
 
@@ -22,7 +22,7 @@ export const ParamsScheduleDeliveryContainer: React.FC<IParamsScheduleDeliveryCo
     const [form] = Form.useForm()
 
     useEffect(() => {
-        let shops = props.stateSchedule.filterShops.map((param) => (param.id))
+        const shops = props.stateCommon.filterShops.map((param) => (param.id))
         form.setFieldsValue({
             shops: shops
         })
@@ -31,7 +31,7 @@ export const ParamsScheduleDeliveryContainer: React.FC<IParamsScheduleDeliveryCo
             applyParameters()
             setNeedReload(false)
         }
-    }, [form, needReload, props.stateSchedule.filterShops])
+    }, [form, needReload, props.stateCommon.filterShops])
 
     useEffect(() => {
         setNewStartDate(props.period.startDate)
@@ -39,8 +39,8 @@ export const ParamsScheduleDeliveryContainer: React.FC<IParamsScheduleDeliveryCo
     }, [props.period])
 
     const applyParameters = useCallback(() => {
-        let tableContent: IAvailableShops[] =[]
-        props.stateSchedule.filterShops.forEach((element: IAvailableShops) => {
+        const tableContent: IAvailableShops[] =[]
+        props.stateCommon.filterShops.forEach((element: IAvailableShops) => {
             if (newChkShops.includes(element.id))
                 tableContent.push(element)
         })     
@@ -49,7 +49,7 @@ export const ParamsScheduleDeliveryContainer: React.FC<IParamsScheduleDeliveryCo
             return
         }   
         dispatch(
-            scheduleDeliveryActions.loadCheckShops(tableContent)
+            commonActions.loadCheckShops(tableContent)
         )   
         dispatch(
             scheduleDeliveryActions.setPeriod({
@@ -76,13 +76,13 @@ export const ParamsScheduleDeliveryContainer: React.FC<IParamsScheduleDeliveryCo
                 props.period.startDate.moment,
                 props.period.endDate.moment,
             ],
-            formats: props.stateSchedule.availableFormats.map((param) => (param.id)),
-            cities: props.stateSchedule.availableCities.map((param) => (param.id)),
-            shops: props.stateSchedule.availableShops.map((param) => (param.id))
+            formats: props.stateCommon.availableFormats.map((param) => (param.id)),
+            cities: props.stateCommon.availableCities.map((param) => (param.id)),
+            shops: props.stateCommon.availableShops.map((param) => (param.id))
         })
-        setCheckShopsValue(props.stateSchedule.availableShops.map((param) => (param.id)))
+        setCheckShopsValue(props.stateCommon.availableShops.map((param) => (param.id)))
         dispatch(
-            scheduleDeliveryActions.loadFilterShops(props.stateSchedule.availableShops)
+            commonActions.loadFilterShops(props.stateCommon.availableShops)
         )  
         setNeedReload(true)
     }
@@ -93,6 +93,7 @@ export const ParamsScheduleDeliveryContainer: React.FC<IParamsScheduleDeliveryCo
             setParametersVisible={props.setParametersVisible}
             period={props.period}
             stateSchedule={props.stateSchedule}
+            stateCommon={props.stateCommon}
             applyParameters={applyParameters}
             datePickerOnChangeHandler={datePickerOnChangeHandler}
             setDefaultParameters={setDefaultParameters}

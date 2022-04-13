@@ -1,7 +1,7 @@
 import { InferActionsTypes } from 'redux/store'
 import {
     UndersupplyTableContentParametersType,
-    UndersupplyTableContentType,
+    IUndersupplyTableContent,
     ReasonsType,
     StatusType,
     PeriodType,
@@ -12,8 +12,6 @@ export enum UNDERSUPPLY_ACTIONS {
     LOAD_TABLE_CONTENT = 'LKP/UNDERSUPPLY/SUPPLIER/LOAD_TABLE_CONTENT',
     GET_REASONS = 'LKP/UNDERSUPPLY/SUPPLIER/GET_REASONS',
     LOAD_REASONS = 'LKP/UNDERSUPPLY/SUPPLIER/LOAD_REASONS',
-    // CHANGE_CURRENT_SUPPLIER = 'LKP/UNDERSUPPLY/CHANGE_CURRENT_SUPPLIER',
-    // SET_CURRENT_SUPPLIER = 'LKP/UNDERSUPPLY/SET_CURRENT_SUPPLIER',
     CHANGE_STATUS = 'LKP/UNDERSUPPLY/CHANGE_STATUS',
     SET_STATUS = 'LKP/UNDERSUPPLY/SET_STATUS',
     CHANGE_PERIOD = 'LKP/UNDERSUPPLY/CHANGE_PERIOD',
@@ -27,7 +25,7 @@ export const undersupplyActions = {
             type: UNDERSUPPLY_ACTIONS.GET_TABLE_CONTENT,
             payload,
         } as const),
-    loadTableContent: (payload: UndersupplyTableContentType[]) =>
+    loadTableContent: (payload: IUndersupplyTableContent) =>
         ({
             type: UNDERSUPPLY_ACTIONS.LOAD_TABLE_CONTENT,
             payload: payload,
@@ -41,16 +39,6 @@ export const undersupplyActions = {
             type: UNDERSUPPLY_ACTIONS.LOAD_REASONS,
             payload,
         } as const),
-    // changeCurrentSupplier: (payload: ISupplier) =>
-    //     ({
-    //         type: UNDERSUPPLY_ACTIONS.CHANGE_CURRENT_SUPPLIER,
-    //         payload,
-    //     } as const),
-    // setCurrentSupplier: (payload: ISupplier) =>
-    //     ({
-    //         type: UNDERSUPPLY_ACTIONS.SET_CURRENT_SUPPLIER,
-    //         payload,
-    //     } as const),
     changeStatus: (payload: StatusType) =>
         ({
             type: UNDERSUPPLY_ACTIONS.CHANGE_STATUS,

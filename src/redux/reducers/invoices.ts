@@ -29,6 +29,8 @@ const initialState: IStateInvoices = {
     },
     invoices: [] as IInvoice[],
     selectedRowInvoicesKey: '',
+    selectedRowInvoicesKeyForRegisterData: [],
+    selectedRowInvoicesForNewRegisterData: [],
     invoiceData: null,
     loadingInvoices: false,
     loadingInvoice: false,
@@ -47,7 +49,8 @@ const initialState: IStateInvoices = {
     editRegister: false,
     newRegisterData: [],
     selectedRowRegistersKey: '',
-    selectedRowRegisterItemsKey: ''
+    selectedRowRegisterItemsKey: '',
+    collapseRegisters: false
 }
 
 export type InitialStateType = typeof initialState
@@ -163,7 +166,7 @@ export const invoicesReducer = (
         case INVOICES_ACTIONS.ADD_REGISTER_ITEM:
             return {
                 ...state,
-                newRegisterData: [...state.newRegisterData, action.payload],
+                newRegisterData: [...state.newRegisterData, ...action.payload],
             }
         case INVOICES_ACTIONS.CREATE_REGISTER:
             return {
@@ -189,6 +192,26 @@ export const invoicesReducer = (
             return {
                 ...state,
                 selectedRowInvoicesKey: action.payload,
+            }
+        case INVOICES_ACTIONS.SELECTED_ROW_KEY_INVOICES_REGISTER_DATA:
+            return {
+                ...state,
+                selectedRowInvoicesKeyForRegisterData: action.payload,
+            }
+        case INVOICES_ACTIONS.ADD_SELECTED_ROW_INVOICE_REGISTER_ITEM:
+            return {
+                ...state,
+                selectedRowInvoicesForNewRegisterData: [...state.selectedRowInvoicesForNewRegisterData, action.payload],
+            }
+        case INVOICES_ACTIONS.SET_SELECTED_ROW_INVOICE_REGISTER_ITEM:
+            return {
+                ...state,
+                selectedRowInvoicesForNewRegisterData: action.payload,
+            }
+        case INVOICES_ACTIONS.SET_COLLAPSE_REGISTERS:
+            return {
+                ...state,
+                collapseRegisters: action.payload,
             }
         default:
             return state

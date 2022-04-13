@@ -37,6 +37,11 @@ export enum INVOICES_ACTIONS {
     AFTER_SEND_CHG_REGISTER = 'LKP/INVOICES/AFTER_SEND_CHG_REGISTER',
     SELECTED_ROW_KEY_REGISTER_ITEMS = 'LKP/INVOICES/SELECTED_ROW_KEY_REGISTER_ITEMS',
     SELECTED_ROW_KEY_INVOICES = 'LKP/INVOICES/SELECTED_ROW_KEY_INVOICES',
+    SELECTED_ROW_KEY_INVOICES_REGISTER_DATA = 'LKP/INVOICES/SELECTED_ROW_KEY_INVOICES_REGISTER_DATA',
+    SET_SELECTED_ROW_INVOICE_REGISTER_ITEM = 'LKP/INVOICES/SET_SELECTED_ROW_INVOICE_REGISTER_ITEM',
+    ADD_SELECTED_ROW_INVOICE_REGISTER_ITEM = 'LKP/INVOICES/ADD_SELECTED_ROW_INVOICE_REGISTER_ITEM',
+    DEL_SELECTED_ROW_INVOICE_REGISTER_ITEM = 'LKP/INVOICES/DEL_SELECTED_ROW_INVOICE_REGISTER_ITEM',
+    SET_COLLAPSE_REGISTERS = 'LKP/INVOICES/SET_COLLAPSE_REGISTERS',
 }    
 
 export const invoicesActions = {
@@ -150,12 +155,12 @@ export const invoicesActions = {
             type: INVOICES_ACTIONS.LOAD_NEW_REGISTER_DATA,
             payload,
         } as const),
-    addNewRegisterData: (payload: IRegisterItemsData) =>
+    addNewRegisterData: (payload: IRegisterItemsData[]) =>
         ({
             type: INVOICES_ACTIONS.ADD_NEW_REGISTER_DATA,
             payload,
         } as const),
-    addRegisterItem: (payload: IRegisterItemsData) =>
+    addRegisterItem: (payload: IRegisterItemsData[]) =>
         ({
             type: INVOICES_ACTIONS.ADD_REGISTER_ITEM,
             payload,
@@ -200,6 +205,31 @@ export const invoicesActions = {
         type: INVOICES_ACTIONS.SELECTED_ROW_KEY_INVOICES,
         payload,
     } as const),
+    setSelectedRowKeyInvoicesForRegisterData: (payload: string[]) =>
+    ({
+        type: INVOICES_ACTIONS.SELECTED_ROW_KEY_INVOICES_REGISTER_DATA,
+        payload,
+    } as const),
+    setSelectedRowInvoiceRegisterItem: (payload: IRegisterItemsData[]) =>
+        ({
+            type: INVOICES_ACTIONS.SET_SELECTED_ROW_INVOICE_REGISTER_ITEM,
+            payload,
+        } as const),
+    addSelectedRowInvoiceRegisterItem: (payload: IRegisterItemsData) =>
+        ({
+            type: INVOICES_ACTIONS.ADD_SELECTED_ROW_INVOICE_REGISTER_ITEM,
+            payload,
+        } as const),
+    delSelectedRowInvoiceRegisterItem: (payload: IRegisterItemsData) =>
+        ({
+            type: INVOICES_ACTIONS.DEL_SELECTED_ROW_INVOICE_REGISTER_ITEM,
+            payload,
+        } as const),
+    setCollapseRegisters: (payload: boolean) =>
+        ({
+            type: INVOICES_ACTIONS.SET_COLLAPSE_REGISTERS,
+            payload,
+        } as const),
 }
 
 export type InvoicesActionsType = InferActionsTypes<

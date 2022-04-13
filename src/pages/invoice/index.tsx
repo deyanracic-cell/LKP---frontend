@@ -3,62 +3,43 @@ import { InvoicesContainer } from 'containers/services/invoice/invoices'
 import { RegisterContainer } from 'containers/services/invoice/register'
 import { LAYOUT_HEIGHT, PADDING_MAIN } from 'const/constants'
 import { HeaderContainer } from 'containers/services/invoice/header'
-import { Col, Modal, Row, Spin } from 'antd'
+import { Col, Row, Spin } from 'antd'
 import { RegisterDataContainer } from 'containers/services/invoice/registerData'
 import { InvoiceDataContainer } from 'containers/services/invoice/invoice'
 import { useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
 import { InvoiceDataModalContainer } from 'containers/services/invoice/invoice/modal'
+import { TransferContainer } from 'containers/services/invoice/transfer'
+import './styles.css'
 
 export default function InvoicePage() {
     const stateLoadingCommon = useSelector(
         (state: IRootState) => state.invoices.loadingCommon
+    )
+    const stateCollapseRegister= useSelector(
+        (state: IRootState) => state.invoices.collapseRegisters
     )
     return (<div id="invoice-content" style={{ padding: PADDING_MAIN, height: LAYOUT_HEIGHT, overflow:"auto"}}> 
             <Spin size='large' spinning={stateLoadingCommon}>
             <HeaderContainer/>
 
             <Row style={{maxHeight: 'var(--CONTENT_WITHOUT_HEAD_HEIGHT)', height: 'var(--CONTENT_WITHOUT_HEAD_HEIGHT)'}}>
-               <Col flex="1 0 70%" className='invoices' style={{ maxHeight: '70%', height: '70%', overflowY: "auto"}}>
-               {/* <Col flex="1 0 70%" style={{marginRight: '0px', height: '250px'}}> */}
+               <Col flex="1 0 68%" className={stateCollapseRegister ? 'col-invoices collapse' : 'col-invoices'}>
                     <InvoicesContainer />                   
                 </Col> 
-               {/* <Col flex="1 0 1%" style={{backgroundColor: "green"}}>  
-                    <Fragment></Fragment>                
-                </Col>  */}
-               <Col flex="1 0 30%" style={{ maxHeight: '70%', overflowY: "auto", paddingLeft: '16px'}}>  
+               <Col flex="1 0 2%" className={stateCollapseRegister ? 'col-transfer collapse' : 'col-transfer'}>  
+                    <TransferContainer/>                
+                </Col> 
+               <Col flex="1 0 30%" className={stateCollapseRegister ? 'col-data collapse' : 'col-data'}>  
                     <InvoiceDataContainer />                 
                     <RegisterDataContainer />                 
                 </Col> 
-               <Col flex="1 0 100%" className="registers" style={{ height: '30%'}}>
+               <Col flex="1 0 100%" className={stateCollapseRegister ? 'col-registers collapse' : 'col-registers'}>
                     <RegisterContainer />                    
                 </Col> 
             </Row>
             </Spin>
             <InvoiceDataModalContainer />   
         </div>
-
-/* <div id="invoice-content" style={{ padding: PADDING_MAIN, height: LAYOUT_HEIGHT, overflow:"auto"}}> 
-<Spin size='large' spinning={stateLoadingCommon}>
-<HeaderContainer/>
-
-<Row style={{maxHeight: 'var(--CONTENT_WITHOUT_HEAD_HEIGHT)', height: 'var(--CONTENT_WITHOUT_HEAD_HEIGHT)'}}>
-    <Row style={{ minHeight: '70%', width: '100%'}}>
-        <Col flex="1 0 70%" className='invoices' style={{ maxHeight: '100%', height: '100%', overflowY: "auto"}}>
-                <InvoicesContainer />                   
-            </Col> 
-        <Col flex="1 0 30%" style={{ maxHeight: '100%', overflowY: "auto", paddingLeft: '16px'}}>  
-                <InvoiceDataContainer />                 
-                <RegisterDataContainer />                 
-            </Col> 
-    </Row>
-    <Row style={{ maxHeight: '30%', width: '100%'}}>
-        <Col flex="1 0 100%" className="registers" style={{ height: '100%', paddingTop: '16px'}}>
-                <RegisterContainer />                    
-        </Col> 
-    </Row>
-</Row>
-</Spin>
-</div> */
     )
 }

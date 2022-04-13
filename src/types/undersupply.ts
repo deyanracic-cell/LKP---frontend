@@ -1,13 +1,14 @@
 import React, { Dispatch, SetStateAction } from 'react'
 import { FormInstance } from 'antd'
 import { Breakpoint } from 'antd/lib/_util/responsiveObserve'
-import { ISupplier, IUser, IValue } from 'types'
+import { IPeriod, ISupplier, IUser, IValue } from 'types'
+import { ICommon } from './common'
 
 export interface IUndersupply {
     // currentSupplier: ISupplier
     status: StatusType
     period: PeriodType
-    tableContent: UndersupplyTableContentType[]
+    tableContent: IUndersupplyTableContent
     reasons: ReasonsType
     loading: boolean
 }
@@ -29,7 +30,7 @@ export type UndersupplyTableContentParametersType = {
     endDate: string
 }
 
-export type UndersupplyTableContentType = {
+export type IUndersupplyTableItem = {
     key: string
     orderDate: string
     orderNumber: string
@@ -43,8 +44,11 @@ export type UndersupplyTableContentType = {
     quantity: number
     sum: number
 }
-
-export type UndersupplyTableContentApiType = {
+export interface IUndersupplyTableContent {
+    totalCount: number
+    orders: IUndersupplyTableItem[]
+}
+export interface IUndersupplyTableItemApi {
     shop: IValue
     receiptDate: string
     supplierOrder: IValue
@@ -57,6 +61,11 @@ export type UndersupplyTableContentApiType = {
     numberTTN: string
     documentDate: string
     barcode: string
+}
+
+export interface IUndersupplyTableContentApi {
+    totalCount: number
+    orders: IUndersupplyTableItemApi[]
 }
 
 export type ReasonsType = {
@@ -105,16 +114,8 @@ export type SetPeriodActionType = {
     payload: PeriodType
 }
 
-// export type SetCurrentSupplierActionType = {
-//     type: string
-//     payload: {
-//         id: string
-//         value: string
-//     }
-// }
-
 export type TableSupplierFormPropsType = {
-    tableContent: UndersupplyTableContentType[]
+    tableContent: IUndersupplyTableContent
     actionComposition: string[]
     handleSearch: (
         selectedKeys: string[],
@@ -122,10 +123,8 @@ export type TableSupplierFormPropsType = {
         dataIndex: string
     ) => void
     handleReset: (clearFilters: () => void) => void
-    handleActionOnClick: (
-        row: UndersupplyTableContentType,
-        type: string
-    ) => void
+    handleActionOnClick: (row: IUndersupplyTableItem, type: string) => void
+    totalPages: number
     pageSize: number
     setPageSize: (pageSize: number) => void
 }
@@ -134,7 +133,7 @@ export type UserActionContainerPropsType = {
     actionVisible: boolean
     batchParameters: IValue[]
     setActionVisible: (visible: boolean) => void
-    rowProps: UndersupplyTableContentType
+    rowProps: IUndersupplyTableItem
     handleUserAction: (
         batchParameter: string,
         reason: string,
@@ -203,17 +202,19 @@ export type PageHeaderTableSupplierFormPropsType = {
     user: IUser
 }
 
-
-export type PageHeaderReportSupplierFormPropsType = {    
+export type PageHeaderReportSupplierFormPropsType = {
     refreshTableContent: () => void
     datePickerOnChangeHandler: (date: any, dateString: string[]) => void
+    setParametersVisible: (visible: boolean) => void  
+    startDate: DateType
+    endDate: DateType
 }
 
 export type ActionsColumnsType = {
     key: string
     responsive: Breakpoint[]
     align: string
-    render: (row: UndersupplyTableContentType) => JSX.Element
+    render: (row: IUndersupplyTableItem) => JSX.Element
 }
 
 export type ParametersTableSupplierFormPropsType = {
@@ -351,9 +352,27 @@ export type TypePaymentOptions = {
     value: string
 }
 
-
 export type UndersupplyInfoFormPropsType = {
     data: any
     gridRef: any
 }
 
+
+export interface IParamsUndersupplyReportFormProps {
+    form: FormInstance<any>
+    parametersVisible: boolean
+    setParametersVisible: (visible: boolean) => void
+    refreshTableContent: () => void
+    setDefaultParameters: () => void    
+    // startDate: DateType
+    // endDate: DateType
+    datePickerOnChangeHandler: (date: any, dateString: string[]) => void
+    stateCommon: ICommon
+
+    // stateSchedule: IPeriod                        
+    formatsParamsValue: any
+    setFormatsParamsValue: (value: any) => void
+    citiesParamsValue: any
+    setCitiesParamsValue: (value: any) => void
+    // setCheckShopsValue: (value: any) => void
+}

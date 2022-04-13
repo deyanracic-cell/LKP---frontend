@@ -4,7 +4,7 @@ import { IRootState } from 'redux/reducers/state'
 import './styles.css'
 import { useDispatch, useSelector } from 'react-redux'
 import ParamsScheduleDeliveryContainer from 'containers/services/scheduleDelivery/params'
-import { scheduleDeliveryActions, userActions } from 'redux/actions'
+import { commonActions, userActions } from 'redux/actions'
 import { TabsScheduleDeliveryContainer } from 'containers/services/scheduleDelivery/body'
 import { Spin } from 'antd'
 
@@ -17,6 +17,7 @@ export const ScheduleDeliveryContainer: React.FC = () => {
     const [parametersVisible, setParametersVisible] = useState(false)
     const period = useSelector((state: IRootState) => state.schedule.period)
     const stateSchedule = useSelector((state: IRootState) => state.schedule)
+    const stateCommon = useSelector((state: IRootState) => state.common)
 
     const [formatsParamsValue, setFormatsParamsValue] = useState(false)
     const [citiesParamsValue, setCitiesParamsValue] = useState(false)
@@ -31,7 +32,7 @@ export const ScheduleDeliveryContainer: React.FC = () => {
 
     useEffect(() => {
         dispatch(
-            scheduleDeliveryActions.getFilterShops({
+            commonActions.getFilterShops({
                 formats: formatsParamsValue,
                 cities: citiesParamsValue,
             })
@@ -48,6 +49,7 @@ export const ScheduleDeliveryContainer: React.FC = () => {
                     period={period}
                     user={user}
                     stateSchedule={stateSchedule}
+                    stateCommon={stateCommon}
                     activeTab={activeTab}
                 />
                 <ParamsScheduleDeliveryContainer
@@ -59,6 +61,7 @@ export const ScheduleDeliveryContainer: React.FC = () => {
                     setCitiesParamsValue={setCitiesParamsValue}
                     period={period}
                     stateSchedule={stateSchedule}
+                    stateCommon={stateCommon}
                 />
                 <TabsScheduleDeliveryContainer
                     period={period}

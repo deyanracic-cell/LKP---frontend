@@ -87,9 +87,11 @@ export interface IInvoicesProps {
     invoices: IInvoice[]
     loading: boolean
     rowOnClick: (record: IInvoice, rowIndex: number) => void 
+    rowOnDoubleClick: (record: IInvoice) => void 
     rowInfoClick: (record: IInvoice) => void 
     // rowOnDoubleClick: (record: IInvoice, rowIndex: number) => void 
     selectedRowKey: string
+    selectedRowKeyForRegisterData: string[]
     scroll: number
     totalPages: number
     handleChange: (pagination:any, filters:any, sorter:any) => void 
@@ -98,6 +100,14 @@ export interface IInvoicesProps {
     setPageSize: (pageSize: number) => void
     filteredValue: null|IInvoicesTableFilters
     sortInfo: null | any
+    createRegister: boolean
+    editRegister: boolean
+    currentPage: number
+    
+}
+
+export interface ITransferProps {
+    addInvoicesRowsRegister: () => void 
 }
 
 export interface IInvoiceProps {
@@ -105,6 +115,7 @@ export interface IInvoiceProps {
     loading: boolean
     divId: string
     closeInvoiceData: () => void 
+    scroll :number
 }
 export interface IRegistersProps {
     registers: IRegisterHeader[]
@@ -112,6 +123,9 @@ export interface IRegistersProps {
     rowOnClick: (record: IRegisterHeader, rowIndex: number) => void 
     selectedRowKey: string
     createRegister: () => void 
+    chgCollapse: () => void 
+    scroll: number | undefined
+    refreshTbls: () => void 
 }
 
 export type IRegisterInfoFormProps = {
@@ -158,6 +172,7 @@ export interface IRegisterDataComponent {
     cancelChgRegisterClick: () => void
     sendChgRegisterClick: () => void
     closeRegisterData: () => void
+    showInvoiceInfo: (record: IRegisterItemsData) => void
 }
 
 
@@ -214,6 +229,8 @@ export interface IStateInvoices {
     invoices: IInvoice[]
     invoiceData: IInvoice | null
     selectedRowInvoicesKey: string
+    selectedRowInvoicesKeyForRegisterData: string[]
+    selectedRowInvoicesForNewRegisterData: IRegisterItemsData[]
     registers: IRegisterHeader[]
     registerData: IRegisterData | null
     loadingRegisters: boolean
@@ -230,6 +247,7 @@ export interface IStateInvoices {
     newRegisterData: IRegisterItemsData[]
     selectedRowRegistersKey: string
     selectedRowRegisterItemsKey: string
+    collapseRegisters: boolean
 }
 
 
@@ -249,6 +267,36 @@ export interface IRegisterChgBodyApi {
 export interface IRegisterStatusDataApi {
     id: string
     status: string
+}
+
+export interface IInvoicesQueryApi {
+    supplierId: string,
+    dateFrom: string,
+    dateTo: string,
+    error: boolean,
+    offset: string,
+    limit: string,
+    sort: string,
+    firms: string,
+    cities: string,
+    stores: string,
+    storeFormat: string,
+    storages: string,
+    errors: string,
+    statuses: string,
+}
+
+export interface IRegistersQueryApi {
+    supplierId: string,
+    dateFrom: string,
+    dateTo: string,
+}
+
+export interface IInvoicesFiltersQueryApi {
+    supplierId: string,
+    dateFrom: string,
+    dateTo: string,
+    error: boolean,
 }
 
 

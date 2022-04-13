@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState} from 'react'
-import { Button, Input, message, Space, Tabs} from 'antd'
-import { SearchOutlined } from '@ant-design/icons'
+import { Tabs} from 'antd'
 import {  IScheduleApplicationSendApi, IScheduleDeliveryDays, IScheduleInitialModalContent, IScheduleTableConditionsContent, ITabsScheduleDeliveryContainerProps } from 'types'
 import { TableScheduleFormContainer } from 'containers/services/scheduleDelivery/body/common'
 import { TableScheduleConditionsContainer } from 'containers/services/scheduleDelivery/body/conditions'
@@ -49,17 +48,17 @@ export const TabsScheduleDeliveryContainer: React.FC<ITabsScheduleDeliveryContai
 
 
     const getHeightSCroll = () =>{
-        let divCom= document.getElementById('div-common')
+        const divCom= document.getElementById('div-common')
         let yDivComm = 0 
         let yDivNav = 0 
         let yDivHead = 0 
         if(divCom){
             yDivComm = divCom.getBoundingClientRect().height  
-            let divNav= divCom.getElementsByClassName('ant-tabs-nav')[0]
+            const divNav= divCom.getElementsByClassName('ant-tabs-nav')[0]
             if (divNav)
                 yDivNav= divNav.getBoundingClientRect().height 
             
-            let divHead= divCom.getElementsByClassName('schedule-page-header')[0]
+            const divHead= divCom.getElementsByClassName('schedule-page-header')[0]
             if (divHead){
                 yDivHead= divHead.getBoundingClientRect().height 
             }
@@ -71,8 +70,7 @@ export const TabsScheduleDeliveryContainer: React.FC<ITabsScheduleDeliveryContai
         let orderDays = {};
         row.deliveryDays.map((p: IScheduleDeliveryDays)=> (//@ts-ignore
              orderDays[p.day]= p.orderDays))        
-        
-        dispatch(scheduleDeliveryActions.setInitialModalValue({
+        const data : IScheduleInitialModalContent = {
             formats: row.arrObjFormats.map((param) => (param.id)),
             cities: row.arrObjCities.map((param) => (param.id)),
             shops: row.shopList.map((param) => (param.id)),
@@ -86,7 +84,8 @@ export const TabsScheduleDeliveryContainer: React.FC<ITabsScheduleDeliveryContai
             itemsOrderDays: orderDays,
             dayDelivery: row.deliveryDays.map((p: IScheduleDeliveryDays)=> (p.day)),
             deliveryDays: row.deliveryDays,
-        } as IScheduleInitialModalContent))
+        }
+        dispatch(scheduleDeliveryActions.setInitialModalValue(data))
         setCommonModalMode(isCommon)
         setVisibleModalChg(true)
         setTitle('Редактирование условий поставки')

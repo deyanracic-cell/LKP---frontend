@@ -71,8 +71,8 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<IPageHeaderScheduleDe
                         props.currentSupplier.id,
                         props.period.startDate.moment.format('DD.MM.YYYY'),
                         props.period.endDate.moment.format('DD.MM.YYYY'),
-                        props.stateSchedule.checkShops.length !== props.stateSchedule.availableShops.length ? 
-                        props.stateSchedule.checkShops.map((param) => (param.id)).join(',') : 'None'    
+                        props.stateCommon.checkShops.length !== props.stateCommon.availableShops.length ? 
+                        props.stateCommon.checkShops.map((param) => (param.id)).join(',') : 'None'    
                         
                     ],
                 })
@@ -82,8 +82,8 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<IPageHeaderScheduleDe
                 excelConditionsDownloadPerformFetch({
                     parameters: [
                         props.currentSupplier.id,
-                        props.stateSchedule.checkShops.length !== props.stateSchedule.availableShops.length ? 
-                        props.stateSchedule.checkShops.map((param) => (param.id)).join(',') : 'None'                        
+                        props.stateCommon.checkShops.length !== props.stateCommon.availableShops.length ? 
+                        props.stateCommon.checkShops.map((param) => (param.id)).join(',') : 'None'                        
                     ],
                 })
                 break
@@ -99,6 +99,7 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<IPageHeaderScheduleDe
             refreshTbls={props.refreshTbls}
             user={props.user}
             stateSchedule={props.stateSchedule}
+            stateCommon={props.stateCommon}
             handleClickExcel={handleClickExcel}
         />
     )

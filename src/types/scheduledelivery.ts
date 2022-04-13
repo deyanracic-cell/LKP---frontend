@@ -1,6 +1,7 @@
 import { FormInstance } from 'antd'
 import { DateType, ISupplier, IUser, IValue } from 'types'
 import moment, { Moment } from 'moment'
+import { ICommon } from './common'
 
 export interface IAvailableShops extends IValue {
     city: IValue
@@ -14,14 +15,14 @@ export interface IPeriodSchedule {
 
 export interface IScheduleDelivery {
     period: IPeriodSchedule
-    availableShops: IAvailableShops[]
-    availableCities: IValue[]
-    availableFormats: IValue[]
-    filterShops: IAvailableShops[]
-    checkShops: IAvailableShops[]
-    availableProducers: IValue[]
-    availableWaresGroups: IValue[]
-    availableTempModes: IValue[]
+    // availableShops: IAvailableShops[]
+    // availableCities: IValue[]
+    // availableFormats: IValue[]
+    // filterShops: IAvailableShops[]
+    // checkShops: IAvailableShops[]
+    // availableProducers: IValue[]
+    // availableWaresGroups: IValue[]
+    // availableTempModes: IValue[]
     loading: boolean
     initialModalValue: null | IScheduleInitialModalContent
     newModalValue: null | IScheduleInitialModalContent
@@ -33,6 +34,7 @@ export interface IPageHeaderScheduleDeliveryForm {
     refreshTbls: () => void
     user: IUser
     stateSchedule: IScheduleDelivery  
+    stateCommon: ICommon
     handleClickExcel: (e: any) => void
 }
 
@@ -44,6 +46,7 @@ export interface IPageHeaderScheduleDeliveryContainerProps {
     period: IPeriodSchedule
     user: IUser
     stateSchedule: IScheduleDelivery  
+    stateCommon: ICommon  
     activeTab: string
 }
 
@@ -51,7 +54,8 @@ export interface IParamsScheduleDeliveryContainerProps {
     parametersVisible: boolean
     setParametersVisible: (visible: boolean) => void
     period: IPeriodSchedule
-    stateSchedule: IScheduleDelivery                        
+    stateSchedule: IScheduleDelivery         
+    stateCommon: ICommon                  
     formatsParamsValue: any
     setFormatsParamsValue: (value: any) => void
     citiesParamsValue: any
@@ -74,7 +78,8 @@ export interface IParamsScheduleDeliveryFormProps {
     setDefaultParameters: () => void
     period: IPeriodSchedule
     datePickerOnChangeHandler: (date: any, dateString: string[]) => void
-    stateSchedule: IScheduleDelivery                        
+    stateSchedule: IScheduleDelivery  
+    stateCommon: ICommon                        
     formatsParamsValue: any
     setFormatsParamsValue: (value: any) => void
     citiesParamsValue: any
@@ -339,7 +344,8 @@ export interface IModalChangeApplicationFormProps {
     setVisible: (visible: boolean) => void
     applyParameters: (needSend: boolean) => void
     setDefaultParameters: () => void
-    stateSchedule: IScheduleDelivery                        
+    stateSchedule: IScheduleDelivery  
+    stateCommon: ICommon                        
     formatsParamsValue: any
     setFormatsParamsValue: (value: any) => void
     citiesParamsValue: any
@@ -367,10 +373,10 @@ export interface IScheduleInitialModalContent {
     periodicity: number
     sending: string
     weekendsOrder: string[]
-    timeOrder: Moment
+    timeOrder: Moment | null
     // countDaysDelivery: number
     dayDelivery: string[]
-    dateFrom: Moment
+    // dateFrom: Moment
     itemsOrderDays: {}
     deliveryDays: IScheduleDeliveryDays[]
 }

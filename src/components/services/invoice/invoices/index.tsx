@@ -1,12 +1,12 @@
 import React from 'react'
 import './styles.css'
 import { IInvoice, IInvoicesProps } from 'types/invoice'
-import { Anchor, Button, ConfigProvider, Space, Spin, Table, Tag } from 'antd';
+import { ConfigProvider, Space, Spin, Table, Tag } from 'antd';
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { IValue } from 'types';
 import { noWrapTitle } from 'modules/utils';
 import { InfoCircleOutlined } from '@ant-design/icons'
-const { Link } = Anchor;
+import { ReactComponent as ArrowRightIcon } from 'icons/arrow_right.svg'
 
 export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
     const filterSearch = (input:any, record:any) => {
@@ -221,6 +221,24 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 className: 'min-width',
                 ellipsis: true,
             },
+            {
+                title: '',
+                dataIndex: 'key',
+                key: 'key',
+                align: 'left',
+                fixed: (props.createRegister || props.editRegister) ? 'right' : false,
+                render: (key: number, record: IInvoice) => {
+                    return ((props.createRegister || props.editRegister) && <a
+                    onClick={(event)=>{
+                        // If you don't want click extra trigger collapse, you can prevent this:
+                        event.stopPropagation();
+                        props.rowOnDoubleClick(record);
+                    }
+                    }>
+                        <ArrowRightIcon style={{color: 'var(--COLOR_PRIMARY_BUTTON)', height:'12px', strokeWidth: 200}}/>
+                    </a>)
+                },
+            },
         ]
 
         return commonColumns
@@ -240,12 +258,9 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 size={"small"}
                 onChange={props.handleChange}
                 pagination={{
+                    current: props.currentPage,
                     position: ['bottomRight'],                    
                     showSizeChanger: true,
-                    // onShowSizeChange: (_, pageSize) => {
-                    //     setPageSize(pageSize)
-                    // },
-                    // responsive: true,
                     hideOnSinglePage: true,
                     size:"small",
                     total: props.totalPages,
@@ -259,10 +274,12 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                     //   onDoubleClick: event => {props.rowOnDoubleClick(record, rowIndex as number)}, // click row
                     }
                 }}
-                rowClassName={(record, index) =>
-                    record.key  ===  props.selectedRowKey ? 'ant-table-row-selected' : ''
+                rowClassName={(record, index) =>(
+                    (props.createRegister || props.editRegister) ? 
+                        (props.selectedRowKeyForRegisterData.includes(record.key) ? 'ant-table-row-selected' : '') :
+                        (props.selectedRowKey === record.key ?  'ant-table-row-selected' : '')
+                )                    
                 }
-                // sticky={true}
             />
         </ConfigProvider>
     )
