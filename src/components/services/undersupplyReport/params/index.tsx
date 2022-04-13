@@ -127,7 +127,7 @@ export const ParamsUndersupplyReportForm: React.FC<IParamsUndersupplyReportFormP
                         }
                         onChange={(value: string | string[]) => {                      
                             if (value.includes('all')) {
-                                let fr = props.stateCommon.availableShops.map((param) => (param.id))
+                                let fr = props.stateCommon.filterShops.map((param) => (param.id))
                                 // props.setCheckShopsValue(fr)                                
                                 props.form.setFieldsValue({
                                     shops: fr
