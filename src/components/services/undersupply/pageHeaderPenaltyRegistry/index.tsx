@@ -17,7 +17,7 @@ export const PageHeaderPenaltyRegistryForm: React.FC<PageHeaderPenaltyRegistryPr
             backIcon={false}
             title="РЕЕСТР ШТРАФОВ"
             subTitle={[
-                <Tooltip title="Отборы" key="filter">
+                <Tooltip title="Фильтры" key="filter">
                     <Button
                         className="button-filter"
                         icon={<FilterIcon />}
