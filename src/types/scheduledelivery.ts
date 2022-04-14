@@ -191,7 +191,9 @@ export interface IScheduleTableConditionsContent {
     arrCities: string[]
     arrFormats: string[]
     waresGroups: IValue[]
+    valueWaresGroups: string[]
     producers: IValue[]
+    valueProducers: string[]
     periodicityString: string
     periodicity: {value: number, name: string}
     weekendsOrder: string

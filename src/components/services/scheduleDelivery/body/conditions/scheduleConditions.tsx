@@ -87,6 +87,7 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                         )}
                     </span>
                 },
+                ...getColumnSearchProps('valueWaresGroups', 'по товарной группе'),
                 // onCell: sharedOnCell,
             },
             {
@@ -119,6 +120,7 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                         )}
                     </span>
                 },
+                ...getColumnSearchProps('valueProducers', 'по производителю'),
                 // onCell: sharedOnCell,
             },
             {
