@@ -47,7 +47,7 @@ export const CheckLoginForm: React.FC<CheckLoginFormProps> = (props) => {
                 name="login"
                 rules={[{ required: true, message: 'Пожалуйста, введите пользователя!' }]}
             >
-                <Input prefix={<UserOutlined className="site-form-item-icon" />} placeholder="Пользователь" 
+                <Input prefix={<UserOutlined className="site-form-item-icon" />} placeholder="Email / Логин" 
                 value={props.user && props.user.login ? props.user.login : ""}
                 disabled={props.user && props.user.login ? true : false}
                 />
