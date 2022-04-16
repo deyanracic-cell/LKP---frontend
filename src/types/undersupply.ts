@@ -4,7 +4,6 @@ import { Breakpoint } from 'antd/lib/_util/responsiveObserve'
 import { ISupplier, IUser, IValue } from 'types'
 
 export interface IUndersupply {
-    // currentSupplier: ISupplier
     status: StatusType
     period: PeriodType
     tableContent: IUndersupplyTableContent
@@ -27,6 +26,11 @@ export type UndersupplyTableContentParametersType = {
     orderStatus: string
     startDate: string
     endDate: string
+    offset?: string | null
+    limit?: string | null
+    sort?: string | null
+    stores?: string | null
+    status?: string | null
 }
 
 export type IUndersupplyTableItem = {
@@ -60,6 +64,17 @@ export interface IUndersupplyTableItemApi {
     numberTTN: string
     documentDate: string
     barcode: string
+}
+
+export interface IUndersupplyTableQueryApi {
+    supplierId: string
+    dateFrom: string
+    dateTo: string
+    offset: string
+    limit: string
+    sort: string
+    stores: string
+    status: string
 }
 
 export interface IUndersupplyTableContentApi {
@@ -100,6 +115,11 @@ export type TableContentActionType = {
         orderStatus: string
         startDate: string
         endDate: string
+        offset: string
+        limit: string
+        sort: string
+        stores: string
+        status: string
     }
 }
 
@@ -124,8 +144,10 @@ export type TableSupplierFormPropsType = {
     handleReset: (clearFilters: () => void) => void
     handleActionOnClick: (row: IUndersupplyTableItem, type: string) => void
     totalPages: number
+    handleChange: (pagination: any, filters: any, sorter: any) => void
     pageSize: number
     setPageSize: (pageSize: number) => void
+    sortInfo: null | any
 }
 
 export type UserActionContainerPropsType = {
@@ -351,4 +373,9 @@ export type TypePaymentOptions = {
 export type UndersupplyInfoFormPropsType = {
     data: any
     gridRef: any
+}
+
+export interface IUndersupplyTableFilters {
+    store: string[] | null
+    status: string[] | null
 }

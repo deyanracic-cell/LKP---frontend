@@ -87,18 +87,22 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                         key: 'code',
                         align: 'left',
                         responsive: ['xs'],
-                        sorter: (a: { code: number }, b: { code: number }) =>
-                            a.code - b.code,
-                        ...getColumnSearchProps('code', 'по коду'),
+                        sorter: true,
+                        sortOrder:
+                            props.sortInfo &&
+                            props.sortInfo.columnKey === 'code' &&
+                            props.sortInfo.order,
                     },
                     {
                         title: 'Наименование',
                         dataIndex: 'name',
                         key: 'name',
                         align: 'left',
-                        // @ts-ignore
-                        sorter: (a, b) => a.name - b.name,
-                        ...getColumnSearchProps('name', 'по наименованию'),
+                        sorter: true,
+                        sortOrder:
+                            props.sortInfo &&
+                            props.sortInfo.columnKey === 'name' &&
+                            props.sortInfo.order,
                     },
                     {
                         title: 'Производитель',
@@ -211,10 +215,10 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                 id="undersupply-table"
                 // @ts-ignore
                 columns={columns}
-                // @ts-ignore
                 dataSource={props.tableContent.orders}
                 bordered
                 size="small"
+                onChange={props.handleChange}
                 pagination={{
                     position: ['bottomRight'],
                     responsive: true,

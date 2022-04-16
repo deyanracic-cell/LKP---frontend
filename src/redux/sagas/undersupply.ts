@@ -15,7 +15,8 @@ import {
 } from 'types'
 import { uuidv4 } from 'modules/undersupply'
 import moment from 'moment'
-import { openNotification } from 'modules/common'
+import { objToQueryString, openNotification } from 'modules/common'
+import { act } from 'react-dom/test-utils'
 
 const getTableContent = (data: IUndersupplyTableContentApi) => {
     let tableContent: IUndersupplyTableContent = {
@@ -52,6 +53,25 @@ function* TableContentWorker(action: TableContentActionType) {
             action.payload.orderStatus,
             action.payload.startDate,
             action.payload.endDate,
+
+            '?' +
+                objToQueryString({
+                    ...(action.payload.limit
+                        ? { limit: action.payload.limit }
+                        : {}),
+                    ...(action.payload.offset
+                        ? { offset: action.payload.offset }
+                        : {}),
+                    ...(action.payload.sort
+                        ? { sort: action.payload.sort }
+                        : {}),
+                    ...(action.payload.stores
+                        ? { stores: action.payload.stores }
+                        : {}),
+                    ...(action.payload.status
+                        ? { status: action.payload.status }
+                        : {}),
+                }),
         ])
         yield put(
             undersupplyActions.loadTableContent(getTableContent(response.data))
