@@ -357,7 +357,7 @@ export const TableSupplierContainer: React.FC = () => {
         return [
             {
                 id: 'default',
-                value: 'текущего товара',
+                value: 'текущей строки',
             },
         ]
     }
@@ -419,13 +419,13 @@ export const TableSupplierContainer: React.FC = () => {
         if (data.quantityOfShops > 1) {
             batchParameters.push({
                 id: 'shops',
-                value: 'всех магазинов',
+                value: 'всех магазинов на дату заказа',
             })
         }
         if (data.quantityOfDocuments > 1) {
             batchParameters.push({
                 id: 'allDocuments',
-                value: 'текущего товара во всех заказа',
+                value: 'текущего товара во всех заказах',
             })
         }
         setActionBatchParameters(batchParameters)

@@ -1,11 +1,11 @@
-.invoices .min-width{
+.col-invoices .min-width{
     min-width: 100px;
 }
 
-.invoices .ant-table-wrapper, .invoices .ant-spin-nested-loading, .invoices .ant-spin-container{
+.col-invoices .ant-table-wrapper, .col-invoices .ant-spin-nested-loading, .col-invoices .ant-spin-container{
     height: 100%;
 }
-.invoices .ant-table-pagination.ant-pagination {
+.col-invoices .ant-table-pagination.ant-pagination {
     margin: 0 !important;
     padding: 16px 0;
 }

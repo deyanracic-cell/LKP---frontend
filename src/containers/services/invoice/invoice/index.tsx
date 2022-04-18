@@ -22,7 +22,7 @@ export const InvoiceDataContainer: React.FC = () => {
             if (yScroll)
                 setScroll(yScroll)
         }
-    }, [stateInvoices.showInvoiceData, stateInvoices.invoiceData])
+    }, [stateInvoices.showInvoiceData, stateInvoices.invoiceData, stateInvoices.collapseRegisters])
     
     return (
         <Fragment>

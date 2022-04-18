@@ -13,10 +13,12 @@ import _ from 'lodash'
 
 export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationContainerProps> = (props) => {  
     const [form] = Form.useForm()
-    const [filterShops, setFilterShops] = useState(props.stateSchedule.availableShops)
+    
+    const stateCommon = useSelector((state: IRootState) => state.common)
+    const [filterShops, setFilterShops] = useState(stateCommon.availableShops)
 
-    const [formatsParamsValue, setFormatsParamsValue] = useState(props.stateSchedule.availableFormats.map((param) => (param.id)))
-    const [citiesParamsValue, setCitiesParamsValue] = useState(props.stateSchedule.availableCities.map((param) => (param.id)))
+    const [formatsParamsValue, setFormatsParamsValue] = useState(stateCommon.availableFormats.map((param) => (param.id)))
+    const [citiesParamsValue, setCitiesParamsValue] = useState(stateCommon.availableCities.map((param) => (param.id)))
     const [upsertLoad, setUpsertLoad] = useState(false)
     const [sending, setSending] = useState([])
     const [formChange, setFormChange] = useState(true)
@@ -51,8 +53,8 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
     }, [scheduleAvailableSendingResponse])
         
     useEffect(() => {
-        setFormatsParamsValue(props.stateSchedule.availableFormats.map((param) => (param.id)))
-    }, [props.stateSchedule.availableFormats])
+        setFormatsParamsValue(stateCommon.availableFormats.map((param) => (param.id)))
+    }, [stateCommon.availableFormats])
         
     useEffect(() => {
         if (props.needSetDefaultParams){
@@ -64,18 +66,18 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
     }, [props.needSetDefaultParams])
     
     useEffect(() => {
-        setCitiesParamsValue(props.stateSchedule.availableCities.map((param) => (param.id)))
-    }, [props.stateSchedule.availableCities])
+        setCitiesParamsValue(stateCommon.availableCities.map((param) => (param.id)))
+    }, [stateCommon.availableCities])
 
     
     useEffect(() => {
-        const tableContent: IAvailableShops[] = props.stateSchedule.availableShops.filter((element: IAvailableShops) => { 
+        const tableContent: IAvailableShops[] = stateCommon.availableShops.filter((element: IAvailableShops) => { 
             if ((citiesParamsValue.includes(element.city.id)) && (formatsParamsValue.includes(element.format.id))){
                 return element;
             } 
         })
         setFilterShops(tableContent)
-    }, [form, formatsParamsValue, citiesParamsValue, props.stateSchedule.availableShops])
+    }, [form, formatsParamsValue, citiesParamsValue, stateCommon.availableShops])
 
   
     useEffect(() => {
@@ -262,15 +264,15 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
 
     const setDefaultParameters = () => {
         form.resetFields()
-        const arrCities= props.stateSchedule.availableCities.map((param) => (param.id))
-        const arrFormats = props.stateSchedule.availableFormats.map((param) => (param.id))
+        const arrCities= stateCommon.availableCities.map((param) => (param.id))
+        const arrFormats = stateCommon.availableFormats.map((param) => (param.id))
         setCitiesParamsValue(arrCities) 
         setFormatsParamsValue(arrFormats)   
         form.setFieldsValue( 
         {
             formats: arrFormats,
             cities: arrCities,
-            shops: props.stateSchedule.availableShops.map((param) => (param.id))
+            shops: stateCommon.availableShops.map((param) => (param.id))
         })   
         setInputList([])
     }
@@ -308,6 +310,7 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
         visible={props.visible}
         setVisible={props.setVisible}
         stateSchedule={props.stateSchedule}
+        stateCommon={stateCommon}
         applyParameters={applyParameters}
         setDefaultParameters={setDefaultParameters}
         formatsParamsValue={formatsParamsValue}

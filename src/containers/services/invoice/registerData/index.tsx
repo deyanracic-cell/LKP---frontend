@@ -6,7 +6,6 @@ import { IRegisterAddBodyApi, IRegisterChgBodyApi, IRegisterItemsData, IRegister
 import { invoicesActions } from 'redux/actions/invoices'
 import { useFetch } from 'hooks'
 import {  INVOICE_REGISTER_EDIT, INVOICE_REGISTER_SAVE } from 'modules/endpoints'
-import { message } from 'antd'
 import { checkFetchResponse, openNotification } from 'modules/common'
 import { printRegisterData } from 'modules/print/register'
 import scrollIntoView from 'scroll-into-view'

@@ -41,6 +41,7 @@ export enum INVOICES_ACTIONS {
     SET_SELECTED_ROW_INVOICE_REGISTER_ITEM = 'LKP/INVOICES/SET_SELECTED_ROW_INVOICE_REGISTER_ITEM',
     ADD_SELECTED_ROW_INVOICE_REGISTER_ITEM = 'LKP/INVOICES/ADD_SELECTED_ROW_INVOICE_REGISTER_ITEM',
     DEL_SELECTED_ROW_INVOICE_REGISTER_ITEM = 'LKP/INVOICES/DEL_SELECTED_ROW_INVOICE_REGISTER_ITEM',
+    SET_COLLAPSE_REGISTERS = 'LKP/INVOICES/SET_COLLAPSE_REGISTERS',
 }    
 
 export const invoicesActions = {
@@ -222,6 +223,11 @@ export const invoicesActions = {
     delSelectedRowInvoiceRegisterItem: (payload: IRegisterItemsData) =>
         ({
             type: INVOICES_ACTIONS.DEL_SELECTED_ROW_INVOICE_REGISTER_ITEM,
+            payload,
+        } as const),
+    setCollapseRegisters: (payload: boolean) =>
+        ({
+            type: INVOICES_ACTIONS.SET_COLLAPSE_REGISTERS,
             payload,
         } as const),
 }

@@ -3,9 +3,9 @@ import './styles.css'
 import { IRegisterHeader, IRegistersProps } from 'types/invoice'
 import { Button, ConfigProvider, Space, Table, Tooltip, Typography } from 'antd'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
-import { getScrollPaginationTable } from 'modules/utils'
 import { Collapse } from 'antd';
 import { PlusCircleOutlined } from '@ant-design/icons'
+import { ReactComponent as RefreshIcon } from 'icons/refresh.svg'
 
 const { Panel } = Collapse;
 
@@ -59,15 +59,15 @@ export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
                     return errors ? <Text type="danger">Да</Text> : '' 
                 }
             },
-            {
-                title: 'Редактировать УБРАТЬ',
-                dataIndex: 'editable',
-                key: 'editable',
-                align: 'left',
-                render: (editable: boolean, record: IRegisterHeader) => {
-                    return editable ? <Text type="danger">Да</Text> : '' 
-                }
-            }
+            // {
+            //     title: 'Редактировать УБРАТЬ',
+            //     dataIndex: 'editable',
+            //     key: 'editable',
+            //     align: 'left',
+            //     render: (editable: boolean, record: IRegisterHeader) => {
+            //         return editable ? <Text type="danger">Да</Text> : '' 
+            //     }
+            // }
         ]
 
         return commonColumns
@@ -76,10 +76,28 @@ export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
     const columns = getColumns()    
 
     return (
-        <Collapse defaultActiveKey={['1']} ghost>
-            <Panel header={<Space>СПИСОК РЕЕСТРОВ
+        <Collapse defaultActiveKey={['1']} ghost
+        onChange={props.chgCollapse}
+        >
+            <Panel
+            header={<Space size={3}>СПИСОК РЕЕСТРОВ
+                <Tooltip title="Обновить список">
+                    <Button
+                        className="button-refresh"
+                        icon={<RefreshIcon />}
+                        ghost={true}
+                        shape="circle"
+                        onClick={(event)=>{
+                            // If you don't want click extra trigger collapse, you can prevent this:
+                            event.stopPropagation();
+                            props.refreshTbls();
+                        }}
+                    />
+                </Tooltip>
                 <Tooltip title="Сформировать реестр">
-                <Button className="green-plus" type="link"
+                <Button className="green-plus"
+                    ghost={true}
+                    shape="circle"
                     icon={<PlusCircleOutlined />}
                     onClick={(event)=>{
                         // If you don't want click extra trigger collapse, you can prevent this:
@@ -99,7 +117,7 @@ export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
                         bordered
                         size={"small"}
                         pagination={false}
-                        scroll={{ y: getScrollPaginationTable('registers', 'register-list').scroll}} 
+                        scroll={{ y: props.scroll}} 
                         onRow={(record, rowIndex) => {
                             return {
                             onClick: event => {props.rowOnClick(record, rowIndex as number)}, // click row

@@ -6,6 +6,7 @@ import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { IValue } from 'types';
 import { noWrapTitle } from 'modules/utils';
 import { InfoCircleOutlined } from '@ant-design/icons'
+import { ReactComponent as ArrowRightIcon } from 'icons/arrow_right.svg'
 
 export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
     const filterSearch = (input:any, record:any) => {
@@ -220,6 +221,24 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 className: 'min-width',
                 ellipsis: true,
             },
+            {
+                title: '',
+                dataIndex: 'key',
+                key: 'key',
+                align: 'left',
+                fixed: (props.createRegister || props.editRegister) ? 'right' : false,
+                render: (key: number, record: IInvoice) => {
+                    return ((props.createRegister || props.editRegister) && <a
+                    onClick={(event)=>{
+                        // If you don't want click extra trigger collapse, you can prevent this:
+                        event.stopPropagation();
+                        props.rowOnDoubleClick(record);
+                    }
+                    }>
+                        <ArrowRightIcon style={{color: 'var(--COLOR_PRIMARY_BUTTON)', height:'12px', strokeWidth: 200}}/>
+                    </a>)
+                },
+            },
         ]
 
         return commonColumns
@@ -239,6 +258,7 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 size={"small"}
                 onChange={props.handleChange}
                 pagination={{
+                    current: props.currentPage,
                     position: ['bottomRight'],                    
                     showSizeChanger: true,
                     hideOnSinglePage: true,
@@ -251,6 +271,7 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 onRow={(record, rowIndex) => {
                     return {
                       onClick: event => {props.rowOnClick(record, rowIndex as number)}, // click row
+                    //   onDoubleClick: event => {props.rowOnDoubleClick(record, rowIndex as number)}, // click row
                     }
                 }}
                 rowClassName={(record, index) =>(

@@ -49,7 +49,8 @@ const initialState: IStateInvoices = {
     editRegister: false,
     newRegisterData: [],
     selectedRowRegistersKey: '',
-    selectedRowRegisterItemsKey: ''
+    selectedRowRegisterItemsKey: '',
+    collapseRegisters: false
 }
 
 export type InitialStateType = typeof initialState
@@ -206,6 +207,11 @@ export const invoicesReducer = (
             return {
                 ...state,
                 selectedRowInvoicesForNewRegisterData: action.payload,
+            }
+        case INVOICES_ACTIONS.SET_COLLAPSE_REGISTERS:
+            return {
+                ...state,
+                collapseRegisters: action.payload,
             }
         default:
             return state

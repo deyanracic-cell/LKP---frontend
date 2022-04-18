@@ -1,8 +1,16 @@
-import { DateType } from "types"
+import { DateType, IAvailableShops } from "types"
 
 export interface ICommon {
     shops: IValue[]
     segments: IValue[]
+    availableShops: IAvailableShops[]
+    availableCities: IValue[]
+    availableFormats: IValue[]
+    filterShops: IAvailableShops[]
+    checkShops: IAvailableShops[]
+    availableProducers: IValue[]
+    availableWaresGroups: IValue[]
+    availableTempModes: IValue[]
 }
 
 export interface IValue {

@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState} from 'react'
-import { Button, Input, message, Space, Tabs} from 'antd'
-import { SearchOutlined } from '@ant-design/icons'
+import { Tabs} from 'antd'
 import {  IScheduleApplicationSendApi, IScheduleDeliveryDays, IScheduleInitialModalContent, IScheduleTableConditionsContent, ITabsScheduleDeliveryContainerProps } from 'types'
 import { TableScheduleFormContainer } from 'containers/services/scheduleDelivery/body/common'
 import { TableScheduleConditionsContainer } from 'containers/services/scheduleDelivery/body/conditions'
