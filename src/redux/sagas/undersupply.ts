@@ -52,7 +52,24 @@ function* TableContentWorker(action: TableContentActionType) {
             orderStatus: action.payload.orderStatus,
             dateFrom: action.payload.startDate,
             dateTo: action.payload.endDate,
-        })
+        },undefined,{
+            ...(action.payload.limit
+                ? { limit: action.payload.limit }
+                : {}),
+            ...(action.payload.offset
+                ? { offset: action.payload.offset }
+                : {}),
+            ...(action.payload.sort
+                ? { sort: action.payload.sort }
+                : {}),
+            ...(action.payload.stores
+                ? { stores: action.payload.stores }
+                : {}),
+            ...(action.payload.status
+                ? { status: action.payload.status }
+                : {}),
+            }
+        )
         yield put(
             undersupplyActions.loadTableContent(getTableContent(response.data))
         )
