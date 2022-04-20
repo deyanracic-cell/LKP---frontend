@@ -12,7 +12,6 @@ import {
 } from 'modules/endpoints'
 import { checkFetchResponse, openNotification } from 'modules/common'
 import { undersupplyActions } from 'redux/actions'
-import { message } from 'antd'
 import { base64ToBlob, excelMimeTypes, fileToBase64 } from 'containers/main/excel'
 
 // const excelMimeTypes = [
@@ -92,14 +91,14 @@ export const PageHeaderTableSupplierContainer: React.FC<PageHeaderTableSupplierC
             case 'excelDownload':
                 dispatch(undersupplyActions.loading(true))
                 excelDownloadPerformFetch({
-                    parameters: [
-                        props.status.id,
-                        props.currentSupplier.id,
-                        'null',
-                        'null',
-                        'null',
-                        'null',
-                    ],
+                    parameters: {
+                        orderStatus: props.status.id,
+                        supplierCode: props.currentSupplier.id,
+                        shopCode: 'null',
+                        itemCode: 'null',
+                        orderNumber: 'null',
+                        orderDate:'null',
+                    },
                 })
                 break
             default:

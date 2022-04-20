@@ -37,7 +37,7 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
         
     useEffect(() => {
         scheduleAvailableSendingPerformFetch({
-            parameters: [props.currentSupplier.id]
+            parameters: {supplierCode: props.currentSupplier.id}
           })
     }, [scheduleAvailableSendingPerformFetch, props.currentSupplier])
 
@@ -249,7 +249,6 @@ export const ModalChangeApplicationContainer: React.FC<IModalChangeApplicationCo
             }
     
             addScheduleApplicationPerformFetch({
-                parameters: [],
                 data: {
                     app: requestData,
                 },

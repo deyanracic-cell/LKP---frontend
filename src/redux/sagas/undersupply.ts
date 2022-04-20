@@ -47,12 +47,12 @@ const getTableContent = (data: IUndersupplyTableContentApi) => {
 function* TableContentWorker(action: TableContentActionType) {
     try {
         yield put(undersupplyActions.loading(true))
-        const response = yield api.fetch(UNDERSUPPLY_TABLE_CONTENT, [
-            action.payload.supplierCode,
-            action.payload.orderStatus,
-            action.payload.startDate,
-            action.payload.endDate,
-        ])
+        const response = yield api.fetch(UNDERSUPPLY_TABLE_CONTENT,{ 
+            supplierCode: action.payload.supplierCode,
+            orderStatus: action.payload.orderStatus,
+            dateFrom: action.payload.startDate,
+            dateTo: action.payload.endDate,
+        })
         yield put(
             undersupplyActions.loadTableContent(getTableContent(response.data))
         )

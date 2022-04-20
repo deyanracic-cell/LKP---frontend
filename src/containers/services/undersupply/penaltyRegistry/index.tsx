@@ -100,7 +100,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
     useEffect(() => {
         // TODO: перенести получение (помещение в редакс) сегментов во что-нибудь "общее"
         dispatch(commonActions.getSegments())
-        paymentOptionsPerformFetch({ parameters: [] })
+        paymentOptionsPerformFetch()
     }, [])
 
     useEffect(() => {
@@ -185,11 +185,11 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
         if (user.currentSupplier.id !== '') {
             setLoading(true)
             penaltyRegistryPerformFetch({
-                parameters: [
-                    user.currentSupplier.id,
-                    period.startDate.dateString,
-                    period.endDate.dateString,
-                ],
+                parameters: {
+                    supplierCode: user.currentSupplier.id,
+                    periodStart: period.startDate.dateString,
+                    periodEnd: period.endDate.dateString,
+                },
             })
         } else {
             setTableContent([])

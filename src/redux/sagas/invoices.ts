@@ -36,7 +36,7 @@ const getTableContent = (element:IInvoiceApi) => {
 }
 
 const getInvoiceData = (payload: any) => {
-    return api.fetch(INVOICE_INVOICE, [payload])
+    return api.fetch(INVOICE_INVOICE, {id: payload})
 }
 
 function* GetInvoiceData(action: InvoicesActionsType) {
@@ -93,7 +93,7 @@ const getTableRegistersHeaderContent = (element:IRegisterDataApi) => {
 }
 
 const getRegisterData = (payload: any) => {
-    return api.fetch(INVOICE_REGISTER, [payload])
+    return api.fetch(INVOICE_REGISTER, {id: payload})
 }
 
 function* GetRegisterData(action: InvoicesActionsType) {

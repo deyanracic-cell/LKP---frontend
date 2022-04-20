@@ -32,7 +32,7 @@ export const BannersContainer: React.FC = () => {
     } as IBannerProps
 
     useEffect(() => {
-        bannersPFetch(undefined)
+        bannersPFetch()
     }, [bannersPFetch])
 
     return <Banner {...bannerProps} />

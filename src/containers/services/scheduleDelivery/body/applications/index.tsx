@@ -115,7 +115,7 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
     useEffect(() => {
         scheduleApplicationsStatusPerformFetch()
         scheduleApplicationsFromPerformFetch({
-            parameters: [props.user.currentSupplier.id],
+            parameters: {supplierCode: props.user.currentSupplier.id},
         })
     }, [
         scheduleApplicationsStatusPerformFetch,
@@ -183,12 +183,11 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
         if (props.sdApplicationIdUpdateTbl !== '') {
             setLoading(true)
             scheduleApplicationDataPerformFetch({
-                parameters: [
-                    props.currentSupplier.id,
-                    //@ts-ignore
-                    props.user.uuid,
-                    props.sdApplicationIdUpdateTbl,
-                ],
+                parameters: {
+                    supplierCode: props.currentSupplier.id,
+                    userUuid: props.user.uuid,
+                    sdApplicationId: props.sdApplicationIdUpdateTbl,
+                },
             })
             props.setSdApplicationIdUpdateTbl('')
         }
@@ -252,7 +251,7 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
         setLoading(true)
         setComment(comment)
         scheduleApplicationEditDataPerformFetch({
-            parameters: [sdApplicationId],
+            parameters: {sdApplicationId: sdApplicationId},
         })
         props.setTitle('Редактирование заявки №' + applicationNumber)
         props.setVisibleModalChg(true)
@@ -272,7 +271,7 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
         // setModalStatusTeg(statusTag)
         setVisibleModalInfo(true)
         scheduleApplicationInfoDataPerformFetch({
-            parameters: [sdApplicationId],
+            parameters: {sdApplicationId: sdApplicationId},
         })
     }
 
@@ -610,17 +609,17 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
         ) {
             setLoading(true)
             scheduleApplicationsPerformFetch({
-                parameters: [
-                    props.user.currentSupplier.id,
-                    props.user.uuid,
-                    newStartDate.moment.format('DD.MM.YYYY'),
-                    newEndDate.moment.format('DD.MM.YYYY'),
-                    stateCommon.checkShops.length !== stateCommon.availableShops.length ? stateCommon.checkShops
+                parameters: {
+                    supplierCode: props.user.currentSupplier.id,
+                    userUuid: props.user.uuid,
+                    dateFrom: newStartDate.moment.format('DD.MM.YYYY'),
+                    dateTo: newEndDate.moment.format('DD.MM.YYYY'),
+                    shops: stateCommon.checkShops.length !== stateCommon.availableShops.length ? stateCommon.checkShops
                         .map((param) => param.id)
                         .join(',') : 'None',
-                    statusParamsValue,
-                    fromParamsValue,
-                ],
+                    status: statusParamsValue,
+                    from: fromParamsValue,
+                },
             })
         }
     }
@@ -758,7 +757,6 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
             }
 
             chgApprovalScheduleApplicationPerformFetch({
-                parameters: [],
                 data: {
                     app: data,
                 },
@@ -802,7 +800,6 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
     const deleteSheduleApplication = (sdApplicationId: string) => {
         setLoading(true)
         deleteScheduleApplicationPerformFetch({
-            parameters: [],
             data: {
                 app: {
                     sdApplicationId: sdApplicationId,

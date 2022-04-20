@@ -7,7 +7,6 @@ import {
 } from 'redux/actions'
 import { IAuth, ILogin, IUser, ICheckLogin, ISendSms, IConfirmSms, IUnAuthUser } from 'types'
 import * as _ from 'lodash'
-import { message } from 'antd'
 import api from 'modules/api'
 import { AUTH_LOGIN, AUTH_LOGOUT, AUTH_REFRESH_TOKEN, AUTH_CHECK_FORM, AUTH_SEND_SMS, AUTH_CONFIRM_SMS, AUTH_SEND_LEGITIMACY } from 'modules/endpoints'
 import { lsDeleteToken, lsSaveToken } from 'modules/local_storage/token'
@@ -45,33 +44,33 @@ const userSendSms = (payload: ISendSms) => {
 
 
 const signIn = (payload: ILogin) => {
-    return api.fetch(AUTH_LOGIN, [], user(payload))
+    return api.fetch(AUTH_LOGIN, {}, user(payload))
 }
 
 const checkLogin = (payload: ICheckLogin) => {
-    return api.fetch(AUTH_CHECK_FORM, [payload.login])
+    return api.fetch(AUTH_CHECK_FORM, {login: payload.login})
 }
 
 const sendSms = (payload: ISendSms) => {
-    return api.fetch(AUTH_SEND_SMS, [], userSendSms(payload))
+    return api.fetch(AUTH_SEND_SMS, {}, userSendSms(payload))
 }
 
 const confirmSms = (payload: IConfirmSms) => {
-    return api.fetch(AUTH_CONFIRM_SMS,[], userSms(payload))
+    return api.fetch(AUTH_CONFIRM_SMS, {}, userSms(payload))
 }
 
 const logout = () => {
-    return api.fetch(AUTH_LOGOUT, undefined)
+    return api.fetch(AUTH_LOGOUT, {})
 }
 
 function refreshToken(payload: string) {
-    return api.fetchWithoutAuth(AUTH_REFRESH_TOKEN, [], {
+    return api.fetchWithoutAuth(AUTH_REFRESH_TOKEN, {}, {
         refreshToken: payload,
     })
 }
 
 const sendLegitimacy = (payload: []) => {
-    return api.fetch(AUTH_SEND_LEGITIMACY, [], userLegitimacy(payload))
+    return api.fetch(AUTH_SEND_LEGITIMACY, {}, userLegitimacy(payload))
 }
 
 function* setAuthWorker(action: AuthActionsType) {

@@ -372,15 +372,15 @@ export const TableSupplierContainer: React.FC = () => {
 
     const handleActionOnClick = (row: IUndersupplyTableItem, type: string) => {
         batchParametersPerformFetch({
-            parameters: [
-                row.orderNumber,
-                row.orderDate,
-                row.code,
-                status.id,
-                row.receiptDatePlan,
-                period.startDate.dateString,
-                period.endDate.dateString,
-            ],
+            parameters: {
+                orderNumber: row.orderNumber,
+                orderDate: row.orderDate,
+                productCode: row.code,
+                orderStatus: status.id,
+                receiptDate: row.receiptDatePlan,
+                periodStart: period.startDate.dateString,
+                periodEnd: period.endDate.dateString,
+            },
         })
         setActionType(type)
         setActionVisible(true)

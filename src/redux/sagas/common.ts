@@ -8,19 +8,19 @@ import { IRootState } from 'redux/reducers/state'
 const getCommon = (state: IRootState) => state.common;
 
 const getAvailableShops = (payload: ISupplier) => {
-    return api.fetch(AVAILABLE_SHOPS, [payload.id])
+    return api.fetch(AVAILABLE_SHOPS, {supplierCode: payload.id})
 }
 
 const getAvailableProducers = (payload: ISupplier) => {
-    return api.fetch(AVAILABLE_PRODUCERS, [payload.id])
+    return api.fetch(AVAILABLE_PRODUCERS, {supplierCode: payload.id})
 }
 
 const getAvailableTempModes = (payload: ISupplier) => {
-    return api.fetch(AVAILABLE_TEMP_MODES, [payload.id])
+    return api.fetch(AVAILABLE_TEMP_MODES, {supplierCode: payload.id})
 }
 
 const getAvailableWaresGroups = (payload: ISupplier) => {
-    return api.fetch(AVAILABLE_WARES_GROUPS, [payload.id])
+    return api.fetch(AVAILABLE_WARES_GROUPS, {supplierCode: payload.id})
 }
 
 const getAvailableCitiesContent = (data: IAvailableShops[]) => {

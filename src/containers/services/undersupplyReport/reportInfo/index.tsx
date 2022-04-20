@@ -4,7 +4,7 @@ import { IRootState } from 'redux/reducers/state'
 import { UNDERSUPPLY_REPORT } from 'modules/endpoints'
 import {PageHeaderReportSupplierForm} from 'components/services/undersupplyReport/pageHeader'
 import {UndersupplyInfoForm} from 'components/services/undersupplyReport/reportInfo'
-import { objToQueryString, useFetch } from 'hooks'
+import { useFetch } from 'hooks'
 import {DateType} from 'types'
 import { emptyDate } from 'modules/undersupply'
 import { checkFetchResponse, openNotification } from 'modules/common'
@@ -91,17 +91,16 @@ export const UndersupplyReportContainer: React.FC = () => {
         else {
             //@ts-ignore
             gridRef.current.api.showLoadingOverlay();
-            const formValues = form.getFieldsValue(['shops', 'producers', 'segments'])
-            const params = {
-                            dateFrom: newStartDate.moment.format('YYYY-MM-DD'),
-                            dateTo: newEndDate.moment.format('YYYY-MM-DD'),
-                            stores: formValues.shops,
-                            manufacturers: formValues.producers,
-                            segments: formValues.segments,
-                        }            
-            const queryString = objToQueryString(params)
+            const formValues = form.getFieldsValue(['shops', 'producers', 'segments'])            
             undersupplyInformationPerformFetch({
-                parameters: [currentSupplier.id + '?'+queryString],
+                parameters: {supplierCode: currentSupplier.id},
+                query: {
+                    dateFrom: newStartDate.moment.format('YYYY-MM-DD'),
+                    dateTo: newEndDate.moment.format('YYYY-MM-DD'),
+                    stores: formValues.shops,
+                    manufacturers: formValues.producers,
+                    segments: formValues.segments,
+                }
             })
         } 
     },[currentSupplier.id, form, newEndDate.moment, newStartDate, undersupplyInformationPerformFetch])

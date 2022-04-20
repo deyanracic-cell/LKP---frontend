@@ -115,7 +115,7 @@ export const TabsScheduleDeliveryContainer: React.FC<ITabsScheduleDeliveryContai
 
     const sendSheduleApplication = (sdApplicationId: string) => {
         sendScheduleApplicationPerformFetch({
-            parameters: [],
+            parameters: {},
             data: {
                 app: {
                     sdApplicationId: sdApplicationId,

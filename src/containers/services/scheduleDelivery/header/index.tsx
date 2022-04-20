@@ -1,4 +1,3 @@
-import { message } from 'antd'
 import {PageHeaderScheduleDeliveryForm} from 'components/services/scheduleDelivery/header'
 import { useFetch } from 'hooks'
 import { checkFetchResponse, openNotification } from 'modules/common'
@@ -67,24 +66,23 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<IPageHeaderScheduleDe
             case 'schedule':
                 dispatch(scheduleDeliveryActions.loading(true))        
                 excelScheduleDownloadPerformFetch({
-                    parameters: [
-                        props.currentSupplier.id,
-                        props.period.startDate.moment.format('DD.MM.YYYY'),
-                        props.period.endDate.moment.format('DD.MM.YYYY'),
-                        props.stateCommon.checkShops.length !== props.stateCommon.availableShops.length ? 
+                    parameters: {
+                        supplierCode: props.currentSupplier.id,
+                        dateFrom: props.period.startDate.moment.format('DD.MM.YYYY'),
+                        dateTo: props.period.endDate.moment.format('DD.MM.YYYY'),
+                        shops: props.stateCommon.checkShops.length !== props.stateCommon.availableShops.length ? 
                         props.stateCommon.checkShops.map((param) => (param.id)).join(',') : 'None'    
-                        
-                    ],
+                    },
                 })
                 break
             case 'conditions':       
                 dispatch(scheduleDeliveryActions.loading(true)) 
                 excelConditionsDownloadPerformFetch({
-                    parameters: [
-                        props.currentSupplier.id,
-                        props.stateCommon.checkShops.length !== props.stateCommon.availableShops.length ? 
+                    parameters: {
+                        supplierCode: props.currentSupplier.id,
+                        shops: props.stateCommon.checkShops.length !== props.stateCommon.availableShops.length ? 
                         props.stateCommon.checkShops.map((param) => (param.id)).join(',') : 'None'                        
-                    ],
+                    },
                 })
                 break
             default:

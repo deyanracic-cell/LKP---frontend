@@ -51,7 +51,7 @@ export const ScheduleApplicationsInfoContainer: React.FC = () => {
         if (user.currentSupplier.id !== '') {
             setLoading(true)
             applicationInformationPerformFetch({
-                parameters: [user.currentSupplier.id],
+                parameters: {supplierCode: user.currentSupplier.id},
             })
         } else setApplicationInfo(applicationInfoDefault)
     }

@@ -38,7 +38,7 @@ export const TableScheduleConditionsContainer: React.FC<ITableScheduleCondContai
             const checkShops = stateCommon.checkShops.length !== stateCommon.availableShops.length ? 
             stateCommon.checkShops.map((param) => (param.id)).join(',') : 'None'
             scheduleConditionsPerformFetch({
-                parameters: [props.user.currentSupplier.id, checkShops],
+                parameters: {supplierCode: props.user.currentSupplier.id, shops: checkShops},
             })
         }
     }

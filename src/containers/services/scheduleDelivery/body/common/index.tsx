@@ -50,12 +50,12 @@ export const TableScheduleFormContainer: React.FC<ITableScheduleFormContainerPro
         ) {
             setLoadingComm(true)
             scheduleCommPerformFetch({
-                parameters: [
-                    props.user.currentSupplier.id,
-                    props.period.startDate.moment.format('DD.MM.YYYY'),
-                    props.period.endDate.moment.format('DD.MM.YYYY'),
-                    stateCommon.checkShops.length !== stateCommon.availableShops.length ? stateCommon.checkShops.map((param) => param.id).join(',') : 'None',
-                ],
+                parameters: {
+                    supplierCode: props.user.currentSupplier.id,
+                    dateFrom: props.period.startDate.moment.format('DD.MM.YYYY'),
+                    dateTo: props.period.endDate.moment.format('DD.MM.YYYY'),
+                    shops: stateCommon.checkShops.length !== stateCommon.availableShops.length ? stateCommon.checkShops.map((param) => param.id).join(',') : 'None',
+                },
             })
         }
     }

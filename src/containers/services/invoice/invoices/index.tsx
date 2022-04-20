@@ -3,7 +3,7 @@ import { IInvoice, IInvoiceApi, IInvoicesApi, IInvoicesFiltersApi, IInvoicesFilt
 import React, { useState, useEffect, useCallback } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
-import { objToQueryString, useFetch } from 'hooks'
+import { useFetch } from 'hooks'
 import { INVOICE_INVOICES, INVOICE_INVOICES_FILTERS } from 'modules/endpoints'
 import { checkFetchResponse, openNotification } from 'modules/common'
 import { invoicesActions } from 'redux/actions/invoices'
@@ -99,14 +99,14 @@ export const InvoicesContainer: React.FC = () => {
 
     const refreshTableInvoices = () => {
         dispatch(invoicesActions.setInvoicesFiltersLoading(true))
-        const queryParams: IInvoicesFiltersQueryApi = {
+        const queryParams = {
             supplierId: currentSupplier.id,
             dateFrom: stateInvoices.period.startDate.moment.format("YYYY-MM-DD"),
             dateTo: stateInvoices.period.endDate.moment.format("YYYY-MM-DD"),
             error: stateInvoices.errorsChk,
-        }
+        } as IInvoicesFiltersQueryApi
         invoicesFiltersPerformFetch({
-            parameters: ['/?'+objToQueryString(queryParams)]
+            query: queryParams
         })
 
         const page = refreshPageSizeScroll().pageSize
@@ -119,7 +119,7 @@ export const InvoicesContainer: React.FC = () => {
     const refreshTablePageInvoices = useCallback((offset:any, limit:any, params: {filters: IInvoicesTableFilters | null, order: {field:string, dir: string} | null} | false) => {
         if (currentSupplier.id !== '') {
             setLoading(true)
-            const query: IInvoicesQueryApi = {
+            const query = {
                 supplierId: currentSupplier.id,
                 dateFrom: stateInvoices.period.startDate.moment.format("YYYY-MM-DD"),
                 dateTo: stateInvoices.period.endDate.moment.format("YYYY-MM-DD"),
@@ -134,10 +134,9 @@ export const InvoicesContainer: React.FC = () => {
                 storages: (params && params.filters && params.filters.storage ? params.filters.storage.join(',') : ''),
                 errors: (params && params.filters && params.filters.errors ? params.filters.errors.join(',') : ''),
                 statuses: (params && params.filters && params.filters.status ? params.filters.status.join(',') : ''),
-            };
-            const queryString = objToQueryString(query)
+            } as IInvoicesQueryApi;
             invoicesPerformFetch({
-                parameters: ['/?'+queryString]
+                query: query
             })
         }
     },[currentSupplier.id, invoicesPerformFetch, stateInvoices.errorsChk, stateInvoices.period.endDate.moment, stateInvoices.period.startDate.moment])

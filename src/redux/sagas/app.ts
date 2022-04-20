@@ -1,6 +1,5 @@
 import { call, delay, put, takeLatest } from "redux-saga/effects"
 import { authActions, APP_ACTIONS, appActions } from "redux/actions"
-import { message } from "antd"
 import { lsToken } from "modules/local_storage/token";
 import { openNotification } from "modules/common";
 

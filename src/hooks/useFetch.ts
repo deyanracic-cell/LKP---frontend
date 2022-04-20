@@ -4,10 +4,6 @@ import { useDispatch, useSelector, shallowEqual } from 'react-redux'
 import { apiActions } from 'redux/actions'
 import { selectApiState } from 'selectors'
 
-type FetchParametersType = {
-    parameters?: (string | number)[]
-    data?: any
-}
 export function objToQueryString(obj: any) {
     const keyValuePairs = [];
     for (const key in obj) {
@@ -16,6 +12,11 @@ export function objToQueryString(obj: any) {
     return keyValuePairs.join('&');
   }
 
+type FetchParametersType = {
+    parameters?: { [key: string]: any; }
+    query?: { [key: string]: any; }
+    data?: any
+}
 export const useFetch = (endpoint: string) => {
     const dispatch = useDispatch()
     const apiState = useSelector(selectApiState, shallowEqual)
@@ -31,24 +32,6 @@ export const useFetch = (endpoint: string) => {
         () => apiState[camelCase(endpoint)],
         [apiState, endpoint]
     )
-
-    // console.log({ response, performFetch })
-
-    // endpoint = endpoint.substring(1)
-    // console.log(endpoint)
-
-    // const performFetch1 = useCallback(
-    //     (data: FetchParametersType = {}) => {
-    //         dispatch(apiActions.fetch(endpoint, data))
-    //     },
-    //     [endpoint, dispatch]
-    // )
-
-    // const response1 = useMemo(
-    //     () => apiState[camelCase(endpoint)],
-    //     [apiState, endpoint]
-    // )
-    // console.log({ response1, performFetch1 })
 
     return { response, performFetch }
 }
