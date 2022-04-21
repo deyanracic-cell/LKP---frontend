@@ -31,7 +31,13 @@ export type UndersupplyTableContentParametersType = {
     limit?: string | null
     sort?: string | null
     stores?: string | null
-    status?: string | null
+    manufacturer?: string | null
+    // status?: string | null
+    orderNumber?: string | null
+    ttnNumber?: string | null
+    code?: string | null
+    name?: string | null
+
 }
 
 export type IUndersupplyTableItem = {
@@ -111,17 +117,7 @@ export type OrderStatusChangeType = {
 
 export type TableContentActionType = {
     type: string
-    payload: {
-        supplierCode: string
-        orderStatus: string
-        startDate: string
-        endDate: string
-        offset: string
-        limit: string
-        sort: string
-        stores: string
-        status: string
-    }
+    payload: UndersupplyTableContentParametersType
 }
 
 export type SetStatusActionType = {
@@ -137,18 +133,17 @@ export type SetPeriodActionType = {
 export type TableSupplierFormPropsType = {
     tableContent: IUndersupplyTableContent
     actionComposition: string[]
-    handleSearch: (
-        selectedKeys: string[],
-        confirm: () => void,
-        dataIndex: string
-    ) => void
-    handleReset: (clearFilters: () => void) => void
     handleActionOnClick: (row: IUndersupplyTableItem, type: string) => void
     totalPages: number
     handleChange: (pagination: any, filters: any, sorter: any) => void
     pageSize: number
     setPageSize: (pageSize: number) => void
     sortInfo: null | any
+    scroll: number
+    currentPage: number
+    filteredValue: null|IUndersupplyTableFilters
+    shops: IValue[]
+    availableProducers: IValue[]
 }
 
 export type UserActionContainerPropsType = {
@@ -380,8 +375,13 @@ export type UndersupplyInfoFormPropsType = {
 }
 
 export interface IUndersupplyTableFilters {
-    store: string[] | null
-    status: string[] | null
+    shop: string[] | null
+    manufacturer: string[] | null
+    // status: string[] | null
+    orderNumber: string | null
+    ttnNumber: string | null
+    code: string | null
+    name: string | null
 }
 
 export interface IParamsUndersupplyReportFormProps {

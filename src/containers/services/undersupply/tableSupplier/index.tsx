@@ -22,7 +22,6 @@ import { useDispatch, useSelector } from 'react-redux'
 import { useFetch } from 'hooks'
 import {
     checkFetchResponse,
-    objToQueryString,
     openNotification,
 } from 'modules/common'
 import { PageHeaderTableSupplierContainer } from '../pageHeaderTableSupplier'
@@ -40,6 +39,7 @@ export const TableSupplierContainer: React.FC = () => {
     )
     const user = useSelector((state: IRootState) => state.user)
     const shops = useSelector((state: IRootState) => state.common.shops)
+    const availableProducers = useSelector((state: IRootState) => state.common.availableProducers)
     const tableContent = useSelector(
         (state: IRootState) => state.undersupply.tableContent
     )
@@ -59,10 +59,10 @@ export const TableSupplierContainer: React.FC = () => {
     const [rowProps, setRowProps] = useState({} as IUndersupplyTableItem)
 
     const [actionComposition, setActionComposition] = useState([] as string[])
-    const [searchText, setSearchText] = useState('')
-    const [searchedColumn, setSearchedColumn] = useState('')
+    const [scroll, setScroll] = useState(10)
     const [totalPages, setTotalPages] = useState(1)
     const [pageSize, setPageSize] = useState(10)
+    const [currentPage, setCurrentPage] = useState(1);
     const [filteredValue, setFilteredValue] = useState(
         null as null | IUndersupplyTableFilters
     )
@@ -132,6 +132,38 @@ export const TableSupplierContainer: React.FC = () => {
     //         stateUndersupply.period.startDate.moment,
     //     ]
     // )
+    const getOrderParams = useCallback((sorter: any) => {
+        let order = null
+        if (sorter && sorter.hasOwnProperty('column') && sorter.order) {
+            order ={
+                field: sorter.field,
+                dir: sorter.order === 'ascend' ? 'asc' : 'desc',
+            }
+        }
+        return order
+    },[])
+    const dispatchGetTableContent = useCallback((limit: number, offset: number, 
+        params: {filters: IUndersupplyTableFilters | null, order: { field: string; dir: string } | null}) => {
+        dispatch(
+            undersupplyActions.getTableContent({
+                supplierCode: currentSupplier.id,
+                orderStatus: status.id,
+                startDate: period.startDate.dateString,
+                endDate: period.endDate.dateString,
+                limit: limit.toString(),
+                offset: offset.toString(),
+                sort: (params.order ? params.order.field+'+'+params.order.dir : ''),
+                // stores:'',
+                stores: (params.filters && params.filters.shop ? params.filters.shop.join(',') : ''),
+                manufacturer: (params.filters && params.filters.manufacturer ? params.filters.manufacturer.join(',') : ''),
+                orderNumber: (params.filters && params.filters.orderNumber ? params.filters.orderNumber : ''),
+                ttnNumber: (params.filters && params.filters.ttnNumber ? params.filters.ttnNumber : ''),
+                code: (params.filters && params.filters.code ? params.filters.code : ''),
+                name: (params.filters && params.filters.name ? params.filters.name : ''),
+                // status: '',
+            })
+        )
+    },[currentSupplier.id, dispatch, period.endDate.dateString, period.startDate.dateString, status.id])
 
     const handleChange = (
         pagination: any,
@@ -141,45 +173,19 @@ export const TableSupplierContainer: React.FC = () => {
         const offset =
             pagination.current * pagination.pageSize - pagination.pageSize
         const limit = pagination.pageSize as number
+        setCurrentPage(pagination.current)
         setFilteredValue(filters)
         setSortInfo(sorter)
         const params = {
             filters: filters,
-            order: null as { field: string; dir: string } | null,
+            order: getOrderParams(sorter) as { field: string; dir: string } | null,
         }
 
-        if (sorter.hasOwnProperty('column')) {
-            params.order = {
-                field: sorter.field,
-                dir: sorter.order === 'ascend' ? 'asc' : 'desc',
-            }
-        }
         setPageSize(limit)
-        dispatch(
-            undersupplyActions.getTableContent({
-                supplierCode: currentSupplier.id,
-                orderStatus: status.id,
-                startDate: period.startDate.dateString,
-                endDate: period.endDate.dateString,
-                limit: limit.toString(),
-                offset: offset.toString(),
-                sort: '',
-                stores: '',
-                status: '',
-            })
-        )
-        // refreshTableContent(offset, limit, params)
-        //refreshTablePageUndersupply(offset, limit, params)
+        dispatchGetTableContent(limit, offset, params)
     }
 
     useEffect(() => {
-        // let pagePagination = getScrollPaginationTable(
-        //     'a-content',
-        //     'undersupply-table'
-        // ).pagination
-        // if (pagePagination) {
-        //     setPageSize(pagePagination)
-        // }
         setTotalPages(tableContent.totalCount)
     }, [tableContent])
 
@@ -196,9 +202,9 @@ export const TableSupplierContainer: React.FC = () => {
     }, [])
 
     const refreshPageSizeScroll = useCallback(() => {
-        const divCom = document.getElementsByClassName('col-invoices')[0]
+        const divCom = document.getElementsByClassName('div-table-undersupply')[0]
 
-        const divTbl = document.getElementById('invoice-table')
+        const divTbl = document.getElementById('undersupply-table')
 
         let yDivComm = 0
 
@@ -232,13 +238,24 @@ export const TableSupplierContainer: React.FC = () => {
         }
 
         const heightScroll = yDivComm - tHeaderBottom - yDivPag - 5
-        const page = Math.floor(heightScroll / 39)
-
+        const page = Math.floor(heightScroll / 59)
+        setPageSize(page)
+        setScroll(heightScroll)
         return { pageSize: page, scroll: heightScroll }
     }, [])
 
     useEffect(() => {
+        if (currentSupplier.id !== '' && status.id !== '') {
+            refreshTableContent()
+        }
+    }, [currentSupplier.id, status.id, period])
+
+
+    const refreshTableContent = useCallback(() => {
+        
         const pageSizeScroll = refreshPageSizeScroll()
+        setSortInfo(null)
+        setCurrentPage(1)
 
         dispatch(
             undersupplyActions.getTableContent({
@@ -247,77 +264,11 @@ export const TableSupplierContainer: React.FC = () => {
                 startDate: period.startDate.dateString,
                 endDate: period.endDate.dateString,
                 limit: pageSizeScroll.pageSize.toString(),
+                offset: '0'
             })
         )
-        // setPageSize(pageSizeScroll.pageSize)
-        // setScroll(pageSizeScroll.scroll)
-        // refreshTableContent()
-    }, [currentSupplier.id, status.id, period])
+    },[currentSupplier.id, dispatch, period.endDate.dateString, period.startDate.dateString, refreshPageSizeScroll, status.id])
 
-    // const refreshTableContent = () => {
-    //     if (currentSupplier.id !== '' && status.id !== '') {
-    //         dispatch(
-    //             undersupplyActions.getTableContent({
-    //                 supplierCode: currentSupplier.id,
-    //                 orderStatus: status.id,
-    //                 startDate: period.startDate.dateString,
-    //                 endDate: period.endDate.dateString,
-    //             })
-    //         )
-    //     }
-    // }
-
-    const refreshTableContent_temp = () => {}
-
-    // const refreshTableContent = useCallback(
-    //     (
-    //         offset: any,
-    //         limit: any,
-    //         params:
-    //             | {
-    //                   filters: IUndersupplyTableFilters
-    //                   order: { field: string; dir: string } | null
-    //               }
-    //             | false
-    //     ) => {
-    //         if (currentSupplier.id !== '') {
-    //             const query: IUndersupplyTableQueryApi = {
-    //                 supplierId: currentSupplier.id,
-    //                 dateFrom:
-    //                     stateUndersupply.period.startDate.moment.format(
-    //                         'YYYY-MM-DD'
-    //                     ),
-    //                 dateTo: stateUndersupply.period.endDate.moment.format(
-    //                     'YYYY-MM-DD'
-    //                 ),
-    //                 offset: offset,
-    //                 limit: limit,
-    //                 sort:
-    //                     params && params.order
-    //                         ? params.order.field + '+' + params.order.dir
-    //                         : '',
-    //                 stores:
-    //                     params && params.filters && params.filters.store
-    //                         ? params.filters.store.join(',')
-    //                         : '',
-    //                 status:
-    //                     params && params.filters && params.filters.status
-    //                         ? params.filters.status.join(',')
-    //                         : '',
-    //             }
-    //             const queryString = objToQueryString(query)
-    //             undersupplyPerformFetch({
-    //                 parameters: ['/?' + queryString],
-    //             })
-    //         }
-    //     },
-    //     [
-    //         currentSupplier.id,
-    //         undersupplyPerformFetch,
-    //         stateUndersupply.period.endDate.moment,
-    //         stateUndersupply.period.startDate.moment,
-    //     ]
-    // )
 
     useEffect(() => {
         if (status.id === 'arrivalExpected') {
@@ -350,7 +301,7 @@ export const TableSupplierContainer: React.FC = () => {
         }
         if (checkResult.data === undefined) return
         changeOrderStatus()
-        dispatch(undersupplyActions.loading(false))
+        // dispatch(undersupplyActions.loading(false))
     }, [changeOrderStatusResponse])
 
     function defaultBatchParameters() {
@@ -362,50 +313,56 @@ export const TableSupplierContainer: React.FC = () => {
         ]
     }
 
-    const changeOrderStatus = () => {
-        if (batchParameter === 'default') {
-            const newTableContent = tableContent.orders.filter(
-                (el: IUndersupplyTableItem) => el.key !== rowProps.key
-            )
-            dispatch(
-                undersupplyActions.loadTableContent({
-                    orders: newTableContent,
-                    totalCount: tableContent.totalCount,
-                })
-            )
-        } else if (batchParameter === 'document') {
-            const newTableContent = tableContent.orders.filter(
-                (el: IUndersupplyTableItem) =>
-                    !(
-                        el.orderNumber === rowProps.orderNumber &&
-                        el.orderDate === rowProps.orderDate
-                    )
-            )
-            dispatch(
-                undersupplyActions.loadTableContent({
-                    orders: newTableContent,
-                    totalCount: tableContent.totalCount,
-                })
-            )
-        } else if (
-            batchParameter === 'shops' ||
-            batchParameter === 'allDocuments'
-        ) {
-            const newTableContent = tableContent.orders.filter(
-                (el: IUndersupplyTableItem) =>
-                    !(
-                        el.code === rowProps.code &&
-                        el.receiptDatePlan === rowProps.receiptDatePlan
-                    )
-            )
-            dispatch(
-                undersupplyActions.loadTableContent({
-                    orders: newTableContent,
-                    totalCount: tableContent.totalCount,
-                })
-            )
+    const changeOrderStatus = useCallback(() => {
+        const params = {
+            filters: filteredValue,
+            order: getOrderParams(sortInfo) as { field: string; dir: string } | null,
         }
-    }
+        dispatchGetTableContent(pageSize, currentPage*pageSize-pageSize, params)
+        
+        // if (batchParameter === 'default') {
+        //     const newTableContent = tableContent.orders.filter(
+        //         (el: IUndersupplyTableItem) => el.key !== rowProps.key
+        //     )
+        //     dispatch(
+        //         undersupplyActions.loadTableContent({
+        //             orders: newTableContent,
+        //             totalCount: tableContent.totalCount,
+        //         })
+        //     )
+        // } else if (batchParameter === 'document') {
+        //     const newTableContent = tableContent.orders.filter(
+        //         (el: IUndersupplyTableItem) =>
+        //             !(
+        //                 el.orderNumber === rowProps.orderNumber &&
+        //                 el.orderDate === rowProps.orderDate
+        //             )
+        //     )
+        //     dispatch(
+        //         undersupplyActions.loadTableContent({
+        //             orders: newTableContent,
+        //             totalCount: tableContent.totalCount,
+        //         })
+        //     )
+        // } else if (
+        //     batchParameter === 'shops' ||
+        //     batchParameter === 'allDocuments'
+        // ) {
+        //     const newTableContent = tableContent.orders.filter(
+        //         (el: IUndersupplyTableItem) =>
+        //             !(
+        //                 el.code === rowProps.code &&
+        //                 el.receiptDatePlan === rowProps.receiptDatePlan
+        //             )
+        //     )
+        //     dispatch(
+        //         undersupplyActions.loadTableContent({
+        //             orders: newTableContent,
+        //             totalCount: tableContent.totalCount,
+        //         })
+        //     )
+        // }
+    },[currentPage, dispatchGetTableContent, filteredValue, getOrderParams, pageSize, sortInfo])
 
     const getBatchParameters = (data: BatchParametersApiType | undefined) => {
         let batchParameters = defaultBatchParameters()
@@ -575,21 +532,6 @@ export const TableSupplierContainer: React.FC = () => {
         })
     }
 
-    const handleSearch = (
-        selectedKeys: string[],
-        confirm: () => void,
-        dataIndex: string
-    ) => {
-        confirm()
-        setSearchText(selectedKeys[0])
-        setSearchedColumn(dataIndex)
-    }
-
-    const handleReset = (clearFilters: () => void) => {
-        clearFilters()
-        setSearchText('')
-    }
-
     const handleActionOnClick = (row: IUndersupplyTableItem, type: string) => {
         batchParametersPerformFetch({
             parameters: {
@@ -616,7 +558,7 @@ export const TableSupplierContainer: React.FC = () => {
                 >
                     <PageHeaderTableSupplierContainer
                         setParametersVisible={setParametersVisible}
-                        refreshTableContent={refreshTableContent_temp}
+                        refreshTableContent={refreshTableContent}
                         currentSupplier={currentSupplier}
                         status={status}
                         period={period}
@@ -628,18 +570,22 @@ export const TableSupplierContainer: React.FC = () => {
                         status={status}
                         period={period}
                     />
+                    <div className="div-table-undersupply" style={{maxHeight: 'var(--CONTENT_WITHOUT_HEAD_HEIGHT)', height: 'var(--CONTENT_WITHOUT_HEAD_HEIGHT)'}}>
                     <TableSupplierForm
                         tableContent={tableContent}
                         actionComposition={actionComposition}
-                        handleSearch={handleSearch}
-                        handleReset={handleReset}
                         handleActionOnClick={handleActionOnClick}
                         totalPages={totalPages}
-                        handleChange={handleChange}
                         pageSize={pageSize}
+                        currentPage={currentPage}
+                        handleChange={handleChange}
                         setPageSize={setPageSize}
                         sortInfo={sortInfo}
-                    />
+                        scroll={scroll}
+                        filteredValue={filteredValue}
+                        availableProducers={availableProducers}
+                        shops={shops}
+                    /></div>
                 </div>
                 <UserActionContainer
                     actionVisible={actionVisible}

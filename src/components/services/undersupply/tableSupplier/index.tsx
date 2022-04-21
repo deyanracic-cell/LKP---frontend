@@ -1,8 +1,8 @@
 import React, { Fragment } from 'react'
 import 'antd/dist/antd.css'
 import './styles.css'
-import { Button, Table, Tooltip } from 'antd'
-import { ActionsColumnsType, TableSupplierFormPropsType } from 'types'
+import { Button, Spin, Table, Tooltip } from 'antd'
+import { ActionsColumnsType, IValue, TableSupplierFormPropsType } from 'types'
 import { ReactComponent as AcceptIcon } from 'icons/accept.svg'
 import { ReactComponent as CanselIcon } from 'icons/cancel.svg'
 import { ReactComponent as QuestionIcon } from 'icons/question.svg'
@@ -14,6 +14,15 @@ import { getColumnSearchProps } from 'modules/utils'
 export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
     props
 ) => {
+    const filterSearch = (input:any, record:any) => {
+        return record.text.toUpperCase().indexOf(input.toUpperCase()) > -1
+    }
+    const filterList = (arrayValues: IValue[]) => {
+        return arrayValues ? 
+                    arrayValues.map((t: IValue) => ({text: t.value, value: t.id})) : 
+                    [{text:<Spin size="small" spinning={true}></Spin>}]
+    }
+
     function getColumns() {
         const commonColumns = [
             {
@@ -25,7 +34,6 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                         key: 'orderDate',
                         align: 'left',
                         responsive: ['xs'],
-                        ...getColumnSearchProps('orderDate', 'по дате заказа'),
                     },
                     {
                         title: 'Номер',
@@ -44,7 +52,10 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                         key: 'shop',
                         align: 'left',
                         responsive: ['xs'],
-                        ...getColumnSearchProps('shop', 'по магазину'),
+                        filters: filterList(props.shops),
+                        filteredValue: props.filteredValue && props.filteredValue.shop,
+                        filterSearch:(input:any, record:any) =>filterSearch(input, record),
+                        // ...getColumnSearchProps('shop', 'по магазину'),
                     },
                 ],
             },
@@ -92,6 +103,10 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                             props.sortInfo &&
                             props.sortInfo.columnKey === 'code' &&
                             props.sortInfo.order,
+                        ...getColumnSearchProps(
+                            'code',
+                            'по производителю'
+                        ),
                     },
                     {
                         title: 'Наименование',
@@ -103,16 +118,19 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                             props.sortInfo &&
                             props.sortInfo.columnKey === 'name' &&
                             props.sortInfo.order,
+                        ...getColumnSearchProps(
+                            'name',
+                            'по производителю'
+                        ),
                     },
                     {
                         title: 'Производитель',
                         dataIndex: 'manufacturer',
                         key: 'manufacturer',
                         align: 'left',
-                        ...getColumnSearchProps(
-                            'manufacturer',
-                            'по производителю'
-                        ),
+                        filters: filterList(props.availableProducers),
+                        filteredValue: props.filteredValue && props.filteredValue.manufacturer,
+                        filterSearch:(input:any, record:any) =>filterSearch(input, record),
                     },
                 ],
             },
@@ -220,6 +238,7 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                 size="small"
                 onChange={props.handleChange}
                 pagination={{
+                    current: props.currentPage,
                     position: ['bottomRight'],
                     responsive: true,
                     showSizeChanger: true,
@@ -229,7 +248,7 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                     onShowSizeChange: (current, size) =>
                         props.setPageSize(size),
                 }}
-                scroll={{ x: 'max-content' }}
+                scroll={{ x: 'max-content', y: props.scroll }}
                 rowClassName={(record, index) =>
                     index % 2 === 0 ? 'table-row-light' : 'table-row-dark'
                 }

@@ -47,12 +47,7 @@ const getTableContent = (data: IUndersupplyTableContentApi) => {
 function* TableContentWorker(action: TableContentActionType) {
     try {
         yield put(undersupplyActions.loading(true))
-        const response = yield api.fetch(UNDERSUPPLY_TABLE_CONTENT,{ 
-            supplierCode: action.payload.supplierCode,
-            orderStatus: action.payload.orderStatus,
-            dateFrom: action.payload.startDate,
-            dateTo: action.payload.endDate,
-        },undefined,{
+        const query = {
             ...(action.payload.limit
                 ? { limit: action.payload.limit }
                 : {}),
@@ -65,11 +60,35 @@ function* TableContentWorker(action: TableContentActionType) {
             ...(action.payload.stores
                 ? { stores: action.payload.stores }
                 : {}),
-            ...(action.payload.status
-                ? { status: action.payload.status }
+            ...(action.payload.orderNumber
+                ? { orderNumber: action.payload.orderNumber }
+                : {}),
+            ...(action.payload.ttnNumber
+                ? { ttnNumber: action.payload.ttnNumber }
+                : {}),
+            ...(action.payload.code
+                ? { code: action.payload.code }
+                : {}),
+            ...(action.payload.name
+                ? { name: action.payload.name }
+                : {}),
+            ...(action.payload.manufacturer
+                ? { manufacturer: action.payload.manufacturer }
                 : {}),
             }
+        const response = yield api.fetch(UNDERSUPPLY_TABLE_CONTENT,{ 
+            supplierCode: action.payload.supplierCode,
+            orderStatus: action.payload.orderStatus,
+            dateFrom: action.payload.startDate,
+            dateTo: action.payload.endDate,
+        },undefined,query
         )
+               
+        if (response.resultCode === 1) {
+            openNotification('error', 'Ошибка при загрузке данных',response.messages[0])
+            yield put(undersupplyActions.loading(false))
+            return
+        }
         yield put(
             undersupplyActions.loadTableContent(getTableContent(response.data))
         )

@@ -10,7 +10,7 @@ import { ReactComponent as ArrowRightIcon } from 'icons/arrow_right.svg'
 
 export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
     const filterSearch = (input:any, record:any) => {
-        return record.value.indexOf(input) > -1
+        return record.text.indexOf(input.toUpperCase()) > -1
     }
     const filterList = (arrayValues: IValue[]) => {
         return !props.invoicesFilters.loading && arrayValues ? 
