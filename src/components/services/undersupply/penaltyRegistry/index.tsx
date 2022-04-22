@@ -5,7 +5,6 @@ import {
     Form,
     Popconfirm,
     Select,
-    Spin,
     Table,
 } from 'antd'
 import {
@@ -14,7 +13,7 @@ import {
     TypePaymentOptions,
     IEditableCellProps,
 } from 'types'
-import { getColumnSearchProps } from 'modules/utils'
+import { getColumnSearchProps, noWrapTitle } from 'modules/utils'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { ConfigProvider } from 'antd'
 const { Option } = Select
@@ -83,10 +82,13 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (prop
             key: 'segment',
             align: 'left',
             responsive: ['sm'],
+            render: (
+                segment: string
+            ) => noWrapTitle(segment),
             ...getColumnSearchProps('segment', 'по сегменту'),
         },
         {
-            title: 'УРОВЕНЬ СЕРВИСА',
+            title: noWrapTitle('УС, %'),
             dataIndex: 'serviceLevel',
             key: 'serviceLevel',
             align: 'right',
@@ -131,7 +133,7 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (prop
             ],
         },
         {
-            title: 'РЕШЕНИЕ ООО "НЕВАДА-ВОСТОК"',
+            title: noWrapTitle('РЕШЕНИЕ ООО "ДВ НЕВАДА"'),
             children: [
                 {
                     title: 'Статус',
@@ -139,10 +141,13 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (prop
                     key: 'managerSolution',
                     align: 'left',
                     responsive: ['xs'],
+                    render: (
+                        managerSolution: string
+                    ) => noWrapTitle(managerSolution),
                     ...getColumnSearchProps('managerSolution', 'по статусу'),
                 },
                 {
-                    title: 'К оплате',
+                    title: noWrapTitle('К оплате'),
                     dataIndex: 'amountToPay',
                     key: 'amountToPay',
                     align: 'right',
@@ -159,7 +164,7 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (prop
             ],
         },
         {
-            title: 'РЕШЕНИЕ ПОСТАВЩИКА',
+            title: noWrapTitle('РЕШЕНИЕ ПОСТАВЩИКА'),
             children: [
                 {
                     title: 'Статус',
@@ -230,6 +235,7 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (prop
                     dataSource={props.tableContent}
                     bordered
                     size="small"
+                    scroll={{x: 'max-content'}}
                     pagination={{
                         position: ['bottomRight'],
                         responsive: true,
