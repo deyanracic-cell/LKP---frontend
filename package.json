@@ -6,7 +6,7 @@
         "ag-grid-community": "^26.2.1",
         "ag-grid-enterprise": "^26.2.1",
         "ag-grid-react": "^26.2.0",
-        "antd": "^4.19.2",
+        "antd": "^4.20.1",
         "connected-react-router": "^6.9.2",
         "lodash": "^4.17.21",
         "moment": "^2.29.1",
@@ -57,14 +57,18 @@
         "@types/jest": "^26.0.23",
         "@types/lodash": "^4.14.170",
         "@types/node": "^15.12.2",
-        "@types/react": "^17.0.11",
-        "@types/react-dom": "^17.0.7",
+        "@types/react": "^17.0.19",
+        "@types/react-dom": "^17.0.11",
         "@types/react-google-recaptcha": "^2.1.2",
         "@types/react-input-mask": "^3.0.1",
-        "@types/react-redux": "^7.1.20",
-        "@types/react-router-dom": "^5.3.2",
+        "@types/react-redux": "^7.1.24",
+        "@types/react-router-dom": "^5.3.3",
         "@types/scroll-into-view": "^1.16.0",
         "prettier": "^2.5.1",
         "typescript": "4.1.3"
+    },
+    "resolutions": {
+        "@types/react": "17.0.19",
+        "@types/react-dom": "17.0.11"
     }
 }
