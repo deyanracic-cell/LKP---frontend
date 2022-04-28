@@ -31,13 +31,12 @@ export type UndersupplyTableContentParametersType = {
     limit?: string | null
     sort?: string | null
     stores?: string | null
-    manufacturer?: string | null
+    producer?: string | null
     // status?: string | null
     orderNumber?: string | null
     ttnNumber?: string | null
     code?: string | null
     name?: string | null
-
 }
 
 export type IUndersupplyTableItem = {
@@ -50,7 +49,7 @@ export type IUndersupplyTableItem = {
     receiptDateFact: string
     name: string
     code: string
-    manufacturer: string
+    producer: string
     quantity: number
     sum: number
 }
@@ -63,7 +62,7 @@ export interface IUndersupplyTableItemApi {
     receiptDate: string
     supplierOrder: IValue
     nomenclature: IValue
-    manufacturer: IValue
+    producer: IValue
     quantity: number
     sum: number
     reason: string
@@ -141,7 +140,7 @@ export type TableSupplierFormPropsType = {
     sortInfo: null | any
     scroll: number
     currentPage: number
-    filteredValue: null|IUndersupplyTableFilters
+    filteredValue: null | IUndersupplyTableFilters
     shops: IValue[]
     availableProducers: IValue[]
 }
@@ -376,7 +375,7 @@ export type UndersupplyInfoFormPropsType = {
 
 export interface IUndersupplyTableFilters {
     shop: string[] | null
-    manufacturer: string[] | null
+    producer: string[] | null
     // status: string[] | null
     orderNumber: string | null
     ttnNumber: string | null

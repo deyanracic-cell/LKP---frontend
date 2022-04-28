@@ -36,7 +36,7 @@ const getTableContent = (data: IUndersupplyTableContentApi) => {
             receiptDateFact: element.documentDate,
             name: element.nomenclature.value,
             code: element.nomenclature.id,
-            manufacturer: element.manufacturer.value,
+            producer: element.producer.value,
             quantity: element.quantity,
             sum: element.sum,
         })
@@ -48,44 +48,41 @@ function* TableContentWorker(action: TableContentActionType) {
     try {
         yield put(undersupplyActions.loading(true))
         const query = {
-            ...(action.payload.limit
-                ? { limit: action.payload.limit }
-                : {}),
-            ...(action.payload.offset
-                ? { offset: action.payload.offset }
-                : {}),
-            ...(action.payload.sort
-                ? { sort: action.payload.sort }
-                : {}),
-            ...(action.payload.stores
-                ? { stores: action.payload.stores }
-                : {}),
+            ...(action.payload.limit ? { limit: action.payload.limit } : {}),
+            ...(action.payload.offset ? { offset: action.payload.offset } : {}),
+            ...(action.payload.sort ? { sort: action.payload.sort } : {}),
+            ...(action.payload.stores ? { stores: action.payload.stores } : {}),
             ...(action.payload.orderNumber
                 ? { orderNumber: action.payload.orderNumber }
                 : {}),
             ...(action.payload.ttnNumber
                 ? { ttnNumber: action.payload.ttnNumber }
                 : {}),
-            ...(action.payload.code
-                ? { code: action.payload.code }
+            ...(action.payload.code ? { code: action.payload.code } : {}),
+            ...(action.payload.name ? { name: action.payload.name } : {}),
+            ...(action.payload.producer
+                ? { producer: action.payload.producer }
                 : {}),
-            ...(action.payload.name
-                ? { name: action.payload.name }
-                : {}),
-            ...(action.payload.manufacturer
-                ? { manufacturer: action.payload.manufacturer }
-                : {}),
-            }
-        const response = yield api.fetch(UNDERSUPPLY_TABLE_CONTENT,{ 
-            supplierCode: action.payload.supplierCode,
-            orderStatus: action.payload.orderStatus,
-            dateFrom: action.payload.startDate,
-            dateTo: action.payload.endDate,
-        },undefined,query
+        }
+        //@ts-ignore
+        const response = yield api.fetch(
+            UNDERSUPPLY_TABLE_CONTENT,
+            {
+                supplierCode: action.payload.supplierCode,
+                orderStatus: action.payload.orderStatus,
+                dateFrom: action.payload.startDate,
+                dateTo: action.payload.endDate,
+            },
+            undefined,
+            query
         )
-               
+
         if (response.resultCode === 1) {
-            openNotification('error', 'Ошибка при загрузке данных',response.messages[0])
+            openNotification(
+                'error',
+                'Ошибка при загрузке данных',
+                response.messages[0]
+            )
             yield put(undersupplyActions.loading(false))
             return
         }
@@ -93,7 +90,7 @@ function* TableContentWorker(action: TableContentActionType) {
             undersupplyActions.loadTableContent(getTableContent(response.data))
         )
         yield put(undersupplyActions.loading(false))
-    } catch (e) {
+    } catch (e: any) {
         yield put(undersupplyActions.loading(false))
         openNotification('error', 'Ошибка', `${e.message}`)
     }
@@ -101,9 +98,10 @@ function* TableContentWorker(action: TableContentActionType) {
 
 function* ReasonsWorker() {
     try {
+        //@ts-ignore
         const response = yield api.fetch(UNDERSUPPLY_REASONS)
         yield put(undersupplyActions.loadReasons(response.data))
-    } catch (e) {
+    } catch (e: any) {
         openNotification('error', 'Ошибка', `${e.message}`)
     }
 }
@@ -111,7 +109,7 @@ function* ReasonsWorker() {
 function* StatusWorker(action: SetStatusActionType) {
     try {
         yield put(undersupplyActions.setStatus(action.payload))
-    } catch (e) {
+    } catch (e: any) {
         openNotification('error', 'Ошибка', `${e.message}`)
     }
 }
@@ -119,7 +117,7 @@ function* StatusWorker(action: SetStatusActionType) {
 function* PeriodWorker(action: SetPeriodActionType) {
     try {
         yield put(undersupplyActions.setPeriod(action.payload))
-    } catch (e) {
+    } catch (e: any) {
         openNotification('error', 'Ошибка', `${e.message}`)
     }
 }

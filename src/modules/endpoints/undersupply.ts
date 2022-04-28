@@ -93,6 +93,6 @@ export const UNDERSUPPLY_ENDPOINTS = {
         uri: UNDERSUPPLY_REPORT,
         method: 'GET',
         parameters: ['supplierCode'],
-        query: ['dateFrom', 'dateTo', 'stores', 'manufacturers', 'segments']
+        query: ['dateFrom', 'dateTo', 'stores', 'producers', 'segments'],
     },
 }
