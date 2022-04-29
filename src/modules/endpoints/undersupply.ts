@@ -55,7 +55,7 @@ export const UNDERSUPPLY_ENDPOINTS = {
         parameters: [
             'orderStatus',
             'supplierCode',
-            'shopCode',
+            'storeCode',
             'itemCode',
             'orderNumber',
             'orderDate',

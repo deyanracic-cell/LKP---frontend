@@ -3,7 +3,7 @@ import { DateType, ISupplier, IUser, IValue } from 'types'
 import moment, { Moment } from 'moment'
 import { ICommon } from './common'
 
-export interface IAvailableShops extends IValue {
+export interface IAvailableStores extends IValue {
     city: IValue
     format: IValue
 }
@@ -15,11 +15,11 @@ export interface IPeriodSchedule {
 
 export interface IScheduleDelivery {
     period: IPeriodSchedule
-    // availableShops: IAvailableShops[]
+    // availableStores: IAvailableStores[]
     // availableCities: IValue[]
     // availableFormats: IValue[]
-    // filterShops: IAvailableShops[]
-    // checkShops: IAvailableShops[]
+    // filterStores: IAvailableStores[]
+    // checkStores: IAvailableStores[]
     // availableProducers: IValue[]
     // availableWaresGroups: IValue[]
     // availableTempModes: IValue[]
@@ -83,14 +83,14 @@ export interface IParamsScheduleDeliveryFormProps {
     setFormatsParamsValue: (value: any) => void
     citiesParamsValue: any
     setCitiesParamsValue: (value: any) => void
-    setCheckShopsValue: (value: any) => void
+    setCheckStoresValue: (value: any) => void
 }
 
 export interface IScheduleTableContent {
     key: string
     orderDate: string
     orderNumber: string
-    shop: string
+    store: string
     ttnNumber: string
     receiptDatePlan: string
     receiptDateFact: string
@@ -169,7 +169,7 @@ export interface IScheduleDeliveryDays {
 }
 
 export interface IScheduleTableConditionsContentApi {
-    shopList: IAvailableShops[]
+    storeList: IAvailableStores[]
     waresGroups: IValue[]
     producers: IValue[]
     periodicity: { value: number; name: string }
@@ -184,7 +184,7 @@ export interface IScheduleTableConditionsContentApi {
 
 export interface IScheduleTableConditionsContent {
     key: number
-    arrShops: string[]
+    arrStores: string[]
     arrCities: string[]
     arrFormats: string[]
     waresGroups: IValue[]
@@ -200,7 +200,7 @@ export interface IScheduleTableConditionsContent {
     tempMode: IValue[]
     arrObjCities: IValue[]
     arrObjFormats: IValue[]
-    shopList: IAvailableShops[]
+    storeList: IAvailableStores[]
     isCommon: boolean
     deliveryDays: IScheduleDeliveryDays[]
 }
@@ -356,7 +356,7 @@ export interface IModalChangeApplicationFormProps {
     setFormatsParamsValue: (value: any) => void
     citiesParamsValue: any
     setCitiesParamsValue: (value: any) => void
-    filterShops: IAvailableShops[]
+    filterStores: IAvailableStores[]
     commanModalMode: boolean
     sending: IValue[]
     formChange: boolean
@@ -372,7 +372,7 @@ export interface IModalChangeApplicationFormProps {
 export interface IScheduleInitialModalContent {
     formats: string[]
     cities: string[]
-    shops: string[]
+    stores: string[]
     waresGroups: string[]
     producers: string[]
     tempMode: string[]
@@ -388,7 +388,7 @@ export interface IScheduleInitialModalContent {
 }
 
 export interface IScheduleApplicationDataAddApi {
-    shopList: string
+    storeList: string
     waresGroups: string
     producers: string
     tempMode: string
@@ -455,7 +455,7 @@ export interface IModalChangeApprovalProps {
 export interface IScheduleTableApplicationInfo {
     key: number
     name: string
-    shops: JSX.Element
+    stores: JSX.Element
     cities: JSX.Element
     formats: JSX.Element
     waresGroups: JSX.Element

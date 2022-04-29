@@ -13,7 +13,7 @@ export const UndersupplyInfoForm: React.FC<UndersupplyInfoFormPropsType> = (
 ) => {
     const columnDefs = [
         {
-            field: 'shop',
+            field: 'store',
             headerName: 'Магазин',
             enableRowGroup: true,
             enableValue: true,

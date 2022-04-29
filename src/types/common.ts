@@ -1,13 +1,13 @@
-import { DateType, IAvailableShops } from "types"
+import { DateType, IAvailableStores } from 'types'
 
 export interface ICommon {
-    shops: IValue[]
+    stores: IValue[]
     segments: IValue[]
-    availableShops: IAvailableShops[]
+    availableStores: IAvailableStores[]
     availableCities: IValue[]
     availableFormats: IValue[]
-    filterShops: IAvailableShops[]
-    checkShops: IAvailableShops[]
+    filterStores: IAvailableStores[]
+    checkStores: IAvailableStores[]
     availableProducers: IValue[]
     availableWaresGroups: IValue[]
     availableTempModes: IValue[]
@@ -18,7 +18,7 @@ export interface IValue {
     value: string
 }
 
-export type ResponseShopsType = {
+export type ResponseStoresType = {
     resultCode: number
     message: string[]
     data: IValue[]
@@ -29,7 +29,6 @@ export type ResponseSegmentsType = {
     message: string[]
     data: IValue[]
 }
-
 
 export interface IPeriod {
     startDate: DateType

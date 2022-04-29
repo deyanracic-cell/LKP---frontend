@@ -43,7 +43,7 @@ export const UndersupplyReportContainer: React.FC = () => {
 
     useEffect(() => {
         dispatch(
-            commonActions.getFilterShops({
+            commonActions.getFilterStores({
                 formats: formatsParamsValue,
                 cities: citiesParamsValue,
             })
@@ -51,11 +51,11 @@ export const UndersupplyReportContainer: React.FC = () => {
     }, [formatsParamsValue, citiesParamsValue, dispatch])
 
     useEffect(() => {
-        const shops = stateCommon.filterShops.map((param) => param.id)
+        const stores = stateCommon.filterStores.map((param) => param.id)
         form.setFieldsValue({
-            shops: shops,
+            stores: stores,
         })
-    }, [form, stateCommon.filterShops])
+    }, [form, stateCommon.filterStores])
 
     useEffect(() => {
         const checkResult = checkFetchResponse(undersupplyInformationResponse)
@@ -85,7 +85,7 @@ export const UndersupplyReportContainer: React.FC = () => {
             //@ts-ignore
             gridRef.current.api.showLoadingOverlay()
             const formValues = form.getFieldsValue([
-                'shops',
+                'stores',
                 'producers',
                 'segments',
             ])
@@ -94,7 +94,7 @@ export const UndersupplyReportContainer: React.FC = () => {
                 query: {
                     dateFrom: newStartDate.moment.format('YYYY-MM-DD'),
                     dateTo: newEndDate.moment.format('YYYY-MM-DD'),
-                    stores: formValues.shops,
+                    stores: formValues.stores,
                     producers: formValues.producers,
                     segments: formValues.segments,
                 },
@@ -126,11 +126,11 @@ export const UndersupplyReportContainer: React.FC = () => {
             // ],
             formats: stateCommon.availableFormats.map((param) => param.id),
             cities: stateCommon.availableCities.map((param) => param.id),
-            shops: stateCommon.availableShops.map((param) => param.id),
+            stores: stateCommon.availableStores.map((param) => param.id),
             producers: [],
             segments: [],
         })
-        dispatch(commonActions.loadFilterShops(stateCommon.availableShops))
+        dispatch(commonActions.loadFilterStores(stateCommon.availableStores))
     }
 
     return (

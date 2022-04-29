@@ -2,22 +2,27 @@ import 'antd/dist/antd.css'
 import '../styles.css'
 import './stylesConditions.css'
 import { Button, Table, Tag, Tooltip } from 'antd'
-import { IValue, IScheduleTableConditionsContent, ITableScheduleConditionsFormProps, IScheduleDeliveryDays } from 'types'
+import {
+    IValue,
+    IScheduleTableConditionsContent,
+    ITableScheduleConditionsFormProps,
+    IScheduleDeliveryDays,
+} from 'types'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { ConfigProvider } from 'antd'
 import { Fragment } from 'react'
-import { EditOutlined} from '@ant-design/icons'
+import { EditOutlined } from '@ant-design/icons'
 import { COLOR_GREEN_BUTTON } from 'const/constants'
 import { getColumnSearchProps } from 'modules/utils'
 
-
-export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps> = (props) => {
-
-    const sharedOnCell = (record:IScheduleTableConditionsContent) => {
+export const TableScheduleConditions: React.FC<
+    ITableScheduleConditionsFormProps
+> = (props) => {
+    const sharedOnCell = (record: IScheduleTableConditionsContent) => {
         if (record.isCommon) {
-          return { colSpan: 0 };
+            return { colSpan: 0 }
         }
-      };
+    }
     function getColumns() {
         const commonColumns = [
             {
@@ -27,15 +32,24 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                 align: 'center',
                 fixed: 'left',
                 // width: 100,
-                render: (arrFormats:string[], record:IScheduleTableConditionsContent) => {
-                    return record.isCommon ? <span>ОБЩИЕ УСЛОВИЯ ПОСТАВКИ</span> :<span>
-                        {arrFormats.map((i:string) => 
-                        <span key={i}>{i} <br/></span>
-                        )}
-                    </span>
+                render: (
+                    arrFormats: string[],
+                    record: IScheduleTableConditionsContent
+                ) => {
+                    return record.isCommon ? (
+                        <span>ОБЩИЕ УСЛОВИЯ ПОСТАВКИ</span>
+                    ) : (
+                        <span>
+                            {arrFormats.map((i: string) => (
+                                <span key={i}>
+                                    {i} <br />
+                                </span>
+                            ))}
+                        </span>
+                    )
                 },
-                onCell: (record:IScheduleTableConditionsContent) => ({
-                  colSpan: record.isCommon ? 3: 1,
+                onCell: (record: IScheduleTableConditionsContent) => ({
+                    colSpan: record.isCommon ? 3 : 1,
                 }),
                 ...getColumnSearchProps('arrFormats', 'по форматам'),
             },
@@ -46,32 +60,40 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                 align: 'left',
                 fixed: 'left',
                 // width: 100,
-                render: (arrCities:string[]) => {   
-                    return<span>
-                        {arrCities.map((i:string) => 
-                        <span key={i}>{i} <br/></span>
-                        )}
-                    </span>
+                render: (arrCities: string[]) => {
+                    return (
+                        <span>
+                            {arrCities.map((i: string) => (
+                                <span key={i}>
+                                    {i} <br />
+                                </span>
+                            ))}
+                        </span>
+                    )
                 },
                 onCell: sharedOnCell,
                 ...getColumnSearchProps('arrCities', 'по городам'),
             },
             {
                 title: 'Магазин',
-                dataIndex: 'arrShops',
-                key: 'arrShops',
+                dataIndex: 'arrStores',
+                key: 'arrStores',
                 align: 'left',
                 fixed: 'left',
                 // width: 350,
-                render: (arrShops:string[]) => {   
-                    return<span>
-                        {arrShops.map((i:string) => 
-                        <span key={i}>{i} <br/></span>
-                        )}
-                    </span>
+                render: (arrStores: string[]) => {
+                    return (
+                        <span>
+                            {arrStores.map((i: string) => (
+                                <span key={i}>
+                                    {i} <br />
+                                </span>
+                            ))}
+                        </span>
+                    )
                 },
                 onCell: sharedOnCell,
-                ...getColumnSearchProps('arrShops', 'по магазинам'),
+                ...getColumnSearchProps('arrStores', 'по магазинам'),
             },
             {
                 title: 'Товарная группа',
@@ -80,14 +102,24 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                 align: 'left',
                 // fixed: 'left',
                 width: 200,
-                render: (waresGroups:IValue[]) => {   
-                    return<span>
-                        {waresGroups.map((i:IValue) => 
-                        <span key={i.id}><Tag className="waresroup-tag" key={i.id}>{i.value}</Tag><br/></span>
-                        )}
-                    </span>
+                render: (waresGroups: IValue[]) => {
+                    return (
+                        <span>
+                            {waresGroups.map((i: IValue) => (
+                                <span key={i.id}>
+                                    <Tag className="waresroup-tag" key={i.id}>
+                                        {i.value}
+                                    </Tag>
+                                    <br />
+                                </span>
+                            ))}
+                        </span>
+                    )
                 },
-                ...getColumnSearchProps('valueWaresGroups', 'по товарной группе'),
+                ...getColumnSearchProps(
+                    'valueWaresGroups',
+                    'по товарной группе'
+                ),
                 // onCell: sharedOnCell,
             },
             {
@@ -97,12 +129,16 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                 align: 'left',
                 width: 100,
                 //@ts-ignore
-                render: (tempMode:IValue[]) => {   
-                    return<span>
-                        {tempMode.map((i:IValue) => 
-                        <span key={i.id}>{i.value} <br/></span>
-                        )}
-                    </span>
+                render: (tempMode: IValue[]) => {
+                    return (
+                        <span>
+                            {tempMode.map((i: IValue) => (
+                                <span key={i.id}>
+                                    {i.value} <br />
+                                </span>
+                            ))}
+                        </span>
+                    )
                 },
                 // onCell: sharedOnCell,
             },
@@ -113,12 +149,16 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                 align: 'left',
                 width: 160,
                 //@ts-ignore
-                render: (producers:IValue[]) => {   
-                    return<span>
-                        {producers.map((i:IValue) => 
-                        <span key={i.id}>{i.value} <br/></span>
-                        )}
-                    </span>
+                render: (producers: IValue[]) => {
+                    return (
+                        <span>
+                            {producers.map((i: IValue) => (
+                                <span key={i.id}>
+                                    {i.value} <br />
+                                </span>
+                            ))}
+                        </span>
+                    )
                 },
                 ...getColumnSearchProps('valueProducers', 'по производителю'),
                 // onCell: sharedOnCell,
@@ -141,17 +181,25 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                 width: 140,
             },
             {
-                title: <span>Дни поставки --{'>'} <br/> Дней до заказа </span>,
+                title: (
+                    <span>
+                        Дни поставки --{'>'} <br /> Дней до заказа{' '}
+                    </span>
+                ),
                 dataIndex: 'deliveryDays',
                 key: 'deliveryDays',
                 align: 'left',
                 width: 130,
-                render: (deliveryDays:IScheduleDeliveryDays[]) => {   
-                    return<span>
-                        {deliveryDays.map((i:IScheduleDeliveryDays) => 
-                        <span key={i.day}>{i.day} - {i.orderDays} <br/></span>
-                        )}
-                    </span>
+                render: (deliveryDays: IScheduleDeliveryDays[]) => {
+                    return (
+                        <span>
+                            {deliveryDays.map((i: IScheduleDeliveryDays) => (
+                                <span key={i.day}>
+                                    {i.day} - {i.orderDays} <br />
+                                </span>
+                            ))}
+                        </span>
+                    )
                 },
             },
             {
@@ -162,7 +210,11 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                 width: 100,
             },
             {
-                title: <span style={{whiteSpace: 'nowrap'}}>Выходные дни <br/> для заказа</span>,
+                title: (
+                    <span style={{ whiteSpace: 'nowrap' }}>
+                        Выходные дни <br /> для заказа
+                    </span>
+                ),
                 dataIndex: 'weekendsOrder',
                 key: 'weekendsOrder',
                 align: 'left',
@@ -175,34 +227,42 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                 align: 'left',
                 fixed: 'right',
                 // width: 200,
-                render: (text:string, record:IScheduleTableConditionsContent) => {                    
-                    return <Fragment>
-                        <Tooltip
-                            title="Редактировать условия поставки"
-                            key={record.key}
-                        >
-                        <Button
-                            className="button-action"
-                            icon={<EditOutlined/>}
-                            style={{backgroundColor: COLOR_GREEN_BUTTON, color: 'white'}}
-                            // ghost={true}
-                            shape="circle"
-                            onClick={() => {
-                                props.editScheduleDelivery(
-                                    record,
-                                    record.isCommon
-                                )
-                            }}
-                        />
-                        </Tooltip> 
-                </Fragment>
+                render: (
+                    text: string,
+                    record: IScheduleTableConditionsContent
+                ) => {
+                    return (
+                        <Fragment>
+                            <Tooltip
+                                title="Редактировать условия поставки"
+                                key={record.key}
+                            >
+                                <Button
+                                    className="button-action"
+                                    icon={<EditOutlined />}
+                                    style={{
+                                        backgroundColor: COLOR_GREEN_BUTTON,
+                                        color: 'white',
+                                    }}
+                                    // ghost={true}
+                                    shape="circle"
+                                    onClick={() => {
+                                        props.editScheduleDelivery(
+                                            record,
+                                            record.isCommon
+                                        )
+                                    }}
+                                />
+                            </Tooltip>
+                        </Fragment>
+                    )
                 },
-            }
+            },
         ]
 
         return commonColumns
     }
-    
+
     const columns = getColumns()
 
     return (
@@ -215,14 +275,14 @@ export const TableScheduleConditions: React.FC<ITableScheduleConditionsFormProps
                 //@ts-ignore
                 dataSource={props.tableContent}
                 bordered
-                size={"small"}
+                size={'small'}
                 pagination={{
                     position: ['bottomRight'],
                     responsive: true,
                     hideOnSinglePage: true,
                     defaultPageSize: 10,
                 }}
-                scroll={{ x: 'max-content', y: props.scroll}} 
+                scroll={{ x: 'max-content', y: props.scroll }}
                 rowClassName={(record, index) =>
                     index % 2 === 0 ? 'table-row-light' : 'table-row-dark'
                 }

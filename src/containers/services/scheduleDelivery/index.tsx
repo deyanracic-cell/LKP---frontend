@@ -27,12 +27,12 @@ export const ScheduleDeliveryContainer: React.FC = () => {
         // refreshTableScheduleCommon()
         // refreshTableScheduleConditions()
         dispatch(userActions.setCurrentSupplier(currentSupplier))
-        // dispatch(scheduleDeliveryActions.loadCheckShops(stateSchedule.checkShops))
+        // dispatch(scheduleDeliveryActions.loadCheckStores(stateSchedule.checkStores))
     }
 
     useEffect(() => {
         dispatch(
-            commonActions.getFilterShops({
+            commonActions.getFilterStores({
                 formats: formatsParamsValue,
                 cities: citiesParamsValue,
             })

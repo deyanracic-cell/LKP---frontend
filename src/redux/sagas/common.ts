@@ -2,17 +2,17 @@ import { call, put, select, takeLatest } from 'redux-saga/effects'
 import { commonActions, CommonActionsType, COMMON_ACTIONS } from 'redux/actions'
 import api from 'modules/api'
 import {
-    COMMON_SHOPS,
+    COMMON_STORES,
     COMMON_SEGMENTS,
-    AVAILABLE_SHOPS,
+    AVAILABLE_STORES,
     AVAILABLE_PRODUCERS,
     AVAILABLE_TEMP_MODES,
     AVAILABLE_WARES_GROUPS,
 } from 'modules/endpoints'
 import {
-    ResponseShopsType,
+    ResponseStoresType,
     ResponseSegmentsType,
-    IAvailableShops,
+    IAvailableStores,
     ISupplier,
     IValue,
 } from 'types'
@@ -20,8 +20,8 @@ import { openNotification } from 'modules/common'
 import { IRootState } from 'redux/reducers/state'
 const getCommon = (state: IRootState) => state.common
 
-const getAvailableShops = (payload: ISupplier) => {
-    return api.fetch(AVAILABLE_SHOPS, { supplierCode: payload.id })
+const getAvailableStores = (payload: ISupplier) => {
+    return api.fetch(AVAILABLE_STORES, { supplierCode: payload.id })
 }
 
 const getAvailableProducers = (payload: ISupplier) => {
@@ -36,11 +36,11 @@ const getAvailableWaresGroups = (payload: ISupplier) => {
     return api.fetch(AVAILABLE_WARES_GROUPS, { supplierCode: payload.id })
 }
 
-const getAvailableCitiesContent = (data: IAvailableShops[]) => {
+const getAvailableCitiesContent = (data: IAvailableStores[]) => {
     let tableContent: IValue[] = []
     if (data.length > 0) {
         tableContent = data.reduce(
-            (acc, element: IAvailableShops) => {
+            (acc, element: IAvailableStores) => {
                 //@ts-ignore
                 if (acc.map[element.city.id])
                     // если данный город уже был
@@ -60,11 +60,11 @@ const getAvailableCitiesContent = (data: IAvailableShops[]) => {
     return tableContent
 }
 
-const getAvailableFormatsContent = (data: IAvailableShops[]) => {
+const getAvailableFormatsContent = (data: IAvailableStores[]) => {
     let tableContent: IValue[] = []
     if (data.length > 0) {
         tableContent = data.reduce(
-            (acc, element: IAvailableShops) => {
+            (acc, element: IAvailableStores) => {
                 //@ts-ignore
                 if (acc.map[element.format.id])
                     // если данный город уже был
@@ -85,10 +85,10 @@ const getAvailableFormatsContent = (data: IAvailableShops[]) => {
     return tableContent
 }
 
-function* ShopsWorker(action: CommonActionsType) {
+function* StoresWorker(action: CommonActionsType) {
     try {
-        const response: ResponseShopsType = yield api.fetch(COMMON_SHOPS)
-        yield put(commonActions.loadShops(response.data))
+        const response: ResponseStoresType = yield api.fetch(COMMON_STORES)
+        yield put(commonActions.loadStores(response.data))
     } catch (e: any) {
         openNotification('error', 'Ошибка', `${e.message}`)
     }
@@ -103,19 +103,19 @@ function* SegmentsWorker(action: CommonActionsType) {
     }
 }
 
-function* GetFilterShops(action: CommonActionsType) {
+function* GetFilterStores(action: CommonActionsType) {
     try {
         // @ts-ignore
         const store = yield select(getCommon)
         let formats = action.payload.formats
         let cities = action.payload.cities
-        let tableContent: IAvailableShops[] = []
-        tableContent = store.availableShops.filter(
-            (element: IAvailableShops) =>
+        let tableContent: IAvailableStores[] = []
+        tableContent = store.availableStores.filter(
+            (element: IAvailableStores) =>
                 (cities === false || cities.includes(element.city.id)) &&
                 (formats === false || formats.includes(element.format.id))
         )
-        yield put(commonActions.loadFilterShops(tableContent))
+        yield put(commonActions.loadFilterStores(tableContent))
     } catch (error) {
         openNotification(
             'error',
@@ -125,10 +125,10 @@ function* GetFilterShops(action: CommonActionsType) {
     }
 }
 
-function* GetAvailableShops(action: CommonActionsType) {
+function* GetAvailableStores(action: CommonActionsType) {
     try {
         const { resultCode, messages, data } = yield call(
-            getAvailableShops as any,
+            getAvailableStores as any,
             action.payload
         )
         if (resultCode === 1) {
@@ -139,15 +139,15 @@ function* GetAvailableShops(action: CommonActionsType) {
             )
             return
         }
-        yield put(commonActions.loadAvailableShops(data))
+        yield put(commonActions.loadAvailableStores(data))
         yield put(
             commonActions.loadAvailableCities(getAvailableCitiesContent(data))
         )
         yield put(
             commonActions.loadAvailableFormats(getAvailableFormatsContent(data))
         )
-        yield put(commonActions.loadFilterShops(data))
-        yield put(commonActions.loadCheckShops(data))
+        yield put(commonActions.loadFilterStores(data))
+        yield put(commonActions.loadCheckStores(data))
     } catch (error) {
         openNotification('error', 'Ошибка', `${error}`)
     }
@@ -214,10 +214,10 @@ function* GetAvailableWaresGroups(action: CommonActionsType) {
 }
 
 export default function* watchCommon() {
-    yield takeLatest(COMMON_ACTIONS.GET_SHOPS, ShopsWorker)
+    yield takeLatest(COMMON_ACTIONS.GET_STORES, StoresWorker)
     yield takeLatest(COMMON_ACTIONS.GET_SEGMENTS, SegmentsWorker)
-    yield takeLatest(COMMON_ACTIONS.FILTER_SHOPS, GetFilterShops)
-    yield takeLatest(COMMON_ACTIONS.AVAILABLE_SHOPS, GetAvailableShops)
+    yield takeLatest(COMMON_ACTIONS.FILTER_STORES, GetFilterStores)
+    yield takeLatest(COMMON_ACTIONS.AVAILABLE_STORES, GetAvailableStores)
     yield takeLatest(COMMON_ACTIONS.AVAILABLE_PRODUCERS, GetAvailableProducers)
     yield takeLatest(
         COMMON_ACTIONS.AVAILABLE_WARES_GROUPS,

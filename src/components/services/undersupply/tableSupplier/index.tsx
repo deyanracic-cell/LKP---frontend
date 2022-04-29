@@ -48,16 +48,16 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                     },
                     {
                         title: 'Магазин',
-                        dataIndex: 'shop',
-                        key: 'shop',
+                        dataIndex: 'store',
+                        key: 'store',
                         align: 'left',
                         responsive: ['xs'],
-                        filters: filterList(props.shops),
+                        filters: filterList(props.stores),
                         filteredValue:
-                            props.filteredValue && props.filteredValue.shop,
+                            props.filteredValue && props.filteredValue.store,
                         filterSearch: (input: any, record: any) =>
                             filterSearch(input, record),
-                        // ...getColumnSearchProps('shop', 'по магазину'),
+                        // ...getColumnSearchProps('store', 'по магазину'),
                     },
                 ],
             },
@@ -100,12 +100,9 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                         key: 'code',
                         align: 'left',
                         responsive: ['xs'],
-                        sorter: true,
-                        sortOrder:
-                            props.sortInfo &&
-                            props.sortInfo.columnKey === 'code' &&
-                            props.sortInfo.order,
-                        ...getColumnSearchProps('code', 'по производителю'),
+                        sorter: false,
+
+                        ...getColumnSearchProps('code', 'по коду'),
                     },
                     {
                         title: 'Наименование',
@@ -117,7 +114,7 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                             props.sortInfo &&
                             props.sortInfo.columnKey === 'name' &&
                             props.sortInfo.order,
-                        ...getColumnSearchProps('name', 'по производителю'),
+                        ...getColumnSearchProps('name', 'по наименованию'),
                     },
                     {
                         title: 'Производитель',

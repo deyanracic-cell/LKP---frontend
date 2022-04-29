@@ -8,9 +8,9 @@ import {
 import api from 'modules/api'
 import { objToQueryString } from 'hooks'
 
-const BASE_URL = 'https://rn-lkp-fe01-test.samberi.com'
+// const BASE_URL = 'https://rn-lkp-fe01-test.samberi.com'
 // const BASE_URL = ''
-// const BASE_URL = 'http://127.0.0.1:8080'
+const BASE_URL = 'http://127.0.0.1:8080'
 // function sleep(ms: number) {
 //     return new Promise((resolve) => setTimeout(resolve, ms))
 // }
@@ -31,9 +31,13 @@ const refreshToken = async () => {
     let data
     try {
         data = (
-            await api.fetchWithoutAuth(AUTH_REFRESH_TOKEN, {}, {
-                refreshToken: refresh,
-            })
+            await api.fetchWithoutAuth(
+                AUTH_REFRESH_TOKEN,
+                {},
+                {
+                    refreshToken: refresh,
+                }
+            )
         ).data
     } catch (e) {
         // history.push('/login')
@@ -68,14 +72,19 @@ class Api {
         return headers
     }
 
-    async _fetch(endpoint: string, params: { [key: string]: string; } = {}, data: any, 
-                 queryParams: { [key: string]: string; } = {}) {
+    async _fetch(
+        endpoint: string,
+        params: { [key: string]: string } = {},
+        data: any,
+        queryParams: { [key: string]: string } = {}
+    ) {
         const accessToken = await jwtToken()
         const { method, uri, parameters } = this.endpoints[endpoint]
         const headers = this._header(accessToken)
-        const uriParams = parameters.map((key:string) => key in params ?  params[key] : '')
+        const uriParams = parameters.map((key: string) =>
+            key in params ? params[key] : ''
+        )
         const uriQueryParams = objToQueryString(queryParams)
-
 
         return await fetch(
             `${this.baseUrl}${uri}${
@@ -93,7 +102,7 @@ class Api {
 
     async fetchWithoutAuth(
         endpoint: string,
-        parameters: { [key: string]: string; } = {},
+        parameters: { [key: string]: string } = {},
         data: any = undefined
     ) {
         const response = await this._fetch(endpoint, parameters, data)
@@ -111,9 +120,9 @@ class Api {
 
     async fetch(
         endpoint: string,
-        parameters: { [key: string]: string; } = {},
+        parameters: { [key: string]: string } = {},
         data: any = undefined,
-        query: { [key: string]: string; } = {}
+        query: { [key: string]: string } = {}
     ) {
         try {
             let response = await this._fetch(endpoint, parameters, data, query)

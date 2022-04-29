@@ -27,7 +27,7 @@ const getTableContent = (data: IUndersupplyTableContentApi) => {
             key: uuidv4(),
             orderDate: element.supplierOrder.value,
             orderNumber: element.supplierOrder.id,
-            shop: element.shop.value,
+            store: element.store.value,
             ttnNumber: element.numberTTN,
             receiptDatePlan: moment(
                 element.receiptDate,
@@ -60,8 +60,8 @@ function* TableContentWorker(action: TableContentActionType) {
                 : {}),
             ...(action.payload.code ? { code: action.payload.code } : {}),
             ...(action.payload.name ? { name: action.payload.name } : {}),
-            ...(action.payload.producer
-                ? { producer: action.payload.producer }
+            ...(action.payload.producers
+                ? { producers: action.payload.producers }
                 : {}),
         }
         //@ts-ignore

@@ -31,7 +31,7 @@ export type UndersupplyTableContentParametersType = {
     limit?: string | null
     sort?: string | null
     stores?: string | null
-    producer?: string | null
+    producers?: string | null
     // status?: string | null
     orderNumber?: string | null
     ttnNumber?: string | null
@@ -43,7 +43,7 @@ export type IUndersupplyTableItem = {
     key: string
     orderDate: string
     orderNumber: string
-    shop: string
+    store: string
     ttnNumber: string
     receiptDatePlan: string
     receiptDateFact: string
@@ -58,7 +58,7 @@ export interface IUndersupplyTableContent {
     orders: IUndersupplyTableItem[]
 }
 export interface IUndersupplyTableItemApi {
-    shop: IValue
+    store: IValue
     receiptDate: string
     supplierOrder: IValue
     nomenclature: IValue
@@ -103,7 +103,7 @@ export type OrderStatusChangeType = {
     supplierCode: string
     orderNumber: string
     orderDate: string
-    shopCode: string
+    storeCode: string
     productCode: string
     receiptDate: string
     currentOrderStatus: string
@@ -141,7 +141,7 @@ export type TableSupplierFormPropsType = {
     scroll: number
     currentPage: number
     filteredValue: null | IUndersupplyTableFilters
-    shops: IValue[]
+    stores: IValue[]
     availableProducers: IValue[]
 }
 
@@ -359,7 +359,7 @@ export type PenaltyRegistrySupplierTableContentApiType = {
 
 export type BatchParametersApiType = {
     quantityOfGoods: number
-    quantityOfShops: number
+    quantityOfStores: number
     quantityOfDocuments: number
 }
 
@@ -374,7 +374,7 @@ export type UndersupplyInfoFormPropsType = {
 }
 
 export interface IUndersupplyTableFilters {
-    shop: string[] | null
+    store: string[] | null
     producer: string[] | null
     // status: string[] | null
     orderNumber: string | null
@@ -399,5 +399,5 @@ export interface IParamsUndersupplyReportFormProps {
     setFormatsParamsValue: (value: any) => void
     citiesParamsValue: any
     setCitiesParamsValue: (value: any) => void
-    // setCheckShopsValue: (value: any) => void
+    // setCheckStoresValue: (value: any) => void
 }

@@ -1,20 +1,28 @@
-import { useEffect, useState} from 'react'
-import { IAvailableShops, IValue, IScheduleTableConditionsContentApi, IScheduleTableConditionsContent, ITableScheduleCondContainerProps } from 'types'
-import {TableScheduleConditions} from 'components/services/scheduleDelivery/body/conditions/scheduleConditions'
-import { checkFetchResponse, openNotification } from 'modules/common';
-import { SCHEDULE_CONDITIONS_TABLE } from 'modules/endpoints';
-import { useFetch } from 'hooks';
-import moment from 'moment';
-import { getScrollPaginationTable } from 'modules/utils';
-import { IRootState } from 'redux/reducers/state';
-import { useSelector } from 'react-redux';
+import { useEffect, useState } from 'react'
+import {
+    IAvailableStores,
+    IValue,
+    IScheduleTableConditionsContentApi,
+    IScheduleTableConditionsContent,
+    ITableScheduleCondContainerProps,
+} from 'types'
+import { TableScheduleConditions } from 'components/services/scheduleDelivery/body/conditions/scheduleConditions'
+import { checkFetchResponse, openNotification } from 'modules/common'
+import { SCHEDULE_CONDITIONS_TABLE } from 'modules/endpoints'
+import { useFetch } from 'hooks'
+import moment from 'moment'
+import { getScrollPaginationTable } from 'modules/utils'
+import { IRootState } from 'redux/reducers/state'
+import { useSelector } from 'react-redux'
 
-export const TableScheduleConditionsContainer: React.FC<ITableScheduleCondContainerProps> = (props) => {
+export const TableScheduleConditionsContainer: React.FC<
+    ITableScheduleCondContainerProps
+> = (props) => {
     const [tableConditionsContent, setTableConditionsContent] = useState([])
     const [loadingConditions, setLoadingConditions] = useState(false)
     const [scroll, setScroll] = useState(0)
     const stateCommon = useSelector((state: IRootState) => state.common)
-  
+
     const {
         response: scheduleConditionsResponse,
         performFetch: scheduleConditionsPerformFetch,
@@ -22,67 +30,85 @@ export const TableScheduleConditionsContainer: React.FC<ITableScheduleCondContai
 
     useEffect(() => {
         refreshTableScheduleConditions()
-    }, [props.user.currentSupplier.id, stateCommon.checkShops])
-    
+    }, [props.user.currentSupplier.id, stateCommon.checkStores])
 
     useEffect(() => {
-        const scroll = getScrollPaginationTable('conditions-div', 'schedule-conditions-table').scroll
-        if (scroll){
-            setScroll(scroll)    
+        const scroll = getScrollPaginationTable(
+            'conditions-div',
+            'schedule-conditions-table'
+        ).scroll
+        if (scroll) {
+            setScroll(scroll)
         }
-    },[tableConditionsContent])
+    }, [tableConditionsContent])
 
     const refreshTableScheduleConditions = () => {
-        if (props.user.currentSupplier.id !== '' && stateCommon.checkShops.length > 0) {
+        if (
+            props.user.currentSupplier.id !== '' &&
+            stateCommon.checkStores.length > 0
+        ) {
             setLoadingConditions(true)
-            const checkShops = stateCommon.checkShops.length !== stateCommon.availableShops.length ? 
-            stateCommon.checkShops.map((param) => (param.id)).join(',') : 'None'
+            const checkStores =
+                stateCommon.checkStores.length !==
+                stateCommon.availableStores.length
+                    ? stateCommon.checkStores.map((param) => param.id).join(',')
+                    : 'None'
             scheduleConditionsPerformFetch({
-                parameters: {supplierCode: props.user.currentSupplier.id, shops: checkShops},
+                parameters: {
+                    supplierCode: props.user.currentSupplier.id,
+                    stores: checkStores,
+                },
             })
         }
     }
 
-    const getTableConditionsContent = (data:IScheduleTableConditionsContentApi[]) => {
-        const tableContent: IScheduleTableConditionsContent[] =[]
+    const getTableConditionsContent = (
+        data: IScheduleTableConditionsContentApi[]
+    ) => {
+        const tableContent: IScheduleTableConditionsContent[] = []
         data.forEach((element: IScheduleTableConditionsContentApi, index) => {
-            const arrShops: string[] = []
+            const arrStores: string[] = []
             const arrCities: string[] = []
             const arrObjCities: IValue[] = []
             const arrFormats: string[] = []
             const arrObjFormats: IValue[] = []
-            element.shopList.forEach((d: IAvailableShops) => {
-                arrShops.push(d.value);
-                if (!arrCities.includes(d.city.value)){
-                    arrCities.push(d.city.value);
-                    arrObjCities.push(d.city);
+            element.storeList.forEach((d: IAvailableStores) => {
+                arrStores.push(d.value)
+                if (!arrCities.includes(d.city.value)) {
+                    arrCities.push(d.city.value)
+                    arrObjCities.push(d.city)
                 }
-                if (!arrFormats.includes(d.format.value)){
-                    arrFormats.push(d.format.value);
-                    arrObjFormats.push(d.format);
+                if (!arrFormats.includes(d.format.value)) {
+                    arrFormats.push(d.format.value)
+                    arrObjFormats.push(d.format)
                 }
-            })     
+            })
             tableContent.push({
                 key: index,
-                arrShops: arrShops,
+                arrStores: arrStores,
                 arrCities: arrCities,
                 arrFormats: arrFormats,
                 waresGroups: element.waresGroups,
-                valueWaresGroups: element.waresGroups.map((e:IValue)=>e.value),
+                valueWaresGroups: element.waresGroups.map(
+                    (e: IValue) => e.value
+                ),
                 producers: element.producers,
-                valueProducers: element.producers.map((e:IValue)=>e.value),
+                valueProducers: element.producers.map((e: IValue) => e.value),
                 periodicity: element.periodicity,
                 periodicityString: element.periodicity.name,
                 weekendsOrder: element.weekendsOrder,
-                timeOrder: element.timeOrder !=='' ? moment(element.timeOrder, 'HH:mm:ss').format('HH:mm') : '',
+                timeOrder:
+                    element.timeOrder !== ''
+                        ? moment(element.timeOrder, 'HH:mm:ss').format('HH:mm')
+                        : '',
                 sending: element.sending,
                 sendingValue: element.sending.value,
                 tempMode: element.tempMode,
                 arrObjCities: arrObjCities,
                 arrObjFormats: arrObjFormats,
-                shopList: element.shopList,
+                storeList: element.storeList,
                 isCommon: element.isCommon,
-                deliveryDays: element.deliveryDays ? element.deliveryDays : []
+                deliveryDays: element.deliveryDays ? element.deliveryDays : [],
             })
         })
         return tableContent
@@ -102,13 +128,12 @@ export const TableScheduleConditionsContainer: React.FC<ITableScheduleCondContai
         setLoadingConditions(false)
     }, [scheduleConditionsResponse])
 
-    return (        
-            <TableScheduleConditions
-                tableContent={tableConditionsContent}
-                loading={loadingConditions}
-                editScheduleDelivery={props.editScheduleDelivery}
-                scroll={scroll}
-            />
+    return (
+        <TableScheduleConditions
+            tableContent={tableConditionsContent}
+            loading={loadingConditions}
+            editScheduleDelivery={props.editScheduleDelivery}
+            scroll={scroll}
+        />
     )
 }
-

@@ -16,17 +16,16 @@ export const SCHEDULE_APPLICATION_DELETE = `${API_VERSION}/schedule_delivery/app
 export const SCHEDULE_EXCEL_DOWNLOAD = `${API_VERSION}/schedule_delivery/excel/comm`
 export const SCHEDULE_CONDITIONS_EXCEL_DOWNLOAD = `${API_VERSION}/schedule_delivery/excel/conditions`
 
-
 export const SCHEDULE_ENDPOINTS = {
     [SCHEDULE_DELIVERY_TABLE]: {
         uri: SCHEDULE_DELIVERY_TABLE,
         method: 'GET',
-        parameters: ['supplierCode', 'dateFrom', 'dateTo', 'shops'],
+        parameters: ['supplierCode', 'dateFrom', 'dateTo', 'stores'],
     },
     [SCHEDULE_CONDITIONS_TABLE]: {
         uri: SCHEDULE_CONDITIONS_TABLE,
         method: 'GET',
-        parameters: ['supplierCode', 'shops'],
+        parameters: ['supplierCode', 'stores'],
     },
     [SCHEDULE_APPLICATIONS_TABLE]: {
         uri: SCHEDULE_APPLICATIONS_TABLE,
@@ -36,7 +35,7 @@ export const SCHEDULE_ENDPOINTS = {
             'userUuid',
             'dateFrom',
             'dateTo',
-            'shops',
+            'stores',
             'status',
             'from',
         ],
@@ -94,11 +93,11 @@ export const SCHEDULE_ENDPOINTS = {
     [SCHEDULE_EXCEL_DOWNLOAD]: {
         uri: SCHEDULE_EXCEL_DOWNLOAD,
         method: 'GET',
-        parameters: ['supplierCode', 'dateFrom', 'dateTo', 'shops'],
+        parameters: ['supplierCode', 'dateFrom', 'dateTo', 'stores'],
     },
     [SCHEDULE_CONDITIONS_EXCEL_DOWNLOAD]: {
         uri: SCHEDULE_CONDITIONS_EXCEL_DOWNLOAD,
         method: 'GET',
-        parameters: ['supplierCode', 'shops'],
+        parameters: ['supplierCode', 'stores'],
     },
 }

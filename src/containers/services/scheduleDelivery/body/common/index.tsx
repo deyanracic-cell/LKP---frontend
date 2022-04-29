@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useState } from 'react'
 import { Popover, Radio, Space } from 'antd'
-import {TableScheduleForm} from 'components/services/scheduleDelivery/body/common'
+import { TableScheduleForm } from 'components/services/scheduleDelivery/body/common'
 import {
     IScheduleDeliveryComm,
     IScheduleDeliveryPropsData,
@@ -19,13 +19,15 @@ import { checkFetchResponse, openNotification } from 'modules/common'
 import { getWeekDay } from 'modules/weeksday'
 import { IRootState } from 'redux/reducers/state'
 
-export const TableScheduleFormContainer: React.FC<ITableScheduleFormContainerProps> = (props) => {
+export const TableScheduleFormContainer: React.FC<
+    ITableScheduleFormContainerProps
+> = (props) => {
     const dispatch = useDispatch()
     const [selectedTags, setSelectedTags] = useState(PeriodsSchedule.week)
     const [columnsAdd, setColumnsAdd] = useState([])
     const [tableContent, setTableContent] = useState([])
     const [loadingComm, setLoadingComm] = useState(false)
-    
+
     const stateCommon = useSelector((state: IRootState) => state.common)
 
     const {
@@ -35,16 +37,12 @@ export const TableScheduleFormContainer: React.FC<ITableScheduleFormContainerPro
 
     useEffect(() => {
         refreshTableScheduleCommon()
-    }, [
-        props.user.currentSupplier.id,
-        props.period,
-        stateCommon.checkShops,
-    ])
+    }, [props.user.currentSupplier.id, props.period, stateCommon.checkStores])
 
     const refreshTableScheduleCommon = () => {
         if (
             props.user.currentSupplier.id !== '' &&
-            stateCommon.checkShops.length > 0 &&
+            stateCommon.checkStores.length > 0 &&
             props.period.startDate.moment &&
             props.period.endDate.moment
         ) {
@@ -52,9 +50,16 @@ export const TableScheduleFormContainer: React.FC<ITableScheduleFormContainerPro
             scheduleCommPerformFetch({
                 parameters: {
                     supplierCode: props.user.currentSupplier.id,
-                    dateFrom: props.period.startDate.moment.format('DD.MM.YYYY'),
+                    dateFrom:
+                        props.period.startDate.moment.format('DD.MM.YYYY'),
                     dateTo: props.period.endDate.moment.format('DD.MM.YYYY'),
-                    shops: stateCommon.checkShops.length !== stateCommon.availableShops.length ? stateCommon.checkShops.map((param) => param.id).join(',') : 'None',
+                    stores:
+                        stateCommon.checkStores.length !==
+                        stateCommon.availableStores.length
+                            ? stateCommon.checkStores
+                                  .map((param) => param.id)
+                                  .join(',')
+                            : 'None',
                 },
             })
         }
@@ -66,7 +71,7 @@ export const TableScheduleFormContainer: React.FC<ITableScheduleFormContainerPro
             //@ts-ignore
             let obj = {
                 key: element.id,
-                shop: element.value,
+                store: element.value,
             }
             element.scheduleDelivery.forEach((d: IScheduleDeliveryComm) => {
                 //@ts-ignore
@@ -103,49 +108,65 @@ export const TableScheduleFormContainer: React.FC<ITableScheduleFormContainerPro
     }
 
     const getPopover = (arr: IScheduleDeliveryPropsData[]) => {
-        return <div style={{ maxHeight: 500, overflowY: 'auto' }}>
-                {arr.map(function (el: IScheduleDeliveryPropsData, index: number) {
+        return (
+            <div style={{ maxHeight: 500, overflowY: 'auto' }}>
+                {arr.map(function (
+                    el: IScheduleDeliveryPropsData,
+                    index: number
+                ) {
                     const momentDate =
                         el.dateOrder !== ''
                             ? moment(el.dateOrder, 'YYYY-MM-DD').format('DD.MM')
                             : ''
-                    const time = el.timeOrder === '' ?  
-                                <span></span> :
-                                <span>
-                                    до{' '}
-                                    {moment(el.timeOrder, 'HH:mm:ss').format(
-                                        'HH:mm'
-                                    )}
-                                </span>
+                    const time =
+                        el.timeOrder === '' ? (
+                            <span></span>
+                        ) : (
+                            <span>
+                                до{' '}
+                                {moment(el.timeOrder, 'HH:mm:ss').format(
+                                    'HH:mm'
+                                )}
+                            </span>
+                        )
 
-                    return <Fragment key={index}>
-                            <Space size={2} direction='vertical'>
-                                <b>Заказ {momentDate} {time}{' '}</b>
-                                <Fragment><u>Способ отправки:</u> {el.sending.value}</Fragment>
+                    return (
+                        <Fragment key={index}>
+                            <Space size={2} direction="vertical">
+                                <b>
+                                    Заказ {momentDate} {time}{' '}
+                                </b>
+                                <Fragment>
+                                    <u>Способ отправки:</u> {el.sending.value}
+                                </Fragment>
                                 <u>&deg;Т режимы: </u>
-                                <Space size={1} direction='vertical'>
-                                    {el.tempMode.length > 0 ? (
-                                        el.tempMode.map((tm: IValue) => tm.value)
-                                    ) : (
-                                        'Общие'
-                                    )}
+                                <Space size={1} direction="vertical">
+                                    {el.tempMode.length > 0
+                                        ? el.tempMode.map(
+                                              (tm: IValue) => tm.value
+                                          )
+                                        : 'Общие'}
                                 </Space>
                                 <u>Товарные группы: </u>
-                                <Space size={1} direction='vertical'>
-                                    {el.waresGroups.map((wg: IValue) => wg.value)}
+                                <Space size={1} direction="vertical">
+                                    {el.waresGroups.map(
+                                        (wg: IValue) => wg.value
+                                    )}
                                 </Space>
                                 <u>Производители: </u>
-                                <Space size={1} direction='vertical'>
-                                    {el.producers.length > 0 ? (
-                                        el.producers.map((pr: IValue) => pr.value)
-                                    ) : (
-                                        'Все'
-                                    )}
+                                <Space size={1} direction="vertical">
+                                    {el.producers.length > 0
+                                        ? el.producers.map(
+                                              (pr: IValue) => pr.value
+                                          )
+                                        : 'Все'}
                                 </Space>
                             </Space>
                         </Fragment>
+                    )
                 })}
             </div>
+        )
     }
 
     const getColumnsAdd = () => {

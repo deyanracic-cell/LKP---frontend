@@ -5,7 +5,6 @@ import {
     IValue,
     BatchParametersApiType,
     IUndersupplyTableFilters,
-    IUndersupplyTableQueryApi,
 } from 'types'
 import { TableSupplierForm } from 'components/services/undersupply/tableSupplier'
 import { UserActionContainer } from '../userAction'
@@ -13,7 +12,6 @@ import { Spin } from 'antd'
 import {
     UNDERSUPPLY_BATCH_PARAMETERS,
     UNDERSUPPLY_CHANGE_ORDER_STATUS,
-    UNDERSUPPLY_TABLE_CONTENT,
 } from 'modules/endpoints'
 import { commonActions, undersupplyActions } from 'redux/actions'
 import { IRootState } from 'redux/reducers/state'
@@ -24,7 +22,6 @@ import { checkFetchResponse, openNotification } from 'modules/common'
 import { PageHeaderTableSupplierContainer } from '../pageHeaderTableSupplier'
 import { ParametersTableSupplierContainer } from '../parametersTableSupplier'
 import { getScrollPaginationTable } from 'modules/utils'
-import { off } from 'process'
 
 export const TableSupplierContainer: React.FC = () => {
     const dispatch = useDispatch()
@@ -35,7 +32,7 @@ export const TableSupplierContainer: React.FC = () => {
         (state: IRootState) => state.undersupply
     )
     const user = useSelector((state: IRootState) => state.user)
-    const shops = useSelector((state: IRootState) => state.common.shops)
+    const stores = useSelector((state: IRootState) => state.common.stores)
     const availableProducers = useSelector(
         (state: IRootState) => state.common.availableProducers
     )
@@ -76,61 +73,6 @@ export const TableSupplierContainer: React.FC = () => {
         performFetch: changeOrderStatusPerformFetch,
     } = useFetch(UNDERSUPPLY_CHANGE_ORDER_STATUS)
 
-    // const {
-    //     response: undersupplyResponse,
-    //     performFetch: undersupplyPerformFetch,
-    // } = useFetch(UNDERSUPPLY_TABLE_CONTENT)
-
-    // const refreshTablePageUndersupply = useCallback(
-    //     (
-    //         offset: any,
-    //         limit: any,
-    //         params:
-    //             | {
-    //                   filters: IUndersupplyTableFilters
-    //                   order: { field: string; dir: string } | null
-    //               }
-    //             | false
-    //     ) => {
-    //         if (currentSupplier.id !== '') {
-    //             setLoading(true)
-    //             const query: IUndersupplyTableQueryApi = {
-    //                 supplierId: currentSupplier.id,
-    //                 dateFrom:
-    //                     stateUndersupply.period.startDate.moment.format(
-    //                         'YYYY-MM-DD'
-    //                     ),
-    //                 dateTo: stateUndersupply.period.endDate.moment.format(
-    //                     'YYYY-MM-DD'
-    //                 ),
-    //                 offset: offset,
-    //                 limit: limit,
-    //                 sort:
-    //                     params && params.order
-    //                         ? params.order.field + '+' + params.order.dir
-    //                         : '',
-    //                 stores:
-    //                     params && params.filters && params.filters.store
-    //                         ? params.filters.store.join(',')
-    //                         : '',
-    //                 status:
-    //                     params && params.filters && params.filters.status
-    //                         ? params.filters.status.join(',')
-    //                         : '',
-    //             }
-    //             const queryString = objToQueryString(query)
-    //             undersupplyPerformFetch({
-    //                 parameters: ['/?' + queryString],
-    //             })
-    //         }
-    //     },
-    //     [
-    //         currentSupplier.id,
-    //         undersupplyPerformFetch,
-    //         stateUndersupply.period.endDate.moment,
-    //         stateUndersupply.period.startDate.moment,
-    //     ]
-    // )
     const getOrderParams = useCallback((sorter: any) => {
         let order = null
         if (sorter && sorter.hasOwnProperty('column') && sorter.order) {
@@ -163,10 +105,10 @@ export const TableSupplierContainer: React.FC = () => {
                         : '',
                     // stores:'',
                     stores:
-                        params.filters && params.filters.shop
-                            ? params.filters.shop.join(',')
+                        params.filters && params.filters.store
+                            ? params.filters.store.join(',')
                             : '',
-                    producer:
+                    producers:
                         params.filters && params.filters.producer
                             ? params.filters.producer.join(',')
                             : '',
@@ -228,7 +170,7 @@ export const TableSupplierContainer: React.FC = () => {
 
     useEffect(() => {
         // TODO: перенести получение (помещение в редакс) магазинов во что-нибудь "общее"
-        dispatch(commonActions.getShops())
+        dispatch(commonActions.getStores())
         dispatch(undersupplyActions.getReasons())
         dispatch(
             undersupplyActions.changeStatus({
@@ -369,49 +311,6 @@ export const TableSupplierContainer: React.FC = () => {
             currentPage * pageSize - pageSize,
             params
         )
-
-        // if (batchParameter === 'default') {
-        //     const newTableContent = tableContent.orders.filter(
-        //         (el: IUndersupplyTableItem) => el.key !== rowProps.key
-        //     )
-        //     dispatch(
-        //         undersupplyActions.loadTableContent({
-        //             orders: newTableContent,
-        //             totalCount: tableContent.totalCount,
-        //         })
-        //     )
-        // } else if (batchParameter === 'document') {
-        //     const newTableContent = tableContent.orders.filter(
-        //         (el: IUndersupplyTableItem) =>
-        //             !(
-        //                 el.orderNumber === rowProps.orderNumber &&
-        //                 el.orderDate === rowProps.orderDate
-        //             )
-        //     )
-        //     dispatch(
-        //         undersupplyActions.loadTableContent({
-        //             orders: newTableContent,
-        //             totalCount: tableContent.totalCount,
-        //         })
-        //     )
-        // } else if (
-        //     batchParameter === 'shops' ||
-        //     batchParameter === 'allDocuments'
-        // ) {
-        //     const newTableContent = tableContent.orders.filter(
-        //         (el: IUndersupplyTableItem) =>
-        //             !(
-        //                 el.code === rowProps.code &&
-        //                 el.receiptDatePlan === rowProps.receiptDatePlan
-        //             )
-        //     )
-        //     dispatch(
-        //         undersupplyActions.loadTableContent({
-        //             orders: newTableContent,
-        //             totalCount: tableContent.totalCount,
-        //         })
-        //     )
-        // }
     }, [
         currentPage,
         dispatchGetTableContent,
@@ -430,9 +329,9 @@ export const TableSupplierContainer: React.FC = () => {
                 value: 'всех товаров текущего заказа',
             })
         }
-        if (data.quantityOfShops > 1) {
+        if (data.quantityOfStores > 1) {
             batchParameters.push({
-                id: 'shops',
+                id: 'stores',
                 value: 'всех магазинов на дату заказа',
             })
         }
@@ -469,8 +368,8 @@ export const TableSupplierContainer: React.FC = () => {
             case 'default':
                 changeOrderStatusDefault(reason, comment, orderStatus)
                 break
-            case 'shops':
-                changeOrderStatusShops(reason, comment, orderStatus)
+            case 'stores':
+                changeOrderStatusStores(reason, comment, orderStatus)
                 break
             case 'document':
                 changeOrderStatusDocument(reason, comment, orderStatus)
@@ -487,7 +386,7 @@ export const TableSupplierContainer: React.FC = () => {
             supplierCode: currentSupplier.id,
             orderNumber: '',
             orderDate: '',
-            shopCode: '',
+            storeCode: '',
             productCode: '',
             receiptDate: '',
             currentOrderStatus: status.id,
@@ -504,15 +403,15 @@ export const TableSupplierContainer: React.FC = () => {
         comment: string,
         orderStatus: string
     ) => {
-        const shop: IValue | undefined = shops.find(
-            (el: IValue) => el.value === rowProps.shop
+        const store: IValue | undefined = stores.find(
+            (el: IValue) => el.value === rowProps.store
         )
-        if (shop === undefined) return
+        if (store === undefined) return
 
         const requestData = orderStatusRequestStructure()
         requestData.orderNumber = rowProps.orderNumber
         requestData.orderDate = rowProps.orderDate
-        requestData.shopCode = shop.id
+        requestData.storeCode = store.id
         requestData.productCode = rowProps.code
         requestData.orderStatus = orderStatus
         requestData.reasonCode = reasonId
@@ -524,13 +423,13 @@ export const TableSupplierContainer: React.FC = () => {
         })
     }
 
-    const changeOrderStatusShops = (
+    const changeOrderStatusStores = (
         reasonId: string,
         comment: string,
         orderStatus: string
     ) => {
         const requestData = orderStatusRequestStructure()
-        requestData.feature = 'shops'
+        requestData.feature = 'stores'
         requestData.productCode = rowProps.code
         requestData.receiptDate = rowProps.receiptDatePlan
         requestData.orderStatus = orderStatus
@@ -548,10 +447,10 @@ export const TableSupplierContainer: React.FC = () => {
         comment: string,
         orderStatus: string
     ) => {
-        const shop: IValue | undefined = shops.find(
-            (el: IValue) => el.value === rowProps.shop
+        const store: IValue | undefined = stores.find(
+            (el: IValue) => el.value === rowProps.store
         )
-        if (shop === undefined) return
+        if (store === undefined) return
 
         const requestData = orderStatusRequestStructure()
         requestData.feature = 'document'
@@ -647,7 +546,7 @@ export const TableSupplierContainer: React.FC = () => {
                             scroll={scroll}
                             filteredValue={filteredValue}
                             availableProducers={availableProducers}
-                            shops={shops}
+                            stores={stores}
                         />
                     </div>
                 </div>

@@ -1,24 +1,28 @@
 import 'antd/dist/antd.css'
 import '../styles.css'
-import { Button, ConfigProvider, Modal, Table} from 'antd'
-import { IModalInfoApplicationProps, IScheduleTableApplicationInfo } from 'types'
+import { Button, ConfigProvider, Modal, Table } from 'antd'
+import {
+    IModalInfoApplicationProps,
+    IScheduleTableApplicationInfo,
+} from 'types'
 import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button_ok_white.svg'
 import { ReactComponent as ButtonCancelWhiteIcon } from 'icons/button_cancel_white.svg'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 
-
-export const ModalInfoApplicationComponent: React.FC<IModalInfoApplicationProps> = (props) => {
-    const closeModal = ()  => {    
+export const ModalInfoApplicationComponent: React.FC<
+    IModalInfoApplicationProps
+> = (props) => {
+    const closeModal = () => {
         props.setVisible(false)
         // props.setDefaultParameters()
     }
-    
-    const sharedOnCell = (record:IScheduleTableApplicationInfo) => {
+
+    const sharedOnCell = (record: IScheduleTableApplicationInfo) => {
         if (record.isCommon) {
-          return { colSpan: 0 };
+            return { colSpan: 0 }
         }
-      };
-    
+    }
+
     function getColumns() {
         const commonColumns = [
             {
@@ -36,11 +40,20 @@ export const ModalInfoApplicationComponent: React.FC<IModalInfoApplicationProps>
                 align: 'left',
                 // fixed: 'left',
                 width: 100,
-                render: (formats:JSX.Element, record:IScheduleTableApplicationInfo) => {
-                    return record.isCommon ? <span style={{textAlign: 'center'}}>ОБЩИЕ УСЛОВИЯ ПОСТАВКИ</span> : formats
+                render: (
+                    formats: JSX.Element,
+                    record: IScheduleTableApplicationInfo
+                ) => {
+                    return record.isCommon ? (
+                        <span style={{ textAlign: 'center' }}>
+                            ОБЩИЕ УСЛОВИЯ ПОСТАВКИ
+                        </span>
+                    ) : (
+                        formats
+                    )
                 },
-                onCell: (record:IScheduleTableApplicationInfo) => ({
-                  colSpan: record.isCommon ? 6: 1,
+                onCell: (record: IScheduleTableApplicationInfo) => ({
+                    colSpan: record.isCommon ? 6 : 1,
                 }),
             },
             {
@@ -54,8 +67,8 @@ export const ModalInfoApplicationComponent: React.FC<IModalInfoApplicationProps>
             },
             {
                 title: 'Магазин',
-                dataIndex: 'shops',
-                key: 'shops',
+                dataIndex: 'stores',
+                key: 'stores',
                 // className: 'min-width',
                 align: 'left',
                 // fixed: 'left',
@@ -101,7 +114,11 @@ export const ModalInfoApplicationComponent: React.FC<IModalInfoApplicationProps>
                 width: 140,
             },
             {
-                title: <span>Дни поставки --{'>'} <br/> Дней до заказа </span>,
+                title: (
+                    <span>
+                        Дни поставки --{'>'} <br /> Дней до заказа{' '}
+                    </span>
+                ),
                 dataIndex: 'deliveryDays',
                 key: 'deliveryDays',
                 align: 'left',
@@ -115,7 +132,11 @@ export const ModalInfoApplicationComponent: React.FC<IModalInfoApplicationProps>
                 width: 100,
             },
             {
-                title: <span>Выходные дни <br/> для заказа</span>,
+                title: (
+                    <span>
+                        Выходные дни <br /> для заказа
+                    </span>
+                ),
                 dataIndex: 'weekendsOrder',
                 key: 'weekendsOrder',
                 align: 'left',
@@ -125,7 +146,7 @@ export const ModalInfoApplicationComponent: React.FC<IModalInfoApplicationProps>
 
         return commonColumns
     }
-    
+
     const columns = getColumns()
 
     return (
@@ -137,39 +158,53 @@ export const ModalInfoApplicationComponent: React.FC<IModalInfoApplicationProps>
             bodyStyle={{ overflowY: 'auto' }}
             maskClosable={false}
             getContainer={false}
-            title={props.title} 
+            title={props.title}
             visible={props.visible}
             onCancel={closeModal}
             footer={
-                props.needApprovalSupplier ? 
-                <div>
-                    <Button className="red"
-                        onClick={() => props.applicationApproval(false)}
-                    ><ButtonCancelWhiteIcon /><span style={{marginLeft:"10px"}}>Отклонить</span></Button>
+                props.needApprovalSupplier ? (
+                    <div>
+                        <Button
+                            className="red"
+                            onClick={() => props.applicationApproval(false)}
+                        >
+                            <ButtonCancelWhiteIcon />
+                            <span style={{ marginLeft: '10px' }}>
+                                Отклонить
+                            </span>
+                        </Button>
 
-                    <Button className="green"
-                        onClick={() => props.applicationApproval(true)}
-                    ><ButtonOkWhiteIcon /><span style={{marginLeft:"10px"}}>Согласовать</span></Button>
-                </div>
-                : ''    
+                        <Button
+                            className="green"
+                            onClick={() => props.applicationApproval(true)}
+                        >
+                            <ButtonOkWhiteIcon />
+                            <span style={{ marginLeft: '10px' }}>
+                                Согласовать
+                            </span>
+                        </Button>
+                    </div>
+                ) : (
+                    ''
+                )
             }
         >
-        <ConfigProvider locale={ruRU}>
-            <Table
-                //@ts-ignore
-                columns={columns}
-                dataSource={props.info}
-                loading={props.loading}
-                bordered
-                size={"small"}
-                pagination={false}
-                scroll={{ x: 'max-content'}} 
-                rowClassName={(record, index) =>
-                    index % 2 === 0 ? 'table-row-light' : 'table-row-dark'
-                } 
-                sticky={true}
-            />
-        </ConfigProvider>            
+            <ConfigProvider locale={ruRU}>
+                <Table
+                    //@ts-ignore
+                    columns={columns}
+                    dataSource={props.info}
+                    loading={props.loading}
+                    bordered
+                    size={'small'}
+                    pagination={false}
+                    scroll={{ x: 'max-content' }}
+                    rowClassName={(record, index) =>
+                        index % 2 === 0 ? 'table-row-light' : 'table-row-dark'
+                    }
+                    sticky={true}
+                />
+            </ConfigProvider>
         </Modal>
     )
 }

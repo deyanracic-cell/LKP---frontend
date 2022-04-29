@@ -1,26 +1,24 @@
 import React from 'react'
 import './styles.css'
 import { IInvoice, IInvoicesProps } from 'types/invoice'
-import { ConfigProvider, Space, Spin, Table, Tag } from 'antd';
+import { ConfigProvider, Space, Spin, Table, Tag } from 'antd'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
-import { IValue } from 'types';
-import { noWrapTitle } from 'modules/utils';
+import { IValue } from 'types'
+import { noWrapTitle } from 'modules/utils'
 import { InfoCircleOutlined } from '@ant-design/icons'
 import { ReactComponent as ArrowRightIcon } from 'icons/arrow_right.svg'
 
 export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
-    const filterSearch = (input:any, record:any) => {
+    const filterSearch = (input: any, record: any) => {
         return record.text.indexOf(input.toUpperCase()) > -1
     }
     const filterList = (arrayValues: IValue[]) => {
-        return !props.invoicesFilters.loading && arrayValues ? 
-                    arrayValues.map((t: IValue) => ({text: t.value, value: t.id})) : 
-                    [{text:<Spin size="small" spinning={true}></Spin>}]
+        return !props.invoicesFilters.loading && arrayValues
+            ? arrayValues.map((t: IValue) => ({ text: t.value, value: t.id }))
+            : [{ text: <Spin size="small" spinning={true}></Spin> }]
     }
 
     function getColumns() {
-
-
         const commonColumns = [
             {
                 title: noWrapTitle('Дата'),
@@ -28,8 +26,11 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 key: 'date',
                 align: 'left',
                 className: 'min-width',
-                sorter:  true,
-                sortOrder: props.sortInfo && props.sortInfo.columnKey === 'date' && props.sortInfo.order,
+                sorter: true,
+                sortOrder:
+                    props.sortInfo &&
+                    props.sortInfo.columnKey === 'date' &&
+                    props.sortInfo.order,
                 ellipsis: true,
             },
             {
@@ -38,8 +39,11 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 key: 'supplierInvoiceDate',
                 align: 'left',
                 className: 'min-width',
-                sorter:  true,
-                sortOrder: props.sortInfo && props.sortInfo.columnKey === 'supplierInvoiceDate' && props.sortInfo.order,
+                sorter: true,
+                sortOrder:
+                    props.sortInfo &&
+                    props.sortInfo.columnKey === 'supplierInvoiceDate' &&
+                    props.sortInfo.order,
                 ellipsis: true,
             },
             {
@@ -48,19 +52,27 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 key: 'number',
                 align: 'left',
                 className: 'min-width',
-                sorter:  true,
-                sortOrder: props.sortInfo && props.sortInfo.columnKey === 'number' && props.sortInfo.order,
+                sorter: true,
+                sortOrder:
+                    props.sortInfo &&
+                    props.sortInfo.columnKey === 'number' &&
+                    props.sortInfo.order,
                 ellipsis: true,
                 render: (number: string, record: IInvoice) => {
-                    return <a
-                    onClick={(event)=>{
-                        // If you don't want click extra trigger collapse, you can prevent this:
-                        event.stopPropagation();
-                        props.rowInfoClick(record);
-                    }
-                    }><Space>{number} 
-                    {<InfoCircleOutlined />}
-                    </Space></a>
+                    return (
+                        <a
+                            onClick={(event) => {
+                                // If you don't want click extra trigger collapse, you can prevent this:
+                                event.stopPropagation()
+                                props.rowInfoClick(record)
+                            }}
+                        >
+                            <Space>
+                                {number}
+                                {<InfoCircleOutlined />}
+                            </Space>
+                        </a>
+                    )
                 },
             },
             {
@@ -69,8 +81,11 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 key: 'supplierInvoiceNumber',
                 align: 'left',
                 className: 'min-width',
-                sorter:  true,
-                sortOrder: props.sortInfo && props.sortInfo.columnKey === 'supplierInvoiceNumber' && props.sortInfo.order,
+                sorter: true,
+                sortOrder:
+                    props.sortInfo &&
+                    props.sortInfo.columnKey === 'supplierInvoiceNumber' &&
+                    props.sortInfo.order,
                 ellipsis: true,
             },
             {
@@ -79,11 +94,16 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 key: 'firm',
                 align: 'left',
                 className: 'min-width',
-                sorter:  true,
-                sortOrder: props.sortInfo && props.sortInfo.columnKey === 'firm' && props.sortInfo.order,
+                sorter: true,
+                sortOrder:
+                    props.sortInfo &&
+                    props.sortInfo.columnKey === 'firm' &&
+                    props.sortInfo.order,
                 filters: filterList(props.invoicesFilters.firms),
-                filteredValue: props.filteredValue && props.filteredValue['firm'],
-                filterSearch:(input:any, record:any) =>filterSearch(input, record),
+                filteredValue:
+                    props.filteredValue && props.filteredValue['firm'],
+                filterSearch: (input: any, record: any) =>
+                    filterSearch(input, record),
                 ellipsis: true,
             },
             {
@@ -92,11 +112,15 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 key: 'city',
                 align: 'left',
                 className: 'min-width',
-                sorter:  true,
-                sortOrder: props.sortInfo && props.sortInfo.columnKey === 'city' && props.sortInfo.order,
+                sorter: true,
+                sortOrder:
+                    props.sortInfo &&
+                    props.sortInfo.columnKey === 'city' &&
+                    props.sortInfo.order,
                 filters: filterList(props.invoicesFilters.cities),
-                filteredValue: props.filteredValue && props.filteredValue['city'],
-                filterSearch:(input:any, record:any) =>filterSearch(input, record),
+                filteredValue: props.filteredValue && props.filteredValue.city,
+                filterSearch: (input: any, record: any) =>
+                    filterSearch(input, record),
                 ellipsis: true,
             },
             {
@@ -105,11 +129,16 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 key: 'storeFormat',
                 align: 'left',
                 className: 'min-width',
-                sorter:  true,
-                sortOrder: props.sortInfo && props.sortInfo.columnKey === 'storeFormat' && props.sortInfo.order,
+                sorter: true,
+                sortOrder:
+                    props.sortInfo &&
+                    props.sortInfo.columnKey === 'storeFormat' &&
+                    props.sortInfo.order,
                 filters: filterList(props.invoicesFilters.storeFormats),
-                filteredValue: props.filteredValue && props.filteredValue['storeFormat'],
-                filterSearch:(input:any, record:any) =>filterSearch(input, record),
+                filteredValue:
+                    props.filteredValue && props.filteredValue['storeFormat'],
+                filterSearch: (input: any, record: any) =>
+                    filterSearch(input, record),
                 ellipsis: true,
             },
             {
@@ -118,13 +147,17 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 key: 'store',
                 align: 'left',
                 className: 'min-width',
-                sorter:  true,
-                sortOrder: props.sortInfo && props.sortInfo.columnKey === 'store' && props.sortInfo.order,
+                sorter: true,
+                sortOrder:
+                    props.sortInfo &&
+                    props.sortInfo.columnKey === 'store' &&
+                    props.sortInfo.order,
                 filters: filterList(props.invoicesFilters.stores),
-                filteredValue: props.filteredValue && props.filteredValue['store'],
-                filterSearch:(input:any, record:any) =>filterSearch(input, record),
+                filteredValue:
+                    props.filteredValue && props.filteredValue['store'],
+                filterSearch: (input: any, record: any) =>
+                    filterSearch(input, record),
                 ellipsis: true,
-
             },
             {
                 title: noWrapTitle('Склад'),
@@ -132,11 +165,16 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 key: 'storage',
                 align: 'left',
                 className: 'min-width',
-                sorter:  true,
-                sortOrder: props.sortInfo && props.sortInfo.columnKey === 'storage' && props.sortInfo.order,
+                sorter: true,
+                sortOrder:
+                    props.sortInfo &&
+                    props.sortInfo.columnKey === 'storage' &&
+                    props.sortInfo.order,
                 filters: filterList(props.invoicesFilters.storages),
-                filteredValue: props.filteredValue && props.filteredValue['storage'],
-                filterSearch:(input:any, record:any) =>filterSearch(input, record),
+                filteredValue:
+                    props.filteredValue && props.filteredValue['storage'],
+                filterSearch: (input: any, record: any) =>
+                    filterSearch(input, record),
                 ellipsis: true,
             },
             {
@@ -162,9 +200,16 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 align: 'right',
                 className: 'min-width',
                 render: (supplierInvoiceSum: number, record: IInvoice) => {
-                    let key = "sum_ttn_"+record.id
-                    let color = supplierInvoiceSum && supplierInvoiceSum !== record.sum ? 'error' : 'default'
-                    return <Tag color={color} key={key}>{supplierInvoiceSum}</Tag>
+                    let key = 'sum_ttn_' + record.id
+                    let color =
+                        supplierInvoiceSum && supplierInvoiceSum !== record.sum
+                            ? 'error'
+                            : 'default'
+                    return (
+                        <Tag color={color} key={key}>
+                            {supplierInvoiceSum}
+                        </Tag>
+                    )
                 },
                 ellipsis: true,
             },
@@ -174,10 +219,21 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 key: 'supplierInvoiceVatAmount',
                 align: 'right',
                 className: 'min-width',
-                render: (supplierInvoiceVatAmount: number, record: IInvoice) => {
-                    let key = "ndc_ttn_"+record.id
-                    let color = supplierInvoiceVatAmount && supplierInvoiceVatAmount !== record.vatAmount ? 'error' : 'default'
-                    return <Tag color={color} key={key}>{supplierInvoiceVatAmount}</Tag>
+                render: (
+                    supplierInvoiceVatAmount: number,
+                    record: IInvoice
+                ) => {
+                    let key = 'ndc_ttn_' + record.id
+                    let color =
+                        supplierInvoiceVatAmount &&
+                        supplierInvoiceVatAmount !== record.vatAmount
+                            ? 'error'
+                            : 'default'
+                    return (
+                        <Tag color={color} key={key}>
+                            {supplierInvoiceVatAmount}
+                        </Tag>
+                    )
                 },
                 ellipsis: true,
             },
@@ -188,8 +244,10 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 align: 'left',
                 className: 'min-width',
                 filters: filterList(props.invoicesFilters.errors),
-                filteredValue: props.filteredValue && props.filteredValue['errors'],
-                filterSearch:(input:any, record:any) =>filterSearch(input, record),
+                filteredValue:
+                    props.filteredValue && props.filteredValue['errors'],
+                filterSearch: (input: any, record: any) =>
+                    filterSearch(input, record),
                 ellipsis: true,
             },
             {
@@ -198,11 +256,16 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 key: 'status',
                 align: 'left',
                 className: 'min-width',
-                sorter:  true,
-                sortOrder: props.sortInfo && props.sortInfo.columnKey === 'status' && props.sortInfo.order,
+                sorter: true,
+                sortOrder:
+                    props.sortInfo &&
+                    props.sortInfo.columnKey === 'status' &&
+                    props.sortInfo.order,
                 filters: filterList(props.invoicesFilters.statuses),
-                filteredValue: props.filteredValue && props.filteredValue['status'],
-                filterSearch:(input:any, record:any) =>filterSearch(input, record),
+                filteredValue:
+                    props.filteredValue && props.filteredValue['status'],
+                filterSearch: (input: any, record: any) =>
+                    filterSearch(input, record),
                 ellipsis: true,
             },
             {
@@ -226,26 +289,39 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 dataIndex: 'key',
                 key: 'key',
                 align: 'left',
-                fixed: (props.createRegister || props.editRegister) ? 'right' : false,
+                fixed:
+                    props.createRegister || props.editRegister
+                        ? 'right'
+                        : false,
                 render: (key: number, record: IInvoice) => {
-                    return ((props.createRegister || props.editRegister) && <a
-                    onClick={(event)=>{
-                        // If you don't want click extra trigger collapse, you can prevent this:
-                        event.stopPropagation();
-                        props.rowOnDoubleClick(record);
-                    }
-                    }>
-                        <ArrowRightIcon style={{color: 'var(--COLOR_PRIMARY_BUTTON)', height:'12px', strokeWidth: 200}}/>
-                    </a>)
+                    return (
+                        (props.createRegister || props.editRegister) && (
+                            <a
+                                onClick={(event) => {
+                                    // If you don't want click extra trigger collapse, you can prevent this:
+                                    event.stopPropagation()
+                                    props.rowOnDoubleClick(record)
+                                }}
+                            >
+                                <ArrowRightIcon
+                                    style={{
+                                        color: 'var(--COLOR_PRIMARY_BUTTON)',
+                                        height: '12px',
+                                        strokeWidth: 200,
+                                    }}
+                                />
+                            </a>
+                        )
+                    )
                 },
             },
         ]
 
         return commonColumns
     }
-    
-    const columns = getColumns()    
-    
+
+    const columns = getColumns()
+
     return (
         <ConfigProvider locale={ruRU}>
             <Table
@@ -255,30 +331,38 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 columns={columns}
                 dataSource={props.invoices}
                 bordered
-                size={"small"}
+                size={'small'}
                 onChange={props.handleChange}
                 pagination={{
                     current: props.currentPage,
-                    position: ['bottomRight'],                    
+                    position: ['bottomRight'],
                     showSizeChanger: true,
                     hideOnSinglePage: true,
-                    size:"small",
+                    size: 'small',
                     total: props.totalPages,
-                    pageSize:props.pageSize,
-                    onShowSizeChange: (current, size)=> props.setPageSize(size),
+                    pageSize: props.pageSize,
+                    onShowSizeChange: (current, size) =>
+                        props.setPageSize(size),
                 }}
-                scroll={{ x: 'max-content', y: props.scroll}} 
+                scroll={{ x: 'max-content', y: props.scroll }}
                 onRow={(record, rowIndex) => {
                     return {
-                      onClick: event => {props.rowOnClick(record, rowIndex as number)}, // click row
-                    //   onDoubleClick: event => {props.rowOnDoubleClick(record, rowIndex as number)}, // click row
+                        onClick: (event) => {
+                            props.rowOnClick(record, rowIndex as number)
+                        }, // click row
+                        //   onDoubleClick: event => {props.rowOnDoubleClick(record, rowIndex as number)}, // click row
                     }
                 }}
-                rowClassName={(record, index) =>(
-                    (props.createRegister || props.editRegister) ? 
-                        (props.selectedRowKeyForRegisterData.includes(record.key) ? 'ant-table-row-selected' : '') :
-                        (props.selectedRowKey === record.key ?  'ant-table-row-selected' : '')
-                )                    
+                rowClassName={(record, index) =>
+                    props.createRegister || props.editRegister
+                        ? props.selectedRowKeyForRegisterData.includes(
+                              record.key
+                          )
+                            ? 'ant-table-row-selected'
+                            : ''
+                        : props.selectedRowKey === record.key
+                        ? 'ant-table-row-selected'
+                        : ''
                 }
             />
         </ConfigProvider>
