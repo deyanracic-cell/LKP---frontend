@@ -9,7 +9,7 @@ import { ReactComponent as QuestionIcon } from 'icons/question.svg'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { ConfigProvider } from 'antd'
 import { uuidv4 } from 'modules/undersupply'
-import { getColumnSearchProps } from 'modules/utils'
+import { getColumnSearchProps, noWrapTitle } from 'modules/utils'
 
 export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
     props
@@ -29,14 +29,14 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                 title: 'ЗАКАЗ',
                 children: [
                     {
-                        title: 'Дата',
+                        title: noWrapTitle('Дата'),
                         dataIndex: 'orderDate',
                         key: 'orderDate',
                         align: 'left',
                         responsive: ['xs'],
                     },
                     {
-                        title: 'Номер',
+                        title: noWrapTitle('Номер'),
                         dataIndex: 'orderNumber',
                         key: 'orderNumber',
                         align: 'left',
@@ -47,7 +47,7 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                         ),
                     },
                     {
-                        title: 'Магазин',
+                        title: noWrapTitle('Магазин'),
                         dataIndex: 'store',
                         key: 'store',
                         align: 'left',
@@ -105,7 +105,7 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                         ...getColumnSearchProps('code', 'по коду'),
                     },
                     {
-                        title: 'Наименование',
+                        title: noWrapTitle('Наименование'),
                         dataIndex: 'name',
                         key: 'name',
                         align: 'left',
@@ -117,10 +117,11 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                         ...getColumnSearchProps('name', 'по наименованию'),
                     },
                     {
-                        title: 'Производитель',
+                        title: noWrapTitle('Производитель'),
                         dataIndex: 'producer',
                         key: 'producer',
                         align: 'left',
+                        className: 'min-width',
                         filters: filterList(props.availableProducers),
                         filteredValue:
                             props.filteredValue && props.filteredValue.producer,
@@ -133,7 +134,7 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                 title: 'ОСТАТОК',
                 children: [
                     {
-                        title: 'Кол-во',
+                        title: noWrapTitle('Кол-во'),
                         dataIndex: 'quantity',
                         key: 'quantity',
                         align: 'right',
@@ -141,7 +142,7 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                         responsive: ['xs'],
                     },
                     {
-                        title: 'Сумма',
+                        title: noWrapTitle('Сумма'),
                         dataIndex: 'sum',
                         key: 'sum',
                         align: 'right',
