@@ -477,44 +477,47 @@ export const ModalChangeApplicationForm: React.FC<
                                             direction="horizontal"
                                             wrap
                                         >
-                                            {/* {props.inputList.map(
-                                                НЕ КОМПИЛИРУЕТСЯ!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-                                                (
-                                                    value: {
-                                                        name: string
-                                                        number: number
-                                                        orderDays: number
-                                                    },
-                                                    i
-                                                ) => (
-                                                    <Form.Item
-                                                        name={value.name}
-                                                        label={value.name}
-                                                        key={value.name}
-                                                        className="order-day-item"
-                                                        rules={[
-                                                            {
-                                                                required: true,
-                                                                message: '',
-                                                            },
-                                                        ]}
-                                                    >
-                                                        <Input
-                                                            type="number"
-                                                            value={
-                                                                value.orderDays
-                                                            }
-                                                            onChange={(e) =>
-                                                                props.handleInputChange(
-                                                                    e,
-                                                                    i
-                                                                )
-                                                            }
-                                                            min="1"
-                                                        />
-                                                    </Form.Item>
+                                            {
+                                                //@ts-ignore
+                                                props.inputList.map(
+                                                    (
+                                                        value: {
+                                                            name: string
+                                                            number: number
+                                                            orderDays: number
+                                                        },
+                                                        i
+                                                    ) => (
+                                                        <Form.Item
+                                                            name={value.name}
+                                                            label={value.name}
+                                                            key={value.name}
+                                                            className="order-day-item"
+                                                            rules={[
+                                                                {
+                                                                    required:
+                                                                        true,
+                                                                    message: '',
+                                                                },
+                                                            ]}
+                                                        >
+                                                            <Input
+                                                                type="number"
+                                                                value={
+                                                                    value.orderDays
+                                                                }
+                                                                onChange={(e) =>
+                                                                    props.handleInputChange(
+                                                                        e,
+                                                                        i
+                                                                    )
+                                                                }
+                                                                min="1"
+                                                            />
+                                                        </Form.Item>
+                                                    )
                                                 )
-                                            )} */}
+                                            }
                                         </Space>
                                     </Form.Item>
                                 </>
