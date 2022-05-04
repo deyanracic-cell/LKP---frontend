@@ -4,7 +4,7 @@
     overflow: auto;
 }
 
-/* .col-invoices, .col-transfer, .col-data{
+ .col-invoices, .col-transfer, .col-data{
     max-height: 70%;
     height: 70%;
 }
@@ -32,4 +32,4 @@
 .col-registers.collapse{
     max-height: var(--COLLAPSE_HEAD_HEIGHT) !important; 
     height: var(--COLLAPSE_HEAD_HEIGHT) !important;
-} */
+} 
