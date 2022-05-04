@@ -30,6 +30,7 @@ export const ModalChangeApplicationContainer: React.FC<
     const [filterStores, setFilterStores] = useState(
         stateCommon.availableStores
     )
+    const [selAllFilterStores, setSelAllFilterStores] = useState(true)
 
     const [formatsParamsValue, setFormatsParamsValue] = useState(
         stateCommon.availableFormats.map((param) => param.id)
@@ -106,9 +107,10 @@ export const ModalChangeApplicationContainer: React.FC<
 
     useEffect(() => {
         const value = form.getFieldValue('stores')
+        //при изменении фильтров по городам или формату - выбираются автоматически все магазины в этом списке
         const filterStoresId = filterStores.map((param) => param.id)
         let checkFilterStores
-        if (value && value.length > 0) {
+        if (!selAllFilterStores && value && value.length > 0) {
             checkFilterStores = value.filter((key: string) => {
                 if (filterStoresId.includes(key)) {
                     return key
@@ -120,6 +122,7 @@ export const ModalChangeApplicationContainer: React.FC<
         form.setFieldsValue({
             stores: checkFilterStores,
         })
+        setSelAllFilterStores(true)
     }, [form, filterStores])
 
     const {
@@ -155,6 +158,7 @@ export const ModalChangeApplicationContainer: React.FC<
             ? scheduleState.newModalValue
             : scheduleState.initialModalValue
         if (values) {
+            setSelAllFilterStores(false)
             form.setFieldsValue(values)
             if ('formats' in values) {
                 setFormatsParamsValue(values.formats)

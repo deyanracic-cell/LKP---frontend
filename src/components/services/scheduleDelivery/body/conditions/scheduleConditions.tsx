@@ -29,7 +29,7 @@ export const TableScheduleConditions: React.FC<
                 title: 'Формат магазина',
                 dataIndex: 'arrFormats',
                 key: 'arrFormats',
-                align: 'center',
+                align: 'left',
                 fixed: 'left',
                 // width: 100,
                 render: (
@@ -37,7 +37,7 @@ export const TableScheduleConditions: React.FC<
                     record: IScheduleTableConditionsContent
                 ) => {
                     return record.isCommon ? (
-                        <span>ОБЩИЕ УСЛОВИЯ ПОСТАВКИ</span>
+                        <span style={{ textAlign: 'center' }}>ОБЩИЕ УСЛОВИЯ ПОСТАВКИ</span>
                     ) : (
                         <span>
                             {arrFormats.map((i: string) => (

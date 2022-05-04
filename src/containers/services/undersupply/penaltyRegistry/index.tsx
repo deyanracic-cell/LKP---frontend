@@ -44,7 +44,7 @@ const getSupplierSolutions = () => {
     return {
         offsetting: 'Взаиморасчет',
         payInvoice: 'Оплатить счет',
-        // promoDiscount: 'Скидка на промо',
+        promoDiscount: 'Скидка на промо',
     }
 }
 
