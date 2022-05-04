@@ -486,7 +486,7 @@ export const ModalChangeApplicationForm: React.FC<
                                                             number: number
                                                             orderDays: number
                                                         },
-                                                        i
+                                                        i:any
                                                     ) => (
                                                         <Form.Item
                                                             name={value.name}
