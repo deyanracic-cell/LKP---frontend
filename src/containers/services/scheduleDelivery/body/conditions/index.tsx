@@ -13,11 +13,13 @@ import { useFetch } from 'hooks'
 import moment from 'moment'
 import { getScrollPaginationTable } from 'modules/utils'
 import { IRootState } from 'redux/reducers/state'
-import { useSelector } from 'react-redux'
+import { useSelector, useDispatch } from 'react-redux'
+import { scheduleDeliveryActions } from 'redux/actions'
 
 export const TableScheduleConditionsContainer: React.FC<
     ITableScheduleCondContainerProps
 > = (props) => {
+    const dispatch = useDispatch()
     const [tableConditionsContent, setTableConditionsContent] = useState([])
     const [loadingConditions, setLoadingConditions] = useState(false)
     const [scroll, setScroll] = useState(0)
@@ -31,6 +33,13 @@ export const TableScheduleConditionsContainer: React.FC<
     useEffect(() => {
         refreshTableScheduleConditions()
     }, [props.user.currentSupplier.id, stateCommon.checkStores])
+
+    useEffect(() => {
+        if(props.stateSchedule.reloadConditions){
+            refreshTableScheduleConditions()
+            dispatch(scheduleDeliveryActions.setReloadCommon(false))
+        }
+    }, [props.stateSchedule.reloadConditions])
 
     useEffect(() => {
         const scroll = getScrollPaginationTable(
@@ -55,6 +64,7 @@ export const TableScheduleConditionsContainer: React.FC<
                     : 'None'
             scheduleConditionsPerformFetch({
                 parameters: {
+                    login: props.user.login,
                     supplierCode: props.user.currentSupplier.id,
                     stores: checkStores,
                 },
@@ -70,6 +80,8 @@ export const TableScheduleConditionsContainer: React.FC<
             const arrStores: string[] = []
             const arrCities: string[] = []
             const arrObjCities: IValue[] = []
+            const arrRegions: string[] = []
+            const arrObjRegions: IValue[] = []
             const arrFormats: string[] = []
             const arrObjFormats: IValue[] = []
             element.storeList.forEach((d: IAvailableStores) => {
@@ -82,12 +94,17 @@ export const TableScheduleConditionsContainer: React.FC<
                     arrFormats.push(d.format.value)
                     arrObjFormats.push(d.format)
                 }
+                if (d.region && !arrRegions.includes(d.region.value)) {
+                    arrRegions.push(d.region.value)
+                    arrObjRegions.push(d.region)
+                }
             })
             tableContent.push({
                 key: index,
                 arrStores: arrStores,
                 arrCities: arrCities,
                 arrFormats: arrFormats,
+                arrRegions: arrRegions,
                 waresGroups: element.waresGroups,
                 valueWaresGroups: element.waresGroups.map(
                     (e: IValue) => e.value

@@ -72,17 +72,6 @@ export interface IUndersupplyTableItemApi {
     barcode: string
 }
 
-export interface IUndersupplyTableQueryApi {
-    supplierId: string
-    dateFrom: string
-    dateTo: string
-    offset: string
-    limit: string
-    sort: string
-    stores: string
-    status: string
-}
-
 export interface IUndersupplyTableContentApi {
     totalCount: number
     orders: IUndersupplyTableItemApi[]

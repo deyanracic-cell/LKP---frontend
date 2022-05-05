@@ -88,6 +88,7 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<
                 dispatch(scheduleDeliveryActions.loading(true))
                 excelConditionsDownloadPerformFetch({
                     parameters: {
+                        login: props.user.login,
                         supplierCode: props.currentSupplier.id,
                         stores:
                             props.stateCommon.checkStores.length !==
@@ -112,6 +113,7 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<
     return (
         <PageHeaderScheduleDeliveryForm
             setParametersVisible={props.setParametersVisible}
+            setSettingsVisible={props.setSettingsVisible}
             refreshTbls={props.refreshTbls}
             user={props.user}
             stateSchedule={props.stateSchedule}

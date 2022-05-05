@@ -5,6 +5,7 @@ import { ReactComponent as RefreshIcon } from 'icons/refresh.svg'
 import { IPageHeaderScheduleDeliveryForm } from 'types'
 import { ReactComponent as ExcelIcon } from 'icons/excel.svg'
 import { ReactComponent as ManualIcon } from 'icons/manual.svg'
+import {SettingOutlined} from '@ant-design/icons'
 
 export const PageHeaderScheduleDeliveryForm: React.FC<
     IPageHeaderScheduleDeliveryForm
@@ -28,6 +29,16 @@ export const PageHeaderScheduleDeliveryForm: React.FC<
                         shape="circle"
                         onClick={() => {
                             props.setParametersVisible(true)
+                        }}
+                    />
+                </Tooltip>,
+                <Tooltip title="Настройки" key="settings">
+                    <Button
+                        icon={<SettingOutlined style={{color: 'var(--COLOR_PRIMARY_BUTTON)'}} />}
+                        ghost={true}
+                        shape="circle"
+                        onClick={() => {
+                            props.setSettingsVisible(true)
                         }}
                     />
                 </Tooltip>,

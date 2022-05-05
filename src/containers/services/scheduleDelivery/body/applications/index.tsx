@@ -127,6 +127,14 @@ export const ScheduleApplicationContainer: React.FC<
     ])
 
     useEffect(() => {
+        if(props.stateSchedule.reloadApplications){
+            refreshTableScheduleApplications()
+            dispatch(scheduleDeliveryActions.setReloadApplications(false))
+        }
+    }, [props.stateSchedule.reloadApplications])
+
+
+    useEffect(() => {
         const checkResult = checkFetchResponse(
             scheduleApplicationsStatusResponse
         )

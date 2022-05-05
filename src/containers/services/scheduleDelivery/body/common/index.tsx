@@ -39,6 +39,13 @@ export const TableScheduleFormContainer: React.FC<
         refreshTableScheduleCommon()
     }, [props.user.currentSupplier.id, props.period, stateCommon.checkStores])
 
+    useEffect(() => {
+        if(props.stateSchedule.reloadCommon){
+            refreshTableScheduleCommon()
+            dispatch(scheduleDeliveryActions.setReloadCommon(false))
+        }
+    }, [props.stateSchedule.reloadCommon])
+
     const refreshTableScheduleCommon = () => {
         if (
             props.user.currentSupplier.id !== '' &&

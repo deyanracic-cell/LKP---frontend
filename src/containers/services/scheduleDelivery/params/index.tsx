@@ -56,6 +56,7 @@ export const ParamsScheduleDeliveryContainer: React.FC<
             } as IPeriodSchedule)
         )
         props.setParametersVisible(false)
+        dispatch(scheduleDeliveryActions.setReloadAllTables(true))
     }, [dispatch, newChkStores, newEndDate, newStartDate, props])
 
     const datePickerOnChangeHandler = (date: any, dateString: string[]) => {

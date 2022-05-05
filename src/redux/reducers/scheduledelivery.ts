@@ -11,6 +11,9 @@ const initialState: IScheduleDelivery = {
     loading: false,
     newModalValue: null,
     initialModalValue: null,
+    reloadConditions: false,
+    reloadCommon: false,
+    reloadApplications: false,
 }
 
 export type InitialStateType = typeof initialState
@@ -39,6 +42,21 @@ export const scheduleReducer = (
             return {
                 ...state,
                 newModalValue: action.payload,
+            }
+        case SCHEDULE_DELIVERY_ACTIONS.SET_RELOAD_TABLE_COMMON:
+            return {
+                ...state,
+                reloadCommon: action.payload,
+            }
+        case SCHEDULE_DELIVERY_ACTIONS.SET_RELOAD_TABLE_CONDITIONS:
+            return {
+                ...state,
+                reloadConditions: action.payload,
+            }
+        case SCHEDULE_DELIVERY_ACTIONS.SET_RELOAD_TABLE_APPLICATIONS:
+            return {
+                ...state,
+                reloadApplications: action.payload,
             }
         default:
             return state

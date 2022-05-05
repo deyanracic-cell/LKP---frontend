@@ -6,6 +6,7 @@ import { ICommon } from './common'
 export interface IAvailableStores extends IValue {
     city: IValue
     format: IValue
+    region: IValue
 }
 
 export interface IPeriodSchedule {
@@ -26,10 +27,14 @@ export interface IScheduleDelivery {
     loading: boolean
     initialModalValue: null | IScheduleInitialModalContent
     newModalValue: null | IScheduleInitialModalContent
+    reloadConditions: boolean
+    reloadCommon: boolean
+    reloadApplications: boolean
 }
 
 export interface IPageHeaderScheduleDeliveryForm {
     setParametersVisible: (visible: boolean) => void
+    setSettingsVisible: (visible: boolean) => void
     refreshTbls: () => void
     user: IUser
     stateSchedule: IScheduleDelivery
@@ -39,6 +44,7 @@ export interface IPageHeaderScheduleDeliveryForm {
 
 export interface IPageHeaderScheduleDeliveryContainerProps {
     setParametersVisible: (visible: boolean) => void
+    setSettingsVisible: (visible: boolean) => void
     refreshTbls: () => void
     currentSupplier: ISupplier
     // status: StatusType
@@ -59,6 +65,11 @@ export interface IParamsScheduleDeliveryContainerProps {
     setFormatsParamsValue: (value: any) => void
     citiesParamsValue: any
     setCitiesParamsValue: (value: any) => void
+}
+
+export interface ISettingsScheduleDeliveryContainerProps {
+    settingsVisible: boolean
+    setSettingsVisible: (visible: boolean) => void
 }
 export interface ITabsScheduleDeliveryContainerProps {
     period: IPeriodSchedule
@@ -84,6 +95,25 @@ export interface IParamsScheduleDeliveryFormProps {
     citiesParamsValue: any
     setCitiesParamsValue: (value: any) => void
     setCheckStoresValue: (value: any) => void
+}
+
+export interface ISettingsScheduleDeliveryFormProps {
+    form: FormInstance<any>
+    settingsVisible: boolean
+    setSettingsVisible: (visible: boolean) => void
+    applyParameters: () => void    
+    setDefaultParameters: () => void    
+    settingsData: IScheduleSettingsData
+    loading: boolean
+}
+
+export interface IScheduleSettingsData {
+    crashByRegion: boolean
+}
+
+export interface IScheduleDeliverySettingsEditApi {
+    login: string | null
+    crashByRegion: boolean
 }
 
 export interface IScheduleTableContent {
@@ -187,6 +217,7 @@ export interface IScheduleTableConditionsContent {
     arrStores: string[]
     arrCities: string[]
     arrFormats: string[]
+    arrRegions: string[]
     waresGroups: IValue[]
     valueWaresGroups: string[]
     producers: IValue[]

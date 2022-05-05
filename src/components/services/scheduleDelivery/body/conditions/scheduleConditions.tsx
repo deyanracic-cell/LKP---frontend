@@ -49,9 +49,31 @@ export const TableScheduleConditions: React.FC<
                     )
                 },
                 onCell: (record: IScheduleTableConditionsContent) => ({
-                    colSpan: record.isCommon ? 3 : 1,
+                    colSpan: record.isCommon ? 4 : 1,
                 }),
                 ...getColumnSearchProps('arrFormats', 'по форматам'),
+            },
+            {
+                title: 'Регион',
+                dataIndex: 'arrRegions',
+                key: 'arrRegions',
+                className:'min-width',
+                align: 'left',
+                fixed: 'left',
+                // width: 100,
+                render: (arrRegions: string[]) => {
+                    return (
+                        <span>
+                            {arrRegions.map((i: string) => (
+                                <span key={i}>
+                                    {i} <br />
+                                </span>
+                            ))}
+                        </span>
+                    )
+                },
+                onCell: sharedOnCell,
+                ...getColumnSearchProps('arrRegions', 'по регионам'),
             },
             {
                 title: 'Город',
