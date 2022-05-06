@@ -36,19 +36,26 @@ ISettingsScheduleDeliveryFormProps
         >
         <Spin size="large" spinning={props.loading}>
             <Form
-                labelCol={{ span: 15 }}
+                labelCol={{ span: 18 }}
                 form={props.form}
                 layout="horizontal"
                 size="large"
                 hideRequiredMark
+                labelAlign="left"
+                labelWrap
+                wrapperCol={{
+                  flex: 1,
+                }}
             >
                 <Form.Item
                     name="crashByRegion"
-                    label={<span>Отображать магазины <br/> в разрезе регионов</span>}
+                    label='Отображать магазины в разрезе регионов'
                     rules={[{ required: true, message: '' }]}
                     valuePropName="checked"
+                    colon={false}
                 >
                     <Switch
+                    className="switch-crash"
                         defaultChecked={props.settingsData.crashByRegion}
                         // size="default"
                     />
