@@ -5,6 +5,7 @@ import {
     IScheduleTableConditionsContentApi,
     IScheduleTableConditionsContent,
     ITableScheduleCondContainerProps,
+    ITableScheduleConditionsFilters,
 } from 'types'
 import { TableScheduleConditions } from 'components/services/scheduleDelivery/body/conditions/scheduleConditions'
 import { checkFetchResponse, openNotification } from 'modules/common'
@@ -20,10 +21,19 @@ export const TableScheduleConditionsContainer: React.FC<
     ITableScheduleCondContainerProps
 > = (props) => {
     const dispatch = useDispatch()
-    const [tableConditionsContent, setTableConditionsContent] = useState([])
+    const [tableConditionsContent, setTableConditionsContent] = useState([] as IScheduleTableConditionsContent[])
     const [loadingConditions, setLoadingConditions] = useState(false)
     const [scroll, setScroll] = useState(0)
     const stateCommon = useSelector((state: IRootState) => state.common)
+    const [tableConditionsFilters, setTableConditionsFilters] = useState({
+                                                                            format: null, 
+                                                                            region: null, 
+                                                                            city: null, 
+                                                                            store: null, 
+                                                                            waresGroup: null, 
+                                                                            producer: null, 
+                                                                            sending: null
+                                                                        } as ITableScheduleConditionsFilters)
 
     const {
         response: scheduleConditionsResponse,
@@ -76,6 +86,14 @@ export const TableScheduleConditionsContainer: React.FC<
         data: IScheduleTableConditionsContentApi[]
     ) => {
         const tableContent: IScheduleTableConditionsContent[] = []
+        const filterFormat: string[] = []
+        const filterRegion: string[] = []
+        const filterCity: string[] = []
+        const filterStore: string[] = []
+        const filterWaresGroup: string[] = []
+        const filterProducer: string[] = []
+        const filterSending: string[] = []
+
         data.forEach((element: IScheduleTableConditionsContentApi, index) => {
             const arrStores: string[] = []
             const arrCities: string[] = []
@@ -84,6 +102,8 @@ export const TableScheduleConditionsContainer: React.FC<
             const arrObjRegions: IValue[] = []
             const arrFormats: string[] = []
             const arrObjFormats: IValue[] = []
+            const arrProducers: string[] = []
+            const arrWaresgroups: string[] = []
             element.storeList.forEach((d: IAvailableStores) => {
                 arrStores.push(d.value)
                 if (!arrCities.includes(d.city.value)) {
@@ -98,7 +118,36 @@ export const TableScheduleConditionsContainer: React.FC<
                     arrRegions.push(d.region.value)
                     arrObjRegions.push(d.region)
                 }
+                //ЗАПОЛНЯЕМ ФИЛЬТРЫ
+                if (!filterFormat.includes(d.format.value)) {
+                    filterFormat.push(d.format.value)
+                }
+                if (d.region && !filterRegion.includes(d.region.value)) {
+                    filterRegion.push(d.region.value)
+                }
+                if (!filterCity.includes(d.city.value)) {
+                    filterCity.push(d.city.value)
+                }
+                if (!filterStore.includes(d.value)) {
+                    filterStore.push(d.value)
+                }
             })
+            element.producers.forEach((e: IValue) => {
+                if (!filterProducer.includes(e.value)) {
+                    filterProducer.push(e.value)
+                }
+                arrProducers.push(e.value)
+            })
+            element.waresGroups.forEach((e: IValue) => {
+                if (!filterWaresGroup.includes(e.value)) {
+                    filterWaresGroup.push(e.value)
+                }
+                arrWaresgroups.push(e.value)
+            })
+            if (!filterSending.includes(element.sending.value)) {
+                filterSending.push(element.sending.value)
+            }
+
             tableContent.push({
                 key: index,
                 arrStores: arrStores,
@@ -106,11 +155,9 @@ export const TableScheduleConditionsContainer: React.FC<
                 arrFormats: arrFormats,
                 arrRegions: arrRegions,
                 waresGroups: element.waresGroups,
-                valueWaresGroups: element.waresGroups.map(
-                    (e: IValue) => e.value
-                ),
+                valueWaresGroups: arrWaresgroups,
                 producers: element.producers,
-                valueProducers: element.producers.map((e: IValue) => e.value),
+                valueProducers: arrProducers,
                 periodicity: element.periodicity,
                 periodicityString: element.periodicity.name,
                 weekendsOrder: element.weekendsOrder,
@@ -128,7 +175,17 @@ export const TableScheduleConditionsContainer: React.FC<
                 deliveryDays: element.deliveryDays ? element.deliveryDays : [],
             })
         })
-        return tableContent
+        return {
+                data: tableContent, 
+                filter: {
+                    format: filterFormat.sort(), 
+                    region: filterRegion.sort(), 
+                    city: filterCity.sort(), 
+                    store: filterStore.sort(), 
+                    waresGroup: filterWaresGroup.sort(), 
+                    producer: filterProducer.sort(), 
+                    sending: filterSending.sort()
+                } as ITableScheduleConditionsFilters}
     }
 
     useEffect(() => {
@@ -140,8 +197,9 @@ export const TableScheduleConditionsContainer: React.FC<
             return
         }
         if (checkResult.data === undefined) return
-        //@ts-ignore
-        setTableConditionsContent(getTableConditionsContent(checkResult.data))
+        const content = getTableConditionsContent(checkResult.data)
+        setTableConditionsContent(content.data)
+        setTableConditionsFilters(content.filter)
         setLoadingConditions(false)
     }, [scheduleConditionsResponse])
 
@@ -151,6 +209,7 @@ export const TableScheduleConditionsContainer: React.FC<
             loading={loadingConditions}
             editScheduleDelivery={props.editScheduleDelivery}
             scroll={scroll}
+            tableConditionsFilters={tableConditionsFilters}
         />
     )
 }

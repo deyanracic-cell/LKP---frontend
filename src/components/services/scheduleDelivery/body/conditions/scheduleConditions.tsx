@@ -1,7 +1,7 @@
 import 'antd/dist/antd.css'
 import '../styles.css'
 import './stylesConditions.css'
-import { Button, Table, Tag, Tooltip } from 'antd'
+import { Button, Spin, Table, Tag, Tooltip } from 'antd'
 import {
     IValue,
     IScheduleTableConditionsContent,
@@ -13,7 +13,6 @@ import { ConfigProvider } from 'antd'
 import { Fragment } from 'react'
 import { EditOutlined } from '@ant-design/icons'
 import { COLOR_GREEN_BUTTON } from 'const/constants'
-import { getColumnSearchProps } from 'modules/utils'
 
 export const TableScheduleConditions: React.FC<
     ITableScheduleConditionsFormProps
@@ -23,11 +22,20 @@ export const TableScheduleConditions: React.FC<
             return { colSpan: 0 }
         }
     }
+    const filterSearch = (input: any, record: any) => {
+        return record.text.toUpperCase().includes(input.toUpperCase())
+    }
+    const filterList = (arrayValues: string[] | null) => {
+        return !props.loading && arrayValues
+            ? arrayValues.map((t: string) => ({ text: t, value: t }))
+            : [{ text: <Spin size="small" spinning={true}></Spin> }]
+    }
     function getColumns() {
         const commonColumns = [
             {
                 title: 'Формат магазина',
                 dataIndex: 'arrFormats',
+                className:'min-width',
                 key: 'arrFormats',
                 align: 'left',
                 fixed: 'left',
@@ -51,7 +59,10 @@ export const TableScheduleConditions: React.FC<
                 onCell: (record: IScheduleTableConditionsContent) => ({
                     colSpan: record.isCommon ? 4 : 1,
                 }),
-                ...getColumnSearchProps('arrFormats', 'по форматам'),
+                filters: filterList(props.tableConditionsFilters.format),             
+                filterSearch: (input: any, record: any) =>
+                    filterSearch(input, record),   
+                onFilter: (value: string, record: IScheduleTableConditionsContent) => record.arrFormats.indexOf(value) === 0,
             },
             {
                 title: 'Регион',
@@ -73,11 +84,15 @@ export const TableScheduleConditions: React.FC<
                     )
                 },
                 onCell: sharedOnCell,
-                ...getColumnSearchProps('arrRegions', 'по регионам'),
+                filters: filterList(props.tableConditionsFilters.region),                
+                filterSearch: (input: any, record: any) =>
+                    filterSearch(input, record),                
+                onFilter: (value: string, record: IScheduleTableConditionsContent) => record.arrRegions.indexOf(value) === 0,
             },
             {
                 title: 'Город',
                 dataIndex: 'arrCities',
+                className:'min-width',
                 key: 'arrCities',
                 align: 'left',
                 fixed: 'left',
@@ -94,12 +109,16 @@ export const TableScheduleConditions: React.FC<
                     )
                 },
                 onCell: sharedOnCell,
-                ...getColumnSearchProps('arrCities', 'по городам'),
+                filters: filterList(props.tableConditionsFilters.city),              
+                filterSearch: (input: any, record: any) =>
+                    filterSearch(input, record),                  
+                onFilter: (value: string, record: IScheduleTableConditionsContent) => record.arrCities.indexOf(value) === 0,
             },
             {
                 title: 'Магазин',
                 dataIndex: 'arrStores',
                 key: 'arrStores',
+                className:'min-width',
                 align: 'left',
                 fixed: 'left',
                 // width: 350,
@@ -115,12 +134,16 @@ export const TableScheduleConditions: React.FC<
                     )
                 },
                 onCell: sharedOnCell,
-                ...getColumnSearchProps('arrStores', 'по магазинам'),
+                filters: filterList(props.tableConditionsFilters.store),             
+                filterSearch: (input: any, record: any) =>
+                    filterSearch(input, record),                   
+                onFilter: (value: string, record: IScheduleTableConditionsContent) => record.arrStores.indexOf(value) === 0,
             },
             {
                 title: 'Товарная группа',
                 dataIndex: 'waresGroups',
                 key: 'waresGroups',
+                className:'min-width',
                 align: 'left',
                 // fixed: 'left',
                 width: 200,
@@ -138,16 +161,17 @@ export const TableScheduleConditions: React.FC<
                         </span>
                     )
                 },
-                ...getColumnSearchProps(
-                    'valueWaresGroups',
-                    'по товарной группе'
-                ),
+                filters: filterList(props.tableConditionsFilters.waresGroup),              
+                filterSearch: (input: any, record: any) =>
+                    filterSearch(input, record),                  
+                onFilter: (value: string, record: IScheduleTableConditionsContent) => record.valueWaresGroups.indexOf(value) === 0,
                 // onCell: sharedOnCell,
             },
             {
                 title: <span>&deg;Т режим</span>,
                 dataIndex: 'tempMode',
                 key: 'tempMode',
+                className:'min-width',
                 align: 'left',
                 width: 100,
                 //@ts-ignore
@@ -168,6 +192,7 @@ export const TableScheduleConditions: React.FC<
                 title: 'Производитель',
                 dataIndex: 'producers',
                 key: 'producers',
+                className:'min-width',
                 align: 'left',
                 width: 160,
                 //@ts-ignore
@@ -182,23 +207,30 @@ export const TableScheduleConditions: React.FC<
                         </span>
                     )
                 },
-                ...getColumnSearchProps('valueProducers', 'по производителю'),
-                // onCell: sharedOnCell,
+                filters: filterList(props.tableConditionsFilters.producer),                
+                filterSearch: (input: any, record: any) =>
+                    filterSearch(input, record),                
+                onFilter: (value: string, record: IScheduleTableConditionsContent) => record.valueProducers.indexOf(value) === 0,
             },
             {
                 title: 'Способ отправки',
                 dataIndex: 'sendingValue',
                 key: 'sendingValue',
+                className:'min-width',
                 align: 'left',
                 // width: 100,
                 //@ts-ignore
                 sorter: (a, b) => a.sendingValue.localeCompare(b.sendingValue),
-                ...getColumnSearchProps('sending', 'по способам отправки'),
+                filters: filterList(props.tableConditionsFilters.sending),                
+                filterSearch: (input: any, record: any) =>
+                    filterSearch(input, record),                
+                onFilter: (value: string, record: IScheduleTableConditionsContent) => record.sendingValue === value,
             },
             {
                 title: 'Периодичность поставки',
                 dataIndex: 'periodicityString',
                 key: 'periodicityString',
+                className:'min-width',
                 align: 'left',
                 width: 140,
             },
@@ -210,6 +242,7 @@ export const TableScheduleConditions: React.FC<
                 ),
                 dataIndex: 'deliveryDays',
                 key: 'deliveryDays',
+                className:'min-width',
                 align: 'left',
                 width: 130,
                 render: (deliveryDays: IScheduleDeliveryDays[]) => {
@@ -228,6 +261,7 @@ export const TableScheduleConditions: React.FC<
                 title: 'Время заказа, до',
                 dataIndex: 'timeOrder',
                 key: 'timeOrder',
+                className:'min-width',
                 align: 'left',
                 width: 100,
             },

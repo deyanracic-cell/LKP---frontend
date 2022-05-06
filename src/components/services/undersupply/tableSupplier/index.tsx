@@ -15,7 +15,7 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
     props
 ) => {
     const filterSearch = (input: any, record: any) => {
-        return record.text.toUpperCase().indexOf(input.toUpperCase()) > -1
+        return record.text.toUpperCase().includes(input.toUpperCase())
     }
     const filterList = (arrayValues: IValue[]) => {
         return arrayValues

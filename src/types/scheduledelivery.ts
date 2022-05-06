@@ -152,14 +152,25 @@ export interface ITableScheduleCondContainerProps {
     ) => void
 }
 
+export interface ITableScheduleConditionsFilters {
+    format: string[] | null, 
+    region: string[] | null, 
+    city: string[] | null, 
+    store: string[] | null, 
+    waresGroup: string[] | null, 
+    producer: string[] | null, 
+    sending: string[] | null
+}
+
 export interface ITableScheduleConditionsFormProps {
-    tableContent: IScheduleTableContent[]
+    tableContent: IScheduleTableConditionsContent[]
     loading: boolean
     editScheduleDelivery: (
         row: IScheduleTableConditionsContent,
         isCommon: boolean
     ) => void
     scroll: number
+    tableConditionsFilters: ITableScheduleConditionsFilters
 }
 
 export interface IScheduleConditionsProps {
