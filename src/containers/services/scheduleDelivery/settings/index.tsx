@@ -23,7 +23,8 @@ ISettingsScheduleDeliveryContainerProps
 
     function settingsDataDefault() {
         return {
-            crashByRegion: false
+            crashByRegion: false,
+            crashByCity: true
         } as IScheduleSettingsData
     }
     const [settingsData, setSettingsData] = useState(settingsDataDefault)
@@ -71,11 +72,13 @@ ISettingsScheduleDeliveryContainerProps
         setLoading(true)
         const formValues = form.getFieldsValue([
             'crashByRegion',
+            'crashByCity',
         ])       
 
         const requestData: IScheduleDeliverySettingsEditApi = {
             login: user.login,
             crashByRegion: formValues.crashByRegion,
+            crashByCity: formValues.crashByCity
         }
 
         settingsEditPerformFetch({
@@ -104,8 +107,9 @@ ISettingsScheduleDeliveryContainerProps
     const setDefaultParameters = useCallback(() => {
         form.setFieldsValue({
             crashByRegion: settingsData.crashByRegion,
+            crashByCity: settingsData.crashByCity,
         })
-    },[form, settingsData.crashByRegion])
+    },[form, settingsData.crashByCity, settingsData.crashByRegion])
 
 
     return (

@@ -119,6 +119,7 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<
             stateSchedule={props.stateSchedule}
             stateCommon={props.stateCommon}
             handleClickExcel={handleClickExcel}
+            activeTab={props.activeTab}
         />
     )
 }

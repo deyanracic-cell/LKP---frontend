@@ -40,6 +40,7 @@ export interface IPageHeaderScheduleDeliveryForm {
     stateSchedule: IScheduleDelivery
     stateCommon: ICommon
     handleClickExcel: (e: any) => void
+    activeTab: string
 }
 
 export interface IPageHeaderScheduleDeliveryContainerProps {
@@ -109,11 +110,13 @@ export interface ISettingsScheduleDeliveryFormProps {
 
 export interface IScheduleSettingsData {
     crashByRegion: boolean
+    crashByCity: boolean
 }
 
 export interface IScheduleDeliverySettingsEditApi {
     login: string | null
     crashByRegion: boolean
+    crashByCity: boolean
 }
 
 export interface IScheduleTableContent {

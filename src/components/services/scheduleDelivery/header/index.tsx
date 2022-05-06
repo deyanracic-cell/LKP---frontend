@@ -37,6 +37,7 @@ export const PageHeaderScheduleDeliveryForm: React.FC<
                         icon={<SettingOutlined style={{color: 'var(--COLOR_PRIMARY_BUTTON)'}} />}
                         ghost={true}
                         shape="circle"
+                        disabled={props.activeTab !== 'conditions' ? true : false}
                         onClick={() => {
                             props.setSettingsVisible(true)
                         }}

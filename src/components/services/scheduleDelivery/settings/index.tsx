@@ -60,6 +60,19 @@ ISettingsScheduleDeliveryFormProps
                         // size="default"
                     />
                 </Form.Item>
+                <Form.Item
+                    name="crashByCity"
+                    label='Отображать магазины в разрезе городов'
+                    rules={[{ required: true, message: '' }]}
+                    valuePropName="checked"
+                    colon={false}
+                >
+                    <Switch
+                    className="switch-crash"
+                        defaultChecked={props.settingsData.crashByCity}
+                        // size="default"
+                    />
+                </Form.Item>
             </Form>
             </Spin>
         </Modal>
