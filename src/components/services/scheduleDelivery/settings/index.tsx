@@ -56,7 +56,9 @@ ISettingsScheduleDeliveryFormProps
                 >
                     <Switch
                     className="switch-crash"
-                        defaultChecked={props.settingsData.crashByRegion}
+                    onChange={(checked: boolean) => props.onChangeSwitch(checked, 'crashByRegion')}
+                    disabled={props.disabledRegion}
+                    defaultChecked={props.settingsData.crashByRegion}
                         // size="default"
                     />
                 </Form.Item>
@@ -69,7 +71,9 @@ ISettingsScheduleDeliveryFormProps
                 >
                     <Switch
                     className="switch-crash"
-                        defaultChecked={props.settingsData.crashByCity}
+                    onChange={(checked: boolean) => props.onChangeSwitch(checked, 'crashByCity')}
+                    disabled={props.disabledCity}
+                    defaultChecked={props.settingsData.crashByCity}
                         // size="default"
                     />
                 </Form.Item>

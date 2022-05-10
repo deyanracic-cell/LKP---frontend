@@ -106,6 +106,10 @@ export interface ISettingsScheduleDeliveryFormProps {
     setDefaultParameters: () => void    
     settingsData: IScheduleSettingsData
     loading: boolean
+    disabledRegion: boolean
+    disabledCity: boolean
+    onChangeSwitch: (checked: boolean,
+        name: string) => void   
 }
 
 export interface IScheduleSettingsData {

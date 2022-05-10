@@ -29,6 +29,8 @@ ISettingsScheduleDeliveryContainerProps
     }
     const [settingsData, setSettingsData] = useState(settingsDataDefault)
     const [loading, setLoading] = useState(false)
+    const [disabledRegion, setDisabledRegion] = useState(false)
+    const [disabledCity, setDisabledCity] = useState(false)
 
     const {
         response: settingsResponse,
@@ -49,8 +51,12 @@ ISettingsScheduleDeliveryContainerProps
             return
         }
         if (checkResult.data === undefined) return
-        if (checkResult.data)
-            setSettingsData(checkResult.data as IScheduleSettingsData)
+        if (checkResult.data){
+            const data = checkResult.data as IScheduleSettingsData
+            setSettingsData(data)
+            setDisabledRegion(data.crashByCity)
+            setDisabledCity(data.crashByRegion)
+        }
         setLoading(false)
     }, [settingsResponse])
 
@@ -77,8 +83,8 @@ ISettingsScheduleDeliveryContainerProps
 
         const requestData: IScheduleDeliverySettingsEditApi = {
             login: user.login,
-            crashByRegion: formValues.crashByRegion,
-            crashByCity: formValues.crashByCity
+            crashByRegion: formValues.crashByRegion ? formValues.crashByRegion  : false,
+            crashByCity: formValues.crashByCity ? formValues.crashByCity  : false
         }
 
         settingsEditPerformFetch({
@@ -109,7 +115,19 @@ ISettingsScheduleDeliveryContainerProps
             crashByRegion: settingsData.crashByRegion,
             crashByCity: settingsData.crashByCity,
         })
+        setDisabledRegion(settingsData.crashByCity)
+        setDisabledCity(settingsData.crashByRegion)
     },[form, settingsData.crashByCity, settingsData.crashByRegion])
+    
+
+    const onChangeSwitch = useCallback((checked: boolean, name: string) => {
+        if (name  === 'crashByCity'){
+            setDisabledRegion(checked)
+        }
+        else{
+            setDisabledCity(checked)
+        }
+    },[])
 
 
     return (
@@ -121,6 +139,9 @@ ISettingsScheduleDeliveryContainerProps
             loading={loading}
             applyParameters={applyParameters}
             setDefaultParameters={setDefaultParameters}
+            onChangeSwitch={onChangeSwitch}
+            disabledRegion={disabledRegion}
+            disabledCity={disabledCity}
         />
     )
 }

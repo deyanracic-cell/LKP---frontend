@@ -62,7 +62,7 @@ export const TableScheduleConditions: React.FC<
                 filters: filterList(props.tableConditionsFilters.format),             
                 filterSearch: (input: any, record: any) =>
                     filterSearch(input, record),   
-                onFilter: (value: string, record: IScheduleTableConditionsContent) => record.arrFormats.indexOf(value) === 0,
+                onFilter: (value: string, record: IScheduleTableConditionsContent) => record.arrFormats.indexOf(value) !== -1,
             },
             {
                 title: 'Регион',
@@ -87,7 +87,7 @@ export const TableScheduleConditions: React.FC<
                 filters: filterList(props.tableConditionsFilters.region),                
                 filterSearch: (input: any, record: any) =>
                     filterSearch(input, record),                
-                onFilter: (value: string, record: IScheduleTableConditionsContent) => record.arrRegions.indexOf(value) === 0,
+                onFilter: (value: string, record: IScheduleTableConditionsContent) => record.arrRegions.indexOf(value) !== -1,
             },
             {
                 title: 'Город',
@@ -112,7 +112,7 @@ export const TableScheduleConditions: React.FC<
                 filters: filterList(props.tableConditionsFilters.city),              
                 filterSearch: (input: any, record: any) =>
                     filterSearch(input, record),                  
-                onFilter: (value: string, record: IScheduleTableConditionsContent) => record.arrCities.indexOf(value) === 0,
+                onFilter: (value: string, record: IScheduleTableConditionsContent) => record.arrCities.indexOf(value) !== -1,
             },
             {
                 title: 'Магазин',
@@ -137,7 +137,7 @@ export const TableScheduleConditions: React.FC<
                 filters: filterList(props.tableConditionsFilters.store),             
                 filterSearch: (input: any, record: any) =>
                     filterSearch(input, record),                   
-                onFilter: (value: string, record: IScheduleTableConditionsContent) => record.arrStores.indexOf(value) === 0,
+                onFilter: (value: string, record: IScheduleTableConditionsContent) => record.arrStores.indexOf(value) !== -1,
             },
             {
                 title: 'Товарная группа',
@@ -164,7 +164,7 @@ export const TableScheduleConditions: React.FC<
                 filters: filterList(props.tableConditionsFilters.waresGroup),              
                 filterSearch: (input: any, record: any) =>
                     filterSearch(input, record),                  
-                onFilter: (value: string, record: IScheduleTableConditionsContent) => record.valueWaresGroups.indexOf(value) === 0,
+                onFilter: (value: string, record: IScheduleTableConditionsContent) => record.valueWaresGroups.indexOf(value) !== -1,
                 // onCell: sharedOnCell,
             },
             {
@@ -210,7 +210,7 @@ export const TableScheduleConditions: React.FC<
                 filters: filterList(props.tableConditionsFilters.producer),                
                 filterSearch: (input: any, record: any) =>
                     filterSearch(input, record),                
-                onFilter: (value: string, record: IScheduleTableConditionsContent) => record.valueProducers.indexOf(value) === 0,
+                onFilter: (value: string, record: IScheduleTableConditionsContent) => record.valueProducers.indexOf(value) !== -1,
             },
             {
                 title: 'Способ отправки',

@@ -32,17 +32,6 @@ export const PageHeaderScheduleDeliveryForm: React.FC<
                         }}
                     />
                 </Tooltip>,
-                <Tooltip title="Настройки" key="settings">
-                    <Button
-                        icon={<SettingOutlined style={{color: 'var(--COLOR_PRIMARY_BUTTON)'}} />}
-                        ghost={true}
-                        shape="circle"
-                        disabled={props.activeTab !== 'conditions' ? true : false}
-                        onClick={() => {
-                            props.setSettingsVisible(true)
-                        }}
-                    />
-                </Tooltip>,
                 <Tooltip title="Обновить" key="refresh">
                     <Button
                         className="button-refresh"
@@ -74,6 +63,19 @@ export const PageHeaderScheduleDeliveryForm: React.FC<
                         onClick={() => {}}
                     />
                 </Tooltip>,
+                props.activeTab === 'conditions' ? 
+                <Tooltip title="Настройки" key="settings">
+                    <Button
+                        icon={<SettingOutlined style={{color: 'var(--COLOR_PRIMARY_BUTTON)'}} />}
+                        ghost={true}
+                        shape="circle"
+                        onClick={() => {
+                            props.setSettingsVisible(true)
+                        }}
+                    />
+                </Tooltip>
+                :
+                '',
                 <a
                     key="ref"
                     hidden={true}
