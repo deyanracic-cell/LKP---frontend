@@ -50,6 +50,9 @@ const getSupplierSolutions = () => {
 
 export const PenaltyRegistryContainer: React.FC<any> = (props) => {
     const dispatch = useDispatch()
+    const instruction = useSelector(
+        (state: IRootState) => state.common.instruction.scheduleDelivery
+    )
     const user = useSelector((state: IRootState) => state.user)
     const penaltyRegistryVisible = useSelector(
         (state: IRootState) => state.services.penaltyRegistryVisible
@@ -317,6 +320,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
                 setParametersVisible={setParametersVisible}
                 refreshTableContent={getPenaltyRegistry}
                 user={user}
+                instruction={instruction}
             />
             <ParametersPenaltyRegistryContainer
                 parametersVisible={parametersVisible}

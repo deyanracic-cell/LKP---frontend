@@ -187,12 +187,14 @@ export type PageHeaderTableSupplierContainerPropsType = {
     status: StatusType
     period: PeriodType
     user: IUser
+    instruction: string | null
 }
 
 export type PageHeaderPenaltyRegistryPropsType = {
     setParametersVisible: (visible: boolean) => void
     refreshTableContent: () => void
     user: IUser
+    instruction: string | null
 }
 
 export type PageHeaderTableSupplierFormPropsType = {
@@ -205,6 +207,7 @@ export type PageHeaderTableSupplierFormPropsType = {
     excelMimeTypes: string[]
     excelSubMenuDisabled: boolean
     user: IUser
+    instruction: string |null
 }
 
 export type PageHeaderReportSupplierFormPropsType = {

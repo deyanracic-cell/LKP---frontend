@@ -41,6 +41,7 @@ export interface IPageHeaderScheduleDeliveryForm {
     stateCommon: ICommon
     handleClickExcel: (e: any) => void
     activeTab: string
+    instruction: string | null
 }
 
 export interface IPageHeaderScheduleDeliveryContainerProps {

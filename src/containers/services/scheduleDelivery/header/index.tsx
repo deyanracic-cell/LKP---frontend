@@ -8,12 +8,16 @@ import {
 import { useEffect } from 'react'
 import { IPageHeaderScheduleDeliveryContainerProps } from 'types'
 import { base64ToBlob, excelMimeTypes } from 'containers/main/excel'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { scheduleDeliveryActions } from 'redux/actions'
+import { IRootState } from 'redux/reducers/state'
 
 export const PageHeaderScheduleDeliveryContainer: React.FC<
     IPageHeaderScheduleDeliveryContainerProps
 > = (props) => {
+    const instruction = useSelector(
+        (state: IRootState) => state.common.instruction.scheduleDelivery
+    )
     const {
         response: excelScheduleDownloadResponse,
         performFetch: excelScheduleDownloadPerformFetch,
@@ -23,7 +27,10 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<
         response: excelConditionsDownloadResponse,
         performFetch: excelConditionsDownloadPerformFetch,
     } = useFetch(SCHEDULE_CONDITIONS_EXCEL_DOWNLOAD)
+
+
     const dispatch = useDispatch()
+
 
     const downloadExcel = (data: string, fileName: string) => {
         const blob = base64ToBlob(data, excelMimeTypes[1])
@@ -61,6 +68,7 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<
         downloadExcel(checkResult.data, 'УсловияПоставки')
         dispatch(scheduleDeliveryActions.loading(false))
     }, [excelConditionsDownloadResponse])
+
 
     const handleClickExcel = (event: any) => {
         switch (props.activeTab) {
@@ -120,6 +128,7 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<
             stateCommon={props.stateCommon}
             handleClickExcel={handleClickExcel}
             activeTab={props.activeTab}
+            instruction={instruction}
         />
     )
 }

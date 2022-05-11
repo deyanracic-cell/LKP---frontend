@@ -172,6 +172,7 @@ export const PageHeaderTableSupplierContainer: React.FC<
             excelMimeTypes={excelMimeTypes}
             excelSubMenuDisabled={props.status.id !== 'undersupply'}
             user={props.user}
+            instruction={props.instruction}
         />
     )
 }

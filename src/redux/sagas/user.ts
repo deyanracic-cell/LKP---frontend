@@ -18,6 +18,7 @@ function* SetCurrentSupplier(action: SetUserCurrentSupplierActionType) {
 
 function* SetUser(action: SetUserActionType) {
     let user = action.payload as IUser
+    yield put(commonActions.getInstructions())
     if (user.currentSupplier.id !== '') {
         yield put(commonActions.getAvailableStores(user.currentSupplier))
         yield put(commonActions.getAvailableProducers(user.currentSupplier))

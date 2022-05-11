@@ -8,6 +8,7 @@ import {
     AVAILABLE_PRODUCERS,
     AVAILABLE_TEMP_MODES,
     AVAILABLE_WARES_GROUPS,
+    INSTRUCTION,
 } from 'modules/endpoints'
 import {
     ResponseStoresType,
@@ -15,9 +16,12 @@ import {
     IAvailableStores,
     ISupplier,
     IValue,
+    IInstructionApi,
+    IInstruction,
 } from 'types'
 import { openNotification } from 'modules/common'
 import { IRootState } from 'redux/reducers/state'
+import { Services } from 'base/router'
 const getCommon = (state: IRootState) => state.common
 
 const getAvailableStores = (payload: ISupplier) => {
@@ -213,6 +217,32 @@ function* GetAvailableWaresGroups(action: CommonActionsType) {
     }
 }
 
+
+const getInstructions = () => {
+    return api.fetch(INSTRUCTION, {})
+}
+const findPath = (listInstruction: IInstructionApi[], router: string)=>{
+    const i = listInstruction.find((e: IInstructionApi)=> e.router === router)
+    return i ? i.path : null 
+}
+
+function* GetInstructions(action: CommonActionsType) {
+    const { resultCode, messages, data } = yield call(getInstructions as any)
+    if (resultCode === 1) {
+        openNotification('error', 'Ошибка при получении инструкций ', messages[0])
+        return
+    }
+    const listInstruction = data as IInstructionApi[]
+    const obginstructionStore = {
+        undersupply: findPath(listInstruction,Services.supplierUndersupply),        
+        scheduleDelivery: findPath(listInstruction, Services.scheduleDelivery),
+        invoice: findPath(listInstruction, Services.invoice),
+        penaltyregistry: findPath(listInstruction, Services.penaltyregistry),
+        undersupplyReport: findPath(listInstruction, Services.undersupplyReport),
+    }
+    yield put(commonActions.loadInstructions(obginstructionStore as IInstruction))
+}
+
 export default function* watchCommon() {
     yield takeLatest(COMMON_ACTIONS.GET_STORES, StoresWorker)
     yield takeLatest(COMMON_ACTIONS.GET_SEGMENTS, SegmentsWorker)
@@ -224,4 +254,5 @@ export default function* watchCommon() {
         GetAvailableWaresGroups
     )
     yield takeLatest(COMMON_ACTIONS.AVAILABLE_TEMP_MODES, GetAvailableTempModes)
+    yield takeLatest(COMMON_ACTIONS.GET_INSTRUCTIONS, GetInstructions)
 }

@@ -147,6 +147,7 @@ export type IRegisterInfoFormProps = {
 export interface IHeaderComponent {
     setParametersVisible: (visible: boolean) => void
     refreshTbls: () => void
+    instruction: string | null
 }
 
 // export interface IRegisterData {

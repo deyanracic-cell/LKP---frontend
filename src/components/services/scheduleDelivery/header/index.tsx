@@ -6,6 +6,7 @@ import { IPageHeaderScheduleDeliveryForm } from 'types'
 import { ReactComponent as ExcelIcon } from 'icons/excel.svg'
 import { ReactComponent as ManualIcon } from 'icons/manual.svg'
 import {SettingOutlined} from '@ant-design/icons'
+import { Link } from 'react-router-dom'
 
 export const PageHeaderScheduleDeliveryForm: React.FC<
     IPageHeaderScheduleDeliveryForm
@@ -54,15 +55,18 @@ export const PageHeaderScheduleDeliveryForm: React.FC<
                         shape="circle"
                     ></Button>
                 </Tooltip>,
-                <Tooltip title="Инструкция" key="manual">
-                    <Button
-                        className="button-manual"
-                        icon={<ManualIcon />}
-                        ghost={true}
-                        shape="circle"
-                        onClick={() => {}}
-                    />
-                </Tooltip>,
+                props.instruction ? 
+                    <Tooltip title="Инструкция" key="manual">
+                        <Link to={props.instruction} target="_blank" download>
+                        <Button
+                            icon={<ManualIcon />}
+                            ghost={true}
+                            shape="circle"
+                        />
+                        </Link>
+                    </Tooltip>
+                :
+                '',
                 props.activeTab === 'conditions' ? 
                 <Tooltip title="Настройки" key="settings">
                     <Button

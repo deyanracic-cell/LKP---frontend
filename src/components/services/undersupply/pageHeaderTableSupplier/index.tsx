@@ -1,4 +1,4 @@
-import { NavLink } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import React from 'react'
 import './style.css'
 import { Button, PageHeader, Tooltip, Menu, Dropdown, Upload } from 'antd'
@@ -74,15 +74,18 @@ export const PageHeaderTableSupplierForm: React.FC<PageHeaderTableSupplierFormPr
                         }}
                     />
                 </Tooltip>,
-                <Tooltip title="Инструкция" key="manual">
-                    <Button
-                        className="button-manual"
-                        icon={<ManualIcon />}
-                        ghost={true}
-                        shape="circle"
-                        onClick={() => {}}
-                    />
-                </Tooltip>,
+                props.instruction ? 
+                    <Tooltip title="Инструкция" key="manual">
+                        <Link to={props.instruction} target="_blank" download>
+                        <Button
+                            icon={<ManualIcon />}
+                            ghost={true}
+                            shape="circle"
+                        />
+                        </Link>
+                    </Tooltip>
+                :
+                '',
                 <a
                     key="ref"
                     hidden={true}

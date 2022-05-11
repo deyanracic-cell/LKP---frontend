@@ -11,6 +11,7 @@ export interface ICommon {
     availableProducers: IValue[]
     availableWaresGroups: IValue[]
     availableTempModes: IValue[]
+    instruction: IInstruction
 }
 
 export interface IValue {
@@ -33,4 +34,17 @@ export type ResponseSegmentsType = {
 export interface IPeriod {
     startDate: DateType
     endDate: DateType
+}
+
+export interface IInstructionApi {
+    router: string
+    path: string
+}
+
+export interface IInstruction {
+    undersupply: string | null
+    scheduleDelivery: string | null
+    invoice: string | null
+    penaltyregistry: string | null
+    undersupplyReport: string | null
 }
