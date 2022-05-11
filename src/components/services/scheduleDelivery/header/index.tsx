@@ -5,7 +5,7 @@ import { ReactComponent as RefreshIcon } from 'icons/refresh.svg'
 import { IPageHeaderScheduleDeliveryForm } from 'types'
 import { ReactComponent as ExcelIcon } from 'icons/excel.svg'
 import { ReactComponent as ManualIcon } from 'icons/manual.svg'
-import {SettingOutlined} from '@ant-design/icons'
+import { SettingOutlined } from '@ant-design/icons'
 import { Link } from 'react-router-dom'
 
 export const PageHeaderScheduleDeliveryForm: React.FC<
@@ -55,31 +55,32 @@ export const PageHeaderScheduleDeliveryForm: React.FC<
                         shape="circle"
                     ></Button>
                 </Tooltip>,
-                props.instruction ? 
+                props.instruction ? (
                     <Tooltip title="Инструкция" key="manual">
                         <Link to={props.instruction} target="_blank" download>
-                        <Button
-                            icon={<ManualIcon />}
-                            ghost={true}
-                            shape="circle"
-                        />
+                            <Button
+                                icon={<ManualIcon />}
+                                ghost={true}
+                                shape="circle"
+                            />
                         </Link>
                     </Tooltip>
-                :
-                '',
-                props.activeTab === 'conditions' ? 
-                <Tooltip title="Настройки" key="settings">
-                    <Button
-                        icon={<SettingOutlined style={{color: 'var(--COLOR_PRIMARY_BUTTON)'}} />}
-                        ghost={true}
-                        shape="circle"
-                        onClick={() => {
-                            props.setSettingsVisible(true)
-                        }}
-                    />
-                </Tooltip>
-                :
-                '',
+                ) : (
+                    ''
+                ),
+                // props.activeTab === 'conditions' ?
+                // <Tooltip title="Настройки" key="settings">
+                //     <Button
+                //         icon={<SettingOutlined style={{color: 'var(--COLOR_PRIMARY_BUTTON)'}} />}
+                //         ghost={true}
+                //         shape="circle"
+                //         onClick={() => {
+                //             props.setSettingsVisible(true)
+                //         }}
+                //     />
+                // </Tooltip>
+                // :
+                // '',
                 <a
                     key="ref"
                     hidden={true}
