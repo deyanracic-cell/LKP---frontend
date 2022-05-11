@@ -49,7 +49,7 @@ ISettingsScheduleDeliveryFormProps
             >
                 <Form.Item
                     name="crashByRegion"
-                    label='Отображать магазины в разрезе регионов'
+                    label='Разбивать условия по регионам'
                     rules={[{ required: true, message: '' }]}
                     valuePropName="checked"
                     colon={false}
@@ -64,7 +64,7 @@ ISettingsScheduleDeliveryFormProps
                 </Form.Item>
                 <Form.Item
                     name="crashByCity"
-                    label='Отображать магазины в разрезе городов'
+                    label='Разбивать условия по городам'
                     rules={[{ required: true, message: '' }]}
                     valuePropName="checked"
                     colon={false}
