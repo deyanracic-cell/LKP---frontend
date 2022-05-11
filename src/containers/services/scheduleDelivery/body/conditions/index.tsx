@@ -47,7 +47,7 @@ export const TableScheduleConditionsContainer: React.FC<
     useEffect(() => {
         if(props.stateSchedule.reloadConditions){
             refreshTableScheduleConditions()
-            dispatch(scheduleDeliveryActions.setReloadCommon(false))
+            dispatch(scheduleDeliveryActions.setReloadConditions(false))
         }
     }, [props.stateSchedule.reloadConditions])
 
