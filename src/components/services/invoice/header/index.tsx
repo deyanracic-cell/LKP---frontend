@@ -2,7 +2,9 @@ import { Button, PageHeader, Tooltip} from 'antd'
 import './style.css'
 import { ReactComponent as FilterIcon } from 'icons/filter.svg'
 import { ReactComponent as RefreshIcon } from 'icons/refresh.svg'
+import { ReactComponent as ManualIcon } from 'icons/manual.svg'
 import { IHeaderComponent, } from 'types'
+import { Link } from 'react-router-dom'
 
 
 export const HeaderComponent: React.FC<IHeaderComponent> = (props:IHeaderComponent) => {
@@ -33,6 +35,18 @@ export const HeaderComponent: React.FC<IHeaderComponent> = (props:IHeaderCompone
                         }}
                     />
                 </Tooltip>,
+                props.instruction ? 
+                    <Tooltip title="Инструкция" key="manual">
+                        <Link to={props.instruction} target="_blank" download>
+                        <Button
+                            icon={<ManualIcon />}
+                            ghost={true}
+                            shape="circle"
+                        />
+                        </Link>
+                    </Tooltip>
+                :
+                '',
             ]}
         />
     )

@@ -5,6 +5,9 @@
     /* margin: var(--MARGIN_MAIN); */
     width: auto;
 }
+.undersupply-table .min-width{
+    min-width: 140px;
+}
 
 .table-row-light {
     background-color: #ffffff;

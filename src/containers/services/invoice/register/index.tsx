@@ -4,7 +4,7 @@ import React, { useEffect, useCallback, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
 import { INVOICE_REGISTERS } from 'modules/endpoints'
-import { objToQueryString, useFetch } from 'hooks'
+import {  useFetch } from 'hooks'
 import { checkFetchResponse, openNotification } from 'modules/common'
 import { invoicesActions } from 'redux/actions/invoices'
 import scrollIntoView from 'scroll-into-view'
@@ -45,13 +45,13 @@ export const RegisterContainer: React.FC = () => {
     const refreshTableRegisters = useCallback(() => {
         if (currentSupplier.id !== '') {
             dispatch(invoicesActions.loadingRegisters(true))
-            const queryApi: IRegistersQueryApi = {
+            const queryApi = {
                 supplierId: currentSupplier.id,
                 dateFrom: stateInvoices.periodRegisters.startDate.moment.format("YYYY-MM-DD"),
                 dateTo: stateInvoices.periodRegisters.endDate.moment.format("YYYY-MM-DD")
-            };
+            } as IRegistersQueryApi;
             registersPerformFetch({
-                parameters: ['/?'+objToQueryString(queryApi)]
+                query: queryApi
             })
         }
     },[currentSupplier.id, dispatch, registersPerformFetch, stateInvoices.periodRegisters.endDate.moment, stateInvoices.periodRegisters.startDate.moment])

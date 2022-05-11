@@ -4,7 +4,6 @@ import {
     StatusType,
     DateType,
     IUndersupplyTableContent,
-    ISupplier,
 } from 'types'
 
 import { UndersupplyActionsType, UNDERSUPPLY_ACTIONS } from 'redux/actions'

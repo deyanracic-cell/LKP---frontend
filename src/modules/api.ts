@@ -6,6 +6,7 @@ import {
     lsSaveToken,
 } from './local_storage/token'
 import api from 'modules/api'
+import { objToQueryString } from 'hooks'
 
 // const BASE_URL = 'https://rn-lkp-fe01-test.samberi.com'
 const BASE_URL = ''
@@ -30,9 +31,13 @@ const refreshToken = async () => {
     let data
     try {
         data = (
-            await api.fetchWithoutAuth(AUTH_REFRESH_TOKEN, [], {
-                refreshToken: refresh,
-            })
+            await api.fetchWithoutAuth(
+                AUTH_REFRESH_TOKEN,
+                {},
+                {
+                    refreshToken: refresh,
+                }
+            )
         ).data
     } catch (e) {
         // history.push('/login')
@@ -67,15 +72,26 @@ class Api {
         return headers
     }
 
-    async _fetch(endpoint: string, parameters: string[], data: any) {
+    async _fetch(
+        endpoint: string,
+        params: { [key: string]: string } = {},
+        data: any,
+        queryParams: { [key: string]: string } = {}
+    ) {
         const accessToken = await jwtToken()
-        const { method, uri } = this.endpoints[endpoint]
+        const { method, uri, parameters } = this.endpoints[endpoint]
         const headers = this._header(accessToken)
+        const uriParams = parameters.map((key: string) =>
+            key in params ? params[key] : ''
+        )
+        const uriQueryParams = objToQueryString(queryParams)
 
         return await fetch(
             `${this.baseUrl}${uri}${
-                parameters.length > 0 ? '/' : ''
-            }${parameters.join('/')}`,
+                uriParams.length > 0 ? '/' : ''
+            }${uriParams.join('/')}${
+                uriQueryParams !== '' ? '/?' : ''
+            }${uriQueryParams}`,
             {
                 method,
                 body: JSON.stringify(data),
@@ -86,7 +102,7 @@ class Api {
 
     async fetchWithoutAuth(
         endpoint: string,
-        parameters: string[] = [],
+        parameters: { [key: string]: string } = {},
         data: any = undefined
     ) {
         const response = await this._fetch(endpoint, parameters, data)
@@ -104,15 +120,16 @@ class Api {
 
     async fetch(
         endpoint: string,
-        parameters: string[] = [],
-        data: any = undefined
+        parameters: { [key: string]: string } = {},
+        data: any = undefined,
+        query: { [key: string]: string } = {}
     ) {
         try {
-            let response = await this._fetch(endpoint, parameters, data)
+            let response = await this._fetch(endpoint, parameters, data, query)
 
             if (response.status === 401 || response.status === 403) {
                 await refreshToken()
-                response = await this._fetch(endpoint, parameters, data)
+                response = await this._fetch(endpoint, parameters, data, query)
             }
 
             const result = await response.json()

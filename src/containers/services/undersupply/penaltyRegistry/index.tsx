@@ -50,6 +50,9 @@ const getSupplierSolutions = () => {
 
 export const PenaltyRegistryContainer: React.FC<any> = (props) => {
     const dispatch = useDispatch()
+    const instruction = useSelector(
+        (state: IRootState) => state.common.instruction.scheduleDelivery
+    )
     const user = useSelector((state: IRootState) => state.user)
     const penaltyRegistryVisible = useSelector(
         (state: IRootState) => state.services.penaltyRegistryVisible
@@ -100,7 +103,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
     useEffect(() => {
         // TODO: перенести получение (помещение в редакс) сегментов во что-нибудь "общее"
         dispatch(commonActions.getSegments())
-        paymentOptionsPerformFetch({ parameters: [] })
+        paymentOptionsPerformFetch()
     }, [])
 
     useEffect(() => {
@@ -185,11 +188,11 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
         if (user.currentSupplier.id !== '') {
             setLoading(true)
             penaltyRegistryPerformFetch({
-                parameters: [
-                    user.currentSupplier.id,
-                    period.startDate.dateString,
-                    period.endDate.dateString,
-                ],
+                parameters: {
+                    supplierCode: user.currentSupplier.id,
+                    periodStart: period.startDate.dateString,
+                    periodEnd: period.endDate.dateString,
+                },
             })
         } else {
             setTableContent([])
@@ -317,6 +320,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
                 setParametersVisible={setParametersVisible}
                 refreshTableContent={getPenaltyRegistry}
                 user={user}
+                instruction={instruction}
             />
             <ParametersPenaltyRegistryContainer
                 parametersVisible={parametersVisible}

@@ -94,7 +94,7 @@ export const RegisterDataContainer: React.FC = () => {
             }
 
             saveRegisterPerformFetch({
-                parameters: [],
+                parameters: {},
                 data: data,
             })
         } catch (error: any) {
@@ -132,7 +132,7 @@ export const RegisterDataContainer: React.FC = () => {
 
             saveChgRegisterPerformFetch({
                 //@ts-ignore
-                parameters: [stateInvoices.registerData?.id],
+                parameters: {id: stateInvoices.registerData?.id},
                 data: data,
             })
         } catch (error: any) {

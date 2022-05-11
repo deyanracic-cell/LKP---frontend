@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react'
-import {PageHeaderTableSupplierForm} from 'components/services/undersupply/pageHeaderTableSupplier'
+import { PageHeaderTableSupplierForm } from 'components/services/undersupply/pageHeaderTableSupplier'
 import {
     PageHeaderTableSupplierContainerPropsType,
     UploadCustomRequestType,
@@ -12,8 +12,11 @@ import {
 } from 'modules/endpoints'
 import { checkFetchResponse, openNotification } from 'modules/common'
 import { undersupplyActions } from 'redux/actions'
-import { message } from 'antd'
-import { base64ToBlob, excelMimeTypes, fileToBase64 } from 'containers/main/excel'
+import {
+    base64ToBlob,
+    excelMimeTypes,
+    fileToBase64,
+} from 'containers/main/excel'
 
 // const excelMimeTypes = [
 //     'application/vnd.ms-excel',
@@ -48,7 +51,9 @@ import { base64ToBlob, excelMimeTypes, fileToBase64 } from 'containers/main/exce
 //         return reader
 //     })
 
-export const PageHeaderTableSupplierContainer: React.FC<PageHeaderTableSupplierContainerPropsType> = (props) => {
+export const PageHeaderTableSupplierContainer: React.FC<
+    PageHeaderTableSupplierContainerPropsType
+> = (props) => {
     const dispatch = useDispatch()
 
     const {
@@ -92,14 +97,14 @@ export const PageHeaderTableSupplierContainer: React.FC<PageHeaderTableSupplierC
             case 'excelDownload':
                 dispatch(undersupplyActions.loading(true))
                 excelDownloadPerformFetch({
-                    parameters: [
-                        props.status.id,
-                        props.currentSupplier.id,
-                        'null',
-                        'null',
-                        'null',
-                        'null',
-                    ],
+                    parameters: {
+                        orderStatus: props.status.id,
+                        supplierCode: props.currentSupplier.id,
+                        storeCode: 'null',
+                        itemCode: 'null',
+                        orderNumber: 'null',
+                        orderDate: 'null',
+                    },
                 })
                 break
             default:
@@ -110,7 +115,11 @@ export const PageHeaderTableSupplierContainer: React.FC<PageHeaderTableSupplierC
     const beforeUpload = (file: any) => {
         const isExcel = excelMimeTypes.find((item) => item === file.type)
         if (isExcel === undefined) {
-            openNotification('error', 'Ошибка', 'Указан некорректный формат файла.')
+            openNotification(
+                'error',
+                'Ошибка',
+                'Указан некорректный формат файла.'
+            )
         }
         return isExcel
     }
@@ -163,6 +172,7 @@ export const PageHeaderTableSupplierContainer: React.FC<PageHeaderTableSupplierC
             excelMimeTypes={excelMimeTypes}
             excelSubMenuDisabled={props.status.id !== 'undersupply'}
             user={props.user}
+            instruction={props.instruction}
         />
     )
 }

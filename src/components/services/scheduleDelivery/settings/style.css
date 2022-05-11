@@ -1,0 +1,6 @@
+.switch-crash.ant-switch.ant-switch-checked{
+    background: var(--COLOR_GREEN_BUTTON) !important;
+}
+.switch-crash.ant-switch{
+    background: var(--COLOR_RED_BUTTON) !important;
+}

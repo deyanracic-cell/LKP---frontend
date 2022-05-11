@@ -2,9 +2,9 @@ import { API_VERSION } from './base'
 
 export const BANNERS = `${API_VERSION}/banners`
 export const COMMON_SUPPLIERS = `${API_VERSION}/comm/core/user/suppliers`
-export const COMMON_SHOPS = `${API_VERSION}/comm/core/shops`
+export const COMMON_STORES = `${API_VERSION}/comm/core/stores`
 export const COMMON_SEGMENTS = `${API_VERSION}/comm/core/segments`
-export const AVAILABLE_SHOPS = `${API_VERSION}/comm/available_shops`
+export const AVAILABLE_STORES = `${API_VERSION}/comm/available_stores`
 export const AVAILABLE_WARES_GROUPS = `${API_VERSION}/comm/available_wares_groups`
 export const AVAILABLE_PRODUCERS = `${API_VERSION}/comm/available_producers`
 export const AVAILABLE_TEMP_MODES = `${API_VERSION}/comm/available_temp_modes`
@@ -32,8 +32,8 @@ export const COMMON_ENDPOINTS = {
         method: 'GET',
         parameters: [],
     },
-    [COMMON_SHOPS]: {
-        uri: COMMON_SHOPS,
+    [COMMON_STORES]: {
+        uri: COMMON_STORES,
         method: 'GET',
         parameters: [],
     },
@@ -42,8 +42,8 @@ export const COMMON_ENDPOINTS = {
         method: 'GET',
         parameters: [],
     },
-    [AVAILABLE_SHOPS]: {
-        uri: AVAILABLE_SHOPS,
+    [AVAILABLE_STORES]: {
+        uri: AVAILABLE_STORES,
         method: 'GET',
         parameters: ['supplierCode'],
     },

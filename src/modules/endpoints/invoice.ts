@@ -15,12 +15,13 @@ export const INVOICE_ENDPOINTS = {
         uri: `${API_VERSION}/invoices/documents/invoices`,
         method: 'GET',
         parameters: [],
-        // parameters: ['supplierCode', 'dateFrom', 'dateTo', 'error'],
+        query: ['supplierId', 'dateFrom', 'dateTo', 'error', 'offset', 'limit', 'sort', 'firms', 'cities', 'stores', 'storeFormat', 'storages', 'errors', 'statuses'],
     },
     [INVOICE_INVOICES_FILTERS]: {
         uri: INVOICE_INVOICES_FILTERS,
         method: 'GET',
         parameters: [],
+        query: ['supplierId','dateFrom','dateTo','error']
     },
     [INVOICE_INVOICE]: {
         uri: `${API_VERSION}/invoices/documents/invoices`,
@@ -31,6 +32,7 @@ export const INVOICE_ENDPOINTS = {
         uri: `${API_VERSION}/invoices/documents/registers`,
         method: 'GET',
         parameters: [],
+        query: ['supplierId','dateFrom','dateTo']
     },
     [INVOICE_REGISTER]: {
         uri: `${API_VERSION}/invoices/documents/registers`,
@@ -56,5 +58,6 @@ export const INVOICE_ENDPOINTS = {
         uri: INVOICE_REGISTER_INFORMATION,
         method: 'GET',
         parameters: [],
+        query:['supplierId']
     },
 }

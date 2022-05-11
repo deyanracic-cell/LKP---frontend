@@ -4,9 +4,10 @@ import { IRootState } from 'redux/reducers/state'
 import './styles.css'
 import { useDispatch, useSelector } from 'react-redux'
 import ParamsScheduleDeliveryContainer from 'containers/services/scheduleDelivery/params'
-import { commonActions, userActions } from 'redux/actions'
+import { commonActions, scheduleDeliveryActions, userActions } from 'redux/actions'
 import { TabsScheduleDeliveryContainer } from 'containers/services/scheduleDelivery/body'
 import { Spin } from 'antd'
+import { SettingsScheduleDeliveryContainer } from './settings'
 
 export const ScheduleDeliveryContainer: React.FC = () => {
     const dispatch = useDispatch()
@@ -15,6 +16,7 @@ export const ScheduleDeliveryContainer: React.FC = () => {
     )
     const user = useSelector((state: IRootState) => state.user)
     const [parametersVisible, setParametersVisible] = useState(false)
+    const [settingsVisible, setSettingsVisible] = useState(false)
     const period = useSelector((state: IRootState) => state.schedule.period)
     const stateSchedule = useSelector((state: IRootState) => state.schedule)
     const stateCommon = useSelector((state: IRootState) => state.common)
@@ -24,15 +26,12 @@ export const ScheduleDeliveryContainer: React.FC = () => {
     const [activeTab, setActiveTab] = useState('schedule')
 
     const refreshTbls = () => {
-        // refreshTableScheduleCommon()
-        // refreshTableScheduleConditions()
-        dispatch(userActions.setCurrentSupplier(currentSupplier))
-        // dispatch(scheduleDeliveryActions.loadCheckShops(stateSchedule.checkShops))
+        dispatch(scheduleDeliveryActions.setReloadAllTables(true))
     }
 
     useEffect(() => {
         dispatch(
-            commonActions.getFilterShops({
+            commonActions.getFilterStores({
                 formats: formatsParamsValue,
                 cities: citiesParamsValue,
             })
@@ -44,6 +43,7 @@ export const ScheduleDeliveryContainer: React.FC = () => {
             <Spin size="large" spinning={stateSchedule.loading}>
                 <PageHeaderScheduleDeliveryContainer
                     setParametersVisible={setParametersVisible}
+                    setSettingsVisible={setSettingsVisible}
                     refreshTbls={refreshTbls}
                     currentSupplier={currentSupplier}
                     period={period}
@@ -62,6 +62,10 @@ export const ScheduleDeliveryContainer: React.FC = () => {
                     period={period}
                     stateSchedule={stateSchedule}
                     stateCommon={stateCommon}
+                />
+                <SettingsScheduleDeliveryContainer
+                    settingsVisible={settingsVisible}
+                    setSettingsVisible={setSettingsVisible}
                 />
                 <TabsScheduleDeliveryContainer
                     period={period}

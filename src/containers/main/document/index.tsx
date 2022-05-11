@@ -14,7 +14,7 @@ const DocumentContainer: React.FC<{code: string}> = (props: {code: string}) => {
 
     useEffect(() => {
         documentPFetch({
-            parameters: [props.code],
+            parameters: {codeDocument: props.code},
         })
     }, [documentPFetch])
 

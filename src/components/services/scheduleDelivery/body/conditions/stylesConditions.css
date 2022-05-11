@@ -7,3 +7,6 @@
     background: #fff;    
     border-style: none;
 }
+.min-width{
+    min-width: 90px;
+}

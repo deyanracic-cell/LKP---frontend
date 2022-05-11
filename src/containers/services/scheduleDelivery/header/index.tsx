@@ -1,18 +1,23 @@
-import { message } from 'antd'
-import {PageHeaderScheduleDeliveryForm} from 'components/services/scheduleDelivery/header'
+import { PageHeaderScheduleDeliveryForm } from 'components/services/scheduleDelivery/header'
 import { useFetch } from 'hooks'
 import { checkFetchResponse, openNotification } from 'modules/common'
-import { SCHEDULE_EXCEL_DOWNLOAD, SCHEDULE_CONDITIONS_EXCEL_DOWNLOAD } from 'modules/endpoints'
-import { useEffect } from 'react'
 import {
-    IPageHeaderScheduleDeliveryContainerProps
-} from 'types'
+    SCHEDULE_EXCEL_DOWNLOAD,
+    SCHEDULE_CONDITIONS_EXCEL_DOWNLOAD,
+} from 'modules/endpoints'
+import { useEffect } from 'react'
+import { IPageHeaderScheduleDeliveryContainerProps } from 'types'
 import { base64ToBlob, excelMimeTypes } from 'containers/main/excel'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { scheduleDeliveryActions } from 'redux/actions'
+import { IRootState } from 'redux/reducers/state'
 
-
-export const PageHeaderScheduleDeliveryContainer: React.FC<IPageHeaderScheduleDeliveryContainerProps> = (props) => {
+export const PageHeaderScheduleDeliveryContainer: React.FC<
+    IPageHeaderScheduleDeliveryContainerProps
+> = (props) => {
+    const instruction = useSelector(
+        (state: IRootState) => state.common.instruction.scheduleDelivery
+    )
     const {
         response: excelScheduleDownloadResponse,
         performFetch: excelScheduleDownloadPerformFetch,
@@ -22,10 +27,12 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<IPageHeaderScheduleDe
         response: excelConditionsDownloadResponse,
         performFetch: excelConditionsDownloadPerformFetch,
     } = useFetch(SCHEDULE_CONDITIONS_EXCEL_DOWNLOAD)
-    const dispatch = useDispatch()
-    
 
-    const downloadExcel = (data: string, fileName: string) => {      
+
+    const dispatch = useDispatch()
+
+
+    const downloadExcel = (data: string, fileName: string) => {
         const blob = base64ToBlob(data, excelMimeTypes[1])
         const blobUrl = URL.createObjectURL(blob)
         const link: any = document.getElementById('scheduleDownloadExcel')
@@ -62,33 +69,51 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<IPageHeaderScheduleDe
         dispatch(scheduleDeliveryActions.loading(false))
     }, [excelConditionsDownloadResponse])
 
+
     const handleClickExcel = (event: any) => {
         switch (props.activeTab) {
             case 'schedule':
-                dispatch(scheduleDeliveryActions.loading(true))        
+                dispatch(scheduleDeliveryActions.loading(true))
                 excelScheduleDownloadPerformFetch({
-                    parameters: [
-                        props.currentSupplier.id,
-                        props.period.startDate.moment.format('DD.MM.YYYY'),
-                        props.period.endDate.moment.format('DD.MM.YYYY'),
-                        props.stateCommon.checkShops.length !== props.stateCommon.availableShops.length ? 
-                        props.stateCommon.checkShops.map((param) => (param.id)).join(',') : 'None'    
-                        
-                    ],
+                    parameters: {
+                        supplierCode: props.currentSupplier.id,
+                        dateFrom:
+                            props.period.startDate.moment.format('DD.MM.YYYY'),
+                        dateTo: props.period.endDate.moment.format(
+                            'DD.MM.YYYY'
+                        ),
+                        stores:
+                            props.stateCommon.checkStores.length !==
+                            props.stateCommon.availableStores.length
+                                ? props.stateCommon.checkStores
+                                      .map((param) => param.id)
+                                      .join(',')
+                                : 'None',
+                    },
                 })
                 break
-            case 'conditions':       
-                dispatch(scheduleDeliveryActions.loading(true)) 
+            case 'conditions':
+                dispatch(scheduleDeliveryActions.loading(true))
                 excelConditionsDownloadPerformFetch({
-                    parameters: [
-                        props.currentSupplier.id,
-                        props.stateCommon.checkShops.length !== props.stateCommon.availableShops.length ? 
-                        props.stateCommon.checkShops.map((param) => (param.id)).join(',') : 'None'                        
-                    ],
+                    parameters: {
+                        login: props.user.login,
+                        supplierCode: props.currentSupplier.id,
+                        stores:
+                            props.stateCommon.checkStores.length !==
+                            props.stateCommon.availableStores.length
+                                ? props.stateCommon.checkStores
+                                      .map((param) => param.id)
+                                      .join(',')
+                                : 'None',
+                    },
                 })
                 break
             default:
-                openNotification('error', 'Ошибка', 'Для выбранной вкладки нет отчета')
+                openNotification(
+                    'error',
+                    'Ошибка',
+                    'Для выбранной вкладки нет отчета'
+                )
                 break
         }
     }
@@ -96,11 +121,14 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<IPageHeaderScheduleDe
     return (
         <PageHeaderScheduleDeliveryForm
             setParametersVisible={props.setParametersVisible}
+            setSettingsVisible={props.setSettingsVisible}
             refreshTbls={props.refreshTbls}
             user={props.user}
             stateSchedule={props.stateSchedule}
             stateCommon={props.stateCommon}
             handleClickExcel={handleClickExcel}
+            activeTab={props.activeTab}
+            instruction={instruction}
         />
     )
 }
