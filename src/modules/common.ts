@@ -8,7 +8,7 @@ type CheckFetchResponseResultType = {
 }
 
 export const openNotification = (
-    type: string,
+    type: 'success' | 'info' | 'error' | 'warning',
     message: string,
     description: string
 ) => {

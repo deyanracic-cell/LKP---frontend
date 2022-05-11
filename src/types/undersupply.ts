@@ -1,7 +1,7 @@
 import React, { Dispatch, SetStateAction } from 'react'
 import { FormInstance } from 'antd'
 import { Breakpoint } from 'antd/lib/_util/responsiveObserve'
-import { IPeriod, ISupplier, IUser, IValue } from 'types'
+import { ISupplier, IUser, IValue } from 'types'
 import { ICommon } from './common'
 
 export interface IUndersupply {

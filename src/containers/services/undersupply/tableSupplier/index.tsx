@@ -21,15 +21,11 @@ import { useFetch } from 'hooks'
 import { checkFetchResponse, openNotification } from 'modules/common'
 import { PageHeaderTableSupplierContainer } from '../pageHeaderTableSupplier'
 import { ParametersTableSupplierContainer } from '../parametersTableSupplier'
-import { getScrollPaginationTable } from 'modules/utils'
 
 export const TableSupplierContainer: React.FC = () => {
     const dispatch = useDispatch()
     const currentSupplier = useSelector(
         (state: IRootState) => state.user.currentSupplier
-    )
-    const stateUndersupply = useSelector(
-        (state: IRootState) => state.undersupply
     )
     const user = useSelector((state: IRootState) => state.user)
     const stores = useSelector((state: IRootState) => state.common.stores)
