@@ -68,19 +68,19 @@ export const PageHeaderScheduleDeliveryForm: React.FC<
                 ) : (
                     ''
                 ),
-                // props.activeTab === 'conditions' ?
-                // <Tooltip title="Настройки" key="settings">
-                //     <Button
-                //         icon={<SettingOutlined style={{color: 'var(--COLOR_PRIMARY_BUTTON)'}} />}
-                //         ghost={true}
-                //         shape="circle"
-                //         onClick={() => {
-                //             props.setSettingsVisible(true)
-                //         }}
-                //     />
-                // </Tooltip>
-                // :
-                // '',
+                props.activeTab === 'conditions' ?
+                <Tooltip title="Настройки" key="settings">
+                    <Button
+                        icon={<SettingOutlined style={{color: 'var(--COLOR_PRIMARY_BUTTON)'}} />}
+                        ghost={true}
+                        shape="circle"
+                        onClick={() => {
+                            props.setSettingsVisible(true)
+                        }}
+                    />
+                </Tooltip>
+                :
+                '',
                 <a
                     key="ref"
                     hidden={true}
