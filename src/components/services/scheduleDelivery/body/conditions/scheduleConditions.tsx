@@ -1,7 +1,7 @@
 import 'antd/dist/antd.css'
 import '../styles.css'
 import './stylesConditions.css'
-import { Button, Spin, Table, Tag, Tooltip } from 'antd'
+import { Button, Pagination, Spin, Table, Tag, Tooltip } from 'antd'
 import {
     IValue,
     IScheduleTableConditionsContent,
@@ -140,7 +140,7 @@ export const TableScheduleConditions: React.FC<
                 onFilter: (value: string, record: IScheduleTableConditionsContent) => record.arrStores.indexOf(value) !== -1,
             },
             {
-                title: 'Товарная группа',
+                title: 'Товарные группы',
                 dataIndex: 'waresGroups',
                 key: 'waresGroups',
                 className:'min-width',

@@ -129,6 +129,7 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<
             handleClickExcel={handleClickExcel}
             activeTab={props.activeTab}
             instruction={instruction}
+            handleClickAddConditions={props.handleClickAddConditions}
         />
     )
 }

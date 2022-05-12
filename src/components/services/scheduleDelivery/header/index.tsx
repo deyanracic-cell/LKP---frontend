@@ -1,17 +1,30 @@
-import { Button, PageHeader, Tooltip } from 'antd'
+import { Button, Dropdown, Menu, PageHeader, Tooltip } from 'antd'
 import './style.css'
 import { ReactComponent as FilterIcon } from 'icons/filter.svg'
 import { ReactComponent as RefreshIcon } from 'icons/refresh.svg'
 import { IPageHeaderScheduleDeliveryForm } from 'types'
 import { ReactComponent as ExcelIcon } from 'icons/excel.svg'
 import { ReactComponent as ManualIcon } from 'icons/manual.svg'
-import { SettingOutlined } from '@ant-design/icons'
+import { SettingOutlined, EditOutlined, PlusOutlined, PlusCircleOutlined    } from '@ant-design/icons'
 import { Link } from 'react-router-dom'
-import { openNotification } from 'modules/common'
 
 export const PageHeaderScheduleDeliveryForm: React.FC<
     IPageHeaderScheduleDeliveryForm
 > = (props) => {
+    const menu = (
+        <Menu
+            onClick={(e) => {
+                props.handleClickAddConditions(e)
+            }}
+        >
+            <Menu.Item key="common" icon={<EditOutlined  />}>
+            Добавить заявку на общие условия
+            </Menu.Item>
+            <Menu.Item key="notCommon" icon={<PlusOutlined  />}>
+            Добавить заявку по индивидуальному графику
+            </Menu.Item>
+        </Menu>
+    )
     return (
         <PageHeader
             className="schedule-page-header"
@@ -45,17 +58,45 @@ export const PageHeaderScheduleDeliveryForm: React.FC<
                         }}
                     />
                 </Tooltip>,
-                <Tooltip title="Выгрузить" key="excel">
-                    <Button
-                        className="button-excel"
-                        icon={<ExcelIcon />}
-                        ghost={true}
-                        onClick={(e) => {
-                            props.handleClickExcel(e)
-                        }}
-                        shape="circle"
-                    ></Button>
-                </Tooltip>,
+                ['conditions', 'schedule'].includes(props.activeTab) ?
+                    <Tooltip title="Выгрузить" key="excel">
+                        <Button
+                            className="button-excel"
+                            icon={<ExcelIcon />}
+                            ghost={true}
+                            onClick={(e) => {
+                                props.handleClickExcel(e)
+                            }}
+                            shape="circle"
+                        ></Button>
+                    </Tooltip>
+                :
+                '',
+                props.activeTab === 'conditions' ?
+                    <Tooltip title="Настройки" key="settings">
+                        <Button
+                            icon={<SettingOutlined style={{color: 'var(--COLOR_PRIMARY_BUTTON)'}} />}
+                            ghost={true}
+                            shape="circle"
+                            onClick={() => {
+                                    props.setSettingsVisible(true)
+                            }}
+                        />
+                    </Tooltip>
+                :
+                '',
+                ['conditions', 'applications'].includes(props.activeTab) ?
+                    <Tooltip title="Добавить условия поставки" key="add">
+                        <Dropdown overlay={menu} trigger={['click']}>
+                            <Button
+                                icon={<PlusCircleOutlined  style={{color: 'var(--COLOR_GREEN_BUTTON)'}}   />}
+                                ghost={true}
+                                shape="circle"
+                            ></Button>
+                        </Dropdown>
+                    </Tooltip>
+                :
+                '',
                 props.instruction ? (
                     <Tooltip title="Инструкция" key="manual">
                         <Link to={props.instruction} target="_blank" download>
@@ -69,25 +110,6 @@ export const PageHeaderScheduleDeliveryForm: React.FC<
                 ) : (
                     ''
                 ),
-                // props.activeTab === 'conditions' ?
-                <Tooltip title="Настройки" key="settings">
-                    <Button
-                        icon={<SettingOutlined style={{color: 'var(--COLOR_PRIMARY_BUTTON)'}} />}
-                        ghost={true}
-                        shape="circle"
-                        onClick={() => {
-                            if (props.activeTab !== 'conditions'){
-                                openNotification("error","Ошибка", "Для выбранной вкладки нет настроек!")
-
-                            }
-                            else{
-                                props.setSettingsVisible(true)
-                            }
-                        }}
-                    />
-                </Tooltip>,
-                // :
-                // '',
                 <a
                     key="ref"
                     hidden={true}

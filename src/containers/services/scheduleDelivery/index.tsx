@@ -38,6 +38,41 @@ export const ScheduleDeliveryContainer: React.FC = () => {
         )
     }, [formatsParamsValue, citiesParamsValue, dispatch])
 
+    
+    const [title, setTitle] = useState('')
+    const [needSetDefaultParams, setNeedSetDefaultParams] = useState(false)
+    const [visibleModalChg, setVisibleModalChg] = useState(false)
+    const [commonModalMode, setCommonModalMode] = useState(false)
+
+
+    const openCommon = () => {
+        setNeedSetDefaultParams(true)
+        setCommonModalMode(true)
+        setVisibleModalChg(true)
+        setTitle('Добавить общий график поставки')
+    }
+
+    const openNotCommon = () => {
+        setNeedSetDefaultParams(true)
+        setCommonModalMode(false)
+        setVisibleModalChg(true)
+        setTitle('Добавить график поставки на индивидуальных условиях')
+    }
+
+    const handleClickAddConditions = (event: any) => {
+        switch (event.key) {
+            case 'notCommon':
+                openNotCommon()
+                break
+            case 'common':
+                openCommon()
+                break
+            default:
+                break
+        }
+    }
+    
+
     return (
         <div id="div-common" className="div-table">
             <Spin size="large" spinning={stateSchedule.loading}>
@@ -51,6 +86,7 @@ export const ScheduleDeliveryContainer: React.FC = () => {
                     stateSchedule={stateSchedule}
                     stateCommon={stateCommon}
                     activeTab={activeTab}
+                    handleClickAddConditions={handleClickAddConditions}
                 />
                 <ParamsScheduleDeliveryContainer
                     parametersVisible={parametersVisible}
@@ -74,6 +110,15 @@ export const ScheduleDeliveryContainer: React.FC = () => {
                     stateSchedule={stateSchedule}
                     setActiveTab={setActiveTab}
                     activeTab={activeTab}
+                    title={title}
+                    setTitle={setTitle}
+                    needSetDefaultParams={needSetDefaultParams}
+                    setNeedSetDefaultParams={setNeedSetDefaultParams}
+                    visibleModalChg={visibleModalChg}
+                    setVisibleModalChg={setVisibleModalChg}
+                    commonModalMode={commonModalMode}
+                    setCommonModalMode={setCommonModalMode}
+
                 />
             </Spin>
         </div>

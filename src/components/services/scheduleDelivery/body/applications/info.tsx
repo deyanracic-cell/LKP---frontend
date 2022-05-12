@@ -76,7 +76,7 @@ export const ModalInfoApplicationComponent: React.FC<
                 onCell: sharedOnCell,
             },
             {
-                title: 'Товарная группа',
+                title: 'Товарные группы',
                 dataIndex: 'waresGroups',
                 key: 'waresGroups',
                 align: 'left',
