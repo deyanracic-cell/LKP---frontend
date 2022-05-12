@@ -7,6 +7,7 @@ import { ReactComponent as ExcelIcon } from 'icons/excel.svg'
 import { ReactComponent as ManualIcon } from 'icons/manual.svg'
 import { SettingOutlined } from '@ant-design/icons'
 import { Link } from 'react-router-dom'
+import { openNotification } from 'modules/common'
 
 export const PageHeaderScheduleDeliveryForm: React.FC<
     IPageHeaderScheduleDeliveryForm
@@ -68,19 +69,25 @@ export const PageHeaderScheduleDeliveryForm: React.FC<
                 ) : (
                     ''
                 ),
-                props.activeTab === 'conditions' ?
+                // props.activeTab === 'conditions' ?
                 <Tooltip title="Настройки" key="settings">
                     <Button
                         icon={<SettingOutlined style={{color: 'var(--COLOR_PRIMARY_BUTTON)'}} />}
                         ghost={true}
                         shape="circle"
                         onClick={() => {
-                            props.setSettingsVisible(true)
+                            if (props.activeTab !== 'conditions'){
+                                openNotification("error","Ошибка", "Для выбранной вкладки нет настроек!")
+
+                            }
+                            else{
+                                props.setSettingsVisible(true)
+                            }
                         }}
                     />
-                </Tooltip>
-                :
-                '',
+                </Tooltip>,
+                // :
+                // '',
                 <a
                     key="ref"
                     hidden={true}
