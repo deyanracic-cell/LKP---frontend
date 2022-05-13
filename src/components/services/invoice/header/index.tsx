@@ -49,7 +49,7 @@ export const HeaderComponent: React.FC<IHeaderComponent> = (props:IHeaderCompone
                             ghost={true}
                             shape="circle"
                         />
-                    </a>,
+                    </a>
                     </Tooltip>
                 :
                 '',

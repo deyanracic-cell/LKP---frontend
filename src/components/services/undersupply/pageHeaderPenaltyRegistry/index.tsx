@@ -53,7 +53,7 @@ export const PageHeaderPenaltyRegistryForm: React.FC<PageHeaderPenaltyRegistryPr
                                 ghost={true}
                                 shape="circle"
                             />
-                        </a>,
+                        </a>
                     </Tooltip>
                 :
                 '',

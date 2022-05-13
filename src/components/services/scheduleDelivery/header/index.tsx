@@ -31,6 +31,19 @@ export const PageHeaderScheduleDeliveryForm: React.FC<
             backIcon={false}
             title="ПОСТАВКА"
             subTitle={[
+                ['conditions', 'applications'].includes(props.activeTab) ?
+                    <Tooltip title="Добавить условия поставки" key="add">
+                        <Dropdown overlay={menu} trigger={['click']}>
+                            <Button
+                                // className='green'
+                                icon={<PlusCircleOutlined style={{color: 'var(--COLOR_GREEN_BUTTON)', fontSize: 15, verticalAlign: 'middle'}}   />}
+                                // ghost={true}
+                                // shape="circle"
+                            >ИЗМЕНИТЬ</Button>
+                        </Dropdown>
+                    </Tooltip>
+                :
+                '',
                 <Tooltip title="Фильтры" key="filter">
                     <Button
                         className={
@@ -75,25 +88,13 @@ export const PageHeaderScheduleDeliveryForm: React.FC<
                 props.activeTab === 'conditions' ?
                     <Tooltip title="Настройки" key="settings">
                         <Button
-                            icon={<SettingOutlined style={{color: 'var(--COLOR_PRIMARY_BUTTON)'}} />}
+                            icon={<SettingOutlined style={{color: 'var(--COLOR_PRIMARY_BUTTON)', fontSize: 21}} />}
                             ghost={true}
                             shape="circle"
                             onClick={() => {
                                     props.setSettingsVisible(true)
                             }}
                         />
-                    </Tooltip>
-                :
-                '',
-                ['conditions', 'applications'].includes(props.activeTab) ?
-                    <Tooltip title="Добавить условия поставки" key="add">
-                        <Dropdown overlay={menu} trigger={['click']}>
-                            <Button
-                                icon={<PlusCircleOutlined  style={{color: 'var(--COLOR_GREEN_BUTTON)'}}   />}
-                                ghost={true}
-                                shape="circle"
-                            ></Button>
-                        </Dropdown>
                     </Tooltip>
                 :
                 '',
@@ -111,7 +112,7 @@ export const PageHeaderScheduleDeliveryForm: React.FC<
                                 ghost={true}
                                 shape="circle"
                             />
-                        </a>,
+                        </a>
                     </Tooltip>
                 ) : (
                     ''

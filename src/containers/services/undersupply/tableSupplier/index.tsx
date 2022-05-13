@@ -218,7 +218,7 @@ export const TableSupplierContainer: React.FC = () => {
         }
 
         const heightScroll = yDivComm - tHeaderBottom - yDivPag - 5
-        const page = Math.floor(heightScroll / 59)
+        const page = Math.floor(heightScroll / 49)
         setPageSize(page)
         setScroll(heightScroll)
         return { pageSize: page, scroll: heightScroll }

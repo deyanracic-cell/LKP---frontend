@@ -88,7 +88,7 @@ export const PageHeaderTableSupplierForm: React.FC<PageHeaderTableSupplierFormPr
                                 ghost={true}
                                 shape="circle"
                             />
-                        </a>,
+                        </a>
                     </Tooltip>
                 :
                 '',
