@@ -201,7 +201,7 @@ export const ModalInfoApplicationComponent: React.FC<
                     pagination={false}
                     scroll={{ x: 'max-content' }}
                     rowClassName={(record, index) =>
-                        index % 2 === 0 ? 'info-application-tr table-row-light' : 'info-application-tr table-row-dark'
+                        'info-application-tr ' + (index % 2 === 0 ? 'table-row-light' : 'table-row-dark')
                     }
                     sticky={true}
                 />

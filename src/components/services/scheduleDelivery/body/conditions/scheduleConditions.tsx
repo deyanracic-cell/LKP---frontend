@@ -33,6 +33,14 @@ export const TableScheduleConditions: React.FC<
     function getColumns() {
         const commonColumns = [
             {
+                title: 'Период действия',
+                dataIndex: 'dateFromTo',
+                className:'min-width',
+                key: 'dateFromTo',
+                align: 'left',
+                fixed: 'left',
+            },
+            {
                 title: 'Формат магазина',
                 dataIndex: 'arrFormats',
                 className:'min-width',
@@ -340,7 +348,7 @@ export const TableScheduleConditions: React.FC<
                 }}
                 scroll={{ x: 'max-content', y: props.scroll }}
                 rowClassName={(record, index) =>
-                    index % 2 === 0 ? 'table-row-light' : 'table-row-dark'
+                    record.rowClass + (index % 2 === 0 ? ' table-row-light' : ' table-row-dark')
                 }
                 sticky={true}
             />

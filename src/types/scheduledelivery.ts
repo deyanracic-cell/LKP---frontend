@@ -237,6 +237,7 @@ export interface IScheduleTableConditionsContentApi {
     sending: IValue
     tempMode: IValue[]
     dateFrom: string
+    dateTo: string
     isCommon: boolean
     deliveryDays: IScheduleDeliveryDays[]
 }
@@ -263,6 +264,8 @@ export interface IScheduleTableConditionsContent {
     storeList: IAvailableStores[]
     isCommon: boolean
     deliveryDays: IScheduleDeliveryDays[]
+    dateFromTo: string
+    rowClass: string
 }
 
 export enum PeriodsSchedule {
