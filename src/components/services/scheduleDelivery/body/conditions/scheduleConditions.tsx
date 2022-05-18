@@ -72,31 +72,31 @@ export const TableScheduleConditions: React.FC<
                     filterSearch(input, record),   
                 onFilter: (value: string, record: IScheduleTableConditionsContent) => record.arrFormats.indexOf(value) !== -1,
             },
-            {
-                title: 'Регион',
-                dataIndex: 'arrRegions',
-                key: 'arrRegions',
-                className:'min-width',
-                align: 'left',
-                fixed: 'left',
-                // width: 100,
-                render: (arrRegions: string[]) => {
-                    return (
-                        <span>
-                            {arrRegions.map((i: string) => (
-                                <span key={i}>
-                                    {i} <br />
-                                </span>
-                            ))}
-                        </span>
-                    )
-                },
-                onCell: sharedOnCell,
-                filters: filterList(props.tableConditionsFilters.region),                
-                filterSearch: (input: any, record: any) =>
-                    filterSearch(input, record),                
-                onFilter: (value: string, record: IScheduleTableConditionsContent) => record.arrRegions.indexOf(value) !== -1,
-            },
+            // {
+            //     title: 'Регион',
+            //     dataIndex: 'arrRegions',
+            //     key: 'arrRegions',
+            //     className:'min-width',
+            //     align: 'left',
+            //     fixed: 'left',
+            //     // width: 100,
+            //     render: (arrRegions: string[]) => {
+            //         return (
+            //             <span>
+            //                 {arrRegions.map((i: string) => (
+            //                     <span key={i}>
+            //                         {i} <br />
+            //                     </span>
+            //                 ))}
+            //             </span>
+            //         )
+            //     },
+            //     onCell: sharedOnCell,
+            //     filters: filterList(props.tableConditionsFilters.region),                
+            //     filterSearch: (input: any, record: any) =>
+            //         filterSearch(input, record),                
+            //     onFilter: (value: string, record: IScheduleTableConditionsContent) => record.arrRegions.indexOf(value) !== -1,
+            // },
             {
                 title: 'Город',
                 dataIndex: 'arrCities',
