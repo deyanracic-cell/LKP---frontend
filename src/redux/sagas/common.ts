@@ -61,7 +61,7 @@ const getAvailableCitiesContent = (data: IAvailableStores[]) => {
             }
         ).cities // получаем конечный массив
     }
-    return tableContent
+    return tableContent.sort((a:IValue,b:IValue) => a.value.localeCompare(b.value))
 }
 
 const getAvailableFormatsContent = (data: IAvailableStores[]) => {
@@ -86,7 +86,7 @@ const getAvailableFormatsContent = (data: IAvailableStores[]) => {
         ).formats // получаем конечный массив
     }
 
-    return tableContent
+    return tableContent.sort((a:IValue,b:IValue) => a.value.localeCompare(b.value))
 }
 
 function* StoresWorker(action: CommonActionsType) {
