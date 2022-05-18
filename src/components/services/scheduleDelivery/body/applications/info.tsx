@@ -76,7 +76,7 @@ export const ModalInfoApplicationComponent: React.FC<
                 onCell: sharedOnCell,
             },
             {
-                title: 'Товарная группа',
+                title: 'Товарные группы',
                 dataIndex: 'waresGroups',
                 key: 'waresGroups',
                 align: 'left',
@@ -193,6 +193,7 @@ export const ModalInfoApplicationComponent: React.FC<
                 <Table
                     //@ts-ignore
                     columns={columns}
+                    className="info-application-table"
                     dataSource={props.info}
                     loading={props.loading}
                     bordered
@@ -200,7 +201,7 @@ export const ModalInfoApplicationComponent: React.FC<
                     pagination={false}
                     scroll={{ x: 'max-content' }}
                     rowClassName={(record, index) =>
-                        index % 2 === 0 ? 'table-row-light' : 'table-row-dark'
+                        'info-application-tr ' + (index % 2 === 0 ? 'table-row-light' : 'table-row-dark')
                     }
                     sticky={true}
                 />

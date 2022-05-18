@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef, Fragment } from 'react'
+import { useEffect, useState, useRef, Fragment, useCallback } from 'react'
 import {
     IAvailableStores,
     DateType,
@@ -34,6 +34,7 @@ import { ModalChangeApproval } from 'components/services/scheduleDelivery/body/a
 import { scheduleDeliveryActions } from 'redux/actions'
 import { useDispatch, useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
+import { getScrollPaginationTable } from 'modules/utils'
 
 export const ScheduleApplicationContainer: React.FC<
     IScheduleApplicationContainerProps
@@ -83,7 +84,9 @@ export const ScheduleApplicationContainer: React.FC<
     const [approval, setApproval] = useState(false)
     const [loadingChangeApproval, setLoadingChangeApproval] = useState(false)
     const [form] = Form.useForm()
-    // const [modalStatusTeg, setModalStatusTeg] = useState(false)
+
+    const [scroll, setScroll] = useState(10)
+    const [pageSize, setPageSize] = useState(10)
 
     const {
         response: scheduleApplicationsResponse,
@@ -125,6 +128,13 @@ export const ScheduleApplicationContainer: React.FC<
         scheduleApplicationsFromPerformFetch,
         props.user.currentSupplier.id,
     ])
+
+    useEffect(() => {
+        let pagePagination = getScrollPaginationTable('applications-div', 'application-table').pagination
+        if (pagePagination){
+            setPageSize(pagePagination)    
+        }
+    },[tableContent])
 
     useEffect(() => {
         if(props.stateSchedule.reloadApplications){
@@ -878,6 +888,8 @@ export const ScheduleApplicationContainer: React.FC<
                 sendSheduleApplication={props.sendSheduleApplication}
                 setNeedApprovalSupplier={setNeedApprovalSupplier}
                 deleteSheduleApplication={deleteSheduleApplication}
+                pageSize={pageSize}
+                setPageSize={setPageSize}
             />
             <ModalInfoApplicationComponent
                 visible={visibleModalInfo}

@@ -50,3 +50,7 @@
 .order-day-item{
     width: 100px;
 }
+
+.info-application-tr {
+    vertical-align: top;
+}

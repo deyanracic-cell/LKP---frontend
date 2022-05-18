@@ -10,6 +10,7 @@ import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { ConfigProvider } from 'antd'
 import { uuidv4 } from 'modules/undersupply'
 import { getColumnSearchProps, noWrapTitle } from 'modules/utils'
+import { COLOR_GREEN_BUTTON } from 'const/constants'
 
 export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
     props
@@ -173,7 +174,8 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                                     <Button
                                         className="button-action"
                                         icon={columnProps.icon}
-                                        ghost={true}
+                                        // ghost={true}
+                                        style={columnProps.style}
                                         shape="circle"
                                         onClick={() => {
                                             props.handleActionOnClick(
@@ -205,17 +207,29 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
             accept: {
                 name: 'Подтвердить',
                 responsive: ['xs'],
-                icon: <AcceptIcon />,
+                icon: <AcceptIcon />,                
+                style: {
+                    backgroundColor: COLOR_GREEN_BUTTON,
+                    color: 'white',
+                }
             },
             reject: {
                 name: 'Оспорить',
                 responsive: ['xs'],
-                icon: <CanselIcon />,
+                icon: <CanselIcon />,                
+                style: {
+                    backgroundColor: '#828282',
+                    color: 'white',
+                }
             },
             investigation: {
                 name: 'Выяснение причин',
                 responsive: ['xs'],
-                icon: <QuestionIcon />,
+                icon: <QuestionIcon />,                
+                style: {
+                    backgroundColor: '#fff500',
+                    color: 'white',
+                }
             },
         }
     }

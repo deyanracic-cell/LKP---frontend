@@ -37,13 +37,19 @@ export const HeaderComponent: React.FC<IHeaderComponent> = (props:IHeaderCompone
                 </Tooltip>,
                 props.instruction ? 
                     <Tooltip title="Инструкция" key="manual">
-                        <Link to={props.instruction} target="_blank" download>
+                    <a
+                        key="instruction"
+                        download
+                        target="_blank"
+                        rel="noreferrer"
+                        href={props.instruction}
+                    >
                         <Button
                             icon={<ManualIcon />}
                             ghost={true}
                             shape="circle"
                         />
-                        </Link>
+                    </a>
                     </Tooltip>
                 :
                 '',

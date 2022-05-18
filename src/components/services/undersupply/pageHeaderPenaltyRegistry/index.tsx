@@ -41,13 +41,19 @@ export const PageHeaderPenaltyRegistryForm: React.FC<PageHeaderPenaltyRegistryPr
                 </Tooltip>,
                 props.instruction ? 
                     <Tooltip title="Инструкция" key="manual">
-                        <Link to={props.instruction} target="_blank" download>
-                        <Button
-                            icon={<ManualIcon />}
-                            ghost={true}
-                            shape="circle"
-                        />
-                        </Link>
+                        <a
+                            key="instruction"
+                            download
+                            target="_blank"
+                            rel="noreferrer"
+                            href={props.instruction}
+                        >
+                            <Button
+                                icon={<ManualIcon />}
+                                ghost={true}
+                                shape="circle"
+                            />
+                        </a>
                     </Tooltip>
                 :
                 '',

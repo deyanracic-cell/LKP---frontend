@@ -42,6 +42,7 @@ export interface IPageHeaderScheduleDeliveryForm {
     handleClickExcel: (e: any) => void
     activeTab: string
     instruction: string | null
+    handleClickAddConditions: (e: any) => void
 }
 
 export interface IPageHeaderScheduleDeliveryContainerProps {
@@ -55,6 +56,7 @@ export interface IPageHeaderScheduleDeliveryContainerProps {
     stateSchedule: IScheduleDelivery
     stateCommon: ICommon
     activeTab: string
+    handleClickAddConditions: (event: any) => void
 }
 
 export interface IParamsScheduleDeliveryContainerProps {
@@ -80,6 +82,14 @@ export interface ITabsScheduleDeliveryContainerProps {
     stateSchedule: IScheduleDelivery
     activeTab: string
     setActiveTab: (activeTab: string) => void
+    title: string
+    setTitle: (title: string) => void
+    needSetDefaultParams: boolean
+    setNeedSetDefaultParams: (i: boolean) => void
+    visibleModalChg: boolean
+    setVisibleModalChg: (i: boolean) => void
+    commonModalMode: boolean
+    setCommonModalMode: (i: boolean) => void
 }
 
 export interface IParamsScheduleDeliveryFormProps {
@@ -227,6 +237,7 @@ export interface IScheduleTableConditionsContentApi {
     sending: IValue
     tempMode: IValue[]
     dateFrom: string
+    dateTo: string
     isCommon: boolean
     deliveryDays: IScheduleDeliveryDays[]
 }
@@ -253,6 +264,8 @@ export interface IScheduleTableConditionsContent {
     storeList: IAvailableStores[]
     isCommon: boolean
     deliveryDays: IScheduleDeliveryDays[]
+    dateFromTo: string
+    rowClass: string
 }
 
 export enum PeriodsSchedule {
@@ -361,6 +374,8 @@ export interface ITableScheduleAppProps {
     sendSheduleApplication: (sdApplicationId: string) => void
     setNeedApprovalSupplier: (needApprovalSupplier: boolean) => void
     deleteSheduleApplication: (sdApplicationId: string) => void
+    pageSize: number
+    setPageSize: (pageSize: number) => void
 }
 
 export interface IScheduleApplicationContainerProps {

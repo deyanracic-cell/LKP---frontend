@@ -17,22 +17,27 @@ export const PageHeaderTableSupplierForm: React.FC<PageHeaderTableSupplierFormPr
             onClick={(e) => {
                 props.handleClickExcel(e)
             }}
-        >
-            <Menu.Item key="excelDownload" icon={<DownloadOutlined />}>
-                Выгрузить
-            </Menu.Item>
-            <Menu.Item key="excelUpload" icon={<UploadOutlined />}>
-                <Upload
-                    accept={props.excelMimeTypes.toString()}
-                    customRequest={props.uploadExcel}
-                    beforeUpload={props.beforeUpload}
-                    onChange={props.onChangeUpload}
-                    showUploadList={false}
-                >
-                    Загрузить
-                </Upload>
-            </Menu.Item>
-        </Menu>
+            items={[
+                {
+                    label: "Выгрузить",
+                    key:"excelDownload",
+                    icon: (<DownloadOutlined  />)
+                },
+                {
+                    label: (<Upload
+                        accept={props.excelMimeTypes.toString()}
+                        customRequest={props.uploadExcel}
+                        beforeUpload={props.beforeUpload}
+                        onChange={props.onChangeUpload}
+                        showUploadList={false}
+                    >
+                        Загрузить
+                    </Upload>),
+                    key:"excelUpload",
+                    icon: (<UploadOutlined  />)
+                }
+            ]}
+        />
     )
     let authServices = authorizedServices(props.user.roles)
 
@@ -76,13 +81,19 @@ export const PageHeaderTableSupplierForm: React.FC<PageHeaderTableSupplierFormPr
                 </Tooltip>,
                 props.instruction ? 
                     <Tooltip title="Инструкция" key="manual">
-                        <Link to={props.instruction} target="_blank" download>
-                        <Button
-                            icon={<ManualIcon />}
-                            ghost={true}
-                            shape="circle"
-                        />
-                        </Link>
+                        <a
+                            key="instruction"
+                            download
+                            target="_blank"
+                            rel="noreferrer"
+                            href={props.instruction}
+                        >
+                            <Button
+                                icon={<ManualIcon />}
+                                ghost={true}
+                                shape="circle"
+                            />
+                        </a>
                     </Tooltip>
                 :
                 '',

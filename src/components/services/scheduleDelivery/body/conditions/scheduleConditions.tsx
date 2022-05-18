@@ -1,7 +1,7 @@
 import 'antd/dist/antd.css'
 import '../styles.css'
 import './stylesConditions.css'
-import { Button, Spin, Table, Tag, Tooltip } from 'antd'
+import { Button, Pagination, Spin, Table, Tag, Tooltip } from 'antd'
 import {
     IValue,
     IScheduleTableConditionsContent,
@@ -32,6 +32,14 @@ export const TableScheduleConditions: React.FC<
     }
     function getColumns() {
         const commonColumns = [
+            {
+                title: 'Период действия',
+                dataIndex: 'dateFromTo',
+                className:'min-width',
+                key: 'dateFromTo',
+                align: 'left',
+                fixed: 'left',
+            },
             {
                 title: 'Формат магазина',
                 dataIndex: 'arrFormats',
@@ -140,7 +148,7 @@ export const TableScheduleConditions: React.FC<
                 onFilter: (value: string, record: IScheduleTableConditionsContent) => record.arrStores.indexOf(value) !== -1,
             },
             {
-                title: 'Товарная группа',
+                title: 'Товарные группы',
                 dataIndex: 'waresGroups',
                 key: 'waresGroups',
                 className:'min-width',
@@ -340,7 +348,7 @@ export const TableScheduleConditions: React.FC<
                 }}
                 scroll={{ x: 'max-content', y: props.scroll }}
                 rowClassName={(record, index) =>
-                    index % 2 === 0 ? 'table-row-light' : 'table-row-dark'
+                    record.rowClass + (index % 2 === 0 ? ' table-row-light' : ' table-row-dark')
                 }
                 sticky={true}
             />

@@ -59,15 +59,13 @@ export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
                     return errors ? <Text type="danger">Да</Text> : '' 
                 }
             },
-            // {
-            //     title: 'Редактировать УБРАТЬ',
-            //     dataIndex: 'editable',
-            //     key: 'editable',
-            //     align: 'left',
-            //     render: (editable: boolean, record: IRegisterHeader) => {
-            //         return editable ? <Text type="danger">Да</Text> : '' 
-            //     }
-            // }
+            {
+                title: 'В работе с',
+                dataIndex: 'dateStart',
+                key: 'dateStart',
+                align: 'left',
+                sorter: (a:any, b:any) => a.dateStart.localeCompare(b.dateStart),
+            },
         ]
 
         return commonColumns
@@ -98,7 +96,7 @@ export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
                 <Button className="green-plus"
                     ghost={true}
                     shape="circle"
-                    icon={<PlusCircleOutlined />}
+                    icon={<PlusCircleOutlined style={{fontSize: 19}}/>}
                     onClick={(event)=>{
                         // If you don't want click extra trigger collapse, you can prevent this:
                         event.stopPropagation();

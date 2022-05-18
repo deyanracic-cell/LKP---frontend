@@ -244,7 +244,7 @@ export const ModalChangeApplicationForm: React.FC<
                             </Form.Item>
                             <Form.Item
                                 name="waresGroups"
-                                label="Товарная группа"
+                                label="Товарные группы"
                                 // rules={[{ required: true, message: '' }]}
                             >
                                 <Select

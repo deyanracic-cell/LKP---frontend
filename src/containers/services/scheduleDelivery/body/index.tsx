@@ -23,29 +23,25 @@ const { TabPane } = Tabs
 export const TabsScheduleDeliveryContainer: React.FC<
     ITabsScheduleDeliveryContainerProps
 > = (props) => {
-    const [visibleModalChg, setVisibleModalChg] = useState(false)
     const newModalValue = useSelector(
         (state: IRootState) => state.schedule.newModalValue
     )
     const initialModalValue = useSelector(
         (state: IRootState) => state.schedule.initialModalValue
     )
-    const [commonModalMode, setCommonModalMode] = useState(false)
-    const [title, setTitle] = useState('')
     const [scroll, setScroll] = useState(0)
     const [sdApplicationIdUpdateTbl, setSdApplicationIdUpdateTbl] = useState('')
     const [sdApplicationId, setSdApplicationId] = useState('')
-    const [needSetDefaultParams, setNeedSetDefaultParams] = useState(false)
 
     const dispatch = useDispatch()
 
     useEffect(() => {
-        if (!visibleModalChg && (initialModalValue || newModalValue)) {
+        if (!props.visibleModalChg && (initialModalValue || newModalValue)) {
             dispatch(scheduleDeliveryActions.setInitialModalValue(null))
             dispatch(scheduleDeliveryActions.setNewModalValue(null))
             setSdApplicationId('')
         }
-    }, [dispatch, initialModalValue, newModalValue, visibleModalChg])
+    }, [dispatch, initialModalValue, newModalValue, props.visibleModalChg])
 
     useEffect(() => {
         setScroll(getHeightSCroll())
@@ -103,9 +99,9 @@ export const TabsScheduleDeliveryContainer: React.FC<
                 deliveryDays: row.deliveryDays,
             }
             dispatch(scheduleDeliveryActions.setInitialModalValue(data))
-            setCommonModalMode(isCommon)
-            setVisibleModalChg(true)
-            setTitle('Редактирование условий поставки')
+            props.setCommonModalMode(isCommon)
+            props.setVisibleModalChg(true)
+            props.setTitle('Редактирование условий поставки')
         },
         [dispatch]
     )
@@ -182,10 +178,11 @@ export const TabsScheduleDeliveryContainer: React.FC<
             </TabPane>
             <TabPane tab="ЗАЯВКИ" key="applications">
                 <div
+                    className='applications-div'
                     style={{
-                        maxHeight: scroll,
-                        overflowY: 'auto',
-                        overflowX: 'hidden',
+                        height: scroll
+                        // overflowY: 'auto',
+                        // overflowX: 'hidden',
                     }}
                 >
                     <ScheduleApplicationContainer
@@ -193,32 +190,32 @@ export const TabsScheduleDeliveryContainer: React.FC<
                         currentSupplier={props.currentSupplier}
                         user={props.user}
                         stateSchedule={props.stateSchedule}
-                        visibleModalChg={visibleModalChg}
-                        setVisibleModalChg={setVisibleModalChg}
-                        setCommonModalMode={setCommonModalMode}
-                        setTitle={setTitle}
+                        visibleModalChg={props.visibleModalChg}
+                        setVisibleModalChg={props.setVisibleModalChg}
+                        setCommonModalMode={props.setCommonModalMode}
+                        setTitle={props.setTitle}
                         sendSheduleApplication={sendSheduleApplication}
                         sdApplicationIdUpdateTbl={sdApplicationIdUpdateTbl}
                         setSdApplicationIdUpdateTbl={
                             setSdApplicationIdUpdateTbl
                         }
                         setSdApplicationId={setSdApplicationId}
-                        setNeedSetDefaultParams={setNeedSetDefaultParams}
+                        setNeedSetDefaultParams={props.setNeedSetDefaultParams}
                     />
                 </div>
             </TabPane>
             <ModalChangeApplicationContainer
-                visible={visibleModalChg}
-                setVisible={setVisibleModalChg}
+                visible={props.visibleModalChg}
+                setVisible={props.setVisibleModalChg}
                 stateSchedule={props.stateSchedule}
-                commonModalMode={commonModalMode}
+                commonModalMode={props.commonModalMode}
                 currentSupplier={props.user.currentSupplier}
-                title={title}
+                title={props.title}
                 sendSheduleApplication={sendSheduleApplication}
                 setSdApplicationIdUpdateTbl={setSdApplicationIdUpdateTbl}
                 sdApplicationId={sdApplicationId}
-                needSetDefaultParams={needSetDefaultParams}
-                setNeedSetDefaultParams={setNeedSetDefaultParams}
+                needSetDefaultParams={props.needSetDefaultParams}
+                setNeedSetDefaultParams={props.setNeedSetDefaultParams}
             />
         </Tabs>
     )

@@ -66,7 +66,7 @@ export const RegisterContainer: React.FC = () => {
                 completed: element.completed,
                 numberDocuments: element.numberDocuments,
                 errors: element.errors,
-                dateStart: element.dateStart,
+                dateStart: moment(element.dateStart, moment.ISO_8601).format('DD.MM.YYYY'),
                 percentReady: Math.round(element.completed / element.numberDocuments * 100) + '%',
                 editable: element.editable,
                 // items: element.items
