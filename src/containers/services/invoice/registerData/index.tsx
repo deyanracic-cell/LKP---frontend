@@ -117,6 +117,7 @@ export const RegisterDataContainer: React.FC = () => {
         const data = checkResult.data as IRegisterStatusDataApi            
         dispatch(invoicesActions.afterSendNewRegister({id: data.id, needPrintAfterSave: needPrintAfterSave}))
         dispatch(invoicesActions.loadingCommon(false))
+        dispatch(invoicesActions.reLoadInvoices(true))
     }, [dispatch, saveRegisterResponse])
     
     const sendChgRegisterClick = () => {
@@ -155,6 +156,7 @@ export const RegisterDataContainer: React.FC = () => {
         const data = checkResult.data as IRegisterStatusDataApi            
         dispatch(invoicesActions.afterSendChgRegister(data.id))
         dispatch(invoicesActions.loadingCommon(false))
+        dispatch(invoicesActions.reLoadInvoices(true))
     }, [dispatch, saveChgRegisterResponse])
 
         
