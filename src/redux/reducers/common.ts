@@ -1,17 +1,18 @@
-import { IAvailableShops, ICommon, IValue } from 'types'
+import { IAvailableStores, ICommon, IInstruction, IValue } from 'types'
 import { CommonActionsType, COMMON_ACTIONS } from 'redux/actions'
 
 const initialState: ICommon = {
-    shops: [] as IValue[],
+    stores: [] as IValue[],
     segments: [] as IValue[],
-    availableShops: [] as IAvailableShops[],
+    availableStores: [] as IAvailableStores[],
     availableCities: [] as IValue[],
     availableFormats: [] as IValue[],
-    filterShops: [] as IAvailableShops[],
-    checkShops: [] as IAvailableShops[],
+    filterStores: [] as IAvailableStores[],
+    checkStores: [] as IAvailableStores[],
     availableProducers: [] as IValue[],
     availableWaresGroups: [] as IValue[],
     availableTempModes: [] as IValue[],
+    instruction: {} as IInstruction,
 }
 
 export type InitialStateType = typeof initialState
@@ -21,20 +22,20 @@ export const commonReducer = (
     action: CommonActionsType
 ): InitialStateType => {
     switch (action.type) {
-        case COMMON_ACTIONS.LOAD_SHOPS:
+        case COMMON_ACTIONS.LOAD_STORES:
             return {
                 ...state,
-                shops: action.payload,
+                stores: action.payload,
             }
         case COMMON_ACTIONS.LOAD_SEGMENTS:
             return {
                 ...state,
                 segments: action.payload,
             }
-        case COMMON_ACTIONS.LOAD_AVAILABLE_SHOPS:
+        case COMMON_ACTIONS.LOAD_AVAILABLE_STORES:
             return {
                 ...state,
-                availableShops: action.payload,
+                availableStores: action.payload,
             }
         case COMMON_ACTIONS.LOAD_CITIES:
             return {
@@ -46,15 +47,15 @@ export const commonReducer = (
                 ...state,
                 availableFormats: action.payload,
             }
-        case COMMON_ACTIONS.LOAD_FILTER_SHOPS:
+        case COMMON_ACTIONS.LOAD_FILTER_STORES:
             return {
                 ...state,
-                filterShops: action.payload,
+                filterStores: action.payload,
             }
-        case COMMON_ACTIONS.LOAD_CHECK_SHOPS:
+        case COMMON_ACTIONS.LOAD_CHECK_STORES:
             return {
                 ...state,
-                checkShops: action.payload,
+                checkStores: action.payload,
             }
         case COMMON_ACTIONS.LOAD_AVAILABLE_PRODUCERS:
             return {
@@ -70,6 +71,11 @@ export const commonReducer = (
             return {
                 ...state,
                 availableTempModes: action.payload,
+            }
+        case COMMON_ACTIONS.LOAD_INSTRUCTIONS:
+            return {
+                ...state,
+                instruction: action.payload,
             }
         default:
             return state

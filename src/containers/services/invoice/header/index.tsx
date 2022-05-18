@@ -10,6 +10,9 @@ import { invoicesActions } from 'redux/actions/invoices'
 
 export const HeaderContainer: React.FC = () => {   
     const dispatch = useDispatch()
+    const instruction = useSelector(
+        (state: IRootState) => state.common.instruction.scheduleDelivery
+    )
     const [parametersVisible, setParametersVisible] = useState(false)
     const stateInvoices = useSelector(
         (state: IRootState) => state.invoices
@@ -67,6 +70,7 @@ export const HeaderContainer: React.FC = () => {
         <HeaderComponent
             setParametersVisible={setParametersVisible}
             refreshTbls={refreshTbls}
+            instruction={instruction}
         />
         <ParamsInvoiceForm
             form={form}

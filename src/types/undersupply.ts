@@ -1,11 +1,10 @@
 import React, { Dispatch, SetStateAction } from 'react'
 import { FormInstance } from 'antd'
 import { Breakpoint } from 'antd/lib/_util/responsiveObserve'
-import { IPeriod, ISupplier, IUser, IValue } from 'types'
+import { ISupplier, IUser, IValue } from 'types'
 import { ICommon } from './common'
 
 export interface IUndersupply {
-    // currentSupplier: ISupplier
     status: StatusType
     period: PeriodType
     tableContent: IUndersupplyTableContent
@@ -28,19 +27,29 @@ export type UndersupplyTableContentParametersType = {
     orderStatus: string
     startDate: string
     endDate: string
+    offset?: string | null
+    limit?: string | null
+    sort?: string | null
+    stores?: string | null
+    producers?: string | null
+    // status?: string | null
+    orderNumber?: string | null
+    ttnNumber?: string | null
+    code?: string | null
+    name?: string | null
 }
 
 export type IUndersupplyTableItem = {
     key: string
     orderDate: string
     orderNumber: string
-    shop: string
+    store: string
     ttnNumber: string
     receiptDatePlan: string
     receiptDateFact: string
     name: string
     code: string
-    manufacturer: string
+    producer: string
     quantity: number
     sum: number
 }
@@ -49,11 +58,11 @@ export interface IUndersupplyTableContent {
     orders: IUndersupplyTableItem[]
 }
 export interface IUndersupplyTableItemApi {
-    shop: IValue
+    store: IValue
     receiptDate: string
     supplierOrder: IValue
     nomenclature: IValue
-    manufacturer: IValue
+    producer: IValue
     quantity: number
     sum: number
     reason: string
@@ -83,7 +92,7 @@ export type OrderStatusChangeType = {
     supplierCode: string
     orderNumber: string
     orderDate: string
-    shopCode: string
+    storeCode: string
     productCode: string
     receiptDate: string
     currentOrderStatus: string
@@ -96,12 +105,7 @@ export type OrderStatusChangeType = {
 
 export type TableContentActionType = {
     type: string
-    payload: {
-        supplierCode: string
-        orderStatus: string
-        startDate: string
-        endDate: string
-    }
+    payload: UndersupplyTableContentParametersType
 }
 
 export type SetStatusActionType = {
@@ -117,16 +121,17 @@ export type SetPeriodActionType = {
 export type TableSupplierFormPropsType = {
     tableContent: IUndersupplyTableContent
     actionComposition: string[]
-    handleSearch: (
-        selectedKeys: string[],
-        confirm: () => void,
-        dataIndex: string
-    ) => void
-    handleReset: (clearFilters: () => void) => void
     handleActionOnClick: (row: IUndersupplyTableItem, type: string) => void
     totalPages: number
+    handleChange: (pagination: any, filters: any, sorter: any) => void
     pageSize: number
     setPageSize: (pageSize: number) => void
+    sortInfo: null | any
+    scroll: number
+    currentPage: number
+    filteredValue: null | IUndersupplyTableFilters
+    stores: IValue[]
+    availableProducers: IValue[]
 }
 
 export type UserActionContainerPropsType = {
@@ -182,12 +187,14 @@ export type PageHeaderTableSupplierContainerPropsType = {
     status: StatusType
     period: PeriodType
     user: IUser
+    instruction: string | null
 }
 
 export type PageHeaderPenaltyRegistryPropsType = {
     setParametersVisible: (visible: boolean) => void
     refreshTableContent: () => void
     user: IUser
+    instruction: string | null
 }
 
 export type PageHeaderTableSupplierFormPropsType = {
@@ -200,12 +207,13 @@ export type PageHeaderTableSupplierFormPropsType = {
     excelMimeTypes: string[]
     excelSubMenuDisabled: boolean
     user: IUser
+    instruction: string |null
 }
 
 export type PageHeaderReportSupplierFormPropsType = {
     refreshTableContent: () => void
     datePickerOnChangeHandler: (date: any, dateString: string[]) => void
-    setParametersVisible: (visible: boolean) => void  
+    setParametersVisible: (visible: boolean) => void
     startDate: DateType
     endDate: DateType
 }
@@ -343,7 +351,7 @@ export type PenaltyRegistrySupplierTableContentApiType = {
 
 export type BatchParametersApiType = {
     quantityOfGoods: number
-    quantityOfShops: number
+    quantityOfStores: number
     quantityOfDocuments: number
 }
 
@@ -357,22 +365,31 @@ export type UndersupplyInfoFormPropsType = {
     gridRef: any
 }
 
+export interface IUndersupplyTableFilters {
+    store: string[] | null
+    producer: string[] | null
+    // status: string[] | null
+    orderNumber: string | null
+    ttnNumber: string | null
+    code: string | null
+    name: string | null
+}
 
 export interface IParamsUndersupplyReportFormProps {
     form: FormInstance<any>
     parametersVisible: boolean
     setParametersVisible: (visible: boolean) => void
     refreshTableContent: () => void
-    setDefaultParameters: () => void    
+    setDefaultParameters: () => void
     // startDate: DateType
     // endDate: DateType
     datePickerOnChangeHandler: (date: any, dateString: string[]) => void
     stateCommon: ICommon
 
-    // stateSchedule: IPeriod                        
+    // stateSchedule: IPeriod
     formatsParamsValue: any
     setFormatsParamsValue: (value: any) => void
     citiesParamsValue: any
     setCitiesParamsValue: (value: any) => void
-    // setCheckShopsValue: (value: any) => void
+    // setCheckStoresValue: (value: any) => void
 }

@@ -1,4 +1,4 @@
-import { NavLink } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import React from 'react'
 import './style.css'
 import { Button, PageHeader, Tooltip } from 'antd'
@@ -39,15 +39,24 @@ export const PageHeaderPenaltyRegistryForm: React.FC<PageHeaderPenaltyRegistryPr
                         }}
                     />
                 </Tooltip>,
-                <Tooltip title="Инструкция" key="manual">
-                    <Button
-                        className="button-manual"
-                        icon={<ManualIcon />}
-                        ghost={true}
-                        shape="circle"
-                        onClick={() => {}}
-                    />
-                </Tooltip>,
+                props.instruction ? 
+                    <Tooltip title="Инструкция" key="manual">
+                        <a
+                            key="instruction"
+                            download
+                            target="_blank"
+                            rel="noreferrer"
+                            href={props.instruction}
+                        >
+                            <Button
+                                icon={<ManualIcon />}
+                                ghost={true}
+                                shape="circle"
+                            />
+                        </a>
+                    </Tooltip>
+                :
+                '',
             ]}
             extra={
                 authServices.has(Services.supplierUndersupply) ?  [

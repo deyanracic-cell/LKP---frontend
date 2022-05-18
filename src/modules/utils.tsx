@@ -90,7 +90,7 @@ export const getColumnSearchProps = (dataIndex: string, title?: string) => ({
         }
     },
 })
-export function getScrollPaginationTable(classParent: string, idTable: string, classAfter?: string, idParent?: string){
+export function getScrollPaginationTable(classParent: string, idTable: string, listClassAfter?: string, idParent?: string){
     const divCom = idParent ? document.getElementById(idParent) : document.getElementsByClassName(classParent)[0]
     const divTbl = document.getElementById(idTable)
     let yTblHead = 0
@@ -117,11 +117,13 @@ export function getScrollPaginationTable(classParent: string, idTable: string, c
         if (divSummary){
             yDivSummary= divSummary.getBoundingClientRect().height 
         }
-        if (classAfter){
-            const divAfter= divCom.getElementsByClassName(classAfter)[0]
-            if (divAfter){
-                yDivAfter= divAfter.getBoundingClientRect().height 
-            }
+        if (listClassAfter){
+            listClassAfter.split('/').forEach((value: string)=>{
+                let divAfter= divCom.getElementsByClassName(value)[0]
+                if (divAfter){
+                    yDivAfter += divAfter.getBoundingClientRect().height 
+                }
+            })
         }
         heightScroll = yDivComm - yTblHead - yDivPag-yDivAfter-yDivSummary
         // setScroll(heightScroll)

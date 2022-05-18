@@ -49,7 +49,7 @@ export const PhoneContainer: React.FC<IContainerProps> = (props) => {
       if (props.userState.unauth.login && props.userState.unauth.phone) {
           setLoading(true)
           smsResultPerformFetch({
-              parameters: [props.userState.unauth.login, props.userState.unauth.phone],
+              parameters: {login: props.userState.unauth.login, phone: props.userState.unauth.phone},
           })
       } 
   }

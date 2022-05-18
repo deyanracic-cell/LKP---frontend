@@ -10,7 +10,8 @@ export function* onApiLoad({ payload, type }: any) {
         const response = yield api.fetch(
             actionType,
             payload.parameters,
-            payload.data
+            payload.data,
+            payload.query
         )
         yield put(apiActions.fetchSuccess(actionType, response))
     } catch (e) {

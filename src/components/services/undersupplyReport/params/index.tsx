@@ -1,18 +1,13 @@
-import {
-    Modal,
-    Button,
-    Tooltip,
-    Select,
-    Form,
-} from 'antd'
+import { Modal, Button, Tooltip, Select, Form } from 'antd'
 import { ReactComponent as ButtonOkIcon } from 'icons/button_ok.svg'
 import { IParamsUndersupplyReportFormProps } from 'types'
 import { inputContainOption } from 'modules/antd/utils'
 
 const { Option } = Select
 
-
-export const ParamsUndersupplyReportForm: React.FC<IParamsUndersupplyReportFormProps> = (props) => {
+export const ParamsUndersupplyReportForm: React.FC<
+    IParamsUndersupplyReportFormProps
+> = (props) => {
     return (
         <Modal
             className="modal"
@@ -71,8 +66,11 @@ export const ParamsUndersupplyReportForm: React.FC<IParamsUndersupplyReportFormP
                         />
                     </ConfigProvider>
                 </Form.Item> */}
-                <Form.Item name="formats" label="Форматы"
-                rules={[{ required: true, message: '' }]}>
+                <Form.Item
+                    name="formats"
+                    label="Форматы"
+                    rules={[{ required: true, message: '' }]}
+                >
                     <Select
                         mode="multiple"
                         maxTagCount="responsive"
@@ -84,7 +82,7 @@ export const ParamsUndersupplyReportForm: React.FC<IParamsUndersupplyReportFormP
                         onChange={(value: any) => {
                             props.setFormatsParamsValue(value)
                         }}
-                        allowClear={true}  
+                        allowClear={true}
                     >
                         {props.stateCommon.availableFormats.map((param) => (
                             <Option key={param.id} value={param.id}>
@@ -93,8 +91,11 @@ export const ParamsUndersupplyReportForm: React.FC<IParamsUndersupplyReportFormP
                         ))}
                     </Select>
                 </Form.Item>
-                <Form.Item name="cities" label="Города"
-                rules={[{ required: true, message: '' }]}>
+                <Form.Item
+                    name="cities"
+                    label="Города"
+                    rules={[{ required: true, message: '' }]}
+                >
                     <Select
                         mode="multiple"
                         maxTagCount="responsive"
@@ -106,7 +107,7 @@ export const ParamsUndersupplyReportForm: React.FC<IParamsUndersupplyReportFormP
                         onChange={(value: any) => {
                             props.setCitiesParamsValue(value)
                         }}
-                        allowClear={true}  
+                        allowClear={true}
                     >
                         {props.stateCommon.availableCities.map((param) => (
                             <Option key={param.id} value={param.id}>
@@ -115,40 +116,42 @@ export const ParamsUndersupplyReportForm: React.FC<IParamsUndersupplyReportFormP
                         ))}
                     </Select>
                 </Form.Item>
-                <Form.Item name="shops" label="Магазины" >
+                <Form.Item name="stores" label="Магазины">
                     <Select
                         mode="multiple"
                         maxTagCount="responsive"
                         placeholder="Укажите магазины"
                         optionFilterProp="children"
-                        allowClear={true}  
+                        allowClear={true}
                         filterOption={(input: string, option: any) =>
                             inputContainOption(input, option)
                         }
-                        onChange={(value: string | string[]) => {                      
+                        onChange={(value: string | string[]) => {
                             if (value.includes('all')) {
-                                let fr = props.stateCommon.filterShops.map((param) => (param.id))
-                                // props.setCheckShopsValue(fr)                                
+                                let fr = props.stateCommon.filterStores.map(
+                                    (param) => param.id
+                                )
+                                // props.setCheckStoresValue(fr)
                                 props.form.setFieldsValue({
-                                    shops: fr
+                                    stores: fr,
                                 })
                             }
                             // else{
-                            //     props.setCheckShopsValue(value)
+                            //     props.setCheckStoresValue(value)
                             // }
                         }}
                     >
-                    <Option key="all"value="all">
-                        Выбрать все
-                    </Option>
-                        {props.stateCommon.filterShops.map((param) => (
+                        <Option key="all" value="all">
+                            Выбрать все
+                        </Option>
+                        {props.stateCommon.filterStores.map((param) => (
                             <Option key={param.id} value={param.id}>
                                 {param.value}
                             </Option>
                         ))}
                     </Select>
                 </Form.Item>
-                <Form.Item name="producers" label="Производители" >
+                <Form.Item name="producers" label="Производители">
                     <Select
                         mode="multiple"
                         maxTagCount="responsive"
@@ -160,16 +163,16 @@ export const ParamsUndersupplyReportForm: React.FC<IParamsUndersupplyReportFormP
                         onChange={(value: any) => {
                             // props.setCitiesParamsValue(value)
                         }}
-                        allowClear={true}  
+                        allowClear={true}
                     >
                         {props.stateCommon.availableProducers.map((param) => (
                             <Option key={param.id} value={param.id}>
-                                {param.value }
+                                {param.value}
                             </Option>
                         ))}
                     </Select>
                 </Form.Item>
-                <Form.Item name="segments" label="Сегменты" >
+                <Form.Item name="segments" label="Сегменты">
                     <Select
                         mode="multiple"
                         maxTagCount="responsive"
@@ -181,11 +184,11 @@ export const ParamsUndersupplyReportForm: React.FC<IParamsUndersupplyReportFormP
                         onChange={(value: any) => {
                             // props.setCitiesParamsValue(value)
                         }}
-                        allowClear={true}  
+                        allowClear={true}
                     >
                         {props.stateCommon.availableWaresGroups.map((param) => (
                             <Option key={param.id} value={param.id}>
-                                {param.value }
+                                {param.value}
                             </Option>
                         ))}
                     </Select>

@@ -1,4 +1,4 @@
-import { NavLink } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import React from 'react'
 import './style.css'
 import { Button, PageHeader, Tooltip, Menu, Dropdown, Upload } from 'antd'
@@ -17,22 +17,27 @@ export const PageHeaderTableSupplierForm: React.FC<PageHeaderTableSupplierFormPr
             onClick={(e) => {
                 props.handleClickExcel(e)
             }}
-        >
-            <Menu.Item key="excelDownload" icon={<DownloadOutlined />}>
-                Выгрузить
-            </Menu.Item>
-            <Menu.Item key="excelUpload" icon={<UploadOutlined />}>
-                <Upload
-                    accept={props.excelMimeTypes.toString()}
-                    customRequest={props.uploadExcel}
-                    beforeUpload={props.beforeUpload}
-                    onChange={props.onChangeUpload}
-                    showUploadList={false}
-                >
-                    Загрузить
-                </Upload>
-            </Menu.Item>
-        </Menu>
+            items={[
+                {
+                    label: "Выгрузить",
+                    key:"excelDownload",
+                    icon: (<DownloadOutlined  />)
+                },
+                {
+                    label: (<Upload
+                        accept={props.excelMimeTypes.toString()}
+                        customRequest={props.uploadExcel}
+                        beforeUpload={props.beforeUpload}
+                        onChange={props.onChangeUpload}
+                        showUploadList={false}
+                    >
+                        Загрузить
+                    </Upload>),
+                    key:"excelUpload",
+                    icon: (<UploadOutlined  />)
+                }
+            ]}
+        />
     )
     let authServices = authorizedServices(props.user.roles)
 
@@ -74,15 +79,24 @@ export const PageHeaderTableSupplierForm: React.FC<PageHeaderTableSupplierFormPr
                         }}
                     />
                 </Tooltip>,
-                <Tooltip title="Инструкция" key="manual">
-                    <Button
-                        className="button-manual"
-                        icon={<ManualIcon />}
-                        ghost={true}
-                        shape="circle"
-                        onClick={() => {}}
-                    />
-                </Tooltip>,
+                props.instruction ? 
+                    <Tooltip title="Инструкция" key="manual">
+                        <a
+                            key="instruction"
+                            download
+                            target="_blank"
+                            rel="noreferrer"
+                            href={props.instruction}
+                        >
+                            <Button
+                                icon={<ManualIcon />}
+                                ghost={true}
+                                shape="circle"
+                            />
+                        </a>
+                    </Tooltip>
+                :
+                '',
                 <a
                     key="ref"
                     hidden={true}

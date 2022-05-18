@@ -8,6 +8,10 @@ export enum SCHEDULE_DELIVERY_ACTIONS {
     LOADING = 'LKP/SCHEDULE_DELIVERY/LOADING',
     SET_INITIAL_MODAL_VALUE = 'LKP/SCHEDULE_DELIVERY/SET_INITIAL_MODAL_VALUE',
     SET_NEW_MODAL_VALUE = 'LKP/SCHEDULE_DELIVERY/SET_NEW_MODAL_VALUE',
+    SET_RELOAD_TABLE_CONDITIONS = 'LKP/SCHEDULE_DELIVERY/SET_RELOAD_TABLE_CONDITIONS',
+    SET_RELOAD_TABLE_APPLICATIONS = 'LKP/SCHEDULE_DELIVERY/SET_RELOAD_TABLE_APPLICATIONS',
+    SET_RELOAD_TABLE_COMMON = 'LKP/SCHEDULE_DELIVERY/SET_RELOAD_TABLE_COMMON',
+    SET_RELOAD_ALL_TABLES = 'LKP/SCHEDULE_DELIVERY/SET_RELOAD_ALL_TABLES',
 }
 
 export const scheduleDeliveryActions = {
@@ -29,6 +33,26 @@ export const scheduleDeliveryActions = {
     setNewModalValue: (payload: null | IScheduleInitialModalContent) =>
         ({
             type: SCHEDULE_DELIVERY_ACTIONS.SET_NEW_MODAL_VALUE,
+            payload,
+        } as const),
+    setReloadConditions: (payload: boolean) =>
+        ({
+            type: SCHEDULE_DELIVERY_ACTIONS.SET_RELOAD_TABLE_CONDITIONS,
+            payload,
+        } as const),
+    setReloadApplications: (payload: boolean) =>
+        ({
+            type: SCHEDULE_DELIVERY_ACTIONS.SET_RELOAD_TABLE_APPLICATIONS,
+            payload,
+        } as const),
+    setReloadCommon: (payload: boolean) =>
+        ({
+            type: SCHEDULE_DELIVERY_ACTIONS.SET_RELOAD_TABLE_COMMON,
+            payload,
+        } as const),
+    setReloadAllTables: (payload: boolean) =>
+        ({
+            type: SCHEDULE_DELIVERY_ACTIONS.SET_RELOAD_ALL_TABLES,
             payload,
         } as const),
 }

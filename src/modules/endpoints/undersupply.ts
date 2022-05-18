@@ -19,7 +19,7 @@ export const UNDERSUPPLY_ENDPOINTS = {
     [UNDERSUPPLY_TABLE_CONTENT]: {
         uri: UNDERSUPPLY_TABLE_CONTENT,
         method: 'GET',
-        parameters: ['supplierCode', 'orderStatus'],
+        parameters: ['supplierCode', 'orderStatus', 'dateFrom', 'dateTo'],
     },
     [UNDERSUPPLY_REASONS]: {
         uri: UNDERSUPPLY_REASONS,
@@ -55,7 +55,7 @@ export const UNDERSUPPLY_ENDPOINTS = {
         parameters: [
             'orderStatus',
             'supplierCode',
-            'shopCode',
+            'storeCode',
             'itemCode',
             'orderNumber',
             'orderDate',
@@ -93,5 +93,6 @@ export const UNDERSUPPLY_ENDPOINTS = {
         uri: UNDERSUPPLY_REPORT,
         method: 'GET',
         parameters: ['supplierCode'],
+        query: ['dateFrom', 'dateTo', 'stores', 'producers', 'segments'],
     },
 }

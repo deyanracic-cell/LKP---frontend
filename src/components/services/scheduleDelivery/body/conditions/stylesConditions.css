@@ -7,3 +7,9 @@
     background: #fff;    
     border-style: none;
 }
+.min-width{
+    min-width: 90px;
+}
+.newCondition>td{
+    background-color: rgba(204, 255, 204, 0.25) !important;
+}

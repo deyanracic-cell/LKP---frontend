@@ -1,19 +1,26 @@
 import { put, takeLatest } from 'redux-saga/effects'
 import { commonActions, USER_ACTIONS } from 'redux/actions'
-import { SetUserActionType, ISupplier, SetUserCurrentSupplierActionType, IUser } from 'types'
-
+import {
+    SetUserActionType,
+    ISupplier,
+    SetUserCurrentSupplierActionType,
+    IUser,
+} from 'types'
 
 function* SetCurrentSupplier(action: SetUserCurrentSupplierActionType) {
-    yield put(commonActions.getAvailableShops(action.payload as ISupplier))
+    yield put(commonActions.getAvailableStores(action.payload as ISupplier))
     yield put(commonActions.getAvailableProducers(action.payload as ISupplier))
-    yield put(commonActions.getAvailableWaresGroups(action.payload as ISupplier))
+    yield put(
+        commonActions.getAvailableWaresGroups(action.payload as ISupplier)
+    )
     yield put(commonActions.getAvailableTempModes(action.payload as ISupplier))
 }
 
 function* SetUser(action: SetUserActionType) {
     let user = action.payload as IUser
-    if (user.currentSupplier.id !== ''){
-        yield put(commonActions.getAvailableShops(user.currentSupplier))
+    yield put(commonActions.getInstructions())
+    if (user.currentSupplier.id !== '') {
+        yield put(commonActions.getAvailableStores(user.currentSupplier))
         yield put(commonActions.getAvailableProducers(user.currentSupplier))
         yield put(commonActions.getAvailableWaresGroups(user.currentSupplier))
         yield put(commonActions.getAvailableTempModes(user.currentSupplier))

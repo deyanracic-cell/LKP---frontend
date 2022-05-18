@@ -13,6 +13,7 @@ export interface IEndpoint {
     uri: string
     method: string
     parameters: string[]
+    query?: string[]
 }
 
 export interface IEndpoints {

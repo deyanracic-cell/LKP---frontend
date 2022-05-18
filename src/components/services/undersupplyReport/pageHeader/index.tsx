@@ -33,7 +33,7 @@ export const PageHeaderReportSupplierForm: React.FC<PageHeaderReportSupplierForm
                         />
                     </ConfigProvider>
                 </Tooltip>,
-                <Tooltip title="Поиск" key="filter">
+                <Tooltip title="Поиск" key="search">
                     <Button
                         type="primary"
                         icon={<SearchOutlined />}

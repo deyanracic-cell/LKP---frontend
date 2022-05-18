@@ -8,7 +8,7 @@ type CheckFetchResponseResultType = {
 }
 
 export const openNotification = (
-    type: string,
+    type: 'success' | 'info' | 'error' | 'warning',
     message: string,
     description: string
 ) => {
@@ -44,4 +44,14 @@ export const checkFetchResponse = (resp: any) => {
         result.data = resp.data.data
     }
     return result
+}
+
+export function objToQueryString(obj: any) {
+    const keyValuePairs = []
+    for (const key in obj) {
+        keyValuePairs.push(
+            encodeURIComponent(key) + '=' + encodeURIComponent(obj[key])
+        )
+    }
+    return keyValuePairs.join('&')
 }

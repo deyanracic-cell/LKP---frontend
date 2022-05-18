@@ -1,6 +1,12 @@
-import { useCallback, useEffect, useState} from 'react'
-import { Tabs} from 'antd'
-import {  IScheduleApplicationSendApi, IScheduleDeliveryDays, IScheduleInitialModalContent, IScheduleTableConditionsContent, ITabsScheduleDeliveryContainerProps } from 'types'
+import { useCallback, useEffect, useState } from 'react'
+import { Tabs } from 'antd'
+import {
+    IScheduleApplicationSendApi,
+    IScheduleDeliveryDays,
+    IScheduleInitialModalContent,
+    IScheduleTableConditionsContent,
+    ITabsScheduleDeliveryContainerProps,
+} from 'types'
 import { TableScheduleFormContainer } from 'containers/services/scheduleDelivery/body/common'
 import { TableScheduleConditionsContainer } from 'containers/services/scheduleDelivery/body/conditions'
 import { ScheduleApplicationContainer } from 'containers/services/scheduleDelivery/body/applications'
@@ -12,174 +18,205 @@ import { checkFetchResponse, openNotification } from 'modules/common'
 import { useDispatch, useSelector } from 'react-redux'
 import { scheduleDeliveryActions } from 'redux/actions'
 import { IRootState } from 'redux/reducers/state'
-const { TabPane } = Tabs;
+const { TabPane } = Tabs
 
-
-export const TabsScheduleDeliveryContainer: React.FC<ITabsScheduleDeliveryContainerProps> = (props) => {
-    const [visibleModalChg, setVisibleModalChg] = useState(false)          
+export const TabsScheduleDeliveryContainer: React.FC<
+    ITabsScheduleDeliveryContainerProps
+> = (props) => {
     const newModalValue = useSelector(
         (state: IRootState) => state.schedule.newModalValue
-    )          
+    )
     const initialModalValue = useSelector(
         (state: IRootState) => state.schedule.initialModalValue
-    )   
-    const [commonModalMode, setCommonModalMode] = useState(false)   
-    const [title, setTitle] = useState('') 
-    const [scroll, setScroll] = useState(0)  
-    const [sdApplicationIdUpdateTbl, setSdApplicationIdUpdateTbl] = useState('') 
+    )
+    const [scroll, setScroll] = useState(0)
+    const [sdApplicationIdUpdateTbl, setSdApplicationIdUpdateTbl] = useState('')
     const [sdApplicationId, setSdApplicationId] = useState('')
-    const [needSetDefaultParams, setNeedSetDefaultParams] = useState(false)     
-    
-    const dispatch = useDispatch()
-    
 
-    useEffect(()=> {
-        if (!visibleModalChg && (initialModalValue || newModalValue)){
+    const dispatch = useDispatch()
+
+    useEffect(() => {
+        if (!props.visibleModalChg && (initialModalValue || newModalValue)) {
             dispatch(scheduleDeliveryActions.setInitialModalValue(null))
             dispatch(scheduleDeliveryActions.setNewModalValue(null))
             setSdApplicationId('')
         }
-    }, [dispatch, initialModalValue, newModalValue, visibleModalChg])      
+    }, [dispatch, initialModalValue, newModalValue, props.visibleModalChg])
 
-    
     useEffect(() => {
         setScroll(getHeightSCroll())
     }, [])
 
+    const getHeightSCroll = () => {
+        const divCom = document.getElementById('div-common')
+        let yDivComm = 0
+        let yDivNav = 0
+        let yDivHead = 0
+        if (divCom) {
+            yDivComm = divCom.getBoundingClientRect().height
+            const divNav = divCom.getElementsByClassName('ant-tabs-nav')[0]
+            if (divNav) yDivNav = divNav.getBoundingClientRect().height
 
-    const getHeightSCroll = () =>{
-        const divCom= document.getElementById('div-common')
-        let yDivComm = 0 
-        let yDivNav = 0 
-        let yDivHead = 0 
-        if(divCom){
-            yDivComm = divCom.getBoundingClientRect().height  
-            const divNav= divCom.getElementsByClassName('ant-tabs-nav')[0]
-            if (divNav)
-                yDivNav= divNav.getBoundingClientRect().height 
-            
-            const divHead= divCom.getElementsByClassName('schedule-page-header')[0]
-            if (divHead){
-                yDivHead= divHead.getBoundingClientRect().height 
+            const divHead = divCom.getElementsByClassName(
+                'schedule-page-header'
+            )[0]
+            if (divHead) {
+                yDivHead = divHead.getBoundingClientRect().height
             }
         }
-        return yDivComm-yDivNav-yDivHead
+        return yDivComm - yDivNav - yDivHead
     }
 
-    const editScheduleDelivery = useCallback((row:IScheduleTableConditionsContent, isCommon: boolean) => {
-        let orderDays = {};
-        row.deliveryDays.map((p: IScheduleDeliveryDays)=> (//@ts-ignore
-             orderDays[p.day]= p.orderDays))        
-        const data : IScheduleInitialModalContent = {
-            formats: row.arrObjFormats.map((param) => (param.id)),
-            cities: row.arrObjCities.map((param) => (param.id)),
-            shops: row.shopList.map((param) => (param.id)),
-            waresGroups: row.waresGroups.map((param) => (param.id)),
-            producers: row.producers.map((param) => (param.id)),
-            tempMode: row.tempMode.map((param) => (param.id)),
-            periodicity: row.periodicity.value,
-            sending: row.sending.id,
-            weekendsOrder: row.weekendsOrder !== '' ? row.weekendsOrder.split(', ') : [],
-            timeOrder: row.timeOrder !== '' ? moment(row.timeOrder, 'HH:mm') : null,
-            itemsOrderDays: orderDays,
-            dayDelivery: row.deliveryDays.map((p: IScheduleDeliveryDays)=> (p.day)),
-            deliveryDays: row.deliveryDays,
-        }
-        dispatch(scheduleDeliveryActions.setInitialModalValue(data))
-        setCommonModalMode(isCommon)
-        setVisibleModalChg(true)
-        setTitle('Редактирование условий поставки')
-    }, [dispatch])
+    const editScheduleDelivery = useCallback(
+        (row: IScheduleTableConditionsContent, isCommon: boolean) => {
+            let orderDays = {}
+            row.deliveryDays.map(
+                (
+                    p: IScheduleDeliveryDays //@ts-ignore
+                ) => (orderDays[p.day] = p.orderDays)
+            )
+            const data: IScheduleInitialModalContent = {
+                formats: row.arrObjFormats.map((param) => param.id),
+                cities: row.arrObjCities.map((param) => param.id),
+                stores: row.storeList.map((param) => param.id),
+                waresGroups: row.waresGroups.map((param) => param.id),
+                producers: row.producers.map((param) => param.id),
+                tempMode: row.tempMode.map((param) => param.id),
+                periodicity: row.periodicity.value,
+                sending: row.sending.id,
+                weekendsOrder:
+                    row.weekendsOrder !== ''
+                        ? row.weekendsOrder.split(', ')
+                        : [],
+                timeOrder:
+                    row.timeOrder !== ''
+                        ? moment(row.timeOrder, 'HH:mm')
+                        : null,
+                itemsOrderDays: orderDays,
+                dayDelivery: row.deliveryDays.map(
+                    (p: IScheduleDeliveryDays) => p.day
+                ),
+                deliveryDays: row.deliveryDays,
+            }
+            dispatch(scheduleDeliveryActions.setInitialModalValue(data))
+            props.setCommonModalMode(isCommon)
+            props.setVisibleModalChg(true)
+            props.setTitle('Редактирование условий поставки')
+        },
+        [dispatch]
+    )
 
-
-    
     const {
         response: sendScheduleApplicationResponse,
         performFetch: sendScheduleApplicationPerformFetch,
     } = useFetch(SCHEDULE_APPLICATION_SEND)
-    
+
     useEffect(() => {
         const checkResult = checkFetchResponse(sendScheduleApplicationResponse)
         if (checkResult.loading) return
         if (checkResult.error) {
-            openNotification('error', 'Ошибка при отправлении на согласование заявки на изменение графика: ', checkResult.message)
+            openNotification(
+                'error',
+                'Ошибка при отправлении на согласование заявки на изменение графика: ',
+                checkResult.message
+            )
             return
         }
         if (checkResult.data === undefined) return
-        
+
         setSdApplicationIdUpdateTbl(checkResult.data.id)
-        
-        openNotification('success', 'Готово', 'Заявка отправлена на согласование!')
+
+        openNotification(
+            'success',
+            'Готово',
+            'Заявка отправлена на согласование!'
+        )
     }, [sendScheduleApplicationResponse])
-    
 
     const sendSheduleApplication = (sdApplicationId: string) => {
         sendScheduleApplicationPerformFetch({
-            parameters: [],
+            parameters: {},
             data: {
                 app: {
                     sdApplicationId: sdApplicationId,
-                    userUuid: props.user.uuid
-
+                    userUuid: props.user.uuid,
                 } as IScheduleApplicationSendApi,
             },
         })
     }
 
-
-    return (        
-            <Tabs defaultActiveKey={props.activeTab} onChange={(key: string)=> {props.setActiveTab(key)}}>
-                <TabPane tab="ГРАФИК" key="schedule">
-                    <div style={{ maxHeight:scroll, overflowY: "auto", overflowX: "hidden" }}>
+    return (
+        <Tabs
+            defaultActiveKey={props.activeTab}
+            onChange={(key: string) => {
+                props.setActiveTab(key)
+            }}
+        >
+            <TabPane tab="ГРАФИК" key="schedule">
+                <div
+                    style={{
+                        maxHeight: scroll,
+                        overflowY: 'auto',
+                        overflowX: 'hidden',
+                    }}
+                >
                     <TableScheduleFormContainer
                         period={props.period}
                         user={props.user}
                         stateSchedule={props.stateSchedule}
                     />
-                    </div>
-                </TabPane>
-                <TabPane tab="УСЛОВИЯ" key="conditions">
-                    <div className='conditions-div' style={{ height: scroll}}>
+                </div>
+            </TabPane>
+            <TabPane tab="УСЛОВИЯ" key="conditions">
+                <div className="conditions-div" style={{ height: scroll }}>
                     <TableScheduleConditionsContainer
                         user={props.user}
                         stateSchedule={props.stateSchedule}
                         editScheduleDelivery={editScheduleDelivery}
                     />
-                    </div>
-                </TabPane>
-                <TabPane tab="ЗАЯВКИ" key="applications">
-                    <div style={{ maxHeight: scroll, overflowY: "auto", overflowX: "hidden" }}>
+                </div>
+            </TabPane>
+            <TabPane tab="ЗАЯВКИ" key="applications">
+                <div
+                    className='applications-div'
+                    style={{
+                        height: scroll
+                        // overflowY: 'auto',
+                        // overflowX: 'hidden',
+                    }}
+                >
                     <ScheduleApplicationContainer
                         period={props.period}
                         currentSupplier={props.currentSupplier}
                         user={props.user}
                         stateSchedule={props.stateSchedule}
-                        visibleModalChg={visibleModalChg}
-                        setVisibleModalChg={setVisibleModalChg}
-                        setCommonModalMode={setCommonModalMode}
-                        setTitle={setTitle}
+                        visibleModalChg={props.visibleModalChg}
+                        setVisibleModalChg={props.setVisibleModalChg}
+                        setCommonModalMode={props.setCommonModalMode}
+                        setTitle={props.setTitle}
                         sendSheduleApplication={sendSheduleApplication}
                         sdApplicationIdUpdateTbl={sdApplicationIdUpdateTbl}
-                        setSdApplicationIdUpdateTbl={setSdApplicationIdUpdateTbl}
+                        setSdApplicationIdUpdateTbl={
+                            setSdApplicationIdUpdateTbl
+                        }
                         setSdApplicationId={setSdApplicationId}
-                        setNeedSetDefaultParams={setNeedSetDefaultParams}
-                
+                        setNeedSetDefaultParams={props.setNeedSetDefaultParams}
                     />
-                    </div>
-                </TabPane>
-                <ModalChangeApplicationContainer 
-                    visible={visibleModalChg}
-                    setVisible={setVisibleModalChg}
-                    stateSchedule={props.stateSchedule}
-                    commonModalMode={commonModalMode}
-                    currentSupplier={props.user.currentSupplier}
-                    title={title}
-                    sendSheduleApplication={sendSheduleApplication}
-                    setSdApplicationIdUpdateTbl={setSdApplicationIdUpdateTbl}
-                    sdApplicationId={sdApplicationId}
-                    needSetDefaultParams={needSetDefaultParams}
-                    setNeedSetDefaultParams={setNeedSetDefaultParams}
-                />
-            </Tabs>
+                </div>
+            </TabPane>
+            <ModalChangeApplicationContainer
+                visible={props.visibleModalChg}
+                setVisible={props.setVisibleModalChg}
+                stateSchedule={props.stateSchedule}
+                commonModalMode={props.commonModalMode}
+                currentSupplier={props.user.currentSupplier}
+                title={props.title}
+                sendSheduleApplication={sendSheduleApplication}
+                setSdApplicationIdUpdateTbl={setSdApplicationIdUpdateTbl}
+                sdApplicationId={sdApplicationId}
+                needSetDefaultParams={props.needSetDefaultParams}
+                setNeedSetDefaultParams={props.setNeedSetDefaultParams}
+            />
+        </Tabs>
     )
 }

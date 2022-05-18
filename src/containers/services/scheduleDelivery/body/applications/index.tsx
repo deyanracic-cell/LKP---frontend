@@ -1,6 +1,6 @@
-import { useEffect, useState, useRef, Fragment } from 'react'
+import { useEffect, useState, useRef, Fragment, useCallback } from 'react'
 import {
-    IAvailableShops,
+    IAvailableStores,
     DateType,
     IValue,
     IScheduleApplicationContainerProps,
@@ -14,7 +14,7 @@ import {
     IScheduleTableConditionsContentApi,
     IScheduleDeliveryDays,
 } from 'types'
-import {TableScheduleApplication} from 'components/services/scheduleDelivery/body/applications'
+import { TableScheduleApplication } from 'components/services/scheduleDelivery/body/applications'
 import { checkFetchResponse, openNotification } from 'modules/common'
 import {
     SCHEDULE_APPLICATIONS_FROM,
@@ -27,16 +27,18 @@ import {
 } from 'modules/endpoints'
 import { useFetch } from 'hooks'
 import moment from 'moment'
-import {ModalInfoApplicationComponent} from 'components/services/scheduleDelivery/body/applications/info'
+import { ModalInfoApplicationComponent } from 'components/services/scheduleDelivery/body/applications/info'
 import { Form, Space, Tag } from 'antd'
 import scrollIntoView from 'scroll-into-view'
-import {ModalChangeApproval} from 'components/services/scheduleDelivery/body/applications/changeApproval'
+import { ModalChangeApproval } from 'components/services/scheduleDelivery/body/applications/changeApproval'
 import { scheduleDeliveryActions } from 'redux/actions'
 import { useDispatch, useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
+import { getScrollPaginationTable } from 'modules/utils'
 
-export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContainerProps> = (props) => {
-    
+export const ScheduleApplicationContainer: React.FC<
+    IScheduleApplicationContainerProps
+> = (props) => {
     const dispatch = useDispatch()
     const stateCommon = useSelector((state: IRootState) => state.common)
     const [loading, setLoading] = useState(false)
@@ -45,7 +47,9 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
         useState(false)
     const [appStatuses, setAppStatuses] = useState([])
     const [appFrom, setAppFrom] = useState([])
-    const [tableContent, setTableContent] = useState([] as IScheduleTableApplication[])
+    const [tableContent, setTableContent] = useState(
+        [] as IScheduleTableApplication[]
+    )
     const [statusParamsValue, setStatusParamsValue] = useState('None')
     const [fromParamsValue, setFromParamsValue] = useState('None')
     const initialDate = {
@@ -80,7 +84,9 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
     const [approval, setApproval] = useState(false)
     const [loadingChangeApproval, setLoadingChangeApproval] = useState(false)
     const [form] = Form.useForm()
-    // const [modalStatusTeg, setModalStatusTeg] = useState(false)
+
+    const [scroll, setScroll] = useState(10)
+    const [pageSize, setPageSize] = useState(10)
 
     const {
         response: scheduleApplicationsResponse,
@@ -115,13 +121,28 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
     useEffect(() => {
         scheduleApplicationsStatusPerformFetch()
         scheduleApplicationsFromPerformFetch({
-            parameters: [props.user.currentSupplier.id],
+            parameters: { supplierCode: props.user.currentSupplier.id },
         })
     }, [
         scheduleApplicationsStatusPerformFetch,
         scheduleApplicationsFromPerformFetch,
         props.user.currentSupplier.id,
     ])
+
+    useEffect(() => {
+        let pagePagination = getScrollPaginationTable('applications-div', 'application-table').pagination
+        if (pagePagination){
+            setPageSize(pagePagination)    
+        }
+    },[tableContent])
+
+    useEffect(() => {
+        if(props.stateSchedule.reloadApplications){
+            refreshTableScheduleApplications()
+            dispatch(scheduleDeliveryActions.setReloadApplications(false))
+        }
+    }, [props.stateSchedule.reloadApplications])
+
 
     useEffect(() => {
         const checkResult = checkFetchResponse(
@@ -168,7 +189,7 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
         props.currentSupplier.id,
         newStartDate,
         newEndDate,
-        stateCommon.checkShops,
+        stateCommon.checkStores,
         statusParamsValue,
         fromParamsValue,
     ])
@@ -177,18 +198,17 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
         setSpinDate(true)
         setSpinStatus(true)
         setSpinFrom(true)
-    }, [stateCommon.checkShops])
+    }, [stateCommon.checkStores])
 
     useEffect(() => {
         if (props.sdApplicationIdUpdateTbl !== '') {
             setLoading(true)
             scheduleApplicationDataPerformFetch({
-                parameters: [
-                    props.currentSupplier.id,
-                    //@ts-ignore
-                    props.user.uuid,
-                    props.sdApplicationIdUpdateTbl,
-                ],
+                parameters: {
+                    supplierCode: props.currentSupplier.id,
+                    userUuid: props.user.uuid,
+                    sdApplicationId: props.sdApplicationIdUpdateTbl,
+                },
             })
             props.setSdApplicationIdUpdateTbl('')
         }
@@ -252,7 +272,7 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
         setLoading(true)
         setComment(comment)
         scheduleApplicationEditDataPerformFetch({
-            parameters: [sdApplicationId],
+            parameters: { sdApplicationId: sdApplicationId },
         })
         props.setTitle('Редактирование заявки №' + applicationNumber)
         props.setVisibleModalChg(true)
@@ -265,25 +285,23 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
     ) => {
         setLoadingInfoModal(true)
         setTitleInfoModal(
-            <Space size={1} direction='horizontal'>
+            <Space size={1} direction="horizontal">
                 Заявка № {applicationNumber} {statusTag}
             </Space>
         )
         // setModalStatusTeg(statusTag)
         setVisibleModalInfo(true)
         scheduleApplicationInfoDataPerformFetch({
-            parameters: [sdApplicationId],
+            parameters: { sdApplicationId: sdApplicationId },
         })
     }
 
-    const getContentOldNewData = (
-        row: IScheduleTableConditionsContentApi
-    ) => {
-        const arrShops: string[] = []
+    const getContentOldNewData = (row: IScheduleTableConditionsContentApi) => {
+        const arrStores: string[] = []
         const arrCities: string[] = []
         const arrFormats: string[] = []
-        row.shopList.forEach((d: IAvailableShops) => {
-            arrShops.push(d.id)
+        row.storeList.forEach((d: IAvailableStores) => {
+            arrStores.push(d.id)
             if (!arrCities.includes(d.city.id)) {
                 arrCities.push(d.city.id)
             }
@@ -291,28 +309,35 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
                 arrFormats.push(d.format.id)
             }
         })
-        let orderDays = {};
-        row.deliveryDays.map((p: IScheduleDeliveryDays)=> (//@ts-ignore
-             orderDays[p.day]= p.orderDays))
+        let orderDays = {}
+        row.deliveryDays.map(
+            (
+                p: IScheduleDeliveryDays //@ts-ignore
+            ) => (orderDays[p.day] = p.orderDays)
+        )
         return {
             formats: arrFormats,
             cities: arrCities,
-            shops: arrShops,
+            stores: arrStores,
             waresGroups: row.waresGroups.map((param) => param.id),
             producers: row.producers.map((param) => param.id),
             tempMode: row.tempMode.map((param) => param.id),
             periodicity: row.periodicity.value,
             sending: row.sending.id,
-            weekendsOrder: row.weekendsOrder !== '' ? row.weekendsOrder.split(', ') : [],
-            timeOrder: row.timeOrder !== '' ? moment(row.timeOrder, 'HH:mm') : null,
+            weekendsOrder:
+                row.weekendsOrder !== '' ? row.weekendsOrder.split(', ') : [],
+            timeOrder:
+                row.timeOrder !== '' ? moment(row.timeOrder, 'HH:mm') : null,
             itemsOrderDays: orderDays,
-            dayDelivery: row.deliveryDays.map((p: IScheduleDeliveryDays)=> (p.day)),
+            dayDelivery: row.deliveryDays.map(
+                (p: IScheduleDeliveryDays) => p.day
+            ),
             dateFrom:
                 row.dateFrom && row.dateFrom !== ''
                     ? moment(row.dateFrom)
                     : null,
             comment: comment,
-            deliveryDays: row.deliveryDays
+            deliveryDays: row.deliveryDays,
         } as IScheduleInitialModalContent
     }
     useEffect(() => {
@@ -327,15 +352,19 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
         }
         if (checkResult.data === undefined) return
         const result = checkResult.data as IScheduleApplicationDataApi
-        if (Object.keys(result.oldData).length) {            
-            dispatch(scheduleDeliveryActions.setInitialModalValue(getContentOldNewData(result.oldData)))
+        if (Object.keys(result.oldData).length) {
+            dispatch(
+                scheduleDeliveryActions.setInitialModalValue(
+                    getContentOldNewData(result.oldData)
+                )
+            )
         }
         props.setSdApplicationId(result.sdApplicationId)
         const newData = getContentOldNewData(result.newData)
-        
+
         dispatch(scheduleDeliveryActions.setNewModalValue(newData))
 
-        if (newData.shops.length === 0) {
+        if (newData.stores.length === 0) {
             props.setCommonModalMode(true)
         } else {
             props.setCommonModalMode(false)
@@ -343,14 +372,14 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
         setLoading(false)
     }, [scheduleApplicationEditDataResponse])
 
-    const getUniqueFormatCities = (shopList: IAvailableShops[]) => {
-        const arrShops: string[] = []
+    const getUniqueFormatCities = (storeList: IAvailableStores[]) => {
+        const arrStores: string[] = []
         const arrCities: string[] = []
         const arrObjCities: IValue[] = []
         const arrFormats: string[] = []
         const arrObjFormats: IValue[] = []
-        shopList.forEach((d: IAvailableShops) => {
-            arrShops.push(d.value)
+        storeList.forEach((d: IAvailableStores) => {
+            arrStores.push(d.value)
             if (!arrCities.includes(d.city.value)) {
                 arrCities.push(d.city.value)
                 arrObjCities.push(d.city)
@@ -365,7 +394,7 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
             arrObjFormats: arrObjFormats,
             arrCities: arrCities,
             arrObjCities: arrObjCities,
-            arrShops: arrShops,
+            arrStores: arrStores,
         }
     }
 
@@ -373,7 +402,7 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
         let tag
         if (Array.isArray(newData)) {
             tag = (
-                <Space direction='vertical'>
+                <Space direction="vertical">
                     {newData.map((params) => {
                         return params ? (
                             oldData.includes(params) ? (
@@ -410,41 +439,52 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
         return tag
     }
 
-    const differentDeliveryDaysData = (newData: IScheduleDeliveryDays[], oldData: IScheduleDeliveryDays[]) => {
-        return <Space direction='vertical'>
-                    {newData.map((params: IScheduleDeliveryDays) => {
-                        const old = oldData.find(i => i.day === params.day)
-                        return old ? (
-                                <Space>
-                                    {params.day} - {(old.orderDays !== params.orderDays ? <Tag color="green">{params.orderDays}</Tag> : params.orderDays)}
-                                </Space>
+    const differentDeliveryDaysData = (
+        newData: IScheduleDeliveryDays[],
+        oldData: IScheduleDeliveryDays[]
+    ) => {
+        return (
+            <Space direction="vertical">
+                {newData.map((params: IScheduleDeliveryDays) => {
+                    const old = oldData.find((i) => i.day === params.day)
+                    return old ? (
+                        <Space>
+                            {params.day} -{' '}
+                            {old.orderDays !== params.orderDays ? (
+                                <Tag color="green">{params.orderDays}</Tag>
                             ) : (
-                                <Space>
-                                    <Tag color="green">{params.day}</Tag>-<Tag color="green">{params.orderDays}</Tag>
-                                </Space>
-                            )
-                        
-                    })}
-                    {oldData.map((params: IScheduleDeliveryDays) => {
-                        const v = newData.find(i => i.day === params.day)
-                        return !v ? (
-                            <Space>
-                                <Tag color="red">{params.day} - {params.orderDays}</Tag>
-                            </Space>
-                        ) : (
-                            ''
-                        )
-                    })}
-                </Space>           
-        
+                                params.orderDays
+                            )}
+                        </Space>
+                    ) : (
+                        <Space>
+                            <Tag color="green">{params.day}</Tag>-
+                            <Tag color="green">{params.orderDays}</Tag>
+                        </Space>
+                    )
+                })}
+                {oldData.map((params: IScheduleDeliveryDays) => {
+                    const v = newData.find((i) => i.day === params.day)
+                    return !v ? (
+                        <Space>
+                            <Tag color="red">
+                                {params.day} - {params.orderDays}
+                            </Tag>
+                        </Space>
+                    ) : (
+                        ''
+                    )
+                })}
+            </Space>
+        )
     }
 
     const getContentInfoModal = (data: IScheduleApplicationDataApi) => {
         const tableContent: IScheduleTableApplicationInfo[] = []
-        const newFormatCities = getUniqueFormatCities(data.newData.shopList)
+        const newFormatCities = getUniqueFormatCities(data.newData.storeList)
         let oldFormatCities
         let oldDataNotEmpty = false
-        if (newFormatCities.arrShops.length === 0) {
+        if (newFormatCities.arrStores.length === 0) {
             props.setCommonModalMode(true)
         } else {
             props.setCommonModalMode(false)
@@ -459,33 +499,33 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
                 : ''
         if (Object.keys(data.oldData).length) {
             oldDataNotEmpty = true
-            oldFormatCities = getUniqueFormatCities(data.oldData.shopList)
+            oldFormatCities = getUniqueFormatCities(data.oldData.storeList)
             tableContent.push({
                 key: 0,
                 isCommon: data.oldData.isCommon,
                 name: 'текущие данные',
-                shops: (
-                    <Space direction='vertical'>
-                        {oldFormatCities.arrShops.map((params) => params)}
+                stores: (
+                    <Space direction="vertical">
+                        {oldFormatCities.arrStores.map((params) => params)}
                     </Space>
-                    ),
+                ),
                 formats: (
-                    <Space direction='vertical'>
+                    <Space direction="vertical">
                         {oldFormatCities.arrFormats.map((params) => params)}
                     </Space>
-                    ),
+                ),
                 cities: (
-                    <Space direction='vertical'>
+                    <Space direction="vertical">
                         {oldFormatCities.arrCities.map((params) => params)}
                     </Space>
-                    ),
+                ),
                 waresGroups: (
-                    <Space direction='vertical'>
+                    <Space direction="vertical">
                         {data.oldData.waresGroups.map((params) => params.value)}
                     </Space>
                 ),
                 producers: (
-                    <Space direction='vertical'>
+                    <Space direction="vertical">
                         {data.oldData.producers.map((params) => params.value)}
                     </Space>
                 ),
@@ -493,24 +533,26 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
                     <Fragment>{data.oldData.periodicity.name}</Fragment>
                 ),
                 weekendsOrder: (
-                    <Space direction='vertical'>
+                    <Space direction="vertical">
                         {data.oldData.weekendsOrder.split(', ').map((i) => i)}
                     </Space>
                 ),
                 timeOrder: <Fragment>{oldTimeOrder}</Fragment>,
                 sending: <Fragment>{data.oldData.sending.value}</Fragment>,
                 tempMode: (
-                    <Space direction='vertical'>
+                    <Space direction="vertical">
                         {data.oldData.tempMode.map((params) => params.value)}
                     </Space>
                 ),
                 deliveryDays: (
-                    <Space direction='vertical'>
-                        {data.oldData.deliveryDays.map((i: IScheduleDeliveryDays) => (
-                        <span key={i.day}>
-                            {i.day} - {i.orderDays}
-                        </span>
-                        ))}
+                    <Space direction="vertical">
+                        {data.oldData.deliveryDays.map(
+                            (i: IScheduleDeliveryDays) => (
+                                <span key={i.day}>
+                                    {i.day} - {i.orderDays}
+                                </span>
+                            )
+                        )}
                     </Space>
                 ),
             })
@@ -519,10 +561,10 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
             key: 1,
             isCommon: data.newData.isCommon,
             name: 'новые данные',
-            shops: differentData(
-                newFormatCities.arrShops,
-                oldFormatCities && oldFormatCities.arrShops
-                    ? oldFormatCities.arrShops
+            stores: differentData(
+                newFormatCities.arrStores,
+                oldFormatCities && oldFormatCities.arrStores
+                    ? oldFormatCities.arrStores
                     : []
             ),
             formats: differentData(
@@ -573,9 +615,7 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
             ),
             deliveryDays: differentDeliveryDaysData(
                 data.newData.deliveryDays,
-                oldDataNotEmpty
-                    ? data.oldData.deliveryDays
-                    : []
+                oldDataNotEmpty ? data.oldData.deliveryDays : []
             ),
         })
 
@@ -606,21 +646,25 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
         setSpinFrom(false)
         if (
             props.user.currentSupplier.id !== '' &&
-            stateCommon.checkShops.length > 0
+            stateCommon.checkStores.length > 0
         ) {
             setLoading(true)
             scheduleApplicationsPerformFetch({
-                parameters: [
-                    props.user.currentSupplier.id,
-                    props.user.uuid,
-                    newStartDate.moment.format('DD.MM.YYYY'),
-                    newEndDate.moment.format('DD.MM.YYYY'),
-                    stateCommon.checkShops.length !== stateCommon.availableShops.length ? stateCommon.checkShops
-                        .map((param) => param.id)
-                        .join(',') : 'None',
-                    statusParamsValue,
-                    fromParamsValue,
-                ],
+                parameters: {
+                    supplierCode: props.user.currentSupplier.id,
+                    userUuid: props.user.uuid,
+                    dateFrom: newStartDate.moment.format('DD.MM.YYYY'),
+                    dateTo: newEndDate.moment.format('DD.MM.YYYY'),
+                    stores:
+                        stateCommon.checkStores.length !==
+                        stateCommon.availableStores.length
+                            ? stateCommon.checkStores
+                                  .map((param) => param.id)
+                                  .join(',')
+                            : 'None',
+                    status: statusParamsValue,
+                    from: fromParamsValue,
+                },
             })
         }
     }
@@ -640,9 +684,7 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
         }
     }
 
-    const getTableContent = (
-        data: IScheduleTableApplicationContentApi[]
-    ) => {
+    const getTableContent = (data: IScheduleTableApplicationContentApi[]) => {
         const tableContent: IScheduleTableApplication[] = []
         data.forEach((element: IScheduleTableApplicationContentApi) => {
             const obj: IScheduleTableApplication = {
@@ -702,14 +744,14 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
         setSpinFrom(true)
     }
 
-    const openCommon = () => {        
+    const openCommon = () => {
         props.setNeedSetDefaultParams(true)
         props.setCommonModalMode(true)
         props.setVisibleModalChg(true)
         props.setTitle('Добавить общий график поставки')
     }
 
-    const openNotCommon = () => {        
+    const openNotCommon = () => {
         props.setNeedSetDefaultParams(true)
         props.setCommonModalMode(false)
         props.setVisibleModalChg(true)
@@ -733,8 +775,12 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
         if (checkResult.loading) return
         if (checkResult.error) {
             setLoadingChangeApproval(false)
-        
-            openNotification('error', 'Ошибка при изменении статуса заявки', checkResult.message)
+
+            openNotification(
+                'error',
+                'Ошибка при изменении статуса заявки',
+                checkResult.message
+            )
             return
         }
         if (checkResult.data === undefined) return
@@ -758,15 +804,18 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
             }
 
             chgApprovalScheduleApplicationPerformFetch({
-                parameters: [],
                 data: {
                     app: data,
                 },
             })
         } catch (error: any) {
             setLoadingChangeApproval(false)
-            if (error && 'message' in error)        
-                openNotification('error', 'Ошибка при изменении статуса заявки', error.message)
+            if (error && 'message' in error)
+                openNotification(
+                    'error',
+                    'Ошибка при изменении статуса заявки',
+                    error.message
+                )
         }
     }
 
@@ -781,7 +830,11 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
         )
         if (checkResult.loading) return
         if (checkResult.error) {
-            openNotification('error', 'Ошибка при удалении заявки на изменение графика', checkResult.message)
+            openNotification(
+                'error',
+                'Ошибка при удалении заявки на изменение графика',
+                checkResult.message
+            )
             setLoading(false)
             return
         }
@@ -802,7 +855,6 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
     const deleteSheduleApplication = (sdApplicationId: string) => {
         setLoading(true)
         deleteScheduleApplicationPerformFetch({
-            parameters: [],
             data: {
                 app: {
                     sdApplicationId: sdApplicationId,
@@ -836,6 +888,8 @@ export const ScheduleApplicationContainer: React.FC<IScheduleApplicationContaine
                 sendSheduleApplication={props.sendSheduleApplication}
                 setNeedApprovalSupplier={setNeedApprovalSupplier}
                 deleteSheduleApplication={deleteSheduleApplication}
+                pageSize={pageSize}
+                setPageSize={setPageSize}
             />
             <ModalInfoApplicationComponent
                 visible={visibleModalInfo}

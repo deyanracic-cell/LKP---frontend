@@ -8,7 +8,6 @@ const css = `
     div[data-size=A4] {
         background: white;
         width: 21cm;
-        height: 30.58cm;
         display: block;
         margin: 0 auto;
         margin-bottom: 0.5cm;

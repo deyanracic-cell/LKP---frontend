@@ -8,10 +8,12 @@ import 'ag-grid-community/dist/styles/ag-theme-balham.css'
 // import MyLoadingOverlay from './customLoadingCellRenderer.jsx';
 import { AG_GRID_LOCALE_RU } from 'assets/locale/localeAG'
 
-export const UndersupplyInfoForm: React.FC<UndersupplyInfoFormPropsType> = (props) => {
+export const UndersupplyInfoForm: React.FC<UndersupplyInfoFormPropsType> = (
+    props
+) => {
     const columnDefs = [
         {
-            field: 'shop',
+            field: 'store',
             headerName: 'Магазин',
             enableRowGroup: true,
             enableValue: true,
@@ -59,7 +61,7 @@ export const UndersupplyInfoForm: React.FC<UndersupplyInfoFormPropsType> = (prop
                     enableValue: true,
                 },
                 {
-                    field: 'manufacturer',
+                    field: 'producer',
                     headerName: 'Производитель',
                     enableRowGroup: true,
                     enableValue: true,

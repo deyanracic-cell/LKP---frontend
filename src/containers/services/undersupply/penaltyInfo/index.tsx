@@ -48,7 +48,7 @@ export const PenaltyInfoContainer: React.FC = () => {
         if (user.currentSupplier.id !== '') {
             setLoading(true)
             penaltyInformationPerformFetch({
-                parameters: [user.currentSupplier.id],
+                parameters: {supplierCode: user.currentSupplier.id},
             })
         } else setPenaltyInfo(penaltyInfoDefault)
     }
