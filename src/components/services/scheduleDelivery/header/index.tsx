@@ -6,7 +6,6 @@ import { IPageHeaderScheduleDeliveryForm } from 'types'
 import { ReactComponent as ExcelIcon } from 'icons/excel.svg'
 import { ReactComponent as ManualIcon } from 'icons/manual.svg'
 import { SettingOutlined, EditOutlined, PlusOutlined, PlusCircleOutlined    } from '@ant-design/icons'
-import { Link } from 'react-router-dom'
 
 export const PageHeaderScheduleDeliveryForm: React.FC<
     IPageHeaderScheduleDeliveryForm
@@ -15,15 +14,20 @@ export const PageHeaderScheduleDeliveryForm: React.FC<
         <Menu
             onClick={(e) => {
                 props.handleClickAddConditions(e)
-            }}
-        >
-            <Menu.Item key="common" icon={<EditOutlined  />}>
-            Добавить заявку на общие условия
-            </Menu.Item>
-            <Menu.Item key="notCommon" icon={<PlusOutlined  />}>
-            Добавить заявку по индивидуальному графику
-            </Menu.Item>
-        </Menu>
+            }}   
+            items={[
+                {
+                    label: "Добавить заявку на общие условия",
+                    key:"common",
+                    icon: (<EditOutlined  />)
+                },
+                {
+                    label: "Добавить заявку по индивидуальному графику",
+                    key:"notCommon",
+                    icon: (<PlusOutlined  />)
+                }
+            ]}
+        />
     )
     return (
         <PageHeader
