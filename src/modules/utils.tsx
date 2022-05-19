@@ -101,7 +101,7 @@ export function getScrollPaginationTable(classParent: string, idTable: string, l
     let divTr
     let pagination 
     let heightScroll
-    if (divCom) {
+    if (divCom && divCom.getBoundingClientRect().bottom>0) {
         yDivComm = divCom.getBoundingClientRect().bottom
         if (divTbl) {
             yTblHead = divTbl
