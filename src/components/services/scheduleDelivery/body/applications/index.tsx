@@ -44,7 +44,7 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (props
                             className="range-picker"
                             format="DD.MM.YYYY"
                             size="small"
-                            style={{width: '90%'}}
+                            style={{width: '89%'}}
                             locale={locale}
                             allowClear={false}
                             onChange={props.datePickerOnChangeHandler}
@@ -59,7 +59,7 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (props
             {
                 title: <Fragment>
                         <Select
-                            style={{ width: "90%" }}
+                            style={{ width: "89%" }}
                             placeholder="Статус"
                             size="small"
                             defaultValue={props.statusParamsValue}
@@ -82,7 +82,7 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (props
             {
                 title: <Fragment>
                         <Select
-                            style={{ width: "90%" }}
+                            style={{ width: "89%" }}
                             placeholder="Кем создано"
                             size="small"
                             defaultValue={props.fromParamsValue}
@@ -106,6 +106,14 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (props
                 align: 'left',
                 sorter: (a:IScheduleTableApplication, b:IScheduleTableApplication) =>a.comment.localeCompare(b.comment),
                 ...getColumnSearchProps('comment', 'по комментарию'),
+            },
+            {
+                title: 'Причина отклонения',
+                dataIndex: 'commentStatus',
+                key: 'commentStatus',
+                align: 'left',
+                sorter: (a:IScheduleTableApplication, b:IScheduleTableApplication) =>a.commentStatus.localeCompare(b.commentStatus),
+                ...getColumnSearchProps('commentStatus', 'по причинам отклонения'),
             },
             {
                 title: '',
