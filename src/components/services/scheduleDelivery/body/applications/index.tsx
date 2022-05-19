@@ -100,7 +100,7 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (props
                 align: 'left',
             },
             {
-                title: 'Комментарий',
+                title: 'Комментарий к заявке',
                 dataIndex: 'comment',
                 key: 'comment',
                 align: 'left',
@@ -108,7 +108,7 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (props
                 ...getColumnSearchProps('comment', 'по комментарию'),
             },
             {
-                title: 'Причина отклонения',
+                title: 'Комментарий при согласовании',
                 dataIndex: 'commentStatus',
                 key: 'commentStatus',
                 align: 'left',
