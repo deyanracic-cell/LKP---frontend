@@ -346,9 +346,9 @@ export const TableSupplierContainer: React.FC = () => {
     const getOrderStatus = () => {
         switch (actionType) {
             case 'accept':
-                return 'confirmed_by_supplier'
+                return 'confirmedBySupplier'
             case 'reject':
-                return 'not_confirmed'
+                return 'notConfirmed'
             case 'investigation':
                 return 'investigation'
             default:
