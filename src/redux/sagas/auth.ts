@@ -41,7 +41,7 @@ const unAuthUser = [
     'show_password',
     'show_phone',
 ]
-const getUnauth: IUnAuthUser = (state: IRootState) => state.user.unauth
+const getUnauth = (state: IRootState) => state.user.unauth
 
 const user = (payload: ILogin) => {
     return {
@@ -122,7 +122,7 @@ function* signInWorker(action: AuthActionsType) {
             openNotification('error', 'Ошибка при авторизации ', messages[0])
             return
         }
-        const store: any = yield select(getUnauth)
+        const store: IUnAuthUser = yield select(getUnauth)
         if (store.notUsePhone) {
             yield lsSaveToken({ data: data })
             yield put(authActions.setAuthInfo(_.pick(data, authInfo) as IAuth))
@@ -253,7 +253,7 @@ function* refreshTokenWorker(action: AuthActionsType) {
 function* sendLegitimacyWorker(action: AuthActionsType) {
     try {
         yield call(sendLegitimacy as any, action.payload)
-        const { data } = yield call(authMe as any)
+        const { data }: { data: IUser } = yield call(authMe as any)
         yield put(userActions.setUser(_.omit(data, authInfo) as IUser))
     } catch (error) {
     } finally {

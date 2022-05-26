@@ -1,7 +1,8 @@
+export interface ITokenData {
+    accessToken: string | null
+    refreshToken: string | null
+    expiresIn: number  
+}
 export interface IToken {
-    data: {
-        accessToken: string | null
-        refreshToken: string | null
-        expiresIn: number  
-    }  
+    data: ITokenData
 }
