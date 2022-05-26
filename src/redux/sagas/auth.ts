@@ -41,7 +41,7 @@ const unAuthUser = [
     'show_password',
     'show_phone',
 ]
-const getUnauth = (state: IRootState) => state.user.unauth
+const getUnauth = (state: IRootState) : IUnAuthUser => state.user.unauth
 
 const user = (payload: ILogin) => {
     return {

@@ -18,11 +18,12 @@ import {
     IValue,
     IInstructionApi,
     IInstruction,
+    ICommon,
 } from 'types'
 import { openNotification } from 'modules/common'
 import { IRootState } from 'redux/reducers/state'
 import { Services } from 'base/router'
-const getCommon = (state: IRootState) => state.common
+const getCommon = (state: IRootState): ICommon => state.common
 
 const getAvailableStores = (payload: ISupplier) => {
     return api.fetch(AVAILABLE_STORES, { supplierCode: payload.id })
@@ -109,8 +110,7 @@ function* SegmentsWorker(action: CommonActionsType) {
 
 function* GetFilterStores(action: CommonActionsType) {
     try {
-        // @ts-ignore
-        const store = yield select(getCommon)
+        const store: ICommon = yield select(getCommon)
         let formats = action.payload.formats
         let cities = action.payload.cities
         let tableContent: IAvailableStores[] = []

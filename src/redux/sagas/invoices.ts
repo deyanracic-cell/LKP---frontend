@@ -7,6 +7,7 @@ import {
     IRegisterDataApi,
     IRegisterHeader,
     IRegisterItemsData,
+    IStateInvoices,
 } from 'types'
 import { INVOICE_INVOICE, INVOICE_REGISTER } from 'modules/endpoints'
 import {
@@ -20,7 +21,7 @@ import { IRootState } from 'redux/reducers/state'
 import { printRegisterData } from 'modules/print/register'
 import { openNotification } from 'modules/common'
 
-const getInvoices = (state: IRootState) => state.invoices
+const getInvoices = (state: IRootState): IStateInvoices => state.invoices
 
 const getTableContent = (element: IInvoiceApi) => {
     return {
@@ -200,8 +201,7 @@ function* DelNewRegisterData(action: InvoicesActionsType) {
     try {
         yield put(invoicesActions.loadingRegister(true))
         let newData = action.payload as IRegisterItemsData
-        // @ts-ignore
-        let store = yield select(getInvoices)
+        let store: IStateInvoices = yield select(getInvoices)
         let newState = store.newRegisterData
             .slice()
             .filter(
@@ -275,9 +275,7 @@ function* AfterSendChgRegister(action: InvoicesActionsType) {
         const registerHeaderContent = getTableRegistersHeaderContent(data)
         yield put(invoicesActions.loadRegisterData(registerContent))
         yield put(invoicesActions.editRegister(registerHeaderContent.editable))
-
-        // @ts-ignore
-        const store = yield select(getInvoices)
+        const store: IStateInvoices = yield select(getInvoices)
         const stateNewRegisters = store.registers.map((st: IRegisterHeader) => {
             return st.id === registerHeaderContent.id
                 ? registerHeaderContent
@@ -305,8 +303,7 @@ function* ShowRegisterData(action: InvoicesActionsType) {
 function* DelSelectedRowInvoice(action: InvoicesActionsType) {
     try {
         let newData = action.payload as IRegisterItemsData
-        // @ts-ignore
-        let store = yield select(getInvoices)
+        let store: IStateInvoices = yield select(getInvoices)
         let newState = store.selectedRowInvoicesForNewRegisterData
             .slice()
             .filter(
