@@ -8,9 +8,9 @@ import {
 import api from 'modules/api'
 import { objToQueryString } from 'hooks'
 
-const BASE_URL = 'https://rn-lkp-fe01-test.samberi.com'
-// const BASE_URL = ''
-// const BASE_URL = 'http://127.0.0.1:8080'
+// const BASE_URL = 'https://rn-lkp-fe01-test.samberi.com'
+const BASE_URL = ''
+//const BASE_URL = 'http://127.0.0.1:8080'
 // function sleep(ms: number) {
 //     return new Promise((resolve) => setTimeout(resolve, ms))
 // }
@@ -64,6 +64,7 @@ class Api {
     _header(accessToken: string | null) {
         let headers: {} = {
             'Content-Type': 'application/json',
+            'Allowed-Origins': '*',
         }
         headers = accessToken
             ? { ...headers, Authorization: `JWT ${accessToken}` }

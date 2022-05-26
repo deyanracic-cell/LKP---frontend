@@ -6,32 +6,32 @@
   become_user: dev
   become_method: sudo
   tasks:
-    - name: Synchronization using rsync protocol (pull)
-      synchronize:
-        mode: push
-        src: ./
-        dest: /home/dev/projects/lkp_front
-        delete: yes
-        recursive: yes
-        rsync_opts:
-          - "--exclude=.*"
-          - "--exclude-from=.gitignore"
+      - name: Synchronization using rsync protocol (pull)
+        synchronize:
+            mode: push
+            src: ./
+            dest: /home/dev/projects/lkp_front
+            delete: yes
+            recursive: yes
+            rsync_opts:
+                - '--exclude=.*'
+                - '--exclude-from=.gitignore'
 
-    - name: Install packages based on package.json.
-      yarn:
-        path: /home/dev/projects/lkp_front
+      - name: Install packages based on package.json
+        yarn:
+            path: /home/dev/projects/lkp_front
 
-    - name: Build project
-      command: yarn build
-      args:
-        chdir: "/home/dev/projects/lkp_front"
+      - name: Build project
+        command: yarn run build
+        args:
+            chdir: '/home/dev/projects/lkp_front'
 
-    - name: RUN rm -rf /home/dev/www/lkp_front/build
-      file:
-        state: absent
-        path: /home/dev/www/lkp_front/build
+      - name: Delete build old prod directory
+        file:
+            state: absent
+            path: /var/www/build
 
-    - name: Copy build to live directory
-      command: cp -Rv build /home/dev/www/lkp_front
-      args:
-        chdir: "/home/dev/projects/lkp_front"
+      - name: Copy build to live directory
+        command: cp -Rv build /var/www/
+        args:
+            chdir: '/home/dev/projects/lkp_front'
