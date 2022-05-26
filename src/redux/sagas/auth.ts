@@ -1,23 +1,47 @@
-import { call, put, takeLatest, select} from 'redux-saga/effects'
+import { call, put, takeLatest, select } from 'redux-saga/effects'
 import {
     authActions,
     AuthActionsType,
     userActions,
     AUTH_ACTIONS,
 } from 'redux/actions'
-import { IAuth, ILogin, IUser, ICheckLogin, ISendSms, IConfirmSms, IUnAuthUser } from 'types'
+import {
+    IAuth,
+    ILogin,
+    IUser,
+    ICheckLogin,
+    ISendSms,
+    IConfirmSms,
+    IUnAuthUser,
+} from 'types'
 import * as _ from 'lodash'
 import api from 'modules/api'
-import { AUTH_LOGIN, AUTH_LOGOUT, AUTH_REFRESH_TOKEN, AUTH_CHECK_FORM, AUTH_SEND_SMS, AUTH_CONFIRM_SMS, AUTH_SEND_LEGITIMACY } from 'modules/endpoints'
+import {
+    AUTH_LOGIN,
+    AUTH_LOGOUT,
+    AUTH_REFRESH_TOKEN,
+    AUTH_CHECK_FORM,
+    AUTH_SEND_SMS,
+    AUTH_CONFIRM_SMS,
+    AUTH_SEND_LEGITIMACY,
+} from 'modules/endpoints'
 import { lsDeleteToken, lsSaveToken } from 'modules/local_storage/token'
 import { authMe } from 'modules/auth'
 import { push } from 'connected-react-router'
 import { openNotification } from 'modules/common'
+import { IRootState } from 'redux/reducers/state'
 
 const authInfo = ['accessToken', 'refreshToken', 'expiresIn']
 const sendSmsUser = ['login', 'phone']
-const unAuthUser = ['login', 'phone', 'notUsePhone', 'smsWasSend', 'show_password', 'show_phone']
-const getUnauth = (state: any) => state.user.unauth;
+const unAuthUser = [
+    'login',
+    'phone',
+    'notUsePhone',
+    'smsWasSend',
+    'show_password',
+    'show_phone',
+]
+const getUnauth: IUnAuthUser = (state: IRootState) => state.user.unauth
 
 const user = (payload: ILogin) => {
     return {
@@ -26,7 +50,7 @@ const user = (payload: ILogin) => {
 }
 const userSms = (payload: IConfirmSms) => {
     return {
-        ...payload
+        ...payload,
     }
 }
 const userLegitimacy = (payload: []) => {
@@ -36,19 +60,16 @@ const userLegitimacy = (payload: []) => {
 }
 const userSendSms = (payload: ISendSms) => {
     return {
-        ...payload
+        ...payload,
     }
 }
-
-
-
 
 const signIn = (payload: ILogin) => {
     return api.fetch(AUTH_LOGIN, {}, user(payload))
 }
 
 const checkLogin = (payload: ICheckLogin) => {
-    return api.fetch(AUTH_CHECK_FORM, {login: payload.login})
+    return api.fetch(AUTH_CHECK_FORM, { login: payload.login })
 }
 
 const sendSms = (payload: ISendSms) => {
@@ -64,9 +85,13 @@ const logout = () => {
 }
 
 function refreshToken(payload: string) {
-    return api.fetchWithoutAuth(AUTH_REFRESH_TOKEN, {}, {
-        refreshToken: payload,
-    })
+    return api.fetchWithoutAuth(
+        AUTH_REFRESH_TOKEN,
+        {},
+        {
+            refreshToken: payload,
+        }
+    )
 }
 
 const sendLegitimacy = (payload: []) => {
@@ -76,14 +101,14 @@ const sendLegitimacy = (payload: []) => {
 function* setAuthWorker(action: AuthActionsType) {
     try {
         if (action.payload.accessToken) {
-            const { data } = yield call(authMe as any)
+            const { data }: { data: IUser } = yield call(authMe as any)
             yield put(userActions.setUser(_.omit(data, authInfo) as IUser))
         } else {
             yield lsDeleteToken()
             yield put(userActions.clearUser())
         }
     } catch (error) {
-        openNotification('error', 'Ошибка при авторизации ', ''+error)
+        openNotification('error', 'Ошибка при авторизации ', '' + error)
     }
 }
 
@@ -97,19 +122,18 @@ function* signInWorker(action: AuthActionsType) {
             openNotification('error', 'Ошибка при авторизации ', messages[0])
             return
         }
-        const store = yield select(getUnauth);
-        if(store.notUsePhone){
+        const store: any = yield select(getUnauth)
+        if (store.notUsePhone) {
             yield lsSaveToken({ data: data })
             yield put(authActions.setAuthInfo(_.pick(data, authInfo) as IAuth))
             yield call(authMe as any)
             yield put(push('/'))
-        }
-        else{
+        } else {
             // открываем страницу с вводом телефона
             yield put(userActions.showPhone(true))
         }
     } catch (error) {
-        openNotification('error', 'Ошибка при авторизации ', ''+error)
+        openNotification('error', 'Ошибка при авторизации ', '' + error)
     }
 }
 
@@ -124,23 +148,26 @@ function* checkLoginWorker(action: AuthActionsType) {
             return
         }
 
-        yield put(userActions.setUnAuthUser(_.pick(data, unAuthUser) as IUnAuthUser))
-        if (data.phone && !data.notUsePhone){
+        yield put(
+            userActions.setUnAuthUser(_.pick(data, unAuthUser) as IUnAuthUser)
+        )
+        if (data.phone && !data.notUsePhone) {
             // если телефон подтвержден, авторизуем через код
-            yield put(authActions.sendSms(_.pick(data, sendSmsUser) as ISendSms))
-        }
-        else{
+            yield put(
+                authActions.sendSms(_.pick(data, sendSmsUser) as ISendSms)
+            )
+        } else {
             yield put(userActions.showPassword(true))
         }
     } catch (error) {
-        openNotification('error', 'Ошибка при авторизации ', ''+error)
+        openNotification('error', 'Ошибка при авторизации ', '' + error)
     }
 }
 
-function* sendSmsWorker(action: AuthActionsType) {    
+function* sendSmsWorker(action: AuthActionsType) {
     yield put(userActions.smsWasSend(false))
     try {
-        if (!('login' in action.payload) || action.payload['login'] === ''){
+        if (!('login' in action.payload) || action.payload['login'] === '') {
             yield put(userActions.clearUser())
             yield put(push('/login'))
             return
@@ -157,31 +184,34 @@ function* sendSmsWorker(action: AuthActionsType) {
         yield put(userActions.showPhone(true))
         yield put(userActions.setUnAuthUserPhone(action.payload.phone))
         yield put(userActions.smsWasSend(true))
-
     } catch (error) {
-        openNotification('error', 'Ошибка при отправке sms ', ''+error)
+        openNotification('error', 'Ошибка при отправке sms ', '' + error)
         yield put(userActions.showPhone(false))
     }
 }
 
-function* confirmSmsWorker(action: AuthActionsType) {    
+function* confirmSmsWorker(action: AuthActionsType) {
     try {
         const { resultCode, messages, data } = yield call(
             confirmSms as any,
             action.payload
         )
         if (resultCode === 1) {
-            openNotification('error', 'Ошибка при подтверждении кода ', messages[0])
+            openNotification(
+                'error',
+                'Ошибка при подтверждении кода ',
+                messages[0]
+            )
             return
         }
         yield put(userActions.smsWasSend(false))
-        
+
         yield lsSaveToken({ data: data })
         yield put(authActions.setAuthInfo(_.pick(data, authInfo) as IAuth))
         yield call(authMe as any)
         yield put(push('/'))
     } catch (error) {
-        openNotification('error', 'Ошибка при подтверждении кода ', ''+error)
+        openNotification('error', 'Ошибка при подтверждении кода ', '' + error)
     }
 }
 
@@ -201,7 +231,7 @@ function* logoutInWorker() {
             yield put(push('/'))
         }
     } catch (error) {
-        openNotification('error', 'Ошибка при разлогинивании', ''+error)
+        openNotification('error', 'Ошибка при разлогинивании', '' + error)
     }
 }
 
