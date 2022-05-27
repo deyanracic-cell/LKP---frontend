@@ -18,6 +18,7 @@ import { checkFetchResponse, openNotification } from 'modules/common'
 import { useDispatch, useSelector } from 'react-redux'
 import { scheduleDeliveryActions } from 'redux/actions'
 import { IRootState } from 'redux/reducers/state'
+import { ModalCancelScheduleDeliveryContainer } from './cancelSchedule'
 const { TabPane } = Tabs
 
 export const TabsScheduleDeliveryContainer: React.FC<
@@ -32,6 +33,9 @@ export const TabsScheduleDeliveryContainer: React.FC<
     const [scroll, setScroll] = useState(0)
     const [sdApplicationIdUpdateTbl, setSdApplicationIdUpdateTbl] = useState('')
     const [sdApplicationId, setSdApplicationId] = useState('')
+    const [visibleModalCancel, setVisibleModalCancel] = useState(false)
+    const [rowDelete, setRowDelete] = useState({} as IScheduleTableConditionsContent)
+
 
     const dispatch = useDispatch()
 
@@ -144,6 +148,12 @@ export const TabsScheduleDeliveryContainer: React.FC<
         })
     }
 
+    const cancelScheduleDelivery = useCallback(( row: IScheduleTableConditionsContent) => {
+        setRowDelete(row)
+        setVisibleModalCancel(true)
+        },
+    [])
+
     return (
         <Tabs
             defaultActiveKey={props.activeTab}
@@ -172,17 +182,14 @@ export const TabsScheduleDeliveryContainer: React.FC<
                         user={props.user}
                         stateSchedule={props.stateSchedule}
                         editScheduleDelivery={editScheduleDelivery}
+                        cancelScheduleDelivery={cancelScheduleDelivery}
                     />
                 </div>
             </TabPane>
             <TabPane tab="ЗАЯВКИ" key="applications">
                 <div
                     className='applications-div'
-                    style={{
-                        height: scroll
-                        // overflowY: 'auto',
-                        // overflowX: 'hidden',
-                    }}
+                    style={{height: scroll}}
                 >
                     <ScheduleApplicationContainer
                         period={props.period}
@@ -213,6 +220,12 @@ export const TabsScheduleDeliveryContainer: React.FC<
                 sdApplicationId={sdApplicationId}
                 needSetDefaultParams={props.needSetDefaultParams}
                 setNeedSetDefaultParams={props.setNeedSetDefaultParams}
+            />
+            <ModalCancelScheduleDeliveryContainer
+                visible={visibleModalCancel}
+                setVisible={setVisibleModalCancel}
+                rowDelete={rowDelete}
+                setSdApplicationIdUpdateTbl={setSdApplicationIdUpdateTbl}
             />
         </Tabs>
     )

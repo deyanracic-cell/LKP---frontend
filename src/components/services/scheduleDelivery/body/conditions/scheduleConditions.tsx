@@ -1,7 +1,7 @@
 import 'antd/dist/antd.css'
 import '../styles.css'
 import './stylesConditions.css'
-import { Button, Pagination, Spin, Table, Tag, Tooltip } from 'antd'
+import { Button, Pagination, Space, Spin, Table, Tag, Tooltip } from 'antd'
 import {
     IValue,
     IScheduleTableConditionsContent,
@@ -13,6 +13,7 @@ import { ConfigProvider } from 'antd'
 import { Fragment } from 'react'
 import { EditOutlined } from '@ant-design/icons'
 import { COLOR_GREEN_BUTTON } from 'const/constants'
+import { ReactComponent as CanselIcon } from 'icons/cancel.svg'
 
 export const TableScheduleConditions: React.FC<
     ITableScheduleConditionsFormProps
@@ -296,24 +297,44 @@ export const TableScheduleConditions: React.FC<
                 ) => {
                     return (
                         <Fragment>
-                            <Tooltip
-                                title="Редактировать условия поставки"
-                                key={record.key}
-                            >
-                                <Button
-                                    className="button-action"
-                                    icon={<EditOutlined />}
-                                    style={{
-                                        backgroundColor: COLOR_GREEN_BUTTON,
-                                        color: 'white',
-                                    }}
-                                    // ghost={true}
-                                    shape="circle"
-                                    onClick={() => {
-                                        props.editScheduleDelivery(record)
-                                    }}
-                                />
-                            </Tooltip>
+                            <Space>
+                                <Tooltip
+                                    title="Редактировать условия поставки"
+                                    key={record.key}
+                                >
+                                    <Button
+                                        className="button-action"
+                                        icon={<EditOutlined />}
+                                        style={{
+                                            backgroundColor: COLOR_GREEN_BUTTON,
+                                            color: 'white',
+                                        }}
+                                        // ghost={true}
+                                        shape="circle"
+                                        onClick={() => {
+                                            props.editScheduleDelivery(record)
+                                        }}
+                                    />
+                                </Tooltip>
+                                <Tooltip
+                                    title="Отключить условия поставки"
+                                    key={record.key}
+                                >
+                                    <Button
+                                        className="button-action"
+                                        icon={<CanselIcon />}
+                                        style={{
+                                            backgroundColor: '#828282',
+                                            color: 'white',
+                                        }}
+                                        // ghost={true}
+                                        shape="circle"
+                                        onClick={() => {
+                                            props.cancelScheduleDelivery(record)
+                                        }}
+                                    />
+                                </Tooltip>
+                            </Space>
                         </Fragment>
                     )
                 },

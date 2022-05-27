@@ -767,8 +767,8 @@ export const ScheduleApplicationContainer: React.FC<
 
     const applyApproval = async () => {
         try {
-            setLoadingChangeApproval(true)
             const values = await form.validateFields()
+            setLoadingChangeApproval(true)
             const data: IApplicationDataChgApprovalApi = {
                 sdApplicationId: sdApplicantId,
                 approval: approval,

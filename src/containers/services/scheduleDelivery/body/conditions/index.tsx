@@ -209,6 +209,7 @@ export const TableScheduleConditionsContainer: React.FC<
             tableContent={tableConditionsContent}
             loading={loadingConditions}
             editScheduleDelivery={props.editScheduleDelivery}
+            cancelScheduleDelivery={props.cancelScheduleDelivery}
             scroll={scroll}
             tableConditionsFilters={tableConditionsFilters}
         />

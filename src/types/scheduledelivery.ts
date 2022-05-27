@@ -165,6 +165,9 @@ export interface ITableScheduleCondContainerProps {
     editScheduleDelivery: (
         row: IScheduleTableConditionsContent,
     ) => void
+    cancelScheduleDelivery: (
+        row: IScheduleTableConditionsContent,
+    ) => void
 }
 
 export interface ITableScheduleConditionsFilters {
@@ -181,6 +184,9 @@ export interface ITableScheduleConditionsFormProps {
     tableContent: IScheduleTableConditionsContent[]
     loading: boolean
     editScheduleDelivery: (
+        row: IScheduleTableConditionsContent,
+    ) => void
+    cancelScheduleDelivery: (
         row: IScheduleTableConditionsContent,
     ) => void
     scroll: number
@@ -540,4 +546,27 @@ export interface IApplicationDataChgApprovalApi {
     approval: boolean
     comment: string
     userUuid: string | null
+}
+
+export interface ICancelScheduleCondContainerProps {
+    visible: boolean
+    setVisible: (visible: boolean) => void
+    rowDelete: IScheduleTableConditionsContent
+    setSdApplicationIdUpdateTbl: (id: string) => void
+}
+
+export interface ICancelScheduleProps {
+    visible: boolean
+    setVisible: (visible: boolean) => void
+    form: FormInstance<any>
+    loading: boolean
+    applyParameters: () => void
+}
+
+export interface IScheduleCancelApi {
+    comment: string
+    storeList: string
+    waresGroups: string
+    producers: string
+    tempMode: string
 }
