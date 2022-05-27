@@ -171,7 +171,6 @@ export const TableScheduleConditionsContainer: React.FC<
                 arrObjCities: arrObjCities,
                 arrObjFormats: arrObjFormats,
                 storeList: element.storeList,
-                isCommon: element.isCommon,
                 deliveryDays: element.deliveryDays ? element.deliveryDays : [],
                 dateFromTo: element.dateFrom ? 'с '+element.dateFrom : element.dateTo ? 'по '+element.dateTo : '',
                 rowClass: element.dateFrom !== '' ? 'newCondition' : ''

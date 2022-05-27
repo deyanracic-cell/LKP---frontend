@@ -17,11 +17,6 @@ import { COLOR_GREEN_BUTTON } from 'const/constants'
 export const TableScheduleConditions: React.FC<
     ITableScheduleConditionsFormProps
 > = (props) => {
-    const sharedOnCell = (record: IScheduleTableConditionsContent) => {
-        if (record.isCommon) {
-            return { colSpan: 0 }
-        }
-    }
     const filterSearch = (input: any, record: any) => {
         return record.text.toUpperCase().includes(input.toUpperCase())
     }
@@ -52,23 +47,14 @@ export const TableScheduleConditions: React.FC<
                     arrFormats: string[],
                     record: IScheduleTableConditionsContent
                 ) => {
-                    return record.isCommon ? (
-                        <span style={{ textAlign: 'center' }}>
-                            ОБЩИЕ УСЛОВИЯ ПОСТАВКИ
-                        </span>
-                    ) : (
-                        <span>
+                    return <span>
                             {arrFormats.map((i: string) => (
                                 <span key={i}>
                                     {i} <br />
                                 </span>
                             ))}
                         </span>
-                    )
                 },
-                onCell: (record: IScheduleTableConditionsContent) => ({
-                    colSpan: record.isCommon ? 4 : 1,
-                }),
                 filters: filterList(props.tableConditionsFilters.format),
                 filterSearch: (input: any, record: any) =>
                     filterSearch(input, record),
@@ -96,7 +82,6 @@ export const TableScheduleConditions: React.FC<
                         </span>
                     )
                 },
-                onCell: sharedOnCell,
                 filters: filterList(props.tableConditionsFilters.region),
                 filterSearch: (input: any, record: any) =>
                     filterSearch(input, record),
@@ -124,7 +109,6 @@ export const TableScheduleConditions: React.FC<
                         </span>
                     )
                 },
-                onCell: sharedOnCell,
                 filters: filterList(props.tableConditionsFilters.city),
                 filterSearch: (input: any, record: any) =>
                     filterSearch(input, record),
@@ -152,7 +136,6 @@ export const TableScheduleConditions: React.FC<
                         </span>
                     )
                 },
-                onCell: sharedOnCell,
                 filters: filterList(props.tableConditionsFilters.store),
                 filterSearch: (input: any, record: any) =>
                     filterSearch(input, record),
@@ -167,7 +150,6 @@ export const TableScheduleConditions: React.FC<
                 key: 'waresGroups',
                 className: 'min-width',
                 align: 'left',
-                // fixed: 'left',
                 width: 200,
                 render: (waresGroups: IValue[]) => {
                     return (
@@ -190,7 +172,6 @@ export const TableScheduleConditions: React.FC<
                     value: string,
                     record: IScheduleTableConditionsContent
                 ) => record.valueWaresGroups.indexOf(value) !== -1,
-                // onCell: sharedOnCell,
             },
             {
                 title: <span>&deg;Т режим</span>,
@@ -199,7 +180,6 @@ export const TableScheduleConditions: React.FC<
                 className: 'min-width',
                 align: 'left',
                 width: 100,
-                //@ts-ignore
                 render: (tempMode: IValue[]) => {
                     return (
                         <span>
@@ -211,7 +191,6 @@ export const TableScheduleConditions: React.FC<
                         </span>
                     )
                 },
-                // onCell: sharedOnCell,
             },
             {
                 title: 'Производитель',
@@ -220,7 +199,6 @@ export const TableScheduleConditions: React.FC<
                 className: 'min-width',
                 align: 'left',
                 width: 160,
-                //@ts-ignore
                 render: (producers: IValue[]) => {
                     return (
                         <span>
@@ -246,9 +224,7 @@ export const TableScheduleConditions: React.FC<
                 key: 'sendingValue',
                 className: 'min-width',
                 align: 'left',
-                // width: 100,
-                //@ts-ignore
-                sorter: (a, b) => a.sendingValue.localeCompare(b.sendingValue),
+                sorter: (a: IScheduleTableConditionsContent, b: IScheduleTableConditionsContent) => a.sendingValue.localeCompare(b.sendingValue),
                 filters: filterList(props.tableConditionsFilters.sending),
                 filterSearch: (input: any, record: any) =>
                     filterSearch(input, record),
@@ -334,10 +310,7 @@ export const TableScheduleConditions: React.FC<
                                     // ghost={true}
                                     shape="circle"
                                     onClick={() => {
-                                        props.editScheduleDelivery(
-                                            record,
-                                            record.isCommon
-                                        )
+                                        props.editScheduleDelivery(record)
                                     }}
                                 />
                             </Tooltip>
@@ -359,7 +332,6 @@ export const TableScheduleConditions: React.FC<
                 loading={props.loading}
                 //@ts-ignore
                 columns={columns}
-                //@ts-ignore
                 dataSource={props.tableContent}
                 bordered
                 size={'small'}

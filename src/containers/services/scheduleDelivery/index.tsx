@@ -42,34 +42,11 @@ export const ScheduleDeliveryContainer: React.FC = () => {
     const [title, setTitle] = useState('')
     const [needSetDefaultParams, setNeedSetDefaultParams] = useState(false)
     const [visibleModalChg, setVisibleModalChg] = useState(false)
-    const [commonModalMode, setCommonModalMode] = useState(false)
-
-
-    const openCommon = () => {
-        setNeedSetDefaultParams(true)
-        setCommonModalMode(true)
-        setVisibleModalChg(true)
-        setTitle('Добавить общий график поставки')
-    }
-
-    const openNotCommon = () => {
-        setNeedSetDefaultParams(true)
-        setCommonModalMode(false)
-        setVisibleModalChg(true)
-        setTitle('Добавить график поставки на индивидуальных условиях')
-    }
 
     const handleClickAddConditions = (event: any) => {
-        switch (event.key) {
-            case 'notCommon':
-                openNotCommon()
-                break
-            case 'common':
-                openCommon()
-                break
-            default:
-                break
-        }
+        setNeedSetDefaultParams(true)
+        setVisibleModalChg(true)
+        setTitle('Добавить график поставки на индивидуальных условиях')
     }
     
 
@@ -116,8 +93,6 @@ export const ScheduleDeliveryContainer: React.FC = () => {
                     setNeedSetDefaultParams={setNeedSetDefaultParams}
                     visibleModalChg={visibleModalChg}
                     setVisibleModalChg={setVisibleModalChg}
-                    commonModalMode={commonModalMode}
-                    setCommonModalMode={setCommonModalMode}
 
                 />
             </Spin>

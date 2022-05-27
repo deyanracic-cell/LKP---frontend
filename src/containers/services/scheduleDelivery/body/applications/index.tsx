@@ -363,12 +363,6 @@ export const ScheduleApplicationContainer: React.FC<
         const newData = getContentOldNewData(result.newData)
 
         dispatch(scheduleDeliveryActions.setNewModalValue(newData))
-
-        if (newData.stores.length === 0) {
-            props.setCommonModalMode(true)
-        } else {
-            props.setCommonModalMode(false)
-        }
         setLoading(false)
     }, [scheduleApplicationEditDataResponse])
 
@@ -484,11 +478,6 @@ export const ScheduleApplicationContainer: React.FC<
         const newFormatCities = getUniqueFormatCities(data.newData.storeList)
         let oldFormatCities
         let oldDataNotEmpty = false
-        if (newFormatCities.arrStores.length === 0) {
-            props.setCommonModalMode(true)
-        } else {
-            props.setCommonModalMode(false)
-        }
         const newTimeOrder =
             data.newData.timeOrder !== ''
                 ? moment(data.newData.timeOrder, 'HH:mm:ss').format('HH:mm')
@@ -502,7 +491,6 @@ export const ScheduleApplicationContainer: React.FC<
             oldFormatCities = getUniqueFormatCities(data.oldData.storeList)
             tableContent.push({
                 key: 0,
-                isCommon: data.oldData.isCommon,
                 name: 'текущие данные',
                 stores: (
                     <Space direction="vertical">
@@ -559,7 +547,6 @@ export const ScheduleApplicationContainer: React.FC<
         }
         tableContent.push({
             key: 1,
-            isCommon: data.newData.isCommon,
             name: 'новые данные',
             stores: differentData(
                 newFormatCities.arrStores,
@@ -744,20 +731,6 @@ export const ScheduleApplicationContainer: React.FC<
         setSpinFrom(true)
     }
 
-    const openCommon = () => {
-        props.setNeedSetDefaultParams(true)
-        props.setCommonModalMode(true)
-        props.setVisibleModalChg(true)
-        props.setTitle('Добавить общий график поставки')
-    }
-
-    const openNotCommon = () => {
-        props.setNeedSetDefaultParams(true)
-        props.setCommonModalMode(false)
-        props.setVisibleModalChg(true)
-        props.setTitle('Добавить график поставки на индивидуальных условиях')
-    }
-
     const applicationApproval = (approv: boolean) => {
         setApproval(approv)
         setVisibleModalChangeApproval(true)
@@ -881,8 +854,6 @@ export const ScheduleApplicationContainer: React.FC<
                 spinDate={spinDate}
                 spinStatus={spinStatus}
                 spinFrom={spinFrom}
-                openCommon={openCommon}
-                openNotCommon={openNotCommon}
                 scheduleApplicationEditData={scheduleApplicationEditData}
                 scheduleApplicationInfo={scheduleApplicationInfo}
                 sendSheduleApplication={props.sendSheduleApplication}

@@ -10,25 +10,25 @@ import { SettingOutlined, EditOutlined, PlusOutlined, PlusCircleOutlined    } fr
 export const PageHeaderScheduleDeliveryForm: React.FC<
     IPageHeaderScheduleDeliveryForm
 > = (props) => {
-    const menu = (
-        <Menu
-            onClick={(e) => {
-                props.handleClickAddConditions(e)
-            }}   
-            items={[
-                {
-                    label: "Добавить заявку на общие условия",
-                    key:"common",
-                    icon: (<EditOutlined  />)
-                },
-                {
-                    label: "Добавить заявку по индивидуальному графику",
-                    key:"notCommon",
-                    icon: (<PlusOutlined  />)
-                }
-            ]}
-        />
-    )
+    // const menu = (
+    //     <Menu
+    //         onClick={(e) => {
+    //             props.handleClickAddConditions(e)
+    //         }}   
+    //         items={[
+    //             {
+    //                 label: "Добавить заявку на общие условия",
+    //                 key:"common",
+    //                 icon: (<EditOutlined  />)
+    //             },
+    //             {
+    //                 label: "Добавить заявку по индивидуальному графику",
+    //                 key:"notCommon",
+    //                 icon: (<PlusOutlined  />)
+    //             }
+    //         ]}
+    //     />
+    // )
     return (
         <PageHeader
             className="schedule-page-header"
@@ -37,14 +37,14 @@ export const PageHeaderScheduleDeliveryForm: React.FC<
             subTitle={[
                 ['conditions', 'applications'].includes(props.activeTab) ?
                     <Tooltip title="Добавить условия поставки" key="add">
-                        <Dropdown overlay={menu} trigger={['click']}>
+                        {/* <Dropdown overlay={menu} trigger={['click']}> */}
                             <Button
-                                // className='green'
+                                onClick={(e) => {
+                                    props.handleClickAddConditions(e)
+                                }} 
                                 icon={<PlusCircleOutlined style={{color: 'var(--COLOR_GREEN_BUTTON)', fontSize: 15, verticalAlign: 'middle'}}   />}
-                                // ghost={true}
-                                // shape="circle"
                             >ИЗМЕНИТЬ</Button>
-                        </Dropdown>
+                        {/* </Dropdown> */}
                     </Tooltip>
                 :
                 '',

@@ -265,18 +265,16 @@ export const ModalChangeApplicationContainer: React.FC<
             }
             const newDataObj: IScheduleApplicationDataAddApi = { ...data }
             const oldDataObj: IScheduleApplicationDataAddApi = { ...data }
-            if (!props.commonModalMode) {
-                newDataObj.storeList = values.stores.join(',')
-                newDataObj.waresGroups = values.waresGroups
-                    ? values.waresGroups.join(',')
-                    : ''
-                newDataObj.producers = values.producers
-                    ? values.producers.join(',')
-                    : ''
-                newDataObj.tempMode = values.tempMode
-                    ? values.tempMode.join(',')
-                    : ''
-            }
+            newDataObj.storeList = values.stores.join(',')
+            newDataObj.waresGroups = values.waresGroups
+                ? values.waresGroups.join(',')
+                : ''
+            newDataObj.producers = values.producers
+                ? values.producers.join(',')
+                : ''
+            newDataObj.tempMode = values.tempMode
+                ? values.tempMode.join(',')
+                : ''
             newDataObj.periodicity = values.periodicity
             newDataObj.weekendsOrder = values.weekendsOrder.join(',')
             newDataObj.timeOrder = values.timeOrder.format('HH:mm')
@@ -333,7 +331,6 @@ export const ModalChangeApplicationContainer: React.FC<
                     ? props.sdApplicationId
                     : '',
                 userUuid: currentUser.uuid,
-                isCommon: props.commonModalMode,
             }
 
             addScheduleApplicationPerformFetch({
@@ -421,7 +418,6 @@ export const ModalChangeApplicationContainer: React.FC<
             citiesParamsValue={citiesParamsValue}
             setCitiesParamsValue={setCitiesParamsValue}
             filterStores={filterStores}
-            commanModalMode={props.commonModalMode}
             upsertLoad={upsertLoad}
             sending={sending}
             formChange={formChange}

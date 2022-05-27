@@ -68,7 +68,7 @@ export const TabsScheduleDeliveryContainer: React.FC<
     }
 
     const editScheduleDelivery = useCallback(
-        (row: IScheduleTableConditionsContent, isCommon: boolean) => {
+        (row: IScheduleTableConditionsContent) => {
             let orderDays = {}
             row.deliveryDays.map(
                 (
@@ -99,11 +99,10 @@ export const TabsScheduleDeliveryContainer: React.FC<
                 deliveryDays: row.deliveryDays,
             }
             dispatch(scheduleDeliveryActions.setInitialModalValue(data))
-            props.setCommonModalMode(isCommon)
             props.setVisibleModalChg(true)
             props.setTitle('Редактирование условий поставки')
         },
-        [dispatch]
+        [dispatch, props]
     )
 
     const {
@@ -192,7 +191,6 @@ export const TabsScheduleDeliveryContainer: React.FC<
                         stateSchedule={props.stateSchedule}
                         visibleModalChg={props.visibleModalChg}
                         setVisibleModalChg={props.setVisibleModalChg}
-                        setCommonModalMode={props.setCommonModalMode}
                         setTitle={props.setTitle}
                         sendSheduleApplication={sendSheduleApplication}
                         sdApplicationIdUpdateTbl={sdApplicationIdUpdateTbl}
@@ -208,7 +206,6 @@ export const TabsScheduleDeliveryContainer: React.FC<
                 visible={props.visibleModalChg}
                 setVisible={props.setVisibleModalChg}
                 stateSchedule={props.stateSchedule}
-                commonModalMode={props.commonModalMode}
                 currentSupplier={props.user.currentSupplier}
                 title={props.title}
                 sendSheduleApplication={sendSheduleApplication}

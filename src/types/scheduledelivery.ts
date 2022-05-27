@@ -88,8 +88,6 @@ export interface ITabsScheduleDeliveryContainerProps {
     setNeedSetDefaultParams: (i: boolean) => void
     visibleModalChg: boolean
     setVisibleModalChg: (i: boolean) => void
-    commonModalMode: boolean
-    setCommonModalMode: (i: boolean) => void
 }
 
 export interface IParamsScheduleDeliveryFormProps {
@@ -166,7 +164,6 @@ export interface ITableScheduleCondContainerProps {
     stateSchedule: IScheduleDelivery
     editScheduleDelivery: (
         row: IScheduleTableConditionsContent,
-        isCommon: boolean
     ) => void
 }
 
@@ -185,7 +182,6 @@ export interface ITableScheduleConditionsFormProps {
     loading: boolean
     editScheduleDelivery: (
         row: IScheduleTableConditionsContent,
-        isCommon: boolean
     ) => void
     scroll: number
     tableConditionsFilters: ITableScheduleConditionsFilters
@@ -238,7 +234,6 @@ export interface IScheduleTableConditionsContentApi {
     tempMode: IValue[]
     dateFrom: string
     dateTo: string
-    isCommon: boolean
     deliveryDays: IScheduleDeliveryDays[]
 }
 
@@ -262,7 +257,6 @@ export interface IScheduleTableConditionsContent {
     arrObjCities: IValue[]
     arrObjFormats: IValue[]
     storeList: IAvailableStores[]
-    isCommon: boolean
     deliveryDays: IScheduleDeliveryDays[]
     dateFromTo: string
     rowClass: string
@@ -359,8 +353,6 @@ export interface ITableScheduleAppProps {
     spinDate: boolean
     spinStatus: boolean
     spinFrom: boolean
-    openNotCommon: () => void
-    openCommon: () => void
     scheduleApplicationEditData: (
         sdApplicationId: string,
         applicationNumber: number,
@@ -385,7 +377,6 @@ export interface IScheduleApplicationContainerProps {
     stateSchedule: IScheduleDelivery
     visibleModalChg: boolean
     setVisibleModalChg: (visible: boolean) => void
-    setCommonModalMode: (visible: boolean) => void
     setTitle: (data: string) => void
     sendSheduleApplication: (sdApplicationId: string) => void
     sdApplicationIdUpdateTbl: string
@@ -397,7 +388,6 @@ export interface IScheduleApplicationContainerProps {
 export interface IModalChangeApplicationContainerProps {
     visible: boolean
     setVisible: (visible: boolean) => void
-    commonModalMode: boolean
     stateSchedule: IScheduleDelivery
     currentSupplier: ISupplier
     title: string
@@ -422,7 +412,6 @@ export interface IModalChangeApplicationFormProps {
     citiesParamsValue: any
     setCitiesParamsValue: (value: any) => void
     filterStores: IAvailableStores[]
-    commanModalMode: boolean
     sending: IValue[]
     formChange: boolean
     setFormChange: (visible: boolean) => void
@@ -472,7 +461,6 @@ export interface IScheduleApplicationAddApi {
     supplierCode: string
     sdApplicationId: string
     userUuid: string | null
-    isCommon: boolean
 }
 
 export interface IScheduleApplicationSendApi {
@@ -531,7 +519,6 @@ export interface IScheduleTableApplicationInfo {
     sending: JSX.Element
     tempMode: JSX.Element
     deliveryDays: JSX.Element
-    isCommon: boolean
 }
 
 export interface IApplicationsInfoFormProps {

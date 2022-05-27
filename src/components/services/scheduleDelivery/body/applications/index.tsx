@@ -222,24 +222,7 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (props
                     onShowSizeChange: (current, size)=> props.setPageSize(size),
                     pageSize: props.pageSize,
                     size:"small"
-                    // defaultPageSize: props.pageSize
                 }}
-                // scroll={{ x: 'max-content', y: props.scroll }}
-                // summary={pageData => (
-                //     <Table.Summary fixed='bottom'>
-                //     <Table.Summary.Row>
-                //         <Table.Summary.Cell index={0} colSpan={2}>
-                //         </Table.Summary.Cell>
-                //         <Table.Summary.Cell index={2} colSpan={4} >
-                //             <Row justify="end" align="middle">
-                //                 <Col>
-                //                     <Button onClick={props.openCommon} className="green">Изменить общие правила</Button>
-                //                     <Button style={{marginLeft: '8px'}} onClick={props.openNotCommon} className="primary">Добавить заявку по индивидуальному графику</Button></Col>
-                //             </Row>
-                //         </Table.Summary.Cell>
-                //     </Table.Summary.Row>
-                //     </Table.Summary>
-                // )}
             />
         </ConfigProvider>
     )
