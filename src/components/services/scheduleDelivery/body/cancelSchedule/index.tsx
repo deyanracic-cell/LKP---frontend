@@ -3,8 +3,7 @@ import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button_ok_white.svg'
 import { ReactComponent as ButtonCancelWhiteIcon } from 'icons/button_cancel_white.svg'
 import { ICancelScheduleProps } from "types"
 import locale from 'antd/es/date-picker/locale/ru_RU'
-import { Moment } from "moment"
-import moment from "antd/node_modules/moment"
+import moment, { Moment } from 'moment'
 const { TextArea } = Input;
 
 export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (props) => {
