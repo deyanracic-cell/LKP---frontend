@@ -1,8 +1,10 @@
-import { Button, Form, Modal, Space, Spin } from "antd"
+import { Button, DatePicker, Form, Modal, Space, Spin, Input } from "antd"
 import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button_ok_white.svg'
 import { ReactComponent as ButtonCancelWhiteIcon } from 'icons/button_cancel_white.svg'
 import { ICancelScheduleProps } from "types"
-import { Input } from 'antd';
+import locale from 'antd/es/date-picker/locale/ru_RU'
+import { Moment } from "moment"
+import moment from "antd/node_modules/moment"
 const { TextArea } = Input;
 
 export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (props) => {
@@ -43,6 +45,25 @@ export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (prop
                     layout="horizontal"
                     size="small"
                 >
+                    <Form.Item
+                        name="dateFrom"
+                        label="Отключить график с"
+                        rules={[
+                            { required: true, message: '' }
+                        ]}
+                    >
+                        <DatePicker
+                            format="DD.MM.YYYY"
+                            size="small"
+                            style={{ width: '100%' }}
+                            locale={locale}
+                            disabledDate={(currentDate: Moment) => {
+                                return (
+                                    currentDate < moment().startOf('day')
+                                )
+                            }}
+                        />
+                    </Form.Item>
                     <Form.Item
                         name="comment"
                         label="Причины отключения"

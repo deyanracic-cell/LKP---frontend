@@ -3,7 +3,10 @@ import { ModalCancelScheduleDelivery } from "components/services/scheduleDeliver
 import { useFetch } from "hooks"
 import { checkFetchResponse, openNotification } from "modules/common"
 import { SCHEDULE_DELIVERY_CANCEL } from "modules/endpoints"
+import { userInfo } from "os"
 import { useEffect, useState } from "react"
+import { shallowEqual, useSelector } from "react-redux"
+import { selectUserState } from "selectors"
 import { ICancelScheduleCondContainerProps, IScheduleCancelApi } from "types"
 
 
@@ -12,6 +15,7 @@ export const ModalCancelScheduleDeliveryContainer: React.FC<
 > = (props) => {
     const [form] = Form.useForm()
     const [loading, setLoading] = useState(false)
+    const userState = useSelector(selectUserState, shallowEqual)
 
     const {
         response: cancelScheduleResponse,
@@ -24,6 +28,9 @@ export const ModalCancelScheduleDeliveryContainer: React.FC<
             const values = await form.validateFields()
             
             const requestData: IScheduleCancelApi = {
+                supplierCode: userState.currentSupplier.id,
+                userUuid: userState.uuid,
+                dateFrom: values.dateFrom.format('YYYY-MM-DD'),
                 comment: values.comment,
                 storeList: props.rowDelete.storeList.map((s)=> s.id).join(','),
                 waresGroups: props.rowDelete.waresGroups.map((s)=> s.id).join(','),

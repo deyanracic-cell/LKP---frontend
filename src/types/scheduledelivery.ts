@@ -490,6 +490,7 @@ export interface IScheduleApplicationDataApi {
     oldData: IScheduleTableConditionsContentApi
     newData: IScheduleTableConditionsContentApi
     sdApplicationId: string
+    isApplicationAddDelete: boolean
 }
 
 export interface IModalInfoApplicationProps {
@@ -564,9 +565,12 @@ export interface ICancelScheduleProps {
 }
 
 export interface IScheduleCancelApi {
+    dateFrom: string
     comment: string
     storeList: string
     waresGroups: string
     producers: string
     tempMode: string
+    supplierCode: string
+    userUuid: string | null
 }
