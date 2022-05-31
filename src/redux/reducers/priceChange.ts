@@ -1,0 +1,37 @@
+
+import { PriceChangeActionsType, PRICE_CHANGE_ACTIONS } from 'redux/actions'
+import { IStatePriceChange } from 'types'
+
+
+const initialState: IStatePriceChange = {
+    loading: false,
+    waresGroup: null,
+    waresGroupDisabled: false
+}
+
+export type InitialStateType = typeof initialState
+
+export const priceChangeReducer = (
+    state = initialState,
+    action: PriceChangeActionsType
+): InitialStateType => {
+    switch (action.type) {
+        case PRICE_CHANGE_ACTIONS.SET_WARES_GROUP:
+            return {
+                ...state,
+                waresGroup: action.payload,
+            }
+        case PRICE_CHANGE_ACTIONS.LOADING:
+            return {
+                ...state,
+                loading: action.payload,
+            }
+        case PRICE_CHANGE_ACTIONS.SET_WARESGROUP_DISABLED:
+            return {
+                ...state,
+                waresGroupDisabled: action.payload,
+            }
+        default:
+            return state
+    }
+}

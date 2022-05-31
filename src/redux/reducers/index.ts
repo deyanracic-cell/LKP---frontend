@@ -12,6 +12,7 @@ import { connectRouter } from 'connected-react-router'
 import { History } from 'history'
 import { scheduleReducer } from 'redux/reducers/scheduledelivery'
 import { invoicesReducer } from './invoices'
+import { priceChangeReducer } from './priceChange'
 
 const rootReducer = (history: History) =>
     combineReducers<IRootState>({
@@ -26,6 +27,7 @@ const rootReducer = (history: History) =>
         services: servicesReducer,
         schedule: scheduleReducer,
         invoices: invoicesReducer,
+        priceChange: priceChangeReducer,
     })
 
 export default rootReducer

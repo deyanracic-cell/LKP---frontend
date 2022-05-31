@@ -1,0 +1,24 @@
+import { API_VERSION } from './base'
+
+export const APPLICATIONS_GET = `${API_VERSION}/price_change/applications`
+export const WARES_GROUPS_GET = `${API_VERSION}/price_change/wares_groups`
+export const EXCEL_PRICE_DOWNLOAD = `${API_VERSION}/price_change/excel`
+
+export const PRICE_CHANGE_ENDPOINTS = {
+    [APPLICATIONS_GET]: {
+        uri: `${API_VERSION}/price_change/applications`,
+        method: 'GET',
+        parameters: ['supplierId'],
+    },
+    [WARES_GROUPS_GET]: {
+        uri: WARES_GROUPS_GET,
+        method: 'GET',
+        parameters: ['supplierId'],
+        query: ['waresGroupDisabled']
+    },
+    [EXCEL_PRICE_DOWNLOAD]: {
+        uri: EXCEL_PRICE_DOWNLOAD,
+        method: 'GET',
+        parameters: ['supplierId', 'waresGroup'],
+    },
+}

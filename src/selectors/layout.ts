@@ -42,6 +42,13 @@ export const menuItems = (roles: string[]): IMenuItem[] => {
             title: authServices.get(Services.invoice).title.toUpperCase(),
             icon: authServices.get(Services.invoice).icon_mini,
         })
+    if (authServices.has(Services.priceChange))
+        menu.push({
+            key: MenuKeys.PriceChange,
+            link: authServices.get(Services.priceChange).path,
+            title: authServices.get(Services.priceChange).title.toUpperCase(),
+            icon: authServices.get(Services.priceChange).icon_mini,
+        })
 
     return menu
 }
@@ -91,6 +98,17 @@ const selectMenu = (
     )
         return {
             selectedKeys: MenuKeys.Invoice,
+            menuItems: _menu,
+            menuFold: menuFold,
+            pathname: pathname,
+        }
+
+    if (
+        authServices.has(Services.priceChange) &&
+        pathname === authServices.get(Services.priceChange).path
+    )
+        return {
+            selectedKeys: MenuKeys.PriceChange,
             menuItems: _menu,
             menuFold: menuFold,
             pathname: pathname,
