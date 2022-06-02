@@ -20,7 +20,7 @@ import { arrWeeksDay } from 'modules/weeksday'
 import { Fragment } from 'react'
 import moment, { Moment } from 'moment'
 // import ruRU from 'antd/lib/locale-provider/ru_RU'
-import ruRU from 'antd/lib/locale/ru_RU';
+// import ruRU from 'antd/lib/locale/ru_RU';
 
 const { Option } = Select
 const { TextArea } = Input
@@ -598,13 +598,14 @@ export const ModalChangeApplicationForm: React.FC<
                             }),
                         ]}
                     >
-                        <ConfigProvider locale={ruRU}>
+                        {/* <ConfigProvider locale={ruRU}> */}
                         <DatePicker
                             format="DD.MM.YYYY"
                             size="small"
                             style={{ width: '100%' }}
                             locale={locale}
                             disabledDate={(currentDate: Moment) => {
+                                console.log(moment.locale())
                                 let dayDelivery =
                                     props.form.getFieldValue('dayDelivery')
                                 let currentWeekDay = currentDate.format('ddd')
@@ -619,7 +620,8 @@ export const ModalChangeApplicationForm: React.FC<
                                     disabledWeekDay
                                 )
                             }}
-                        /></ConfigProvider>
+                        />
+                        {/* </ConfigProvider> */}
                     </Form.Item>
                     <Form.Item
                         name="comment"
