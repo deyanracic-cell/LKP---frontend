@@ -42,7 +42,7 @@ export const WaresGroupsContainer: React.FC = () => {
     useEffect(() => {
         setLoading(true)
         waresGroupsPerformFetch({parameters:{supplierId: currentSupplier.id}, query: {waresGroupDisabled: priceChangeState.waresGroupDisabled}})
-    }, [currentSupplier.id, priceChangeState.waresGroupDisabled])
+    }, [currentSupplier, priceChangeState.waresGroupDisabled])
 
     useEffect(() => {
         const checkResult = checkFetchResponse(waresGroupsResponse)

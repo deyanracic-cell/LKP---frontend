@@ -4,7 +4,7 @@ import { base64ToBlob, excelMimeTypes } from 'containers/main/excel'
 import { useFetch } from 'hooks'
 import { checkFetchResponse, openNotification } from 'modules/common'
 import { EXCEL_PRICE_DOWNLOAD } from 'modules/endpoints'
-import { useEffect } from 'react'
+import { useCallback, useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { priceChangeActions } from 'redux/actions'
 import { IRootState } from 'redux/reducers/state'
@@ -28,7 +28,7 @@ export const HeaderPriceChangeContainer: React.FC = () => {
     } = useFetch(EXCEL_PRICE_DOWNLOAD)
 
 
-    const handleClickExcel = (event: any) => {
+    const handleClickExcel = useCallback((event: any) => {
         if (!priceChangeState.waresGroup){
             openNotification('error', 'Ошибка', 'Выберите прайс-лист')
             return false
@@ -40,15 +40,24 @@ export const HeaderPriceChangeContainer: React.FC = () => {
                 waresGroup: priceChangeState.waresGroup?.id
             },
         })
-    }
+    },[currentSupplier.id, dispatch, excelPriceDownloadPerformFetch, priceChangeState.waresGroup])
 
 
-    const disabledClick = (checked: boolean) => {
+    const handleClickAddApplication = useCallback((event: any) => {
+        if (!priceChangeState.waresGroup){
+            openNotification('error', 'Ошибка', 'Выберите прайс-лист')
+            return false
+        }
+        dispatch(priceChangeActions.setViewApplicationAdd(true))
+    },[dispatch, priceChangeState.waresGroup])
+
+
+    const disabledClick = useCallback((checked: boolean) => {
         dispatch(priceChangeActions.setWaresGroupDisabled(checked))
-    }
+    }, [dispatch])
 
 
-    const downloadExcel = (data: string) => {
+    const downloadExcel = useCallback((data: string) => {
         const blob = base64ToBlob(data, excelMimeTypes[1])
         const blobUrl = URL.createObjectURL(blob)
         const link: any = document.getElementById('priceDownloadExcel')
@@ -57,7 +66,7 @@ export const HeaderPriceChangeContainer: React.FC = () => {
         link.download = `ПрайсЛист(${priceChangeState.waresGroup?.value})_${currentSupplier.value}.xlsx`
         link.click()
         URL.revokeObjectURL(blobUrl)
-    }
+    }, [currentSupplier.value, priceChangeState.waresGroup?.value])
 
     useEffect(() => {
         const checkResult = checkFetchResponse(excelPriceDownloadResponse)
@@ -77,6 +86,7 @@ export const HeaderPriceChangeContainer: React.FC = () => {
             handleClickExcel={handleClickExcel}
             disabledClick={disabledClick}
             waresGroupDisabled={priceChangeState.waresGroupDisabled}
+            handleClickAddApplication={handleClickAddApplication}
         />
 }
 

@@ -1,10 +1,11 @@
-import { FormInstance } from 'antd'
+import { CheckboxOptionType, FormInstance } from 'antd'
 import { IPeriod, IValue } from './common'
 
 export interface IStatePriceChange {
     loading: boolean
     waresGroup: null | IValue
     waresGroupDisabled: boolean
+    viewApplicationAdd: boolean
 }
 
 export interface IHeaderPriceChangeComponent {
@@ -12,6 +13,7 @@ export interface IHeaderPriceChangeComponent {
     handleClickExcel: (e: any) => void
     disabledClick: (checked: boolean) => void
     waresGroupDisabled: boolean
+    handleClickAddApplication: (e: any) => void
 }
 
 export interface IApplicationsApi {
@@ -57,5 +59,45 @@ export interface IWaresGroupsProps {
     data: IWaresGroups[]
     rowOnClick: (record: IWaresGroups) => void
     waresGroupState: IValue | null
+}
+
+export interface IApplicationProps {
+    loading: boolean
+    visible: boolean
+    closeModal: () => void
+    data: IWaresLists[]
+    formats: CheckboxOptionType[]
+    waresGroup?: string
+}
+
+export interface IPriceWaresApi {
+    lastPrice: number
+    lastDate: string
+    newPrice: number
+    yearPrice: number
+    comment: string
+}
+
+export interface IWaresListsApi {
+    id: string
+    activity: boolean
+    name: string
+    code: string
+    producer: string
+    commonPrice: IPriceWaresApi
+}
+
+
+export interface IWaresLists {
+    id: string
+    activity: boolean
+    name: string
+    code: string
+    producer: string
+    lastPriceCommon: number
+    lastDateCommon: string
+    newPriceCommon: number
+    yearPriceCommon: number
+    commentCommon: string
 }
 

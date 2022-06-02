@@ -6,6 +6,7 @@ import './styles.css'
 import HeaderPriceChangeContainer from 'containers/services/priceChange/header'
 import { WaresGroupsContainer } from 'containers/services/priceChange/waresGroups'
 import { ApplicationsContainer } from 'containers/services/priceChange/applications'
+import { ApplicationContainer } from 'containers/services/priceChange/application'
 
 export default function PriceChangePage() {
     const loading = useSelector(
@@ -25,7 +26,7 @@ export default function PriceChangePage() {
                     {/* <InvoicesContainer />   */}
                 </Row>
             </Spin>
-            {/* <InvoiceDataModalContainer />    */}
+            <ApplicationContainer />   
         </div>
     )
 }

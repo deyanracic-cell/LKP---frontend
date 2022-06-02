@@ -3,6 +3,7 @@ import './style.css'
 import { ReactComponent as ExcelIcon } from 'icons/excel.svg'
 import { ReactComponent as ManualIcon } from 'icons/manual.svg'
 import { IHeaderPriceChangeComponent } from 'types'
+import { PlusCircleOutlined    } from '@ant-design/icons'
 
 export const HeaderPriceChangeComponent: React.FC<IHeaderPriceChangeComponent> = (
     props: IHeaderPriceChangeComponent
@@ -13,6 +14,15 @@ export const HeaderPriceChangeComponent: React.FC<IHeaderPriceChangeComponent> =
             backIcon={false}
             title="ПЕРЕОЦЕНКА"
             subTitle={[
+                <Space key="test">
+                <Tooltip title="Создать заявку на изменение цен прайса" key="add">
+                        <Button
+                            onClick={(e) => {
+                                props.handleClickAddApplication(e)
+                            }} 
+                            icon={<PlusCircleOutlined style={{color: 'var(--COLOR_GREEN_BUTTON)', fontSize: 15, verticalAlign: 'middle'}}   />}
+                        >СОЗДАТЬ</Button>
+                </Tooltip>
                 <Tooltip title="Выгрузить" key="excel">
                     <Button
                         className="button-excel"
@@ -23,7 +33,8 @@ export const HeaderPriceChangeComponent: React.FC<IHeaderPriceChangeComponent> =
                         }}
                         shape="circle"
                     ></Button>
-                </Tooltip>,
+                </Tooltip>
+                </Space>,
                 props.instruction ? (
                     <Tooltip title="Инструкция" key="manual">
                         <a

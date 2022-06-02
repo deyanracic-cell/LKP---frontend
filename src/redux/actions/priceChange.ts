@@ -5,6 +5,7 @@ export enum PRICE_CHANGE_ACTIONS {
     SET_WARES_GROUP = 'LKP/PRICE_CHANGE/SET_WARES_GROUP',
     LOADING = 'LKP/PRICE_CHANGE/LOADING',
     SET_WARESGROUP_DISABLED = 'LKP/PRICE_CHANGE/SET_WARESGROUP_DISABLED',
+    SET_VIEW_APPLICATION_ADD = 'LKP/PRICE_CHANGE/SET_VIEW_APPLICATION_ADD',
 }
 
 export const priceChangeActions = {
@@ -21,6 +22,11 @@ export const priceChangeActions = {
     setWaresGroupDisabled: (payload: boolean) =>
         ({
             type: PRICE_CHANGE_ACTIONS.SET_WARESGROUP_DISABLED,
+            payload,
+        } as const),
+    setViewApplicationAdd: (payload: boolean) =>
+        ({
+            type: PRICE_CHANGE_ACTIONS.SET_VIEW_APPLICATION_ADD,
             payload,
         } as const),
 }
