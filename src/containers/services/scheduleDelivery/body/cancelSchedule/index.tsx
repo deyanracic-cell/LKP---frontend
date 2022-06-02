@@ -63,6 +63,7 @@ export const ModalCancelScheduleDeliveryContainer: React.FC<
         if (checkResult.data === undefined) return
         setLoading(false)
         props.setVisible(false)
+        form.resetFields()
         //инициируем обновление записи в таблице заявок
         props.setSdApplicationIdUpdateTbl(checkResult.data)
     }, [cancelScheduleResponse])

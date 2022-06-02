@@ -7,6 +7,10 @@ import moment, { Moment } from 'moment'
 const { TextArea } = Input;
 
 export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (props) => {
+    const closeModal = () => {
+        props.setVisible(false) 
+        props.form.resetFields()
+    }
 
     return (
         <Modal
@@ -19,10 +23,10 @@ export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (prop
             getContainer={false}
             title="Отключение графика поставки"
             visible={props.visible}
-            onCancel={()=> props.setVisible(false)}
+            onCancel={closeModal}
             footer={
                 <Space direction="horizontal" size={2}>
-                    <Button className="red" key={'close'} onClick={()=> props.setVisible(false)}>
+                    <Button className="red" key={'close'} onClick={closeModal}>
                         <ButtonCancelWhiteIcon />
                         <span style={{ marginLeft: '10px' }}>Отмена</span>
                     </Button>
