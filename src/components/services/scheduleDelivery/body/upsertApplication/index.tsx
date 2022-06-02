@@ -605,10 +605,10 @@ export const ModalChangeApplicationForm: React.FC<
                             style={{ width: '100%' }}
                             locale={locale}
                             disabledDate={(currentDate: Moment) => {
-                                console.log(moment.locale())
+                                let ruCurrentDate = currentDate.locale('ru')
                                 let dayDelivery =
                                     props.form.getFieldValue('dayDelivery')
-                                let currentWeekDay = currentDate.format('ddd')
+                                let currentWeekDay = ruCurrentDate.format('ddd')
                                 currentWeekDay =
                                     currentWeekDay[0].toUpperCase() +
                                     currentWeekDay.slice(1)
@@ -616,7 +616,7 @@ export const ModalChangeApplicationForm: React.FC<
                                     ? !dayDelivery.includes(currentWeekDay)
                                     : false
                                 return (
-                                    currentDate < moment().startOf('day') ||
+                                    ruCurrentDate < moment().startOf('day') ||
                                     disabledWeekDay
                                 )
                             }}
