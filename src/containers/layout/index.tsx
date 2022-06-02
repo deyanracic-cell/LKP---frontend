@@ -14,7 +14,7 @@ import moment from 'moment'
 import 'moment/locale/ru';
 
 const { Content } = Layout
-moment().locale('ru')
+moment.locale('ru')
 console.log(moment.locale())
 const LayoutContainer: React.FC = () => {
     const userState = useSelector(selectUserState, shallowEqual)
