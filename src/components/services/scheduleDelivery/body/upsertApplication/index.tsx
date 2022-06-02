@@ -2,6 +2,7 @@ import 'antd/dist/antd.css'
 import '../styles.css'
 import {
     Button,
+    ConfigProvider,
     DatePicker,
     Form,
     Input,
@@ -18,6 +19,7 @@ import locale from 'antd/es/date-picker/locale/ru_RU'
 import { arrWeeksDay } from 'modules/weeksday'
 import { Fragment } from 'react'
 import moment, { Moment } from 'moment'
+import ruRU from 'antd/lib/locale-provider/ru_RU'
 
 const { Option } = Select
 const { TextArea } = Input
@@ -595,6 +597,7 @@ export const ModalChangeApplicationForm: React.FC<
                             }),
                         ]}
                     >
+                        <ConfigProvider locale={ruRU}>
                         <DatePicker
                             format="DD.MM.YYYY"
                             size="small"
@@ -615,7 +618,7 @@ export const ModalChangeApplicationForm: React.FC<
                                     disabledWeekDay
                                 )
                             }}
-                        />
+                        /></ConfigProvider>
                     </Form.Item>
                     <Form.Item
                         name="comment"
