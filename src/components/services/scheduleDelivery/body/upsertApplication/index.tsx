@@ -19,7 +19,8 @@ import locale from 'antd/es/date-picker/locale/ru_RU'
 import { arrWeeksDay } from 'modules/weeksday'
 import { Fragment } from 'react'
 import moment, { Moment } from 'moment'
-import ruRU from 'antd/lib/locale-provider/ru_RU'
+// import ruRU from 'antd/lib/locale-provider/ru_RU'
+import ruRU from 'antd/lib/locale/ru_RU';
 
 const { Option } = Select
 const { TextArea } = Input
