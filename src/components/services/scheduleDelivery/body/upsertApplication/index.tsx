@@ -16,7 +16,7 @@ import { IModalChangeApplicationFormProps } from 'types'
 import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button_ok_white.svg'
 import { ReactComponent as ButtonCancelWhiteIcon } from 'icons/button_cancel_white.svg'
 import locale from 'antd/es/date-picker/locale/ru_RU'
-import { arrWeeksDay } from 'modules/weeksday'
+import { arrWeeksDay, getWeekNumber } from 'modules/weeksday'
 import { Fragment } from 'react'
 import moment, { Moment } from 'moment'
 // import ruRU from 'antd/lib/locale-provider/ru_RU'
@@ -605,18 +605,18 @@ export const ModalChangeApplicationForm: React.FC<
                             style={{ width: '100%' }}
                             locale={locale}
                             disabledDate={(currentDate: Moment) => {
-                                let ruCurrentDate = currentDate.locale('ru')
+                                // let ruCurrentDate = currentDate.locale('ru')
                                 let dayDelivery =
-                                    props.form.getFieldValue('dayDelivery')
-                                let currentWeekDay = ruCurrentDate.format('ddd')
-                                currentWeekDay =
-                                    currentWeekDay[0].toUpperCase() +
-                                    currentWeekDay.slice(1)
+                                    props.form.getFieldValue('dayDelivery').map((i:string)=> getWeekNumber(i))
+                                let currentWeekDay = currentDate.weekday()+1
+                                // currentWeekDay =
+                                //     currentWeekDay[0].toUpperCase() +
+                                //     currentWeekDay.slice(1)
                                 let disabledWeekDay = dayDelivery
                                     ? !dayDelivery.includes(currentWeekDay)
                                     : false
                                 return (
-                                    ruCurrentDate < moment().startOf('day') ||
+                                    currentDate < moment().startOf('day') ||
                                     disabledWeekDay
                                 )
                             }}
