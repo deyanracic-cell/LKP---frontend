@@ -608,7 +608,7 @@ export const ModalChangeApplicationForm: React.FC<
                                 // let ruCurrentDate = currentDate.locale('ru')
                                 let dayDelivery =
                                     props.form.getFieldValue('dayDelivery').map((i:string)=> getWeekNumber(i))
-                                let currentWeekDay = currentDate.weekday()+1
+                                let currentWeekDay = currentDate.isoWeekday()
                                 // currentWeekDay =
                                 //     currentWeekDay[0].toUpperCase() +
                                 //     currentWeekDay.slice(1)
