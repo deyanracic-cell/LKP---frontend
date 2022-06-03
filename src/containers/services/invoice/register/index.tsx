@@ -16,6 +16,8 @@ export const RegisterContainer: React.FC = () => {
     const currentSupplier = useSelector((state: IRootState) => state.user.currentSupplier)
     const stateInvoices = useSelector((state: IRootState) => state.invoices)
     const [scroll, setScroll] = useState(undefined as number | undefined)
+    
+    const [statusFilter, setStatusFilter] = useState([] as string[])
     const {
         response: registersResponse,
         performFetch: registersPerformFetch,
@@ -66,7 +68,7 @@ export const RegisterContainer: React.FC = () => {
                 completed: element.completed,
                 numberDocuments: element.numberDocuments,
                 errors: element.errors,
-                dateStart: moment(element.dateStart, moment.ISO_8601).format('DD.MM.YYYY'),
+                dateStart: element.dateStart ? moment(element.dateStart, moment.ISO_8601).format('DD.MM.YYYY') : '',
                 percentReady: Math.round(element.completed / element.numberDocuments * 100) + '%',
                 editable: element.editable,
                 // items: element.items
@@ -75,10 +77,16 @@ export const RegisterContainer: React.FC = () => {
 
     const getTableContent = (data:IRegisterHeaderApi[]) => {
         const tableContent: IRegisterHeader[] =[]
+        let filterStatus: string[] =[]
         data.forEach((element: IRegisterHeaderApi, index) => {   
             tableContent.push(getRowData(element))
+            
+            //ЗАПОЛНЯЕМ ФИЛЬТРЫ
+            if (!filterStatus.includes(element.status)) {
+                filterStatus.push(element.status)
+            }
         })
-        return tableContent
+        return {tableContent: tableContent, filter: {status: filterStatus}}
     }
 
 
@@ -91,7 +99,9 @@ export const RegisterContainer: React.FC = () => {
             return
         }
         if (checkResult.data === undefined) return
-        dispatch(invoicesActions.setRegisters(getTableContent(checkResult.data as IRegisterHeaderApi[])))
+        const data = getTableContent(checkResult.data as IRegisterHeaderApi[])
+        dispatch(invoicesActions.setRegisters(data.tableContent))
+        setStatusFilter(data.filter.status)
         dispatch(invoicesActions.loadingRegisters(false))
         setScroll(getScrollPaginationTable('col-registers', 'register-list').scroll)
     }, [registersResponse])
@@ -129,6 +139,7 @@ export const RegisterContainer: React.FC = () => {
                     chgCollapse={chgCollapse}
                     scroll={scroll}
                     refreshTbls={refreshTbls}
+                    statusFilter={statusFilter}
                 />
     )
 }

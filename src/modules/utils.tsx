@@ -1,4 +1,4 @@
-import { Button, Input, Space } from "antd"
+import { Button, Input, Space, Spin } from "antd"
 import { SearchOutlined } from '@ant-design/icons'
 
 let searchInput: any
@@ -90,6 +90,16 @@ export const getColumnSearchProps = (dataIndex: string, title?: string) => ({
         }
     },
 })
+
+export const filterSearch = (input: any, record: any) => {
+    return record.text.toUpperCase().includes(input.toUpperCase())
+}
+
+export const filterList = (arrayValues: string[] | null, loading?: boolean) => {
+    return !loading && arrayValues
+        ? arrayValues.map((t: string) => ({ text: t, value: t }))
+        : [{ text: <Spin size="small" spinning={true}></Spin> }]
+}
 export function getScrollPaginationTable(classParent: string, idTable: string, listClassAfter?: string, idParent?: string){
     const divCom = idParent ? document.getElementById(idParent) : document.getElementsByClassName(classParent)[0]
     const divTbl = document.getElementById(idTable)
