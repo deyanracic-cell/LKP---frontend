@@ -9,7 +9,7 @@ import {
     IRegisterItemsData,
     IStateInvoices,
 } from 'types'
-import { INVOICE_INVOICE, INVOICE_REGISTER } from 'modules/endpoints'
+import { INVOICE_CHECK, INVOICE_INVOICE, INVOICE_REGISTER } from 'modules/endpoints'
 import {
     invoicesActions,
     InvoicesActionsType,
@@ -119,6 +119,10 @@ const getRegisterData = (payload: any) => {
     return api.fetch(INVOICE_REGISTER, { id: payload })
 }
 
+const checkInvoices = (registerId: string, arrInvoices: string[]) => {
+    return api.fetch(INVOICE_CHECK, {registerId: registerId}, undefined, { invoicesId: arrInvoices })
+}
+
 function* GetRegisterData(action: InvoicesActionsType) {
     try {
         yield put(invoicesActions.loadingRegister(true))
@@ -182,6 +186,23 @@ function* AddNewRegisterData(action: InvoicesActionsType) {
             )
             return
         }
+        let store: IStateInvoices = yield select(getInvoices)
+
+        const { resultCode, messages, data } = yield call(
+            checkInvoices as any,
+            store.registerData?.id,
+            newData.map((i: IRegisterItemsData)=> i.invoiceId)
+        )
+        if (resultCode === 1) {
+            openNotification(
+                'error',
+                'Ошибка при добавлении документов в реестр',
+                messages[0]
+            )
+            yield put(invoicesActions.loadingRegister(false))
+            return
+        }
+
         yield put(invoicesActions.addRegisterItem(newData))
         yield put(
             invoicesActions.setSelectedRowKeyRegisterItems(

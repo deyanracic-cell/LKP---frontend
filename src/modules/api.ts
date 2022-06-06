@@ -77,7 +77,7 @@ class Api {
         endpoint: string,
         params: { [key: string]: string } = {},
         data: any,
-        queryParams: { [key: string]: string } = {}
+        queryParams: { [key: string]: string | string[] } = {}
     ) {
         const accessToken = await jwtToken()
         const { method, uri, parameters } = this.endpoints[endpoint]
@@ -123,7 +123,7 @@ class Api {
         endpoint: string,
         parameters: { [key: string]: string } = {},
         data: any = undefined,
-        query: { [key: string]: string } = {}
+        query: { [key: string]: string | string[]} = {}
     ) {
         try {
             let response = await this._fetch(endpoint, parameters, data, query)
