@@ -251,6 +251,7 @@ export const ModalChangeApplicationForm: React.FC<
                                 placeholder="Укажите товарные группы"
                                 allowClear={true}
                                 optionFilterProp="children"
+                                disabled={props.modalEdit}
                                 filterOption={(
                                     input: string,
                                     option: { children: string } | undefined
@@ -300,6 +301,7 @@ export const ModalChangeApplicationForm: React.FC<
                                 placeholder="Укажите производителей"
                                 optionFilterProp="children"
                                 allowClear={true}
+                                disabled={props.modalEdit}
                                 filterOption={(
                                     input: string,
                                     option: { children: string } | undefined
@@ -349,6 +351,7 @@ export const ModalChangeApplicationForm: React.FC<
                                 placeholder="Укажите температурные режимы"
                                 optionFilterProp="children"
                                 allowClear={true}
+                                disabled={props.modalEdit}
                                 filterOption={(
                                     input: string,
                                     option: { children: string } | undefined

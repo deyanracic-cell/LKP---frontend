@@ -35,6 +35,7 @@ export const TabsScheduleDeliveryContainer: React.FC<
     const [sdApplicationId, setSdApplicationId] = useState('')
     const [visibleModalCancel, setVisibleModalCancel] = useState(false)
     const [rowDelete, setRowDelete] = useState({} as IScheduleTableConditionsContent)
+    const [modalEdit, setModalEdit] = useState(false)
 
 
     const dispatch = useDispatch()
@@ -43,6 +44,7 @@ export const TabsScheduleDeliveryContainer: React.FC<
         if (!props.visibleModalChg && (initialModalValue || newModalValue)) {
             dispatch(scheduleDeliveryActions.setInitialModalValue(null))
             dispatch(scheduleDeliveryActions.setNewModalValue(null))
+            setModalEdit(false)
             setSdApplicationId('')
         }
     }, [dispatch, initialModalValue, newModalValue, props.visibleModalChg])
@@ -103,6 +105,7 @@ export const TabsScheduleDeliveryContainer: React.FC<
                 deliveryDays: row.deliveryDays,
             }
             dispatch(scheduleDeliveryActions.setInitialModalValue(data))
+            setModalEdit(true)
             props.setVisibleModalChg(true)
             props.setTitle('Редактирование условий поставки')
         },
@@ -206,6 +209,7 @@ export const TabsScheduleDeliveryContainer: React.FC<
                         }
                         setSdApplicationId={setSdApplicationId}
                         setNeedSetDefaultParams={props.setNeedSetDefaultParams}
+                        setModalEdit={setModalEdit}
                     />
                 </div>
             </TabPane>
@@ -220,6 +224,7 @@ export const TabsScheduleDeliveryContainer: React.FC<
                 sdApplicationId={sdApplicationId}
                 needSetDefaultParams={props.needSetDefaultParams}
                 setNeedSetDefaultParams={props.setNeedSetDefaultParams}
+                modalEdit={modalEdit}
             />
             <ModalCancelScheduleDeliveryContainer
                 visible={visibleModalCancel}

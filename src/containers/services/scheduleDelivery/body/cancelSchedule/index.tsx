@@ -65,7 +65,7 @@ export const ModalCancelScheduleDeliveryContainer: React.FC<
         props.setVisible(false)
         form.resetFields()
         //инициируем обновление записи в таблице заявок
-        props.setSdApplicationIdUpdateTbl(checkResult.data)
+        props.setSdApplicationIdUpdateTbl(checkResult.data.id)
     }, [cancelScheduleResponse])
 
     return (

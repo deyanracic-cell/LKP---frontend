@@ -389,6 +389,7 @@ export interface IScheduleApplicationContainerProps {
     setSdApplicationIdUpdateTbl: (sdApplicationId: string) => void
     setSdApplicationId: (sdApplicationId: string) => void
     setNeedSetDefaultParams: (needSetDefaultParams: boolean) => void
+    setModalEdit: (modalEdit: boolean) => void
 }
 
 export interface IModalChangeApplicationContainerProps {
@@ -402,6 +403,7 @@ export interface IModalChangeApplicationContainerProps {
     sdApplicationId: string
     needSetDefaultParams: boolean
     setNeedSetDefaultParams: (needSetDefaultParams: boolean) => void
+    modalEdit: boolean
 }
 
 export interface IModalChangeApplicationFormProps {
@@ -427,6 +429,7 @@ export interface IModalChangeApplicationFormProps {
     handleAddClick: (name: string, number: string) => void
     handleRemoveClick: (name: string) => void
     handleInputChange: (e: any, index: number) => void
+    modalEdit: boolean
 }
 
 export interface IScheduleInitialModalContent {
