@@ -42,6 +42,7 @@ export interface IPageHeaderScheduleDeliveryForm {
     handleClickExcel: (e: any) => void
     activeTab: string
     instruction: string | null
+    handleClickAddConditions: (e: any) => void
 }
 
 export interface IPageHeaderScheduleDeliveryContainerProps {
@@ -55,6 +56,7 @@ export interface IPageHeaderScheduleDeliveryContainerProps {
     stateSchedule: IScheduleDelivery
     stateCommon: ICommon
     activeTab: string
+    handleClickAddConditions: (event: any) => void
 }
 
 export interface IParamsScheduleDeliveryContainerProps {
@@ -80,6 +82,12 @@ export interface ITabsScheduleDeliveryContainerProps {
     stateSchedule: IScheduleDelivery
     activeTab: string
     setActiveTab: (activeTab: string) => void
+    title: string
+    setTitle: (title: string) => void
+    needSetDefaultParams: boolean
+    setNeedSetDefaultParams: (i: boolean) => void
+    visibleModalChg: boolean
+    setVisibleModalChg: (i: boolean) => void
 }
 
 export interface IParamsScheduleDeliveryFormProps {
@@ -156,7 +164,9 @@ export interface ITableScheduleCondContainerProps {
     stateSchedule: IScheduleDelivery
     editScheduleDelivery: (
         row: IScheduleTableConditionsContent,
-        isCommon: boolean
+    ) => void
+    cancelScheduleDelivery: (
+        row: IScheduleTableConditionsContent,
     ) => void
 }
 
@@ -175,7 +185,9 @@ export interface ITableScheduleConditionsFormProps {
     loading: boolean
     editScheduleDelivery: (
         row: IScheduleTableConditionsContent,
-        isCommon: boolean
+    ) => void
+    cancelScheduleDelivery: (
+        row: IScheduleTableConditionsContent,
     ) => void
     scroll: number
     tableConditionsFilters: ITableScheduleConditionsFilters
@@ -227,7 +239,7 @@ export interface IScheduleTableConditionsContentApi {
     sending: IValue
     tempMode: IValue[]
     dateFrom: string
-    isCommon: boolean
+    dateTo: string
     deliveryDays: IScheduleDeliveryDays[]
 }
 
@@ -251,8 +263,9 @@ export interface IScheduleTableConditionsContent {
     arrObjCities: IValue[]
     arrObjFormats: IValue[]
     storeList: IAvailableStores[]
-    isCommon: boolean
     deliveryDays: IScheduleDeliveryDays[]
+    dateFromTo: string
+    rowClass: string
 }
 
 export enum PeriodsSchedule {
@@ -346,8 +359,6 @@ export interface ITableScheduleAppProps {
     spinDate: boolean
     spinStatus: boolean
     spinFrom: boolean
-    openNotCommon: () => void
-    openCommon: () => void
     scheduleApplicationEditData: (
         sdApplicationId: string,
         applicationNumber: number,
@@ -361,6 +372,8 @@ export interface ITableScheduleAppProps {
     sendSheduleApplication: (sdApplicationId: string) => void
     setNeedApprovalSupplier: (needApprovalSupplier: boolean) => void
     deleteSheduleApplication: (sdApplicationId: string) => void
+    pageSize: number
+    setPageSize: (pageSize: number) => void
 }
 
 export interface IScheduleApplicationContainerProps {
@@ -370,19 +383,18 @@ export interface IScheduleApplicationContainerProps {
     stateSchedule: IScheduleDelivery
     visibleModalChg: boolean
     setVisibleModalChg: (visible: boolean) => void
-    setCommonModalMode: (visible: boolean) => void
     setTitle: (data: string) => void
     sendSheduleApplication: (sdApplicationId: string) => void
     sdApplicationIdUpdateTbl: string
     setSdApplicationIdUpdateTbl: (sdApplicationId: string) => void
     setSdApplicationId: (sdApplicationId: string) => void
     setNeedSetDefaultParams: (needSetDefaultParams: boolean) => void
+    setModalEdit: (modalEdit: boolean) => void
 }
 
 export interface IModalChangeApplicationContainerProps {
     visible: boolean
     setVisible: (visible: boolean) => void
-    commonModalMode: boolean
     stateSchedule: IScheduleDelivery
     currentSupplier: ISupplier
     title: string
@@ -391,6 +403,7 @@ export interface IModalChangeApplicationContainerProps {
     sdApplicationId: string
     needSetDefaultParams: boolean
     setNeedSetDefaultParams: (needSetDefaultParams: boolean) => void
+    modalEdit: boolean
 }
 
 export interface IModalChangeApplicationFormProps {
@@ -407,7 +420,6 @@ export interface IModalChangeApplicationFormProps {
     citiesParamsValue: any
     setCitiesParamsValue: (value: any) => void
     filterStores: IAvailableStores[]
-    commanModalMode: boolean
     sending: IValue[]
     formChange: boolean
     setFormChange: (visible: boolean) => void
@@ -417,6 +429,7 @@ export interface IModalChangeApplicationFormProps {
     handleAddClick: (name: string, number: string) => void
     handleRemoveClick: (name: string) => void
     handleInputChange: (e: any, index: number) => void
+    modalEdit: boolean
 }
 
 export interface IScheduleInitialModalContent {
@@ -457,7 +470,6 @@ export interface IScheduleApplicationAddApi {
     supplierCode: string
     sdApplicationId: string
     userUuid: string | null
-    isCommon: boolean
 }
 
 export interface IScheduleApplicationSendApi {
@@ -481,6 +493,7 @@ export interface IScheduleApplicationDataApi {
     oldData: IScheduleTableConditionsContentApi
     newData: IScheduleTableConditionsContentApi
     sdApplicationId: string
+    isApplicationAddDelete: boolean
 }
 
 export interface IModalInfoApplicationProps {
@@ -516,7 +529,6 @@ export interface IScheduleTableApplicationInfo {
     sending: JSX.Element
     tempMode: JSX.Element
     deliveryDays: JSX.Element
-    isCommon: boolean
 }
 
 export interface IApplicationsInfoFormProps {
@@ -537,5 +549,31 @@ export interface IApplicationDataChgApprovalApi {
     sdApplicationId: string
     approval: boolean
     comment: string
+    userUuid: string | null
+}
+
+export interface ICancelScheduleCondContainerProps {
+    visible: boolean
+    setVisible: (visible: boolean) => void
+    rowDelete: IScheduleTableConditionsContent
+    setSdApplicationIdUpdateTbl: (id: string) => void
+}
+
+export interface ICancelScheduleProps {
+    visible: boolean
+    setVisible: (visible: boolean) => void
+    form: FormInstance<any>
+    loading: boolean
+    applyParameters: () => void
+}
+
+export interface IScheduleCancelApi {
+    dateFrom: string
+    comment: string
+    storeList: string
+    waresGroups: string
+    producers: string
+    tempMode: string
+    supplierCode: string
     userUuid: string | null
 }

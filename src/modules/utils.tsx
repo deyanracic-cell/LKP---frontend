@@ -1,4 +1,4 @@
-import { Button, Input, Space } from "antd"
+import { Button, Input, Space, Spin } from "antd"
 import { SearchOutlined } from '@ant-design/icons'
 
 let searchInput: any
@@ -90,7 +90,17 @@ export const getColumnSearchProps = (dataIndex: string, title?: string) => ({
         }
     },
 })
-export function getScrollPaginationTable(classParent: string, idTable: string, classAfter?: string, idParent?: string){
+
+export const filterSearch = (input: any, record: any) => {
+    return record.text.toUpperCase().includes(input.toUpperCase())
+}
+
+export const filterList = (arrayValues: string[] | null, loading?: boolean) => {
+    return !loading && arrayValues
+        ? arrayValues.map((t: string) => ({ text: t, value: t }))
+        : [{ text: <Spin size="small" spinning={true}></Spin> }]
+}
+export function getScrollPaginationTable(classParent: string, idTable: string, listClassAfter?: string, idParent?: string){
     const divCom = idParent ? document.getElementById(idParent) : document.getElementsByClassName(classParent)[0]
     const divTbl = document.getElementById(idTable)
     let yTblHead = 0
@@ -101,7 +111,7 @@ export function getScrollPaginationTable(classParent: string, idTable: string, c
     let divTr
     let pagination 
     let heightScroll
-    if (divCom) {
+    if (divCom && divCom.getBoundingClientRect().bottom>0) {
         yDivComm = divCom.getBoundingClientRect().bottom
         if (divTbl) {
             yTblHead = divTbl
@@ -117,11 +127,13 @@ export function getScrollPaginationTable(classParent: string, idTable: string, c
         if (divSummary){
             yDivSummary= divSummary.getBoundingClientRect().height 
         }
-        if (classAfter){
-            const divAfter= divCom.getElementsByClassName(classAfter)[0]
-            if (divAfter){
-                yDivAfter= divAfter.getBoundingClientRect().height 
-            }
+        if (listClassAfter){
+            listClassAfter.split('/').forEach((value: string)=>{
+                let divAfter= divCom.getElementsByClassName(value)[0]
+                if (divAfter){
+                    yDivAfter += divAfter.getBoundingClientRect().height 
+                }
+            })
         }
         heightScroll = yDivComm - yTblHead - yDivPag-yDivAfter-yDivSummary
         // setScroll(heightScroll)

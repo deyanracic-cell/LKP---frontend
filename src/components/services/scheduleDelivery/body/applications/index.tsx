@@ -44,7 +44,7 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (props
                             className="range-picker"
                             format="DD.MM.YYYY"
                             size="small"
-                            style={{width: '90%'}}
+                            style={{width: '89%'}}
                             locale={locale}
                             allowClear={false}
                             onChange={props.datePickerOnChangeHandler}
@@ -59,7 +59,7 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (props
             {
                 title: <Fragment>
                         <Select
-                            style={{ width: "90%" }}
+                            style={{ width: "89%" }}
                             placeholder="Статус"
                             size="small"
                             defaultValue={props.statusParamsValue}
@@ -82,7 +82,7 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (props
             {
                 title: <Fragment>
                         <Select
-                            style={{ width: "90%" }}
+                            style={{ width: "89%" }}
                             placeholder="Кем создано"
                             size="small"
                             defaultValue={props.fromParamsValue}
@@ -100,12 +100,20 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (props
                 align: 'left',
             },
             {
-                title: 'Комментарий',
+                title: 'Комментарий к заявке',
                 dataIndex: 'comment',
                 key: 'comment',
                 align: 'left',
                 sorter: (a:IScheduleTableApplication, b:IScheduleTableApplication) =>a.comment.localeCompare(b.comment),
                 ...getColumnSearchProps('comment', 'по комментарию'),
+            },
+            {
+                title: 'Комментарий при согласовании',
+                dataIndex: 'commentStatus',
+                key: 'commentStatus',
+                align: 'left',
+                sorter: (a:IScheduleTableApplication, b:IScheduleTableApplication) =>a.commentStatus.localeCompare(b.commentStatus),
+                ...getColumnSearchProps('commentStatus', 'по причинам отклонения'),
             },
             {
                 title: '',
@@ -199,28 +207,22 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (props
         <ConfigProvider locale={ruRU}>
             <Table
                 id="application-table"
+                class="application-table"
                 loading={props.loading}
                 //@ts-ignore
                 columns={columns}
                 dataSource={props.tableContent}
-                sticky={true}
+                // sticky={true}
                 bordered
-                pagination={false}
-                summary={pageData => (
-                    <Table.Summary fixed='bottom'>
-                    <Table.Summary.Row>
-                        <Table.Summary.Cell index={0} colSpan={2}>
-                        </Table.Summary.Cell>
-                        <Table.Summary.Cell index={2} colSpan={4} >
-                            <Row justify="end" align="middle">
-                                <Col>
-                                    <Button onClick={props.openCommon} className="green">Изменить общие правила</Button>
-                                    <Button style={{marginLeft: '8px'}} onClick={props.openNotCommon} className="primary">Добавить заявку по индивидуальному графику</Button></Col>
-                            </Row>
-                        </Table.Summary.Cell>
-                    </Table.Summary.Row>
-                    </Table.Summary>
-                )}
+                size="small"
+                pagination={{
+                    position: ['bottomRight'],
+                    responsive: true,
+                    hideOnSinglePage: true,
+                    onShowSizeChange: (current, size)=> props.setPageSize(size),
+                    pageSize: props.pageSize,
+                    size:"small"
+                }}
             />
         </ConfigProvider>
     )

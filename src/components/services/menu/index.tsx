@@ -15,20 +15,18 @@ export const ServicesMenu: React.FC<IMenu> = (props: IMenu) => {
                     selectedKeys={[props.selectedKeys]}
                     mode="inline"
                     theme="light"
-                >
-                    {menuItems.map(({ key, link, title, icon }) => (
-                        <Menu.Item
-                            key={key}
-                            icon={React.createElement(icon, {className:  ['main', 'schedule-delivery'].includes(key) ? 'iconMenu iconMenuAnt': 'iconMenu'})}
-                        >
-                            <NavLink to={link} 
-                            isActive={() => locationPath === link}
-                            >
-                                {title}{locationPath === link ? (<i className="ant-menu-submenu-arrow"></i>) : ('')}
-                            </NavLink>
-                        </Menu.Item>
+                    items={menuItems.map(({ key, link, title, icon }) => (
+                        {
+                            label: (<NavLink to={link} 
+                                isActive={() => locationPath === link}
+                                >
+                                    {title}{locationPath === link ? (<i className="ant-menu-submenu-arrow"></i>) : ('')}
+                                </NavLink>),
+                            key:key,
+                            icon: React.createElement(icon, {className:  ['main', 'schedule-delivery'].includes(key) ? 'iconMenu iconMenuAnt': 'iconMenu'})
+                        }
                     ))}
-                </Menu>
+                />
         </div>
     )
 }

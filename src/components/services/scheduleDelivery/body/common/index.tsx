@@ -42,9 +42,9 @@ export const TableScheduleForm: React.FC<ITableScheduleFormProps> = (props) => {
                 size={'small'}
                 scroll={{ x: 'max-content' }}
                 rowClassName={(record, index) =>
-                    index % 2 === 0
-                        ? 'table-row-light schedule-tr'
-                        : 'table-row-dark schedule-tr'
+                    'schedule-tr ' +( index % 2 === 0
+                        ? 'table-row-light'
+                        : 'table-row-dark')
                 }
                 sticky={true}
             />

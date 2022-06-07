@@ -21,11 +21,15 @@ export const HeaderLogin: React.FC<ILoginProps> = (props) => {
     }
 
     const supplierList = (
-        <Menu onClick={supplierOnClick}>
-            {props.user.suppliers.map(({ id, value }) => (
-                <Menu.Item key={id}>{value}</Menu.Item>
-            ))}
-        </Menu>
+        <Menu 
+        onClick={supplierOnClick}        
+        items={props.user.suppliers.map(({ id, value }) => (
+            {
+                label: value,
+                key:id
+            }
+        ))}        
+        />
     )
 
     return (

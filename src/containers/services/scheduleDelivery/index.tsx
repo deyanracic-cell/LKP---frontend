@@ -38,6 +38,18 @@ export const ScheduleDeliveryContainer: React.FC = () => {
         )
     }, [formatsParamsValue, citiesParamsValue, dispatch])
 
+    
+    const [title, setTitle] = useState('')
+    const [needSetDefaultParams, setNeedSetDefaultParams] = useState(false)
+    const [visibleModalChg, setVisibleModalChg] = useState(false)
+
+    const handleClickAddConditions = (event: any) => {
+        setNeedSetDefaultParams(true)
+        setVisibleModalChg(true)
+        setTitle('Добавить график поставки на индивидуальных условиях')
+    }
+    
+
     return (
         <div id="div-common" className="div-table">
             <Spin size="large" spinning={stateSchedule.loading}>
@@ -51,6 +63,7 @@ export const ScheduleDeliveryContainer: React.FC = () => {
                     stateSchedule={stateSchedule}
                     stateCommon={stateCommon}
                     activeTab={activeTab}
+                    handleClickAddConditions={handleClickAddConditions}
                 />
                 <ParamsScheduleDeliveryContainer
                     parametersVisible={parametersVisible}
@@ -74,6 +87,13 @@ export const ScheduleDeliveryContainer: React.FC = () => {
                     stateSchedule={stateSchedule}
                     setActiveTab={setActiveTab}
                     activeTab={activeTab}
+                    title={title}
+                    setTitle={setTitle}
+                    needSetDefaultParams={needSetDefaultParams}
+                    setNeedSetDefaultParams={setNeedSetDefaultParams}
+                    visibleModalChg={visibleModalChg}
+                    setVisibleModalChg={setVisibleModalChg}
+
                 />
             </Spin>
         </div>

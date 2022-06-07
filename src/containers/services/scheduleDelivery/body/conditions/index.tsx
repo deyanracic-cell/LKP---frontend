@@ -70,7 +70,7 @@ export const TableScheduleConditionsContainer: React.FC<
             const checkStores =
                 stateCommon.checkStores.length !==
                 stateCommon.availableStores.length
-                    ? stateCommon.checkStores.map((param) => param.id).join(',')
+                    ? stateCommon.checkStores.map((param: IValue) => param.id).join(',')
                     : 'None'
             scheduleConditionsPerformFetch({
                 parameters: {
@@ -171,8 +171,9 @@ export const TableScheduleConditionsContainer: React.FC<
                 arrObjCities: arrObjCities,
                 arrObjFormats: arrObjFormats,
                 storeList: element.storeList,
-                isCommon: element.isCommon,
                 deliveryDays: element.deliveryDays ? element.deliveryDays : [],
+                dateFromTo: element.dateFrom ? 'с '+element.dateFrom : element.dateTo ? 'по '+element.dateTo : '',
+                rowClass: element.dateFrom !== '' ? 'newCondition' : ''
             })
         })
         return {
@@ -208,6 +209,7 @@ export const TableScheduleConditionsContainer: React.FC<
             tableContent={tableConditionsContent}
             loading={loadingConditions}
             editScheduleDelivery={props.editScheduleDelivery}
+            cancelScheduleDelivery={props.cancelScheduleDelivery}
             scroll={scroll}
             tableConditionsFilters={tableConditionsFilters}
         />

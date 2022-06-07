@@ -50,7 +50,7 @@ export const TableSupplierContainer: React.FC = () => {
     const [batchParameters, setActionBatchParameters] = useState(
         defaultBatchParameters()
     )
-    const [batchParameter, setBatchParameter] = useState('')
+    const [, setBatchParameter] = useState('')
     const [rowProps, setRowProps] = useState({} as IUndersupplyTableItem)
 
     const [actionComposition, setActionComposition] = useState([] as string[])
@@ -218,7 +218,7 @@ export const TableSupplierContainer: React.FC = () => {
         }
 
         const heightScroll = yDivComm - tHeaderBottom - yDivPag - 5
-        const page = Math.floor(heightScroll / 59)
+        const page = Math.floor(heightScroll / 49)
         setPageSize(page)
         setScroll(heightScroll)
         return { pageSize: page, scroll: heightScroll }

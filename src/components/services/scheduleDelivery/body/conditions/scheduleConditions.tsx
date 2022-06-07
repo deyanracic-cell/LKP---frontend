@@ -1,7 +1,7 @@
 import 'antd/dist/antd.css'
 import '../styles.css'
 import './stylesConditions.css'
-import { Button, Spin, Table, Tag, Tooltip } from 'antd'
+import { Button, Pagination, Space, Spin, Table, Tag, Tooltip } from 'antd'
 import {
     IValue,
     IScheduleTableConditionsContent,
@@ -13,18 +13,12 @@ import { ConfigProvider } from 'antd'
 import { Fragment } from 'react'
 import { EditOutlined } from '@ant-design/icons'
 import { COLOR_GREEN_BUTTON } from 'const/constants'
+import { ReactComponent as CanselIcon } from 'icons/cancel.svg'
+import { filterSearch } from 'modules/utils'
 
 export const TableScheduleConditions: React.FC<
     ITableScheduleConditionsFormProps
 > = (props) => {
-    const sharedOnCell = (record: IScheduleTableConditionsContent) => {
-        if (record.isCommon) {
-            return { colSpan: 0 }
-        }
-    }
-    const filterSearch = (input: any, record: any) => {
-        return record.text.toUpperCase().includes(input.toUpperCase())
-    }
     const filterList = (arrayValues: string[] | null) => {
         return !props.loading && arrayValues
             ? arrayValues.map((t: string) => ({ text: t, value: t }))
@@ -33,9 +27,17 @@ export const TableScheduleConditions: React.FC<
     function getColumns() {
         const commonColumns = [
             {
+                title: 'Период действия',
+                dataIndex: 'dateFromTo',
+                className: 'min-width',
+                key: 'dateFromTo',
+                align: 'left',
+                fixed: 'left',
+            },
+            {
                 title: 'Формат магазина',
                 dataIndex: 'arrFormats',
-                className:'min-width',
+                className: 'min-width',
                 key: 'arrFormats',
                 align: 'left',
                 fixed: 'left',
@@ -44,31 +46,27 @@ export const TableScheduleConditions: React.FC<
                     arrFormats: string[],
                     record: IScheduleTableConditionsContent
                 ) => {
-                    return record.isCommon ? (
-                        <span style={{ textAlign: 'center' }}>ОБЩИЕ УСЛОВИЯ ПОСТАВКИ</span>
-                    ) : (
-                        <span>
+                    return <span>
                             {arrFormats.map((i: string) => (
                                 <span key={i}>
                                     {i} <br />
                                 </span>
                             ))}
                         </span>
-                    )
                 },
-                onCell: (record: IScheduleTableConditionsContent) => ({
-                    colSpan: record.isCommon ? 4 : 1,
-                }),
-                filters: filterList(props.tableConditionsFilters.format),             
+                filters: filterList(props.tableConditionsFilters.format),
                 filterSearch: (input: any, record: any) =>
-                    filterSearch(input, record),   
-                onFilter: (value: string, record: IScheduleTableConditionsContent) => record.arrFormats.indexOf(value) !== -1,
+                    filterSearch(input, record),
+                onFilter: (
+                    value: string,
+                    record: IScheduleTableConditionsContent
+                ) => record.arrFormats.indexOf(value) !== -1,
             },
             {
                 title: 'Регион',
                 dataIndex: 'arrRegions',
                 key: 'arrRegions',
-                className:'min-width',
+                className: 'min-width',
                 align: 'left',
                 fixed: 'left',
                 // width: 100,
@@ -83,16 +81,18 @@ export const TableScheduleConditions: React.FC<
                         </span>
                     )
                 },
-                onCell: sharedOnCell,
-                filters: filterList(props.tableConditionsFilters.region),                
+                filters: filterList(props.tableConditionsFilters.region),
                 filterSearch: (input: any, record: any) =>
-                    filterSearch(input, record),                
-                onFilter: (value: string, record: IScheduleTableConditionsContent) => record.arrRegions.indexOf(value) !== -1,
+                    filterSearch(input, record),
+                onFilter: (
+                    value: string,
+                    record: IScheduleTableConditionsContent
+                ) => record.arrRegions.indexOf(value) !== -1,
             },
             {
                 title: 'Город',
                 dataIndex: 'arrCities',
-                className:'min-width',
+                className: 'min-width',
                 key: 'arrCities',
                 align: 'left',
                 fixed: 'left',
@@ -108,17 +108,19 @@ export const TableScheduleConditions: React.FC<
                         </span>
                     )
                 },
-                onCell: sharedOnCell,
-                filters: filterList(props.tableConditionsFilters.city),              
+                filters: filterList(props.tableConditionsFilters.city),
                 filterSearch: (input: any, record: any) =>
-                    filterSearch(input, record),                  
-                onFilter: (value: string, record: IScheduleTableConditionsContent) => record.arrCities.indexOf(value) !== -1,
+                    filterSearch(input, record),
+                onFilter: (
+                    value: string,
+                    record: IScheduleTableConditionsContent
+                ) => record.arrCities.indexOf(value) !== -1,
             },
             {
                 title: 'Магазин',
                 dataIndex: 'arrStores',
                 key: 'arrStores',
-                className:'min-width',
+                className: 'min-width',
                 align: 'left',
                 fixed: 'left',
                 // width: 350,
@@ -133,19 +135,20 @@ export const TableScheduleConditions: React.FC<
                         </span>
                     )
                 },
-                onCell: sharedOnCell,
-                filters: filterList(props.tableConditionsFilters.store),             
+                filters: filterList(props.tableConditionsFilters.store),
                 filterSearch: (input: any, record: any) =>
-                    filterSearch(input, record),                   
-                onFilter: (value: string, record: IScheduleTableConditionsContent) => record.arrStores.indexOf(value) !== -1,
+                    filterSearch(input, record),
+                onFilter: (
+                    value: string,
+                    record: IScheduleTableConditionsContent
+                ) => record.arrStores.indexOf(value) !== -1,
             },
             {
-                title: 'Товарная группа',
+                title: 'Товарные группы',
                 dataIndex: 'waresGroups',
                 key: 'waresGroups',
-                className:'min-width',
+                className: 'min-width',
                 align: 'left',
-                // fixed: 'left',
                 width: 200,
                 render: (waresGroups: IValue[]) => {
                     return (
@@ -161,20 +164,21 @@ export const TableScheduleConditions: React.FC<
                         </span>
                     )
                 },
-                filters: filterList(props.tableConditionsFilters.waresGroup),              
+                filters: filterList(props.tableConditionsFilters.waresGroup),
                 filterSearch: (input: any, record: any) =>
-                    filterSearch(input, record),                  
-                onFilter: (value: string, record: IScheduleTableConditionsContent) => record.valueWaresGroups.indexOf(value) !== -1,
-                // onCell: sharedOnCell,
+                    filterSearch(input, record),
+                onFilter: (
+                    value: string,
+                    record: IScheduleTableConditionsContent
+                ) => record.valueWaresGroups.indexOf(value) !== -1,
             },
             {
                 title: <span>&deg;Т режим</span>,
                 dataIndex: 'tempMode',
                 key: 'tempMode',
-                className:'min-width',
+                className: 'min-width',
                 align: 'left',
                 width: 100,
-                //@ts-ignore
                 render: (tempMode: IValue[]) => {
                     return (
                         <span>
@@ -186,16 +190,14 @@ export const TableScheduleConditions: React.FC<
                         </span>
                     )
                 },
-                // onCell: sharedOnCell,
             },
             {
                 title: 'Производитель',
                 dataIndex: 'producers',
                 key: 'producers',
-                className:'min-width',
+                className: 'min-width',
                 align: 'left',
                 width: 160,
-                //@ts-ignore
                 render: (producers: IValue[]) => {
                     return (
                         <span>
@@ -207,30 +209,34 @@ export const TableScheduleConditions: React.FC<
                         </span>
                     )
                 },
-                filters: filterList(props.tableConditionsFilters.producer),                
+                filters: filterList(props.tableConditionsFilters.producer),
                 filterSearch: (input: any, record: any) =>
-                    filterSearch(input, record),                
-                onFilter: (value: string, record: IScheduleTableConditionsContent) => record.valueProducers.indexOf(value) !== -1,
+                    filterSearch(input, record),
+                onFilter: (
+                    value: string,
+                    record: IScheduleTableConditionsContent
+                ) => record.valueProducers.indexOf(value) !== -1,
             },
             {
                 title: 'Способ отправки',
                 dataIndex: 'sendingValue',
                 key: 'sendingValue',
-                className:'min-width',
+                className: 'min-width',
                 align: 'left',
-                // width: 100,
-                //@ts-ignore
-                sorter: (a, b) => a.sendingValue.localeCompare(b.sendingValue),
-                filters: filterList(props.tableConditionsFilters.sending),                
+                sorter: (a: IScheduleTableConditionsContent, b: IScheduleTableConditionsContent) => a.sendingValue.localeCompare(b.sendingValue),
+                filters: filterList(props.tableConditionsFilters.sending),
                 filterSearch: (input: any, record: any) =>
-                    filterSearch(input, record),                
-                onFilter: (value: string, record: IScheduleTableConditionsContent) => record.sendingValue === value,
+                    filterSearch(input, record),
+                onFilter: (
+                    value: string,
+                    record: IScheduleTableConditionsContent
+                ) => record.sendingValue === value,
             },
             {
                 title: 'Периодичность поставки',
                 dataIndex: 'periodicityString',
                 key: 'periodicityString',
-                className:'min-width',
+                className: 'min-width',
                 align: 'left',
                 width: 140,
             },
@@ -242,7 +248,7 @@ export const TableScheduleConditions: React.FC<
                 ),
                 dataIndex: 'deliveryDays',
                 key: 'deliveryDays',
-                className:'min-width',
+                className: 'min-width',
                 align: 'left',
                 width: 130,
                 render: (deliveryDays: IScheduleDeliveryDays[]) => {
@@ -261,7 +267,7 @@ export const TableScheduleConditions: React.FC<
                 title: 'Время заказа, до',
                 dataIndex: 'timeOrder',
                 key: 'timeOrder',
-                className:'min-width',
+                className: 'min-width',
                 align: 'left',
                 width: 100,
             },
@@ -289,27 +295,44 @@ export const TableScheduleConditions: React.FC<
                 ) => {
                     return (
                         <Fragment>
-                            <Tooltip
-                                title="Редактировать условия поставки"
-                                key={record.key}
-                            >
-                                <Button
-                                    className="button-action"
-                                    icon={<EditOutlined />}
-                                    style={{
-                                        backgroundColor: COLOR_GREEN_BUTTON,
-                                        color: 'white',
-                                    }}
-                                    // ghost={true}
-                                    shape="circle"
-                                    onClick={() => {
-                                        props.editScheduleDelivery(
-                                            record,
-                                            record.isCommon
-                                        )
-                                    }}
-                                />
-                            </Tooltip>
+                            <Space>
+                                <Tooltip
+                                    title="Редактировать условия поставки"
+                                    key={record.key}
+                                >
+                                    <Button
+                                        className="button-action"
+                                        icon={<EditOutlined />}
+                                        style={{
+                                            backgroundColor: COLOR_GREEN_BUTTON,
+                                            color: 'white',
+                                        }}
+                                        // ghost={true}
+                                        shape="circle"
+                                        onClick={() => {
+                                            props.editScheduleDelivery(record)
+                                        }}
+                                    />
+                                </Tooltip>
+                                <Tooltip
+                                    title="Отключить условия поставки"
+                                    key={record.key}
+                                >
+                                    <Button
+                                        className="button-action"
+                                        icon={<CanselIcon />}
+                                        style={{
+                                            backgroundColor: '#828282',
+                                            color: 'white',
+                                        }}
+                                        // ghost={true}
+                                        shape="circle"
+                                        onClick={() => {
+                                            props.cancelScheduleDelivery(record)
+                                        }}
+                                    />
+                                </Tooltip>
+                            </Space>
                         </Fragment>
                     )
                 },
@@ -328,7 +351,6 @@ export const TableScheduleConditions: React.FC<
                 loading={props.loading}
                 //@ts-ignore
                 columns={columns}
-                //@ts-ignore
                 dataSource={props.tableContent}
                 bordered
                 size={'small'}
@@ -340,7 +362,8 @@ export const TableScheduleConditions: React.FC<
                 }}
                 scroll={{ x: 'max-content', y: props.scroll }}
                 rowClassName={(record, index) =>
-                    index % 2 === 0 ? 'table-row-light' : 'table-row-dark'
+                    record.rowClass +
+                    (index % 2 === 0 ? ' table-row-light' : ' table-row-dark')
                 }
                 sticky={true}
             />

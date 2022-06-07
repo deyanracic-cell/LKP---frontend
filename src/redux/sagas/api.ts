@@ -7,7 +7,7 @@ export function* onApiLoad({ payload, type }: any) {
         .replace(API_ACTIONS.FETCH_START, '')
         .toLowerCase()
     try {
-        const response = yield api.fetch(
+        const response: { messages: string; data: any; resultCode: number }  = yield api.fetch(
             actionType,
             payload.parameters,
             payload.data,
