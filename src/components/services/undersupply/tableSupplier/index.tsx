@@ -9,15 +9,12 @@ import { ReactComponent as QuestionIcon } from 'icons/question.svg'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { ConfigProvider } from 'antd'
 import { uuidv4 } from 'modules/undersupply'
-import { getColumnSearchProps, noWrapTitle } from 'modules/utils'
+import { filterSearch, getColumnSearchProps, noWrapTitle } from 'modules/utils'
 import { COLOR_GREEN_BUTTON } from 'const/constants'
 
 export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
     props
 ) => {
-    const filterSearch = (input: any, record: any) => {
-        return record.text.toUpperCase().includes(input.toUpperCase())
-    }
     const filterList = (arrayValues: IValue[]) => {
         return arrayValues
             ? arrayValues.map((t: IValue) => ({ text: t.value, value: t.id }))

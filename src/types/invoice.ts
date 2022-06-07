@@ -125,6 +125,7 @@ export interface IRegistersProps {
     chgCollapse: () => void
     scroll: number | undefined
     refreshTbls: () => void
+    statusFilter: string[]
 }
 
 export type IRegisterInfoFormProps = {

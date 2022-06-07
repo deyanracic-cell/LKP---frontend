@@ -50,7 +50,7 @@ export const TableSupplierContainer: React.FC = () => {
     const [batchParameters, setActionBatchParameters] = useState(
         defaultBatchParameters()
     )
-    const [batchParameter, setBatchParameter] = useState('')
+    const [, setBatchParameter] = useState('')
     const [rowProps, setRowProps] = useState({} as IUndersupplyTableItem)
 
     const [actionComposition, setActionComposition] = useState([] as string[])

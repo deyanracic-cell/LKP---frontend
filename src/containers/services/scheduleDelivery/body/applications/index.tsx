@@ -84,9 +84,8 @@ export const ScheduleApplicationContainer: React.FC<
     const [approval, setApproval] = useState(false)
     const [loadingChangeApproval, setLoadingChangeApproval] = useState(false)
     const [form] = Form.useForm()
-
-    const [scroll, setScroll] = useState(10)
     const [pageSize, setPageSize] = useState(10)
+    const [isApplicationAddDelete, setIsApplicationAddDelete] = useState(false)
 
     const {
         response: scheduleApplicationsResponse,
@@ -353,6 +352,7 @@ export const ScheduleApplicationContainer: React.FC<
         if (checkResult.data === undefined) return
         const result = checkResult.data as IScheduleApplicationDataApi
         if (Object.keys(result.oldData).length) {
+            props.setModalEdit(true)
             dispatch(
                 scheduleDeliveryActions.setInitialModalValue(
                     getContentOldNewData(result.oldData)
@@ -363,12 +363,6 @@ export const ScheduleApplicationContainer: React.FC<
         const newData = getContentOldNewData(result.newData)
 
         dispatch(scheduleDeliveryActions.setNewModalValue(newData))
-
-        if (newData.stores.length === 0) {
-            props.setCommonModalMode(true)
-        } else {
-            props.setCommonModalMode(false)
-        }
         setLoading(false)
     }, [scheduleApplicationEditDataResponse])
 
@@ -398,9 +392,20 @@ export const ScheduleApplicationContainer: React.FC<
         }
     }
 
-    const differentData = (newData: any, oldData: any) => {
+    const differentData = (newData: any, oldData: any, isApplicationAddDelete:boolean) => {
         let tag
-        if (Array.isArray(newData)) {
+        if (isApplicationAddDelete){
+            tag= <Space direction="vertical">
+                {Array.isArray(newData) ?
+                    newData.map((params: string) => {
+                        return <Tag color="red">{params}</Tag>
+                    }) 
+                :
+                <Tag color="red">{newData}</Tag>
+            }
+            </Space>
+        }
+        else if (Array.isArray(newData)) {
             tag = (
                 <Space direction="vertical">
                     {newData.map((params) => {
@@ -441,40 +446,51 @@ export const ScheduleApplicationContainer: React.FC<
 
     const differentDeliveryDaysData = (
         newData: IScheduleDeliveryDays[],
-        oldData: IScheduleDeliveryDays[]
+        oldData: IScheduleDeliveryDays[], isApplicationAddDelete:boolean
     ) => {
         return (
             <Space direction="vertical">
-                {newData.map((params: IScheduleDeliveryDays) => {
-                    const old = oldData.find((i) => i.day === params.day)
-                    return old ? (
-                        <Space>
-                            {params.day} -{' '}
-                            {old.orderDays !== params.orderDays ? (
+                {isApplicationAddDelete ? 
+                    newData.map((params: IScheduleDeliveryDays) => {
+                        return <Space>
+                                <Tag color="red">
+                                    {params.day} - {params.orderDays}
+                                </Tag>
+                            </Space>
+                    })
+                :
+                    (
+                    newData.map((params: IScheduleDeliveryDays) => {
+                        const old = oldData.find((i) => i.day === params.day)
+                        return old ? (
+                            <Space>
+                                {params.day} -{' '}
+                                {old.orderDays !== params.orderDays ? (
+                                    <Tag color="green">{params.orderDays}</Tag>
+                                ) : (
+                                    params.orderDays
+                                )}
+                            </Space>
+                        ) : (
+                            <Space>
+                                <Tag color="green">{params.day}</Tag>-
                                 <Tag color="green">{params.orderDays}</Tag>
-                            ) : (
-                                params.orderDays
-                            )}
-                        </Space>
-                    ) : (
-                        <Space>
-                            <Tag color="green">{params.day}</Tag>-
-                            <Tag color="green">{params.orderDays}</Tag>
-                        </Space>
-                    )
-                })}
-                {oldData.map((params: IScheduleDeliveryDays) => {
-                    const v = newData.find((i) => i.day === params.day)
-                    return !v ? (
-                        <Space>
-                            <Tag color="red">
-                                {params.day} - {params.orderDays}
-                            </Tag>
-                        </Space>
-                    ) : (
-                        ''
-                    )
-                })}
+                            </Space>
+                        )
+                    }),
+                    oldData.map((params: IScheduleDeliveryDays) => {
+                        const v = newData.find((i) => i.day === params.day)
+                        return !v ? (
+                            <Space>
+                                <Tag color="red">
+                                    {params.day} - {params.orderDays}
+                                </Tag>
+                            </Space>
+                        ) : (
+                            ''
+                        )
+                    }))
+                }
             </Space>
         )
     }
@@ -484,11 +500,6 @@ export const ScheduleApplicationContainer: React.FC<
         const newFormatCities = getUniqueFormatCities(data.newData.storeList)
         let oldFormatCities
         let oldDataNotEmpty = false
-        if (newFormatCities.arrStores.length === 0) {
-            props.setCommonModalMode(true)
-        } else {
-            props.setCommonModalMode(false)
-        }
         const newTimeOrder =
             data.newData.timeOrder !== ''
                 ? moment(data.newData.timeOrder, 'HH:mm:ss').format('HH:mm')
@@ -502,7 +513,6 @@ export const ScheduleApplicationContainer: React.FC<
             oldFormatCities = getUniqueFormatCities(data.oldData.storeList)
             tableContent.push({
                 key: 0,
-                isCommon: data.oldData.isCommon,
                 name: 'текущие данные',
                 stores: (
                     <Space direction="vertical">
@@ -559,63 +569,73 @@ export const ScheduleApplicationContainer: React.FC<
         }
         tableContent.push({
             key: 1,
-            isCommon: data.newData.isCommon,
             name: 'новые данные',
             stores: differentData(
                 newFormatCities.arrStores,
                 oldFormatCities && oldFormatCities.arrStores
                     ? oldFormatCities.arrStores
-                    : []
+                    : [],
+                data.isApplicationAddDelete    
             ),
             formats: differentData(
                 newFormatCities.arrFormats,
                 oldFormatCities && oldFormatCities.arrFormats
                     ? oldFormatCities.arrFormats
-                    : []
+                    : [],
+                data.isApplicationAddDelete 
             ),
             cities: differentData(
                 newFormatCities.arrCities,
                 oldFormatCities && oldFormatCities.arrCities
                     ? oldFormatCities.arrCities
-                    : []
+                    : [],
+                data.isApplicationAddDelete 
             ),
             waresGroups: differentData(
                 data.newData.waresGroups.map((params) => params.value),
                 oldDataNotEmpty
                     ? data.oldData.waresGroups.map((params) => params.value)
-                    : []
+                    : [],
+                data.isApplicationAddDelete 
             ),
             producers: differentData(
                 data.newData.producers.map((params) => params.value),
                 oldDataNotEmpty
                     ? data.oldData.producers.map((params) => params.value)
-                    : []
+                    : [],
+                data.isApplicationAddDelete 
             ),
             periodicity: differentData(
                 data.newData.periodicity.name,
-                oldDataNotEmpty ? data.oldData.periodicity.name : ''
+                oldDataNotEmpty ? data.oldData.periodicity.name : '',
+                data.isApplicationAddDelete 
             ),
             weekendsOrder: differentData(
                 data.newData.weekendsOrder.split(', '),
-                oldDataNotEmpty ? data.oldData.weekendsOrder.split(', ') : []
+                oldDataNotEmpty ? data.oldData.weekendsOrder.split(', ') : [],
+                data.isApplicationAddDelete 
             ),
             timeOrder: differentData(
                 newTimeOrder,
-                oldDataNotEmpty ? oldTimeOrder : ''
+                oldDataNotEmpty ? oldTimeOrder : '',
+                data.isApplicationAddDelete 
             ),
             sending: differentData(
                 data.newData.sending.value,
-                oldDataNotEmpty ? data.oldData.sending.value : ''
+                oldDataNotEmpty ? data.oldData.sending.value : '',
+                data.isApplicationAddDelete 
             ),
             tempMode: differentData(
                 data.newData.tempMode.map((params) => params.value),
                 oldDataNotEmpty
                     ? data.oldData.tempMode.map((params) => params.value)
-                    : []
+                    : [],
+                data.isApplicationAddDelete 
             ),
             deliveryDays: differentDeliveryDaysData(
                 data.newData.deliveryDays,
-                oldDataNotEmpty ? data.oldData.deliveryDays : []
+                oldDataNotEmpty ? data.oldData.deliveryDays : [],
+                data.isApplicationAddDelete 
             ),
         })
 
@@ -635,7 +655,6 @@ export const ScheduleApplicationContainer: React.FC<
         if (checkResult.data === undefined) return
         const result = checkResult.data as IScheduleApplicationDataApi
         setInfoModal(getContentInfoModal(result))
-        // setNeedApprovalSupplier(result.newData.needApprovalSupplier)
         setSdApplicantId(result.sdApplicationId)
         setLoadingInfoModal(false)
     }, [scheduleApplicationInfoDataResponse])
@@ -659,7 +678,7 @@ export const ScheduleApplicationContainer: React.FC<
                         stateCommon.checkStores.length !==
                         stateCommon.availableStores.length
                             ? stateCommon.checkStores
-                                  .map((param) => param.id)
+                                  .map((param: IValue) => param.id)
                                   .join(',')
                             : 'None',
                     status: statusParamsValue,
@@ -744,20 +763,6 @@ export const ScheduleApplicationContainer: React.FC<
         setSpinFrom(true)
     }
 
-    const openCommon = () => {
-        props.setNeedSetDefaultParams(true)
-        props.setCommonModalMode(true)
-        props.setVisibleModalChg(true)
-        props.setTitle('Добавить общий график поставки')
-    }
-
-    const openNotCommon = () => {
-        props.setNeedSetDefaultParams(true)
-        props.setCommonModalMode(false)
-        props.setVisibleModalChg(true)
-        props.setTitle('Добавить график поставки на индивидуальных условиях')
-    }
-
     const applicationApproval = (approv: boolean) => {
         setApproval(approv)
         setVisibleModalChangeApproval(true)
@@ -794,8 +799,8 @@ export const ScheduleApplicationContainer: React.FC<
 
     const applyApproval = async () => {
         try {
-            setLoadingChangeApproval(true)
             const values = await form.validateFields()
+            setLoadingChangeApproval(true)
             const data: IApplicationDataChgApprovalApi = {
                 sdApplicationId: sdApplicantId,
                 approval: approval,
@@ -881,8 +886,6 @@ export const ScheduleApplicationContainer: React.FC<
                 spinDate={spinDate}
                 spinStatus={spinStatus}
                 spinFrom={spinFrom}
-                openCommon={openCommon}
-                openNotCommon={openNotCommon}
                 scheduleApplicationEditData={scheduleApplicationEditData}
                 scheduleApplicationInfo={scheduleApplicationInfo}
                 sendSheduleApplication={props.sendSheduleApplication}

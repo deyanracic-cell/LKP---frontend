@@ -67,7 +67,7 @@ export interface IUndersupplyTableItemApi {
     sum: number
     reason: string
     managerСomment: string
-    numberTTN: string
+    numberTtn: string
     documentDate: string
     barcode: string
 }

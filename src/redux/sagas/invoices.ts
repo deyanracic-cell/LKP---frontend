@@ -7,8 +7,9 @@ import {
     IRegisterDataApi,
     IRegisterHeader,
     IRegisterItemsData,
+    IStateInvoices,
 } from 'types'
-import { INVOICE_INVOICE, INVOICE_REGISTER } from 'modules/endpoints'
+import { INVOICE_CHECK, INVOICE_INVOICE, INVOICE_REGISTER } from 'modules/endpoints'
 import {
     invoicesActions,
     InvoicesActionsType,
@@ -20,7 +21,7 @@ import { IRootState } from 'redux/reducers/state'
 import { printRegisterData } from 'modules/print/register'
 import { openNotification } from 'modules/common'
 
-const getInvoices = (state: IRootState) => state.invoices
+const getInvoices = (state: IRootState): IStateInvoices => state.invoices
 
 const getTableContent = (element: IInvoiceApi) => {
     return {
@@ -87,7 +88,7 @@ const getTableRegisterContent = (element: IRegisterDataApi) => {
         completed: element.completed,
         numberDocuments: element.numberDocuments,
         errors: element.errors,
-        dateStart: element.dateStart,
+        dateStart: element.dateStart ? moment(element.dateStart, moment.ISO_8601).format('DD.MM.YYYY') : '',
         percentReady:
             Math.round((element.completed / element.numberDocuments) * 100) +
             '%',
@@ -106,7 +107,7 @@ const getTableRegistersHeaderContent = (element: IRegisterDataApi) => {
         completed: element.completed,
         numberDocuments: element.numberDocuments,
         errors: element.errors,
-        dateStart: moment(element.dateStart, moment.ISO_8601).format('DD.MM.YYYY'),
+        dateStart: element.dateStart ? moment(element.dateStart, moment.ISO_8601).format('DD.MM.YYYY') : '',
         percentReady:
             Math.round((element.completed / element.numberDocuments) * 100) +
             '%',
@@ -116,6 +117,10 @@ const getTableRegistersHeaderContent = (element: IRegisterDataApi) => {
 
 const getRegisterData = (payload: any) => {
     return api.fetch(INVOICE_REGISTER, { id: payload })
+}
+
+const checkInvoices = (registerId: string, arrInvoices: string[]) => {
+    return api.fetch(INVOICE_CHECK, {registerId: registerId}, undefined, { invoicesId: arrInvoices })
 }
 
 function* GetRegisterData(action: InvoicesActionsType) {
@@ -181,6 +186,23 @@ function* AddNewRegisterData(action: InvoicesActionsType) {
             )
             return
         }
+        let store: IStateInvoices = yield select(getInvoices)
+
+        const { resultCode, messages, data } = yield call(
+            checkInvoices as any,
+            store.registerData?.id,
+            newData.map((i: IRegisterItemsData)=> i.invoiceId)
+        )
+        if (resultCode === 1) {
+            openNotification(
+                'error',
+                'Ошибка при добавлении документов в реестр',
+                messages[0]
+            )
+            yield put(invoicesActions.loadingRegister(false))
+            return
+        }
+
         yield put(invoicesActions.addRegisterItem(newData))
         yield put(
             invoicesActions.setSelectedRowKeyRegisterItems(
@@ -200,8 +222,7 @@ function* DelNewRegisterData(action: InvoicesActionsType) {
     try {
         yield put(invoicesActions.loadingRegister(true))
         let newData = action.payload as IRegisterItemsData
-        // @ts-ignore
-        let store = yield select(getInvoices)
+        let store: IStateInvoices = yield select(getInvoices)
         let newState = store.newRegisterData
             .slice()
             .filter(
@@ -275,9 +296,7 @@ function* AfterSendChgRegister(action: InvoicesActionsType) {
         const registerHeaderContent = getTableRegistersHeaderContent(data)
         yield put(invoicesActions.loadRegisterData(registerContent))
         yield put(invoicesActions.editRegister(registerHeaderContent.editable))
-
-        // @ts-ignore
-        const store = yield select(getInvoices)
+        const store: IStateInvoices = yield select(getInvoices)
         const stateNewRegisters = store.registers.map((st: IRegisterHeader) => {
             return st.id === registerHeaderContent.id
                 ? registerHeaderContent
@@ -305,8 +324,7 @@ function* ShowRegisterData(action: InvoicesActionsType) {
 function* DelSelectedRowInvoice(action: InvoicesActionsType) {
     try {
         let newData = action.payload as IRegisterItemsData
-        // @ts-ignore
-        let store = yield select(getInvoices)
+        let store: IStateInvoices = yield select(getInvoices)
         let newState = store.selectedRowInvoicesForNewRegisterData
             .slice()
             .filter(

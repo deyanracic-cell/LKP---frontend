@@ -2,10 +2,11 @@ import { call, delay, put, takeLatest } from "redux-saga/effects"
 import { authActions, APP_ACTIONS, appActions } from "redux/actions"
 import { lsToken } from "modules/local_storage/token";
 import { openNotification } from "modules/common";
+import { ITokenData } from "types";
 
 
 function *refreshToken() {
-    const token = yield lsToken().data
+    const token: ITokenData = yield lsToken().data
     if(token && token.refreshToken)
         yield put(authActions.refreshToken(token.refreshToken))
 }

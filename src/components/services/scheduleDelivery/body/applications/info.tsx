@@ -3,7 +3,6 @@ import '../styles.css'
 import { Button, ConfigProvider, Modal, Table } from 'antd'
 import {
     IModalInfoApplicationProps,
-    IScheduleTableApplicationInfo,
 } from 'types'
 import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button_ok_white.svg'
 import { ReactComponent as ButtonCancelWhiteIcon } from 'icons/button_cancel_white.svg'
@@ -14,13 +13,6 @@ export const ModalInfoApplicationComponent: React.FC<
 > = (props) => {
     const closeModal = () => {
         props.setVisible(false)
-        // props.setDefaultParameters()
-    }
-
-    const sharedOnCell = (record: IScheduleTableApplicationInfo) => {
-        if (record.isCommon) {
-            return { colSpan: 0 }
-        }
     }
 
     function getColumns() {
@@ -30,50 +22,31 @@ export const ModalInfoApplicationComponent: React.FC<
                 dataIndex: 'name',
                 key: 'name',
                 align: 'left',
-                // fixed: 'left',
-                // width: 100
+                fixed: 'left',
             },
             {
                 title: 'Формат магазина',
                 dataIndex: 'formats',
                 key: 'formats',
                 align: 'left',
-                // fixed: 'left',
+                fixed: 'left',
                 width: 100,
-                render: (
-                    formats: JSX.Element,
-                    record: IScheduleTableApplicationInfo
-                ) => {
-                    return record.isCommon ? (
-                        <span style={{ textAlign: 'center' }}>
-                            ОБЩИЕ УСЛОВИЯ ПОСТАВКИ
-                        </span>
-                    ) : (
-                        formats
-                    )
-                },
-                onCell: (record: IScheduleTableApplicationInfo) => ({
-                    colSpan: record.isCommon ? 6 : 1,
-                }),
             },
             {
                 title: 'Город',
                 dataIndex: 'cities',
                 key: 'cities',
                 align: 'left',
-                // fixed: 'left',
+                fixed: 'left',
                 width: 80,
-                onCell: sharedOnCell,
             },
             {
                 title: 'Магазин',
                 dataIndex: 'stores',
                 key: 'stores',
-                // className: 'min-width',
                 align: 'left',
-                // fixed: 'left',
+                fixed: 'left',
                 width: 600,
-                onCell: sharedOnCell,
             },
             {
                 title: 'Товарные группы',
@@ -81,7 +54,6 @@ export const ModalInfoApplicationComponent: React.FC<
                 key: 'waresGroups',
                 align: 'left',
                 width: 200,
-                onCell: sharedOnCell,
             },
             {
                 title: <span>&deg;Т режим</span>,
@@ -89,7 +61,6 @@ export const ModalInfoApplicationComponent: React.FC<
                 key: 'tempMode',
                 align: 'left',
                 width: 80,
-                onCell: sharedOnCell,
             },
             {
                 title: 'Производитель',
@@ -97,7 +68,6 @@ export const ModalInfoApplicationComponent: React.FC<
                 key: 'producers',
                 align: 'left',
                 width: 160,
-                onCell: sharedOnCell,
             },
             {
                 title: 'Способ отправки',

@@ -28,7 +28,7 @@ const getTableContent = (data: IUndersupplyTableContentApi) => {
             orderDate: element.supplierOrder.value,
             orderNumber: element.supplierOrder.id,
             store: element.store.value,
-            ttnNumber: element.numberTTN,
+            ttnNumber: element.numberTtn,
             receiptDatePlan: moment(
                 element.receiptDate,
                 moment.ISO_8601

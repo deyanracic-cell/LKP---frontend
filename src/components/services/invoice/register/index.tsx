@@ -1,11 +1,12 @@
 import React from 'react'
 import './styles.css'
 import { IRegisterHeader, IRegistersProps } from 'types/invoice'
-import { Button, ConfigProvider, Space, Table, Tooltip, Typography } from 'antd'
+import { Button, ConfigProvider, Space, Spin, Table, Tooltip, Typography } from 'antd'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { Collapse } from 'antd';
 import { PlusCircleOutlined } from '@ant-design/icons'
 import { ReactComponent as RefreshIcon } from 'icons/refresh.svg'
+import { filterList, filterSearch, getColumnSearchProps } from 'modules/utils'
 
 const { Panel } = Collapse;
 
@@ -20,6 +21,7 @@ export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
                 key: 'number',
                 align: 'left',
                 sorter: (a:any, b:any) => a.number.localeCompare(b.number),
+                ...getColumnSearchProps('number', 'Реестра'),
             },
             {
                 title: 'Дата', 
@@ -34,6 +36,13 @@ export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
                 key: 'status',
                 align: 'left',
                 sorter: (a:any, b:any) => a.status.localeCompare(b.status),
+                filters: filterList(props.statusFilter, props.loading),
+                filterSearch: (input: any, record: any) =>
+                    filterSearch(input, record),
+                onFilter: (
+                    value: string,
+                    record: IRegisterHeader
+                    ) => record.status === value,
             },
             {
                 title: 'Отработано',
