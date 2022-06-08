@@ -448,51 +448,51 @@ export const ScheduleApplicationContainer: React.FC<
         newData: IScheduleDeliveryDays[],
         oldData: IScheduleDeliveryDays[], isApplicationAddDelete:boolean
     ) => {
-        return (
+        let t =
+        isApplicationAddDelete ? 
             <Space direction="vertical">
-                {isApplicationAddDelete ? 
-                    newData.map((params: IScheduleDeliveryDays) => {
-                        return <Space>
-                                <Tag color="red">
-                                    {params.day} - {params.orderDays}
-                                </Tag>
-                            </Space>
-                    })
-                :
-                    (
-                    newData.map((params: IScheduleDeliveryDays) => {
-                        const old = oldData.find((i) => i.day === params.day)
-                        return old ? (
-                            <Space>
-                                {params.day} -{' '}
-                                {old.orderDays !== params.orderDays ? (
-                                    <Tag color="green">{params.orderDays}</Tag>
-                                ) : (
-                                    params.orderDays
-                                )}
-                            </Space>
-                        ) : (
-                            <Space>
-                                <Tag color="green">{params.day}</Tag>-
-                                <Tag color="green">{params.orderDays}</Tag>
-                            </Space>
-                        )
-                    }),
-                    oldData.map((params: IScheduleDeliveryDays) => {
-                        const v = newData.find((i) => i.day === params.day)
-                        return !v ? (
-                            <Space>
-                                <Tag color="red">
-                                    {params.day} - {params.orderDays}
-                                </Tag>
-                            </Space>
-                        ) : (
-                            ''
-                        )
-                    }))
-                }
+                {newData.map((params: IScheduleDeliveryDays) => {
+                    return <Space>
+                            <Tag color="red">
+                                {params.day} - {params.orderDays}
+                            </Tag>
+                        </Space>
+                })}
             </Space>
-        )
+        :
+        <Space direction="vertical">
+            {newData.map((params: IScheduleDeliveryDays) => {
+                const old = oldData.find((i) => i.day === params.day)
+                return old ? (
+                    <Space>
+                        {params.day} -{' '}
+                        {old.orderDays !== params.orderDays ? (
+                            <Tag color="green">{params.orderDays}</Tag>
+                        ) : (
+                            params.orderDays
+                        )}
+                    </Space>
+                ) : (
+                    <Space>
+                        <Tag color="green">{params.day}</Tag>-
+                        <Tag color="green">{params.orderDays}</Tag>
+                    </Space>
+                )
+            })}
+            {oldData.map((params: IScheduleDeliveryDays) => {
+                const v = newData.find((i) => i.day === params.day)
+                return !v ? (
+                    <Space>
+                        <Tag color="red">
+                            {params.day} - {params.orderDays}
+                        </Tag>
+                    </Space>
+                ) : (
+                    ''
+                )
+            })}
+        </Space>
+        return t
     }
 
     const getContentInfoModal = (data: IScheduleApplicationDataApi) => {
@@ -625,7 +625,7 @@ export const ScheduleApplicationContainer: React.FC<
                 oldDataNotEmpty ? data.oldData.sending.value : '',
                 data.isApplicationAddDelete 
             ),
-            tempMode: differentData(
+           tempMode: differentData(
                 data.newData.tempMode.map((params) => params.value),
                 oldDataNotEmpty
                     ? data.oldData.tempMode.map((params) => params.value)
@@ -634,7 +634,7 @@ export const ScheduleApplicationContainer: React.FC<
             ),
             deliveryDays: differentDeliveryDaysData(
                 data.newData.deliveryDays,
-                oldDataNotEmpty ? data.oldData.deliveryDays : [],
+                oldDataNotEmpty && data.oldData.deliveryDays.length >0 ? data.oldData.deliveryDays : [],
                 data.isApplicationAddDelete 
             ),
         })
