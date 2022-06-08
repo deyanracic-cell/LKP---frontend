@@ -1,5 +1,5 @@
-import React from 'react'
-import { Button, ConfigProvider, Form, Modal, Radio, Space, Spin, Table, Input, DatePicker } from 'antd'
+import React, { Fragment } from 'react'
+import { Button, ConfigProvider, Form, Modal, Radio, Space, Spin, Table, Input, DatePicker, Switch, Tooltip } from 'antd'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { noWrapTitle } from 'modules/utils'
 import { IApplicationProps } from 'types'
@@ -17,10 +17,22 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (props: IApplic
     function getColumns() {
         const commonColumns = [
             {
+                title: 'Группа прайса',
+                dataIndex: 'group',
+                key: 'group',
+                align: 'left',
+            },
+            {
                 title: "Номенклатура",
                 children: [
                     {
-                        title: noWrapTitle('Акт'),
+                        title: 
+                        <Tooltip title="Показывать только активную номенклатуру" key="disabled">
+                            <Space>
+                            <Switch
+                            defaultChecked={props.activeWares} onChange={props.setActiveWares}
+                             />Активные</Space>
+                        </Tooltip>,
                         dataIndex: 'activity',
                         key: 'activity',
                         align: 'center',

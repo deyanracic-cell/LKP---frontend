@@ -21,6 +21,8 @@ export const ApplicationContainer: React.FC = () => {
     const [loading, setLoading] = useState(false)
     const [waresList, setWaresList] = useState([] as IWaresLists[])
     const [formats, setFormats] = useState([] as CheckboxOptionType[])
+    const [activeWares, setActiveWares] = useState(false)
+
 
     const { 
         response: waresListResponse, 
@@ -74,9 +76,9 @@ export const ApplicationContainer: React.FC = () => {
     useEffect(() => {
         if(priceChangeState.viewApplicationAdd){
             setLoading(true)
-            waresListPerformFetch({parameters: {supplierId: currentSupplier.id, waresGroup: priceChangeState.waresGroup}, query:{ activity: true}})
+            waresListPerformFetch({parameters: {supplierId: currentSupplier.id, waresGroup: priceChangeState.waresGroup}, query:{ activity: activeWares}})
         }
-    }, [currentSupplier, priceChangeState.viewApplicationAdd, priceChangeState.waresGroup, waresListPerformFetch])
+    }, [currentSupplier, priceChangeState.viewApplicationAdd, priceChangeState.waresGroup, waresListPerformFetch, activeWares])
 
     useEffect(() => {
         const checkResult = checkFetchResponse(waresListResponse)
@@ -108,6 +110,8 @@ export const ApplicationContainer: React.FC = () => {
             visible={priceChangeState.viewApplicationAdd}
             formats={formats}
             waresGroup={priceChangeState.waresGroup?.value}
+            setActiveWares={setActiveWares}
+            activeWares={activeWares}
         />
     )
 }

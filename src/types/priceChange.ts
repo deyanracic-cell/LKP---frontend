@@ -68,6 +68,9 @@ export interface IApplicationProps {
     data: IWaresLists[]
     formats: CheckboxOptionType[]
     waresGroup?: string
+    activeWares: boolean
+    setActiveWares: (activeWares: boolean) => void
+
 }
 
 export interface IPriceWaresApi {
