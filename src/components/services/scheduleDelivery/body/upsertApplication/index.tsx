@@ -577,14 +577,11 @@ export const ModalChangeApplicationForm: React.FC<
                             ({ getFieldValue }) => ({
                                 validator(_, value) {
                                     let dayDelivery =
-                                        props.form.getFieldValue('dayDelivery')
+                                        props.form.getFieldValue('dayDelivery').map((i:string)=> getWeekNumber(i))
                                     if (!value) {
                                         return Promise.resolve()
                                     }
-                                    let currentWeekDay = value.format('ddd')
-                                    currentWeekDay =
-                                        currentWeekDay[0].toUpperCase() +
-                                        currentWeekDay.slice(1)
+                                    let currentWeekDay = value.isoWeekday()
                                     if (
                                         !dayDelivery ||
                                         dayDelivery.includes(currentWeekDay)
@@ -612,9 +609,6 @@ export const ModalChangeApplicationForm: React.FC<
                                 let dayDelivery =
                                     props.form.getFieldValue('dayDelivery').map((i:string)=> getWeekNumber(i))
                                 let currentWeekDay = currentDate.isoWeekday()
-                                // currentWeekDay =
-                                //     currentWeekDay[0].toUpperCase() +
-                                //     currentWeekDay.slice(1)
                                 let disabledWeekDay = dayDelivery
                                     ? !dayDelivery.includes(currentWeekDay)
                                     : false
