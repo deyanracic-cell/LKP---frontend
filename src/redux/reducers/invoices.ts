@@ -1,9 +1,13 @@
 import {
-    IStateInvoices, DateType, IInvoice, IRegisterHeader, IInvoicesFilters
+    IStateInvoices,
+    DateType,
+    IInvoice,
+    IRegisterHeader,
+    IInvoicesFilters,
 } from 'types'
 import moment from 'moment'
 import { InvoicesActionsType, INVOICES_ACTIONS } from 'redux/actions/invoices'
-
+import { emptyPeriod } from 'modules/undersupply'
 
 const initialState: IStateInvoices = {
     loadingCommon: false,
@@ -17,6 +21,7 @@ const initialState: IStateInvoices = {
             dateString: moment().format('DD-MM-YYYY'),
         } as DateType,
     },
+    paymentPeriod: emptyPeriod,
     periodRegisters: {
         startDate: {
             moment: moment().add(-3, 'month'),
@@ -50,7 +55,7 @@ const initialState: IStateInvoices = {
     newRegisterData: [],
     selectedRowRegistersKey: '',
     selectedRowRegisterItemsKey: '',
-    collapseRegisters: false
+    collapseRegisters: false,
 }
 
 export type InitialStateType = typeof initialState
@@ -64,6 +69,11 @@ export const invoicesReducer = (
             return {
                 ...state,
                 period: action.payload,
+            }
+        case INVOICES_ACTIONS.SET_PAYMENT_PERIOD:
+            return {
+                ...state,
+                paymentPeriod: action.payload,
             }
         case INVOICES_ACTIONS.LOADING_INVOICES:
             return {
@@ -155,7 +165,7 @@ export const invoicesReducer = (
                 ...state,
                 invoicesFilters: {
                     ...state.invoicesFilters,
-                    loading: action.payload
+                    loading: action.payload,
                 },
             }
         case INVOICES_ACTIONS.LOAD_NEW_REGISTER_DATA:
@@ -201,7 +211,10 @@ export const invoicesReducer = (
         case INVOICES_ACTIONS.ADD_SELECTED_ROW_INVOICE_REGISTER_ITEM:
             return {
                 ...state,
-                selectedRowInvoicesForNewRegisterData: [...state.selectedRowInvoicesForNewRegisterData, action.payload],
+                selectedRowInvoicesForNewRegisterData: [
+                    ...state.selectedRowInvoicesForNewRegisterData,
+                    action.payload,
+                ],
             }
         case INVOICES_ACTIONS.SET_SELECTED_ROW_INVOICE_REGISTER_ITEM:
             return {

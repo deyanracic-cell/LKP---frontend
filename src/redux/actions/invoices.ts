@@ -1,11 +1,17 @@
 import { InferActionsTypes } from 'redux/store'
 import {
-    IPeriod, IInvoice, IRegisterHeader, IInvoicesFilters, IRegisterItemsData, IRegisterData
+    IPeriod,
+    IInvoice,
+    IRegisterHeader,
+    IInvoicesFilters,
+    IRegisterItemsData,
+    IRegisterData,
 } from 'types'
 
 export enum INVOICES_ACTIONS {
     // CHANGE_PERIOD = 'LKP/SCHEDULE_DELIVERY/CHANGE_PERIOD',
     SET_PERIOD = 'LKP/INVOICES/SET_PERIOD',
+    SET_PAYMENT_PERIOD = 'LKP/INVOICES/SET_PAYMENT_PERIOD',
     LOADING_COMMON = 'LKP/INVOICES/LOADING_COMMON',
     LOADING_INVOICES = 'LKP/INVOICES/LOADING_INVOICES',
     LOADING_INVOICE = 'LKP/INVOICES/LOADING_INVOICE',
@@ -42,12 +48,17 @@ export enum INVOICES_ACTIONS {
     ADD_SELECTED_ROW_INVOICE_REGISTER_ITEM = 'LKP/INVOICES/ADD_SELECTED_ROW_INVOICE_REGISTER_ITEM',
     DEL_SELECTED_ROW_INVOICE_REGISTER_ITEM = 'LKP/INVOICES/DEL_SELECTED_ROW_INVOICE_REGISTER_ITEM',
     SET_COLLAPSE_REGISTERS = 'LKP/INVOICES/SET_COLLAPSE_REGISTERS',
-}    
+}
 
 export const invoicesActions = {
     setPeriod: (payload: IPeriod) =>
         ({
             type: INVOICES_ACTIONS.SET_PERIOD,
+            payload,
+        } as const),
+    setPaymentPeriod: (payload: IPeriod) =>
+        ({
+            type: INVOICES_ACTIONS.SET_PAYMENT_PERIOD,
             payload,
         } as const),
     loadingCommon: (payload: boolean) =>
@@ -180,36 +191,39 @@ export const invoicesActions = {
             type: INVOICES_ACTIONS.EDIT_REGISTER,
             payload,
         } as const),
-    afterSendNewRegister: (payload: {id: string, needPrintAfterSave: boolean}) =>
+    afterSendNewRegister: (payload: {
+        id: string
+        needPrintAfterSave: boolean
+    }) =>
         ({
             type: INVOICES_ACTIONS.AFTER_SEND_NEW_REGISTER,
             payload,
         } as const),
     setSelectedRowKeyRegisters: (payload: string) =>
-    ({
-        type: INVOICES_ACTIONS.SELECTED_ROW_KEY_REGISTERS,
-        payload,
-    } as const),
+        ({
+            type: INVOICES_ACTIONS.SELECTED_ROW_KEY_REGISTERS,
+            payload,
+        } as const),
     afterSendChgRegister: (payload: string) =>
-    ({
-        type: INVOICES_ACTIONS.AFTER_SEND_CHG_REGISTER,
-        payload,
-    } as const),
+        ({
+            type: INVOICES_ACTIONS.AFTER_SEND_CHG_REGISTER,
+            payload,
+        } as const),
     setSelectedRowKeyRegisterItems: (payload: string) =>
-    ({
-        type: INVOICES_ACTIONS.SELECTED_ROW_KEY_REGISTER_ITEMS,
-        payload,
-    } as const),
+        ({
+            type: INVOICES_ACTIONS.SELECTED_ROW_KEY_REGISTER_ITEMS,
+            payload,
+        } as const),
     setSelectedRowKeyInvoices: (payload: string) =>
-    ({
-        type: INVOICES_ACTIONS.SELECTED_ROW_KEY_INVOICES,
-        payload,
-    } as const),
+        ({
+            type: INVOICES_ACTIONS.SELECTED_ROW_KEY_INVOICES,
+            payload,
+        } as const),
     setSelectedRowKeyInvoicesForRegisterData: (payload: string[]) =>
-    ({
-        type: INVOICES_ACTIONS.SELECTED_ROW_KEY_INVOICES_REGISTER_DATA,
-        payload,
-    } as const),
+        ({
+            type: INVOICES_ACTIONS.SELECTED_ROW_KEY_INVOICES_REGISTER_DATA,
+            payload,
+        } as const),
     setSelectedRowInvoiceRegisterItem: (payload: IRegisterItemsData[]) =>
         ({
             type: INVOICES_ACTIONS.SET_SELECTED_ROW_INVOICE_REGISTER_ITEM,
@@ -232,6 +246,4 @@ export const invoicesActions = {
         } as const),
 }
 
-export type InvoicesActionsType = InferActionsTypes<
-    typeof invoicesActions
->
+export type InvoicesActionsType = InferActionsTypes<typeof invoicesActions>

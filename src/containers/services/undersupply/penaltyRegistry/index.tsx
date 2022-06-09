@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
-import {PenaltyRegistryForm} from 'components/services/undersupply/penaltyRegistry'
+import { PenaltyRegistryForm } from 'components/services/undersupply/penaltyRegistry'
 import {
     UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER,
     UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_SAVE,
@@ -20,8 +20,8 @@ import { commonActions, servicesActions } from 'redux/actions'
 import moment from 'moment'
 import { useFetch } from 'hooks'
 import { checkFetchResponse, openNotification } from 'modules/common'
-import {PageHeaderPenaltyRegistryContainer} from '../pageHeaderPenaltyRegistry'
-import {ParametersPenaltyRegistryContainer} from '../parametersPenaltyRegistry'
+import { PageHeaderPenaltyRegistryContainer } from '../pageHeaderPenaltyRegistry'
+import { ParametersPenaltyRegistryContainer } from '../parametersPenaltyRegistry'
 import { getScrollPaginationTable } from 'modules/utils'
 
 const defaultPeriod = () => {
@@ -51,7 +51,7 @@ const getSupplierSolutions = () => {
 export const PenaltyRegistryContainer: React.FC<any> = (props) => {
     const dispatch = useDispatch()
     const instruction = useSelector(
-        (state: IRootState) => state.common.instruction.scheduleDelivery
+        (state: IRootState) => state.common.instruction.penaltyregistry
     )
     const user = useSelector((state: IRootState) => state.user)
     const penaltyRegistryVisible = useSelector(
@@ -75,7 +75,6 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
         value?: string
     })
     const [pageSize, setPageSize] = useState(10)
-
 
     const {
         response: penaltyRegistryResponse,
@@ -107,11 +106,14 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
     }, [])
 
     useEffect(() => {
-        let pagePagination = getScrollPaginationTable('a-content', 'penalty-table').pagination
-        if (pagePagination){
-            setPageSize(pagePagination)    
+        let pagePagination = getScrollPaginationTable(
+            'a-content',
+            'penalty-table'
+        ).pagination
+        if (pagePagination) {
+            setPageSize(pagePagination)
         }
-    },[tableContent])
+    }, [tableContent])
 
     useEffect(() => {
         const checkResult = checkFetchResponse(penaltyRegistryResponse)
@@ -315,7 +317,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
     }
 
     return (
-        <div className="div-table" style={{height: 'var(--LAYOUT_HEIGHT)'}}>
+        <div className="div-table" style={{ height: 'var(--LAYOUT_HEIGHT)' }}>
             <PageHeaderPenaltyRegistryContainer
                 setParametersVisible={setParametersVisible}
                 refreshTableContent={getPenaltyRegistry}
