@@ -70,6 +70,7 @@ export interface IApplicationProps {
     waresGroup?: string
     activeWares: boolean
     setActiveWares: (activeWares: boolean) => void
+    form: FormInstance<any>
 
 }
 

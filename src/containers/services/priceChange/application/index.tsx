@@ -8,10 +8,12 @@ import moment from 'moment'
 import { ApplicationComponent } from 'components/services/priceChange/application'
 import { IValue, IWaresLists, IWaresListsApi } from 'types'
 import { priceChangeActions } from 'redux/actions'
-import { CheckboxOptionType } from 'antd'
+import { CheckboxOptionType, Form } from 'antd'
 
 export const ApplicationContainer: React.FC = () => {
     const dispatch = useDispatch()  
+    
+    const [form] = Form.useForm()
     const currentSupplier = useSelector(
         (state: IRootState) => state.user.currentSupplier
     )
@@ -104,6 +106,7 @@ export const ApplicationContainer: React.FC = () => {
 
     return (
         <ApplicationComponent
+            form={form}
             loading={loading}
             data={waresList}
             closeModal={closeModal}

@@ -1,8 +1,8 @@
 import React, { Fragment } from 'react'
-import { Button, ConfigProvider, Form, Modal, Radio, Space, Spin, Table, Input, DatePicker, Switch, Tooltip } from 'antd'
+import { Button, ConfigProvider, Form, Modal, Radio, Space, Spin, Table, Input, DatePicker, Switch, Tooltip, InputNumber } from 'antd'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { noWrapTitle } from 'modules/utils'
-import { IApplicationProps } from 'types'
+import { IApplicationProps, IWaresLists } from 'types'
 import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button_ok_white.svg'
 import { ReactComponent as ButtonCancelWhiteIcon } from 'icons/button_cancel_white.svg'
 import { ReactComponent as ButtonDeleteIcon } from 'icons/delete.svg'
@@ -13,7 +13,12 @@ import moment, { Moment } from 'moment'
 // import './style.css'
 
 export const ApplicationComponent: React.FC<IApplicationProps> = (props: IApplicationProps) => {
-
+    function namePercentCommon(id: string){
+        return 'perCommon_' + id
+    }
+    function namePriceCommon(id: string){
+        return 'priceCommon_' + id
+    }
     function getColumns() {
         const commonColumns = [
             {
@@ -87,9 +92,20 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (props: IApplic
                         dataIndex: 'newPriceCommon',
                         key: 'newPriceCommon',
                         align: 'right',
+                        render: (newPriceCommon: number, record: IWaresLists) => {
+                            return <Form.Item name={namePriceCommon(record.id)}>
+                                <InputNumber defaultValue={newPriceCommon}/> 
+                            </Form.Item>
+                        }
                     },
                     {
-                        title: noWrapTitle('Цена на начало года'),
+                        title: noWrapTitle('Комментарий'),
+                        dataIndex: 'comment',
+                        key: 'comment',
+                        align: 'right',
+                    },
+                    {
+                        title: <span style={{whiteSpace: "nowrap"}}>Цена на <br/> начало года</span>,
                         dataIndex: 'yearPriceCommon',
                         key: 'yearPriceCommon',
                         align: 'right',
@@ -102,9 +118,17 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (props: IApplic
                 children: [
                     {
                         title: noWrapTitle('от текущей'),
-                        dataIndex: 'number',
-                        key: 'number',
+                        dataIndex: 'newPriceCommon',
+                        key: 'newPriceCommon',
                         align: 'right',
+                        render: (newPriceCommon: number, record: IWaresLists) => {
+                            return <Form.Item name={namePercentCommon(record.id)} 
+                            shouldUpdate={(prevValues, currentValues) => prevValues[namePriceCommon(record.id)] !== currentValues[namePriceCommon(record.id)]}>
+                            {() => {
+                              return <pre>{props.form.getFieldValue(record.id)}</pre>;
+                            }}
+                            </Form.Item>
+                        }
                     },
                     {
                         title: noWrapTitle('от начала года'),
@@ -165,7 +189,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (props: IApplic
             <Spin spinning={props.loading} delay={300}>
                 <Form
                     labelCol={{ span: 7 }}
-                    // form={props.form}
+                    form={props.form}
                     layout="inline"
                     size="small"
                 >
@@ -185,10 +209,10 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (props: IApplic
 
                     </Form.Item>
                     <Form.Item
-                        name="formats"
+                        name="price"
                         label="Прайс-лист"
                         labelCol={{ span: 10 }}
-                        rules={[{ required: true, message: '' }]}
+                        // rules={[{ required: true, message: '' }]}
                     >
                         <Input defaultValue={props.waresGroup} readOnly/>
 
@@ -213,8 +237,6 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (props: IApplic
                         >
                             ЧТо-то сделать
                     </Form.Item>
-                    
-                </Form>
                 <ConfigProvider locale={ruRU}>
                     <Table
                         id="application-wares-table"
@@ -228,6 +250,8 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (props: IApplic
                         sticky={true}
                     />
                 </ConfigProvider>
+                    
+                </Form>
             </Spin>
         </Modal>
     )
