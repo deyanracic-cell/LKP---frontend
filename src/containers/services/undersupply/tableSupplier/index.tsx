@@ -25,7 +25,7 @@ import { ParametersTableSupplierContainer } from '../parametersTableSupplier'
 export const TableSupplierContainer: React.FC = () => {
     const dispatch = useDispatch()
     const instruction = useSelector(
-        (state: IRootState) => state.common.instruction.scheduleDelivery
+        (state: IRootState) => state.common.instruction.undersupply
     )
     const currentSupplier = useSelector(
         (state: IRootState) => state.user.currentSupplier

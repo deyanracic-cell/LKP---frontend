@@ -123,7 +123,7 @@ class Api {
         endpoint: string,
         parameters: { [key: string]: string } = {},
         data: any = undefined,
-        query: { [key: string]: string | string[]} = {}
+        query: { [key: string]: string | string[] } = {}
     ) {
         try {
             let response = await this._fetch(endpoint, parameters, data, query)

@@ -16,13 +16,37 @@ export const INVOICE_ENDPOINTS = {
         uri: `${API_VERSION}/invoices/documents/invoices`,
         method: 'GET',
         parameters: [],
-        query: ['supplierId', 'dateFrom', 'dateTo', 'error', 'offset', 'limit', 'sort', 'firms', 'cities', 'stores', 'storeFormat', 'storages', 'errors', 'statuses'],
+        query: [
+            'supplierId',
+            'dateFrom',
+            'dateTo',
+            'error',
+            'offset',
+            'limit',
+            'sort',
+            'firms',
+            'cities',
+            'stores',
+            'storeFormat',
+            'storages',
+            'errors',
+            'statuses',
+            'paymentDateFrom',
+            'paymentDateTo',
+        ],
     },
     [INVOICE_INVOICES_FILTERS]: {
         uri: INVOICE_INVOICES_FILTERS,
         method: 'GET',
         parameters: [],
-        query: ['supplierId','dateFrom','dateTo','error']
+        query: [
+            'supplierId',
+            'dateFrom',
+            'dateTo',
+            'error',
+            'paymentDateFrom',
+            'paymentDateTo',
+        ],
     },
     [INVOICE_INVOICE]: {
         uri: `${API_VERSION}/invoices/documents/invoices`,
@@ -33,7 +57,7 @@ export const INVOICE_ENDPOINTS = {
         uri: `${API_VERSION}/invoices/documents/registers`,
         method: 'GET',
         parameters: [],
-        query: ['supplierId','dateFrom','dateTo']
+        query: ['supplierId', 'dateFrom', 'dateTo'],
     },
     [INVOICE_REGISTER]: {
         uri: `${API_VERSION}/invoices/documents/registers`,
@@ -59,12 +83,12 @@ export const INVOICE_ENDPOINTS = {
         uri: INVOICE_REGISTER_INFORMATION,
         method: 'GET',
         parameters: [],
-        query:['supplierId']
+        query: ['supplierId'],
     },
     [INVOICE_CHECK]: {
         uri: INVOICE_CHECK,
         method: 'GET',
         parameters: ['registerId'],
-        query:['invoicesId']
+        query: ['invoicesId'],
     },
 }

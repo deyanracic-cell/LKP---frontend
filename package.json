@@ -6,7 +6,11 @@
         "ag-grid-community": "^26.2.1",
         "ag-grid-enterprise": "^26.2.1",
         "ag-grid-react": "^26.2.0",
+<<<<<<< HEAD
         "antd": "^4.20.1",
+=======
+        "antd": "^4.21.0",
+>>>>>>> 86616d440f8de2455b05271cd150b8b5692476e1
         "connected-react-router": "^6.9.2",
         "lodash": "^4.17.21",
         "moment": "^2.29.1",

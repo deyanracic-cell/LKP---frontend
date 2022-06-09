@@ -119,7 +119,7 @@ const getRegisterData = (payload: any) => {
     return api.fetch(INVOICE_REGISTER, { id: payload })
 }
 
-const checkInvoices = (registerId: string, arrInvoices: string[]) => {
+const checkInvoices = (registerId: string, arrInvoices: string) => {
     return api.fetch(INVOICE_CHECK, {registerId: registerId}, undefined, { invoicesId: arrInvoices })
 }
 
@@ -191,7 +191,7 @@ function* AddNewRegisterData(action: InvoicesActionsType) {
         const { resultCode, messages, data } = yield call(
             checkInvoices as any,
             store.registerData?.id,
-            newData.map((i: IRegisterItemsData)=> i.invoiceId)
+            newData.map((i: IRegisterItemsData)=> i.invoiceId).join(',')
         )
         if (resultCode === 1) {
             openNotification(

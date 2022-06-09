@@ -1,5 +1,6 @@
 import { FormInstance } from 'antd'
 import { IPeriod, IValue } from './common'
+
 export interface IInvoiceItem {
     line: number
     productName: string
@@ -89,7 +90,6 @@ export interface IInvoicesProps {
     rowOnClick: (record: IInvoice, rowIndex: number) => void
     rowOnDoubleClick: (record: IInvoice) => void
     rowInfoClick: (record: IInvoice) => void
-    // rowOnDoubleClick: (record: IInvoice, rowIndex: number) => void
     selectedRowKey: string
     selectedRowKeyForRegisterData: string[]
     scroll: number
@@ -139,30 +139,16 @@ export type IRegisterInfoFormProps = {
     loading: boolean
     path: string
 }
-
-// export interface IHeaderContainer {
-//     setParametersVisible: (visible: boolean) => void
-//     refreshTbls: () => void
-// }
-
 export interface IHeaderComponent {
     setParametersVisible: (visible: boolean) => void
     refreshTbls: () => void
     instruction: string | null
 }
 
-// export interface IRegisterData {
-//     key: string
-//     number: string
-//     numberTtn: string
-// }
-
 export interface IRegisterDataComponent {
-    // register: IRegister | null
     loading: boolean
     createRegister: boolean
     editRegister: boolean
-    // newRegisterData: IRegisterItemsData[]
     data: IRegisterItemsData[] | undefined
     rowDelClick: (record: IRegisterItemsData) => void
     cancelRegisterClick: () => void
@@ -182,13 +168,9 @@ export interface IParamsInvoiceFormProps {
     applyParameters: () => void
     setDefaultParameters: () => void
     period: IPeriod
+    paymentPeriod: IPeriod
     datePickerOnChangeHandler: (date: any, dateString: string[]) => void
-    // stateSchedule: IScheduleDelivery
-    // formatsParamsValue: any
-    // setFormatsParamsValue: (value: any) => void
-    // citiesParamsValue: any
-    // setCitiesParamsValue: (value: any) => void
-    // setCheckStoresValue: (value: any) => void
+    datePaymentPickerOnChangeHandler: (date: any, dateString: string[]) => void
 }
 export interface IInvoicesFiltersApi {
     firms: IValue[]
@@ -198,6 +180,8 @@ export interface IInvoicesFiltersApi {
     storages: IValue[]
     errors: IValue[]
     statuses: IValue[]
+    paymentDateFrom: string
+    paymentDateTo: string
 }
 export interface IInvoicesFilters {
     loading: boolean
@@ -208,6 +192,8 @@ export interface IInvoicesFilters {
     storages: IValue[]
     errors: IValue[]
     statuses: IValue[]
+    paymentDateFrom: string
+    paymentDateTo: string
 }
 export interface IInvoicesTableFilters {
     firm: string[] | null
@@ -223,6 +209,7 @@ export interface IStateInvoices {
     loadingCommon: boolean
     period: IPeriod
     periodRegisters: IPeriod
+    paymentPeriod: IPeriod
     loadingInvoices: boolean
     loadingInvoice: boolean
     invoices: IInvoice[]
@@ -271,6 +258,8 @@ export interface IInvoicesQueryApi {
     supplierId: string
     dateFrom: string
     dateTo: string
+    paymentDateFrom: string
+    paymentDateTo: string
     error: boolean
     offset: string
     limit: string
@@ -294,5 +283,7 @@ export interface IInvoicesFiltersQueryApi {
     supplierId: string
     dateFrom: string
     dateTo: string
+    paymentDateFrom: string
+    paymentDateTo: string
     error: boolean
 }

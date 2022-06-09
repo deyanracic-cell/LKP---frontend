@@ -607,11 +607,11 @@ export const ModalChangeApplicationForm: React.FC<
                             disabledDate={(currentDate: Moment) => {
                                 // let ruCurrentDate = currentDate.locale('ru')
                                 let dayDelivery =
-                                    props.form.getFieldValue('dayDelivery').map((i:string)=> getWeekNumber(i))
+                                    props.form.getFieldValue('dayDelivery')?.map((i:string)=> getWeekNumber(i))
                                 let currentWeekDay = currentDate.isoWeekday()
                                 let disabledWeekDay = dayDelivery
                                     ? !dayDelivery.includes(currentWeekDay)
-                                    : false
+                                    : true
                                 return (
                                     currentDate < moment().startOf('day') ||
                                     disabledWeekDay

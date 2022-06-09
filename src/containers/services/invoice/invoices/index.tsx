@@ -162,6 +162,17 @@ export const InvoicesContainer: React.FC = () => {
                     dateTo: stateInvoices.period.endDate.moment.format(
                         'YYYY-MM-DD'
                     ),
+                    paymentDateFrom: stateInvoices.paymentPeriod.startDate
+                        .moment
+                        ? stateInvoices.paymentPeriod.startDate.moment.format(
+                              'YYYY-MM-DD'
+                          )
+                        : '0001-01-01',
+                    paymentDateTo: stateInvoices.paymentPeriod.endDate.moment
+                        ? stateInvoices.paymentPeriod.endDate.moment.format(
+                              'YYYY-MM-DD'
+                          )
+                        : '0001-01-01',
                     error: stateInvoices.errorsChk,
                     offset: offset,
                     limit: limit,
@@ -209,6 +220,8 @@ export const InvoicesContainer: React.FC = () => {
             stateInvoices.errorsChk,
             stateInvoices.period.endDate.moment,
             stateInvoices.period.startDate.moment,
+            stateInvoices.paymentPeriod.endDate.moment,
+            stateInvoices.paymentPeriod.startDate.moment,
         ]
     )
 
