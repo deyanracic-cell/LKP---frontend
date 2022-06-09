@@ -26,14 +26,14 @@ export const UndersupplyInfoForm: React.FC<UndersupplyInfoFormPropsType> = (
                     headerName: 'Сегмент',
                     enableRowGroup: true,
                     enableValue: true,
-                    columnGroupShow: 'open',
+                    // columnGroupShow: 'open',
                 },
                 {
                     field: 'category',
                     headerName: 'Категория',
                     enableRowGroup: true,
                     enableValue: true,
-                    // columnGroupShow: 'open',
+                    columnGroupShow: 'open',
                 },
                 {
                     field: 'family',
