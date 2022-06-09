@@ -33,7 +33,7 @@ export const UndersupplyInfoForm: React.FC<UndersupplyInfoFormPropsType> = (
                     headerName: 'Категория',
                     enableRowGroup: true,
                     enableValue: true,
-                    columnGroupShow: 'open',
+                    // columnGroupShow: 'open',
                 },
                 {
                     field: 'family',
@@ -53,6 +53,7 @@ export const UndersupplyInfoForm: React.FC<UndersupplyInfoFormPropsType> = (
                     headerName: 'Артикул',
                     enableRowGroup: true,
                     enableValue: true,
+                    columnGroupShow: 'open',
                 },
                 {
                     field: 'item',
@@ -181,6 +182,7 @@ export const UndersupplyInfoForm: React.FC<UndersupplyInfoFormPropsType> = (
                     enableCharts={true}
                     columnDefs={columnDefs}
                     rowData={props.data}
+                    rowSelection={'single'}
                 ></AgGridReact>
             </div>
         </div>

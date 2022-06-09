@@ -361,7 +361,7 @@ export type TypePaymentOptions = {
 }
 
 export type UndersupplyInfoFormPropsType = {
-    data: any
+    data: IUndersupplyReportInfo[]
     gridRef: any
 }
 
@@ -393,3 +393,64 @@ export interface IParamsUndersupplyReportFormProps {
     setCitiesParamsValue: (value: any) => void
     // setCheckStoresValue: (value: any) => void
 }
+
+export interface IUndersupplyReportInfoApi {
+    store: string
+    item: string
+    quantityOrdered: number
+    sumOrdered: number
+    quantityBrought: number
+    sumBrought: number
+    quantityUnderdelivery: number
+    sumUnderdelivery: number
+    segment: string
+    category: string
+    family: string
+    itemCode: string
+    vendorCode: string
+    producer: string
+    orderNumber: string
+    orderDate: string
+    receiptDate: string
+    documentDate: string
+    numberTtn: string
+    city: string
+    format: string
+    promoType: string
+    promoStartDate: string
+    promoEndDate: string
+    promoStartDatePurchase: string
+    promoEndDatePurchase: string
+}
+
+export interface IUndersupplyReportInfo {
+    store: string
+    item: string
+    quantityOrdered: number
+    sumOrdered: number
+    quantityBrought: number
+    sumBrought: number
+    quantityUnderdelivery: number
+    sumUnderdelivery: number
+    segment: string
+    category: string
+    family: string
+    itemCode: string
+    vendorCode: string
+    producer: string
+    orderNumber: string
+    orderDate: string
+    receiptDate: string
+    documentDate: string
+    numberTtn: string
+    city: string
+    format: string
+    promoType: string
+    promoStartDate: string
+    promoEndDate: string
+    promoStartDatePurchase: string
+    promoEndDatePurchase: string
+}
+
+
+

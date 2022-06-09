@@ -5,7 +5,7 @@ import { UNDERSUPPLY_REPORT } from 'modules/endpoints'
 import { PageHeaderReportSupplierForm } from 'components/services/undersupplyReport/pageHeader'
 import { UndersupplyInfoForm } from 'components/services/undersupplyReport/reportInfo'
 import { useFetch } from 'hooks'
-import { DateType } from 'types'
+import { DateType, IUndersupplyReportInfo, IUndersupplyReportInfoApi } from 'types'
 import { emptyDate } from 'modules/undersupply'
 import { checkFetchResponse, openNotification } from 'modules/common'
 import { ParamsUndersupplyReportForm } from 'components/services/undersupplyReport/params'
@@ -19,7 +19,7 @@ export const UndersupplyReportContainer: React.FC = () => {
         (state: IRootState) => state.user.currentSupplier
     )
     const stateCommon = useSelector((state: IRootState) => state.common)
-    const [undersupplyInfo, setUndersupplyInfo] = useState([])
+    const [undersupplyInfo, setUndersupplyInfo] = useState([] as IUndersupplyReportInfo[])
     const [parametersVisible, setParametersVisible] = useState(false)
     const [formatsParamsValue, setFormatsParamsValue] = useState(false)
     const [citiesParamsValue, setCitiesParamsValue] = useState(false)
@@ -56,6 +56,37 @@ export const UndersupplyReportContainer: React.FC = () => {
             stores: stores,
         })
     }, [form, stateCommon.filterStores])
+    
+   
+    const getData = (data: IUndersupplyReportInfoApi[]) => {
+        return data.map((i: IUndersupplyReportInfoApi) => ({
+            store: i.store,
+            item: i.item,
+            quantityOrdered: i.quantityOrdered,
+            sumOrdered: i.sumOrdered,
+            quantityBrought: i.quantityBrought,
+            sumBrought: i.sumBrought,
+            quantityUnderdelivery: i.quantityUnderdelivery,
+            sumUnderdelivery: i.sumUnderdelivery,
+            segment: i.segment,
+            category: i.category,
+            itemCode: i.itemCode,
+            vendorCode: i.vendorCode,
+            producer: i.producer,
+            orderNumber: i.orderNumber,
+            orderDate: i.orderDate ? moment(i.orderDate, moment.ISO_8601).format('DD.MM.YYYY') : '', 
+            receiptDate: i.receiptDate ? moment(i.receiptDate, moment.ISO_8601).format('DD.MM.YYYY') : '', 
+            documentDate: i.documentDate ? moment(i.documentDate, moment.ISO_8601).format('DD.MM.YYYY') : '', 
+            numberTtn: i.numberTtn,
+            city: i.city,
+            format: i.format,
+            promoType: i.promoType,
+            promoStartDate: i.promoStartDate,
+            promoEndDate: i.promoEndDate,
+            promoStartDatePurchase: i.promoStartDatePurchase,
+            promoEndDatePurchase: i.promoEndDatePurchase,
+        } as IUndersupplyReportInfo))
+    }
 
     useEffect(() => {
         const checkResult = checkFetchResponse(undersupplyInformationResponse)
@@ -67,7 +98,7 @@ export const UndersupplyReportContainer: React.FC = () => {
             return
         }
         if (checkResult.data === undefined) return
-        setUndersupplyInfo(checkResult.data)
+        setUndersupplyInfo(getData(checkResult.data))
         //@ts-ignore
         gridRef.current.api.hideOverlay()
     }, [undersupplyInformationResponse])
