@@ -1,17 +1,12 @@
-import {
-    Modal,
-    Button,
-    Tooltip,
-    Form,
-    DatePicker,
-    Checkbox
-} from 'antd'
+import { Modal, Button, Tooltip, Form, DatePicker, Checkbox } from 'antd'
 import { ReactComponent as ButtonOkIcon } from 'icons/button_ok.svg'
 import './style.css'
 import { IParamsInvoiceFormProps } from 'types'
 import locale from 'antd/es/date-picker/locale/ru_RU'
 
-export const ParamsInvoiceForm: React.FC<IParamsInvoiceFormProps> = (props: IParamsInvoiceFormProps) => {
+export const ParamsInvoiceForm: React.FC<IParamsInvoiceFormProps> = (
+    props: IParamsInvoiceFormProps
+) => {
     return (
         <Modal
             className="modal"
@@ -40,7 +35,7 @@ export const ParamsInvoiceForm: React.FC<IParamsInvoiceFormProps> = (props: IPar
             footer={null}
         >
             <Form
-                labelCol={{ span: 5 }}
+                labelCol={{ span: 7 }}
                 form={props.form}
                 layout="horizontal"
                 size="small"
@@ -50,10 +45,10 @@ export const ParamsInvoiceForm: React.FC<IParamsInvoiceFormProps> = (props: IPar
                         props.period.startDate.moment,
                         props.period.endDate.moment,
                     ],
-                    error: true
+                    error: true,
                 }}
             >
-                <Form.Item name="period" label="Период">
+                <Form.Item name="period" label="Период поступления">
                     <DatePicker.RangePicker
                         className="range-picker"
                         format="DD.MM.YYYY"
@@ -63,8 +58,22 @@ export const ParamsInvoiceForm: React.FC<IParamsInvoiceFormProps> = (props: IPar
                         onChange={props.datePickerOnChangeHandler}
                     />
                 </Form.Item>
-                <Form.Item name="error" label="С ошибками" valuePropName="checked">
-                    <Checkbox ></Checkbox>
+                <Form.Item name="paymentPeriod" label="Период оплаты">
+                    <DatePicker.RangePicker
+                        className="range-picker"
+                        format="DD.MM.YYYY"
+                        locale={locale}
+                        // @ts-ignore
+                        getPopupContainer={(trigger) => trigger.parentElement}
+                        onChange={props.datePaymentPickerOnChangeHandler}
+                    />
+                </Form.Item>
+                <Form.Item
+                    name="error"
+                    label="С ошибками"
+                    valuePropName="checked"
+                >
+                    <Checkbox></Checkbox>
                 </Form.Item>
             </Form>
         </Modal>

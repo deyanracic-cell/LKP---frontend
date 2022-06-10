@@ -2,6 +2,7 @@ import 'antd/dist/antd.css'
 import '../styles.css'
 import {
     Button,
+    ConfigProvider,
     DatePicker,
     Form,
     Input,
@@ -15,9 +16,11 @@ import { IModalChangeApplicationFormProps } from 'types'
 import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button_ok_white.svg'
 import { ReactComponent as ButtonCancelWhiteIcon } from 'icons/button_cancel_white.svg'
 import locale from 'antd/es/date-picker/locale/ru_RU'
-import { arrWeeksDay } from 'modules/weeksday'
+import { arrWeeksDay, getWeekNumber } from 'modules/weeksday'
 import { Fragment } from 'react'
 import moment, { Moment } from 'moment'
+// import ruRU from 'antd/lib/locale-provider/ru_RU'
+// import ruRU from 'antd/lib/locale/ru_RU';
 
 const { Option } = Select
 const { TextArea } = Input
@@ -248,6 +251,7 @@ export const ModalChangeApplicationForm: React.FC<
                                 placeholder="Укажите товарные группы"
                                 allowClear={true}
                                 optionFilterProp="children"
+                                disabled={props.modalEdit}
                                 filterOption={(
                                     input: string,
                                     option: { children: string } | undefined
@@ -297,6 +301,7 @@ export const ModalChangeApplicationForm: React.FC<
                                 placeholder="Укажите производителей"
                                 optionFilterProp="children"
                                 allowClear={true}
+                                disabled={props.modalEdit}
                                 filterOption={(
                                     input: string,
                                     option: { children: string } | undefined
@@ -346,6 +351,7 @@ export const ModalChangeApplicationForm: React.FC<
                                 placeholder="Укажите температурные режимы"
                                 optionFilterProp="children"
                                 allowClear={true}
+                                disabled={props.modalEdit}
                                 filterOption={(
                                     input: string,
                                     option: { children: string } | undefined
@@ -571,14 +577,11 @@ export const ModalChangeApplicationForm: React.FC<
                             ({ getFieldValue }) => ({
                                 validator(_, value) {
                                     let dayDelivery =
-                                        props.form.getFieldValue('dayDelivery')
+                                        props.form.getFieldValue('dayDelivery').map((i:string)=> getWeekNumber(i))
                                     if (!value) {
                                         return Promise.resolve()
                                     }
-                                    let currentWeekDay = value.format('ddd')
-                                    currentWeekDay =
-                                        currentWeekDay[0].toUpperCase() +
-                                        currentWeekDay.slice(1)
+                                    let currentWeekDay = value.isoWeekday()
                                     if (
                                         !dayDelivery ||
                                         dayDelivery.includes(currentWeekDay)
@@ -595,27 +598,27 @@ export const ModalChangeApplicationForm: React.FC<
                             }),
                         ]}
                     >
+                        {/* <ConfigProvider locale={ruRU}> */}
                         <DatePicker
                             format="DD.MM.YYYY"
                             size="small"
                             style={{ width: '100%' }}
                             locale={locale}
                             disabledDate={(currentDate: Moment) => {
+                                // let ruCurrentDate = currentDate.locale('ru')
                                 let dayDelivery =
-                                    props.form.getFieldValue('dayDelivery')
-                                let currentWeekDay = currentDate.format('ddd')
-                                currentWeekDay =
-                                    currentWeekDay[0].toUpperCase() +
-                                    currentWeekDay.slice(1)
+                                    props.form.getFieldValue('dayDelivery')?.map((i:string)=> getWeekNumber(i))
+                                let currentWeekDay = currentDate.isoWeekday()
                                 let disabledWeekDay = dayDelivery
                                     ? !dayDelivery.includes(currentWeekDay)
-                                    : false
+                                    : true
                                 return (
                                     currentDate < moment().startOf('day') ||
                                     disabledWeekDay
                                 )
                             }}
                         />
+                        {/* </ConfigProvider> */}
                     </Form.Item>
                     <Form.Item
                         name="comment"

@@ -16,7 +16,7 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<
     IPageHeaderScheduleDeliveryContainerProps
 > = (props) => {
     const instruction = useSelector(
-        (state: IRootState) => state.common.instruction.scheduleDelivery
+        (state: IRootState) => state.common.instruction.invoice
     )
     const {
         response: excelScheduleDownloadResponse,
@@ -28,9 +28,7 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<
         performFetch: excelConditionsDownloadPerformFetch,
     } = useFetch(SCHEDULE_CONDITIONS_EXCEL_DOWNLOAD)
 
-
     const dispatch = useDispatch()
-
 
     const downloadExcel = (data: string, fileName: string) => {
         const blob = base64ToBlob(data, excelMimeTypes[1])
@@ -68,7 +66,6 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<
         downloadExcel(checkResult.data, 'УсловияПоставки')
         dispatch(scheduleDeliveryActions.loading(false))
     }, [excelConditionsDownloadResponse])
-
 
     const handleClickExcel = (event: any) => {
         switch (props.activeTab) {

@@ -14,13 +14,11 @@ import { Fragment } from 'react'
 import { EditOutlined } from '@ant-design/icons'
 import { COLOR_GREEN_BUTTON } from 'const/constants'
 import { ReactComponent as CanselIcon } from 'icons/cancel.svg'
+import { filterSearch } from 'modules/utils'
 
 export const TableScheduleConditions: React.FC<
     ITableScheduleConditionsFormProps
 > = (props) => {
-    const filterSearch = (input: any, record: any) => {
-        return record.text.toUpperCase().includes(input.toUpperCase())
-    }
     const filterList = (arrayValues: string[] | null) => {
         return !props.loading && arrayValues
             ? arrayValues.map((t: string) => ({ text: t, value: t }))

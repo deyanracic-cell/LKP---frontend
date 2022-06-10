@@ -8,6 +8,7 @@ import {
     IScheduleApplicationDataAddApi,
     IScheduleInitialModalContent,
     IScheduleDeliveryDays,
+    IValue,
 } from 'types'
 import { ModalChangeApplicationForm } from 'components/services/scheduleDelivery/body/upsertApplication'
 import { checkFetchResponse, openNotification } from 'modules/common'
@@ -33,10 +34,10 @@ export const ModalChangeApplicationContainer: React.FC<
     const [selAllFilterStores, setSelAllFilterStores] = useState(true)
 
     const [formatsParamsValue, setFormatsParamsValue] = useState(
-        stateCommon.availableFormats.map((param) => param.id)
+        stateCommon.availableFormats.map((param:IValue) => param.id)
     )
     const [citiesParamsValue, setCitiesParamsValue] = useState(
-        stateCommon.availableCities.map((param) => param.id)
+        stateCommon.availableCities.map((param:IValue) => param.id)
     )
     const [upsertLoad, setUpsertLoad] = useState(false)
     const [sending, setSending] = useState([])
@@ -69,7 +70,7 @@ export const ModalChangeApplicationContainer: React.FC<
 
     useEffect(() => {
         setFormatsParamsValue(
-            stateCommon.availableFormats.map((param) => param.id)
+            stateCommon.availableFormats.map((param:IValue) => param.id)
         )
     }, [stateCommon.availableFormats])
 
@@ -83,7 +84,7 @@ export const ModalChangeApplicationContainer: React.FC<
 
     useEffect(() => {
         setCitiesParamsValue(
-            stateCommon.availableCities.map((param) => param.id)
+            stateCommon.availableCities.map((param:IValue) => param.id)
         )
     }, [stateCommon.availableCities])
 
@@ -108,7 +109,7 @@ export const ModalChangeApplicationContainer: React.FC<
     useEffect(() => {
         const value = form.getFieldValue('stores')
         //при изменении фильтров по городам или формату - выбираются автоматически все магазины в этом списке
-        const filterStoresId = filterStores.map((param) => param.id)
+        const filterStoresId = filterStores.map((param:IValue) => param.id)
         let checkFilterStores
         if (!selAllFilterStores && value && value.length > 0) {
             checkFilterStores = value.filter((key: string) => {
@@ -173,7 +174,7 @@ export const ModalChangeApplicationContainer: React.FC<
             }
             if ('deliveryDays' in values) {
                 const t = values.deliveryDays.map(
-                    (p: IScheduleDeliveryDays, i) => ({
+                    (p: IScheduleDeliveryDays, i: number) => ({
                         name: p.day,
                         number: i,
                         orderDays: p.orderDays,
@@ -351,14 +352,14 @@ export const ModalChangeApplicationContainer: React.FC<
 
     const setDefaultParameters = () => {
         form.resetFields()
-        const arrCities = stateCommon.availableCities.map((param) => param.id)
-        const arrFormats = stateCommon.availableFormats.map((param) => param.id)
+        const arrCities = stateCommon.availableCities.map((param: IValue) => param.id)
+        const arrFormats = stateCommon.availableFormats.map((param: IValue) => param.id)
         setCitiesParamsValue(arrCities)
         setFormatsParamsValue(arrFormats)
         form.setFieldsValue({
             formats: arrFormats,
             cities: arrCities,
-            stores: stateCommon.availableStores.map((param) => param.id),
+            stores: stateCommon.availableStores.map((param: IValue) => param.id),
         })
         setInputList([])
     }
@@ -428,6 +429,7 @@ export const ModalChangeApplicationContainer: React.FC<
             handleAddClick={handleAddClick}
             handleRemoveClick={handleRemoveClick}
             handleInputChange={handleInputChange}
+            modalEdit={props.modalEdit}
         />
     )
 }

@@ -4,14 +4,11 @@ import { IInvoice, IInvoicesProps } from 'types/invoice'
 import { ConfigProvider, Space, Spin, Table, Tag } from 'antd'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { IValue } from 'types'
-import { noWrapTitle } from 'modules/utils'
+import { filterSearch, noWrapTitle } from 'modules/utils'
 import { InfoCircleOutlined } from '@ant-design/icons'
 import { ReactComponent as ArrowRightIcon } from 'icons/arrow_right.svg'
 
 export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
-    const filterSearch = (input: any, record: any) => {
-        return record.text.toUpperCase().includes(input.toUpperCase())
-    }
     const filterList = (arrayValues: IValue[]) => {
         return !props.invoicesFilters.loading && arrayValues
             ? arrayValues.map((t: IValue) => ({ text: t.value, value: t.id }))

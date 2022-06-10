@@ -9,7 +9,7 @@ import {
     IRegisterItemsData,
     IStateInvoices,
 } from 'types'
-import { INVOICE_INVOICE, INVOICE_REGISTER } from 'modules/endpoints'
+import { INVOICE_CHECK, INVOICE_INVOICE, INVOICE_REGISTER } from 'modules/endpoints'
 import {
     invoicesActions,
     InvoicesActionsType,
@@ -88,7 +88,7 @@ const getTableRegisterContent = (element: IRegisterDataApi) => {
         completed: element.completed,
         numberDocuments: element.numberDocuments,
         errors: element.errors,
-        dateStart: element.dateStart,
+        dateStart: element.dateStart ? moment(element.dateStart, moment.ISO_8601).format('DD.MM.YYYY') : '',
         percentReady:
             Math.round((element.completed / element.numberDocuments) * 100) +
             '%',
@@ -107,7 +107,7 @@ const getTableRegistersHeaderContent = (element: IRegisterDataApi) => {
         completed: element.completed,
         numberDocuments: element.numberDocuments,
         errors: element.errors,
-        dateStart: moment(element.dateStart, moment.ISO_8601).format('DD.MM.YYYY'),
+        dateStart: element.dateStart ? moment(element.dateStart, moment.ISO_8601).format('DD.MM.YYYY') : '',
         percentReady:
             Math.round((element.completed / element.numberDocuments) * 100) +
             '%',
@@ -117,6 +117,10 @@ const getTableRegistersHeaderContent = (element: IRegisterDataApi) => {
 
 const getRegisterData = (payload: any) => {
     return api.fetch(INVOICE_REGISTER, { id: payload })
+}
+
+const checkInvoices = (registerId: string, arrInvoices: string) => {
+    return api.fetch(INVOICE_CHECK, {registerId: registerId}, undefined, { invoicesId: arrInvoices })
 }
 
 function* GetRegisterData(action: InvoicesActionsType) {
@@ -182,6 +186,23 @@ function* AddNewRegisterData(action: InvoicesActionsType) {
             )
             return
         }
+        let store: IStateInvoices = yield select(getInvoices)
+
+        const { resultCode, messages, data } = yield call(
+            checkInvoices as any,
+            store.registerData?.id,
+            newData.map((i: IRegisterItemsData)=> i.invoiceId).join(',')
+        )
+        if (resultCode === 1) {
+            openNotification(
+                'error',
+                'Ошибка при добавлении документов в реестр',
+                messages[0]
+            )
+            yield put(invoicesActions.loadingRegister(false))
+            return
+        }
+
         yield put(invoicesActions.addRegisterItem(newData))
         yield put(
             invoicesActions.setSelectedRowKeyRegisterItems(

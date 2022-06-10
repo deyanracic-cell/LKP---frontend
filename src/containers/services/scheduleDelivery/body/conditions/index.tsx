@@ -70,7 +70,7 @@ export const TableScheduleConditionsContainer: React.FC<
             const checkStores =
                 stateCommon.checkStores.length !==
                 stateCommon.availableStores.length
-                    ? stateCommon.checkStores.map((param) => param.id).join(',')
+                    ? stateCommon.checkStores.map((param: IValue) => param.id).join(',')
                     : 'None'
             scheduleConditionsPerformFetch({
                 parameters: {

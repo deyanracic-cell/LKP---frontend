@@ -16,6 +16,24 @@ export const getWeekDay = (num: number) => {
             return 'Вс'
     }
 }
+export const getWeekNumber = (num: string) => {
+    switch (num){
+        case 'Пн':
+            return 1
+        case 'Вт':
+            return 2
+        case 'Ср':
+            return 3
+        case 'Чт':
+            return 4
+        case 'Пт':
+            return 5
+        case 'Сб':
+            return 6
+        case 'Вс':
+            return 7
+    }
+}
 
 export const arrWeeksDay = ()  => {     
     const arr = []

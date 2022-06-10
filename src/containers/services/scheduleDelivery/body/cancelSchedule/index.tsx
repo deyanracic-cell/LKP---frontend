@@ -30,7 +30,7 @@ export const ModalCancelScheduleDeliveryContainer: React.FC<
             const requestData: IScheduleCancelApi = {
                 supplierCode: userState.currentSupplier.id,
                 userUuid: userState.uuid,
-                dateFrom: values.dateFrom.format('YYYY-MM-DD'),
+                dateFrom: values.dateFrom.format('DD.MM.YYYY'),
                 comment: values.comment,
                 storeList: props.rowDelete.storeList.map((s)=> s.id).join(','),
                 waresGroups: props.rowDelete.waresGroups.map((s)=> s.id).join(','),
@@ -63,6 +63,7 @@ export const ModalCancelScheduleDeliveryContainer: React.FC<
         if (checkResult.data === undefined) return
         setLoading(false)
         props.setVisible(false)
+        form.resetFields()
         //инициируем обновление записи в таблице заявок
         props.setSdApplicationIdUpdateTbl(checkResult.data.id)
     }, [cancelScheduleResponse])
