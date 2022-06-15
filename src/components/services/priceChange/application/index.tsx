@@ -11,26 +11,6 @@ import locale from 'antd/es/date-picker/locale/ru_RU'
 import moment, { Moment } from 'moment'
 
 export const ApplicationComponent: React.FC<IApplicationProps> = (props: IApplicationProps) => {
-    function nameNewPriceCommon(id: string){
-        return 'priceCommon_' + id
-    }
-    function check(prevValues:any, currentValues:any , record: IWaresLists){
-       const name = nameNewPriceCommon(record.id)
-        return prevValues[name] && currentValues[name] && prevValues[name] !== currentValues[name]
-    }
-
-    const countPerCommon = (record: IWaresLists) => {
-      const newPrice = props.form.getFieldValue(nameNewPriceCommon(record.id))
-      return newPrice && record.lastPriceCommon ? Number(newPrice/record.lastPriceCommon*100-100).toFixed(2) : '';
-    };
-
-    const countPerYear = (record: IWaresLists) => {
-      const newPrice = props.form.getFieldValue(nameNewPriceCommon(record.id))
-      return newPrice && record.yearPriceCommon ? Number(newPrice/record.yearPriceCommon*100-100).toFixed(2) : '';
-    };
-
-    const onInputChange = (key:string, index: number) => {
-    };
 
     function getColumns() {
         const commonColumns = [
@@ -79,87 +59,8 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (props: IApplic
 
                 ]
             },
-            {
-                title: "Общая цена",
-                children: [
-                    {
-                        title: noWrapTitle('Последние изменения'),
-                        children: [
-                            {
-                                title: noWrapTitle('Цена (текущая)'),
-                                dataIndex: 'lastPriceCommon',
-                                key: 'lastPriceCommon',
-                                align: 'right',
-                            },
-                            {
-                                title: noWrapTitle('Дата'),
-                                dataIndex: 'lastDateCommon',
-                                key: 'lastDateCommon',
-                                align: 'left',
-                            },
-
-                        ]
-                    },
-                    {
-                        title: noWrapTitle('Новая цена'),
-                        dataIndex: 'newPriceCommon',
-                        key: 'newPriceCommon',
-                        align: 'right',
-                        render: (newPriceCommon: number, record: IWaresLists, index: number) => {
-                            return <Form.Item name={nameNewPriceCommon(record.id)}>
-                                <InputNumber defaultValue={newPriceCommon}/> 
-                            </Form.Item>
-                            // return <InputNumber value={newPriceCommon} onChange={()=>onInputChange("newPriceCommon", index)} />
-                        }
-                    },
-                    {
-                        title: noWrapTitle('Комментарий'),
-                        dataIndex: 'comment',
-                        key: 'comment',
-                        align: 'right',
-                    },
-                    {
-                        title: <span style={{whiteSpace: "nowrap"}}>Цена на <br/> начало года</span>,
-                        dataIndex: 'yearPriceCommon',
-                        key: 'yearPriceCommon',
-                        align: 'right',
-                    },
-
-                ]
-            },
-            {
-                title: noWrapTitle('Процент изменения цены'),
-                children: [
-                    {
-                        title: noWrapTitle('от текущей'),
-                        dataIndex: 'id',
-                        key: 'id',
-                        align: 'right',
-                        render: (id: string, record: IWaresLists) => {
-                            return <Form.Item 
-                            shouldUpdate={(prevValues, currentValues)=> check(prevValues, currentValues, record)}>
-                            {() => {
-                              return countPerCommon(record);
-                            }}
-                            </Form.Item>
-                        }
-                    },
-                    {
-                        title: noWrapTitle('от начала года'),
-                        dataIndex: 'newPerYear',
-                        key: 'newPerYear',
-                        align: 'right',
-                        render: (id: string, record: IWaresLists) => {
-                            return <Form.Item 
-                            shouldUpdate={(prevValues, currentValues)=> check(prevValues, currentValues, record)}>
-                            {() => {
-                              return countPerYear(record);
-                            }}
-                            </Form.Item>
-                        }
-                    },
-                ]
-            }
+            
+            ...props.columnsAdd,
         ]
 
         return commonColumns
@@ -231,12 +132,12 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (props: IApplic
 
                     </Form.Item>
                     <Form.Item
-                        name="price"
+                        // name="price"
                         label="Прайс-лист"
                         labelCol={{ span: 10 }}
                         // rules={[{ required: true, message: '' }]}
                     >
-                        <Input defaultValue={props.waresGroup} readOnly/>
+                        <Input value={props.waresGroup} readOnly/>
 
                     </Form.Item>
                     <Form.Item name="dateFrom" label="Применить с"
@@ -253,7 +154,9 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (props: IApplic
                             }}
                         />
                     </Form.Item>
-                    <Form.Item name="status" label="Статус заявки"
+                    <Form.Item 
+                    // name="status" 
+                    label="Статус заявки"
                         labelCol={{ span: 13 }}
                         // rules={[{ required: true, message: '' }]}
                         >
@@ -266,10 +169,12 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (props: IApplic
                         //@ts-ignore
                         columns={columns}
                         dataSource={props.data}
+                        rowKey="id"
                         bordered
                         size={'small'}
                         pagination={false}
                         sticky={true}
+                        // scroll={{x: 'max-content'}}
                     />
                 </ConfigProvider>
                     

@@ -71,6 +71,9 @@ export interface IApplicationProps {
     activeWares: boolean
     setActiveWares: (activeWares: boolean) => void
     form: FormInstance<any>
+    onInputChange: (key:string, index: number, value: string) => void
+    
+    columnsAdd: any
 
 }
 
@@ -82,13 +85,19 @@ export interface IPriceWaresApi {
     comment: string
 }
 
+export interface IRegionPriceWaresApi extends IPriceWaresApi{
+    id: string
+    value: string
+}
+
 export interface IWaresListsApi {
     id: string
     activity: boolean
     name: string
     code: string
     producer: string
-    commonPrice: IPriceWaresApi
+    // commonPrice: IPriceWaresApi
+    regionsPrice: IRegionPriceWaresApi[]
 }
 
 
@@ -98,11 +107,12 @@ export interface IWaresLists {
     name: string
     code: string
     producer: string
-    lastPriceCommon: number
-    lastDateCommon: string
-    newPriceCommon: number
-    yearPriceCommon: number
-    commentCommon: string
+    // lastPriceCommon: number
+    // lastDateCommon: string
+    // newPriceCommon: number
+    // yearPriceCommon: number
+    // commentCommon: string
+    regionsPrice: IRegionPriceWaresApi[]
     // newPerYear: number
     // newPerCommon: number
 }
