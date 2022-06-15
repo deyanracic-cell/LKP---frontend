@@ -1,4 +1,4 @@
-import React, { Fragment } from 'react'
+import React from 'react'
 import { Button, ConfigProvider, Form, Modal, Radio, Space, Spin, Table, Input, DatePicker, Switch, Tooltip, InputNumber } from 'antd'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { noWrapTitle } from 'modules/utils'
@@ -9,16 +9,29 @@ import { ReactComponent as ButtonDeleteIcon } from 'icons/delete.svg'
 import { CheckOutlined} from '@ant-design/icons'
 import locale from 'antd/es/date-picker/locale/ru_RU'
 import moment, { Moment } from 'moment'
-// import Input from 'antd/lib/input/Input'
-// import './style.css'
 
 export const ApplicationComponent: React.FC<IApplicationProps> = (props: IApplicationProps) => {
-    function namePercentCommon(id: string){
-        return 'perCommon_' + id
-    }
-    function namePriceCommon(id: string){
+    function nameNewPriceCommon(id: string){
         return 'priceCommon_' + id
     }
+    function check(prevValues:any, currentValues:any , record: IWaresLists){
+       const name = nameNewPriceCommon(record.id)
+        return prevValues[name] && currentValues[name] && prevValues[name] !== currentValues[name]
+    }
+
+    const countPerCommon = (record: IWaresLists) => {
+      const newPrice = props.form.getFieldValue(nameNewPriceCommon(record.id))
+      return newPrice && record.lastPriceCommon ? Number(newPrice/record.lastPriceCommon*100-100).toFixed(2) : '';
+    };
+
+    const countPerYear = (record: IWaresLists) => {
+      const newPrice = props.form.getFieldValue(nameNewPriceCommon(record.id))
+      return newPrice && record.yearPriceCommon ? Number(newPrice/record.yearPriceCommon*100-100).toFixed(2) : '';
+    };
+
+    const onInputChange = (key:string, index: number) => {
+    };
+
     function getColumns() {
         const commonColumns = [
             {
@@ -92,10 +105,11 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (props: IApplic
                         dataIndex: 'newPriceCommon',
                         key: 'newPriceCommon',
                         align: 'right',
-                        render: (newPriceCommon: number, record: IWaresLists) => {
-                            return <Form.Item name={namePriceCommon(record.id)}>
+                        render: (newPriceCommon: number, record: IWaresLists, index: number) => {
+                            return <Form.Item name={nameNewPriceCommon(record.id)}>
                                 <InputNumber defaultValue={newPriceCommon}/> 
                             </Form.Item>
+                            // return <InputNumber value={newPriceCommon} onChange={()=>onInputChange("newPriceCommon", index)} />
                         }
                     },
                     {
@@ -118,23 +132,31 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (props: IApplic
                 children: [
                     {
                         title: noWrapTitle('от текущей'),
-                        dataIndex: 'newPriceCommon',
-                        key: 'newPriceCommon',
+                        dataIndex: 'id',
+                        key: 'id',
                         align: 'right',
-                        render: (newPriceCommon: number, record: IWaresLists) => {
-                            return <Form.Item name={namePercentCommon(record.id)} 
-                            shouldUpdate={(prevValues, currentValues) => prevValues[namePriceCommon(record.id)] !== currentValues[namePriceCommon(record.id)]}>
+                        render: (id: string, record: IWaresLists) => {
+                            return <Form.Item 
+                            shouldUpdate={(prevValues, currentValues)=> check(prevValues, currentValues, record)}>
                             {() => {
-                              return <pre>{props.form.getFieldValue(record.id)}</pre>;
+                              return countPerCommon(record);
                             }}
                             </Form.Item>
                         }
                     },
                     {
                         title: noWrapTitle('от начала года'),
-                        dataIndex: 'number',
-                        key: 'number',
+                        dataIndex: 'newPerYear',
+                        key: 'newPerYear',
                         align: 'right',
+                        render: (id: string, record: IWaresLists) => {
+                            return <Form.Item 
+                            shouldUpdate={(prevValues, currentValues)=> check(prevValues, currentValues, record)}>
+                            {() => {
+                              return countPerYear(record);
+                            }}
+                            </Form.Item>
+                        }
                     },
                 ]
             }

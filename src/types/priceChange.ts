@@ -103,5 +103,7 @@ export interface IWaresLists {
     newPriceCommon: number
     yearPriceCommon: number
     commentCommon: string
+    // newPerYear: number
+    // newPerCommon: number
 }
 
