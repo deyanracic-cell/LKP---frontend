@@ -243,7 +243,7 @@ export const ModalChangeApplicationForm: React.FC<
                         <Form.Item
                             name="waresGroups"
                             label="Товарные группы"
-                            // rules={[{ required: true, message: '' }]}
+                            rules={[{ required: !props.modalEdit, message: '' }]}
                         >
                             <Select
                                 mode="multiple"
@@ -293,7 +293,7 @@ export const ModalChangeApplicationForm: React.FC<
                         <Form.Item
                             name="producers"
                             label="Производители"
-                            // rules={[{ required: true, message: '' }]}
+                            rules={[{ required: !props.modalEdit, message: '' }]}
                         >
                             <Select
                                 mode="multiple"
@@ -343,7 +343,7 @@ export const ModalChangeApplicationForm: React.FC<
                         <Form.Item
                             name="tempMode"
                             label={<span>&deg;Т режим</span>}
-                            // rules={[{ required: true, message: '' }]}
+                            rules={[{ required: !props.modalEdit, message: '' }]}
                         >
                             <Select
                                 mode="multiple"

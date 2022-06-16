@@ -48,7 +48,7 @@ export const ParamsInvoiceForm: React.FC<IParamsInvoiceFormProps> = (
                     error: true,
                 }}
             >
-                <Form.Item name="period" label="Период поступленя">
+                <Form.Item name="period" label="Период поступления">
                     <DatePicker.RangePicker
                         className="range-picker"
                         format="DD.MM.YYYY"
