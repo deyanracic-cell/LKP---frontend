@@ -2,11 +2,11 @@ import React, { useState, useEffect, useCallback} from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
 import { useFetch } from 'hooks'
-import { FORMATS_GET, WARES_LIST_GET} from 'modules/endpoints'
+import { ADD_PRICE_CHANGE_APPLICATION, FORMATS_GET, WARES_LIST_GET} from 'modules/endpoints'
 import { checkFetchResponse, openNotification } from 'modules/common'
 import moment from 'moment'
 import { ApplicationComponent } from 'components/services/priceChange/application'
-import { IRegionPriceWaresApi, IValue, IWaresLists, IWaresListsApi } from 'types'
+import { IChangeWaresPriceApi, IPriceChangeApplicationDataAddApi, IRegionPriceWaresApi, IRegionsPriceApi, IValue, IWaresLists, IWaresListsApi } from 'types'
 import { priceChangeActions } from 'redux/actions'
 import { CheckboxOptionType, Form, InputNumber } from 'antd'
 import { noWrapTitle } from 'modules/utils'
@@ -25,7 +25,10 @@ export const ApplicationContainer: React.FC = () => {
     const [waresList, setWaresList] = useState([] as IWaresLists[])
     const [formats, setFormats] = useState([] as CheckboxOptionType[])
     const [activeWares, setActiveWares] = useState(false)
-    const [columnsAdd, setColumnsAdd] = useState([])
+    const [regions, setRegions] = useState([] as IValue[])
+    const [editPriceRows, setEditPriceRows] = useState([] as string[])
+
+    
 
 
     const { 
@@ -37,6 +40,11 @@ export const ApplicationContainer: React.FC = () => {
         response: formatsResponse, 
         performFetch: formatsPerformFetch } =
         useFetch(FORMATS_GET)    
+
+    const { 
+        response: addPriceChangeApplicationResponse, 
+        performFetch: addPriceChangeApplicationPerformFetch } =
+        useFetch(ADD_PRICE_CHANGE_APPLICATION) 
 
     useEffect(() => {
         formatsPerformFetch()
@@ -65,7 +73,7 @@ export const ApplicationContainer: React.FC = () => {
     }
     const check = useCallback((prevValues:any, currentValues:any , record: IWaresLists, regionId?: string) => {
        const name = nameNewPriceCommon(record.id, regionId)
-        return prevValues[name] && currentValues[name] && prevValues[name] !== currentValues[name]
+        return ( prevValues[name] || currentValues[name]) && prevValues[name] !== currentValues[name]
     },[])
 
     const countPer = useCallback((record: IWaresLists, regionId?: string, price?: number) => {
@@ -74,12 +82,29 @@ export const ApplicationContainer: React.FC = () => {
     },[form]);
 
 
-    const onInputChange = useCallback((key:string, index: number, value: string)=> {
-        // const newData = [...waresList];
-        // //@ts-ignore
-        // newData[index][key] = Number(value);
-        // setWaresList(newData);
-    }, [waresList])
+    const onInputChange = useCallback((key:string, index: number, value: string | number, regionId: string, recordId: string)=> {
+        const newData = [...waresList];
+        newData[index].regionsPrice.map((i: IRegionPriceWaresApi) => {
+            if (i.id === regionId){
+                //@ts-ignore
+                i[key] = value
+            }
+            return i            
+        })
+        if(key === 'newPrice'){
+            const array =[...editPriceRows]
+            if(value){
+                if(!editPriceRows.includes(recordId)){
+                    array.push(recordId)
+                    setEditPriceRows(array)
+                }
+            }
+            else{
+                setEditPriceRows(array.filter((i: string) => { return i !== recordId }))
+            }
+        }
+        setWaresList(newData);
+    },[editPriceRows, waresList])
 
     const getColumnsAdd = useCallback((regions: IValue[]) => {
         return regions.map((r:IValue) => ({
@@ -91,8 +116,9 @@ export const ApplicationContainer: React.FC = () => {
                         {
                             title: noWrapTitle('Цена (текущая)'),
                             align: 'right',
-                            render: (record: IWaresLists, index: number) => {
-                                const price = record.regionsPrice.find((i) => i.id === r.id)
+                            width: 120,
+                            render: (column: IWaresLists, record: IWaresLists, index: number) => {
+                                const price = record.regionsPrice.find((i: IRegionPriceWaresApi) => i.id === r.id)
                                 return price?.lastPrice
                             }
                         },
@@ -101,8 +127,9 @@ export const ApplicationContainer: React.FC = () => {
                             // dataIndex: 'lastDateCommon',
                             // key: 'lastDateCommon',
                             align: 'left',
-                            render: (record: IWaresLists, index: number) => {
-                                const price = record.regionsPrice.find((i) => i.id === r.id)
+                            width: 90,
+                            render: (column: IWaresLists, record: IWaresLists, index: number) => {
+                                const price = record.regionsPrice.find((i: IRegionPriceWaresApi) => i.id === r.id)
                                 return price?.lastDate ?  moment(price?.lastDate, moment.ISO_8601).format('DD.MM.YYYY') : ''
                             }
                         },
@@ -111,12 +138,11 @@ export const ApplicationContainer: React.FC = () => {
                 },
                 {
                     title: noWrapTitle('Новая цена'),
-                    dataIndex: 'newPriceCommon',
-                    key: 'newPriceCommon',
                     align: 'right',
-                    render: (newPriceCommon: string, record: IWaresLists, index: number) => {
+                    width: 120,
+                    render: (column: IWaresLists,  record: IWaresLists, index: number) => {
                         return <Form.Item name={nameNewPriceCommon(record.id, r.id)}>
-                            <InputNumber style={{width: '100%'}} onChange={(value: string)=>onInputChange("newPrice", index, value)}/> 
+                            <InputNumber min="0" style={{width: '100%'}} onChange={(value: string)=>onInputChange("newPrice", index, value, r.id, record.id)}/> 
                         </Form.Item>
                     }
                 },
@@ -125,8 +151,9 @@ export const ApplicationContainer: React.FC = () => {
                     // dataIndex: 'comment',
                     // key: 'comment',
                     align: 'right',
-                    render: (record: IWaresLists, index: number) => {
-                        const price = record.regionsPrice.find((i) => i.id === r.id)
+                    width: 120,
+                    render: (column: IWaresLists, record: IWaresLists, index: number) => {
+                        const price = record.regionsPrice.find((i: IRegionPriceWaresApi) => i.id === r.id)
                         return price?.comment
                     }
                 },
@@ -135,8 +162,9 @@ export const ApplicationContainer: React.FC = () => {
                     // dataIndex: 'yearPriceCommon',
                     // key: 'yearPriceCommon',
                     align: 'right',
-                    render: (record: IWaresLists, index: number) => {
-                        const price = record.regionsPrice.find((i) => i.id === r.id)
+                    width: 95,
+                    render: (column: IWaresLists, record: IWaresLists, index: number) => {
+                        const price = record.regionsPrice.find((i: IRegionPriceWaresApi) => i.id === r.id)
                         return price?.yearPrice
                     }
                 },
@@ -148,11 +176,12 @@ export const ApplicationContainer: React.FC = () => {
                             dataIndex: 'id',
                             key: 'id',
                             align: 'right',
+                            width: 90,
                             render: (id: string, record: IWaresLists) => {
                                 return <Form.Item 
                                 shouldUpdate={(prevValues, currentValues)=> check(prevValues, currentValues, record, r.id)}>
                                 {() => {
-                                  return countPer(record, r.id, record.regionsPrice.find((i) => i.id === r.id)?.lastPrice);
+                                  return countPer(record, r.id, record.regionsPrice.find((i: IRegionPriceWaresApi) => i.id === r.id)?.lastPrice);
                                 }}
                                 </Form.Item>
                             }
@@ -162,11 +191,12 @@ export const ApplicationContainer: React.FC = () => {
                             dataIndex: 'newPerYear',
                             key: 'newPerYear',
                             align: 'right',
+                            width: 110,
                             render: (id: string, record: IWaresLists) => {
                                 return <Form.Item 
                                 shouldUpdate={(prevValues, currentValues)=> check(prevValues, currentValues, record, r.id)}>
                                 {() => {
-                                  return countPer(record, r.id, record.regionsPrice.find((i) => i.id === r.id)?.yearPrice);
+                                  return countPer(record, r.id, record.regionsPrice.find((i: IRegionPriceWaresApi) => i.id === r.id)?.yearPrice);
                                 }}
                                 </Form.Item>
                             }
@@ -177,7 +207,7 @@ export const ApplicationContainer: React.FC = () => {
             ]
         }))
 
-    },[check, countPer, onInputChange])
+    }, [check, countPer, onInputChange])
 
 
     const getTableContent = useCallback((data: IWaresListsApi[]) => {
@@ -200,10 +230,8 @@ export const ApplicationContainer: React.FC = () => {
                 regionsPrice: i.regionsPrice,
             })
         })
-        //@ts-ignore
-        setColumnsAdd(getColumnsAdd(regions))
-        return tableContent
-    }, [getColumnsAdd])
+        return {tableContent: tableContent, regions: regions}
+    }, [])
 
     useEffect(() => {
         if(priceChangeState.viewApplicationAdd){
@@ -225,14 +253,88 @@ export const ApplicationContainer: React.FC = () => {
             return
         }
         if (checkResult.data === undefined) return
-        const data = checkResult.data as IWaresListsApi[]
-        setWaresList(getTableContent(data))
+        const data = getTableContent(checkResult.data as IWaresListsApi[])
+        setEditPriceRows([])
+        setWaresList(data.tableContent)
+        setRegions(data.regions)
         setLoading(false)
     }, [waresListResponse])
 
     const closeModal = useCallback(()=> {
         dispatch(priceChangeActions.setViewApplicationAdd(false))
     }, [dispatch])
+
+    const applyParameters = async (status: string) => {
+        try {
+            setLoading(true)
+            const values = await form.validateFields()
+            if(!editPriceRows.length){
+                openNotification(
+                    'error',
+                    'Ошибка при сохранении заявки',
+                    'Нет данных для изменения'
+                )
+                setLoading(false)
+                return false
+
+            }
+            
+            const changeWaresPrice: IChangeWaresPriceApi[] = []
+            waresList.forEach((record: IWaresLists)=>{
+                if (editPriceRows.includes(record.id)){
+                    const regionsPrice: IRegionsPriceApi[] =[]
+                    record.regionsPrice.forEach((p: IRegionPriceWaresApi) => {                            
+                        if ( p.newPrice) 
+                        regionsPrice.push({regionId: p.id, newPrice: p.newPrice, comment: p.comment } as IRegionsPriceApi)
+                    })
+                    changeWaresPrice.push({
+                        id: record.id,
+                        regionsPrice: regionsPrice
+                    })
+            }})
+
+            const requestData: IPriceChangeApplicationDataAddApi = {
+                format: values.format,
+                comment: values.comment,
+                waresGroup: priceChangeState.waresGroup?.id,
+                dateFrom: values.dateFrom.format('YYYY-MM-DD'),
+                changeWaresPrice: changeWaresPrice,
+                supplierId: currentSupplier.id,
+                status: status
+            }
+
+            addPriceChangeApplicationPerformFetch({
+                data: requestData,
+            })
+        } catch (error: any) {
+            setLoading(false)
+            if (error && 'message' in error)
+                openNotification(
+                    'error',
+                    'Ошибка при сохранении заявки',
+                    error.message
+                )
+        }
+    }
+
+    useEffect(() => {
+        const checkResult = checkFetchResponse(addPriceChangeApplicationResponse)
+        if (checkResult.loading) return
+        if (checkResult.error) {
+            setLoading(false)
+            openNotification(
+                'error',
+                'Ошибка при сохранении заявки',
+                checkResult.message
+            )
+            return
+        }
+        if (checkResult.data === undefined) return
+        closeModal()        
+        dispatch(priceChangeActions.reLoadApplications(true))
+        setLoading(false)
+    }, [addPriceChangeApplicationResponse])
+
 
 
     return (
@@ -246,8 +348,9 @@ export const ApplicationContainer: React.FC = () => {
             waresGroup={priceChangeState.waresGroup?.value}
             setActiveWares={setActiveWares}
             activeWares={activeWares}
-            onInputChange={onInputChange}
-            columnsAdd={columnsAdd}
+            regions={regions}
+            getColumnsAdd={getColumnsAdd}
+            applyParameters={applyParameters}
         />
     )
 }

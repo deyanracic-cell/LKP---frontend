@@ -91,7 +91,7 @@ class Api {
             `${this.baseUrl}${uri}${
                 uriParams.length > 0 ? '/' : ''
             }${uriParams.join('/')}${
-                uriQueryParams !== '' ? '/?' : ''
+                uriQueryParams !== '' ? '?' : ''
             }${uriQueryParams}`,
             {
                 method,

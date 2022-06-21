@@ -1,11 +1,22 @@
 import { CheckboxOptionType, FormInstance } from 'antd'
 import { IPeriod, IValue } from './common'
 
+
+export enum StatusApplication {
+    formation = '0',
+    formed = '1',
+    toBeAgreed = '2',
+    agreed = '3',
+    rejected = '4',
+}
+
 export interface IStatePriceChange {
     loading: boolean
     waresGroup: null | IValue
     waresGroupDisabled: boolean
     viewApplicationAdd: boolean
+    reLoadApplications: boolean
+    reLoadWaresGroups: boolean
 }
 
 export interface IHeaderPriceChangeComponent {
@@ -14,6 +25,7 @@ export interface IHeaderPriceChangeComponent {
     disabledClick: (checked: boolean) => void
     waresGroupDisabled: boolean
     handleClickAddApplication: (e: any) => void
+    reLoad: () => void
 }
 
 export interface IApplicationsApi {
@@ -65,15 +77,16 @@ export interface IApplicationProps {
     loading: boolean
     visible: boolean
     closeModal: () => void
+    applyParameters: (status: string) => void
     data: IWaresLists[]
     formats: CheckboxOptionType[]
     waresGroup?: string
     activeWares: boolean
     setActiveWares: (activeWares: boolean) => void
     form: FormInstance<any>
-    onInputChange: (key:string, index: number, value: string) => void
     
-    columnsAdd: any
+    getColumnsAdd: ( regions: IValue[]) => any
+    regions: IValue[]
 
 }
 
@@ -117,3 +130,23 @@ export interface IWaresLists {
     // newPerCommon: number
 }
 
+export interface IRegionsPriceApi {
+    newPrice: number
+    comment: string
+    regionId: string
+}
+
+export interface IChangeWaresPriceApi {
+    id: string
+    regionsPrice: IRegionsPriceApi[]
+}
+
+export interface IPriceChangeApplicationDataAddApi {
+    format: string
+    waresGroup: string | undefined
+    dateFrom: string
+    changeWaresPrice: IChangeWaresPriceApi[]
+    supplierId: string
+    status: string
+    comment: string
+}

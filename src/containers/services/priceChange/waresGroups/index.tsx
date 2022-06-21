@@ -40,9 +40,22 @@ export const WaresGroupsContainer: React.FC = () => {
     }
 
     useEffect(() => {
+        if(priceChangeState.reLoadApplications){
+            reLoad()
+            dispatch(priceChangeActions.reLoadWaresgroups(false))
+        }
+    }, [priceChangeState.reLoadApplications])
+
+    useEffect(() => {
+        reLoad()
+    }, [currentSupplier, priceChangeState.waresGroupDisabled])
+
+    const reLoad = useCallback(() => {
         setLoading(true)
         waresGroupsPerformFetch({parameters:{supplierId: currentSupplier.id}, query: {waresGroupDisabled: priceChangeState.waresGroupDisabled}})
-    }, [currentSupplier, priceChangeState.waresGroupDisabled])
+        },
+        [currentSupplier.id, priceChangeState.waresGroupDisabled, waresGroupsPerformFetch]
+    )
 
     useEffect(() => {
         const checkResult = checkFetchResponse(waresGroupsResponse)

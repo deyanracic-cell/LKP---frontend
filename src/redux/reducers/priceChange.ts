@@ -7,7 +7,9 @@ const initialState: IStatePriceChange = {
     loading: false,
     waresGroup: null,
     waresGroupDisabled: false,
-    viewApplicationAdd: false
+    viewApplicationAdd: false,
+    reLoadApplications: true,
+    reLoadWaresGroups: false
 }
 
 export type InitialStateType = typeof initialState
@@ -36,6 +38,16 @@ export const priceChangeReducer = (
             return {
                 ...state,
                 viewApplicationAdd: action.payload,
+            }
+        case PRICE_CHANGE_ACTIONS.SET_RE_LOAD_APPLICATIONS:
+            return {
+                ...state,
+                reLoadApplications: action.payload,
+            }
+        case PRICE_CHANGE_ACTIONS.SET_RE_LOAD_WARESGROUPS:
+            return {
+                ...state,
+                reLoadWaresGroups: action.payload,
             }
         default:
             return state

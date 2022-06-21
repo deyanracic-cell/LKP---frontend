@@ -1,5 +1,5 @@
 import React, { useState, useEffect} from 'react'
-import { useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
 import { useFetch } from 'hooks'
 import { APPLICATIONS_GET} from 'modules/endpoints'
@@ -7,10 +7,15 @@ import { checkFetchResponse, openNotification } from 'modules/common'
 import moment from 'moment'
 import { ApplicationsComponent } from 'components/services/priceChange/applications'
 import { IApplications, IApplicationsApi, IApplicationsColumn } from 'types'
+import { priceChangeActions } from 'redux/actions'
 
 export const ApplicationsContainer: React.FC = () => {
+    const dispatch = useDispatch()  
     const currentSupplier = useSelector(
         (state: IRootState) => state.user.currentSupplier
+    )
+    const priceChangeState = useSelector(
+        (state: IRootState) => state.priceChange
     )
     const [loading, setLoading] = useState(false)
     const [applications, setApplications] = useState([] as IApplications[])
@@ -40,9 +45,12 @@ export const ApplicationsContainer: React.FC = () => {
     }
 
     useEffect(() => {
-        setLoading(true)
-        applicationsPerformFetch({parameters:{'supplierId': currentSupplier.id}})
-    }, [currentSupplier])
+        if(priceChangeState.reLoadApplications){
+            setLoading(true)
+            applicationsPerformFetch({parameters:{'supplierId': currentSupplier.id}})
+            dispatch(priceChangeActions.reLoadApplications(false))
+        }
+    }, [currentSupplier, priceChangeState.reLoadApplications])
 
     useEffect(() => {
         const checkResult = checkFetchResponse(applicationsResponse)

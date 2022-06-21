@@ -2,13 +2,14 @@ import React from 'react'
 import { Button, ConfigProvider, Form, Modal, Radio, Space, Spin, Table, Input, DatePicker, Switch, Tooltip, InputNumber } from 'antd'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { noWrapTitle } from 'modules/utils'
-import { IApplicationProps, IWaresLists } from 'types'
+import { IApplicationProps, IWaresLists, StatusApplication } from 'types'
 import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button_ok_white.svg'
 import { ReactComponent as ButtonCancelWhiteIcon } from 'icons/button_cancel_white.svg'
 import { ReactComponent as ButtonDeleteIcon } from 'icons/delete.svg'
 import { CheckOutlined} from '@ant-design/icons'
 import locale from 'antd/es/date-picker/locale/ru_RU'
 import moment, { Moment } from 'moment'
+import './styles.css'
 
 export const ApplicationComponent: React.FC<IApplicationProps> = (props: IApplicationProps) => {
 
@@ -19,6 +20,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (props: IApplic
                 dataIndex: 'group',
                 key: 'group',
                 align: 'left',
+                className: 'min-width',
             },
             {
                 title: "Номенклатура",
@@ -34,6 +36,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (props: IApplic
                         dataIndex: 'activity',
                         key: 'activity',
                         align: 'center',
+                        width: 120,
                         render: (activity: boolean) => {
                             return activity ? <CheckOutlined style={{color: 'green',}}/> : <ButtonDeleteIcon/>
                         }
@@ -43,24 +46,27 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (props: IApplic
                         dataIndex: 'code',
                         key: 'code',
                         align: 'left',
+                        width: 100,
                     },
                     {
                         title: noWrapTitle('Наименование'),
                         dataIndex: 'name',
                         key: 'name',
                         align: 'left',
+                        width: 120,
                     },
                     {
                         title: noWrapTitle('Производитель'),
                         dataIndex: 'producer',
                         key: 'producer',
                         align: 'left',
+                        width: 150,
                     },
 
                 ]
             },
             
-            ...props.columnsAdd,
+            ...props.getColumnsAdd(props.regions),
         ]
 
         return commonColumns
@@ -71,7 +77,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (props: IApplic
     return (
         
         <Modal
-            className="modal"
+            className="modal application-price-change"
             width="calc(90vw)"
             centered
             keyboard={false}
@@ -82,29 +88,29 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (props: IApplic
             onCancel={props.closeModal}
             footer={
                 <div>
-                    <Button className="red" onClick={props.closeModal}>
-                        <ButtonCancelWhiteIcon />
-                        <span
-                            style={{
-                                marginLeft: '10px',
-                            }}
-                        >
-                            Отмена
-                        </span>
+                    <Button className="red" onClick={props.closeModal} key="cancel">
+                        <Space>
+                            <ButtonCancelWhiteIcon />Отмена
+                        </Space>
                     </Button>
 
                     <Button
-                        className="green"
-                        // onClick={() => props.applyApproval()}
+                        className="green" key="save"
+                        onClick={() => props.applyParameters(StatusApplication.formation)}
                     >
-                        <ButtonOkWhiteIcon />
-                        <span
-                            style={{
-                                marginLeft: '10px',
-                            }}
-                        >
-                            Подтвердить
-                        </span>
+                        <Space>
+                        <ButtonOkWhiteIcon />Записать и закрыть
+                        </Space>
+                    </Button>
+
+                    <Button
+                        className="primary" key="form"
+                        onClick={() => props.applyParameters(StatusApplication.formed)}
+                    >
+                        <Space>
+                            <ButtonOkWhiteIcon />
+                            Сформировать заявку
+                        </Space>
                     </Button>
                 </div>
             }
@@ -117,28 +123,22 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (props: IApplic
                     size="small"
                 >
                     <Form.Item
-                        name="formats"
+                        name="format"
                         label="Заявка в"
                     labelCol={{ span: 7 }}
                         rules={[{ required: true, message: '' }]}
                     >
                         <Radio.Group
-                            // className="ant-page-header-heading-title"
                             options={props.formats}
-                            // onChange={handleChangeTagsPeriod}
-                            // value={selectedTags}
                             optionType="button"
                         />
 
                     </Form.Item>
                     <Form.Item
-                        // name="price"
                         label="Прайс-лист"
                         labelCol={{ span: 10 }}
-                        // rules={[{ required: true, message: '' }]}
                     >
                         <Input value={props.waresGroup} readOnly/>
-
                     </Form.Item>
                     <Form.Item name="dateFrom" label="Применить с"
                         labelCol={{ span: 10 }}
@@ -147,7 +147,6 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (props: IApplic
                         <DatePicker
                             format="DD.MM.YYYY"
                             size="small"
-                            // style={{ width: '100%' }}
                             locale={locale}
                             disabledDate={(currentDate: Moment) => {
                                 return currentDate < moment().startOf('day')
@@ -174,9 +173,17 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (props: IApplic
                         size={'small'}
                         pagination={false}
                         sticky={true}
-                        // scroll={{x: 'max-content'}}
+                        scroll={{x: 'max-content'}}
                     />
                 </ConfigProvider>
+                    <Form.Item
+                        name="comment"
+                        label="Комментарий"
+                        labelCol={{ span: 10 }}
+                        rules={[{ required: true, message: '' }]}
+                    >
+                        <Input />
+                    </Form.Item>
                     
                 </Form>
             </Spin>

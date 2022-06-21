@@ -2,6 +2,7 @@ import { Button, PageHeader, Space, Switch, Tooltip } from 'antd'
 import './style.css'
 import { ReactComponent as ExcelIcon } from 'icons/excel.svg'
 import { ReactComponent as ManualIcon } from 'icons/manual.svg'
+import { ReactComponent as RefreshIcon } from 'icons/refresh.svg'
 import { IHeaderPriceChangeComponent } from 'types'
 import { PlusCircleOutlined    } from '@ant-design/icons'
 
@@ -22,6 +23,17 @@ export const HeaderPriceChangeComponent: React.FC<IHeaderPriceChangeComponent> =
                             }} 
                             icon={<PlusCircleOutlined style={{color: 'var(--COLOR_GREEN_BUTTON)', fontSize: 15, verticalAlign: 'middle'}}   />}
                         >СОЗДАТЬ</Button>
+                </Tooltip>                
+                <Tooltip title="Обновить" key="refresh">
+                    <Button
+                        className="button-refresh"
+                        icon={<RefreshIcon />}
+                        ghost={true}
+                        shape="circle"
+                        onClick={() => {
+                            props.reLoad()
+                        }}
+                    />
                 </Tooltip>
                 <Tooltip title="Выгрузить" key="excel">
                     <Button

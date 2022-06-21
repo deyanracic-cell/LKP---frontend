@@ -57,6 +57,13 @@ export const HeaderPriceChangeContainer: React.FC = () => {
     }, [dispatch])
 
 
+    const reLoad = useCallback(() => {
+        dispatch(priceChangeActions.reLoadApplications(true))
+        dispatch(priceChangeActions.reLoadWaresgroups(true))
+    }, [dispatch])
+
+
+
     const downloadExcel = useCallback((data: string) => {
         const blob = base64ToBlob(data, excelMimeTypes[1])
         const blobUrl = URL.createObjectURL(blob)
@@ -87,6 +94,7 @@ export const HeaderPriceChangeContainer: React.FC = () => {
             disabledClick={disabledClick}
             waresGroupDisabled={priceChangeState.waresGroupDisabled}
             handleClickAddApplication={handleClickAddApplication}
+            reLoad={reLoad}
         />
 }
 
