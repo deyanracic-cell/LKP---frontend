@@ -1,20 +1,23 @@
-import React, { useState, useEffect, useCallback} from 'react'
+import React, { useState, useEffect, useCallback, Fragment} from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
 import { useFetch } from 'hooks'
-import { ADD_PRICE_CHANGE_APPLICATION, FORMATS_GET, WARES_LIST_GET} from 'modules/endpoints'
+import { ADD_PRICE_CHANGE_APPLICATION, FORMATS_GET, WARES_LIST_GET, WARES_PRICE_HISTORY} from 'modules/endpoints'
 import { checkFetchResponse, openNotification } from 'modules/common'
 import moment from 'moment'
 import { ApplicationComponent } from 'components/services/priceChange/application'
-import { IChangeWaresPriceApi, IPriceChangeApplicationDataAddApi, IRegionPriceWaresApi, IRegionsPriceApi, IValue, IWaresLists, IWaresListsApi } from 'types'
+import { IChangeWaresPriceApi, IHistoryWaresLists, IPriceChangeApplicationDataAddApi, IRegionPriceWaresApi, IRegionsPriceApi, IValue, IWaresLists, IWaresListsApi } from 'types'
 import { priceChangeActions } from 'redux/actions'
 import { CheckboxOptionType, Form, InputNumber } from 'antd'
 import { noWrapTitle } from 'modules/utils'
+import { CommentComponent } from 'components/services/priceChange/application/comment'
+import { HistoryComponent } from 'components/services/priceChange/application/history'
 
 export const ApplicationContainer: React.FC = () => {
     const dispatch = useDispatch()  
     
     const [form] = Form.useForm()
+    const [formComment] = Form.useForm()
     const currentSupplier = useSelector(
         (state: IRootState) => state.user.currentSupplier
     )
@@ -27,6 +30,13 @@ export const ApplicationContainer: React.FC = () => {
     const [activeWares, setActiveWares] = useState(false)
     const [regions, setRegions] = useState([] as IValue[])
     const [editPriceRows, setEditPriceRows] = useState([] as string[])
+    const [visibleComment, setVisibleComment] = useState(false)
+    const [commentParams, setCommentParams] = useState({} as {rowIndex: number, regId: string})
+    const [applicationWaresSelected, setApplicationWaresSelected] = useState('')
+    const [loadingHistory, setLoadingHistory] = useState(false)
+    const [visibleHistory, setVisibleHistory] = useState(false)
+    const [dataHistory, setDataHistory] = useState([] as IHistoryWaresLists[])
+
 
     
 
@@ -45,6 +55,11 @@ export const ApplicationContainer: React.FC = () => {
         response: addPriceChangeApplicationResponse, 
         performFetch: addPriceChangeApplicationPerformFetch } =
         useFetch(ADD_PRICE_CHANGE_APPLICATION) 
+
+    const { 
+        response: waresPriceHistoryResponse, 
+        performFetch: waresPriceHistoryPerformFetch } =
+        useFetch(WARES_PRICE_HISTORY)
 
     useEffect(() => {
         formatsPerformFetch()
@@ -82,7 +97,7 @@ export const ApplicationContainer: React.FC = () => {
     },[form]);
 
 
-    const onInputChange = useCallback((key:string, index: number, value: string | number, regionId: string, recordId: string)=> {
+    const onInputChange = useCallback((key:string, index: number, value: string | number, regionId: string)=> {
         const newData = [...waresList];
         newData[index].regionsPrice.map((i: IRegionPriceWaresApi) => {
             if (i.id === regionId){
@@ -91,20 +106,23 @@ export const ApplicationContainer: React.FC = () => {
             }
             return i            
         })
-        if(key === 'newPrice'){
-            const array =[...editPriceRows]
-            if(value){
-                if(!editPriceRows.includes(recordId)){
-                    array.push(recordId)
-                    setEditPriceRows(array)
-                }
-            }
-            else{
-                setEditPriceRows(array.filter((i: string) => { return i !== recordId }))
+        setWaresList(newData);
+    },[ waresList])
+
+
+    const onInputChangePrice = useCallback((index: number, value: string | number, regionId: string, recordId: string)=> {
+        onInputChange("newPrice", index, value, regionId)
+        const array =[...editPriceRows]
+        if(value){
+            if(!editPriceRows.includes(recordId)){
+                array.push(recordId)
+                setEditPriceRows(array)
             }
         }
-        setWaresList(newData);
-    },[editPriceRows, waresList])
+        else{
+            setEditPriceRows(array.filter((i: string) => { return i !== recordId }))
+        }
+    },[editPriceRows, onInputChange])
 
     const getColumnsAdd = useCallback((regions: IValue[]) => {
         return regions.map((r:IValue) => ({
@@ -142,7 +160,9 @@ export const ApplicationContainer: React.FC = () => {
                     width: 120,
                     render: (column: IWaresLists,  record: IWaresLists, index: number) => {
                         return <Form.Item name={nameNewPriceCommon(record.id, r.id)}>
-                            <InputNumber min="0" style={{width: '100%'}} onChange={(value: string)=>onInputChange("newPrice", index, value, r.id, record.id)}/> 
+                            <InputNumber min="0" style={{width: '100%'}} onChange={(value: string)=>
+                                onInputChangePrice( index, value, r.id,  record.id)
+                                }/> 
                         </Form.Item>
                     }
                 },
@@ -152,9 +172,10 @@ export const ApplicationContainer: React.FC = () => {
                     // key: 'comment',
                     align: 'right',
                     width: 120,
+                    className: 'comment',
                     render: (column: IWaresLists, record: IWaresLists, index: number) => {
                         const price = record.regionsPrice.find((i: IRegionPriceWaresApi) => i.id === r.id)
-                        return price?.comment
+                        return <span data-region={r.id}>{price?.comment}</span>
                     }
                 },
                 {
@@ -207,7 +228,7 @@ export const ApplicationContainer: React.FC = () => {
             ]
         }))
 
-    }, [check, countPer, onInputChange])
+    }, [check, countPer, onInputChangePrice])
 
 
     const getTableContent = useCallback((data: IWaresListsApi[]) => {
@@ -262,7 +283,11 @@ export const ApplicationContainer: React.FC = () => {
 
     const closeModal = useCallback(()=> {
         dispatch(priceChangeActions.setViewApplicationAdd(false))
-    }, [dispatch])
+        setWaresList([])
+        setRegions([])
+        setEditPriceRows([])
+        form.resetFields()
+    }, [dispatch, form])
 
     const applyParameters = async (status: string) => {
         try {
@@ -317,6 +342,71 @@ export const ApplicationContainer: React.FC = () => {
         }
     }
 
+    const closeModalComment = useCallback(()=> {
+        setVisibleComment(false)
+        setCommentParams({} as {rowIndex: number, regId: string})
+        formComment.resetFields()
+    }, [formComment])
+
+    const applyParametersComment = useCallback(async()=> {
+        const values = await formComment.validateFields()
+        onInputChange("comment",  commentParams.rowIndex, values.comment, commentParams.regId)
+        closeModalComment()
+    }, [closeModalComment, commentParams.regId, commentParams.rowIndex, formComment, onInputChange])
+
+    const openCommentModal = useCallback((rowIndex: number , regId: string, text:string)=> {
+        formComment.setFieldsValue({comment: text})
+        setCommentParams({rowIndex:rowIndex, regId:regId})
+        setVisibleComment(true)
+    }, [formComment])
+
+    const rowOnClick = useCallback((record: IWaresLists)=> {
+        setApplicationWaresSelected(record.id)
+    }, [])
+
+    const historyClick = useCallback(()=> {
+        if (!applicationWaresSelected){
+            openNotification(
+                'error',
+                'Ошибка',
+                'Не выбрана номенклатура'
+            )
+            return false            
+        }
+        setVisibleHistory(true)
+        setLoadingHistory(true)
+        waresPriceHistoryPerformFetch({parameters: {supplierId: currentSupplier.id, wares: applicationWaresSelected}})
+    }, [applicationWaresSelected, currentSupplier.id, waresPriceHistoryPerformFetch])
+    
+    useEffect(() => {
+        const checkResult = checkFetchResponse(waresPriceHistoryResponse)
+        if (checkResult.loading) return
+        if (checkResult.error) {
+            setLoadingHistory(false)
+            openNotification(
+                'error',
+                'Ошибка получения истории изменения цены',
+                checkResult.message
+            )
+            return
+        }
+        if (checkResult.data === undefined) return
+        setDataHistory((checkResult.data as IHistoryWaresLists[]).map((i: IHistoryWaresLists) => ( {
+                id: i.id,
+                period: i.period ?  moment(i.period, moment.ISO_8601).format('DD.MM.YYYY') : '',
+                waresgroup: i.waresgroup,
+                wares: i.wares,
+                region: i.region,
+                percent: i.percent,
+                price: i.price,
+        })))
+        setLoadingHistory(false)
+    }, [waresPriceHistoryResponse])
+
+    const closeModalHistory = useCallback(()=> {
+        setVisibleHistory(false)
+    }, [])
+
     useEffect(() => {
         const checkResult = checkFetchResponse(addPriceChangeApplicationResponse)
         if (checkResult.loading) return
@@ -337,7 +427,7 @@ export const ApplicationContainer: React.FC = () => {
 
 
 
-    return (
+    return (<Fragment>
         <ApplicationComponent
             form={form}
             loading={loading}
@@ -351,6 +441,24 @@ export const ApplicationContainer: React.FC = () => {
             regions={regions}
             getColumnsAdd={getColumnsAdd}
             applyParameters={applyParameters}
+            openCommentModal={openCommentModal}
+            rowOnClick={rowOnClick}
+            applicationWaresSelected={applicationWaresSelected}
+            historyClick={historyClick}
         />
+        <CommentComponent
+            form={formComment}
+            closeModal={closeModalComment}
+            visible={visibleComment}
+            applyParameters={applyParametersComment}
+        />
+        <HistoryComponent
+            loading={loadingHistory}
+            data={dataHistory}
+            closeModal={closeModalHistory}
+            visible={visibleHistory}
+        />
+        </Fragment>
+
     )
 }

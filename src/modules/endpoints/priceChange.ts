@@ -6,6 +6,7 @@ export const EXCEL_PRICE_DOWNLOAD = `${API_VERSION}/price_change/excel`
 export const WARES_LIST_GET = `${API_VERSION}/price_change/wares_list`
 export const FORMATS_GET = `${API_VERSION}/price_change/formats`
 export const ADD_PRICE_CHANGE_APPLICATION = `${API_VERSION}/price_change/application`
+export const WARES_PRICE_HISTORY = `${API_VERSION}/price_change/wares/history`
 
 export const PRICE_CHANGE_ENDPOINTS = {
     [APPLICATIONS_GET]: {
@@ -39,5 +40,10 @@ export const PRICE_CHANGE_ENDPOINTS = {
         uri: ADD_PRICE_CHANGE_APPLICATION,
         method: 'POST',
         parameters: [],
+    },
+    [WARES_PRICE_HISTORY]: {
+        uri: WARES_PRICE_HISTORY,
+        method: 'GET',
+        parameters: ['supplierId', 'wares'],
     },
 }

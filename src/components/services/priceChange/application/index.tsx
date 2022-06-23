@@ -1,14 +1,15 @@
 import React from 'react'
-import { Button, ConfigProvider, Form, Modal, Radio, Space, Spin, Table, Input, DatePicker, Switch, Tooltip, InputNumber } from 'antd'
+import { Button, ConfigProvider, Form, Modal, Radio, Space, Spin, Table, Input, DatePicker, Switch, Tooltip } from 'antd'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { noWrapTitle } from 'modules/utils'
-import { IApplicationProps, IWaresLists, StatusApplication } from 'types'
+import { IApplicationProps, StatusApplication, StatusApplicationText } from 'types'
 import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button_ok_white.svg'
 import { ReactComponent as ButtonCancelWhiteIcon } from 'icons/button_cancel_white.svg'
 import { ReactComponent as ButtonDeleteIcon } from 'icons/delete.svg'
 import { CheckOutlined} from '@ant-design/icons'
 import locale from 'antd/es/date-picker/locale/ru_RU'
 import moment, { Moment } from 'moment'
+import {HistoryOutlined} from '@ant-design/icons'
 import './styles.css'
 
 export const ApplicationComponent: React.FC<IApplicationProps> = (props: IApplicationProps) => {
@@ -83,7 +84,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (props: IApplic
             keyboard={false}
             maskClosable={false}
             getContainer={false}
-            title="Заявка на изменение цен прайса"
+            title={"Заявка на изменение цен прайса " + props.waresGroup}
             visible={props.visible}
             onCancel={props.closeModal}
             footer={
@@ -121,6 +122,10 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (props: IApplic
                     form={props.form}
                     layout="inline"
                     size="small"
+                    initialValues={{
+                        format: props.formats[0]?.value,
+                        status: StatusApplicationText.formation
+                    }}
                 >
                     <Form.Item
                         name="format"
@@ -134,12 +139,12 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (props: IApplic
                         />
 
                     </Form.Item>
-                    <Form.Item
+                    {/* <Form.Item
                         label="Прайс-лист"
                         labelCol={{ span: 10 }}
                     >
                         <Input value={props.waresGroup} readOnly/>
-                    </Form.Item>
+                    </Form.Item> */}
                     <Form.Item name="dateFrom" label="Применить с"
                         labelCol={{ span: 10 }}
                         rules={[{ required: true, message: '' }]}
@@ -154,13 +159,36 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (props: IApplic
                         />
                     </Form.Item>
                     <Form.Item 
-                    // name="status" 
+                    name="status" 
                     label="Статус заявки"
                         labelCol={{ span: 13 }}
-                        // rules={[{ required: true, message: '' }]}
                         >
-                            ЧТо-то сделать
+                            <Input readOnly/>
                     </Form.Item>
+                    <Form.Item>
+                        <Button
+                            // className="primary" 
+                            key="history"
+                            onClick={() => props.historyClick()}
+                        >
+                            <Space>
+                                <HistoryOutlined />
+                                История изменения цены
+                            </Space>
+                        </Button>
+                    </Form.Item>
+                    {/* <Form.Item>
+                        <Button
+                            // className="primary" 
+                            key="history"
+                            onClick={() => props.applyParameters(StatusApplication.formed)}
+                        >
+                            <Space>
+                                <ButtonOkWhiteIcon />
+                                Выгрузить
+                            </Space>
+                        </Button>
+                    </Form.Item> */}
                 <ConfigProvider locale={ruRU}>
                     <Table
                         id="application-wares-table"
@@ -174,12 +202,34 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (props: IApplic
                         pagination={false}
                         sticky={true}
                         scroll={{x: 'max-content'}}
+                        rowClassName={(record, index) =>
+                            props.applicationWaresSelected === record.id
+                                ? 'ant-table-row-selected'
+                                : ''
+                        }
+                        onRow={(record, rowIndex) => {
+                          return {
+                            onClick: (event) => {
+                                props.rowOnClick(record)
+                            },
+                            onDoubleClick: event => {
+                                //@ts-ignore
+                                if(!event.target.classList.contains('comment') || rowIndex=== undefined)
+                                    return false
+                                //@ts-ignore
+                                const td = event.target.querySelector('[data-region]')
+                                const regId = td.getAttribute('data-region')
+                                props.openCommentModal(rowIndex, regId, td.innerText)
+                            }
+                          };
+                        }}
                     />
                 </ConfigProvider>
                     <Form.Item
                         name="comment"
                         label="Комментарий"
                         labelCol={{ span: 10 }}
+                        style={{width: '100%'}}
                         rules={[{ required: true, message: '' }]}
                     >
                         <Input />

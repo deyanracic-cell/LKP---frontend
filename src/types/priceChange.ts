@@ -10,6 +10,14 @@ export enum StatusApplication {
     rejected = '4',
 }
 
+export enum StatusApplicationText {
+    formation = 'Формирование',
+    formed = 'Сформирована',
+    toBeAgreed = 'На согласовании',
+    agreed = 'Согласована',
+    rejected = 'Отклонена',
+}
+
 export interface IStatePriceChange {
     loading: boolean
     waresGroup: null | IValue
@@ -87,7 +95,10 @@ export interface IApplicationProps {
     
     getColumnsAdd: ( regions: IValue[]) => any
     regions: IValue[]
-
+    openCommentModal: (rowIndex: number , regId: string, text:string) => void    
+    rowOnClick: ( record: IWaresLists) => any
+    applicationWaresSelected: string
+    historyClick: () => any
 }
 
 export interface IPriceWaresApi {
@@ -149,4 +160,38 @@ export interface IPriceChangeApplicationDataAddApi {
     supplierId: string
     status: string
     comment: string
+}
+
+export interface ICommentProps {
+    // loading: boolean
+    visible: boolean
+    closeModal: () => void
+    applyParameters: () => void
+    // data: IWaresLists[]
+    // formats: CheckboxOptionType[]
+    // waresGroup?: string
+    // activeWares: boolean
+    // setActiveWares: (activeWares: boolean) => void
+    form: FormInstance<any>
+    
+    // getColumnsAdd: ( regions: IValue[]) => any
+    // regions: IValue[]
+
+}
+
+export interface IHistoryWaresLists {
+    id: string
+    period: string
+    waresgroup: string
+    wares: string
+    region: string
+    percent: number
+    price: number
+}
+
+export interface IHistoryProps {
+    loading: boolean
+    visible: boolean
+    closeModal: () => void
+    data: IHistoryWaresLists[]
 }

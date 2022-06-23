@@ -1,6 +1,9 @@
 .application-price-change .min-width {
     min-width: 100px;
 }
+.application-price-change .ant-form-item-with-help .ant-form-item-explain {
+    display: none;
+}
 
 #application-wares-table{
     margin-top: 15px;
