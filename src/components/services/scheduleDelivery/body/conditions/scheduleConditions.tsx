@@ -54,6 +54,7 @@ export const TableScheduleConditions: React.FC<
                             ))}
                         </span>
                 },
+                filteredValue: props.tableConditionsFiltersValue && props.tableConditionsFiltersValue.format,
                 filters: filterList(props.tableConditionsFilters.format),
                 filterSearch: (input: any, record: any) =>
                     filterSearch(input, record),
@@ -81,6 +82,7 @@ export const TableScheduleConditions: React.FC<
                         </span>
                     )
                 },
+                filteredValue: props.tableConditionsFiltersValue && props.tableConditionsFiltersValue.region,
                 filters: filterList(props.tableConditionsFilters.region),
                 filterSearch: (input: any, record: any) =>
                     filterSearch(input, record),
@@ -109,6 +111,7 @@ export const TableScheduleConditions: React.FC<
                     )
                 },
                 filters: filterList(props.tableConditionsFilters.city),
+                filteredValue: props.tableConditionsFiltersValue && props.tableConditionsFiltersValue.city,
                 filterSearch: (input: any, record: any) =>
                     filterSearch(input, record),
                 onFilter: (
@@ -136,6 +139,7 @@ export const TableScheduleConditions: React.FC<
                     )
                 },
                 filters: filterList(props.tableConditionsFilters.store),
+                filteredValue: props.tableConditionsFiltersValue && props.tableConditionsFiltersValue.store,
                 filterSearch: (input: any, record: any) =>
                     filterSearch(input, record),
                 onFilter: (
@@ -165,6 +169,7 @@ export const TableScheduleConditions: React.FC<
                     )
                 },
                 filters: filterList(props.tableConditionsFilters.waresGroup),
+                filteredValue: props.tableConditionsFiltersValue && props.tableConditionsFiltersValue.waresGroup,
                 filterSearch: (input: any, record: any) =>
                     filterSearch(input, record),
                 onFilter: (
@@ -210,6 +215,7 @@ export const TableScheduleConditions: React.FC<
                     )
                 },
                 filters: filterList(props.tableConditionsFilters.producer),
+                filteredValue: props.tableConditionsFiltersValue && props.tableConditionsFiltersValue.producer,
                 filterSearch: (input: any, record: any) =>
                     filterSearch(input, record),
                 onFilter: (
@@ -225,6 +231,7 @@ export const TableScheduleConditions: React.FC<
                 align: 'left',
                 sorter: (a: IScheduleTableConditionsContent, b: IScheduleTableConditionsContent) => a.sendingValue.localeCompare(b.sendingValue),
                 filters: filterList(props.tableConditionsFilters.sending),
+                filteredValue: props.tableConditionsFiltersValue && props.tableConditionsFiltersValue.sending,
                 filterSearch: (input: any, record: any) =>
                     filterSearch(input, record),
                 onFilter: (
@@ -366,6 +373,7 @@ export const TableScheduleConditions: React.FC<
                     (index % 2 === 0 ? ' table-row-light' : ' table-row-dark')
                 }
                 sticky={true}
+                onChange={props.onTableChange}
             />
         </ConfigProvider>
     )

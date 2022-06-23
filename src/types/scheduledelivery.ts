@@ -191,6 +191,8 @@ export interface ITableScheduleConditionsFormProps {
     ) => void
     scroll: number
     tableConditionsFilters: ITableScheduleConditionsFilters
+    tableConditionsFiltersValue: null | ITableScheduleConditionsFilters
+    onTableChange: (pagination: any, filters: any) => void
 }
 
 export interface IScheduleConditionsProps {
