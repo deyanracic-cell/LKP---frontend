@@ -144,7 +144,7 @@ export const TableScheduleConditions: React.FC<
                 ) => record.arrStores.indexOf(value) !== -1,
             },
             {
-                title: 'Товарные группы',
+                title: 'Товарная группа',
                 dataIndex: 'waresGroups',
                 key: 'waresGroups',
                 className: 'min-width',
