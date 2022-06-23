@@ -46,7 +46,7 @@ export const ScheduleDeliveryContainer: React.FC = () => {
     const handleClickAddConditions = (event: any) => {
         setNeedSetDefaultParams(true)
         setVisibleModalChg(true)
-        setTitle('Добавить график поставки на индивидуальных условиях')
+        setTitle('Добавить график поставки')
     }
     
 
