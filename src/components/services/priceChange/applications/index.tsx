@@ -46,6 +46,11 @@ export const ApplicationsComponent: React.FC<IApplicationsProps> = (props: IAppl
                 size={'small'}
                 pagination={false}
                 sticky={true}
+                onRow={(record, rowIndex) => {
+                    return {
+                        onDoubleClick: event => {props.rowOnClick(record, rowIndex as number)}, // click row
+                        }
+                }}
             />
         </ConfigProvider>
     )

@@ -1,4 +1,4 @@
-import React, { useState, useEffect} from 'react'
+import React, { useState, useEffect, useCallback} from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
 import { useFetch } from 'hooks'
@@ -30,13 +30,13 @@ export const ApplicationsContainer: React.FC = () => {
         //собираем в древоводиный массив
         const tableContent: IApplications[] = data
             .reduce ((a: IApplications[], c: IApplicationsApi) => {
-                let children: IApplicationsColumn = {key: c.id, name: c.name, number: c.number, date: moment(c.date, moment.ISO_8601).format('DD.MM.YYYY')}
+                let children: IApplicationsColumn = {key: c.id, name: c.name, number: c.number, date: moment(c.date, moment.ISO_8601).format('DD.MM.YYYY'), applicationId: c.id}
                 const index = a.findIndex((i: IApplications) => i.key === c.status.id)
                 if(index > -1){
                     a[index].children.push(children)
                 }
                 else{
-                    let parent: IApplications ={key: c.status.id, name: c.status.value, number: '', date: '', children: [children]}
+                    let parent: IApplications ={key: c.status.id, name: c.status.value, number: '', date: '', children: [children], applicationId: ''}
                     a.push(parent)
                 }
                 return a
@@ -70,10 +70,20 @@ export const ApplicationsContainer: React.FC = () => {
         setLoading(false)
     }, [applicationsResponse])
 
+
+    const rowOnClick = useCallback((record: IApplications, rowIndex: number) => {
+        if(!record.applicationId){
+            return false
+        }        
+        dispatch(priceChangeActions.setViewApplicationAdd(true))
+
+    },[dispatch])
+
     return (
         <ApplicationsComponent
             loading={loading}
             data={applications}
+            rowOnClick={rowOnClick}
         />
     )
 }

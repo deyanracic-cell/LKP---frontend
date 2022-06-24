@@ -49,6 +49,7 @@ export interface IApplicationsColumn {
     name: string
     number: string
     date: string
+    applicationId: string
 }
 
 
@@ -59,6 +60,7 @@ export interface IApplications extends IApplicationsColumn {
 export interface IApplicationsProps {
     loading: boolean
     data: IApplications[]
+    rowOnClick: (record: IApplications, rowIndex: number) => void
 }
 
 export interface IWaresGroupsApi {
