@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { Fragment, useCallback, useEffect, useState } from 'react'
 import { Tabs } from 'antd'
 import {
     IScheduleApplicationSendApi,
@@ -12,18 +12,20 @@ import { TableScheduleConditionsContainer } from 'containers/services/scheduleDe
 import { ScheduleApplicationContainer } from 'containers/services/scheduleDelivery/body/applications'
 import { ModalChangeApplicationContainer } from 'containers/services/scheduleDelivery/body/upsertApplication'
 import moment from 'moment'
-import { SCHEDULE_APPLICATION_SEND } from 'modules/endpoints'
+import { SCHEDULE_APPLICATION_SEND, SCHEDULE_AVAILABLE_SENDING } from 'modules/endpoints'
 import { useFetch } from 'hooks'
 import { checkFetchResponse, openNotification } from 'modules/common'
-import { useDispatch, useSelector } from 'react-redux'
+import { shallowEqual, useDispatch, useSelector } from 'react-redux'
 import { scheduleDeliveryActions } from 'redux/actions'
 import { IRootState } from 'redux/reducers/state'
 import { ModalCancelScheduleDeliveryContainer } from './cancelSchedule'
+import { selectUserState } from "selectors"
 const { TabPane } = Tabs
 
 export const TabsScheduleDeliveryContainer: React.FC<
     ITabsScheduleDeliveryContainerProps
 > = (props) => {
+    const userState = useSelector(selectUserState, shallowEqual)
     const newModalValue = useSelector(
         (state: IRootState) => state.schedule.newModalValue
     )
@@ -33,9 +35,10 @@ export const TabsScheduleDeliveryContainer: React.FC<
     const [scroll, setScroll] = useState(0)
     const [sdApplicationIdUpdateTbl, setSdApplicationIdUpdateTbl] = useState('')
     const [sdApplicationId, setSdApplicationId] = useState('')
-    const [visibleModalCancel, setVisibleModalCancel] = useState(false)
+    // const [visibleModalCancel, setVisibleModalCancel] = useState(false)
     const [rowDelete, setRowDelete] = useState({} as IScheduleTableConditionsContent)
     const [modalEdit, setModalEdit] = useState(false)
+    const [sending, setSending] = useState([])
 
 
     const dispatch = useDispatch()
@@ -72,6 +75,28 @@ export const TabsScheduleDeliveryContainer: React.FC<
         }
         return yDivComm - yDivNav - yDivHead
     }
+
+    const {
+        response: scheduleAvailableSendingResponse,
+        performFetch: scheduleAvailableSendingPerformFetch,
+    } = useFetch(SCHEDULE_AVAILABLE_SENDING)
+
+    useEffect(() => {
+        scheduleAvailableSendingPerformFetch({
+            parameters: { supplierCode: userState.currentSupplier.id },
+        })
+    }, [scheduleAvailableSendingPerformFetch, userState.currentSupplier])
+
+    useEffect(() => {
+        const checkResult = checkFetchResponse(scheduleAvailableSendingResponse)
+        if (checkResult.loading) return
+        if (checkResult.error) {
+            openNotification('error', 'Ошибка', checkResult.message)
+            return
+        }
+        if (checkResult.data === undefined) return
+        setSending(checkResult.data)
+    }, [scheduleAvailableSendingResponse])
 
     const editScheduleDelivery = useCallback(
         (row: IScheduleTableConditionsContent) => {
@@ -153,11 +178,11 @@ export const TabsScheduleDeliveryContainer: React.FC<
 
     const cancelScheduleDelivery = useCallback(( row: IScheduleTableConditionsContent) => {
         setRowDelete(row)
-        setVisibleModalCancel(true)
+        props.setVisibleModalCancel(true)
         },
-    [])
+    [props])
 
-    return (
+    return (<Fragment>
         <Tabs
             defaultActiveKey={props.activeTab}
             onChange={(key: string) => {
@@ -213,25 +238,29 @@ export const TabsScheduleDeliveryContainer: React.FC<
                     />
                 </div>
             </TabPane>
-            <ModalChangeApplicationContainer
-                visible={props.visibleModalChg}
-                setVisible={props.setVisibleModalChg}
-                stateSchedule={props.stateSchedule}
-                currentSupplier={props.user.currentSupplier}
-                title={props.title}
-                sendSheduleApplication={sendSheduleApplication}
-                setSdApplicationIdUpdateTbl={setSdApplicationIdUpdateTbl}
-                sdApplicationId={sdApplicationId}
-                needSetDefaultParams={props.needSetDefaultParams}
-                setNeedSetDefaultParams={props.setNeedSetDefaultParams}
-                modalEdit={modalEdit}
-            />
-            <ModalCancelScheduleDeliveryContainer
-                visible={visibleModalCancel}
-                setVisible={setVisibleModalCancel}
-                rowDelete={rowDelete}
-                setSdApplicationIdUpdateTbl={setSdApplicationIdUpdateTbl}
-            />
         </Tabs>
-    )
+        <ModalChangeApplicationContainer
+            visible={props.visibleModalChg}
+            setVisible={props.setVisibleModalChg}
+            stateSchedule={props.stateSchedule}
+            currentSupplier={props.user.currentSupplier}
+            title={props.title}
+            sendSheduleApplication={sendSheduleApplication}
+            setSdApplicationIdUpdateTbl={setSdApplicationIdUpdateTbl}
+            sdApplicationId={sdApplicationId}
+            needSetDefaultParams={props.needSetDefaultParams}
+            setNeedSetDefaultParams={props.setNeedSetDefaultParams}
+            modalEdit={modalEdit}
+            sending={sending}
+        />
+        <ModalCancelScheduleDeliveryContainer
+            visible={props.visibleModalCancel}
+            setVisible={props.setVisibleModalCancel}
+            rowDelete={rowDelete}
+            setRowDelete={setRowDelete}
+            setSdApplicationIdUpdateTbl={setSdApplicationIdUpdateTbl}
+            sending={sending}
+        />
+        </Fragment>
+)
 }
