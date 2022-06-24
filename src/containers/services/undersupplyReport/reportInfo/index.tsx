@@ -96,10 +96,15 @@ export const UndersupplyReportContainer: React.FC = () => {
                     city: i.city,
                     format: i.format,
                     promoType: i.promoType,
-                    promoStartDate: i.promoStartDate,
-                    promoEndDate: i.promoEndDate,
-                    promoStartDatePurchase: i.promoStartDatePurchase,
-                    promoEndDatePurchase: i.promoEndDatePurchase,
+                    promoPeriodPurchase: i.promoType ? moment(i.promoStartDatePurchase, moment.ISO_8601).format('DD.MM.YYYY') + '-' + moment(i.promoEndDatePurchase, moment.ISO_8601).format('DD.MM.YYYY') : '',
+                    promoPeriod: i.promoType ? moment(i.promoStartDate, moment.ISO_8601).format('DD.MM.YYYY') + '-' + moment(i.promoEndDate, moment.ISO_8601).format('DD.MM.YYYY') : '',
+                    providerUnderdeliveryQuantity: i.providerUnderdeliveryQuantity,
+                    providerUnderdeliverySum: i.providerUnderdeliverySum,
+                    customerUnderdeliveryQuantity: i.customerUnderdeliveryQuantity,
+                    customerUnderdeliverySum: i.customerUnderdeliverySum,
+                    reasonUnderdelivery: i.reasonUnderdelivery,
+                    serviceLevelQuantity: i.serviceLevelQuantity,
+                    serviceLevelSum: i.serviceLevelSum,
                 } as IUndersupplyReportInfo)
         )
     }
@@ -180,6 +185,18 @@ export const UndersupplyReportContainer: React.FC = () => {
         dispatch(commonActions.loadFilterStores(stateCommon.availableStores))
     }
 
+    const onFirstDataRendered = useCallback(() => {
+        const allColumnIds: string[] = [];
+        //@ts-ignore
+        gridRef.current.columnApi.getAllColumns().forEach((column: any) => {
+          allColumnIds.push(column.getId());
+        });
+        //@ts-ignore
+        gridRef.current.columnApi.autoSizeColumns(allColumnIds, false);
+        //@ts-ignore
+    //   gridRef.current.api.sizeColumnsToFit();
+    }, []);
+
     return (
         <div className="div-common" style={{ height: '100%' }}>
             <PageHeaderReportSupplierForm
@@ -205,7 +222,7 @@ export const UndersupplyReportContainer: React.FC = () => {
                 setCitiesParamsValue={setCitiesParamsValue}
             />
             {currentSupplier.value && (
-                <UndersupplyInfoForm data={undersupplyInfo} gridRef={gridRef} />
+                <UndersupplyInfoForm data={undersupplyInfo} gridRef={gridRef} onFirstDataRendered={onFirstDataRendered} />
             )}
         </div>
     )

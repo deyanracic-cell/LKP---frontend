@@ -71,6 +71,70 @@ export const UndersupplyInfoForm: React.FC<UndersupplyInfoFormPropsType> = (
             ],
         },
         {
+            headerName: 'Заказ',
+            children: [
+                {
+                    field: 'orderNumber',
+                    headerName: 'Номер',
+                    enableRowGroup: true,
+                    enableValue: true,
+                },
+                {
+                    field: 'orderDate',
+                    headerName: 'Дата',
+                    enableRowGroup: true,
+                    enableValue: true,
+                },
+                {
+                    headerName: 'Дата поступления',
+                    children: [
+                        {
+                            field: 'receiptDate',
+                            headerName: 'План',
+                            enableRowGroup: true,
+                            enableValue: true,
+                        },
+                        {
+                            field: 'documentDate',
+                            headerName: 'Факт',
+                            enableRowGroup: true,
+                            enableValue: true,
+                        },
+
+                    ]
+                },
+                {
+                    field: 'numberTTN',
+                    headerName: '№ ТТН',
+                    enableRowGroup: true,
+                    enableValue: true,
+                },
+            ],
+        },
+        {
+            headerName: 'Промо',
+            children: [
+                {
+                    field: 'promoType',
+                    headerName: 'Вид',
+                    enableRowGroup: true,
+                    enableValue: true,
+                },
+                {
+                    field: 'promoPeriodPurchase',
+                    headerName: 'Период закупки',
+                    enableRowGroup: true,
+                    enableValue: true,
+                },
+                {
+                    field: 'promoPeriod',
+                    headerName: 'Период проведения',
+                    enableRowGroup: true,
+                    enableValue: true,
+                },
+            ],
+        },
+        {
             headerName: 'Заказано',
             children: [
                 {
@@ -78,12 +142,14 @@ export const UndersupplyInfoForm: React.FC<UndersupplyInfoFormPropsType> = (
                     headerName: 'Кол-во',
                     enableRowGroup: true,
                     enableValue: true,
+                    type: 'numericColumn' 
                 },
                 {
                     field: 'sumOrdered',
                     headerName: 'Руб',
                     enableRowGroup: true,
                     enableValue: true,
+                    type: 'numericColumn' 
                 },
             ],
         },
@@ -95,12 +161,14 @@ export const UndersupplyInfoForm: React.FC<UndersupplyInfoFormPropsType> = (
                     headerName: 'Кол-во',
                     enableRowGroup: true,
                     enableValue: true,
+                    type: 'numericColumn' 
                 },
                 {
                     field: 'sumBrought',
                     headerName: 'Руб',
                     enableRowGroup: true,
                     enableValue: true,
+                    type: 'numericColumn' 
                 },
             ],
         },
@@ -112,43 +180,85 @@ export const UndersupplyInfoForm: React.FC<UndersupplyInfoFormPropsType> = (
                     headerName: 'Кол-во',
                     enableRowGroup: true,
                     enableValue: true,
+                    type: 'numericColumn' 
                 },
                 {
                     field: 'sumUnderdelivery',
                     headerName: 'Руб',
                     enableRowGroup: true,
                     enableValue: true,
+                    type: 'numericColumn' 
+                },
+                {
+                    headerName: 'По вине поставщика',
+                    children: [
+                        {
+                            field: 'providerUnderdeliveryQuantity',
+                            headerName: 'Кол-во',
+                            enableRowGroup: true,
+                            enableValue: true,
+                            type: 'numericColumn' 
+                        },
+                        {
+                            field: 'providerUnderdeliverySum',
+                            headerName: 'Руб',
+                            enableRowGroup: true,
+                            enableValue: true,
+                            type: 'numericColumn' 
+                        },
+
+                    ]
+                },
+                {
+                    headerName: 'По вине заказчика',
+                    children: [
+                        {
+                            field: 'customerUnderdeliveryQuantity',
+                            headerName: 'Кол-во',
+                            enableRowGroup: true,
+                            enableValue: true,
+                            type: 'numericColumn'  ,
+                            minWidth: 90
+                        },
+                        {
+                            field: 'customerUnderdeliverySum',
+                            headerName: 'Руб',
+                            enableRowGroup: true,
+                            enableValue: true,
+                            type: 'numericColumn' 
+                        },
+
+                    ]
+                },
+                {
+                    field: 'reasonUnderdelivery',
+                    headerName: 'Причина',
+                    enableRowGroup: true,
+                    enableValue: true,
                 },
             ],
         },
         {
-            headerName: 'Документ',
+            headerName: 'Уровень сервиса, %',
             children: [
                 {
-                    field: 'orderNumber',
-                    headerName: '№ заказа',
+                    field: 'serviceLevelQuantity',
+                    headerName: 'Кол-во',
                     enableRowGroup: true,
                     enableValue: true,
+                    type: 'numericColumn' ,
+                    // maxWidth: 90
                 },
                 {
-                    field: 'orderDate',
-                    headerName: 'Дата заказа',
+                    field: 'serviceLevelSum',
+                    headerName: 'Сумма',
                     enableRowGroup: true,
                     enableValue: true,
+                    type: 'numericColumn' ,
+                    // maxWidth: 90
                 },
-                {
-                    field: 'documentDate',
-                    headerName: 'Дата документа',
-                    enableRowGroup: true,
-                    enableValue: true,
-                },
-                {
-                    field: 'numberTTN',
-                    headerName: '№ ТТН',
-                    enableRowGroup: true,
-                    enableValue: true,
-                },
-            ],
+
+            ]
         },
     ]
 
@@ -168,7 +278,8 @@ export const UndersupplyInfoForm: React.FC<UndersupplyInfoFormPropsType> = (
                     defaultColDef={{
                         sortable: true,
                         // flex: 1,
-                        minWidth: 100,
+                        // minWidth: 50,
+                        maxWidth: 200,
                         filter: true,
                         resizable: true,
                     }}
@@ -183,6 +294,8 @@ export const UndersupplyInfoForm: React.FC<UndersupplyInfoFormPropsType> = (
                     columnDefs={columnDefs}
                     rowData={props.data}
                     rowSelection={'single'}
+                    onFirstDataRendered={props.onFirstDataRendered}
+                    suppressColumnVirtualisation={true}
                 ></AgGridReact>
             </div>
         </div>

@@ -6,3 +6,7 @@
 #wdr-component * {
     font-family: var(--BASE_FONT) !important;
 }
+/*чтобы заголовки группировки было по центру*/
+/* .ag-header-group-cell-label {
+    flex-direction: column;
+} */
