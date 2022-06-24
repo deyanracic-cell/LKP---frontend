@@ -322,7 +322,7 @@ export const TableScheduleConditions: React.FC<
                                     />
                                 </Tooltip>
                                 <Tooltip
-                                    title="Отключить условия поставки"
+                                    title="Отключить график поставки"
                                     key={record.key}
                                 >
                                     <Button
