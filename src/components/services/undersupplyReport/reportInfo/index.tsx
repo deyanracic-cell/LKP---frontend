@@ -104,7 +104,7 @@ export const UndersupplyInfoForm: React.FC<UndersupplyInfoFormPropsType> = (
                     ]
                 },
                 {
-                    field: 'numberTTN',
+                    field: 'numberTtn',
                     headerName: '№ ТТН',
                     enableRowGroup: true,
                     enableValue: true,
