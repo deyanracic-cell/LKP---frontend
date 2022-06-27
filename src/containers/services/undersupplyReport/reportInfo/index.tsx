@@ -144,8 +144,8 @@ export const UndersupplyReportContainer: React.FC = () => {
             undersupplyInformationPerformFetch({
                 parameters: { supplierCode: currentSupplier.id },
                 query: {
-                    dateFrom: newStartDate.moment.format('YYYY-MM-DD'),
-                    dateTo: newEndDate.moment.format('YYYY-MM-DD'),
+                    dateFrom: newStartDate.moment.format('DD.MM.YYYY'),
+                    dateTo: newEndDate.moment.format('DD.MM.YYYY'),
                     stores: formValues.stores,
                     producers: formValues.producers,
                     segments: formValues.segments,
