@@ -5,30 +5,30 @@ import { ReactComponent as RefreshIcon } from 'icons/refresh.svg'
 import { IPageHeaderScheduleDeliveryForm } from 'types'
 import { ReactComponent as ExcelIcon } from 'icons/excel.svg'
 import { ReactComponent as ManualIcon } from 'icons/manual.svg'
-import { SettingOutlined, EditOutlined, PlusOutlined, PlusCircleOutlined    } from '@ant-design/icons'
+import { SettingOutlined, MinusOutlined, PlusOutlined, PlusCircleOutlined    } from '@ant-design/icons'
 
 export const PageHeaderScheduleDeliveryForm: React.FC<
     IPageHeaderScheduleDeliveryForm
 > = (props) => {
-    // const menu = (
-    //     <Menu
-    //         onClick={(e) => {
-    //             props.handleClickAddConditions(e)
-    //         }}   
-    //         items={[
-    //             {
-    //                 label: "Добавить заявку на общие условия",
-    //                 key:"common",
-    //                 icon: (<EditOutlined  />)
-    //             },
-    //             {
-    //                 label: "Добавить заявку по индивидуальному графику",
-    //                 key:"notCommon",
-    //                 icon: (<PlusOutlined  />)
-    //             }
-    //         ]}
-    //     />
-    // )
+    const menu = (
+        <Menu
+            onClick={(e) => {
+                props.handleClickAddConditions(e)
+            }}   
+            items={[
+                {
+                    label: "Заявка на новый график поставки",
+                    key:"add",
+                    icon: (<PlusOutlined  />)
+                },
+                {
+                    label: "Заявка на отключение графиков поставки",
+                    key:"del",
+                    icon: (<MinusOutlined />)
+                }
+            ]}
+        />
+    )
     return (
         <PageHeader
             className="schedule-page-header"
@@ -36,15 +36,15 @@ export const PageHeaderScheduleDeliveryForm: React.FC<
             title="ПОСТАВКА"
             subTitle={[
                 ['conditions', 'applications'].includes(props.activeTab) ?
-                    <Tooltip title="Добавить условия поставки" key="add">
-                        {/* <Dropdown overlay={menu} trigger={['click']}> */}
+                    <Tooltip title="Добавить условия поставки" key="create">
+                        <Dropdown overlay={menu} trigger={['click']}>
                             <Button
-                                onClick={(e) => {
-                                    props.handleClickAddConditions(e)
-                                }} 
+                                // onClick={(e) => {
+                                //     props.handleClickAddConditions(e)
+                                // }} 
                                 icon={<PlusCircleOutlined style={{color: 'var(--COLOR_GREEN_BUTTON)', fontSize: 15, verticalAlign: 'middle'}}   />}
-                            >ИЗМЕНИТЬ</Button>
-                        {/* </Dropdown> */}
+                            >СОЗДАТЬ</Button>
+                        </Dropdown>
                     </Tooltip>
                 :
                 '',

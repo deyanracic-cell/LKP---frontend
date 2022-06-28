@@ -24,6 +24,7 @@ export const ScheduleDeliveryContainer: React.FC = () => {
     const [formatsParamsValue, setFormatsParamsValue] = useState(false)
     const [citiesParamsValue, setCitiesParamsValue] = useState(false)
     const [activeTab, setActiveTab] = useState('schedule')
+    const [visibleModalCancel, setVisibleModalCancel] = useState(false)
 
     const refreshTbls = () => {
         dispatch(scheduleDeliveryActions.setReloadAllTables(true))
@@ -44,9 +45,18 @@ export const ScheduleDeliveryContainer: React.FC = () => {
     const [visibleModalChg, setVisibleModalChg] = useState(false)
 
     const handleClickAddConditions = (event: any) => {
-        setNeedSetDefaultParams(true)
-        setVisibleModalChg(true)
-        setTitle('Добавить график поставки на индивидуальных условиях')
+        switch (event.key) {
+            case 'add':
+                setNeedSetDefaultParams(true)
+                setVisibleModalChg(true)
+                setTitle('Добавить график поставки')
+                break
+            case 'del':
+                setVisibleModalCancel(true)
+                break
+            default:
+                break
+        }
     }
     
 
@@ -93,6 +103,8 @@ export const ScheduleDeliveryContainer: React.FC = () => {
                     setNeedSetDefaultParams={setNeedSetDefaultParams}
                     visibleModalChg={visibleModalChg}
                     setVisibleModalChg={setVisibleModalChg}
+                    visibleModalCancel={visibleModalCancel}
+                    setVisibleModalCancel={setVisibleModalCancel}
 
                 />
             </Spin>

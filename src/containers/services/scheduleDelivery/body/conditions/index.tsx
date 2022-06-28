@@ -34,6 +34,10 @@ export const TableScheduleConditionsContainer: React.FC<
                                                                             producer: null, 
                                                                             sending: null
                                                                         } as ITableScheduleConditionsFilters)
+                                                                        
+    const [tableConditionsFiltersValue, setTableConditionsFiltersValue] = useState(
+        null as null | ITableScheduleConditionsFilters
+    )
 
     const {
         response: scheduleConditionsResponse,
@@ -43,6 +47,10 @@ export const TableScheduleConditionsContainer: React.FC<
     useEffect(() => {
         refreshTableScheduleConditions()
     }, [props.user.currentSupplier.id, stateCommon.checkStores])
+
+    useEffect(() => {
+        setTableConditionsFiltersValue(null)
+    }, [props.user.currentSupplier.id])
 
     useEffect(() => {
         if(props.stateSchedule.reloadConditions){
@@ -204,6 +212,18 @@ export const TableScheduleConditionsContainer: React.FC<
         setLoadingConditions(false)
     }, [scheduleConditionsResponse])
 
+    const onTableChange = (pagination:any, filters:any) => {
+        setTableConditionsFiltersValue({
+            format: filters.arrFormats, 
+            region: filters.arrRegions, 
+            city: filters.arrCities, 
+            store: filters.arrStores, 
+            waresGroup: filters.waresGroups, 
+            producer: filters.producers, 
+            sending: filters.sendingValue
+        })
+    }
+
     return (
         <TableScheduleConditions
             tableContent={tableConditionsContent}
@@ -212,6 +232,8 @@ export const TableScheduleConditionsContainer: React.FC<
             cancelScheduleDelivery={props.cancelScheduleDelivery}
             scroll={scroll}
             tableConditionsFilters={tableConditionsFilters}
+            tableConditionsFiltersValue={tableConditionsFiltersValue}
+            onTableChange={onTableChange}
         />
     )
 }

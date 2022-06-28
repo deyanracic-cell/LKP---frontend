@@ -363,6 +363,7 @@ export type TypePaymentOptions = {
 export type UndersupplyInfoFormPropsType = {
     data: IUndersupplyReportInfo[]
     gridRef: any
+    onFirstDataRendered: () => void
 }
 
 export interface IUndersupplyTableFilters {
@@ -421,6 +422,13 @@ export interface IUndersupplyReportInfoApi {
     promoEndDate: string
     promoStartDatePurchase: string
     promoEndDatePurchase: string
+    providerUnderdeliveryQuantity: number
+    providerUnderdeliverySum: number
+    customerUnderdeliveryQuantity: number
+    customerUnderdeliverySum: number
+    reasonUnderdelivery: string
+    serviceLevelQuantity: number
+    serviceLevelSum: number
 }
 
 export interface IUndersupplyReportInfo {
@@ -446,10 +454,15 @@ export interface IUndersupplyReportInfo {
     city: string
     format: string
     promoType: string
-    promoStartDate: string
-    promoEndDate: string
-    promoStartDatePurchase: string
-    promoEndDatePurchase: string
+    promoPeriod: string
+    promoPeriodPurchase: string
+    providerUnderdeliveryQuantity: number
+    providerUnderdeliverySum: number
+    customerUnderdeliveryQuantity: number
+    customerUnderdeliverySum: number
+    reasonUnderdelivery: string
+    serviceLevelQuantity: number
+    serviceLevelSum: number
 }
 
 

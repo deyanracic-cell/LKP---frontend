@@ -2,6 +2,7 @@ import { FormInstance } from 'antd'
 import { DateType, ISupplier, IUser, IValue } from 'types'
 import moment, { Moment } from 'moment'
 import { ICommon } from './common'
+import { AnyCnameRecord } from 'dns'
 
 export interface IAvailableStores extends IValue {
     city: IValue
@@ -88,6 +89,8 @@ export interface ITabsScheduleDeliveryContainerProps {
     setNeedSetDefaultParams: (i: boolean) => void
     visibleModalChg: boolean
     setVisibleModalChg: (i: boolean) => void
+    visibleModalCancel: boolean
+    setVisibleModalCancel: (i: boolean) => void
 }
 
 export interface IParamsScheduleDeliveryFormProps {
@@ -191,6 +194,8 @@ export interface ITableScheduleConditionsFormProps {
     ) => void
     scroll: number
     tableConditionsFilters: ITableScheduleConditionsFilters
+    tableConditionsFiltersValue: null | ITableScheduleConditionsFilters
+    onTableChange: (pagination: any, filters: any) => void
 }
 
 export interface IScheduleConditionsProps {
@@ -404,6 +409,7 @@ export interface IModalChangeApplicationContainerProps {
     needSetDefaultParams: boolean
     setNeedSetDefaultParams: (needSetDefaultParams: boolean) => void
     modalEdit: boolean
+    sending: IValue[]
 }
 
 export interface IModalChangeApplicationFormProps {
@@ -556,7 +562,9 @@ export interface ICancelScheduleCondContainerProps {
     visible: boolean
     setVisible: (visible: boolean) => void
     rowDelete: IScheduleTableConditionsContent
+    setRowDelete: (rowDelete: any) => void
     setSdApplicationIdUpdateTbl: (id: string) => void
+    sending: IValue[]
 }
 
 export interface ICancelScheduleProps {
@@ -565,6 +573,14 @@ export interface ICancelScheduleProps {
     form: FormInstance<any>
     loading: boolean
     applyParameters: () => void
+    closeModal: () => void
+    rowDelete: IScheduleTableConditionsContent
+    stateCommon: ICommon
+
+    setFormatsParamsValue: (value: any) => void
+    setCitiesParamsValue: (value: any) => void
+    filterStores: IAvailableStores[]
+    sending: IValue[]
 }
 
 export interface IScheduleCancelApi {
@@ -576,4 +592,24 @@ export interface IScheduleCancelApi {
     tempMode: string
     supplierCode: string
     userUuid: string | null
+}
+
+export interface IModalApplicationCancelScheduleGroupFormProps {
+    visible: boolean
+    loading: boolean
+    form: FormInstance<any>
+    closeModal: () => void
+    applyParameters: (needSend: boolean) => void
+    stateCommon: ICommon
+    setFormatsParamsValue: (value: any) => void
+    setCitiesParamsValue: (value: any) => void
+    filterStores: IAvailableStores[]
+    sending: IValue[]
+}
+
+export interface IModalApplicationCancelScheduleGroupContainerProps {
+    visible: boolean
+    setVisible: (visible: boolean) => void
+    currentSupplier: ISupplier
+    setSdApplicationIdUpdateTbl: (sdApplicationId: string) => void
 }

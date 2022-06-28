@@ -13,7 +13,6 @@ import {
 import { ModalChangeApplicationForm } from 'components/services/scheduleDelivery/body/upsertApplication'
 import { checkFetchResponse, openNotification } from 'modules/common'
 import {
-    SCHEDULE_AVAILABLE_SENDING,
     SCHEDULE_APPLICATION_ADD,
 } from 'modules/endpoints'
 import { useFetch } from 'hooks'
@@ -40,33 +39,11 @@ export const ModalChangeApplicationContainer: React.FC<
         stateCommon.availableCities.map((param:IValue) => param.id)
     )
     const [upsertLoad, setUpsertLoad] = useState(false)
-    const [sending, setSending] = useState([])
     const [formChange, setFormChange] = useState(true)
     const [sendApplication, setSendApplication] = useState(false)
     const currentUser = useSelector((state: IRootState) => state.user)
     const scheduleState = useSelector((state: IRootState) => state.schedule)
 
-    const {
-        response: scheduleAvailableSendingResponse,
-        performFetch: scheduleAvailableSendingPerformFetch,
-    } = useFetch(SCHEDULE_AVAILABLE_SENDING)
-
-    useEffect(() => {
-        scheduleAvailableSendingPerformFetch({
-            parameters: { supplierCode: props.currentSupplier.id },
-        })
-    }, [scheduleAvailableSendingPerformFetch, props.currentSupplier])
-
-    useEffect(() => {
-        const checkResult = checkFetchResponse(scheduleAvailableSendingResponse)
-        if (checkResult.loading) return
-        if (checkResult.error) {
-            openNotification('error', 'Ошибка', checkResult.message)
-            return
-        }
-        if (checkResult.data === undefined) return
-        setSending(checkResult.data)
-    }, [scheduleAvailableSendingResponse])
 
     useEffect(() => {
         setFormatsParamsValue(
@@ -420,7 +397,7 @@ export const ModalChangeApplicationContainer: React.FC<
             setCitiesParamsValue={setCitiesParamsValue}
             filterStores={filterStores}
             upsertLoad={upsertLoad}
-            sending={sending}
+            sending={props.sending}
             formChange={formChange}
             setFormChange={setFormChange}
             title={props.title}
