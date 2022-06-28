@@ -5,12 +5,13 @@ export const WARES_GROUPS_GET = `${API_VERSION}/price_change/wares_groups`
 export const EXCEL_PRICE_DOWNLOAD = `${API_VERSION}/price_change/excel`
 export const WARES_LIST_GET = `${API_VERSION}/price_change/wares_list`
 export const FORMATS_GET = `${API_VERSION}/price_change/formats`
-export const ADD_PRICE_CHANGE_APPLICATION = `${API_VERSION}/price_change/application`
+export const ADD_PRICE_CHANGE_APPLICATION = `${API_VERSION}/price_change/application/post`
 export const WARES_PRICE_HISTORY = `${API_VERSION}/price_change/wares/history`
+export const APPLICATION_GET = `${API_VERSION}/price_change/application/get`
 
 export const PRICE_CHANGE_ENDPOINTS = {
     [APPLICATIONS_GET]: {
-        uri: `${API_VERSION}/price_change/applications`,
+        uri: APPLICATIONS_GET,
         method: 'GET',
         parameters: ['supplierId'],
     },
@@ -37,7 +38,7 @@ export const PRICE_CHANGE_ENDPOINTS = {
         parameters: [],
     },
     [ADD_PRICE_CHANGE_APPLICATION]: {
-        uri: ADD_PRICE_CHANGE_APPLICATION,
+        uri: `${API_VERSION}/price_change/application`,
         method: 'POST',
         parameters: [],
     },
@@ -45,5 +46,11 @@ export const PRICE_CHANGE_ENDPOINTS = {
         uri: WARES_PRICE_HISTORY,
         method: 'GET',
         parameters: ['supplierId', 'wares'],
+    },
+    [APPLICATION_GET]: {
+        uri: `${API_VERSION}/price_change/application`,
+        method: 'GET',
+        parameters: ['applicationId'],
+        query: [ 'activity'],
     },
 }

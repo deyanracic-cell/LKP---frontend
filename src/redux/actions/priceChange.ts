@@ -8,6 +8,7 @@ export enum PRICE_CHANGE_ACTIONS {
     SET_VIEW_APPLICATION_ADD = 'LKP/PRICE_CHANGE/SET_VIEW_APPLICATION_ADD',
     SET_RE_LOAD_APPLICATIONS = 'LKP/PRICE_CHANGE/SET_RE_LOAD_APPLICATIONS',
     SET_RE_LOAD_WARESGROUPS = 'LKP/PRICE_CHANGE/SET_RE_LOAD_WARESGROUPS',
+    SET_EDIT_APPLICATION_ID = 'LKP/PRICE_CHANGE/SET_EDIT_APPLICATION_ID',
 }
 
 export const priceChangeActions = {
@@ -39,6 +40,11 @@ export const priceChangeActions = {
     reLoadWaresgroups: (payload: boolean) =>
         ({
             type: PRICE_CHANGE_ACTIONS.SET_RE_LOAD_WARESGROUPS,
+            payload,
+        } as const),
+    setEditApplicationID: (payload: string) =>
+        ({
+            type: PRICE_CHANGE_ACTIONS.SET_EDIT_APPLICATION_ID,
             payload,
         } as const),
 }

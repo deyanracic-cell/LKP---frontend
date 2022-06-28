@@ -2,11 +2,11 @@ import React, { useState, useEffect, useCallback, Fragment} from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
 import { useFetch } from 'hooks'
-import { ADD_PRICE_CHANGE_APPLICATION, FORMATS_GET, WARES_LIST_GET, WARES_PRICE_HISTORY} from 'modules/endpoints'
+import { ADD_PRICE_CHANGE_APPLICATION, APPLICATION_GET, FORMATS_GET, WARES_LIST_GET, WARES_PRICE_HISTORY} from 'modules/endpoints'
 import { checkFetchResponse, openNotification } from 'modules/common'
 import moment from 'moment'
 import { ApplicationComponent } from 'components/services/priceChange/application'
-import { IChangeWaresPriceApi, IHistoryWaresLists, IPriceChangeApplicationDataAddApi, IRegionPriceWaresApi, IRegionsPriceApi, IValue, IWaresLists, IWaresListsApi } from 'types'
+import { IApplicationApi, IChangeWaresPriceApi, IHistoryWaresLists, IPriceChangeApplicationDataAddApi, IRegionPriceWaresApi, IRegionsPriceApi, IValue, IWaresLists, IWaresListsApi } from 'types'
 import { priceChangeActions } from 'redux/actions'
 import { CheckboxOptionType, Form, InputNumber } from 'antd'
 import { noWrapTitle } from 'modules/utils'
@@ -36,9 +36,8 @@ export const ApplicationContainer: React.FC = () => {
     const [loadingHistory, setLoadingHistory] = useState(false)
     const [visibleHistory, setVisibleHistory] = useState(false)
     const [dataHistory, setDataHistory] = useState([] as IHistoryWaresLists[])
-
-
-    
+    const [titleApplication, setTitleApplication] = useState('')
+    const [editWaresGroup, setEditWaresGroup] = useState('')
 
 
     const { 
@@ -60,6 +59,11 @@ export const ApplicationContainer: React.FC = () => {
         response: waresPriceHistoryResponse, 
         performFetch: waresPriceHistoryPerformFetch } =
         useFetch(WARES_PRICE_HISTORY)
+
+    const { 
+        response: applicationResponse, 
+        performFetch: applicationPerformFetch } =
+        useFetch(APPLICATION_GET)    
 
     useEffect(() => {
         formatsPerformFetch()
@@ -235,11 +239,17 @@ export const ApplicationContainer: React.FC = () => {
         const tableContent: IWaresLists[] = []
         const regionId: string[] = []
         const regions: IValue[] = []
+        const changedWaresId: string[] = []
+        const changedWaresPrice: {id: string, regId: string, price: number}[]= []
+
         data.forEach((i: IWaresListsApi) =>  {
             i.regionsPrice.forEach((r: IRegionPriceWaresApi)=> {
                 if (!regionId.includes(r.id)){
                     regionId.push(r.id)  
                     regions.push({id: r.id, value: r.value})  
+                }
+                if (i.changed && r.newPrice){
+                    changedWaresPrice.push({id: i.id, regId: r.id, price: r.newPrice})
                 }
             })
             tableContent.push({
@@ -250,16 +260,25 @@ export const ApplicationContainer: React.FC = () => {
                 producer: i.producer,
                 regionsPrice: i.regionsPrice,
             })
+            if (i.changed){
+                changedWaresId.push(i.id)
+            }
         })
-        return {tableContent: tableContent, regions: regions}
+        return {tableContent: tableContent, regions: regions, changedWaresId: changedWaresId, changedWaresPrice: changedWaresPrice}
     }, [])
 
     useEffect(() => {
         if(priceChangeState.viewApplicationAdd){
             setLoading(true)
-            waresListPerformFetch({parameters: {supplierId: currentSupplier.id, waresGroup: priceChangeState.waresGroup}, query:{ activity: activeWares}})
+            if (priceChangeState.editApplicationId){
+                applicationPerformFetch({parameters: {applicationId: priceChangeState.editApplicationId}, query:{ activity: activeWares}})
+            }
+            else{
+                waresListPerformFetch({parameters: {supplierId: currentSupplier.id, waresGroup: priceChangeState.waresGroup}, query:{ activity: activeWares}})
+            }
         }
-    }, [currentSupplier, priceChangeState.viewApplicationAdd, priceChangeState.waresGroup, waresListPerformFetch, activeWares])
+        
+    }, [currentSupplier, priceChangeState.viewApplicationAdd, priceChangeState.waresGroup, waresListPerformFetch, activeWares, priceChangeState.editApplicationId, applicationPerformFetch])
 
     useEffect(() => {
         const checkResult = checkFetchResponse(waresListResponse)
@@ -275,21 +294,56 @@ export const ApplicationContainer: React.FC = () => {
         }
         if (checkResult.data === undefined) return
         const data = getTableContent(checkResult.data as IWaresListsApi[])
+        setTitleApplication('Заявка на изменение цен прайса '+ (priceChangeState.waresGroup ? priceChangeState.waresGroup.value : ''))
         setEditPriceRows([])
         setWaresList(data.tableContent)
         setRegions(data.regions)
+        setEditWaresGroup(priceChangeState.waresGroup ? priceChangeState.waresGroup.id : '')
         setLoading(false)
     }, [waresListResponse])
+
+    useEffect(() => {
+        const checkResult = checkFetchResponse(applicationResponse)
+        if (checkResult.loading) return
+        if (checkResult.error) {
+            setLoading(false)
+            openNotification(
+                'error',
+                'Ошибка получения информации по заявке',
+                checkResult.message
+            )
+            return
+        }
+        if (checkResult.data === undefined) return
+        const result = checkResult.data as IApplicationApi
+        const data = getTableContent(result.waresList)
+        const newPrice= data.changedWaresPrice.reduce((a, v) => ({ ...a, [nameNewPriceCommon(v.id, v.regId)]: v.price}), {}) 
+        form.setFieldsValue({
+            format: result.format.id,
+            dateFrom: result.dateFrom ? moment(result.dateFrom, moment.ISO_8601) : '',
+            status: result.status.value,
+            comment: result.comment,
+            ...newPrice
+        })
+        setEditPriceRows(data.changedWaresId)
+        setWaresList(data.tableContent)
+        setRegions(data.regions)
+        setTitleApplication('Заявка №' + result.number + ' на изменение цен прайса ' + result.waresGroup.value)
+        setEditWaresGroup(result.waresGroup.id)
+        setLoading(false)
+    }, [applicationResponse])
+
 
     const closeModal = useCallback(()=> {
         dispatch(priceChangeActions.setViewApplicationAdd(false))
         setWaresList([])
         setRegions([])
         setEditPriceRows([])
+        setEditWaresGroup('')
         form.resetFields()
     }, [dispatch, form])
 
-    const applyParameters = async (status: string) => {
+    const applyParameters = useCallback(async (status: string) => {
         try {
             setLoading(true)
             const values = await form.validateFields()
@@ -321,11 +375,12 @@ export const ApplicationContainer: React.FC = () => {
             const requestData: IPriceChangeApplicationDataAddApi = {
                 format: values.format,
                 comment: values.comment,
-                waresGroup: priceChangeState.waresGroup?.id,
+                waresGroup: editWaresGroup,
                 dateFrom: values.dateFrom.format('YYYY-MM-DD'),
                 changeWaresPrice: changeWaresPrice,
                 supplierId: currentSupplier.id,
-                status: status
+                status: status,
+                applicationId: priceChangeState.editApplicationId 
             }
 
             addPriceChangeApplicationPerformFetch({
@@ -340,7 +395,7 @@ export const ApplicationContainer: React.FC = () => {
                     error.message
                 )
         }
-    }
+    },[addPriceChangeApplicationPerformFetch, currentSupplier.id, editPriceRows, editWaresGroup, form, priceChangeState.editApplicationId, waresList])
 
     const closeModalComment = useCallback(()=> {
         setVisibleComment(false)
@@ -445,6 +500,7 @@ export const ApplicationContainer: React.FC = () => {
             rowOnClick={rowOnClick}
             applicationWaresSelected={applicationWaresSelected}
             historyClick={historyClick}
+            titleApplication={titleApplication}
         />
         <CommentComponent
             form={formComment}

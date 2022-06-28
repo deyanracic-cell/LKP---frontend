@@ -25,6 +25,7 @@ export interface IStatePriceChange {
     viewApplicationAdd: boolean
     reLoadApplications: boolean
     reLoadWaresGroups: boolean
+    editApplicationId: string
 }
 
 export interface IHeaderPriceChangeComponent {
@@ -101,6 +102,7 @@ export interface IApplicationProps {
     rowOnClick: ( record: IWaresLists) => any
     applicationWaresSelected: string
     historyClick: () => any
+    titleApplication: string
 }
 
 export interface IPriceWaresApi {
@@ -119,6 +121,7 @@ export interface IRegionPriceWaresApi extends IPriceWaresApi{
 export interface IWaresListsApi {
     id: string
     activity: boolean
+    changed?: boolean
     name: string
     code: string
     producer: string
@@ -162,6 +165,7 @@ export interface IPriceChangeApplicationDataAddApi {
     supplierId: string
     status: string
     comment: string
+    applicationId: string
 }
 
 export interface ICommentProps {
@@ -197,3 +201,16 @@ export interface IHistoryProps {
     closeModal: () => void
     data: IHistoryWaresLists[]
 }
+
+export interface IApplicationApi {
+    id: string
+    number: string
+    comment: string
+    dateFrom: string
+    status: IValue
+    format: IValue
+    waresList: IWaresListsApi[]
+    waresGroup: IValue
+
+}
+

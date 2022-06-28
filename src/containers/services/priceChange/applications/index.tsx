@@ -74,7 +74,8 @@ export const ApplicationsContainer: React.FC = () => {
     const rowOnClick = useCallback((record: IApplications, rowIndex: number) => {
         if(!record.applicationId){
             return false
-        }        
+        }       
+        dispatch(priceChangeActions.setEditApplicationID(record.applicationId))       
         dispatch(priceChangeActions.setViewApplicationAdd(true))
 
     },[dispatch])
