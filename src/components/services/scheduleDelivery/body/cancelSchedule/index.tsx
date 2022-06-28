@@ -330,7 +330,7 @@ export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (prop
                                         )}
                                     </Select>
                                 </Form.Item>
-                            
+{/*                             
                             <Form.Item
                                 name="sending"
                                 label="Способ отправки"
@@ -346,7 +346,7 @@ export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (prop
                                         </Option>
                                     ))}
                                 </Select>
-                            </Form.Item>
+                            </Form.Item> */}
                         </Fragment>
                         :
                         ''}
