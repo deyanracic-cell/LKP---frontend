@@ -76,6 +76,7 @@ export const UndersupplyReportContainer: React.FC = () => {
                     quantityUnderdelivery: i.quantityUnderdelivery,
                     sumUnderdelivery: i.sumUnderdelivery,
                     segment: i.segment,
+                    family: i.family,
                     category: i.category,
                     itemCode: i.itemCode,
                     vendorCode: i.vendorCode,
