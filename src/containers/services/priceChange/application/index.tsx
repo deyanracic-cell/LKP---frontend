@@ -2,16 +2,17 @@ import React, { useState, useEffect, useCallback, Fragment} from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
 import { useFetch } from 'hooks'
-import { ADD_PRICE_CHANGE_APPLICATION, APPLICATION_GET, FORMATS_GET, WARES_LIST_GET, WARES_PRICE_HISTORY} from 'modules/endpoints'
+import { ADD_PRICE_CHANGE_APPLICATION, APPLICATION_GET, EXCEL_UPLOAD, FORMATS_GET, WARES_LIST_GET, WARES_PRICE_HISTORY} from 'modules/endpoints'
 import { checkFetchResponse, openNotification } from 'modules/common'
 import moment from 'moment'
 import { ApplicationComponent } from 'components/services/priceChange/application'
-import { IApplicationApi, IChangeWaresPriceApi, IHistoryWaresLists, IPriceChangeApplicationDataAddApi, IRegionPriceWaresApi, IRegionsPriceApi, IValue, IWaresLists, IWaresListsApi } from 'types'
+import { IApplicationApi, IChangeWaresPriceApi, IHistoryWaresLists, IPriceChangeApplicationDataAddApi, IRegionPriceWaresApi, IRegionsPriceApi, IValue, IWaresLists, IWaresListsApi, UploadCustomRequestType } from 'types'
 import { priceChangeActions } from 'redux/actions'
 import { CheckboxOptionType, Form, InputNumber } from 'antd'
 import { noWrapTitle } from 'modules/utils'
 import { CommentComponent } from 'components/services/priceChange/application/comment'
 import { HistoryComponent } from 'components/services/priceChange/application/history'
+import { excelMimeTypes, fileToBase64 } from 'containers/main/excel'
 
 export const ApplicationContainer: React.FC = () => {
     const dispatch = useDispatch()  
@@ -64,6 +65,11 @@ export const ApplicationContainer: React.FC = () => {
         response: applicationResponse, 
         performFetch: applicationPerformFetch } =
         useFetch(APPLICATION_GET)    
+
+    const { 
+        response: excelUploadResponse, 
+        performFetch: excelUploadPerformFetch } =
+        useFetch(EXCEL_UPLOAD)   
 
     useEffect(() => {
         formatsPerformFetch()
@@ -316,18 +322,19 @@ export const ApplicationContainer: React.FC = () => {
         }
         if (checkResult.data === undefined) return
         const result = checkResult.data as IApplicationApi
-        const data = getTableContent(result.waresList)
-        const newPrice= data.changedWaresPrice.reduce((a, v) => ({ ...a, [nameNewPriceCommon(v.id, v.regId)]: v.price}), {}) 
+        // const data = getTableContent(result.waresList)
+        // const newPrice= data.changedWaresPrice.reduce((a, v) => ({ ...a, [nameNewPriceCommon(v.id, v.regId)]: v.price}), {}) 
         form.setFieldsValue({
             format: result.format.id,
             dateFrom: result.dateFrom ? moment(result.dateFrom, moment.ISO_8601) : '',
             status: result.status.value,
             comment: result.comment,
-            ...newPrice
+            // ...newPrice
         })
-        setEditPriceRows(data.changedWaresId)
-        setWaresList(data.tableContent)
-        setRegions(data.regions)
+        // setEditPriceRows(data.changedWaresId)
+        // setWaresList(data.tableContent)
+        // setRegions(data.regions)
+        updateWaresTablePrice(result.waresList)
         setTitleApplication('Заявка №' + result.number + ' на изменение цен прайса ' + result.waresGroup.value)
         setEditWaresGroup(result.waresGroup.id)
         setLoading(false)
@@ -480,6 +487,74 @@ export const ApplicationContainer: React.FC = () => {
         setLoading(false)
     }, [addPriceChangeApplicationResponse])
 
+    const beforeUpload = (file: any) => {
+        const isExcel = excelMimeTypes.find((item: string) => item === file.type)
+        if (isExcel === undefined) {
+            openNotification(
+                'error',
+                'Ошибка',
+                'Указан некорректный формат файла.'
+            )
+        }
+        return isExcel
+    }
+
+    const onChangeUpload = (info: any) => {
+        info.fileList.length = 0
+    }
+
+
+    const uploadExcel = async (options: UploadCustomRequestType) => {
+        const { file } = options
+        await fileToBase64(file)
+            .then(async (fileBase64: string | unknown) => {
+                if (typeof fileBase64 !== 'string') return
+                const k = 'base64,'
+                const i = fileBase64.indexOf(k)
+                if (i === -1) return
+                setLoading(true)
+                excelUploadPerformFetch({
+                    parameters: {
+                        supplierId: currentSupplier.id,
+                        waresGroup: editWaresGroup
+                    },
+                    query: {
+                        data: fileBase64.slice(i + k.length),
+                        applicationId: priceChangeState.editApplicationId,
+                    }
+                })
+            })
+            .catch((e) => {
+                setLoading(false)
+                openNotification('error', 'Ошибка', e)
+            })
+    }
+    const updateWaresTablePrice = useCallback((result: IWaresListsApi[] )=> {
+        const data = getTableContent(result)
+        const newPrice= data.changedWaresPrice.reduce((a, v) => ({ ...a, [nameNewPriceCommon(v.id, v.regId)]: v.price}), {}) 
+        form.setFieldsValue({
+            ...newPrice
+        })
+        setEditPriceRows(data.changedWaresId)
+        setWaresList(data.tableContent)
+        setRegions(data.regions)
+    }, [form, getTableContent])
+
+    useEffect(() => {
+        const checkResult = checkFetchResponse(excelUploadResponse)
+        if (checkResult.loading) return
+        if (checkResult.error) {
+            setLoading(false)
+            openNotification('error', 'Ошибка', checkResult.message)
+            return
+        }
+        if (checkResult.data === undefined) return
+        const result = checkResult.data as IWaresListsApi[]
+        updateWaresTablePrice(result)
+        openNotification('success', 'Готово', 'Файл загружен')
+        setLoading(false)
+    }, [excelUploadResponse])
+
 
 
     return (<Fragment>
@@ -501,6 +576,9 @@ export const ApplicationContainer: React.FC = () => {
             applicationWaresSelected={applicationWaresSelected}
             historyClick={historyClick}
             titleApplication={titleApplication}
+            beforeUpload={beforeUpload}
+            onChangeUpload={onChangeUpload}
+            uploadExcel={uploadExcel}
         />
         <CommentComponent
             form={formComment}

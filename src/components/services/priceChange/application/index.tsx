@@ -1,16 +1,18 @@
 import React from 'react'
-import { Button, ConfigProvider, Form, Modal, Radio, Space, Spin, Table, Input, DatePicker, Switch, Tooltip } from 'antd'
+import { Button, ConfigProvider, Form, Modal, Radio, Space, Spin, Table, Input, DatePicker, Switch, Tooltip, Upload } from 'antd'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { noWrapTitle } from 'modules/utils'
 import { IApplicationProps, StatusApplication, StatusApplicationText } from 'types'
 import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button_ok_white.svg'
 import { ReactComponent as ButtonCancelWhiteIcon } from 'icons/button_cancel_white.svg'
+import { ReactComponent as ExcelIcon } from 'icons/excel.svg'
 import { ReactComponent as ButtonDeleteIcon } from 'icons/delete.svg'
 import { CheckOutlined} from '@ant-design/icons'
 import locale from 'antd/es/date-picker/locale/ru_RU'
 import moment, { Moment } from 'moment'
 import {HistoryOutlined} from '@ant-design/icons'
 import './styles.css'
+import { excelMimeTypes } from 'containers/main/excel'
 
 export const ApplicationComponent: React.FC<IApplicationProps> = (props: IApplicationProps) => {
 
@@ -177,18 +179,24 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (props: IApplic
                             </Space>
                         </Button>
                     </Form.Item>
-                    {/* <Form.Item>
+                    <Form.Item>
                         <Button
-                            // className="primary" 
-                            key="history"
-                            onClick={() => props.applyParameters(StatusApplication.formed)}
+                            key="load"
                         >
-                            <Space>
-                                <ButtonOkWhiteIcon />
-                                Выгрузить
-                            </Space>
+                            <Upload
+                                accept={excelMimeTypes.toString()}
+                                customRequest={props.uploadExcel}
+                                beforeUpload={props.beforeUpload}
+                                onChange={props.onChangeUpload}
+                                showUploadList={false}
+                            >
+                                <Space>
+                                    <ExcelIcon style={{verticalAlign: "text-bottom", height: 17}} />
+                                    Загрузить
+                                </Space>
+                             </Upload>
                         </Button>
-                    </Form.Item> */}
+                    </Form.Item>
                 <ConfigProvider locale={ruRU}>
                     <Table
                         id="application-wares-table"

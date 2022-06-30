@@ -8,6 +8,7 @@ export const FORMATS_GET = `${API_VERSION}/price_change/formats`
 export const ADD_PRICE_CHANGE_APPLICATION = `${API_VERSION}/price_change/application/post`
 export const WARES_PRICE_HISTORY = `${API_VERSION}/price_change/wares/history`
 export const APPLICATION_GET = `${API_VERSION}/price_change/application/get`
+export const EXCEL_UPLOAD = `${API_VERSION}/price_change/application/excel/upload`
 
 export const PRICE_CHANGE_ENDPOINTS = {
     [APPLICATIONS_GET]: {
@@ -52,5 +53,11 @@ export const PRICE_CHANGE_ENDPOINTS = {
         method: 'GET',
         parameters: ['applicationId'],
         query: [ 'activity'],
+    },
+    [EXCEL_UPLOAD]: {
+        uri: EXCEL_UPLOAD,
+        method: 'GET',
+        parameters: ['supplierId', 'waresGroup'],
+        query: ['applicationId', 'data']
     },
 }

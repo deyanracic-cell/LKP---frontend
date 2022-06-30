@@ -103,6 +103,9 @@ export interface IApplicationProps {
     applicationWaresSelected: string
     historyClick: () => any
     titleApplication: string
+    beforeUpload: any
+    uploadExcel: any
+    onChangeUpload: (info: any) => void
 }
 
 export interface IPriceWaresApi {
