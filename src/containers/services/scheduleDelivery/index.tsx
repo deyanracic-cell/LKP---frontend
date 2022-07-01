@@ -30,6 +30,10 @@ export const ScheduleDeliveryContainer: React.FC = () => {
         dispatch(scheduleDeliveryActions.setReloadAllTables(true))
     }
 
+    useEffect(() => {        
+        dispatch(scheduleDeliveryActions.getPossibleOptions(currentSupplier.id))
+    }, [currentSupplier.id])
+
     useEffect(() => {
         dispatch(
             commonActions.getFilterStores({

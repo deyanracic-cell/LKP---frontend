@@ -46,13 +46,9 @@ export const TableScheduleConditions: React.FC<
                     arrFormats: string[],
                     record: IScheduleTableConditionsContent
                 ) => {
-                    return <span>
-                            {arrFormats.map((i: string) => (
-                                <span key={i}>
-                                    {i} <br />
-                                </span>
-                            ))}
-                        </span>
+                    return <Space direction='vertical' size={1}>
+                            {arrFormats.map((i: string) => i)}
+                        </Space>
                 },
                 filteredValue: props.tableConditionsFiltersValue && props.tableConditionsFiltersValue.format,
                 filters: filterList(props.tableConditionsFilters.format),
@@ -72,15 +68,9 @@ export const TableScheduleConditions: React.FC<
                 fixed: 'left',
                 // width: 100,
                 render: (arrRegions: string[]) => {
-                    return (
-                        <span>
-                            {arrRegions.map((i: string) => (
-                                <span key={i}>
-                                    {i} <br />
-                                </span>
-                            ))}
-                        </span>
-                    )
+                    return <Space direction='vertical' size={1}>
+                            {arrRegions.map((i: string) => i)}
+                        </Space>
                 },
                 filteredValue: props.tableConditionsFiltersValue && props.tableConditionsFiltersValue.region,
                 filters: filterList(props.tableConditionsFilters.region),
@@ -100,15 +90,9 @@ export const TableScheduleConditions: React.FC<
                 fixed: 'left',
                 // width: 100,
                 render: (arrCities: string[]) => {
-                    return (
-                        <span>
-                            {arrCities.map((i: string) => (
-                                <span key={i}>
-                                    {i} <br />
-                                </span>
-                            ))}
-                        </span>
-                    )
+                    return <Space direction='vertical' size={1}>
+                            {arrCities.map((i: string) => i)}
+                        </Space>
                 },
                 filters: filterList(props.tableConditionsFilters.city),
                 filteredValue: props.tableConditionsFiltersValue && props.tableConditionsFiltersValue.city,
@@ -128,15 +112,9 @@ export const TableScheduleConditions: React.FC<
                 fixed: 'left',
                 // width: 350,
                 render: (arrStores: string[]) => {
-                    return (
-                        <span>
-                            {arrStores.map((i: string) => (
-                                <span key={i}>
-                                    {i} <br />
-                                </span>
-                            ))}
-                        </span>
-                    )
+                    return <Space direction='vertical' size={1}>
+                            {arrStores.map((i: string) => i)}
+                        </Space>
                 },
                 filters: filterList(props.tableConditionsFilters.store),
                 filteredValue: props.tableConditionsFiltersValue && props.tableConditionsFiltersValue.store,
@@ -155,18 +133,13 @@ export const TableScheduleConditions: React.FC<
                 align: 'left',
                 width: 200,
                 render: (waresGroups: IValue[]) => {
-                    return (
-                        <span>
+                    return <Space direction='vertical' size={1}>
                             {waresGroups.map((i: IValue) => (
-                                <span key={i.id}>
                                     <Tag className="waresroup-tag" key={i.id}>
                                         {i.value}
                                     </Tag>
-                                    <br />
-                                </span>
                             ))}
-                        </span>
-                    )
+                        </Space>
                 },
                 filters: filterList(props.tableConditionsFilters.waresGroup),
                 filteredValue: props.tableConditionsFiltersValue && props.tableConditionsFiltersValue.waresGroup,
@@ -185,15 +158,9 @@ export const TableScheduleConditions: React.FC<
                 align: 'left',
                 width: 100,
                 render: (tempMode: IValue[]) => {
-                    return (
-                        <span>
-                            {tempMode.map((i: IValue) => (
-                                <span key={i.id}>
-                                    {i.value} <br />
-                                </span>
-                            ))}
-                        </span>
-                    )
+                    return <Space direction='vertical' size={1}>
+                            {tempMode.map((i: IValue) => i.value)}
+                        </Space>
                 },
             },
             {
@@ -204,15 +171,9 @@ export const TableScheduleConditions: React.FC<
                 align: 'left',
                 width: 160,
                 render: (producers: IValue[]) => {
-                    return (
-                        <span>
-                            {producers.map((i: IValue) => (
-                                <span key={i.id}>
-                                    {i.value} <br />
-                                </span>
-                            ))}
-                        </span>
-                    )
+                    return <Space direction='vertical' size={1}>
+                            {producers.map((i: IValue) => i.value)}
+                        </Space>
                 },
                 filters: filterList(props.tableConditionsFilters.producer),
                 filteredValue: props.tableConditionsFiltersValue && props.tableConditionsFiltersValue.producer,
@@ -259,15 +220,10 @@ export const TableScheduleConditions: React.FC<
                 align: 'left',
                 width: 130,
                 render: (deliveryDays: IScheduleDeliveryDays[]) => {
-                    return (
-                        <span>
-                            {deliveryDays.map((i: IScheduleDeliveryDays) => (
-                                <span key={i.day}>
-                                    {i.day} - {i.orderDays} <br />
-                                </span>
-                            ))}
-                        </span>
-                    )
+                    return <Space direction='vertical' size={1}>
+                            {deliveryDays.map((i: IScheduleDeliveryDays) => (<span key={i.day+i.orderDays}>{i.day} - {i.orderDays}</span>)
+                            )}
+                        </Space>
                 },
             },
             {
@@ -305,7 +261,7 @@ export const TableScheduleConditions: React.FC<
                             <Space>
                                 <Tooltip
                                     title="Редактировать условия поставки"
-                                    key={record.key}
+                                    key={'edit'}
                                 >
                                     <Button
                                         className="button-action"
@@ -323,7 +279,7 @@ export const TableScheduleConditions: React.FC<
                                 </Tooltip>
                                 <Tooltip
                                     title="Отключить график поставки"
-                                    key={record.key}
+                                    key={'cancel'}
                                 >
                                     <Button
                                         className="button-action"

@@ -12,7 +12,7 @@ import {
     Spin,
     TimePicker,
 } from 'antd'
-import { IModalChangeApplicationFormProps } from 'types'
+import { IModalChangeApplicationFormProps, IOptions } from 'types'
 import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button_ok_white.svg'
 import { ReactComponent as ButtonCancelWhiteIcon } from 'icons/button_cancel_white.svg'
 import locale from 'antd/es/date-picker/locale/ru_RU'
@@ -264,25 +264,17 @@ export const ModalChangeApplicationForm: React.FC<
                                                 ) >= 0
                                         : false
                                 }
-                                onChange={(value: string | string[]) => {
-                                    //@ts-ignore
-                                    if (value.includes('all')) {
-                                        let fr =
-                                            props.stateCommon.availableWaresGroups.map(
-                                                (param) => param.id
-                                            )
-                                        props.form.setFieldsValue({
-                                            waresGroups: fr,
-                                        })
-                                    }
+                                onChange={(value: string[]) => {
+                                    props.changeWaresGroupsForm(value)
                                 }}
                             >
                                 <Option value="all">Выбрать всё</Option>
                                 {props.stateCommon.availableWaresGroups.map(
-                                    (param) => (
+                                    (param: IOptions) => (
                                         <Option
                                             key={param.id}
                                             value={param.id}
+                                            disabled={param.disabled}
                                         >
                                             {param.value}
                                         </Option>
@@ -314,25 +306,17 @@ export const ModalChangeApplicationForm: React.FC<
                                                 ) >= 0
                                         : false
                                 }
-                                onChange={(value: string | string[]) => {
-                                    //@ts-ignore
-                                    if (value.includes('all')) {
-                                        let fr =
-                                            props.stateCommon.availableProducers.map(
-                                                (param) => param.id
-                                            )
-                                        props.form.setFieldsValue({
-                                            producers: fr,
-                                        })
-                                    }
+                                onChange={(value: string[]) => {
+                                    props.changeProducersForm(value)
                                 }}
                             >
                                 <Option value="all">Выбрать всё</Option>
                                 {props.stateCommon.availableProducers.map(
-                                    (param) => (
+                                    (param: IOptions) => (
                                         <Option
                                             key={param.id}
                                             value={param.id}
+                                            disabled={param.disabled}
                                         >
                                             {param.value}
                                         </Option>
@@ -369,7 +353,7 @@ export const ModalChangeApplicationForm: React.FC<
                                     if (value.includes('all')) {
                                         let fr =
                                             props.stateCommon.availableTempModes.map(
-                                                (param) => param.id
+                                                (param: IOptions) => param.id
                                             )
                                         props.form.setFieldsValue({
                                             tempMode: fr,
@@ -379,10 +363,11 @@ export const ModalChangeApplicationForm: React.FC<
                             >
                                 <Option value="all">Выбрать всё</Option>
                                 {props.stateCommon.availableTempModes.map(
-                                    (param) => (
+                                    (param: IOptions) => (
                                         <Option
                                             key={param.id}
                                             value={param.id}
+                                            disabled={param.disabled}
                                         >
                                             {param.value}
                                         </Option>

@@ -14,6 +14,7 @@ const initialState: IScheduleDelivery = {
     reloadConditions: false,
     reloadCommon: false,
     reloadApplications: false,
+    possibleOptions: []
 }
 
 export type InitialStateType = typeof initialState
@@ -57,6 +58,11 @@ export const scheduleReducer = (
             return {
                 ...state,
                 reloadApplications: action.payload,
+            }
+        case SCHEDULE_DELIVERY_ACTIONS.SET_POSSIBLE_OPTIONS:
+            return {
+                ...state,
+                possibleOptions: action.payload,
             }
         default:
             return state

@@ -1,5 +1,5 @@
 import { InferActionsTypes } from 'redux/store'
-import { IAvailableStores, IInstruction, ISupplier, IValue } from 'types'
+import { IAvailableStores, IInstruction, IOptions, ISupplier, IValue } from 'types'
 
 export enum COMMON_ACTIONS {
     GET_STORES = 'LKP/COMMON/GET_STORES',
@@ -88,7 +88,7 @@ export const commonActions = {
             type: COMMON_ACTIONS.AVAILABLE_PRODUCERS,
             payload,
         } as const),
-    loadAvailableProducers: (payload: IValue[]) =>
+    loadAvailableProducers: (payload: IOptions[]) =>
         ({
             type: COMMON_ACTIONS.LOAD_AVAILABLE_PRODUCERS,
             payload,
@@ -99,7 +99,7 @@ export const commonActions = {
             type: COMMON_ACTIONS.AVAILABLE_WARES_GROUPS,
             payload,
         } as const),
-    loadAvailableWaresGroups: (payload: IValue[]) =>
+    loadAvailableWaresGroups: (payload: IOptions[]) =>
         ({
             type: COMMON_ACTIONS.LOAD_AVAILABLE_WARES_GROUPS,
             payload,
@@ -110,7 +110,7 @@ export const commonActions = {
             type: COMMON_ACTIONS.AVAILABLE_TEMP_MODES,
             payload,
         } as const),
-    loadAvailableTempModes: (payload: IValue[]) =>
+    loadAvailableTempModes: (payload: IOptions[]) =>
         ({
             type: COMMON_ACTIONS.LOAD_AVAILABLE_TEMP_MODES,
             payload,

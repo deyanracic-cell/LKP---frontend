@@ -18,6 +18,7 @@ export const SCHEDULE_CONDITIONS_EXCEL_DOWNLOAD = `${API_VERSION}/schedule_deliv
 export const SCHEDULE_DELIVERY_SETTINGS = `${API_VERSION}/schedule_delivery/settings`
 export const SCHEDULE_DELIVERY_SETTINGS_EDIT = `${API_VERSION}/schedule_delivery/settings/edit`
 export const SCHEDULE_DELIVERY_CANCEL = `${API_VERSION}/schedule_delivery/applications/conditions/delete`
+export const SCHEDULE_POSSIBLE_OPTIONS = `${API_VERSION}/schedule_delivery/possible_options`
 
 export const SCHEDULE_ENDPOINTS = {
     [SCHEDULE_DELIVERY_TABLE]: {
@@ -75,6 +76,11 @@ export const SCHEDULE_ENDPOINTS = {
     },
     [SCHEDULE_AVAILABLE_SENDING]: {
         uri: SCHEDULE_AVAILABLE_SENDING,
+        method: 'GET',
+        parameters: ['supplierCode'],
+    },
+    [SCHEDULE_POSSIBLE_OPTIONS]: {
+        uri: SCHEDULE_POSSIBLE_OPTIONS,
         method: 'GET',
         parameters: ['supplierCode'],
     },

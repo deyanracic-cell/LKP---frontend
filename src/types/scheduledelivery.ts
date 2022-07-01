@@ -15,22 +15,21 @@ export interface IPeriodSchedule {
     endDate: DateType
 }
 
+export interface IPossibleOptions {
+    waresGroupId: string
+    producerId: string
+    tempModeId: string
+}
+
 export interface IScheduleDelivery {
     period: IPeriodSchedule
-    // availableStores: IAvailableStores[]
-    // availableCities: IValue[]
-    // availableFormats: IValue[]
-    // filterStores: IAvailableStores[]
-    // checkStores: IAvailableStores[]
-    // availableProducers: IValue[]
-    // availableWaresGroups: IValue[]
-    // availableTempModes: IValue[]
     loading: boolean
     initialModalValue: null | IScheduleInitialModalContent
     newModalValue: null | IScheduleInitialModalContent
     reloadConditions: boolean
     reloadCommon: boolean
     reloadApplications: boolean
+    possibleOptions: IPossibleOptions[]
 }
 
 export interface IPageHeaderScheduleDeliveryForm {
@@ -436,6 +435,8 @@ export interface IModalChangeApplicationFormProps {
     handleRemoveClick: (name: string) => void
     handleInputChange: (e: any, index: number) => void
     modalEdit: boolean
+    changeWaresGroupsForm: (value:  string[]) => void
+    changeProducersForm: (value:  string[]) => void
 }
 
 export interface IScheduleInitialModalContent {

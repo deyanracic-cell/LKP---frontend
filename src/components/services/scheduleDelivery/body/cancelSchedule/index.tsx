@@ -1,7 +1,7 @@
 import { Button, DatePicker, Form, Modal, Space, Spin, Input, Select } from "antd"
 import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button_ok_white.svg'
 import { ReactComponent as ButtonCancelWhiteIcon } from 'icons/button_cancel_white.svg'
-import { ICancelScheduleProps, IValue } from "types"
+import { ICancelScheduleProps, IOptions, IValue } from "types"
 import locale from 'antd/es/date-picker/locale/ru_RU'
 import moment, { Moment } from 'moment'
 import { Fragment } from "react"
@@ -233,7 +233,7 @@ export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (prop
                                         }
                                     >
                                         {props.stateCommon.availableWaresGroups.map(
-                                            (param: IValue) => (
+                                            (param: IOptions) => (
                                                 <Option
                                                     key={param.id}
                                                     value={param.id}
@@ -270,7 +270,7 @@ export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (prop
                                         }
                                     >
                                         {props.stateCommon.availableProducers.map(
-                                            (param: IValue) => (
+                                            (param: IOptions) => (
                                                 <Option
                                                     key={param.id}
                                                     value={param.id}
@@ -309,7 +309,7 @@ export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (prop
                                             if (value.includes('all')) {
                                                 let fr =
                                                     props.stateCommon.availableTempModes.map(
-                                                        (param: IValue) => param.id
+                                                        (param: IOptions) => param.id
                                                     )
                                                 props.form.setFieldsValue({
                                                     tempMode: fr,
@@ -319,7 +319,7 @@ export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (prop
                                     >
                                         <Option value="all">Выбрать всё</Option>
                                         {props.stateCommon.availableTempModes.map(
-                                            (param: IValue) => (
+                                            (param: IOptions) => (
                                                 <Option
                                                     key={param.id}
                                                     value={param.id}

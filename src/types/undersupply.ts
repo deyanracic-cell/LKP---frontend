@@ -2,7 +2,7 @@ import React, { Dispatch, SetStateAction } from 'react'
 import { FormInstance } from 'antd'
 import { Breakpoint } from 'antd/lib/_util/responsiveObserve'
 import { ISupplier, IUser, IValue } from 'types'
-import { ICommon } from './common'
+import { ICommon, IOptions } from './common'
 
 export interface IUndersupply {
     status: StatusType
@@ -131,7 +131,7 @@ export type TableSupplierFormPropsType = {
     currentPage: number
     filteredValue: null | IUndersupplyTableFilters
     stores: IValue[]
-    availableProducers: IValue[]
+    availableProducers: IOptions[]
 }
 
 export type UserActionContainerPropsType = {

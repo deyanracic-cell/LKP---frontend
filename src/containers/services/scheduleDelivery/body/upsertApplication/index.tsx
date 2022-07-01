@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Form } from 'antd'
 import {
     IAvailableStores,
@@ -9,6 +9,8 @@ import {
     IScheduleInitialModalContent,
     IScheduleDeliveryDays,
     IValue,
+    IOptions,
+    IPossibleOptions,
 } from 'types'
 import { ModalChangeApplicationForm } from 'components/services/scheduleDelivery/body/upsertApplication'
 import { checkFetchResponse, openNotification } from 'modules/common'
@@ -16,14 +18,16 @@ import {
     SCHEDULE_APPLICATION_ADD,
 } from 'modules/endpoints'
 import { useFetch } from 'hooks'
-import { useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
 import { arrWeeksDay } from 'modules/weeksday'
 import _ from 'lodash'
+import { commonActions, scheduleDeliveryActions } from 'redux/actions'
 
 export const ModalChangeApplicationContainer: React.FC<
     IModalChangeApplicationContainerProps
 > = (props) => {
+    const dispatch = useDispatch()
     const [form] = Form.useForm()
 
     const stateCommon = useSelector((state: IRootState) => state.common)
@@ -67,14 +71,8 @@ export const ModalChangeApplicationContainer: React.FC<
 
     useEffect(() => {
         const tableContent: IAvailableStores[] =
-            stateCommon.availableStores.filter((element: IAvailableStores) => {
-                if (
-                    citiesParamsValue.includes(element.city.id) &&
-                    formatsParamsValue.includes(element.format.id)
-                ) {
-                    return element
-                }
-            })
+            stateCommon.availableStores.filter((element: IAvailableStores) => citiesParamsValue.includes(element.city.id) &&
+            formatsParamsValue.includes(element.format.id))
         setFilterStores(tableContent)
     }, [
         form,
@@ -89,11 +87,7 @@ export const ModalChangeApplicationContainer: React.FC<
         const filterStoresId = filterStores.map((param:IValue) => param.id)
         let checkFilterStores
         if (!selAllFilterStores && value && value.length > 0) {
-            checkFilterStores = value.filter((key: string) => {
-                if (filterStoresId.includes(key)) {
-                    return key
-                }
-            })
+            checkFilterStores = value.filter((key: string) => filterStoresId.includes(key))
         } else {
             checkFilterStores = filterStoresId
         }
@@ -327,7 +321,7 @@ export const ModalChangeApplicationContainer: React.FC<
         }
     }
 
-    const setDefaultParameters = () => {
+    const setDefaultParameters = useCallback(() => {
         form.resetFields()
         const arrCities = stateCommon.availableCities.map((param: IValue) => param.id)
         const arrFormats = stateCommon.availableFormats.map((param: IValue) => param.id)
@@ -339,18 +333,19 @@ export const ModalChangeApplicationContainer: React.FC<
             stores: stateCommon.availableStores.map((param: IValue) => param.id),
         })
         setInputList([])
-    }
+    },[form, stateCommon.availableCities, stateCommon.availableFormats, stateCommon.availableStores]
+    )
     const [inputList, setInputList] = useState([])
 
-    const handleInputChange = (e: any, index: number) => {
+    const handleInputChange = useCallback((e: any, index: number) => {
         const { value } = e.target
         const list = [...inputList]
         //@ts-ignore
         list[index].orderDays = value
         setInputList(list)
-    }
+    },[inputList])
 
-    const handleRemoveClick = (name: string) => {
+    const handleRemoveClick = useCallback((name: string) => {
         const list = [...inputList]
         setInputList(
             list.filter(
@@ -358,9 +353,9 @@ export const ModalChangeApplicationContainer: React.FC<
                     l.name !== name
             )
         )
-    }
+    },[inputList])
 
-    const handleAddClick = (name: string, number: string) => {
+    const handleAddClick = useCallback((name: string, number: string) => {
         const newList = [
             ...inputList,
             { name: name, number: number, orderDays: 1 },
@@ -369,9 +364,9 @@ export const ModalChangeApplicationContainer: React.FC<
         })
         //@ts-ignore
         setInputList(newList)
-    }
+    },[inputList])
 
-    const handleAddFullClick = () => {
+    const handleAddFullClick = useCallback(() => {
         const weeksday = arrWeeksDay()
         const fr = weeksday.map((param) => ({
             name: param.name,
@@ -380,7 +375,123 @@ export const ModalChangeApplicationContainer: React.FC<
         }))
         //@ts-ignore
         setInputList(fr)
-    }
+    },[])
+
+    const changePossibleOptionsForm = useCallback((stateCurrent: IOptions[], value: string[],  optionNameCurrent: string, fieldNameCurrent: string,
+         objectUpdate: 
+         {
+             optionName: string,
+             state: IOptions[],
+             fieldName: string,
+             funcAfter: (newState: IOptions[])=>void
+         }[]
+         ) => {
+
+        let valueString: string[] = []
+        if (value.includes('all')) {      
+            valueString = stateCurrent.filter((param: IOptions) => !param.disabled).map((param: IOptions) => param.id)   
+            form.setFieldsValue({
+                [fieldNameCurrent]: valueString
+            })
+        }
+        else if (value.length === 0){
+            valueString = stateCurrent.map((param: IOptions) => param.id)   
+        }
+        else{
+            valueString = value
+        }
+        objectUpdate.forEach((object:{
+            optionName: string,
+            state: IOptions[],
+            fieldName: string,
+            funcAfter: (newState: IOptions[])=>void
+        }) => {
+        
+            const enabled: string[] = []
+            scheduleState.possibleOptions.forEach((i:IPossibleOptions) => {
+                //@ts-ignore
+                if(valueString.includes(i[optionNameCurrent])){
+                    //@ts-ignore
+                    enabled.push(i[object.optionName])
+                }
+            })
+            const newState = object.state.map((param: IOptions) => ({id: param.id, value: param.value, disabled: !enabled.includes(param.id)} as IOptions))
+            const valuesObject = form.getFieldValue(object.fieldName)
+            const newValuesObject = valuesObject ? valuesObject.filter((i:string) => enabled.includes(i)) : []
+            form.setFieldsValue({
+                [object.fieldName]: newValuesObject,
+            })
+            object.funcAfter(newState)
+
+        })
+    },[form, scheduleState.possibleOptions])
+
+    const changeProducersForm = useCallback((value: string[]) => {        
+        const objectUpdate = [
+            {
+                optionName: 'waresGroupId',
+                state: stateCommon.availableWaresGroups,
+                fieldName: 'waresGroups',
+                funcAfter: (newState: IOptions[])=>dispatch(commonActions.loadAvailableWaresGroups(newState))
+            }
+        ]
+
+        changePossibleOptionsForm(stateCommon.availableProducers, value, 'producerId', 'producers', objectUpdate)
+    },[changePossibleOptionsForm, dispatch, stateCommon.availableProducers, stateCommon.availableWaresGroups])
+
+    const changeWaresGroupsForm = useCallback((value: string[]) => {        
+        const objectUpdate = [
+            {
+                optionName: 'producerId',
+                state: stateCommon.availableProducers,
+                fieldName: 'producers',
+                funcAfter: (newState: IOptions[])=>dispatch(commonActions.loadAvailableProducers(newState))
+            },
+            // {
+            //     optionName: 'tempModeId',
+            //     state: stateCommon.availableTempModes,
+            //     fieldName: 'tempModes',
+            //     funcAfter: (newState: IOptions[])=>dispatch(commonActions.loadAvailableTempModes(newState))
+            // }
+        ]
+
+        changePossibleOptionsForm(stateCommon.availableWaresGroups, value, 'waresGroupId', 'waresGroups', objectUpdate)
+        // let valueString: string[] = []
+        // if (value.includes('all')) {      
+        //     const filter = stateCommon.availableWaresGroups.filter((param: IOptions) => !param.disabled)
+        //     valueString = filter.map((param: IOptions)=> String(param.id))  
+        //     form.setFieldsValue({
+        //         waresGroups: filter.map((param: IOptions)=> param.id)   
+        //     })
+        // }
+        // else if (value.length === 0){
+        //     valueString = stateCommon.availableWaresGroups.map((param: IOptions) => String(param.id))    
+        // }
+        // else{
+        //     valueString = value.map((i) => String(i))
+        // }
+        
+        // const enabledProducers: string[] = []
+        // const enabledTempModes: string[] = []
+        // scheduleState.possibleOptions.forEach((i:IPossibleOptions) => {
+        //     if(valueString.includes(i.waresGroupId)){
+        //         enabledProducers.push(i.producerId)
+        //         enabledTempModes.push(i.tempModeId)
+        //     }
+        // })
+        // const newProducers = stateCommon.availableProducers.map((param: IOptions) => ({id: param.id, value: param.value, disabled: !enabledProducers.includes(param.id)} as IOptions))
+        // const newTempModes = stateCommon.availableTempModes.map((param: IOptions) => ({id: param.id, value: param.value, disabled: !enabledTempModes.includes(param.id)} as IOptions))
+        // const valuesProducers = form.getFieldValue('producers')
+        // const valuesTempModes = form.getFieldValue('tempModes')
+        // const newValuesProducers = valuesProducers ? valuesProducers.filter((i:string) => enabledProducers.includes(i)) : []
+        // const newValuesTempModes = valuesTempModes ? valuesTempModes.filter((i:string) => enabledTempModes.includes(i)) : []
+        // form.setFieldsValue({
+        //     producers: newValuesProducers,
+        //     tempModes: newValuesTempModes
+        // })
+        // dispatch(commonActions.loadAvailableTempModes(newTempModes))
+        // dispatch(commonActions.loadAvailableProducers(newProducers))
+    },[changePossibleOptionsForm, dispatch, stateCommon.availableProducers, stateCommon.availableWaresGroups])
 
     return (
         <ModalChangeApplicationForm
@@ -407,6 +518,8 @@ export const ModalChangeApplicationContainer: React.FC<
             handleRemoveClick={handleRemoveClick}
             handleInputChange={handleInputChange}
             modalEdit={props.modalEdit}
+            changeWaresGroupsForm={changeWaresGroupsForm}
+            changeProducersForm={changeProducersForm}
         />
     )
 }
