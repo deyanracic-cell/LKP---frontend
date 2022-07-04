@@ -170,6 +170,12 @@ export interface ITableScheduleCondContainerProps {
     cancelScheduleDelivery: (
         row: IScheduleTableConditionsContent,
     ) => void
+    getTableConditionsContent: (
+        data: IScheduleTableConditionsContentApi[],
+    ) => {
+        data: IScheduleTableConditionsContent[], 
+        filter: ITableScheduleConditionsFilters
+    }
 }
 
 export interface ITableScheduleConditionsFilters {
@@ -183,18 +189,20 @@ export interface ITableScheduleConditionsFilters {
 }
 
 export interface ITableScheduleConditionsFormProps {
+    id: string
     tableContent: IScheduleTableConditionsContent[]
     loading: boolean
-    editScheduleDelivery: (
-        row: IScheduleTableConditionsContent,
-    ) => void
-    cancelScheduleDelivery: (
-        row: IScheduleTableConditionsContent,
-    ) => void
-    scroll: number
+    // editScheduleDelivery: (
+    //     row: IScheduleTableConditionsContent,
+    // ) => void
+    // cancelScheduleDelivery: (
+    //     row: IScheduleTableConditionsContent,
+    // ) => void
+    scroll: number | string
     tableConditionsFilters: ITableScheduleConditionsFilters
     tableConditionsFiltersValue: null | ITableScheduleConditionsFilters
     onTableChange: (pagination: any, filters: any) => void
+    columnsAdd: any
 }
 
 export interface IScheduleConditionsProps {
@@ -409,6 +417,8 @@ export interface IModalChangeApplicationContainerProps {
     setNeedSetDefaultParams: (needSetDefaultParams: boolean) => void
     modalEdit: boolean
     sending: IValue[]
+    previewClick: (requestData: IScheduleApplicationAddApi) => void
+    
 }
 
 export interface IModalChangeApplicationFormProps {
@@ -437,6 +447,7 @@ export interface IModalChangeApplicationFormProps {
     modalEdit: boolean
     changeWaresGroupsForm: (value:  string[]) => void
     changeProducersForm: (value:  string[]) => void
+    previewClick: () => void
 }
 
 export interface IScheduleInitialModalContent {
@@ -613,4 +624,26 @@ export interface IModalApplicationCancelScheduleGroupContainerProps {
     setVisible: (visible: boolean) => void
     currentSupplier: ISupplier
     setSdApplicationIdUpdateTbl: (sdApplicationId: string) => void
+}
+
+
+export interface ITableScheduleConditionsPreviewFormProps {
+    tableContent: IScheduleTableConditionsContent[]
+    loading: boolean
+    // scroll: number
+    visible: boolean
+    closeModal: () => void
+    tableConditionsFilters: ITableScheduleConditionsFilters
+    
+    tableConditionsFiltersValue: null | ITableScheduleConditionsFilters
+    onTableChange: (pagination:any, filters:any) => void
+}
+
+
+export interface IModalConditionsPreviewContainerProps {
+    tableConditionsPreviewContent: IScheduleTableConditionsContent[]
+    visiblePreview: boolean
+    loadingConditionsPreview: boolean
+    closePreview: () => void
+    tableConditionsFilters: ITableScheduleConditionsFilters
 }

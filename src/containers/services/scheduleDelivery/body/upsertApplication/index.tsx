@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import { useCallback, useEffect, useState } from 'react'
 import { Form } from 'antd'
 import {
@@ -15,14 +16,13 @@ import {
 import { ModalChangeApplicationForm } from 'components/services/scheduleDelivery/body/upsertApplication'
 import { checkFetchResponse, openNotification } from 'modules/common'
 import {
-    SCHEDULE_APPLICATION_ADD,
-} from 'modules/endpoints'
+    SCHEDULE_APPLICATION_ADD, } from 'modules/endpoints'
 import { useFetch } from 'hooks'
 import { useDispatch, useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
 import { arrWeeksDay } from 'modules/weeksday'
 import _ from 'lodash'
-import { commonActions, scheduleDeliveryActions } from 'redux/actions'
+import { commonActions } from 'redux/actions'
 
 export const ModalChangeApplicationContainer: React.FC<
     IModalChangeApplicationContainerProps
@@ -47,6 +47,11 @@ export const ModalChangeApplicationContainer: React.FC<
     const [sendApplication, setSendApplication] = useState(false)
     const currentUser = useSelector((state: IRootState) => state.user)
     const scheduleState = useSelector((state: IRootState) => state.schedule)
+
+    const {
+        response: addScheduleApplicationResponse,
+        performFetch: addScheduleApplicationPerformFetch,
+    } = useFetch(SCHEDULE_APPLICATION_ADD)
 
 
     useEffect(() => {
@@ -96,11 +101,6 @@ export const ModalChangeApplicationContainer: React.FC<
         })
         setSelAllFilterStores(true)
     }, [form, filterStores])
-
-    const {
-        response: addScheduleApplicationResponse,
-        performFetch: addScheduleApplicationPerformFetch,
-    } = useFetch(SCHEDULE_APPLICATION_ADD)
 
     useEffect(() => {
         const checkResult = checkFetchResponse(addScheduleApplicationResponse)
@@ -202,6 +202,94 @@ export const ModalChangeApplicationContainer: React.FC<
         return bool
     }
 
+    const getApplicationDataAddApi = useCallback((values: any)=> {
+
+        const data: IScheduleApplicationDataAddApi = {
+            storeList: '',
+            waresGroups: '',
+            producers: '',
+            tempMode: '',
+            periodicity: 0,
+            weekendsOrder: '',
+            timeOrder: '',
+            sending: '',
+            comment: '',
+            dateFrom: '',
+            deliveryDays: [],
+        }
+        const newDataObj: IScheduleApplicationDataAddApi = { ...data }
+        const oldDataObj: IScheduleApplicationDataAddApi = { ...data }
+        newDataObj.storeList = values.stores.join(',')
+        newDataObj.waresGroups = values.waresGroups
+            ? values.waresGroups.join(',')
+            : ''
+        newDataObj.producers = values.producers
+            ? values.producers.join(',')
+            : ''
+        newDataObj.tempMode = values.tempMode
+            ? values.tempMode.join(',')
+            : ''
+        newDataObj.periodicity = values.periodicity
+        newDataObj.weekendsOrder = values.weekendsOrder.join(',')
+        newDataObj.timeOrder = values.timeOrder.format('HH:mm')
+        newDataObj.sending = values.sending
+        newDataObj.comment = values.comment ? values.comment : ''
+        newDataObj.dateFrom = values.dateFrom.format('YYYY-MM-DD')
+        const deliveryDays: IScheduleDeliveryDays[] = []
+        values.dayDelivery.map((i: string) =>
+            deliveryDays.push({
+                day: i,
+                orderDays: values.itemsOrderDays[i],
+            } as IScheduleDeliveryDays)
+        )
+        newDataObj.deliveryDays = deliveryDays
+
+        if (scheduleState.initialModalValue) {
+            oldDataObj.storeList =
+                scheduleState.initialModalValue.stores.join(',')
+            oldDataObj.waresGroups = scheduleState.initialModalValue
+                .waresGroups
+                ? scheduleState.initialModalValue.waresGroups.join(',')
+                : ''
+            oldDataObj.producers = scheduleState.initialModalValue.producers
+                ? scheduleState.initialModalValue.producers.join(',')
+                : ''
+            oldDataObj.tempMode = scheduleState.initialModalValue.tempMode
+                ? scheduleState.initialModalValue.tempMode.join(',')
+                : ''
+            oldDataObj.periodicity =
+                scheduleState.initialModalValue.periodicity
+            oldDataObj.weekendsOrder = scheduleState.initialModalValue
+                .weekendsOrder
+                ? scheduleState.initialModalValue.weekendsOrder.join(',')
+                : ''
+            oldDataObj.timeOrder = scheduleState.initialModalValue.timeOrder
+                ? scheduleState.initialModalValue.timeOrder.format('HH:mm')
+                : ''
+            oldDataObj.sending = scheduleState.initialModalValue.sending
+                ? scheduleState.initialModalValue.sending
+                : ''
+            oldDataObj.deliveryDays = scheduleState.initialModalValue
+                .deliveryDays
+                ? scheduleState.initialModalValue.deliveryDays
+                : []
+        }
+
+        const requestData: IScheduleApplicationAddApi = {
+            oldData: scheduleState.initialModalValue
+                ? { ...oldDataObj }
+                : null,
+            newData: { ...newDataObj },
+            supplierCode: props.currentSupplier.id,
+            sdApplicationId: props.sdApplicationId
+                ? props.sdApplicationId
+                : '',
+            userUuid: currentUser.uuid,
+        }
+        return requestData
+
+    },[currentUser.uuid, props.currentSupplier.id, props.sdApplicationId, scheduleState.initialModalValue])
+
     const applyParameters = async (needSend: boolean) => {
         try {
             setUpsertLoad(true)
@@ -221,89 +309,7 @@ export const ModalChangeApplicationContainer: React.FC<
                     throw new Error("Нет данных для изменения!'")
                 }
             }
-
-            const data: IScheduleApplicationDataAddApi = {
-                storeList: '',
-                waresGroups: '',
-                producers: '',
-                tempMode: '',
-                periodicity: 0,
-                weekendsOrder: '',
-                timeOrder: '',
-                sending: '',
-                comment: '',
-                dateFrom: '',
-                deliveryDays: [],
-            }
-            const newDataObj: IScheduleApplicationDataAddApi = { ...data }
-            const oldDataObj: IScheduleApplicationDataAddApi = { ...data }
-            newDataObj.storeList = values.stores.join(',')
-            newDataObj.waresGroups = values.waresGroups
-                ? values.waresGroups.join(',')
-                : ''
-            newDataObj.producers = values.producers
-                ? values.producers.join(',')
-                : ''
-            newDataObj.tempMode = values.tempMode
-                ? values.tempMode.join(',')
-                : ''
-            newDataObj.periodicity = values.periodicity
-            newDataObj.weekendsOrder = values.weekendsOrder.join(',')
-            newDataObj.timeOrder = values.timeOrder.format('HH:mm')
-            newDataObj.sending = values.sending
-            newDataObj.comment = values.comment ? values.comment : ''
-            newDataObj.dateFrom = values.dateFrom.format('YYYY-MM-DD')
-            const deliveryDays: IScheduleDeliveryDays[] = []
-            values.dayDelivery.map((i: string) =>
-                deliveryDays.push({
-                    day: i,
-                    orderDays: values.itemsOrderDays[i],
-                } as IScheduleDeliveryDays)
-            )
-            newDataObj.deliveryDays = deliveryDays
-
-            if (scheduleState.initialModalValue) {
-                oldDataObj.storeList =
-                    scheduleState.initialModalValue.stores.join(',')
-                oldDataObj.waresGroups = scheduleState.initialModalValue
-                    .waresGroups
-                    ? scheduleState.initialModalValue.waresGroups.join(',')
-                    : ''
-                oldDataObj.producers = scheduleState.initialModalValue.producers
-                    ? scheduleState.initialModalValue.producers.join(',')
-                    : ''
-                oldDataObj.tempMode = scheduleState.initialModalValue.tempMode
-                    ? scheduleState.initialModalValue.tempMode.join(',')
-                    : ''
-                oldDataObj.periodicity =
-                    scheduleState.initialModalValue.periodicity
-                oldDataObj.weekendsOrder = scheduleState.initialModalValue
-                    .weekendsOrder
-                    ? scheduleState.initialModalValue.weekendsOrder.join(',')
-                    : ''
-                oldDataObj.timeOrder = scheduleState.initialModalValue.timeOrder
-                    ? scheduleState.initialModalValue.timeOrder.format('HH:mm')
-                    : ''
-                oldDataObj.sending = scheduleState.initialModalValue.sending
-                    ? scheduleState.initialModalValue.sending
-                    : ''
-                oldDataObj.deliveryDays = scheduleState.initialModalValue
-                    .deliveryDays
-                    ? scheduleState.initialModalValue.deliveryDays
-                    : []
-            }
-
-            const requestData: IScheduleApplicationAddApi = {
-                oldData: scheduleState.initialModalValue
-                    ? { ...oldDataObj }
-                    : null,
-                newData: { ...newDataObj },
-                supplierCode: props.currentSupplier.id,
-                sdApplicationId: props.sdApplicationId
-                    ? props.sdApplicationId
-                    : '',
-                userUuid: currentUser.uuid,
-            }
+            const requestData: IScheduleApplicationAddApi = getApplicationDataAddApi(values)
 
             addScheduleApplicationPerformFetch({
                 data: {
@@ -456,42 +462,14 @@ export const ModalChangeApplicationContainer: React.FC<
         ]
 
         changePossibleOptionsForm(stateCommon.availableWaresGroups, value, 'waresGroupId', 'waresGroups', objectUpdate)
-        // let valueString: string[] = []
-        // if (value.includes('all')) {      
-        //     const filter = stateCommon.availableWaresGroups.filter((param: IOptions) => !param.disabled)
-        //     valueString = filter.map((param: IOptions)=> String(param.id))  
-        //     form.setFieldsValue({
-        //         waresGroups: filter.map((param: IOptions)=> param.id)   
-        //     })
-        // }
-        // else if (value.length === 0){
-        //     valueString = stateCommon.availableWaresGroups.map((param: IOptions) => String(param.id))    
-        // }
-        // else{
-        //     valueString = value.map((i) => String(i))
-        // }
-        
-        // const enabledProducers: string[] = []
-        // const enabledTempModes: string[] = []
-        // scheduleState.possibleOptions.forEach((i:IPossibleOptions) => {
-        //     if(valueString.includes(i.waresGroupId)){
-        //         enabledProducers.push(i.producerId)
-        //         enabledTempModes.push(i.tempModeId)
-        //     }
-        // })
-        // const newProducers = stateCommon.availableProducers.map((param: IOptions) => ({id: param.id, value: param.value, disabled: !enabledProducers.includes(param.id)} as IOptions))
-        // const newTempModes = stateCommon.availableTempModes.map((param: IOptions) => ({id: param.id, value: param.value, disabled: !enabledTempModes.includes(param.id)} as IOptions))
-        // const valuesProducers = form.getFieldValue('producers')
-        // const valuesTempModes = form.getFieldValue('tempModes')
-        // const newValuesProducers = valuesProducers ? valuesProducers.filter((i:string) => enabledProducers.includes(i)) : []
-        // const newValuesTempModes = valuesTempModes ? valuesTempModes.filter((i:string) => enabledTempModes.includes(i)) : []
-        // form.setFieldsValue({
-        //     producers: newValuesProducers,
-        //     tempModes: newValuesTempModes
-        // })
-        // dispatch(commonActions.loadAvailableTempModes(newTempModes))
-        // dispatch(commonActions.loadAvailableProducers(newProducers))
     },[changePossibleOptionsForm, dispatch, stateCommon.availableProducers, stateCommon.availableWaresGroups])
+
+    const previewClick = useCallback(async () => {    
+        const values = await form.validateFields()
+        const requestData: IScheduleApplicationAddApi = getApplicationDataAddApi(values)
+        props.previewClick(requestData) 
+        
+    },[form, getApplicationDataAddApi])
 
     return (
         <ModalChangeApplicationForm
@@ -520,6 +498,7 @@ export const ModalChangeApplicationContainer: React.FC<
             modalEdit={props.modalEdit}
             changeWaresGroupsForm={changeWaresGroupsForm}
             changeProducersForm={changeProducersForm}
+            previewClick={previewClick}
         />
     )
 }

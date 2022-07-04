@@ -48,6 +48,9 @@ export const ModalChangeApplicationForm: React.FC<
             onCancel={closeModal}
             footer={
                 <Space direction="horizontal" size={2}>
+                    {/* <Button type="link" key={'preview'} onClick={props.previewClick} >
+                        Предварительный просмотр
+                    </Button> */}
                     <Button className="red" key={'close'} onClick={closeModal}>
                         <ButtonCancelWhiteIcon />
                         <span style={{ marginLeft: '10px' }}>Отмена</span>

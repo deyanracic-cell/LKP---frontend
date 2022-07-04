@@ -1,7 +1,7 @@
 import 'antd/dist/antd.css'
 import '../styles.css'
 import './stylesConditions.css'
-import { Button, Pagination, Space, Spin, Table, Tag, Tooltip } from 'antd'
+import {  Space, Spin, Table, Tag } from 'antd'
 import {
     IValue,
     IScheduleTableConditionsContent,
@@ -10,10 +10,6 @@ import {
 } from 'types'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { ConfigProvider } from 'antd'
-import { Fragment } from 'react'
-import { EditOutlined } from '@ant-design/icons'
-import { COLOR_GREEN_BUTTON } from 'const/constants'
-import { ReactComponent as CanselIcon } from 'icons/cancel.svg'
 import { filterSearch } from 'modules/utils'
 
 export const TableScheduleConditions: React.FC<
@@ -245,61 +241,8 @@ export const TableScheduleConditions: React.FC<
                 align: 'left',
                 width: 120,
             },
-            {
-                title: '',
-                dataIndex: 'key',
-                key: 'key',
-                align: 'left',
-                fixed: 'right',
-                // width: 200,
-                render: (
-                    text: string,
-                    record: IScheduleTableConditionsContent
-                ) => {
-                    return (
-                        <Fragment>
-                            <Space>
-                                <Tooltip
-                                    title="Редактировать условия поставки"
-                                    key={'edit'}
-                                >
-                                    <Button
-                                        className="button-action"
-                                        icon={<EditOutlined />}
-                                        style={{
-                                            backgroundColor: COLOR_GREEN_BUTTON,
-                                            color: 'white',
-                                        }}
-                                        // ghost={true}
-                                        shape="circle"
-                                        onClick={() => {
-                                            props.editScheduleDelivery(record)
-                                        }}
-                                    />
-                                </Tooltip>
-                                <Tooltip
-                                    title="Отключить график поставки"
-                                    key={'cancel'}
-                                >
-                                    <Button
-                                        className="button-action"
-                                        icon={<CanselIcon />}
-                                        style={{
-                                            backgroundColor: '#828282',
-                                            color: 'white',
-                                        }}
-                                        // ghost={true}
-                                        shape="circle"
-                                        onClick={() => {
-                                            props.cancelScheduleDelivery(record)
-                                        }}
-                                    />
-                                </Tooltip>
-                            </Space>
-                        </Fragment>
-                    )
-                },
-            },
+            
+            ...props.columnsAdd,
         ]
 
         return commonColumns
@@ -310,7 +253,7 @@ export const TableScheduleConditions: React.FC<
     return (
         <ConfigProvider locale={ruRU}>
             <Table
-                id="schedule-conditions-table"
+                id={props.id}
                 loading={props.loading}
                 //@ts-ignore
                 columns={columns}
