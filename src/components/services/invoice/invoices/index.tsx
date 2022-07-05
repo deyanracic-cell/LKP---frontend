@@ -1,7 +1,7 @@
 import React from 'react'
 import './styles.css'
 import { IInvoice, IInvoicesProps } from 'types/invoice'
-import { ConfigProvider, Space, Spin, Table, Tag } from 'antd'
+import { ConfigProvider, Space, Spin, Table, Tag, Tooltip } from 'antd'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { IValue } from 'types'
 import { filterSearch, noWrapTitle } from 'modules/utils'
@@ -271,7 +271,19 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 key: 'paymentOrders',
                 align: 'left',
                 className: 'min-width',
-                ellipsis: true,
+                ellipsis: {
+                  showTitle: true,
+                },
+                render: (
+                    paymentOrders: string,
+                    record: IInvoice
+                ) => {
+                    return <Tooltip placement="topLeft" title={paymentOrders}>
+                        <div style={{width: 150, textOverflow: 'ellipsis', overflow: 'hidden'}}>
+                            {paymentOrders}
+                        </div>
+                    </Tooltip>
+                }
             },
             {
                 title: noWrapTitle('Плательщик'),
