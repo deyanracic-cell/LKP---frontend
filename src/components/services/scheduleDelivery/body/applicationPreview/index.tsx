@@ -43,6 +43,7 @@ ITableScheduleConditionsPreviewFormProps
                     onTableChange={props.onTableChange}
                     tableConditionsFiltersValue={props.tableConditionsFiltersValue}
                     columnsAdd={[]}
+                    isPreview={true}
             />
         </Modal>
     )

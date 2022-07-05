@@ -21,107 +21,111 @@ export const TableScheduleConditions: React.FC<
             : [{ text: <Spin size="small" spinning={true}></Spin> }]
     }
     function getColumns() {
-        const commonColumns = [
-            {
-                title: 'Период действия',
-                dataIndex: 'dateFromTo',
-                className: 'min-width',
-                key: 'dateFromTo',
-                align: 'left',
-                fixed: 'left',
-            },
-            {
-                title: 'Формат магазина',
-                dataIndex: 'arrFormats',
-                className: 'min-width',
-                key: 'arrFormats',
-                align: 'left',
-                fixed: 'left',
-                // width: 100,
-                render: (
-                    arrFormats: string[],
-                    record: IScheduleTableConditionsContent
-                ) => {
-                    return <Space direction='vertical' size={1}>
-                            {arrFormats.map((i: string) => i)}
-                        </Space>
+        const commonColumns = []
+        if (!props.isPreview){
+            commonColumns.push(
+                {
+                    title: 'Период действия',
+                    dataIndex: 'dateFromTo',
+                    className: 'min-width',
+                    key: 'dateFromTo',
+                    align: 'left',
+                    fixed: 'left',
                 },
-                filteredValue: props.tableConditionsFiltersValue && props.tableConditionsFiltersValue.format,
-                filters: filterList(props.tableConditionsFilters.format),
-                filterSearch: (input: any, record: any) =>
-                    filterSearch(input, record),
-                onFilter: (
-                    value: string,
-                    record: IScheduleTableConditionsContent
-                ) => record.arrFormats.indexOf(value) !== -1,
-            },
-            {
-                title: 'Регион',
-                dataIndex: 'arrRegions',
-                key: 'arrRegions',
-                className: 'min-width',
-                align: 'left',
-                fixed: 'left',
-                // width: 100,
-                render: (arrRegions: string[]) => {
-                    return <Space direction='vertical' size={1}>
-                            {arrRegions.map((i: string) => i)}
-                        </Space>
+                {
+                    title: 'Формат магазина',
+                    dataIndex: 'arrFormats',
+                    className: 'min-width',
+                    key: 'arrFormats',
+                    align: 'left',
+                    fixed: 'left',
+                    // width: 100,
+                    render: (
+                        arrFormats: string[],
+                        record: IScheduleTableConditionsContent
+                    ) => {
+                        return <Space direction='vertical' size={1}>
+                                {arrFormats.map((i: string) => i)}
+                            </Space>
+                    },
+                    filteredValue: props.tableConditionsFiltersValue && props.tableConditionsFiltersValue.format,
+                    filters: filterList(props.tableConditionsFilters.format),
+                    filterSearch: (input: any, record: any) =>
+                        filterSearch(input, record),
+                    onFilter: (
+                        value: string,
+                        record: IScheduleTableConditionsContent
+                    ) => record.arrFormats.indexOf(value) !== -1,
                 },
-                filteredValue: props.tableConditionsFiltersValue && props.tableConditionsFiltersValue.region,
-                filters: filterList(props.tableConditionsFilters.region),
-                filterSearch: (input: any, record: any) =>
-                    filterSearch(input, record),
-                onFilter: (
-                    value: string,
-                    record: IScheduleTableConditionsContent
-                ) => record.arrRegions.indexOf(value) !== -1,
-            },
-            {
-                title: 'Город',
-                dataIndex: 'arrCities',
-                className: 'min-width',
-                key: 'arrCities',
-                align: 'left',
-                fixed: 'left',
-                // width: 100,
-                render: (arrCities: string[]) => {
-                    return <Space direction='vertical' size={1}>
-                            {arrCities.map((i: string) => i)}
-                        </Space>
+                {
+                    title: 'Регион',
+                    dataIndex: 'arrRegions',
+                    key: 'arrRegions',
+                    className: 'min-width',
+                    align: 'left',
+                    fixed: 'left',
+                    // width: 100,
+                    render: (arrRegions: string[]) => {
+                        return <Space direction='vertical' size={1}>
+                                {arrRegions.map((i: string) => i)}
+                            </Space>
+                    },
+                    filteredValue: props.tableConditionsFiltersValue && props.tableConditionsFiltersValue.region,
+                    filters: filterList(props.tableConditionsFilters.region),
+                    filterSearch: (input: any, record: any) =>
+                        filterSearch(input, record),
+                    onFilter: (
+                        value: string,
+                        record: IScheduleTableConditionsContent
+                    ) => record.arrRegions.indexOf(value) !== -1,
                 },
-                filters: filterList(props.tableConditionsFilters.city),
-                filteredValue: props.tableConditionsFiltersValue && props.tableConditionsFiltersValue.city,
-                filterSearch: (input: any, record: any) =>
-                    filterSearch(input, record),
-                onFilter: (
-                    value: string,
-                    record: IScheduleTableConditionsContent
-                ) => record.arrCities.indexOf(value) !== -1,
-            },
-            {
-                title: 'Магазин',
-                dataIndex: 'arrStores',
-                key: 'arrStores',
-                className: 'min-width',
-                align: 'left',
-                fixed: 'left',
-                // width: 350,
-                render: (arrStores: string[]) => {
-                    return <Space direction='vertical' size={1}>
-                            {arrStores.map((i: string) => i)}
-                        </Space>
+                {
+                    title: 'Город',
+                    dataIndex: 'arrCities',
+                    className: 'min-width',
+                    key: 'arrCities',
+                    align: 'left',
+                    fixed: 'left',
+                    // width: 100,
+                    render: (arrCities: string[]) => {
+                        return <Space direction='vertical' size={1}>
+                                {arrCities.map((i: string) => i)}
+                            </Space>
+                    },
+                    filters: filterList(props.tableConditionsFilters.city),
+                    filteredValue: props.tableConditionsFiltersValue && props.tableConditionsFiltersValue.city,
+                    filterSearch: (input: any, record: any) =>
+                        filterSearch(input, record),
+                    onFilter: (
+                        value: string,
+                        record: IScheduleTableConditionsContent
+                    ) => record.arrCities.indexOf(value) !== -1,
                 },
-                filters: filterList(props.tableConditionsFilters.store),
-                filteredValue: props.tableConditionsFiltersValue && props.tableConditionsFiltersValue.store,
-                filterSearch: (input: any, record: any) =>
-                    filterSearch(input, record),
-                onFilter: (
-                    value: string,
-                    record: IScheduleTableConditionsContent
-                ) => record.arrStores.indexOf(value) !== -1,
-            },
-            {
+                {
+                    title: 'Магазин',
+                    dataIndex: 'arrStores',
+                    key: 'arrStores',
+                    className: 'min-width',
+                    align: 'left',
+                    fixed: 'left',
+                    // width: 350,
+                    render: (arrStores: string[]) => {
+                        return <Space direction='vertical' size={1}>
+                                {arrStores.map((i: string) => i)}
+                            </Space>
+                    },
+                    filters: filterList(props.tableConditionsFilters.store),
+                    filteredValue: props.tableConditionsFiltersValue && props.tableConditionsFiltersValue.store,
+                    filterSearch: (input: any, record: any) =>
+                        filterSearch(input, record),
+                    onFilter: (
+                        value: string,
+                        record: IScheduleTableConditionsContent
+                    ) => record.arrStores.indexOf(value) !== -1,
+                })
+
+        }
+        commonColumns.push({
                 title: 'Товарная группа',
                 dataIndex: 'waresGroups',
                 key: 'waresGroups',
@@ -243,7 +247,7 @@ export const TableScheduleConditions: React.FC<
             },
             
             ...props.columnsAdd,
-        ]
+        )
 
         return commonColumns
     }

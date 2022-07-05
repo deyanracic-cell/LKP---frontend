@@ -203,6 +203,7 @@ export interface ITableScheduleConditionsFormProps {
     tableConditionsFiltersValue: null | ITableScheduleConditionsFilters
     onTableChange: (pagination: any, filters: any) => void
     columnsAdd: any
+    isPreview: boolean
 }
 
 export interface IScheduleConditionsProps {

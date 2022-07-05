@@ -190,6 +190,7 @@ export const TableScheduleConditionsContainer: React.FC<
             tableConditionsFiltersValue={tableConditionsFiltersValue}
             onTableChange={onTableChange}
             columnsAdd={columnsAdd}
+            isPreview={false}
         />
     )
 }
