@@ -11,6 +11,10 @@ import { AG_GRID_LOCALE_RU } from 'assets/locale/localeAG'
 export const UndersupplyInfoForm: React.FC<UndersupplyInfoFormPropsType> = (
     props
 ) => {
+
+    const formatNumber = (number: any) => {
+      return number.value ? number.value.toFixed(2) : '0.00'
+    };
     const columnDefs = [
         {
             field: 'store',
@@ -142,14 +146,15 @@ export const UndersupplyInfoForm: React.FC<UndersupplyInfoFormPropsType> = (
                     headerName: 'Кол-во',
                     enableRowGroup: true,
                     enableValue: true,
-                    type: 'numericColumn' 
+                    type: 'numericColumn' ,
                 },
                 {
                     field: 'sumOrdered',
                     headerName: 'Руб',
                     enableRowGroup: true,
                     enableValue: true,
-                    type: 'numericColumn' 
+                    type: 'numericColumn' ,
+                    valueFormatter: formatNumber ,
                 },
             ],
         },
@@ -161,14 +166,15 @@ export const UndersupplyInfoForm: React.FC<UndersupplyInfoFormPropsType> = (
                     headerName: 'Кол-во',
                     enableRowGroup: true,
                     enableValue: true,
-                    type: 'numericColumn' 
+                    type: 'numericColumn' ,
                 },
                 {
                     field: 'sumBrought',
                     headerName: 'Руб',
                     enableRowGroup: true,
                     enableValue: true,
-                    type: 'numericColumn' 
+                    type: 'numericColumn' ,
+                    valueFormatter: formatNumber ,
                 },
             ],
         },
@@ -180,14 +186,15 @@ export const UndersupplyInfoForm: React.FC<UndersupplyInfoFormPropsType> = (
                     headerName: 'Кол-во',
                     enableRowGroup: true,
                     enableValue: true,
-                    type: 'numericColumn' 
+                    type: 'numericColumn' ,
                 },
                 {
                     field: 'sumUnderdelivery',
                     headerName: 'Руб',
                     enableRowGroup: true,
                     enableValue: true,
-                    type: 'numericColumn' 
+                    type: 'numericColumn' ,
+                    valueFormatter: formatNumber ,
                 },
                 {
                     headerName: 'По вине поставщика',
@@ -197,14 +204,15 @@ export const UndersupplyInfoForm: React.FC<UndersupplyInfoFormPropsType> = (
                             headerName: 'Кол-во',
                             enableRowGroup: true,
                             enableValue: true,
-                            type: 'numericColumn' 
+                            type: 'numericColumn' ,
                         },
                         {
                             field: 'providerUnderdeliverySum',
                             headerName: 'Руб',
                             enableRowGroup: true,
                             enableValue: true,
-                            type: 'numericColumn' 
+                            type: 'numericColumn' ,
+                            valueFormatter: formatNumber ,
                         },
 
                     ]
@@ -225,7 +233,8 @@ export const UndersupplyInfoForm: React.FC<UndersupplyInfoFormPropsType> = (
                             headerName: 'Руб',
                             enableRowGroup: true,
                             enableValue: true,
-                            type: 'numericColumn' 
+                            type: 'numericColumn' ,
+                            valueFormatter: formatNumber ,
                         },
 
                     ]
@@ -247,6 +256,7 @@ export const UndersupplyInfoForm: React.FC<UndersupplyInfoFormPropsType> = (
                     enableRowGroup: true,
                     enableValue: true,
                     type: 'numericColumn' ,
+                    valueFormatter: formatNumber ,
                     // maxWidth: 90
                 },
                 {
@@ -255,6 +265,7 @@ export const UndersupplyInfoForm: React.FC<UndersupplyInfoFormPropsType> = (
                     enableRowGroup: true,
                     enableValue: true,
                     type: 'numericColumn' ,
+                    valueFormatter: formatNumber ,
                     // maxWidth: 90
                 },
 
