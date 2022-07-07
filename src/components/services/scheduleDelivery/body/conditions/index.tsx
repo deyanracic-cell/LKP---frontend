@@ -1,7 +1,7 @@
 import 'antd/dist/antd.css'
 import '../styles.css'
 import './stylesConditions.css'
-import {  Space, Spin, Table, Tag } from 'antd'
+import {  Button, Space, Spin, Table, Tag } from 'antd'
 import {
     IValue,
     IScheduleTableConditionsContent,
@@ -11,6 +11,10 @@ import {
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { ConfigProvider } from 'antd'
 import { filterSearch } from 'modules/utils'
+import {
+    MenuUnfoldOutlined,
+    MenuFoldOutlined,
+} from '@ant-design/icons'
 
 export const TableScheduleConditions: React.FC<
     ITableScheduleConditionsFormProps
@@ -28,7 +32,6 @@ export const TableScheduleConditions: React.FC<
                     title: 'Период действия',
                     dataIndex: 'dateFromTo',
                     className: 'min-width',
-                    key: 'dateFromTo',
                     align: 'left',
                     fixed: 'left',
                 },
@@ -36,10 +39,9 @@ export const TableScheduleConditions: React.FC<
                     title: 'Формат магазина',
                     dataIndex: 'arrFormats',
                     className: 'min-width',
-                    key: 'arrFormats',
+                    hidden: props.collapsed,
                     align: 'left',
                     fixed: 'left',
-                    // width: 100,
                     render: (
                         arrFormats: string[],
                         record: IScheduleTableConditionsContent
@@ -60,8 +62,8 @@ export const TableScheduleConditions: React.FC<
                 {
                     title: 'Регион',
                     dataIndex: 'arrRegions',
-                    key: 'arrRegions',
                     className: 'min-width',
+                    hidden: props.collapsed,
                     align: 'left',
                     fixed: 'left',
                     // width: 100,
@@ -83,8 +85,8 @@ export const TableScheduleConditions: React.FC<
                     title: 'Город',
                     dataIndex: 'arrCities',
                     className: 'min-width',
-                    key: 'arrCities',
                     align: 'left',
+                    hidden: props.collapsed,
                     fixed: 'left',
                     // width: 100,
                     render: (arrCities: string[]) => {
@@ -102,11 +104,23 @@ export const TableScheduleConditions: React.FC<
                     ) => record.arrCities.indexOf(value) !== -1,
                 },
                 {
-                    title: 'Магазин',
+                    title: <Space size={1}>Магазин 
+                                <Button
+                                type="link"
+                                    className="collapsed-column ant-table-filter-trigger"
+                                    onClick={props.collapsedClick}
+                                    title={props.collapsed ? 'Развернуть' : 'Свернуть'}
+                                >
+                                        {props.collapsed
+                                            ? <MenuUnfoldOutlined/>
+                                            : <MenuFoldOutlined/>
+                                        }
+                                </Button>
+                    </Space>,
                     dataIndex: 'arrStores',
-                    key: 'arrStores',
                     className: 'min-width',
                     align: 'left',
+                    // hidden: props.collapsed,
                     fixed: 'left',
                     // width: 350,
                     render: (arrStores: string[]) => {
@@ -128,7 +142,6 @@ export const TableScheduleConditions: React.FC<
         commonColumns.push({
                 title: 'Товарная группа',
                 dataIndex: 'waresGroups',
-                key: 'waresGroups',
                 className: 'min-width',
                 align: 'left',
                 width: 200,
@@ -153,10 +166,9 @@ export const TableScheduleConditions: React.FC<
             {
                 title: <span>&deg;Т режим</span>,
                 dataIndex: 'tempMode',
-                key: 'tempMode',
                 className: 'min-width',
                 align: 'left',
-                width: 100,
+                width: 90,
                 render: (tempMode: IValue[]) => {
                     return <Space direction='vertical' size={1}>
                             {tempMode.map((i: IValue) => i.value)}
@@ -166,7 +178,6 @@ export const TableScheduleConditions: React.FC<
             {
                 title: 'Производитель',
                 dataIndex: 'producers',
-                key: 'producers',
                 className: 'min-width',
                 align: 'left',
                 width: 160,
@@ -187,7 +198,6 @@ export const TableScheduleConditions: React.FC<
             {
                 title: 'Способ отправки',
                 dataIndex: 'sendingValue',
-                key: 'sendingValue',
                 className: 'min-width',
                 align: 'left',
                 sorter: (a: IScheduleTableConditionsContent, b: IScheduleTableConditionsContent) => a.sendingValue.localeCompare(b.sendingValue),
@@ -203,7 +213,6 @@ export const TableScheduleConditions: React.FC<
             {
                 title: 'Периодичность поставки',
                 dataIndex: 'periodicityString',
-                key: 'periodicityString',
                 className: 'min-width',
                 align: 'left',
                 width: 140,
@@ -215,7 +224,6 @@ export const TableScheduleConditions: React.FC<
                     </span>
                 ),
                 dataIndex: 'deliveryDays',
-                key: 'deliveryDays',
                 className: 'min-width',
                 align: 'left',
                 width: 130,
@@ -229,7 +237,6 @@ export const TableScheduleConditions: React.FC<
             {
                 title: 'Время заказа, до',
                 dataIndex: 'timeOrder',
-                key: 'timeOrder',
                 className: 'min-width',
                 align: 'left',
                 width: 100,
@@ -241,7 +248,7 @@ export const TableScheduleConditions: React.FC<
                     </span>
                 ),
                 dataIndex: 'weekendsOrder',
-                key: 'weekendsOrder',
+                className: 'min-width',
                 align: 'left',
                 width: 120,
             },
@@ -260,7 +267,7 @@ export const TableScheduleConditions: React.FC<
                 id={props.id}
                 loading={props.loading}
                 //@ts-ignore
-                columns={columns}
+                columns={columns.filter((i:any)=> !i.hidden)}
                 dataSource={props.tableContent}
                 bordered
                 size={'small'}
@@ -275,7 +282,6 @@ export const TableScheduleConditions: React.FC<
                     record.rowClass +
                     (index % 2 === 0 ? ' table-row-light' : ' table-row-dark')
                 }
-                sticky={true}
                 onChange={props.onTableChange}
             />
         </ConfigProvider>

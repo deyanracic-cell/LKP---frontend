@@ -1,17 +1,14 @@
-import { Fragment, useEffect, useState } from 'react'
+import { Fragment, useCallback, useEffect, useState } from 'react'
 import {
-    IAvailableStores,
     IValue,
-    IScheduleTableConditionsContentApi,
     IScheduleTableConditionsContent,
     ITableScheduleCondContainerProps,
     ITableScheduleConditionsFilters,
 } from 'types'
-import { TableScheduleConditions } from 'components/services/scheduleDelivery/body/conditions/scheduleConditions'
+import { TableScheduleConditions } from 'components/services/scheduleDelivery/body/conditions'
 import { checkFetchResponse, openNotification } from 'modules/common'
 import { SCHEDULE_CONDITIONS_TABLE } from 'modules/endpoints'
 import { useFetch } from 'hooks'
-import moment from 'moment'
 import { getScrollPaginationTable } from 'modules/utils'
 import { IRootState } from 'redux/reducers/state'
 import { useSelector, useDispatch } from 'react-redux'
@@ -43,14 +40,15 @@ export const TableScheduleConditionsContainer: React.FC<
     const [tableConditionsFiltersValue, setTableConditionsFiltersValue] = useState(
         null as null | ITableScheduleConditionsFilters
     )
+    const [collapsed, setCollapsed] = useState(false)
+
     const columnsAdd =[ 
     {
         title: '',
         dataIndex: 'key',
-        key: 'key',
         align: 'left',
         fixed: 'right',
-        // width: 200,
+        // width: 90,
         render: (
             text: string,
             record: IScheduleTableConditionsContent
@@ -130,7 +128,7 @@ export const TableScheduleConditionsContainer: React.FC<
         }
     }, [tableConditionsContent])
 
-    const refreshTableScheduleConditions = () => {
+    const refreshTableScheduleConditions = useCallback(() => {
         if (
             props.user.currentSupplier.id !== '' &&
             stateCommon.checkStores.length > 0
@@ -149,7 +147,7 @@ export const TableScheduleConditionsContainer: React.FC<
                 },
             })
         }
-    }
+    },[props.user.currentSupplier.id, props.user.login, scheduleConditionsPerformFetch, stateCommon.availableStores.length, stateCommon.checkStores])
 
     useEffect(() => {
         const checkResult = checkFetchResponse(scheduleConditionsResponse)
@@ -178,6 +176,10 @@ export const TableScheduleConditionsContainer: React.FC<
         })
     }
 
+    const collapsedClick = useCallback(() => {
+        setCollapsed(!collapsed)
+    },[collapsed])
+
     return (
         <TableScheduleConditions
             id={"schedule-conditions-table"}
@@ -191,6 +193,8 @@ export const TableScheduleConditionsContainer: React.FC<
             onTableChange={onTableChange}
             columnsAdd={columnsAdd}
             isPreview={false}
+            collapsedClick={collapsedClick}
+            collapsed={collapsed}
         />
     )
 }

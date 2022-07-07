@@ -3,11 +3,17 @@ import {
     ITableScheduleConditionsPreviewFormProps,
 } from 'types'
 import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button_ok_white.svg'
-import { TableScheduleConditions } from '../conditions/scheduleConditions'
+import { TableScheduleConditions } from '../conditions'
+import { useCallback, useState } from 'react'
 
 export const TableScheduleConditionsPreview: React.FC<
 ITableScheduleConditionsPreviewFormProps
 > = (props) => {
+    const [collapsed, setCollapsed] = useState(true)
+
+    const collapsedClick = useCallback(() => {
+        setCollapsed(!collapsed)
+    },[])
 
     return (
         <Modal
@@ -44,6 +50,8 @@ ITableScheduleConditionsPreviewFormProps
                     tableConditionsFiltersValue={props.tableConditionsFiltersValue}
                     columnsAdd={[]}
                     isPreview={true}
+                    collapsedClick={collapsedClick}
+                    collapsed={collapsed}
             />
         </Modal>
     )
