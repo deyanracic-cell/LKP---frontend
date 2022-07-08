@@ -278,7 +278,7 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                     paymentOrders: string,
                     record: IInvoice
                 ) => {
-                    return <Tooltip placement="topLeft" title={paymentOrders}>
+                    return <Tooltip placement="topLeft" title={<Space direction='vertical' size={1}>{paymentOrders.split(';')}</Space>}>
                         <div style={{width: 150, textOverflow: 'ellipsis', overflow: 'hidden'}}>
                             {paymentOrders}
                         </div>
