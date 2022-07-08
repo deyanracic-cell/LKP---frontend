@@ -13,7 +13,7 @@ export const UndersupplyInfoForm: React.FC<UndersupplyInfoFormPropsType> = (
 ) => {
 
     const formatNumber = (number: any) => {
-      return number.value ? number.value.toFixed(2) : '0.00'
+      return number.value ? Number(number.value).toFixed(2) : '0.00'
     };
     const columnDefs = [
         {
@@ -130,6 +130,7 @@ export const UndersupplyInfoForm: React.FC<UndersupplyInfoFormPropsType> = (
                     headerName: 'Вид',
                     enableRowGroup: true,
                     enableValue: true,
+                    tooltipField: 'promoType',
                 },
                 {
                     field: 'promoPeriodPurchase',
@@ -261,6 +262,7 @@ export const UndersupplyInfoForm: React.FC<UndersupplyInfoFormPropsType> = (
                     headerName: 'Причина',
                     enableRowGroup: true,
                     enableValue: true,
+                    tooltipField: 'reasonUnderdelivery',
                 },
             ],
         },
@@ -325,8 +327,8 @@ export const UndersupplyInfoForm: React.FC<UndersupplyInfoFormPropsType> = (
                     sideBar={true}
                     pagination={true}
                     rowGroupPanelShow={'always'}
-                    // groupIncludeFooter={true}
-                    // groupIncludeTotalFooter={true}
+                    groupIncludeFooter={true}
+                    groupIncludeTotalFooter={true}
                     paginationPageSize={500}
                     enableRangeSelection={true}
                     enableCharts={true}
