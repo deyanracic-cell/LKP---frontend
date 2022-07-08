@@ -138,12 +138,12 @@ export const UndersupplyInfoForm: React.FC<UndersupplyInfoFormPropsType> = (
                     enableRowGroup: true,
                     enableValue: true,
                 },
-                {
-                    field: 'promoPeriod',
-                    headerName: 'Период проведения',
-                    enableRowGroup: true,
-                    enableValue: true,
-                },
+                // {
+                //     field: 'promoPeriod',
+                //     headerName: 'Период проведения',
+                //     enableRowGroup: true,
+                //     enableValue: true,
+                // },
             ],
         },
         {
