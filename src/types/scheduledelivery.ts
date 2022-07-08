@@ -204,6 +204,8 @@ export interface ITableScheduleConditionsFormProps {
     onTableChange: (pagination: any, filters: any) => void
     columnsAdd: any
     isPreview: boolean
+    collapsedClick: () => void
+    collapsed: boolean
 }
 
 export interface IScheduleConditionsProps {
