@@ -12,8 +12,8 @@ import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { ConfigProvider } from 'antd'
 import { filterSearch } from 'modules/utils'
 import {
-    MenuUnfoldOutlined,
-    MenuFoldOutlined,
+    RightOutlined,
+    LeftOutlined,
 } from '@ant-design/icons'
 
 export const TableScheduleConditions: React.FC<
@@ -112,8 +112,8 @@ export const TableScheduleConditions: React.FC<
                                     title={props.collapsed ? 'Развернуть' : 'Свернуть'}
                                 >
                                         {props.collapsed
-                                            ? <MenuUnfoldOutlined/>
-                                            : <MenuFoldOutlined/>
+                                            ? <RightOutlined />
+                                            : <LeftOutlined />
                                         }
                                 </Button>
                     </Space>,
