@@ -272,6 +272,7 @@ export type PenaltyRegistryFormPropsType = {
     loading: boolean
     pageSize: number
     setPageSize: (pageSize: number) => void
+    downloadFileClick: (segment: string, date: string) => void
 }
 
 export type ParametersPenaltyRegistryFormPropsType = {
@@ -321,6 +322,7 @@ export type PenaltyRegistrySupplierTableContentType = {
     key: string
     date: string
     segment: string
+    segmentId: string
     serviceLevel: number
     quantity: number
     sum: number
@@ -331,6 +333,7 @@ export type PenaltyRegistrySupplierTableContentType = {
     comment: string
     supplierSolution: string
     isAvailable: boolean
+    downloadFile: boolean
 }
 
 export type PenaltyRegistrySupplierTableContentApiType = {
@@ -347,6 +350,7 @@ export type PenaltyRegistrySupplierTableContentApiType = {
     penaltyPercentage: number
     pureServiceLevel: number
     isAvailable: boolean
+    downloadFile: boolean
 }
 
 export type BatchParametersApiType = {
@@ -463,6 +467,11 @@ export interface IUndersupplyReportInfo {
     reasonUnderdelivery: string
     serviceLevelQuantity: number
     serviceLevelSum: number
+}
+
+export type IPenaltyRegistryExcelDownloadApi = {
+    name: string
+    data: string
 }
 
 

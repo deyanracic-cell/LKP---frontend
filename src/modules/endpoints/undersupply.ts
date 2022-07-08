@@ -12,6 +12,7 @@ export const UNDERSUPPLY_PENALTY_SUPPLIER_PAYMENT_OPTIONS = `${API_VERSION}/unde
 export const UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_SAVE = `${API_VERSION}/undersupply/penalty/registry/supplier/save`
 export const UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_CONFIRM = `${API_VERSION}/undersupply/penalty/registry/supplier/confirm`
 export const UNDERSUPPLY_REPORT = `${API_VERSION}/undersupply/reports/actual_service_level`
+export const UNDERSUPPLY_EXCEL_PENALTY_DOWNLOAD = `${API_VERSION}/undersupply/penalty/registry/excel`
 
 export const UNDERSUPPLY_ENDPOINTS = {
     //---------------------------------------------------------
@@ -94,5 +95,14 @@ export const UNDERSUPPLY_ENDPOINTS = {
         method: 'GET',
         parameters: ['supplierCode'],
         query: ['dateFrom', 'dateTo', 'stores', 'producers', 'segments'],
+    },
+    [UNDERSUPPLY_EXCEL_PENALTY_DOWNLOAD]: {
+        uri: UNDERSUPPLY_EXCEL_PENALTY_DOWNLOAD,
+        method: 'GET',
+        parameters: [
+            'supplierCode',
+            'date',
+            'segmentCode'
+        ],
     },
 }

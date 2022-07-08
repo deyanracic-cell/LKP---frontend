@@ -2,6 +2,7 @@ import React from 'react'
 import 'antd/dist/antd.css'
 import './styles.css'
 import {
+    Button,
     Form,
     Popconfirm,
     Select,
@@ -16,6 +17,7 @@ import {
 import { getColumnSearchProps, noWrapTitle } from 'modules/utils'
 import ruRU from 'antd/lib/locale-provider/ru_RU'
 import { ConfigProvider } from 'antd'
+import {DownloadOutlined} from '@ant-design/icons'
 const { Option } = Select
 
 export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (props) => {
@@ -161,6 +163,25 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (prop
                     responsive: ['xs'],
                     ...getColumnSearchProps('comment', 'по комментарию'),
                 },
+                {
+                    title: noWrapTitle('Основания'),
+                    dataIndex: 'downloadFile',
+                    responsive: ['xs'],
+                    align: "center",
+                    render: (
+                        downloadFile: boolean,
+                        record: PenaltyRegistrySupplierTableContentType
+                    ) =>{
+                        return downloadFile ? 
+                        <Button
+                            className=""
+                            onClick={()=>props.downloadFileClick(record.segmentId, record.date)}
+                            title={"Скачать документы основания"}
+                        >
+                            <DownloadOutlined />
+                        </Button> : ''
+                    },
+                },
             ],
         },
         {
@@ -220,7 +241,6 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (prop
     return (
         <Form form={props.form} component={false}>
             <ConfigProvider locale={ruRU}>
-            {/* <Spin size="large" spinning={props.loading} delay={300}> */}
                 <Table
                     className="penalty-table"
                     id="penalty-table"
@@ -248,8 +268,16 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (prop
                         index % 2 === 0 ? 'table-row-light' : 'table-row-dark'
                     }
                 />
-            {/* </Spin> */}
             </ConfigProvider>
+                <a
+                    key="ref"
+                    hidden={true}
+                    download
+                    href="# top"
+                    id="downloadExcel"
+                >
+
+                </a>,
         </Form>
     )
 }

@@ -7,12 +7,14 @@ import {
     UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_SAVE,
     UNDERSUPPLY_PENALTY_SUPPLIER_PAYMENT_OPTIONS,
     UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_CONFIRM,
+    UNDERSUPPLY_EXCEL_PENALTY_DOWNLOAD,
 } from 'modules/endpoints'
 import {
     PenaltyRegistrySupplierTableContentType,
     PenaltyRegistrySupplierTableContentApiType,
     TypePaymentOptions,
     IValue,
+    IPenaltyRegistryExcelDownloadApi,
 } from 'types'
 import { uuidv4 } from 'modules/undersupply'
 import { Form } from 'antd'
@@ -23,6 +25,7 @@ import { checkFetchResponse, openNotification } from 'modules/common'
 import { PageHeaderPenaltyRegistryContainer } from '../pageHeaderPenaltyRegistry'
 import { ParametersPenaltyRegistryContainer } from '../parametersPenaltyRegistry'
 import { getScrollPaginationTable } from 'modules/utils'
+import { base64ToBlob, excelMimeTypes } from 'containers/main/excel'
 
 const defaultPeriod = () => {
     const startYear = moment().startOf('year')
@@ -92,6 +95,10 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
         response: penaltyRegistryConfirmResponse,
         performFetch: penaltyRegistryConfirmPerformFetch,
     } = useFetch(UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_CONFIRM)
+    const {
+        response: penaltyRegistryDownloadResponse,
+        performFetch: penaltyRegistryDownloadPerformFetch,
+    } = useFetch(UNDERSUPPLY_EXCEL_PENALTY_DOWNLOAD)
 
     const [form] = Form.useForm()
 
@@ -227,6 +234,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
                 key: uuidv4(),
                 date: element.date,
                 segment: element.segment.value,
+                segmentId: element.segment.id,
                 serviceLevel: element.pureServiceLevel,
                 quantity: element.undersupplyQuantity,
                 sum: element.undersupplySum,
@@ -237,6 +245,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
                 comment: element.comment,
                 supplierSolution: element.supplierSolution.value,
                 isAvailable: element.isAvailable,
+                downloadFile: element.downloadFile
             })
         })
         setTableContent(result)
@@ -316,6 +325,43 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
         penaltyRegistryConfirmPerformFetch({ data: requestData })
     }
 
+    const downloadExcel = (data: string, fileName: string) => {
+        const blob = base64ToBlob(data, excelMimeTypes[1])
+        const blobUrl = URL.createObjectURL(blob)
+        const link: any = document.getElementById('downloadExcel')
+        if (link === null) return
+        link.href = blobUrl
+        link.download = `${fileName}_${props.currentSupplier.value}.xlsx`
+        link.click()
+        URL.revokeObjectURL(blobUrl)
+    }
+
+
+    const downloadFileClick = (segment: string, date:string) => {
+        setLoading(true)
+        penaltyRegistryDownloadPerformFetch({
+            parameters: {
+                supplierCode: user.currentSupplier.id,
+                date: date,
+                segmentCode: segment,
+            },
+        })
+    }
+
+    useEffect(() => {
+        const checkResult = checkFetchResponse(penaltyRegistryDownloadResponse)
+        if (checkResult.loading) return
+        if (checkResult.error) {
+            setLoading(false)
+            openNotification('error', 'Ошибка', checkResult.message)
+            return
+        }
+        if (checkResult.data === undefined) return
+        const data = checkResult.data as IPenaltyRegistryExcelDownloadApi[]
+        data.map((i: IPenaltyRegistryExcelDownloadApi)=>downloadExcel(i.data, i.name))
+        setLoading(false)
+    }, [penaltyRegistryDownloadResponse])
+
     return (
         <div className="div-table" style={{ height: 'var(--LAYOUT_HEIGHT)' }}>
             <PageHeaderPenaltyRegistryContainer
@@ -349,6 +395,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
                 loading={loading}
                 pageSize={pageSize}
                 setPageSize={setPageSize}
+                downloadFileClick={downloadFileClick}
             />
         </div>
     )
