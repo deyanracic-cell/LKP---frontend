@@ -165,14 +165,14 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (prop
                 },
                 {
                     title: noWrapTitle('Основания'),
-                    dataIndex: 'downloadFile',
+                    dataIndex: 'attachments',
                     responsive: ['xs'],
                     align: "center",
                     render: (
-                        downloadFile: boolean,
+                        attachments: boolean,
                         record: PenaltyRegistrySupplierTableContentType
                     ) =>{
-                        return downloadFile ? 
+                        return attachments ? 
                         <Button
                             className=""
                             onClick={()=>props.downloadFileClick(record.segmentId, record.date)}
@@ -274,7 +274,7 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (prop
                     hidden={true}
                     download
                     href="# top"
-                    id="downloadExcel"
+                    id="downloadFile"
                 >
 
                 </a>,

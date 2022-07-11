@@ -7,14 +7,14 @@ import {
     UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_SAVE,
     UNDERSUPPLY_PENALTY_SUPPLIER_PAYMENT_OPTIONS,
     UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_CONFIRM,
-    UNDERSUPPLY_EXCEL_PENALTY_DOWNLOAD,
+    UNDERSUPPLY_PENALTY_ATTACHMENTS_DOWNLOAD,
 } from 'modules/endpoints'
 import {
     PenaltyRegistrySupplierTableContentType,
     PenaltyRegistrySupplierTableContentApiType,
     TypePaymentOptions,
     IValue,
-    IPenaltyRegistryExcelDownloadApi,
+    IPenaltyRegistryAttachmentsDownloadApi,
 } from 'types'
 import { uuidv4 } from 'modules/undersupply'
 import { Form } from 'antd'
@@ -98,7 +98,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
     const {
         response: penaltyRegistryDownloadResponse,
         performFetch: penaltyRegistryDownloadPerformFetch,
-    } = useFetch(UNDERSUPPLY_EXCEL_PENALTY_DOWNLOAD)
+    } = useFetch(UNDERSUPPLY_PENALTY_ATTACHMENTS_DOWNLOAD)
 
     const [form] = Form.useForm()
 
@@ -245,7 +245,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
                 comment: element.comment,
                 supplierSolution: element.supplierSolution.value,
                 isAvailable: element.isAvailable,
-                downloadFile: element.downloadFile
+                attachments: element.attachments
             })
         })
         setTableContent(result)
@@ -325,13 +325,13 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
         penaltyRegistryConfirmPerformFetch({ data: requestData })
     }
 
-    const downloadExcel = (data: string, fileName: string) => {
-        const blob = base64ToBlob(data, excelMimeTypes[1])
+    const downloadFile = (fileName: string, extension: string,  base64: string) => {
+        const blob = base64ToBlob(base64, '')
         const blobUrl = URL.createObjectURL(blob)
-        const link: any = document.getElementById('downloadExcel')
+        const link: any = document.getElementById('downloadFile')
         if (link === null) return
         link.href = blobUrl
-        link.download = `${fileName}_${props.currentSupplier.value}.xlsx`
+        link.download = `${fileName}_${props.currentSupplier.value}.${extension}`
         link.click()
         URL.revokeObjectURL(blobUrl)
     }
@@ -357,8 +357,8 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
             return
         }
         if (checkResult.data === undefined) return
-        const data = checkResult.data as IPenaltyRegistryExcelDownloadApi[]
-        data.map((i: IPenaltyRegistryExcelDownloadApi)=>downloadExcel(i.data, i.name))
+        const data = checkResult.data as IPenaltyRegistryAttachmentsDownloadApi[]
+        data.map((i: IPenaltyRegistryAttachmentsDownloadApi)=>downloadFile(i.name, i.extension, i.base64))
         setLoading(false)
     }, [penaltyRegistryDownloadResponse])
 

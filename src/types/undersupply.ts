@@ -333,7 +333,7 @@ export type PenaltyRegistrySupplierTableContentType = {
     comment: string
     supplierSolution: string
     isAvailable: boolean
-    downloadFile: boolean
+    attachments: boolean
 }
 
 export type PenaltyRegistrySupplierTableContentApiType = {
@@ -350,7 +350,7 @@ export type PenaltyRegistrySupplierTableContentApiType = {
     penaltyPercentage: number
     pureServiceLevel: number
     isAvailable: boolean
-    downloadFile: boolean
+    attachments: boolean
 }
 
 export type BatchParametersApiType = {
@@ -469,9 +469,10 @@ export interface IUndersupplyReportInfo {
     serviceLevelSum: number
 }
 
-export type IPenaltyRegistryExcelDownloadApi = {
+export type IPenaltyRegistryAttachmentsDownloadApi = {
     name: string
-    data: string
+    base64: string
+    extension: string
 }
 
 
