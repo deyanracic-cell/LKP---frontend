@@ -40,7 +40,7 @@ export const TableScheduleConditionsContainer: React.FC<
     const [tableConditionsFiltersValue, setTableConditionsFiltersValue] = useState(
         null as null | ITableScheduleConditionsFilters
     )
-    const [collapsed, setCollapsed] = useState(false)
+    const [collapsed, setCollapsed] = useState(true)
 
     const columnsAdd =[ 
     {
