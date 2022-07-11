@@ -31,3 +31,21 @@ export const fileToBase64 = async (file: any) =>
         reader.onerror = (error) => reject(error)
         return reader
     })
+    
+
+export const downloadFile = (data: string, contentType: string, linkDownload: string, hrefDownload: string) => {
+    const blob = base64ToBlob(data, contentType)
+    const blobUrl = URL.createObjectURL(blob)
+    const link: any = document.getElementById(hrefDownload)
+    if (link === null) return
+    link.href = blobUrl
+    link.download = linkDownload
+    link.click()
+    URL.revokeObjectURL(blobUrl)
+}
+    
+
+export const downloadExcel = (data: string, linkDownload: string, hrefDownload: string) => {
+    downloadFile(data, excelMimeTypes[1], linkDownload, hrefDownload)
+}
+    

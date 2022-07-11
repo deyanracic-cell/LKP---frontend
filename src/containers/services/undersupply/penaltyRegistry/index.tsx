@@ -25,7 +25,7 @@ import { checkFetchResponse, openNotification } from 'modules/common'
 import { PageHeaderPenaltyRegistryContainer } from '../pageHeaderPenaltyRegistry'
 import { ParametersPenaltyRegistryContainer } from '../parametersPenaltyRegistry'
 import { getScrollPaginationTable } from 'modules/utils'
-import { base64ToBlob, excelMimeTypes } from 'containers/main/excel'
+import { downloadFile } from 'containers/main/excel'
 
 const defaultPeriod = () => {
     const startYear = moment().startOf('year')
@@ -325,18 +325,6 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
         penaltyRegistryConfirmPerformFetch({ data: requestData })
     }
 
-    const downloadFile = (fileName: string, extension: string,  base64: string) => {
-        const blob = base64ToBlob(base64, '')
-        const blobUrl = URL.createObjectURL(blob)
-        const link: any = document.getElementById('downloadFile')
-        if (link === null) return
-        link.href = blobUrl
-        link.download = `${fileName}_${user.currentSupplier.value}.${extension}`
-        link.click()
-        URL.revokeObjectURL(blobUrl)
-    }
-
-
     const downloadFileClick = (segment: string, date:string) => {
         setLoading(true)
         penaltyRegistryDownloadPerformFetch({
@@ -358,7 +346,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
         }
         if (checkResult.data === undefined) return
         const data = checkResult.data as IPenaltyRegistryAttachmentsDownloadApi[]
-        data.map((i: IPenaltyRegistryAttachmentsDownloadApi)=>downloadFile(i.name, i.extension, i.base64))
+        data.map((i: IPenaltyRegistryAttachmentsDownloadApi)=>downloadFile(i.base64, '',`${i.name}_${user.currentSupplier.value}.${i.extension}`, 'downloadFile'))
         setLoading(false)
     }, [penaltyRegistryDownloadResponse])
 
