@@ -174,6 +174,7 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (prop
                     ) =>{
                         return attachments ? 
                         <Button
+                        size='small'
                             className=""
                             onClick={()=>props.downloadFileClick(record.segmentId, record.date)}
                             title={"Скачать документы основания"}
@@ -254,7 +255,7 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (prop
                     columns={columns}
                     dataSource={props.tableContent}
                     bordered
-                    size="small"
+                    size={"small"}
                     scroll={{x: 'max-content'}}
                     pagination={{
                         position: ['bottomRight'],

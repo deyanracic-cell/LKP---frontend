@@ -331,7 +331,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
         const link: any = document.getElementById('downloadFile')
         if (link === null) return
         link.href = blobUrl
-        link.download = `${fileName}_${props.currentSupplier.value}.${extension}`
+        link.download = `${fileName}_${user.currentSupplier.value}.${extension}`
         link.click()
         URL.revokeObjectURL(blobUrl)
     }
