@@ -2,7 +2,7 @@ import React, { Dispatch, SetStateAction } from 'react'
 import { FormInstance } from 'antd'
 import { Breakpoint } from 'antd/lib/_util/responsiveObserve'
 import { ISupplier, IUser, IValue } from 'types'
-import { ICommon } from './common'
+import { ICommon, IOptions } from './common'
 
 export interface IUndersupply {
     status: StatusType
@@ -131,7 +131,7 @@ export type TableSupplierFormPropsType = {
     currentPage: number
     filteredValue: null | IUndersupplyTableFilters
     stores: IValue[]
-    availableProducers: IValue[]
+    availableProducers: IOptions[]
 }
 
 export type UserActionContainerPropsType = {
@@ -272,6 +272,7 @@ export type PenaltyRegistryFormPropsType = {
     loading: boolean
     pageSize: number
     setPageSize: (pageSize: number) => void
+    downloadFileClick: (segment: string, date: string) => void
 }
 
 export type ParametersPenaltyRegistryFormPropsType = {
@@ -321,6 +322,7 @@ export type PenaltyRegistrySupplierTableContentType = {
     key: string
     date: string
     segment: string
+    segmentId: string
     serviceLevel: number
     quantity: number
     sum: number
@@ -331,6 +333,7 @@ export type PenaltyRegistrySupplierTableContentType = {
     comment: string
     supplierSolution: string
     isAvailable: boolean
+    attachments: boolean
 }
 
 export type PenaltyRegistrySupplierTableContentApiType = {
@@ -347,6 +350,7 @@ export type PenaltyRegistrySupplierTableContentApiType = {
     penaltyPercentage: number
     pureServiceLevel: number
     isAvailable: boolean
+    attachments: boolean
 }
 
 export type BatchParametersApiType = {
@@ -463,6 +467,12 @@ export interface IUndersupplyReportInfo {
     reasonUnderdelivery: string
     serviceLevelQuantity: number
     serviceLevelSum: number
+}
+
+export type IPenaltyRegistryAttachmentsDownloadApi = {
+    name: string
+    base64: string
+    extension: string
 }
 
 

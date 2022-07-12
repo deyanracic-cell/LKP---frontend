@@ -10,6 +10,7 @@ export const INVOICE_INVOICES_FILTERS = `${API_VERSION}/invoices/filters`
 export const INVOICE_REGISTER_SAVE = `${API_VERSION}/invoices/documents/registers/save`
 export const INVOICE_REGISTER_EDIT = `${API_VERSION}/invoices/documents/registers/edit`
 export const INVOICE_REGISTER_DELETE = `${API_VERSION}/invoices/documents/registers/delete`
+export const INVOICES_EXCEL_DOWNLOAD = `${API_VERSION}/invoices/documents/invoices/excel`
 
 export const INVOICE_ENDPOINTS = {
     [INVOICE_INVOICES]: {
@@ -24,6 +25,26 @@ export const INVOICE_ENDPOINTS = {
             'offset',
             'limit',
             'sort',
+            'firms',
+            'cities',
+            'stores',
+            'storeFormat',
+            'storages',
+            'errors',
+            'statuses',
+            'paymentDateFrom',
+            'paymentDateTo',
+        ],
+    },
+    [INVOICES_EXCEL_DOWNLOAD]: {
+        uri: INVOICES_EXCEL_DOWNLOAD,
+        method: 'GET',
+        parameters: [],
+        query: [      
+            'supplierId',
+            'dateFrom',
+            'dateTo',
+            'error',
             'firms',
             'cities',
             'stores',

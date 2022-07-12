@@ -17,6 +17,7 @@ import { INVOICE_INVOICES, INVOICE_INVOICES_FILTERS } from 'modules/endpoints'
 import { checkFetchResponse, openNotification } from 'modules/common'
 import { invoicesActions } from 'redux/actions/invoices'
 import moment from 'moment'
+import { emptyDate } from 'modules/undersupply'
 
 export const InvoicesContainer: React.FC = () => {
     const dispatch = useDispatch()
@@ -39,9 +40,9 @@ export const InvoicesContainer: React.FC = () => {
     const [totalPages, setTotalPages] = useState(1)
     const [pageSize, setPageSize] = useState(1)
     const [currentPage, setCurrentPage] = useState(1)
-    const [filteredValue, setFilteredValue] = useState(
-        null as null | IInvoicesTableFilters
-    )
+    // const [filteredValue, setFilteredValue] = useState(
+    //     null as null | IInvoicesTableFilters
+    // )
     const [sortInfo, setSortInfo] = useState(null as null | any)
 
     useEffect(() => {
@@ -89,7 +90,7 @@ export const InvoicesContainer: React.FC = () => {
             const page = refreshPageSizeScroll().pageSize
 
             const params = {
-                filters: filteredValue,
+                filters: stateInvoices.invoicesFiltersValue,
                 order: null as { field: string; dir: string } | null,
             }
 
@@ -134,7 +135,8 @@ export const InvoicesContainer: React.FC = () => {
         })
 
         const page = refreshPageSizeScroll().pageSize
-        setFilteredValue(null)
+        dispatch(invoicesActions.setInvoicesFiltersValue(null))
+        // setFilteredValue(null)
         setSortInfo(null)
         setCurrentPage(1)
         refreshTablePageInvoices(0, page, false)
@@ -167,12 +169,12 @@ export const InvoicesContainer: React.FC = () => {
                         ? stateInvoices.paymentPeriod.startDate.moment.format(
                               'YYYY-MM-DD'
                           )
-                        : '0001-01-01',
+                        : emptyDate.dateString2,
                     paymentDateTo: stateInvoices.paymentPeriod.endDate.moment
                         ? stateInvoices.paymentPeriod.endDate.moment.format(
                               'YYYY-MM-DD'
                           )
-                        : '0001-01-01',
+                        : emptyDate.dateString2,
                     error: stateInvoices.errorsChk,
                     offset: offset,
                     limit: limit,
@@ -234,7 +236,8 @@ export const InvoicesContainer: React.FC = () => {
             pagination.current * pagination.pageSize - pagination.pageSize
         const limit = pagination.pageSize
         setCurrentPage(pagination.current)
-        setFilteredValue(filters)
+        // setFilteredValue(filters)
+        dispatch(invoicesActions.setInvoicesFiltersValue(filters))
         setSortInfo(sorter)
         const params = {
             filters: filters,
@@ -483,7 +486,7 @@ export const InvoicesContainer: React.FC = () => {
             handleChange={handleChange}
             pageSize={pageSize}
             setPageSize={setPageSize}
-            filteredValue={filteredValue}
+            filteredValue={stateInvoices.invoicesFiltersValue}
             sortInfo={sortInfo}
             rowInfoClick={rowInfoClick}
             currentPage={currentPage}

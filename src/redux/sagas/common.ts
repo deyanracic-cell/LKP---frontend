@@ -19,6 +19,7 @@ import {
     IInstructionApi,
     IInstruction,
     ICommon,
+    IOptions,
 } from 'types'
 import { openNotification } from 'modules/common'
 import { IRootState } from 'redux/reducers/state'
@@ -171,7 +172,7 @@ function* GetAvailableProducers(action: CommonActionsType) {
             )
             return
         }
-        yield put(commonActions.loadAvailableProducers(data))
+        yield put(commonActions.loadAvailableProducers(data.map((i: IValue) => ({id: i.id , value: i.value, disabled: false} as IOptions))))
     } catch (error) {
         openNotification('error', 'Ошибка', `${error}`)
     }
@@ -191,7 +192,7 @@ function* GetAvailableTempModes(action: CommonActionsType) {
             )
             return
         }
-        yield put(commonActions.loadAvailableTempModes(data))
+        yield put(commonActions.loadAvailableTempModes(data.map((i: IValue) => ({id: i.id , value: i.value, disabled: false} as IOptions))))
     } catch (error) {
         openNotification('error', 'Ошибка', `${error}`)
     }
@@ -211,7 +212,7 @@ function* GetAvailableWaresGroups(action: CommonActionsType) {
             )
             return
         }
-        yield put(commonActions.loadAvailableWaresGroups(data))
+        yield put(commonActions.loadAvailableWaresGroups(data.map((i: IValue) => ({id: i.id , value: i.value, disabled: false} as IOptions))))
     } catch (error) {
         openNotification('error', 'Ошибка', `${error}`)
     }

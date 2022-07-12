@@ -13,43 +13,11 @@ import {
 import { checkFetchResponse, openNotification } from 'modules/common'
 import { undersupplyActions } from 'redux/actions'
 import {
-    base64ToBlob,
+    downloadExcel,
     excelMimeTypes,
     fileToBase64,
 } from 'containers/main/excel'
 
-// const excelMimeTypes = [
-//     'application/vnd.ms-excel',
-//     'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-// ]
-
-// const base64ToBlob = (b64Data: string, contentType = '', sliceSize = 512) => {
-//     const byteCharacters = atob(b64Data)
-//     const byteArrays = []
-
-//     for (let offset = 0; offset < byteCharacters.length; offset += sliceSize) {
-//         const slice = byteCharacters.slice(offset, offset + sliceSize)
-
-//         const byteNumbers = new Array(slice.length)
-//         for (let i = 0; i < slice.length; i++) {
-//             byteNumbers[i] = slice.charCodeAt(i)
-//         }
-
-//         const byteArray = new Uint8Array(byteNumbers)
-//         byteArrays.push(byteArray)
-//     }
-//     return new Blob(byteArrays, { type: contentType })
-// }
-
-// const fileToBase64 = async (file: any) =>
-//     new Promise((resolve, reject) => {
-//         const reader = new FileReader()
-//         reader.readAsDataURL(file)
-//         // @ts-ignore
-//         reader.onload = () => resolve(reader.result)
-//         reader.onerror = (error) => reject(error)
-//         return reader
-//     })
 
 export const PageHeaderTableSupplierContainer: React.FC<
     PageHeaderTableSupplierContainerPropsType
@@ -74,7 +42,7 @@ export const PageHeaderTableSupplierContainer: React.FC<
             return
         }
         if (checkResult.data === undefined) return
-        downloadExcel(checkResult.data)
+        downloadExcel(checkResult.data, `Недопоставки_${props.currentSupplier.value}.xlsx`, 'undersupplyDownloadExcel')
         dispatch(undersupplyActions.loading(false))
     }, [excelDownloadResponse])
 
@@ -126,17 +94,6 @@ export const PageHeaderTableSupplierContainer: React.FC<
 
     const onChangeUpload = (info: any) => {
         info.fileList.length = 0
-    }
-
-    const downloadExcel = (data: string) => {
-        const blob = base64ToBlob(data, excelMimeTypes[1])
-        const blobUrl = URL.createObjectURL(blob)
-        const link: any = document.getElementById('undersupplyDownloadExcel')
-        if (link === null) return
-        link.href = blobUrl
-        link.download = `Недопоставки_${props.currentSupplier.value}.xlsx`
-        link.click()
-        URL.revokeObjectURL(blobUrl)
     }
 
     const uploadExcel = async (options: UploadCustomRequestType) => {

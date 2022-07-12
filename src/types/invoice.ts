@@ -143,6 +143,7 @@ export interface IHeaderComponent {
     setParametersVisible: (visible: boolean) => void
     refreshTbls: () => void
     instruction: string | null
+    handleClickExcel: () => void
 }
 
 export interface IRegisterDataComponent {
@@ -234,6 +235,7 @@ export interface IStateInvoices {
     selectedRowRegistersKey: string
     selectedRowRegisterItemsKey: string
     collapseRegisters: boolean
+    invoicesFiltersValue:  null | IInvoicesTableFilters
 }
 
 export interface IRegisterItemBodyApi {
@@ -271,6 +273,22 @@ export interface IInvoicesQueryApi {
     storages: string
     errors: string
     statuses: string
+}
+
+export interface IInvoicesExcelQueryApi {
+    supplierId: string
+    dateFrom: string
+    dateTo: string
+    error: boolean
+    firms: string
+    cities: string
+    stores: string
+    storeFormat: string
+    storages: string
+    errors: string
+    statuses: string
+    paymentDateFrom: string
+    paymentDateTo: string
 }
 
 export interface IRegistersQueryApi {

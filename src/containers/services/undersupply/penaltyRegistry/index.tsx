@@ -7,12 +7,14 @@ import {
     UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_SAVE,
     UNDERSUPPLY_PENALTY_SUPPLIER_PAYMENT_OPTIONS,
     UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_CONFIRM,
+    UNDERSUPPLY_PENALTY_ATTACHMENTS_DOWNLOAD,
 } from 'modules/endpoints'
 import {
     PenaltyRegistrySupplierTableContentType,
     PenaltyRegistrySupplierTableContentApiType,
     TypePaymentOptions,
     IValue,
+    IPenaltyRegistryAttachmentsDownloadApi,
 } from 'types'
 import { uuidv4 } from 'modules/undersupply'
 import { Form } from 'antd'
@@ -23,6 +25,7 @@ import { checkFetchResponse, openNotification } from 'modules/common'
 import { PageHeaderPenaltyRegistryContainer } from '../pageHeaderPenaltyRegistry'
 import { ParametersPenaltyRegistryContainer } from '../parametersPenaltyRegistry'
 import { getScrollPaginationTable } from 'modules/utils'
+import { downloadFile } from 'containers/main/excel'
 
 const defaultPeriod = () => {
     const startYear = moment().startOf('year')
@@ -92,6 +95,10 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
         response: penaltyRegistryConfirmResponse,
         performFetch: penaltyRegistryConfirmPerformFetch,
     } = useFetch(UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_CONFIRM)
+    const {
+        response: penaltyRegistryDownloadResponse,
+        performFetch: penaltyRegistryDownloadPerformFetch,
+    } = useFetch(UNDERSUPPLY_PENALTY_ATTACHMENTS_DOWNLOAD)
 
     const [form] = Form.useForm()
 
@@ -227,6 +234,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
                 key: uuidv4(),
                 date: element.date,
                 segment: element.segment.value,
+                segmentId: element.segment.id,
                 serviceLevel: element.pureServiceLevel,
                 quantity: element.undersupplyQuantity,
                 sum: element.undersupplySum,
@@ -237,6 +245,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
                 comment: element.comment,
                 supplierSolution: element.supplierSolution.value,
                 isAvailable: element.isAvailable,
+                attachments: element.attachments
             })
         })
         setTableContent(result)
@@ -316,6 +325,31 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
         penaltyRegistryConfirmPerformFetch({ data: requestData })
     }
 
+    const downloadFileClick = (segment: string, date:string) => {
+        setLoading(true)
+        penaltyRegistryDownloadPerformFetch({
+            parameters: {
+                supplierCode: user.currentSupplier.id,
+                date: date,
+                segmentCode: segment,
+            },
+        })
+    }
+
+    useEffect(() => {
+        const checkResult = checkFetchResponse(penaltyRegistryDownloadResponse)
+        if (checkResult.loading) return
+        if (checkResult.error) {
+            setLoading(false)
+            openNotification('error', 'Ошибка', checkResult.message)
+            return
+        }
+        if (checkResult.data === undefined) return
+        const data = checkResult.data as IPenaltyRegistryAttachmentsDownloadApi[]
+        data.map((i: IPenaltyRegistryAttachmentsDownloadApi)=>downloadFile(i.base64, '',`${i.name}_${user.currentSupplier.value}.${i.extension}`, 'downloadFile'))
+        setLoading(false)
+    }, [penaltyRegistryDownloadResponse])
+
     return (
         <div className="div-table" style={{ height: 'var(--LAYOUT_HEIGHT)' }}>
             <PageHeaderPenaltyRegistryContainer
@@ -349,6 +383,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
                 loading={loading}
                 pageSize={pageSize}
                 setPageSize={setPageSize}
+                downloadFileClick={downloadFileClick}
             />
         </div>
     )

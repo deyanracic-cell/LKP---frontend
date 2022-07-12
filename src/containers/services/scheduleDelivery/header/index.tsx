@@ -7,7 +7,7 @@ import {
 } from 'modules/endpoints'
 import { useEffect } from 'react'
 import { IPageHeaderScheduleDeliveryContainerProps } from 'types'
-import { base64ToBlob, excelMimeTypes } from 'containers/main/excel'
+import { downloadExcel } from 'containers/main/excel'
 import { useDispatch, useSelector } from 'react-redux'
 import { scheduleDeliveryActions } from 'redux/actions'
 import { IRootState } from 'redux/reducers/state'
@@ -30,16 +30,6 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<
 
     const dispatch = useDispatch()
 
-    const downloadExcel = (data: string, fileName: string) => {
-        const blob = base64ToBlob(data, excelMimeTypes[1])
-        const blobUrl = URL.createObjectURL(blob)
-        const link: any = document.getElementById('scheduleDownloadExcel')
-        if (link === null) return
-        link.href = blobUrl
-        link.download = `${fileName}_${props.currentSupplier.value}.xlsx`
-        link.click()
-        URL.revokeObjectURL(blobUrl)
-    }
 
     useEffect(() => {
         const checkResult = checkFetchResponse(excelScheduleDownloadResponse)
@@ -50,7 +40,7 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<
             return
         }
         if (checkResult.data === undefined) return
-        downloadExcel(checkResult.data, 'ГрафикПоставки')
+        downloadExcel(checkResult.data, `ГрафикПоставки_${props.currentSupplier.value}.xlsx`, 'scheduleDownloadExcel')
         dispatch(scheduleDeliveryActions.loading(false))
     }, [excelScheduleDownloadResponse])
 
@@ -63,7 +53,7 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<
             return
         }
         if (checkResult.data === undefined) return
-        downloadExcel(checkResult.data, 'УсловияПоставки')
+        downloadExcel(checkResult.data, `УсловияПоставки_${props.currentSupplier.value}.xlsx`, 'scheduleDownloadExcel')
         dispatch(scheduleDeliveryActions.loading(false))
     }, [excelConditionsDownloadResponse])
 

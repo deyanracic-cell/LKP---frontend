@@ -44,14 +44,11 @@ export const ModalCancelScheduleDeliveryContainer: React.FC<
 
     useEffect(() => {
         const tableContent: IAvailableStores[] =
-            stateCommon.availableStores.filter((element: IAvailableStores) => {
-                if (
-                    citiesParamsValue.includes(element.city.id) &&
-                    formatsParamsValue.includes(element.format.id)
-                ) {
-                    return element
-                }
-            })
+            stateCommon.availableStores.filter((element: IAvailableStores) => 
+                citiesParamsValue.includes(element.city.id) &&
+                formatsParamsValue.includes(element.format.id)
+            
+            )
         setFilterStores(tableContent)
     }, [
         form,
@@ -67,11 +64,7 @@ export const ModalCancelScheduleDeliveryContainer: React.FC<
         const filterStoresId = filterStores.map((param:IValue) => param.id)
         let checkFilterStores
         if (!selAllFilterStores && value && value.length > 0) {
-            checkFilterStores = value.filter((key: string) => {
-                if (filterStoresId.includes(key)) {
-                    return key
-                }
-            })
+            checkFilterStores = value.filter((key: string) => filterStoresId.includes(key))
         } else {
             checkFilterStores = filterStoresId
         }

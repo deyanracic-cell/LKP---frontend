@@ -1,6 +1,6 @@
 import { Modal, Button, Tooltip, Select, Form } from 'antd'
 import { ReactComponent as ButtonOkIcon } from 'icons/button_ok.svg'
-import { IParamsUndersupplyReportFormProps } from 'types'
+import { IOptions, IParamsUndersupplyReportFormProps } from 'types'
 import { inputContainOption } from 'modules/antd/utils'
 
 const { Option } = Select
@@ -165,7 +165,7 @@ export const ParamsUndersupplyReportForm: React.FC<
                         }}
                         allowClear={true}
                     >
-                        {props.stateCommon.availableProducers.map((param) => (
+                        {props.stateCommon.availableProducers.map((param: IOptions) => (
                             <Option key={param.id} value={param.id}>
                                 {param.value}
                             </Option>

@@ -4,6 +4,7 @@ import { ReactComponent as FilterIcon } from 'icons/filter.svg'
 import { ReactComponent as RefreshIcon } from 'icons/refresh.svg'
 import { ReactComponent as ManualIcon } from 'icons/manual.svg'
 import { IHeaderComponent } from 'types'
+import { ReactComponent as ExcelIcon } from 'icons/excel.svg'
 
 export const HeaderComponent: React.FC<IHeaderComponent> = (
     props: IHeaderComponent
@@ -35,6 +36,26 @@ export const HeaderComponent: React.FC<IHeaderComponent> = (
                         }}
                     />
                 </Tooltip>,
+                // <Tooltip title="Выгрузить" key="excel">
+                //     <Button
+                //         className="button-excel"
+                //         icon={<ExcelIcon />}
+                //         ghost={true}
+                //         onClick={(e) => {
+                //             props.handleClickExcel()
+                //         }}
+                //         shape="circle"
+                //     ></Button>
+                // </Tooltip>,
+                <a
+                    key="ref"
+                    hidden={true}
+                    download
+                    href="# top"
+                    id="invoicesDownloadExcel"
+                >
+
+                </a>,
                 props.instruction ? (
                     <Tooltip title="Инструкция" key="manual">
                         <a
