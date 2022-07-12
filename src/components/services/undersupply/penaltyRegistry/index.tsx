@@ -154,6 +154,19 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (prop
                     key: 'amountToPay',
                     align: 'right',
                     responsive: ['xs'],
+                    render: (
+                        amountToPay: number,
+                        record: PenaltyRegistrySupplierTableContentType
+                    ) =>{
+                        return record.attachments ? 
+                        <Button
+                        size='small'
+                        type='link'
+                            className=""
+                            onClick={()=>props.downloadFileClick(record.segmentId, record.date)}
+                            title={"Соxранить основания для выставления счёта"}
+                        >{amountToPay}</Button> : amountToPay
+                    },
                 },
                 {
                     title: 'Комментарий',
@@ -162,27 +175,7 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (prop
                     align: 'left',
                     responsive: ['xs'],
                     ...getColumnSearchProps('comment', 'по комментарию'),
-                },
-                {
-                    title: noWrapTitle('Основания'),
-                    dataIndex: 'attachments',
-                    responsive: ['xs'],
-                    align: "center",
-                    render: (
-                        attachments: boolean,
-                        record: PenaltyRegistrySupplierTableContentType
-                    ) =>{
-                        return attachments ? 
-                        <Button
-                        size='small'
-                            className=""
-                            onClick={()=>props.downloadFileClick(record.segmentId, record.date)}
-                            title={"Скачать документы основания"}
-                        >
-                            <DownloadOutlined />
-                        </Button> : ''
-                    },
-                },
+                }
             ],
         },
         {
