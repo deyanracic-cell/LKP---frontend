@@ -27,17 +27,17 @@ ITableScheduleConditionsPreviewFormProps
             title="Предварительный просмотр графиков"
             visible={props.visible}
             onCancel={props.closeModal}
-            footer={
-                    <Button
-                        className="primary"
-                        key={'close'}
-                        onClick={props.closeModal}
-                    >
-                        <Space>
-                            <ButtonOkWhiteIcon />
-                            ОК
-                        </Space>
-                    </Button>
+            footer={null
+                    // <Button
+                    //     className="primary"
+                    //     key={'close'}
+                    //     onClick={props.closeModal}
+                    // >
+                    //     <Space>
+                    //         <ButtonOkWhiteIcon />
+                    //         ОК
+                    //     </Space>
+                    // </Button>
             }
         >
             <TableScheduleConditions
