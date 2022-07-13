@@ -2,7 +2,6 @@ import { FormInstance } from 'antd'
 import { DateType, ISupplier, IUser, IValue } from 'types'
 import moment, { Moment } from 'moment'
 import { ICommon } from './common'
-import { AnyCnameRecord } from 'dns'
 
 export interface IAvailableStores extends IValue {
     city: IValue
