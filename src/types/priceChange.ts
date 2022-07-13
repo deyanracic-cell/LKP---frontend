@@ -1,5 +1,5 @@
 import { CheckboxOptionType, FormInstance } from 'antd'
-import { IPeriod, IValue } from './common'
+import { IValue } from './common'
 
 
 export enum StatusApplication {

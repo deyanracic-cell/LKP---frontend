@@ -73,6 +73,7 @@ export const ApplicationContainer: React.FC = () => {
 
     useEffect(() => {
         formatsPerformFetch()
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [])
 
     useEffect(() => {
@@ -91,6 +92,7 @@ export const ApplicationContainer: React.FC = () => {
         const data = (checkResult.data as IValue[]).map((i: IValue) => ({label: i.value, value: i.id}))
         setFormats(data)
         // setLoading(false)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [formatsResponse])
 
     function nameNewPriceCommon(id: string, regionId?: string){
@@ -283,6 +285,7 @@ export const ApplicationContainer: React.FC = () => {
                 waresListPerformFetch({parameters: {supplierId: currentSupplier.id, waresGroup: priceChangeState.waresGroup}, query:{ activity: activeWares}})
             }
         }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
         
     }, [currentSupplier, priceChangeState.viewApplicationAdd, priceChangeState.waresGroup, waresListPerformFetch, activeWares, priceChangeState.editApplicationId, applicationPerformFetch])
 
@@ -306,6 +309,7 @@ export const ApplicationContainer: React.FC = () => {
         setRegions(data.regions)
         setEditWaresGroup(priceChangeState.waresGroup ? priceChangeState.waresGroup.id : '')
         setLoading(false)
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [waresListResponse])
 
     useEffect(() => {
@@ -338,6 +342,7 @@ export const ApplicationContainer: React.FC = () => {
         setTitleApplication('Заявка №' + result.number + ' на изменение цен прайса ' + result.waresGroup.value)
         setEditWaresGroup(result.waresGroup.id)
         setLoading(false)
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [applicationResponse])
 
 
@@ -463,6 +468,7 @@ export const ApplicationContainer: React.FC = () => {
                 price: i.price,
         })))
         setLoadingHistory(false)
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [waresPriceHistoryResponse])
 
     const closeModalHistory = useCallback(()=> {
@@ -485,6 +491,7 @@ export const ApplicationContainer: React.FC = () => {
         closeModal()        
         dispatch(priceChangeActions.reLoadApplications(true))
         setLoading(false)
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [addPriceChangeApplicationResponse])
 
     const beforeUpload = (file: any) => {
@@ -553,6 +560,7 @@ export const ApplicationContainer: React.FC = () => {
         updateWaresTablePrice(result)
         openNotification('success', 'Готово', 'Файл загружен')
         setLoading(false)
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [excelUploadResponse])
 
 
