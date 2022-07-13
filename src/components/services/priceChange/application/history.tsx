@@ -62,7 +62,8 @@ export const HistoryComponent: React.FC<IHistoryProps> = (props: IHistoryProps) 
             getContainer={false}
             title="История изменения цены прайс-листа"
             visible={props.visible}
-            onCancel={props.closeModal}
+            onCancel={props.closeModal}            
+            footer={null}
         >
             <ConfigProvider locale={ruRU}>
                 <Table
