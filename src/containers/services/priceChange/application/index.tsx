@@ -6,13 +6,15 @@ import { ADD_PRICE_CHANGE_APPLICATION, APPLICATION_GET, EXCEL_UPLOAD, FORMATS_GE
 import { checkFetchResponse, openNotification } from 'modules/common'
 import moment from 'moment'
 import { ApplicationComponent } from 'components/services/priceChange/application'
-import { IApplicationApi, IChangeWaresPriceApi, IHistoryWaresLists, IPriceChangeApplicationDataAddApi, IRegionPriceWaresApi, IRegionsPriceApi, IValue, IWaresLists, IWaresListsApi, UploadCustomRequestType } from 'types'
+import { IApplicationApi, IApprovalApi, IChangeWaresPriceApi, IHistoryWaresLists, IPriceChangeApplicationDataAddApi, IRegionPriceWaresApi, IRegionsPriceApi, IValue, IWaresLists, IWaresListsApi, UploadCustomRequestType } from 'types'
 import { priceChangeActions } from 'redux/actions'
 import { CheckboxOptionType, Form, InputNumber } from 'antd'
 import { noWrapTitle } from 'modules/utils'
 import { CommentComponent } from 'components/services/priceChange/application/comment'
 import { HistoryComponent } from 'components/services/priceChange/application/history'
 import { excelMimeTypes, fileToBase64 } from 'containers/main/excel'
+import { ReactComponent as ButtonDeleteIcon } from 'icons/delete.svg'
+import { CheckOutlined} from '@ant-design/icons'
 
 export const ApplicationContainer: React.FC = () => {
     const dispatch = useDispatch()  
@@ -26,10 +28,11 @@ export const ApplicationContainer: React.FC = () => {
         (state: IRootState) => state.priceChange
     )
     const [loading, setLoading] = useState(false)
-    const [waresList, setWaresList] = useState([] as IWaresLists[])
+    const [tableContent, setTableContent] = useState([] as IWaresLists[])
     const [formats, setFormats] = useState([] as CheckboxOptionType[])
     const [activeWares, setActiveWares] = useState(false)
     const [regions, setRegions] = useState([] as IValue[])
+    const [approvalPositions, setApprovalPositions] = useState([] as string[])
     const [editPriceRows, setEditPriceRows] = useState([] as string[])
     const [visibleComment, setVisibleComment] = useState(false)
     const [commentParams, setCommentParams] = useState({} as {rowIndex: number, regId: string})
@@ -110,7 +113,7 @@ export const ApplicationContainer: React.FC = () => {
 
 
     const onInputChange = useCallback((key:string, index: number, value: string | number, regionId: string)=> {
-        const newData = [...waresList];
+        const newData = [...tableContent];
         newData[index].regionsPrice.map((i: IRegionPriceWaresApi) => {
             if (i.id === regionId){
                 //@ts-ignore
@@ -118,8 +121,8 @@ export const ApplicationContainer: React.FC = () => {
             }
             return i            
         })
-        setWaresList(newData);
-    },[ waresList])
+        setTableContent(newData);
+    },[ tableContent])
 
 
     const onInputChangePrice = useCallback((index: number, value: string | number, regionId: string, recordId: string)=> {
@@ -136,8 +139,13 @@ export const ApplicationContainer: React.FC = () => {
         }
     },[editPriceRows, onInputChange])
 
-    const getColumnsAdd = useCallback((regions: IValue[]) => {
+    const getColumnsAdd = useCallback((regions: IValue[], approvalPosition: string[]) => {
+        function recordRegionPrice(record: IWaresLists, regionId: string){
+            return record.regionsPrice.find((i: IRegionPriceWaresApi) => i.id === regionId)
+        }
+
         return regions.map((r:IValue) => ({
+
             title: r.value,
             children: [
                 {
@@ -148,7 +156,7 @@ export const ApplicationContainer: React.FC = () => {
                             align: 'right',
                             width: 120,
                             render: (column: IWaresLists, record: IWaresLists, index: number) => {
-                                const price = record.regionsPrice.find((i: IRegionPriceWaresApi) => i.id === r.id)
+                                const price = recordRegionPrice(record, r.id)
                                 return price?.lastPrice
                             }
                         },
@@ -159,7 +167,7 @@ export const ApplicationContainer: React.FC = () => {
                             align: 'left',
                             width: 90,
                             render: (column: IWaresLists, record: IWaresLists, index: number) => {
-                                const price = record.regionsPrice.find((i: IRegionPriceWaresApi) => i.id === r.id)
+                                const price = recordRegionPrice(record, r.id)
                                 return price?.lastDate ?  moment(price?.lastDate, moment.ISO_8601).format('DD.MM.YYYY') : ''
                             }
                         },
@@ -186,7 +194,7 @@ export const ApplicationContainer: React.FC = () => {
                     width: 120,
                     className: 'comment',
                     render: (column: IWaresLists, record: IWaresLists, index: number) => {
-                        const price = record.regionsPrice.find((i: IRegionPriceWaresApi) => i.id === r.id)
+                        const price = recordRegionPrice(record, r.id)
                         return <span data-region={r.id}>{price?.comment}</span>
                     }
                 },
@@ -197,7 +205,7 @@ export const ApplicationContainer: React.FC = () => {
                     align: 'right',
                     width: 95,
                     render: (column: IWaresLists, record: IWaresLists, index: number) => {
-                        const price = record.regionsPrice.find((i: IRegionPriceWaresApi) => i.id === r.id)
+                        const price = recordRegionPrice(record, r.id)
                         return price?.yearPrice
                     }
                 },
@@ -235,7 +243,39 @@ export const ApplicationContainer: React.FC = () => {
                             }
                         },
                     ]
-                }
+                },
+                approvalPosition.length ? {
+                    title: "История согласования",
+                    children: approvalPosition.reduce((prev: any, curr: string)=>
+                        {
+                            return [...prev,
+                                {
+                                    title: curr,
+                                    align: 'right',
+                                    className: 'min-width',
+                                    // width: 120,
+                                    render: (column: IWaresLists, record: IWaresLists, index: number) => {
+                                        const price = recordRegionPrice(record, r.id)
+                                        const approval = price?.approval?.find((a: IApprovalApi) => a.position === curr)
+                                        return approval?.approval ? <CheckOutlined style={{color: 'green',}}/> : <ButtonDeleteIcon/>
+                                    }
+                                },
+                                {
+                                    title: 'Комментарий',
+                                    align: 'right',
+                                    className: 'min-width',
+                                    // width: 120,
+                                    render: (column: IWaresLists, record: IWaresLists, index: number) => {
+                                        const price = recordRegionPrice(record, r.id)
+                                        const approval = price?.approval?.find((a: IApprovalApi) => a.position === curr)
+                                        return approval?.comment
+                                    }
+                                }
+                        ]
+                        }
+                    ,[])
+
+                } : {}
 
             ]
         }))
@@ -246,6 +286,7 @@ export const ApplicationContainer: React.FC = () => {
     const getTableContent = useCallback((data: IWaresListsApi[]) => {
         const tableContent: IWaresLists[] = []
         const regionId: string[] = []
+        const positions: string[] = []
         const regions: IValue[] = []
         const changedWaresId: string[] = []
         const changedWaresPrice: {id: string, regId: string, price: number}[]= []
@@ -256,6 +297,12 @@ export const ApplicationContainer: React.FC = () => {
                     regionId.push(r.id)  
                     regions.push({id: r.id, value: r.value})  
                 }
+                if (r.approval){
+                r.approval?.forEach((a: IApprovalApi) => {
+                    if (!positions.includes(a.position)){
+                        positions.push(a.position)   
+                    }                    
+                })}
                 if (i.changed && r.newPrice){
                     changedWaresPrice.push({id: i.id, regId: r.id, price: r.newPrice})
                 }
@@ -272,7 +319,7 @@ export const ApplicationContainer: React.FC = () => {
                 changedWaresId.push(i.id)
             }
         })
-        return {tableContent: tableContent, regions: regions, changedWaresId: changedWaresId, changedWaresPrice: changedWaresPrice}
+        return {tableContent: tableContent, regions: regions, changedWaresId: changedWaresId, changedWaresPrice: changedWaresPrice, approvalPositions: positions}
     }, [])
 
     useEffect(() => {
@@ -305,7 +352,7 @@ export const ApplicationContainer: React.FC = () => {
         const data = getTableContent(checkResult.data as IWaresListsApi[])
         setTitleApplication('Заявка на изменение цен прайса '+ (priceChangeState.waresGroup ? priceChangeState.waresGroup.value : ''))
         setEditPriceRows([])
-        setWaresList(data.tableContent)
+        setTableContent(data.tableContent)
         setRegions(data.regions)
         setEditWaresGroup(priceChangeState.waresGroup ? priceChangeState.waresGroup.id : '')
         setLoading(false)
@@ -326,8 +373,6 @@ export const ApplicationContainer: React.FC = () => {
         }
         if (checkResult.data === undefined) return
         const result = checkResult.data as IApplicationApi
-        // const data = getTableContent(result.waresList)
-        // const newPrice= data.changedWaresPrice.reduce((a, v) => ({ ...a, [nameNewPriceCommon(v.id, v.regId)]: v.price}), {}) 
         form.setFieldsValue({
             format: result.format.id,
             dateFrom: result.dateFrom ? moment(result.dateFrom, moment.ISO_8601) : '',
@@ -335,9 +380,6 @@ export const ApplicationContainer: React.FC = () => {
             comment: result.comment,
             // ...newPrice
         })
-        // setEditPriceRows(data.changedWaresId)
-        // setWaresList(data.tableContent)
-        // setRegions(data.regions)
         updateWaresTablePrice(result.waresList)
         setTitleApplication('Заявка №' + result.number + ' на изменение цен прайса ' + result.waresGroup.value)
         setEditWaresGroup(result.waresGroup.id)
@@ -348,8 +390,9 @@ export const ApplicationContainer: React.FC = () => {
 
     const closeModal = useCallback(()=> {
         dispatch(priceChangeActions.setViewApplicationAdd(false))
-        setWaresList([])
+        setTableContent([])
         setRegions([])
+        setApprovalPositions([])
         setEditPriceRows([])
         setEditWaresGroup('')
         form.resetFields()
@@ -371,7 +414,7 @@ export const ApplicationContainer: React.FC = () => {
             }
             
             const changeWaresPrice: IChangeWaresPriceApi[] = []
-            waresList.forEach((record: IWaresLists)=>{
+            tableContent.forEach((record: IWaresLists)=>{
                 if (editPriceRows.includes(record.id)){
                     const regionsPrice: IRegionsPriceApi[] =[]
                     record.regionsPrice.forEach((p: IRegionPriceWaresApi) => {                            
@@ -407,7 +450,7 @@ export const ApplicationContainer: React.FC = () => {
                     error.message
                 )
         }
-    },[addPriceChangeApplicationPerformFetch, currentSupplier.id, editPriceRows, editWaresGroup, form, priceChangeState.editApplicationId, waresList])
+    },[addPriceChangeApplicationPerformFetch, currentSupplier.id, editPriceRows, editWaresGroup, form, priceChangeState.editApplicationId, tableContent])
 
     const closeModalComment = useCallback(()=> {
         setVisibleComment(false)
@@ -543,8 +586,9 @@ export const ApplicationContainer: React.FC = () => {
             ...newPrice
         })
         setEditPriceRows(data.changedWaresId)
-        setWaresList(data.tableContent)
+        setTableContent(data.tableContent)
         setRegions(data.regions)
+        setApprovalPositions(data.approvalPositions)
     }, [form, getTableContent])
 
     useEffect(() => {
@@ -569,7 +613,7 @@ export const ApplicationContainer: React.FC = () => {
         <ApplicationComponent
             form={form}
             loading={loading}
-            data={waresList}
+            data={tableContent}
             closeModal={closeModal}
             visible={priceChangeState.viewApplicationAdd}
             formats={formats}
@@ -578,6 +622,7 @@ export const ApplicationContainer: React.FC = () => {
             activeWares={activeWares}
             regions={regions}
             getColumnsAdd={getColumnsAdd}
+            approvalPositions={approvalPositions}
             applyParameters={applyParameters}
             openCommentModal={openCommentModal}
             rowOnClick={rowOnClick}

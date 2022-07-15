@@ -96,7 +96,7 @@ export interface IApplicationProps {
     setActiveWares: (activeWares: boolean) => void
     form: FormInstance<any>
     
-    getColumnsAdd: ( regions: IValue[]) => any
+    getColumnsAdd: ( regions: IValue[], approvalPosition: string[]) => any
     regions: IValue[]
     openCommentModal: (rowIndex: number , regId: string, text:string) => void    
     rowOnClick: ( record: IWaresLists) => any
@@ -106,6 +106,7 @@ export interface IApplicationProps {
     beforeUpload: any
     uploadExcel: any
     onChangeUpload: (info: any) => void
+    approvalPositions: string[]
 }
 
 export interface IPriceWaresApi {
@@ -119,6 +120,7 @@ export interface IPriceWaresApi {
 export interface IRegionPriceWaresApi extends IPriceWaresApi{
     id: string
     value: string
+    approval?: IApprovalApi[]
 }
 
 export interface IWaresListsApi {
@@ -203,6 +205,12 @@ export interface IHistoryProps {
     visible: boolean
     closeModal: () => void
     data: IHistoryWaresLists[]
+}
+
+export interface IApprovalApi {
+    position: string
+    comment: string
+    approval: boolean
 }
 
 export interface IApplicationApi {

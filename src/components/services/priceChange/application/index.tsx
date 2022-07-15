@@ -69,7 +69,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (props: IApplic
                 ]
             },
             
-            ...props.getColumnsAdd(props.regions),
+            ...props.getColumnsAdd(props.regions, props.approvalPositions),
         ]
 
         return commonColumns
