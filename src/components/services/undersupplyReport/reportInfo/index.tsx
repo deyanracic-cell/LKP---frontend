@@ -1,4 +1,4 @@
-import { UndersupplyInfoFormPropsType } from 'types'
+import { IUndersupplyReportInfo, UndersupplyInfoFormPropsType } from 'types'
 import './styles.css'
 import { AgGridReact } from 'ag-grid-react'
 import 'ag-grid-enterprise'
@@ -276,7 +276,15 @@ export const UndersupplyInfoForm: React.FC<UndersupplyInfoFormPropsType> = (
                     enableValue: true,
                     type: 'numericColumn' ,
                     valueFormatter: formatNumber ,
-                    aggFunc: 'avg' 
+                    aggFunc: (params: any) => {
+                        let quantityOrdered = 0;
+                        let providerUnderdeliveryQuantity = 0;
+                        params.rowNode.allLeafChildren.forEach((value: any) => {
+                            quantityOrdered += value.data.quantityOrdered
+                            providerUnderdeliveryQuantity += value.data.providerUnderdeliveryQuantity
+                        });
+                        return (quantityOrdered-providerUnderdeliveryQuantity)/quantityOrdered*100;
+                    }
                     // maxWidth: 90
                 },
                 {
@@ -286,7 +294,16 @@ export const UndersupplyInfoForm: React.FC<UndersupplyInfoFormPropsType> = (
                     enableValue: true,
                     type: 'numericColumn' ,
                     valueFormatter: formatNumber ,
-                    aggFunc: 'avg' 
+                    // aggFunc: 'avg' 
+                    aggFunc: (params: any) => {
+                        let sumOrdered = 0;
+                        let providerUnderdeliverySum = 0;
+                        params.rowNode.allLeafChildren.forEach((value: any) => {
+                            sumOrdered += value.data.sumOrdered
+                            providerUnderdeliverySum += value.data.providerUnderdeliverySum
+                        });
+                        return sumOrdered ? (sumOrdered-providerUnderdeliverySum)/sumOrdered*100 : ''
+                    }
                     // maxWidth: 90
                 },
 
