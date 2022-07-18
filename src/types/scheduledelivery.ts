@@ -449,6 +449,7 @@ export interface IModalChangeApplicationFormProps {
     modalEdit: boolean
     changeWaresGroupsForm: (value:  string[]) => void
     changeProducersForm: (value:  string[]) => void
+    changeTempModeForm: (value:  string[]) => void
     previewClick: () => void
 }
 
