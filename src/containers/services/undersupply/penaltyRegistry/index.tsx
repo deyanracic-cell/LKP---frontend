@@ -287,6 +287,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
         date: record.date,
         segment: segment.id,
         supplierSolution: value,
+        userUuid: user.uuid
       });
       setChangeProps({ recordKey: record.key, value: value });
       penaltyRegistrySavePerformFetch({ data: requestData });
@@ -336,6 +337,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
         supplierCode: user.currentSupplier.id,
         date: date,
         segmentCode: segment,
+        userUuid: user.uuid
       },
     });
   };
