@@ -325,6 +325,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
       supplierCode: user.currentSupplier.id,
       date: record.date,
       segmentCode: segment.id,
+      userUuid: user.uuid
     });
     setChangeProps({ recordKey: record.key });
     penaltyRegistryConfirmPerformFetch({ data: requestData });
@@ -336,8 +337,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
       parameters: {
         supplierCode: user.currentSupplier.id,
         date: date,
-        segmentCode: segment,
-        userUuid: user.uuid
+        segmentCode: segment
       },
     });
   };
