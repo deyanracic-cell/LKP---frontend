@@ -42,9 +42,10 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<
     downloadExcel(
       checkResult.data,
       `ГрафикПоставки_${props.currentSupplier.value}.xlsx`,
-      "scheduleDownloadExcel"
+      "scheduleDownloadExcel",
+      ()=> dispatch(scheduleDeliveryActions.loading(false))
     );
-    dispatch(scheduleDeliveryActions.loading(false));
+    
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [excelScheduleDownloadResponse]);
 
@@ -60,9 +61,10 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<
     downloadExcel(
       checkResult.data,
       `УсловияПоставки_${props.currentSupplier.value}.xlsx`,
-      "scheduleDownloadExcel"
+      "scheduleDownloadExcel",
+      ()=> dispatch(scheduleDeliveryActions.loading(false))
     );
-    dispatch(scheduleDeliveryActions.loading(false));
+    // dispatch(scheduleDeliveryActions.loading(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [excelConditionsDownloadResponse]);
 

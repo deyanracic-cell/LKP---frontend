@@ -95,6 +95,7 @@ export const AG_GRID_LOCALE_RU = {
     max: 'Max',
     none: 'Нет',
     count: 'Кол-во',
+    func:'Функция',
     avg: 'Среднее',
     filteredRows: 'Отфильтровано',
     selectedRows: 'Выбрано',
