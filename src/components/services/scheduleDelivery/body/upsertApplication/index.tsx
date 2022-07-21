@@ -311,16 +311,8 @@ export const ModalChangeApplicationForm: React.FC<
                         .indexOf(input.toLowerCase()) >= 0
                     : false
                 }
-                onChange={(value: string | string[]) => {
-                  //@ts-ignore
-                  if (value.includes("all")) {
-                    let fr = props.stateCommon.availableTempModes.map(
-                      (param: IOptions) => param.id
-                    );
-                    props.form.setFieldsValue({
-                      tempMode: fr,
-                    });
-                  }
+                onChange={(value: string[]) => {
+                  props.changeTempModeForm(value);
                 }}
               >
                 <Option value="all">Выбрать всё</Option>

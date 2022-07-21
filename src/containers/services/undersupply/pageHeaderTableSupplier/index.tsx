@@ -44,9 +44,10 @@ export const PageHeaderTableSupplierContainer: React.FC<
     downloadExcel(
       checkResult.data,
       `Недопоставки_${props.currentSupplier.value}.xlsx`,
-      "undersupplyDownloadExcel"
+      "undersupplyDownloadExcel",
+      ()=> dispatch(undersupplyActions.loading(false))
     );
-    dispatch(undersupplyActions.loading(false));
+    // dispatch(undersupplyActions.loading(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [excelDownloadResponse]);
 

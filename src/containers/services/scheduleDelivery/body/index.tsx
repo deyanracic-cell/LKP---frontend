@@ -350,6 +350,7 @@ export const TabsScheduleDeliveryContainer: React.FC<
     if (checkResult.loading) return;
     if (checkResult.error) {
       setLoadingConditionsPreview(false);
+      setTableConditionsPreviewContent([]);
       openNotification(
         "error",
         "Ошибка при предварительном просмотре данных",

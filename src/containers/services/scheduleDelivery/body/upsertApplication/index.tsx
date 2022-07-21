@@ -468,6 +468,12 @@ export const ModalChangeApplicationContainer: React.FC<
           funcAfter: (newState: IOptions[]) =>
             dispatch(commonActions.loadAvailableWaresGroups(newState)),
         },
+        {
+            optionName: 'tempModeId',
+            state: stateCommon.availableTempModes,
+            fieldName: 'tempModes',
+            funcAfter: (newState: IOptions[])=>dispatch(commonActions.loadAvailableTempModes(newState))
+        }
       ];
 
       changePossibleOptionsForm(
@@ -483,6 +489,7 @@ export const ModalChangeApplicationContainer: React.FC<
       dispatch,
       stateCommon.availableProducers,
       stateCommon.availableWaresGroups,
+      stateCommon.availableTempModes
     ]
   );
 
@@ -496,12 +503,12 @@ export const ModalChangeApplicationContainer: React.FC<
           funcAfter: (newState: IOptions[]) =>
             dispatch(commonActions.loadAvailableProducers(newState)),
         },
-        // {
-        //     optionName: 'tempModeId',
-        //     state: stateCommon.availableTempModes,
-        //     fieldName: 'tempModes',
-        //     funcAfter: (newState: IOptions[])=>dispatch(commonActions.loadAvailableTempModes(newState))
-        // }
+        {
+            optionName: 'tempModeId',
+            state: stateCommon.availableTempModes,
+            fieldName: 'tempModes',
+            funcAfter: (newState: IOptions[])=>dispatch(commonActions.loadAvailableTempModes(newState))
+        }
       ];
 
       changePossibleOptionsForm(
@@ -517,6 +524,43 @@ export const ModalChangeApplicationContainer: React.FC<
       dispatch,
       stateCommon.availableProducers,
       stateCommon.availableWaresGroups,
+      stateCommon.availableTempModes,
+    ]
+  );
+
+  const changeTempModeForm = useCallback(
+    (value: string[]) => {
+      const objectUpdate = [
+        {
+          optionName: "waresGroupId",
+          state: stateCommon.availableWaresGroups,
+          fieldName: "waresGroups",
+          funcAfter: (newState: IOptions[]) =>
+            dispatch(commonActions.loadAvailableWaresGroups(newState)),
+        },
+        {
+          optionName: "producerId",
+          state: stateCommon.availableProducers,
+          fieldName: "producers",
+          funcAfter: (newState: IOptions[]) =>
+            dispatch(commonActions.loadAvailableProducers(newState)),
+        }
+      ];
+
+      changePossibleOptionsForm(
+        stateCommon.availableTempModes,
+        value,
+        "tempModeId",
+        "tempMode",
+        objectUpdate
+      );
+    },
+    [
+      changePossibleOptionsForm,
+      dispatch,
+      stateCommon.availableProducers,
+      stateCommon.availableWaresGroups,
+      stateCommon.availableTempModes,
     ]
   );
 
@@ -554,6 +598,7 @@ export const ModalChangeApplicationContainer: React.FC<
       modalEdit={props.modalEdit}
       changeWaresGroupsForm={changeWaresGroupsForm}
       changeProducersForm={changeProducersForm}
+      changeTempModeForm={changeTempModeForm}
       previewClick={previewClick}
     />
   );

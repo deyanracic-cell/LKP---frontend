@@ -3,6 +3,7 @@ import "./style.css";
 import { ReactComponent as FilterIcon } from "icons/filter.svg";
 import { ReactComponent as RefreshIcon } from "icons/refresh.svg";
 import { ReactComponent as ManualIcon } from "icons/manual.svg";
+import { ReactComponent as ExcelIcon } from 'icons/excel.svg'
 import { IHeaderComponent } from "types";
 
 export const HeaderComponent: React.FC<IHeaderComponent> = (
@@ -35,17 +36,17 @@ export const HeaderComponent: React.FC<IHeaderComponent> = (
             }}
           />
         </Tooltip>,
-        // <Tooltip title="Выгрузить" key="excel">
-        //     <Button
-        //         className="button-excel"
-        //         icon={<ExcelIcon />}
-        //         ghost={true}
-        //         onClick={(e) => {
-        //             props.handleClickExcel()
-        //         }}
-        //         shape="circle"
-        //     ></Button>
-        // </Tooltip>,
+        <Tooltip title="Выгрузить" key="excel">
+            <Button
+                className="button-excel"
+                icon={<ExcelIcon />}
+                ghost={true}
+                onClick={(e) => {
+                    props.handleClickExcel()
+                }}
+                shape="circle"
+            ></Button>
+        </Tooltip>,
         <Button
           key="ref"
           hidden={true}

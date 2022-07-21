@@ -109,7 +109,6 @@ export const INVOICE_ENDPOINTS = {
   [INVOICE_CHECK]: {
     uri: INVOICE_CHECK,
     method: "GET",
-    parameters: [],
-    query: ["registerId", "invoicesId"],
+    parameters: ["registerId", "invoicesId"],
   },
 };

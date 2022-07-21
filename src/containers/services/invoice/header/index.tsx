@@ -135,7 +135,7 @@ export const HeaderContainer: React.FC = () => {
     const checkResult = checkFetchResponse(excelInvoicesDownloadResponse);
     if (checkResult.loading) return;
     if (checkResult.error) {
-      dispatch(invoicesActions.loadingInvoices(false));
+      dispatch(invoicesActions.loadingCommon(false));
       openNotification("error", "Ошибка", checkResult.message);
       return;
     }
@@ -143,14 +143,15 @@ export const HeaderContainer: React.FC = () => {
     downloadExcel(
       checkResult.data,
       `Диспетчер документов_${user.currentSupplier.value}.xlsx`,
-      "invoicesDownloadExcel"
+      "invoicesDownloadExcel",
+      ()=>dispatch(invoicesActions.loadingCommon(false))
+
     );
-    dispatch(invoicesActions.loadingInvoices(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [excelInvoicesDownloadResponse]);
 
   const handleClickExcel = () => {
-    dispatch(invoicesActions.loadingInvoices(true));
+    dispatch(invoicesActions.loadingCommon(true));
     const query: IInvoicesExcelQueryApi = {
       supplierId: user.currentSupplier.id,
       dateFrom: stateInvoices.period.startDate.moment.format("YYYY-MM-DD"),

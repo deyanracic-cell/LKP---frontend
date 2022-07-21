@@ -203,7 +203,7 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (
               {status.editable ? (
                 <Space size={2} direction="horizontal">
                   <Tooltip
-                    title="Редактировать условия поставки"
+                    title="Редактировать заявку"
                     // key={status.value}
                   >
                     <Button

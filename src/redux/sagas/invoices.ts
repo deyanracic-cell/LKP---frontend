@@ -126,10 +126,10 @@ const getRegisterData = (payload: any) => {
 };
 
 const checkInvoices = (registerId: string, arrInvoices: string) => {
-  return api.fetch(INVOICE_CHECK, undefined, undefined, {
-    invoicesId: arrInvoices,
+  return api.fetch(INVOICE_CHECK,  {
     registerId: registerId,
-  });
+    invoicesId: arrInvoices,
+  }, undefined,);
 };
 
 function* GetRegisterData(action: InvoicesActionsType) {
