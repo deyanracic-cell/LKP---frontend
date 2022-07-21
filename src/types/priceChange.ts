@@ -99,14 +99,18 @@ export interface IApplicationProps {
     getColumnsAdd: ( regions: IValue[], approvalPosition: string[]) => any
     regions: IValue[]
     openCommentModal: (rowIndex: number , regId: string, text:string) => void    
-    rowOnClick: ( record: IWaresLists) => any
-    applicationWaresSelected: string
-    historyClick: () => any
+    // rowOnClick: ( record: IWaresLists) => any
+    // applicationWaresSelected: string
+    historyClick: (record: IWaresLists) => any
     titleApplication: string
     beforeUpload: any
     uploadExcel: any
     onChangeUpload: (info: any) => void
     approvalPositions: string[]
+    handleClickDownloadExcel: () => void
+    reApproveClick: () => void
+    sendToApproveClick: () => void
+    cancelFormationClick: () => void
 }
 
 export interface IPriceWaresApi {

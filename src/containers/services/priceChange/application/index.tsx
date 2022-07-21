@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback, Fragment} from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
 import { useFetch } from 'hooks'
-import { ADD_PRICE_CHANGE_APPLICATION, APPLICATION_GET, EXCEL_UPLOAD, FORMATS_GET, WARES_LIST_GET, WARES_PRICE_HISTORY} from 'modules/endpoints'
+import { ADD_PRICE_CHANGE_APPLICATION, APPLICATION_CANCEL_FORMATION, APPLICATION_GET, APPLICATION_RE_APPROVE, APPLICATION_SEND_TO_APPROVE, EXCEL_APPLICATION_DOWNLOAD, EXCEL_UPLOAD, FORMATS_GET, WARES_LIST_GET, WARES_PRICE_HISTORY} from 'modules/endpoints'
 import { checkFetchResponse, openNotification } from 'modules/common'
 import moment from 'moment'
 import { ApplicationComponent } from 'components/services/priceChange/application'
@@ -12,7 +12,7 @@ import { CheckboxOptionType, Form, InputNumber } from 'antd'
 import { noWrapTitle } from 'modules/utils'
 import { CommentComponent } from 'components/services/priceChange/application/comment'
 import { HistoryComponent } from 'components/services/priceChange/application/history'
-import { excelMimeTypes, fileToBase64 } from 'containers/main/excel'
+import { downloadExcel, excelMimeTypes, fileToBase64 } from 'containers/main/excel'
 import { ReactComponent as ButtonDeleteIcon } from 'icons/delete.svg'
 import { CheckOutlined} from '@ant-design/icons'
 
@@ -21,6 +21,9 @@ export const ApplicationContainer: React.FC = () => {
     
     const [form] = Form.useForm()
     const [formComment] = Form.useForm()
+    const user = useSelector(
+        (state: IRootState) => state.user
+    )
     const currentSupplier = useSelector(
         (state: IRootState) => state.user.currentSupplier
     )
@@ -36,7 +39,7 @@ export const ApplicationContainer: React.FC = () => {
     const [editPriceRows, setEditPriceRows] = useState([] as string[])
     const [visibleComment, setVisibleComment] = useState(false)
     const [commentParams, setCommentParams] = useState({} as {rowIndex: number, regId: string})
-    const [applicationWaresSelected, setApplicationWaresSelected] = useState('')
+    // const [applicationWaresSelected, setApplicationWaresSelected] = useState('')
     const [loadingHistory, setLoadingHistory] = useState(false)
     const [visibleHistory, setVisibleHistory] = useState(false)
     const [dataHistory, setDataHistory] = useState([] as IHistoryWaresLists[])
@@ -72,7 +75,27 @@ export const ApplicationContainer: React.FC = () => {
     const { 
         response: excelUploadResponse, 
         performFetch: excelUploadPerformFetch } =
-        useFetch(EXCEL_UPLOAD)   
+        useFetch(EXCEL_UPLOAD) 
+
+    const {
+        response: excelApplicationDownloadResponse,
+        performFetch: excelApplicationDownloadPerformFetch,
+    } = useFetch(EXCEL_APPLICATION_DOWNLOAD);  
+
+    const {
+        response: reApproveResponse,
+        performFetch: reApprovePerformFetch,
+    } = useFetch(APPLICATION_RE_APPROVE);  
+
+    const {
+        response: cancelFormationResponse,
+        performFetch: cancelFormationPerformFetch,
+    } = useFetch(APPLICATION_CANCEL_FORMATION); 
+
+    const {
+        response: sendToApproveResponse,
+        performFetch: sendToApprovePerformFetch,
+    } = useFetch(APPLICATION_SEND_TO_APPROVE); 
 
     useEffect(() => {
         formatsPerformFetch()
@@ -470,23 +493,23 @@ export const ApplicationContainer: React.FC = () => {
         setVisibleComment(true)
     }, [formComment])
 
-    const rowOnClick = useCallback((record: IWaresLists)=> {
-        setApplicationWaresSelected(record.id)
-    }, [])
+    // const rowOnClick = useCallback((record: IWaresLists)=> {
+    //     setApplicationWaresSelected(record.id)
+    // }, [])
 
-    const historyClick = useCallback(()=> {
-        if (!applicationWaresSelected){
-            openNotification(
-                'error',
-                'Ошибка',
-                'Не выбрана номенклатура'
-            )
-            return false            
-        }
+    const historyClick = useCallback((record: IWaresLists)=> {
+        // if (!applicationWaresSelected){
+        //     openNotification(
+        //         'error',
+        //         'Ошибка',
+        //         'Не выбрана номенклатура'
+        //     )
+        //     return false            
+        // }
         setVisibleHistory(true)
         setLoadingHistory(true)
-        waresPriceHistoryPerformFetch({parameters: {supplierId: currentSupplier.id, wares: applicationWaresSelected}})
-    }, [applicationWaresSelected, currentSupplier.id, waresPriceHistoryPerformFetch])
+        waresPriceHistoryPerformFetch({parameters: {supplierId: currentSupplier.id, wares: record.id}})
+    }, [currentSupplier.id, waresPriceHistoryPerformFetch])
     
     useEffect(() => {
         const checkResult = checkFetchResponse(waresPriceHistoryResponse)
@@ -607,6 +630,116 @@ export const ApplicationContainer: React.FC = () => {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [excelUploadResponse])
 
+    const handleClickDownloadExcel = useCallback(()=>{
+        setLoading(true)
+        excelApplicationDownloadPerformFetch({
+          parameters: {
+            applicationId: priceChangeState.editApplicationId,
+          },
+        });
+      
+
+    },[excelApplicationDownloadPerformFetch, priceChangeState.editApplicationId])
+
+    useEffect(() => {
+      const checkResult = checkFetchResponse(excelApplicationDownloadResponse);
+      if (checkResult.loading) return;
+      if (checkResult.error) {
+        setLoading(false)
+        openNotification("error", "Ошибка", checkResult.message);
+        return;
+      }
+      if (checkResult.data === undefined) return;
+      downloadExcel(
+        checkResult.data,
+        `Заявка на изменение цен прайса_${currentSupplier.value}.xlsx`,
+        "applicationDownloadExcel",
+        ()=>setLoading(false)
+  
+      );
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [excelApplicationDownloadResponse]);
+    
+
+    const reApproveClick = useCallback(()=>{
+        setLoading(true)
+        reApprovePerformFetch({
+          parameters: {
+            applicationId: priceChangeState.editApplicationId,
+            userUuid: user.uuid
+          },
+        });    
+    },[priceChangeState.editApplicationId, reApprovePerformFetch, user.uuid])
+
+    useEffect(() => {
+      const checkResult = checkFetchResponse(reApproveResponse);
+      if (checkResult.loading) return;
+      if (checkResult.error) {
+        setLoading(false)
+        openNotification("error", "Ошибка", checkResult.message);
+        return;
+      }
+      if (checkResult.data === undefined) return;
+      //обновляем модальное окно с инфо по заявке
+      applicationPerformFetch({parameters: {applicationId: priceChangeState.editApplicationId}, query:{ activity: activeWares}})
+      dispatch(priceChangeActions.reLoadApplications(true));
+      setLoading(false)
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [reApproveResponse]);
+    
+
+    const cancelFormationClick = useCallback(()=>{
+        setLoading(true)
+        cancelFormationPerformFetch({
+          parameters: {
+            applicationId: priceChangeState.editApplicationId,
+            userUuid: user.uuid
+          },
+        });    
+    },[cancelFormationPerformFetch, priceChangeState.editApplicationId, user.uuid])
+
+    useEffect(() => {
+      const checkResult = checkFetchResponse(cancelFormationResponse);
+      if (checkResult.loading) return;
+      if (checkResult.error) {
+        setLoading(false)
+        openNotification("error", "Ошибка", checkResult.message);
+        return;
+      }
+      if (checkResult.data === undefined) return;
+      //обновляем модальное окно с инфо по заявке
+      applicationPerformFetch({parameters: {applicationId: priceChangeState.editApplicationId}, query:{ activity: activeWares}})
+      dispatch(priceChangeActions.reLoadApplications(true));
+      setLoading(false)
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [cancelFormationResponse]);
+    
+
+    const sendToApproveClick = useCallback(()=>{
+        setLoading(true)
+        sendToApprovePerformFetch({
+          parameters: {
+            applicationId: priceChangeState.editApplicationId,
+            userUuid: user.uuid
+          },
+        });    
+    },[priceChangeState.editApplicationId, sendToApprovePerformFetch, user.uuid])
+
+    useEffect(() => {
+      const checkResult = checkFetchResponse(sendToApproveResponse);
+      if (checkResult.loading) return;
+      if (checkResult.error) {
+        setLoading(false)
+        openNotification("error", "Ошибка", checkResult.message);
+        return;
+      }
+      if (checkResult.data === undefined) return;
+      closeModal()        
+      dispatch(priceChangeActions.reLoadApplications(true))
+      setLoading(false)
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [sendToApproveResponse]);
+
 
 
     return (<Fragment>
@@ -625,13 +758,17 @@ export const ApplicationContainer: React.FC = () => {
             approvalPositions={approvalPositions}
             applyParameters={applyParameters}
             openCommentModal={openCommentModal}
-            rowOnClick={rowOnClick}
-            applicationWaresSelected={applicationWaresSelected}
+            // rowOnClick={rowOnClick}
+            // applicationWaresSelected={applicationWaresSelected}
             historyClick={historyClick}
             titleApplication={titleApplication}
             beforeUpload={beforeUpload}
             onChangeUpload={onChangeUpload}
             uploadExcel={uploadExcel}
+            handleClickDownloadExcel={handleClickDownloadExcel}
+            sendToApproveClick={sendToApproveClick}
+            reApproveClick={reApproveClick}
+            cancelFormationClick={cancelFormationClick}
         />
         <CommentComponent
             form={formComment}

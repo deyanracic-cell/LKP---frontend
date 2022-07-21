@@ -1,4 +1,4 @@
-import { IUndersupplyReportInfo, UndersupplyInfoFormPropsType } from 'types'
+import { UndersupplyInfoFormPropsType } from 'types'
 import './styles.css'
 import { AgGridReact } from 'ag-grid-react'
 import 'ag-grid-enterprise'

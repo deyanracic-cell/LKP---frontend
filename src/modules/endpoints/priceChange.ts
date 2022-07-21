@@ -9,6 +9,10 @@ export const ADD_PRICE_CHANGE_APPLICATION = `${API_VERSION}/price_change/applica
 export const WARES_PRICE_HISTORY = `${API_VERSION}/price_change/wares/history`
 export const APPLICATION_GET = `${API_VERSION}/price_change/application/get`
 export const EXCEL_UPLOAD = `${API_VERSION}/price_change/application/excel/upload`
+export const EXCEL_APPLICATION_DOWNLOAD = `${API_VERSION}/price_change/application/excel`
+export const APPLICATION_RE_APPROVE = `${API_VERSION}/price_change/application/re_approve`
+export const APPLICATION_SEND_TO_APPROVE = `${API_VERSION}/price_change/application/send_to_approve`
+export const APPLICATION_CANCEL_FORMATION = `${API_VERSION}/price_change/application/cancel_formation`
 
 export const PRICE_CHANGE_ENDPOINTS = {
     [APPLICATIONS_GET]: {
@@ -59,5 +63,25 @@ export const PRICE_CHANGE_ENDPOINTS = {
         method: 'GET',
         parameters: ['supplierId', 'waresGroup'],
         query: ['applicationId', 'data']
+    },
+    [EXCEL_APPLICATION_DOWNLOAD]: {
+        uri: EXCEL_APPLICATION_DOWNLOAD,
+        method: 'GET',
+        parameters: ['applicationId'],
+    },
+    [APPLICATION_RE_APPROVE]: {
+        uri: APPLICATION_RE_APPROVE,
+        method: 'POST',
+        parameters: ['applicationId', 'userUuid'],
+    },
+    [APPLICATION_SEND_TO_APPROVE]: {
+        uri: APPLICATION_SEND_TO_APPROVE,
+        method: 'POST',
+        parameters: ['applicationId', 'userUuid'],
+    },
+    [APPLICATION_CANCEL_FORMATION]: {
+        uri: APPLICATION_CANCEL_FORMATION,
+        method: 'POST',
+        parameters: ['applicationId', 'userUuid'],
     },
 }
