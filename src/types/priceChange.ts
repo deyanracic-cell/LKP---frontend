@@ -8,6 +8,7 @@ export enum StatusApplication {
     toBeAgreed = '2',
     agreed = '3',
     rejected = '4',
+    reApprove = '5',
 }
 
 export enum StatusApplicationText {
@@ -16,6 +17,7 @@ export enum StatusApplicationText {
     toBeAgreed = 'На согласовании',
     agreed = 'Согласована',
     rejected = 'Отклонена',
+    reApprove = 'Пересогласование'
 }
 
 export interface IStatePriceChange {
@@ -111,6 +113,7 @@ export interface IApplicationProps {
     reApproveClick: () => void
     sendToApproveClick: () => void
     cancelFormationClick: () => void
+    statusApplication: IValue
 }
 
 export interface IPriceWaresApi {

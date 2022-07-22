@@ -13,6 +13,9 @@ import {
   Switch,
   Tooltip,
   Upload,
+  Row,
+  Col,
+  Popconfirm,
 } from "antd";
 import ruRU from "antd/lib/locale-provider/ru_RU";
 import { noWrapTitle } from "modules/utils";
@@ -22,16 +25,30 @@ import {
   StatusApplication,
   StatusApplicationText,
 } from "types";
-import { ReactComponent as ButtonOkWhiteIcon } from "icons/button_ok_white.svg";
 import { ReactComponent as ButtonCancelWhiteIcon } from "icons/button_cancel_white.svg";
 import { ReactComponent as ExcelIcon } from "icons/excel.svg";
 import { ReactComponent as ButtonDeleteIcon } from "icons/delete.svg";
 import { CheckOutlined } from "@ant-design/icons";
 import locale from "antd/es/date-picker/locale/ru_RU";
 import moment, { Moment } from "moment";
-import { HistoryOutlined, SendOutlined, InfoCircleOutlined } from "@ant-design/icons";
+import {
+  SendOutlined,
+  InfoCircleOutlined,
+  ReloadOutlined,
+  CloseOutlined,
+  CheckCircleOutlined,
+} from "@ant-design/icons";
 import "./styles.css";
 import { excelMimeTypes } from "containers/main/excel";
+
+const buttonsKeyStatus = new Map([
+  [StatusApplication.formation, ["formation", "save", "delete", "upload"]],
+  [StatusApplication.formed, ["cancelFormation", "sendToApprove", "download"]],
+  [StatusApplication.toBeAgreed, ["download"]],
+  [StatusApplication.agreed, ["download", "reApprove"]],
+  [StatusApplication.rejected, ["download", "reApprove"]],
+  [StatusApplication.reApprove, ["download", "sendToApprove"]],
+]);
 
 export const ApplicationComponent: React.FC<IApplicationProps> = (
   props: IApplicationProps
@@ -89,22 +106,24 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
             align: "left",
             width: 120,
             render: (name: string, record: IWaresLists) => {
-             return <Button
-              type="link"
-              size="small"
-              title="История изменения цены"
-              style={{ padding: 0 }}
-              onClick={(event) => {
-                // If you don't want click extra trigger collapse, you can prevent this:
-                event.stopPropagation();
-                props.historyClick(record);
-              }}
-            >
-              <Space>
-                {name}
-                {<InfoCircleOutlined />}
-              </Space>
-            </Button>
+              return (
+                <Button
+                  type="link"
+                  size="small"
+                  title="История изменения цены"
+                  style={{ padding: 0 }}
+                  onClick={(event) => {
+                    // If you don't want click extra trigger collapse, you can prevent this:
+                    event.stopPropagation();
+                    props.historyClick(record);
+                  }}
+                >
+                  <Space>
+                    {name}
+                    {<InfoCircleOutlined />}
+                  </Space>
+                </Button>
+              );
             },
           },
           {
@@ -133,40 +152,197 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
       keyboard={false}
       maskClosable={false}
       getContainer={false}
-      title={props.titleApplication}
+      title={
+        <Row
+          gutter={24}
+          align="middle"
+          style={{ marginRight: 0, marginLeft: 0, width: "100%" }}
+        >
+          <Col style={{ paddingLeft: 0 }}>{props.titleApplication}</Col>
+
+          {buttonsKeyStatus
+            //@ts-ignore
+            .get(props.statusApplication.id)
+            ?.includes("upload") ? (
+            <Col>
+              <Button key="upload">
+                <Upload
+                  accept={excelMimeTypes.toString()}
+                  customRequest={props.uploadExcel}
+                  beforeUpload={props.beforeUpload}
+                  onChange={props.onChangeUpload}
+                  showUploadList={false}
+                >
+                  <Space>
+                    <ExcelIcon
+                      style={{
+                        verticalAlign: "text-bottom",
+                        // height: 17
+                      }}
+                    />
+                    Загрузить
+                  </Space>
+                </Upload>
+              </Button>
+            </Col>
+          ) : (
+            ""
+          )}
+          {buttonsKeyStatus
+            //@ts-ignore
+            .get(props.statusApplication.id)
+            ?.includes("download") ? (
+            <Col>
+              <Button
+                key="download"
+                onClick={(e) => {
+                  props.handleClickDownloadExcel();
+                }}
+              >
+                <Space>
+                  <ExcelIcon
+                    style={{
+                      verticalAlign: "text-bottom",
+                      // height: 17
+                    }}
+                  />
+                  Выгрузить
+                </Space>
+              </Button>
+
+              <Button
+                key="ref"
+                hidden={true}
+                download
+                href="# top"
+                id="applicationDownloadExcel"
+              ></Button>
+            </Col>
+          ) : (
+            ""
+          )}
+        </Row>
+      }
       visible={props.visible}
       onCancel={props.closeModal}
       footer={
-        <div>
-          <Button className="red" onClick={props.closeModal} key="cancel">
-            <Space>
-              <ButtonCancelWhiteIcon />
-              Отмена
-            </Space>
-          </Button>
-
-          <Button
-            className="green"
-            key="save"
-            onClick={() => props.applyParameters(StatusApplication.formation)}
-          >
-            <Space>
-              <ButtonOkWhiteIcon />
-              Записать и закрыть
-            </Space>
-          </Button>
-
-          <Button
-            className="primary"
-            key="form"
-            onClick={() => props.applyParameters(StatusApplication.formed)}
-          >
-            <Space>
-              <ButtonOkWhiteIcon />
-              Сформировать заявку
-            </Space>
-          </Button>
-        </div>
+        <Row
+          gutter={12}
+          justify="end"
+          style={{ marginRight: 0, marginLeft: 0, width: "100%" }}
+        >
+          <Col>
+            <Button className="red" onClick={props.closeModal} key="cancel">
+              <Space>
+                <ButtonCancelWhiteIcon />
+                Отмена
+              </Space>
+            </Button>
+          </Col>
+          {buttonsKeyStatus
+            //@ts-ignore
+            .get(props.statusApplication.id)
+            ?.includes("save") ? (
+            <Col>
+              <Button
+                className="green"
+                key="save"
+                onClick={() =>
+                  props.applyParameters(StatusApplication.formation)
+                }
+              >
+                <Space>
+                  <CheckCircleOutlined />
+                  Записать и закрыть
+                </Space>
+              </Button>
+            </Col>
+          ) : (
+            ""
+          )}
+          {buttonsKeyStatus
+            //@ts-ignore
+            .get(props.statusApplication.id)
+            ?.includes("formation") ? (
+            <Col>
+              <Button
+                className="primary"
+                key="formation"
+                onClick={() => props.applyParameters(StatusApplication.formed)}
+              >
+                <Space>
+                  <CheckCircleOutlined />
+                  Сформировать заявку
+                </Space>
+              </Button>
+            </Col>
+          ) : (
+            ""
+          )}
+          {buttonsKeyStatus
+            //@ts-ignore
+            .get(props.statusApplication.id)
+            ?.includes("cancelFormation") ? (
+            <Col>
+              <Button
+                key="cancelFormation"
+                className="primary"
+                onClick={(e) => {
+                  props.cancelFormationClick();
+                }}
+              >
+                <Space>
+                  <CloseOutlined />
+                  Отменить формирование заявки
+                </Space>
+              </Button>
+            </Col>
+          ) : (
+            ""
+          )}
+          {buttonsKeyStatus
+            //@ts-ignore
+            .get(props.statusApplication.id)
+            ?.includes("sendToApprove") ? (
+            <Col>
+              <Popconfirm
+                title="Дальнейшее изменение заявки будет невозможно. Продолжить?"
+                onConfirm={() => props.sendToApproveClick()}
+                // okText="Yes"
+              >
+                <Button key="sendToApprove" className="primary">
+                  <Space>
+                    <SendOutlined />
+                    Отправить на согласование
+                  </Space>
+                </Button>
+              </Popconfirm>
+            </Col>
+          ) : (
+            ""
+          )}
+          {buttonsKeyStatus
+            //@ts-ignore
+            .get(props.statusApplication.id)
+            ?.includes("reApprove") ? (
+            <Col>
+              <Popconfirm
+                title="Отправить заявку на пересогласование?"
+                onConfirm={() => props.reApproveClick()}
+                // okText="Yes"
+              >
+                <Button key="reApprove" className="primary">
+                  <Space>
+                    <ReloadOutlined />
+                    Пересогласовать
+                  </Space>
+                </Button>
+              </Popconfirm>
+            </Col>
+          ) : (
+            ""
+          )}
+        </Row>
       }
     >
       <Spin spinning={props.loading} delay={300}>
@@ -177,7 +353,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
           size="small"
           initialValues={{
             format: props.formats[0]?.value,
-            status: StatusApplicationText.formation,
+            // status: StatusApplicationText.formation,
           }}
         >
           <Form.Item
@@ -188,12 +364,6 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
           >
             <Radio.Group options={props.formats} optionType="button" />
           </Form.Item>
-          {/* <Form.Item
-                        label="Прайс-лист"
-                        labelCol={{ span: 10 }}
-                    >
-                        <Input value={props.waresGroup} readOnly/>
-                    </Form.Item> */}
           <Form.Item
             name="dateFrom"
             label="Применить с"
@@ -214,93 +384,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
             label="Статус заявки"
             labelCol={{ span: 13 }}
           >
-            <Input readOnly />
-          </Form.Item>
-          {/* <Form.Item>
-            <Button
-              // className="primary"
-              key="history"
-              onClick={() => props.historyClick()}
-            >
-              <Space>
-                <HistoryOutlined />
-                История изменения цены
-              </Space>
-            </Button>
-          </Form.Item> */}
-          <Form.Item>
-            <Button key="load">
-              <Upload
-                accept={excelMimeTypes.toString()}
-                customRequest={props.uploadExcel}
-                beforeUpload={props.beforeUpload}
-                onChange={props.onChangeUpload}
-                showUploadList={false}
-              >
-                <Space>
-                  <ExcelIcon
-                    style={{ verticalAlign: "text-bottom", height: 17 }}
-                  />
-                  Загрузить
-                </Space>
-              </Upload>
-            </Button>
-          </Form.Item>
-          <Form.Item>
-            <Button
-              key="download"
-              onClick={(e) => {
-                props.handleClickDownloadExcel();
-              }}
-            >
-            <Space>
-              <ExcelIcon
-                    style={{ verticalAlign: "text-bottom", height: 17 }} />
-              Выгрузить
-            </Space>
-              
-            </Button>
-            
-            <Button
-              key="ref"
-              hidden={true}
-              download
-              href="# top"
-              id="applicationDownloadExcel"
-            ></Button>
-          </Form.Item>
-          <Form.Item>
-            <Button
-              key="cancelFormation"
-              onClick={(e) => {
-                props.cancelFormationClick();
-              }}
-            >
-              Отменить формирование заявки            
-            </Button>
-          </Form.Item>
-          <Form.Item>
-            <Button
-              key="sendToApprove"
-              onClick={(e) => {
-                props.sendToApproveClick();
-              }}
-            >
-            <Space>
-              <SendOutlined />
-              Отправить на согласование
-            </Space>              
-            </Button>
-          </Form.Item>
-          <Form.Item>
-            <Button
-              key="reApprove"
-              onClick={(e) => {
-                props.reApproveClick();
-              }}
-            >
-              Пересогласовать          
-            </Button>
+            {props.statusApplication.value}
           </Form.Item>
           <ConfigProvider locale={ruRU}>
             <Table
@@ -326,8 +410,9 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                   //   props.rowOnClick(record);
                   // },
                   onDoubleClick: (event) => {
-                    //@ts-ignore
-                    if (!event.target.classList.contains("comment") ||
+                    if (
+                      //@ts-ignore
+                      !event.target.classList.contains("comment") ||
                       rowIndex === undefined
                     )
                       return false;

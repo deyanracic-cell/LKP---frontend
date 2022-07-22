@@ -1,788 +1,1007 @@
-import React, { useState, useEffect, useCallback, Fragment} from 'react'
-import { useDispatch, useSelector } from 'react-redux'
-import { IRootState } from 'redux/reducers/state'
-import { useFetch } from 'hooks'
-import { ADD_PRICE_CHANGE_APPLICATION, APPLICATION_CANCEL_FORMATION, APPLICATION_GET, APPLICATION_RE_APPROVE, APPLICATION_SEND_TO_APPROVE, EXCEL_APPLICATION_DOWNLOAD, EXCEL_UPLOAD, FORMATS_GET, WARES_LIST_GET, WARES_PRICE_HISTORY} from 'modules/endpoints'
-import { checkFetchResponse, openNotification } from 'modules/common'
-import moment from 'moment'
-import { ApplicationComponent } from 'components/services/priceChange/application'
-import { IApplicationApi, IApprovalApi, IChangeWaresPriceApi, IHistoryWaresLists, IPriceChangeApplicationDataAddApi, IRegionPriceWaresApi, IRegionsPriceApi, IValue, IWaresLists, IWaresListsApi, UploadCustomRequestType } from 'types'
-import { priceChangeActions } from 'redux/actions'
-import { CheckboxOptionType, Form, InputNumber } from 'antd'
-import { noWrapTitle } from 'modules/utils'
-import { CommentComponent } from 'components/services/priceChange/application/comment'
-import { HistoryComponent } from 'components/services/priceChange/application/history'
-import { downloadExcel, excelMimeTypes, fileToBase64 } from 'containers/main/excel'
-import { ReactComponent as ButtonDeleteIcon } from 'icons/delete.svg'
-import { CheckOutlined} from '@ant-design/icons'
+import React, { useState, useEffect, useCallback, Fragment } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { IRootState } from "redux/reducers/state";
+import { useFetch } from "hooks";
+import {
+  ADD_PRICE_CHANGE_APPLICATION,
+  APPLICATION_CANCEL_FORMATION,
+  APPLICATION_GET,
+  APPLICATION_RE_APPROVE,
+  APPLICATION_SEND_TO_APPROVE,
+  EXCEL_APPLICATION_DOWNLOAD,
+  EXCEL_UPLOAD,
+  FORMATS_GET,
+  WARES_LIST_GET,
+  WARES_PRICE_HISTORY,
+} from "modules/endpoints";
+import { checkFetchResponse, openNotification } from "modules/common";
+import moment from "moment";
+import { ApplicationComponent } from "components/services/priceChange/application";
+import {
+  IApplicationApi,
+  IApprovalApi,
+  IChangeWaresPriceApi,
+  IHistoryWaresLists,
+  IPriceChangeApplicationDataAddApi,
+  IRegionPriceWaresApi,
+  IRegionsPriceApi,
+  IValue,
+  IWaresLists,
+  IWaresListsApi,
+  StatusApplication,
+  StatusApplicationText,
+  UploadCustomRequestType,
+} from "types";
+import { priceChangeActions } from "redux/actions";
+import { CheckboxOptionType, Form, InputNumber } from "antd";
+import { noWrapTitle } from "modules/utils";
+import { CommentComponent } from "components/services/priceChange/application/comment";
+import { HistoryComponent } from "components/services/priceChange/application/history";
+import {
+  downloadExcel,
+  excelMimeTypes,
+  fileToBase64,
+} from "containers/main/excel";
+import { ReactComponent as ButtonDeleteIcon } from "icons/delete.svg";
+import { CheckOutlined } from "@ant-design/icons";
 
 export const ApplicationContainer: React.FC = () => {
-    const dispatch = useDispatch()  
-    
-    const [form] = Form.useForm()
-    const [formComment] = Form.useForm()
-    const user = useSelector(
-        (state: IRootState) => state.user
-    )
-    const currentSupplier = useSelector(
-        (state: IRootState) => state.user.currentSupplier
-    )
-    const priceChangeState = useSelector(
-        (state: IRootState) => state.priceChange
-    )
-    const [loading, setLoading] = useState(false)
-    const [tableContent, setTableContent] = useState([] as IWaresLists[])
-    const [formats, setFormats] = useState([] as CheckboxOptionType[])
-    const [activeWares, setActiveWares] = useState(false)
-    const [regions, setRegions] = useState([] as IValue[])
-    const [approvalPositions, setApprovalPositions] = useState([] as string[])
-    const [editPriceRows, setEditPriceRows] = useState([] as string[])
-    const [visibleComment, setVisibleComment] = useState(false)
-    const [commentParams, setCommentParams] = useState({} as {rowIndex: number, regId: string})
-    // const [applicationWaresSelected, setApplicationWaresSelected] = useState('')
-    const [loadingHistory, setLoadingHistory] = useState(false)
-    const [visibleHistory, setVisibleHistory] = useState(false)
-    const [dataHistory, setDataHistory] = useState([] as IHistoryWaresLists[])
-    const [titleApplication, setTitleApplication] = useState('')
-    const [editWaresGroup, setEditWaresGroup] = useState('')
+  const dispatch = useDispatch();
 
+  const [form] = Form.useForm();
+  const [formComment] = Form.useForm();
+  const user = useSelector((state: IRootState) => state.user);
+  const currentSupplier = useSelector(
+    (state: IRootState) => state.user.currentSupplier
+  );
+  const priceChangeState = useSelector(
+    (state: IRootState) => state.priceChange
+  );
+  const [loading, setLoading] = useState(false);
+  const [tableContent, setTableContent] = useState([] as IWaresLists[]);
+  const [formats, setFormats] = useState([] as CheckboxOptionType[]);
+  const [activeWares, setActiveWares] = useState(false);
+  const [regions, setRegions] = useState([] as IValue[]);
+  const [approvalPositions, setApprovalPositions] = useState([] as string[]);
+  const [editPriceRows, setEditPriceRows] = useState([] as string[]);
+  const [visibleComment, setVisibleComment] = useState(false);
+  const [commentParams, setCommentParams] = useState(
+    {} as { rowIndex: number; regId: string }
+  );
+  // const [applicationWaresSelected, setApplicationWaresSelected] = useState('')
+  const [loadingHistory, setLoadingHistory] = useState(false);
+  const [visibleHistory, setVisibleHistory] = useState(false);
+  const [dataHistory, setDataHistory] = useState([] as IHistoryWaresLists[]);
+  const [titleApplication, setTitleApplication] = useState("");
+  const [editWaresGroup, setEditWaresGroup] = useState("");
+  const [statusApplication, setStatusApplication] = useState({
+    id: StatusApplication.formation,
+    value: StatusApplicationText.formation,
+  } as IValue);
 
-    const { 
-        response: waresListResponse, 
-        performFetch: waresListPerformFetch } =
-        useFetch(WARES_LIST_GET)  
+  const { response: waresListResponse, performFetch: waresListPerformFetch } =
+    useFetch(WARES_LIST_GET);
 
-    const { 
-        response: formatsResponse, 
-        performFetch: formatsPerformFetch } =
-        useFetch(FORMATS_GET)    
+  const { response: formatsResponse, performFetch: formatsPerformFetch } =
+    useFetch(FORMATS_GET);
 
-    const { 
-        response: addPriceChangeApplicationResponse, 
-        performFetch: addPriceChangeApplicationPerformFetch } =
-        useFetch(ADD_PRICE_CHANGE_APPLICATION) 
+  const {
+    response: addPriceChangeApplicationResponse,
+    performFetch: addPriceChangeApplicationPerformFetch,
+  } = useFetch(ADD_PRICE_CHANGE_APPLICATION);
 
-    const { 
-        response: waresPriceHistoryResponse, 
-        performFetch: waresPriceHistoryPerformFetch } =
-        useFetch(WARES_PRICE_HISTORY)
+  const {
+    response: waresPriceHistoryResponse,
+    performFetch: waresPriceHistoryPerformFetch,
+  } = useFetch(WARES_PRICE_HISTORY);
 
-    const { 
-        response: applicationResponse, 
-        performFetch: applicationPerformFetch } =
-        useFetch(APPLICATION_GET)    
+  const {
+    response: applicationResponse,
+    performFetch: applicationPerformFetch,
+  } = useFetch(APPLICATION_GET);
 
-    const { 
-        response: excelUploadResponse, 
-        performFetch: excelUploadPerformFetch } =
-        useFetch(EXCEL_UPLOAD) 
+  const {
+    response: excelUploadResponse,
+    performFetch: excelUploadPerformFetch,
+  } = useFetch(EXCEL_UPLOAD);
 
-    const {
-        response: excelApplicationDownloadResponse,
-        performFetch: excelApplicationDownloadPerformFetch,
-    } = useFetch(EXCEL_APPLICATION_DOWNLOAD);  
+  const {
+    response: excelApplicationDownloadResponse,
+    performFetch: excelApplicationDownloadPerformFetch,
+  } = useFetch(EXCEL_APPLICATION_DOWNLOAD);
 
-    const {
-        response: reApproveResponse,
-        performFetch: reApprovePerformFetch,
-    } = useFetch(APPLICATION_RE_APPROVE);  
+  const { response: reApproveResponse, performFetch: reApprovePerformFetch } =
+    useFetch(APPLICATION_RE_APPROVE);
 
-    const {
-        response: cancelFormationResponse,
-        performFetch: cancelFormationPerformFetch,
-    } = useFetch(APPLICATION_CANCEL_FORMATION); 
+  const {
+    response: cancelFormationResponse,
+    performFetch: cancelFormationPerformFetch,
+  } = useFetch(APPLICATION_CANCEL_FORMATION);
 
-    const {
-        response: sendToApproveResponse,
-        performFetch: sendToApprovePerformFetch,
-    } = useFetch(APPLICATION_SEND_TO_APPROVE); 
+  const {
+    response: sendToApproveResponse,
+    performFetch: sendToApprovePerformFetch,
+  } = useFetch(APPLICATION_SEND_TO_APPROVE);
 
-    useEffect(() => {
-        formatsPerformFetch()
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [])
-
-    useEffect(() => {
-        const checkResult = checkFetchResponse(formatsResponse)
-        if (checkResult.loading) return
-        if (checkResult.error) {
-            // setLoading(false)
-            openNotification(
-                'error',
-                'Ошибка получения списка товаров прайс-листа',
-                checkResult.message
-            )
-            return
-        }
-        if (checkResult.data === undefined) return
-        const data = (checkResult.data as IValue[]).map((i: IValue) => ({label: i.value, value: i.id}))
-        setFormats(data)
-        // setLoading(false)
+  useEffect(() => {
+    formatsPerformFetch();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [formatsResponse])
+  }, []);
 
-    function nameNewPriceCommon(id: string, regionId?: string){
-        return 'priceCommon_' + id + '_' +regionId
+  useEffect(() => {
+    const checkResult = checkFetchResponse(formatsResponse);
+    if (checkResult.loading) return;
+    if (checkResult.error) {
+      // setLoading(false)
+      openNotification(
+        "error",
+        "Ошибка получения списка товаров прайс-листа",
+        checkResult.message
+      );
+      return;
     }
-    const check = useCallback((prevValues:any, currentValues:any , record: IWaresLists, regionId?: string) => {
-       const name = nameNewPriceCommon(record.id, regionId)
-        return ( prevValues[name] || currentValues[name]) && prevValues[name] !== currentValues[name]
-    },[])
+    if (checkResult.data === undefined) return;
+    const data = (checkResult.data as IValue[]).map((i: IValue) => ({
+      label: i.value,
+      value: i.id,
+    }));
+    setFormats(data);
+    // setLoading(false)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [formatsResponse]);
 
-    const countPer = useCallback((record: IWaresLists, regionId?: string, price?: number) => {
-      const newPrice = form.getFieldValue(nameNewPriceCommon(record.id, regionId))
-      return newPrice && price ? Number(newPrice/price*100-100).toFixed(2) : '';
-    },[form]);
+  function nameNewPriceCommon(id: string, regionId?: string) {
+    return "priceCommon_" + id + "_" + regionId;
+  }
+  const check = useCallback(
+    (
+      prevValues: any,
+      currentValues: any,
+      record: IWaresLists,
+      regionId?: string
+    ) => {
+      const name = nameNewPriceCommon(record.id, regionId);
+      return (
+        (prevValues[name] || currentValues[name]) &&
+        prevValues[name] !== currentValues[name]
+      );
+    },
+    []
+  );
 
+  const countPer = useCallback(
+    (record: IWaresLists, regionId?: string, price?: number) => {
+      const newPrice = form.getFieldValue(
+        nameNewPriceCommon(record.id, regionId)
+      );
+      return newPrice && price
+        ? Number((newPrice / price) * 100 - 100).toFixed(2)
+        : "";
+    },
+    [form]
+  );
 
-    const onInputChange = useCallback((key:string, index: number, value: string | number, regionId: string)=> {
-        const newData = [...tableContent];
-        newData[index].regionsPrice.map((i: IRegionPriceWaresApi) => {
-            if (i.id === regionId){
-                //@ts-ignore
-                i[key] = value
-            }
-            return i            
-        })
-        setTableContent(newData);
-    },[ tableContent])
-
-
-    const onInputChangePrice = useCallback((index: number, value: string | number, regionId: string, recordId: string)=> {
-        onInputChange("newPrice", index, value, regionId)
-        const array =[...editPriceRows]
-        if(value){
-            if(!editPriceRows.includes(recordId)){
-                array.push(recordId)
-                setEditPriceRows(array)
-            }
+  const onInputChange = useCallback(
+    (key: string, index: number, value: string | number, regionId: string) => {
+      const newData = [...tableContent];
+      newData[index].regionsPrice.map((i: IRegionPriceWaresApi) => {
+        if (i.id === regionId) {
+          //@ts-ignore
+          i[key] = value;
         }
-        else{
-            setEditPriceRows(array.filter((i: string) => { return i !== recordId }))
+        return i;
+      });
+      setTableContent(newData);
+    },
+    [tableContent]
+  );
+
+  const onInputChangePrice = useCallback(
+    (
+      index: number,
+      value: string | number,
+      regionId: string,
+      recordId: string
+    ) => {
+      onInputChange("newPrice", index, value, regionId);
+      const array = [...editPriceRows];
+      if (value) {
+        if (!editPriceRows.includes(recordId)) {
+          array.push(recordId);
+          setEditPriceRows(array);
         }
-    },[editPriceRows, onInputChange])
+      } else {
+        setEditPriceRows(
+          array.filter((i: string) => {
+            return i !== recordId;
+          })
+        );
+      }
+    },
+    [editPriceRows, onInputChange]
+  );
 
-    const getColumnsAdd = useCallback((regions: IValue[], approvalPosition: string[]) => {
-        function recordRegionPrice(record: IWaresLists, regionId: string){
-            return record.regionsPrice.find((i: IRegionPriceWaresApi) => i.id === regionId)
-        }
+  const getColumnsAdd = useCallback(
+    (regions: IValue[], approvalPosition: string[]) => {
+      function recordRegionPrice(record: IWaresLists, regionId: string) {
+        return record.regionsPrice.find(
+          (i: IRegionPriceWaresApi) => i.id === regionId
+        );
+      }
 
-        return regions.map((r:IValue) => ({
-
-            title: r.value,
+      return regions.map((r: IValue) => ({
+        title: r.value,
+        children: [
+          {
+            title: noWrapTitle("Последние изменения"),
             children: [
-                {
-                    title: noWrapTitle('Последние изменения'),
-                    children: [
-                        {
-                            title: noWrapTitle('Цена (текущая)'),
-                            align: 'right',
-                            width: 120,
-                            render: (column: IWaresLists, record: IWaresLists, index: number) => {
-                                const price = recordRegionPrice(record, r.id)
-                                return price?.lastPrice
-                            }
-                        },
-                        {
-                            title: noWrapTitle('Дата'),
-                            // dataIndex: 'lastDateCommon',
-                            // key: 'lastDateCommon',
-                            align: 'left',
-                            width: 90,
-                            render: (column: IWaresLists, record: IWaresLists, index: number) => {
-                                const price = recordRegionPrice(record, r.id)
-                                return price?.lastDate ?  moment(price?.lastDate, moment.ISO_8601).format('DD.MM.YYYY') : ''
-                            }
-                        },
-
-                    ]
+              {
+                title: noWrapTitle("Цена (текущая)"),
+                align: "right",
+                width: 120,
+                render: (
+                  column: IWaresLists,
+                  record: IWaresLists,
+                  index: number
+                ) => {
+                  const price = recordRegionPrice(record, r.id);
+                  return price?.lastPrice;
                 },
-                {
-                    title: noWrapTitle('Новая цена'),
-                    align: 'right',
-                    width: 120,
-                    render: (column: IWaresLists,  record: IWaresLists, index: number) => {
-                        return <Form.Item name={nameNewPriceCommon(record.id, r.id)}>
-                            <InputNumber min="0" style={{width: '100%'}} onChange={(value: string)=>
-                                onInputChangePrice( index, value, r.id,  record.id)
-                                }/> 
-                        </Form.Item>
+              },
+              {
+                title: noWrapTitle("Дата"),
+                // dataIndex: 'lastDateCommon',
+                // key: 'lastDateCommon',
+                align: "left",
+                width: 90,
+                render: (
+                  column: IWaresLists,
+                  record: IWaresLists,
+                  index: number
+                ) => {
+                  const price = recordRegionPrice(record, r.id);
+                  return price?.lastDate
+                    ? moment(price?.lastDate, moment.ISO_8601).format(
+                        "DD.MM.YYYY"
+                      )
+                    : "";
+                },
+              },
+            ],
+          },
+          {
+            title: noWrapTitle("Новая цена"),
+            align: "right",
+            width: 120,
+            render: (
+              column: IWaresLists,
+              record: IWaresLists,
+              index: number
+            ) => {
+              return (
+                <Form.Item name={nameNewPriceCommon(record.id, r.id)}>
+                  <InputNumber
+                    min="0"
+                    style={{ width: "100%" }}
+                    onChange={(value: string) =>
+                      onInputChangePrice(index, value, r.id, record.id)
                     }
+                  />
+                </Form.Item>
+              );
+            },
+          },
+          {
+            title: noWrapTitle("Комментарий"),
+            // dataIndex: 'comment',
+            // key: 'comment',
+            align: "right",
+            width: 120,
+            className: "comment",
+            render: (
+              column: IWaresLists,
+              record: IWaresLists,
+              index: number
+            ) => {
+              const price = recordRegionPrice(record, r.id);
+              return <span data-region={r.id}>{price?.comment}</span>;
+            },
+          },
+          {
+            title: (
+              <span style={{ whiteSpace: "nowrap" }}>
+                Цена на <br /> начало года
+              </span>
+            ),
+            // dataIndex: 'yearPriceCommon',
+            // key: 'yearPriceCommon',
+            align: "right",
+            width: 95,
+            render: (
+              column: IWaresLists,
+              record: IWaresLists,
+              index: number
+            ) => {
+              const price = recordRegionPrice(record, r.id);
+              return price?.yearPrice;
+            },
+          },
+          {
+            title: noWrapTitle("Процент изменения цены"),
+            children: [
+              {
+                title: noWrapTitle("от текущей"),
+                dataIndex: "id",
+                key: "id",
+                align: "right",
+                width: 90,
+                render: (id: string, record: IWaresLists) => {
+                  return (
+                    <Form.Item
+                      shouldUpdate={(prevValues, currentValues) =>
+                        check(prevValues, currentValues, record, r.id)
+                      }
+                    >
+                      {() => {
+                        return countPer(
+                          record,
+                          r.id,
+                          record.regionsPrice.find(
+                            (i: IRegionPriceWaresApi) => i.id === r.id
+                          )?.lastPrice
+                        );
+                      }}
+                    </Form.Item>
+                  );
                 },
-                {
-                    title: noWrapTitle('Комментарий'),
-                    // dataIndex: 'comment',
-                    // key: 'comment',
-                    align: 'right',
-                    width: 120,
-                    className: 'comment',
-                    render: (column: IWaresLists, record: IWaresLists, index: number) => {
-                        const price = recordRegionPrice(record, r.id)
-                        return <span data-region={r.id}>{price?.comment}</span>
-                    }
+              },
+              {
+                title: noWrapTitle("от начала года"),
+                dataIndex: "newPerYear",
+                key: "newPerYear",
+                align: "right",
+                width: 110,
+                render: (id: string, record: IWaresLists) => {
+                  return (
+                    <Form.Item
+                      shouldUpdate={(prevValues, currentValues) =>
+                        check(prevValues, currentValues, record, r.id)
+                      }
+                    >
+                      {() => {
+                        return countPer(
+                          record,
+                          r.id,
+                          record.regionsPrice.find(
+                            (i: IRegionPriceWaresApi) => i.id === r.id
+                          )?.yearPrice
+                        );
+                      }}
+                    </Form.Item>
+                  );
                 },
-                {
-                    title: <span style={{whiteSpace: "nowrap"}}>Цена на <br/> начало года</span>,
-                    // dataIndex: 'yearPriceCommon',
-                    // key: 'yearPriceCommon',
-                    align: 'right',
-                    width: 95,
-                    render: (column: IWaresLists, record: IWaresLists, index: number) => {
-                        const price = recordRegionPrice(record, r.id)
-                        return price?.yearPrice
-                    }
-                },
-                {
-                    title: noWrapTitle('Процент изменения цены'),
-                    children: [
-                        {
-                            title: noWrapTitle('от текущей'),
-                            dataIndex: 'id',
-                            key: 'id',
-                            align: 'right',
-                            width: 90,
-                            render: (id: string, record: IWaresLists) => {
-                                return <Form.Item 
-                                shouldUpdate={(prevValues, currentValues)=> check(prevValues, currentValues, record, r.id)}>
-                                {() => {
-                                  return countPer(record, r.id, record.regionsPrice.find((i: IRegionPriceWaresApi) => i.id === r.id)?.lastPrice);
-                                }}
-                                </Form.Item>
-                            }
-                        },
-                        {
-                            title: noWrapTitle('от начала года'),
-                            dataIndex: 'newPerYear',
-                            key: 'newPerYear',
-                            align: 'right',
-                            width: 110,
-                            render: (id: string, record: IWaresLists) => {
-                                return <Form.Item 
-                                shouldUpdate={(prevValues, currentValues)=> check(prevValues, currentValues, record, r.id)}>
-                                {() => {
-                                  return countPer(record, r.id, record.regionsPrice.find((i: IRegionPriceWaresApi) => i.id === r.id)?.yearPrice);
-                                }}
-                                </Form.Item>
-                            }
-                        },
-                    ]
-                },
-                approvalPosition.length ? {
-                    title: "История согласования",
-                    children: approvalPosition.reduce((prev: any, curr: string)=>
-                        {
-                            return [...prev,
-                                {
-                                    title: curr,
-                                    align: 'right',
-                                    className: 'min-width',
-                                    // width: 120,
-                                    render: (column: IWaresLists, record: IWaresLists, index: number) => {
-                                        const price = recordRegionPrice(record, r.id)
-                                        const approval = price?.approval?.find((a: IApprovalApi) => a.position === curr)
-                                        return approval?.approval ? <CheckOutlined style={{color: 'green',}}/> : <ButtonDeleteIcon/>
-                                    }
-                                },
-                                {
-                                    title: 'Комментарий',
-                                    align: 'right',
-                                    className: 'min-width',
-                                    // width: 120,
-                                    render: (column: IWaresLists, record: IWaresLists, index: number) => {
-                                        const price = recordRegionPrice(record, r.id)
-                                        const approval = price?.approval?.find((a: IApprovalApi) => a.position === curr)
-                                        return approval?.comment
-                                    }
-                                }
-                        ]
-                        }
-                    ,[])
-
-                } : {}
-
-            ]
-        }))
-
-    }, [check, countPer, onInputChangePrice])
-
-
-    const getTableContent = useCallback((data: IWaresListsApi[]) => {
-        const tableContent: IWaresLists[] = []
-        const regionId: string[] = []
-        const positions: string[] = []
-        const regions: IValue[] = []
-        const changedWaresId: string[] = []
-        const changedWaresPrice: {id: string, regId: string, price: number}[]= []
-
-        data.forEach((i: IWaresListsApi) =>  {
-            i.regionsPrice.forEach((r: IRegionPriceWaresApi)=> {
-                if (!regionId.includes(r.id)){
-                    regionId.push(r.id)  
-                    regions.push({id: r.id, value: r.value})  
-                }
-                if (r.approval){
-                r.approval?.forEach((a: IApprovalApi) => {
-                    if (!positions.includes(a.position)){
-                        positions.push(a.position)   
-                    }                    
-                })}
-                if (i.changed && r.newPrice){
-                    changedWaresPrice.push({id: i.id, regId: r.id, price: r.newPrice})
-                }
-            })
-            tableContent.push({
-                id: i.id,
-                activity: i.activity,
-                name: i.name,
-                code: i.code,
-                producer: i.producer,
-                regionsPrice: i.regionsPrice,
-            })
-            if (i.changed){
-                changedWaresId.push(i.id)
-            }
-        })
-        return {tableContent: tableContent, regions: regions, changedWaresId: changedWaresId, changedWaresPrice: changedWaresPrice, approvalPositions: positions}
-    }, [])
-
-    useEffect(() => {
-        if(priceChangeState.viewApplicationAdd){
-            setLoading(true)
-            if (priceChangeState.editApplicationId){
-                applicationPerformFetch({parameters: {applicationId: priceChangeState.editApplicationId}, query:{ activity: activeWares}})
-            }
-            else{
-                waresListPerformFetch({parameters: {supplierId: currentSupplier.id, waresGroup: priceChangeState.waresGroup}, query:{ activity: activeWares}})
-            }
-        }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-        
-    }, [currentSupplier, priceChangeState.viewApplicationAdd, priceChangeState.waresGroup, waresListPerformFetch, activeWares, priceChangeState.editApplicationId, applicationPerformFetch])
-
-    useEffect(() => {
-        const checkResult = checkFetchResponse(waresListResponse)
-        if (checkResult.loading) return
-        if (checkResult.error) {
-            setLoading(false)
-            openNotification(
-                'error',
-                'Ошибка получения списка товаров прайс-листа',
-                checkResult.message
-            )
-            return
-        }
-        if (checkResult.data === undefined) return
-        const data = getTableContent(checkResult.data as IWaresListsApi[])
-        setTitleApplication('Заявка на изменение цен прайса '+ (priceChangeState.waresGroup ? priceChangeState.waresGroup.value : ''))
-        setEditPriceRows([])
-        setTableContent(data.tableContent)
-        setRegions(data.regions)
-        setEditWaresGroup(priceChangeState.waresGroup ? priceChangeState.waresGroup.id : '')
-        setLoading(false)
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [waresListResponse])
-
-    useEffect(() => {
-        const checkResult = checkFetchResponse(applicationResponse)
-        if (checkResult.loading) return
-        if (checkResult.error) {
-            setLoading(false)
-            openNotification(
-                'error',
-                'Ошибка получения информации по заявке',
-                checkResult.message
-            )
-            return
-        }
-        if (checkResult.data === undefined) return
-        const result = checkResult.data as IApplicationApi
-        form.setFieldsValue({
-            format: result.format.id,
-            dateFrom: result.dateFrom ? moment(result.dateFrom, moment.ISO_8601) : '',
-            status: result.status.value,
-            comment: result.comment,
-            // ...newPrice
-        })
-        updateWaresTablePrice(result.waresList)
-        setTitleApplication('Заявка №' + result.number + ' на изменение цен прайса ' + result.waresGroup.value)
-        setEditWaresGroup(result.waresGroup.id)
-        setLoading(false)
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [applicationResponse])
-
-
-    const closeModal = useCallback(()=> {
-        dispatch(priceChangeActions.setViewApplicationAdd(false))
-        setTableContent([])
-        setRegions([])
-        setApprovalPositions([])
-        setEditPriceRows([])
-        setEditWaresGroup('')
-        form.resetFields()
-    }, [dispatch, form])
-
-    const applyParameters = useCallback(async (status: string) => {
-        try {
-            setLoading(true)
-            const values = await form.validateFields()
-            if(!editPriceRows.length){
-                openNotification(
-                    'error',
-                    'Ошибка при сохранении заявки',
-                    'Нет данных для изменения'
-                )
-                setLoading(false)
-                return false
-
-            }
-            
-            const changeWaresPrice: IChangeWaresPriceApi[] = []
-            tableContent.forEach((record: IWaresLists)=>{
-                if (editPriceRows.includes(record.id)){
-                    const regionsPrice: IRegionsPriceApi[] =[]
-                    record.regionsPrice.forEach((p: IRegionPriceWaresApi) => {                            
-                        if ( p.newPrice) 
-                        regionsPrice.push({regionId: p.id, newPrice: p.newPrice, comment: p.comment } as IRegionsPriceApi)
-                    })
-                    changeWaresPrice.push({
-                        id: record.id,
-                        regionsPrice: regionsPrice
-                    })
-            }})
-
-            const requestData: IPriceChangeApplicationDataAddApi = {
-                format: values.format,
-                comment: values.comment,
-                waresGroup: editWaresGroup,
-                dateFrom: values.dateFrom.format('YYYY-MM-DD'),
-                changeWaresPrice: changeWaresPrice,
-                supplierId: currentSupplier.id,
-                status: status,
-                applicationId: priceChangeState.editApplicationId 
-            }
-
-            addPriceChangeApplicationPerformFetch({
-                data: requestData,
-            })
-        } catch (error: any) {
-            setLoading(false)
-            if (error && 'message' in error)
-                openNotification(
-                    'error',
-                    'Ошибка при сохранении заявки',
-                    error.message
-                )
-        }
-    },[addPriceChangeApplicationPerformFetch, currentSupplier.id, editPriceRows, editWaresGroup, form, priceChangeState.editApplicationId, tableContent])
-
-    const closeModalComment = useCallback(()=> {
-        setVisibleComment(false)
-        setCommentParams({} as {rowIndex: number, regId: string})
-        formComment.resetFields()
-    }, [formComment])
-
-    const applyParametersComment = useCallback(async()=> {
-        const values = await formComment.validateFields()
-        onInputChange("comment",  commentParams.rowIndex, values.comment, commentParams.regId)
-        closeModalComment()
-    }, [closeModalComment, commentParams.regId, commentParams.rowIndex, formComment, onInputChange])
-
-    const openCommentModal = useCallback((rowIndex: number , regId: string, text:string)=> {
-        formComment.setFieldsValue({comment: text})
-        setCommentParams({rowIndex:rowIndex, regId:regId})
-        setVisibleComment(true)
-    }, [formComment])
-
-    // const rowOnClick = useCallback((record: IWaresLists)=> {
-    //     setApplicationWaresSelected(record.id)
-    // }, [])
-
-    const historyClick = useCallback((record: IWaresLists)=> {
-        // if (!applicationWaresSelected){
-        //     openNotification(
-        //         'error',
-        //         'Ошибка',
-        //         'Не выбрана номенклатура'
-        //     )
-        //     return false            
-        // }
-        setVisibleHistory(true)
-        setLoadingHistory(true)
-        waresPriceHistoryPerformFetch({parameters: {supplierId: currentSupplier.id, wares: record.id}})
-    }, [currentSupplier.id, waresPriceHistoryPerformFetch])
-    
-    useEffect(() => {
-        const checkResult = checkFetchResponse(waresPriceHistoryResponse)
-        if (checkResult.loading) return
-        if (checkResult.error) {
-            setLoadingHistory(false)
-            openNotification(
-                'error',
-                'Ошибка получения истории изменения цены',
-                checkResult.message
-            )
-            return
-        }
-        if (checkResult.data === undefined) return
-        setDataHistory((checkResult.data as IHistoryWaresLists[]).map((i: IHistoryWaresLists) => ( {
-                id: i.id,
-                period: i.period ?  moment(i.period, moment.ISO_8601).format('DD.MM.YYYY') : '',
-                waresgroup: i.waresgroup,
-                wares: i.wares,
-                region: i.region,
-                percent: i.percent,
-                price: i.price,
-        })))
-        setLoadingHistory(false)
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [waresPriceHistoryResponse])
-
-    const closeModalHistory = useCallback(()=> {
-        setVisibleHistory(false)
-    }, [])
-
-    useEffect(() => {
-        const checkResult = checkFetchResponse(addPriceChangeApplicationResponse)
-        if (checkResult.loading) return
-        if (checkResult.error) {
-            setLoading(false)
-            openNotification(
-                'error',
-                'Ошибка при сохранении заявки',
-                checkResult.message
-            )
-            return
-        }
-        if (checkResult.data === undefined) return
-        closeModal()        
-        dispatch(priceChangeActions.reLoadApplications(true))
-        setLoading(false)
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [addPriceChangeApplicationResponse])
-
-    const beforeUpload = (file: any) => {
-        const isExcel = excelMimeTypes.find((item: string) => item === file.type)
-        if (isExcel === undefined) {
-            openNotification(
-                'error',
-                'Ошибка',
-                'Указан некорректный формат файла.'
-            )
-        }
-        return isExcel
-    }
-
-    const onChangeUpload = (info: any) => {
-        info.fileList.length = 0
-    }
-
-
-    const uploadExcel = async (options: UploadCustomRequestType) => {
-        const { file } = options
-        await fileToBase64(file)
-            .then(async (fileBase64: string | unknown) => {
-                if (typeof fileBase64 !== 'string') return
-                const k = 'base64,'
-                const i = fileBase64.indexOf(k)
-                if (i === -1) return
-                setLoading(true)
-                excelUploadPerformFetch({
-                    parameters: {
-                        supplierId: currentSupplier.id,
-                        waresGroup: editWaresGroup
+              },
+            ],
+          },
+          approvalPosition.length
+            ? {
+                title: "История согласования",
+                children: approvalPosition.reduce((prev: any, curr: string) => {
+                  return [
+                    ...prev,
+                    {
+                      title: curr,
+                      align: "right",
+                      className: "min-width",
+                      // width: 120,
+                      render: (
+                        column: IWaresLists,
+                        record: IWaresLists,
+                        index: number
+                      ) => {
+                        const price = recordRegionPrice(record, r.id);
+                        const approval = price?.approval?.find(
+                          (a: IApprovalApi) => a.position === curr
+                        );
+                        return approval?.approval ? (
+                          <CheckOutlined style={{ color: "green" }} />
+                        ) : (
+                          <ButtonDeleteIcon />
+                        );
+                      },
                     },
-                    query: {
-                        data: fileBase64.slice(i + k.length),
-                        applicationId: priceChangeState.editApplicationId,
-                    }
-                })
-            })
-            .catch((e) => {
-                setLoading(false)
-                openNotification('error', 'Ошибка', e)
-            })
-    }
-    const updateWaresTablePrice = useCallback((result: IWaresListsApi[] )=> {
-        const data = getTableContent(result)
-        const newPrice= data.changedWaresPrice.reduce((a, v) => ({ ...a, [nameNewPriceCommon(v.id, v.regId)]: v.price}), {}) 
-        form.setFieldsValue({
-            ...newPrice
-        })
-        setEditPriceRows(data.changedWaresId)
-        setTableContent(data.tableContent)
-        setRegions(data.regions)
-        setApprovalPositions(data.approvalPositions)
-    }, [form, getTableContent])
+                    {
+                      title: "Комментарий",
+                      align: "right",
+                      className: "min-width",
+                      // width: 120,
+                      render: (
+                        column: IWaresLists,
+                        record: IWaresLists,
+                        index: number
+                      ) => {
+                        const price = recordRegionPrice(record, r.id);
+                        const approval = price?.approval?.find(
+                          (a: IApprovalApi) => a.position === curr
+                        );
+                        return approval?.comment;
+                      },
+                    },
+                  ];
+                }, []),
+              }
+            : {},
+        ],
+      }));
+    },
+    [check, countPer, onInputChangePrice]
+  );
 
-    useEffect(() => {
-        const checkResult = checkFetchResponse(excelUploadResponse)
-        if (checkResult.loading) return
-        if (checkResult.error) {
-            setLoading(false)
-            openNotification('error', 'Ошибка', checkResult.message)
-            return
+  const getTableContent = useCallback((data: IWaresListsApi[]) => {
+    const tableContent: IWaresLists[] = [];
+    const regionId: string[] = [];
+    const positions: string[] = [];
+    const regions: IValue[] = [];
+    const changedWaresId: string[] = [];
+    const changedWaresPrice: { id: string; regId: string; price: number }[] =
+      [];
+
+    data.forEach((i: IWaresListsApi) => {
+      i.regionsPrice.forEach((r: IRegionPriceWaresApi) => {
+        if (!regionId.includes(r.id)) {
+          regionId.push(r.id);
+          regions.push({ id: r.id, value: r.value });
         }
-        if (checkResult.data === undefined) return
-        const result = checkResult.data as IWaresListsApi[]
-        updateWaresTablePrice(result)
-        openNotification('success', 'Готово', 'Файл загружен')
-        setLoading(false)
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [excelUploadResponse])
+        if (r.approval) {
+          r.approval?.forEach((a: IApprovalApi) => {
+            if (!positions.includes(a.position)) {
+              positions.push(a.position);
+            }
+          });
+        }
+        if (i.changed && r.newPrice) {
+          changedWaresPrice.push({ id: i.id, regId: r.id, price: r.newPrice });
+        }
+      });
+      tableContent.push({
+        id: i.id,
+        activity: i.activity,
+        name: i.name,
+        code: i.code,
+        producer: i.producer,
+        regionsPrice: i.regionsPrice,
+      });
+      if (i.changed) {
+        changedWaresId.push(i.id);
+      }
+    });
+    return {
+      tableContent: tableContent,
+      regions: regions,
+      changedWaresId: changedWaresId,
+      changedWaresPrice: changedWaresPrice,
+      approvalPositions: positions,
+    };
+  }, []);
 
-    const handleClickDownloadExcel = useCallback(()=>{
-        setLoading(true)
-        excelApplicationDownloadPerformFetch({
+  useEffect(() => {
+    if (priceChangeState.viewApplicationAdd) {
+      setLoading(true);
+      if (priceChangeState.editApplicationId) {
+        applicationPerformFetch({
+          parameters: { applicationId: priceChangeState.editApplicationId },
+          query: { activity: activeWares },
+        });
+      } else {
+        waresListPerformFetch({
           parameters: {
+            supplierId: currentSupplier.id,
+            waresGroup: priceChangeState.waresGroup,
+          },
+          query: { activity: activeWares },
+        });
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    currentSupplier,
+    priceChangeState.viewApplicationAdd,
+    priceChangeState.waresGroup,
+    waresListPerformFetch,
+    activeWares,
+    priceChangeState.editApplicationId,
+    applicationPerformFetch,
+  ]);
+
+  useEffect(() => {
+    const checkResult = checkFetchResponse(waresListResponse);
+    if (checkResult.loading) return;
+    if (checkResult.error) {
+      setLoading(false);
+      openNotification(
+        "error",
+        "Ошибка получения списка товаров прайс-листа",
+        checkResult.message
+      );
+      return;
+    }
+    if (checkResult.data === undefined) return;
+    const data = getTableContent(checkResult.data as IWaresListsApi[]);
+    setTitleApplication(
+      "Заявка на изменение цен прайса " +
+        (priceChangeState.waresGroup ? priceChangeState.waresGroup.value : "")
+    );
+    setEditPriceRows([]);
+    setTableContent(data.tableContent);
+    setRegions(data.regions);
+    setEditWaresGroup(
+      priceChangeState.waresGroup ? priceChangeState.waresGroup.id : ""
+    );
+    setLoading(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [waresListResponse]);
+
+  useEffect(() => {
+    const checkResult = checkFetchResponse(applicationResponse);
+    if (checkResult.loading) return;
+    if (checkResult.error) {
+      setLoading(false);
+      openNotification(
+        "error",
+        "Ошибка получения информации по заявке",
+        checkResult.message
+      );
+      return;
+    }
+    if (checkResult.data === undefined) return;
+    const result = checkResult.data as IApplicationApi;
+    form.setFieldsValue({
+      format: result.format.id,
+      dateFrom: result.dateFrom ? moment(result.dateFrom, moment.ISO_8601) : "",
+      status: result.status.value,
+      // comment: result.comment,
+      // ...newPrice
+    });
+    updateWaresTablePrice(result.waresList);
+    setTitleApplication(
+      "Заявка №" +
+        result.number +
+        " на изменение цен прайса " +
+        result.waresGroup.value
+    );
+    setEditWaresGroup(result.waresGroup.id);
+    setStatusApplication(result.status);
+    setLoading(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [applicationResponse]);
+
+  const closeModal = useCallback(() => {
+    dispatch(priceChangeActions.setViewApplicationAdd(false));
+    setTableContent([]);
+    setRegions([]);
+    setApprovalPositions([]);
+    setEditPriceRows([]);
+    setEditWaresGroup("");
+    setStatusApplication({
+      id: StatusApplication.formation,
+      value: StatusApplicationText.formation,
+    } as IValue);
+    form.resetFields();
+  }, [dispatch, form]);
+
+  const applyParameters = useCallback(
+    async (status: string) => {
+      try {
+        setLoading(true);
+        const values = await form.validateFields();
+        if (!editPriceRows.length) {
+          openNotification(
+            "error",
+            "Ошибка при сохранении заявки",
+            "Нет данных для изменения"
+          );
+          setLoading(false);
+          return false;
+        }
+
+        const changeWaresPrice: IChangeWaresPriceApi[] = [];
+        tableContent.forEach((record: IWaresLists) => {
+          if (editPriceRows.includes(record.id)) {
+            const regionsPrice: IRegionsPriceApi[] = [];
+            record.regionsPrice.forEach((p: IRegionPriceWaresApi) => {
+              if (p.newPrice)
+                regionsPrice.push({
+                  regionId: p.id,
+                  newPrice: p.newPrice,
+                  comment: p.comment,
+                } as IRegionsPriceApi);
+            });
+            changeWaresPrice.push({
+              id: record.id,
+              regionsPrice: regionsPrice,
+            });
+          }
+        });
+
+        const requestData: IPriceChangeApplicationDataAddApi = {
+          format: values.format,
+          comment: values.comment,
+          waresGroup: editWaresGroup,
+          dateFrom: values.dateFrom.format("YYYY-MM-DD"),
+          changeWaresPrice: changeWaresPrice,
+          supplierId: currentSupplier.id,
+          status: status,
+          applicationId: priceChangeState.editApplicationId,
+        };
+
+        addPriceChangeApplicationPerformFetch({
+          data: requestData,
+        });
+      } catch (error: any) {
+        setLoading(false);
+        if (error && "message" in error)
+          openNotification(
+            "error",
+            "Ошибка при сохранении заявки",
+            error.message
+          );
+      }
+    },
+    [
+      addPriceChangeApplicationPerformFetch,
+      currentSupplier.id,
+      editPriceRows,
+      editWaresGroup,
+      form,
+      priceChangeState.editApplicationId,
+      tableContent,
+    ]
+  );
+
+  const closeModalComment = useCallback(() => {
+    setVisibleComment(false);
+    setCommentParams({} as { rowIndex: number; regId: string });
+    formComment.resetFields();
+  }, [formComment]);
+
+  const applyParametersComment = useCallback(async () => {
+    const values = await formComment.validateFields();
+    onInputChange(
+      "comment",
+      commentParams.rowIndex,
+      values.comment,
+      commentParams.regId
+    );
+    closeModalComment();
+  }, [
+    closeModalComment,
+    commentParams.regId,
+    commentParams.rowIndex,
+    formComment,
+    onInputChange,
+  ]);
+
+  const openCommentModal = useCallback(
+    (rowIndex: number, regId: string, text: string) => {
+      formComment.setFieldsValue({ comment: text });
+      setCommentParams({ rowIndex: rowIndex, regId: regId });
+      setVisibleComment(true);
+    },
+    [formComment]
+  );
+
+  // const rowOnClick = useCallback((record: IWaresLists)=> {
+  //     setApplicationWaresSelected(record.id)
+  // }, [])
+
+  const historyClick = useCallback(
+    (record: IWaresLists) => {
+      // if (!applicationWaresSelected){
+      //     openNotification(
+      //         'error',
+      //         'Ошибка',
+      //         'Не выбрана номенклатура'
+      //     )
+      //     return false
+      // }
+      setVisibleHistory(true);
+      setLoadingHistory(true);
+      waresPriceHistoryPerformFetch({
+        parameters: { supplierId: currentSupplier.id, wares: record.id },
+      });
+    },
+    [currentSupplier.id, waresPriceHistoryPerformFetch]
+  );
+
+  useEffect(() => {
+    const checkResult = checkFetchResponse(waresPriceHistoryResponse);
+    if (checkResult.loading) return;
+    if (checkResult.error) {
+      setLoadingHistory(false);
+      openNotification(
+        "error",
+        "Ошибка получения истории изменения цены",
+        checkResult.message
+      );
+      return;
+    }
+    if (checkResult.data === undefined) return;
+    setDataHistory(
+      (checkResult.data as IHistoryWaresLists[]).map(
+        (i: IHistoryWaresLists) => ({
+          id: i.id,
+          period: i.period
+            ? moment(i.period, moment.ISO_8601).format("DD.MM.YYYY")
+            : "",
+          waresgroup: i.waresgroup,
+          wares: i.wares,
+          region: i.region,
+          percent: i.percent,
+          price: i.price,
+        })
+      )
+    );
+    setLoadingHistory(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [waresPriceHistoryResponse]);
+
+  const closeModalHistory = useCallback(() => {
+    setVisibleHistory(false);
+  }, []);
+
+  useEffect(() => {
+    const checkResult = checkFetchResponse(addPriceChangeApplicationResponse);
+    if (checkResult.loading) return;
+    if (checkResult.error) {
+      setLoading(false);
+      openNotification(
+        "error",
+        "Ошибка при сохранении заявки",
+        checkResult.message
+      );
+      return;
+    }
+    if (checkResult.data === undefined) return;
+    closeModal();
+    dispatch(priceChangeActions.reLoadApplications(true));
+    setLoading(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [addPriceChangeApplicationResponse]);
+
+  const beforeUpload = (file: any) => {
+    const isExcel = excelMimeTypes.find((item: string) => item === file.type);
+    if (isExcel === undefined) {
+      openNotification("error", "Ошибка", "Указан некорректный формат файла.");
+    }
+    return isExcel;
+  };
+
+  const onChangeUpload = (info: any) => {
+    info.fileList.length = 0;
+  };
+
+  const uploadExcel = async (options: UploadCustomRequestType) => {
+    const { file } = options;
+    await fileToBase64(file)
+      .then(async (fileBase64: string | unknown) => {
+        if (typeof fileBase64 !== "string") return;
+        const k = "base64,";
+        const i = fileBase64.indexOf(k);
+        if (i === -1) return;
+        setLoading(true);
+        excelUploadPerformFetch({
+          parameters: {
+            supplierId: currentSupplier.id,
+            waresGroup: editWaresGroup,
+          },
+          query: {
+            data: fileBase64.slice(i + k.length),
             applicationId: priceChangeState.editApplicationId,
           },
         });
-      
-
-    },[excelApplicationDownloadPerformFetch, priceChangeState.editApplicationId])
-
-    useEffect(() => {
-      const checkResult = checkFetchResponse(excelApplicationDownloadResponse);
-      if (checkResult.loading) return;
-      if (checkResult.error) {
-        setLoading(false)
-        openNotification("error", "Ошибка", checkResult.message);
-        return;
-      }
-      if (checkResult.data === undefined) return;
-      downloadExcel(
-        checkResult.data,
-        `Заявка на изменение цен прайса_${currentSupplier.value}.xlsx`,
-        "applicationDownloadExcel",
-        ()=>setLoading(false)
-  
+      })
+      .catch((e) => {
+        setLoading(false);
+        openNotification("error", "Ошибка", e);
+      });
+  };
+  const updateWaresTablePrice = useCallback(
+    (result: IWaresListsApi[]) => {
+      const data = getTableContent(result);
+      const newPrice = data.changedWaresPrice.reduce(
+        (a, v) => ({ ...a, [nameNewPriceCommon(v.id, v.regId)]: v.price }),
+        {}
       );
-      // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [excelApplicationDownloadResponse]);
-    
+      form.setFieldsValue({
+        ...newPrice,
+      });
+      setEditPriceRows(data.changedWaresId);
+      setTableContent(data.tableContent);
+      setRegions(data.regions);
+      setApprovalPositions(data.approvalPositions);
+    },
+    [form, getTableContent]
+  );
 
-    const reApproveClick = useCallback(()=>{
-        setLoading(true)
-        reApprovePerformFetch({
-          parameters: {
-            applicationId: priceChangeState.editApplicationId,
-            userUuid: user.uuid
-          },
-        });    
-    },[priceChangeState.editApplicationId, reApprovePerformFetch, user.uuid])
+  useEffect(() => {
+    const checkResult = checkFetchResponse(excelUploadResponse);
+    if (checkResult.loading) return;
+    if (checkResult.error) {
+      setLoading(false);
+      openNotification("error", "Ошибка", checkResult.message);
+      return;
+    }
+    if (checkResult.data === undefined) return;
+    const result = checkResult.data as IWaresListsApi[];
+    updateWaresTablePrice(result);
+    openNotification("success", "Готово", "Файл загружен");
+    setLoading(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [excelUploadResponse]);
 
-    useEffect(() => {
-      const checkResult = checkFetchResponse(reApproveResponse);
-      if (checkResult.loading) return;
-      if (checkResult.error) {
-        setLoading(false)
-        openNotification("error", "Ошибка", checkResult.message);
-        return;
-      }
-      if (checkResult.data === undefined) return;
-      //обновляем модальное окно с инфо по заявке
-      applicationPerformFetch({parameters: {applicationId: priceChangeState.editApplicationId}, query:{ activity: activeWares}})
-      dispatch(priceChangeActions.reLoadApplications(true));
-      setLoading(false)
-      // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [reApproveResponse]);
-    
+  const handleClickDownloadExcel = useCallback(() => {
+    setLoading(true);
+    excelApplicationDownloadPerformFetch({
+      parameters: {
+        applicationId: priceChangeState.editApplicationId,
+      },
+    });
+  }, [
+    excelApplicationDownloadPerformFetch,
+    priceChangeState.editApplicationId,
+  ]);
 
-    const cancelFormationClick = useCallback(()=>{
-        setLoading(true)
-        cancelFormationPerformFetch({
-          parameters: {
-            applicationId: priceChangeState.editApplicationId,
-            userUuid: user.uuid
-          },
-        });    
-    },[cancelFormationPerformFetch, priceChangeState.editApplicationId, user.uuid])
+  useEffect(() => {
+    const checkResult = checkFetchResponse(excelApplicationDownloadResponse);
+    if (checkResult.loading) return;
+    if (checkResult.error) {
+      setLoading(false);
+      openNotification("error", "Ошибка", checkResult.message);
+      return;
+    }
+    if (checkResult.data === undefined) return;
+    downloadExcel(
+      checkResult.data,
+      `Заявка на изменение цен прайса_${currentSupplier.value}.xlsx`,
+      "applicationDownloadExcel",
+      () => setLoading(false)
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [excelApplicationDownloadResponse]);
 
-    useEffect(() => {
-      const checkResult = checkFetchResponse(cancelFormationResponse);
-      if (checkResult.loading) return;
-      if (checkResult.error) {
-        setLoading(false)
-        openNotification("error", "Ошибка", checkResult.message);
-        return;
-      }
-      if (checkResult.data === undefined) return;
-      //обновляем модальное окно с инфо по заявке
-      applicationPerformFetch({parameters: {applicationId: priceChangeState.editApplicationId}, query:{ activity: activeWares}})
-      dispatch(priceChangeActions.reLoadApplications(true));
-      setLoading(false)
-      // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [cancelFormationResponse]);
-    
+  const reApproveClick = useCallback(() => {
+    setLoading(true);
+    reApprovePerformFetch({
+      parameters: {
+        applicationId: priceChangeState.editApplicationId,
+        userUuid: user.uuid,
+      },
+    });
+  }, [priceChangeState.editApplicationId, reApprovePerformFetch, user.uuid]);
 
-    const sendToApproveClick = useCallback(()=>{
-        setLoading(true)
-        sendToApprovePerformFetch({
-          parameters: {
-            applicationId: priceChangeState.editApplicationId,
-            userUuid: user.uuid
-          },
-        });    
-    },[priceChangeState.editApplicationId, sendToApprovePerformFetch, user.uuid])
+  useEffect(() => {
+    const checkResult = checkFetchResponse(reApproveResponse);
+    if (checkResult.loading) return;
+    if (checkResult.error) {
+      setLoading(false);
+      openNotification("error", "Ошибка", checkResult.message);
+      return;
+    }
+    if (checkResult.data === undefined) return;
+    //обновляем модальное окно с инфо по заявке
+    applicationPerformFetch({
+      parameters: { applicationId: priceChangeState.editApplicationId },
+      query: { activity: activeWares },
+    });
+    dispatch(priceChangeActions.reLoadApplications(true));
+    setLoading(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reApproveResponse]);
 
-    useEffect(() => {
-      const checkResult = checkFetchResponse(sendToApproveResponse);
-      if (checkResult.loading) return;
-      if (checkResult.error) {
-        setLoading(false)
-        openNotification("error", "Ошибка", checkResult.message);
-        return;
-      }
-      if (checkResult.data === undefined) return;
-      closeModal()        
-      dispatch(priceChangeActions.reLoadApplications(true))
-      setLoading(false)
-      // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [sendToApproveResponse]);
+  const cancelFormationClick = useCallback(() => {
+    setLoading(true);
+    cancelFormationPerformFetch({
+      parameters: {
+        applicationId: priceChangeState.editApplicationId,
+        userUuid: user.uuid,
+      },
+    });
+  }, [
+    cancelFormationPerformFetch,
+    priceChangeState.editApplicationId,
+    user.uuid,
+  ]);
 
+  useEffect(() => {
+    const checkResult = checkFetchResponse(cancelFormationResponse);
+    if (checkResult.loading) return;
+    if (checkResult.error) {
+      setLoading(false);
+      openNotification("error", "Ошибка", checkResult.message);
+      return;
+    }
+    if (checkResult.data === undefined) return;
+    //обновляем модальное окно с инфо по заявке
+    applicationPerformFetch({
+      parameters: { applicationId: priceChangeState.editApplicationId },
+      query: { activity: activeWares },
+    });
+    dispatch(priceChangeActions.reLoadApplications(true));
+    setLoading(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cancelFormationResponse]);
 
+  const sendToApproveClick = useCallback(() => {
+    setLoading(true);
+    sendToApprovePerformFetch({
+      parameters: {
+        applicationId: priceChangeState.editApplicationId,
+        userUuid: user.uuid,
+      },
+    });
+  }, [
+    priceChangeState.editApplicationId,
+    sendToApprovePerformFetch,
+    user.uuid,
+  ]);
 
-    return (<Fragment>
-        <ApplicationComponent
-            form={form}
-            loading={loading}
-            data={tableContent}
-            closeModal={closeModal}
-            visible={priceChangeState.viewApplicationAdd}
-            formats={formats}
-            waresGroup={priceChangeState.waresGroup?.value}
-            setActiveWares={setActiveWares}
-            activeWares={activeWares}
-            regions={regions}
-            getColumnsAdd={getColumnsAdd}
-            approvalPositions={approvalPositions}
-            applyParameters={applyParameters}
-            openCommentModal={openCommentModal}
-            // rowOnClick={rowOnClick}
-            // applicationWaresSelected={applicationWaresSelected}
-            historyClick={historyClick}
-            titleApplication={titleApplication}
-            beforeUpload={beforeUpload}
-            onChangeUpload={onChangeUpload}
-            uploadExcel={uploadExcel}
-            handleClickDownloadExcel={handleClickDownloadExcel}
-            sendToApproveClick={sendToApproveClick}
-            reApproveClick={reApproveClick}
-            cancelFormationClick={cancelFormationClick}
-        />
-        <CommentComponent
-            form={formComment}
-            closeModal={closeModalComment}
-            visible={visibleComment}
-            applyParameters={applyParametersComment}
-        />
-        <HistoryComponent
-            loading={loadingHistory}
-            data={dataHistory}
-            closeModal={closeModalHistory}
-            visible={visibleHistory}
-        />
-        </Fragment>
+  useEffect(() => {
+    const checkResult = checkFetchResponse(sendToApproveResponse);
+    if (checkResult.loading) return;
+    if (checkResult.error) {
+      setLoading(false);
+      openNotification("error", "Ошибка", checkResult.message);
+      return;
+    }
+    if (checkResult.data === undefined) return;
+    closeModal();
+    dispatch(priceChangeActions.reLoadApplications(true));
+    setLoading(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sendToApproveResponse]);
 
-    )
-}
+  return (
+    <Fragment>
+      <ApplicationComponent
+        form={form}
+        loading={loading}
+        data={tableContent}
+        closeModal={closeModal}
+        visible={priceChangeState.viewApplicationAdd}
+        formats={formats}
+        waresGroup={priceChangeState.waresGroup?.value}
+        setActiveWares={setActiveWares}
+        activeWares={activeWares}
+        regions={regions}
+        getColumnsAdd={getColumnsAdd}
+        approvalPositions={approvalPositions}
+        applyParameters={applyParameters}
+        openCommentModal={openCommentModal}
+        // rowOnClick={rowOnClick}
+        // applicationWaresSelected={applicationWaresSelected}
+        historyClick={historyClick}
+        titleApplication={titleApplication}
+        beforeUpload={beforeUpload}
+        onChangeUpload={onChangeUpload}
+        uploadExcel={uploadExcel}
+        handleClickDownloadExcel={handleClickDownloadExcel}
+        sendToApproveClick={sendToApproveClick}
+        reApproveClick={reApproveClick}
+        cancelFormationClick={cancelFormationClick}
+        statusApplication={statusApplication}
+      />
+      <CommentComponent
+        form={formComment}
+        closeModal={closeModalComment}
+        visible={visibleComment}
+        applyParameters={applyParametersComment}
+      />
+      <HistoryComponent
+        loading={loadingHistory}
+        data={dataHistory}
+        closeModal={closeModalHistory}
+        visible={visibleHistory}
+      />
+    </Fragment>
+  );
+};
