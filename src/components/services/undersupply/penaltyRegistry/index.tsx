@@ -106,13 +106,13 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
     {
       title: "ШТРАФ",
       children: [
-        {
-          title: "Процент",
-          dataIndex: "penaltyPercentage",
-          key: "penaltyPercentage",
-          align: "right",
-          responsive: ["xs"],
-        },
+        // {
+        //   title: "Процент",
+        //   dataIndex: "penaltyPercentage",
+        //   key: "penaltyPercentage",
+        //   align: "right",
+        //   responsive: ["xs"],
+        // },
         {
           title: "Сумма",
           dataIndex: "penaltySum",
