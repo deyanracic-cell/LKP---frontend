@@ -52,8 +52,8 @@ export const AG_GRID_LOCALE_RU = {
   
     // columns tool panel
     pivotMode: 'Сводный режим',
-    groups: 'Группы строк',
-    rowGroupColumnsEmptyMessage: 'Перетащите сюда, чтобы установить группы строк',
+    groups: 'Группировка',
+    rowGroupColumnsEmptyMessage: 'Перетащите сюда, чтобы установить группировку',
     values: 'Значения',
     valueColumnsEmptyMessage: 'Перетащите сюда для агрегирования',
     pivots: 'Метки столбцов',
@@ -95,6 +95,7 @@ export const AG_GRID_LOCALE_RU = {
     max: 'Max',
     none: 'Нет',
     count: 'Кол-во',
+    func:'Функция',
     avg: 'Среднее',
     filteredRows: 'Отфильтровано',
     selectedRows: 'Выбрано',

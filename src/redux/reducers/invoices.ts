@@ -33,6 +33,7 @@ const initialState: IStateInvoices = {
         } as DateType,
     },
     invoices: [] as IInvoice[],
+    invoicesFiltersValue: null,
     selectedRowInvoicesKey: '',
     selectedRowInvoicesKeyForRegisterData: [],
     selectedRowInvoicesForNewRegisterData: [],
@@ -225,6 +226,11 @@ export const invoicesReducer = (
             return {
                 ...state,
                 collapseRegisters: action.payload,
+            }
+        case INVOICES_ACTIONS.SET_INVOICES_FILTERS_VALUE:
+            return {
+                ...state,
+                invoicesFiltersValue: action.payload,
             }
         default:
             return state

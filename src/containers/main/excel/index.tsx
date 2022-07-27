@@ -1,33 +1,65 @@
-
 export const excelMimeTypes = [
-    'application/vnd.ms-excel',
-    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-]
+  "application/vnd.ms-excel",
+  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+];
 
-export const base64ToBlob = (b64Data: string, contentType = '', sliceSize = 512) => {
-    const byteCharacters = atob(b64Data)
-    const byteArrays = []
+export const base64ToBlob = (
+  b64Data: string,
+  contentType = "",
+  sliceSize = 512
+) => {
+  const byteCharacters = atob(b64Data);
+  const byteArrays = [];
 
-    for (let offset = 0; offset < byteCharacters.length; offset += sliceSize) {
-        const slice = byteCharacters.slice(offset, offset + sliceSize)
+  for (let offset = 0; offset < byteCharacters.length; offset += sliceSize) {
+    const slice = byteCharacters.slice(offset, offset + sliceSize);
 
-        const byteNumbers = new Array(slice.length)
-        for (let i = 0; i < slice.length; i++) {
-            byteNumbers[i] = slice.charCodeAt(i)
-        }
-
-        const byteArray = new Uint8Array(byteNumbers)
-        byteArrays.push(byteArray)
+    const byteNumbers = new Array(slice.length);
+    for (let i = 0; i < slice.length; i++) {
+      byteNumbers[i] = slice.charCodeAt(i);
     }
-    return new Blob(byteArrays, { type: contentType })
-}
+
+    const byteArray = new Uint8Array(byteNumbers);
+    byteArrays.push(byteArray);
+  }
+  return new Blob(byteArrays, { type: contentType });
+};
 
 export const fileToBase64 = async (file: any) =>
-    new Promise((resolve, reject) => {
-        const reader = new FileReader()
-        reader.readAsDataURL(file)
-        // @ts-ignore
-        reader.onload = () => resolve(reader.result)
-        reader.onerror = (error) => reject(error)
-        return reader
-    })
+  new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.readAsDataURL(file);
+    // @ts-ignore
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = (error) => reject(error);
+    return reader;
+  });
+
+export const downloadFile = (
+  data: string,
+  contentType: string,
+  linkDownload: string,
+  hrefDownload: string,
+  funcAfter?: () => void
+) => {
+  const blob = base64ToBlob(data, contentType);
+  const blobUrl = URL.createObjectURL(blob);
+  const link: any = document.getElementById(hrefDownload);
+  if (link === null) return;
+  link.href = blobUrl;
+  link.download = linkDownload;
+  link.click();
+  URL.revokeObjectURL(blobUrl);
+  if (funcAfter) {
+    funcAfter();
+  }
+};
+
+export const downloadExcel = (
+  data: string,
+  linkDownload: string,
+  hrefDownload: string,
+  funcAfter?: () => void
+) => {
+  downloadFile(data, excelMimeTypes[1], linkDownload, hrefDownload, funcAfter);
+};

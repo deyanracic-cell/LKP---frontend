@@ -8,10 +8,16 @@ export interface ICommon {
     availableFormats: IValue[]
     filterStores: IAvailableStores[]
     checkStores: IAvailableStores[]
-    availableProducers: IValue[]
-    availableWaresGroups: IValue[]
-    availableTempModes: IValue[]
+    availableProducers: IOptions[]
+    availableWaresGroups: IOptions[]
+    availableTempModes: IOptions[]
     instruction: IInstruction
+}
+
+export interface IOptions {
+    id: string
+    value: string
+    disabled: boolean
 }
 
 export interface IValue {

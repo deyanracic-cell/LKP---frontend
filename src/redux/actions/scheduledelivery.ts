@@ -1,6 +1,6 @@
 import { InferActionsTypes } from 'redux/store'
 import {
-    IPeriodSchedule, IScheduleInitialModalContent
+    IPeriodSchedule, IPossibleOptions, IScheduleInitialModalContent
 } from 'types'
 
 export enum SCHEDULE_DELIVERY_ACTIONS {
@@ -12,6 +12,8 @@ export enum SCHEDULE_DELIVERY_ACTIONS {
     SET_RELOAD_TABLE_APPLICATIONS = 'LKP/SCHEDULE_DELIVERY/SET_RELOAD_TABLE_APPLICATIONS',
     SET_RELOAD_TABLE_COMMON = 'LKP/SCHEDULE_DELIVERY/SET_RELOAD_TABLE_COMMON',
     SET_RELOAD_ALL_TABLES = 'LKP/SCHEDULE_DELIVERY/SET_RELOAD_ALL_TABLES',
+    GET_POSSIBLE_OPTIONS = 'LKP/SCHEDULE_DELIVERY/GET_POSSIBLE_OPTIONS',
+    SET_POSSIBLE_OPTIONS = 'LKP/SCHEDULE_DELIVERY/SET_POSSIBLE_OPTIONS',
 }
 
 export const scheduleDeliveryActions = {
@@ -53,6 +55,16 @@ export const scheduleDeliveryActions = {
     setReloadAllTables: (payload: boolean) =>
         ({
             type: SCHEDULE_DELIVERY_ACTIONS.SET_RELOAD_ALL_TABLES,
+            payload,
+        } as const),
+    getPossibleOptions: (payload: string) =>
+        ({
+            type: SCHEDULE_DELIVERY_ACTIONS.GET_POSSIBLE_OPTIONS,
+            payload,
+        } as const),
+    setPossibleOptions: (payload: IPossibleOptions[]) =>
+        ({
+            type: SCHEDULE_DELIVERY_ACTIONS.SET_POSSIBLE_OPTIONS,
             payload,
         } as const),
 }

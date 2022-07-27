@@ -11,6 +11,7 @@ export const uuidv4 = () => {
 export const emptyDate = {
     moment: undefined,
     dateString: '01.01.0001',
+    dateString2: '0001-01-01'
 }
 
 export const emptyPeriod = {

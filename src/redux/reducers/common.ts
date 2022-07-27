@@ -1,4 +1,4 @@
-import { IAvailableStores, ICommon, IInstruction, IValue } from 'types'
+import { IAvailableStores, ICommon, IInstruction, IOptions, IValue } from 'types'
 import { CommonActionsType, COMMON_ACTIONS } from 'redux/actions'
 
 const initialState: ICommon = {
@@ -9,9 +9,9 @@ const initialState: ICommon = {
     availableFormats: [] as IValue[],
     filterStores: [] as IAvailableStores[],
     checkStores: [] as IAvailableStores[],
-    availableProducers: [] as IValue[],
-    availableWaresGroups: [] as IValue[],
-    availableTempModes: [] as IValue[],
+    availableProducers: [] as IOptions[],
+    availableWaresGroups: [] as IOptions[],
+    availableTempModes: [] as IOptions[],
     instruction: {} as IInstruction,
 }
 
