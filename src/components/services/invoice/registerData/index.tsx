@@ -7,7 +7,7 @@ import { ReactComponent as PrintIcon } from "icons/print.svg";
 import { ReactComponent as DeleteIcon } from "icons/delete.svg";
 import { ReactComponent as ButtonOkWhiteIcon } from "icons/button_ok_white.svg";
 import { ReactComponent as ButtonCancelWhiteIcon } from "icons/button_cancel_white.svg";
-import { InfoCircleOutlined, CloseOutlined } from "@ant-design/icons";
+import { InfoCircleOutlined, CloseOutlined, ReloadOutlined } from "@ant-design/icons";
 
 export const RegisterData: React.FC<IRegisterDataComponent> = (
   props: IRegisterDataComponent
@@ -227,7 +227,7 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
                       >
                         <Button className="red">
                           <Space align="baseline">
-                            <ButtonCancelWhiteIcon /> Отмена
+                          <ReloadOutlined /> Отменить
                           </Space>
                         </Button>
                       </Popconfirm>
