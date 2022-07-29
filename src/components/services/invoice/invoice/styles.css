@@ -17,7 +17,7 @@
 .invoice-data .header-ttn{
    background-color: var(--COLOR_SELECTED_ITEMS);
    color: white;
-   padding: 9px 0 10px 14px;
+   padding: 9px 8px 10px 8px;
    margin-bottom: 10px;
    font-weight: 700;
 }
