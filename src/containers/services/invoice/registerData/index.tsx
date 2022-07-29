@@ -85,8 +85,8 @@ export const RegisterDataContainer: React.FC = () => {
 
   const cancelRegisterClick = useCallback(() => {
     dispatch(invoicesActions.loadNewRegisterData([]));
-    dispatch(invoicesActions.showRegisterData(false));
-    dispatch(invoicesActions.createRegister(false));
+    // dispatch(invoicesActions.showRegisterData(false));
+    // dispatch(invoicesActions.createRegister(false));
   }, [dispatch]);
 
   const cancelChgRegisterClick = useCallback(() => {

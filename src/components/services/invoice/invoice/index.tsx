@@ -58,16 +58,18 @@ export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {
       <Spin size="large" spinning={props.loading}>
         <div className="div-before">
           <Row align="middle" className="header-ttn" justify="center">
-            <Col span={24} style={{ textAlign: "center" }}>
-              <Space>
-                ТОВАРНАЯ НАКЛАДНАЯ
-                <Button
-                  className="close-button"
-                  icon={<CloseOutlined />}
-                  ghost={true}
-                  onClick={() => props.closeInvoiceData()}
-                />{" "}
-              </Space>
+            <Col flex={"33px"}></Col>
+            <Col flex={"auto"} style={{textAlign: "center"}}>
+              ТОВАРНАЯ НАКЛАДНАЯ
+            </Col>
+
+            <Col flex={"33px"}>
+              <Button
+                className="close-button"
+                icon={<CloseOutlined />}
+                ghost={true}
+                onClick={() => props.closeInvoiceData()}
+              />
             </Col>
           </Row>
           <Row align="middle">

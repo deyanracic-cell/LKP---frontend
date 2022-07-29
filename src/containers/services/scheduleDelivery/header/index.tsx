@@ -16,7 +16,7 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<
   IPageHeaderScheduleDeliveryContainerProps
 > = (props) => {
   const instruction = useSelector(
-    (state: IRootState) => state.common.instruction.invoice
+    (state: IRootState) => state.common.instruction.scheduleDelivery
   );
   const {
     response: excelScheduleDownloadResponse,
