@@ -146,7 +146,7 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
               <Row justify="start" align="middle">
                 <Col>
                   {props.createRegister ? (
-                    <Space align="baseline">
+                    <Space align="baseline" size={2}>
                       <Popconfirm
                         title="Сохранить реестр приходных накладных?"
                         okText="Да"
@@ -162,20 +162,6 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
                         </Button>
                       </Popconfirm>
                       <Popconfirm
-                        title="Удалить несохраненные данные?"
-                        okText="Да"
-                        cancelText="Отмена"
-                        onConfirm={() => {
-                          props.cancelRegisterClick();
-                        }}
-                      >
-                        <Button className="red">
-                          <Space align="baseline">
-                            <ButtonCancelWhiteIcon /> Отмена
-                          </Space>
-                        </Button>
-                      </Popconfirm>
-                      <Popconfirm
                         title="Сохранить и отправить на печать реестр приходных накладных?"
                         okText="Да"
                         cancelText="Отмена"
@@ -186,7 +172,21 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
                       >
                         <Button className="primary">
                           <Space align="baseline">
-                            <PrintIcon /> Отправить и напечатать
+                            <PrintIcon /> Отправить и печатать
+                          </Space>
+                        </Button>
+                      </Popconfirm>
+                      <Popconfirm
+                        title="Удалить несохраненные данные?"
+                        okText="Да"
+                        cancelText="Отмена"
+                        onConfirm={() => {
+                          props.cancelRegisterClick();
+                        }}
+                      >
+                        <Button className="red">
+                          <Space align="baseline">
+                            <ReloadOutlined /> Отменить
                           </Space>
                         </Button>
                       </Popconfirm>
@@ -214,7 +214,7 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
                         }}
                       >
                         <Space align="baseline">
-                          <PrintIcon /> Напечатать
+                          <PrintIcon /> Печатать
                         </Space>
                       </Button>
                       <Popconfirm
