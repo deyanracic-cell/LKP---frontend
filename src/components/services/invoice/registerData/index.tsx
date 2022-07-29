@@ -7,7 +7,11 @@ import { ReactComponent as PrintIcon } from "icons/print.svg";
 import { ReactComponent as DeleteIcon } from "icons/delete.svg";
 import { ReactComponent as ButtonOkWhiteIcon } from "icons/button_ok_white.svg";
 import { ReactComponent as ButtonCancelWhiteIcon } from "icons/button_cancel_white.svg";
-import { InfoCircleOutlined, CloseOutlined, ReloadOutlined } from "@ant-design/icons";
+import {
+  InfoCircleOutlined,
+  CloseOutlined,
+  ReloadOutlined,
+} from "@ant-design/icons";
 
 export const RegisterData: React.FC<IRegisterDataComponent> = (
   props: IRegisterDataComponent
@@ -16,33 +20,38 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
     const commonColumns = [
       {
         title: (
-          <Space>
-            {props.createRegister
-              ? "СОЗДАНИЕ РЕЕСТРА ПРИХОДНЫХ НАКЛАДНЫХ"
-              : "РЕЕСТР ПРИХОДНЫХ НАКЛАДНЫХ"}
+          <Row align="middle">
+            <Col flex={"30px"}></Col>
+            <Col flex={"auto"}>
+              {props.createRegister
+                ? "СОЗДАНИЕ РЕЕСТРА ПРИХОДНЫХ НАКЛАДНЫХ"
+                : "РЕЕСТР ПРИХОДНЫХ НАКЛАДНЫХ"}
+            </Col>
 
-            <Popconfirm
-              title="Отменить изменения в реестре?"
-              okText="Да"
-              disabled={!props.createRegister && !props.editRegister}
-              cancelText="Отмена"
-              onConfirm={() => {
-                props.cancelRegisterClick();
-                props.closeRegisterData();
-              }}
-            >
-              <Button
-                className="close-button"
-                icon={<CloseOutlined />}
-                ghost={true}
-                onClick={() =>
-                  !props.createRegister && !props.editRegister
-                    ? props.cancelRegisterClick()
-                    : false
-                }
-              />
-            </Popconfirm>
-          </Space>
+            <Col flex={"30px"}>
+              <Popconfirm
+                title="Отменить изменения в реестре?"
+                okText="Да"
+                disabled={!props.createRegister && !props.editRegister}
+                cancelText="Отмена"
+                onConfirm={() => {
+                  props.cancelRegisterClick();
+                  props.closeRegisterData();
+                }}
+              >
+                <Button
+                  className="close-button"
+                  icon={<CloseOutlined />}
+                  ghost={true}
+                  onClick={() =>
+                    !props.createRegister && !props.editRegister
+                      ? props.cancelRegisterClick()
+                      : false
+                  }
+                />
+              </Popconfirm>
+            </Col>
+          </Row>
         ),
         className: "title-register",
         children: [
@@ -146,7 +155,7 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
               <Row justify="start" align="middle">
                 <Col>
                   {props.createRegister ? (
-                    <Space align="baseline">
+                    <Space align="baseline" size={2}>
                       <Popconfirm
                         title="Сохранить реестр приходных накладных?"
                         okText="Да"
@@ -162,20 +171,6 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
                         </Button>
                       </Popconfirm>
                       <Popconfirm
-                        title="Удалить несохраненные данные?"
-                        okText="Да"
-                        cancelText="Отмена"
-                        onConfirm={() => {
-                          props.cancelRegisterClick();
-                        }}
-                      >
-                        <Button className="red">
-                          <Space align="baseline">
-                            <ButtonCancelWhiteIcon /> Отмена
-                          </Space>
-                        </Button>
-                      </Popconfirm>
-                      <Popconfirm
                         title="Сохранить и отправить на печать реестр приходных накладных?"
                         okText="Да"
                         cancelText="Отмена"
@@ -186,7 +181,21 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
                       >
                         <Button className="primary">
                           <Space align="baseline">
-                            <PrintIcon /> Отправить и напечатать
+                            <PrintIcon /> Отправить и печатать
+                          </Space>
+                        </Button>
+                      </Popconfirm>
+                      <Popconfirm
+                        title="Удалить несохраненные данные?"
+                        okText="Да"
+                        cancelText="Отмена"
+                        onConfirm={() => {
+                          props.cancelRegisterClick();
+                        }}
+                      >
+                        <Button className="red">
+                          <Space align="baseline">
+                            <ReloadOutlined /> Отменить
                           </Space>
                         </Button>
                       </Popconfirm>
@@ -214,7 +223,7 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
                         }}
                       >
                         <Space align="baseline">
-                          <PrintIcon /> Напечатать
+                          <PrintIcon /> Печатать
                         </Space>
                       </Button>
                       <Popconfirm
@@ -227,7 +236,7 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
                       >
                         <Button className="red">
                           <Space align="baseline">
-                          <ReloadOutlined /> Отменить
+                            <ReloadOutlined /> Отменить
                           </Space>
                         </Button>
                       </Popconfirm>
