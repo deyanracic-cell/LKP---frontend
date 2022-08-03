@@ -20,6 +20,8 @@ import { ApplicationComponent } from "components/services/priceChange/applicatio
 import {
   IApplicationApi,
   IApprovalApi,
+  IChangeData,
+  IChangePriceData,
   IChangeWaresPriceApi,
   IHistoryWaresLists,
   IPriceChangeApplicationDataAddApi,
@@ -44,6 +46,7 @@ import {
 } from "containers/main/excel";
 import { ReactComponent as ButtonDeleteIcon } from "icons/delete.svg";
 import { CheckOutlined } from "@ant-design/icons";
+import { GroupContainer } from "./group";
 
 export const ApplicationContainer: React.FC = () => {
   const dispatch = useDispatch();
@@ -78,6 +81,8 @@ export const ApplicationContainer: React.FC = () => {
     id: StatusApplication.formation,
     value: StatusApplicationText.formation,
   } as IValue);
+
+  const [visibleGroup, setVisibleGroup] = useState(false);
 
   const { response: waresListResponse, performFetch: waresListPerformFetch } =
     useFetch(WARES_LIST_GET);
@@ -182,14 +187,19 @@ export const ApplicationContainer: React.FC = () => {
   );
 
   const onInputChange = useCallback(
-    (key: string, index: number, value: string | number, regionId: string) => {
+    (
+      key: string,
+      records: IChangeData[]
+    ) => {
       const newData = [...tableContent];
-      newData[index].regionsPrice.map((i: IRegionPriceWaresApi) => {
-        if (i.id === regionId) {
-          //@ts-ignore
-          i[key] = value;
-        }
-        return i;
+      records.forEach((record) => {
+        newData[record.index].regionsPrice.map((i: IRegionPriceWaresApi) => {
+          if (i.id === record.regionId) {
+            //@ts-ignore
+            i[key] = record.value;
+          }
+          return i;
+        });
       });
       setTableContent(newData);
     },
@@ -198,25 +208,29 @@ export const ApplicationContainer: React.FC = () => {
 
   const onInputChangePrice = useCallback(
     (
-      index: number,
-      value: string | number,
-      regionId: string,
-      recordId: string
+      records: IChangePriceData[]
     ) => {
-      onInputChange("newPrice", index, value, regionId);
-      const array = [...editPriceRows];
-      if (value) {
-        if (!editPriceRows.includes(recordId)) {
-          array.push(recordId);
-          setEditPriceRows(array);
+      onInputChange(
+        "newPrice",
+        records.map((record) => ({
+          index: record.index,
+          value: record.value,
+          regionId: record.regionId,
+        }))
+      );
+      let array = [...editPriceRows];
+      records.forEach((record) => {
+        if (record.value) {
+          if (!editPriceRows.includes(record.recordId)) {
+            array.push(record.recordId);
+          }
+        } else {
+          array = array.filter((i: string) => {
+            return i !== record.recordId;
+          });
         }
-      } else {
-        setEditPriceRows(
-          array.filter((i: string) => {
-            return i !== recordId;
-          })
-        );
-      }
+      });
+      setEditPriceRows(array);
     },
     [editPriceRows, onInputChange]
   );
@@ -284,7 +298,7 @@ export const ApplicationContainer: React.FC = () => {
                     min="0"
                     style={{ width: "100%" }}
                     onChange={(value: string) =>
-                      onInputChangePrice(index, value, r.id, record.id)
+                      onInputChangePrice([{index:index, value:value, regionId: r.id, recordId: record.id}])
                     }
                   />
                 </Form.Item>
@@ -558,8 +572,8 @@ export const ApplicationContainer: React.FC = () => {
     form.setFieldsValue({
       format: result.format.id,
       dateFrom: result.dateFrom ? moment(result.dateFrom, moment.ISO_8601) : "",
-      status: result.status.value,
-      // comment: result.comment,
+      // status: result.status.value,
+      comment: result.comment,
       // ...newPrice
     });
     updateWaresTablePrice(result.waresList);
@@ -666,12 +680,13 @@ export const ApplicationContainer: React.FC = () => {
 
   const applyParametersComment = useCallback(async () => {
     const values = await formComment.validateFields();
-    onInputChange(
-      "comment",
-      commentParams.rowIndex,
-      values.comment,
-      commentParams.regId
-    );
+    onInputChange("comment", [
+      {
+        index: commentParams.rowIndex,
+        value: values.comment,
+        regionId: commentParams.regId,
+      },
+    ]);
     closeModalComment();
   }, [
     closeModalComment,
@@ -960,6 +975,10 @@ export const ApplicationContainer: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sendToApproveResponse]);
 
+  const groupClick = useCallback(() => {
+    setVisibleGroup(true);
+  }, []);
+
   return (
     <Fragment>
       <ApplicationComponent
@@ -989,6 +1008,7 @@ export const ApplicationContainer: React.FC = () => {
         reApproveClick={reApproveClick}
         cancelFormationClick={cancelFormationClick}
         statusApplication={statusApplication}
+        groupClick={groupClick}
       />
       <CommentComponent
         form={formComment}
@@ -1001,6 +1021,20 @@ export const ApplicationContainer: React.FC = () => {
         data={dataHistory}
         closeModal={closeModalHistory}
         visible={visibleHistory}
+      />
+      <GroupContainer
+        setVisibleGroup={setVisibleGroup}
+        visibleGroup={visibleGroup}
+        data={tableContent}
+        regions={regions}
+        applicationInputChange={onInputChange}
+        applicationInputChangePrice={onInputChangePrice}
+        formApplication={form}
+        nameNewPriceCommon={nameNewPriceCommon}
+        // form={formComment}
+        // closeModal={closeModalComment}
+        // visible={visibleComment}
+        // applyParameters={applyParametersComment}
       />
     </Fragment>
   );

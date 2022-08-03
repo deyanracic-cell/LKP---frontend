@@ -5,7 +5,7 @@
     display: none;
 }
 
-#application-wares-table{
+#application-wares-table, #group-table{
     margin-top: 15px;
     margin-bottom: 15px;
 }

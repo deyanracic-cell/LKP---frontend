@@ -1,6 +1,5 @@
 import React from "react";
-import { ConfigProvider, Table } from "antd";
-import ruRU from "antd/lib/locale-provider/ru_RU";
+import { Table } from "antd";
 import { noWrapTitle } from "modules/utils";
 import { IApplicationsProps } from "types";
 import "./style.css";
@@ -36,7 +35,6 @@ export const ApplicationsComponent: React.FC<IApplicationsProps> = (
   const columns = getColumns();
 
   return (
-    <ConfigProvider locale={ruRU}>
       <Table
         id="applications-table"
         loading={props.loading}
@@ -55,6 +53,5 @@ export const ApplicationsComponent: React.FC<IApplicationsProps> = (
           };
         }}
       />
-    </ConfigProvider>
   );
 };

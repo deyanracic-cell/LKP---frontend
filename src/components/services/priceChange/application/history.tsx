@@ -1,6 +1,5 @@
 import React from 'react'
-import { ConfigProvider, Modal, Table} from 'antd'
-import ruRU from 'antd/lib/locale-provider/ru_RU'
+import { Modal, Table} from 'antd'
 import { IHistoryProps, IHistoryWaresLists } from 'types'
 import './styles.css'
 
@@ -65,7 +64,6 @@ export const HistoryComponent: React.FC<IHistoryProps> = (props: IHistoryProps) 
             onCancel={props.closeModal}            
             footer={null}
         >
-            <ConfigProvider locale={ruRU}>
                 <Table
                     id="history-wares-table"
                     loading={props.loading}
@@ -79,7 +77,6 @@ export const HistoryComponent: React.FC<IHistoryProps> = (props: IHistoryProps) 
                     sticky={true}
                     scroll={{x: 'max-content'}}
                 />
-            </ConfigProvider>
         </Modal>
     )
 }

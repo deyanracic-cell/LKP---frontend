@@ -1,6 +1,5 @@
 import React from "react";
-import { ConfigProvider, Table } from "antd";
-import ruRU from "antd/lib/locale-provider/ru_RU";
+import { Table } from "antd";
 import { noWrapTitle } from "modules/utils";
 import { IWaresGroupsProps } from "types";
 
@@ -29,7 +28,6 @@ export const WaresGroupsComponent: React.FC<IWaresGroupsProps> = (
   const columns = getColumns();
 
   return (
-    <ConfigProvider locale={ruRU}>
       <Table
         id="waresgroups-table"
         loading={props.loading}
@@ -53,6 +51,5 @@ export const WaresGroupsComponent: React.FC<IWaresGroupsProps> = (
             : ""
         }
       />
-    </ConfigProvider>
   );
 };
