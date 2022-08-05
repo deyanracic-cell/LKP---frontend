@@ -2,7 +2,6 @@ import React from "react";
 import {
   Button,
   Form,
-  Modal,
   Radio,
   Space,
   Spin,
@@ -17,15 +16,9 @@ import {
   Popconfirm,
 } from "antd";
 import { noWrapTitle } from "modules/utils";
-import {
-  IApplicationProps,
-  IWaresLists,
-  StatusApplication,
-} from "types";
-import { ReactComponent as ButtonCancelWhiteIcon } from "icons/button_cancel_white.svg";
+import { IApplicationProps, IWaresLists, StatusApplication } from "types";
 import { ReactComponent as ExcelIcon } from "icons/excel.svg";
 import { ReactComponent as ButtonDeleteIcon } from "icons/delete.svg";
-import { CheckOutlined } from "@ant-design/icons";
 import locale from "antd/es/date-picker/locale/ru_RU";
 import moment, { Moment } from "moment";
 import {
@@ -36,9 +29,11 @@ import {
   CheckCircleOutlined,
   CopyOutlined,
   SearchOutlined,
+  CheckOutlined,
 } from "@ant-design/icons";
 import "./styles.css";
 import { excelMimeTypes } from "containers/main/excel";
+import { ModalDraggable } from "containers/main/draggableModal";
 
 const buttonsKeyStatus = new Map([
   [
@@ -147,7 +142,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
   const columns = getColumns();
 
   return (
-    <Modal
+    <ModalDraggable
       className="modal application-price-change"
       width="calc(90vw)"
       centered
@@ -167,24 +162,20 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
             .get(props.statusApplication.id)
             ?.includes("upload") ? (
             <Col>
-              <Button key="upload">
+              <Button
+                key="upload"
+                title="Загрузить"
+                ghost={true}
+                shape="circle"
+                icon={<ExcelIcon />}
+              >
                 <Upload
                   accept={excelMimeTypes.toString()}
                   customRequest={props.uploadExcel}
                   beforeUpload={props.beforeUpload}
                   onChange={props.onChangeUpload}
                   showUploadList={false}
-                >
-                  <Space>
-                    <ExcelIcon
-                      style={{
-                        verticalAlign: "text-bottom",
-                        // height: 17
-                      }}
-                    />
-                    Загрузить
-                  </Space>
-                </Upload>
+                ></Upload>
               </Button>
             </Col>
           ) : (
@@ -197,20 +188,14 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
             <Col>
               <Button
                 key="download"
+                title="Выгрузить"
+                ghost={true}
+                shape="circle"
+                icon={<ExcelIcon />}
                 onClick={(e) => {
                   props.handleClickDownloadExcel();
                 }}
-              >
-                <Space>
-                  <ExcelIcon
-                    style={{
-                      verticalAlign: "text-bottom",
-                      // height: 17
-                    }}
-                  />
-                  Выгрузить
-                </Space>
-              </Button>
+              ></Button>
 
               <Button
                 key="ref"
@@ -234,11 +219,13 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
           style={{ marginRight: 0, marginLeft: 0, width: "100%" }}
         >
           <Col>
-            <Button className="red" onClick={props.closeModal} key="cancel">
-              <Space>
-                <ButtonCancelWhiteIcon />
-                Отмена
-              </Space>
+            <Button
+              className="red"
+              onClick={props.closeModal}
+              key="cancel"
+              icon={<CloseOutlined />}
+            >
+              Отмена{" "}
             </Button>
           </Col>
           {buttonsKeyStatus
@@ -249,14 +236,12 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
               <Button
                 className="green"
                 key="save"
+                icon={<CheckCircleOutlined />}
                 onClick={() =>
                   props.applyParameters(StatusApplication.formation)
                 }
               >
-                <Space>
-                  <CheckCircleOutlined />
-                  Записать и закрыть
-                </Space>
+                Записать и закрыть
               </Button>
             </Col>
           ) : (
@@ -270,12 +255,10 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
               <Button
                 className="primary"
                 key="formation"
+                icon={<CheckCircleOutlined />}
                 onClick={() => props.applyParameters(StatusApplication.formed)}
               >
-                <Space>
-                  <CheckCircleOutlined />
-                  Сформировать заявку
-                </Space>
+                Сформировать заявку
               </Button>
             </Col>
           ) : (
@@ -289,14 +272,12 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
               <Button
                 key="cancelFormation"
                 className="primary"
+                icon={<CloseOutlined />}
                 onClick={(e) => {
                   props.cancelFormationClick();
                 }}
               >
-                <Space>
-                  <CloseOutlined />
-                  Отменить формирование заявки
-                </Space>
+                Отменить формирование заявки
               </Button>
             </Col>
           ) : (
@@ -312,11 +293,12 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                 onConfirm={() => props.sendToApproveClick()}
                 // okText="Yes"
               >
-                <Button key="sendToApprove" className="primary">
-                  <Space>
-                    <SendOutlined />
-                    Отправить на согласование
-                  </Space>
+                <Button
+                  key="sendToApprove"
+                  className="primary"
+                  icon={<SendOutlined />}
+                >
+                  Отправить на согласование
                 </Button>
               </Popconfirm>
             </Col>
@@ -333,11 +315,12 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                 onConfirm={() => props.reApproveClick()}
                 // okText="Yes"
               >
-                <Button key="reApprove" className="primary">
-                  <Space>
-                    <ReloadOutlined />
-                    Пересогласовать
-                  </Space>
+                <Button
+                  key="reApprove"
+                  className="primary"
+                  icon={<ReloadOutlined />}
+                >
+                  Пересогласовать
                 </Button>
               </Popconfirm>
             </Col>
@@ -349,7 +332,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
     >
       <Spin spinning={props.loading} delay={300}>
         <Form
-          labelCol={{ span: 7 }}
+          // labelCol={{ span: 7 }}
           form={props.form}
           layout="inline"
           size="small"
@@ -362,7 +345,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
               <Form.Item
                 name="format"
                 label="Заявка в"
-                labelCol={{ span: 7 }}
+                // labelCol={{ span: 7 }}
                 rules={[{ required: true, message: "" }]}
               >
                 <Radio.Group options={props.formats} optionType="button" />
@@ -372,7 +355,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
               <Form.Item
                 name="dateFrom"
                 label="Применить с"
-                labelCol={{ span: 10 }}
+                // labelCol={{ span: 10 }}
                 rules={[{ required: true, message: "" }]}
               >
                 <DatePicker
@@ -390,7 +373,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
               <Form.Item
                 // name="status"
                 label="Статус заявки"
-                labelCol={{ span: 13 }}
+                // labelCol={{ span: 13 }}
               >
                 {props.statusApplication.value}
               </Form.Item>
@@ -403,14 +386,10 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                 <Button
                   // className="green"
                   key="group"
-                  onClick={() =>
-                    props.groupClick()
-                  }
+                  icon={<CopyOutlined />}
+                  onClick={() => props.groupClick()}
                 >
-                  <Space>
-                    <CopyOutlined />
-                    Групповое заполнение
-                  </Space>
+                  Групповое заполнение
                 </Button>
               </Col>
             ) : (
@@ -420,58 +399,48 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
               <Button
                 // className="green"
                 key="search"
+                icon={<SearchOutlined />}
                 // onClick={() =>
                 //   props.groupClick()
                 // }
               >
-                <Space>
-                  <SearchOutlined />
-                  Поиск
-                </Space>
+                Поиск
               </Button>
             </Col>
           </Row>
-            <Table
-              id="application-wares-table"
-              loading={props.loading}
-              //@ts-ignore
-              columns={columns}
-              dataSource={props.data}
-              rowKey="id"
-              bordered
-              size={"small"}
-              pagination={false}
-              sticky={true}
-              scroll={{ x: "max-content" }}
-              // rowClassName={(record, index) =>
-              //   props.applicationWaresSelected === record.id
-              //     ? "ant-table-row-selected"
-              //     : ""
-              // }
-              onRow={(record, rowIndex) => {
-                return {
-                  // onClick: (event) => {
-                  //   props.rowOnClick(record);
-                  // },
-                  onDoubleClick: (event) => {
-                    if (
-                      //@ts-ignore
-                      !event.target.classList.contains("comment") ||
-                      rowIndex === undefined
-                    )
-                      return false;
+          <Table
+            id="application-wares-table"
+            loading={props.loading}
+            //@ts-ignore
+            columns={columns}
+            dataSource={props.data}
+            rowKey="id"
+            bordered
+            size={"small"}
+            pagination={false}
+            sticky={true}
+            scroll={{ x: "max-content", y: "calc(30vh)" }}
+            onRow={(record, rowIndex) => {
+              return {
+                onDoubleClick: (event) => {
+                  if (
                     //@ts-ignore
-                    const td = event.target.querySelector("[data-region]");
-                    const regId = td.getAttribute("data-region");
-                    props.openCommentModal(rowIndex, regId, td.innerText);
-                  },
-                };
-              }}
-            />
+                    !event.target.classList.contains("comment") ||
+                    rowIndex === undefined
+                  )
+                    return false;
+                  //@ts-ignore
+                  const td = event.target.querySelector("[data-region]");
+                  const regId = td.getAttribute("data-region");
+                  props.openCommentModal(rowIndex, regId, td.innerText);
+                },
+              };
+            }}
+          />
           <Form.Item
             name="comment"
             label="Комментарий"
-            labelCol={{ span: 10 }}
+            // labelCol={{ span: 1 }}
             style={{ width: "100%" }}
             rules={[{ required: true, message: "" }]}
           >
@@ -479,6 +448,6 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
           </Form.Item>
         </Form>
       </Spin>
-    </Modal>
+    </ModalDraggable>
   );
 };

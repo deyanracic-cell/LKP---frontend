@@ -249,6 +249,8 @@ export interface IGroupProps {
   nameNewPrice: (id: string) => string;
   copyPriceClick: (recordId: string) => void;
   copyCommentClick: (recordId: string, value: string) => void;
+  onSelectFieldChange: (value: string[]) => void;
+  fieldValue: string[]
 }
 
 export interface IGroupContainersProps {

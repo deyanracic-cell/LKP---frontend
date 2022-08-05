@@ -1,9 +1,9 @@
 import React from "react";
-import { Button, Modal, Space, Table } from "antd";
+import { Button, Space, Table } from "antd";
 import { IGroupCopyProps } from "types";
-import { ReactComponent as ButtonOkWhiteIcon } from "icons/button_ok_white.svg";
-import { ReactComponent as ButtonCancelWhiteIcon } from "icons/button_cancel_white.svg";
+import { CloseOutlined, CheckCircleOutlined } from "@ant-design/icons";
 import "./styles.css";
+import { ModalDraggable } from "containers/main/draggableModal";
 
 export const GroupCopyComponent: React.FC<IGroupCopyProps> = (
   props: IGroupCopyProps
@@ -23,7 +23,7 @@ export const GroupCopyComponent: React.FC<IGroupCopyProps> = (
   const columns = getColumns();
 
   return (
-    <Modal
+    <ModalDraggable
       className="modal"
       width="400px"
       centered
@@ -41,28 +41,28 @@ export const GroupCopyComponent: React.FC<IGroupCopyProps> = (
       onCancel={props.closeModal}
       footer={
         <Space>
-          <Button className="red" onClick={props.closeModal} key="cancel">
-            <Space>
-              <ButtonCancelWhiteIcon />
-              Отмена
-            </Space>
+          <Button
+            className="red"
+            onClick={props.closeModal}
+            key="cancel"
+            icon={<CloseOutlined />}
+          >
+            Отмена
           </Button>
 
           <Button
             className="green"
+            icon={<CheckCircleOutlined />}
             key="save"
             onClick={() => props.applyParameters()}
           >
-            <Space>
-              <ButtonOkWhiteIcon />
-              Заполнить
-            </Space>
+            Заполнить
           </Button>
         </Space>
       }
     >
       <Table
-        id="group-table"
+        id="group-copy-table"
         style={{ width: "100%" }}
         //@ts-ignore
         columns={columns}
@@ -71,7 +71,7 @@ export const GroupCopyComponent: React.FC<IGroupCopyProps> = (
         bordered
         size={"small"}
         pagination={false}
-        scroll={{ x: "max-content" }}
+        scroll={{ x: "max-content", y:"calc(50vh)" }}
         rowSelection={{
           type: "checkbox",
           selectedRowKeys: props.selectedRowKeys,
@@ -83,6 +83,6 @@ export const GroupCopyComponent: React.FC<IGroupCopyProps> = (
           }),
         }}
       />
-    </Modal>
+    </ModalDraggable>
   );
 };

@@ -32,6 +32,7 @@ export const GroupContainer: React.FC<IGroupContainersProps> = (
   const [copyParams, setCopyParams] = useState(
     {} as { field: string; value: string }
   );
+  const [fieldValue, setFieldValue] = useState(["price", "comment"]);
 
   useEffect(() => {
     setLoading(true);
@@ -49,13 +50,21 @@ export const GroupContainer: React.FC<IGroupContainersProps> = (
   const onInputChange = useCallback(
     (key: string, records: { index: number; value: string | number }[]) => {
       const newData = [...data];
+      let newSelectedRows = [...selectedRowKeys];
       records.forEach((record) => {
         //@ts-ignore
         newData[record.index][key] = record.value;
+        const recordId = newData[record.index].id;
+        if (record.value && !newSelectedRows.includes(recordId)) {
+          newSelectedRows = newSelectedRows.concat(recordId);
+        } else if (!record.value && newSelectedRows.includes(recordId)) {
+          newSelectedRows = newSelectedRows.filter((id) => id !== recordId);
+        }
       });
       setData(newData);
+      setSelectedRowKeys(newSelectedRows);
     },
-    [data]
+    [data, selectedRowKeys]
   );
 
   function nameNewPrice(id: string) {
@@ -64,7 +73,9 @@ export const GroupContainer: React.FC<IGroupContainersProps> = (
 
   const closeModalGroup = useCallback(() => {
     props.setVisibleGroup(false);
+    setSelectedRowKeys([]);
     form.resetFields();
+    setFieldValue(form.getFieldValue("field"));
   }, [form, props]);
 
   const applyParametersGroup = useCallback(async () => {
@@ -134,6 +145,10 @@ export const GroupContainer: React.FC<IGroupContainersProps> = (
     setVisibleGroupCopy(true);
   }, []);
 
+  const onSelectFieldChange = useCallback((value: string[]) => {
+    setFieldValue(value);
+  }, []);
+
   /* COMMENT */
   const closeModalComment = useCallback(() => {
     setVisibleComment(false);
@@ -161,17 +176,26 @@ export const GroupContainer: React.FC<IGroupContainersProps> = (
   /*GROUP COPY */
 
   const closeModalGroupCopy = useCallback(() => {
+    setSelectedCopyRowKeys([]);
     setVisibleGroupCopy(false);
   }, []);
 
   const applyGroupCopy = useCallback(() => {
-    const dataChg: {index: number, value: string | number, recordId: string}[] = [];
+    const dataChg: {
+      index: number;
+      value: string | number;
+      recordId: string;
+    }[] = [];
     data.forEach((record, index) => {
       if (selectedCopyRowKeys.includes(record.id)) {
-        dataChg.push({ index: index, value: copyParams.value, recordId: record.id });
+        dataChg.push({
+          index: index,
+          value: copyParams.value,
+          recordId: record.id,
+        });
       }
     });
-    if (copyParams.field === 'price'){
+    if (copyParams.field === "price") {
       const newPrice = dataChg.reduce(
         (a, v) => ({ ...a, [nameNewPrice(v.recordId)]: v.value }),
         {}
@@ -179,12 +203,19 @@ export const GroupContainer: React.FC<IGroupContainersProps> = (
       form.setFieldsValue({
         ...newPrice,
       });
-
     }
     onInputChange(copyParams.field, dataChg);
-    setSelectedRowKeys(selectedCopyRowKeys);
+    // setSelectedRowKeys(selectedCopyRowKeys);
     closeModalGroupCopy();
-  }, [closeModalGroupCopy, copyParams.field, copyParams.value, data, form, onInputChange, selectedCopyRowKeys]);
+  }, [
+    closeModalGroupCopy,
+    copyParams.field,
+    copyParams.value,
+    data,
+    form,
+    onInputChange,
+    selectedCopyRowKeys,
+  ]);
 
   return (
     <Fragment>
@@ -203,6 +234,8 @@ export const GroupContainer: React.FC<IGroupContainersProps> = (
         nameNewPrice={nameNewPrice}
         copyPriceClick={copyPriceClick}
         copyCommentClick={copyCommentClick}
+        onSelectFieldChange={onSelectFieldChange}
+        fieldValue={fieldValue}
       />
       <CommentComponent
         form={formComment}

@@ -9,3 +9,26 @@
     margin-top: 15px;
     margin-bottom: 15px;
 }
+#application-wares-table td, #application-wares-table th, 
+#group-table td, #group-table th,
+#group-copy-table td, #group-copy-table th{
+    padding-top: 2px;
+    padding-bottom: 2px;
+}
+
+
+
+/* .application-price-change .ant-modal-content, 
+.application-price-change .ant-modal-body, 
+.application-price-change .ant-spin-nested-loading, 
+.application-price-change .ant-spin-container 
+{
+    height: 100%;
+} */
+
+/* .application-price-change .ant-modal-body{
+    height: 500px;
+} */
+/* #application-wares-table {
+    height: calc(30vh);
+} */

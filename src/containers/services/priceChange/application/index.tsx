@@ -243,9 +243,8 @@ export const ApplicationContainer: React.FC = () => {
         );
       }
 
-      return regions.map((r: IValue) => ({
-        title: r.value,
-        children: [
+      return regions.map((r: IValue) => {
+        const column: any= [
           {
             title: noWrapTitle("Последние изменения"),
             children: [
@@ -396,57 +395,59 @@ export const ApplicationContainer: React.FC = () => {
                 },
               },
             ],
-          },
-          approvalPosition.length
-            ? {
-                title: "История согласования",
-                children: approvalPosition.reduce((prev: any, curr: string) => {
-                  return [
-                    ...prev,
-                    {
-                      title: curr,
-                      align: "right",
-                      className: "min-width",
-                      // width: 120,
-                      render: (
-                        column: IWaresLists,
-                        record: IWaresLists,
-                        index: number
-                      ) => {
-                        const price = recordRegionPrice(record, r.id);
-                        const approval = price?.approval?.find(
-                          (a: IApprovalApi) => a.position === curr
-                        );
-                        return approval?.approval ? (
-                          <CheckOutlined style={{ color: "green" }} />
-                        ) : (
-                          <ButtonDeleteIcon />
-                        );
-                      },
-                    },
-                    {
-                      title: "Комментарий",
-                      align: "right",
-                      className: "min-width",
-                      // width: 120,
-                      render: (
-                        column: IWaresLists,
-                        record: IWaresLists,
-                        index: number
-                      ) => {
-                        const price = recordRegionPrice(record, r.id);
-                        const approval = price?.approval?.find(
-                          (a: IApprovalApi) => a.position === curr
-                        );
-                        return approval?.comment;
-                      },
-                    },
-                  ];
-                }, []),
-              }
-            : {},
-        ],
-      }));
+          }]
+        if (approvalPosition.length){
+          column.push({
+            title: "История согласования",
+            children: approvalPosition.reduce((prev: any, curr: string) => {
+              return [
+                ...prev,
+                {
+                  title: curr,
+                  align: "center",
+                  className: "min-width",
+                  // width: 120,
+                  render: (
+                    column: IWaresLists,
+                    record: IWaresLists,
+                    index: number
+                  ) => {
+                    const price = recordRegionPrice(record, r.id);
+                    const approval = price?.approval?.find(
+                      (a: IApprovalApi) => a.position === curr
+                    );
+                    return approval?.approval ? (
+                      <CheckOutlined style={{ color: "green" }} />
+                    ) : (
+                      <ButtonDeleteIcon />
+                    );
+                  },
+                },
+                {
+                  title: "Комментарий",
+                  align: "right",
+                  className: "min-width",
+                  // width: 120,
+                  render: (
+                    column: IWaresLists,
+                    record: IWaresLists,
+                    index: number
+                  ) => {
+                    const price = recordRegionPrice(record, r.id);
+                    const approval = price?.approval?.find(
+                      (a: IApprovalApi) => a.position === curr
+                    );
+                    return approval?.comment;
+                  },
+                },
+              ];
+            }, []),
+          })
+        }
+        return {
+        title: r.value,
+        children: column
+      }});
     },
     [check, countPer, onInputChangePrice]
   );

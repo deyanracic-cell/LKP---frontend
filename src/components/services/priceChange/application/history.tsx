@@ -1,7 +1,8 @@
 import React from 'react'
-import { Modal, Table} from 'antd'
+import { Table} from 'antd'
 import { IHistoryProps, IHistoryWaresLists } from 'types'
 import './styles.css'
+import { ModalDraggable } from 'containers/main/draggableModal'
 
 export const HistoryComponent: React.FC<IHistoryProps> = (props: IHistoryProps) => {
 
@@ -52,7 +53,7 @@ export const HistoryComponent: React.FC<IHistoryProps> = (props: IHistoryProps) 
 
     return (
         
-        <Modal
+        <ModalDraggable
             className="modal"
             width="calc(60vw)"
             centered
@@ -77,6 +78,6 @@ export const HistoryComponent: React.FC<IHistoryProps> = (props: IHistoryProps) 
                     sticky={true}
                     scroll={{x: 'max-content'}}
                 />
-        </Modal>
+        </ModalDraggable>
     )
 }

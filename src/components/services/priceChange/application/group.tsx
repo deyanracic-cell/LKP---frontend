@@ -4,7 +4,6 @@ import {
   Col,
   Form,
   InputNumber,
-  Modal,
   Row,
   Select,
   Space,
@@ -12,20 +11,26 @@ import {
   Table,
 } from "antd";
 import { IGroupProps, IValue, IGroupData } from "types";
-import { ReactComponent as ButtonOkWhiteIcon } from "icons/button_ok_white.svg";
-import { ReactComponent as ButtonCancelWhiteIcon } from "icons/button_cancel_white.svg";
-import { CopyOutlined } from "@ant-design/icons";
+import {
+  CopyOutlined,
+  CloseOutlined,
+  CheckCircleOutlined,
+} from "@ant-design/icons";
 import "./styles.css";
+import { ModalDraggable } from "containers/main/draggableModal";
 
 const { Option } = Select;
 export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
   function getColumns() {
-    const commonColumns = [
+    const commonColumns: any = [
       {
         title: "Номенклатура",
         dataIndex: "name",
         align: "left",
-      },
+      }
+    ]
+    if (props.fieldValue.includes("price")){
+      commonColumns.push(
       {
         title: "Новая цена",
         // dataIndex: "name",
@@ -42,7 +47,9 @@ export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
                   min="0"
                   style={{ width: "100%" }}
                   onChange={(value: string) =>
-                    props.onInputChange("price", [{index: index, value: value}])
+                    props.onInputChange("price", [
+                      { index: index, value: value },
+                    ])
                   }
                 />
               </Form.Item>
@@ -50,13 +57,16 @@ export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
                 title="Копировать значение"
                 type="link"
                 size="small"
-                onClick={()=>props.copyPriceClick(record.id)}
+                onClick={() => props.copyPriceClick(record.id)}
                 icon={<CopyOutlined />}
               />
             </Space>
           );
-        },
-      },
+        }
+      })
+    }
+    if (props.fieldValue.includes("comment")){
+      commonColumns.push(
       {
         title: "Комментарий",
         dataIndex: "comment",
@@ -70,14 +80,14 @@ export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
                 title="Копировать комментарий"
                 type="link"
                 size="small"
-                onClick={()=>props.copyCommentClick(record.id, comment)}
+                onClick={() => props.copyCommentClick(record.id, comment)}
                 icon={<CopyOutlined />}
               />
             </Space>
           );
         },
-      },
-    ];
+      })
+    }
 
     return commonColumns;
   }
@@ -85,11 +95,10 @@ export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
   const columns = getColumns();
 
   return (
-    <Modal
+    <ModalDraggable
       className="modal"
       width="calc(50vw)"
       centered
-      //   confirmLoading={true}
       keyboard={false}
       maskClosable={false}
       getContainer={false}
@@ -98,22 +107,22 @@ export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
       onCancel={props.closeModal}
       footer={
         <Space>
-          <Button className="red" onClick={props.closeModal} key="cancel">
-            <Space>
-              <ButtonCancelWhiteIcon />
-              Отмена
-            </Space>
+          <Button
+            className="red"
+            onClick={props.closeModal}
+            key="cancel"
+            icon={<CloseOutlined />}
+          >
+            Отмена
           </Button>
 
           <Button
             className="green"
             key="save"
+            icon={<CheckCircleOutlined />}
             onClick={() => props.applyParameters()}
           >
-            <Space>
-              <ButtonOkWhiteIcon />
-              Заполнить
-            </Space>
+            Заполнить
           </Button>
         </Space>
       }
@@ -140,6 +149,9 @@ export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
                   placeholder="Выберите поля для заполнения"
                   optionFilterProp="children"
                   allowClear={true}
+                  onChange={(value: string[]) =>
+                    props.onSelectFieldChange(value)
+                  }
                 >
                   <Option value="price">Новая цена</Option>
                   <Option value="comment">Комментарий</Option>
@@ -201,8 +213,7 @@ export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
             bordered
             size={"small"}
             pagination={false}
-            // sticky={true}
-            scroll={{ x: "max-content" }}
+            scroll={{ x: "max-content", y: "calc(50vh)" }}
             rowSelection={{
               type: "checkbox",
               selectedRowKeys: props.selectedRowKeys,
@@ -231,6 +242,6 @@ export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
           />
         </Form>
       </Spin>
-    </Modal>
+    </ModalDraggable>
   );
 };
