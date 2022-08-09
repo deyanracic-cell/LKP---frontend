@@ -1,3 +1,5 @@
+import { openNotification } from "modules/common";
+
 export const excelMimeTypes = [
   "application/vnd.ms-excel",
   "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
@@ -63,3 +65,18 @@ export const downloadExcel = (
 ) => {
   downloadFile(data, excelMimeTypes[1], linkDownload, hrefDownload, funcAfter);
 };
+
+
+
+export const beforeUploadExcel = (file: any) => {
+  const isExcel = excelMimeTypes.find((item: string) => item === file.type);
+  if (isExcel === undefined) {
+    openNotification("error", "Ошибка", "Указан некорректный формат файла.");
+  }
+  return isExcel;
+};
+
+export const onChangeUpload = (info: any) => {
+  info.fileList.length = 0;
+};
+

@@ -103,9 +103,9 @@ export interface IApplicationProps {
   // applicationWaresSelected: string
   historyClick: (record: IWaresLists) => any;
   titleApplication: string;
-  beforeUpload: any;
+  // beforeUpload: any;
   uploadExcel: any;
-  onChangeUpload: (info: any) => void;
+  // onChangeUpload: (info: any) => void;
   approvalPositions: string[];
   handleClickDownloadExcel: () => void;
   reApproveClick: () => void;
@@ -113,6 +113,7 @@ export interface IApplicationProps {
   cancelFormationClick: () => void;
   statusApplication: IValue;
   groupClick: () => void;
+  editApplicationId: string
 }
 
 export interface IPriceWaresApi {
@@ -294,4 +295,17 @@ export interface IGroupCopyProps {
   selectedRowKeys: string[];
   setSelectedRowKeys: (selectedRowKeys: any) => void;
   copyParams: {field: string, value: string}
+}
+export interface IAttachmentsData {
+  id: string;
+  name: string;
+  date: string;
+  author: string;
+}
+
+
+export interface IAttachmentsProps {
+  data: IAttachmentsData[];
+  uploadFile: any;
+  deleteFile: (fileId: string)=> void;
 }

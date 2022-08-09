@@ -41,7 +41,6 @@ import { CommentComponent } from "components/services/priceChange/application/co
 import { HistoryComponent } from "components/services/priceChange/application/history";
 import {
   downloadExcel,
-  excelMimeTypes,
   fileToBase64,
 } from "containers/main/excel";
 import { ReactComponent as ButtonDeleteIcon } from "icons/delete.svg";
@@ -517,16 +516,8 @@ export const ApplicationContainer: React.FC = () => {
         });
       }
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    currentSupplier,
-    priceChangeState.viewApplicationAdd,
-    priceChangeState.waresGroup,
-    waresListPerformFetch,
-    activeWares,
-    priceChangeState.editApplicationId,
-    applicationPerformFetch,
-  ]);
+  }, [currentSupplier, priceChangeState.viewApplicationAdd, priceChangeState.waresGroup, activeWares, priceChangeState.editApplicationId, applicationPerformFetch, waresListPerformFetch]);
+  
 
   useEffect(() => {
     const checkResult = checkFetchResponse(waresListResponse);
@@ -784,17 +775,17 @@ export const ApplicationContainer: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [addPriceChangeApplicationResponse]);
 
-  const beforeUpload = (file: any) => {
-    const isExcel = excelMimeTypes.find((item: string) => item === file.type);
-    if (isExcel === undefined) {
-      openNotification("error", "Ошибка", "Указан некорректный формат файла.");
-    }
-    return isExcel;
-  };
+  // const beforeUpload = (file: any) => {
+  //   const isExcel = excelMimeTypes.find((item: string) => item === file.type);
+  //   if (isExcel === undefined) {
+  //     openNotification("error", "Ошибка", "Указан некорректный формат файла.");
+  //   }
+  //   return isExcel;
+  // };
 
-  const onChangeUpload = (info: any) => {
-    info.fileList.length = 0;
-  };
+  // const onChangeUpload = (info: any) => {
+  //   info.fileList.length = 0;
+  // };
 
   const uploadExcel = async (options: UploadCustomRequestType) => {
     const { file } = options;
@@ -997,12 +988,8 @@ export const ApplicationContainer: React.FC = () => {
         approvalPositions={approvalPositions}
         applyParameters={applyParameters}
         openCommentModal={openCommentModal}
-        // rowOnClick={rowOnClick}
-        // applicationWaresSelected={applicationWaresSelected}
         historyClick={historyClick}
         titleApplication={titleApplication}
-        beforeUpload={beforeUpload}
-        onChangeUpload={onChangeUpload}
         uploadExcel={uploadExcel}
         handleClickDownloadExcel={handleClickDownloadExcel}
         sendToApproveClick={sendToApproveClick}
@@ -1010,6 +997,7 @@ export const ApplicationContainer: React.FC = () => {
         cancelFormationClick={cancelFormationClick}
         statusApplication={statusApplication}
         groupClick={groupClick}
+        editApplicationId={priceChangeState.editApplicationId}
       />
       <CommentComponent
         form={formComment}

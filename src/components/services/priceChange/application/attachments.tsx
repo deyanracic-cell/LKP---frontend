@@ -1,0 +1,94 @@
+import React, { Fragment } from "react";
+import { Button, Table, Upload, Popconfirm, Row, Col } from "antd";
+import { IAttachmentsProps } from "types";
+import { DeleteOutlined , PlusCircleOutlined} from "@ant-design/icons";
+import { onChangeUpload } from "containers/main/excel";
+
+export const AttachmentsComponent: React.FC<IAttachmentsProps> = (
+  props: IAttachmentsProps
+) => {
+  function getColumns() {
+    const commonColumns = [
+      {
+        title: "Наименование",
+        dataIndex: "name",
+        align: "left",
+        className: "min-width",
+      },
+      {
+        title: "Дата изменения",
+        dataIndex: "date",
+        align: "left",
+        className: "min-width",
+      },
+      {
+        title: "Изменил",
+        dataIndex: "author",
+        align: "left",
+        className: "min-width",
+      },
+      {
+        title: "",
+        dataIndex: "id",
+        align: "center",
+        width: 40,
+        render: (id: string) => {
+          return (
+            <Popconfirm
+              title="Удалить файл?"
+              okText="Да"
+              cancelText="Отмена"
+              onConfirm={() => {
+                props.deleteFile(id);
+              }}
+            >
+              <Button
+                className="red"
+                icon={<DeleteOutlined />}
+                shape="circle"
+              />
+            </Popconfirm>
+          );
+        },
+      },
+    ];
+
+    return commonColumns;
+  }
+
+  const columns = getColumns();
+  return (
+    <Fragment>
+      <Row style={{ width: "100%", paddingBottom: 20 }}>
+        <Col>
+          <Button
+            size="small"
+            key="uploadFile"
+            title="Загрузить"
+            icon={<PlusCircleOutlined style={{color: 'var(--COLOR_GREEN_BUTTON)'}}   />}
+          >
+            <Upload
+              customRequest={props.uploadFile}
+              onChange={onChangeUpload}
+              showUploadList={false}
+            >
+              Загрузить
+            </Upload>
+          </Button>
+        </Col>
+      </Row>
+      <Table
+        id="application-file-table"
+        // loading={props.loading}
+        //@ts-ignore
+        columns={columns}
+        dataSource={props.data}
+        rowKey="id"
+        bordered
+        size={"small"}
+        pagination={false}
+        scroll={{ x: "max-content" }}
+      />
+    </Fragment>
+  );
+};

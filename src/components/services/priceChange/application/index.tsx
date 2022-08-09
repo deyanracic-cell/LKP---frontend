@@ -14,6 +14,7 @@ import {
   Row,
   Col,
   Popconfirm,
+  Tabs,
 } from "antd";
 import { noWrapTitle } from "modules/utils";
 import { IApplicationProps, IWaresLists, StatusApplication } from "types";
@@ -32,8 +33,15 @@ import {
   CheckOutlined,
 } from "@ant-design/icons";
 import "./styles.css";
-import { excelMimeTypes } from "containers/main/excel";
+import {
+  beforeUploadExcel,
+  excelMimeTypes,
+  onChangeUpload,
+} from "containers/main/excel";
 import { ModalDraggable } from "containers/main/draggableModal";
+import { AttachmentsContainer } from "containers/services/priceChange/application/attachments";
+
+const { TabPane } = Tabs;
 
 const buttonsKeyStatus = new Map([
   [
@@ -172,8 +180,8 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                 <Upload
                   accept={excelMimeTypes.toString()}
                   customRequest={props.uploadExcel}
-                  beforeUpload={props.beforeUpload}
-                  onChange={props.onChangeUpload}
+                  beforeUpload={beforeUploadExcel}
+                  onChange={onChangeUpload}
                   showUploadList={false}
                 ></Upload>
               </Button>
@@ -331,122 +339,133 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
       }
     >
       <Spin spinning={props.loading} delay={300}>
-        <Form
-          // labelCol={{ span: 7 }}
-          form={props.form}
-          layout="inline"
-          size="small"
-          initialValues={{
-            format: props.formats[0]?.value,
-          }}
-        >
-          <Row style={{ width: "100%" }}>
-            <Col>
-              <Form.Item
-                name="format"
-                label="Заявка в"
-                // labelCol={{ span: 7 }}
-                rules={[{ required: true, message: "" }]}
-              >
-                <Radio.Group options={props.formats} optionType="button" />
-              </Form.Item>
-            </Col>
-            <Col>
-              <Form.Item
-                name="dateFrom"
-                label="Применить с"
-                // labelCol={{ span: 10 }}
-                rules={[{ required: true, message: "" }]}
-              >
-                <DatePicker
-                  format="DD.MM.YYYY"
-                  size="small"
-                  locale={locale}
-                  disabledDate={(currentDate: Moment) => {
-                    return currentDate < moment().startOf("day");
-                  }}
-                />
-              </Form.Item>
-            </Col>
-            <Col flex={"auto"}></Col>
-            <Col>
-              <Form.Item
-                // name="status"
-                label="Статус заявки"
-                // labelCol={{ span: 13 }}
-              >
-                {props.statusApplication.value}
-              </Form.Item>
-            </Col>
-            {buttonsKeyStatus
-              //@ts-ignore
-              .get(props.statusApplication.id)
-              ?.includes("group") ? (
-              <Col>
-                <Button
-                  // className="green"
-                  key="group"
-                  icon={<CopyOutlined />}
-                  onClick={() => props.groupClick()}
-                >
-                  Групповое заполнение
-                </Button>
-              </Col>
-            ) : (
-              ""
-            )}
-            <Col>
-              <Button
-                // className="green"
-                key="search"
-                icon={<SearchOutlined />}
-                // onClick={() =>
-                //   props.groupClick()
-                // }
-              >
-                Поиск
-              </Button>
-            </Col>
-          </Row>
-          <Table
-            id="application-wares-table"
-            loading={props.loading}
-            //@ts-ignore
-            columns={columns}
-            dataSource={props.data}
-            rowKey="id"
-            bordered
-            size={"small"}
-            pagination={false}
-            sticky={true}
-            scroll={{ x: "max-content", y: "calc(30vh)" }}
-            onRow={(record, rowIndex) => {
-              return {
-                onDoubleClick: (event) => {
-                  if (
-                    //@ts-ignore
-                    !event.target.classList.contains("comment") ||
-                    rowIndex === undefined
-                  )
-                    return false;
+        <Tabs defaultActiveKey="main">
+          <TabPane tab="Основное" key="main">
+            <Form
+              // labelCol={{ span: 7 }}
+              form={props.form}
+              layout="inline"
+              size="small"
+              initialValues={{
+                format: props.formats[0]?.value,
+              }}
+            >
+              <Row style={{ width: "100%" }}>
+                <Col>
+                  <Form.Item
+                    name="format"
+                    label="Заявка в"
+                    // labelCol={{ span: 7 }}
+                    rules={[{ required: true, message: "" }]}
+                  >
+                    <Radio.Group options={props.formats} optionType="button" />
+                  </Form.Item>
+                </Col>
+                <Col>
+                  <Form.Item
+                    name="dateFrom"
+                    label="Применить с"
+                    // labelCol={{ span: 10 }}
+                    rules={[{ required: true, message: "" }]}
+                  >
+                    <DatePicker
+                      format="DD.MM.YYYY"
+                      size="small"
+                      locale={locale}
+                      disabledDate={(currentDate: Moment) => {
+                        return currentDate < moment().startOf("day");
+                      }}
+                    />
+                  </Form.Item>
+                </Col>
+                <Col flex={"auto"}></Col>
+                <Col>
+                  <Form.Item
+                    // name="status"
+                    label="Статус заявки"
+                    // labelCol={{ span: 13 }}
+                  >
+                    {props.statusApplication.value}
+                  </Form.Item>
+                </Col>
+                {buttonsKeyStatus
                   //@ts-ignore
-                  const td = event.target.querySelector("[data-region]");
-                  const regId = td.getAttribute("data-region");
-                  props.openCommentModal(rowIndex, regId, td.innerText);
-                },
-              };
-            }}
-          />
-          <Form.Item
-            name="comment"
-            label="Комментарий"
-            // labelCol={{ span: 1 }}
-            style={{ width: "100%" }}
-            rules={[{ required: true, message: "" }]}
-          >
-            <Input />
-          </Form.Item>
-        </Form>
+                  .get(props.statusApplication.id)
+                  ?.includes("group") ? (
+                  <Col>
+                    <Button
+                      // className="green"
+                      key="group"
+                      icon={<CopyOutlined />}
+                      onClick={() => props.groupClick()}
+                    >
+                      Групповое заполнение
+                    </Button>
+                  </Col>
+                ) : (
+                  ""
+                )}
+                <Col>
+                  <Button
+                    // className="green"
+                    key="search"
+                    icon={<SearchOutlined />}
+                    // onClick={() =>
+                    //   props.groupClick()
+                    // }
+                  >
+                    Поиск
+                  </Button>
+                </Col>
+              </Row>
+              <Table
+                id="application-wares-table"
+                // loading={props.loading}
+                //@ts-ignore
+                columns={columns}
+                dataSource={props.data}
+                rowKey="id"
+                bordered
+                size={"small"}
+                pagination={false}
+                sticky={true}
+                scroll={{ x: "max-content", y: "calc(30vh)" }}
+                onRow={(record, rowIndex) => {
+                  return {
+                    onDoubleClick: (event) => {
+                      if (
+                        //@ts-ignore
+                        !event.target.classList.contains("comment") ||
+                        rowIndex === undefined
+                      )
+                        return false;
+                      //@ts-ignore
+                      const td = event.target.querySelector("[data-region]");
+                      const regId = td.getAttribute("data-region");
+                      props.openCommentModal(rowIndex, regId, td.innerText);
+                    },
+                  };
+                }}
+              />
+              <Form.Item
+                name="comment"
+                label="Комментарий"
+                // labelCol={{ span: 1 }}
+                style={{ width: "100%" }}
+                rules={[{ required: true, message: "" }]}
+              >
+                <Input />
+              </Form.Item>
+            </Form>
+          </TabPane>
+          {props.editApplicationId ? (
+            <TabPane tab="Вложения" key="attachments">
+              <AttachmentsContainer />
+            </TabPane>
+          ) : (
+            ""
+          )}
+        </Tabs>
       </Spin>
     </ModalDraggable>
   );
