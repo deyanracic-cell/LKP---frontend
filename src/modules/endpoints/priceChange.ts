@@ -6,6 +6,7 @@ export const EXCEL_PRICE_DOWNLOAD = `${API_VERSION}/price_change/excel`;
 export const WARES_LIST_GET = `${API_VERSION}/price_change/wares_list`;
 export const FORMATS_GET = `${API_VERSION}/price_change/formats`;
 export const ADD_PRICE_CHANGE_APPLICATION = `${API_VERSION}/price_change/application/post`;
+export const CHG_PRICE_CHANGE_APPLICATION = `${API_VERSION}/price_change/application/put`;
 export const WARES_PRICE_HISTORY = `${API_VERSION}/price_change/wares/history`;
 export const APPLICATION_GET = `${API_VERSION}/price_change/application/get`;
 export const EXCEL_UPLOAD = `${API_VERSION}/price_change/application/excel/upload`;
@@ -27,7 +28,7 @@ export const PRICE_CHANGE_ENDPOINTS = {
     uri: WARES_GROUPS_GET,
     method: "GET",
     parameters: ["supplierId"],
-    query: ["waresGroupDisabled"],
+    query: ["showDisabled"],
   },
   [EXCEL_PRICE_DOWNLOAD]: {
     uri: EXCEL_PRICE_DOWNLOAD,
@@ -50,6 +51,11 @@ export const PRICE_CHANGE_ENDPOINTS = {
     method: "POST",
     parameters: [],
   },
+  [CHG_PRICE_CHANGE_APPLICATION]: {
+    uri: `${API_VERSION}/price_change/application`,
+    method: "PUT",
+    parameters: ["applicationId"],
+  },
   [WARES_PRICE_HISTORY]: {
     uri: WARES_PRICE_HISTORY,
     method: "GET",
@@ -63,9 +69,9 @@ export const PRICE_CHANGE_ENDPOINTS = {
   },
   [EXCEL_UPLOAD]: {
     uri: EXCEL_UPLOAD,
-    method: "GET",
+    method: "POST",
     parameters: ["supplierId", "waresGroup"],
-    query: ["applicationId", "data"],
+    query: ["applicationId"],
   },
   [EXCEL_APPLICATION_DOWNLOAD]: {
     uri: EXCEL_APPLICATION_DOWNLOAD,

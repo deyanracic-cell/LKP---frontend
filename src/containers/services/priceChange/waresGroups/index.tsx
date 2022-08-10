@@ -55,7 +55,7 @@ export const WaresGroupsContainer: React.FC = () => {
     setLoading(true);
     waresGroupsPerformFetch({
       parameters: { supplierId: currentSupplier.id },
-      query: { waresGroupDisabled: priceChangeState.waresGroupDisabled },
+      query: { showDisabled: priceChangeState.waresGroupDisabled },
     });
   }, [
     currentSupplier.id,

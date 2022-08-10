@@ -176,7 +176,7 @@ export interface IPriceChangeApplicationDataAddApi {
   supplierId: string;
   status: string;
   comment: string;
-  applicationId: string;
+  // applicationId: string;
 }
 
 export interface ICommentProps {

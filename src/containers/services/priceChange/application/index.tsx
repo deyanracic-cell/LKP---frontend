@@ -8,6 +8,7 @@ import {
   APPLICATION_GET,
   APPLICATION_RE_APPROVE,
   APPLICATION_SEND_TO_APPROVE,
+  CHG_PRICE_CHANGE_APPLICATION,
   EXCEL_APPLICATION_DOWNLOAD,
   EXCEL_UPLOAD,
   FORMATS_GET,
@@ -39,10 +40,7 @@ import { CheckboxOptionType, Form, InputNumber } from "antd";
 import { noWrapTitle } from "modules/utils";
 import { CommentComponent } from "components/services/priceChange/application/comment";
 import { HistoryComponent } from "components/services/priceChange/application/history";
-import {
-  downloadExcel,
-  fileToBase64,
-} from "containers/main/excel";
+import { downloadExcel, fileToBase64 } from "containers/main/excel";
 import { ReactComponent as ButtonDeleteIcon } from "icons/delete.svg";
 import { CheckOutlined } from "@ant-design/icons";
 import { GroupContainer } from "./group";
@@ -93,6 +91,11 @@ export const ApplicationContainer: React.FC = () => {
     response: addPriceChangeApplicationResponse,
     performFetch: addPriceChangeApplicationPerformFetch,
   } = useFetch(ADD_PRICE_CHANGE_APPLICATION);
+
+  const {
+    response: chgPriceChangeApplicationResponse,
+    performFetch: chgPriceChangeApplicationPerformFetch,
+  } = useFetch(CHG_PRICE_CHANGE_APPLICATION);
 
   const {
     response: waresPriceHistoryResponse,
@@ -186,10 +189,7 @@ export const ApplicationContainer: React.FC = () => {
   );
 
   const onInputChange = useCallback(
-    (
-      key: string,
-      records: IChangeData[]
-    ) => {
+    (key: string, records: IChangeData[]) => {
       const newData = [...tableContent];
       records.forEach((record) => {
         newData[record.index].regionsPrice.map((i: IRegionPriceWaresApi) => {
@@ -206,9 +206,7 @@ export const ApplicationContainer: React.FC = () => {
   );
 
   const onInputChangePrice = useCallback(
-    (
-      records: IChangePriceData[]
-    ) => {
+    (records: IChangePriceData[]) => {
       onInputChange(
         "newPrice",
         records.map((record) => ({
@@ -243,7 +241,7 @@ export const ApplicationContainer: React.FC = () => {
       }
 
       return regions.map((r: IValue) => {
-        const column: any= [
+        const column: any = [
           {
             title: noWrapTitle("Последние изменения"),
             children: [
@@ -296,7 +294,14 @@ export const ApplicationContainer: React.FC = () => {
                     min="0"
                     style={{ width: "100%" }}
                     onChange={(value: string) =>
-                      onInputChangePrice([{index:index, value:value, regionId: r.id, recordId: record.id}])
+                      onInputChangePrice([
+                        {
+                          index: index,
+                          value: value,
+                          regionId: r.id,
+                          recordId: record.id,
+                        },
+                      ])
                     }
                   />
                 </Form.Item>
@@ -394,8 +399,9 @@ export const ApplicationContainer: React.FC = () => {
                 },
               },
             ],
-          }]
-        if (approvalPosition.length){
+          },
+        ];
+        if (approvalPosition.length) {
           column.push({
             title: "История согласования",
             children: approvalPosition.reduce((prev: any, curr: string) => {
@@ -441,12 +447,13 @@ export const ApplicationContainer: React.FC = () => {
                 },
               ];
             }, []),
-          })
+          });
         }
         return {
-        title: r.value,
-        children: column
-      }});
+          title: r.value,
+          children: column,
+        };
+      });
     },
     [check, countPer, onInputChangePrice]
   );
@@ -516,8 +523,15 @@ export const ApplicationContainer: React.FC = () => {
         });
       }
     }
-  }, [currentSupplier, priceChangeState.viewApplicationAdd, priceChangeState.waresGroup, activeWares, priceChangeState.editApplicationId, applicationPerformFetch, waresListPerformFetch]);
-  
+  }, [
+    currentSupplier,
+    priceChangeState.viewApplicationAdd,
+    priceChangeState.waresGroup,
+    activeWares,
+    priceChangeState.editApplicationId,
+    applicationPerformFetch,
+    waresListPerformFetch,
+  ]);
 
   useEffect(() => {
     const checkResult = checkFetchResponse(waresListResponse);
@@ -637,12 +651,20 @@ export const ApplicationContainer: React.FC = () => {
           changeWaresPrice: changeWaresPrice,
           supplierId: currentSupplier.id,
           status: status,
-          applicationId: priceChangeState.editApplicationId,
+          // applicationId: priceChangeState.editApplicationId,
         };
-
-        addPriceChangeApplicationPerformFetch({
-          data: requestData,
-        });
+        if (priceChangeState.editApplicationId) {
+          chgPriceChangeApplicationPerformFetch({
+            parameters: {
+              applicationId: priceChangeState.editApplicationId,
+            },
+            data: requestData,
+          });
+        } else {
+          addPriceChangeApplicationPerformFetch({
+            data: requestData,
+          });
+        }
       } catch (error: any) {
         setLoading(false);
         if (error && "message" in error)
@@ -653,15 +675,7 @@ export const ApplicationContainer: React.FC = () => {
           );
       }
     },
-    [
-      addPriceChangeApplicationPerformFetch,
-      currentSupplier.id,
-      editPriceRows,
-      editWaresGroup,
-      form,
-      priceChangeState.editApplicationId,
-      tableContent,
-    ]
+    [addPriceChangeApplicationPerformFetch, chgPriceChangeApplicationPerformFetch, currentSupplier.id, editPriceRows, editWaresGroup, form, priceChangeState.editApplicationId, tableContent]
   );
 
   const closeModalComment = useCallback(() => {
@@ -775,6 +789,25 @@ export const ApplicationContainer: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [addPriceChangeApplicationResponse]);
 
+  useEffect(() => {
+    const checkResult = checkFetchResponse(chgPriceChangeApplicationResponse);
+    if (checkResult.loading) return;
+    if (checkResult.error) {
+      setLoading(false);
+      openNotification(
+        "error",
+        "Ошибка при изменении заявки",
+        checkResult.message
+      );
+      return;
+    }
+    if (checkResult.data === undefined) return;
+    closeModal();
+    dispatch(priceChangeActions.reLoadApplications(true));
+    setLoading(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [chgPriceChangeApplicationResponse]);
+
   // const beforeUpload = (file: any) => {
   //   const isExcel = excelMimeTypes.find((item: string) => item === file.type);
   //   if (isExcel === undefined) {
@@ -801,9 +834,11 @@ export const ApplicationContainer: React.FC = () => {
             supplierId: currentSupplier.id,
             waresGroup: editWaresGroup,
           },
-          query: {
-            data: fileBase64.slice(i + k.length),
+          query:{
             applicationId: priceChangeState.editApplicationId,
+          },
+          data: {
+            data: fileBase64.slice(i + k.length),
           },
         });
       })
