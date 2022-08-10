@@ -711,20 +711,9 @@ export const ApplicationContainer: React.FC = () => {
     [formComment]
   );
 
-  // const rowOnClick = useCallback((record: IWaresLists)=> {
-  //     setApplicationWaresSelected(record.id)
-  // }, [])
 
   const historyClick = useCallback(
     (record: IWaresLists) => {
-      // if (!applicationWaresSelected){
-      //     openNotification(
-      //         'error',
-      //         'Ошибка',
-      //         'Не выбрана номенклатура'
-      //     )
-      //     return false
-      // }
       setVisibleHistory(true);
       setLoadingHistory(true);
       waresPriceHistoryPerformFetch({
@@ -1055,10 +1044,6 @@ export const ApplicationContainer: React.FC = () => {
         applicationInputChangePrice={onInputChangePrice}
         formApplication={form}
         nameNewPriceCommon={nameNewPriceCommon}
-        // form={formComment}
-        // closeModal={closeModalComment}
-        // visible={visibleComment}
-        // applyParameters={applyParametersComment}
       />
     </Fragment>
   );

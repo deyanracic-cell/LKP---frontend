@@ -21,12 +21,14 @@ export enum StatusApplicationText {
 
 export interface IStatePriceChange {
   loading: boolean;
+  loadingApplications: boolean;
   waresGroup: null | IValue;
   waresGroupDisabled: boolean;
   viewApplicationAdd: boolean;
   reLoadApplications: boolean;
   reLoadWaresGroups: boolean;
   editApplicationId: string;
+  applications: IApplications[];
 }
 
 export interface IHeaderPriceChangeComponent {

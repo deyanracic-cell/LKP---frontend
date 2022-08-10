@@ -23,6 +23,7 @@ export const PRICE_CHANGE_ENDPOINTS = {
     uri: APPLICATIONS_GET,
     method: "GET",
     parameters: ["supplierId"],
+    query: ["applicationId"],
   },
   [WARES_GROUPS_GET]: {
     uri: WARES_GROUPS_GET,
