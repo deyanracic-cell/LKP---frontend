@@ -771,9 +771,9 @@ export const ApplicationContainer: React.FC = () => {
       );
       return;
     }
-    if (checkResult.data === undefined) return;
+    if (checkResult.data === undefined) return; 
     closeModal();
-    dispatch(priceChangeActions.reLoadApplications(true));
+    dispatch(priceChangeActions.updateApplicationTableData({supplierId: currentSupplier.id, applicationId: checkResult.data.id}));
     setLoading(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [addPriceChangeApplicationResponse]);
@@ -792,7 +792,7 @@ export const ApplicationContainer: React.FC = () => {
     }
     if (checkResult.data === undefined) return;
     closeModal();
-    dispatch(priceChangeActions.reLoadApplications(true));
+    dispatch(priceChangeActions.updateApplicationTableData({supplierId: currentSupplier.id, applicationId: checkResult.data.id}));
     setLoading(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [chgPriceChangeApplicationResponse]);
@@ -924,7 +924,8 @@ export const ApplicationContainer: React.FC = () => {
       parameters: { applicationId: priceChangeState.editApplicationId },
       query: { activity: activeWares },
     });
-    dispatch(priceChangeActions.reLoadApplications(true));
+    // dispatch(priceChangeActions.reLoadApplications(true));
+    dispatch(priceChangeActions.updateApplicationTableData({supplierId: currentSupplier.id, applicationId: priceChangeState.editApplicationId}));
     setLoading(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reApproveResponse]);
@@ -957,7 +958,7 @@ export const ApplicationContainer: React.FC = () => {
       parameters: { applicationId: priceChangeState.editApplicationId },
       query: { activity: activeWares },
     });
-    dispatch(priceChangeActions.reLoadApplications(true));
+    dispatch(priceChangeActions.updateApplicationTableData({supplierId: currentSupplier.id, applicationId: priceChangeState.editApplicationId}));
     setLoading(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cancelFormationResponse]);
@@ -986,7 +987,7 @@ export const ApplicationContainer: React.FC = () => {
     }
     if (checkResult.data === undefined) return;
     closeModal();
-    dispatch(priceChangeActions.reLoadApplications(true));
+    dispatch(priceChangeActions.updateApplicationTableData({supplierId: currentSupplier.id, applicationId: priceChangeState.editApplicationId}));
     setLoading(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sendToApproveResponse]);

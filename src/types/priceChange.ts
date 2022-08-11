@@ -19,6 +19,18 @@ export enum StatusApplicationText {
   reApprove = "Пересогласование",
 }
 
+export const actionStatus = new Map([
+  [
+    StatusApplication.formation,
+    ["formation", "save", "delete", "upload", "group", "editPrice"],
+  ],
+  [StatusApplication.formed, ["cancelFormation", "sendToApprove", "download"]],
+  [StatusApplication.toBeAgreed, ["download"]],
+  [StatusApplication.agreed, ["download", "reApprove"]],
+  [StatusApplication.rejected, ["download", "reApprove"]],
+  [StatusApplication.reApprove, ["download", "sendToApprove"]],
+]);
+
 export interface IStatePriceChange {
   loading: boolean;
   loadingApplications: boolean;
@@ -29,6 +41,7 @@ export interface IStatePriceChange {
   reLoadWaresGroups: boolean;
   editApplicationId: string;
   applications: IApplications[];
+  applicationsApi: IApplicationsApi[];
 }
 
 export interface IHeaderPriceChangeComponent {
@@ -58,6 +71,11 @@ export interface IApplicationsColumn {
 
 export interface IApplications extends IApplicationsColumn {
   children: IApplicationsColumn[];
+}
+
+export interface IApplicationAdd {
+  supplierId: string;
+  applicationId: string;
 }
 
 export interface IApplicationsProps {

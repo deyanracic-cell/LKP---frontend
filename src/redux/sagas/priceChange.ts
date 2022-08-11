@@ -1,4 +1,4 @@
-import { call, put, takeLatest } from "redux-saga/effects";
+import { call, put, select, takeLatest } from "redux-saga/effects";
 import { openNotification } from "modules/common";
 import {
   PRICE_CHANGE_ACTIONS,
@@ -7,8 +7,16 @@ import {
 } from "redux/actions";
 import api from "modules/api";
 import { APPLICATIONS_GET } from "modules/endpoints";
-import { IApplications, IApplicationsApi, IApplicationsColumn } from "types";
+import {
+  IApplicationAdd,
+  IApplications,
+  IApplicationsApi,
+  IApplicationsColumn,
+} from "types";
 import moment from "moment";
+import { IRootState } from "redux/reducers/state";
+const getApplicationsApiState = (state: IRootState): IApplicationsApi[] =>
+  state.priceChange.applicationsApi;
 
 function* SetViewApplicationAdd(action: PriceChangeActionsType) {
   try {
@@ -21,8 +29,10 @@ function* SetViewApplicationAdd(action: PriceChangeActionsType) {
   }
 }
 
-const getApplicationsData = (supplierId: string, applicationId? : string) => {
-  return api.fetch(APPLICATIONS_GET, { supplierId: supplierId},undefined,{"applicationId": applicationId ? applicationId : '' });
+const getApplicationsData = (supplierId: string, applicationId?: string) => {
+  return api.fetch(APPLICATIONS_GET, { supplierId: supplierId }, undefined, {
+    applicationId: applicationId ? applicationId : "",
+  });
 };
 
 const getTableContent = (data: IApplicationsApi[]) => {
@@ -72,7 +82,20 @@ function* GetApplications(action: PriceChangeActionsType) {
       yield put(priceChangeActions.loadingApplication(false));
       return;
     }
-    let content = getTableContent(data as IApplicationsApi[]);
+    // let content = getTableContent(data as IApplicationsApi[]);
+    yield put(
+      priceChangeActions.loadApplicationsApi(data as IApplicationsApi[])
+    );
+    // yield put(priceChangeActions.loadingApplication(false));
+  } catch (error) {
+    openNotification("error", "Ошибка", `${error}`);
+    yield put(priceChangeActions.loadingApplication(false));
+  }
+}
+
+function* LoadApplicationsApi(action: PriceChangeActionsType) {
+  try {
+    let content = getTableContent(action.payload as IApplicationsApi[]);
     yield put(priceChangeActions.loadApplications(content));
     yield put(priceChangeActions.loadingApplication(false));
   } catch (error) {
@@ -81,29 +104,40 @@ function* GetApplications(action: PriceChangeActionsType) {
   }
 }
 
-// function* AddApplications(action: PriceChangeActionsType) {
-//   try {
-//     const { resultCode, messages, data } = yield call(
-//       getApplicationsData as any,
-//       {supplierId: action.payload}
-//     );
-//     if (resultCode === 1) {
-//       openNotification(
-//         "error",
-//         "Ошибка получения списка заявок на переоценку",
-//         messages[0]
-//       );
-//       yield put(priceChangeActions.loadingApplication(false));
-//       return;
-//     }
-//     let content = getTableContent(data as IApplicationsApi[]);
-//     // yield put(priceChangeActions.loadApplications(content));
-//     yield put(priceChangeActions.loadingApplication(false));
-//   } catch (error) {
-//     openNotification("error", "Ошибка", `${error}`);
-//     yield put(priceChangeActions.loadingApplication(false));
-//   }
-// }
+function* UpdateApplicationTableData(action: PriceChangeActionsType) {
+  try {
+    const payload = action.payload as IApplicationAdd;
+    const { resultCode, messages, data } = yield call(
+      getApplicationsData as any,
+      payload.supplierId,
+      payload.applicationId
+    );
+    if (resultCode === 1) {
+      openNotification(
+        "error",
+        "Ошибка получения списка заявок на переоценку",
+        messages[0]
+      );
+      yield put(priceChangeActions.loadingApplication(false));
+      return;
+    }
+    let contents = data as IApplicationsApi[];
+    const store: IApplicationsApi[] = yield select(getApplicationsApiState);
+    contents.forEach((content) => {
+      const index = store.findIndex((s) => s.id === content.id);
+      if (index > -1) {
+        store[index] = content;
+      } else {
+        store.push(content);
+      }
+    });
+    yield put(priceChangeActions.loadApplicationsApi(store));
+    // yield put(priceChangeActions.loadingApplication(false));
+  } catch (error) {
+    openNotification("error", "Ошибка", `${error}`);
+    yield put(priceChangeActions.loadingApplication(false));
+  }
+}
 
 export default function* watchPriceChange() {
   yield takeLatest(
@@ -111,4 +145,12 @@ export default function* watchPriceChange() {
     SetViewApplicationAdd
   );
   yield takeLatest(PRICE_CHANGE_ACTIONS.GET_APPLICATIONS, GetApplications);
+  yield takeLatest(
+    PRICE_CHANGE_ACTIONS.UPDATE_APPLICATION_TABLE_DATA,
+    UpdateApplicationTableData
+  );
+  yield takeLatest(
+    PRICE_CHANGE_ACTIONS.LOAD_APPLICATIONS_API,
+    LoadApplicationsApi
+  );
 }

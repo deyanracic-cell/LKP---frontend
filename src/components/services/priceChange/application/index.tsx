@@ -17,7 +17,7 @@ import {
   Tabs,
 } from "antd";
 import { noWrapTitle } from "modules/utils";
-import { IApplicationProps, IWaresLists, StatusApplication } from "types";
+import { actionStatus, IApplicationProps, IWaresLists, StatusApplication } from "types";
 import { ReactComponent as ExcelIcon } from "icons/excel.svg";
 import { ReactComponent as ButtonDeleteIcon } from "icons/delete.svg";
 import locale from "antd/es/date-picker/locale/ru_RU";
@@ -43,17 +43,17 @@ import { AttachmentsContainer } from "containers/services/priceChange/applicatio
 
 const { TabPane } = Tabs;
 
-const buttonsKeyStatus = new Map([
-  [
-    StatusApplication.formation,
-    ["formation", "save", "delete", "upload", "group"],
-  ],
-  [StatusApplication.formed, ["cancelFormation", "sendToApprove", "download"]],
-  [StatusApplication.toBeAgreed, ["download"]],
-  [StatusApplication.agreed, ["download", "reApprove"]],
-  [StatusApplication.rejected, ["download", "reApprove"]],
-  [StatusApplication.reApprove, ["download", "sendToApprove"]],
-]);
+// const buttonsKeyStatus = new Map([
+//   [
+//     StatusApplication.formation,
+//     ["formation", "save", "delete", "upload", "group", "editPrice"],
+//   ],
+//   [StatusApplication.formed, ["cancelFormation", "sendToApprove", "download"]],
+//   [StatusApplication.toBeAgreed, ["download"]],
+//   [StatusApplication.agreed, ["download", "reApprove"]],
+//   [StatusApplication.rejected, ["download", "reApprove"]],
+//   [StatusApplication.reApprove, ["download", "sendToApprove"]],
+// ]);
 
 export const ApplicationComponent: React.FC<IApplicationProps> = (
   props: IApplicationProps
@@ -165,7 +165,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
         >
           <Col style={{ paddingLeft: 0 }}>{props.titleApplication}</Col>
 
-          {buttonsKeyStatus
+          {actionStatus
             //@ts-ignore
             .get(props.statusApplication.id)
             ?.includes("upload") ? (
@@ -189,7 +189,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
           ) : (
             ""
           )}
-          {buttonsKeyStatus
+          {actionStatus
             //@ts-ignore
             .get(props.statusApplication.id)
             ?.includes("download") ? (
@@ -236,7 +236,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
               Отмена{" "}
             </Button>
           </Col>
-          {buttonsKeyStatus
+          {actionStatus
             //@ts-ignore
             .get(props.statusApplication.id)
             ?.includes("save") ? (
@@ -255,7 +255,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
           ) : (
             ""
           )}
-          {buttonsKeyStatus
+          {actionStatus
             //@ts-ignore
             .get(props.statusApplication.id)
             ?.includes("formation") ? (
@@ -272,7 +272,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
           ) : (
             ""
           )}
-          {buttonsKeyStatus
+          {actionStatus
             //@ts-ignore
             .get(props.statusApplication.id)
             ?.includes("cancelFormation") ? (
@@ -291,7 +291,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
           ) : (
             ""
           )}
-          {buttonsKeyStatus
+          {actionStatus
             //@ts-ignore
             .get(props.statusApplication.id)
             ?.includes("sendToApprove") ? (
@@ -313,7 +313,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
           ) : (
             ""
           )}
-          {buttonsKeyStatus
+          {actionStatus
             //@ts-ignore
             .get(props.statusApplication.id)
             ?.includes("reApprove") ? (
@@ -388,7 +388,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                     {props.statusApplication.value}
                   </Form.Item>
                 </Col>
-                {buttonsKeyStatus
+                {actionStatus
                   //@ts-ignore
                   .get(props.statusApplication.id)
                   ?.includes("group") ? (
