@@ -16,8 +16,13 @@ import {
   Popconfirm,
   Tabs,
 } from "antd";
-import { noWrapTitle } from "modules/utils";
-import { actionStatus, IApplicationProps, IWaresLists, StatusApplication } from "types";
+import { getColumnSearchProps, noWrapTitle } from "modules/utils";
+import {
+  actionStatus,
+  IApplicationProps,
+  IWaresLists,
+  StatusApplication,
+} from "types";
 import { ReactComponent as ExcelIcon } from "icons/excel.svg";
 import { ReactComponent as ButtonDeleteIcon } from "icons/delete.svg";
 import locale from "antd/es/date-picker/locale/ru_RU";
@@ -42,18 +47,6 @@ import { ModalDraggable } from "containers/main/draggableModal";
 import { AttachmentsContainer } from "containers/services/priceChange/application/attachments";
 
 const { TabPane } = Tabs;
-
-// const buttonsKeyStatus = new Map([
-//   [
-//     StatusApplication.formation,
-//     ["formation", "save", "delete", "upload", "group", "editPrice"],
-//   ],
-//   [StatusApplication.formed, ["cancelFormation", "sendToApprove", "download"]],
-//   [StatusApplication.toBeAgreed, ["download"]],
-//   [StatusApplication.agreed, ["download", "reApprove"]],
-//   [StatusApplication.rejected, ["download", "reApprove"]],
-//   [StatusApplication.reApprove, ["download", "sendToApprove"]],
-// ]);
 
 export const ApplicationComponent: React.FC<IApplicationProps> = (
   props: IApplicationProps
@@ -139,6 +132,8 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
             width: 150,
           },
         ],
+        
+        ...getColumnSearchProps("", "по ШК/Артикулу", props.confirmSearch),
       },
 
       ...props.getColumnsAdd(props.regions, props.approvalPositions),
@@ -347,18 +342,21 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
               layout="inline"
               size="small"
               initialValues={{
-                format: props.formats[0]?.value,
+                direction: props.directions[0]?.value,
               }}
             >
               <Row style={{ width: "100%" }}>
                 <Col>
                   <Form.Item
-                    name="format"
+                    name="direction"
                     label="Заявка в"
                     // labelCol={{ span: 7 }}
                     rules={[{ required: true, message: "" }]}
                   >
-                    <Radio.Group options={props.formats} optionType="button" />
+                    <Radio.Group
+                      options={props.directions}
+                      optionType="button"
+                    />
                   </Form.Item>
                 </Col>
                 <Col>
@@ -405,7 +403,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                 ) : (
                   ""
                 )}
-                <Col>
+                {/* <Col>
                   <Button
                     // className="green"
                     key="search"
@@ -416,8 +414,22 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                   >
                     Поиск
                   </Button>
-                </Col>
+                </Col> */}
               </Row>
+              {props.baseDocument?.id ? (
+                <Row style={{ width: "100%", marginTop: 10 }} >
+                  <Col>
+                    <Form.Item
+                      label="Основание"
+                      // labelCol={{ span: 7 }}
+                    >
+                      {props.baseDocument.value}
+                    </Form.Item>
+                  </Col>
+                </Row>
+              ) : (
+                ""
+              )}
               <Table
                 id="application-wares-table"
                 // loading={props.loading}
@@ -430,6 +442,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                 pagination={false}
                 sticky={true}
                 scroll={{ x: "max-content", y: "calc(30vh)" }}
+                rowClassName={() => "editable-row"}
                 onRow={(record, rowIndex) => {
                   return {
                     onDoubleClick: (event) => {

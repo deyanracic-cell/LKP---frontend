@@ -39,3 +39,22 @@
     height: 100%;
     width: 100%;
 }
+
+
+.input-search {
+    width: 188px;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.button-search {
+    width: 90px;
+}
+
+.search-outlined {
+    color: #1890ff;
+}
+
+.div-search {
+    padding: 8px;
+}

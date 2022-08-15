@@ -11,7 +11,7 @@ import {
   CHG_PRICE_CHANGE_APPLICATION,
   EXCEL_APPLICATION_DOWNLOAD,
   EXCEL_UPLOAD,
-  FORMATS_GET,
+  DIRECTIONS_GET,
   WARES_LIST_GET,
   WARES_PRICE_HISTORY,
 } from "modules/endpoints";
@@ -59,7 +59,7 @@ export const ApplicationContainer: React.FC = () => {
   );
   const [loading, setLoading] = useState(false);
   const [tableContent, setTableContent] = useState([] as IWaresLists[]);
-  const [formats, setFormats] = useState([] as CheckboxOptionType[]);
+  const [directions, setDirections] = useState([] as CheckboxOptionType[]);
   const [activeWares, setActiveWares] = useState(false);
   const [regions, setRegions] = useState([] as IValue[]);
   const [approvalPositions, setApprovalPositions] = useState([] as string[]);
@@ -78,14 +78,16 @@ export const ApplicationContainer: React.FC = () => {
     id: StatusApplication.formation,
     value: StatusApplicationText.formation,
   } as IValue);
+  const [baseDocument, setBaseDocument] = useState({} as IValue);
 
   const [visibleGroup, setVisibleGroup] = useState(false);
+  const [searchedColumn, setSearchedColumn] = useState("");
 
   const { response: waresListResponse, performFetch: waresListPerformFetch } =
     useFetch(WARES_LIST_GET);
 
-  const { response: formatsResponse, performFetch: formatsPerformFetch } =
-    useFetch(FORMATS_GET);
+  const { response: directionsResponse, performFetch: directionsPerformFetch } =
+    useFetch(DIRECTIONS_GET);
 
   const {
     response: addPriceChangeApplicationResponse,
@@ -131,12 +133,12 @@ export const ApplicationContainer: React.FC = () => {
   } = useFetch(APPLICATION_SEND_TO_APPROVE);
 
   useEffect(() => {
-    formatsPerformFetch();
+    directionsPerformFetch();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
-    const checkResult = checkFetchResponse(formatsResponse);
+    const checkResult = checkFetchResponse(directionsResponse);
     if (checkResult.loading) return;
     if (checkResult.error) {
       // setLoading(false)
@@ -152,10 +154,10 @@ export const ApplicationContainer: React.FC = () => {
       label: i.value,
       value: i.id,
     }));
-    setFormats(data);
+    setDirections(data);
     // setLoading(false)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [formatsResponse]);
+  }, [directionsResponse]);
 
   function nameNewPriceCommon(id: string, regionId?: string) {
     return "priceCommon_" + id + "_" + regionId;
@@ -511,27 +513,19 @@ export const ApplicationContainer: React.FC = () => {
       if (priceChangeState.editApplicationId) {
         applicationPerformFetch({
           parameters: { applicationId: priceChangeState.editApplicationId },
-          query: { activity: activeWares },
+          query: { activity: activeWares, searchedWares: searchedColumn },
         });
       } else {
         waresListPerformFetch({
           parameters: {
             supplierId: currentSupplier.id,
-            waresGroup: priceChangeState.waresGroup,
+            waresGroup: priceChangeState.waresGroup?.id,
           },
-          query: { activity: activeWares },
+          query: { activity: activeWares, searchedWares: searchedColumn },
         });
       }
     }
-  }, [
-    currentSupplier,
-    priceChangeState.viewApplicationAdd,
-    priceChangeState.waresGroup,
-    activeWares,
-    priceChangeState.editApplicationId,
-    applicationPerformFetch,
-    waresListPerformFetch,
-  ]);
+  }, [currentSupplier, priceChangeState.viewApplicationAdd, priceChangeState.waresGroup, activeWares, priceChangeState.editApplicationId, applicationPerformFetch, waresListPerformFetch, searchedColumn]);
 
   useEffect(() => {
     const checkResult = checkFetchResponse(waresListResponse);
@@ -576,7 +570,7 @@ export const ApplicationContainer: React.FC = () => {
     if (checkResult.data === undefined) return;
     const result = checkResult.data as IApplicationApi;
     form.setFieldsValue({
-      format: result.format.id,
+      direction: result.format.id,
       dateFrom: result.dateFrom ? moment(result.dateFrom, moment.ISO_8601) : "",
       // status: result.status.value,
       comment: result.comment,
@@ -589,6 +583,7 @@ export const ApplicationContainer: React.FC = () => {
         " на изменение цен прайса " +
         result.waresGroup.value
     );
+    setBaseDocument(result.base)
     setEditWaresGroup(result.waresGroup.id);
     setStatusApplication(result.status);
     setLoading(false);
@@ -606,6 +601,7 @@ export const ApplicationContainer: React.FC = () => {
       id: StatusApplication.formation,
       value: StatusApplicationText.formation,
     } as IValue);
+    setBaseDocument({} as IValue)
     form.resetFields();
   }, [dispatch, form]);
 
@@ -996,6 +992,10 @@ export const ApplicationContainer: React.FC = () => {
     setVisibleGroup(true);
   }, []);
 
+  const confirmSearch = useCallback((value:string) => {
+    setSearchedColumn(value);
+  }, []);
+
   return (
     <Fragment>
       <ApplicationComponent
@@ -1004,7 +1004,7 @@ export const ApplicationContainer: React.FC = () => {
         data={tableContent}
         closeModal={closeModal}
         visible={priceChangeState.viewApplicationAdd}
-        formats={formats}
+        directions={directions}
         waresGroup={priceChangeState.waresGroup?.value}
         setActiveWares={setActiveWares}
         activeWares={activeWares}
@@ -1023,6 +1023,8 @@ export const ApplicationContainer: React.FC = () => {
         statusApplication={statusApplication}
         groupClick={groupClick}
         editApplicationId={priceChangeState.editApplicationId}
+        baseDocument={baseDocument}
+        confirmSearch={confirmSearch}
       />
       <CommentComponent
         form={formComment}

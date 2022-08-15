@@ -110,7 +110,7 @@ export interface IApplicationProps {
   closeModal: () => void;
   applyParameters: (status: string) => void;
   data: IWaresLists[];
-  formats: CheckboxOptionType[];
+  directions: CheckboxOptionType[];
   waresGroup?: string;
   activeWares: boolean;
   setActiveWares: (activeWares: boolean) => void;
@@ -133,7 +133,9 @@ export interface IApplicationProps {
   cancelFormationClick: () => void;
   statusApplication: IValue;
   groupClick: () => void;
-  editApplicationId: string
+  editApplicationId: string;
+  baseDocument: IValue;
+  confirmSearch: (value: string)=> void;
 }
 
 export interface IPriceWaresApi {
@@ -247,6 +249,7 @@ export interface IApplicationApi {
   format: IValue;
   waresList: IWaresListsApi[];
   waresGroup: IValue;
+  base: IValue;
 }
 
 export interface IGroupProps {
