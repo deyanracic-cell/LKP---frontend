@@ -66,15 +66,6 @@ export const HeaderPriceChangeComponent: React.FC<IHeaderPriceChangeComponent> =
                 ) : (
                     ''
                 ),
-                <a
-                    key="ref"
-                    hidden={true}
-                    download
-                    href="# top"
-                    id="priceDownloadExcel"
-                >
-
-                </a>,
             ]}
             extra={
                 <Tooltip title="Показывать неактиные прайс-листы" key="disabled">

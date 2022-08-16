@@ -22,13 +22,13 @@ export enum StatusApplicationText {
 export const actionStatus = new Map([
   [
     StatusApplication.formation,
-    ["formation", "save", "delete", "upload", "group", "editPrice"],
+    ["formation", "save", "delete", "upload", "group", "editPrice", "edit"],
   ],
   [StatusApplication.formed, ["cancelFormation", "sendToApprove", "download"]],
   [StatusApplication.toBeAgreed, ["download"]],
   [StatusApplication.agreed, ["download", "reApprove"]],
   [StatusApplication.rejected, ["download", "reApprove"]],
-  [StatusApplication.reApprove, ["download", "sendToApprove"]],
+  [StatusApplication.reApprove, ["download", "sendToApprove", "edit"]],
 ]);
 
 export interface IStatePriceChange {

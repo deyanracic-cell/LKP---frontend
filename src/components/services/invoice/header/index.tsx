@@ -47,13 +47,6 @@ export const HeaderComponent: React.FC<IHeaderComponent> = (
                 shape="circle"
             ></Button>
         </Tooltip>,
-        <Button
-          key="ref"
-          hidden={true}
-          download
-          href="# top"
-          id="invoicesDownloadExcel"
-        ></Button>,
         props.instruction ? (
           <Tooltip title="Инструкция" key="manual">
             <a

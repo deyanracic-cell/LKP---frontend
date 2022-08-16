@@ -34,7 +34,6 @@ import {
   CloseOutlined,
   CheckCircleOutlined,
   CopyOutlined,
-  SearchOutlined,
   CheckOutlined,
 } from "@ant-design/icons";
 import "./styles.css";
@@ -132,7 +131,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
             width: 150,
           },
         ],
-        
+
         ...getColumnSearchProps("", "по ШК/Артикулу", props.confirmSearch),
       },
 
@@ -160,9 +159,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
         >
           <Col style={{ paddingLeft: 0 }}>{props.titleApplication}</Col>
 
-          {actionStatus
-            //@ts-ignore
-            .get(props.statusApplication.id)
+          {actionStatus.get(props.statusApplication.id as StatusApplication)
             ?.includes("upload") ? (
             <Col>
               <Button
@@ -184,9 +181,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
           ) : (
             ""
           )}
-          {actionStatus
-            //@ts-ignore
-            .get(props.statusApplication.id)
+          {actionStatus.get(props.statusApplication.id as StatusApplication)
             ?.includes("download") ? (
             <Col>
               <Button
@@ -198,14 +193,6 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                 onClick={(e) => {
                   props.handleClickDownloadExcel();
                 }}
-              ></Button>
-
-              <Button
-                key="ref"
-                hidden={true}
-                download
-                href="# top"
-                id="applicationDownloadExcel"
               ></Button>
             </Col>
           ) : (
@@ -231,9 +218,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
               Отмена{" "}
             </Button>
           </Col>
-          {actionStatus
-            //@ts-ignore
-            .get(props.statusApplication.id)
+          {actionStatus.get(props.statusApplication.id as StatusApplication)
             ?.includes("save") ? (
             <Col>
               <Button
@@ -250,9 +235,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
           ) : (
             ""
           )}
-          {actionStatus
-            //@ts-ignore
-            .get(props.statusApplication.id)
+          {actionStatus.get(props.statusApplication.id as StatusApplication)
             ?.includes("formation") ? (
             <Col>
               <Button
@@ -267,9 +250,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
           ) : (
             ""
           )}
-          {actionStatus
-            //@ts-ignore
-            .get(props.statusApplication.id)
+          {actionStatus.get(props.statusApplication.id as StatusApplication)
             ?.includes("cancelFormation") ? (
             <Col>
               <Button
@@ -286,9 +267,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
           ) : (
             ""
           )}
-          {actionStatus
-            //@ts-ignore
-            .get(props.statusApplication.id)
+          {actionStatus.get(props.statusApplication.id as StatusApplication)
             ?.includes("sendToApprove") ? (
             <Col>
               <Popconfirm
@@ -308,9 +287,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
           ) : (
             ""
           )}
-          {actionStatus
-            //@ts-ignore
-            .get(props.statusApplication.id)
+          {actionStatus.get(props.statusApplication.id as StatusApplication)
             ?.includes("reApprove") ? (
             <Col>
               <Popconfirm
@@ -386,9 +363,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                     {props.statusApplication.value}
                   </Form.Item>
                 </Col>
-                {actionStatus
-                  //@ts-ignore
-                  .get(props.statusApplication.id)
+                {actionStatus.get(props.statusApplication.id as StatusApplication)
                   ?.includes("group") ? (
                   <Col>
                     <Button
@@ -417,7 +392,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                 </Col> */}
               </Row>
               {props.baseDocument?.id ? (
-                <Row style={{ width: "100%", marginTop: 10 }} >
+                <Row style={{ width: "100%", marginTop: 10 }}>
                   <Col>
                     <Form.Item
                       label="Основание"
@@ -449,7 +424,10 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                       if (
                         //@ts-ignore
                         !event.target.classList.contains("comment") ||
-                        rowIndex === undefined
+                        rowIndex === undefined ||
+                        !actionStatus
+                          .get(props.statusApplication.id as StatusApplication)
+                          ?.includes("edit")
                       )
                         return false;
                       //@ts-ignore

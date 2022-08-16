@@ -248,14 +248,6 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
           index % 2 === 0 ? "table-row-light" : "table-row-dark"
         }
       />
-      <Button
-        key="ref"
-        hidden={true}
-        download
-        href="# top"
-        id="downloadFile"
-      ></Button>
-      ,
     </Form>
   );
 };

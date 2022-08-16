@@ -1,5 +1,5 @@
 import { HeaderPriceChangeComponent } from "components/services/priceChange/header";
-import { base64ToBlob, excelMimeTypes } from "containers/main/excel";
+import { downloadExcel } from "containers/main/excel";
 import { useFetch } from "hooks";
 import { checkFetchResponse, openNotification } from "modules/common";
 import { EXCEL_PRICE_DOWNLOAD } from "modules/endpoints";
@@ -70,19 +70,6 @@ export const HeaderPriceChangeContainer: React.FC = () => {
     dispatch(priceChangeActions.reLoadWaresgroups(true));
   }, [dispatch]);
 
-  const downloadExcel = useCallback(
-    (data: string) => {
-      const blob = base64ToBlob(data, excelMimeTypes[1]);
-      const blobUrl = URL.createObjectURL(blob);
-      const link: any = document.getElementById("priceDownloadExcel");
-      if (link === null) return;
-      link.href = blobUrl;
-      link.download = `ПрайсЛист(${priceChangeState.waresGroup?.value})_${currentSupplier.value}.xlsx`;
-      link.click();
-      URL.revokeObjectURL(blobUrl);
-    },
-    [currentSupplier.value, priceChangeState.waresGroup?.value]
-  );
 
   useEffect(() => {
     const checkResult = checkFetchResponse(excelPriceDownloadResponse);
@@ -93,8 +80,13 @@ export const HeaderPriceChangeContainer: React.FC = () => {
       return;
     }
     if (checkResult.data === undefined) return;
-    downloadExcel(checkResult.data);
-    dispatch(priceChangeActions.loading(false));
+    
+    downloadExcel(
+      checkResult.data,
+      `ПрайсЛист(${priceChangeState.waresGroup?.value})_${currentSupplier.value}.xlsx`,
+      () => dispatch(priceChangeActions.loading(false))
+    );
+    
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [excelPriceDownloadResponse]);
 

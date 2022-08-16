@@ -143,7 +143,6 @@ export const HeaderContainer: React.FC = () => {
     downloadExcel(
       checkResult.data,
       `Диспетчер документов_${user.currentSupplier.value}.xlsx`,
-      "invoicesDownloadExcel",
       ()=>dispatch(invoicesActions.loadingCommon(false))
 
     );

@@ -41,29 +41,30 @@ export const downloadFile = (
   data: string,
   contentType: string,
   linkDownload: string,
-  hrefDownload: string,
   funcAfter?: () => void
 ) => {
   const blob = base64ToBlob(data, contentType);
   const blobUrl = URL.createObjectURL(blob);
-  const link: any = document.getElementById(hrefDownload);
+  // const link: any = document.getElementById(hrefDownload);
+  const link: any = document.createElement('a');
   if (link === null) return;
   link.href = blobUrl;
   link.download = linkDownload;
+  document.body.appendChild(link)
   link.click();
   URL.revokeObjectURL(blobUrl);
   if (funcAfter) {
     funcAfter();
   }
+  link.parentNode.removeChild(link)
 };
 
 export const downloadExcel = (
   data: string,
   linkDownload: string,
-  hrefDownload: string,
   funcAfter?: () => void
 ) => {
-  downloadFile(data, excelMimeTypes[1], linkDownload, hrefDownload, funcAfter);
+  downloadFile(data, excelMimeTypes[1], linkDownload, funcAfter);
 };
 
 

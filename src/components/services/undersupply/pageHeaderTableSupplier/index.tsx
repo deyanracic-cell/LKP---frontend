@@ -97,13 +97,6 @@ export const PageHeaderTableSupplierForm: React.FC<
         ) : (
           ""
         ),
-        <Button
-          key="ref"
-          hidden={true}
-          download
-          href="# top"
-          id="undersupplyDownloadExcel"
-        ></Button>,
       ]}
       extra={
         authServices.has(Services.penaltyregistry)

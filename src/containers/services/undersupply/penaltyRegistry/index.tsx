@@ -357,7 +357,6 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
         i.base64,
         "",
         `${i.name}_${user.currentSupplier.value}.${i.extension}`,
-        "downloadFile"
       )
     );
     setLoading(false);
