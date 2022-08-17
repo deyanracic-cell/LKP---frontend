@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { PageHeaderTableSupplierForm } from "components/services/undersupply/pageHeaderTableSupplier";
 import {
   PageHeaderTableSupplierContainerPropsType,
@@ -22,6 +22,7 @@ export const PageHeaderTableSupplierContainer: React.FC<
   PageHeaderTableSupplierContainerPropsType
 > = (props) => {
   const dispatch = useDispatch();
+  const [excelFetch, setExcelFetch] = useState(false);
 
   const {
     response: excelDownloadResponse,
@@ -38,15 +39,17 @@ export const PageHeaderTableSupplierContainer: React.FC<
     if (checkResult.error) {
       dispatch(undersupplyActions.loading(false));
       openNotification("error", "Ошибка", checkResult.message);
+      setExcelFetch(false)
       return;
     }
-    if (checkResult.data === undefined) return;
+    if (checkResult.data === undefined || !excelFetch) return;
     downloadExcel(
       checkResult.data,
       `Недопоставки_${props.currentSupplier.value}.xlsx`,
       "undersupplyDownloadExcel",
       ()=> dispatch(undersupplyActions.loading(false))
     );
+    setExcelFetch(false)
     // dispatch(undersupplyActions.loading(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [excelDownloadResponse]);
@@ -66,10 +69,11 @@ export const PageHeaderTableSupplierContainer: React.FC<
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [excelUploadResponse]);
 
-  const handleClickExcel = (event: any) => {
+  const handleClickExcel = useCallback((event: any) => {
     switch (event.key) {
       case "excelDownload":
         dispatch(undersupplyActions.loading(true));
+        setExcelFetch(true)
         excelDownloadPerformFetch({
           parameters: {
             orderStatus: props.status.id,
@@ -84,7 +88,7 @@ export const PageHeaderTableSupplierContainer: React.FC<
       default:
         break;
     }
-  };
+  },[dispatch, excelDownloadPerformFetch, props.currentSupplier.id, props.status.id]);
 
   const beforeUpload = (file: any) => {
     const isExcel = excelMimeTypes.find((item) => item === file.type);

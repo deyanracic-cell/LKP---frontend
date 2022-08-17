@@ -37,6 +37,7 @@ export const HeaderContainer: React.FC = () => {
     response: excelInvoicesDownloadResponse,
     performFetch: excelInvoicesDownloadPerformFetch,
   } = useFetch(INVOICES_EXCEL_DOWNLOAD);
+  const [excelFetch, setExcelFetch] = useState(false);
 
   const [form] = Form.useForm();
   useEffect(() => {
@@ -137,9 +138,10 @@ export const HeaderContainer: React.FC = () => {
     if (checkResult.error) {
       dispatch(invoicesActions.loadingCommon(false));
       openNotification("error", "Ошибка", checkResult.message);
+      setExcelFetch(false)
       return;
     }
-    if (checkResult.data === undefined) return;
+    if (checkResult.data === undefined || !excelFetch) return;
     downloadExcel(
       checkResult.data,
       `Диспетчер документов_${user.currentSupplier.value}.xlsx`,
@@ -147,10 +149,11 @@ export const HeaderContainer: React.FC = () => {
       ()=>dispatch(invoicesActions.loadingCommon(false))
 
     );
+    setExcelFetch(false)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [excelInvoicesDownloadResponse]);
 
-  const handleClickExcel = () => {
+  const handleClickExcel = useCallback(() => {
     dispatch(invoicesActions.loadingCommon(true));
     const query: IInvoicesExcelQueryApi = {
       supplierId: user.currentSupplier.id,
@@ -200,10 +203,11 @@ export const HeaderContainer: React.FC = () => {
         ? stateInvoices.paymentPeriod.endDate.moment.format("YYYY-MM-DD")
         : emptyDate.dateString2,
     } as IInvoicesExcelQueryApi;
+    setExcelFetch(true)
     excelInvoicesDownloadPerformFetch({
       query: query,
     });
-  };
+  },[dispatch, excelInvoicesDownloadPerformFetch, stateInvoices.errorsChk, stateInvoices.invoicesFiltersValue, stateInvoices.paymentPeriod.endDate.moment, stateInvoices.paymentPeriod.startDate.moment, stateInvoices.period.endDate.moment, stateInvoices.period.startDate.moment, user.currentSupplier.id]);
 
   return (
     <Fragment>

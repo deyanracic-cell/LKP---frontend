@@ -5,7 +5,7 @@ import {
   SCHEDULE_EXCEL_DOWNLOAD,
   SCHEDULE_CONDITIONS_EXCEL_DOWNLOAD,
 } from "modules/endpoints";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { IPageHeaderScheduleDeliveryContainerProps } from "types";
 import { downloadExcel } from "containers/main/excel";
 import { useDispatch, useSelector } from "react-redux";
@@ -22,6 +22,7 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<
     response: excelScheduleDownloadResponse,
     performFetch: excelScheduleDownloadPerformFetch,
   } = useFetch(SCHEDULE_EXCEL_DOWNLOAD);
+  const [excelFetch, setExcelFetch] = useState(false);
 
   const {
     response: excelConditionsDownloadResponse,
@@ -36,15 +37,17 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<
     if (checkResult.error) {
       dispatch(scheduleDeliveryActions.loading(false));
       openNotification("error", "Ошибка", checkResult.message);
+      setExcelFetch(false)
       return;
     }
-    if (checkResult.data === undefined) return;
+    if (checkResult.data === undefined || !excelFetch) return;
     downloadExcel(
       checkResult.data,
       `ГрафикПоставки_${props.currentSupplier.value}.xlsx`,
       "scheduleDownloadExcel",
       ()=> dispatch(scheduleDeliveryActions.loading(false))
     );
+    setExcelFetch(false)
     
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [excelScheduleDownloadResponse]);
@@ -55,15 +58,17 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<
     if (checkResult.error) {
       dispatch(scheduleDeliveryActions.loading(false));
       openNotification("error", "Ошибка", checkResult.message);
+      setExcelFetch(false)
       return;
     }
-    if (checkResult.data === undefined) return;
+    if (checkResult.data === undefined || !excelFetch) return;
     downloadExcel(
       checkResult.data,
       `УсловияПоставки_${props.currentSupplier.value}.xlsx`,
       "scheduleDownloadExcel",
       ()=> dispatch(scheduleDeliveryActions.loading(false))
     );
+    setExcelFetch(false)
     // dispatch(scheduleDeliveryActions.loading(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [excelConditionsDownloadResponse]);
@@ -72,6 +77,7 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<
     switch (props.activeTab) {
       case "schedule":
         dispatch(scheduleDeliveryActions.loading(true));
+        setExcelFetch(true)
         excelScheduleDownloadPerformFetch({
           parameters: {
             supplierCode: props.currentSupplier.id,
@@ -89,6 +95,7 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<
         break;
       case "conditions":
         dispatch(scheduleDeliveryActions.loading(true));
+        setExcelFetch(true)
         excelConditionsDownloadPerformFetch({
           parameters: {
             login: props.user.login,
