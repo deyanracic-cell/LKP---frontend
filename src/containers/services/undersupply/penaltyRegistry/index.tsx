@@ -277,7 +277,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
   ) => {
     if (value !== record.supplierSolution) {
       const segment: IValue | undefined = segments.find(
-        (el: IValue) => el.value === record.segment
+        (el: IValue) => el.id === record.segmentId
       );
       if (segment === undefined) return;
 
@@ -316,7 +316,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
     record: PenaltyRegistrySupplierTableContentType
   ) {
     const segment: IValue | undefined = segments.find(
-      (el: IValue) => el.value === record.segment
+      (el: IValue) => el.id === record.segmentId
     );
     if (segment === undefined) return;
 
