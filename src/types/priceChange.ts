@@ -2,12 +2,12 @@ import { CheckboxOptionType, FormInstance } from "antd";
 import { IValue } from "./common";
 
 export enum StatusApplication {
-  formation = "0",
-  formed = "1",
-  toBeAgreed = "2",
-  agreed = "3",
-  rejected = "4",
-  reApprove = "5",
+  formation = "Формирование",
+  formed = "Сформирована",
+  toBeAgreed = "НаСогласовании",
+  agreed = "Согласована",
+  rejected = "Отклонена",
+  reApprove = "Пересогласование",
 }
 
 export enum StatusApplicationText {
@@ -182,20 +182,20 @@ export interface IWaresLists {
 export interface IRegionsPriceApi {
   newPrice: number;
   comment: string;
-  regionId: string;
+  id: string;
 }
 
 export interface IChangeWaresPriceApi {
   id: string;
-  regionsPrice: IRegionsPriceApi[];
+  regions: IRegionsPriceApi[];
 }
 
 export interface IPriceChangeApplicationDataAddApi {
-  format: string;
-  waresGroup: string | undefined;
+  direction: string;
+  priceGroup: string | undefined;
   dateFrom: string;
-  changeWaresPrice: IChangeWaresPriceApi[];
-  supplierId: string;
+  changeWares: IChangeWaresPriceApi[];
+  supplierCode: string;
   status: string;
   comment: string;
   // applicationId: string;

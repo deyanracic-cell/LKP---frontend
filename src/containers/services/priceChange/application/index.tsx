@@ -643,25 +643,25 @@ export const ApplicationContainer: React.FC = () => {
             record.regionsPrice.forEach((p: IRegionPriceWaresApi) => {
               if (p.newPrice)
                 regionsPrice.push({
-                  regionId: p.id,
+                  id: p.id,
                   newPrice: p.newPrice,
-                  comment: p.comment,
+                  comment: p.comment ? p.comment : '',
                 } as IRegionsPriceApi);
             });
             changeWaresPrice.push({
               id: record.id,
-              regionsPrice: regionsPrice,
+              regions: regionsPrice,
             });
           }
         });
 
         const requestData: IPriceChangeApplicationDataAddApi = {
-          format: values.format,
+          direction: values.direction,
           comment: values.comment,
-          waresGroup: editWaresGroup,
+          priceGroup: editWaresGroup,
           dateFrom: values.dateFrom.format("YYYY-MM-DD"),
-          changeWaresPrice: changeWaresPrice,
-          supplierId: currentSupplier.id,
+          changeWares: changeWaresPrice,
+          supplierCode: currentSupplier.id,
           status: status,
           // applicationId: priceChangeState.editApplicationId,
         };
