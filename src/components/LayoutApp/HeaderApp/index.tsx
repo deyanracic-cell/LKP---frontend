@@ -30,17 +30,17 @@ export const HeaderApp: React.FC<ISupplierInfo> = (props: ISupplierInfo) => {
                     <Row>
                         <Col flex={'none'}>
                             <div className="call-centre-phone">
-                                8 800 123 66 88
+                                8 800 250 26 84
                             </div>
                         </Col>
                     </Row>
-                    <Row>
+                    {/* <Row>
                         <Col flex={'none'}>
                             <div className="call-centre-phone">
                                 8 800 123 88 99
                             </div>
                         </Col>
-                    </Row>
+                    </Row> */}
                 </Col>
             </Row>
         </Header>

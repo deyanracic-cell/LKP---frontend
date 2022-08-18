@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
 import { PenaltyRegistryForm } from "components/services/undersupply/penaltyRegistry";
@@ -78,6 +78,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
     value?: string;
   });
   const [pageSize, setPageSize] = useState(10);
+  const [excelFetch, setExcelFetch] = useState(false);
 
   const {
     response: penaltyRegistryResponse,
@@ -277,7 +278,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
   ) => {
     if (value !== record.supplierSolution) {
       const segment: IValue | undefined = segments.find(
-        (el: IValue) => el.value === record.segment
+        (el: IValue) => el.id === record.segmentId
       );
       if (segment === undefined) return;
 
@@ -316,7 +317,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
     record: PenaltyRegistrySupplierTableContentType
   ) {
     const segment: IValue | undefined = segments.find(
-      (el: IValue) => el.value === record.segment
+      (el: IValue) => el.id === record.segmentId
     );
     if (segment === undefined) return;
 
@@ -331,8 +332,9 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
     penaltyRegistryConfirmPerformFetch({ data: requestData });
   }
 
-  const downloadFileClick = (segment: string, date: string) => {
+  const downloadFileClick = useCallback((segment: string, date: string) => {
     setLoading(true);
+    setExcelFetch(true)
     penaltyRegistryDownloadPerformFetch({
       parameters: {
         supplierCode: user.currentSupplier.id,
@@ -340,7 +342,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
         segmentCode: segment
       },
     });
-  };
+  },[penaltyRegistryDownloadPerformFetch, user.currentSupplier.id]);
 
   useEffect(() => {
     const checkResult = checkFetchResponse(penaltyRegistryDownloadResponse);
@@ -348,9 +350,10 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
     if (checkResult.error) {
       setLoading(false);
       openNotification("error", "Ошибка", checkResult.message);
+      setExcelFetch(false)
       return;
     }
-    if (checkResult.data === undefined) return;
+    if (checkResult.data === undefined || !excelFetch) return;
     const data = checkResult.data as IPenaltyRegistryAttachmentsDownloadApi[];
     data.map((i: IPenaltyRegistryAttachmentsDownloadApi) =>
       downloadFile(
@@ -360,6 +363,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
       )
     );
     setLoading(false);
+    setExcelFetch(false)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [penaltyRegistryDownloadResponse]);
 
