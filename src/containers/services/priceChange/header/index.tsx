@@ -3,7 +3,7 @@ import { downloadExcel } from "containers/main/excel";
 import { useFetch } from "hooks";
 import { checkFetchResponse, openNotification } from "modules/common";
 import { EXCEL_PRICE_DOWNLOAD } from "modules/endpoints";
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { priceChangeActions } from "redux/actions";
 import { IRootState } from "redux/reducers/state";
@@ -19,6 +19,7 @@ export const HeaderPriceChangeContainer: React.FC = () => {
   const priceChangeState = useSelector(
     (state: IRootState) => state.priceChange
   );
+  const [excelFetch, setExcelFetch] = useState(false);
 
   const {
     response: excelPriceDownloadResponse,
@@ -32,6 +33,7 @@ export const HeaderPriceChangeContainer: React.FC = () => {
         return false;
       }
       dispatch(priceChangeActions.loading(true));
+      setExcelFetch(true)
       excelPriceDownloadPerformFetch({
         parameters: {
           supplierId: currentSupplier.id,
@@ -77,15 +79,17 @@ export const HeaderPriceChangeContainer: React.FC = () => {
     if (checkResult.error) {
       dispatch(priceChangeActions.loading(false));
       openNotification("error", "Ошибка", checkResult.message);
+      setExcelFetch(false)
       return;
     }
-    if (checkResult.data === undefined) return;
+    if (checkResult.data === undefined || !excelFetch) return;
     
     downloadExcel(
       checkResult.data,
       `ПрайсЛист(${priceChangeState.waresGroup?.value})_${currentSupplier.value}.xlsx`,
       () => dispatch(priceChangeActions.loading(false))
     );
+    setExcelFetch(false)
     
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [excelPriceDownloadResponse]);
