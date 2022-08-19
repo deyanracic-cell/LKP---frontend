@@ -119,13 +119,9 @@ export interface IApplicationProps {
   getColumnsAdd: (regions: IValue[], approvalPosition: string[]) => any;
   regions: IValue[];
   openCommentModal: (rowIndex: number, regId: string, text: string) => void;
-  // rowOnClick: ( record: IWaresLists) => any
-  // applicationWaresSelected: string
   historyClick: (record: IWaresLists) => any;
   titleApplication: string;
-  // beforeUpload: any;
   uploadExcel: any;
-  // onChangeUpload: (info: any) => void;
   approvalPositions: string[];
   handleClickDownloadExcel: () => void;
   reApproveClick: () => void;
@@ -135,7 +131,7 @@ export interface IApplicationProps {
   groupClick: () => void;
   editApplicationId: string;
   baseDocument: IValue;
-  confirmSearch: (value: string)=> void;
+  confirmSearch: (value: string) => void;
 }
 
 export interface IPriceWaresApi {
@@ -159,7 +155,6 @@ export interface IWaresListsApi {
   name: string;
   code: string;
   producer: string;
-  // commonPrice: IPriceWaresApi
   regionsPrice: IRegionPriceWaresApi[];
 }
 
@@ -169,14 +164,7 @@ export interface IWaresLists {
   name: string;
   code: string;
   producer: string;
-  // lastPriceCommon: number
-  // lastDateCommon: string
-  // newPriceCommon: number
-  // yearPriceCommon: number
-  // commentCommon: string
   regionsPrice: IRegionPriceWaresApi[];
-  // newPerYear: number
-  // newPerCommon: number
 }
 
 export interface IRegionsPriceApi {
@@ -202,19 +190,10 @@ export interface IPriceChangeApplicationDataAddApi {
 }
 
 export interface ICommentProps {
-  // loading: boolean
   visible: boolean;
   closeModal: () => void;
   applyParameters: () => void;
-  // data: IWaresLists[]
-  // formats: CheckboxOptionType[]
-  // waresGroup?: string
-  // activeWares: boolean
-  // setActiveWares: (activeWares: boolean) => void
   form: FormInstance<any>;
-
-  // getColumnsAdd: ( regions: IValue[]) => any
-  // regions: IValue[]
 }
 
 export interface IHistoryWaresLists {
@@ -260,29 +239,24 @@ export interface IGroupProps {
   data: IGroupData[];
   selectedRowKeys: string[];
   setSelectedRowKeys: (selectedRowKeys: any) => void;
-  // formats: CheckboxOptionType[]
-  // waresGroup?: string
-  // activeWares: boolean
-  // setActiveWares: (activeWares: boolean) => void
   form: FormInstance<any>;
-
-  // getColumnsAdd: ( regions: IValue[]) => any
   regions: IValue[];
   openCommentModal: (rowIndex: number, text: string) => void;
-  onInputChange: (key: string, records: {index: number, value: string | number}[]) => void;
+  onInputChange: (
+    key: string,
+    records: { index: number; value: string | number }[]
+  ) => void;
   nameNewPrice: (id: string) => string;
   copyPriceClick: (recordId: string) => void;
   copyCommentClick: (recordId: string, value: string) => void;
   onSelectFieldChange: (value: string[]) => void;
-  fieldValue: string[]
+  fieldValue: string[];
 }
 
 export interface IGroupContainersProps {
-  // form: FormInstance<any>
   visibleGroup: boolean;
   setVisibleGroup: (visibleGroup: boolean) => void;
   data: IWaresLists[];
-
   regions: IValue[];
   applicationInputChange: (key: string, records: IChangeData[]) => void;
   applicationInputChangePrice: (records: IChangePriceData[]) => void;
@@ -310,14 +284,13 @@ export interface IGroupData {
 }
 
 export interface IGroupCopyProps {
-//   loading: boolean;
   visible: boolean;
   closeModal: () => void;
   applyParameters: () => void;
   data: IGroupData[];
   selectedRowKeys: string[];
   setSelectedRowKeys: (selectedRowKeys: any) => void;
-  copyParams: {field: string, value: string}
+  copyParams: { field: string; value: string };
 }
 export interface IAttachmentsData {
   id: string;
@@ -326,9 +299,8 @@ export interface IAttachmentsData {
   author: string;
 }
 
-
 export interface IAttachmentsProps {
   data: IAttachmentsData[];
   uploadFile: any;
-  deleteFile: (fileId: string)=> void;
+  deleteFile: (fileId: string) => void;
 }
