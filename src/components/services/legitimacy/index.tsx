@@ -53,10 +53,10 @@ export const LegitimacyComponent: React.FC<LegatimacyModalProps> = (props) => {
          </CheckboxGroup>
          <div className="captcha">
           <br/>
-          <ReCAPTCHA
+          {/* <ReCAPTCHA
             sitekey="6LfOavQcAAAAAD7x7Jcm1dIvN1oSFQ4DBmsVe3KL"
             onChange={props.setReCapthca}
-          />
+          /> */}
           </div>
         </Modal>
     )

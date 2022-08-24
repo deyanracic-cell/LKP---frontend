@@ -16,6 +16,6 @@ export interface IRouterProps extends IRouter {
 export interface IRoute {
     key: number
     path: string
-    component: React.LazyExoticComponent<() => JSX.Element>
+    Component: any
     exact: boolean
 }

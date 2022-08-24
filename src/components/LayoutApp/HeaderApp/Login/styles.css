@@ -70,7 +70,7 @@
     color: #40a9ff;
 }
 
-.collapsed-btn {
+.ant-btn.collapsed-btn {
     margin-right: 2px;
 }
 
@@ -90,7 +90,7 @@
     width: var(--LEFT_MENU_COLLAPSED_WIDTH);
 }
 
-.collapsed-btn {
+.ant-btn.collapsed-btn {
     transform: scale(1, 1);
     background-color: var(--LAYOUT_COLOR);
     right: 3px;
@@ -102,8 +102,8 @@
     margin-top: 14px;
     margin-right: 2px;
 }
-.collapsed-btn:hover,
-.collapsed-btn:focus {
+.ant-btn.collapsed-btn:hover,
+.ant-btn.collapsed-btn:focus {
     border: 0;
 }
 

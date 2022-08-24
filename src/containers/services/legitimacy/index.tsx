@@ -6,8 +6,11 @@ import {LegitimacyComponent} from 'components/services/legitimacy'
 import { useDispatch } from 'react-redux'
 import { authActions, appActions } from 'redux/actions'
 import { openNotification } from 'modules/common'
+import { useNavigate } from 'react-router-dom'
 
 export const ModalLegitimacy: React.FC = () => {
+    const dispatch = useDispatch()
+    const navigate= useNavigate()
     const userState = useSelector(selectUserState, shallowEqual)
     const visibleModal = useSelector(
         (state: IRootState) => state.app.ModalLegitimacy
@@ -38,7 +41,6 @@ export const ModalLegitimacy: React.FC = () => {
         setCheckAll(e.target.checked);
     };
 
-    const dispatch = useDispatch()
     const onSubmit = () => {
         if (!reCapthca){
             openNotification('error', 'Ошибка', 'Подтвердите, что вы не робот!')
@@ -48,7 +50,7 @@ export const ModalLegitimacy: React.FC = () => {
             openNotification('error', 'Ошибка', 'Выберите все пункты соглашения!')
             return
         }
-        dispatch(authActions.sendLegitimacy(checkedList))
+        dispatch(authActions.sendLegitimacy({list: checkedList, navigate: navigate}))
     };
 
     const setVisibleModal = useCallback((e: boolean) => {

@@ -2,19 +2,13 @@ import { Form, Input, Button, Checkbox, notification } from 'antd'
 import { UserOutlined, LockOutlined, EyeInvisibleOutlined, EyeTwoTone } from '@ant-design/icons'
 import { CheckLogin, ILogin } from 'types/handlers/ILogin'
 import { IUser} from 'types'
+import { openNotification } from 'modules/common'
 
 interface CheckLoginFormProps{
     checkLogin(values: CheckLogin): void,
     signIn(values: ILogin): void,
     handleError(error: any): void,
     user: IUser
-}
-const openNotification = (type: string, message: string, description: string) => {
-    // @ts-ignore
-    notification[type]({
-        message: message,
-        description: description,
-    })
 }
 
 export const CheckLoginForm: React.FC<CheckLoginFormProps> = (props) => {

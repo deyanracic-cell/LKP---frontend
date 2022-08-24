@@ -1,7 +1,7 @@
 @import 'const/styles.css';
 
 .ant-menu {
-    margin-top: 5px;
+    margin-top: 5px !important;
 }
 
 .services-menu {
@@ -19,19 +19,19 @@
 }
 
 .ant-menu:not(.ant-menu-horizontal) .ant-menu-item-selected {
-    background-color: #ececec;
-    color: rgba(0, 0, 0, 0.85);
+    background-color: #ececec !important;
+    color: rgba(0, 0, 0, 0.85) !important;
 }
 .ant-menu-item-selected a,
 .ant-menu-item-selected a:hover {
-    color: rgba(0, 0, 0, 0.85);
+    color: rgba(0, 0, 0, 0.85) !important
 }
 
 .ant-menu-vertical .ant-menu-item::after,
 .ant-menu-vertical-left .ant-menu-item::after,
 .ant-menu-vertical-right .ant-menu-item::after,
 .ant-menu-inline .ant-menu-item::after {
-    border-right: 0;
+    border-right: 0 !important;
 }
 
 .iconMenu{
@@ -40,7 +40,7 @@
 }
 
 
-.iconMenuAnt{
+.anticon.iconMenuAnt{
     color: #6B6B6B;
     stroke-width: 20;
     stroke: white ;

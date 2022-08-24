@@ -1,4 +1,3 @@
-import "antd/dist/antd.css";
 import "../styles.css";
 import {
   Button,
@@ -40,6 +39,7 @@ export const ModalChangeApplicationForm: React.FC<
       keyboard={false}
       maskClosable={false}
       getContainer={false}
+      forceRender 
       title={props.title}
       visible={props.visible}
       onCancel={closeModal}

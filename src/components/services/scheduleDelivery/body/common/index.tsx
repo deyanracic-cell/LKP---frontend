@@ -1,4 +1,3 @@
-import "antd/dist/antd.css";
 import "../styles.css";
 import "./stylesSchdComm.css";
 import { Table } from "antd";

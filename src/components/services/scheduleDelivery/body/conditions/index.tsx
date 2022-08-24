@@ -1,4 +1,3 @@
-import "antd/dist/antd.css";
 import "../styles.css";
 import "./stylesConditions.css";
 import { Button, Space, Spin, Table, Tag } from "antd";

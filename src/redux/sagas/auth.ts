@@ -27,7 +27,6 @@ import {
 } from 'modules/endpoints'
 import { lsDeleteToken, lsSaveToken } from 'modules/local_storage/token'
 import { authMe } from 'modules/auth'
-import { push } from 'connected-react-router'
 import { openNotification } from 'modules/common'
 import { IRootState } from 'redux/reducers/state'
 
@@ -123,11 +122,13 @@ function* signInWorker(action: AuthActionsType) {
             return
         }
         const store: IUnAuthUser = yield select(getUnauth)
+        
         if (store.notUsePhone) {
             yield lsSaveToken({ data: data })
             yield put(authActions.setAuthInfo(_.pick(data, authInfo) as IAuth))
             yield call(authMe as any)
-            yield put(push('/'))
+            action.payload.navigate("/", { replace: true });
+            // yield put(push('/'))
         } else {
             // открываем страницу с вводом телефона
             yield put(userActions.showPhone(true))
@@ -154,7 +155,7 @@ function* checkLoginWorker(action: AuthActionsType) {
         if (data.phone && !data.notUsePhone) {
             // если телефон подтвержден, авторизуем через код
             yield put(
-                authActions.sendSms(_.pick(data, sendSmsUser) as ISendSms)
+                authActions.sendSms(_.pick(data, sendSmsUser, action.payload.navigate) as ISendSms)
             )
         } else {
             yield put(userActions.showPassword(true))
@@ -169,7 +170,8 @@ function* sendSmsWorker(action: AuthActionsType) {
     try {
         if (!('login' in action.payload) || action.payload['login'] === '') {
             yield put(userActions.clearUser())
-            yield put(push('/login'))
+            // yield put(push('/login'))
+            action.payload.navigate("/", { replace: true });
             return
         }
         const { resultCode, messages } = yield call(
@@ -209,13 +211,14 @@ function* confirmSmsWorker(action: AuthActionsType) {
         yield lsSaveToken({ data: data })
         yield put(authActions.setAuthInfo(_.pick(data, authInfo) as IAuth))
         yield call(authMe as any)
-        yield put(push('/'))
+        // yield put(push('/'))
+        action.payload.navigate("/", { replace: true });
     } catch (error) {
         openNotification('error', 'Ошибка при подтверждении кода ', '' + error)
     }
 }
 
-function* logoutInWorker() {
+function* logoutInWorker(action: AuthActionsType) {
     try {
         const { resultCode } = yield call(logout)
 
@@ -228,7 +231,8 @@ function* logoutInWorker() {
                     tokenIsRefresh: false,
                 })
             )
-            yield put(push('/'))
+            // yield put(push('/'))
+            action.payload.navigate("/", { replace: true });
         }
     } catch (error) {
         openNotification('error', 'Ошибка при разлогинивании', '' + error)
@@ -244,7 +248,8 @@ function* refreshTokenWorker(action: AuthActionsType) {
         yield put(authActions.setAuthInfo(_.pick(data, authInfo) as IAuth))
     } catch (error) {
         yield put(userActions.clearUser())
-        yield put(push('/'))
+        // yield put(push('/'))
+        // action.payload.navigate("/", { replace: true });
     } finally {
         yield put(authActions.tokenIsRefresh(false))
     }
@@ -252,12 +257,13 @@ function* refreshTokenWorker(action: AuthActionsType) {
 
 function* sendLegitimacyWorker(action: AuthActionsType) {
     try {
-        yield call(sendLegitimacy as any, action.payload)
+        yield call(sendLegitimacy as any, action.payload.list)
         const { data }: { data: IUser } = yield call(authMe as any)
         yield put(userActions.setUser(_.omit(data, authInfo) as IUser))
     } catch (error) {
     } finally {
-        yield put(push('/'))
+        // yield put(push('/'))
+        action.payload.navigate("/", { replace: true });
     }
 }
 

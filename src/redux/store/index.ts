@@ -15,7 +15,7 @@ const composeEnhancers =
 const enhancer = composeEnhancers(
     applyMiddleware(sagaMiddleware, routerMiddleware(history))
 );
-const store = createStore(rootReducer(history), enhancer)
+const store = createStore(rootReducer(), enhancer)
 
 sagaMiddleware.run(rootSaga)
 
