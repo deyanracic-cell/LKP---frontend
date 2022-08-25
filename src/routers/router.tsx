@@ -7,6 +7,7 @@ import {
   unauthorizedServicesIroute,
 } from "base/router";
 import { authorizedZone, unauthorizedZoneIroute } from "./main/routers";
+import NotFound from "components/common/notFound";
 
 export const Router: React.FC<IRouterProps> = (props: IRouterProps) => {
   const authServices = authorizedServicesIroute(props.roles);
@@ -32,54 +33,10 @@ export const Router: React.FC<IRouterProps> = (props: IRouterProps) => {
               element={<service.Component />}
             />
           )) : ""}
+          <Route
+            path={"*"}
+            element={<NotFound/>} />
       </Routes>
     </Suspense>
   );
-  // return (
-  //   <Suspense fallback={<Fallback />}>
-  //     <Routes>
-  //                               {/* <Route
-  //                                   path={"/"}
-  //                                   element={<div>main</div>}
-  //                               />
-  //     {props.appInitialized ?
-  //                        props.unauthorizedZone.map(
-  //                           ({ key, exact, path, Component }) => (
-  //                               <Route
-  //                                   key={key}
-  //                                   path={path}
-  //                                   element={<Component/>}
-  //                               />
-  //                           )
-  //                       ) : ''} */}
-  //   {props.appInitialized && props.accessToken ? (
-  //       <Fragment>
-  //           {props.authorizedZone.map(
-  //               ({ key, exact, path, Component }) => (
-  //                   <Route
-  //                       key={key}
-  //                       path={path}
-  //                       element={<Component/>}
-  //                   />
-  //               )
-  //           )}
-  //       </Fragment>
-  //   ) : props.appInitialized ? (
-  //       <Fragment>
-  //            {props.unauthorizedZone.map(
-  //               ({ key, exact, path, Component }) => (
-  //                   <Route
-  //                       key={key}
-  //                       path={path}
-  //                       element={<Component/>}
-  //                   />
-  //               )
-  //           )}
-  //       </Fragment>
-  //   ) : (
-  //       <Fragment></Fragment>
-  //   )}
-  //     </Routes>
-  //   </Suspense>
-  // );
 };

@@ -1,5 +1,4 @@
-import { Form, Input, Button, Row, Spin } from 'antd'
-import InputMask from 'react-input-mask'
+import { Form, Button, Row, Spin } from 'antd'
 import { PhoneOutlined} from '@ant-design/icons'
 import { ISendSms } from 'types/auth'
 import ReactCodeInput from 'react-code-input'

@@ -1,4 +1,4 @@
-import { Form, Input, Button, Checkbox, notification } from 'antd'
+import { Form, Input, Button, Checkbox } from 'antd'
 import { UserOutlined, LockOutlined, EyeInvisibleOutlined, EyeTwoTone } from '@ant-design/icons'
 import { CheckLogin, ILogin } from 'types/handlers/ILogin'
 import { IUser} from 'types'
