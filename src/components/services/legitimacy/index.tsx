@@ -1,63 +1,90 @@
 // import React, {createRef, useRef } from 'react'
-import { Modal, Button, Checkbox } from 'antd'
-import { IUser } from 'types'
-import './styles.css'
-import ReCAPTCHA from "react-google-recaptcha"
+import { Modal, Button, Checkbox, Spin } from "antd";
+import { IUser } from "types";
+import "./styles.css";
+import Reaptcha from "reaptcha";
+import environment from "config"
 
 const CheckboxGroup = Checkbox.Group;
 
-interface LegatimacyModalProps{
-    user: IUser,
-    onChange(list: any): void,
-    onCheckAllChange(e: any): void,
-    onSubmit(): void,
-    checkedList: any,
-    setCheckedList: any,
-    indeterminate: boolean,
-    checkAll:boolean,
-    setCheckAll:any,
-    plainOptions:any,
-    reCapthca: boolean,
-    setReCapthca: any,
-    // logout(): void,
-    visibleModal: boolean,
-    setVisibleModal(e: boolean): any
+interface LegatimacyModalProps {
+  user: IUser;
+  onChange(list: any): void;
+  onCheckAllChange(e: any): void;
+  onSubmit(): void;
+  checkedList: any;
+  setCheckedList: any;
+  indeterminate: boolean;
+  checkAll: boolean;
+  setCheckAll: any;
+  plainOptions: any;
+  reCapthca: boolean;
+  setReCapthca: any;
+  // logout(): void,
+  visibleModal: boolean;
+  setVisibleModal(e: boolean): any;
+  loading: boolean;
+  setLoading(loading: boolean): any;
+  captchaRef: any;
 }
 
 export const LegitimacyComponent: React.FC<LegatimacyModalProps> = (props) => {
-    return (
-        <Modal
-          visible={props.visibleModal}
-          title="Юридическая легитимность"
-          width={'80%'}
-          closable={false}
-          footer={[
-            <Checkbox key="all" indeterminate={props.indeterminate} onChange={props.onCheckAllChange} checked={props.checkAll}>
-                Выбрать все пункты
-            </Checkbox>,
-            <Button key="submit" type="primary" onClick={props.onSubmit}  
-            disabled={!props.reCapthca || !props.checkAll ? true : false}
-            title={!props.reCapthca || !props.checkAll ? 'Подтвердите, что вы не робот и выберите все пункты соглашения' : ''}
-            >
-              Подтвердить
-            </Button>,
-            <Button key="cancel" type="primary" onClick={() => props.setVisibleModal(false)}
-            disabled={!props.reCapthca}
-            title={!props.reCapthca ? 'Подтвердите, что вы не робот' : ''}
-            >
-              Не согласен
-            </Button>
-          ]}
+  return (
+    <Modal
+      visible={props.visibleModal}
+      title="Юридическая легитимность"
+      width={"80%"}
+      closable={false}
+      footer={[
+        <Checkbox
+          key="all"
+          indeterminate={props.indeterminate}
+          onChange={props.onCheckAllChange}
+          checked={props.checkAll}
         >
-         <CheckboxGroup options={props.plainOptions} value={props.checkedList} onChange={props.onChange} >
-         </CheckboxGroup>
-         <div className="captcha">
-          <br/>
-          {/* <ReCAPTCHA
-            sitekey="6LfOavQcAAAAAD7x7Jcm1dIvN1oSFQ4DBmsVe3KL"
-            onChange={props.setReCapthca}
-          /> */}
-          </div>
-        </Modal>
-    )
-}
+          Выбрать все пункты
+        </Checkbox>,
+        <Button
+          key="submit"
+          type="primary"
+          onClick={props.onSubmit}
+          disabled={!props.reCapthca || !props.checkAll ? true : false}
+          title={
+            !props.reCapthca || !props.checkAll
+              ? "Подтвердите, что вы не робот и выберите все пункты соглашения"
+              : ""
+          }
+        >
+          Подтвердить
+        </Button>,
+        <Button
+          key="cancel"
+          type="primary"
+          onClick={() => props.setVisibleModal(false)}
+          disabled={!props.reCapthca}
+          title={!props.reCapthca ? "Подтвердите, что вы не робот" : ""}
+        >
+          Не согласен
+        </Button>,
+      ]}
+    >
+      <Spin spinning={props.loading}>
+        <CheckboxGroup
+          options={props.plainOptions}
+          value={props.checkedList}
+          onChange={props.onChange}
+        ></CheckboxGroup>
+        <div className="captcha">
+          <br />
+          <Reaptcha
+            ref={props.captchaRef}
+            sitekey={environment.default.SITE_KEY}
+            onVerify={props.setReCapthca}
+            onRender={() => props.setLoading(false)}
+            // size="invisible"
+          />
+        </div>
+      </Spin>
+    </Modal>
+  );
+};
