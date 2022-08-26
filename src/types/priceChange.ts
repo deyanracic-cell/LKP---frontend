@@ -154,6 +154,7 @@ export interface IWaresListsApi {
   changed?: boolean;
   name: string;
   code: string;
+  priceGroup: IValue;
   producer: string;
   regionsPrice: IRegionPriceWaresApi[];
 }
@@ -199,7 +200,7 @@ export interface ICommentProps {
 export interface IHistoryWaresLists {
   id: string;
   period: string;
-  waresgroup: string;
+  waresgroupName: string;
   wares: string;
   region: string;
   percent: number;
@@ -225,9 +226,9 @@ export interface IApplicationApi {
   comment: string;
   dateFrom: string;
   status: IValue;
-  format: IValue;
+  direction: IValue;
   waresList: IWaresListsApi[];
-  waresGroup: IValue;
+  priceList: IValue;
   base: IValue;
 }
 

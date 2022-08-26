@@ -586,7 +586,7 @@ export const ApplicationContainer: React.FC = () => {
     if (checkResult.data === undefined) return;
     const result = checkResult.data as IApplicationApi;
     form.setFieldsValue({
-      direction: result.format.id,
+      direction: result.direction.id,
       dateFrom: result.dateFrom ? moment(result.dateFrom, moment.ISO_8601) : "",
       // status: result.status.value,
       comment: result.comment,
@@ -597,10 +597,10 @@ export const ApplicationContainer: React.FC = () => {
       "Заявка №" +
         result.number +
         " на изменение цен прайса " +
-        result.waresGroup.value
+        result.priceList.value
     );
     setBaseDocument(result.base);
-    setEditWaresGroup(result.waresGroup.id);
+    setEditWaresGroup(result.priceList.id);
     setStatusApplication(result.status);
     setLoading(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -737,10 +737,10 @@ export const ApplicationContainer: React.FC = () => {
       setVisibleHistory(true);
       setLoadingHistory(true);
       waresPriceHistoryPerformFetch({
-        parameters: { supplierId: currentSupplier.id, wares: record.id },
+        parameters: { supplierId: currentSupplier.id, wares: record.code, waresGroup: editWaresGroup},
       });
     },
-    [currentSupplier.id, waresPriceHistoryPerformFetch]
+    [currentSupplier.id, editWaresGroup, waresPriceHistoryPerformFetch]
   );
 
   useEffect(() => {
@@ -763,7 +763,7 @@ export const ApplicationContainer: React.FC = () => {
           period: i.period
             ? moment(i.period, moment.ISO_8601).format("DD.MM.YYYY")
             : "",
-          waresgroup: i.waresgroup,
+          waresgroupName: i.waresgroupName,
           wares: i.wares,
           region: i.region,
           percent: i.percent,

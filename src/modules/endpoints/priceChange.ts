@@ -60,7 +60,7 @@ export const PRICE_CHANGE_ENDPOINTS = {
   [WARES_PRICE_HISTORY]: {
     uri: WARES_PRICE_HISTORY,
     method: "GET",
-    parameters: ["supplierId", "wares"],
+    parameters: ["supplierId", "wares", "waresGroup"],
   },
   [APPLICATION_GET]: {
     uri: `${API_VERSION}/price_change/application`,

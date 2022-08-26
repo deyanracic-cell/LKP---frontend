@@ -16,7 +16,7 @@ export const HistoryComponent: React.FC<IHistoryProps> = (props: IHistoryProps) 
             },
             {
                 title: 'Прайс-лист',
-                dataIndex: 'waresgroup',
+                dataIndex: 'waresgroupName',
                 align: 'left',
             },
             {
