@@ -6,7 +6,6 @@ import moment from "moment";
 import { ReactComponent as PrintIcon } from "icons/print.svg";
 import { ReactComponent as DeleteIcon } from "icons/delete.svg";
 import { ReactComponent as ButtonOkWhiteIcon } from "icons/button_ok_white.svg";
-import { ReactComponent as ButtonCancelWhiteIcon } from "icons/button_cancel_white.svg";
 import {
   InfoCircleOutlined,
   CloseOutlined,
