@@ -1,32 +1,28 @@
-import { connect } from 'react-redux'
+import { useDispatch } from 'react-redux'
 import { shallowEqual, useSelector } from 'react-redux'
 import { selectUserState } from 'selectors/layout'
-import {IRootState} from 'redux/reducers/state'
 import './styles.css';
-import { Dispatch } from 'redux'
 import { ILogin, ICheckLogin } from 'types/auth'
 import { authActions } from 'redux/actions'
 import {CheckLoginForm} from 'components/auth/checkLogin/checkLoginForm'
+import { useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
 
-type ILoginContainerProps = ReturnType<typeof mapDispatchToProps>
 
-function LoginContainer(props: ILoginContainerProps) {
+export default function LoginContainer() {
     const userState = useSelector(selectUserState, shallowEqual)
+    const navigate= useNavigate()
+    const dispatch = useDispatch();
+    const checkLogin=useCallback((payload: ICheckLogin)=>{
+        dispatch(authActions.checkLogin({login: payload.login, navigate: navigate} as ICheckLogin))
+    },[dispatch, navigate])
+    const signIn=useCallback((payload: ILogin)=>{
+        dispatch(authActions.signIn({login: payload.login, password: payload.password, navigate: navigate} as ILogin))
+    },[dispatch, navigate])
     return (
         <div className="login-form-container">
-            <CheckLoginForm checkLogin={props.checkLogin} signIn={props.signIn} 
+            <CheckLoginForm checkLogin={checkLogin} signIn={signIn} 
             user={userState} handleError={console.error} />
         </div>
     )
 }
-
-const mapStateToProps = (state: IRootState) => ({
-    userState: state.user
-})
-
-const mapDispatchToProps = (dispatch: Dispatch) => ({
-    checkLogin: (payload: ICheckLogin) => dispatch(authActions.checkLogin(payload)),
-    signIn: (payload: ILogin) => dispatch(authActions.signIn(payload))
-})
-
-export default connect(mapStateToProps, mapDispatchToProps)(LoginContainer)

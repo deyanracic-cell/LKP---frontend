@@ -8,15 +8,12 @@ import { undersupplyReducer } from 'redux/reducers/undersupply'
 import { commonReducer } from 'redux/reducers/common'
 import { servicesReducer } from 'redux/reducers/services'
 import { appReducer } from './appl'
-import { connectRouter } from 'connected-react-router'
-import { History } from 'history'
 import { scheduleReducer } from 'redux/reducers/scheduledelivery'
 import { invoicesReducer } from './invoices'
 import { priceChangeReducer } from './priceChange'
 
-const rootReducer = (history: History) =>
+const rootReducer = () =>
     combineReducers<IRootState>({
-        router: connectRouter(history),
         api: apiReducer,
         app: appReducer,
         main: mainReducer,

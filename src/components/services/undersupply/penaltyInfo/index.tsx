@@ -16,7 +16,7 @@ export const PenaltyInfoForm: React.FC<PenaltyInfoFormPropsType> = (props) => {
         >
             <div className="div-heading">
                 <div className="div-heading-name">{`РЕЕСТР ШТРАФОВ`}</div>
-                <p>{props.penaltyInfo.reportingDate}</p>
+                <p>{props.penaltyInfo.reportingDate ? props.penaltyInfo.reportingDate  : "не найдено"}</p>
             </div>
             <table cellPadding={5} width={'100%'}>
                 <thead>

@@ -1,5 +1,4 @@
 import React, { Fragment } from "react";
-import "antd/dist/antd.css";
 import "./styles.css";
 import { Button, Spin, Table, Tooltip } from "antd";
 import { ActionsColumnsType, IValue, TableSupplierFormPropsType } from "types";

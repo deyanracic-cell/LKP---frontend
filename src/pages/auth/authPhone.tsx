@@ -3,6 +3,7 @@ import PhoneContainer from 'containers/auth/phone'
 
 export default function PhonePage() {
     return (
-        <PhoneContainer />
+        // <PhoneContainer />
+        <div></div>
     )
 }

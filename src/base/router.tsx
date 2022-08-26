@@ -22,7 +22,6 @@ export enum Services {
     invoice = 'invoice',
     priceChange = 'priceChange',
 }
-export const test: never[] = []
 
 export const authorizedServices = (roles: string[]) => {
     var arr = new Map()
@@ -95,8 +94,14 @@ export const authorizedServicesIroute = (roles: string[]): IRoute[] => {
             key: i,
             exact: value.exact,
             path: value.path,
-            component: value.component,
+            Component: value.component,
         })
     })
     return services
 }
+
+
+export const unauthorizedServicesIroute = (): IRoute[] => {
+    return []
+}
+

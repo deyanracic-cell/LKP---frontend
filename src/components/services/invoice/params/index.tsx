@@ -10,6 +10,7 @@ export const ParamsInvoiceForm: React.FC<IParamsInvoiceFormProps> = (
     return (
         <Modal
             className="modal"
+            forceRender 
             title={
                 <div>
                     ФИЛЬТРЫ

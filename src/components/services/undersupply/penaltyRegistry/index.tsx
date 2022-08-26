@@ -1,5 +1,4 @@
 import React from "react";
-import "antd/dist/antd.css";
 import "./styles.css";
 import { Button, Form, Popconfirm, Select, Table } from "antd";
 import {
@@ -106,13 +105,13 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
     {
       title: "ШТРАФ",
       children: [
-        // {
-        //   title: "Процент",
-        //   dataIndex: "penaltyPercentage",
-        //   key: "penaltyPercentage",
-        //   align: "right",
-        //   responsive: ["xs"],
-        // },
+        {
+          title: "Процент",
+          dataIndex: "penaltyPercentage",
+          key: "penaltyPercentage",
+          align: "right",
+          responsive: ["xs"],
+        },
         {
           title: "Сумма",
           dataIndex: "penaltySum",

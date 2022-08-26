@@ -1,40 +1,51 @@
-import React, { useState, useEffect } from "react";
-import { connect } from "react-redux";
-import { IRootState } from "redux/reducers/state";
+import  { useState, useEffect, useCallback } from "react";
+import { shallowEqual, useDispatch, useSelector } from "react-redux";
 import "./styles.css";
-import { Dispatch } from "redux";
 import { ISendSms, IConfirmSms } from "types/auth";
 import { authActions } from "redux/actions";
 import { useFetch } from "hooks";
 import { checkFetchResponse, openNotification } from "modules/common";
 import { AUTH_SMS_RESULT } from "modules/endpoints";
 import { PhoneForm } from "components/auth/phone/PhoneForm";
+import { selectUserState } from "selectors";
+import { useNavigate } from "react-router-dom";
 
-type ILoginContainerProps = ReturnType<typeof mapDispatchToProps>;
-type IStateProps = ReturnType<typeof mapStateToProps>;
-interface IContainerProps extends ILoginContainerProps, IStateProps {
-  // тут можно расширить или переопределить базовые интерфейсы
-}
-
-export const PhoneContainer: React.FC<IContainerProps> = (props) => {
+export default function PhoneContainer() {
+  const userState = useSelector(selectUserState, shallowEqual)
+  const navigate= useNavigate()
+  const dispatch = useDispatch();
+  const submit=useCallback((payload: ISendSms)=>{
+      dispatch(authActions.sendSms({login: payload.login, phone: payload.phone, navigate: navigate}))
+  },[dispatch, navigate])
+  const confirm=useCallback((payload: IConfirmSms)=>{
+      dispatch(authActions.confirmSms({login: payload.login, phone: payload.phone, code:payload.code, navigate: navigate}))
+  },[dispatch, navigate])
   const timeMs = 10;
 
-  const [time, setTime] = useState(timeMs);
+  const [time, setTime] = useState(10);
   const [timerOn, setTimerOn] = useState(true);
   const [code, setCode] = useState("");
   const [loading, setLoading] = useState(false);
+  const [timeCount, setTimeCount] = useState("");
 
   const { response: smsResultResponse, performFetch: smsResultPerformFetch } =
     useFetch(AUTH_SMS_RESULT);
 
+    const getsmsResult = useCallback((login: string | null, phone: string | null, smsWasSend: boolean | null) => {
+      if (login && phone) {
+        setLoading(true);
+        smsResultPerformFetch({
+          parameters: {
+            login: login,
+            phone: phone,
+          },
+        });
+      }
+    },[smsResultPerformFetch])
+
   useEffect(() => {
-    getsmsResult();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    props.userState.unauth.login,
-    props.userState.unauth.phone,
-    props.userState.unauth.smsWasSend,
-  ]);
+    getsmsResult(userState.unauth.login, userState.unauth.phone, userState.unauth.smsWasSend);
+  }, [getsmsResult, userState.unauth.login, userState.unauth.phone, userState.unauth.smsWasSend]);
 
   useEffect(() => {
     const checkResult = checkFetchResponse(smsResultResponse);
@@ -47,18 +58,6 @@ export const PhoneContainer: React.FC<IContainerProps> = (props) => {
     if (checkResult.data === undefined) return;
     setLoading(false);
   }, [smsResultResponse]);
-
-  const getsmsResult = () => {
-    if (props.userState.unauth.login && props.userState.unauth.phone) {
-      setLoading(true);
-      smsResultPerformFetch({
-        parameters: {
-          login: props.userState.unauth.login,
-          phone: props.userState.unauth.phone,
-        },
-      });
-    }
-  };
 
   useEffect(() => {
     let interval: any = null;
@@ -74,32 +73,41 @@ export const PhoneContainer: React.FC<IContainerProps> = (props) => {
     return () => clearInterval(interval);
   }, [timerOn]);
 
+  useEffect(() => {
+    if (time > 0){
+    let mod = Math.floor(time/60)
+    let str = ''
+    if (mod < 1){
+        str = '00:'+ (time <10 ? '0'+time : time)
+    }
+    else{
+      let x = time - mod*60
+        str = (mod <10 ? '0'+mod : mod) + ':' + (x <10 ? '0'+x : x)
+    }
+    setTimeCount(str)
+
+    }
+    else {
+      setTimerOn(false)
+    }
+  }, [time]);
+
   return (
     <div className="login-form-container">
       <PhoneForm
-        submit={props.submit}
-        confirm={props.confirm}
+        submit={submit}
+        confirm={confirm}
         code={code}
         setCode={setCode}
         time={time}
         setTime={setTime}
         timerOn={timerOn}
         setTimerOn={setTimerOn}
-        user={props.userState}
+        user={userState}
         handleError={console.error}
         loading={loading}
+        timeCount={timeCount}
       />
     </div>
   );
 };
-
-const mapStateToProps = (state: IRootState) => ({
-  userState: state.user,
-});
-
-const mapDispatchToProps = (dispatch: Dispatch) => ({
-  submit: (payload: ISendSms) => dispatch(authActions.sendSms(payload)),
-  confirm: (payload: IConfirmSms) => dispatch(authActions.confirmSms(payload)),
-});
-
-export default connect(mapStateToProps, mapDispatchToProps)(PhoneContainer);

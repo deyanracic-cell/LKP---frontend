@@ -12,7 +12,6 @@ import {
 } from 'types'
 
 export interface IRootState {
-    router: any
     api: any
     app: IApp
     main: IMain

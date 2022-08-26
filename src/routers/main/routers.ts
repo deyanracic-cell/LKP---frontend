@@ -1,31 +1,88 @@
-import React from 'react'
-import { IRoute } from 'types/route'
+// import LoginPage from 'pages/auth/login'
+// import ConfidentialityPage from 'pages/confidentiality'
+// import MainPage from 'pages/main'
+import React from "react";
+import { IRoute } from "types/route";
 
-const LoginPage = React.lazy(() => import('pages/auth/login'))
-const MainPage = React.lazy(() => import('pages/main'))
-const ConfidentialityPage = React.lazy(() => import('pages/confidentiality'))
+const LoginPage = React.lazy(() => import("pages/auth/login"));
+const MainPage = React.lazy(() => import("pages/main"));
+const ConfidentialityPage = React.lazy(() => import("pages/confidentiality"));
+const CommercialSecretyPage = React.lazy(
+  () => import("pages/commercialSecret")
+);
+const DocumentsSupplierPage = React.lazy(
+  () => import("pages/documentsSupplier")
+);
 
 export const unauthorizedZone = (): IRoute[] => {
-    return [
-        { key: 0, exact: true, path: '/', component: MainPage },
-        { key: 1, exact: true, path: '/login', component: LoginPage },
-        { key: 2, exact: true, path: '/confidentiality', component: ConfidentialityPage }
-    ]
-}
+  return [
+    { key: 0, exact: true, path: "/", Component: MainPage },
+    { key: 1, exact: true, path: "/login", Component: LoginPage },
+    {
+      key: 2,
+      exact: true,
+      path: "/confidentiality",
+      Component: ConfidentialityPage,
+    },
+    {
+      key: 3,
+      exact: true,
+      path: "/commercialSecret",
+      Component: CommercialSecretyPage,
+    },
+    {
+      key: 4,
+      exact: true,
+      path: "/documentsSupplier",
+      Component: DocumentsSupplierPage,
+    },
+  ];
+};
 
 export const authorizedZone = (roles: string[]): IRoute[] => {
-    const routers: IRoute[] = []
-    // if(!needChkLegitimacy){
-        routers.push({
-            key: 0,
-            exact: true,
-            path: '/',
-            component: MainPage,
-        })
-        routers.push({
-            key: 2, exact: true, path: '/confidentiality', component: ConfidentialityPage
-        })
-    // }
+  const routers: IRoute[] = [];
+  routers.push(
+    {
+      key: 0,
+      exact: true,
+      path: "/",
+      Component: MainPage,
+    },
+    {
+      key: 2,
+      exact: true,
+      path: "/confidentiality",
+      Component: ConfidentialityPage,
+    },
+    {
+      key: 3,
+      exact: true,
+      path: "/commercialSecret",
+      Component: CommercialSecretyPage,
+    },
+    {
+      key: 4,
+      exact: true,
+      path: "/documentsSupplier",
+      Component: DocumentsSupplierPage,
+    }
+  );
 
-    return routers
-}
+  return routers;
+};
+
+export const unauthorizedZoneIroute = (): IRoute[] => {
+  const services: IRoute[] = [];
+  var arr = unauthorizedZone();
+  let i = 0;
+  arr.forEach(function (value, key) {
+    i++;
+    services.push({
+      key: i,
+      exact: value.exact,
+      path: value.path,
+      Component: value.Component,
+    });
+  });
+  return services;
+};

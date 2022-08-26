@@ -4,7 +4,6 @@ import { createSelector } from 'reselect'
 import { HomeOutlined } from '@ant-design/icons'
 import { authorizedServices, Services } from 'base/router'
 
-const selectLocationPath = (state: IRootState) => state.router.location.pathname
 const selectRoles = (state: IRootState) => state.user.roles
 export const selectMenuFoldState = (state: IRootState) => state.app.MenuFold
 
@@ -122,9 +121,9 @@ const selectMenu = (
     }
 }
 
-export const menuSelector = createSelector(
-    [selectLocationPath, selectRoles, selectMenuFoldState],
-    (pathname, roles, menuFold) => selectMenu(pathname, roles, menuFold)
+export const menuSelector=(location: string) => createSelector(
+    [selectRoles, selectMenuFoldState],
+    (roles, menuFold) => selectMenu(location, roles, menuFold)
 )
 export const selectUserState = (state: IRootState) => state.user
 export const selectSupplierState = (state: IRootState) =>
