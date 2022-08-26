@@ -11,7 +11,7 @@ import { RegisterInfoContainer } from 'containers/services/invoice/registerInfo'
 import { Services } from 'base/router'
 import { ContainerHasAccess } from 'containers/main/hasAccess'
 
-export default function MainPage() {
+const MainPage=()=> {
     return (
         <div style={{ margin: MARGIN_MAIN }}>
             <Row justify="start" gutter={[0, 16]}>
@@ -55,3 +55,4 @@ export default function MainPage() {
         </div>
     )
 }
+export default  MainPage

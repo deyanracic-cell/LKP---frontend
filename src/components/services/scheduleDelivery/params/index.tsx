@@ -11,6 +11,7 @@ export const ParamsScheduleDeliveryForm: React.FC<
 > = (props) => {
     return (
         <Modal
+            forceRender 
             className="modal"
             title={
                 <div>

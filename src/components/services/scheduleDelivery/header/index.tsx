@@ -23,12 +23,12 @@ export const PageHeaderScheduleDeliveryForm: React.FC<
       items={[
         {
           label: "Заявка на новый график поставки",
-          key: "add",
+          key: "addMenu",
           icon: <PlusOutlined />,
         },
         {
           label: "Заявка на отключение графиков поставки",
-          key: "del",
+          key: "delMenu",
           icon: <MinusOutlined />,
         },
       ]}
@@ -41,8 +41,7 @@ export const PageHeaderScheduleDeliveryForm: React.FC<
       title="ПОСТАВКА"
       subTitle={[
         ["conditions", "applications"].includes(props.activeTab) ? (
-          // <Tooltip title="Добавить условия поставки" key="create">
-            <Dropdown overlay={menu} trigger={["click"]}>
+            <Dropdown key="dropdown" overlay={menu} trigger={["click"]}>
               <Button
                 // onClick={(e) => {
                 //     props.handleClickAddConditions(e)
@@ -60,7 +59,6 @@ export const PageHeaderScheduleDeliveryForm: React.FC<
                 СОЗДАТЬ
               </Button>
             </Dropdown>
-          // </Tooltip>
         ) : (
           ""
         ),

@@ -1,43 +1,42 @@
-import React, { Suspense, Fragment } from 'react'
-import { Route, Switch } from 'react-router-dom'
-import Fallback from 'components/common/fallback'
-import { IRouterProps } from 'types/route'
-import 'antd/dist/antd.css'
+import React, { Suspense } from "react";
+import { Route, Routes } from "react-router-dom";
+import Fallback from "components/common/fallback";
+import { IRouterProps } from "types/route";
+import {
+  authorizedServicesIroute,
+  unauthorizedServicesIroute,
+} from "base/router";
+import { authorizedZone, unauthorizedZoneIroute } from "./main/routers";
+import NotFound from "components/common/notFound";
 
 export const Router: React.FC<IRouterProps> = (props: IRouterProps) => {
-    return (
-        <Suspense fallback={<Fallback />}>
-            <Switch>
-                {props.appInitialized && props.accessToken ? (
-                    <Fragment>
-                        {props.authorizedZone.map(
-                            ({ key, exact, path, component }) => (
-                                <Route
-                                    key={key}
-                                    exact={exact}
-                                    path={path}
-                                    component={component}
-                                />
-                            )
-                        )}
-                    </Fragment>
-                ) : props.appInitialized ? (
-                    <Fragment>
-                        {props.unauthorizedZone.map(
-                            ({ key, exact, path, component }) => (
-                                <Route
-                                    key={key}
-                                    exact={exact}
-                                    path={path}
-                                    component={component}
-                                />
-                            )
-                        )}
-                    </Fragment>
-                ) : (
-                    <Fragment></Fragment>
-                )}
-            </Switch>
-        </Suspense>
-    )
-}
+  const authServices = authorizedServicesIroute(props.roles);
+  const authRoutes = authorizedZone(props.roles);
+  const unauthServices = unauthorizedServicesIroute();
+  const unauthRoutes = unauthorizedZoneIroute();
+  return (
+    <Suspense fallback={<Fallback />}>
+      <Routes>
+        {props.appInitialized && props.accessToken
+          ? authRoutes.concat(authServices).map((service) => (
+              <Route
+                path={service.path}
+                key={service.key}
+                element={<service.Component />}
+              />
+            ))
+          : props.appInitialized  ? 
+          unauthRoutes.concat(unauthServices).map((service) => (
+            <Route
+              path={service.path}
+              key={service.key}
+              element={<service.Component />}
+            />
+          )) : ""}
+          <Route
+            path={"*"}
+            element={<NotFound/>} />
+      </Routes>
+    </Suspense>
+  );
+};

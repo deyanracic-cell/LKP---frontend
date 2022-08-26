@@ -11,7 +11,6 @@ import {
     ImportOutlined,
     CaretDownOutlined
 } from '@ant-design/icons'
-import 'exit.svg'
 import './styles.css'
 import { selectSupplierWithIdState } from 'selectors'
 

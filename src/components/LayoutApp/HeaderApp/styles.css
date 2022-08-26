@@ -4,13 +4,13 @@
     width: 151px;
 }
 
-.header {
+.ant-layout-header.header {
     padding: 0 50px 0 0;
     background: var(--SERVICE_LAYOUT_COLOR);
     height: var(--HEAD_HEIGHT)
 }
 
-.header .title {
+.ant-layout-header.header .title {
     font-size: 12px;
     font-weight: bold;
     position: relative;
@@ -18,13 +18,13 @@
     bottom: 8px;
 }
 
-.header .subtitle {
+.ant-layout-header.header .subtitle {
     margin-top: 2px;
     font-size: 12px;
     color: gray;
 }
 
-.header .call-centre-title {
+.ant-layout-header.header .call-centre-title {
     width: 200px;
     font-family: var(--BASE_FONT);
     font-style: normal;
@@ -34,7 +34,7 @@
     text-align: right;
 }
 
-.header .call-centre-phone {
+.ant-layout-header.header .call-centre-phone {
     width: 200px;
     font-family: var(--BASE_FONT);
     font-style: normal;

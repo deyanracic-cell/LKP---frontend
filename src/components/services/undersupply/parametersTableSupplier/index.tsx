@@ -11,6 +11,7 @@ export const ParametersTableSupplierForm: React.FC<ParametersTableSupplierFormPr
     return (
         <Modal
             className="modal"
+            forceRender 
             title={
                 <div>
                     ОТБОРЫ

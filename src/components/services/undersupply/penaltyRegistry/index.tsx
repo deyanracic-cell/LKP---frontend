@@ -1,5 +1,4 @@
 import React from "react";
-import "antd/dist/antd.css";
 import "./styles.css";
 import { Button, Form, Popconfirm, Select, Table } from "antd";
 import {

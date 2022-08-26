@@ -28,13 +28,13 @@ const FooterApp: React.FC = () => {
                     </Link>
                 </Col>
                 <Col flex={8}>
-                    <Link className="footer-link" href="/">
+                    <Link className="footer-link" href="/commercialSecret">
                         Коммерческая тайна
                     </Link>
                 </Col>
 
                 <Col flex={8}>
-                    <Link className="footer-link" href="/">
+                    <Link className="footer-link" href="/documentsSupplier">
                         Документы для контрагента
                     </Link>
                 </Col>

@@ -1,4 +1,3 @@
-import "antd/dist/antd.css";
 import "../styles.css";
 import { Button, Modal, Table } from "antd";
 import { IModalInfoApplicationProps } from "types";

@@ -1,10 +1,11 @@
-import { Form, Input, Button, notification, Row, Spin } from 'antd'
-import InputMask from 'react-input-mask'
+import { Form, Button, Row, Spin } from 'antd'
 import { PhoneOutlined} from '@ant-design/icons'
 import { ISendSms } from 'types/auth'
 import ReactCodeInput from 'react-code-input'
 import { IUser, IConfirmSms} from 'types'
 import './styles.css'
+import { MaskedInput } from 'antd-mask-input'
+import { openNotification } from 'modules/common'
 
 interface PhoneFormProps{
     submit(values: ISendSms): void,
@@ -17,16 +18,9 @@ interface PhoneFormProps{
     time:number,
     setTime:any,
     timerOn:boolean,
-    setTimerOn:any
+    setTimerOn:any,
+    timeCount: string
 }
-const openNotification = (type: string, message: string, description: string) => {
-    // @ts-ignore
-    notification[type]({
-        message: message,
-        description: description,
-    })
-}
-
 
 export const PhoneForm: React.FC<PhoneFormProps> = (props) => {
 
@@ -52,18 +46,6 @@ export const PhoneForm: React.FC<PhoneFormProps> = (props) => {
         let count = 0;
         let matches = [2,3,4,5,6,7]
         return str.replace(/\d/g, (d:any) => matches.includes(++count) ? '*' : d);
-    };
-    const timeCount = (sec:number) => {
-        let mod = Math.floor(sec/60)
-        let str = ''
-        if (mod < 1){
-            str = '00:'+ (sec <10 ? '0'+sec : sec)
-        }
-        else{
-            sec = sec - mod*60
-            str = (mod <10 ? '0'+mod : mod) + ':' + (sec <10 ? '0'+sec : sec)
-        }
-        return str
     };
     const reSendSms = () => {
         if (props.user.unauth.phone && props.user.unauth.login){
@@ -91,10 +73,11 @@ export const PhoneForm: React.FC<PhoneFormProps> = (props) => {
                 <Form.Item
                 name="phone"
                 rules={[{ required: true, message: 'Пожалуйста, введите телефон!',  pattern: new RegExp('^\\+7 \\d{3} \\d{3} \\d{2} \\d{2}$') }]}
-                >   
-                    <InputMask mask="+7 999 999 99 99">
+                > 
+                <MaskedInput mask={'+7 000 000 00 00'} prefix={<PhoneOutlined />}   />  
+                    {/* <InputMask mask="+7 999 999 99 99">
                         {(inputProps: any) => <Input  {...inputProps}  prefix={<PhoneOutlined className="site-form-item-icon" />} placeholder="Телефон"/>}
-                    </InputMask>
+                    </InputMask> */}
                 </Form.Item> 
             }
             
@@ -106,14 +89,14 @@ export const PhoneForm: React.FC<PhoneFormProps> = (props) => {
                     <br/>
                     <Spin size="large" spinning={props.loading}>
                         {!props.loading ? 
-                        <ReactCodeInput name="code" inputMode="numeric"  fields={4} onChange={e => props.setCode(e)}/>   
+                        <ReactCodeInput name="codeReact" inputMode="numeric"  fields={4} onChange={(e)=> props.setCode(e)}/>   
                         : ''}          
                     </Spin>    
                     <br/>
                     {props.time > 0 && props.timerOn ? 
-                        <span className="counter">Выслать код через {timeCount(props.time)}</span> 
+                        <span className="counter">Выслать код через {props.timeCount}</span> 
                         :     
-                        <span>{props.setTimerOn(false)}<Button type="link" onClick={() => { reSendSms() }}> Получить новый код</Button> </span>
+                        <span><Button type="link" onClick={() => { reSendSms() }}> Получить новый код</Button> </span>
                     }   
                 </Form.Item>
              : ''}      
