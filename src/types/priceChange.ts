@@ -172,6 +172,9 @@ export interface IRegionsPriceApi {
   newPrice: number;
   comment: string;
   id: string;
+  lastPrice: number;
+  lastDate: string;
+  yearPrice: number;
 }
 
 export interface IChangeWaresPriceApi {

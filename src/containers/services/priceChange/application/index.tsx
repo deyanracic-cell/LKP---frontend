@@ -646,7 +646,10 @@ export const ApplicationContainer: React.FC = () => {
                   id: p.id,
                   newPrice: p.newPrice,
                   comment: p.comment ? p.comment : '',
-                } as IRegionsPriceApi);
+                  lastPrice: p.lastPrice,
+                  lastDate: p.lastDate,
+                  yearPrice: p.yearPrice
+                });
             });
             changeWaresPrice.push({
               id: record.id,
