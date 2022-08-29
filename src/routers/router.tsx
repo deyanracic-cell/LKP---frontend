@@ -33,9 +33,9 @@ export const Router: React.FC<IRouterProps> = (props: IRouterProps) => {
               element={<service.Component />}
             />
           )) : ""}
-          <Route
+          {/* <Route
             path={"*"}
-            element={<NotFound/>} />
+            element={<NotFound/>} /> */}
       </Routes>
     </Suspense>
   );
