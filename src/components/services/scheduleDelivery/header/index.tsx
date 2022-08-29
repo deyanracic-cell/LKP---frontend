@@ -23,12 +23,12 @@ export const PageHeaderScheduleDeliveryForm: React.FC<
       items={[
         {
           label: "Заявка на новый график поставки",
-          key: "addMenu",
+          key: "add",
           icon: <PlusOutlined />,
         },
         {
           label: "Заявка на отключение графиков поставки",
-          key: "delMenu",
+          key: "del",
           icon: <MinusOutlined />,
         },
       ]}
