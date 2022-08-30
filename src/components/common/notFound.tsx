@@ -10,7 +10,7 @@ import './styles.css';
           status="404"
           style={{height: LAYOUT_HEIGHT}}
           title="404"
-          subTitle="Страница не найдена"
+          subTitle="Страница не найдена или отсутствуют права"
           extra={<Button href='/' type="primary">На главную</Button>}
         />
     )

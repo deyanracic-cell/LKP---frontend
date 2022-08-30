@@ -1,4 +1,4 @@
-import React, { Suspense } from "react";
+import React, { Fragment, Suspense } from "react";
 import { Route, Routes } from "react-router-dom";
 import Fallback from "components/common/fallback";
 import { IRouterProps } from "types/route";
@@ -17,23 +17,32 @@ export const Router: React.FC<IRouterProps> = (props: IRouterProps) => {
   return (
     <Suspense fallback={<Fallback />}>
       <Routes>
-        {props.appInitialized && props.accessToken
-          ? authRoutes.concat(authServices).map((service) => (
+        {props.appInitialized && props.accessToken ? (
+          <Fragment>
+            {authRoutes.concat(authServices).map((service) => (
               <Route
                 path={service.path}
                 key={service.key}
                 element={<service.Component />}
               />
-            ))
-          : props.appInitialized  ? 
-          unauthRoutes.concat(unauthServices).map((service) => (
-            <Route
-              path={service.path}
-              key={service.key}
-              element={<service.Component />}
-            />
-          )) : ""}
-          {/* <Route
+            ))}
+            <Route path={"*"} element={<NotFound />} />
+          </Fragment>
+        ) : props.appInitialized ? (
+          <Fragment>
+            {unauthRoutes.concat(unauthServices).map((service) => (
+              <Route
+                path={service.path}
+                key={service.key}
+                element={<service.Component />}
+              />
+            ))}
+            <Route path={"*"} element={<NotFound />} />
+          </Fragment>
+        ) : (
+          ""
+        )}
+        {/* <Route
             path={"*"}
             element={<NotFound/>} /> */}
       </Routes>
