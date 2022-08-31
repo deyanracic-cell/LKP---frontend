@@ -65,7 +65,7 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
       key: "date",
       align: "left",
       responsive: ["sm"],
-      ...getColumnSearchProps("period", "по периоду"),
+      ...getColumnSearchProps("date", "по периоду"),
     },
     {
       title: "СЕГМЕНТ",

@@ -345,6 +345,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
   },[penaltyRegistryDownloadPerformFetch, user.currentSupplier.id]);
 
   useEffect(() => {
+    if (!excelFetch) return;
     const checkResult = checkFetchResponse(penaltyRegistryDownloadResponse);
     if (checkResult.loading) return;
     if (checkResult.error) {
@@ -353,7 +354,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
       setExcelFetch(false)
       return;
     }
-    if (checkResult.data === undefined || !excelFetch) return;
+    if (checkResult.data === undefined) return;
     const data = checkResult.data as IPenaltyRegistryAttachmentsDownloadApi[];
     data.map((i: IPenaltyRegistryAttachmentsDownloadApi) =>
       downloadFile(
