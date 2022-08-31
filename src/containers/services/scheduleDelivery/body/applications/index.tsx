@@ -722,6 +722,7 @@ export const ScheduleApplicationContainer: React.FC<
         sdApplicationId: element.id,
         needApprovalSupplier: element.needApprovalSupplier,
         commentStatus: element.commentStatus,
+        authorSupplier: element.authorSupplier
         // orderDays: element.orderDays,
       };
       tableContent.push(obj);

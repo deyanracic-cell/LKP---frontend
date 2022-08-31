@@ -199,7 +199,7 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (
         ) => {
           return (
             <Fragment key={"action" + record.key}>
-              {status.editable ? (
+              {status.editable && record.authorSupplier ? (
                 <Space size={2} direction="horizontal">
                   <Tooltip
                     title="Редактировать заявку"
