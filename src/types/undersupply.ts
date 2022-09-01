@@ -273,6 +273,7 @@ export type PenaltyRegistryFormPropsType = {
     pageSize: number
     setPageSize: (pageSize: number) => void
     downloadFileClick: (segment: string, date: string) => void
+    managerSolutionsFilter: string[]
 }
 
 export type ParametersPenaltyRegistryFormPropsType = {
