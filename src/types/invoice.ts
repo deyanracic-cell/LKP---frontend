@@ -269,7 +269,7 @@ export interface IInvoicesQueryApi {
     firms: string
     cities: string
     stores: string
-    storeFormat: string
+    storeFormats: string
     storages: string
     errors: string
     statuses: string

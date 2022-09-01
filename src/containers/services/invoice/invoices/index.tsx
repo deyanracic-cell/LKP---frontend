@@ -179,7 +179,7 @@ export const InvoicesContainer: React.FC = () => {
             params && params.filters && params.filters.store
               ? params.filters.store.join(",")
               : "",
-          storeFormat:
+          storeFormats:
             params && params.filters && params.filters.storeFormat
               ? params.filters.storeFormat.join(",")
               : "",
