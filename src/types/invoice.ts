@@ -35,6 +35,8 @@ export interface IInvoiceApi {
     paymentOrders: string
     payer: string
     items: IInvoiceItem[]
+    orderNumber: string
+    orderDate: string
 }
 
 export interface IInvoice extends IInvoiceApi {

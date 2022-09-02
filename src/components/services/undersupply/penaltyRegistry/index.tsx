@@ -67,7 +67,6 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
     {
       title: "ПЕРИОД",
       dataIndex: "date",
-      key: "date",
       align: "left",
       responsive: ["sm"],
       ...getColumnSearchProps("date", "по периоду"),
@@ -75,7 +74,6 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
     {
       title: "СЕГМЕНТ",
       dataIndex: "segment",
-      key: "segment",
       align: "left",
       responsive: ["sm"],
       render: (segment: string) => noWrapTitle(segment),
@@ -84,7 +82,6 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
     {
       title: noWrapTitle("УС, %"),
       dataIndex: "serviceLevel",
-      key: "serviceLevel",
       align: "right",
       responsive: ["sm"],
       sorter: (
@@ -98,7 +95,6 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
         {
           title: "Количество",
           dataIndex: "quantity",
-          key: "quantity",
           align: "right",
           responsive: ["xs"],
           sorter: (
@@ -109,7 +105,6 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
         {
           title: "Сумма",
           dataIndex: "sum",
-          key: "sum",
           align: "right",
           responsive: ["xs"],
           sorter: (
@@ -125,7 +120,6 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
         {
           title: "Процент",
           dataIndex: "penaltyPercentage",
-          key: "penaltyPercentage",
           align: "right",
           responsive: ["xs"],
           sorter: (
@@ -136,7 +130,6 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
         {
           title: "Сумма",
           dataIndex: "penaltySum",
-          key: "penaltySum",
           align: "right",
           responsive: ["xs"],
           sorter: (
@@ -152,7 +145,6 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
         {
           title: "Статус",
           dataIndex: "managerSolution",
-          key: "managerSolution",
           align: "left",
           responsive: ["xs"],
           render: (managerSolution: string) => noWrapTitle(managerSolution),
@@ -167,7 +159,6 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
         {
           title: noWrapTitle("К оплате"),
           dataIndex: "amountToPay",
-          key: "amountToPay",
           align: "right",
           responsive: ["xs"],
           render: (
@@ -198,7 +189,6 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
         {
           title: "Комментарий",
           dataIndex: "comment",
-          key: "comment",
           align: "left",
           responsive: ["xs"],
           ...getColumnSearchProps("comment", "по комментарию"),
@@ -211,7 +201,6 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
         {
           title: "Статус",
           dataIndex: "supplierSolution",
-          key: "supplierSolution",
           align: "left",
           editable: true,
           responsive: ["sm"],

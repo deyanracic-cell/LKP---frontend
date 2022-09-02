@@ -42,7 +42,6 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (
       {
         title: "Наименование",
         dataIndex: "number",
-        key: "number",
         align: "left",
         sorter: (a: { number: number }, b: { number: number }) =>
           a.number - b.number,
@@ -93,7 +92,6 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (
           </Fragment>
         ),
         dataIndex: "date",
-        key: "date",
         align: "left",
       },
       {
@@ -125,7 +123,6 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (
           </Fragment>
         ),
         dataIndex: "status",
-        key: "status",
         align: "left",
         render: (
           status: IScheduleTableStatus,
@@ -165,13 +162,11 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (
           </Fragment>
         ),
         dataIndex: "applicant",
-        key: "applicant",
         align: "left",
       },
       {
         title: "Комментарий к заявке",
         dataIndex: "comment",
-        key: "comment",
         align: "left",
         sorter: (a: IScheduleTableApplication, b: IScheduleTableApplication) =>
           a.comment.localeCompare(b.comment),
@@ -180,7 +175,6 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (
       {
         title: "Комментарий при согласовании",
         dataIndex: "commentStatus",
-        key: "commentStatus",
         align: "left",
         sorter: (a: IScheduleTableApplication, b: IScheduleTableApplication) =>
           a.commentStatus.localeCompare(b.commentStatus),
@@ -189,7 +183,6 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (
       {
         title: "",
         dataIndex: "status",
-        key: "status",
         align: "left",
         fixed: "right",
         width: 150,
