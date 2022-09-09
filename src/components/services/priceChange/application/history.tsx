@@ -28,6 +28,7 @@ export const HistoryComponent: React.FC<IHistoryProps> = (props: IHistoryProps) 
                 title: 'Регион',
                 dataIndex: 'region',
                 align: 'left',
+                className: "min-width",
                 sorter: (a:IHistoryWaresLists, b:IHistoryWaresLists) => a.region.localeCompare(b.region),
             },
             {

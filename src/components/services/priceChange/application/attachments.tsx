@@ -1,7 +1,7 @@
 import React, { Fragment } from "react";
 import { Button, Table, Upload, Popconfirm, Row, Col } from "antd";
 import { IAttachmentsProps } from "types";
-import { DeleteOutlined , PlusCircleOutlined} from "@ant-design/icons";
+import { DeleteOutlined, PlusCircleOutlined } from "@ant-design/icons";
 import { onChangeUpload } from "containers/main/excel";
 
 export const AttachmentsComponent: React.FC<IAttachmentsProps> = (
@@ -61,20 +61,24 @@ export const AttachmentsComponent: React.FC<IAttachmentsProps> = (
     <Fragment>
       <Row style={{ width: "100%", paddingBottom: 20 }}>
         <Col>
-          <Button
-            size="small"
-            key="uploadFile"
-            title="Загрузить"
-            icon={<PlusCircleOutlined style={{color: 'var(--COLOR_GREEN_BUTTON)'}}   />}
+          <Upload
+            customRequest={props.uploadFile}
+            onChange={onChangeUpload}
+            showUploadList={false}
           >
-            <Upload
-              customRequest={props.uploadFile}
-              onChange={onChangeUpload}
-              showUploadList={false}
+            <Button
+              size="small"
+              key="uploadFile"
+              title="Загрузить"
+              icon={
+                <PlusCircleOutlined
+                  style={{ color: "var(--COLOR_GREEN_BUTTON)" }}
+                />
+              }
             >
               Загрузить
-            </Upload>
-          </Button>
+            </Button>
+          </Upload>
         </Col>
       </Row>
       <Table

@@ -935,8 +935,8 @@ export const ApplicationContainer: React.FC = () => {
   const reApproveClick = useCallback(() => {
     setLoading(true);
     reApprovePerformFetch({
-      parameters: {
-        applicationId: priceChangeState.editApplicationId,
+      data: {
+        priceChangeAppId: priceChangeState.editApplicationId,
         userUuid: user.uuid,
       },
     });
@@ -953,14 +953,14 @@ export const ApplicationContainer: React.FC = () => {
     if (checkResult.data === undefined) return;
     //обновляем модальное окно с инфо по заявке
     applicationPerformFetch({
-      parameters: { applicationId: priceChangeState.editApplicationId },
+      parameters: { applicationId: checkResult.data.id },
       query: { activity: activeWares },
     });
     // dispatch(priceChangeActions.reLoadApplications(true));
     dispatch(
       priceChangeActions.updateApplicationTableData({
         supplierId: currentSupplier.id,
-        applicationId: priceChangeState.editApplicationId,
+        applicationId: checkResult.data.id,
       })
     );
     setLoading(false);
@@ -970,8 +970,8 @@ export const ApplicationContainer: React.FC = () => {
   const cancelFormationClick = useCallback(() => {
     setLoading(true);
     cancelFormationPerformFetch({
-      parameters: {
-        applicationId: priceChangeState.editApplicationId,
+      data: {
+        priceChangeAppId: priceChangeState.editApplicationId,
         userUuid: user.uuid,
       },
     });
@@ -1008,8 +1008,8 @@ export const ApplicationContainer: React.FC = () => {
   const sendToApproveClick = useCallback(() => {
     setLoading(true);
     sendToApprovePerformFetch({
-      parameters: {
-        applicationId: priceChangeState.editApplicationId,
+      data: {
+        priceChangeAppId: priceChangeState.editApplicationId,
         userUuid: user.uuid,
       },
     });

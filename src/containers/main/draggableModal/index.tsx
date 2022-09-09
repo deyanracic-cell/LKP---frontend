@@ -57,7 +57,7 @@ export const ModalDraggable= (props: ModalProps) => {
         <Draggable
           disabled={disabled}
           bounds={bounds}
-          onStart={(event, uiData) => onStart(event, uiData)}
+          onStart={(event: any, uiData: any) => onStart(event, uiData)}
         >
           <div ref={draggleRef}>{modal}</div>
         </Draggable>

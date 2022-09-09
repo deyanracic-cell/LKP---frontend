@@ -162,21 +162,20 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
           {actionStatus.get(props.statusApplication.id as StatusApplication)
             ?.includes("upload") ? (
             <Col>
-              <Button
-                key="upload"
-                title="Загрузить"
-                ghost={true}
-                shape="circle"
-                icon={<ExcelIcon />}
-              >
                 <Upload
                   accept={excelMimeTypes.toString()}
                   customRequest={props.uploadExcel}
                   beforeUpload={beforeUploadExcel}
                   onChange={onChangeUpload}
                   showUploadList={false}
-                ></Upload>
-              </Button>
+                >
+              <Button
+                key="upload"
+                title="Загрузить"
+                ghost={true}
+                shape="circle"
+                icon={<ExcelIcon />}
+              /></Upload>
             </Col>
           ) : (
             ""

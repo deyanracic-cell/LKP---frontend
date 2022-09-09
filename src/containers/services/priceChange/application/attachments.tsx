@@ -15,6 +15,9 @@ import { fileToBase64 } from "containers/main/excel";
 
 export const AttachmentsContainer: React.FC = () => {
   const dispatch = useDispatch();
+  const userUuid = useSelector(
+    (state: IRootState) => state.user.uuid
+  );
   const currentSupplier = useSelector(
     (state: IRootState) => state.user.currentSupplier
   );
@@ -77,14 +80,17 @@ export const AttachmentsContainer: React.FC = () => {
         const k = "base64,";
         const i = fileBase64.indexOf(k);
         if (i === -1) return;
+        const b = file.name.lastIndexOf(".")
         dispatch(priceChangeActions.loading(true));
         attachmentsPostPerformFetch({
           parameters: {
             applicationId: priceChangeState.editApplicationId,
           },
           data: {
-            name: file.name,
+            name: file.name.slice(0, b),
+            extension: file.name.slice(b+1),
             data: fileBase64.slice(i + k.length),
+            userUuid: userUuid
           },
         });
       })
@@ -115,8 +121,10 @@ export const AttachmentsContainer: React.FC = () => {
     dispatch(priceChangeActions.loading(true));
     attachmentsDelPerformFetch({
       parameters: {
-        applicationId: priceChangeState.editApplicationId,
-        fileId: fileId
+        applicationId: priceChangeState.editApplicationId
+      },
+      data: {
+        id: fileId
       }
     });
 

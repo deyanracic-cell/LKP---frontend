@@ -19,7 +19,9 @@
     padding-top: 0;
 }
 
-
+#history-wares-table .min-width {
+    min-width: 120px;
+}
 /* .application-price-change .ant-modal-content, 
 .application-price-change .ant-modal-body, 
 .application-price-change .ant-spin-nested-loading, 

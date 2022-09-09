@@ -82,17 +82,17 @@ export const PRICE_CHANGE_ENDPOINTS = {
   [APPLICATION_RE_APPROVE]: {
     uri: APPLICATION_RE_APPROVE,
     method: "POST",
-    parameters: ["applicationId", "userUuid"],
+    parameters: [],
   },
   [APPLICATION_SEND_TO_APPROVE]: {
     uri: APPLICATION_SEND_TO_APPROVE,
     method: "POST",
-    parameters: ["applicationId", "userUuid"],
+    parameters: [],
   },
   [APPLICATION_CANCEL_FORMATION]: {
     uri: APPLICATION_CANCEL_FORMATION,
     method: "POST",
-    parameters: ["applicationId", "userUuid"],
+    parameters: [],
   },
 
   [APPLICATION_POST_ATTACHMENT]: {
@@ -108,6 +108,6 @@ export const PRICE_CHANGE_ENDPOINTS = {
   [APPLICATION_DEL_ATTACHMENT]: {
     uri: `${API_VERSION}/price_change/application/attachments`,
     method: "DELETE",
-    parameters: ["applicationId", "fileId"],
+    parameters: ["applicationId"],
   },
 };
