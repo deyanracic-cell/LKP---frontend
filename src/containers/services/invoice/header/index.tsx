@@ -133,6 +133,7 @@ export const HeaderContainer: React.FC = () => {
   ]);
 
   useEffect(() => {
+    if (!excelFetch) return;
     const checkResult = checkFetchResponse(excelInvoicesDownloadResponse);
     if (checkResult.loading) return;
     if (checkResult.error) {
@@ -141,7 +142,7 @@ export const HeaderContainer: React.FC = () => {
       setExcelFetch(false)
       return;
     }
-    if (checkResult.data === undefined || !excelFetch) return;
+    if (checkResult.data === undefined) return;
     downloadExcel(
       checkResult.data,
       `Диспетчер документов_${user.currentSupplier.value}.xlsx`,

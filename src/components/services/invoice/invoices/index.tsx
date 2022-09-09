@@ -17,41 +17,50 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
   function getColumns() {
     const commonColumns = [
       {
-        title: noWrapTitle("Дата"),
+        title: noWrapTitle("Дата заказа"),
+        dataIndex: "orderDate",
+        align: "left",
+        className: "min-width",
+        sorter: true,
+        sortOrder:
+          props.sortInfo &&
+          props.sortInfo.field === "orderDate" &&
+          props.sortInfo.order,
+        ellipsis: true,
+      },
+      {
+        title: noWrapTitle("Номер заказа"),
+        dataIndex: "orderNumber",
+        align: "left",
+        className: "min-width",
+        sorter: true,
+        sortOrder:
+          props.sortInfo &&
+          props.sortInfo.field === "orderNumber" &&
+          props.sortInfo.order,
+        ellipsis: true,
+      },
+      {
+        title: noWrapTitle("Дата ПН"),
         dataIndex: "date",
-        key: "date",
         align: "left",
         className: "min-width",
         sorter: true,
         sortOrder:
           props.sortInfo &&
-          props.sortInfo.columnKey === "date" &&
+          props.sortInfo.field === "date" &&
           props.sortInfo.order,
         ellipsis: true,
       },
       {
-        title: noWrapTitle("Дата ТТН"),
-        dataIndex: "supplierInvoiceDate",
-        key: "supplierInvoiceDate",
-        align: "left",
-        className: "min-width",
-        sorter: true,
-        sortOrder:
-          props.sortInfo &&
-          props.sortInfo.columnKey === "supplierInvoiceDate" &&
-          props.sortInfo.order,
-        ellipsis: true,
-      },
-      {
-        title: noWrapTitle("Номер"),
+        title: noWrapTitle("Номер ПН"),
         dataIndex: "number",
-        key: "number",
         align: "left",
         className: "min-width",
         sorter: true,
         sortOrder:
           props.sortInfo &&
-          props.sortInfo.columnKey === "number" &&
+          props.sortInfo.field === "number" &&
           props.sortInfo.order,
         ellipsis: true,
         render: (number: string, record: IInvoice) => {
@@ -75,28 +84,38 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
         },
       },
       {
-        title: noWrapTitle("Номер ТТН"),
-        dataIndex: "supplierInvoiceNumber",
-        key: "supplierInvoiceNumber",
+        title: noWrapTitle("Дата ТТН"),
+        dataIndex: "supplierInvoiceDate",
         align: "left",
         className: "min-width",
         sorter: true,
         sortOrder:
           props.sortInfo &&
-          props.sortInfo.columnKey === "supplierInvoiceNumber" &&
+          props.sortInfo.field === "supplierInvoiceDate" &&
+          props.sortInfo.order,
+        ellipsis: true,
+      },
+      {
+        title: noWrapTitle("Номер ТТН"),
+        dataIndex: "supplierInvoiceNumber",
+        align: "left",
+        className: "min-width",
+        sorter: true,
+        sortOrder:
+          props.sortInfo &&
+          props.sortInfo.field === "supplierInvoiceNumber" &&
           props.sortInfo.order,
         ellipsis: true,
       },
       {
         title: noWrapTitle("Организация"),
         dataIndex: "firm",
-        key: "firm",
         align: "left",
         className: "min-width",
         sorter: true,
         sortOrder:
           props.sortInfo &&
-          props.sortInfo.columnKey === "firm" &&
+          props.sortInfo.field === "firm" &&
           props.sortInfo.order,
         filters: filterList(props.invoicesFilters.firms),
         filteredValue: props.filteredValue && props.filteredValue["firm"],
@@ -106,13 +125,12 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
       {
         title: noWrapTitle("Город"),
         dataIndex: "city",
-        key: "city",
         align: "left",
         className: "min-width",
         sorter: true,
         sortOrder:
           props.sortInfo &&
-          props.sortInfo.columnKey === "city" &&
+          props.sortInfo.field === "city" &&
           props.sortInfo.order,
         filters: filterList(props.invoicesFilters.cities),
         filteredValue: props.filteredValue && props.filteredValue.city,
@@ -122,13 +140,12 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
       {
         title: noWrapTitle("Формат"),
         dataIndex: "storeFormat",
-        key: "storeFormat",
         align: "left",
         className: "min-width",
         sorter: true,
         sortOrder:
           props.sortInfo &&
-          props.sortInfo.columnKey === "storeFormat" &&
+          props.sortInfo.field === "storeFormat" &&
           props.sortInfo.order,
         filters: filterList(props.invoicesFilters.storeFormats),
         filteredValue:
@@ -139,13 +156,12 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
       {
         title: noWrapTitle("Магазин"),
         dataIndex: "store",
-        key: "store",
         align: "left",
         className: "min-width",
         sorter: true,
         sortOrder:
           props.sortInfo &&
-          props.sortInfo.columnKey === "store" &&
+          props.sortInfo.field === "store" &&
           props.sortInfo.order,
         filters: filterList(props.invoicesFilters.stores),
         filteredValue: props.filteredValue && props.filteredValue["store"],
@@ -155,13 +171,12 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
       {
         title: noWrapTitle("Склад"),
         dataIndex: "storage",
-        key: "storage",
         align: "left",
         className: "min-width",
         sorter: true,
         sortOrder:
           props.sortInfo &&
-          props.sortInfo.columnKey === "storage" &&
+          props.sortInfo.field === "storage" &&
           props.sortInfo.order,
         filters: filterList(props.invoicesFilters.storages),
         filteredValue: props.filteredValue && props.filteredValue["storage"],
@@ -171,7 +186,6 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
       {
         title: noWrapTitle("Сумма"),
         dataIndex: "sum",
-        key: "sum",
         align: "right",
         className: "min-width",
         ellipsis: true,
@@ -179,7 +193,6 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
       {
         title: noWrapTitle("Сумма НДС"),
         dataIndex: "vatAmount",
-        key: "vatAmount",
         align: "right",
         className: "min-width",
         ellipsis: true,
@@ -187,7 +200,6 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
       {
         title: noWrapTitle("Сумма ТТН"),
         dataIndex: "supplierInvoiceSum",
-        key: "supplierInvoiceSum",
         align: "right",
         className: "min-width",
         render: (supplierInvoiceSum: number, record: IInvoice) => {
@@ -207,7 +219,6 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
       {
         title: noWrapTitle("НДС ТТН"),
         dataIndex: "supplierInvoiceVatAmount",
-        key: "supplierInvoiceVatAmount",
         align: "right",
         className: "min-width",
         render: (supplierInvoiceVatAmount: number, record: IInvoice) => {
@@ -228,7 +239,6 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
       {
         title: noWrapTitle("Категория ошибки"),
         dataIndex: "errors",
-        key: "errors",
         align: "left",
         className: "min-width",
         filters: filterList(props.invoicesFilters.errors),
@@ -239,13 +249,12 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
       {
         title: noWrapTitle("Статус"),
         dataIndex: "status",
-        key: "status",
         align: "left",
         className: "min-width",
         sorter: true,
         sortOrder:
           props.sortInfo &&
-          props.sortInfo.columnKey === "status" &&
+          props.sortInfo.field === "status" &&
           props.sortInfo.order,
         filters: filterList(props.invoicesFilters.statuses),
         filteredValue: props.filteredValue && props.filteredValue["status"],
@@ -255,7 +264,6 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
       {
         title: noWrapTitle("Номера ПП"),
         dataIndex: "paymentOrders",
-        key: "paymentOrders",
         align: "left",
         className: "min-width",
         ellipsis: {
@@ -287,7 +295,6 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
       {
         title: noWrapTitle("Плательщик"),
         dataIndex: "payer",
-        key: "payer",
         align: "left",
         className: "min-width",
         ellipsis: true,
@@ -295,7 +302,6 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
       {
         title: "",
         dataIndex: "key",
-        key: "key",
         align: "left",
         fixed: props.createRegister || props.editRegister ? "right" : false,
         render: (key: number, record: IInvoice) => {

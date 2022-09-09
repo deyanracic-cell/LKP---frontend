@@ -338,6 +338,7 @@ export interface IScheduleTableApplication {
     statusClass: string
     needApprovalSupplier: boolean
     commentStatus: string
+    authorSupplier: boolean
     // orderDays: number
 }
 
@@ -355,6 +356,7 @@ export interface IScheduleTableApplicationContentApi {
     comment: string
     needApprovalSupplier: boolean
     commentStatus: string
+    authorSupplier: boolean
     // orderDays: number
 }
 

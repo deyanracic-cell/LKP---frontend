@@ -35,6 +35,8 @@ export interface IInvoiceApi {
     paymentOrders: string
     payer: string
     items: IInvoiceItem[]
+    orderNumber: string
+    orderDate: string
 }
 
 export interface IInvoice extends IInvoiceApi {
@@ -269,7 +271,7 @@ export interface IInvoicesQueryApi {
     firms: string
     cities: string
     stores: string
-    storeFormat: string
+    storeFormats: string
     storages: string
     errors: string
     statuses: string

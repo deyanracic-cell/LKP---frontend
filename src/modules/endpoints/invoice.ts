@@ -28,7 +28,7 @@ export const INVOICE_ENDPOINTS = {
       "firms",
       "cities",
       "stores",
-      "storeFormat",
+      "storeFormats",
       "storages",
       "errors",
       "statuses",

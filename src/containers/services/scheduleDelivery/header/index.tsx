@@ -32,6 +32,7 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<
   const dispatch = useDispatch();
 
   useEffect(() => {
+    if (!excelFetch) return;
     const checkResult = checkFetchResponse(excelScheduleDownloadResponse);
     if (checkResult.loading) return;
     if (checkResult.error) {
@@ -40,7 +41,7 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<
       setExcelFetch(false)
       return;
     }
-    if (checkResult.data === undefined || !excelFetch) return;
+    if (checkResult.data === undefined) return;
     downloadExcel(
       checkResult.data,
       `ГрафикПоставки_${props.currentSupplier.value}.xlsx`,
@@ -52,6 +53,7 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<
   }, [excelScheduleDownloadResponse]);
 
   useEffect(() => {
+    if (!excelFetch) return;
     const checkResult = checkFetchResponse(excelConditionsDownloadResponse);
     if (checkResult.loading) return;
     if (checkResult.error) {
@@ -60,7 +62,7 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<
       setExcelFetch(false)
       return;
     }
-    if (checkResult.data === undefined || !excelFetch) return;
+    if (checkResult.data === undefined) return;
     downloadExcel(
       checkResult.data,
       `УсловияПоставки_${props.currentSupplier.value}.xlsx`,

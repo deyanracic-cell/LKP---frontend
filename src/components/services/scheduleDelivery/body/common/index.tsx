@@ -10,7 +10,6 @@ export const TableScheduleForm: React.FC<ITableScheduleFormProps> = (props) => {
       {
         title: "Магазины",
         dataIndex: "store",
-        key: "store",
         align: "left",
         fixed: "left",
         width: 500,

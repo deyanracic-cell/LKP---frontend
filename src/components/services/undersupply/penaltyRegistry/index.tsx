@@ -7,7 +7,12 @@ import {
   TypePaymentOptions,
   IEditableCellProps,
 } from "types";
-import { getColumnSearchProps, noWrapTitle } from "modules/utils";
+import {
+  filterList,
+  filterSearch,
+  getColumnSearchProps,
+  noWrapTitle,
+} from "modules/utils";
 const { Option } = Select;
 
 export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
@@ -62,15 +67,13 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
     {
       title: "ПЕРИОД",
       dataIndex: "date",
-      key: "date",
       align: "left",
       responsive: ["sm"],
-      ...getColumnSearchProps("period", "по периоду"),
+      ...getColumnSearchProps("date", "по периоду"),
     },
     {
       title: "СЕГМЕНТ",
       dataIndex: "segment",
-      key: "segment",
       align: "left",
       responsive: ["sm"],
       render: (segment: string) => noWrapTitle(segment),
@@ -79,9 +82,12 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
     {
       title: noWrapTitle("УС, %"),
       dataIndex: "serviceLevel",
-      key: "serviceLevel",
       align: "right",
       responsive: ["sm"],
+      sorter: (
+        a: PenaltyRegistrySupplierTableContentType,
+        b: PenaltyRegistrySupplierTableContentType
+      ) => a.serviceLevel - b.serviceLevel,
     },
     {
       title: "НЕДОПОСТАВКА",
@@ -89,16 +95,22 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
         {
           title: "Количество",
           dataIndex: "quantity",
-          key: "quantity",
           align: "right",
           responsive: ["xs"],
+          sorter: (
+            a: PenaltyRegistrySupplierTableContentType,
+            b: PenaltyRegistrySupplierTableContentType
+          ) => a.quantity - b.quantity,
         },
         {
           title: "Сумма",
           dataIndex: "sum",
-          key: "sum",
           align: "right",
           responsive: ["xs"],
+          sorter: (
+            a: PenaltyRegistrySupplierTableContentType,
+            b: PenaltyRegistrySupplierTableContentType
+          ) => a.sum - b.sum,
         },
       ],
     },
@@ -108,16 +120,22 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
         {
           title: "Процент",
           dataIndex: "penaltyPercentage",
-          key: "penaltyPercentage",
           align: "right",
           responsive: ["xs"],
+          sorter: (
+            a: PenaltyRegistrySupplierTableContentType,
+            b: PenaltyRegistrySupplierTableContentType
+          ) => a.penaltyPercentage - b.penaltyPercentage,
         },
         {
           title: "Сумма",
           dataIndex: "penaltySum",
-          key: "penaltySum",
           align: "right",
           responsive: ["xs"],
+          sorter: (
+            a: PenaltyRegistrySupplierTableContentType,
+            b: PenaltyRegistrySupplierTableContentType
+          ) => a.penaltySum - b.penaltySum,
         },
       ],
     },
@@ -127,16 +145,20 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
         {
           title: "Статус",
           dataIndex: "managerSolution",
-          key: "managerSolution",
           align: "left",
           responsive: ["xs"],
           render: (managerSolution: string) => noWrapTitle(managerSolution),
-          ...getColumnSearchProps("managerSolution", "по статусу"),
+          filters: filterList(props.managerSolutionsFilter, props.loading),
+          filterSearch: (input: any, record: any) =>
+            filterSearch(input, record),
+          onFilter: (
+            value: string,
+            record: PenaltyRegistrySupplierTableContentType
+          ) => record.managerSolution === value,
         },
         {
           title: noWrapTitle("К оплате"),
           dataIndex: "amountToPay",
-          key: "amountToPay",
           align: "right",
           responsive: ["xs"],
           render: (
@@ -159,11 +181,14 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
               amountToPay
             );
           },
+          sorter: (
+            a: PenaltyRegistrySupplierTableContentType,
+            b: PenaltyRegistrySupplierTableContentType
+          ) => a.amountToPay - b.amountToPay,
         },
         {
           title: "Комментарий",
           dataIndex: "comment",
-          key: "comment",
           align: "left",
           responsive: ["xs"],
           ...getColumnSearchProps("comment", "по комментарию"),
@@ -176,7 +201,6 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
         {
           title: "Статус",
           dataIndex: "supplierSolution",
-          key: "supplierSolution",
           align: "left",
           editable: true,
           responsive: ["sm"],
@@ -247,6 +271,17 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
           index % 2 === 0 ? "table-row-light" : "table-row-dark"
         }
       />
+<<<<<<< HEAD
+=======
+      <Button
+        key="ref"
+        hidden={true}
+        download
+        href="# top"
+        id="downloadFile"
+      ></Button>
+      
+>>>>>>> b1fe3d821e1ea56570a259bbecc460508f78c959
     </Form>
   );
 };

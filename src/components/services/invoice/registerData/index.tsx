@@ -57,7 +57,6 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
           {
             title: "№ приходной",
             dataIndex: "invoiceNumber",
-            key: "invoiceNumber",
             align: "left",
             render: (invoiceNumber: string, record: IRegisterItemsData) => {
               return (
@@ -82,7 +81,6 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
           {
             title: "Дата приходной",
             dataIndex: "invoiceDate",
-            key: "invoiceDate",
             align: "left",
             render: (invoiceDate: string) => {
               return moment(invoiceDate, moment.ISO_8601).format("DD.MM.YYYY");
@@ -91,7 +89,6 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
           {
             title: "№ накладной",
             dataIndex: "supplierInvoiceNumber",
-            key: "supplierInvoiceNumber",
             align: "left",
             onCell: (record: IRegisterItemsData) => ({
               colSpan: props.createRegister || props.editRegister ? 1 : 2,
@@ -100,7 +97,6 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
           {
             title: "",
             dataIndex: "invoiceId",
-            key: "invoiceId",
             align: "center",
             width: 50,
             onCell: (record: IRegisterItemsData) => ({
