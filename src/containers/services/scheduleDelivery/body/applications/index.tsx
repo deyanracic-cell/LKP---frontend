@@ -213,12 +213,11 @@ export const ScheduleApplicationContainer: React.FC<
       });
       props.setSdApplicationIdUpdateTbl("");
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
-    props,
+    // props,
     props.currentSupplier.id,
     props.sdApplicationIdUpdateTbl,
-    scheduleApplicationDataPerformFetch,
+    // scheduleApplicationDataPerformFetch,
   ]);
 
   useEffect(() => {
