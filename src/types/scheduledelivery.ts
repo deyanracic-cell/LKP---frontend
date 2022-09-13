@@ -112,14 +112,13 @@ export interface ISettingsScheduleDeliveryFormProps {
     form: FormInstance<any>
     settingsVisible: boolean
     setSettingsVisible: (visible: boolean) => void
-    applyParameters: () => void    
-    setDefaultParameters: () => void    
+    applyParameters: () => void
+    setDefaultParameters: () => void
     settingsData: IScheduleSettingsData
     loading: boolean
     disabledRegion: boolean
     disabledCity: boolean
-    onChangeSwitch: (checked: boolean,
-        name: string) => void   
+    onChangeSwitch: (checked: boolean, name: string) => void
 }
 
 export interface IScheduleSettingsData {
@@ -163,27 +162,21 @@ export interface ITableScheduleFormContainerProps {
 export interface ITableScheduleCondContainerProps {
     user: IUser
     stateSchedule: IScheduleDelivery
-    editScheduleDelivery: (
-        row: IScheduleTableConditionsContent,
-    ) => void
-    cancelScheduleDelivery: (
-        row: IScheduleTableConditionsContent,
-    ) => void
-    getTableConditionsContent: (
-        data: IScheduleTableConditionsContentApi[],
-    ) => {
-        data: IScheduleTableConditionsContent[], 
+    editScheduleDelivery: (row: IScheduleTableConditionsContent) => void
+    cancelScheduleDelivery: (row: IScheduleTableConditionsContent) => void
+    getTableConditionsContent: (data: IScheduleTableConditionsContentApi[]) => {
+        data: IScheduleTableConditionsContent[]
         filter: ITableScheduleConditionsFilters
     }
 }
 
 export interface ITableScheduleConditionsFilters {
-    format: string[] | null, 
-    region: string[] | null, 
-    city: string[] | null, 
-    store: string[] | null, 
-    waresGroup: string[] | null, 
-    producer: string[] | null, 
+    format: string[] | null
+    region: string[] | null
+    city: string[] | null
+    store: string[] | null
+    waresGroup: string[] | null
+    producer: string[] | null
     sending: string[] | null
 }
 
@@ -333,12 +326,12 @@ export interface IScheduleTableApplication {
     number: number
     date: string
     status: IScheduleTableStatus
-    applicant: string
+    author: string
     comment: string
     statusClass: string
     needApprovalSupplier: boolean
     commentStatus: string
-    authorSupplier: boolean
+    authorIsSupplier: boolean
     // orderDays: number
 }
 
@@ -352,11 +345,11 @@ export interface IScheduleTableApplicationContentApi {
     number: number
     date: string
     status: { id: string; value: string; editable: boolean }
-    applicant: IValue
+    author: IValue
     comment: string
     needApprovalSupplier: boolean
     commentStatus: string
-    authorSupplier: boolean
+    authorIsSupplier: boolean
     // orderDays: number
 }
 
@@ -422,7 +415,6 @@ export interface IModalChangeApplicationContainerProps {
     modalEdit: boolean
     sending: IValue[]
     previewClick: (requestData: IScheduleApplicationAddApi) => void
-    
 }
 
 export interface IModalChangeApplicationFormProps {
@@ -449,9 +441,9 @@ export interface IModalChangeApplicationFormProps {
     handleRemoveClick: (name: string) => void
     handleInputChange: (e: any, index: number) => void
     modalEdit: boolean
-    changeWaresGroupsForm: (value:  string[]) => void
-    changeProducersForm: (value:  string[]) => void
-    changeTempModeForm: (value:  string[]) => void
+    changeWaresGroupsForm: (value: string[]) => void
+    changeProducersForm: (value: string[]) => void
+    changeTempModeForm: (value: string[]) => void
     previewClick: () => void
 }
 
@@ -631,7 +623,6 @@ export interface IModalApplicationCancelScheduleGroupContainerProps {
     setSdApplicationIdUpdateTbl: (sdApplicationId: string) => void
 }
 
-
 export interface ITableScheduleConditionsPreviewFormProps {
     tableContent: IScheduleTableConditionsContent[]
     loading: boolean
@@ -639,11 +630,10 @@ export interface ITableScheduleConditionsPreviewFormProps {
     visible: boolean
     closeModal: () => void
     tableConditionsFilters: ITableScheduleConditionsFilters
-    
-    tableConditionsFiltersValue: null | ITableScheduleConditionsFilters
-    onTableChange: (pagination:any, filters:any) => void
-}
 
+    tableConditionsFiltersValue: null | ITableScheduleConditionsFilters
+    onTableChange: (pagination: any, filters: any) => void
+}
 
 export interface IModalConditionsPreviewContainerProps {
     tableConditionsPreviewContent: IScheduleTableConditionsContent[]
