@@ -45,7 +45,7 @@ export const AttachmentsContainer: React.FC = () => {
 
   useEffect(() => {
     if (priceChangeState.viewApplicationAdd) {
-      dispatch(priceChangeActions.loading(true));
+      dispatch(priceChangeActions.loadingApplicationModal(true));
       if (priceChangeState.editApplicationId) {
         attachmentsPerformFetch({
           parameters: { applicationId: priceChangeState.editApplicationId },
@@ -58,7 +58,7 @@ export const AttachmentsContainer: React.FC = () => {
     const checkResult = checkFetchResponse(attachmentsResponse);
     if (checkResult.loading) return;
     if (checkResult.error) {
-      dispatch(priceChangeActions.loading(false));
+      dispatch(priceChangeActions.loadingApplicationModal(false));
       openNotification(
         "error",
         "Ошибка получения списка файлов",
@@ -68,7 +68,7 @@ export const AttachmentsContainer: React.FC = () => {
     }
     if (checkResult.data === undefined) return;
     setTableAttachments(checkResult.data);
-    dispatch(priceChangeActions.loading(false));
+    dispatch(priceChangeActions.loadingApplicationModal(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [attachmentsResponse]);
 
@@ -81,7 +81,7 @@ export const AttachmentsContainer: React.FC = () => {
         const i = fileBase64.indexOf(k);
         if (i === -1) return;
         const b = file.name.lastIndexOf(".")
-        dispatch(priceChangeActions.loading(true));
+        dispatch(priceChangeActions.loadingApplicationModal(true));
         attachmentsPostPerformFetch({
           parameters: {
             applicationId: priceChangeState.editApplicationId,
@@ -95,7 +95,7 @@ export const AttachmentsContainer: React.FC = () => {
         });
       })
       .catch((e) => {
-        dispatch(priceChangeActions.loading(false));
+        dispatch(priceChangeActions.loadingApplicationModal(false));
         openNotification("error", "Ошибка", e);
       });
   };
@@ -105,7 +105,7 @@ export const AttachmentsContainer: React.FC = () => {
     const checkResult = checkFetchResponse(attachmentsPostResponse);
     if (checkResult.loading) return;
     if (checkResult.error) {
-      dispatch(priceChangeActions.loading(false));
+      dispatch(priceChangeActions.loadingApplicationModal(false));
       openNotification("error", "Ошибка", checkResult.message);
       return;
     }
@@ -113,12 +113,12 @@ export const AttachmentsContainer: React.FC = () => {
     const result = checkResult.data as IAttachmentsData[];
     setTableAttachments(tableAttachments.concat(result))
     openNotification("success", "Готово", "Файл загружен");
-    dispatch(priceChangeActions.loading(false));
+    dispatch(priceChangeActions.loadingApplicationModal(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [attachmentsPostResponse]);
 
   const deleteFile = useCallback((fileId: string)=>{
-    dispatch(priceChangeActions.loading(true));
+    dispatch(priceChangeActions.loadingApplicationModal(true));
     attachmentsDelPerformFetch({
       parameters: {
         applicationId: priceChangeState.editApplicationId
@@ -135,14 +135,14 @@ export const AttachmentsContainer: React.FC = () => {
     const checkResult = checkFetchResponse(attachmentsDelResponse);
     if (checkResult.loading) return;
     if (checkResult.error) {
-      dispatch(priceChangeActions.loading(false));
+      dispatch(priceChangeActions.loadingApplicationModal(false));
       openNotification("error", "Ошибка", checkResult.message);
       return;
     }
     if (checkResult.data === undefined) return;
     setTableAttachments(tableAttachments.filter((i)=> i.id !== checkResult.data.id))
     openNotification("success", "Готово", "Файл удален");
-    dispatch(priceChangeActions.loading(false));
+    dispatch(priceChangeActions.loadingApplicationModal(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [attachmentsDelResponse]);
 

@@ -34,6 +34,7 @@ export const actionStatus = new Map([
 export interface IStatePriceChange {
   loading: boolean;
   loadingApplications: boolean;
+  loadingApplicationModal: boolean;
   waresGroup: null | IValue;
   waresGroupDisabled: boolean;
   viewApplicationAdd: boolean;

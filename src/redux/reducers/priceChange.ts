@@ -4,6 +4,7 @@ import { IStatePriceChange } from "types";
 const initialState: IStatePriceChange = {
   loading: false,
   loadingApplications: false,
+  loadingApplicationModal: false,
   waresGroup: null,
   waresGroupDisabled: false,
   viewApplicationAdd: false,
@@ -36,6 +37,11 @@ export const priceChangeReducer = (
         ...state,
         loadingApplications: action.payload,
       };
+    case PRICE_CHANGE_ACTIONS.LOADING_APPLICATION_MODAL:
+      return {
+        ...state,
+        loadingApplicationModal: action.payload,
+      }
     case PRICE_CHANGE_ACTIONS.SET_WARESGROUP_DISABLED:
       return {
         ...state,

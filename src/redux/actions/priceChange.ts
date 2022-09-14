@@ -14,6 +14,7 @@ export enum PRICE_CHANGE_ACTIONS {
   LOAD_APPLICATIONS = "LKP/PRICE_CHANGE/LOAD_APPLICATIONS",
   LOADING_APPLICATIONS = "LKP/PRICE_CHANGE/LOADING_APPLICATIONS",
   LOAD_APPLICATIONS_API = "LKP/PRICE_CHANGE/LOAD_APPLICATIONS_API",
+  LOADING_APPLICATION_MODAL = "LKP/PRICE_CHANGE/LOADING_APPLICATION_MODAL",
 }
 
 export const priceChangeActions = {
@@ -30,6 +31,11 @@ export const priceChangeActions = {
   loadingApplication: (payload: boolean) =>
     ({
       type: PRICE_CHANGE_ACTIONS.LOADING_APPLICATIONS,
+      payload,
+    } as const),
+  loadingApplicationModal: (payload: boolean) =>
+    ({
+      type: PRICE_CHANGE_ACTIONS.LOADING_APPLICATION_MODAL,
       payload,
     } as const),
   setWaresGroupDisabled: (payload: boolean) =>

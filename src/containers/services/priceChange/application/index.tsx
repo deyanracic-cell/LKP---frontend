@@ -58,7 +58,7 @@ export const ApplicationContainer: React.FC = () => {
   const priceChangeState = useSelector(
     (state: IRootState) => state.priceChange
   );
-  const [loading, setLoading] = useState(false);
+  // const [loading, setLoading] = useState(false);
   const [tableContent, setTableContent] = useState([] as IWaresLists[]);
   const [directions, setDirections] = useState([] as CheckboxOptionType[]);
   const [activeWares, setActiveWares] = useState(false);
@@ -145,7 +145,7 @@ export const ApplicationContainer: React.FC = () => {
       // setLoading(false)
       openNotification(
         "error",
-        "Ошибка получения списка товаров прайс-листа",
+        "Ошибка получения списка направлений",
         checkResult.message
       );
       return;
@@ -515,8 +515,8 @@ export const ApplicationContainer: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    if (priceChangeState.viewApplicationAdd) {
-      setLoading(true);
+    if (priceChangeState.viewApplicationAdd) {      
+      dispatch(priceChangeActions.loadingApplicationModal(true));
       if (priceChangeState.editApplicationId) {
         applicationPerformFetch({
           parameters: { applicationId: priceChangeState.editApplicationId },
@@ -541,13 +541,14 @@ export const ApplicationContainer: React.FC = () => {
     applicationPerformFetch,
     waresListPerformFetch,
     searchedColumn,
+    dispatch
   ]);
 
   useEffect(() => {
     const checkResult = checkFetchResponse(waresListResponse);
     if (checkResult.loading) return;
     if (checkResult.error) {
-      setLoading(false);
+      dispatch(priceChangeActions.loadingApplicationModal(false));
       openNotification(
         "error",
         "Ошибка получения списка товаров прайс-листа",
@@ -567,7 +568,7 @@ export const ApplicationContainer: React.FC = () => {
     setEditWaresGroup(
       priceChangeState.waresGroup ? priceChangeState.waresGroup.id : ""
     );
-    setLoading(false);
+    dispatch(priceChangeActions.loadingApplicationModal(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [waresListResponse]);
 
@@ -575,7 +576,7 @@ export const ApplicationContainer: React.FC = () => {
     const checkResult = checkFetchResponse(applicationResponse);
     if (checkResult.loading) return;
     if (checkResult.error) {
-      setLoading(false);
+      dispatch(priceChangeActions.loadingApplicationModal(false));
       openNotification(
         "error",
         "Ошибка получения информации по заявке",
@@ -602,7 +603,7 @@ export const ApplicationContainer: React.FC = () => {
     setBaseDocument(result.base);
     setEditWaresGroup(result.priceList.id);
     setStatusApplication(result.status);
-    setLoading(false);
+    dispatch(priceChangeActions.loadingApplicationModal(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [applicationResponse]);
 
@@ -624,7 +625,7 @@ export const ApplicationContainer: React.FC = () => {
   const applyParameters = useCallback(
     async (status: string) => {
       try {
-        setLoading(true);
+        dispatch(priceChangeActions.loadingApplicationModal(true));
         const values = await form.validateFields();
         if (!editPriceRows.length) {
           openNotification(
@@ -632,7 +633,7 @@ export const ApplicationContainer: React.FC = () => {
             "Ошибка при сохранении заявки",
             "Нет данных для изменения"
           );
-          setLoading(false);
+          dispatch(priceChangeActions.loadingApplicationModal(false));
           return false;
         }
 
@@ -681,7 +682,7 @@ export const ApplicationContainer: React.FC = () => {
           });
         }
       } catch (error: any) {
-        setLoading(false);
+        dispatch(priceChangeActions.loadingApplicationModal(false));
         if (error && "message" in error)
           openNotification(
             "error",
@@ -690,16 +691,7 @@ export const ApplicationContainer: React.FC = () => {
           );
       }
     },
-    [
-      addPriceChangeApplicationPerformFetch,
-      chgPriceChangeApplicationPerformFetch,
-      currentSupplier.id,
-      editPriceRows,
-      editWaresGroup,
-      form,
-      priceChangeState.editApplicationId,
-      tableContent,
-    ]
+    [addPriceChangeApplicationPerformFetch, chgPriceChangeApplicationPerformFetch, currentSupplier.id, dispatch, editPriceRows, editWaresGroup, form, priceChangeState.editApplicationId, tableContent]
   );
 
   const closeModalComment = useCallback(() => {
@@ -786,7 +778,7 @@ export const ApplicationContainer: React.FC = () => {
     const checkResult = checkFetchResponse(addPriceChangeApplicationResponse);
     if (checkResult.loading) return;
     if (checkResult.error) {
-      setLoading(false);
+      dispatch(priceChangeActions.loadingApplicationModal(false));
       openNotification(
         "error",
         "Ошибка при сохранении заявки",
@@ -802,7 +794,7 @@ export const ApplicationContainer: React.FC = () => {
         applicationId: checkResult.data.id,
       })
     );
-    setLoading(false);
+    dispatch(priceChangeActions.loadingApplicationModal(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [addPriceChangeApplicationResponse]);
 
@@ -810,7 +802,7 @@ export const ApplicationContainer: React.FC = () => {
     const checkResult = checkFetchResponse(chgPriceChangeApplicationResponse);
     if (checkResult.loading) return;
     if (checkResult.error) {
-      setLoading(false);
+      dispatch(priceChangeActions.loadingApplicationModal(false));
       openNotification(
         "error",
         "Ошибка при изменении заявки",
@@ -826,7 +818,7 @@ export const ApplicationContainer: React.FC = () => {
         applicationId: checkResult.data.id,
       })
     );
-    setLoading(false);
+    dispatch(priceChangeActions.loadingApplicationModal(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [chgPriceChangeApplicationResponse]);
 
@@ -850,7 +842,7 @@ export const ApplicationContainer: React.FC = () => {
         const k = "base64,";
         const i = fileBase64.indexOf(k);
         if (i === -1) return;
-        setLoading(true);
+        dispatch(priceChangeActions.loadingApplicationModal(true));
         excelUploadPerformFetch({
           parameters: {
             supplierId: currentSupplier.id,
@@ -865,7 +857,7 @@ export const ApplicationContainer: React.FC = () => {
         });
       })
       .catch((e) => {
-        setLoading(false);
+        dispatch(priceChangeActions.loadingApplicationModal(false));
         openNotification("error", "Ошибка", e);
       });
   };
@@ -891,7 +883,7 @@ export const ApplicationContainer: React.FC = () => {
     const checkResult = checkFetchResponse(excelUploadResponse);
     if (checkResult.loading) return;
     if (checkResult.error) {
-      setLoading(false);
+      dispatch(priceChangeActions.loadingApplicationModal(false));
       openNotification("error", "Ошибка", checkResult.message);
       return;
     }
@@ -899,27 +891,24 @@ export const ApplicationContainer: React.FC = () => {
     const result = checkResult.data as IWaresListsApi[];
     updateWaresTablePrice(result);
     openNotification("success", "Готово", "Файл загружен");
-    setLoading(false);
+    dispatch(priceChangeActions.loadingApplicationModal(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [excelUploadResponse]);
 
   const handleClickDownloadExcel = useCallback(() => {
-    setLoading(true);
+    dispatch(priceChangeActions.loadingApplicationModal(true));
     excelApplicationDownloadPerformFetch({
       parameters: {
         applicationId: priceChangeState.editApplicationId,
       },
     });
-  }, [
-    excelApplicationDownloadPerformFetch,
-    priceChangeState.editApplicationId,
-  ]);
+  }, [dispatch, excelApplicationDownloadPerformFetch, priceChangeState.editApplicationId]);
 
   useEffect(() => {
     const checkResult = checkFetchResponse(excelApplicationDownloadResponse);
     if (checkResult.loading) return;
     if (checkResult.error) {
-      setLoading(false);
+      dispatch(priceChangeActions.loadingApplicationModal(false));
       openNotification("error", "Ошибка", checkResult.message);
       return;
     }
@@ -927,26 +916,26 @@ export const ApplicationContainer: React.FC = () => {
     downloadExcel(
       checkResult.data,
       `Заявка на изменение цен прайса_${currentSupplier.value}.xlsx`,
-      () => setLoading(false)
+      () => dispatch(priceChangeActions.loadingApplicationModal(false))
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [excelApplicationDownloadResponse]);
 
   const reApproveClick = useCallback(() => {
-    setLoading(true);
+    dispatch(priceChangeActions.loadingApplicationModal(true));
     reApprovePerformFetch({
       data: {
         priceChangeAppId: priceChangeState.editApplicationId,
         userUuid: user.uuid,
       },
     });
-  }, [priceChangeState.editApplicationId, reApprovePerformFetch, user.uuid]);
+  }, [dispatch, priceChangeState.editApplicationId, reApprovePerformFetch, user.uuid]);
 
   useEffect(() => {
     const checkResult = checkFetchResponse(reApproveResponse);
     if (checkResult.loading) return;
     if (checkResult.error) {
-      setLoading(false);
+      dispatch(priceChangeActions.loadingApplicationModal(false));
       openNotification("error", "Ошибка", checkResult.message);
       return;
     }
@@ -963,29 +952,25 @@ export const ApplicationContainer: React.FC = () => {
         applicationId: checkResult.data.id,
       })
     );
-    setLoading(false);
+    dispatch(priceChangeActions.loadingApplicationModal(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reApproveResponse]);
 
   const cancelFormationClick = useCallback(() => {
-    setLoading(true);
+    dispatch(priceChangeActions.loadingApplicationModal(true));
     cancelFormationPerformFetch({
       data: {
         priceChangeAppId: priceChangeState.editApplicationId,
         userUuid: user.uuid,
       },
     });
-  }, [
-    cancelFormationPerformFetch,
-    priceChangeState.editApplicationId,
-    user.uuid,
-  ]);
+  }, [cancelFormationPerformFetch, dispatch, priceChangeState.editApplicationId, user.uuid]);
 
   useEffect(() => {
     const checkResult = checkFetchResponse(cancelFormationResponse);
     if (checkResult.loading) return;
     if (checkResult.error) {
-      setLoading(false);
+      dispatch(priceChangeActions.loadingApplicationModal(false));
       openNotification("error", "Ошибка", checkResult.message);
       return;
     }
@@ -1001,29 +986,25 @@ export const ApplicationContainer: React.FC = () => {
         applicationId: priceChangeState.editApplicationId,
       })
     );
-    setLoading(false);
+    dispatch(priceChangeActions.loadingApplicationModal(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cancelFormationResponse]);
 
   const sendToApproveClick = useCallback(() => {
-    setLoading(true);
+    dispatch(priceChangeActions.loadingApplicationModal(true));
     sendToApprovePerformFetch({
       data: {
         priceChangeAppId: priceChangeState.editApplicationId,
         userUuid: user.uuid,
       },
     });
-  }, [
-    priceChangeState.editApplicationId,
-    sendToApprovePerformFetch,
-    user.uuid,
-  ]);
+  }, [dispatch, priceChangeState.editApplicationId, sendToApprovePerformFetch, user.uuid]);
 
   useEffect(() => {
     const checkResult = checkFetchResponse(sendToApproveResponse);
     if (checkResult.loading) return;
     if (checkResult.error) {
-      setLoading(false);
+      dispatch(priceChangeActions.loadingApplicationModal(false));
       openNotification("error", "Ошибка", checkResult.message);
       return;
     }
@@ -1035,7 +1016,7 @@ export const ApplicationContainer: React.FC = () => {
         applicationId: priceChangeState.editApplicationId,
       })
     );
-    setLoading(false);
+    dispatch(priceChangeActions.loadingApplicationModal(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sendToApproveResponse]);
 
@@ -1051,7 +1032,7 @@ export const ApplicationContainer: React.FC = () => {
     <Fragment>
       <ApplicationComponent
         form={form}
-        loading={loading}
+        loading={priceChangeState.loadingApplicationModal}
         data={tableContent}
         closeModal={closeModal}
         visible={priceChangeState.viewApplicationAdd}

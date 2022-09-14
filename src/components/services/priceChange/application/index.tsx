@@ -159,31 +159,36 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
         >
           <Col style={{ paddingLeft: 0 }}>{props.titleApplication}</Col>
 
-          {actionStatus.get(props.statusApplication.id as StatusApplication)
+          {actionStatus
+            .get(props.statusApplication.id as StatusApplication)
             ?.includes("upload") ? (
             <Col>
-                <Upload
-                  accept={excelMimeTypes.toString()}
-                  customRequest={props.uploadExcel}
-                  beforeUpload={beforeUploadExcel}
-                  onChange={onChangeUpload}
-                  showUploadList={false}
-                >
-              <Button
-                key="upload"
-                title="Загрузить"
-                ghost={true}
-                shape="circle"
-                icon={<ExcelIcon />}
-              /></Upload>
+              <Upload
+                accept={excelMimeTypes.toString()}
+                customRequest={props.uploadExcel}
+                beforeUpload={beforeUploadExcel}
+                onChange={onChangeUpload}
+                showUploadList={false}
+              >
+                <Button
+                  disabled={props.loading}
+                  key="upload"
+                  title="Загрузить"
+                  ghost={true}
+                  shape="circle"
+                  icon={<ExcelIcon />}
+                />
+              </Upload>
             </Col>
           ) : (
             ""
           )}
-          {actionStatus.get(props.statusApplication.id as StatusApplication)
+          {actionStatus
+            .get(props.statusApplication.id as StatusApplication)
             ?.includes("download") ? (
             <Col>
               <Button
+                disabled={props.loading}
                 key="download"
                 title="Выгрузить"
                 ghost={true}
@@ -209,6 +214,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
         >
           <Col>
             <Button
+              disabled={props.loading}
               className="red"
               onClick={props.closeModal}
               key="cancel"
@@ -217,10 +223,12 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
               Отмена{" "}
             </Button>
           </Col>
-          {actionStatus.get(props.statusApplication.id as StatusApplication)
+          {actionStatus
+            .get(props.statusApplication.id as StatusApplication)
             ?.includes("save") ? (
             <Col>
               <Button
+                disabled={props.loading}
                 className="green"
                 key="save"
                 icon={<CheckCircleOutlined />}
@@ -234,10 +242,12 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
           ) : (
             ""
           )}
-          {actionStatus.get(props.statusApplication.id as StatusApplication)
+          {actionStatus
+            .get(props.statusApplication.id as StatusApplication)
             ?.includes("formation") ? (
             <Col>
               <Button
+                disabled={props.loading}
                 className="primary"
                 key="formation"
                 icon={<CheckCircleOutlined />}
@@ -249,10 +259,12 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
           ) : (
             ""
           )}
-          {actionStatus.get(props.statusApplication.id as StatusApplication)
+          {actionStatus
+            .get(props.statusApplication.id as StatusApplication)
             ?.includes("cancelFormation") ? (
             <Col>
               <Button
+                disabled={props.loading}
                 key="cancelFormation"
                 className="primary"
                 icon={<CloseOutlined />}
@@ -266,7 +278,8 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
           ) : (
             ""
           )}
-          {actionStatus.get(props.statusApplication.id as StatusApplication)
+          {actionStatus
+            .get(props.statusApplication.id as StatusApplication)
             ?.includes("sendToApprove") ? (
             <Col>
               <Popconfirm
@@ -275,6 +288,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                 // okText="Yes"
               >
                 <Button
+                  disabled={props.loading}
                   key="sendToApprove"
                   className="primary"
                   icon={<SendOutlined />}
@@ -286,7 +300,8 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
           ) : (
             ""
           )}
-          {actionStatus.get(props.statusApplication.id as StatusApplication)
+          {actionStatus
+            .get(props.statusApplication.id as StatusApplication)
             ?.includes("reApprove") ? (
             <Col>
               <Popconfirm
@@ -295,6 +310,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                 // okText="Yes"
               >
                 <Button
+                  disabled={props.loading}
                   key="reApprove"
                   className="primary"
                   icon={<ReloadOutlined />}
@@ -362,7 +378,8 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                     {props.statusApplication.value}
                   </Form.Item>
                 </Col>
-                {actionStatus.get(props.statusApplication.id as StatusApplication)
+                {actionStatus
+                  .get(props.statusApplication.id as StatusApplication)
                   ?.includes("group") ? (
                   <Col>
                     <Button
@@ -450,7 +467,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
           </TabPane>
           {props.editApplicationId ? (
             <TabPane tab="Вложения" key="attachments">
-              <AttachmentsContainer />
+              <AttachmentsContainer/>
             </TabPane>
           ) : (
             ""
