@@ -70,7 +70,7 @@ export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
       {
         title: "Комментарий",
         dataIndex: "comment",
-        className: "comment",
+        className: "comment min-width",
         align: "right",
         render: (comment: string, record: IGroupData, index: number) => {
           return (

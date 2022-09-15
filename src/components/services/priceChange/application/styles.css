@@ -22,6 +22,10 @@
 #history-wares-table .min-width {
     min-width: 120px;
 }
+
+#group-table .min-width {
+    min-width: 90px;
+}
 /* .application-price-change .ant-modal-content, 
 .application-price-change .ant-modal-body, 
 .application-price-change .ant-spin-nested-loading, 

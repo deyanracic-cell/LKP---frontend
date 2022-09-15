@@ -45,6 +45,10 @@ export const ApplicationsComponent: React.FC<IApplicationsProps> = (
         size={"small"}
         pagination={false}
         sticky={true}
+        expandable={{
+          // expandedRowKeys:['Сформирована'],
+          expandRowByClick: true
+        }}
         onRow={(record, rowIndex) => {
           return {
             onDoubleClick: (event) => {
