@@ -940,6 +940,7 @@ export const ApplicationContainer: React.FC = () => {
       return;
     }
     if (checkResult.data === undefined) return;
+    dispatch(priceChangeActions.setEditApplicationID(checkResult.data.id));
     //обновляем модальное окно с инфо по заявке
     applicationPerformFetch({
       parameters: { applicationId: checkResult.data.id },

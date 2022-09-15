@@ -17,6 +17,8 @@ import moment from "moment";
 import { IRootState } from "redux/reducers/state";
 const getApplicationsApiState = (state: IRootState): IApplicationsApi[] =>
   state.priceChange.applicationsApi;
+const getExpandedRowKeysState = (state: IRootState): string[] =>
+  state.priceChange.expandedRowKeys;
 
 function* SetViewApplicationAdd(action: PriceChangeActionsType) {
   try {
@@ -45,6 +47,7 @@ const getTableContent = (data: IApplicationsApi[]) => {
         number: c.number,
         date: moment(c.date, moment.ISO_8601).format("DD.MM.YYYY"),
         applicationId: c.id,
+        focus: c.focus,
       };
       const index = a.findIndex((i: IApplications) => i.key === c.status.id);
       if (index > -1) {
@@ -57,6 +60,7 @@ const getTableContent = (data: IApplicationsApi[]) => {
           date: "",
           children: [children],
           applicationId: "",
+          focus: false,
         };
         a.push(parent);
       }
@@ -121,16 +125,22 @@ function* UpdateApplicationTableData(action: PriceChangeActionsType) {
       yield put(priceChangeActions.loadingApplication(false));
       return;
     }
-    let contents = data as IApplicationsApi[];
+    const content = data[0] as IApplicationsApi;
+    content.focus = true;
     const store: IApplicationsApi[] = yield select(getApplicationsApiState);
-    contents.forEach((content) => {
-      const index = store.findIndex((s) => s.id === content.id);
-      if (index > -1) {
-        store[index] = content;
-      } else {
-        store.push(content);
-      }
-    });
+    const expandedRowKeys: string[] = yield select(getExpandedRowKeysState);
+    if (!expandedRowKeys.includes(content.status.id)){
+      yield put(priceChangeActions.setExpandedRowKeys([...expandedRowKeys, content.status.id]));
+    }
+
+    // contents.forEach((content) => {
+    const index = store.findIndex((s) => s.id === content.id);
+    if (index > -1) {
+      store[index] = content;
+    } else {
+      store.push(content);
+    }
+    // });
     yield put(priceChangeActions.loadApplicationsApi(store));
     // yield put(priceChangeActions.loadingApplication(false));
   } catch (error) {

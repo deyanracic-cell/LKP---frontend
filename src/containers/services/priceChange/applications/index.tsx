@@ -4,6 +4,7 @@ import { IRootState } from "redux/reducers/state";
 import { ApplicationsComponent } from "components/services/priceChange/applications";
 import { IApplications} from "types";
 import { priceChangeActions } from "redux/actions";
+import scrollIntoView from "scroll-into-view";
 
 export const ApplicationsContainer: React.FC = () => {
   const dispatch = useDispatch();
@@ -23,6 +24,16 @@ export const ApplicationsContainer: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentSupplier, priceChangeState.reLoadApplications]);
 
+  useEffect(() => {
+    //@ts-ignore
+    scrollIntoView(document.querySelector('.scroll-to-row'), {
+      align: {
+        top: 0,
+      },
+    });
+
+  }, [priceChangeState.applications]);
+
 
   const rowOnClick = useCallback(
     (record: IApplications, rowIndex: number) => {
@@ -35,11 +46,29 @@ export const ApplicationsContainer: React.FC = () => {
     [dispatch]
   );
 
+
+  const onExpand = useCallback(
+    (expanded: boolean, key: string) => {
+      let newKeys: string[] = []
+      if (expanded){
+        newKeys = [...priceChangeState.expandedRowKeys, key]
+      }
+      else{
+        newKeys = priceChangeState.expandedRowKeys.filter((i)=> i !== key)
+      }
+      dispatch(priceChangeActions.setExpandedRowKeys(newKeys));
+    },
+    [dispatch, priceChangeState.expandedRowKeys]
+  );
+
   return (
     <ApplicationsComponent
       loading={priceChangeState.loadingApplications}
       data={priceChangeState.applications}
       rowOnClick={rowOnClick}
+      expandedRowKeys={priceChangeState.expandedRowKeys}
+      onExpand={onExpand}
+      editApplicationId={priceChangeState.editApplicationId}
     />
   );
 };

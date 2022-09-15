@@ -356,7 +356,21 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                     name="dateFrom"
                     label="Применить с"
                     // labelCol={{ span: 10 }}
-                    rules={[{ required: true, message: "" }]}
+                    // rules={[{ required: true, message: "" }]}
+                    rules={[
+                      { required: true, message: "" },
+                      ({ getFieldValue }) => ({
+                        validator(_, value) {
+                          if (value < moment().startOf("day")) {
+                            return Promise.reject(
+                              new Error(
+                                "Выберите дату применения больше текущей"
+                              )
+                            );
+                          }
+                        },
+                      }),
+                    ]}
                   >
                     <DatePicker
                       format="DD.MM.YYYY"
@@ -467,7 +481,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
           </TabPane>
           {props.editApplicationId ? (
             <TabPane tab="Вложения" key="attachments">
-              <AttachmentsContainer/>
+              <AttachmentsContainer />
             </TabPane>
           ) : (
             ""

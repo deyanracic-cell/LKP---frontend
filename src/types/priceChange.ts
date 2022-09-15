@@ -43,6 +43,7 @@ export interface IStatePriceChange {
   editApplicationId: string;
   applications: IApplications[];
   applicationsApi: IApplicationsApi[];
+  expandedRowKeys: string[]
 }
 
 export interface IHeaderPriceChangeComponent {
@@ -60,6 +61,7 @@ export interface IApplicationsApi {
   number: string;
   date: string;
   status: IValue;
+  focus:boolean;
 }
 
 export interface IApplicationsColumn {
@@ -68,6 +70,7 @@ export interface IApplicationsColumn {
   number: string;
   date: string;
   applicationId: string;
+  focus:boolean;
 }
 
 export interface IApplications extends IApplicationsColumn {
@@ -83,6 +86,9 @@ export interface IApplicationsProps {
   loading: boolean;
   data: IApplications[];
   rowOnClick: (record: IApplications, rowIndex: number) => void;
+  expandedRowKeys: string[]
+  onExpand: (expanded: boolean, key: string) => void;
+  editApplicationId: string
 }
 
 export interface IWaresGroupsApi {

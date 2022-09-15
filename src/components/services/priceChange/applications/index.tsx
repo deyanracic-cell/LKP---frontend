@@ -1,7 +1,7 @@
 import React from "react";
 import { Table } from "antd";
 import { noWrapTitle } from "modules/utils";
-import { IApplicationsProps } from "types";
+import { IApplications, IApplicationsProps } from "types";
 import "./style.css";
 
 export const ApplicationsComponent: React.FC<IApplicationsProps> = (
@@ -35,27 +35,36 @@ export const ApplicationsComponent: React.FC<IApplicationsProps> = (
   const columns = getColumns();
 
   return (
-      <Table
-        id="applications-table"
-        loading={props.loading}
-        //@ts-ignore
-        columns={columns}
-        dataSource={props.data}
-        bordered
-        size={"small"}
-        pagination={false}
-        sticky={true}
-        expandable={{
-          // expandedRowKeys:['Сформирована'],
-          expandRowByClick: true
-        }}
-        onRow={(record, rowIndex) => {
-          return {
-            onDoubleClick: (event) => {
-              props.rowOnClick(record, rowIndex as number);
-            }, // click row
-          };
-        }}
-      />
+    <Table
+      id="applications-table"
+      loading={props.loading}
+      //@ts-ignore
+      columns={columns}
+      dataSource={props.data}
+      bordered
+      size={"small"}
+      pagination={false}
+      sticky={true}
+      expandable={{
+        expandedRowKeys: props.expandedRowKeys,
+        expandRowByClick: true,
+        onExpand: (expanded: boolean, record: IApplications) => {
+          props.onExpand(expanded, record.key);
+        },
+      }}
+      rowClassName={(record, index) =>
+        (record.focus ? "scroll-to-row" : "") +
+        (props.editApplicationId && record.applicationId === props.editApplicationId
+          ? " ant-table-row-selected"
+          : "")
+      }
+      onRow={(record, rowIndex) => {
+        return {
+          onDoubleClick: (event) => {
+            props.rowOnClick(record, rowIndex as number);
+          }, // click row
+        };
+      }}
+    />
   );
 };

@@ -1,5 +1,10 @@
 import { InferActionsTypes } from "redux/store";
-import { IApplicationAdd, IApplications, IApplicationsApi, IValue } from "types";
+import {
+  IApplicationAdd,
+  IApplications,
+  IApplicationsApi,
+  IValue,
+} from "types";
 
 export enum PRICE_CHANGE_ACTIONS {
   SET_WARES_GROUP = "LKP/PRICE_CHANGE/SET_WARES_GROUP",
@@ -15,6 +20,7 @@ export enum PRICE_CHANGE_ACTIONS {
   LOADING_APPLICATIONS = "LKP/PRICE_CHANGE/LOADING_APPLICATIONS",
   LOAD_APPLICATIONS_API = "LKP/PRICE_CHANGE/LOAD_APPLICATIONS_API",
   LOADING_APPLICATION_MODAL = "LKP/PRICE_CHANGE/LOADING_APPLICATION_MODAL",
+  SET_EXPANDED_ROW_KEYS = "LKP/PRICE_CHANGE/SET_EXPANDED_ROW_KEYS",
 }
 
 export const priceChangeActions = {
@@ -73,16 +79,21 @@ export const priceChangeActions = {
       type: PRICE_CHANGE_ACTIONS.LOAD_APPLICATIONS_API,
       payload,
     } as const),
-    getApplications: (payload: string) =>
-      ({
-        type: PRICE_CHANGE_ACTIONS.GET_APPLICATIONS,
-        payload,
-      } as const),
-    updateApplicationTableData: (payload: IApplicationAdd) =>
-      ({
-        type: PRICE_CHANGE_ACTIONS.UPDATE_APPLICATION_TABLE_DATA,
-        payload,
-      } as const),
+  getApplications: (payload: string) =>
+    ({
+      type: PRICE_CHANGE_ACTIONS.GET_APPLICATIONS,
+      payload,
+    } as const),
+  updateApplicationTableData: (payload: IApplicationAdd) =>
+    ({
+      type: PRICE_CHANGE_ACTIONS.UPDATE_APPLICATION_TABLE_DATA,
+      payload,
+    } as const),
+  setExpandedRowKeys: (payload: string[]) =>
+    ({
+      type: PRICE_CHANGE_ACTIONS.SET_EXPANDED_ROW_KEYS,
+      payload,
+    } as const),
 };
 
 export type PriceChangeActionsType = InferActionsTypes<
