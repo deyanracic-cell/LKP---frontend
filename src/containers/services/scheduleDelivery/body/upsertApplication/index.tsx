@@ -230,7 +230,7 @@ export const ModalChangeApplicationContainer: React.FC<
       newDataObj.producers = values.producers ? values.producers.join(",") : "";
       newDataObj.tempMode = values.tempMode ? values.tempMode.join(",") : "";
       newDataObj.periodicity = values.periodicity;
-      newDataObj.weekendsOrder = values.weekendsOrder.join(",");
+      newDataObj.weekendsOrder = values.weekendsOrder ? values.weekendsOrder.join(",") : "";
       newDataObj.timeOrder = values.timeOrder.format("HH:mm");
       newDataObj.sending = values.sending;
       newDataObj.comment = values.comment ? values.comment : "";

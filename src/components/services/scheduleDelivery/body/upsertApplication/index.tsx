@@ -465,7 +465,7 @@ export const ModalChangeApplicationForm: React.FC<
           <Form.Item
             name="weekendsOrder"
             label="Выходные дни для заказа"
-            rules={[{ required: true, message: "" }]}
+            // rules={[{ required: true, message: "" }]}
           >
             <Select
               mode="multiple"
