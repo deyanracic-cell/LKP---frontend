@@ -625,7 +625,7 @@ export const ScheduleApplicationContainer: React.FC<
                 data.isApplicationAddDelete
             ),
             weekendsOrder: differentData(
-                data.newData.weekendsOrder.split(', '),
+                data.newData.weekendsOrder ? data.newData.weekendsOrder.split(', ') : [],
                 oldDataNotEmpty ? data.oldData.weekendsOrder.split(', ') : [],
                 data.isApplicationAddDelete
             ),
