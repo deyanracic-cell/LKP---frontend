@@ -71,7 +71,7 @@ export const authorizedServices = (roles: string[]) => {
         })
     }
 
-    if (roles.indexOf('supplier-price_change') > -1 || roles) {
+    if (roles.indexOf('supplier-pricelist') > -1) {
         arr.set(Services.priceChange, {
             exact: true,
             path: '/services/priceChange',
