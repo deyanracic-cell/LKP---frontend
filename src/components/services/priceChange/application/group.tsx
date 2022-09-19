@@ -103,7 +103,7 @@ export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
       maskClosable={false}
       getContainer={false}
       title="Групповое заполнение заявки"
-      visible={props.visible}
+      open={props.visible}
       onCancel={props.closeModal}
       footer={
         <Space>

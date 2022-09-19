@@ -6,15 +6,7 @@ export enum StatusApplication {
   formed = "Сформирована",
   toBeAgreed = "НаСогласовании",
   agreed = "Согласована",
-  rejected = "Отклонена",
-  reApprove = "Пересогласование",
-}
-
-export enum StatusApplicationText {
-  formation = "Формирование",
-  formed = "Сформирована",
-  toBeAgreed = "На согласовании",
-  agreed = "Согласована",
+  processedSupplier = "ОбработаноПоставщиком",
   rejected = "Отклонена",
   reApprove = "Пересогласование",
 }
@@ -22,13 +14,14 @@ export enum StatusApplicationText {
 export const actionStatus = new Map([
   [
     StatusApplication.formation,
-    ["formation", "save", "delete", "upload", "group", "editPrice", "edit"],
+    {value:"Формирование", access: ["formation", "save", "delete", "upload", "group", "editPrice", "edit"], orderNum: 1},
   ],
-  [StatusApplication.formed, ["cancelFormation", "sendToApprove", "download"]],
-  [StatusApplication.toBeAgreed, ["download"]],
-  [StatusApplication.agreed, ["download", "reApprove"]],
-  [StatusApplication.rejected, ["download", "reApprove"]],
-  [StatusApplication.reApprove, ["download", "sendToApprove", "edit"]],
+  [StatusApplication.formed, {value:"Сформирована", access: ["cancelFormation", "sendToApprove", "download"], orderNum: 2}],
+  [StatusApplication.toBeAgreed, {value:"На согласовании", access: ["download"], orderNum: 3}],
+  [StatusApplication.agreed, {value:"Согласована", access: ["download", "reApprove"], orderNum: 4}],
+  [StatusApplication.processedSupplier, {value:"Обработано поставщиком", access: [], orderNum: 5}],
+  [StatusApplication.rejected, {value:"Отклонена", access: ["download", "reApprove"], orderNum: 6}],
+  [StatusApplication.reApprove, {value:"Пересогласование", access: ["download", "sendToApprove", "edit"], orderNum: 7}],
 ]);
 
 export interface IStatePriceChange {
@@ -75,6 +68,7 @@ export interface IApplicationsColumn {
 
 export interface IApplications extends IApplicationsColumn {
   children: IApplicationsColumn[];
+  sortStatus: number | undefined;
 }
 
 export interface IApplicationAdd {

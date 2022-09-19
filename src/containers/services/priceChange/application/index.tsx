@@ -33,7 +33,6 @@ import {
   IWaresLists,
   IWaresListsApi,
   StatusApplication,
-  StatusApplicationText,
   UploadCustomRequestType,
 } from "types";
 import { priceChangeActions } from "redux/actions";
@@ -77,7 +76,7 @@ export const ApplicationContainer: React.FC = () => {
   const [editWaresGroup, setEditWaresGroup] = useState("");
   const [statusApplication, setStatusApplication] = useState({
     id: StatusApplication.formation,
-    value: StatusApplicationText.formation,
+    value: actionStatus.get(StatusApplication.formation)?.value
   } as IValue);
   const [baseDocument, setBaseDocument] = useState({} as IValue);
 
@@ -294,7 +293,7 @@ export const ApplicationContainer: React.FC = () => {
               const price = recordRegionPrice(record, r.id);
               return (
                 actionStatus.get(statusApplication.id as StatusApplication)
-                  ?.includes("edit") ? (
+                  ?.access.includes("edit") ? (
                   <Form.Item name={nameNewPriceCommon(record.id, r.id)}>
                     <InputNumber
                       min="0"
@@ -616,7 +615,7 @@ export const ApplicationContainer: React.FC = () => {
     setEditWaresGroup("");
     setStatusApplication({
       id: StatusApplication.formation,
-      value: StatusApplicationText.formation,
+      value: actionStatus.get(StatusApplication.formation)?.value,
     } as IValue);
     setBaseDocument({} as IValue);
     form.resetFields();

@@ -37,7 +37,7 @@ export const GroupCopyComponent: React.FC<IGroupCopyProps> = (
         props.copyParams.value +
         "'"
       }
-      visible={props.visible}
+      open={props.visible}
       onCancel={props.closeModal}
       footer={
         <Space>

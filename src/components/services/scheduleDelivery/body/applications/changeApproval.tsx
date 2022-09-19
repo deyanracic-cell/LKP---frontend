@@ -26,7 +26,7 @@ export const ModalChangeApproval: React.FC<IModalChangeApprovalProps> = (props) 
                     ? 'Укажите комментарий согласования'
                     : 'Укажите комментарий отклонения'
             }
-            visible={props.visible}
+            open={props.visible}
             onCancel={closeModal}
             footer={
                 <div>

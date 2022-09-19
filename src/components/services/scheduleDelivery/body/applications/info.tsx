@@ -114,7 +114,7 @@ export const ModalInfoApplicationComponent: React.FC<
       maskClosable={false}
       getContainer={false}
       title={props.title}
-      visible={props.visible}
+      open={props.visible}
       onCancel={closeModal}
       footer={
         props.needApprovalSupplier ? (

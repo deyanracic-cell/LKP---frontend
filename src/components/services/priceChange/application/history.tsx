@@ -62,7 +62,7 @@ export const HistoryComponent: React.FC<IHistoryProps> = (props: IHistoryProps) 
             maskClosable={false}
             getContainer={false}
             title="История изменения цены прайс-листа"
-            visible={props.visible}
+            open={props.visible}
             onCancel={props.closeModal}            
             footer={null}
         >

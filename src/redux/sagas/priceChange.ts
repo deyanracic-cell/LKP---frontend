@@ -8,10 +8,12 @@ import {
 import api from "modules/api";
 import { APPLICATIONS_GET } from "modules/endpoints";
 import {
+  actionStatus,
   IApplicationAdd,
   IApplications,
   IApplicationsApi,
   IApplicationsColumn,
+  StatusApplication,
 } from "types";
 import moment from "moment";
 import { IRootState } from "redux/reducers/state";
@@ -61,6 +63,7 @@ const getTableContent = (data: IApplicationsApi[]) => {
           children: [children],
           applicationId: "",
           focus: false,
+          sortStatus: actionStatus.get(c.status.id as StatusApplication)?.orderNum
         };
         a.push(parent);
       }

@@ -18,7 +18,7 @@ export const CommentComponent: React.FC<ICommentProps> = (
       maskClosable={false}
       getContainer={false}
       title="Коментарий"
-      visible={props.visible}
+      open={props.visible}
       onCancel={props.closeModal}
       footer={
         <div>

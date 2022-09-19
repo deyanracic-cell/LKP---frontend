@@ -14,6 +14,8 @@ export const ApplicationsComponent: React.FC<IApplicationsProps> = (
         dataIndex: "name",
         key: "name",
         align: "left",
+        sortOrder: "ascend",
+        sorter: (a:IApplications, b:IApplications) =>  (a.sortStatus ? a.sortStatus : 0)- (b.sortStatus ? b.sortStatus : 0),
       },
       {
         title: noWrapTitle("Номер"),

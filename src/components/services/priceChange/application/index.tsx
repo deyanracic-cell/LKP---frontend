@@ -45,8 +45,6 @@ import {
 import { ModalDraggable } from "containers/main/draggableModal";
 import { AttachmentsContainer } from "containers/services/priceChange/application/attachments";
 
-const { TabPane } = Tabs;
-
 export const ApplicationComponent: React.FC<IApplicationProps> = (
   props: IApplicationProps
 ) => {
@@ -142,6 +140,155 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
   }
 
   const columns = getColumns();
+  const items = [
+    {
+      label: "Основное",
+      key: "main",
+      children: (
+        <Form
+          // labelCol={{ span: 7 }}
+          form={props.form}
+          layout="inline"
+          size="small"
+          initialValues={{
+            direction: props.directions[0]?.value,
+          }}
+        >
+          <Row style={{ width: "100%" }}>
+            <Col>
+              <Form.Item
+                name="direction"
+                label="Заявка в"
+                // labelCol={{ span: 7 }}
+                rules={[{ required: true, message: "" }]}
+              >
+                <Radio.Group options={props.directions} optionType="button" />
+              </Form.Item>
+            </Col>
+            <Col>
+              <Form.Item
+                name="dateFrom"
+                label="Применить с"
+                // labelCol={{ span: 10 }}
+                // rules={[{ required: true, message: "" }]}
+                rules={[
+                  { required: true, message: "" },
+                  ({ getFieldValue }) => ({
+                    validator(_, value) {
+                      if (value < moment().startOf("day")) {
+                        return Promise.reject(
+                          new Error("Выберите дату применения больше текущей")
+                        );
+                      }
+                      return Promise.resolve();
+                    },
+                  }),
+                ]}
+              >
+                <DatePicker
+                  format="DD.MM.YYYY"
+                  size="small"
+                  locale={locale}
+                  disabledDate={(currentDate: Moment) => {
+                    return currentDate < moment().startOf("day");
+                  }}
+                />
+              </Form.Item>
+            </Col>
+            <Col flex={"auto"}></Col>
+            <Col>
+              <Form.Item
+                // name="status"
+                label="Статус заявки"
+                // labelCol={{ span: 13 }}
+              >
+                {props.statusApplication.value}
+              </Form.Item>
+            </Col>
+            {actionStatus
+              .get(props.statusApplication.id as StatusApplication)
+              ?.access.includes("group") ? (
+              <Col>
+                <Button
+                  // className="green"
+                  key="group"
+                  icon={<CopyOutlined />}
+                  onClick={() => props.groupClick()}
+                >
+                  Групповое заполнение
+                </Button>
+              </Col>
+            ) : (
+              ""
+            )}
+          </Row>
+          {props.baseDocument?.id ? (
+            <Row style={{ width: "100%", marginTop: 10 }}>
+              <Col>
+                <Form.Item
+                  label="Основание"
+                  // labelCol={{ span: 7 }}
+                >
+                  {props.baseDocument.value}
+                </Form.Item>
+              </Col>
+            </Row>
+          ) : (
+            ""
+          )}
+          <Table
+            id="application-wares-table"
+            // loading={props.loading}
+            //@ts-ignore
+            columns={columns}
+            dataSource={props.data}
+            rowKey="id"
+            bordered
+            size={"small"}
+            pagination={false}
+            sticky={true}
+            scroll={{ x: "max-content", y: "calc(30vh)" }}
+            rowClassName={() => "editable-row"}
+            onRow={(record, rowIndex) => {
+              return {
+                onDoubleClick: (event) => {
+                  if (
+                    //@ts-ignore
+                    !event.target.classList.contains("comment") ||
+                    rowIndex === undefined ||
+                    !actionStatus
+                      .get(props.statusApplication.id as StatusApplication)
+                      ?.access.includes("edit")
+                  )
+                    return false;
+                  //@ts-ignore
+                  const td = event.target.querySelector("[data-region]");
+                  const regId = td.getAttribute("data-region");
+                  props.openCommentModal(rowIndex, regId, td.innerText);
+                },
+              };
+            }}
+          />
+          <Form.Item
+            name="comment"
+            label="Комментарий"
+            // labelCol={{ span: 1 }}
+            style={{ width: "100%" }}
+            rules={[{ required: true, message: "" }]}
+          >
+            <Input />
+          </Form.Item>
+        </Form>
+      ),
+    },
+  ];
+  if (props.editApplicationId) {
+    items.push({
+      label: "Вложения",
+      key: "attachments",
+      children: <AttachmentsContainer />,
+    });
+  }
 
   return (
     <ModalDraggable
@@ -161,7 +308,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
 
           {actionStatus
             .get(props.statusApplication.id as StatusApplication)
-            ?.includes("upload") ? (
+            ?.access.includes("upload") ? (
             <Col>
               <Upload
                 accept={excelMimeTypes.toString()}
@@ -185,7 +332,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
           )}
           {actionStatus
             .get(props.statusApplication.id as StatusApplication)
-            ?.includes("download") ? (
+            ?.access.includes("download") ? (
             <Col>
               <Button
                 disabled={props.loading}
@@ -204,7 +351,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
           )}
         </Row>
       }
-      visible={props.visible}
+      open={props.visible}
       onCancel={props.closeModal}
       footer={
         <Row
@@ -225,7 +372,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
           </Col>
           {actionStatus
             .get(props.statusApplication.id as StatusApplication)
-            ?.includes("save") ? (
+            ?.access.includes("save") ? (
             <Col>
               <Button
                 disabled={props.loading}
@@ -244,7 +391,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
           )}
           {actionStatus
             .get(props.statusApplication.id as StatusApplication)
-            ?.includes("formation") ? (
+            ?.access.includes("formation") ? (
             <Col>
               <Button
                 disabled={props.loading}
@@ -261,7 +408,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
           )}
           {actionStatus
             .get(props.statusApplication.id as StatusApplication)
-            ?.includes("cancelFormation") ? (
+            ?.access.includes("cancelFormation") ? (
             <Col>
               <Button
                 disabled={props.loading}
@@ -280,7 +427,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
           )}
           {actionStatus
             .get(props.statusApplication.id as StatusApplication)
-            ?.includes("sendToApprove") ? (
+            ?.access.includes("sendToApprove") ? (
             <Col>
               <Popconfirm
                 title="Дальнейшее изменение заявки будет невозможно. Продолжить?"
@@ -302,7 +449,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
           )}
           {actionStatus
             .get(props.statusApplication.id as StatusApplication)
-            ?.includes("reApprove") ? (
+            ?.access.includes("reApprove") ? (
             <Col>
               <Popconfirm
                 title="Отправить заявку на пересогласование?"
@@ -326,167 +473,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
       }
     >
       <Spin spinning={props.loading} delay={300}>
-        <Tabs defaultActiveKey="main">
-          <TabPane tab="Основное" key="main">
-            <Form
-              // labelCol={{ span: 7 }}
-              form={props.form}
-              layout="inline"
-              size="small"
-              initialValues={{
-                direction: props.directions[0]?.value,
-              }}
-            >
-              <Row style={{ width: "100%" }}>
-                <Col>
-                  <Form.Item
-                    name="direction"
-                    label="Заявка в"
-                    // labelCol={{ span: 7 }}
-                    rules={[{ required: true, message: "" }]}
-                  >
-                    <Radio.Group
-                      options={props.directions}
-                      optionType="button"
-                    />
-                  </Form.Item>
-                </Col>
-                <Col>
-                  <Form.Item
-                    name="dateFrom"
-                    label="Применить с"
-                    // labelCol={{ span: 10 }}
-                    // rules={[{ required: true, message: "" }]}
-                    rules={[
-                      { required: true, message: "" },
-                      ({ getFieldValue }) => ({
-                        validator(_, value) {
-                          if (value < moment().startOf("day")) {
-                            return Promise.reject(
-                              new Error(
-                                "Выберите дату применения больше текущей"
-                              )
-                            );
-                          }
-                        },
-                      }),
-                    ]}
-                  >
-                    <DatePicker
-                      format="DD.MM.YYYY"
-                      size="small"
-                      locale={locale}
-                      disabledDate={(currentDate: Moment) => {
-                        return currentDate < moment().startOf("day");
-                      }}
-                    />
-                  </Form.Item>
-                </Col>
-                <Col flex={"auto"}></Col>
-                <Col>
-                  <Form.Item
-                    // name="status"
-                    label="Статус заявки"
-                    // labelCol={{ span: 13 }}
-                  >
-                    {props.statusApplication.value}
-                  </Form.Item>
-                </Col>
-                {actionStatus
-                  .get(props.statusApplication.id as StatusApplication)
-                  ?.includes("group") ? (
-                  <Col>
-                    <Button
-                      // className="green"
-                      key="group"
-                      icon={<CopyOutlined />}
-                      onClick={() => props.groupClick()}
-                    >
-                      Групповое заполнение
-                    </Button>
-                  </Col>
-                ) : (
-                  ""
-                )}
-                {/* <Col>
-                  <Button
-                    // className="green"
-                    key="search"
-                    icon={<SearchOutlined />}
-                    // onClick={() =>
-                    //   props.groupClick()
-                    // }
-                  >
-                    Поиск
-                  </Button>
-                </Col> */}
-              </Row>
-              {props.baseDocument?.id ? (
-                <Row style={{ width: "100%", marginTop: 10 }}>
-                  <Col>
-                    <Form.Item
-                      label="Основание"
-                      // labelCol={{ span: 7 }}
-                    >
-                      {props.baseDocument.value}
-                    </Form.Item>
-                  </Col>
-                </Row>
-              ) : (
-                ""
-              )}
-              <Table
-                id="application-wares-table"
-                // loading={props.loading}
-                //@ts-ignore
-                columns={columns}
-                dataSource={props.data}
-                rowKey="id"
-                bordered
-                size={"small"}
-                pagination={false}
-                sticky={true}
-                scroll={{ x: "max-content", y: "calc(30vh)" }}
-                rowClassName={() => "editable-row"}
-                onRow={(record, rowIndex) => {
-                  return {
-                    onDoubleClick: (event) => {
-                      if (
-                        //@ts-ignore
-                        !event.target.classList.contains("comment") ||
-                        rowIndex === undefined ||
-                        !actionStatus
-                          .get(props.statusApplication.id as StatusApplication)
-                          ?.includes("edit")
-                      )
-                        return false;
-                      //@ts-ignore
-                      const td = event.target.querySelector("[data-region]");
-                      const regId = td.getAttribute("data-region");
-                      props.openCommentModal(rowIndex, regId, td.innerText);
-                    },
-                  };
-                }}
-              />
-              <Form.Item
-                name="comment"
-                label="Комментарий"
-                // labelCol={{ span: 1 }}
-                style={{ width: "100%" }}
-                rules={[{ required: true, message: "" }]}
-              >
-                <Input />
-              </Form.Item>
-            </Form>
-          </TabPane>
-          {props.editApplicationId ? (
-            <TabPane tab="Вложения" key="attachments">
-              <AttachmentsContainer />
-            </TabPane>
-          ) : (
-            ""
-          )}
-        </Tabs>
+        <Tabs items={items}></Tabs>
       </Spin>
     </ModalDraggable>
   );
