@@ -1,6 +1,6 @@
 import React from "react";
 import "./styles.css";
-import { Button, Form, Popconfirm, Select, Table } from "antd";
+import { Button, Form, Popconfirm, Select, Table, Tooltip } from "antd";
 import {
   PenaltyRegistryFormPropsType,
   PenaltyRegistrySupplierTableContentType,
@@ -68,6 +68,7 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
       title: "ПЕРИОД",
       dataIndex: "date",
       align: "left",
+      width: 100,
       responsive: ["sm"],
       ...getColumnSearchProps("date", "по периоду"),
     },
@@ -76,14 +77,19 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
       dataIndex: "segment",
       align: "left",
       responsive: ["sm"],
-      render: (segment: string) => noWrapTitle(segment),
+      width: 300,
+      ellipsis: true,
+      render: (segment: string) => (
+        <Tooltip title={segment}>{noWrapTitle(segment)}</Tooltip>
+      ),
       ...getColumnSearchProps("segment", "по сегменту"),
     },
     {
       title: noWrapTitle("УС, %"),
       dataIndex: "serviceLevel",
       align: "right",
-      responsive: ["sm"],
+      width: 70,
+      // responsive: ["sm"],
       sorter: (
         a: PenaltyRegistrySupplierTableContentType,
         b: PenaltyRegistrySupplierTableContentType
@@ -107,6 +113,7 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
           dataIndex: "sum",
           align: "right",
           responsive: ["xs"],
+          width: 100,
           sorter: (
             a: PenaltyRegistrySupplierTableContentType,
             b: PenaltyRegistrySupplierTableContentType
@@ -122,6 +129,7 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
           dataIndex: "penaltyPercentage",
           align: "right",
           responsive: ["xs"],
+          width: 100,
           sorter: (
             a: PenaltyRegistrySupplierTableContentType,
             b: PenaltyRegistrySupplierTableContentType
@@ -132,6 +140,7 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
           dataIndex: "penaltySum",
           align: "right",
           responsive: ["xs"],
+          width: 100,
           sorter: (
             a: PenaltyRegistrySupplierTableContentType,
             b: PenaltyRegistrySupplierTableContentType
@@ -145,8 +154,9 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
         {
           title: "Статус",
           dataIndex: "managerSolution",
+          // width: "auto",
           align: "left",
-          responsive: ["xs"],
+          responsive: ["sm"],
           render: (managerSolution: string) => noWrapTitle(managerSolution),
           filters: filterList(props.managerSolutionsFilter, props.loading),
           filterSearch: (input: any, record: any) =>
@@ -161,6 +171,7 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
           dataIndex: "amountToPay",
           align: "right",
           responsive: ["xs"],
+          width: 100,
           render: (
             amountToPay: number,
             record: PenaltyRegistrySupplierTableContentType
@@ -204,6 +215,7 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
           align: "left",
           editable: true,
           responsive: ["sm"],
+          render: (supplierSolution: string) => supplierSolution,
           onCell: (record: PenaltyRegistrySupplierTableContentType) => ({
             record,
             inputType: "text",
@@ -258,7 +270,7 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
         dataSource={props.tableContent}
         bordered
         size={"small"}
-        scroll={{ x: "max-content" }}
+        scroll={{ x: "100%" }}
         pagination={{
           position: ["bottomRight"],
           responsive: true,
@@ -278,7 +290,6 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
         href="# top"
         id="downloadFile"
       ></Button>
-      
     </Form>
   );
 };

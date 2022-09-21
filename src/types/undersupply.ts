@@ -333,6 +333,7 @@ export type PenaltyRegistrySupplierTableContentType = {
     amountToPay: number
     comment: string
     supplierSolution: string
+    supplierSolutionId: string
     isAvailable: boolean
     attachments: boolean
 }
