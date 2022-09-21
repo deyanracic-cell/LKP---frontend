@@ -44,6 +44,7 @@ export const ModalChangeApplicationContainer: React.FC<
   const [sendApplication, setSendApplication] = useState(false);
   const currentUser = useSelector((state: IRootState) => state.user);
   const scheduleState = useSelector((state: IRootState) => state.schedule);
+  const [inputList, setInputList] = useState([]);
 
   const {
     response: addScheduleApplicationResponse,
@@ -344,7 +345,6 @@ export const ModalChangeApplicationContainer: React.FC<
     stateCommon.availableFormats,
     stateCommon.availableStores,
   ]);
-  const [inputList, setInputList] = useState([]);
 
   const handleInputChange = useCallback(
     (e: any, index: number) => {

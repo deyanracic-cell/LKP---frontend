@@ -16,7 +16,6 @@ export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
       {
         title: "№ Реестра",
         dataIndex: "number",
-        key: "number",
         align: "left",
         sorter: (a: any, b: any) => a.number.localeCompare(b.number),
         ...getColumnSearchProps("number", "Реестра"),
@@ -24,14 +23,12 @@ export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
       {
         title: "Дата",
         dataIndex: "date",
-        key: "date",
         align: "left",
         sorter: (a: any, b: any) => a.date.localeCompare(b.date),
       },
       {
         title: "Статус",
         dataIndex: "status",
-        key: "status",
         align: "left",
         sorter: (a: any, b: any) => a.status.localeCompare(b.status),
         filters: filterList(props.statusFilter, props.loading),
@@ -42,7 +39,6 @@ export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
       {
         title: "Отработано",
         dataIndex: "completed",
-        key: "completed",
         align: "right",
         render: (completed: number, record: IRegisterHeader) => {
           return (
@@ -55,13 +51,11 @@ export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
       {
         title: "Готовность",
         dataIndex: "percentReady",
-        key: "percentReady",
         align: "right",
       },
       {
         title: "Ошибки",
         dataIndex: "errors",
-        key: "errors",
         align: "left",
         render: (errors: boolean, record: IRegisterHeader) => {
           return errors ? <Text type="danger">Да</Text> : "";
@@ -70,7 +64,6 @@ export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
       {
         title: "В работе с",
         dataIndex: "dateStart",
-        key: "dateStart",
         align: "left",
         sorter: (a: any, b: any) => a.dateStart.localeCompare(b.dateStart),
       },

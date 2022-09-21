@@ -10,6 +10,7 @@ export const ParamsUndersupplyReportForm: React.FC<
 > = (props) => {
   return (
     <Modal
+    forceRender 
       className="modal"
       title={
         <div>

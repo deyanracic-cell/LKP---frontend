@@ -10,6 +10,7 @@ ISettingsScheduleDeliveryFormProps
     return (
         <Modal
             className="modal"
+            forceRender 
             width={300}
             title={
                 <Space>

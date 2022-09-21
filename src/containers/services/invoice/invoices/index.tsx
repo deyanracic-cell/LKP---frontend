@@ -179,7 +179,7 @@ export const InvoicesContainer: React.FC = () => {
             params && params.filters && params.filters.store
               ? params.filters.store.join(",")
               : "",
-          storeFormat:
+          storeFormats:
             params && params.filters && params.filters.storeFormat
               ? params.filters.storeFormat.join(",")
               : "",
@@ -266,6 +266,8 @@ export const InvoicesContainer: React.FC = () => {
       paymentSuspended: element.paymentSuspended,
       payer: element.payer,
       items: element.items,
+      orderNumber: element.orderNumber,
+      orderDate: element.orderDate?  moment(element.orderDate, moment.ISO_8601).format("DD.MM.YYYY") : '',
     };
     return data;
   };

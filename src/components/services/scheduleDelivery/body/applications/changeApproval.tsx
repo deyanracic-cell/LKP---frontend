@@ -1,4 +1,3 @@
-import 'antd/dist/antd.css'
 import '../styles.css'
 import { Button, Form, Input, Modal, Spin } from 'antd'
 import { IModalChangeApprovalProps } from 'types'
@@ -21,6 +20,7 @@ export const ModalChangeApproval: React.FC<IModalChangeApprovalProps> = (props) 
             keyboard={false}
             maskClosable={false}
             getContainer={false}
+            forceRender 
             title={
                 props.approval
                     ? 'Укажите комментарий согласования'

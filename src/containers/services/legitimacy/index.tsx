@@ -1,4 +1,4 @@
-import React, {useState, useCallback } from 'react'
+import React, {useState, useCallback, useEffect, useRef } from 'react'
 import { shallowEqual, useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
 import { selectUserState } from 'selectors/layout'
@@ -6,8 +6,12 @@ import {LegitimacyComponent} from 'components/services/legitimacy'
 import { useDispatch } from 'react-redux'
 import { authActions, appActions } from 'redux/actions'
 import { openNotification } from 'modules/common'
+import { useNavigate } from 'react-router-dom'
+import Reaptcha from 'reaptcha'
 
 export const ModalLegitimacy: React.FC = () => {
+    const dispatch = useDispatch()
+    const navigate= useNavigate()
     const userState = useSelector(selectUserState, shallowEqual)
     const visibleModal = useSelector(
         (state: IRootState) => state.app.ModalLegitimacy
@@ -25,31 +29,42 @@ export const ModalLegitimacy: React.FC = () => {
     const [checkAll, setCheckAll] = useState(false);
     const [plainOptions] = useState(pln);
     const [reCapthca, setReCapthca] = useState(false);
+    const [loading, setLoading] = useState(false);
+    const captchaRef =useRef<Reaptcha>(null);
 
-    const onChange = (list: any) => {
+    useEffect(()=> {
+        if (visibleModal && !reCapthca){
+            setLoading(true)
+        }
+    },[reCapthca, visibleModal])
+
+    const onChange = useCallback((list: any) => {
         setCheckedList(list);
         setIndeterminate(!!list.length && list.length < plainOptions.length);
         setCheckAll(list.length === plainOptions.length);
-    };
+    },[plainOptions.length]);
 
-    const onCheckAllChange = (e: any) => {
+    const onCheckAllChange = useCallback((e: any) => {
         setCheckedList(e.target.checked ? plainOptions.map(a => a.value) : []);
         setIndeterminate(false);
         setCheckAll(e.target.checked);
-    };
+    },[plainOptions]);
 
-    const dispatch = useDispatch()
-    const onSubmit = () => {
+    const onSubmit = useCallback(() => {
+        setLoading(true)
         if (!reCapthca){
             openNotification('error', 'Ошибка', 'Подтвердите, что вы не робот!')
+            setLoading(false)
             return
         }
         if (!checkAll){
             openNotification('error', 'Ошибка', 'Выберите все пункты соглашения!')
+            setLoading(false)
             return
         }
-        dispatch(authActions.sendLegitimacy(checkedList))
-    };
+        dispatch(authActions.sendLegitimacy({list: checkedList, navigate: navigate}))
+        setLoading(false)
+    },[checkAll, checkedList, dispatch, navigate, reCapthca]);
 
     const setVisibleModal = useCallback((e: boolean) => {
         dispatch(appActions.modalLegitimacy(e))
@@ -63,5 +78,7 @@ export const ModalLegitimacy: React.FC = () => {
     plainOptions={plainOptions} onSubmit={onSubmit}
     setReCapthca={setReCapthca} reCapthca={reCapthca}
     visibleModal={visibleModal} setVisibleModal={setVisibleModal}
+    loading={loading} setLoading={setLoading}
+    captchaRef={captchaRef}
     />
 }

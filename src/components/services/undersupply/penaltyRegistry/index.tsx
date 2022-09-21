@@ -1,14 +1,18 @@
 import React from "react";
-import "antd/dist/antd.css";
 import "./styles.css";
-import { Button, Form, Popconfirm, Select, Table } from "antd";
+import { Button, Form, Popconfirm, Select, Table, Tooltip } from "antd";
 import {
   PenaltyRegistryFormPropsType,
   PenaltyRegistrySupplierTableContentType,
   TypePaymentOptions,
   IEditableCellProps,
 } from "types";
-import { getColumnSearchProps, noWrapTitle } from "modules/utils";
+import {
+  filterList,
+  filterSearch,
+  getColumnSearchProps,
+  noWrapTitle,
+} from "modules/utils";
 const { Option } = Select;
 
 export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
@@ -63,26 +67,33 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
     {
       title: "ПЕРИОД",
       dataIndex: "date",
-      key: "date",
       align: "left",
+      width: 100,
       responsive: ["sm"],
-      ...getColumnSearchProps("period", "по периоду"),
+      ...getColumnSearchProps("date", "по периоду"),
     },
     {
       title: "СЕГМЕНТ",
       dataIndex: "segment",
-      key: "segment",
       align: "left",
       responsive: ["sm"],
-      render: (segment: string) => noWrapTitle(segment),
+      width: 300,
+      ellipsis: true,
+      render: (segment: string) => (
+        <Tooltip title={segment}>{noWrapTitle(segment)}</Tooltip>
+      ),
       ...getColumnSearchProps("segment", "по сегменту"),
     },
     {
       title: noWrapTitle("УС, %"),
       dataIndex: "serviceLevel",
-      key: "serviceLevel",
       align: "right",
-      responsive: ["sm"],
+      width: 70,
+      // responsive: ["sm"],
+      sorter: (
+        a: PenaltyRegistrySupplierTableContentType,
+        b: PenaltyRegistrySupplierTableContentType
+      ) => a.serviceLevel - b.serviceLevel,
     },
     {
       title: "НЕДОПОСТАВКА",
@@ -90,35 +101,50 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
         {
           title: "Количество",
           dataIndex: "quantity",
-          key: "quantity",
           align: "right",
           responsive: ["xs"],
+          sorter: (
+            a: PenaltyRegistrySupplierTableContentType,
+            b: PenaltyRegistrySupplierTableContentType
+          ) => a.quantity - b.quantity,
         },
         {
           title: "Сумма",
           dataIndex: "sum",
-          key: "sum",
           align: "right",
           responsive: ["xs"],
+          width: 100,
+          sorter: (
+            a: PenaltyRegistrySupplierTableContentType,
+            b: PenaltyRegistrySupplierTableContentType
+          ) => a.sum - b.sum,
         },
       ],
     },
     {
       title: "ШТРАФ",
       children: [
-        // {
-        //   title: "Процент",
-        //   dataIndex: "penaltyPercentage",
-        //   key: "penaltyPercentage",
-        //   align: "right",
-        //   responsive: ["xs"],
-        // },
+        {
+          title: "Процент",
+          dataIndex: "penaltyPercentage",
+          align: "right",
+          responsive: ["xs"],
+          width: 100,
+          sorter: (
+            a: PenaltyRegistrySupplierTableContentType,
+            b: PenaltyRegistrySupplierTableContentType
+          ) => a.penaltyPercentage - b.penaltyPercentage,
+        },
         {
           title: "Сумма",
           dataIndex: "penaltySum",
-          key: "penaltySum",
           align: "right",
           responsive: ["xs"],
+          width: 100,
+          sorter: (
+            a: PenaltyRegistrySupplierTableContentType,
+            b: PenaltyRegistrySupplierTableContentType
+          ) => a.penaltySum - b.penaltySum,
         },
       ],
     },
@@ -128,18 +154,24 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
         {
           title: "Статус",
           dataIndex: "managerSolution",
-          key: "managerSolution",
+          // width: "auto",
           align: "left",
-          responsive: ["xs"],
+          responsive: ["sm"],
           render: (managerSolution: string) => noWrapTitle(managerSolution),
-          ...getColumnSearchProps("managerSolution", "по статусу"),
+          filters: filterList(props.managerSolutionsFilter, props.loading),
+          filterSearch: (input: any, record: any) =>
+            filterSearch(input, record),
+          onFilter: (
+            value: string,
+            record: PenaltyRegistrySupplierTableContentType
+          ) => record.managerSolution === value,
         },
         {
           title: noWrapTitle("К оплате"),
           dataIndex: "amountToPay",
-          key: "amountToPay",
           align: "right",
           responsive: ["xs"],
+          width: 100,
           render: (
             amountToPay: number,
             record: PenaltyRegistrySupplierTableContentType
@@ -160,11 +192,14 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
               amountToPay
             );
           },
+          sorter: (
+            a: PenaltyRegistrySupplierTableContentType,
+            b: PenaltyRegistrySupplierTableContentType
+          ) => a.amountToPay - b.amountToPay,
         },
         {
           title: "Комментарий",
           dataIndex: "comment",
-          key: "comment",
           align: "left",
           responsive: ["xs"],
           ...getColumnSearchProps("comment", "по комментарию"),
@@ -177,10 +212,10 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
         {
           title: "Статус",
           dataIndex: "supplierSolution",
-          key: "supplierSolution",
           align: "left",
           editable: true,
           responsive: ["sm"],
+          render: (supplierSolution: string) => supplierSolution,
           onCell: (record: PenaltyRegistrySupplierTableContentType) => ({
             record,
             inputType: "text",
@@ -235,7 +270,7 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
         dataSource={props.tableContent}
         bordered
         size={"small"}
-        scroll={{ x: "max-content" }}
+        scroll={{ x: "100%" }}
         pagination={{
           position: ["bottomRight"],
           responsive: true,
@@ -255,7 +290,6 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
         href="# top"
         id="downloadFile"
       ></Button>
-      ,
     </Form>
   );
 };

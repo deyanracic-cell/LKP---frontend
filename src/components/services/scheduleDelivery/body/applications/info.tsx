@@ -1,4 +1,3 @@
-import "antd/dist/antd.css";
 import "../styles.css";
 import { Button, Modal, Table } from "antd";
 import { IModalInfoApplicationProps } from "types";
@@ -17,14 +16,12 @@ export const ModalInfoApplicationComponent: React.FC<
       {
         title: "",
         dataIndex: "name",
-        key: "name",
         align: "left",
         fixed: "left",
       },
       {
         title: "Формат магазина",
         dataIndex: "formats",
-        key: "formats",
         align: "left",
         fixed: "left",
         width: 100,
@@ -32,7 +29,6 @@ export const ModalInfoApplicationComponent: React.FC<
       {
         title: "Город",
         dataIndex: "cities",
-        key: "cities",
         align: "left",
         fixed: "left",
         width: 80,
@@ -40,7 +36,6 @@ export const ModalInfoApplicationComponent: React.FC<
       {
         title: "Магазин",
         dataIndex: "stores",
-        key: "stores",
         align: "left",
         fixed: "left",
         width: 600,
@@ -48,21 +43,18 @@ export const ModalInfoApplicationComponent: React.FC<
       {
         title: "Товарные группы",
         dataIndex: "waresGroups",
-        key: "waresGroups",
         align: "left",
         width: 200,
       },
       {
         title: <span>&deg;Т режим</span>,
         dataIndex: "tempMode",
-        key: "tempMode",
         align: "left",
         width: 80,
       },
       {
         title: "Производитель",
         dataIndex: "producers",
-        key: "producers",
         align: "left",
         width: 160,
       },
@@ -76,7 +68,6 @@ export const ModalInfoApplicationComponent: React.FC<
       {
         title: "Периодичность поставки",
         dataIndex: "periodicity",
-        key: "periodicity",
         align: "left",
         width: 140,
       },
@@ -87,14 +78,12 @@ export const ModalInfoApplicationComponent: React.FC<
           </span>
         ),
         dataIndex: "deliveryDays",
-        key: "deliveryDays",
         align: "left",
         width: 130,
       },
       {
         title: "Время заказа, до",
         dataIndex: "timeOrder",
-        key: "timeOrder",
         align: "left",
         width: 100,
       },
@@ -105,7 +94,6 @@ export const ModalInfoApplicationComponent: React.FC<
           </span>
         ),
         dataIndex: "weekendsOrder",
-        key: "weekendsOrder",
         align: "left",
         width: 120,
       },

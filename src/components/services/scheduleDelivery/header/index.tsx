@@ -41,8 +41,7 @@ export const PageHeaderScheduleDeliveryForm: React.FC<
       title="ПОСТАВКА"
       subTitle={[
         ["conditions", "applications"].includes(props.activeTab) ? (
-          // <Tooltip title="Добавить условия поставки" key="create">
-            <Dropdown overlay={menu} trigger={["click"]}>
+            <Dropdown key="dropdown" overlay={menu} trigger={["click"]}>
               <Button
                 // onClick={(e) => {
                 //     props.handleClickAddConditions(e)
@@ -60,7 +59,6 @@ export const PageHeaderScheduleDeliveryForm: React.FC<
                 СОЗДАТЬ
               </Button>
             </Dropdown>
-          // </Tooltip>
         ) : (
           ""
         ),

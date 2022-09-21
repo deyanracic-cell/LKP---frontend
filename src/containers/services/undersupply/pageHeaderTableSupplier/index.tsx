@@ -34,61 +34,79 @@ export const PageHeaderTableSupplierContainer: React.FC<
   } = useFetch(UNDERSUPPLY_EXCEL_UPLOAD);
 
   useEffect(() => {
+    if (!excelFetch) return;
     const checkResult = checkFetchResponse(excelDownloadResponse);
     if (checkResult.loading) return;
     if (checkResult.error) {
       dispatch(undersupplyActions.loading(false));
       openNotification("error", "Ошибка", checkResult.message);
-      setExcelFetch(false)
+      setExcelFetch(false);
       return;
     }
-    if (checkResult.data === undefined || !excelFetch) return;
+    if (checkResult.data === undefined) return;
+    if (!checkResult.data) {
+      dispatch(undersupplyActions.loading(false))
+      openNotification("error", "Ошибка", "Нет данных для выгрузки");
+      setExcelFetch(false);
+      return;
+    }
     downloadExcel(
       checkResult.data,
       `Недопоставки_${props.currentSupplier.value}.xlsx`,
       "undersupplyDownloadExcel",
-      ()=> dispatch(undersupplyActions.loading(false))
+      () => dispatch(undersupplyActions.loading(false))
     );
-    setExcelFetch(false)
+    setExcelFetch(false);
     // dispatch(undersupplyActions.loading(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [excelDownloadResponse]);
 
   useEffect(() => {
+    if (!excelFetch) return;
     const checkResult = checkFetchResponse(excelUploadResponse);
     if (checkResult.loading) return;
     if (checkResult.error) {
       dispatch(undersupplyActions.loading(false));
       openNotification("error", "Ошибка", checkResult.message);
+      setExcelFetch(false);
       return;
     }
     if (checkResult.data === undefined) return;
     props.refreshTableContent();
     openNotification("success", "Готово", "Файл загружен");
+    setExcelFetch(false);
     // dispatch(undersupplyActions.loading(false))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [excelUploadResponse]);
 
-  const handleClickExcel = useCallback((event: any) => {
-    switch (event.key) {
-      case "excelDownload":
-        dispatch(undersupplyActions.loading(true));
-        setExcelFetch(true)
-        excelDownloadPerformFetch({
-          parameters: {
-            orderStatus: props.status.id,
-            supplierCode: props.currentSupplier.id,
-            storeCode: "null",
-            itemCode: "null",
-            orderNumber: "null",
-            orderDate: "null",
-          },
-        });
-        break;
-      default:
-        break;
-    }
-  },[dispatch, excelDownloadPerformFetch, props.currentSupplier.id, props.status.id]);
+  const handleClickExcel = useCallback(
+    (event: any) => {
+      switch (event.key) {
+        case "excelDownload":
+          dispatch(undersupplyActions.loading(true));
+          setExcelFetch(true);
+          excelDownloadPerformFetch({
+            parameters: {
+              orderStatus: props.status.id,
+              supplierCode: props.currentSupplier.id,
+              storeCode: "null",
+              itemCode: "null",
+              orderNumber: "null",
+              orderDate: "null",
+            },
+          });
+          break;
+        default:
+          break;
+      }
+    },
+    [
+      dispatch,
+      excelDownloadPerformFetch,
+      props.currentSupplier.id,
+      props.status.id,
+    ]
+  );
 
   const beforeUpload = (file: any) => {
     const isExcel = excelMimeTypes.find((item) => item === file.type);
@@ -111,6 +129,7 @@ export const PageHeaderTableSupplierContainer: React.FC<
         const i = fileBase64.indexOf(k);
         if (i === -1) return;
         dispatch(undersupplyActions.loading(true));
+        setExcelFetch(true);
         excelUploadPerformFetch({
           data: {
             isSupplier: true,
@@ -120,6 +139,7 @@ export const PageHeaderTableSupplierContainer: React.FC<
       })
       .catch((e) => {
         dispatch(undersupplyActions.loading(false));
+        setExcelFetch(false);
         openNotification("error", "Ошибка", e);
       });
   };

@@ -1,5 +1,4 @@
 import { useState, useEffect, Fragment, useCallback } from "react";
-import "antd/dist/antd.css";
 import {
   IUndersupplyTableItem,
   IValue,

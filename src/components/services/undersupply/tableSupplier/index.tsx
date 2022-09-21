@@ -1,5 +1,4 @@
 import React, { Fragment } from "react";
-import "antd/dist/antd.css";
 import "./styles.css";
 import { Button, Spin, Table, Tooltip } from "antd";
 import { ActionsColumnsType, IValue, TableSupplierFormPropsType } from "types";
@@ -27,14 +26,12 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
           {
             title: noWrapTitle("Дата"),
             dataIndex: "orderDate",
-            key: "orderDate",
             align: "left",
             responsive: ["xs"],
           },
           {
             title: noWrapTitle("Номер"),
             dataIndex: "orderNumber",
-            key: "orderNumber",
             align: "left",
             responsive: ["xs"],
             ...getColumnSearchProps("orderNumber", "по номеру заказа"),
@@ -42,7 +39,6 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
           {
             title: noWrapTitle("Магазин"),
             dataIndex: "store",
-            key: "store",
             align: "left",
             responsive: ["xs"],
             filters: filterList(props.stores),
@@ -56,7 +52,6 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
       {
         title: "ТТН",
         dataIndex: "ttnNumber",
-        key: "ttnNumber",
         align: "left",
         width: 70,
         ...getColumnSearchProps("ttnNumber", "по номеру ТТН"),
@@ -68,7 +63,6 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
           {
             title: "План",
             dataIndex: "receiptDatePlan",
-            key: "receiptDatePlan",
             align: "left",
             width: 90,
             // responsive: ['xs'],
@@ -76,7 +70,6 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
           {
             title: "Факт",
             dataIndex: "receiptDateFact",
-            key: "receiptDateFact",
             align: "left",
             width: 90,
             // responsive: ['xs'],
@@ -89,7 +82,6 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
           {
             title: "Код",
             dataIndex: "code",
-            key: "code",
             align: "left",
             responsive: ["xs"],
             sorter: false,
@@ -99,19 +91,17 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
           {
             title: noWrapTitle("Наименование"),
             dataIndex: "name",
-            key: "name",
             align: "left",
             sorter: true,
             sortOrder:
               props.sortInfo &&
-              props.sortInfo.columnKey === "name" &&
+              props.sortInfo.field === "name" &&
               props.sortInfo.order,
             ...getColumnSearchProps("name", "по наименованию"),
           },
           {
             title: noWrapTitle("Производитель"),
             dataIndex: "producer",
-            key: "producer",
             align: "left",
             className: "min-width",
             filters: filterList(props.availableProducers),
@@ -127,7 +117,6 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
           {
             title: noWrapTitle("Кол-во"),
             dataIndex: "quantity",
-            key: "quantity",
             align: "right",
             width: 70,
             responsive: ["xs"],
@@ -135,7 +124,6 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
           {
             title: noWrapTitle("Сумма"),
             dataIndex: "sum",
-            key: "sum",
             align: "right",
             responsive: ["xs"],
           },

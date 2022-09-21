@@ -6,7 +6,6 @@ import moment from "moment";
 import { ReactComponent as PrintIcon } from "icons/print.svg";
 import { ReactComponent as DeleteIcon } from "icons/delete.svg";
 import { ReactComponent as ButtonOkWhiteIcon } from "icons/button_ok_white.svg";
-import { ReactComponent as ButtonCancelWhiteIcon } from "icons/button_cancel_white.svg";
 import {
   InfoCircleOutlined,
   CloseOutlined,
@@ -58,7 +57,6 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
           {
             title: "№ приходной",
             dataIndex: "invoiceNumber",
-            key: "invoiceNumber",
             align: "left",
             render: (invoiceNumber: string, record: IRegisterItemsData) => {
               return (
@@ -83,7 +81,6 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
           {
             title: "Дата приходной",
             dataIndex: "invoiceDate",
-            key: "invoiceDate",
             align: "left",
             render: (invoiceDate: string) => {
               return moment(invoiceDate, moment.ISO_8601).format("DD.MM.YYYY");
@@ -92,7 +89,6 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
           {
             title: "№ накладной",
             dataIndex: "supplierInvoiceNumber",
-            key: "supplierInvoiceNumber",
             align: "left",
             onCell: (record: IRegisterItemsData) => ({
               colSpan: props.createRegister || props.editRegister ? 1 : 2,
@@ -101,7 +97,6 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
           {
             title: "",
             dataIndex: "invoiceId",
-            key: "invoiceId",
             align: "center",
             width: 50,
             onCell: (record: IRegisterItemsData) => ({

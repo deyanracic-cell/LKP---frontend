@@ -5,15 +5,17 @@ import { HeaderLogin } from 'components/LayoutApp/HeaderApp/Login'
 import { authActions, appActions } from 'redux/actions'
 import { userActions } from 'redux/actions'
 import { ISupplier } from 'types'
+import { useNavigate } from 'react-router-dom'
 
 const LoginContainer: React.FC = (props) => {
     const userState = useSelector(selectUserState, shallowEqual)
     const menuFoldState = useSelector(selectMenuFoldState, shallowEqual)
     const dispatch = useDispatch()
+    const navigate = useNavigate();
 
     const logoutCallback = useCallback(() => {
-        dispatch(authActions.logout())
-    }, [dispatch])
+        dispatch(authActions.logout({navigate: navigate}))
+    }, [dispatch, navigate])
 
     const [collapsed, setCollapsed] = useState(false)
     const collapsedCallBack = useCallback(() => {

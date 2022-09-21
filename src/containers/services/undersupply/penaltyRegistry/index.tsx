@@ -80,6 +80,10 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
   const [pageSize, setPageSize] = useState(10);
   const [excelFetch, setExcelFetch] = useState(false);
 
+  const [managerSolutionsFilter, setManagerSolutionsFilter] = useState(
+    [] as string[]
+  );
+
   const {
     response: penaltyRegistryResponse,
     performFetch: penaltyRegistryPerformFetch,
@@ -123,6 +127,25 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
     if (pagePagination) {
       setPageSize(pagePagination);
     }
+    setManagerSolutionsFilter(
+      tableContent.reduce(
+        (acc, element: PenaltyRegistrySupplierTableContentType) => {
+          //@ts-ignore
+          if (acc.map[element.managerSolution])
+            // если данный город уже был
+            return acc; // ничего не делаем, возвращаем уже собранное
+          //@ts-ignore
+          acc.map[element.managerSolution] = true; // помечаем как обработанный
+          //@ts-ignore
+          acc.solutions.push(element.managerSolution); // добавляем объект в массив
+          return acc; // возвращаем собранное
+        },
+        {
+          map: {}, // здесь будут отмечаться обработанные города
+          solutions: [], // здесь конечный массив уникальных городов
+        }
+      ).solutions
+    ); // получаем конечный массив)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tableContent]);
 
@@ -166,7 +189,10 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
     );
     if (index > -1 && changeProps.value !== undefined) {
       const item = newData[index];
-      item.supplierSolution = changeProps.value;
+      item.supplierSolutionId = changeProps.value;
+      const supplierSolutions = getSupplierSolutions();
+      // @ts-ignore
+      item.supplierSolution = supplierSolutions[item.supplierSolutionId];
       newData.splice(index, 1, item);
       setTableContent(newData);
     }
@@ -190,7 +216,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
       const item = newData[index];
       item.isAvailable = false;
       // @ts-ignore
-      item.supplierSolution = supplierSolutions[item.supplierSolution];
+      item.supplierSolution = supplierSolutions[item.supplierSolutionId];
       newData.splice(index, 1, item);
       setTableContent(newData);
     }
@@ -222,8 +248,8 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
     let formInitialValues: any = {};
     if (result.length > 0) {
       result.forEach((element: PenaltyRegistrySupplierTableContentType) => {
-        if (element.supplierSolution !== "")
-          formInitialValues[element.key] = element.supplierSolution;
+        if (element.supplierSolutionId !== "")
+          formInitialValues[element.key] = element.supplierSolutionId;
       });
     }
     form.setFieldsValue(formInitialValues);
@@ -249,6 +275,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
         amountToPay: element.amountToPay,
         comment: element.comment,
         supplierSolution: element.supplierSolution.value,
+        supplierSolutionId: element.supplierSolution.id,
         isAvailable: element.isAvailable,
         attachments: element.attachments,
       });
@@ -276,7 +303,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
     value: string,
     record: PenaltyRegistrySupplierTableContentType
   ) => {
-    if (value !== record.supplierSolution) {
+    if (value !== record.supplierSolutionId) {
       const segment: IValue | undefined = segments.find(
         (el: IValue) => el.id === record.segmentId
       );
@@ -288,7 +315,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
         date: record.date,
         segment: segment.id,
         supplierSolution: value,
-        userUuid: user.uuid
+        userUuid: user.uuid,
       });
       setChangeProps({ recordKey: record.key, value: value });
       penaltyRegistrySavePerformFetch({ data: requestData });
@@ -303,6 +330,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
     if (index > -1) {
       const item = newData[index];
       item.supplierSolution = "";
+      item.supplierSolutionId = "";
       newData.splice(index, 1, item);
       setTableContent(newData);
     }
@@ -326,34 +354,38 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
       supplierCode: user.currentSupplier.id,
       date: record.date,
       segmentCode: segment.id,
-      userUuid: user.uuid
+      userUuid: user.uuid,
     });
     setChangeProps({ recordKey: record.key });
     penaltyRegistryConfirmPerformFetch({ data: requestData });
   }
 
-  const downloadFileClick = useCallback((segment: string, date: string) => {
-    setLoading(true);
-    setExcelFetch(true)
-    penaltyRegistryDownloadPerformFetch({
-      parameters: {
-        supplierCode: user.currentSupplier.id,
-        date: date,
-        segmentCode: segment
-      },
-    });
-  },[penaltyRegistryDownloadPerformFetch, user.currentSupplier.id]);
+  const downloadFileClick = useCallback(
+    (segment: string, date: string) => {
+      setLoading(true);
+      setExcelFetch(true);
+      penaltyRegistryDownloadPerformFetch({
+        parameters: {
+          supplierCode: user.currentSupplier.id,
+          date: date,
+          segmentCode: segment,
+        },
+      });
+    },
+    [penaltyRegistryDownloadPerformFetch, user.currentSupplier.id]
+  );
 
   useEffect(() => {
+    if (!excelFetch) return;
     const checkResult = checkFetchResponse(penaltyRegistryDownloadResponse);
     if (checkResult.loading) return;
     if (checkResult.error) {
       setLoading(false);
       openNotification("error", "Ошибка", checkResult.message);
-      setExcelFetch(false)
+      setExcelFetch(false);
       return;
     }
-    if (checkResult.data === undefined || !excelFetch) return;
+    if (checkResult.data === undefined) return;
     const data = checkResult.data as IPenaltyRegistryAttachmentsDownloadApi[];
     data.map((i: IPenaltyRegistryAttachmentsDownloadApi) =>
       downloadFile(
@@ -364,7 +396,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
       )
     );
     setLoading(false);
-    setExcelFetch(false)
+    setExcelFetch(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [penaltyRegistryDownloadResponse]);
 
@@ -400,6 +432,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
         pageSize={pageSize}
         setPageSize={setPageSize}
         downloadFileClick={downloadFileClick}
+        managerSolutionsFilter={managerSolutionsFilter}
       />
     </div>
   );

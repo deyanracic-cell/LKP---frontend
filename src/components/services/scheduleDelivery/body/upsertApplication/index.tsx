@@ -1,4 +1,3 @@
-import "antd/dist/antd.css";
 import "../styles.css";
 import {
   Button,
@@ -40,6 +39,7 @@ export const ModalChangeApplicationForm: React.FC<
       keyboard={false}
       maskClosable={false}
       getContainer={false}
+      forceRender
       title={props.title}
       visible={props.visible}
       onCancel={closeModal}
@@ -49,8 +49,10 @@ export const ModalChangeApplicationForm: React.FC<
             Предварительный просмотр
           </Button>
           <Button className="red" key={"close"} onClick={closeModal}>
-            <ButtonCancelWhiteIcon />
-            <span style={{ marginLeft: "10px" }}>Отмена</span>
+            <Space>
+              <ButtonCancelWhiteIcon />
+              Отмена
+            </Space>
           </Button>
           <Button
             className="primary"
@@ -58,8 +60,10 @@ export const ModalChangeApplicationForm: React.FC<
             key={"save"}
             onClick={() => props.applyParameters(false)}
           >
-            <ButtonOkWhiteIcon />
-            <span style={{ marginLeft: "10px" }}>Сохранить</span>
+            <Space>
+              <ButtonOkWhiteIcon />
+              Сохранить
+            </Space>
           </Button>
           <Button
             className="green"
@@ -67,8 +71,10 @@ export const ModalChangeApplicationForm: React.FC<
             key={"send"}
             onClick={() => props.applyParameters(true)}
           >
-            <ButtonOkWhiteIcon />
-            <span style={{ marginLeft: "10px" }}>Сохранить и отправить</span>
+            <Space>
+              <ButtonOkWhiteIcon />
+              Сохранить и отправить
+            </Space>
           </Button>
         </Space>
       }
