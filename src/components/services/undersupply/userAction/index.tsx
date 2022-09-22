@@ -15,7 +15,7 @@ export const UserActionForm: React.FC<UserActionFormPropsType> = (props) => {
                 className="Action"
                 title="Выяснение причин"
                 centered
-                visible={props.actionVisible}
+                open={props.actionVisible}
                 footer={[
                     <Button
                         key="cancel"
@@ -57,7 +57,7 @@ export const UserActionForm: React.FC<UserActionFormPropsType> = (props) => {
                 className="Action"
                 title="Подтвердить/оспорить недопоставку"
                 centered
-                visible={props.actionVisible}
+                open={props.actionVisible}
                 footer={[
                     <Button
                         key="cancel"

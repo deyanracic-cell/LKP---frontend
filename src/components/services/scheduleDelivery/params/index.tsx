@@ -30,7 +30,7 @@ export const ParamsScheduleDeliveryForm: React.FC<
                     </Tooltip>
                 </div>
             }
-            visible={props.parametersVisible}
+            open={props.parametersVisible}
             onCancel={() => {
                 // props.setParametersVisible(false)
                 props.setDefaultParameters()

@@ -12,6 +12,7 @@ const PenaltyRegistry = React.lazy(() => import('pages/penaltyRegistry'))
 const UndersupplyReport = React.lazy(() => import('pages/undersupplyReport'))
 const ScheduleDelivery = React.lazy(() => import('pages/scheduleDelivery'))
 const Invoice = React.lazy(() => import('pages/invoice'))
+const PriceChange = React.lazy(() => import('pages/priceChange'))
 
 export enum Services {
     supplierUndersupply = 'undersupply',
@@ -19,6 +20,7 @@ export enum Services {
     undersupplyReport = 'undersupplyReport',
     scheduleDelivery = 'scheduleDelivery',
     invoice = 'invoice',
+    priceChange = 'priceChange',
 }
 
 export const authorizedServices = (roles: string[]) => {
@@ -64,6 +66,17 @@ export const authorizedServices = (roles: string[]) => {
             path: '/services/invoice',
             component: Invoice,
             title: 'Диспетчер документов',
+            icon: DocumentManager,
+            icon_mini: DocumentManagerMini,
+        })
+    }
+
+    if (roles.indexOf('supplier-pricelist') > -1) {
+        arr.set(Services.priceChange, {
+            exact: true,
+            path: '/services/priceChange',
+            component: PriceChange,
+            title: 'Переоценка',
             icon: DocumentManager,
             icon_mini: DocumentManagerMini,
         })
