@@ -80,7 +80,9 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
   const [pageSize, setPageSize] = useState(10);
   const [excelFetch, setExcelFetch] = useState(false);
 
-  const [managerSolutionsFilter, setManagerSolutionsFilter] = useState([] as string[]);
+  const [managerSolutionsFilter, setManagerSolutionsFilter] = useState(
+    [] as string[]
+  );
 
   const {
     response: penaltyRegistryResponse,
@@ -187,7 +189,10 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
     );
     if (index > -1 && changeProps.value !== undefined) {
       const item = newData[index];
-      item.supplierSolution = changeProps.value;
+      item.supplierSolutionId = changeProps.value;
+      const supplierSolutions = getSupplierSolutions();
+      // @ts-ignore
+      item.supplierSolution = supplierSolutions[item.supplierSolutionId];
       newData.splice(index, 1, item);
       setTableContent(newData);
     }
@@ -211,7 +216,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
       const item = newData[index];
       item.isAvailable = false;
       // @ts-ignore
-      item.supplierSolution = supplierSolutions[item.supplierSolution];
+      item.supplierSolution = supplierSolutions[item.supplierSolutionId];
       newData.splice(index, 1, item);
       setTableContent(newData);
     }
@@ -243,8 +248,8 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
     let formInitialValues: any = {};
     if (result.length > 0) {
       result.forEach((element: PenaltyRegistrySupplierTableContentType) => {
-        if (element.supplierSolution !== "")
-          formInitialValues[element.key] = element.supplierSolution;
+        if (element.supplierSolutionId !== "")
+          formInitialValues[element.key] = element.supplierSolutionId;
       });
     }
     form.setFieldsValue(formInitialValues);
@@ -270,6 +275,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
         amountToPay: element.amountToPay,
         comment: element.comment,
         supplierSolution: element.supplierSolution.value,
+        supplierSolutionId: element.supplierSolution.id,
         isAvailable: element.isAvailable,
         attachments: element.attachments,
       });
@@ -297,7 +303,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
     value: string,
     record: PenaltyRegistrySupplierTableContentType
   ) => {
-    if (value !== record.supplierSolution) {
+    if (value !== record.supplierSolutionId) {
       const segment: IValue | undefined = segments.find(
         (el: IValue) => el.id === record.segmentId
       );
@@ -324,6 +330,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
     if (index > -1) {
       const item = newData[index];
       item.supplierSolution = "";
+      item.supplierSolutionId = "";
       newData.splice(index, 1, item);
       setTableContent(newData);
     }

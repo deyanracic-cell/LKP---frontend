@@ -1,13 +1,13 @@
-import { Button, PageHeader, Tooltip } from "antd";
-import "./style.css";
-import { ReactComponent as FilterIcon } from "icons/filter.svg";
-import { ReactComponent as RefreshIcon } from "icons/refresh.svg";
-import { ReactComponent as ManualIcon } from "icons/manual.svg";
+import { Button, PageHeader, Tooltip } from 'antd'
+import './style.css'
+import { ReactComponent as FilterIcon } from 'icons/filter.svg'
+import { ReactComponent as RefreshIcon } from 'icons/refresh.svg'
+import { ReactComponent as ManualIcon } from 'icons/manual.svg'
 import { ReactComponent as ExcelIcon } from 'icons/excel.svg'
-import { IHeaderComponent } from "types";
+import { IHeaderComponent } from 'types'
 
 export const HeaderComponent: React.FC<IHeaderComponent> = (
-  props: IHeaderComponent
+    props: IHeaderComponent
 ) => {
   return (
     <PageHeader
