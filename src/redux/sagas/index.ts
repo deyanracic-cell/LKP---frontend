@@ -8,6 +8,7 @@ import commonSaga from './common'
 import userSaga from './user'
 import invoicesSaga from './invoices'
 import scheduleSaga from './scheduledelivery'
+import priceChangeSaga from './priceChange'
 
 export default function* rootSaga() {
     yield all([
@@ -19,6 +20,7 @@ export default function* rootSaga() {
         undersupplySaga(),
         userSaga(),
         invoicesSaga(),
-        scheduleSaga()
+        scheduleSaga(),
+        priceChangeSaga()
     ]);
 }

@@ -11,6 +11,7 @@ export enum MenuKeys {
     SupplierUndersupply = 'supplier-undersupply',
     ScheduleDelivery = 'schedule-delivery',
     Invoice = 'supplier-invoice',
+    PriceChange = 'supplier-price'
 }
 
 export interface IMenuItem {

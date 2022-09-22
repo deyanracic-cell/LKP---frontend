@@ -28,7 +28,7 @@ export const ParamsInvoiceForm: React.FC<IParamsInvoiceFormProps> = (
                     </Tooltip>
                 </div>
             }
-            visible={props.parametersVisible}
+            open={props.parametersVisible}
             onCancel={() => {
                 props.setParametersVisible(false)
                 props.setDefaultParameters()

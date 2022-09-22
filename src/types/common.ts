@@ -53,4 +53,5 @@ export interface IInstruction {
     invoice: string | null
     penaltyregistry: string | null
     undersupplyReport: string | null
+    priceChange: string | null
 }

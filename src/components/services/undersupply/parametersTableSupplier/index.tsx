@@ -29,7 +29,7 @@ export const ParametersTableSupplierForm: React.FC<ParametersTableSupplierFormPr
                     </Tooltip>
                 </div>
             }
-            visible={props.parametersVisible}
+            open={props.parametersVisible}
             onCancel={() => {
                 props.setParametersVisible(false)
                 props.setDefaultParameters()

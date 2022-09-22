@@ -22,7 +22,7 @@ export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (prop
             getContainer={false}
             forceRender 
             title="Отключение графика поставки"
-            visible={props.visible}
+            open={props.visible}
             onCancel={props.closeModal}
             footer={
                 <Space direction="horizontal" size={2}>

@@ -40,7 +40,7 @@ export const InvoiceDataModalContainer: React.FC = () => {
       keyboard={false}
       maskClosable={true}
       getContainer={false}
-      visible={stateInvoices.showModalInvoiceData}
+      open={stateInvoices.showModalInvoiceData}
       footer={null}
       closable={false}
       onCancel={closeInvoiceData}

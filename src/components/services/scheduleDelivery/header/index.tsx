@@ -137,13 +137,6 @@ export const PageHeaderScheduleDeliveryForm: React.FC<
         ) : (
           ""
         ),
-        <Button
-          key="ref"
-          hidden={true}
-          download
-          href="# top"
-          id="scheduleDownloadExcel"
-        ></Button>,
       ]}
     />
   );

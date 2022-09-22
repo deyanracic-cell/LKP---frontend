@@ -41,7 +41,7 @@ export const ModalChangeApplicationForm: React.FC<
       getContainer={false}
       forceRender
       title={props.title}
-      visible={props.visible}
+      open={props.visible}
       onCancel={closeModal}
       footer={
         <Space direction="horizontal" size={2}>

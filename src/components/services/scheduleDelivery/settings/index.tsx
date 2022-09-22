@@ -28,7 +28,7 @@ ISettingsScheduleDeliveryFormProps
                     </Tooltip>
                 </Space>
             }
-            visible={props.settingsVisible}
+            open={props.settingsVisible}
             onCancel={() => {
                 props.setDefaultParameters()
                 props.setSettingsVisible(false)

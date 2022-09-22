@@ -45,7 +45,6 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<
     downloadExcel(
       checkResult.data,
       `ГрафикПоставки_${props.currentSupplier.value}.xlsx`,
-      "scheduleDownloadExcel",
       ()=> dispatch(scheduleDeliveryActions.loading(false))
     );
     setExcelFetch(false)
@@ -67,7 +66,6 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<
     downloadExcel(
       checkResult.data,
       `УсловияПоставки_${props.currentSupplier.value}.xlsx`,
-      "scheduleDownloadExcel",
       ()=> dispatch(scheduleDeliveryActions.loading(false))
     );
     setExcelFetch(false)

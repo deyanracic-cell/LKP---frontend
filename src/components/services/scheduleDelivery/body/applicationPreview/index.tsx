@@ -22,7 +22,7 @@ export const TableScheduleConditionsPreview: React.FC<
       maskClosable={false}
       getContainer={false}
       title="Предварительный просмотр графиков"
-      visible={props.visible}
+      open={props.visible}
       onCancel={props.closeModal}
       footer={null}
     >

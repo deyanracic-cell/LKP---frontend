@@ -1,22 +1,4 @@
 
-.input-search {
-    width: 188px;
-    margin-bottom: 8px;
-    display: block;
-}
-
-.button-search {
-    width: 90px;
-}
-
-.search-outlined {
-    color: #1890ff;
-}
-
-.div-search {
-    padding: 8px;
-}
-
 .chg-application .ant-modal-content {
     max-height: 100%;
     display: flex;
