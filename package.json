@@ -9,6 +9,7 @@
         "antd": "^4.22.6",
         "antd-mask-input": "^2.0.7",
         "connected-react-router": "^6.9.3",
+        "history": "^5.3.0",
         "lodash": "^4.17.21",
         "moment": "^2.29.4",
         "react": "^18.2.0",
