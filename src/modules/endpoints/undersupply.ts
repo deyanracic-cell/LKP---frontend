@@ -4,8 +4,8 @@ export const UNDERSUPPLY_TABLE_CONTENT = `${API_VERSION}/undersupply/supplier/ta
 export const UNDERSUPPLY_REASONS = `${API_VERSION}/undersupply/reason/all`
 export const UNDERSUPPLY_BATCH_PARAMETERS = `${API_VERSION}/undersupply/operations/batch/parameters`
 export const UNDERSUPPLY_CHANGE_ORDER_STATUS = `${API_VERSION}/undersupply/order/status`
-export const UNDERSUPPLY_EXCEL_UPLOAD = `${API_VERSION}/undersupply/excel/upload`
-export const UNDERSUPPLY_EXCEL_SUPPLIER_DOWNLOAD = `${API_VERSION}/undersupply/excel/supplier`
+// export const UNDERSUPPLY_EXCEL_UPLOAD = `${API_VERSION}/undersupply/excel/upload`
+// export const UNDERSUPPLY_EXCEL_SUPPLIER_DOWNLOAD = `${API_VERSION}/undersupply/excel/supplier`
 export const UNDERSUPPLY_PENALTY_INFORMATION_SUPPLIER = `${API_VERSION}/undersupply/penalty/information/supplier`
 export const UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER = `${API_VERSION}/undersupply/penalty/registry/supplier`
 export const UNDERSUPPLY_PENALTY_SUPPLIER_PAYMENT_OPTIONS = `${API_VERSION}/undersupply/penalty/supplier/paymentoptions`
@@ -45,23 +45,23 @@ export const UNDERSUPPLY_ENDPOINTS = {
         method: 'POST',
         parameters: [],
     },
-    [UNDERSUPPLY_EXCEL_UPLOAD]: {
-        uri: UNDERSUPPLY_EXCEL_UPLOAD,
-        method: 'POST',
-        parameters: [],
-    },
-    [UNDERSUPPLY_EXCEL_SUPPLIER_DOWNLOAD]: {
-        uri: UNDERSUPPLY_EXCEL_SUPPLIER_DOWNLOAD,
-        method: 'GET',
-        parameters: [
-            'orderStatus',
-            'supplierCode',
-            'storeCode',
-            'itemCode',
-            'orderNumber',
-            'orderDate',
-        ],
-    },
+    // [UNDERSUPPLY_EXCEL_UPLOAD]: {
+    //     uri: UNDERSUPPLY_EXCEL_UPLOAD,
+    //     method: 'POST',
+    //     parameters: [],
+    // },
+    // [UNDERSUPPLY_EXCEL_SUPPLIER_DOWNLOAD]: {
+    //     uri: UNDERSUPPLY_EXCEL_SUPPLIER_DOWNLOAD,
+    //     method: 'GET',
+    //     parameters: [
+    //         'orderStatus',
+    //         'supplierCode',
+    //         'storeCode',
+    //         'itemCode',
+    //         'orderNumber',
+    //         'orderDate',
+    //     ],
+    // },
     [UNDERSUPPLY_PENALTY_INFORMATION_SUPPLIER]: {
         uri: UNDERSUPPLY_PENALTY_INFORMATION_SUPPLIER,
         method: 'GET',

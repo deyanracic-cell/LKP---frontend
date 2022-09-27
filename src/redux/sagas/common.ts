@@ -24,7 +24,7 @@ import {
 import { openNotification } from 'modules/common'
 import { IRootState } from 'redux/reducers/state'
 import { Services } from 'base/router'
-import { baseQueryWithReauth, newApi } from 'services'
+import { baseQueryWithReauth, newApi, useLazyGetSegmentsQuery , baseQuery} from 'services'
 const getCommon = (state: IRootState): ICommon => state.common
 
 const getAvailableStores = (payload: ISupplier) => {
@@ -104,7 +104,13 @@ function* StoresWorker(action: CommonActionsType) {
 function* SegmentsWorker(action: CommonActionsType) {
     try {
         const response: ResponseSegmentsType = yield api.fetch(COMMON_SEGMENTS)
-        // const data = yield baseQueryWithReauth({})
+        // const data: ResponseSegmentsType =  yield select(newApi.endpoints.getSegments.initiate)
+        // console.log('')
+        // const data: ResponseSegmentsType =  yield baseQuery(
+        //     {
+        //       url: '/comm/core/segments',
+        //       method: "GET",
+        //     }, newApi.endpoints.getSegments.initiate, {})
         yield put(commonActions.loadSegments(response.data))
     } catch (e: any) {
         openNotification('error', 'Ошибка', `${e.message}`)

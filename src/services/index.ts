@@ -18,7 +18,7 @@ import {
     baseUrl: `${BASE_URL}`,
   });
   
-  const baseQuery = fetchBaseQuery({
+  export const baseQuery = fetchBaseQuery({
     baseUrl: `${BASE_URL}${API_VERSION}`,
     prepareHeaders: (headers, { getState }) => {
       // const t = (getState() as IRootState)
@@ -86,5 +86,5 @@ import {
   
   // Export hooks for usage in functional components, which are
   // auto-generated based on the defined endpoints
-//   export const { useGetPokemonByNameQuery } = newApi;
+  export const { useLazyGetSegmentsQuery} = newApi;
   

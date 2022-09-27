@@ -9,11 +9,11 @@ export const ServicesMenu: React.FC<IMenu> = (props: IMenu) => {
   const menuItems = props.menuItems;
   const locationPath = props.pathname;
   
-  const { data, error, isLoading } = newApi.endpoints.getSegments.useQuery('')
+  // const { data, error, isLoading } = newApi.endpoints.getSegments.useQuery('')
   return (
     <div className="services-menu">
       <div className="hr-line"></div>
-      {error ? (
+      {/* {error ? (
         <>Oh no, there was an error</>
       ) : isLoading ? (
         <>Loading...</>
@@ -21,8 +21,8 @@ export const ServicesMenu: React.FC<IMenu> = (props: IMenu) => {
         <>
           <h3>{data.data.map(i=> i.value)}</h3>
         </>
-      ) : null}
-      {/* <Menu
+      ) : null} */}
+      <Menu
         selectedKeys={[props.selectedKeys]}
         mode="inline"
         theme="light"
@@ -47,7 +47,7 @@ export const ServicesMenu: React.FC<IMenu> = (props: IMenu) => {
               : "iconMenu",
           }),
         }))}
-      /> */}
+      />
     </div>
   );
 };
