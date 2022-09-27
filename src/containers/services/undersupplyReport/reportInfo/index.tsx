@@ -22,6 +22,9 @@ export const UndersupplyReportContainer: React.FC = () => {
   const currentSupplier = useSelector(
     (state: IRootState) => state.user.currentSupplier
   );
+  const instruction = useSelector(
+    (state: IRootState) => state.common.instruction.undersupplyReport
+  );
   const stateCommon = useSelector((state: IRootState) => state.common);
   const [undersupplyInfo, setUndersupplyInfo] = useState(
     [] as IUndersupplyReportInfo[]
@@ -217,6 +220,7 @@ export const UndersupplyReportContainer: React.FC = () => {
         setParametersVisible={setParametersVisible}
         startDate={newStartDate}
         endDate={newEndDate}
+        instruction={instruction}
       />
       <ParamsUndersupplyReportForm
         form={form}
