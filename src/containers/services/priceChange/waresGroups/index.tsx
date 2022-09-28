@@ -33,6 +33,7 @@ export const WaresGroupsContainer: React.FC = () => {
         id: element.id,
         date: moment(element.date, moment.ISO_8601).format("DD.MM.YYYY"),
         name: element.name,
+        active: element.active
       } as IWaresGroups);
     });
     return tableContent;

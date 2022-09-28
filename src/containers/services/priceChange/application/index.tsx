@@ -297,6 +297,7 @@ export const ApplicationContainer: React.FC = () => {
                   <Form.Item name={nameNewPriceCommon(record.id, r.id)}>
                     <InputNumber
                       min="0"
+                      type="number"
                       style={{ width: "100%" }}
                       onChange={(value: string) =>
                         onInputChangePrice([

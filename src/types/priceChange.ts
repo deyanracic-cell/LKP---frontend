@@ -89,6 +89,7 @@ export interface IWaresGroupsApi {
   id: string;
   name: string;
   date: string;
+  active: boolean;
 }
 
 export interface IWaresGroups {
@@ -96,6 +97,7 @@ export interface IWaresGroups {
   id: string;
   name: string;
   date: string;
+  active: boolean;
 }
 
 export interface IWaresGroupsProps {

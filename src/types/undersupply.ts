@@ -225,6 +225,7 @@ export type PageHeaderReportSupplierFormPropsType = {
     setParametersVisible: (visible: boolean) => void
     startDate: DateType
     endDate: DateType
+    instruction: string |null
 }
 
 export type ActionsColumnsType = {
