@@ -54,7 +54,7 @@ export const UserActionContainer: React.FC<UserActionContainerPropsType> = (prop
         <UserActionForm
             actionVisible={props.actionVisible}
             actionType={props.actionType}
-            batchParameters={props.batchParameters}
+            // batchParameters={props.batchParameters}
             reasons={reasons}
             reasonId={reasonId}
             setReasonValue={setReasonValue}
@@ -64,6 +64,7 @@ export const UserActionContainer: React.FC<UserActionContainerPropsType> = (prop
             setBatchParameterValue={setBatchParameterValue}
             clearLocalState={clearLocalState}
             handleButtonClick={handleButtonClick}
+            batchParametersRequest={props.batchParametersRequest}
         />
     )
 }

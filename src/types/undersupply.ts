@@ -3,6 +3,7 @@ import { FormInstance } from 'antd'
 import { Breakpoint } from 'antd/lib/_util/responsiveObserve'
 import { ISupplier, IUser, IValue } from 'types'
 import { ICommon, IOptions } from './common'
+import { BatchParametersRequest } from 'api/undersupply/types'
 
 export interface IUndersupply {
     status: StatusType
@@ -136,7 +137,7 @@ export type TableSupplierFormPropsType = {
 
 export type UserActionContainerPropsType = {
     actionVisible: boolean
-    batchParameters: IValue[]
+    // batchParameters: IValue[]
     setActionVisible: (visible: boolean) => void
     rowProps: IUndersupplyTableItem
     handleUserAction: (
@@ -145,12 +146,13 @@ export type UserActionContainerPropsType = {
         comment: string
     ) => void
     actionType: string
+    batchParametersRequest: BatchParametersRequest
 }
 
 export type UserActionFormPropsType = {
     actionVisible: boolean
     actionType: string
-    batchParameters: IValue[]
+    // batchParameters: IValue[]
     reasons: IValue[]
     reasonId: string
     setReasonValue: (value: string) => void
@@ -164,6 +166,13 @@ export type UserActionFormPropsType = {
             | React.FormEvent<HTMLSelectElement>
             | React.MouseEvent<HTMLElement, MouseEvent>
     ) => void
+    batchParametersRequest: BatchParametersRequest
+}
+
+export interface ISelectBatchParametersPropsType  {
+    batchParameterValue: string
+    batchParametersRequest: BatchParametersRequest
+    setBatchParameterValue: (value: string) => void
 }
 
 export type ParametersTableSupplierContainerPropsType = {
@@ -355,11 +364,11 @@ export type PenaltyRegistrySupplierTableContentApiType = {
     attachments: boolean
 }
 
-export type BatchParametersApiType = {
-    quantityOfGoods: number
-    quantityOfStores: number
-    quantityOfDocuments: number
-}
+// export type BatchParametersApiType = {
+//     quantityOfGoods: number
+//     quantityOfStores: number
+//     quantityOfDocuments: number
+// }
 
 export type TypePaymentOptions = {
     id: string

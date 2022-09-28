@@ -21,3 +21,44 @@ export type ExcelUploadRequest = {
   isSupplier: boolean;
   data: string;
 };
+
+export type BatchParametersApiType = {
+    quantityOfGoods: number
+    quantityOfStores: number
+    quantityOfDocuments: number
+}
+
+export interface BatchParametersResponse extends CommonResponse {
+  data: BatchParametersApiType | undefined;
+}
+
+export type BatchParametersRequest = {
+  orderNumber: string;
+  orderDate: string;
+  productCode: string;
+  orderStatus: string;
+  receiptDate: string;
+  periodStart: string;
+  periodEnd: string;
+};
+
+
+// export interface ChangeOrderStatusResponse extends CommonResponse {
+//   data: BatchParametersApiType | undefined;
+// }
+
+export type ChangeOrderStatusRequest = {
+  feature: string;
+  supplierCode: string;
+  orderNumber: string;
+  orderDate: string;
+  storeCode: string;
+  productCode: string;
+  receiptDate: string;
+  currentOrderStatus: string;
+  periodStart: string;
+  periodEnd: string;
+  orderStatus: string;
+  reasonCode: string;
+  comment: string;
+};

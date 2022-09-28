@@ -73,18 +73,3 @@ import {
     return result;
   };
   
-  // Define a service using a base URL and expected endpoints
-  export const newApi = createApi({
-    reducerPath: "newApi",
-    baseQuery: baseQueryWithReauth,
-    endpoints: (builder) => ({
-      getSegments: builder.query<ResponseSegmentsType, string>({
-        query: (name) => `/comm/core/segments`,
-      }),
-    }),
-  });
-  
-  // Export hooks for usage in functional components, which are
-  // auto-generated based on the defined endpoints
-  export const { useLazyGetSegmentsQuery} = newApi;
-  

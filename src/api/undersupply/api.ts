@@ -1,6 +1,7 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { CommonResponse } from "api/types";
 import { baseQueryWithReauth } from "services";
-import { ExcelDownloadResponse, ExcelDownloadRequest, ExcelUploadRequest, ExcelUploadResponse } from "./types";
+import { ExcelDownloadResponse, ExcelDownloadRequest, ExcelUploadRequest, ExcelUploadResponse, BatchParametersResponse, BatchParametersRequest,  ChangeOrderStatusRequest } from "./types";
 
 export const UNDERSUPPLY_API_REDUCER_KEY = "undersupplyApi";
 export const undersupplyApi = createApi({
@@ -25,6 +26,18 @@ export const undersupplyApi = createApi({
         };
       },
     }),
+    getBatchParameters: builder.query<BatchParametersResponse, BatchParametersRequest>({
+      query: (params) => `/undersupply/operations/batch/parameters/${params.orderNumber}/${params.orderDate}/${params.productCode}/${params.orderStatus}/${params.receiptDate}/${params.periodStart}/${params.periodEnd}`,
+    }),
+    changeOrderStatus: builder.mutation<CommonResponse, ChangeOrderStatusRequest>({
+      query: (body) => {
+        return {
+          url: `/undersupply/order/status`,
+          method: "POST",
+          body: body
+        };
+      },
+    }),
     // getAccessToken: builder.query<AuthResponse, string>({
     //   query: (code) => {
     //     return {
@@ -36,3 +49,4 @@ export const undersupplyApi = createApi({
     // }),
   }),
 });
+export const { useLazyExcelDownloadQuery, useLazyExcelUploadQuery, useLazyGetBatchParametersQuery } = undersupplyApi

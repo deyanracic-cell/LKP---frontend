@@ -24,7 +24,6 @@ import {
 import { openNotification } from 'modules/common'
 import { IRootState } from 'redux/reducers/state'
 import { Services } from 'base/router'
-import { baseQueryWithReauth, newApi, useLazyGetSegmentsQuery , baseQuery} from 'services'
 const getCommon = (state: IRootState): ICommon => state.common
 
 const getAvailableStores = (payload: ISupplier) => {

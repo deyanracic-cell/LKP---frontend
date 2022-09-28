@@ -1,4 +1,5 @@
 import { notification } from 'antd'
+import { isString } from 'lodash'
 
 type CheckFetchResponseResultType = {
     error: boolean
@@ -44,6 +45,20 @@ export const checkFetchResponse = (resp: any) => {
         result.data = resp.data.data
     }
     return result
+}
+
+export const checkFetchErrorMessage = (error: any) => {
+    let errorMsg = ''
+    if (isString(error)){
+        errorMsg = error
+    }
+    else if( 'data' in error){
+        errorMsg = error.data.detail
+    }
+    else if('error' in error){
+        errorMsg = error.error
+    }
+    return errorMsg
 }
 
 export function objToQueryString(obj: any) {

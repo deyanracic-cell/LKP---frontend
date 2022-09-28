@@ -10,7 +10,6 @@ import { servicesReducer } from 'redux/reducers/services'
 import { appReducer } from './appl'
 import { scheduleReducer } from 'redux/reducers/scheduledelivery'
 import { invoicesReducer } from './invoices'
-import { newApi } from 'services'
 import { priceChangeReducer } from './priceChange'
 import { undersupplyApi } from 'api/undersupply/api'
 
@@ -26,7 +25,6 @@ const rootReducer = () =>
         services: servicesReducer,
         schedule: scheduleReducer,
         invoices: invoicesReducer,
-        newApi: newApi.reducer,
         undersupplyApi: undersupplyApi.reducer,
         priceChange: priceChangeReducer,
     })

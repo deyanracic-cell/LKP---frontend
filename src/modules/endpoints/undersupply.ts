@@ -2,7 +2,7 @@ import { API_VERSION } from './base'
 
 export const UNDERSUPPLY_TABLE_CONTENT = `${API_VERSION}/undersupply/supplier/tablecomposition`
 export const UNDERSUPPLY_REASONS = `${API_VERSION}/undersupply/reason/all`
-export const UNDERSUPPLY_BATCH_PARAMETERS = `${API_VERSION}/undersupply/operations/batch/parameters`
+// export const UNDERSUPPLY_BATCH_PARAMETERS = `${API_VERSION}/undersupply/operations/batch/parameters`
 export const UNDERSUPPLY_CHANGE_ORDER_STATUS = `${API_VERSION}/undersupply/order/status`
 // export const UNDERSUPPLY_EXCEL_UPLOAD = `${API_VERSION}/undersupply/excel/upload`
 // export const UNDERSUPPLY_EXCEL_SUPPLIER_DOWNLOAD = `${API_VERSION}/undersupply/excel/supplier`
@@ -27,19 +27,19 @@ export const UNDERSUPPLY_ENDPOINTS = {
         method: 'GET',
         parameters: [],
     },
-    [UNDERSUPPLY_BATCH_PARAMETERS]: {
-        uri: UNDERSUPPLY_BATCH_PARAMETERS,
-        method: 'GET',
-        parameters: [
-            'orderNumber',
-            'orderDate',
-            'productCode',
-            'orderStatus',
-            'receiptDate',
-            'periodStart',
-            'periodEnd',
-        ],
-    },
+    // [UNDERSUPPLY_BATCH_PARAMETERS]: {
+    //     uri: UNDERSUPPLY_BATCH_PARAMETERS,
+    //     method: 'GET',
+    //     parameters: [
+    //         'orderNumber',
+    //         'orderDate',
+    //         'productCode',
+    //         'orderStatus',
+    //         'receiptDate',
+    //         'periodStart',
+    //         'periodEnd',
+    //     ],
+    // },
     [UNDERSUPPLY_CHANGE_ORDER_STATUS]: {
         uri: UNDERSUPPLY_CHANGE_ORDER_STATUS,
         method: 'POST',

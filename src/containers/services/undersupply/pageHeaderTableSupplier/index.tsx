@@ -17,7 +17,6 @@ import {
   excelMimeTypes,
   fileToBase64,
 } from "containers/main/excel";
-import { newApi } from "services";
 import { undersupplyApi } from "api/undersupply/api";
 
 export const PageHeaderTableSupplierContainer: React.FC<
