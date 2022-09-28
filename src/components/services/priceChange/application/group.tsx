@@ -44,6 +44,7 @@ export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
                 style={{ marginRight: 0 }}
               >
                 <InputNumber
+                  type="number"
                   min="0"
                   style={{ width: "100%" }}
                   onChange={(value: string) =>

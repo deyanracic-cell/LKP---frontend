@@ -68,7 +68,7 @@ export const HeaderPriceChangeComponent: React.FC<IHeaderPriceChangeComponent> =
                 ),
             ]}
             extra={
-                <Tooltip title="Показывать неактиные прайс-листы" key="disabled">
+                <Tooltip title="Показывать неактивные прайс-листы" key="disabled">
                     <Space>
                     <Switch
                     defaultChecked={props.waresGroupDisabled} onChange={props.disabledClick} />Неактивные</Space>

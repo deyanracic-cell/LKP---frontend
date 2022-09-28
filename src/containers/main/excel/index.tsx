@@ -64,10 +64,15 @@ export const downloadExcel = (
   linkDownload: string,
   funcAfter?: () => void
 ) => {
+  if(!data){
+    openNotification('error', 'Ошибка', 'По установленным фильтрам данных для сохранения не обнаружено');
+    if (funcAfter) {
+      funcAfter();
+    }
+    return
+  }
   downloadFile(data, excelMimeTypes[1], linkDownload, funcAfter);
 };
-
-
 
 export const beforeUploadExcel = (file: any) => {
   const isExcel = excelMimeTypes.find((item: string) => item === file.type);

@@ -1,8 +1,9 @@
 import React from "react";
-import { Table } from "antd";
+import { Table, Tooltip, Typography } from "antd";
 import { noWrapTitle } from "modules/utils";
-import { IWaresGroupsProps } from "types";
+import { IWaresGroups, IWaresGroupsProps } from "types";
 
+const { Text } = Typography;
 export const WaresGroupsComponent: React.FC<IWaresGroupsProps> = (
   props: IWaresGroupsProps
 ) => {
@@ -13,6 +14,8 @@ export const WaresGroupsComponent: React.FC<IWaresGroupsProps> = (
         dataIndex: "name",
         key: "name",
         align: "left",
+        sorter: (a:IWaresGroups, b:IWaresGroups) =>  a.name.localeCompare(b.name),
+        render: (name: string, record:IWaresGroups)=> !record.active ? <Tooltip title="Неактивный прайс-лист"><Text type="danger" >{name}</Text></Tooltip>: name
       },
       {
         title: noWrapTitle("Дата"),
