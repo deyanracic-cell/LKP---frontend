@@ -157,7 +157,7 @@ export interface IWaresListsApi {
   changed?: boolean;
   name: string;
   code: string;
-  priceGroup: IValue;
+  // priceGroup: IValue;
   producer: string;
   regionsPrice: IRegionPriceWaresApi[];
 }
