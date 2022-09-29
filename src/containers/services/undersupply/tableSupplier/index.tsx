@@ -20,8 +20,15 @@ import { useFetch } from "hooks";
 import { checkFetchResponse, openNotification } from "modules/common";
 import { PageHeaderTableSupplierContainer } from "../pageHeaderTableSupplier";
 import { ParametersTableSupplierContainer } from "../parametersTableSupplier";
-import { undersupplyApi, useLazyGetBatchParametersQuery } from "api/undersupply/api";
-import { BatchParametersApiType, BatchParametersRequest, ChangeOrderStatusRequest } from "api/undersupply/types";
+import {
+  undersupplyApi,
+  useLazyGetBatchParametersQuery,
+} from "api/undersupply/api";
+import {
+  BatchParametersApiType,
+  BatchParametersRequest,
+  ChangeOrderStatusRequest,
+} from "api/undersupply/types";
 
 export const TableSupplierContainer: React.FC = () => {
   const dispatch = useDispatch();
@@ -61,9 +68,12 @@ export const TableSupplierContainer: React.FC = () => {
     null as null | IUndersupplyTableFilters
   );
   const [sortInfo, setSortInfo] = useState(null as null | any);
-  const [changeOrderStatusPerformFetch] = undersupplyApi.endpoints.changeOrderStatus.useMutation()
-  
-  const [batchParametersRequest, setBatchParametersRequest] = useState({} as BatchParametersRequest);  
+  const [changeOrderStatusPerformFetch] =
+    undersupplyApi.endpoints.changeOrderStatus.useMutation();
+
+  const [batchParametersRequest, setBatchParametersRequest] = useState(
+    {} as BatchParametersRequest
+  );
   // const {
   //   response: batchParametersResponse,
   //   performFetch: batchParametersPerformFetch,
@@ -388,10 +398,10 @@ export const TableSupplierContainer: React.FC = () => {
       orderStatus: "",
       reasonCode: "",
       comment: "",
-    } ;
+    };
   };
 
-  const changeOrderStatusDefault = async (
+  const changeOrderStatusDefault = (
     reasonId: string,
     comment: string,
     orderStatus: string
@@ -400,6 +410,8 @@ export const TableSupplierContainer: React.FC = () => {
       (el: IValue) => el.value === rowProps.store
     );
     if (store === undefined) return;
+
+    dispatch(undersupplyActions.loading(true));
 
     const requestData: ChangeOrderStatusRequest = orderStatusRequestStructure();
     requestData.orderNumber = rowProps.orderNumber;
@@ -410,11 +422,21 @@ export const TableSupplierContainer: React.FC = () => {
     requestData.reasonCode = reasonId;
     requestData.comment = comment;
 
-    dispatch(undersupplyActions.loading(true));
-    const result = await changeOrderStatusPerformFetch(requestData);
-    if(result.data.resultCode)
-    console.log('')
-    // if (result?.error?)
+    changeOrderStatusPerformFetchRequest(requestData);
+  };
+
+  const changeOrderStatusPerformFetchRequest = async (
+    requestData: ChangeOrderStatusRequest
+  ) => {
+    try {
+      await changeOrderStatusPerformFetch(requestData).unwrap();
+      changeOrderStatus();
+    } finally {
+      // catch(err:any){
+      //   вывод ошибки в мидлвере rtkQueryErrorLogger
+      // }
+      dispatch(undersupplyActions.loading(false));
+    }
   };
 
   const changeOrderStatusStores = async (
@@ -422,7 +444,7 @@ export const TableSupplierContainer: React.FC = () => {
     comment: string,
     orderStatus: string
   ) => {
-
+    dispatch(undersupplyActions.loading(true));
     const requestData: ChangeOrderStatusRequest = orderStatusRequestStructure();
     requestData.feature = "stores";
     requestData.productCode = rowProps.code;
@@ -431,9 +453,7 @@ export const TableSupplierContainer: React.FC = () => {
     requestData.reasonCode = reasonId;
     requestData.comment = comment;
 
-    dispatch(undersupplyActions.loading(true));
-    const result = await changeOrderStatusPerformFetch(requestData);
-    console.log('')
+    changeOrderStatusPerformFetchRequest(requestData);
   };
 
   const changeOrderStatusDocument = async (
@@ -446,6 +466,7 @@ export const TableSupplierContainer: React.FC = () => {
     );
     if (store === undefined) return;
 
+    dispatch(undersupplyActions.loading(true));
 
     const requestData: ChangeOrderStatusRequest = orderStatusRequestStructure();
     requestData.feature = "document";
@@ -456,9 +477,7 @@ export const TableSupplierContainer: React.FC = () => {
     requestData.reasonCode = reasonId;
     requestData.comment = comment;
 
-    dispatch(undersupplyActions.loading(true));
-    const result = await changeOrderStatusPerformFetch(requestData);
-    console.log('')
+    changeOrderStatusPerformFetchRequest(requestData);
   };
 
   const changeOrderStatusAllDocuments = async (
@@ -466,7 +485,7 @@ export const TableSupplierContainer: React.FC = () => {
     comment: string,
     orderStatus: string
   ) => {
-
+    dispatch(undersupplyActions.loading(true));
     const requestData: ChangeOrderStatusRequest = orderStatusRequestStructure();
     requestData.feature = "allDocuments";
     requestData.productCode = rowProps.code;
@@ -476,10 +495,8 @@ export const TableSupplierContainer: React.FC = () => {
     requestData.orderStatus = orderStatus;
     requestData.reasonCode = reasonId;
     requestData.comment = comment;
-
-    dispatch(undersupplyActions.loading(true));
-    const result = await changeOrderStatusPerformFetch(requestData);
-    console.log('')
+    
+    changeOrderStatusPerformFetchRequest(requestData)
   };
 
   const handleActionOnClick = (row: IUndersupplyTableItem, type: string) => {
@@ -490,8 +507,8 @@ export const TableSupplierContainer: React.FC = () => {
       orderStatus: status.id,
       receiptDate: row.receiptDatePlan,
       periodStart: period.startDate.dateString,
-      periodEnd: period.endDate.dateString
-  })
+      periodEnd: period.endDate.dateString,
+    });
     // batchParametersPerformFetch({
     //     orderNumber: row.orderNumber,
     //     orderDate: row.orderDate,

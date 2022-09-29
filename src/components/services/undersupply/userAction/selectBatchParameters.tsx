@@ -1,18 +1,12 @@
-import { Input, Button, Modal, Select, Typography, notification } from "antd";
+import React from "react";
+import { Select } from "antd";
 import { undersupplyApi } from "api/undersupply/api";
 import { BatchParametersApiType } from "api/undersupply/types";
-import { inputContainOption } from "modules/antd/utils";
 import { checkFetchErrorMessage, openNotification } from "modules/common";
-import React, { Fragment } from "react";
-import {
-  ISelectBatchParametersPropsType,
-  UserActionFormPropsType,
-} from "types";
+import { ISelectBatchParametersPropsType } from "types";
 import "./styles.css";
 
 const { Option } = Select;
-const { Title } = Typography;
-const { TextArea } = Input;
 
 function defaultBatchParameters() {
   return [
@@ -59,27 +53,28 @@ export const SelectBatchParameters: React.FC<
   );
   let content;
   if (error) {
-    openNotification(
-        'error',
-        'Ошибка',
-        checkFetchErrorMessage(error)
-    )
+    openNotification("error", "Ошибка", checkFetchErrorMessage(error));
 
     content = "";
   } else if (isLoading) {
   } else {
-    content = getBatchParameters(batchParametersResponse?.data)?.map((param) => (
-          // @ts-ignore
-          <Option key={param.id}>{param.value}</Option>
-        ))
-    
+    content = getBatchParameters(batchParametersResponse?.data)?.map(
+      (param) => (
+        // @ts-ignore
+        <Option key={param.id}>{param.value}</Option>
+      )
+    );
   }
-  return <Select
-    className="select-batchParameters"
-    placeholder="Укажите операцию"
-    value={props.batchParameterValue}
-    onChange={(value) => {
-      props.setBatchParameterValue(value);
-    }}
-  >{content}</Select>;
+  return (
+    <Select
+      className="select-batchParameters"
+      placeholder="Укажите операцию"
+      value={props.batchParameterValue}
+      onChange={(value) => {
+        props.setBatchParameterValue(value);
+      }}
+    >
+      {content}
+    </Select>
+  );
 };
