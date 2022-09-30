@@ -36,17 +36,17 @@ export const HeaderComponent: React.FC<IHeaderComponent> = (
                         }}
                     />
                 </Tooltip>,
-                // <Tooltip title="Выгрузить" key="excel">
-                //     <Button
-                //         className="button-excel"
-                //         icon={<ExcelIcon />}
-                //         ghost={true}
-                //         onClick={(e) => {
-                //             props.handleClickExcel()
-                //         }}
-                //         shape="circle"
-                //     ></Button>
-                // </Tooltip>,
+                <Tooltip title="Выгрузить" key="excel">
+                    <Button
+                        className="button-excel"
+                        icon={<ExcelIcon />}
+                        ghost={true}
+                        onClick={(e) => {
+                            props.handleClickExcel()
+                        }}
+                        shape="circle"
+                    ></Button>
+                </Tooltip>,
                 <Button
                     key="ref"
                     hidden={true}
