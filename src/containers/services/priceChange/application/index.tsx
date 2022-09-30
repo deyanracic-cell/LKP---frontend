@@ -861,22 +861,28 @@ export const ApplicationContainer: React.FC = () => {
         openNotification("error", "Ошибка", e);
       });
   };
-  const updateWaresTablePrice = useCallback(
-    (result: IWaresListsApi[]) => {
-      const data = getTableContent(result);
-      const newPrice = data.changedWaresPrice.reduce(
+  const updateWaresPrice = useCallback(
+    (changedWaresPrice: { id: string; regId: string; price: number }[], changedWaresId: string[]) => {
+      const newPrice = changedWaresPrice.reduce(
         (a, v) => ({ ...a, [nameNewPriceCommon(v.id, v.regId)]: v.price }),
         {}
       );
       form.setFieldsValue({
         ...newPrice,
       });
-      setEditPriceRows(data.changedWaresId);
+      setEditPriceRows(changedWaresId);
+    },
+    [form]
+  );
+  const updateWaresTablePrice = useCallback(
+    (result: IWaresListsApi[]) => {
+      const data = getTableContent(result);
+      updateWaresPrice(data.changedWaresPrice, data.changedWaresId)
       setTableContent(data.tableContent);
       setRegions(data.regions);
       setApprovalPositions(data.approvalPositions);
     },
-    [form, getTableContent]
+    [getTableContent, updateWaresPrice]
   );
 
   useEffect(() => {
@@ -889,7 +895,8 @@ export const ApplicationContainer: React.FC = () => {
     }
     if (checkResult.data === undefined) return;
     const result = checkResult.data as IWaresListsApi[];
-    updateWaresTablePrice(result);
+    const data = getTableContent(result);
+    updateWaresPrice(data.changedWaresPrice, data.changedWaresId)
     openNotification("success", "Готово", "Файл загружен");
     dispatch(priceChangeActions.loadingApplicationModal(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
