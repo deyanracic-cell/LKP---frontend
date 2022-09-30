@@ -3,21 +3,21 @@ import { useDispatch, useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
 import { PenaltyRegistryForm } from "components/services/undersupply/penaltyRegistry";
 import {
-  UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER,
+  // UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER,
   UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_SAVE,
   UNDERSUPPLY_PENALTY_SUPPLIER_PAYMENT_OPTIONS,
   UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_CONFIRM,
   UNDERSUPPLY_PENALTY_ATTACHMENTS_DOWNLOAD,
 } from "modules/endpoints";
 import {
-  PenaltyRegistrySupplierTableContentType,
+  // PenaltyRegistrySupplierTableContentType,
   PenaltyRegistrySupplierTableContentApiType,
   TypePaymentOptions,
   IValue,
   IPenaltyRegistryAttachmentsDownloadApi,
 } from "types";
 import { uuidv4 } from "modules/undersupply";
-import { Form } from "antd";
+import { Form, Spin } from "antd";
 import { commonActions, servicesActions } from "redux/actions";
 import moment from "moment";
 import { useFetch } from "hooks";
@@ -26,6 +26,9 @@ import { PageHeaderPenaltyRegistryContainer } from "../pageHeaderPenaltyRegistry
 import { ParametersPenaltyRegistryContainer } from "../parametersPenaltyRegistry";
 import { getScrollPaginationTable } from "modules/utils";
 import { downloadFile } from "containers/main/excel";
+import { undersupplyApi } from "api/undersupply/api";
+import { PenaltyRegistryResponse } from "api/undersupply/types";
+import { useAppDispatch } from "redux/store";
 
 const defaultPeriod = () => {
   const startYear = moment().startOf("year");
@@ -53,6 +56,7 @@ const getSupplierSolutions = () => {
 
 export const PenaltyRegistryContainer: React.FC<any> = (props) => {
   const dispatch = useDispatch();
+  const newDispatch = useAppDispatch();
   const instruction = useSelector(
     (state: IRootState) => state.common.instruction.penaltyregistry
   );
@@ -61,9 +65,9 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
     (state: IRootState) => state.services.penaltyRegistryVisible
   );
   const segments = useSelector((state: IRootState) => state.common.segments);
-  const [tableContent, setTableContent] = useState(
-    [] as PenaltyRegistrySupplierTableContentType[]
-  );
+  // const [tableContent, setTableContent] = useState(
+  //   [] as PenaltyRegistrySupplierTableContentType[]
+  // );
   const [paymentOptions, setPaymentOptions] = useState(
     [] as TypePaymentOptions[]
   );
@@ -84,10 +88,20 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
     [] as string[]
   );
 
+  // const {
+  //   response: penaltyRegistryResponse,
+  //   performFetch: penaltyRegistryPerformFetch,
+  // } = useFetch(UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER);
+
   const {
-    response: penaltyRegistryResponse,
-    performFetch: penaltyRegistryPerformFetch,
-  } = useFetch(UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER);
+    data: tableContent,
+    refetch: getPenaltyRegistry,
+    isFetching: tableLoading,
+  } = undersupplyApi.endpoints.getPenaltyRegistry.useQuery({
+    supplierCode: user.currentSupplier.id,
+    periodStart: period.startDate.dateString,
+    periodEnd: period.endDate.dateString,
+  });
   const {
     response: paymentOptionsResponse,
     performFetch: paymentOptionsPerformFetch,
@@ -107,10 +121,14 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
 
   const [form] = Form.useForm();
 
+  // useEffect(() => {
+  //   getPenaltyRegistry();
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [user.currentSupplier.id, period]);
+
   useEffect(() => {
-    getPenaltyRegistry();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user.currentSupplier.id, period]);
+    if (tableContent) fillFormInitialValues(tableContent);
+  }, [tableContent]);
 
   useEffect(() => {
     // TODO: перенести получение (помещение в редакс) сегментов во что-нибудь "общее"
@@ -127,41 +145,40 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
     if (pagePagination) {
       setPageSize(pagePagination);
     }
-    setManagerSolutionsFilter(
-      tableContent.reduce(
-        (acc, element: PenaltyRegistrySupplierTableContentType) => {
-          //@ts-ignore
-          if (acc.map[element.managerSolution])
-            // если данный город уже был
-            return acc; // ничего не делаем, возвращаем уже собранное
-          //@ts-ignore
-          acc.map[element.managerSolution] = true; // помечаем как обработанный
-          //@ts-ignore
-          acc.solutions.push(element.managerSolution); // добавляем объект в массив
-          return acc; // возвращаем собранное
-        },
-        {
-          map: {}, // здесь будут отмечаться обработанные города
-          solutions: [], // здесь конечный массив уникальных городов
-        }
-      ).solutions
-    ); // получаем конечный массив)
+    const filterSolution = tableContent?.reduce(
+      (acc, element: PenaltyRegistryResponse) => {
+        //@ts-ignore
+        if (acc.map[element.managerSolution])
+          // если данный город уже был
+          return acc; // ничего не делаем, возвращаем уже собранное
+        //@ts-ignore
+        acc.map[element.managerSolution] = true; // помечаем как обработанный
+        //@ts-ignore
+        acc.solutions.push(element.managerSolution); // добавляем объект в массив
+        return acc; // возвращаем собранное
+      },
+      {
+        map: {}, // здесь будут отмечаться обработанные города
+        solutions: [], // здесь конечный массив уникальных городов
+      }
+    ).solutions;
+    setManagerSolutionsFilter(filterSolution ? filterSolution : []); // получаем конечный массив)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tableContent]);
 
-  useEffect(() => {
-    const checkResult = checkFetchResponse(penaltyRegistryResponse);
-    if (checkResult.loading) return;
-    if (checkResult.error) {
-      setLoading(false);
-      openNotification("error", "Ошибка", checkResult.message);
-      return;
-    }
-    if (checkResult.data === undefined) return;
-    setPenaltyRegistry(checkResult.data);
-    setLoading(false);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [penaltyRegistryResponse]);
+  // useEffect(() => {
+  //   const checkResult = checkFetchResponse(penaltyRegistryResponse);
+  //   if (checkResult.loading) return;
+  //   if (checkResult.error) {
+  //     setLoading(false);
+  //     openNotification("error", "Ошибка", checkResult.message);
+  //     return;
+  //   }
+  //   if (checkResult.data === undefined) return;
+  //   setPenaltyRegistry(checkResult.data);
+  //   setLoading(false);
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [penaltyRegistryResponse]);
 
   useEffect(() => {
     const checkResult = checkFetchResponse(paymentOptionsResponse);
@@ -183,18 +200,27 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
       return;
     }
     if (checkResult.data === undefined) return;
-    const newData = [...tableContent];
-    const index = newData.findIndex(
+    const index = tableContent?.findIndex(
       (item) => changeProps.recordKey === item.key
     );
-    if (index > -1 && changeProps.value !== undefined) {
-      const item = newData[index];
-      item.supplierSolutionId = changeProps.value;
+    if (index && index > -1 && changeProps.value !== undefined) {
       const supplierSolutions = getSupplierSolutions();
-      // @ts-ignore
-      item.supplierSolution = supplierSolutions[item.supplierSolutionId];
-      newData.splice(index, 1, item);
-      setTableContent(newData);
+      newDispatch(
+        undersupplyApi.util.updateQueryData(
+          "getPenaltyRegistry",
+          {
+            supplierCode: user.currentSupplier.id,
+            periodStart: period.startDate.dateString,
+            periodEnd: period.endDate.dateString,
+          },
+          (penaltyRegistryCache) => {
+            // @ts-ignore
+            penaltyRegistryCache[index].supplierSolutionId = changeProps.value;
+            // @ts-ignore
+            penaltyRegistryCache[index].supplierSolution = supplierSolutions[changeProps.value];
+          }
+        )
+      );
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [penaltyRegistrySaveResponse]);
@@ -206,48 +232,53 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
       openNotification("error", "Ошибка", checkResult.message);
       return;
     }
-    if (checkResult.data === undefined) return;
-    const newData = [...tableContent];
-    const index = newData.findIndex(
+    if (checkResult.data === undefined) return;    
+    const index = tableContent?.findIndex(
       (item) => changeProps.recordKey === item.key
     );
-    if (index > -1) {
+    if (index && index > -1 ) {
       const supplierSolutions = getSupplierSolutions();
-      const item = newData[index];
-      item.isAvailable = false;
-      // @ts-ignore
-      item.supplierSolution = supplierSolutions[item.supplierSolutionId];
-      newData.splice(index, 1, item);
-      setTableContent(newData);
+      newDispatch(
+        undersupplyApi.util.updateQueryData(
+          "getPenaltyRegistry",
+          {
+            supplierCode: user.currentSupplier.id,
+            periodStart: period.startDate.dateString,
+            periodEnd: period.endDate.dateString,
+          },
+          (penaltyRegistryCache) => {
+            penaltyRegistryCache[index].isAvailable = false;
+            // @ts-ignore
+            penaltyRegistryCache[index].supplierSolution = supplierSolutions[penaltyRegistryCache[index].supplierSolutionId];
+          }
+        )
+      );
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [penaltyRegistryConfirmResponse]);
 
   // TODO: разрешено редактировать только со статусом "Выставлен штраф"!
-  const isEditing = (record: PenaltyRegistrySupplierTableContentType) =>
-    record.isAvailable;
+  const isEditing = (record: PenaltyRegistryResponse) => record.isAvailable;
 
-  function getPenaltyRegistry() {
-    if (user.currentSupplier.id !== "") {
-      setLoading(true);
-      penaltyRegistryPerformFetch({
-        parameters: {
-          supplierCode: user.currentSupplier.id,
-          periodStart: period.startDate.dateString,
-          periodEnd: period.endDate.dateString,
-        },
-      });
-    } else {
-      setTableContent([]);
-    }
-  }
+  // function getPenaltyRegistry() {
+  //   if (user.currentSupplier.id !== "") {
+  //     setLoading(true);
+  //     penaltyRegistryPerformFetch({
+  //       parameters: {
+  //         supplierCode: user.currentSupplier.id,
+  //         periodStart: period.startDate.dateString,
+  //         periodEnd: period.endDate.dateString,
+  //       },
+  //     });
+  //   } else {
+  //     setTableContent([]);
+  //   }
+  // }
 
-  function fillFormInitialValues(
-    result: PenaltyRegistrySupplierTableContentType[]
-  ) {
+  function fillFormInitialValues(result: PenaltyRegistryResponse[]) {
     let formInitialValues: any = {};
     if (result.length > 0) {
-      result.forEach((element: PenaltyRegistrySupplierTableContentType) => {
+      result.forEach((element: PenaltyRegistryResponse) => {
         if (element.supplierSolutionId !== "")
           formInitialValues[element.key] = element.supplierSolutionId;
       });
@@ -255,34 +286,34 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
     form.setFieldsValue(formInitialValues);
   }
 
-  const setPenaltyRegistry = (
-    data: PenaltyRegistrySupplierTableContentApiType[] | undefined
-  ) => {
-    let result: PenaltyRegistrySupplierTableContentType[] = [];
-    if (data === undefined) return;
-    data.forEach((element: PenaltyRegistrySupplierTableContentApiType) => {
-      result.push({
-        key: uuidv4(),
-        date: element.date,
-        segment: element.segment.value,
-        segmentId: element.segment.id,
-        serviceLevel: element.pureServiceLevel,
-        quantity: element.undersupplyQuantity,
-        sum: element.undersupplySum,
-        penaltyPercentage: element.penaltyPercentage,
-        penaltySum: element.penaltyAmount,
-        managerSolution: element.managerSolution.value,
-        amountToPay: element.amountToPay,
-        comment: element.comment,
-        supplierSolution: element.supplierSolution.value,
-        supplierSolutionId: element.supplierSolution.id,
-        isAvailable: element.isAvailable,
-        attachments: element.attachments,
-      });
-    });
-    setTableContent(result);
-    fillFormInitialValues(result);
-  };
+  // const setPenaltyRegistry = (
+  //   data: PenaltyRegistrySupplierTableContentApiType[] | undefined
+  // ) => {
+  //   let result: PenaltyRegistryResponse[] = [];
+  //   if (data === undefined) return;
+  //   data.forEach((element: PenaltyRegistrySupplierTableContentApiType) => {
+  //     result.push({
+  //       key: uuidv4(),
+  //       date: element.date,
+  //       segment: element.segment.value,
+  //       segmentId: element.segment.id,
+  //       serviceLevel: element.pureServiceLevel,
+  //       quantity: element.undersupplyQuantity,
+  //       sum: element.undersupplySum,
+  //       penaltyPercentage: element.penaltyPercentage,
+  //       penaltySum: element.penaltyAmount,
+  //       managerSolution: element.managerSolution.value,
+  //       amountToPay: element.amountToPay,
+  //       comment: element.comment,
+  //       supplierSolution: element.supplierSolution.value,
+  //       supplierSolutionId: element.supplierSolution.id,
+  //       isAvailable: element.isAvailable,
+  //       attachments: element.attachments,
+  //     });
+  //   });
+  //   // setTableContent(result);
+  //   fillFormInitialValues(result);
+  // };
 
   const handleSearch = (
     selectedKeys: string[],
@@ -301,7 +332,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
 
   const supplierSolutionOnChangeHandler = (
     value: string,
-    record: PenaltyRegistrySupplierTableContentType
+    record: PenaltyRegistryResponse
   ) => {
     if (value !== record.supplierSolutionId) {
       const segment: IValue | undefined = segments.find(
@@ -322,17 +353,25 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
     }
   };
 
-  const supplierSolutionOnClear = (
-    record: PenaltyRegistrySupplierTableContentType
-  ) => {
-    const newData = [...tableContent];
-    const index = newData.findIndex((item) => record.key === item.key);
-    if (index > -1) {
-      const item = newData[index];
-      item.supplierSolution = "";
-      item.supplierSolutionId = "";
-      newData.splice(index, 1, item);
-      setTableContent(newData);
+  const supplierSolutionOnClear = (record: PenaltyRegistryResponse) => {
+    const index = tableContent?.findIndex(
+      (item) => changeProps.recordKey === item.key
+    );
+    if (index && index > -1) {
+      newDispatch(
+        undersupplyApi.util.updateQueryData(
+          "getPenaltyRegistry",
+          {
+            supplierCode: user.currentSupplier.id,
+            periodStart: period.startDate.dateString,
+            periodEnd: period.endDate.dateString,
+          },
+          (penaltyRegistryCache) => {
+            penaltyRegistryCache[index].supplierSolution = "";
+            penaltyRegistryCache[index].supplierSolutionId = "";
+          }
+        )
+      );
     }
   };
 
@@ -342,7 +381,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
 
   function onConfirmHandler(
     e: React.MouseEvent<HTMLElement> | undefined,
-    record: PenaltyRegistrySupplierTableContentType
+    record: PenaltyRegistryResponse
   ) {
     const segment: IValue | undefined = segments.find(
       (el: IValue) => el.id === record.segmentId
@@ -391,7 +430,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
       downloadFile(
         i.base64,
         "",
-        `${i.name}_${user.currentSupplier.value}.${i.extension}`,
+        `${i.name}_${user.currentSupplier.value}.${i.extension}`
       )
     );
     setLoading(false);
@@ -401,38 +440,40 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
 
   return (
     <div className="div-table" style={{ height: "var(--LAYOUT_HEIGHT)" }}>
-      <PageHeaderPenaltyRegistryContainer
-        setParametersVisible={setParametersVisible}
-        refreshTableContent={getPenaltyRegistry}
-        user={user}
-        instruction={instruction}
-      />
-      <ParametersPenaltyRegistryContainer
-        parametersVisible={parametersVisible}
-        setParametersVisible={setParametersVisible}
-        period={period}
-        setPeriod={setPeriod}
-      />
-      <PenaltyRegistryForm
-        tableContent={tableContent}
-        handleSearch={handleSearch}
-        handleReset={handleReset}
-        form={form}
-        isEditing={isEditing}
-        supplierSolutionOnChangeHandler={supplierSolutionOnChangeHandler}
-        supplierSolutionOnClear={supplierSolutionOnClear}
-        penaltyRegistryVisible={penaltyRegistryVisible}
-        onCloseHandler={onCloseHandler}
-        onConfirmHandler={onConfirmHandler}
-        paymentOptions={paymentOptions}
-        period={period}
-        setPeriod={setPeriod}
-        loading={loading}
-        pageSize={pageSize}
-        setPageSize={setPageSize}
-        downloadFileClick={downloadFileClick}
-        managerSolutionsFilter={managerSolutionsFilter}
-      />
+      <Spin size="large" spinning={loading} delay={300}>
+        <PageHeaderPenaltyRegistryContainer
+          setParametersVisible={setParametersVisible}
+          refreshTableContent={getPenaltyRegistry}
+          user={user}
+          instruction={instruction}
+        />
+        <ParametersPenaltyRegistryContainer
+          parametersVisible={parametersVisible}
+          setParametersVisible={setParametersVisible}
+          period={period}
+          setPeriod={setPeriod}
+        />
+        <PenaltyRegistryForm
+          tableContent={tableContent ? tableContent : []}
+          handleSearch={handleSearch}
+          handleReset={handleReset}
+          form={form}
+          isEditing={isEditing}
+          supplierSolutionOnChangeHandler={supplierSolutionOnChangeHandler}
+          supplierSolutionOnClear={supplierSolutionOnClear}
+          penaltyRegistryVisible={penaltyRegistryVisible}
+          onCloseHandler={onCloseHandler}
+          onConfirmHandler={onConfirmHandler}
+          paymentOptions={paymentOptions}
+          period={period}
+          setPeriod={setPeriod}
+          loading={tableLoading}
+          pageSize={pageSize}
+          setPageSize={setPageSize}
+          downloadFileClick={downloadFileClick}
+          managerSolutionsFilter={managerSolutionsFilter}
+        />
+      </Spin>
     </div>
   );
 };

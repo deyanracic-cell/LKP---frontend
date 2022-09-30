@@ -52,12 +52,12 @@ export const SelectBatchParameters: React.FC<
     props.batchParametersRequest
   );
   let content;
-  if (error) {
-    openNotification("error", "Ошибка", checkFetchErrorMessage(error));
+//   if (error) {
+//     openNotification("error", "Ошибка", checkFetchErrorMessage(error));
 
-    content = "";
-  } else if (isLoading) {
-  } else {
+//     content = "";
+//   } else if (isLoading) {
+  if(batchParametersResponse) {
     content = getBatchParameters(batchParametersResponse?.data)?.map(
       (param) => (
         // @ts-ignore

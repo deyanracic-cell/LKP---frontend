@@ -3,7 +3,6 @@ import "./styles.css";
 import { Button, Form, Popconfirm, Select, Table, Tooltip } from "antd";
 import {
   PenaltyRegistryFormPropsType,
-  PenaltyRegistrySupplierTableContentType,
   TypePaymentOptions,
   IEditableCellProps,
 } from "types";
@@ -13,6 +12,7 @@ import {
   getColumnSearchProps,
   noWrapTitle,
 } from "modules/utils";
+import { PenaltyRegistryResponse } from "api/undersupply/types";
 const { Option } = Select;
 
 export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
@@ -91,8 +91,8 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
       width: 70,
       // responsive: ["sm"],
       sorter: (
-        a: PenaltyRegistrySupplierTableContentType,
-        b: PenaltyRegistrySupplierTableContentType
+        a: PenaltyRegistryResponse,
+        b: PenaltyRegistryResponse
       ) => a.serviceLevel - b.serviceLevel,
     },
     {
@@ -104,8 +104,8 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
           align: "right",
           responsive: ["xs"],
           sorter: (
-            a: PenaltyRegistrySupplierTableContentType,
-            b: PenaltyRegistrySupplierTableContentType
+            a: PenaltyRegistryResponse,
+            b: PenaltyRegistryResponse
           ) => a.quantity - b.quantity,
         },
         {
@@ -115,8 +115,8 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
           responsive: ["xs"],
           width: 100,
           sorter: (
-            a: PenaltyRegistrySupplierTableContentType,
-            b: PenaltyRegistrySupplierTableContentType
+            a: PenaltyRegistryResponse,
+            b: PenaltyRegistryResponse
           ) => a.sum - b.sum,
         },
       ],
@@ -131,8 +131,8 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
           responsive: ["xs"],
           width: 100,
           sorter: (
-            a: PenaltyRegistrySupplierTableContentType,
-            b: PenaltyRegistrySupplierTableContentType
+            a: PenaltyRegistryResponse,
+            b: PenaltyRegistryResponse
           ) => a.penaltyPercentage - b.penaltyPercentage,
         },
         {
@@ -142,8 +142,8 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
           responsive: ["xs"],
           width: 100,
           sorter: (
-            a: PenaltyRegistrySupplierTableContentType,
-            b: PenaltyRegistrySupplierTableContentType
+            a: PenaltyRegistryResponse,
+            b: PenaltyRegistryResponse
           ) => a.penaltySum - b.penaltySum,
         },
       ],
@@ -163,7 +163,7 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
             filterSearch(input, record),
           onFilter: (
             value: string,
-            record: PenaltyRegistrySupplierTableContentType
+            record: PenaltyRegistryResponse
           ) => record.managerSolution === value,
         },
         {
@@ -174,7 +174,7 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
           width: 100,
           render: (
             amountToPay: number,
-            record: PenaltyRegistrySupplierTableContentType
+            record: PenaltyRegistryResponse
           ) => {
             return record.attachments ? (
               <Button
@@ -193,8 +193,8 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
             );
           },
           sorter: (
-            a: PenaltyRegistrySupplierTableContentType,
-            b: PenaltyRegistrySupplierTableContentType
+            a: PenaltyRegistryResponse,
+            b: PenaltyRegistryResponse
           ) => a.amountToPay - b.amountToPay,
         },
         {
@@ -216,7 +216,7 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
           editable: true,
           responsive: ["sm"],
           render: (supplierSolution: string) => supplierSolution,
-          onCell: (record: PenaltyRegistrySupplierTableContentType) => ({
+          onCell: (record: PenaltyRegistryResponse) => ({
             record,
             inputType: "text",
             // dataIndex: col.dataIndex,
@@ -229,14 +229,14 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
           dataIndex: "action",
           align: "left",
           //render: () => <a>Оформить</a>,
-          render: (_: any, record: PenaltyRegistrySupplierTableContentType) =>
+          render: (_: any, record: PenaltyRegistryResponse) =>
             getSupplierAction(record),
         },
       ],
     },
   ];
 
-  function getSupplierAction(record: PenaltyRegistrySupplierTableContentType) {
+  function getSupplierAction(record: PenaltyRegistryResponse) {
     if (
       record.isAvailable &&
       record.supplierSolution !== undefined &&

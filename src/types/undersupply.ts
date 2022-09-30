@@ -3,7 +3,7 @@ import { FormInstance } from 'antd'
 import { Breakpoint } from 'antd/lib/_util/responsiveObserve'
 import { ISupplier, IUser, IValue } from 'types'
 import { ICommon, IOptions } from './common'
-import { BatchParametersRequest } from 'api/undersupply/types'
+import { BatchParametersRequest, PenaltyRegistryResponse } from 'api/undersupply/types'
 
 export interface IUndersupply {
     status: StatusType
@@ -256,9 +256,9 @@ export type MenuPenaltyRegistryContainerPropsType = {
 export type PenaltyRegistryFormPropsType = {
     onConfirmHandler: (
         e: React.MouseEvent<HTMLElement> | undefined,
-        record: PenaltyRegistrySupplierTableContentType
+        record: PenaltyRegistryResponse
     ) => void
-    tableContent: PenaltyRegistrySupplierTableContentType[]
+    tableContent: PenaltyRegistryResponse[]
     handleSearch: (
         selectedKeys: string[],
         confirm: () => void,
@@ -266,13 +266,13 @@ export type PenaltyRegistryFormPropsType = {
     ) => void
     handleReset: (clearFilters: () => void) => void
     form: FormInstance<any>
-    isEditing: (record: PenaltyRegistrySupplierTableContentType) => void
+    isEditing: (record: PenaltyRegistryResponse) => void
     supplierSolutionOnChangeHandler: (
         value: string,
-        record: PenaltyRegistrySupplierTableContentType
+        record: PenaltyRegistryResponse
     ) => void
     supplierSolutionOnClear: (
-        record: PenaltyRegistrySupplierTableContentType
+        record: PenaltyRegistryResponse
     ) => void
     penaltyRegistryVisible: boolean
     onCloseHandler: () => void
@@ -313,39 +313,20 @@ export interface IEditableCellProps extends React.HTMLAttributes<HTMLElement> {
     dataIndex: string
     title: any
     inputType: 'text'
-    record: PenaltyRegistrySupplierTableContentType
+    record: PenaltyRegistryResponse
     index: number
     children: React.ReactNode
 }
 
 export type PenaltyInfoFormPropsType = {
-    penaltyInfo: {
-        reportingDate: string
-        undersupplyAmount: string
-        fineAmount: string
-        pureServiceLevel: string
-    }
-    loading: boolean
+    // penaltyInfo: {
+    //     reportingDate: string
+    //     undersupplyAmount: string
+    //     fineAmount: string
+    //     pureServiceLevel: string
+    // }
+    // loading: boolean
     user: IUser
-}
-
-export type PenaltyRegistrySupplierTableContentType = {
-    key: string
-    date: string
-    segment: string
-    segmentId: string
-    serviceLevel: number
-    quantity: number
-    sum: number
-    penaltyPercentage: number
-    penaltySum: number
-    managerSolution: string
-    amountToPay: number
-    comment: string
-    supplierSolution: string
-    supplierSolutionId: string
-    isAvailable: boolean
-    attachments: boolean
 }
 
 export type PenaltyRegistrySupplierTableContentApiType = {

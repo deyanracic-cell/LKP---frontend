@@ -60,7 +60,7 @@ export const downloadFile = (
 };
 
 export const downloadExcel = (
-  data: string,
+  data: string | undefined,
   linkDownload: string,
   funcAfter?: () => void
 ) => {

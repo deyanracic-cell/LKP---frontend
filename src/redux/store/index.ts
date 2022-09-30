@@ -4,6 +4,7 @@ import rootSaga from 'redux/sagas'
 import { configureStore, isFulfilled, isRejectedWithValue, Middleware, MiddlewareAPI } from "@reduxjs/toolkit"
 import { undersupplyApi } from 'api/undersupply/api'
 import { checkFetchErrorMessage, openNotification } from 'modules/common'
+import { useDispatch } from 'react-redux'
 
 export type InferActionsTypes<T> = T extends { [keys: string]: (...args: any[]) => infer U } ? U : never
 
@@ -29,5 +30,9 @@ const store = configureStore({
   })
 
 sagaMiddleware.run(rootSaga)
+
+export type AppDispatch = typeof store.dispatch
+export const useAppDispatch: () => AppDispatch = useDispatch // Export a hook that can be reused to resolve types
+
 
 export default store
