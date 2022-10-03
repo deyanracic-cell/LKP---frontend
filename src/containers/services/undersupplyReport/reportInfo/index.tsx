@@ -108,10 +108,6 @@ export const UndersupplyReportContainer: React.FC = () => {
 
   const setDefaultParameters = () => {
     form.setFieldsValue({
-      // period: [
-      //     defaultStartDate.moment,
-      //     defaultEndDate.moment,
-      // ],
       formats: stateCommon.availableFormats.map((param) => param.id),
       cities: stateCommon.availableCities.map((param) => param.id),
       stores: stateCommon.availableStores.map((param) => param.id),

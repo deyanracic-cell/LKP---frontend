@@ -215,10 +215,11 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
       id="undersupply-table"
       // @ts-ignore
       columns={columns}
-      dataSource={props.tableContent.orders}
+      dataSource={props.tableContent}
       bordered
       size="small"
       onChange={props.handleChange}
+      loading={props.loading}
       pagination={{
         current: props.currentPage,
         position: ["bottomRight"],

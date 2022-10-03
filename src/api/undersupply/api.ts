@@ -24,6 +24,11 @@ import {
   UndersupplyReportRequest,
   IUndersupplyReportInfoApi,
   UndersupplyReportResponse,
+  UndersupplyTableRequest,
+  IUndersupplyTableContentApi,
+  IUndersupplyTableResponse,
+  IUndersupplyTableItemApi,
+  ReasonsResponse,
   // PenaltyRegistryResponse,
 } from "./types";
 
@@ -32,6 +37,54 @@ export const undersupplyApi = createApi({
   reducerPath: UNDERSUPPLY_API_REDUCER_KEY,
   baseQuery: baseQueryWithReauth,
   endpoints: (builder) => ({
+    getUndersupplyTable: builder.query<
+      IUndersupplyTableResponse,
+      UndersupplyTableRequest
+    >({
+      query: (params) => {
+        return {
+          url: `/undersupply/supplier/tablecomposition/${params.supplierCode}/${params.orderStatus}/${params.dateFrom}/${params.dateTo}`,
+          params: {
+            ...(params.limit ? { limit: params.limit } : {}),
+            ...(params.offset ? { offset: params.offset } : {}),
+            ...(params.sort ? { sort: params.sort } : {}),
+            ...(params.stores ? { stores: params.stores } : {}),
+            ...(params.orderNumber ? { orderNumber: params.orderNumber } : {}),
+            ...(params.ttnNumber ? { ttnNumber: params.ttnNumber } : {}),
+            ...(params.code ? { code: params.code } : {}),
+            ...(params.name ? { name: params.name } : {}),
+            ...(params.producers ? { producers: params.producers } : {}),
+          },
+          method: "GET",
+        };
+      },
+      transformResponse: (response: { data: IUndersupplyTableContentApi }) => {
+        let tableContent: IUndersupplyTableResponse = {
+          orders: [],
+          totalCount: response.data.totalCount,
+        };
+        response.data.orders.forEach((element: IUndersupplyTableItemApi) => {
+          tableContent.orders.push({
+            key: uuidv4(),
+            orderDate: element.supplierOrder.value,
+            orderNumber: element.supplierOrder.id,
+            store: element.store.value,
+            ttnNumber: element.numberTtn,
+            receiptDatePlan: moment(
+              element.receiptDate,
+              moment.ISO_8601
+            ).format("DD.MM.YYYY"),
+            receiptDateFact: element.documentDate,
+            name: element.nomenclature.value,
+            code: element.nomenclature.id,
+            producer: element.producer.value,
+            quantity: element.quantity,
+            sum: element.sum,
+          });
+        });
+        return tableContent;
+      },
+    }),
     excelDownload: builder.query<ExcelDownloadResponse, ExcelDownloadRequest>({
       query: (params) => {
         return {
@@ -145,7 +198,7 @@ export const undersupplyApi = createApi({
       },
     }),
     getUndersupplyReport: builder.query<
-    UndersupplyReportResponse[],
+      UndersupplyReportResponse[],
       UndersupplyReportRequest
     >({
       query: (params) => {
@@ -156,67 +209,75 @@ export const undersupplyApi = createApi({
             dateTo: params.dateTo,
             stores: params.stores,
             producers: params.producers,
-            segments: params.segments
+            segments: params.segments,
           },
           method: "GET",
         };
       },
-      transformResponse: (response: {
-        data: IUndersupplyReportInfoApi[];
-      }) => {
+      transformResponse: (response: { data: IUndersupplyReportInfoApi[] }) => {
         const data: UndersupplyReportResponse[] = response.data.map(
-          (i: IUndersupplyReportInfoApi) => ({
-            store: i.store,
-            item: i.item,
-            quantityOrdered: i.quantityOrdered,
-            sumOrdered: i.sumOrdered,
-            quantityBrought: i.quantityBrought,
-            sumBrought: i.sumBrought,
-            quantityUnderdelivery: i.quantityUnderdelivery,
-            sumUnderdelivery: i.sumUnderdelivery,
-            segment: i.segment,
-            family: i.family,
-            category: i.category,
-            itemCode: i.itemCode,
-            vendorCode: i.vendorCode,
-            producer: i.producer,
-            orderNumber: i.orderNumber,
-            orderDate: i.orderDate
-              ? moment(i.orderDate, moment.ISO_8601).format("DD.MM.YYYY")
-              : "",
-            receiptDate: i.receiptDate
-              ? moment(i.receiptDate, moment.ISO_8601).format("DD.MM.YYYY")
-              : "",
-            documentDate: i.documentDate,
-            numberTtn: i.numberTtn,
-            city: i.city,
-            format: i.format,
-            promoType: i.promoType,
-            promoPeriodPurchase: i.promoType
-              ? moment(i.promoStartDatePurchase, moment.ISO_8601).format(
-                  "DD.MM.YYYY"
-                ) +
-                "-" +
-                moment(i.promoEndDatePurchase, moment.ISO_8601).format(
-                  "DD.MM.YYYY"
-                )
-              : "",
-            promoPeriod: i.promoType
-              ? moment(i.promoStartDate, moment.ISO_8601).format("DD.MM.YYYY") +
-                "-" +
-                moment(i.promoEndDate, moment.ISO_8601).format("DD.MM.YYYY")
-              : "",
-            providerUnderdeliveryQuantity: i.providerUnderdeliveryQuantity,
-            providerUnderdeliverySum: i.providerUnderdeliverySum,
-            customerUnderdeliveryQuantity: i.customerUnderdeliveryQuantity,
-            customerUnderdeliverySum: i.customerUnderdeliverySum,
-            reasonUnderdelivery: i.reasonUnderdelivery,
-            serviceLevelQuantity: i.serviceLevelQuantity,
-            serviceLevelSum: i.serviceLevelSum,
-          } as UndersupplyReportResponse)
+          (i: IUndersupplyReportInfoApi) =>
+            ({
+              store: i.store,
+              item: i.item,
+              quantityOrdered: i.quantityOrdered,
+              sumOrdered: i.sumOrdered,
+              quantityBrought: i.quantityBrought,
+              sumBrought: i.sumBrought,
+              quantityUnderdelivery: i.quantityUnderdelivery,
+              sumUnderdelivery: i.sumUnderdelivery,
+              segment: i.segment,
+              family: i.family,
+              category: i.category,
+              itemCode: i.itemCode,
+              vendorCode: i.vendorCode,
+              producer: i.producer,
+              orderNumber: i.orderNumber,
+              orderDate: i.orderDate
+                ? moment(i.orderDate, moment.ISO_8601).format("DD.MM.YYYY")
+                : "",
+              receiptDate: i.receiptDate
+                ? moment(i.receiptDate, moment.ISO_8601).format("DD.MM.YYYY")
+                : "",
+              documentDate: i.documentDate,
+              numberTtn: i.numberTtn,
+              city: i.city,
+              format: i.format,
+              promoType: i.promoType,
+              promoPeriodPurchase: i.promoType
+                ? moment(i.promoStartDatePurchase, moment.ISO_8601).format(
+                    "DD.MM.YYYY"
+                  ) +
+                  "-" +
+                  moment(i.promoEndDatePurchase, moment.ISO_8601).format(
+                    "DD.MM.YYYY"
+                  )
+                : "",
+              promoPeriod: i.promoType
+                ? moment(i.promoStartDate, moment.ISO_8601).format(
+                    "DD.MM.YYYY"
+                  ) +
+                  "-" +
+                  moment(i.promoEndDate, moment.ISO_8601).format("DD.MM.YYYY")
+                : "",
+              providerUnderdeliveryQuantity: i.providerUnderdeliveryQuantity,
+              providerUnderdeliverySum: i.providerUnderdeliverySum,
+              customerUnderdeliveryQuantity: i.customerUnderdeliveryQuantity,
+              customerUnderdeliverySum: i.customerUnderdeliverySum,
+              reasonUnderdelivery: i.reasonUnderdelivery,
+              serviceLevelQuantity: i.serviceLevelQuantity,
+              serviceLevelSum: i.serviceLevelSum,
+            } as UndersupplyReportResponse)
         );
         return data;
       },
+    }),    
+    getReasonsUndersupply: builder.query<
+      ReasonsResponse,
+      void
+    >({
+      query: () =>
+        `/undersupply/reason/all`,
     }),
     // getAccessToken: builder.query<AuthResponse, string>({
     //   query: (code) => {

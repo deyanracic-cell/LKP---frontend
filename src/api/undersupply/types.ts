@@ -1,6 +1,64 @@
 import { CommonResponse } from "api/types";
 import { IValue } from "types";
 
+export interface IUndersupplyTableItemApi {
+  store: IValue
+  receiptDate: string
+  supplierOrder: IValue
+  nomenclature: IValue
+  producer: IValue
+  quantity: number
+  sum: number
+  reason: string
+  managerСomment: string
+  numberTtn: string
+  documentDate: string
+  barcode: string
+}
+
+export interface IUndersupplyTableContentApi {
+  totalCount: number
+  orders: IUndersupplyTableItemApi[]
+}
+
+
+export type IUndersupplyTableItem = {
+  key: string
+  orderDate: string
+  orderNumber: string
+  store: string
+  ttnNumber: string
+  receiptDatePlan: string
+  receiptDateFact: string
+  name: string
+  code: string
+  producer: string
+  quantity: number
+  sum: number
+}
+export interface IUndersupplyTableResponse {
+  totalCount: number
+  orders: IUndersupplyTableItem[]
+}
+
+
+export type UndersupplyTableRequest = {
+  supplierCode: string
+  orderStatus: string
+  dateFrom: string
+  dateTo: string
+  offset?: string | null
+  limit?: string | null
+  sort?: string | null
+  stores?: string | null
+  producers?: string | null
+  // status?: string | null
+  orderNumber?: string | null
+  ttnNumber?: string | null
+  code?: string | null
+  name?: string | null
+};
+
 export interface ExcelDownloadResponse extends CommonResponse {
   data: string;
 }
@@ -144,6 +202,11 @@ export type IPenaltyRegistryAttachmentsDownloadApi = {
 
 export interface AttacmentsPenaltyRegistryDownloadResponse extends CommonResponse {
   data: IPenaltyRegistryAttachmentsDownloadApi[];
+}
+
+
+export interface ReasonsResponse extends CommonResponse {
+  data: IValue[];
 }
 
 export type UndersupplyReportRequest = {

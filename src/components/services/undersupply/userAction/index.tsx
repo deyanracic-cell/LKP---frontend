@@ -3,6 +3,7 @@ import { inputContainOption } from "modules/antd/utils";
 import React from "react";
 import { UserActionFormPropsType } from "types";
 import { SelectBatchParameters } from "./selectBatchParameters";
+import { SelectReasons } from "./selectReasons";
 import "./styles.css";
 
 const { Option } = Select;
@@ -64,7 +65,11 @@ export const UserActionForm: React.FC<UserActionFormPropsType> = (props) => {
         onCancel={props.handleButtonClick}
       >
         <Title level={5}>Причина недопоставки</Title>
-        <Select
+        <SelectReasons
+          reasonId={props.reasonId}
+          setReasonValue={props.setReasonValue}
+        />
+        {/* <Select
           className="select-reason"
           showSearch
           placeholder="Укажите причину"
@@ -86,7 +91,7 @@ export const UserActionForm: React.FC<UserActionFormPropsType> = (props) => {
               {reason.value}
             </Option>
           ))}
-        </Select>
+        </Select> */}
         <p />
         <Title level={5}>Комментарий</Title>
         <TextArea

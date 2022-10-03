@@ -1,4 +1,4 @@
-import React, { useCallback} from "react";
+import React, { useCallback } from "react";
 import { PageHeaderTableSupplierForm } from "components/services/undersupply/pageHeaderTableSupplier";
 import {
   PageHeaderTableSupplierContainerPropsType,
@@ -20,7 +20,6 @@ export const PageHeaderTableSupplierContainer: React.FC<
   const dispatch = useDispatch();
   const [excelDownloadPerformFetch] =
     undersupplyApi.endpoints.excelDownload.useLazyQuery();
-  // const [excelUploadPerformFetch, { isLoading, isError, data, error }] =
   const [excelUploadPerformFetch] =
     undersupplyApi.endpoints.excelUpload.useLazyQuery();
 

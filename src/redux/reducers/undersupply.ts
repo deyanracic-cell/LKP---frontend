@@ -1,15 +1,12 @@
 import {
     IUndersupply,
-    ReasonsType,
     StatusType,
     DateType,
-    IUndersupplyTableContent,
 } from 'types'
 
 import { UndersupplyActionsType, UNDERSUPPLY_ACTIONS } from 'redux/actions'
 
 const initialState: IUndersupply = {
-    // currentSupplier: { id: '', value: '' } as ISupplier,
     status: {
         id: "undersupply",
         value: "Недопоставка"} as StatusType,
@@ -23,8 +20,6 @@ const initialState: IUndersupply = {
             dateString: '01.01.0001',
         } as DateType,
     },
-    tableContent: {} as IUndersupplyTableContent,
-    reasons: [] as ReasonsType,
     loading: false,
 }
 
@@ -35,16 +30,6 @@ export const undersupplyReducer = (
     action: UndersupplyActionsType
 ): InitialStateType => {
     switch (action.type) {
-        case UNDERSUPPLY_ACTIONS.LOAD_TABLE_CONTENT:
-            return {
-                ...state,
-                tableContent: action.payload,
-            }
-        case UNDERSUPPLY_ACTIONS.LOAD_REASONS:
-            return {
-                ...state,
-                reasons: action.payload,
-            }
         case UNDERSUPPLY_ACTIONS.SET_STATUS:
             return {
                 ...state,

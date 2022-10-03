@@ -46,7 +46,7 @@ export const SelectBatchParameters: React.FC<
   const { data: batchParametersResponse } =
     undersupplyApi.endpoints.getBatchParameters.useQuery(
       props.batchParametersRequest
-    )
+    );
   let content;
   if (batchParametersResponse) {
     content = getBatchParameters(batchParametersResponse?.data)?.map(

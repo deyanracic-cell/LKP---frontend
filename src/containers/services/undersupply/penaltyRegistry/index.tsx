@@ -2,9 +2,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
 import { PenaltyRegistryForm } from "components/services/undersupply/penaltyRegistry";
-import {
-  IValue,
-} from "types";
+import { IValue } from "types";
 import { Form, Spin } from "antd";
 import { commonActions, servicesActions } from "redux/actions";
 import moment from "moment";
@@ -123,7 +121,6 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
     setManagerSolutionsFilter(filterSolution ? filterSolution : []); // получаем конечный массив)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tableContent]);
-
 
   // TODO: разрешено редактировать только со статусом "Выставлен штраф"!
   const isEditing = (record: PenaltyRegistryResponse) => record.isAvailable;
