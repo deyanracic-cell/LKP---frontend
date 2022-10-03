@@ -8,11 +8,11 @@ export const UNDERSUPPLY_REASONS = `${API_VERSION}/undersupply/reason/all`
 // export const UNDERSUPPLY_EXCEL_SUPPLIER_DOWNLOAD = `${API_VERSION}/undersupply/excel/supplier`
 // export const UNDERSUPPLY_PENALTY_INFORMATION_SUPPLIER = `${API_VERSION}/undersupply/penalty/information/supplier`
 // export const UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER = `${API_VERSION}/undersupply/penalty/registry/supplier`
-export const UNDERSUPPLY_PENALTY_SUPPLIER_PAYMENT_OPTIONS = `${API_VERSION}/undersupply/penalty/supplier/paymentoptions`
-export const UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_SAVE = `${API_VERSION}/undersupply/penalty/registry/supplier/save`
-export const UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_CONFIRM = `${API_VERSION}/undersupply/penalty/registry/supplier/confirm`
-export const UNDERSUPPLY_REPORT = `${API_VERSION}/undersupply/reports/actual_service_level`
-export const UNDERSUPPLY_PENALTY_ATTACHMENTS_DOWNLOAD = `${API_VERSION}/undersupply/penalty/registry/attachments`
+// export const UNDERSUPPLY_PENALTY_SUPPLIER_PAYMENT_OPTIONS = `${API_VERSION}/undersupply/penalty/supplier/paymentoptions`
+// export const UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_SAVE = `${API_VERSION}/undersupply/penalty/registry/supplier/save`
+// export const UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_CONFIRM = `${API_VERSION}/undersupply/penalty/registry/supplier/confirm`
+// export const UNDERSUPPLY_REPORT = `${API_VERSION}/undersupply/reports/actual_service_level`
+// export const UNDERSUPPLY_PENALTY_ATTACHMENTS_DOWNLOAD = `${API_VERSION}/undersupply/penalty/registry/attachments`
 
 export const UNDERSUPPLY_ENDPOINTS = {
     //---------------------------------------------------------
@@ -72,37 +72,37 @@ export const UNDERSUPPLY_ENDPOINTS = {
     //     method: 'GET',
     //     parameters: ['supplierCode', 'periodStart', 'periodEnd'],
     // },
-    [UNDERSUPPLY_PENALTY_SUPPLIER_PAYMENT_OPTIONS]: {
-        uri: UNDERSUPPLY_PENALTY_SUPPLIER_PAYMENT_OPTIONS,
-        method: 'GET',
-        parameters: [],
-    },
-    [UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_SAVE]: {
-        uri: UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_SAVE,
-        method: 'POST',
-        parameters: [],
-    },
-    [UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_CONFIRM]: {
-        uri: UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_CONFIRM,
-        method: 'POST',
-        parameters: [],
-    },
+    // [UNDERSUPPLY_PENALTY_SUPPLIER_PAYMENT_OPTIONS]: {
+    //     uri: UNDERSUPPLY_PENALTY_SUPPLIER_PAYMENT_OPTIONS,
+    //     method: 'GET',
+    //     parameters: [],
+    // },
+    // [UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_SAVE]: {
+    //     uri: UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_SAVE,
+    //     method: 'POST',
+    //     parameters: [],
+    // },
+    // [UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_CONFIRM]: {
+    //     uri: UNDERSUPPLY_PENALTY_REGISTRY_SUPPLIER_CONFIRM,
+    //     method: 'POST',
+    //     parameters: [],
+    // },
 
     //---------------------------------------------------------
     //REPORT
-    [UNDERSUPPLY_REPORT]: {
-        uri: UNDERSUPPLY_REPORT,
-        method: 'GET',
-        parameters: ['supplierCode'],
-        query: ['dateFrom', 'dateTo', 'stores', 'producers', 'segments'],
-    },
-    [UNDERSUPPLY_PENALTY_ATTACHMENTS_DOWNLOAD]: {
-        uri: UNDERSUPPLY_PENALTY_ATTACHMENTS_DOWNLOAD,
-        method: 'GET',
-        parameters: [
-            'supplierCode',
-            'date',
-            'segmentCode'
-        ],
-    },
+    // [UNDERSUPPLY_REPORT]: {
+    //     uri: UNDERSUPPLY_REPORT,
+    //     method: 'GET',
+    //     parameters: ['supplierCode'],
+    //     query: ['dateFrom', 'dateTo', 'stores', 'producers', 'segments'],
+    // },
+    // [UNDERSUPPLY_PENALTY_ATTACHMENTS_DOWNLOAD]: {
+    //     uri: UNDERSUPPLY_PENALTY_ATTACHMENTS_DOWNLOAD,
+    //     method: 'GET',
+    //     parameters: [
+    //         'supplierCode',
+    //         'date',
+    //         'segmentCode'
+    //     ],
+    // },
 }

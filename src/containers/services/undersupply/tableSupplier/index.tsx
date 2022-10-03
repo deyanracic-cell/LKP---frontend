@@ -173,12 +173,12 @@ export const TableSupplierContainer: React.FC = () => {
     // TODO: перенести получение (помещение в редакс) магазинов во что-нибудь "общее"
     dispatch(commonActions.getStores());
     dispatch(undersupplyActions.getReasons());
-    dispatch(
-      undersupplyActions.changeStatus({
-        id: "undersupply",
-        value: "Недопоставка",
-      })
-    );
+    // dispatch(
+      // undersupplyActions.changeStatus({
+      //   id: "undersupply",
+      //   value: "Недопоставка",
+      // })
+    // );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -264,38 +264,7 @@ export const TableSupplierContainer: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [status.id, tableContent]); // status.id
 
-  // useEffect(() => {
-  //   if (!batchParametersResponse || batchParametersResponse?.data === undefined) return;
-  //   if (batchParametersResponse.resultCode === 1) {
-  //     openNotification("error", "Ошибка", batchParametersResponse.messages[0]);
-  //     return;
-  //   }
-  //   getBatchParameters(batchParametersResponse?.data);
-  //   // eslint-disable-next-line react-hooks/exhaustive-deps
-  // }, [batchParametersResponse]);
-
-  // useEffect(() => {
-  //   const checkResult = checkFetchResponse(changeOrderStatusResponse);
-  //   if (checkResult.loading) return;
-  //   if (checkResult.error) {
-  //     dispatch(undersupplyActions.loading(false));
-  //     openNotification("error", "Ошибка", checkResult.message);
-  //     return;
-  //   }
-  //   if (checkResult.data === undefined) return;
-  //   changeOrderStatus();
-  //   // dispatch(undersupplyActions.loading(false))
-  //   // eslint-disable-next-line react-hooks/exhaustive-deps
-  // }, [changeOrderStatusResponse]);
-
-  // function defaultBatchParameters() {
-  //   return [
-  //     {
-  //       id: "default",
-  //       value: "текущей строки",
-  //     },
-  //   ];
-  // }
+  
 
   const changeOrderStatus = useCallback(() => {
     const params = {
@@ -319,29 +288,6 @@ export const TableSupplierContainer: React.FC = () => {
     sortInfo,
   ]);
 
-  // const getBatchParameters = (data: BatchParametersApiType | undefined) => {
-  //   let batchParameters = defaultBatchParameters();
-  //   if (data === undefined) return;
-  //   if (data.quantityOfGoods > 1) {
-  //     batchParameters.push({
-  //       id: "document",
-  //       value: "всех товаров текущего заказа",
-  //     });
-  //   }
-  //   if (data.quantityOfStores > 1) {
-  //     batchParameters.push({
-  //       id: "stores",
-  //       value: "всех магазинов на дату заказа",
-  //     });
-  //   }
-  //   if (data.quantityOfDocuments > 1) {
-  //     batchParameters.push({
-  //       id: "allDocuments",
-  //       value: "текущего товара во всех заказах",
-  //     });
-  //   }
-  //   setActionBatchParameters(batchParameters);
-  // };
 
   const getOrderStatus = () => {
     switch (actionType) {
@@ -361,7 +307,6 @@ export const TableSupplierContainer: React.FC = () => {
     reason: string,
     comment: string
   ) => {
-    // setBatchParameter(bParameter);
     const orderStatus = getOrderStatus();
     switch (bParameter) {
       case "default":
@@ -505,15 +450,6 @@ export const TableSupplierContainer: React.FC = () => {
       periodStart: period.startDate.dateString,
       periodEnd: period.endDate.dateString,
     });
-    // batchParametersPerformFetch({
-    //     orderNumber: row.orderNumber,
-    //     orderDate: row.orderDate,
-    //     productCode: row.code,
-    //     orderStatus: status.id,
-    //     receiptDate: row.receiptDatePlan,
-    //     periodStart: period.startDate.dateString,
-    //     periodEnd: period.endDate.dateString
-    // });
     setActionType(type);
     setActionVisible(true);
     setRowProps(row);

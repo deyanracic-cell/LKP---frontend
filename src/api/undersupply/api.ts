@@ -1,6 +1,7 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import { CommonResponse } from "api/types";
 import { uuidv4 } from "modules/undersupply";
+import moment from "moment";
 import { baseQueryWithReauth } from "services";
 import { PenaltyRegistrySupplierTableContentApiType } from "types";
 import {
@@ -15,6 +16,14 @@ import {
   PenaltyInfoResponse,
   PenaltyRegistryRequest,
   PenaltyRegistryResponse,
+  PaymentOptionsResponse,
+  PenaltyRegistrySaveRequest,
+  PenaltyRegistryConfirmRequest,
+  AttacmentsPenaltyRegistryDownloadRequest,
+  AttacmentsPenaltyRegistryDownloadResponse,
+  UndersupplyReportRequest,
+  IUndersupplyReportInfoApi,
+  UndersupplyReportResponse,
   // PenaltyRegistryResponse,
 } from "./types";
 
@@ -73,27 +82,139 @@ export const undersupplyApi = createApi({
       transformResponse: (response: {
         data: PenaltyRegistrySupplierTableContentApiType[];
       }) => {
-        const data: PenaltyRegistryResponse[] =
-          response.data.map(
-            (element: PenaltyRegistrySupplierTableContentApiType) => ({
-              key: uuidv4(),
-              date: element.date,
-              segment: element.segment.value,
-              segmentId: element.segment.id,
-              serviceLevel: element.pureServiceLevel,
-              quantity: element.undersupplyQuantity,
-              sum: element.undersupplySum,
-              penaltyPercentage: element.penaltyPercentage,
-              penaltySum: element.penaltyAmount,
-              managerSolution: element.managerSolution.value,
-              amountToPay: element.amountToPay,
-              comment: element.comment,
-              supplierSolution: element.supplierSolution.value,
-              supplierSolutionId: element.supplierSolution.id,
-              isAvailable: element.isAvailable,
-              attachments: element.attachments,
-            })
-          );
+        const data: PenaltyRegistryResponse[] = response.data.map(
+          (element: PenaltyRegistrySupplierTableContentApiType) => ({
+            key: uuidv4(),
+            date: element.date,
+            segment: element.segment.value,
+            segmentId: element.segment.id,
+            serviceLevel: element.pureServiceLevel,
+            quantity: element.undersupplyQuantity,
+            sum: element.undersupplySum,
+            penaltyPercentage: element.penaltyPercentage,
+            penaltySum: element.penaltyAmount,
+            managerSolution: element.managerSolution.value,
+            amountToPay: element.amountToPay,
+            comment: element.comment,
+            supplierSolution: element.supplierSolution.value,
+            supplierSolutionId: element.supplierSolution.id,
+            isAvailable: element.isAvailable,
+            attachments: element.attachments,
+          })
+        );
+        return data;
+      },
+    }),
+    getPaymentsOptions: builder.query<PaymentOptionsResponse, void>({
+      query: () => `/undersupply/penalty/supplier/paymentoptions`,
+    }),
+    savePenaltyRegistry: builder.mutation<
+      CommonResponse,
+      PenaltyRegistrySaveRequest[]
+    >({
+      query: (body) => {
+        return {
+          url: `/undersupply/penalty/registry/supplier/save`,
+          method: "POST",
+          body: body,
+        };
+      },
+    }),
+    confirmPenaltyRegistry: builder.mutation<
+      CommonResponse,
+      PenaltyRegistryConfirmRequest[]
+    >({
+      query: (body) => {
+        return {
+          url: `/undersupply/penalty/registry/supplier/confirm`,
+          method: "POST",
+          body: body,
+        };
+      },
+    }),
+    attachmentsPenaltyRegistryDownload: builder.query<
+      AttacmentsPenaltyRegistryDownloadResponse,
+      AttacmentsPenaltyRegistryDownloadRequest
+    >({
+      query: (params) => {
+        return {
+          url: `/undersupply/penalty/registry/attachments/${params.supplierCode}/${params.date}/${params.segmentCode}`,
+          //   params: {'test': 'test'},
+          method: "GET",
+        };
+      },
+    }),
+    getUndersupplyReport: builder.query<
+    UndersupplyReportResponse[],
+      UndersupplyReportRequest
+    >({
+      query: (params) => {
+        return {
+          url: `/undersupply/reports/actual_service_level/${params.supplierCode}`,
+          params: {
+            dateFrom: params.dateFrom,
+            dateTo: params.dateTo,
+            stores: params.stores,
+            producers: params.producers,
+            segments: params.segments
+          },
+          method: "GET",
+        };
+      },
+      transformResponse: (response: {
+        data: IUndersupplyReportInfoApi[];
+      }) => {
+        const data: UndersupplyReportResponse[] = response.data.map(
+          (i: IUndersupplyReportInfoApi) => ({
+            store: i.store,
+            item: i.item,
+            quantityOrdered: i.quantityOrdered,
+            sumOrdered: i.sumOrdered,
+            quantityBrought: i.quantityBrought,
+            sumBrought: i.sumBrought,
+            quantityUnderdelivery: i.quantityUnderdelivery,
+            sumUnderdelivery: i.sumUnderdelivery,
+            segment: i.segment,
+            family: i.family,
+            category: i.category,
+            itemCode: i.itemCode,
+            vendorCode: i.vendorCode,
+            producer: i.producer,
+            orderNumber: i.orderNumber,
+            orderDate: i.orderDate
+              ? moment(i.orderDate, moment.ISO_8601).format("DD.MM.YYYY")
+              : "",
+            receiptDate: i.receiptDate
+              ? moment(i.receiptDate, moment.ISO_8601).format("DD.MM.YYYY")
+              : "",
+            documentDate: i.documentDate,
+            numberTtn: i.numberTtn,
+            city: i.city,
+            format: i.format,
+            promoType: i.promoType,
+            promoPeriodPurchase: i.promoType
+              ? moment(i.promoStartDatePurchase, moment.ISO_8601).format(
+                  "DD.MM.YYYY"
+                ) +
+                "-" +
+                moment(i.promoEndDatePurchase, moment.ISO_8601).format(
+                  "DD.MM.YYYY"
+                )
+              : "",
+            promoPeriod: i.promoType
+              ? moment(i.promoStartDate, moment.ISO_8601).format("DD.MM.YYYY") +
+                "-" +
+                moment(i.promoEndDate, moment.ISO_8601).format("DD.MM.YYYY")
+              : "",
+            providerUnderdeliveryQuantity: i.providerUnderdeliveryQuantity,
+            providerUnderdeliverySum: i.providerUnderdeliverySum,
+            customerUnderdeliveryQuantity: i.customerUnderdeliveryQuantity,
+            customerUnderdeliverySum: i.customerUnderdeliverySum,
+            reasonUnderdelivery: i.reasonUnderdelivery,
+            serviceLevelQuantity: i.serviceLevelQuantity,
+            serviceLevelSum: i.serviceLevelSum,
+          } as UndersupplyReportResponse)
+        );
         return data;
       },
     }),

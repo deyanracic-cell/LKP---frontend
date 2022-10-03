@@ -10,7 +10,9 @@ import { UndersupplyActionsType, UNDERSUPPLY_ACTIONS } from 'redux/actions'
 
 const initialState: IUndersupply = {
     // currentSupplier: { id: '', value: '' } as ISupplier,
-    status: { id: '', value: '' } as StatusType,
+    status: {
+        id: "undersupply",
+        value: "Недопоставка"} as StatusType,
     period: {
         startDate: {
             moment: undefined,

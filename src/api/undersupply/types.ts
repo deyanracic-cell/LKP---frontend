@@ -1,4 +1,5 @@
 import { CommonResponse } from "api/types";
+import { IValue } from "types";
 
 export interface ExcelDownloadResponse extends CommonResponse {
   data: string;
@@ -106,3 +107,120 @@ export type PenaltyRegistryRequest = {
   periodStart: string;
   periodEnd: string;
 };
+
+
+export interface PaymentOptionsResponse extends CommonResponse {
+  data: IValue[];
+}
+
+export type PenaltyRegistrySaveRequest = {
+  supplier: string;
+  date: string;
+  segment: string;
+  supplierSolution: string;
+  userUuid: string;
+};
+
+
+export type PenaltyRegistryConfirmRequest = {
+  supplierCode: string;
+  date: string;
+  segmentCode: string;
+  userUuid: string;
+};
+
+export type AttacmentsPenaltyRegistryDownloadRequest = {
+  supplierCode: string;
+  date: string;
+  segmentCode: string;
+};
+
+export type IPenaltyRegistryAttachmentsDownloadApi = {
+    name: string
+    base64: string
+    extension: string
+}
+
+
+export interface AttacmentsPenaltyRegistryDownloadResponse extends CommonResponse {
+  data: IPenaltyRegistryAttachmentsDownloadApi[];
+}
+
+export type UndersupplyReportRequest = {
+  supplierCode: string;
+  dateFrom: string;
+  dateTo: string;
+  stores: string;
+  producers: string;
+  segments: string;
+};
+
+export interface IUndersupplyReportInfoApi {
+  store: string
+  item: string
+  quantityOrdered: number
+  sumOrdered: number
+  quantityBrought: number
+  sumBrought: number
+  quantityUnderdelivery: number
+  sumUnderdelivery: number
+  segment: string
+  category: string
+  family: string
+  itemCode: string
+  vendorCode: string
+  producer: string
+  orderNumber: string
+  orderDate: string
+  receiptDate: string
+  documentDate: string
+  numberTtn: string
+  city: string
+  format: string
+  promoType: string
+  promoStartDate: string
+  promoEndDate: string
+  promoStartDatePurchase: string
+  promoEndDatePurchase: string
+  providerUnderdeliveryQuantity: number
+  providerUnderdeliverySum: number
+  customerUnderdeliveryQuantity: number
+  customerUnderdeliverySum: number
+  reasonUnderdelivery: string
+  serviceLevelQuantity: number
+  serviceLevelSum: number
+}
+export type UndersupplyReportResponse = {
+  store: string
+  item: string
+  quantityOrdered: number
+  sumOrdered: number
+  quantityBrought: number
+  sumBrought: number
+  quantityUnderdelivery: number
+  sumUnderdelivery: number
+  segment: string
+  category: string
+  family: string
+  itemCode: string
+  vendorCode: string
+  producer: string
+  orderNumber: string
+  orderDate: string
+  receiptDate: string
+  documentDate: string
+  numberTtn: string
+  city: string
+  format: string
+  promoType: string
+  promoPeriod: string
+  promoPeriodPurchase: string
+  providerUnderdeliveryQuantity: number
+  providerUnderdeliverySum: number
+  customerUnderdeliveryQuantity: number
+  customerUnderdeliverySum: number
+  reasonUnderdelivery: string
+  serviceLevelQuantity: number
+  serviceLevelSum: number
+
+}

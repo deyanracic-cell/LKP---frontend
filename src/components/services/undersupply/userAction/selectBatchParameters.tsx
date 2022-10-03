@@ -2,7 +2,6 @@ import React from "react";
 import { Select } from "antd";
 import { undersupplyApi } from "api/undersupply/api";
 import { BatchParametersApiType } from "api/undersupply/types";
-import { checkFetchErrorMessage, openNotification } from "modules/common";
 import { ISelectBatchParametersPropsType } from "types";
 import "./styles.css";
 
@@ -44,20 +43,12 @@ const getBatchParameters = (data: BatchParametersApiType | undefined) => {
 export const SelectBatchParameters: React.FC<
   ISelectBatchParametersPropsType
 > = (props) => {
-  const {
-    data: batchParametersResponse,
-    error,
-    isLoading,
-  } = undersupplyApi.endpoints.getBatchParameters.useQuery(
-    props.batchParametersRequest
-  );
+  const { data: batchParametersResponse } =
+    undersupplyApi.endpoints.getBatchParameters.useQuery(
+      props.batchParametersRequest
+    )
   let content;
-//   if (error) {
-//     openNotification("error", "Ошибка", checkFetchErrorMessage(error));
-
-//     content = "";
-//   } else if (isLoading) {
-  if(batchParametersResponse) {
+  if (batchParametersResponse) {
     content = getBatchParameters(batchParametersResponse?.data)?.map(
       (param) => (
         // @ts-ignore

@@ -3,7 +3,7 @@ import { FormInstance } from 'antd'
 import { Breakpoint } from 'antd/lib/_util/responsiveObserve'
 import { ISupplier, IUser, IValue } from 'types'
 import { ICommon, IOptions } from './common'
-import { BatchParametersRequest, PenaltyRegistryResponse } from 'api/undersupply/types'
+import { BatchParametersRequest, PenaltyRegistryResponse, UndersupplyReportResponse } from 'api/undersupply/types'
 
 export interface IUndersupply {
     status: StatusType
@@ -259,12 +259,12 @@ export type PenaltyRegistryFormPropsType = {
         record: PenaltyRegistryResponse
     ) => void
     tableContent: PenaltyRegistryResponse[]
-    handleSearch: (
-        selectedKeys: string[],
-        confirm: () => void,
-        dataIndex: string
-    ) => void
-    handleReset: (clearFilters: () => void) => void
+    // handleSearch: (
+    //     selectedKeys: string[],
+    //     confirm: () => void,
+    //     dataIndex: string
+    // ) => void
+    // handleReset: (clearFilters: () => void) => void
     form: FormInstance<any>
     isEditing: (record: PenaltyRegistryResponse) => void
     supplierSolutionOnChangeHandler: (
@@ -276,7 +276,6 @@ export type PenaltyRegistryFormPropsType = {
     ) => void
     penaltyRegistryVisible: boolean
     onCloseHandler: () => void
-    paymentOptions: TypePaymentOptions[]
     period: PeriodType
     setPeriod: Dispatch<SetStateAction<PeriodType>>
     loading: boolean
@@ -284,6 +283,8 @@ export type PenaltyRegistryFormPropsType = {
     setPageSize: (pageSize: number) => void
     downloadFileClick: (segment: string, date: string) => void
     managerSolutionsFilter: string[]
+    paymentOptions: IValue[] | undefined
+    paymentOptionsLoading: boolean
 }
 
 export type ParametersPenaltyRegistryFormPropsType = {
@@ -352,13 +353,9 @@ export type PenaltyRegistrySupplierTableContentApiType = {
 //     quantityOfDocuments: number
 // }
 
-export type TypePaymentOptions = {
-    id: string
-    value: string
-}
 
 export type UndersupplyInfoFormPropsType = {
-    data: IUndersupplyReportInfo[]
+    data: UndersupplyReportResponse[]
     gridRef: any
     onFirstDataRendered: () => void
 }
@@ -392,81 +389,81 @@ export interface IParamsUndersupplyReportFormProps {
     // setCheckStoresValue: (value: any) => void
 }
 
-export interface IUndersupplyReportInfoApi {
-    store: string
-    item: string
-    quantityOrdered: number
-    sumOrdered: number
-    quantityBrought: number
-    sumBrought: number
-    quantityUnderdelivery: number
-    sumUnderdelivery: number
-    segment: string
-    category: string
-    family: string
-    itemCode: string
-    vendorCode: string
-    producer: string
-    orderNumber: string
-    orderDate: string
-    receiptDate: string
-    documentDate: string
-    numberTtn: string
-    city: string
-    format: string
-    promoType: string
-    promoStartDate: string
-    promoEndDate: string
-    promoStartDatePurchase: string
-    promoEndDatePurchase: string
-    providerUnderdeliveryQuantity: number
-    providerUnderdeliverySum: number
-    customerUnderdeliveryQuantity: number
-    customerUnderdeliverySum: number
-    reasonUnderdelivery: string
-    serviceLevelQuantity: number
-    serviceLevelSum: number
-}
+// export interface IUndersupplyReportInfoApi {
+//     store: string
+//     item: string
+//     quantityOrdered: number
+//     sumOrdered: number
+//     quantityBrought: number
+//     sumBrought: number
+//     quantityUnderdelivery: number
+//     sumUnderdelivery: number
+//     segment: string
+//     category: string
+//     family: string
+//     itemCode: string
+//     vendorCode: string
+//     producer: string
+//     orderNumber: string
+//     orderDate: string
+//     receiptDate: string
+//     documentDate: string
+//     numberTtn: string
+//     city: string
+//     format: string
+//     promoType: string
+//     promoStartDate: string
+//     promoEndDate: string
+//     promoStartDatePurchase: string
+//     promoEndDatePurchase: string
+//     providerUnderdeliveryQuantity: number
+//     providerUnderdeliverySum: number
+//     customerUnderdeliveryQuantity: number
+//     customerUnderdeliverySum: number
+//     reasonUnderdelivery: string
+//     serviceLevelQuantity: number
+//     serviceLevelSum: number
+// }
 
-export interface IUndersupplyReportInfo {
-    store: string
-    item: string
-    quantityOrdered: number
-    sumOrdered: number
-    quantityBrought: number
-    sumBrought: number
-    quantityUnderdelivery: number
-    sumUnderdelivery: number
-    segment: string
-    category: string
-    family: string
-    itemCode: string
-    vendorCode: string
-    producer: string
-    orderNumber: string
-    orderDate: string
-    receiptDate: string
-    documentDate: string
-    numberTtn: string
-    city: string
-    format: string
-    promoType: string
-    promoPeriod: string
-    promoPeriodPurchase: string
-    providerUnderdeliveryQuantity: number
-    providerUnderdeliverySum: number
-    customerUnderdeliveryQuantity: number
-    customerUnderdeliverySum: number
-    reasonUnderdelivery: string
-    serviceLevelQuantity: number
-    serviceLevelSum: number
-}
+// export interface UndersupplyReportResponse {
+//     store: string
+//     item: string
+//     quantityOrdered: number
+//     sumOrdered: number
+//     quantityBrought: number
+//     sumBrought: number
+//     quantityUnderdelivery: number
+//     sumUnderdelivery: number
+//     segment: string
+//     category: string
+//     family: string
+//     itemCode: string
+//     vendorCode: string
+//     producer: string
+//     orderNumber: string
+//     orderDate: string
+//     receiptDate: string
+//     documentDate: string
+//     numberTtn: string
+//     city: string
+//     format: string
+//     promoType: string
+//     promoPeriod: string
+//     promoPeriodPurchase: string
+//     providerUnderdeliveryQuantity: number
+//     providerUnderdeliverySum: number
+//     customerUnderdeliveryQuantity: number
+//     customerUnderdeliverySum: number
+//     reasonUnderdelivery: string
+//     serviceLevelQuantity: number
+//     serviceLevelSum: number
+// }
 
-export type IPenaltyRegistryAttachmentsDownloadApi = {
-    name: string
-    base64: string
-    extension: string
-}
+// export type IPenaltyRegistryAttachmentsDownloadApi = {
+//     name: string
+//     base64: string
+//     extension: string
+// }
 
 
 
