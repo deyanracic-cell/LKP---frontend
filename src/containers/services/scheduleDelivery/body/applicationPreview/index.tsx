@@ -1,9 +1,7 @@
-import {
-  IModalConditionsPreviewContainerProps,
-  ITableScheduleConditionsFilters,
-} from "types";
+import { IModalConditionsPreviewContainerProps } from "types";
 import { TableScheduleConditionsPreview } from "components/services/scheduleDelivery/body/applicationPreview";
 import { useEffect, useState } from "react";
+import { ITableScheduleConditionsFilters } from "api/scheduleDelivery/types";
 
 export const ModalConditionsPreviewContainer: React.FC<
   IModalConditionsPreviewContainerProps
@@ -30,11 +28,9 @@ export const ModalConditionsPreviewContainer: React.FC<
 
   return (
     <TableScheduleConditionsPreview
-      tableContent={props.tableConditionsPreviewContent}
       visible={props.visiblePreview}
-      loading={props.loadingConditionsPreview}
-      closeModal={props.closePreview}
-      tableConditionsFilters={props.tableConditionsFilters}
+      setVisible={props.setVisiblePreview}
+      paramsApplicationRequest={props.paramsApplicationRequest}
       tableConditionsFiltersValue={tableConditionsFiltersValue}
       onTableChange={onTableChange}
     />

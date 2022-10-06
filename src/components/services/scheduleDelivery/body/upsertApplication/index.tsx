@@ -17,6 +17,8 @@ import locale from "antd/es/date-picker/locale/ru_RU";
 import { arrWeeksDay, getWeekNumber } from "modules/weeksday";
 import { Fragment } from "react";
 import moment, { Moment } from "moment";
+// import { SelectSending } from "../selectSending";
+import { scheduleDeliveryApi } from "api/scheduleDelivery/api";
 
 const { Option } = Select;
 const { TextArea } = Input;
@@ -27,8 +29,13 @@ export const ModalChangeApplicationForm: React.FC<
 > = (props) => {
   const closeModal = () => {
     props.setVisible(false);
-    props.setDefaultParameters();
+    // props.setDefaultParameters();
   };
+  const { data: responseSending } =
+    scheduleDeliveryApi.endpoints.getSending.useQuery(
+      props.user.currentSupplier.id,
+      { skip: !props.visible }
+    );
 
   return (
     <Modal
@@ -341,7 +348,7 @@ export const ModalChangeApplicationForm: React.FC<
             rules={[{ required: true, message: "" }]}
           >
             <Select placeholder="Укажите способ отправки" allowClear={true}>
-              {props.sending.map((param) => (
+              {responseSending?.data?.map((param) => (
                 <Option key={param.id} value={param.id}>
                   {param.value}
                 </Option>

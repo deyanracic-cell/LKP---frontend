@@ -12,6 +12,7 @@ import { scheduleReducer } from 'redux/reducers/scheduledelivery'
 import { invoicesReducer } from './invoices'
 import { priceChangeReducer } from './priceChange'
 import { undersupplyApi } from 'api/undersupply/api'
+import { scheduleDeliveryApi } from 'api/scheduleDelivery/api'
 
 const rootReducer = () =>
     combineReducers<IRootState>({
@@ -26,6 +27,7 @@ const rootReducer = () =>
         schedule: scheduleReducer,
         invoices: invoicesReducer,
         undersupplyApi: undersupplyApi.reducer,
+        scheduleDeliveryApi: scheduleDeliveryApi.reducer,
         priceChange: priceChangeReducer,
     })
 

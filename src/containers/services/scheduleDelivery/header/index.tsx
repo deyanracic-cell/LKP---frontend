@@ -1,16 +1,11 @@
 import { PageHeaderScheduleDeliveryForm } from "components/services/scheduleDelivery/header";
-import { useFetch } from "hooks";
-import { checkFetchResponse, openNotification } from "modules/common";
-import {
-  SCHEDULE_EXCEL_DOWNLOAD,
-  SCHEDULE_CONDITIONS_EXCEL_DOWNLOAD,
-} from "modules/endpoints";
-import { useEffect, useState } from "react";
+import { openNotification } from "modules/common";
 import { IPageHeaderScheduleDeliveryContainerProps } from "types";
 import { downloadExcel } from "containers/main/excel";
 import { useDispatch, useSelector } from "react-redux";
 import { scheduleDeliveryActions } from "redux/actions";
 import { IRootState } from "redux/reducers/state";
+import { scheduleDeliveryApi } from "api/scheduleDelivery/api";
 
 export const PageHeaderScheduleDeliveryContainer: React.FC<
   IPageHeaderScheduleDeliveryContainerProps
@@ -18,97 +13,61 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<
   const instruction = useSelector(
     (state: IRootState) => state.common.instruction.scheduleDelivery
   );
-  const {
-    response: excelScheduleDownloadResponse,
-    performFetch: excelScheduleDownloadPerformFetch,
-  } = useFetch(SCHEDULE_EXCEL_DOWNLOAD);
-  const [excelFetch, setExcelFetch] = useState(false);
+  const stateCommon = useSelector((state: IRootState) => state.common);
+  const period = useSelector((state: IRootState) => state.schedule.period);
+  const stateUser = useSelector((state: IRootState) => state.user);
 
-  const {
-    response: excelConditionsDownloadResponse,
-    performFetch: excelConditionsDownloadPerformFetch,
-  } = useFetch(SCHEDULE_CONDITIONS_EXCEL_DOWNLOAD);
+  const [excelScheduleDownloadPerformFetch] =
+    scheduleDeliveryApi.endpoints.getExcelSchedule.useLazyQuery();
+  const [excelConditionsDownloadPerformFetch] =
+    scheduleDeliveryApi.endpoints.getExcelConditions.useLazyQuery();
 
   const dispatch = useDispatch();
 
-  useEffect(() => {
-    if (!excelFetch) return;
-    const checkResult = checkFetchResponse(excelScheduleDownloadResponse);
-    if (checkResult.loading) return;
-    if (checkResult.error) {
-      dispatch(scheduleDeliveryActions.loading(false));
-      openNotification("error", "Ошибка", checkResult.message);
-      setExcelFetch(false)
-      return;
-    }
-    if (checkResult.data === undefined) return;
-    downloadExcel(
-      checkResult.data,
-      `ГрафикПоставки_${props.currentSupplier.value}.xlsx`,
-      ()=> dispatch(scheduleDeliveryActions.loading(false))
-    );
-    setExcelFetch(false)
-    
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [excelScheduleDownloadResponse]);
-
-  useEffect(() => {
-    if (!excelFetch) return;
-    const checkResult = checkFetchResponse(excelConditionsDownloadResponse);
-    if (checkResult.loading) return;
-    if (checkResult.error) {
-      dispatch(scheduleDeliveryActions.loading(false));
-      openNotification("error", "Ошибка", checkResult.message);
-      setExcelFetch(false)
-      return;
-    }
-    if (checkResult.data === undefined) return;
-    downloadExcel(
-      checkResult.data,
-      `УсловияПоставки_${props.currentSupplier.value}.xlsx`,
-      ()=> dispatch(scheduleDeliveryActions.loading(false))
-    );
-    setExcelFetch(false)
-    // dispatch(scheduleDeliveryActions.loading(false));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [excelConditionsDownloadResponse]);
-
-  const handleClickExcel = (event: any) => {
+  const handleClickExcel = async (event: any) => {
     switch (props.activeTab) {
       case "schedule":
         dispatch(scheduleDeliveryActions.loading(true));
-        setExcelFetch(true)
-        excelScheduleDownloadPerformFetch({
-          parameters: {
-            supplierCode: props.currentSupplier.id,
-            dateFrom: props.period.startDate.moment.format("DD.MM.YYYY"),
-            dateTo: props.period.endDate.moment.format("DD.MM.YYYY"),
+        try {
+          const response = await excelScheduleDownloadPerformFetch({
+            supplierCode: stateUser.currentSupplier.id,
+            dateFrom: period.startDate.moment.format("DD.MM.YYYY"),
+            dateTo: period.endDate.moment.format("DD.MM.YYYY"),
             stores:
-              props.stateCommon.checkStores.length !==
-              props.stateCommon.availableStores.length
-                ? props.stateCommon.checkStores
-                    .map((param) => param.id)
-                    .join(",")
+              stateCommon.checkStores.length !==
+              stateCommon.availableStores.length
+                ? stateCommon.checkStores.map((param) => param.id).join(",")
                 : "None",
-          },
-        });
+          }).unwrap();
+          downloadExcel(
+            response.data,
+            `ГрафикПоставки_${stateUser.currentSupplier.value}.xlsx`,
+            () => dispatch(scheduleDeliveryActions.loading(false))
+          );
+        } finally {
+          dispatch(scheduleDeliveryActions.loading(false));
+        }
         break;
       case "conditions":
         dispatch(scheduleDeliveryActions.loading(true));
-        setExcelFetch(true)
-        excelConditionsDownloadPerformFetch({
-          parameters: {
-            login: props.user.login,
-            supplierCode: props.currentSupplier.id,
+        try {
+          const response = await excelConditionsDownloadPerformFetch({
+            login: stateUser.login,
+            supplierCode: stateUser.currentSupplier.id,
             stores:
-              props.stateCommon.checkStores.length !==
-              props.stateCommon.availableStores.length
-                ? props.stateCommon.checkStores
-                    .map((param) => param.id)
-                    .join(",")
+              stateCommon.checkStores.length !==
+              stateCommon.availableStores.length
+                ? stateCommon.checkStores.map((param) => param.id).join(",")
                 : "None",
-          },
-        });
+          }).unwrap();
+          downloadExcel(
+            response.data,
+            `УсловияПоставки_${stateUser.currentSupplier.value}.xlsx`,
+            () => dispatch(scheduleDeliveryActions.loading(false))
+          );
+        } finally {
+          dispatch(scheduleDeliveryActions.loading(false));
+        }
         break;
       default:
         openNotification("error", "Ошибка", "Для выбранной вкладки нет отчета");
@@ -121,9 +80,7 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<
       setParametersVisible={props.setParametersVisible}
       setSettingsVisible={props.setSettingsVisible}
       refreshTbls={props.refreshTbls}
-      user={props.user}
-      stateSchedule={props.stateSchedule}
-      stateCommon={props.stateCommon}
+      stateCommon={stateCommon}
       handleClickExcel={handleClickExcel}
       activeTab={props.activeTab}
       instruction={instruction}

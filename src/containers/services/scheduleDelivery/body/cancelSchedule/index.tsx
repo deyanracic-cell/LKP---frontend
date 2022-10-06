@@ -1,25 +1,24 @@
 import { Form } from "antd";
+import { scheduleDeliveryApi } from "api/scheduleDelivery/api";
+import { ICancelScheduleRequest } from "api/scheduleDelivery/types";
 import { ModalCancelScheduleDelivery } from "components/services/scheduleDelivery/body/cancelSchedule";
-import { useFetch } from "hooks";
 import _ from "lodash";
-import { checkFetchResponse, openNotification } from "modules/common";
-import { SCHEDULE_DELIVERY_CANCEL } from "modules/endpoints";
 import { useCallback, useEffect, useState } from "react";
-import { shallowEqual, useSelector } from "react-redux";
+import { shallowEqual, useDispatch, useSelector } from "react-redux";
+import { scheduleDeliveryActions } from "redux/actions";
 import { IRootState } from "redux/reducers/state";
 import { selectUserState } from "selectors";
 import {
   IAvailableStores,
   ICancelScheduleCondContainerProps,
-  IScheduleCancelApi,
   IValue,
 } from "types";
 
 export const ModalCancelScheduleDeliveryContainer: React.FC<
   ICancelScheduleCondContainerProps
 > = (props) => {
+  const dispatch = useDispatch();
   const [form] = Form.useForm();
-  const [loading, setLoading] = useState(false);
   const userState = useSelector(selectUserState, shallowEqual);
   const stateCommon = useSelector((state: IRootState) => state.common);
   const [filterStores, setFilterStores] = useState(stateCommon.availableStores);
@@ -31,6 +30,9 @@ export const ModalCancelScheduleDeliveryContainer: React.FC<
   const [citiesParamsValue, setCitiesParamsValue] = useState(
     stateCommon.availableCities.map((param: IValue) => param.id)
   );
+
+  const [cancelSchedulePerformFetch, { isLoading: loading }] =
+    scheduleDeliveryApi.endpoints.cancelScheduleAppliction.useMutation();
 
   useEffect(() => {
     setFormatsParamsValue(
@@ -80,16 +82,10 @@ export const ModalCancelScheduleDeliveryContainer: React.FC<
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [form, filterStores]);
 
-  const {
-    response: cancelScheduleResponse,
-    performFetch: cancelSchedulePerformFetch,
-  } = useFetch(SCHEDULE_DELIVERY_CANCEL);
-
   const applyParameters = async () => {
     try {
-      setLoading(true);
       const values = await form.validateFields();
-      let requestData: IScheduleCancelApi = {} as IScheduleCancelApi;
+      let requestData: ICancelScheduleRequest = {} as ICancelScheduleRequest;
       if (_.isEmpty(props.rowDelete)) {
         requestData = {
           supplierCode: userState.currentSupplier.id,
@@ -114,31 +110,14 @@ export const ModalCancelScheduleDeliveryContainer: React.FC<
         };
       }
 
-      cancelSchedulePerformFetch({
-        data: requestData,
-      });
-    } catch (error: any) {
-      setLoading(false);
-      if (error && "message" in error)
-        openNotification("error", "Ошибка", error.message);
+      const response = await cancelSchedulePerformFetch(requestData).unwrap();
+      closeModal();
+      dispatch(
+        scheduleDeliveryActions.setSdApplicationIdUpdateTbl(response.data.id)
+      );
+    } finally {
     }
   };
-
-  useEffect(() => {
-    const checkResult = checkFetchResponse(cancelScheduleResponse);
-    if (checkResult.loading) return;
-    if (checkResult.error) {
-      openNotification("error", "Ошибка", checkResult.message);
-      setLoading(false);
-      return;
-    }
-    if (checkResult.data === undefined) return;
-    setLoading(false);
-    closeModal();
-    //инициируем обновление записи в таблице заявок
-    props.setSdApplicationIdUpdateTbl(checkResult.data.id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cancelScheduleResponse]);
 
   const closeModal = useCallback(() => {
     props.setVisible(false);
@@ -167,7 +146,6 @@ export const ModalCancelScheduleDeliveryContainer: React.FC<
       setFormatsParamsValue={setFormatsParamsValue}
       setCitiesParamsValue={setCitiesParamsValue}
       filterStores={filterStores}
-      sending={props.sending}
     />
   );
 };

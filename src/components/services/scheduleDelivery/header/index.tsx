@@ -41,24 +41,24 @@ export const PageHeaderScheduleDeliveryForm: React.FC<
       title="ПОСТАВКА"
       subTitle={[
         ["conditions", "applications"].includes(props.activeTab) ? (
-            <Dropdown key="dropdown" overlay={menu} trigger={["click"]}>
-              <Button
-                // onClick={(e) => {
-                //     props.handleClickAddConditions(e)
-                // }}
-                icon={
-                  <PlusCircleOutlined
-                    style={{
-                      color: "var(--COLOR_GREEN_BUTTON)",
-                      fontSize: 15,
-                      verticalAlign: "middle",
-                    }}
-                  />
-                }
-              >
-                СОЗДАТЬ
-              </Button>
-            </Dropdown>
+          <Dropdown key="dropdown" overlay={menu} trigger={["click"]}>
+            <Button
+              // onClick={(e) => {
+              //     props.handleClickAddConditions(e)
+              // }}
+              icon={
+                <PlusCircleOutlined
+                  style={{
+                    color: "var(--COLOR_GREEN_BUTTON)",
+                    fontSize: 15,
+                    verticalAlign: "middle",
+                  }}
+                />
+              }
+            >
+              СОЗДАТЬ
+            </Button>
+          </Dropdown>
         ) : (
           ""
         ),

@@ -11,15 +11,11 @@ import { SettingsScheduleDeliveryContainer } from "./settings";
 
 export const ScheduleDeliveryContainer: React.FC = () => {
   const dispatch = useDispatch();
-  const currentSupplier = useSelector(
-    (state: IRootState) => state.user.currentSupplier
-  );
-  const user = useSelector((state: IRootState) => state.user);
   const [parametersVisible, setParametersVisible] = useState(false);
   const [settingsVisible, setSettingsVisible] = useState(false);
-  const period = useSelector((state: IRootState) => state.schedule.period);
-  const stateSchedule = useSelector((state: IRootState) => state.schedule);
-  const stateCommon = useSelector((state: IRootState) => state.common);
+  const stateScheduleLoading = useSelector(
+    (state: IRootState) => state.schedule.loading
+  );
 
   const [formatsParamsValue, setFormatsParamsValue] = useState(false);
   const [citiesParamsValue, setCitiesParamsValue] = useState(false);
@@ -29,11 +25,6 @@ export const ScheduleDeliveryContainer: React.FC = () => {
   const refreshTbls = () => {
     dispatch(scheduleDeliveryActions.setReloadAllTables(true));
   };
-
-  useEffect(() => {
-    dispatch(scheduleDeliveryActions.getPossibleOptions(currentSupplier.id));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentSupplier.id]);
 
   useEffect(() => {
     dispatch(
@@ -66,16 +57,11 @@ export const ScheduleDeliveryContainer: React.FC = () => {
 
   return (
     <div id="div-common" className="div-table">
-      <Spin size="large" spinning={stateSchedule.loading}>
+      <Spin size="large" spinning={stateScheduleLoading}>
         <PageHeaderScheduleDeliveryContainer
           setParametersVisible={setParametersVisible}
           setSettingsVisible={setSettingsVisible}
           refreshTbls={refreshTbls}
-          currentSupplier={currentSupplier}
-          period={period}
-          user={user}
-          stateSchedule={stateSchedule}
-          stateCommon={stateCommon}
           activeTab={activeTab}
           handleClickAddConditions={handleClickAddConditions}
         />
@@ -86,19 +72,12 @@ export const ScheduleDeliveryContainer: React.FC = () => {
           setFormatsParamsValue={setFormatsParamsValue}
           citiesParamsValue={citiesParamsValue}
           setCitiesParamsValue={setCitiesParamsValue}
-          period={period}
-          stateSchedule={stateSchedule}
-          stateCommon={stateCommon}
         />
         <SettingsScheduleDeliveryContainer
           settingsVisible={settingsVisible}
           setSettingsVisible={setSettingsVisible}
         />
         <TabsScheduleDeliveryContainer
-          period={period}
-          currentSupplier={currentSupplier}
-          user={user}
-          stateSchedule={stateSchedule}
           setActiveTab={setActiveTab}
           activeTab={activeTab}
           title={title}

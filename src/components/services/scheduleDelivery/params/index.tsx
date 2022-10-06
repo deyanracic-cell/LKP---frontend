@@ -1,66 +1,59 @@
-import { Modal, Button, Tooltip, Select, Form } from 'antd'
-import { ReactComponent as ButtonOkIcon } from 'icons/button_ok.svg'
-import './style.css'
-import { IParamsScheduleDeliveryFormProps } from 'types'
-import { inputContainOption } from 'modules/antd/utils'
+import { Modal, Button, Tooltip, Select, Form } from "antd";
+import { ReactComponent as ButtonOkIcon } from "icons/button_ok.svg";
+import "./style.css";
+import { IParamsScheduleDeliveryFormProps } from "types";
+import { inputContainOption } from "modules/antd/utils";
 
-const { Option } = Select
+const { Option } = Select;
 
 export const ParamsScheduleDeliveryForm: React.FC<
-    IParamsScheduleDeliveryFormProps
+  IParamsScheduleDeliveryFormProps
 > = (props) => {
-    return (
-        <Modal
-            forceRender 
-            className="modal"
-            title={
-                <div>
-                    ФИЛЬТРЫ
-                    <Tooltip title="Применить" key="ok">
-                        <Button
-                            className="button-ok"
-                            icon={<ButtonOkIcon />}
-                            ghost={true}
-                            shape="circle"
-                            onClick={() => {
-                                props.applyParameters()
-                                // props.setParametersVisible(false)
-                            }}
-                        />
-                    </Tooltip>
-                </div>
-            }
-            open={props.parametersVisible}
-            onCancel={() => {
+  return (
+    <Modal
+      forceRender
+      className="modal"
+      title={
+        <div>
+          ФИЛЬТРЫ
+          <Tooltip title="Применить" key="ok">
+            <Button
+              className="button-ok"
+              icon={<ButtonOkIcon />}
+              ghost={true}
+              shape="circle"
+              onClick={() => {
+                props.applyParameters();
                 // props.setParametersVisible(false)
-                props.setDefaultParameters()
-            }}
-            footer={null}
-        >
-            <Form
-                labelCol={{ span: 5 }}
-                form={props.form}
-                layout="horizontal"
-                size="small"
-                hideRequiredMark
-                initialValues={{
-                    period: [
-                        props.period.startDate.moment,
-                        props.period.endDate.moment,
-                    ],
-                    formats: props.formatsParamsValue
-                        ? props.formatsParamsValue
-                        : props.stateCommon.availableFormats.map(
-                              (param) => param.id
-                          ),
-                    cities: props.citiesParamsValue
-                        ? props.citiesParamsValue
-                        : props.stateCommon.availableCities.map(
-                              (param) => param.id
-                          ),
-                }}
-            >
-                {/* <Form.Item name="period" label="Период">
+              }}
+            />
+          </Tooltip>
+        </div>
+      }
+      open={props.parametersVisible}
+      onCancel={() => {
+        // props.setParametersVisible(false)
+        props.setDefaultParameters();
+      }}
+      footer={null}
+    >
+      <Form
+        labelCol={{ span: 5 }}
+        form={props.form}
+        layout="horizontal"
+        size="small"
+        hideRequiredMark
+        initialValues={{
+          period: [props.period.startDate.moment, props.period.endDate.moment],
+          formats: props.formatsParamsValue
+            ? props.formatsParamsValue
+            : props.stateCommon.availableFormats.map((param) => param.id),
+          cities: props.citiesParamsValue
+            ? props.citiesParamsValue
+            : props.stateCommon.availableCities.map((param) => param.id),
+        }}
+      >
+        {/* <Form.Item name="period" label="Период">
                     <DatePicker.RangePicker
                         className="range-picker"
                         format="DD.MM.YYYY"
@@ -70,95 +63,95 @@ export const ParamsScheduleDeliveryForm: React.FC<
                         onChange={props.datePickerOnChangeHandler}
                     />
                 </Form.Item> */}
-                <Form.Item
-                    name="formats"
-                    label="Форматы"
-                    rules={[{ required: true, message: '' }]}
-                >
-                    <Select
-                        mode="multiple"
-                        maxTagCount="responsive"
-                        placeholder="Укажите форматы"
-                        optionFilterProp="children"
-                        filterOption={(input: string, option: any) =>
-                            inputContainOption(input, option)
-                        }
-                        onChange={(value: any) => {
-                            props.setFormatsParamsValue(value)
-                        }}
-                        allowClear={true}
-                    >
-                        {props.stateCommon.availableFormats.map((param) => (
-                            <Option key={param.id} value={param.id}>
-                                {param.id ? param.value : 'Формат не настроен'}
-                            </Option>
-                        ))}
-                    </Select>
-                </Form.Item>
-                <Form.Item
-                    name="cities"
-                    label="Города"
-                    rules={[{ required: true, message: '' }]}
-                >
-                    <Select
-                        mode="multiple"
-                        maxTagCount="responsive"
-                        placeholder="Укажите города"
-                        optionFilterProp="children"
-                        filterOption={(input: string, option: any) =>
-                            inputContainOption(input, option)
-                        }
-                        onChange={(value: any) => {
-                            props.setCitiesParamsValue(value)
-                        }}
-                        allowClear={true}
-                    >
-                        {props.stateCommon.availableCities.map((param) => (
-                            <Option key={param.id} value={param.id}>
-                                {param.id ? param.value : 'Город неопределен'}
-                            </Option>
-                        ))}
-                    </Select>
-                </Form.Item>
-                <Form.Item
-                    name="stores"
-                    label="Магазины"
-                    rules={[{ required: true, message: '' }]}
-                >
-                    <Select
-                        mode="multiple"
-                        maxTagCount="responsive"
-                        placeholder="Укажите магазины"
-                        optionFilterProp="children"
-                        allowClear={true}
-                        filterOption={(input: string, option: any) =>
-                            inputContainOption(input, option)
-                        }
-                        onChange={(value: string | string[]) => {
-                            if (value.includes('all')) {
-                                let fr = props.stateCommon.filterStores.map(
-                                    (param) => param.id
-                                )
-                                props.setCheckStoresValue(fr)
-                                props.form.setFieldsValue({
-                                    stores: fr,
-                                })
-                            } else {
-                                props.setCheckStoresValue(value)
-                            }
-                        }}
-                    >
-                        <Option key="all" value="all">
-                            Выбрать все
-                        </Option>
-                        {props.stateCommon.filterStores.map((param) => (
-                            <Option key={param.id} value={param.id}>
-                                {param.value}
-                            </Option>
-                        ))}
-                    </Select>
-                </Form.Item>
-            </Form>
-        </Modal>
-    )
-}
+        <Form.Item
+          name="formats"
+          label="Форматы"
+          rules={[{ required: true, message: "" }]}
+        >
+          <Select
+            mode="multiple"
+            maxTagCount="responsive"
+            placeholder="Укажите форматы"
+            optionFilterProp="children"
+            filterOption={(input: string, option: any) =>
+              inputContainOption(input, option)
+            }
+            onChange={(value: any) => {
+              props.setFormatsParamsValue(value);
+            }}
+            allowClear={true}
+          >
+            {props.stateCommon.availableFormats.map((param) => (
+              <Option key={param.id} value={param.id}>
+                {param.id ? param.value : "Формат не настроен"}
+              </Option>
+            ))}
+          </Select>
+        </Form.Item>
+        <Form.Item
+          name="cities"
+          label="Города"
+          rules={[{ required: true, message: "" }]}
+        >
+          <Select
+            mode="multiple"
+            maxTagCount="responsive"
+            placeholder="Укажите города"
+            optionFilterProp="children"
+            filterOption={(input: string, option: any) =>
+              inputContainOption(input, option)
+            }
+            onChange={(value: any) => {
+              props.setCitiesParamsValue(value);
+            }}
+            allowClear={true}
+          >
+            {props.stateCommon.availableCities.map((param) => (
+              <Option key={param.id} value={param.id}>
+                {param.id ? param.value : "Город неопределен"}
+              </Option>
+            ))}
+          </Select>
+        </Form.Item>
+        <Form.Item
+          name="stores"
+          label="Магазины"
+          rules={[{ required: true, message: "" }]}
+        >
+          <Select
+            mode="multiple"
+            maxTagCount="responsive"
+            placeholder="Укажите магазины"
+            optionFilterProp="children"
+            allowClear={true}
+            filterOption={(input: string, option: any) =>
+              inputContainOption(input, option)
+            }
+            onChange={(value: string | string[]) => {
+              if (value.includes("all")) {
+                let fr = props.stateCommon.filterStores.map(
+                  (param) => param.id
+                );
+                props.setCheckStoresValue(fr);
+                props.form.setFieldsValue({
+                  stores: fr,
+                });
+              } else {
+                props.setCheckStoresValue(value);
+              }
+            }}
+          >
+            <Option key="all" value="all">
+              Выбрать все
+            </Option>
+            {props.stateCommon.filterStores.map((param) => (
+              <Option key={param.id} value={param.id}>
+                {param.value}
+              </Option>
+            ))}
+          </Select>
+        </Form.Item>
+      </Form>
+    </Modal>
+  );
+};
