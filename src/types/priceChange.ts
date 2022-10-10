@@ -21,7 +21,7 @@ export const actionStatus = new Map([
   [StatusApplication.agreed, {value:"Согласована", access: ["download", "reApprove"], orderNum: 4}],
   [StatusApplication.processedSupplier, {value:"Обработано поставщиком", access: [], orderNum: 5}],
   [StatusApplication.rejected, {value:"Отклонена", access: ["download", "reApprove"], orderNum: 6}],
-  [StatusApplication.reApprove, {value:"Пересогласование", access: ["download", "sendToApprove", "edit"], orderNum: 7}],
+  [StatusApplication.reApprove, {value:"Пересогласование", access: ["download", "sendToApprove", "edit",  "saveReApprove"], orderNum: 7}],
 ]);
 
 export interface IStatePriceChange {
