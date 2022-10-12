@@ -1,5 +1,5 @@
+import { IRegisterItemsData } from "api/invoice/types"
 import moment from "moment"
-import { IRegisterItemsData } from "types"
 import { printPage } from "./utils"
 
     

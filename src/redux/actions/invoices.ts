@@ -1,11 +1,11 @@
+import { IInvoicesResponse, IRegisterItemsData } from 'api/invoice/types'
 import { InferActionsTypes } from 'redux/store'
 import {
     IPeriod,
-    IInvoice,
-    IRegisterHeader,
+    // IRegisterHeader,
     IInvoicesFilters,
-    IRegisterItemsData,
-    IRegisterData,
+    // IRegisterItemsData,
+    // IRegisterResponse,
     IInvoicesTableFilters,
 } from 'types'
 
@@ -15,14 +15,14 @@ export enum INVOICES_ACTIONS {
     SET_PAYMENT_PERIOD = 'LKP/INVOICES/SET_PAYMENT_PERIOD',
     LOADING_COMMON = 'LKP/INVOICES/LOADING_COMMON',
     LOADING_INVOICES = 'LKP/INVOICES/LOADING_INVOICES',
-    LOADING_INVOICE = 'LKP/INVOICES/LOADING_INVOICE',
+    // LOADING_INVOICE = 'LKP/INVOICES/LOADING_INVOICE',
     SET_INVOICES = 'LKP/INVOICES/SET_INVOICES',
-    GET_INVOICE_DATA = 'LKP/INVOICES/SET_INVOICE_DATA',
-    LOAD_INVOICE_DATA = 'LKP/INVOICES/LOAD_INVOICE_DATA',
-    SET_REGISTERS = 'LKP/INVOICES/SET_REGISTERS',
-    ADD_REGISTERS = 'LKP/INVOICES/ADD_REGISTERS',
-    GET_REGISTER_DATA = 'LKP/INVOICES/GET_REGISTER_DATA',
-    LOAD_REGISTER_DATA = 'LKP/INVOICES/LOAD_REGISTER_DATA',
+    // GET_INVOICE_DATA = 'LKP/INVOICES/SET_INVOICE_DATA',
+    // LOAD_INVOICE_DATA = 'LKP/INVOICES/LOAD_INVOICE_DATA',
+    // SET_REGISTERS = 'LKP/INVOICES/SET_REGISTERS',
+    // ADD_REGISTERS = 'LKP/INVOICES/ADD_REGISTERS',
+    // GET_REGISTER_DATA = 'LKP/INVOICES/GET_REGISTER_DATA',
+    // LOAD_REGISTER_DATA = 'LKP/INVOICES/LOAD_REGISTER_DATA',
     LOADING_REGISTERS = 'LKP/INVOICES/LOADING_REGISTERS',
     LOADING_REGISTER = 'LKP/INVOICES/LOADING_REGISTER',
     RE_LOADING_INVOICES = 'LKP/INVOICES/RE_LOADING_INVOICES',
@@ -39,9 +39,9 @@ export enum INVOICES_ACTIONS {
     ADD_NEW_REGISTER_DATA = 'LKP/INVOICES/ADD_NEW_REGISTER_DATA',
     ADD_REGISTER_ITEM = 'LKP/INVOICES/ADD_REGISTER_ITEM',
     DEL_NEW_REGISTER_DATA = 'LKP/INVOICES/DEL_NEW_REGISTER_DATA',
-    AFTER_SEND_NEW_REGISTER = 'LKP/INVOICES/AFTER_SEND_NEW_REGISTER',
+    // AFTER_SEND_NEW_REGISTER = 'LKP/INVOICES/AFTER_SEND_NEW_REGISTER',
     SELECTED_ROW_KEY_REGISTERS = 'LKP/INVOICES/SELECTED_ROW_KEY_REGISTERS',
-    AFTER_SEND_CHG_REGISTER = 'LKP/INVOICES/AFTER_SEND_CHG_REGISTER',
+    // AFTER_SEND_CHG_REGISTER = 'LKP/INVOICES/AFTER_SEND_CHG_REGISTER',
     SELECTED_ROW_KEY_REGISTER_ITEMS = 'LKP/INVOICES/SELECTED_ROW_KEY_REGISTER_ITEMS',
     SELECTED_ROW_KEY_INVOICES = 'LKP/INVOICES/SELECTED_ROW_KEY_INVOICES',
     SELECTED_ROW_KEY_INVOICES_REGISTER_DATA = 'LKP/INVOICES/SELECTED_ROW_KEY_INVOICES_REGISTER_DATA',
@@ -73,46 +73,46 @@ export const invoicesActions = {
             type: INVOICES_ACTIONS.LOADING_INVOICES,
             payload,
         } as const),
-    loadingInvoice: (payload: boolean) =>
-        ({
-            type: INVOICES_ACTIONS.LOADING_INVOICE,
-            payload,
-        } as const),
-    setInvoices: (payload: IInvoice[]) =>
+    // loadingInvoice: (payload: boolean) =>
+    //     ({
+    //         type: INVOICES_ACTIONS.LOADING_INVOICE,
+    //         payload,
+    //     } as const),
+    setInvoices: (payload: IInvoicesResponse[]) =>
         ({
             type: INVOICES_ACTIONS.SET_INVOICES,
             payload,
         } as const),
-    getInvoiceData: (payload: any) =>
-        ({
-            type: INVOICES_ACTIONS.GET_INVOICE_DATA,
-            payload,
-        } as const),
-    loadInvoiceData: (payload: IInvoice | null) =>
-        ({
-            type: INVOICES_ACTIONS.LOAD_INVOICE_DATA,
-            payload,
-        } as const),
-    setRegisters: (payload: IRegisterHeader[]) =>
-        ({
-            type: INVOICES_ACTIONS.SET_REGISTERS,
-            payload,
-        } as const),
-    addRegisters: (payload: IRegisterHeader) =>
-        ({
-            type: INVOICES_ACTIONS.ADD_REGISTERS,
-            payload,
-        } as const),
-    getRegisterData: (payload: any) =>
-        ({
-            type: INVOICES_ACTIONS.GET_REGISTER_DATA,
-            payload,
-        } as const),
-    loadRegisterData: (payload: IRegisterData | null) =>
-        ({
-            type: INVOICES_ACTIONS.LOAD_REGISTER_DATA,
-            payload,
-        } as const),
+    // getInvoiceData: (payload: any) =>
+    //     ({
+    //         type: INVOICES_ACTIONS.GET_INVOICE_DATA,
+    //         payload,
+    //     } as const),
+    // loadInvoiceData: (payload: IInvoicesResponse | null) =>
+    //     ({
+    //         type: INVOICES_ACTIONS.LOAD_INVOICE_DATA,
+    //         payload,
+    //     } as const),
+    // setRegisters: (payload: IRegisterHeader[]) =>
+    //     ({
+    //         type: INVOICES_ACTIONS.SET_REGISTERS,
+    //         payload,
+    //     } as const),
+    // addRegisters: (payload: IRegisterHeader) =>
+    //     ({
+    //         type: INVOICES_ACTIONS.ADD_REGISTERS,
+    //         payload,
+    //     } as const),
+    // getRegisterData: (payload: any) =>
+    //     ({
+    //         type: INVOICES_ACTIONS.GET_REGISTER_DATA,
+    //         payload,
+    //     } as const),
+    // loadRegisterData: (payload: IRegisterData | null) =>
+    //     ({
+    //         type: INVOICES_ACTIONS.LOAD_REGISTER_DATA,
+    //         payload,
+    //     } as const),
     loadingRegisters: (payload: boolean) =>
         ({
             type: INVOICES_ACTIONS.LOADING_REGISTERS,
@@ -193,24 +193,24 @@ export const invoicesActions = {
             type: INVOICES_ACTIONS.EDIT_REGISTER,
             payload,
         } as const),
-    afterSendNewRegister: (payload: {
-        id: string
-        needPrintAfterSave: boolean
-    }) =>
-        ({
-            type: INVOICES_ACTIONS.AFTER_SEND_NEW_REGISTER,
-            payload,
-        } as const),
+    // afterSendNewRegister: (payload: {
+    //     id: string
+    //     needPrintAfterSave: boolean
+    // }) =>
+    //     ({
+    //         type: INVOICES_ACTIONS.AFTER_SEND_NEW_REGISTER,
+    //         payload,
+    //     } as const),
     setSelectedRowKeyRegisters: (payload: string) =>
         ({
             type: INVOICES_ACTIONS.SELECTED_ROW_KEY_REGISTERS,
             payload,
         } as const),
-    afterSendChgRegister: (payload: string) =>
-        ({
-            type: INVOICES_ACTIONS.AFTER_SEND_CHG_REGISTER,
-            payload,
-        } as const),
+    // afterSendChgRegister: (payload: string) =>
+    //     ({
+    //         type: INVOICES_ACTIONS.AFTER_SEND_CHG_REGISTER,
+    //         payload,
+    //     } as const),
     setSelectedRowKeyRegisterItems: (payload: string) =>
         ({
             type: INVOICES_ACTIONS.SELECTED_ROW_KEY_REGISTER_ITEMS,
@@ -236,7 +236,7 @@ export const invoicesActions = {
             type: INVOICES_ACTIONS.ADD_SELECTED_ROW_INVOICE_REGISTER_ITEM,
             payload,
         } as const),
-    delSelectedRowInvoiceRegisterItem: (payload: IRegisterItemsData) =>
+    delSelectedRowInvoiceRegisterItemByIndex: (payload: number) =>
         ({
             type: INVOICES_ACTIONS.DEL_SELECTED_ROW_INVOICE_REGISTER_ITEM,
             payload,

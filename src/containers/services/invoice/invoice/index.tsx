@@ -29,7 +29,7 @@ export const InvoiceDataContainer: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     stateInvoices.showInvoiceData,
-    stateInvoices.invoiceData,
+    // stateInvoices.invoiceData,
     stateInvoices.collapseRegisters,
   ]);
 
@@ -37,8 +37,10 @@ export const InvoiceDataContainer: React.FC = () => {
     <Fragment>
       {stateInvoices.showInvoiceData && (
         <Invoice
-          invoice={stateInvoices.invoiceData}
-          loading={stateInvoices.loadingInvoice}
+        visible= {stateInvoices.showInvoiceData}
+        invoiceId={stateInvoices.selectedRowInvoicesKey}
+          // invoice={stateInvoices.invoiceData}
+          // loading={stateInvoices.loadingInvoice}
           divId={divId}
           closeInvoiceData={closeInvoiceData}
           scroll={scroll}

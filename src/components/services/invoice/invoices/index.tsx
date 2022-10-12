@@ -1,11 +1,12 @@
 import React from "react";
 import "./styles.css";
-import { IInvoice, IInvoicesProps } from "types/invoice";
+import { IInvoicesProps } from "types/invoice";
 import { Button, Space, Spin, Table, Tag, Tooltip } from "antd";
 import { IValue } from "types";
 import { filterSearch, noWrapTitle } from "modules/utils";
 import { InfoCircleOutlined } from "@ant-design/icons";
 import { ReactComponent as ArrowRightIcon } from "icons/arrow_right.svg";
+import { IInvoicesResponse } from "api/invoice/types";
 
 export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
   const filterList = (arrayValues: IValue[]) => {
@@ -63,7 +64,7 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
           props.sortInfo.field === "number" &&
           props.sortInfo.order,
         ellipsis: true,
-        render: (number: string, record: IInvoice) => {
+        render: (number: string, record: IInvoicesResponse) => {
           return (
             <Button
               type="link"
@@ -202,7 +203,7 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
         dataIndex: "supplierInvoiceSum",
         align: "right",
         className: "min-width",
-        render: (supplierInvoiceSum: number, record: IInvoice) => {
+        render: (supplierInvoiceSum: number, record: IInvoicesResponse) => {
           let key = "sum_ttn_" + record.id;
           let color =
             supplierInvoiceSum && supplierInvoiceSum !== record.sum
@@ -221,7 +222,7 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
         dataIndex: "supplierInvoiceVatAmount",
         align: "right",
         className: "min-width",
-        render: (supplierInvoiceVatAmount: number, record: IInvoice) => {
+        render: (supplierInvoiceVatAmount: number, record: IInvoicesResponse) => {
           let key = "ndc_ttn_" + record.id;
           let color =
             supplierInvoiceVatAmount &&
@@ -269,7 +270,7 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
         ellipsis: {
           showTitle: true,
         },
-        render: (paymentOrders: string, record: IInvoice) => {
+        render: (paymentOrders: string, record: IInvoicesResponse) => {
           return (
             <Tooltip
               placement="topLeft"
@@ -304,7 +305,7 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
         dataIndex: "key",
         align: "left",
         fixed: props.createRegister || props.editRegister ? "right" : false,
-        render: (key: number, record: IInvoice) => {
+        render: (key: number, record: IInvoicesResponse) => {
           return (
             (props.createRegister || props.editRegister) && (
               <Button

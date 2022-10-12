@@ -1,6 +1,6 @@
 import React from "react";
 import "./styles.css";
-import { IRegisterDataComponent, IRegisterItemsData } from "types/invoice";
+import { IRegisterDataComponent } from "types/invoice";
 import { Button, Col, Popconfirm, Row, Space, Table } from "antd";
 import moment from "moment";
 import { ReactComponent as PrintIcon } from "icons/print.svg";
@@ -11,6 +11,7 @@ import {
   CloseOutlined,
   ReloadOutlined,
 } from "@ant-design/icons";
+import { IRegisterItemsData } from "api/invoice/types";
 
 export const RegisterData: React.FC<IRegisterDataComponent> = (
   props: IRegisterDataComponent

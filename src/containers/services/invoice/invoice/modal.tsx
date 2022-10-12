@@ -15,7 +15,7 @@ export const InvoiceDataModalContainer: React.FC = () => {
 
   const closeInvoiceData = useCallback(() => {
     dispatch(invoicesActions.showModalInvoiceData(false));
-    dispatch(invoicesActions.loadInvoiceData(null));
+    // dispatch(invoicesActions.loadInvoiceData(null));
   }, [dispatch]);
 
   useEffect(() => {
@@ -31,7 +31,7 @@ export const InvoiceDataModalContainer: React.FC = () => {
       }, 500);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [stateInvoices.showModalInvoiceData, stateInvoices.invoiceData]);
+  }, [stateInvoices.showModalInvoiceData]);
 
   return (
     <Modal
@@ -47,8 +47,10 @@ export const InvoiceDataModalContainer: React.FC = () => {
       destroyOnClose={true}
     >
       <Invoice
-        invoice={stateInvoices.invoiceData}
-        loading={stateInvoices.loadingInvoice}
+      visible={stateInvoices.showModalInvoiceData}
+      invoiceId={stateInvoices.selectedRowInvoicesKey}
+        // invoice={stateInvoices.invoiceData}
+        // loading={stateInvoices.loadingInvoice}
         divId={divId}
         closeInvoiceData={closeInvoiceData}
         scroll={scroll}

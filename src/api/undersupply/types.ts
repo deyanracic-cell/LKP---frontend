@@ -1,4 +1,4 @@
-import { CommonResponse } from "api/types";
+import { ICommonResponse } from "api/types";
 import { IValue } from "types";
 
 export interface IUndersupplyTableItemApi {
@@ -59,7 +59,7 @@ export type UndersupplyTableRequest = {
   name?: string | null
 };
 
-export interface ExcelDownloadResponse extends CommonResponse {
+export interface ExcelDownloadResponse extends ICommonResponse {
   data: string;
 }
 
@@ -72,7 +72,7 @@ export type ExcelDownloadRequest = {
   orderDate: string;
 };
 
-export interface ExcelUploadResponse extends CommonResponse {
+export interface ExcelUploadResponse extends ICommonResponse {
   data: string;
 }
 
@@ -87,7 +87,7 @@ export type BatchParametersApiType = {
     quantityOfDocuments: number
 }
 
-export interface BatchParametersResponse extends CommonResponse {
+export interface BatchParametersResponse extends ICommonResponse {
   data: BatchParametersApiType | undefined;
 }
 
@@ -129,7 +129,7 @@ export type PenaltyInfoApiType = {
   pureServiceLevel: number
 }
 
-export interface PenaltyInfoResponse extends CommonResponse {
+export interface PenaltyInfoResponse extends ICommonResponse {
   data: PenaltyInfoApiType;
 }
 
@@ -167,7 +167,7 @@ export type PenaltyRegistryRequest = {
 };
 
 
-export interface PaymentOptionsResponse extends CommonResponse {
+export interface PaymentOptionsResponse extends ICommonResponse {
   data: IValue[];
 }
 
@@ -200,12 +200,12 @@ export type IPenaltyRegistryAttachmentsDownloadApi = {
 }
 
 
-export interface AttacmentsPenaltyRegistryDownloadResponse extends CommonResponse {
+export interface AttacmentsPenaltyRegistryDownloadResponse extends ICommonResponse {
   data: IPenaltyRegistryAttachmentsDownloadApi[];
 }
 
 
-export interface ReasonsResponse extends CommonResponse {
+export interface ReasonsResponse extends ICommonResponse {
   data: IValue[];
 }
 

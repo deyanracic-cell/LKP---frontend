@@ -1,5 +1,5 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
-import { CommonResponse } from "api/types";
+import { ICommonResponse } from "api/types";
 import { uuidv4 } from "modules/undersupply";
 import moment from "moment";
 import { baseQueryWithReauth } from "services";
@@ -111,7 +111,7 @@ export const undersupplyApi = createApi({
         `/undersupply/operations/batch/parameters/${params.orderNumber}/${params.orderDate}/${params.productCode}/${params.orderStatus}/${params.receiptDate}/${params.periodStart}/${params.periodEnd}`,
     }),
     changeOrderStatus: builder.mutation<
-      CommonResponse,
+      ICommonResponse,
       ChangeOrderStatusRequest
     >({
       query: (body) => {
@@ -162,7 +162,7 @@ export const undersupplyApi = createApi({
       query: () => `/undersupply/penalty/supplier/paymentoptions`,
     }),
     savePenaltyRegistry: builder.mutation<
-      CommonResponse,
+      ICommonResponse,
       PenaltyRegistrySaveRequest[]
     >({
       query: (body) => {
@@ -174,7 +174,7 @@ export const undersupplyApi = createApi({
       },
     }),
     confirmPenaltyRegistry: builder.mutation<
-      CommonResponse,
+      ICommonResponse,
       PenaltyRegistryConfirmRequest[]
     >({
       query: (body) => {

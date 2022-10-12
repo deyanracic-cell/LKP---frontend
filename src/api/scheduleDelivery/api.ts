@@ -1,12 +1,11 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
-import { CommonResponse, IValueResponse } from "api/types";
+import { ICommonResponse, IExcelResponse, IValueResponse } from "api/types";
 import scrollIntoView from "scroll-into-view";
 import { baseQueryWithReauth } from "services";
 import {
   IApplicationPreviewRequest,
   IApplicationsInfoResponse,
   IExcelConditionsRequest,
-  IExcelResponse,
   IExcelScheduleRequest,
   IScheduleCommonRequest,
   IScheduleCommonResponse,
@@ -139,7 +138,7 @@ export const scheduleDeliveryApi = createApi({
       query: (login) => `/schedule_delivery/settings/${login}`,
       providesTags: ["Settings"],
     }),
-    editSettings: builder.mutation<CommonResponse, IEditSettingsRequest>({
+    editSettings: builder.mutation<ICommonResponse, IEditSettingsRequest>({
       query: (body) => {
         return {
           url: `/schedule_delivery/settings/${body.login}`,

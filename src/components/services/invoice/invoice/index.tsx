@@ -11,6 +11,7 @@ import {
   Typography,
 } from "antd";
 import { CloseOutlined } from "@ant-design/icons";
+import { invoiceApi } from "api/invoice/api";
 
 const { Text } = Typography;
 export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {
@@ -46,10 +47,11 @@ export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {
       width: 70,
     },
   ];
+  const { data: invoice, isFetching: loading } = invoiceApi.endpoints.getInvoice.useQuery(props.invoiceId, {skip: (!props.visible || props.invoiceId==="")});
 
   return (
     <div id={props.divId} className="invoice-data">
-      <Spin size="large" spinning={props.loading}>
+      <Spin size="large" spinning={loading}>
         <div className="div-before">
           <Row align="middle" className="header-ttn" justify="center">
             <Col flex={"33px"}></Col>
@@ -72,7 +74,7 @@ export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {
             </Col>
             <Col span={8}>
               <InputNumber
-                value={props.invoice?.supplierInvoiceNumber}
+                value={invoice?.supplierInvoiceNumber}
                 readOnly={true}
               />
             </Col>
@@ -81,7 +83,7 @@ export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {
             </Col>
             <Col span={8}>
               <InputNumber
-                value={props.invoice?.supplierInvoiceDate}
+                value={invoice?.supplierInvoiceDate}
                 readOnly={true}
               />
             </Col>
@@ -92,7 +94,7 @@ export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {
             <Col span={8}>
               <InputNumber
                 style={{ textAlign: "right" }}
-                value={props.invoice?.supplierInvoiceSum}
+                value={invoice?.supplierInvoiceSum}
                 readOnly={true}
               />
             </Col>
@@ -103,7 +105,7 @@ export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {
             </Col>
             <Col span={8}>
               <InputNumber
-                value={props.invoice?.supplierInvoiceVatAmount}
+                value={invoice?.supplierInvoiceVatAmount}
                 readOnly={true}
               />
             </Col>
@@ -116,15 +118,15 @@ export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {
             <Col span={12}>
               <Text strong>Склад</Text>
             </Col>
-            <Col span={12}>{props.invoice?.firm}</Col>
-            <Col span={12}>{props.invoice?.storage}</Col>
+            <Col span={12}>{invoice?.firm}</Col>
+            <Col span={12}>{invoice?.storage}</Col>
           </Row>
           <Row>
             <Col span={24}>
               <Text strong>Категория ошибки</Text>
             </Col>
             <Col span={24}>
-              <Text type="danger">{props.invoice?.errors}</Text>
+              <Text type="danger">{invoice?.errors}</Text>
             </Col>
           </Row>
         </div>
@@ -133,7 +135,7 @@ export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {
           //@ts-ignore
           columns={columns}
           id={props.divId + "table"}
-          dataSource={props.invoice?.items}
+          dataSource={invoice?.items}
           bordered
           size={"small"}
           pagination={false}
@@ -144,11 +146,11 @@ export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {
           <Col span={10}>
             <Text strong>Сумма документа</Text>
           </Col>
-          <Col span={14}>{props.invoice?.sum}</Col>
+          <Col span={14}>{invoice?.sum}</Col>
           <Col span={10}>
             <Text strong>Сумма НДС документа</Text>
           </Col>
-          <Col span={14}>{props.invoice?.vatAmount}</Col>
+          <Col span={14}>{invoice?.vatAmount}</Col>
         </Row>
       </Spin>
     </div>

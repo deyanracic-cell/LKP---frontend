@@ -1,7 +1,7 @@
-import { CommonResponse } from "api/types";
+import { ICommonResponse } from "api/types";
 import { IAvailableStores, IValue } from "types";
 
-export interface IApplicationsInfoResponse extends CommonResponse {
+export interface IApplicationsInfoResponse extends ICommonResponse {
   data: {
     // reportingDate: string
     creating: string;
@@ -10,10 +10,6 @@ export interface IApplicationsInfoResponse extends CommonResponse {
     toBeAgreedManager: string;
     overdue: string;
   };
-}
-
-export interface IExcelResponse extends CommonResponse {
-  data: string;
 }
 
 export interface IExcelScheduleRequest {
@@ -151,7 +147,7 @@ export interface ISendApplicationRequest {
   userUuid: string | null;
 }
 
-export interface IDataIdResponse extends CommonResponse {
+export interface IDataIdResponse extends ICommonResponse {
   data: { id: string };
 }
 
@@ -166,7 +162,7 @@ export interface ICancelScheduleRequest {
   userUuid: string | null;
 }
 
-export interface ISettingsResponse extends CommonResponse {
+export interface ISettingsResponse extends ICommonResponse {
   data: { crashByRegion: boolean; crashByCity: boolean };
 }
 
@@ -198,7 +194,7 @@ export interface IScheduleApplicationInfoApi {
   sdApplicationId: string;
   isApplicationAddDelete: boolean;
 }
-export interface IApplicationEditDataResponse extends CommonResponse {
+export interface IApplicationEditDataResponse extends ICommonResponse {
   data: IScheduleApplicationInfoApi;
 }
 
@@ -269,6 +265,6 @@ export interface IPossibleOptions {
   tempModeId: string;
 }
 
-export interface IPossibleOptionsResponse extends CommonResponse {
+export interface IPossibleOptionsResponse extends ICommonResponse {
   data: IPossibleOptions[];
 }

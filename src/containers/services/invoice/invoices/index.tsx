@@ -1,23 +1,27 @@
 import { Invoices } from "components/services/invoice/invoices";
 import {
-  IInvoice,
-  IInvoiceApi,
-  IInvoicesApi,
   IInvoicesFiltersApi,
   IInvoicesFiltersQueryApi,
-  IInvoicesQueryApi,
+  // IInvoicesQueryApi,
   IInvoicesTableFilters,
-  IRegisterItemsData,
+  // IRegisterItemsData,
 } from "types/invoice";
 import React, { useState, useEffect, useCallback } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
 import { useFetch } from "hooks";
-import { INVOICE_INVOICES, INVOICE_INVOICES_FILTERS } from "modules/endpoints";
+import { INVOICE_INVOICES_FILTERS } from "modules/endpoints";
 import { checkFetchResponse, openNotification } from "modules/common";
 import { invoicesActions } from "redux/actions/invoices";
 import moment from "moment";
 import { emptyDate } from "modules/undersupply";
+import {
+  IInvoicesApi,
+  IInvoicesRequest,
+  IInvoicesResponse,
+  IRegisterItemsData,
+} from "api/invoice/types";
+import { invoiceApi } from "api/invoice/api";
 
 export const InvoicesContainer: React.FC = () => {
   const dispatch = useDispatch();
@@ -26,19 +30,94 @@ export const InvoicesContainer: React.FC = () => {
   );
   const stateInvoices = useSelector((state: IRootState) => state.invoices);
 
-  const [loading, setLoading] = useState(false);
+  // const [loading, setLoading] = useState(false);
 
-  const { response: invoicesResponse, performFetch: invoicesPerformFetch } =
-    useFetch(INVOICE_INVOICES);
+  const [paramsPagination, setParamsPagination] = useState({
+    offset: 0,
+    limit: 1,
+    params: false as
+      | {
+          filters: IInvoicesTableFilters | null;
+          order: { field: string; dir: string } | null;
+        }
+      | false,
+  });
 
+  // const { response: invoicesResponse, performFetch: invoicesPerformFetch } =
+  //   useFetch(INVOICE_INVOICES);
+
+  const { data: invoices, isFetching: loadingInvoices } =
+    invoiceApi.endpoints.getInvoices.useQuery({
+      supplierId: currentSupplier.id,
+      dateFrom: stateInvoices.period.startDate.moment.format("YYYY-MM-DD"),
+      dateTo: stateInvoices.period.endDate.moment.format("YYYY-MM-DD"),
+      paymentDateFrom: stateInvoices.paymentPeriod.startDate.moment
+        ? stateInvoices.paymentPeriod.startDate.moment.format("YYYY-MM-DD")
+        : emptyDate.dateString2,
+      paymentDateTo: stateInvoices.paymentPeriod.endDate.moment
+        ? stateInvoices.paymentPeriod.endDate.moment.format("YYYY-MM-DD")
+        : emptyDate.dateString2,
+      error: stateInvoices.errorsChk,
+      offset: paramsPagination.offset,
+      limit: paramsPagination.limit,
+      sort:
+        paramsPagination.params && paramsPagination.params.order
+          ? paramsPagination.params.order.field + "+" + paramsPagination.params.order.dir
+          : "",
+      firms:
+        paramsPagination.params &&
+        paramsPagination.params.filters &&
+        paramsPagination.params.filters.firm
+          ? paramsPagination.params.filters.firm.join(",")
+          : "",
+      cities:
+        paramsPagination.params &&
+        paramsPagination.params.filters &&
+        paramsPagination.params.filters.city
+          ? paramsPagination.params.filters.city.join(",")
+          : "",
+      stores:
+        paramsPagination.params &&
+        paramsPagination.params.filters &&
+        paramsPagination.params.filters.store
+          ? paramsPagination.params.filters.store.join(",")
+          : "",
+      storeFormats:
+        paramsPagination.params &&
+        paramsPagination.params.filters &&
+        paramsPagination.params.filters.storeFormat
+          ? paramsPagination.params.filters.storeFormat.join(",")
+          : "",
+      storages:
+        paramsPagination.params &&
+        paramsPagination.params.filters &&
+        paramsPagination.params.filters.storage
+          ? paramsPagination.params.filters.storage.join(",")
+          : "",
+      errors:
+        paramsPagination.params &&
+        paramsPagination.params.filters &&
+        paramsPagination.params.filters.errors
+          ? paramsPagination.params.filters.errors.join(",")
+          : "",
+      statuses:
+        paramsPagination.params &&
+        paramsPagination.params.filters &&
+        paramsPagination.params.filters.status
+          ? paramsPagination.params.filters.status.join(",")
+          : "",
+    });
+
+  const [addNewRegisterData] =
+    invoiceApi.endpoints.addNewRegisterData.useMutation();
   const {
     response: invoicesFiltersResponse,
     performFetch: invoicesFiltersPerformFetch,
   } = useFetch(INVOICE_INVOICES_FILTERS);
 
   const [scroll, setScroll] = useState(10);
-  const [totalPages, setTotalPages] = useState(1);
-  const [pageSize, setPageSize] = useState(1);
+  // const [totalPages, setTotalPages] = useState(1);
+  // const [pageSize, setPageSize] = useState(1);
   const [currentPage, setCurrentPage] = useState(1);
   // const [filteredValue, setFilteredValue] = useState(
   //     null as null | IInvoicesTableFilters
@@ -78,7 +157,8 @@ export const InvoicesContainer: React.FC = () => {
     const heightScroll = yDivComm - tHeaderBottom - yDivPag - 5;
     const page = Math.floor(heightScroll / 39);
 
-    setPageSize(page);
+    // setPageSize(page);
+    // setParams(Object.assign(params, {limit: page}))
     setScroll(heightScroll);
     return { pageSize: page, scroll: heightScroll };
   }, []);
@@ -109,10 +189,13 @@ export const InvoicesContainer: React.FC = () => {
           }
         });
       }
-      const indexElement = currentPage * pageSize - pageSize + indexTr;
+      const indexElement =
+        currentPage * paramsPagination.limit - paramsPagination.limit + indexTr;
       const offset = Math.floor(indexElement / page) * page;
       setCurrentPage(indexElement ? Math.ceil(indexElement / page) : 1);
-      refreshTablePageInvoices(offset, page, params);
+
+      setParamsPagination({ offset: offset, limit: page, params: params });
+      // refreshTablePageInvoices(offset, page, params);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stateInvoices.collapseRegisters]);
@@ -134,83 +217,85 @@ export const InvoicesContainer: React.FC = () => {
     // setFilteredValue(null)
     setSortInfo(null);
     setCurrentPage(1);
-    refreshTablePageInvoices(0, page, false);
+    // refreshTablePageInvoices(0, page, false);
+
+    setParamsPagination({ offset: 0, limit: page, params: false });
   };
 
-  const refreshTablePageInvoices = useCallback(
-    (
-      offset: any,
-      limit: any,
-      params:
-        | {
-            filters: IInvoicesTableFilters | null;
-            order: { field: string; dir: string } | null;
-          }
-        | false
-    ) => {
-      if (currentSupplier.id !== "") {
-        setLoading(true);
-        const query = {
-          supplierId: currentSupplier.id,
-          dateFrom: stateInvoices.period.startDate.moment.format("YYYY-MM-DD"),
-          dateTo: stateInvoices.period.endDate.moment.format("YYYY-MM-DD"),
-          paymentDateFrom: stateInvoices.paymentPeriod.startDate.moment
-            ? stateInvoices.paymentPeriod.startDate.moment.format("YYYY-MM-DD")
-            : emptyDate.dateString2,
-          paymentDateTo: stateInvoices.paymentPeriod.endDate.moment
-            ? stateInvoices.paymentPeriod.endDate.moment.format("YYYY-MM-DD")
-            : emptyDate.dateString2,
-          error: stateInvoices.errorsChk,
-          offset: offset,
-          limit: limit,
-          sort:
-            params && params.order
-              ? params.order.field + "+" + params.order.dir
-              : "",
-          firms:
-            params && params.filters && params.filters.firm
-              ? params.filters.firm.join(",")
-              : "",
-          cities:
-            params && params.filters && params.filters.city
-              ? params.filters.city.join(",")
-              : "",
-          stores:
-            params && params.filters && params.filters.store
-              ? params.filters.store.join(",")
-              : "",
-          storeFormats:
-            params && params.filters && params.filters.storeFormat
-              ? params.filters.storeFormat.join(",")
-              : "",
-          storages:
-            params && params.filters && params.filters.storage
-              ? params.filters.storage.join(",")
-              : "",
-          errors:
-            params && params.filters && params.filters.errors
-              ? params.filters.errors.join(",")
-              : "",
-          statuses:
-            params && params.filters && params.filters.status
-              ? params.filters.status.join(",")
-              : "",
-        } as IInvoicesQueryApi;
-        invoicesPerformFetch({
-          query: query,
-        });
-      }
-    },
-    [
-      currentSupplier.id,
-      invoicesPerformFetch,
-      stateInvoices.errorsChk,
-      stateInvoices.period.endDate.moment,
-      stateInvoices.period.startDate.moment,
-      stateInvoices.paymentPeriod.endDate.moment,
-      stateInvoices.paymentPeriod.startDate.moment,
-    ]
-  );
+  // const refreshTablePageInvoices = useCallback(
+  //   (
+  //     offset: any,
+  //     limit: any,
+  //     params:
+  //       | {
+  //           filters: IInvoicesTableFilters | null;
+  //           order: { field: string; dir: string } | null;
+  //         }
+  //       | false
+  //   ) => {
+  //     if (currentSupplier.id !== "") {
+  //       setLoading(true);
+  //       const query = {
+  //         supplierId: currentSupplier.id,
+  //         dateFrom: stateInvoices.period.startDate.moment.format("YYYY-MM-DD"),
+  //         dateTo: stateInvoices.period.endDate.moment.format("YYYY-MM-DD"),
+  //         paymentDateFrom: stateInvoices.paymentPeriod.startDate.moment
+  //           ? stateInvoices.paymentPeriod.startDate.moment.format("YYYY-MM-DD")
+  //           : emptyDate.dateString2,
+  //         paymentDateTo: stateInvoices.paymentPeriod.endDate.moment
+  //           ? stateInvoices.paymentPeriod.endDate.moment.format("YYYY-MM-DD")
+  //           : emptyDate.dateString2,
+  //         error: stateInvoices.errorsChk,
+  //         offset: offset,
+  //         limit: limit,
+  //         sort:
+  //           params && params.order
+  //             ? params.order.field + "+" + params.order.dir
+  //             : "",
+  //         firms:
+  //           params && params.filters && params.filters.firm
+  //             ? params.filters.firm.join(",")
+  //             : "",
+  //         cities:
+  //           params && params.filters && params.filters.city
+  //             ? params.filters.city.join(",")
+  //             : "",
+  //         stores:
+  //           params && params.filters && params.filters.store
+  //             ? params.filters.store.join(",")
+  //             : "",
+  //         storeFormats:
+  //           params && params.filters && params.filters.storeFormat
+  //             ? params.filters.storeFormat.join(",")
+  //             : "",
+  //         storages:
+  //           params && params.filters && params.filters.storage
+  //             ? params.filters.storage.join(",")
+  //             : "",
+  //         errors:
+  //           params && params.filters && params.filters.errors
+  //             ? params.filters.errors.join(",")
+  //             : "",
+  //         statuses:
+  //           params && params.filters && params.filters.status
+  //             ? params.filters.status.join(",")
+  //             : "",
+  //       } as IInvoicesRequest;
+  //       invoicesPerformFetch({
+  //         query: query,
+  //       });
+  //     }
+  //   },
+  //   [
+  //     currentSupplier.id,
+  //     invoicesPerformFetch,
+  //     stateInvoices.errorsChk,
+  //     stateInvoices.period.endDate.moment,
+  //     stateInvoices.period.startDate.moment,
+  //     stateInvoices.paymentPeriod.endDate.moment,
+  //     stateInvoices.paymentPeriod.startDate.moment,
+  //   ]
+  // );
 
   const handleChange = (
     pagination: any,
@@ -236,69 +321,71 @@ export const InvoicesContainer: React.FC = () => {
       };
     }
 
-    refreshTablePageInvoices(offset, limit, params);
+    setParamsPagination({ offset: offset, limit: limit, params: params });
+
+    // refreshTablePageInvoices(offset, limit, params);
   };
 
-  const getRowData = (element: IInvoiceApi) => {
-    const data: IInvoice = {
-      key: element.id,
-      id: element.id,
-      number: element.number,
-      date: moment(element.date, moment.ISO_8601).format("DD.MM.YYYY"),
-      fullDate: element.date,
-      sum: element.sum,
-      vatAmount: element.vatAmount,
-      supplierInvoiceNumber: element.supplierInvoiceNumber,
-      supplierInvoiceDate: moment(
-        element.supplierInvoiceDate,
-        moment.ISO_8601
-      ).format("DD.MM.YYYY"),
-      supplierInvoiceSum: element.supplierInvoiceSum,
-      supplierInvoiceVatAmount: element.supplierInvoiceVatAmount,
-      firm: element.firm,
-      city: element.city,
-      store: element.store,
-      storeFormat: element.storeFormat,
-      storage: element.storage,
-      errors: element.errors,
-      status: element.status,
-      paymentOrders: element.paymentOrders,
-      paymentSuspended: element.paymentSuspended,
-      payer: element.payer,
-      items: element.items,
-      orderNumber: element.orderNumber,
-      orderDate: element.orderDate?  moment(element.orderDate, moment.ISO_8601).format("DD.MM.YYYY") : '',
-    };
-    return data;
-  };
+  // const getRowData = (element: IInvoiceApi) => {
+  //   const data: IInvoice = {
+  //     key: element.id,
+  //     id: element.id,
+  //     number: element.number,
+  //     date: moment(element.date, moment.ISO_8601).format("DD.MM.YYYY"),
+  //     fullDate: element.date,
+  //     sum: element.sum,
+  //     vatAmount: element.vatAmount,
+  //     supplierInvoiceNumber: element.supplierInvoiceNumber,
+  //     supplierInvoiceDate: moment(
+  //       element.supplierInvoiceDate,
+  //       moment.ISO_8601
+  //     ).format("DD.MM.YYYY"),
+  //     supplierInvoiceSum: element.supplierInvoiceSum,
+  //     supplierInvoiceVatAmount: element.supplierInvoiceVatAmount,
+  //     firm: element.firm,
+  //     city: element.city,
+  //     store: element.store,
+  //     storeFormat: element.storeFormat,
+  //     storage: element.storage,
+  //     errors: element.errors,
+  //     status: element.status,
+  //     paymentOrders: element.paymentOrders,
+  //     paymentSuspended: element.paymentSuspended,
+  //     payer: element.payer,
+  //     items: element.items,
+  //     orderNumber: element.orderNumber,
+  //     orderDate: element.orderDate?  moment(element.orderDate, moment.ISO_8601).format("DD.MM.YYYY") : '',
+  //   };
+  //   return data;
+  // };
 
-  const getTableContent = (data: IInvoicesApi) => {
-    const tableContent: IInvoice[] = [];
-    data.invoices.forEach((element: IInvoiceApi, index) => {
-      tableContent.push(getRowData(element));
-    });
-    return tableContent;
-  };
+  // const getTableContent = (data: IInvoicesApi) => {
+  //   const tableContent: IInvoice[] = [];
+  //   data.invoices.forEach((element: IInvoiceApi, index) => {
+  //     tableContent.push(getRowData(element));
+  //   });
+  //   return tableContent;
+  // };
 
-  useEffect(() => {
-    const checkResult = checkFetchResponse(invoicesResponse);
-    if (checkResult.loading) return;
-    if (checkResult.error) {
-      setLoading(false);
-      openNotification(
-        "error",
-        "Ошибка получения списка Приходных накладных",
-        checkResult.message
-      );
-      return;
-    }
-    if (checkResult.data === undefined) return;
-    const data = checkResult.data as IInvoicesApi;
-    dispatch(invoicesActions.setInvoices(getTableContent(data)));
-    setTotalPages(data.totalCount);
-    setLoading(false);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [invoicesResponse]);
+  // useEffect(() => {
+  //   const checkResult = checkFetchResponse(invoicesResponse);
+  //   if (checkResult.loading) return;
+  //   if (checkResult.error) {
+  //     setLoading(false);
+  //     openNotification(
+  //       "error",
+  //       "Ошибка получения списка Приходных накладных",
+  //       checkResult.message
+  //     );
+  //     return;
+  //   }
+  //   if (checkResult.data === undefined) return;
+  //   const data = checkResult.data as IInvoicesApi;
+  //   dispatch(invoicesActions.setInvoices(getTableContent(data)));
+  //   setTotalPages(data.totalCount);
+  //   setLoading(false);
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [invoicesResponse]);
 
   useEffect(() => {
     const checkResult = checkFetchResponse(invoicesFiltersResponse);
@@ -319,7 +406,7 @@ export const InvoicesContainer: React.FC = () => {
   }, [invoicesFiltersResponse]);
 
   const addRowInvoiceRegisterItem = useCallback(
-    (record: IInvoice) => {
+    (record: IInvoicesResponse) => {
       if (!record.paymentSuspended) {
         openNotification(
           "error",
@@ -341,7 +428,9 @@ export const InvoicesContainer: React.FC = () => {
       } as IRegisterItemsData;
       if (index !== -1) {
         newArr.splice(index, 1);
-        dispatch(invoicesActions.delSelectedRowInvoiceRegisterItem(newData));
+        dispatch(
+          invoicesActions.delSelectedRowInvoiceRegisterItemByIndex(index)
+        );
       } else {
         if (
           stateInvoices.newRegisterData.some(
@@ -366,7 +455,7 @@ export const InvoicesContainer: React.FC = () => {
   );
 
   const rowOnClick = useCallback(
-    (record: IInvoice, rowIndex: number) => {
+    (record: IInvoicesResponse, rowIndex: number) => {
       // console.log('on')
       if (stateInvoices.createRegister || stateInvoices.editRegister) {
         addRowInvoiceRegisterItem(record);
@@ -375,7 +464,7 @@ export const InvoicesContainer: React.FC = () => {
         dispatch(invoicesActions.setSelectedRowKeyInvoices(record.key));
         dispatch(invoicesActions.showRegisterData(false));
         dispatch(invoicesActions.showInvoiceData(true));
-        dispatch(invoicesActions.getInvoiceData(record.id));
+        // dispatch(invoicesActions.getInvoiceData(record.id));
       }
     },
     [
@@ -387,7 +476,7 @@ export const InvoicesContainer: React.FC = () => {
   );
 
   const rowOnDoubleClick = useCallback(
-    (record: IInvoice) => {
+    async (record: IInvoicesResponse) => {
       // console.log('dbl')
       if (stateInvoices.createRegister || stateInvoices.editRegister) {
         if (!record.paymentSuspended) {
@@ -413,24 +502,39 @@ export const InvoicesContainer: React.FC = () => {
           openNotification("info", "Ошибка", "Документ уже добавлен в реестр");
           return;
         }
-        dispatch(invoicesActions.addNewRegisterData([newData]));
+        dispatch(invoicesActions.loadingRegister(true));
+        try {
+          await addNewRegisterData({
+            registerId: stateInvoices.selectedRowRegistersKey
+              ? stateInvoices.selectedRowRegistersKey
+              : "new",
+            invoicesId: record.id,
+            newData: [newData],
+          }).unwrap();
+        } finally {
+          dispatch(invoicesActions.loadingRegister(false));
+        }
+
+        // dispatch(invoicesActions.addNewRegisterData([newData]));
       }
     },
     [
+      addNewRegisterData,
       dispatch,
       stateInvoices.createRegister,
       stateInvoices.editRegister,
       stateInvoices.newRegisterData,
+      stateInvoices.selectedRowRegistersKey,
     ]
   );
 
   const rowInfoClick = useCallback(
-    (record: IInvoice) => {
-      dispatch(invoicesActions.getInvoiceData(record.id));
+    (record: IInvoicesResponse) => {
+      // dispatch(invoicesActions.getInvoiceData(record.id));
+      dispatch(invoicesActions.setSelectedRowKeyInvoices(record.key));
       if (stateInvoices.createRegister || stateInvoices.editRegister) {
         dispatch(invoicesActions.showModalInvoiceData(true));
       } else {
-        dispatch(invoicesActions.setSelectedRowKeyInvoices(record.key));
         dispatch(invoicesActions.showRegisterData(false));
         dispatch(invoicesActions.showInvoiceData(true));
       }
@@ -438,13 +542,20 @@ export const InvoicesContainer: React.FC = () => {
     [dispatch, stateInvoices.createRegister, stateInvoices.editRegister]
   );
 
+  const setPageSize = useCallback(
+    (page: number) => {
+      setParamsPagination(Object.assign(paramsPagination, { limit: page }));
+    },
+    [paramsPagination]
+  );
+
   return (
     <Invoices
-      invoices={stateInvoices.invoices}
+      invoices={invoices ? invoices.tableContent : []}
       invoicesFilters={stateInvoices.invoicesFilters}
       rowOnClick={rowOnClick}
       rowOnDoubleClick={rowOnDoubleClick}
-      loading={loading}
+      loading={loadingInvoices}
       selectedRowKey={stateInvoices.selectedRowInvoicesKey}
       selectedRowKeyForRegisterData={
         stateInvoices.selectedRowInvoicesKeyForRegisterData
@@ -452,9 +563,9 @@ export const InvoicesContainer: React.FC = () => {
       createRegister={stateInvoices.createRegister}
       editRegister={stateInvoices.editRegister}
       scroll={scroll}
-      totalPages={totalPages}
+      totalPages={invoices ? invoices.totalPages : 0}
       handleChange={handleChange}
-      pageSize={pageSize}
+      pageSize={paramsPagination.limit}
       setPageSize={setPageSize}
       filteredValue={stateInvoices.invoicesFiltersValue}
       sortInfo={sortInfo}
