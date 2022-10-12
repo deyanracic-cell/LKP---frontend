@@ -408,6 +408,23 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
           )}
           {actionStatus
             .get(props.statusApplication.id as StatusApplication)
+            ?.access.includes("saveReApprove") ? (
+            <Col>
+              <Button
+                disabled={props.loading}
+                className="primary"
+                key="saveReApprove"
+                icon={<CheckCircleOutlined />}
+                onClick={() => props.applyParameters(StatusApplication.reApprove)}
+              >
+                Сохранить
+              </Button>
+            </Col>
+          ) : (
+            ""
+          )}
+          {actionStatus
+            .get(props.statusApplication.id as StatusApplication)
             ?.access.includes("cancelFormation") ? (
             <Col>
               <Button

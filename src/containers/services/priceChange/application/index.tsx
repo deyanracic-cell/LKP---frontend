@@ -897,6 +897,7 @@ export const ApplicationContainer: React.FC = () => {
     const result = checkResult.data as IWaresListsApi[];
     const data = getTableContent(result);
     updateWaresPrice(data.changedWaresPrice, data.changedWaresId)
+    setTableContent(data.tableContent);
     openNotification("success", "Готово", "Файл загружен");
     dispatch(priceChangeActions.loadingApplicationModal(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -928,15 +929,51 @@ export const ApplicationContainer: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [excelApplicationDownloadResponse]);
 
-  const reApproveClick = useCallback(() => {
+  const reApproveClick = useCallback(async() => {
     dispatch(priceChangeActions.loadingApplicationModal(true));
+    const values = await form.validateFields();
+
+    const changeWaresPrice: IChangeWaresPriceApi[] = [];
+    tableContent.forEach((record: IWaresLists) => {
+      if (editPriceRows.includes(record.id)) {
+        const regionsPrice: IRegionsPriceApi[] = [];
+        record.regionsPrice.forEach((p: IRegionPriceWaresApi) => {
+          if (p.newPrice)
+            regionsPrice.push({
+              id: p.id,
+              newPrice: p.newPrice,
+              comment: p.comment ? p.comment : '',
+              lastPrice: p.lastPrice,
+              lastDate: p.lastDate,
+              yearPrice: p.yearPrice
+            });
+        });
+        changeWaresPrice.push({
+          id: record.id,
+          regions: regionsPrice,
+        });
+      }
+    });
+
+    const requestData: IPriceChangeApplicationDataAddApi = {
+      direction: values.direction,
+      comment: values.comment,
+      priceGroup: editWaresGroup,
+      dateFrom: values.dateFrom.format("YYYY-MM-DD"),
+      changeWares: changeWaresPrice,
+      supplierCode: currentSupplier.id,
+      status: StatusApplication.reApprove,
+      // applicationId: priceChangeState.editApplicationId,
+    };
+
     reApprovePerformFetch({
       data: {
         priceChangeAppId: priceChangeState.editApplicationId,
         userUuid: user.uuid,
+        data: requestData
       },
     });
-  }, [dispatch, priceChangeState.editApplicationId, reApprovePerformFetch, user.uuid]);
+  }, [currentSupplier.id, dispatch, editPriceRows, editWaresGroup, form, priceChangeState.editApplicationId, reApprovePerformFetch, tableContent, user.uuid]);
 
   useEffect(() => {
     const checkResult = checkFetchResponse(reApproveResponse);
