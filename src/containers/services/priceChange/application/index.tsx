@@ -897,6 +897,7 @@ export const ApplicationContainer: React.FC = () => {
     const result = checkResult.data as IWaresListsApi[];
     const data = getTableContent(result);
     updateWaresPrice(data.changedWaresPrice, data.changedWaresId)
+    setTableContent(data.tableContent);
     openNotification("success", "Готово", "Файл загружен");
     dispatch(priceChangeActions.loadingApplicationModal(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps

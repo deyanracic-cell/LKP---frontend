@@ -135,16 +135,17 @@ function* UpdateApplicationTableData(action: PriceChangeActionsType) {
     if (!expandedRowKeys.includes(content.status.id)){
       yield put(priceChangeActions.setExpandedRowKeys([...expandedRowKeys, content.status.id]));
     }
+    const storeCopy = [...store]
 
     // contents.forEach((content) => {
-    const index = store.findIndex((s) => s.id === content.id);
+    const index = storeCopy.findIndex((s) => s.id === content.id);
     if (index > -1) {
-      store[index] = content;
+      storeCopy[index] = content;
     } else {
-      store.push(content);
+      storeCopy.push(content);
     }
     // });
-    yield put(priceChangeActions.loadApplicationsApi(store));
+    yield put(priceChangeActions.loadApplicationsApi(storeCopy));
     // yield put(priceChangeActions.loadingApplication(false));
   } catch (error) {
     openNotification("error", "Ошибка", `${error}`);
