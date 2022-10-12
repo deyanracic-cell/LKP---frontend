@@ -15,7 +15,6 @@ export const InvoiceDataModalContainer: React.FC = () => {
 
   const closeInvoiceData = useCallback(() => {
     dispatch(invoicesActions.showModalInvoiceData(false));
-    // dispatch(invoicesActions.loadInvoiceData(null));
   }, [dispatch]);
 
   useEffect(() => {
@@ -47,10 +46,8 @@ export const InvoiceDataModalContainer: React.FC = () => {
       destroyOnClose={true}
     >
       <Invoice
-      visible={stateInvoices.showModalInvoiceData}
-      invoiceId={stateInvoices.selectedRowInvoicesKey}
-        // invoice={stateInvoices.invoiceData}
-        // loading={stateInvoices.loadingInvoice}
+        visible={stateInvoices.showModalInvoiceData}
+        invoiceId={stateInvoices.selectedRowInvoicesKey}
         divId={divId}
         closeInvoiceData={closeInvoiceData}
         scroll={scroll}

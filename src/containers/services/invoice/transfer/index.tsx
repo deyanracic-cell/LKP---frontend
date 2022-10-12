@@ -39,8 +39,6 @@ export const TransferContainer: React.FC = () => {
     } finally {
       dispatch(invoicesActions.loadingRegister(false));
     }
-
-    // dispatch(invoicesActions.addNewRegisterData(stateInvoices.selectedRowInvoicesForNewRegisterData))
   }, [
     addNewRegisterData,
     dispatch,

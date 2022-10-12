@@ -27,20 +27,14 @@ export const InvoiceDataContainer: React.FC = () => {
       if (yScroll) setScroll(yScroll);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    stateInvoices.showInvoiceData,
-    // stateInvoices.invoiceData,
-    stateInvoices.collapseRegisters,
-  ]);
+  }, [stateInvoices.showInvoiceData, stateInvoices.collapseRegisters]);
 
   return (
     <Fragment>
       {stateInvoices.showInvoiceData && (
         <Invoice
-        visible= {stateInvoices.showInvoiceData}
-        invoiceId={stateInvoices.selectedRowInvoicesKey}
-          // invoice={stateInvoices.invoiceData}
-          // loading={stateInvoices.loadingInvoice}
+          visible={stateInvoices.showInvoiceData}
+          invoiceId={stateInvoices.selectedRowInvoicesKey}
           divId={divId}
           closeInvoiceData={closeInvoiceData}
           scroll={scroll}

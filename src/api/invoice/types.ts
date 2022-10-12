@@ -1,5 +1,15 @@
 import { ICommonResponse } from "api/types";
+import { IValue } from "types";
 
+export interface IInvoicesInfoResponse extends ICommonResponse {
+  data: {
+    sent: string;
+    accepted: string;
+    completed: string;
+    numberDocuments: string;
+    reportingDate: string;
+  };
+}
 export interface IExcelInvoicesRequest {
   supplierId: string;
   dateFrom: string;
@@ -33,6 +43,29 @@ export interface IInvoicesRequest {
   storages: string;
   errors: string;
   statuses: string;
+}
+export interface IInvoicesFilters {
+    firms: IValue[]
+    cities: IValue[]
+    stores: IValue[]
+    storeFormats: IValue[]
+    storages: IValue[]
+    errors: IValue[]
+    statuses: IValue[]
+    paymentDateFrom: string
+    paymentDateTo: string
+}
+export interface IInvoicesFiltersResponse extends ICommonResponse {
+  data: IInvoicesFilters
+}
+
+export interface IInvoicesFiltersRequest {
+  supplierId: string
+  dateFrom: string
+  dateTo: string
+  paymentDateFrom: string
+  paymentDateTo: string
+  error: boolean
 }
 
 export interface IInvoicesApi {

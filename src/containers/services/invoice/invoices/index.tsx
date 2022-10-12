@@ -1,26 +1,12 @@
 import { Invoices } from "components/services/invoice/invoices";
-import {
-  IInvoicesFiltersApi,
-  IInvoicesFiltersQueryApi,
-  // IInvoicesQueryApi,
-  IInvoicesTableFilters,
-  // IRegisterItemsData,
-} from "types/invoice";
+import { IInvoicesTableFilters } from "types/invoice";
 import React, { useState, useEffect, useCallback } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
-import { useFetch } from "hooks";
-import { INVOICE_INVOICES_FILTERS } from "modules/endpoints";
-import { checkFetchResponse, openNotification } from "modules/common";
+import { openNotification } from "modules/common";
 import { invoicesActions } from "redux/actions/invoices";
-import moment from "moment";
 import { emptyDate } from "modules/undersupply";
-import {
-  IInvoicesApi,
-  IInvoicesRequest,
-  IInvoicesResponse,
-  IRegisterItemsData,
-} from "api/invoice/types";
+import { IInvoicesResponse, IRegisterItemsData } from "api/invoice/types";
 import { invoiceApi } from "api/invoice/api";
 
 export const InvoicesContainer: React.FC = () => {
@@ -29,8 +15,6 @@ export const InvoicesContainer: React.FC = () => {
     (state: IRootState) => state.user.currentSupplier
   );
   const stateInvoices = useSelector((state: IRootState) => state.invoices);
-
-  // const [loading, setLoading] = useState(false);
 
   const [paramsPagination, setParamsPagination] = useState({
     offset: 0,
@@ -43,8 +27,19 @@ export const InvoicesContainer: React.FC = () => {
       | false,
   });
 
-  // const { response: invoicesResponse, performFetch: invoicesPerformFetch } =
-  //   useFetch(INVOICE_INVOICES);
+  const { data: invoicesFilters, isFetching: loadingInvoicesFilters } =
+    invoiceApi.endpoints.getInvoicesFilters.useQuery({
+      supplierId: currentSupplier.id,
+      dateFrom: stateInvoices.period.startDate.moment.format("YYYY-MM-DD"),
+      dateTo: stateInvoices.period.endDate.moment.format("YYYY-MM-DD"),
+      error: stateInvoices.errorsChk,
+      paymentDateFrom: stateInvoices.paymentPeriod.startDate.moment
+        ? stateInvoices.paymentPeriod.startDate.moment.format("YYYY-MM-DD")
+        : emptyDate.dateString2,
+      paymentDateTo: stateInvoices.paymentPeriod.endDate.moment
+        ? stateInvoices.paymentPeriod.endDate.moment.format("YYYY-MM-DD")
+        : emptyDate.dateString2,
+    });
 
   const { data: invoices, isFetching: loadingInvoices } =
     invoiceApi.endpoints.getInvoices.useQuery({
@@ -62,7 +57,9 @@ export const InvoicesContainer: React.FC = () => {
       limit: paramsPagination.limit,
       sort:
         paramsPagination.params && paramsPagination.params.order
-          ? paramsPagination.params.order.field + "+" + paramsPagination.params.order.dir
+          ? paramsPagination.params.order.field +
+            "+" +
+            paramsPagination.params.order.dir
           : "",
       firms:
         paramsPagination.params &&
@@ -110,18 +107,9 @@ export const InvoicesContainer: React.FC = () => {
 
   const [addNewRegisterData] =
     invoiceApi.endpoints.addNewRegisterData.useMutation();
-  const {
-    response: invoicesFiltersResponse,
-    performFetch: invoicesFiltersPerformFetch,
-  } = useFetch(INVOICE_INVOICES_FILTERS);
 
   const [scroll, setScroll] = useState(10);
-  // const [totalPages, setTotalPages] = useState(1);
-  // const [pageSize, setPageSize] = useState(1);
   const [currentPage, setCurrentPage] = useState(1);
-  // const [filteredValue, setFilteredValue] = useState(
-  //     null as null | IInvoicesTableFilters
-  // )
   const [sortInfo, setSortInfo] = useState(null as null | any);
 
   useEffect(() => {
@@ -156,9 +144,6 @@ export const InvoicesContainer: React.FC = () => {
     }
     const heightScroll = yDivComm - tHeaderBottom - yDivPag - 5;
     const page = Math.floor(heightScroll / 39);
-
-    // setPageSize(page);
-    // setParams(Object.assign(params, {limit: page}))
     setScroll(heightScroll);
     return { pageSize: page, scroll: heightScroll };
   }, []);
@@ -195,107 +180,17 @@ export const InvoicesContainer: React.FC = () => {
       setCurrentPage(indexElement ? Math.ceil(indexElement / page) : 1);
 
       setParamsPagination({ offset: offset, limit: page, params: params });
-      // refreshTablePageInvoices(offset, page, params);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stateInvoices.collapseRegisters]);
 
   const refreshTableInvoices = () => {
-    dispatch(invoicesActions.setInvoicesFiltersLoading(true));
-    const queryParams = {
-      supplierId: currentSupplier.id,
-      dateFrom: stateInvoices.period.startDate.moment.format("YYYY-MM-DD"),
-      dateTo: stateInvoices.period.endDate.moment.format("YYYY-MM-DD"),
-      error: stateInvoices.errorsChk,
-    } as IInvoicesFiltersQueryApi;
-    invoicesFiltersPerformFetch({
-      query: queryParams,
-    });
-
     const page = refreshPageSizeScroll().pageSize;
     dispatch(invoicesActions.setInvoicesFiltersValue(null));
-    // setFilteredValue(null)
     setSortInfo(null);
     setCurrentPage(1);
-    // refreshTablePageInvoices(0, page, false);
-
     setParamsPagination({ offset: 0, limit: page, params: false });
   };
-
-  // const refreshTablePageInvoices = useCallback(
-  //   (
-  //     offset: any,
-  //     limit: any,
-  //     params:
-  //       | {
-  //           filters: IInvoicesTableFilters | null;
-  //           order: { field: string; dir: string } | null;
-  //         }
-  //       | false
-  //   ) => {
-  //     if (currentSupplier.id !== "") {
-  //       setLoading(true);
-  //       const query = {
-  //         supplierId: currentSupplier.id,
-  //         dateFrom: stateInvoices.period.startDate.moment.format("YYYY-MM-DD"),
-  //         dateTo: stateInvoices.period.endDate.moment.format("YYYY-MM-DD"),
-  //         paymentDateFrom: stateInvoices.paymentPeriod.startDate.moment
-  //           ? stateInvoices.paymentPeriod.startDate.moment.format("YYYY-MM-DD")
-  //           : emptyDate.dateString2,
-  //         paymentDateTo: stateInvoices.paymentPeriod.endDate.moment
-  //           ? stateInvoices.paymentPeriod.endDate.moment.format("YYYY-MM-DD")
-  //           : emptyDate.dateString2,
-  //         error: stateInvoices.errorsChk,
-  //         offset: offset,
-  //         limit: limit,
-  //         sort:
-  //           params && params.order
-  //             ? params.order.field + "+" + params.order.dir
-  //             : "",
-  //         firms:
-  //           params && params.filters && params.filters.firm
-  //             ? params.filters.firm.join(",")
-  //             : "",
-  //         cities:
-  //           params && params.filters && params.filters.city
-  //             ? params.filters.city.join(",")
-  //             : "",
-  //         stores:
-  //           params && params.filters && params.filters.store
-  //             ? params.filters.store.join(",")
-  //             : "",
-  //         storeFormats:
-  //           params && params.filters && params.filters.storeFormat
-  //             ? params.filters.storeFormat.join(",")
-  //             : "",
-  //         storages:
-  //           params && params.filters && params.filters.storage
-  //             ? params.filters.storage.join(",")
-  //             : "",
-  //         errors:
-  //           params && params.filters && params.filters.errors
-  //             ? params.filters.errors.join(",")
-  //             : "",
-  //         statuses:
-  //           params && params.filters && params.filters.status
-  //             ? params.filters.status.join(",")
-  //             : "",
-  //       } as IInvoicesRequest;
-  //       invoicesPerformFetch({
-  //         query: query,
-  //       });
-  //     }
-  //   },
-  //   [
-  //     currentSupplier.id,
-  //     invoicesPerformFetch,
-  //     stateInvoices.errorsChk,
-  //     stateInvoices.period.endDate.moment,
-  //     stateInvoices.period.startDate.moment,
-  //     stateInvoices.paymentPeriod.endDate.moment,
-  //     stateInvoices.paymentPeriod.startDate.moment,
-  //   ]
-  // );
 
   const handleChange = (
     pagination: any,
@@ -306,7 +201,6 @@ export const InvoicesContainer: React.FC = () => {
       pagination.current * pagination.pageSize - pagination.pageSize;
     const limit = pagination.pageSize;
     setCurrentPage(pagination.current);
-    // setFilteredValue(filters)
     dispatch(invoicesActions.setInvoicesFiltersValue(filters));
     setSortInfo(sorter);
     const params = {
@@ -322,88 +216,7 @@ export const InvoicesContainer: React.FC = () => {
     }
 
     setParamsPagination({ offset: offset, limit: limit, params: params });
-
-    // refreshTablePageInvoices(offset, limit, params);
   };
-
-  // const getRowData = (element: IInvoiceApi) => {
-  //   const data: IInvoice = {
-  //     key: element.id,
-  //     id: element.id,
-  //     number: element.number,
-  //     date: moment(element.date, moment.ISO_8601).format("DD.MM.YYYY"),
-  //     fullDate: element.date,
-  //     sum: element.sum,
-  //     vatAmount: element.vatAmount,
-  //     supplierInvoiceNumber: element.supplierInvoiceNumber,
-  //     supplierInvoiceDate: moment(
-  //       element.supplierInvoiceDate,
-  //       moment.ISO_8601
-  //     ).format("DD.MM.YYYY"),
-  //     supplierInvoiceSum: element.supplierInvoiceSum,
-  //     supplierInvoiceVatAmount: element.supplierInvoiceVatAmount,
-  //     firm: element.firm,
-  //     city: element.city,
-  //     store: element.store,
-  //     storeFormat: element.storeFormat,
-  //     storage: element.storage,
-  //     errors: element.errors,
-  //     status: element.status,
-  //     paymentOrders: element.paymentOrders,
-  //     paymentSuspended: element.paymentSuspended,
-  //     payer: element.payer,
-  //     items: element.items,
-  //     orderNumber: element.orderNumber,
-  //     orderDate: element.orderDate?  moment(element.orderDate, moment.ISO_8601).format("DD.MM.YYYY") : '',
-  //   };
-  //   return data;
-  // };
-
-  // const getTableContent = (data: IInvoicesApi) => {
-  //   const tableContent: IInvoice[] = [];
-  //   data.invoices.forEach((element: IInvoiceApi, index) => {
-  //     tableContent.push(getRowData(element));
-  //   });
-  //   return tableContent;
-  // };
-
-  // useEffect(() => {
-  //   const checkResult = checkFetchResponse(invoicesResponse);
-  //   if (checkResult.loading) return;
-  //   if (checkResult.error) {
-  //     setLoading(false);
-  //     openNotification(
-  //       "error",
-  //       "Ошибка получения списка Приходных накладных",
-  //       checkResult.message
-  //     );
-  //     return;
-  //   }
-  //   if (checkResult.data === undefined) return;
-  //   const data = checkResult.data as IInvoicesApi;
-  //   dispatch(invoicesActions.setInvoices(getTableContent(data)));
-  //   setTotalPages(data.totalCount);
-  //   setLoading(false);
-  //   // eslint-disable-next-line react-hooks/exhaustive-deps
-  // }, [invoicesResponse]);
-
-  useEffect(() => {
-    const checkResult = checkFetchResponse(invoicesFiltersResponse);
-    if (checkResult.loading) return;
-    if (checkResult.error) {
-      dispatch(invoicesActions.setInvoicesFiltersLoading(false));
-      openNotification(
-        "error",
-        "Ошибка получения фильтров",
-        checkResult.message
-      );
-      return;
-    }
-    if (checkResult.data === undefined) return;
-    const data = checkResult.data as IInvoicesFiltersApi;
-    dispatch(invoicesActions.setInvoicesFilters({ ...data, loading: false }));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [invoicesFiltersResponse]);
 
   const addRowInvoiceRegisterItem = useCallback(
     (record: IInvoicesResponse) => {
@@ -456,7 +269,6 @@ export const InvoicesContainer: React.FC = () => {
 
   const rowOnClick = useCallback(
     (record: IInvoicesResponse, rowIndex: number) => {
-      // console.log('on')
       if (stateInvoices.createRegister || stateInvoices.editRegister) {
         addRowInvoiceRegisterItem(record);
       } else {
@@ -464,7 +276,6 @@ export const InvoicesContainer: React.FC = () => {
         dispatch(invoicesActions.setSelectedRowKeyInvoices(record.key));
         dispatch(invoicesActions.showRegisterData(false));
         dispatch(invoicesActions.showInvoiceData(true));
-        // dispatch(invoicesActions.getInvoiceData(record.id));
       }
     },
     [
@@ -477,7 +288,6 @@ export const InvoicesContainer: React.FC = () => {
 
   const rowOnDoubleClick = useCallback(
     async (record: IInvoicesResponse) => {
-      // console.log('dbl')
       if (stateInvoices.createRegister || stateInvoices.editRegister) {
         if (!record.paymentSuspended) {
           openNotification(
@@ -514,8 +324,6 @@ export const InvoicesContainer: React.FC = () => {
         } finally {
           dispatch(invoicesActions.loadingRegister(false));
         }
-
-        // dispatch(invoicesActions.addNewRegisterData([newData]));
       }
     },
     [
@@ -530,7 +338,6 @@ export const InvoicesContainer: React.FC = () => {
 
   const rowInfoClick = useCallback(
     (record: IInvoicesResponse) => {
-      // dispatch(invoicesActions.getInvoiceData(record.id));
       dispatch(invoicesActions.setSelectedRowKeyInvoices(record.key));
       if (stateInvoices.createRegister || stateInvoices.editRegister) {
         dispatch(invoicesActions.showModalInvoiceData(true));
@@ -552,7 +359,8 @@ export const InvoicesContainer: React.FC = () => {
   return (
     <Invoices
       invoices={invoices ? invoices.tableContent : []}
-      invoicesFilters={stateInvoices.invoicesFilters}
+      invoicesFilters={invoicesFilters?.data}
+      invoicesFiltersLoading={loadingInvoicesFilters}
       rowOnClick={rowOnClick}
       rowOnDoubleClick={rowOnDoubleClick}
       loading={loadingInvoices}
@@ -571,7 +379,6 @@ export const InvoicesContainer: React.FC = () => {
       sortInfo={sortInfo}
       rowInfoClick={rowInfoClick}
       currentPage={currentPage}
-      // setCurrentPage={setCurrentPage}
     />
   );
 };

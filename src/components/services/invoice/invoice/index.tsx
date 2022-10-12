@@ -1,15 +1,7 @@
 import React from "react";
 import "./styles.css";
 import { IInvoiceProps } from "types/invoice";
-import {
-  Button,
-  Col,
-  InputNumber,
-  Row,
-  Spin,
-  Table,
-  Typography,
-} from "antd";
+import { Button, Col, InputNumber, Row, Spin, Table, Typography } from "antd";
 import { CloseOutlined } from "@ant-design/icons";
 import { invoiceApi } from "api/invoice/api";
 
@@ -47,7 +39,10 @@ export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {
       width: 70,
     },
   ];
-  const { data: invoice, isFetching: loading } = invoiceApi.endpoints.getInvoice.useQuery(props.invoiceId, {skip: (!props.visible || props.invoiceId==="")});
+  const { data: invoice, isFetching: loading } =
+    invoiceApi.endpoints.getInvoice.useQuery(props.invoiceId, {
+      skip: !props.visible || props.invoiceId === "",
+    });
 
   return (
     <div id={props.divId} className="invoice-data">
@@ -55,7 +50,7 @@ export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {
         <div className="div-before">
           <Row align="middle" className="header-ttn" justify="center">
             <Col flex={"33px"}></Col>
-            <Col flex={"auto"} style={{textAlign: "center"}}>
+            <Col flex={"auto"} style={{ textAlign: "center" }}>
               ТОВАРНАЯ НАКЛАДНАЯ
             </Col>
 

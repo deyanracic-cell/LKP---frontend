@@ -92,7 +92,7 @@ export const getTableRegistersHeaderContent = (element: IRegisterDataApi) => {
 
   
 
-  const getRegistersRowData = (element: IRegisterHeaderApi) => {
+ export const getRegistersRowData = (element: IRegisterHeaderApi) => {
     return {
       key: element.id,
       id: element.id,

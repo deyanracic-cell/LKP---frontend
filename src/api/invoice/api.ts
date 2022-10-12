@@ -7,7 +7,10 @@ import {
   IExcelInvoicesRequest,
   IInvoiceApi,
   IInvoicesApi,
+  IInvoicesFiltersRequest,
+  IInvoicesFiltersResponse,
   IInvoicesFullResponse,
+  IInvoicesInfoResponse,
   IInvoicesRequest,
   IInvoicesResponse,
   IRegisterChangeRequest,
@@ -23,6 +26,7 @@ import {
 import {
   getInvoicesTable,
   getInvoiceTable,
+  getRegistersRowData,
   getRegistersTable,
   getTableRegisterContent,
   getTableRegistersHeaderContent,
@@ -32,8 +36,12 @@ export const INVOICE_API_REDUCER_KEY = "invoiceApi";
 export const invoiceApi = createApi({
   reducerPath: INVOICE_API_REDUCER_KEY,
   baseQuery: baseQueryWithReauth,
-  tagTypes: ["Invoices", "Register"],
+  tagTypes: ["Invoices", "Register", "InvoicesFilters"],
   endpoints: (builder) => ({
+    getRegistersInfo: builder.query<IInvoicesInfoResponse, string>({
+      query: (supplierCode) =>
+        `/invoices/statistic/${supplierCode}`,
+    }),
     getExcelInvoices: builder.query<IExcelResponse, IExcelInvoicesRequest>({
       query: (params) => {
         return {
@@ -55,6 +63,19 @@ export const invoiceApi = createApi({
       transformResponse: (response: { data: IInvoicesApi }) => {
         return {tableContent: getInvoicesTable(response.data), totalPages: response.data.totalCount};
       },
+    }),
+    getInvoicesFilters: builder.query<IInvoicesFiltersResponse, IInvoicesFiltersRequest>({
+      query: (params) => {
+        return {
+          url: `/invoices/filters`,
+          method: "GET",
+          params: params,
+        };
+      },
+      providesTags: ["InvoicesFilters"],
+      // transformResponse: (response: { data: IInvoicesApi }) => {
+      //   return {tableContent: getInvoicesTable(response.data), totalPages: response.data.totalCount};
+      // },
     }),
     getInvoice: builder.query<IInvoicesResponse, string>({
       query: (id) => `/invoices/documents/invoices/${id}`,
@@ -83,22 +104,22 @@ export const invoiceApi = createApi({
       transformResponse: (response: { data: IRegisterDataApi }) => {
         return getTableRegisterContent(response.data);
       },
-      async onQueryStarted(params, { dispatch, queryFulfilled }) {
-        // `updateQueryData` requires the endpoint name and cache key arguments,
-        // so it knows which piece of cache state to update
-        try {
-          const response = await queryFulfilled;
-          dispatch(invoicesActions.editRegister(response.data.editable));
-          if (response.data.editable) {
-            //если реестр можно редактировать, то загружаем в стейт для редактирования
-            dispatch(invoicesActions.loadNewRegisterData(response.data.items));
-          }
-        } catch {
-          //   patchResult.undo()
-        }
-      },
+      // async onQueryStarted(params, { dispatch, queryFulfilled }) {
+      //   // `updateQueryData` requires the endpoint name and cache key arguments,
+      //   // so it knows which piece of cache state to update
+      //   try {
+      //     const response = await queryFulfilled;
+      //     dispatch(invoicesActions.editRegister(response.data.editable));
+      //     if (response.data.editable) {
+      //       //если реестр можно редактировать, то загружаем в стейт для редактирования
+      //       dispatch(invoicesActions.loadNewRegisterData(response.data.items));
+      //     }
+      //   } catch {
+      //     //   patchResult.undo()
+      //   }
+      // },
     }),
-    saveRegister: builder.mutation<IRegisterResponse, IRegisterSaveRequest>({
+    saveRegister: builder.mutation<IRegistersTable, IRegisterSaveRequest>({
       query: (body) => {
         return {
           url: "/invoices/documents/registers",
@@ -107,15 +128,15 @@ export const invoiceApi = createApi({
         };
       },
       invalidatesTags: (result, error, arg) => [
-        "Invoices",
+        "Invoices", "InvoicesFilters",
         { type: "Register", id: result?.id },
       ],
       // invalidatesTags: (result, error, arg) => [{ type: 'Post', id: arg. }],
-      transformResponse: (response: { data: IRegisterDataApi }) => {
-        return getTableRegisterContent(response.data);
+      transformResponse: (response: { data: IRegisterHeaderApi }) => {
+        return getRegistersRowData(response.data);
       },
     }),
-    changeRegister: builder.mutation<IRegisterResponse, IRegisterChangeRequest>(
+    changeRegister: builder.mutation<IRegistersTable, IRegisterChangeRequest>(
       {
         query: (params) => {
           return {
@@ -125,11 +146,11 @@ export const invoiceApi = createApi({
           };
         },
         invalidatesTags: (result, error, arg) => [
-          "Invoices",
+          "Invoices", "InvoicesFilters",
           { type: "Register", id: result?.id },
         ],
-        transformResponse: (response: { data: IRegisterDataApi }) => {
-          return getTableRegisterContent(response.data);
+        transformResponse: (response: { data: IRegisterHeaderApi }) => {
+          return getRegistersRowData(response.data);
         },
       }
     ),

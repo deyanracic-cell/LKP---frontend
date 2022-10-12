@@ -2,27 +2,12 @@ import React, { Fragment, useCallback, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
 import { RegisterData } from "components/services/invoice/registerData";
-import // IRegisterSaveRequest,
-// IRegisterChgBodyApi,
-// IRegisterItemsData,
-// IRegisterStatusDataApi,
-"types";
 import { invoicesActions } from "redux/actions/invoices";
-import { useFetch } from "hooks";
-import // INVOICE_REGISTER_EDIT,
-// INVOICE_REGISTER_SAVE,
-"modules/endpoints";
-import { checkFetchResponse, openNotification } from "modules/common";
+import { openNotification } from "modules/common";
 import { printRegisterData } from "modules/print/register";
 import scrollIntoView from "scroll-into-view";
 import { invoiceApi } from "api/invoice/api";
-import { IRegisterItemsData, IRegistersTable } from "api/invoice/types";
-import {
-  getTableRegisterContent,
-  // getTableRegisterContent,
-  // getTableRegisterContent,
-  getTableRegistersHeaderContent,
-} from "api/invoice/util";
+import { IRegisterItemsData } from "api/invoice/types";
 import { useAppDispatch } from "redux/store";
 
 export const RegisterDataContainer: React.FC = () => {
@@ -47,21 +32,11 @@ export const RegisterDataContainer: React.FC = () => {
     }
   );
 
-  // const {
-  //   response: saveRegisterResponse,
-  //   performFetch: saveRegisterPerformFetch,
-  // } = useFetch(INVOICE_REGISTER_SAVE);
-
   const [saveRegisterPerformFetch] =
     invoiceApi.endpoints.saveRegister.useMutation();
 
   const [saveChgRegisterPerformFetch] =
     invoiceApi.endpoints.changeRegister.useMutation();
-
-  // const {
-  //   response: saveChgRegisterResponse,
-  //   performFetch: saveChgRegisterPerformFetch,
-  // } = useFetch(INVOICE_REGISTER_EDIT);
 
   useEffect(() => {
     if (stateInvoices.createRegister || stateInvoices.editRegister) {
@@ -80,6 +55,17 @@ export const RegisterDataContainer: React.FC = () => {
     stateInvoices.newRegisterData,
     registerData,
   ]);
+
+  useEffect(() => {
+    if (registerData) {
+      dispatch(invoicesActions.editRegister(registerData.editable));
+      if (registerData.editable) {
+        //если реестр можно редактировать, то загружаем в стейт для редактирования
+        dispatch(invoicesActions.loadNewRegisterData(registerData.items));
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [registerData]);
 
   useEffect(() => {
     const scrollElement = document
@@ -105,8 +91,6 @@ export const RegisterDataContainer: React.FC = () => {
 
   const cancelRegisterClick = useCallback(() => {
     dispatch(invoicesActions.loadNewRegisterData([]));
-    // dispatch(invoicesActions.showRegisterData(false));
-    // dispatch(invoicesActions.createRegister(false));
   }, [dispatch]);
 
   const cancelChgRegisterClick = useCallback(() => {
@@ -145,8 +129,6 @@ export const RegisterDataContainer: React.FC = () => {
         })),
       }).unwrap();
 
-      const registerHeaderContent = getTableRegistersHeaderContent(response);
-
       newDispatch(
         invoiceApi.util.updateQueryData(
           "getRegisters",
@@ -161,33 +143,10 @@ export const RegisterDataContainer: React.FC = () => {
           },
           (draft) => {
             // The `draft` is Immer-wrapped and can be "mutated" like in createSlice
-            draft.tableContent.push(registerHeaderContent);
+            draft.tableContent.push(response);
           }
         )
       );
-      // const registerContent = getTableRegisterContent(response);
-
-      // newDispatch(
-      //   invoiceApi.util.updateQueryData(
-      //     "getRegister",
-      //     registerContent.id,
-      //     (draft) => {
-      //       // The `draft` is Immer-wrapped and can be "mutated" like in createSlice
-      //       draft = registerContent;
-      //     }
-      //   )
-      // );
-
-      // dispatch(
-      //   invoicesActions.afterSendNewRegister({
-      //     id: response.data.id,
-      //     needPrintAfterSave: needPrintAfterSave,
-      //   })
-      // );
-      // let registerHeaderContent = getTableRegistersHeaderContent(registerData);
-      // yield put(invoicesActions.loadRegisterData(registerContent));
-
-      // dispatch(invoicesActions.addRegisters(registerHeaderContent));
       dispatch(invoicesActions.createRegister(false));
       dispatch(invoicesActions.setSelectedRowKeyRegisters(response.key));
 
@@ -199,37 +158,10 @@ export const RegisterDataContainer: React.FC = () => {
         );
       }
       openNotification("success", "Готово", "Данные реестра сохранены!");
-      // dispatch(invoicesActions.loadingCommon(false));
-      // dispatch(invoicesActions.reLoadInvoices(true));
     } finally {
       dispatch(invoicesActions.loadingCommon(false));
     }
   };
-
-  // useEffect(() => {
-  //   const checkResult = checkFetchResponse(saveRegisterResponse);
-  //   if (checkResult.loading) return;
-  //   if (checkResult.error) {
-  //     dispatch(invoicesActions.loadingCommon(false));
-  //     openNotification(
-  //       "error",
-  //       "Ошибка при создании реестра",
-  //       checkResult.message
-  //     );
-  //     return;
-  //   }
-  //   if (checkResult.data === undefined) return;
-  //   const data = checkResult.data as IRegisterStatusDataApi;
-  //   dispatch(
-  //     invoicesActions.afterSendNewRegister({
-  //       id: data.id,
-  //       needPrintAfterSave: needPrintAfterSave,
-  //     })
-  //   );
-  //   dispatch(invoicesActions.loadingCommon(false));
-  //   dispatch(invoicesActions.reLoadInvoices(true));
-  //   // eslint-disable-next-line react-hooks/exhaustive-deps
-  // }, [saveRegisterResponse]);
 
   const sendChgRegisterClick = async () => {
     try {
@@ -247,10 +179,7 @@ export const RegisterDataContainer: React.FC = () => {
           })),
         },
       }).unwrap();
-      // dispatch(invoicesActions.reLoadInvoices(true));
-      const registerHeaderContent = getTableRegistersHeaderContent(response);
-      // yield put(invoicesActions.loadRegisterData(registerContent));
-      dispatch(invoicesActions.editRegister(registerHeaderContent.editable));
+      dispatch(invoicesActions.editRegister(response.editable));
 
       newDispatch(
         invoiceApi.util.updateQueryData(
@@ -267,13 +196,10 @@ export const RegisterDataContainer: React.FC = () => {
           (draft) => {
             // The `draft` is Immer-wrapped and can be "mutated" like in createSlice
             const index = draft.tableContent.findIndex(
-              (register) => register.id === registerHeaderContent.id
+              (register) => register.id === response.id
             );
             if (index > -1) {
-              draft.tableContent[index] = Object.assign(
-                {},
-                registerHeaderContent
-              );
+              draft.tableContent[index] = Object.assign({}, response);
             }
           }
         )
@@ -284,30 +210,9 @@ export const RegisterDataContainer: React.FC = () => {
     }
   };
 
-  // useEffect(() => {
-  //   const checkResult = checkFetchResponse(saveChgRegisterResponse);
-  //   if (checkResult.loading) return;
-  //   if (checkResult.error) {
-  //     dispatch(invoicesActions.loadingCommon(false));
-  //     openNotification(
-  //       "error",
-  //       "Ошибка при редактировании реестра",
-  //       checkResult.message
-  //     );
-  //     return;
-  //   }
-  //   if (checkResult.data === undefined) return;
-  //   const data = checkResult.data as IRegisterStatusDataApi;
-  //   dispatch(invoicesActions.afterSendChgRegister(data.id));
-  //   dispatch(invoicesActions.loadingCommon(false));
-  //   dispatch(invoicesActions.reLoadInvoices(true));
-  //   // eslint-disable-next-line react-hooks/exhaustive-deps
-  // }, [saveChgRegisterResponse]);
-
   const showInvoiceInfo = useCallback(
     (record: IRegisterItemsData) => {
       dispatch(invoicesActions.setSelectedRowKeyInvoices(record.invoiceId));
-      // dispatch(invoicesActions.getInvoiceData(record.invoiceId));
       dispatch(invoicesActions.showModalInvoiceData(true));
     },
     [dispatch]

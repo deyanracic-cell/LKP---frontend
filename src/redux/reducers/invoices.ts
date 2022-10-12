@@ -1,4 +1,4 @@
-import { IStateInvoices, DateType, IInvoicesFilters } from "types";
+import { IStateInvoices, DateType } from "types";
 import moment from "moment";
 import { InvoicesActionsType, INVOICES_ACTIONS } from "redux/actions/invoices";
 import { emptyPeriod } from "modules/undersupply";
@@ -45,7 +45,7 @@ const initialState: IStateInvoices = {
   showModalInvoiceData: false,
   showRegisterData: false,
   errorsChk: true,
-  invoicesFilters: {} as IInvoicesFilters,
+  // invoicesFilters: {} as IInvoicesFilters,
   createRegister: false,
   editRegister: false,
   newRegisterData: [],
@@ -151,19 +151,19 @@ export const invoicesReducer = (
         ...state,
         errorsChk: action.payload,
       };
-    case INVOICES_ACTIONS.SET_INVOICES_FILTERS:
-      return {
-        ...state,
-        invoicesFilters: action.payload,
-      };
-    case INVOICES_ACTIONS.SET_INVOICES_FILTERS_LOADING:
-      return {
-        ...state,
-        invoicesFilters: {
-          ...state.invoicesFilters,
-          loading: action.payload,
-        },
-      };
+    // case INVOICES_ACTIONS.SET_INVOICES_FILTERS:
+    //   return {
+    //     ...state,
+    //     invoicesFilters: action.payload,
+    //   };
+    // case INVOICES_ACTIONS.SET_INVOICES_FILTERS_LOADING:
+    //   return {
+    //     ...state,
+    //     invoicesFilters: {
+    //       ...state.invoicesFilters,
+    //       loading: action.payload,
+    //     },
+    //   };
     case INVOICES_ACTIONS.LOAD_NEW_REGISTER_DATA:
       return {
         ...state,

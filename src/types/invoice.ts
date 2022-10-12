@@ -1,6 +1,7 @@
 import { FormInstance } from 'antd'
-import { IInvoicesResponse, IRegistersTable, IRegisterItemsData } from 'api/invoice/types'
+import { IInvoicesResponse, IRegistersTable, IRegisterItemsData, IInvoicesFilters } from 'api/invoice/types'
 import { IPeriod, IValue } from './common'
+import { IUser } from './user'
 
 // export interface IInvoiceItem {
 //     line: number
@@ -98,7 +99,8 @@ export interface IInvoicesProps {
     scroll: number
     totalPages: number
     handleChange: (pagination: any, filters: any, sorter: any) => void
-    invoicesFilters: IInvoicesFilters
+    invoicesFilters: IInvoicesFilters | undefined
+    invoicesFiltersLoading: boolean
     pageSize: number
     setPageSize: (pageSize: number) => void
     filteredValue: null | IInvoicesTableFilters
@@ -134,15 +136,16 @@ export interface IRegistersProps {
 }
 
 export type IRegisterInfoFormProps = {
-    registerInfo: {
-        sent: string
-        accepted: string
-        completed: string
-        numberDocuments: string
-        reportingDate: string
-    }
-    loading: boolean
-    path: string
+    user: IUser
+    // registerInfo: {
+    //     sent: string
+    //     accepted: string
+    //     completed: string
+    //     numberDocuments: string
+    //     reportingDate: string
+    // }
+    // loading: boolean
+    // path: string
 }
 export interface IHeaderComponent {
     setParametersVisible: (visible: boolean) => void
@@ -178,29 +181,29 @@ export interface IParamsInvoiceFormProps {
     datePickerOnChangeHandler: (date: any, dateString: string[]) => void
     datePaymentPickerOnChangeHandler: (date: any, dateString: string[]) => void
 }
-export interface IInvoicesFiltersApi {
-    firms: IValue[]
-    cities: IValue[]
-    stores: IValue[]
-    storeFormats: IValue[]
-    storages: IValue[]
-    errors: IValue[]
-    statuses: IValue[]
-    paymentDateFrom: string
-    paymentDateTo: string
-}
-export interface IInvoicesFilters {
-    loading: boolean
-    firms: IValue[]
-    cities: IValue[]
-    stores: IValue[]
-    storeFormats: IValue[]
-    storages: IValue[]
-    errors: IValue[]
-    statuses: IValue[]
-    paymentDateFrom: string
-    paymentDateTo: string
-}
+// export interface IInvoicesFiltersApi {
+//     firms: IValue[]
+//     cities: IValue[]
+//     stores: IValue[]
+//     storeFormats: IValue[]
+//     storages: IValue[]
+//     errors: IValue[]
+//     statuses: IValue[]
+//     paymentDateFrom: string
+//     paymentDateTo: string
+// }
+// export interface IInvoicesFilters {
+//     loading: boolean
+//     firms: IValue[]
+//     cities: IValue[]
+//     stores: IValue[]
+//     storeFormats: IValue[]
+//     storages: IValue[]
+//     errors: IValue[]
+//     statuses: IValue[]
+//     paymentDateFrom: string
+//     paymentDateTo: string
+// }
 export interface IInvoicesTableFilters {
     firm: string[] | null
     city: string[] | null
@@ -233,7 +236,7 @@ export interface IStateInvoices {
     showModalInvoiceData: boolean
     showRegisterData: boolean
     errorsChk: boolean
-    invoicesFilters: IInvoicesFilters
+    // invoicesFilters: IInvoicesFilters
     createRegister: boolean
     editRegister: boolean
     newRegisterData: IRegisterItemsData[]
@@ -266,11 +269,11 @@ export interface IRegistersQueryApi {
     dateTo: string
 }
 
-export interface IInvoicesFiltersQueryApi {
-    supplierId: string
-    dateFrom: string
-    dateTo: string
-    paymentDateFrom: string
-    paymentDateTo: string
-    error: boolean
-}
+// export interface IInvoicesFiltersQueryApi {
+//     supplierId: string
+//     dateFrom: string
+//     dateTo: string
+//     paymentDateFrom: string
+//     paymentDateTo: string
+//     error: boolean
+// }

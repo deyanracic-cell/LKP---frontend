@@ -5,8 +5,8 @@ import { API_VERSION } from "./base";
 // export const INVOICE_REGISTERS = `${API_VERSION}/invoices/documents/registers`;
 // export const INVOICE_REGISTER = `${API_VERSION}/invoices/documents/register`;
 // export const INVOICE_CHECK = `${API_VERSION}/invoices/documents/check`;
-export const INVOICE_REGISTER_INFORMATION = `${API_VERSION}/invoices/statistic`;
-export const INVOICE_INVOICES_FILTERS = `${API_VERSION}/invoices/filters`;
+// export const INVOICE_REGISTER_INFORMATION = `${API_VERSION}/invoices/statistic`;
+// export const INVOICE_INVOICES_FILTERS = `${API_VERSION}/invoices/filters`;
 // export const INVOICE_REGISTER_SAVE = `${API_VERSION}/invoices/documents/registers/save`;
 // export const INVOICE_REGISTER_EDIT = `${API_VERSION}/invoices/documents/registers/edit`;
 export const INVOICE_REGISTER_DELETE = `${API_VERSION}/invoices/documents/registers/delete`;
@@ -56,19 +56,19 @@ export const INVOICE_ENDPOINTS = {
   //     "paymentDateTo",
   //   ],
   // },
-  [INVOICE_INVOICES_FILTERS]: {
-    uri: INVOICE_INVOICES_FILTERS,
-    method: "GET",
-    parameters: [],
-    query: [
-      "supplierId",
-      "dateFrom",
-      "dateTo",
-      "error",
-      "paymentDateFrom",
-      "paymentDateTo",
-    ],
-  },
+  // [INVOICE_INVOICES_FILTERS]: {
+  //   uri: INVOICE_INVOICES_FILTERS,
+  //   method: "GET",
+  //   parameters: [],
+  //   query: [
+  //     "supplierId",
+  //     "dateFrom",
+  //     "dateTo",
+  //     "error",
+  //     "paymentDateFrom",
+  //     "paymentDateTo",
+  //   ],
+  // },
   // [INVOICE_INVOICE]: {
   //   uri: `${API_VERSION}/invoices/documents/invoices`,
   //   method: "GET",
@@ -100,12 +100,12 @@ export const INVOICE_ENDPOINTS = {
     method: "DELETE",
     parameters: ["id"],
   },
-  [INVOICE_REGISTER_INFORMATION]: {
-    uri: INVOICE_REGISTER_INFORMATION,
-    method: "GET",
-    parameters: [],
-    query: ["supplierId"],
-  },
+  // [INVOICE_REGISTER_INFORMATION]: {
+  //   uri: INVOICE_REGISTER_INFORMATION,
+  //   method: "GET",
+  //   parameters: [],
+  //   query: ["supplierId"],
+  // },
   // [INVOICE_CHECK]: {
   //   uri: INVOICE_CHECK,
   //   method: "GET",

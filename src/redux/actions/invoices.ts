@@ -3,7 +3,7 @@ import { InferActionsTypes } from 'redux/store'
 import {
     IPeriod,
     // IRegisterHeader,
-    IInvoicesFilters,
+    // IInvoicesFilters,
     // IRegisterItemsData,
     // IRegisterResponse,
     IInvoicesTableFilters,
@@ -31,8 +31,8 @@ export enum INVOICES_ACTIONS {
     SHOW_MODAL_INVOICE_DATA = 'LKP/INVOICES/SHOW_MODAL_INVOICE_DATA',
     SHOW_REGISTER_DATA = 'LKP/INVOICES/SHOW_REGISTER_DATA',
     SET_ERRORS_CHK = 'LKP/INVOICES/SET_ERRORS_CHK',
-    SET_INVOICES_FILTERS = 'LKP/INVOICES/SET_INVOICES_FILTERS',
-    SET_INVOICES_FILTERS_LOADING = 'LKP/INVOICES/SET_INVOICES_FILTERS_LOADING',
+    // SET_INVOICES_FILTERS = 'LKP/INVOICES/SET_INVOICES_FILTERS',
+    // SET_INVOICES_FILTERS_LOADING = 'LKP/INVOICES/SET_INVOICES_FILTERS_LOADING',
     CREATE_REGISTER = 'LKP/INVOICES/CREATE_REGISTER',
     EDIT_REGISTER = 'LKP/INVOICES/EDIT_REGISTER',
     LOAD_NEW_REGISTER_DATA = 'LKP/INVOICES/LOAD_NEW_REGISTER_DATA',
@@ -153,16 +153,16 @@ export const invoicesActions = {
             type: INVOICES_ACTIONS.SET_ERRORS_CHK,
             payload,
         } as const),
-    setInvoicesFiltersLoading: (payload: boolean) =>
-        ({
-            type: INVOICES_ACTIONS.SET_INVOICES_FILTERS_LOADING,
-            payload,
-        } as const),
-    setInvoicesFilters: (payload: IInvoicesFilters) =>
-        ({
-            type: INVOICES_ACTIONS.SET_INVOICES_FILTERS,
-            payload,
-        } as const),
+    // setInvoicesFiltersLoading: (payload: boolean) =>
+    //     ({
+    //         type: INVOICES_ACTIONS.SET_INVOICES_FILTERS_LOADING,
+    //         payload,
+    //     } as const),
+    // setInvoicesFilters: (payload: IInvoicesFilters) =>
+    //     ({
+    //         type: INVOICES_ACTIONS.SET_INVOICES_FILTERS,
+    //         payload,
+    //     } as const),
     loadNewRegisterData: (payload: IRegisterItemsData[]) =>
         ({
             type: INVOICES_ACTIONS.LOAD_NEW_REGISTER_DATA,
