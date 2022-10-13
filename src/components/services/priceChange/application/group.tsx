@@ -47,9 +47,9 @@ export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
                   type="number"
                   min="0"
                   style={{ width: "100%" }}
-                  onChange={(value: string) =>
+                  onChange={(value: string | null) =>
                     props.onInputChange("price", [
-                      { index: index, value: value },
+                      { index: index, value: value ? value : '' },
                     ])
                   }
                 />
