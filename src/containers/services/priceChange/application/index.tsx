@@ -299,11 +299,11 @@ export const ApplicationContainer: React.FC = () => {
                       min="0"
                       type="number"
                       style={{ width: "100%" }}
-                      onChange={(value: string) =>
+                      onChange={(value: string| null) =>
                         onInputChangePrice([
                           {
                             index: index,
-                            value: value,
+                            value: value ? value : '',
                             regionId: r.id,
                             recordId: record.id,
                           },
@@ -929,51 +929,51 @@ export const ApplicationContainer: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [excelApplicationDownloadResponse]);
 
-  const reApproveClick = useCallback(async() => {
+  const reApproveClick = useCallback(() => {
     dispatch(priceChangeActions.loadingApplicationModal(true));
-    const values = await form.validateFields();
+    // const values = await form.validateFields();
 
-    const changeWaresPrice: IChangeWaresPriceApi[] = [];
-    tableContent.forEach((record: IWaresLists) => {
-      if (editPriceRows.includes(record.id)) {
-        const regionsPrice: IRegionsPriceApi[] = [];
-        record.regionsPrice.forEach((p: IRegionPriceWaresApi) => {
-          if (p.newPrice)
-            regionsPrice.push({
-              id: p.id,
-              newPrice: p.newPrice,
-              comment: p.comment ? p.comment : '',
-              lastPrice: p.lastPrice,
-              lastDate: p.lastDate,
-              yearPrice: p.yearPrice
-            });
-        });
-        changeWaresPrice.push({
-          id: record.id,
-          regions: regionsPrice,
-        });
-      }
-    });
+    // const changeWaresPrice: IChangeWaresPriceApi[] = [];
+    // tableContent.forEach((record: IWaresLists) => {
+    //   if (editPriceRows.includes(record.id)) {
+    //     const regionsPrice: IRegionsPriceApi[] = [];
+    //     record.regionsPrice.forEach((p: IRegionPriceWaresApi) => {
+    //       if (p.newPrice)
+    //         regionsPrice.push({
+    //           id: p.id,
+    //           newPrice: p.newPrice,
+    //           comment: p.comment ? p.comment : '',
+    //           lastPrice: p.lastPrice,
+    //           lastDate: p.lastDate,
+    //           yearPrice: p.yearPrice
+    //         });
+    //     });
+    //     changeWaresPrice.push({
+    //       id: record.id,
+    //       regions: regionsPrice,
+    //     });
+    //   }
+    // });
 
-    const requestData: IPriceChangeApplicationDataAddApi = {
-      direction: values.direction,
-      comment: values.comment,
-      priceGroup: editWaresGroup,
-      dateFrom: values.dateFrom.format("YYYY-MM-DD"),
-      changeWares: changeWaresPrice,
-      supplierCode: currentSupplier.id,
-      status: StatusApplication.reApprove,
-      // applicationId: priceChangeState.editApplicationId,
-    };
+    // const requestData: IPriceChangeApplicationDataAddApi = {
+    //   direction: values.direction,
+    //   comment: values.comment,
+    //   priceGroup: editWaresGroup,
+    //   dateFrom: values.dateFrom.format("YYYY-MM-DD"),
+    //   changeWares: changeWaresPrice,
+    //   supplierCode: currentSupplier.id,
+    //   status: StatusApplication.reApprove,
+    //   // applicationId: priceChangeState.editApplicationId,
+    // };
 
     reApprovePerformFetch({
       data: {
         priceChangeAppId: priceChangeState.editApplicationId,
         userUuid: user.uuid,
-        data: requestData
+        // data: requestData
       },
     });
-  }, [currentSupplier.id, dispatch, editPriceRows, editWaresGroup, form, priceChangeState.editApplicationId, reApprovePerformFetch, tableContent, user.uuid]);
+  }, [dispatch, priceChangeState.editApplicationId, reApprovePerformFetch, user.uuid]);
 
   useEffect(() => {
     const checkResult = checkFetchResponse(reApproveResponse);
@@ -1035,15 +1035,50 @@ export const ApplicationContainer: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cancelFormationResponse]);
 
-  const sendToApproveClick = useCallback(() => {
+  const sendToApproveClick = useCallback(async() => {
     dispatch(priceChangeActions.loadingApplicationModal(true));
+    const values = await form.validateFields();
+
+    const changeWaresPrice: IChangeWaresPriceApi[] = [];
+    tableContent.forEach((record: IWaresLists) => {
+      if (editPriceRows.includes(record.id)) {
+        const regionsPrice: IRegionsPriceApi[] = [];
+        record.regionsPrice.forEach((p: IRegionPriceWaresApi) => {
+          if (p.newPrice)
+            regionsPrice.push({
+              id: p.id,
+              newPrice: p.newPrice,
+              comment: p.comment ? p.comment : '',
+              lastPrice: p.lastPrice,
+              lastDate: p.lastDate,
+              yearPrice: p.yearPrice
+            });
+        });
+        changeWaresPrice.push({
+          id: record.id,
+          regions: regionsPrice,
+        });
+      }
+    });
+
+    const requestData: IPriceChangeApplicationDataAddApi = {
+      direction: values.direction,
+      comment: values.comment,
+      priceGroup: editWaresGroup,
+      dateFrom: values.dateFrom.format("YYYY-MM-DD"),
+      changeWares: changeWaresPrice,
+      supplierCode: currentSupplier.id,
+      status: StatusApplication.reApprove,
+      // applicationId: priceChangeState.editApplicationId,
+    };
     sendToApprovePerformFetch({
       data: {
         priceChangeAppId: priceChangeState.editApplicationId,
         userUuid: user.uuid,
+        data: requestData
       },
     });
-  }, [dispatch, priceChangeState.editApplicationId, sendToApprovePerformFetch, user.uuid]);
+  }, [currentSupplier.id, dispatch, editPriceRows, editWaresGroup, form, priceChangeState.editApplicationId, sendToApprovePerformFetch, tableContent, user.uuid]);
 
   useEffect(() => {
     const checkResult = checkFetchResponse(sendToApproveResponse);
