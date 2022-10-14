@@ -3,10 +3,16 @@ import { Button, Table, Upload, Popconfirm, Row, Col } from "antd";
 import { IAttachmentsProps } from "types";
 import { DeleteOutlined, PlusCircleOutlined } from "@ant-design/icons";
 import { onChangeUpload } from "containers/main/excel";
+import { priceChangeApi } from "api/priceChange/api";
 
 export const AttachmentsComponent: React.FC<IAttachmentsProps> = (
   props: IAttachmentsProps
 ) => {
+  
+  const { data: response, isFetching: loading} =
+    priceChangeApi.endpoints.getAttachments.useQuery(props.applicationId, {skip: !props.visible})
+
+
   function getColumns() {
     const commonColumns = [
       {
@@ -83,10 +89,10 @@ export const AttachmentsComponent: React.FC<IAttachmentsProps> = (
       </Row>
       <Table
         id="application-file-table"
-        // loading={props.loading}
+        loading={loading}
         //@ts-ignore
         columns={columns}
-        dataSource={props.data}
+        dataSource={response ? response.data : []}
         rowKey="id"
         bordered
         size={"small"}

@@ -13,6 +13,7 @@ import { invoicesReducer } from './invoices'
 import { priceChangeReducer } from './priceChange'
 import { undersupplyApi } from 'api/undersupply/api'
 import { scheduleDeliveryApi } from 'api/scheduleDelivery/api'
+import { priceChangeApi } from 'api/priceChange/api'
 import { invoiceApi } from 'api/invoice/api'
 
 const rootReducer = () =>
@@ -30,6 +31,7 @@ const rootReducer = () =>
         undersupplyApi: undersupplyApi.reducer,
         scheduleDeliveryApi: scheduleDeliveryApi.reducer,
         invoiceApi: invoiceApi.reducer,
+        priceChangeApi: priceChangeApi.reducer,
         priceChange: priceChangeReducer,
     })
 

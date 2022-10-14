@@ -3,7 +3,7 @@ import { IStatePriceChange } from "types";
 
 const initialState: IStatePriceChange = {
   loading: false,
-  loadingApplications: false,
+  // loadingApplications: false,
   loadingApplicationModal: false,
   waresGroup: null,
   waresGroupDisabled: false,
@@ -11,8 +11,8 @@ const initialState: IStatePriceChange = {
   reLoadApplications: true,
   reLoadWaresGroups: false,
   editApplicationId: "",
-  applications: [],
-  applicationsApi: [],
+  // applications: [],
+  // applicationsApi: [],
   expandedRowKeys: []
 };
 
@@ -33,11 +33,11 @@ export const priceChangeReducer = (
         ...state,
         loading: action.payload,
       };
-    case PRICE_CHANGE_ACTIONS.LOADING_APPLICATIONS:
-      return {
-        ...state,
-        loadingApplications: action.payload,
-      };
+    // case PRICE_CHANGE_ACTIONS.LOADING_APPLICATIONS:
+    //   return {
+    //     ...state,
+    //     loadingApplications: action.payload,
+    //   };
     case PRICE_CHANGE_ACTIONS.LOADING_APPLICATION_MODAL:
       return {
         ...state,
@@ -68,16 +68,16 @@ export const priceChangeReducer = (
         ...state,
         editApplicationId: action.payload,
       };
-    case PRICE_CHANGE_ACTIONS.LOAD_APPLICATIONS:
-      return {
-        ...state,
-        applications: action.payload,
-      };
-    case PRICE_CHANGE_ACTIONS.LOAD_APPLICATIONS_API:
-      return {
-        ...state,
-        applicationsApi: action.payload,
-      };      
+    // case PRICE_CHANGE_ACTIONS.LOAD_APPLICATIONS:
+    //   return {
+    //     ...state,
+    //     applications: action.payload,
+    //   };
+    // case PRICE_CHANGE_ACTIONS.LOAD_APPLICATIONS_API:
+    //   return {
+    //     ...state,
+    //     applicationsApi: action.payload,
+    //   };      
     case PRICE_CHANGE_ACTIONS.SET_EXPANDED_ROW_KEYS:
       return {
         ...state,

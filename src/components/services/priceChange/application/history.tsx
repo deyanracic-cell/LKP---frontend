@@ -1,10 +1,13 @@
 import React from 'react'
 import { Table} from 'antd'
-import { IHistoryProps, IHistoryWaresLists } from 'types'
+import { IHistoryProps } from 'types'
 import './styles.css'
 import { ModalDraggable } from 'containers/main/draggableModal'
+import { priceChangeApi } from 'api/priceChange/api'
+import { IHistoryWaresResponse } from 'api/priceChange/types'
 
 export const HistoryComponent: React.FC<IHistoryProps> = (props: IHistoryProps) => {
+    const { data, isFetching: loading } = priceChangeApi.endpoints.getWaresPriceHistory.useQuery(props.historyParams, {skip: !props.visible});
 
     function getColumns() {
         const commonColumns = [
@@ -12,7 +15,7 @@ export const HistoryComponent: React.FC<IHistoryProps> = (props: IHistoryProps) 
                 title: 'Период',
                 dataIndex: 'period',
                 align: 'left',
-                sorter: (a:IHistoryWaresLists, b:IHistoryWaresLists) => a.period.localeCompare(b.period),
+                sorter: (a:IHistoryWaresResponse, b:IHistoryWaresResponse) => a.period.localeCompare(b.period),
             },
             {
                 title: 'Прайс-лист',
@@ -29,21 +32,21 @@ export const HistoryComponent: React.FC<IHistoryProps> = (props: IHistoryProps) 
                 dataIndex: 'region',
                 align: 'left',
                 className: "min-width",
-                sorter: (a:IHistoryWaresLists, b:IHistoryWaresLists) => a.region.localeCompare(b.region),
+                sorter: (a:IHistoryWaresResponse, b:IHistoryWaresResponse) => a.region.localeCompare(b.region),
             },
             {
                 title: 'Цена',
                 width: 80,
                 dataIndex: 'price',
                 align: 'right',
-                sorter: (a:IHistoryWaresLists, b:IHistoryWaresLists) =>  a.price - b.price,
+                sorter: (a:IHistoryWaresResponse, b:IHistoryWaresResponse) =>  a.price - b.price,
             },
             {
                 title: '% изменения',
                 width: 130,
                 dataIndex: 'percent',
                 align: 'right',
-                sorter: (a:IHistoryWaresLists, b:IHistoryWaresLists) =>  a.percent - b.percent,
+                sorter: (a:IHistoryWaresResponse, b:IHistoryWaresResponse) =>  a.percent - b.percent,
             }
         ]
 
@@ -68,10 +71,10 @@ export const HistoryComponent: React.FC<IHistoryProps> = (props: IHistoryProps) 
         >
                 <Table
                     id="history-wares-table"
-                    loading={props.loading}
+                    loading={loading}
                     //@ts-ignore
                     columns={columns}
-                    dataSource={props.data}
+                    dataSource={data}
                     rowKey="id"
                     bordered
                     size={'small'}

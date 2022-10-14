@@ -11,3 +11,8 @@ export interface IValueResponse extends ICommonResponse {
 export interface IExcelResponse extends ICommonResponse {
   data: string;
 }
+
+export interface IIdResponse extends ICommonResponse {
+  data: {id:string};
+}
+

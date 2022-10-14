@@ -2,9 +2,11 @@ import React, { useEffect, useCallback } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
 import { ApplicationsComponent } from "components/services/priceChange/applications";
-import { IApplications} from "types";
+// import { IApplicationsResponse} from "types";
 import { priceChangeActions } from "redux/actions";
 import scrollIntoView from "scroll-into-view";
+import { priceChangeApi } from "api/priceChange/api";
+import { IApplications } from "api/priceChange/types";
 
 export const ApplicationsContainer: React.FC = () => {
   const dispatch = useDispatch();
@@ -15,10 +17,12 @@ export const ApplicationsContainer: React.FC = () => {
     (state: IRootState) => state.priceChange
   );
 
+  const { data: applications, isFetching: loadingApplications, refetch: reLoadApplications } =
+    priceChangeApi.endpoints.getApplications.useQuery({supplierId: currentSupplier.id})
+
   useEffect(() => {
     if (priceChangeState.reLoadApplications) {
-      dispatch(priceChangeActions.loadingApplication(true));
-      dispatch(priceChangeActions.getApplications(currentSupplier.id));
+      reLoadApplications()
       dispatch(priceChangeActions.reLoadApplications(false));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -32,7 +36,7 @@ export const ApplicationsContainer: React.FC = () => {
       },
     });
 
-  }, [priceChangeState.applications]);
+  }, [applications]);
 
 
   const rowOnClick = useCallback(
@@ -63,8 +67,8 @@ export const ApplicationsContainer: React.FC = () => {
 
   return (
     <ApplicationsComponent
-      loading={priceChangeState.loadingApplications}
-      data={priceChangeState.applications}
+      loading={loadingApplications}
+      data={applications ? applications.tableContent : []}
       rowOnClick={rowOnClick}
       expandedRowKeys={priceChangeState.expandedRowKeys}
       onExpand={onExpand}

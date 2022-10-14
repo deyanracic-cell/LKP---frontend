@@ -2,36 +2,35 @@ import React, { useState, useEffect, useCallback, Fragment } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
 import { useFetch } from "hooks";
-import {
-  ADD_PRICE_CHANGE_APPLICATION,
-  APPLICATION_CANCEL_FORMATION,
-  APPLICATION_GET,
-  APPLICATION_RE_APPROVE,
-  APPLICATION_SEND_TO_APPROVE,
-  CHG_PRICE_CHANGE_APPLICATION,
-  EXCEL_APPLICATION_DOWNLOAD,
-  EXCEL_UPLOAD,
-  DIRECTIONS_GET,
-  WARES_LIST_GET,
-  WARES_PRICE_HISTORY,
-} from "modules/endpoints";
+import // ADD_PRICE_CHANGE_APPLICATION,
+// APPLICATION_CANCEL_FORMATION,
+// APPLICATION_GET,
+// APPLICATION_RE_APPROVE,
+// APPLICATION_SEND_TO_APPROVE,
+// CHG_PRICE_CHANGE_APPLICATION,
+// EXCEL_APPLICATION_DOWNLOAD,
+// EXCEL_UPLOAD,
+// DIRECTIONS_GET,
+// WARES_LIST_GET,
+// WARES_PRICE_HISTORY,
+"modules/endpoints";
 import { checkFetchResponse, openNotification } from "modules/common";
 import moment from "moment";
 import { ApplicationComponent } from "components/services/priceChange/application";
 import {
   actionStatus,
-  IApplicationApi,
-  IApprovalApi,
+  // IApplicationApi,
+  // IApprovalApi,
   IChangeData,
   IChangePriceData,
-  IChangeWaresPriceApi,
-  IHistoryWaresLists,
-  IPriceChangeApplicationDataAddApi,
-  IRegionPriceWaresApi,
-  IRegionsPriceApi,
+  // IChangeWaresPriceApi,
+  // IHistoryWaresResponse,
+  // IPostApplicationRequest,
+  // IRegionPriceWaresApi,
+  // IRegionsPriceApi,
   IValue,
   IWaresLists,
-  IWaresListsApi,
+  // IWaresListsApi,
   StatusApplication,
   UploadCustomRequestType,
 } from "types";
@@ -44,6 +43,17 @@ import { downloadExcel, fileToBase64 } from "containers/main/excel";
 import { ReactComponent as ButtonDeleteIcon } from "icons/delete.svg";
 import { CheckOutlined } from "@ant-design/icons";
 import { GroupContainer } from "./group";
+import { priceChangeApi } from "api/priceChange/api";
+import {
+  IApprovalApi,
+  IChangeWaresPriceApi,
+  IPostApplicationRequest,
+  IRegionPriceWaresApi,
+  IRegionsPriceApi,
+  IWaresListsApi,
+  IWaresPriceHistoryRequest,
+} from "api/priceChange/types";
+import { getTableWaresListContent } from "api/priceChange/util";
 
 export const ApplicationContainer: React.FC = () => {
   const dispatch = useDispatch();
@@ -59,7 +69,7 @@ export const ApplicationContainer: React.FC = () => {
   );
   // const [loading, setLoading] = useState(false);
   const [tableContent, setTableContent] = useState([] as IWaresLists[]);
-  const [directions, setDirections] = useState([] as CheckboxOptionType[]);
+  // const [directions, setDirections] = useState([] as CheckboxOptionType[]);
   const [activeWares, setActiveWares] = useState(false);
   const [regions, setRegions] = useState([] as IValue[]);
   const [approvalPositions, setApprovalPositions] = useState([] as string[]);
@@ -69,95 +79,197 @@ export const ApplicationContainer: React.FC = () => {
     {} as { rowIndex: number; regId: string }
   );
   // const [applicationWaresSelected, setApplicationWaresSelected] = useState('')
-  const [loadingHistory, setLoadingHistory] = useState(false);
+  // const [loadingHistory, setLoadingHistory] = useState(false);
   const [visibleHistory, setVisibleHistory] = useState(false);
-  const [dataHistory, setDataHistory] = useState([] as IHistoryWaresLists[]);
+  const [historyParams, setHistoryParams] = useState(
+    {} as IWaresPriceHistoryRequest
+  );
   const [titleApplication, setTitleApplication] = useState("");
   const [editWaresGroup, setEditWaresGroup] = useState("");
   const [statusApplication, setStatusApplication] = useState({
     id: StatusApplication.formation,
-    value: actionStatus.get(StatusApplication.formation)?.value
+    value: actionStatus.get(StatusApplication.formation)?.value,
   } as IValue);
   const [baseDocument, setBaseDocument] = useState({} as IValue);
 
   const [visibleGroup, setVisibleGroup] = useState(false);
   const [searchedColumn, setSearchedColumn] = useState("");
 
-  const { response: waresListResponse, performFetch: waresListPerformFetch } =
-    useFetch(WARES_LIST_GET);
+  const [excelApplicationDownloadPerformFetch] =
+    priceChangeApi.endpoints.getExcelApplication.useLazyQuery();
 
-  const { response: directionsResponse, performFetch: directionsPerformFetch } =
-    useFetch(DIRECTIONS_GET);
+  const [addPriceChangeApplicationPerformFetch] =
+    priceChangeApi.endpoints.postApplication.useMutation();
 
-  const {
-    response: addPriceChangeApplicationResponse,
-    performFetch: addPriceChangeApplicationPerformFetch,
-  } = useFetch(ADD_PRICE_CHANGE_APPLICATION);
+  const [chgPriceChangeApplicationPerformFetch] =
+    priceChangeApi.endpoints.putApplication.useMutation();
 
-  const {
-    response: chgPriceChangeApplicationResponse,
-    performFetch: chgPriceChangeApplicationPerformFetch,
-  } = useFetch(CHG_PRICE_CHANGE_APPLICATION);
+  const [reApprovePerformFetch] =
+    priceChangeApi.endpoints.reApproveApplication.useMutation();
 
-  const {
-    response: waresPriceHistoryResponse,
-    performFetch: waresPriceHistoryPerformFetch,
-  } = useFetch(WARES_PRICE_HISTORY);
+  const [sendToApprovePerformFetch] =
+    priceChangeApi.endpoints.sendToApproveApplication.useMutation();
 
-  const {
-    response: applicationResponse,
-    performFetch: applicationPerformFetch,
-  } = useFetch(APPLICATION_GET);
+  const [cancelFormationPerformFetch] =
+    priceChangeApi.endpoints.cancelFormationApplication.useMutation();
 
-  const {
-    response: excelUploadResponse,
-    performFetch: excelUploadPerformFetch,
-  } = useFetch(EXCEL_UPLOAD);
+  const [excelUploadPerformFetch] =
+    priceChangeApi.endpoints.excelUpload.useMutation();
 
-  const {
-    response: excelApplicationDownloadResponse,
-    performFetch: excelApplicationDownloadPerformFetch,
-  } = useFetch(EXCEL_APPLICATION_DOWNLOAD);
+  // const [waresListPerformFetch] =
+  //   priceChangeApi.endpoints.getWaresList.useLazyQuery();
 
-  const { response: reApproveResponse, performFetch: reApprovePerformFetch } =
-    useFetch(APPLICATION_RE_APPROVE);
-
-  const {
-    response: cancelFormationResponse,
-    performFetch: cancelFormationPerformFetch,
-  } = useFetch(APPLICATION_CANCEL_FORMATION);
-
-  const {
-    response: sendToApproveResponse,
-    performFetch: sendToApprovePerformFetch,
-  } = useFetch(APPLICATION_SEND_TO_APPROVE);
+  const { data: waresList, isFetching: loadingWaresList } =
+    priceChangeApi.endpoints.getWaresList.useQuery(
+      {
+        supplierId: currentSupplier.id,
+        waresGroup: priceChangeState.waresGroup?.id,
+        activity: activeWares,
+        searchedWares: searchedColumn,
+      },
+      {
+        skip:
+          !priceChangeState.viewApplicationAdd ||
+          priceChangeState.editApplicationId !== "",
+      }
+    );
 
   useEffect(() => {
-    directionsPerformFetch();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  useEffect(() => {
-    const checkResult = checkFetchResponse(directionsResponse);
-    if (checkResult.loading) return;
-    if (checkResult.error) {
-      // setLoading(false)
-      openNotification(
-        "error",
-        "Ошибка получения списка направлений",
-        checkResult.message
+    if (waresList) {
+      setTitleApplication(
+        "Заявка на изменение цен прайса " +
+          (priceChangeState.waresGroup ? priceChangeState.waresGroup.value : "")
       );
-      return;
+      setEditPriceRows([]);
+      setTableContent(waresList.tableContent);
+      setRegions(waresList.regions);
+      setEditWaresGroup(
+        priceChangeState.waresGroup ? priceChangeState.waresGroup.id : ""
+      );
     }
-    if (checkResult.data === undefined) return;
-    const data = (checkResult.data as IValue[]).map((i: IValue) => ({
-      label: i.value,
-      value: i.id,
-    }));
-    setDirections(data);
-    // setLoading(false)
+  }, [waresList]);
+
+  const {
+    data: application,
+    isFetching: loadingApplication,
+    refetch: reLoadApplication,
+  } = priceChangeApi.endpoints.getApplication.useQuery(
+    {
+      applicationId: priceChangeState.editApplicationId,
+      activity: activeWares,
+      searchedWares: searchedColumn,
+    },
+    {
+      skip:
+        !priceChangeState.viewApplicationAdd ||
+        !priceChangeState.editApplicationId,
+    }
+  );
+
+  useEffect(() => {
+    if (application) {
+      const result = application.data;
+      form.setFieldsValue({
+        direction: result.direction.id,
+        dateFrom: result.dateFrom
+          ? moment(result.dateFrom, moment.ISO_8601)
+          : "",
+        // status: result.status.value,
+        comment: result.comment,
+        // ...newPrice
+      });
+      updateWaresTablePrice(result.waresList);
+      setTitleApplication(
+        "Заявка №" +
+          result.number +
+          " на изменение цен прайса " +
+          result.priceList.value
+      );
+      setBaseDocument(result.base);
+      setEditWaresGroup(result.priceList.id);
+      setStatusApplication(result.status);
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [directionsResponse]);
+  }, [application]);
+
+  // const [applicationPerformFetch] =
+  //   priceChangeApi.endpoints.getApplication.useLazyQuery();
+
+  // const { response: waresListResponse, performFetch: waresListPerformFetch } =
+  //   useFetch(WARES_LIST_GET);
+
+  // const { response: directionsResponse, performFetch: directionsPerformFetch } =
+  //   useFetch(DIRECTIONS_GET);
+
+  // const {
+  //   response: addPriceChangeApplicationResponse,
+  //   performFetch: addPriceChangeApplicationPerformFetch,
+  // } = useFetch(ADD_PRICE_CHANGE_APPLICATION);
+
+  // const {
+  //   response: chgPriceChangeApplicationResponse,
+  //   performFetch: chgPriceChangeApplicationPerformFetch,
+  // } = useFetch(CHG_PRICE_CHANGE_APPLICATION);
+
+  // const {
+  //   response: waresPriceHistoryResponse,
+  //   performFetch: waresPriceHistoryPerformFetch,
+  // } = useFetch(WARES_PRICE_HISTORY);
+
+  // const {
+  //   response: applicationResponse,
+  //   performFetch: applicationPerformFetch,
+  // } = useFetch(APPLICATION_GET);
+
+  // const {
+  //   response: excelUploadResponse,
+  //   performFetch: excelUploadPerformFetch,
+  // } = useFetch(EXCEL_UPLOAD);
+
+  // const {
+  //   response: excelApplicationDownloadResponse,
+  //   performFetch: excelApplicationDownloadPerformFetch,
+  // } = useFetch(EXCEL_APPLICATION_DOWNLOAD);
+
+  // const { response: reApproveResponse, performFetch: reApprovePerformFetch } =
+  //   useFetch(APPLICATION_RE_APPROVE);
+
+  // const {
+  //   response: cancelFormationResponse,
+  //   performFetch: cancelFormationPerformFetch,
+  // } = useFetch(APPLICATION_CANCEL_FORMATION);
+
+  // const {
+  //   response: sendToApproveResponse,
+  //   performFetch: sendToApprovePerformFetch,
+  // } = useFetch(APPLICATION_SEND_TO_APPROVE);
+
+  // useEffect(() => {
+  //   directionsPerformFetch();
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, []);
+
+  // useEffect(() => {
+  //   const checkResult = checkFetchResponse(directionsResponse);
+  //   if (checkResult.loading) return;
+  //   if (checkResult.error) {
+  //     // setLoading(false)
+  //     openNotification(
+  //       "error",
+  //       "Ошибка получения списка направлений",
+  //       checkResult.message
+  //     );
+  //     return;
+  //   }
+  //   if (checkResult.data === undefined) return;
+  //   const data = (checkResult.data as IValue[]).map((i: IValue) => ({
+  //     label: i.value,
+  //     value: i.id,
+  //   }));
+  //   setDirections(data);
+  //   // setLoading(false)
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [directionsResponse]);
 
   function nameNewPriceCommon(id: string, regionId?: string) {
     return "priceCommon_" + id + "_" + regionId;
@@ -291,29 +403,28 @@ export const ApplicationContainer: React.FC = () => {
               index: number
             ) => {
               const price = recordRegionPrice(record, r.id);
-              return (
-                actionStatus.get(statusApplication.id as StatusApplication)
-                  ?.access.includes("edit") ? (
-                  <Form.Item name={nameNewPriceCommon(record.id, r.id)}>
-                    <InputNumber
-                      min="0"
-                      type="number"
-                      style={{ width: "100%" }}
-                      onChange={(value: string| null) =>
-                        onInputChangePrice([
-                          {
-                            index: index,
-                            value: value ? value : '',
-                            regionId: r.id,
-                            recordId: record.id,
-                          },
-                        ])
-                      }
-                    />
-                  </Form.Item>
-                ) : (
-                  price?.newPrice
-                )
+              return actionStatus
+                .get(statusApplication.id as StatusApplication)
+                ?.access.includes("edit") ? (
+                <Form.Item name={nameNewPriceCommon(record.id, r.id)}>
+                  <InputNumber
+                    min="0"
+                    type="number"
+                    style={{ width: "100%" }}
+                    onChange={(value: string | null) =>
+                      onInputChangePrice([
+                        {
+                          index: index,
+                          value: value ? value : "",
+                          regionId: r.id,
+                          recordId: record.id,
+                        },
+                      ])
+                    }
+                  />
+                </Form.Item>
+              ) : (
+                price?.newPrice
               );
             },
           },
@@ -467,148 +578,149 @@ export const ApplicationContainer: React.FC = () => {
     [check, countPer, onInputChangePrice, statusApplication.id]
   );
 
-  const getTableContent = useCallback((data: IWaresListsApi[]) => {
-    const tableContent: IWaresLists[] = [];
-    const regionId: string[] = [];
-    const positions: string[] = [];
-    const regions: IValue[] = [];
-    const changedWaresId: string[] = [];
-    const changedWaresPrice: { id: string; regId: string; price: number }[] =
-      [];
+  // const getTableWaresListContent = useCallback((data: IWaresListsApi[]) => {
+  //   const tableContent: IWaresLists[] = [];
+  //   const regionId: string[] = [];
+  //   const positions: string[] = [];
+  //   const regions: IValue[] = [];
+  //   const changedWaresId: string[] = [];
+  //   const changedWaresPrice: { id: string; regId: string; price: number }[] =
+  //     [];
 
-    data.forEach((i: IWaresListsApi) => {
-      i.regionsPrice.forEach((r: IRegionPriceWaresApi) => {
-        if (!regionId.includes(r.id)) {
-          regionId.push(r.id);
-          regions.push({ id: r.id, value: r.value });
-        }
-        if (r.approval) {
-          r.approval?.forEach((a: IApprovalApi) => {
-            if (!positions.includes(a.position)) {
-              positions.push(a.position);
-            }
-          });
-        }
-        if (i.changed && r.newPrice) {
-          changedWaresPrice.push({ id: i.id, regId: r.id, price: r.newPrice });
-        }
-      });
-      tableContent.push({
-        id: i.id,
-        activity: i.activity,
-        name: i.name,
-        code: i.code,
-        producer: i.producer,
-        regionsPrice: i.regionsPrice,
-      });
-      if (i.changed) {
-        changedWaresId.push(i.id);
-      }
-    });
-    return {
-      tableContent: tableContent,
-      regions: regions,
-      changedWaresId: changedWaresId,
-      changedWaresPrice: changedWaresPrice,
-      approvalPositions: positions,
-    };
-  }, []);
+  //   data.forEach((i: IWaresListsApi) => {
+  //     i.regionsPrice.forEach((r: IRegionPriceWaresApi) => {
+  //       if (!regionId.includes(r.id)) {
+  //         regionId.push(r.id);
+  //         regions.push({ id: r.id, value: r.value });
+  //       }
+  //       if (r.approval) {
+  //         r.approval?.forEach((a: IApprovalApi) => {
+  //           if (!positions.includes(a.position)) {
+  //             positions.push(a.position);
+  //           }
+  //         });
+  //       }
+  //       if (i.changed && r.newPrice) {
+  //         changedWaresPrice.push({ id: i.id, regId: r.id, price: r.newPrice });
+  //       }
+  //     });
+  //     tableContent.push({
+  //       id: i.id,
+  //       activity: i.activity,
+  //       name: i.name,
+  //       code: i.code,
+  //       producer: i.producer,
+  //       regionsPrice: i.regionsPrice,
+  //     });
+  //     if (i.changed) {
+  //       changedWaresId.push(i.id);
+  //     }
+  //   });
+  //   return {
+  //     tableContent: tableContent,
+  //     regions: regions,
+  //     changedWaresId: changedWaresId,
+  //     changedWaresPrice: changedWaresPrice,
+  //     approvalPositions: positions,
+  //   };
+  // }, []);
 
-  useEffect(() => {
-    if (priceChangeState.viewApplicationAdd) {      
-      dispatch(priceChangeActions.loadingApplicationModal(true));
-      if (priceChangeState.editApplicationId) {
-        applicationPerformFetch({
-          parameters: { applicationId: priceChangeState.editApplicationId },
-          query: { activity: activeWares, searchedWares: searchedColumn },
-        });
-      } else {
-        waresListPerformFetch({
-          parameters: {
-            supplierId: currentSupplier.id,
-            waresGroup: priceChangeState.waresGroup?.id,
-          },
-          query: { activity: activeWares, searchedWares: searchedColumn },
-        });
-      }
-    }
-  }, [
-    currentSupplier,
-    priceChangeState.viewApplicationAdd,
-    priceChangeState.waresGroup,
-    activeWares,
-    priceChangeState.editApplicationId,
-    applicationPerformFetch,
-    waresListPerformFetch,
-    searchedColumn,
-    dispatch
-  ]);
+  // useEffect(() => {
+  //   if (priceChangeState.viewApplicationAdd) {
+  //     dispatch(priceChangeActions.loadingApplicationModal(true));
+  //     if (priceChangeState.editApplicationId) {
+  //       applicationPerformFetch({
+  //         parameters: { applicationId: priceChangeState.editApplicationId },
+  //         query: { activity: activeWares, searchedWares: searchedColumn },
+  //       });
+  //     } else {
+  //       waresListPerformFetch({
+  //         parameters: {
+  //           supplierId: currentSupplier.id,
+  //           waresGroup: priceChangeState.waresGroup?.id,
+  //         },
+  //         query: { activity: activeWares, searchedWares: searchedColumn },
+  //       });
+  //     }
+  //   }
+  // }, [
+  //   currentSupplier,
+  //   priceChangeState.viewApplicationAdd,
+  //   priceChangeState.waresGroup,
+  //   activeWares,
+  //   priceChangeState.editApplicationId,
+  //   applicationPerformFetch,
+  //   waresListPerformFetch,
+  //   searchedColumn,
+  //   dispatch,
+  // ]);
 
-  useEffect(() => {
-    const checkResult = checkFetchResponse(waresListResponse);
-    if (checkResult.loading) return;
-    if (checkResult.error) {
-      dispatch(priceChangeActions.loadingApplicationModal(false));
-      openNotification(
-        "error",
-        "Ошибка получения списка товаров прайс-листа",
-        checkResult.message
-      );
-      return;
-    }
-    if (checkResult.data === undefined) return;
-    const data = getTableContent(checkResult.data as IWaresListsApi[]);
-    setTitleApplication(
-      "Заявка на изменение цен прайса " +
-        (priceChangeState.waresGroup ? priceChangeState.waresGroup.value : "")
-    );
-    setEditPriceRows([]);
-    setTableContent(data.tableContent);
-    setRegions(data.regions);
-    setEditWaresGroup(
-      priceChangeState.waresGroup ? priceChangeState.waresGroup.id : ""
-    );
-    dispatch(priceChangeActions.loadingApplicationModal(false));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [waresListResponse]);
+  // useEffect(() => {
+  //   const checkResult = checkFetchResponse(waresListResponse);
+  //   if (checkResult.loading) return;
+  //   if (checkResult.error) {
+  //     dispatch(priceChangeActions.loadingApplicationModal(false));
+  //     openNotification(
+  //       "error",
+  //       "Ошибка получения списка товаров прайс-листа",
+  //       checkResult.message
+  //     );
+  //     return;
+  //   }
+  //   if (checkResult.data === undefined) return;
+  //   const data = getTableWaresListContent(checkResult.data as IWaresListsApi[]);
+  //   setTitleApplication(
+  //     "Заявка на изменение цен прайса " +
+  //       (priceChangeState.waresGroup ? priceChangeState.waresGroup.value : "")
+  //   );
+  //   setEditPriceRows([]);
+  //   setTableContent(data.tableContent);
+  //   setRegions(data.regions);
+  //   setEditWaresGroup(
+  //     priceChangeState.waresGroup ? priceChangeState.waresGroup.id : ""
+  //   );
+  //   dispatch(priceChangeActions.loadingApplicationModal(false));
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [waresListResponse]);
 
-  useEffect(() => {
-    const checkResult = checkFetchResponse(applicationResponse);
-    if (checkResult.loading) return;
-    if (checkResult.error) {
-      dispatch(priceChangeActions.loadingApplicationModal(false));
-      openNotification(
-        "error",
-        "Ошибка получения информации по заявке",
-        checkResult.message
-      );
-      return;
-    }
-    if (checkResult.data === undefined) return;
-    const result = checkResult.data as IApplicationApi;
-    form.setFieldsValue({
-      direction: result.direction.id,
-      dateFrom: result.dateFrom ? moment(result.dateFrom, moment.ISO_8601) : "",
-      // status: result.status.value,
-      comment: result.comment,
-      // ...newPrice
-    });
-    updateWaresTablePrice(result.waresList);
-    setTitleApplication(
-      "Заявка №" +
-        result.number +
-        " на изменение цен прайса " +
-        result.priceList.value
-    );
-    setBaseDocument(result.base);
-    setEditWaresGroup(result.priceList.id);
-    setStatusApplication(result.status);
-    dispatch(priceChangeActions.loadingApplicationModal(false));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [applicationResponse]);
+  // useEffect(() => {
+  //   const checkResult = checkFetchResponse(applicationResponse);
+  //   if (checkResult.loading) return;
+  //   if (checkResult.error) {
+  //     dispatch(priceChangeActions.loadingApplicationModal(false));
+  //     openNotification(
+  //       "error",
+  //       "Ошибка получения информации по заявке",
+  //       checkResult.message
+  //     );
+  //     return;
+  //   }
+  //   if (checkResult.data === undefined) return;
+  //   const result = checkResult.data as IApplicationApi;
+  //   form.setFieldsValue({
+  //     direction: result.direction.id,
+  //     dateFrom: result.dateFrom ? moment(result.dateFrom, moment.ISO_8601) : "",
+  //     // status: result.status.value,
+  //     comment: result.comment,
+  //     // ...newPrice
+  //   });
+  //   updateWaresTablePrice(result.waresList);
+  //   setTitleApplication(
+  //     "Заявка №" +
+  //       result.number +
+  //       " на изменение цен прайса " +
+  //       result.priceList.value
+  //   );
+  //   setBaseDocument(result.base);
+  //   setEditWaresGroup(result.priceList.id);
+  //   setStatusApplication(result.status);
+  //   dispatch(priceChangeActions.loadingApplicationModal(false));
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [applicationResponse]);
 
   const closeModal = useCallback(() => {
     dispatch(priceChangeActions.setViewApplicationAdd(false));
+    dispatch(priceChangeActions.setEditApplicationID(""));
     setTableContent([]);
     setRegions([]);
     setApprovalPositions([]);
@@ -646,10 +758,10 @@ export const ApplicationContainer: React.FC = () => {
                 regionsPrice.push({
                   id: p.id,
                   newPrice: p.newPrice,
-                  comment: p.comment ? p.comment : '',
+                  comment: p.comment ? p.comment : "",
                   lastPrice: p.lastPrice,
                   lastDate: p.lastDate,
-                  yearPrice: p.yearPrice
+                  yearPrice: p.yearPrice,
                 });
             });
             changeWaresPrice.push({
@@ -659,7 +771,7 @@ export const ApplicationContainer: React.FC = () => {
           }
         });
 
-        const requestData: IPriceChangeApplicationDataAddApi = {
+        const requestData: IPostApplicationRequest = {
           direction: values.direction,
           comment: values.comment,
           priceGroup: editWaresGroup,
@@ -670,28 +782,30 @@ export const ApplicationContainer: React.FC = () => {
           // applicationId: priceChangeState.editApplicationId,
         };
         if (priceChangeState.editApplicationId) {
-          chgPriceChangeApplicationPerformFetch({
-            parameters: {
-              applicationId: priceChangeState.editApplicationId,
-            },
-            data: requestData,
-          });
+          await chgPriceChangeApplicationPerformFetch({
+            applicationId: priceChangeState.editApplicationId,
+            body: requestData,
+          }).unwrap();
         } else {
-          addPriceChangeApplicationPerformFetch({
-            data: requestData,
-          });
+          await addPriceChangeApplicationPerformFetch(requestData).unwrap();
         }
-      } catch (error: any) {
+        closeModal();
+      } finally {
         dispatch(priceChangeActions.loadingApplicationModal(false));
-        if (error && "message" in error)
-          openNotification(
-            "error",
-            "Ошибка при сохранении заявки",
-            error.message
-          );
       }
     },
-    [addPriceChangeApplicationPerformFetch, chgPriceChangeApplicationPerformFetch, currentSupplier.id, dispatch, editPriceRows, editWaresGroup, form, priceChangeState.editApplicationId, tableContent]
+    [
+      addPriceChangeApplicationPerformFetch,
+      chgPriceChangeApplicationPerformFetch,
+      closeModal,
+      currentSupplier.id,
+      dispatch,
+      editPriceRows,
+      editWaresGroup,
+      form,
+      priceChangeState.editApplicationId,
+      tableContent,
+    ]
   );
 
   const closeModalComment = useCallback(() => {
@@ -730,97 +844,106 @@ export const ApplicationContainer: React.FC = () => {
   const historyClick = useCallback(
     (record: IWaresLists) => {
       setVisibleHistory(true);
-      setLoadingHistory(true);
-      waresPriceHistoryPerformFetch({
-        parameters: { supplierId: currentSupplier.id, wares: record.code, waresGroup: editWaresGroup},
+      // setLoadingHistory(true);
+      setHistoryParams({
+        supplierId: currentSupplier.id,
+        wares: record.code,
+        waresGroup: editWaresGroup,
       });
+      // waresPriceHistoryPerformFetch({
+      //   parameters: {
+      //     supplierId: currentSupplier.id,
+      //     wares: record.code,
+      //     waresGroup: editWaresGroup,
+      //   },
+      // });
     },
-    [currentSupplier.id, editWaresGroup, waresPriceHistoryPerformFetch]
+    [currentSupplier.id, editWaresGroup]
   );
 
-  useEffect(() => {
-    const checkResult = checkFetchResponse(waresPriceHistoryResponse);
-    if (checkResult.loading) return;
-    if (checkResult.error) {
-      setLoadingHistory(false);
-      openNotification(
-        "error",
-        "Ошибка получения истории изменения цены",
-        checkResult.message
-      );
-      return;
-    }
-    if (checkResult.data === undefined) return;
-    setDataHistory(
-      (checkResult.data as IHistoryWaresLists[]).map(
-        (i: IHistoryWaresLists) => ({
-          id: i.id,
-          period: i.period
-            ? moment(i.period, moment.ISO_8601).format("DD.MM.YYYY")
-            : "",
-          waresgroupName: i.waresgroupName,
-          wares: i.wares,
-          region: i.region,
-          percent: i.percent,
-          price: i.price,
-        })
-      )
-    );
-    setLoadingHistory(false);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [waresPriceHistoryResponse]);
+  // useEffect(() => {
+  //   const checkResult = checkFetchResponse(waresPriceHistoryResponse);
+  //   if (checkResult.loading) return;
+  //   if (checkResult.error) {
+  //     setLoadingHistory(false);
+  //     openNotification(
+  //       "error",
+  //       "Ошибка получения истории изменения цены",
+  //       checkResult.message
+  //     );
+  //     return;
+  //   }
+  //   if (checkResult.data === undefined) return;
+  //   setDataHistory(
+  //     (checkResult.data as IHistoryWaresResponse[]).map(
+  //       (i: IHistoryWaresResponse) => ({
+  //         id: i.id,
+  //         period: i.period
+  //           ? moment(i.period, moment.ISO_8601).format("DD.MM.YYYY")
+  //           : "",
+  //         waresgroupName: i.waresgroupName,
+  //         wares: i.wares,
+  //         region: i.region,
+  //         percent: i.percent,
+  //         price: i.price,
+  //       })
+  //     )
+  //   );
+  //   setLoadingHistory(false);
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [waresPriceHistoryResponse]);
 
   const closeModalHistory = useCallback(() => {
     setVisibleHistory(false);
   }, []);
 
-  useEffect(() => {
-    const checkResult = checkFetchResponse(addPriceChangeApplicationResponse);
-    if (checkResult.loading) return;
-    if (checkResult.error) {
-      dispatch(priceChangeActions.loadingApplicationModal(false));
-      openNotification(
-        "error",
-        "Ошибка при сохранении заявки",
-        checkResult.message
-      );
-      return;
-    }
-    if (checkResult.data === undefined) return;
-    closeModal();
-    dispatch(
-      priceChangeActions.updateApplicationTableData({
-        supplierId: currentSupplier.id,
-        applicationId: checkResult.data.id,
-      })
-    );
-    dispatch(priceChangeActions.loadingApplicationModal(false));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [addPriceChangeApplicationResponse]);
+  // useEffect(() => {
+  //   const checkResult = checkFetchResponse(addPriceChangeApplicationResponse);
+  //   if (checkResult.loading) return;
+  //   if (checkResult.error) {
+  //     dispatch(priceChangeActions.loadingApplicationModal(false));
+  //     openNotification(
+  //       "error",
+  //       "Ошибка при сохранении заявки",
+  //       checkResult.message
+  //     );
+  //     return;
+  //   }
+  //   if (checkResult.data === undefined) return;
+  //   closeModal();
+  //   dispatch(
+  //     priceChangeActions.updateApplicationTableData({
+  //       supplierId: currentSupplier.id,
+  //       applicationId: checkResult.data.id,
+  //     })
+  //   );
+  //   dispatch(priceChangeActions.loadingApplicationModal(false));
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [addPriceChangeApplicationResponse]);
 
-  useEffect(() => {
-    const checkResult = checkFetchResponse(chgPriceChangeApplicationResponse);
-    if (checkResult.loading) return;
-    if (checkResult.error) {
-      dispatch(priceChangeActions.loadingApplicationModal(false));
-      openNotification(
-        "error",
-        "Ошибка при изменении заявки",
-        checkResult.message
-      );
-      return;
-    }
-    if (checkResult.data === undefined) return;
-    closeModal();
-    dispatch(
-      priceChangeActions.updateApplicationTableData({
-        supplierId: currentSupplier.id,
-        applicationId: checkResult.data.id,
-      })
-    );
-    dispatch(priceChangeActions.loadingApplicationModal(false));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [chgPriceChangeApplicationResponse]);
+  // useEffect(() => {
+  //   const checkResult = checkFetchResponse(chgPriceChangeApplicationResponse);
+  //   if (checkResult.loading) return;
+  //   if (checkResult.error) {
+  //     dispatch(priceChangeActions.loadingApplicationModal(false));
+  //     openNotification(
+  //       "error",
+  //       "Ошибка при изменении заявки",
+  //       checkResult.message
+  //     );
+  //     return;
+  //   }
+  //   if (checkResult.data === undefined) return;
+  //   closeModal();
+  //   dispatch(
+  //     priceChangeActions.updateApplicationTableData({
+  //       supplierId: currentSupplier.id,
+  //       applicationId: checkResult.data.id,
+  //     })
+  //   );
+  //   dispatch(priceChangeActions.loadingApplicationModal(false));
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [chgPriceChangeApplicationResponse]);
 
   // const beforeUpload = (file: any) => {
   //   const isExcel = excelMimeTypes.find((item: string) => item === file.type);
@@ -843,18 +966,21 @@ export const ApplicationContainer: React.FC = () => {
         const i = fileBase64.indexOf(k);
         if (i === -1) return;
         dispatch(priceChangeActions.loadingApplicationModal(true));
-        excelUploadPerformFetch({
-          parameters: {
+        try {
+          const response = await excelUploadPerformFetch({
             supplierId: currentSupplier.id,
             waresGroup: editWaresGroup,
-          },
-          query: {
             applicationId: priceChangeState.editApplicationId,
-          },
-          data: {
             data: fileBase64.slice(i + k.length),
-          },
-        });
+          }).unwrap();
+          // const result = checkResult.data as IWaresListsApi[];
+          // const data = getTableWaresListContent(result);
+          updateWaresPrice(response.changedWaresPrice, response.changedWaresId);
+          setTableContent(response.tableContent);
+          openNotification("success", "Готово", "Файл загружен");
+        } finally {
+          dispatch(priceChangeActions.loadingApplicationModal(false));
+        }
       })
       .catch((e) => {
         dispatch(priceChangeActions.loadingApplicationModal(false));
@@ -862,7 +988,10 @@ export const ApplicationContainer: React.FC = () => {
       });
   };
   const updateWaresPrice = useCallback(
-    (changedWaresPrice: { id: string; regId: string; price: number }[], changedWaresId: string[]) => {
+    (
+      changedWaresPrice: { id: string; regId: string; price: number }[],
+      changedWaresId: string[]
+    ) => {
       const newPrice = changedWaresPrice.reduce(
         (a, v) => ({ ...a, [nameNewPriceCommon(v.id, v.regId)]: v.price }),
         {}
@@ -876,166 +1005,163 @@ export const ApplicationContainer: React.FC = () => {
   );
   const updateWaresTablePrice = useCallback(
     (result: IWaresListsApi[]) => {
-      const data = getTableContent(result);
-      updateWaresPrice(data.changedWaresPrice, data.changedWaresId)
+      const data = getTableWaresListContent(result);
+      updateWaresPrice(data.changedWaresPrice, data.changedWaresId);
       setTableContent(data.tableContent);
       setRegions(data.regions);
       setApprovalPositions(data.approvalPositions);
     },
-    [getTableContent, updateWaresPrice]
+    [updateWaresPrice]
   );
 
-  useEffect(() => {
-    const checkResult = checkFetchResponse(excelUploadResponse);
-    if (checkResult.loading) return;
-    if (checkResult.error) {
-      dispatch(priceChangeActions.loadingApplicationModal(false));
-      openNotification("error", "Ошибка", checkResult.message);
-      return;
-    }
-    if (checkResult.data === undefined) return;
-    const result = checkResult.data as IWaresListsApi[];
-    const data = getTableContent(result);
-    updateWaresPrice(data.changedWaresPrice, data.changedWaresId)
-    setTableContent(data.tableContent);
-    openNotification("success", "Готово", "Файл загружен");
-    dispatch(priceChangeActions.loadingApplicationModal(false));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [excelUploadResponse]);
+  // useEffect(() => {
+  //   const checkResult = checkFetchResponse(excelUploadResponse);
+  //   if (checkResult.loading) return;
+  //   if (checkResult.error) {
+  //     dispatch(priceChangeActions.loadingApplicationModal(false));
+  //     openNotification("error", "Ошибка", checkResult.message);
+  //     return;
+  //   }
+  //   if (checkResult.data === undefined) return;
+  //   const result = checkResult.data as IWaresListsApi[];
+  //   const data = getTableWaresListContent(result);
+  //   updateWaresPrice(data.changedWaresPrice, data.changedWaresId);
+  //   setTableContent(data.tableContent);
+  //   openNotification("success", "Готово", "Файл загружен");
+  //   dispatch(priceChangeActions.loadingApplicationModal(false));
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [excelUploadResponse]);
 
-  const handleClickDownloadExcel = useCallback(() => {
+  const handleClickDownloadExcel = useCallback(async () => {
     dispatch(priceChangeActions.loadingApplicationModal(true));
-    excelApplicationDownloadPerformFetch({
-      parameters: {
-        applicationId: priceChangeState.editApplicationId,
-      },
-    });
-  }, [dispatch, excelApplicationDownloadPerformFetch, priceChangeState.editApplicationId]);
+    try {
+      const response = await excelApplicationDownloadPerformFetch(
+        priceChangeState.editApplicationId
+      ).unwrap();
 
-  useEffect(() => {
-    const checkResult = checkFetchResponse(excelApplicationDownloadResponse);
-    if (checkResult.loading) return;
-    if (checkResult.error) {
+      downloadExcel(
+        response.data,
+        `Заявка на изменение цен прайса_${currentSupplier.value}.xlsx`,
+        () => dispatch(priceChangeActions.loadingApplicationModal(false))
+      );
+    } finally {
       dispatch(priceChangeActions.loadingApplicationModal(false));
-      openNotification("error", "Ошибка", checkResult.message);
-      return;
     }
-    if (checkResult.data === undefined) return;
-    downloadExcel(
-      checkResult.data,
-      `Заявка на изменение цен прайса_${currentSupplier.value}.xlsx`,
-      () => dispatch(priceChangeActions.loadingApplicationModal(false))
-    );
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [excelApplicationDownloadResponse]);
+  }, [
+    currentSupplier.value,
+    dispatch,
+    excelApplicationDownloadPerformFetch,
+    priceChangeState.editApplicationId,
+  ]);
 
-  const reApproveClick = useCallback(() => {
+  // useEffect(() => {
+  //   const checkResult = checkFetchResponse(excelApplicationDownloadResponse);
+  //   if (checkResult.loading) return;
+  //   if (checkResult.error) {
+  //     dispatch(priceChangeActions.loadingApplicationModal(false));
+  //     openNotification("error", "Ошибка", checkResult.message);
+  //     return;
+  //   }
+  //   if (checkResult.data === undefined) return;
+  //   downloadExcel(
+  //     checkResult.data,
+  //     `Заявка на изменение цен прайса_${currentSupplier.value}.xlsx`,
+  //     () => dispatch(priceChangeActions.loadingApplicationModal(false))
+  //   );
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [excelApplicationDownloadResponse]);
+
+  const reApproveClick = useCallback(async () => {
     dispatch(priceChangeActions.loadingApplicationModal(true));
     // const values = await form.validateFields();
-
-    // const changeWaresPrice: IChangeWaresPriceApi[] = [];
-    // tableContent.forEach((record: IWaresLists) => {
-    //   if (editPriceRows.includes(record.id)) {
-    //     const regionsPrice: IRegionsPriceApi[] = [];
-    //     record.regionsPrice.forEach((p: IRegionPriceWaresApi) => {
-    //       if (p.newPrice)
-    //         regionsPrice.push({
-    //           id: p.id,
-    //           newPrice: p.newPrice,
-    //           comment: p.comment ? p.comment : '',
-    //           lastPrice: p.lastPrice,
-    //           lastDate: p.lastDate,
-    //           yearPrice: p.yearPrice
-    //         });
-    //     });
-    //     changeWaresPrice.push({
-    //       id: record.id,
-    //       regions: regionsPrice,
-    //     });
-    //   }
-    // });
-
-    // const requestData: IPriceChangeApplicationDataAddApi = {
-    //   direction: values.direction,
-    //   comment: values.comment,
-    //   priceGroup: editWaresGroup,
-    //   dateFrom: values.dateFrom.format("YYYY-MM-DD"),
-    //   changeWares: changeWaresPrice,
-    //   supplierCode: currentSupplier.id,
-    //   status: StatusApplication.reApprove,
-    //   // applicationId: priceChangeState.editApplicationId,
-    // };
-
-    reApprovePerformFetch({
-      data: {
+    try {
+      const response = await reApprovePerformFetch({
         priceChangeAppId: priceChangeState.editApplicationId,
         userUuid: user.uuid,
-        // data: requestData
-      },
-    });
-  }, [dispatch, priceChangeState.editApplicationId, reApprovePerformFetch, user.uuid]);
-
-  useEffect(() => {
-    const checkResult = checkFetchResponse(reApproveResponse);
-    if (checkResult.loading) return;
-    if (checkResult.error) {
-      dispatch(priceChangeActions.loadingApplicationModal(false));
-      openNotification("error", "Ошибка", checkResult.message);
-      return;
-    }
-    if (checkResult.data === undefined) return;
-    dispatch(priceChangeActions.setEditApplicationID(checkResult.data.id));
-    //обновляем модальное окно с инфо по заявке
-    applicationPerformFetch({
-      parameters: { applicationId: checkResult.data.id },
-      query: { activity: activeWares },
-    });
-    // dispatch(priceChangeActions.reLoadApplications(true));
-    dispatch(
-      priceChangeActions.updateApplicationTableData({
         supplierId: currentSupplier.id,
-        applicationId: checkResult.data.id,
-      })
-    );
-    dispatch(priceChangeActions.loadingApplicationModal(false));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [reApproveResponse]);
+      }).unwrap();
+      dispatch(priceChangeActions.setEditApplicationID(response.data.id));
+    } finally {
+      dispatch(priceChangeActions.loadingApplicationModal(false));
+    }
+  }, [
+    currentSupplier.id,
+    dispatch,
+    priceChangeState.editApplicationId,
+    reApprovePerformFetch,
+    user.uuid,
+  ]);
 
-  const cancelFormationClick = useCallback(() => {
+  // useEffect(() => {
+  //   const checkResult = checkFetchResponse(reApproveResponse);
+  //   if (checkResult.loading) return;
+  //   if (checkResult.error) {
+  //     dispatch(priceChangeActions.loadingApplicationModal(false));
+  //     openNotification("error", "Ошибка", checkResult.message);
+  //     return;
+  //   }
+  //   if (checkResult.data === undefined) return;
+  //   dispatch(priceChangeActions.setEditApplicationID(checkResult.data.id));
+  //   //обновляем модальное окно с инфо по заявке
+  //   // applicationPerformFetch({
+  //   //   parameters: { applicationId: checkResult.data.id },
+  //   //   query: { activity: activeWares },
+  //   // });
+  //   // dispatch(priceChangeActions.reLoadApplications(true));
+  //   dispatch(
+  //     priceChangeActions.updateApplicationTableData({
+  //       supplierId: currentSupplier.id,
+  //       applicationId: checkResult.data.id,
+  //     })
+  //   );
+  //   dispatch(priceChangeActions.loadingApplicationModal(false));
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [reApproveResponse]);
+
+  const cancelFormationClick = useCallback(async () => {
     dispatch(priceChangeActions.loadingApplicationModal(true));
-    cancelFormationPerformFetch({
-      data: {
+    try {
+      await cancelFormationPerformFetch({
         priceChangeAppId: priceChangeState.editApplicationId,
         userUuid: user.uuid,
-      },
-    });
-  }, [cancelFormationPerformFetch, dispatch, priceChangeState.editApplicationId, user.uuid]);
-
-  useEffect(() => {
-    const checkResult = checkFetchResponse(cancelFormationResponse);
-    if (checkResult.loading) return;
-    if (checkResult.error) {
-      dispatch(priceChangeActions.loadingApplicationModal(false));
-      openNotification("error", "Ошибка", checkResult.message);
-      return;
-    }
-    if (checkResult.data === undefined) return;
-    //обновляем модальное окно с инфо по заявке
-    applicationPerformFetch({
-      parameters: { applicationId: priceChangeState.editApplicationId },
-      query: { activity: activeWares },
-    });
-    dispatch(
-      priceChangeActions.updateApplicationTableData({
         supplierId: currentSupplier.id,
-        applicationId: priceChangeState.editApplicationId,
-      })
-    );
-    dispatch(priceChangeActions.loadingApplicationModal(false));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cancelFormationResponse]);
+      }).unwrap();
+    } finally {
+      dispatch(priceChangeActions.loadingApplicationModal(false));
+    }
+  }, [
+    cancelFormationPerformFetch,
+    currentSupplier.id,
+    dispatch,
+    priceChangeState.editApplicationId,
+    user.uuid,
+  ]);
 
-  const sendToApproveClick = useCallback(async() => {
+  // useEffect(() => {
+  //   const checkResult = checkFetchResponse(cancelFormationResponse);
+  //   if (checkResult.loading) return;
+  //   if (checkResult.error) {
+  //     dispatch(priceChangeActions.loadingApplicationModal(false));
+  //     openNotification("error", "Ошибка", checkResult.message);
+  //     return;
+  //   }
+  //   if (checkResult.data === undefined) return;
+  //   //обновляем модальное окно с инфо по заявке
+  //   // applicationPerformFetch({
+  //   //   parameters: { applicationId: priceChangeState.editApplicationId },
+  //   //   query: { activity: activeWares },
+  //   // });
+  //   dispatch(
+  //     priceChangeActions.updateApplicationTableData({
+  //       supplierId: currentSupplier.id,
+  //       applicationId: priceChangeState.editApplicationId,
+  //     })
+  //   );
+  //   dispatch(priceChangeActions.loadingApplicationModal(false));
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [cancelFormationResponse]);
+
+  const sendToApproveClick = useCallback(async () => {
     dispatch(priceChangeActions.loadingApplicationModal(true));
     const values = await form.validateFields();
 
@@ -1048,10 +1174,10 @@ export const ApplicationContainer: React.FC = () => {
             regionsPrice.push({
               id: p.id,
               newPrice: p.newPrice,
-              comment: p.comment ? p.comment : '',
+              comment: p.comment ? p.comment : "",
               lastPrice: p.lastPrice,
               lastDate: p.lastDate,
-              yearPrice: p.yearPrice
+              yearPrice: p.yearPrice,
             });
         });
         changeWaresPrice.push({
@@ -1061,7 +1187,7 @@ export const ApplicationContainer: React.FC = () => {
       }
     });
 
-    const requestData: IPriceChangeApplicationDataAddApi = {
+    const requestData: IPostApplicationRequest = {
       direction: values.direction,
       comment: values.comment,
       priceGroup: editWaresGroup,
@@ -1071,34 +1197,49 @@ export const ApplicationContainer: React.FC = () => {
       status: StatusApplication.reApprove,
       // applicationId: priceChangeState.editApplicationId,
     };
-    sendToApprovePerformFetch({
-      data: {
+    try {
+      await sendToApprovePerformFetch({
         priceChangeAppId: priceChangeState.editApplicationId,
         userUuid: user.uuid,
-        data: requestData
-      },
-    });
-  }, [currentSupplier.id, dispatch, editPriceRows, editWaresGroup, form, priceChangeState.editApplicationId, sendToApprovePerformFetch, tableContent, user.uuid]);
-
-  useEffect(() => {
-    const checkResult = checkFetchResponse(sendToApproveResponse);
-    if (checkResult.loading) return;
-    if (checkResult.error) {
-      dispatch(priceChangeActions.loadingApplicationModal(false));
-      openNotification("error", "Ошибка", checkResult.message);
-      return;
-    }
-    if (checkResult.data === undefined) return;
-    closeModal();
-    dispatch(
-      priceChangeActions.updateApplicationTableData({
+        data: requestData,
         supplierId: currentSupplier.id,
-        applicationId: priceChangeState.editApplicationId,
-      })
-    );
-    dispatch(priceChangeActions.loadingApplicationModal(false));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sendToApproveResponse]);
+      }).unwrap();
+      closeModal();
+    } finally {
+      dispatch(priceChangeActions.loadingApplicationModal(false));
+    }
+  }, [
+    closeModal,
+    currentSupplier.id,
+    dispatch,
+    editPriceRows,
+    editWaresGroup,
+    form,
+    priceChangeState.editApplicationId,
+    sendToApprovePerformFetch,
+    tableContent,
+    user.uuid,
+  ]);
+
+  // useEffect(() => {
+  //   const checkResult = checkFetchResponse(sendToApproveResponse);
+  //   if (checkResult.loading) return;
+  //   if (checkResult.error) {
+  //     dispatch(priceChangeActions.loadingApplicationModal(false));
+  //     openNotification("error", "Ошибка", checkResult.message);
+  //     return;
+  //   }
+  //   if (checkResult.data === undefined) return;
+  //   closeModal();
+  //   dispatch(
+  //     priceChangeActions.updateApplicationTableData({
+  //       supplierId: currentSupplier.id,
+  //       applicationId: priceChangeState.editApplicationId,
+  //     })
+  //   );
+  //   dispatch(priceChangeActions.loadingApplicationModal(false));
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [sendToApproveResponse]);
 
   const groupClick = useCallback(() => {
     setVisibleGroup(true);
@@ -1116,7 +1257,7 @@ export const ApplicationContainer: React.FC = () => {
         data={tableContent}
         closeModal={closeModal}
         visible={priceChangeState.viewApplicationAdd}
-        directions={directions}
+        // directions={directions}
         waresGroup={priceChangeState.waresGroup?.value}
         setActiveWares={setActiveWares}
         activeWares={activeWares}
@@ -1145,10 +1286,11 @@ export const ApplicationContainer: React.FC = () => {
         applyParameters={applyParametersComment}
       />
       <HistoryComponent
-        loading={loadingHistory}
-        data={dataHistory}
+        // loading={loadingHistory}
+        // data={dataHistory}
         closeModal={closeModalHistory}
         visible={visibleHistory}
+        historyParams={historyParams}
       />
       <GroupContainer
         setVisibleGroup={setVisibleGroup}

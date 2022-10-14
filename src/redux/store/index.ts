@@ -7,6 +7,7 @@ import { checkFetchErrorMessage, openNotification } from 'modules/common'
 import { useDispatch } from 'react-redux'
 import { scheduleDeliveryApi } from 'api/scheduleDelivery/api'
 import { invoiceApi } from 'api/invoice/api'
+import { priceChangeApi } from 'api/priceChange/api'
 
 export type InferActionsTypes<T> = T extends { [keys: string]: (...args: any[]) => infer U } ? U : never
 
@@ -28,7 +29,7 @@ const store = configureStore({
     reducer: rootReducer(),
     middleware: (getDefaultMiddleware) => getDefaultMiddleware({
         serializableCheck: false,
-      }).concat([sagaMiddleware, undersupplyApi.middleware, scheduleDeliveryApi.middleware, invoiceApi.middleware, rtkQueryErrorLogger])
+      }).concat([sagaMiddleware, undersupplyApi.middleware, scheduleDeliveryApi.middleware, invoiceApi.middleware, priceChangeApi.middleware, rtkQueryErrorLogger])
   })
 
 sagaMiddleware.run(rootSaga)
