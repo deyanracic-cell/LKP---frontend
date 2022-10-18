@@ -2,7 +2,6 @@ import React, { useEffect, useCallback } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
 import { ApplicationsComponent } from "components/services/priceChange/applications";
-// import { IApplicationsResponse} from "types";
 import { priceChangeActions } from "redux/actions";
 import scrollIntoView from "scroll-into-view";
 import { priceChangeApi } from "api/priceChange/api";
@@ -17,12 +16,17 @@ export const ApplicationsContainer: React.FC = () => {
     (state: IRootState) => state.priceChange
   );
 
-  const { data: applications, isFetching: loadingApplications, refetch: reLoadApplications } =
-    priceChangeApi.endpoints.getApplications.useQuery({supplierId: currentSupplier.id})
+  const {
+    data: applications,
+    isFetching: loadingApplications,
+    refetch: reLoadApplications,
+  } = priceChangeApi.endpoints.getApplications.useQuery({
+    supplierId: currentSupplier.id,
+  });
 
   useEffect(() => {
     if (priceChangeState.reLoadApplications) {
-      reLoadApplications()
+      reLoadApplications();
       dispatch(priceChangeActions.reLoadApplications(false));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -30,14 +34,12 @@ export const ApplicationsContainer: React.FC = () => {
 
   useEffect(() => {
     //@ts-ignore
-    scrollIntoView(document.querySelector('.scroll-to-row'), {
+    scrollIntoView(document.querySelector(".scroll-to-row"), {
       align: {
         top: 0,
       },
     });
-
   }, [applications]);
-
 
   const rowOnClick = useCallback(
     (record: IApplications, rowIndex: number) => {
@@ -50,15 +52,13 @@ export const ApplicationsContainer: React.FC = () => {
     [dispatch]
   );
 
-
   const onExpand = useCallback(
     (expanded: boolean, key: string) => {
-      let newKeys: string[] = []
-      if (expanded){
-        newKeys = [...priceChangeState.expandedRowKeys, key]
-      }
-      else{
-        newKeys = priceChangeState.expandedRowKeys.filter((i)=> i !== key)
+      let newKeys: string[] = [];
+      if (expanded) {
+        newKeys = [...priceChangeState.expandedRowKeys, key];
+      } else {
+        newKeys = priceChangeState.expandedRowKeys.filter((i) => i !== key);
       }
       dispatch(priceChangeActions.setExpandedRowKeys(newKeys));
     },

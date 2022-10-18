@@ -18,7 +18,7 @@ export const HeaderPriceChangeContainer: React.FC = () => {
   const priceChangeState = useSelector(
     (state: IRootState) => state.priceChange
   );
-  
+
   const [excelPriceDownloadPerformFetch] =
     priceChangeApi.endpoints.getExcelWaresGroup.useLazyQuery();
 

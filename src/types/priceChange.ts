@@ -152,8 +152,9 @@ export interface IGroupContainersProps {
   setVisibleGroup: (visibleGroup: boolean) => void;
   data: IWaresLists[];
   regions: IValue[];
-  applicationInputChange: (key: string, records: IChangeData[]) => void;
-  applicationInputChangePrice: (records: IChangePriceData[]) => void;
+  changeGroupApplication: (recordsPrice: IChangePriceData[], recordsComment: IChangeData[]) => void;
+  // applicationInputChange: (key: string, records: IChangeData[]) => void;
+  // applicationInputChangePrice: (records: IChangePriceData[]) => void;
   formApplication: FormInstance<any>;
   nameNewPriceCommon: (id: string, regionId?: string) => string;
 }

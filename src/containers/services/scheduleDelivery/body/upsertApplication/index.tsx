@@ -275,42 +275,6 @@ export const ModalChangeApplicationContainer: React.FC<
     ]
   );
 
-  const applyParameters = async (needSend: boolean) => {
-    try {
-      setSendApplication(needSend);
-      const values = await form.validateFields();
-      if (scheduleState.initialModalValue || scheduleState.newModalValue) {
-        const bool = checkChangeOnForm(
-          scheduleState.newModalValue
-            ? scheduleState.newModalValue
-            : scheduleState.initialModalValue,
-          values
-        );
-        if (!bool) {
-          throw new Error("Нет данных для изменения!'");
-        }
-      }
-      const requestData: IApplicationAddRequest =
-        getApplicationDataAddApi(values);
-
-      const response = await addScheduleApplicationPerformFetch(
-        requestData
-      ).unwrap();
-
-      if (sendApplication) {
-        props.sendSheduleApplication(response.data.id);
-      }
-      props.setVisible(false);
-      setDefaultParameters();
-      //инициируем обновление записи в таблице заявок
-      // props.setSdApplicationIdUpdateTbl(checkResult.data.id);
-      dispatch(
-        scheduleDeliveryActions.setSdApplicationIdUpdateTbl(response.data.id)
-      );
-    } finally {
-    }
-  };
-
   const setDefaultParameters = useCallback(() => {
     form.resetFields();
     const arrCities = stateCommon.availableCities.map(
@@ -333,6 +297,64 @@ export const ModalChangeApplicationContainer: React.FC<
     stateCommon.availableFormats,
     stateCommon.availableStores,
   ]);
+
+  const applyParameters = useCallback(
+    (needSend: boolean) => {
+      try {
+        form
+          .validateFields()
+          .then(async (values) => {
+            setSendApplication(needSend);
+            if (
+              scheduleState.initialModalValue ||
+              scheduleState.newModalValue
+            ) {
+              const bool = checkChangeOnForm(
+                scheduleState.newModalValue
+                  ? scheduleState.newModalValue
+                  : scheduleState.initialModalValue,
+                values
+              );
+              if (!bool) {
+                throw new Error("Нет данных для изменения!'");
+              }
+            }
+            const requestData: IApplicationAddRequest =
+              getApplicationDataAddApi(values);
+
+            const response = await addScheduleApplicationPerformFetch(
+              requestData
+            ).unwrap();
+
+            if (sendApplication) {
+              props.sendSheduleApplication(response.data.id);
+            }
+            props.setVisible(false);
+            setDefaultParameters();
+            //инициируем обновление записи в таблице заявок
+            // props.setSdApplicationIdUpdateTbl(checkResult.data.id);
+            dispatch(
+              scheduleDeliveryActions.setSdApplicationIdUpdateTbl(
+                response.data.id
+              )
+            );
+          })
+          .catch((error) => {});
+      } finally {
+      }
+    },
+    [
+      addScheduleApplicationPerformFetch,
+      dispatch,
+      form,
+      getApplicationDataAddApi,
+      props,
+      scheduleState.initialModalValue,
+      scheduleState.newModalValue,
+      sendApplication,
+      setDefaultParameters,
+    ]
+  );
 
   const handleInputChange = useCallback(
     (e: any, index: number) => {
@@ -561,11 +583,15 @@ export const ModalChangeApplicationContainer: React.FC<
     ]
   );
 
-  const previewClick = useCallback(async () => {
-    const values = await form.validateFields();
-    const requestData: IApplicationAddRequest =
-      getApplicationDataAddApi(values);
-    props.previewClick(requestData);
+  const previewClick = useCallback(() => {
+    form
+      .validateFields()
+      .then((values) => {
+        const requestData: IApplicationAddRequest =
+          getApplicationDataAddApi(values);
+        props.previewClick(requestData);
+      })
+      .catch((error) => {});
   }, [form, getApplicationDataAddApi, props]);
 
   return (

@@ -93,7 +93,7 @@ export interface IPriceWaresApi {
   lastDate: string;
   newPrice: number;
   yearPrice: number;
-  comment: string;
+  comment: string |  null;
 }
 
 export interface IApprovalApi {

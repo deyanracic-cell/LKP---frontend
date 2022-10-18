@@ -177,7 +177,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                   { required: true, message: "" },
                   ({ getFieldValue }) => ({
                     validator(_, value) {
-                      if (value < moment().startOf("day")) {
+                      if (moment().isSameOrAfter(value, 'day' )) {
                         return Promise.reject(
                           new Error("Выберите дату применения больше текущей")
                         );
@@ -192,7 +192,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                   size="small"
                   locale={locale}
                   disabledDate={(currentDate: Moment) => {
-                    return currentDate < moment().startOf("day");
+                    return moment().isSameOrAfter(currentDate, 'day' );
                   }}
                 />
               </Form.Item>

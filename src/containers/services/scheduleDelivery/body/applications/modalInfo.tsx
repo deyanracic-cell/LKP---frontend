@@ -1,4 +1,4 @@
-import { useState, Fragment } from "react";
+import { useState, Fragment, useCallback } from "react";
 import { IScheduleModalInfoContainerProps } from "types";
 import { ModalInfoApplicationComponent } from "components/services/scheduleDelivery/body/applications/info";
 import { Form } from "antd";
@@ -29,29 +29,42 @@ export const ModalInfoApplicationContainer: React.FC<
     setVisibleModalChangeApproval(true);
   };
 
-  const applyApproval = async () => {
+  const applyApproval = useCallback(() => {
     try {
-      const values = await form.validateFields();
-      const data: ISetApprovalRequest = {
-        sdApplicationId: props.modalInfoParams.sdApplicationId,
-        approval: approval,
-        comment: values.comment,
-        userUuid: user.uuid,
-      };
+      form
+        .validateFields()
+        .then(async (values) => {
+          const data: ISetApprovalRequest = {
+            sdApplicationId: props.modalInfoParams.sdApplicationId,
+            approval: approval,
+            comment: values.comment,
+            userUuid: user.uuid,
+          };
 
-      const response = await chgApprovalScheduleApplicationPerformFetch(
-        data
-      ).unwrap();
-      setVisibleModalChangeApproval(false);
-      props.setVisible(false);
-      form.resetFields();
-      //инициируем обновление записи в таблице заявок
-      dispatch(
-        scheduleDeliveryActions.setSdApplicationIdUpdateTbl(response.data.id)
-      );
+          const response = await chgApprovalScheduleApplicationPerformFetch(
+            data
+          ).unwrap();
+          setVisibleModalChangeApproval(false);
+          props.setVisible(false);
+          form.resetFields();
+          //инициируем обновление записи в таблице заявок
+          dispatch(
+            scheduleDeliveryActions.setSdApplicationIdUpdateTbl(
+              response.data.id
+            )
+          );
+        })
+        .catch((error) => {});
     } finally {
     }
-  };
+  }, [
+    approval,
+    chgApprovalScheduleApplicationPerformFetch,
+    dispatch,
+    form,
+    props,
+    user.uuid,
+  ]);
 
   return (
     <Fragment>

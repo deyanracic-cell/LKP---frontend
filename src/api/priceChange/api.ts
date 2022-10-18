@@ -1,7 +1,7 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
 import { IExcelResponse, IIdResponse } from "api/types";
 import { baseQueryWithReauth } from "services";
-import { IValue } from "types";
+import { IValue, StatusApplication } from "types";
 import {
   IApplicationsApi,
   IApplications,
@@ -30,13 +30,13 @@ import {
   IExcelUploadRequest,
 } from "./types";
 import {
+  deleteApplicationTableData,
   getTableContent,
   getTableWaresListContent,
   getWaresGroupsTable,
   updateApplicationTableData,
 } from "./util";
 import moment from "moment";
-
 
 export const PRICE_CHANGE_API_REDUCER_KEY = "priceChangeApi";
 export const priceChangeApi = createApi({
@@ -185,12 +185,21 @@ export const priceChangeApi = createApi({
         }));
       },
     }),
-    postApplication: builder.mutation<IIdResponse, IPostApplicationRequest>({
+    postApplication: builder.mutation<
+      IApplicationsResponse,
+      IPostApplicationRequest
+    >({
       query: (params) => {
         return {
           url: `/price_change/application`,
           method: "POST",
           body: params,
+        };
+      },
+      transformResponse: (response: { data: IApplicationsApi[] }) => {
+        return {
+          tableContent: getTableContent(response.data),
+          dataApi: response.data,
         };
       },
       async onQueryStarted(params, { dispatch, queryFulfilled }) {
@@ -201,14 +210,14 @@ export const priceChangeApi = createApi({
 
           updateApplicationTableData(
             params.supplierCode,
-            response.data.data.id,
+            response.data,
             dispatch
           );
           // const { data } = priceChangeApi.endpoints.getApplications.useQuery({
           //   supplierId: params.supplierCode,
           //   applicationId: response.data.data.id,
           // });
-          // // const t =  waresList?.dataApi
+          // const t =  waresList?.dataApi
           // dispatch(
           //   priceChangeApi.util.updateQueryData(
           //     "getApplications",
@@ -237,7 +246,10 @@ export const priceChangeApi = createApi({
         } catch {}
       },
     }),
-    putApplication: builder.mutation<IIdResponse, IPutApplicationRequest>({
+    putApplication: builder.mutation<
+      IApplicationsResponse,
+      IPutApplicationRequest
+    >({
       query: (params) => {
         return {
           url: `/price_change/application/${params.applicationId}`,
@@ -245,50 +257,28 @@ export const priceChangeApi = createApi({
           body: params.body,
         };
       },
+      transformResponse: (response: { data: IApplicationsApi[] }) => {
+        return {
+          tableContent: getTableContent(response.data),
+          dataApi: response.data,
+        };
+      },
       async onQueryStarted(params, { dispatch, queryFulfilled }) {
         // `updateQueryData` requires the endpoint name and cache key arguments,
         // so it knows which piece of cache state to update
         try {
           const response = await queryFulfilled;
+
           updateApplicationTableData(
             params.body.supplierCode,
-            response.data.data.id,
+            response.data,
             dispatch
           );
-          // const { data } = priceChangeApi.endpoints.getApplications.useQuery({
-          //   supplierId: params.body.supplierCode,
-          //   applicationId: response.data.data.id,
-          // });
-          // dispatch(
-          //   priceChangeApi.util.updateQueryData(
-          //     "getApplications",
-          //     { supplierId: params.body.supplierCode },
-          //     (draft) => {
-          //       if (data?.dataApi[0]) {
-          //         const content = { ...data?.dataApi[0] };
-          //         //НАДО ЛИ КОНТЕНТ ОБНОВЛЯТЬ
-          //         content.focus = true;
-          //         const index = draft.dataApi.findIndex(
-          //           (s) => s.id === content.id
-          //         );
-          //         if (index > -1) {
-          //           draft.dataApi[index] = content;
-          //         } else {
-          //           draft.dataApi.push(content);
-          //         }
-          //       }
-          //     }
-          //   )
-          // );
-          // const expandedRowKeys: string[] = yield select(getExpandedRowKeysState);
-          // if (!expandedRowKeys.includes(content.status.id)){
-          //   yield put(priceChangeActions.setExpandedRowKeys([...expandedRowKeys, content.status.id]));
-          // }
         } catch {}
       },
     }),
     reApproveApplication: builder.mutation<
-      IIdResponse,
+      IApplicationsResponse,
       IReApproveApplicationRequest
     >({
       query: (params) => {
@@ -299,6 +289,15 @@ export const priceChangeApi = createApi({
             priceChangeAppId: params.priceChangeAppId,
             userUuid: params.userUuid,
           },
+          params: {
+            supplierId: params.supplierId,
+          },
+        };
+      },
+      transformResponse: (response: { data: IApplicationsApi[] }) => {
+        return {
+          tableContent: getTableContent(response.data),
+          dataApi: response.data,
         };
       },
       async onQueryStarted(params, { dispatch, queryFulfilled }) {
@@ -308,14 +307,14 @@ export const priceChangeApi = createApi({
           const response = await queryFulfilled;
           updateApplicationTableData(
             params.supplierId,
-            response.data.data.id,
+            response.data,
             dispatch
           );
         } catch {}
       },
     }),
     sendToApproveApplication: builder.mutation<
-      IIdResponse,
+      IApplicationsResponse,
       ISendToApproveApplicationRequest
     >({
       query: (params) => {
@@ -325,8 +324,14 @@ export const priceChangeApi = createApi({
           body: {
             priceChangeAppId: params.priceChangeAppId,
             userUuid: params.userUuid,
-            data: params.data
+            data: params.data,
           },
+        };
+      },
+      transformResponse: (response: { data: IApplicationsApi[] }) => {
+        return {
+          tableContent: getTableContent(response.data),
+          dataApi: response.data,
         };
       },
       async onQueryStarted(params, { dispatch, queryFulfilled }) {
@@ -336,14 +341,14 @@ export const priceChangeApi = createApi({
           const response = await queryFulfilled;
           updateApplicationTableData(
             params.supplierId,
-            response.data.data.id,
+            response.data,
             dispatch
           );
         } catch {}
       },
     }),
     cancelFormationApplication: builder.mutation<
-      IIdResponse,
+      IApplicationsResponse,
       ICancelFormationApplicationRequest
     >({
       query: (params) => {
@@ -354,6 +359,15 @@ export const priceChangeApi = createApi({
             priceChangeAppId: params.priceChangeAppId,
             userUuid: params.userUuid,
           },
+          params: {
+            supplierId: params.supplierId,
+          },
+        };
+      },
+      transformResponse: (response: { data: IApplicationsApi[] }) => {
+        return {
+          tableContent: getTableContent(response.data),
+          dataApi: response.data,
         };
       },
       async onQueryStarted(params, { dispatch, queryFulfilled }) {
@@ -361,44 +375,50 @@ export const priceChangeApi = createApi({
         // so it knows which piece of cache state to update
         try {
           const response = await queryFulfilled;
+          //delete old application
+          deleteApplicationTableData(
+            params.supplierId,
+            params.priceChangeAppId,
+            StatusApplication.formed,
+            dispatch
+          );
           updateApplicationTableData(
             params.supplierId,
-            response.data.data.id,
+            response.data,
             dispatch
           );
         } catch {}
       },
     }),
-    getWaresPriceHistory: builder.query<IHistoryWaresResponse[], IWaresPriceHistoryRequest>({
-      query: (params) => `/price_change/wares/history/${params.supplierId}/${params.wares}/${params.waresGroup}`,
+    getWaresPriceHistory: builder.query<
+      IHistoryWaresResponse[],
+      IWaresPriceHistoryRequest
+    >({
+      query: (params) =>
+        `/price_change/wares/history/${params.supplierId}/${params.wares}/${params.waresGroup}`,
       transformResponse: (response: { data: IHistoryWaresResponse[] }) => {
-        return response.data.map(
-          (i: IHistoryWaresResponse) => ({
-            id: i.id,
-            period: i.period
-              ? moment(i.period, moment.ISO_8601).format("DD.MM.YYYY")
-              : "",
-            waresgroupName: i.waresgroupName,
-            wares: i.wares,
-            region: i.region,
-            percent: i.percent,
-            price: i.price,
-          })
-        )
+        return response.data.map((i: IHistoryWaresResponse) => ({
+          id: i.id,
+          period: i.period
+            ? moment(i.period, moment.ISO_8601).format("DD.MM.YYYY")
+            : "",
+          waresgroupName: i.waresgroupName,
+          wares: i.wares,
+          region: i.region,
+          percent: i.percent,
+          price: i.price,
+        }));
       },
     }),
-    excelUpload: builder.mutation<
-    IWaresListResponse,
-      IExcelUploadRequest
-    >({
+    excelUpload: builder.mutation<IWaresListResponse, IExcelUploadRequest>({
       query: (params) => {
         return {
           url: `/price_change/application/excel/upload/${params.supplierId}/${params.waresGroup}`,
           method: "POST",
           params: {
-            applicationId: params.applicationId
+            applicationId: params.applicationId,
           },
-          body: {data: params.data}
+          body: { data: params.data },
         };
       },
       transformResponse: (response: { data: IWaresListsApi[] }) => {

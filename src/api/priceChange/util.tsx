@@ -1,8 +1,23 @@
-import { actionStatus, IWaresLists, StatusApplication } from "types/priceChange";
-import { IApplicationsApi, IApplicationsColumn, IApplications, IWaresGroupsApi, IWaresGroupsResponse, IWaresListsApi, IRegionPriceWaresApi, IApprovalApi } from "./types";
+import {
+  actionStatus,
+  IWaresLists,
+  StatusApplication,
+} from "types/priceChange";
+import {
+  IApplicationsApi,
+  IApplicationsColumn,
+  IApplications,
+  IWaresGroupsApi,
+  IWaresGroupsResponse,
+  IWaresListsApi,
+  IRegionPriceWaresApi,
+  IApprovalApi,
+  IApplicationsResponse,
+} from "./types";
 import moment from "moment";
 import { IValue } from "types";
 import { priceChangeApi } from "./api";
+import _ from "lodash"
 
 export const getTableContent = (data: IApplicationsApi[]) => {
   //собираем в древоводиный массив
@@ -28,7 +43,8 @@ export const getTableContent = (data: IApplicationsApi[]) => {
           children: [children],
           applicationId: "",
           focus: false,
-          sortStatus: actionStatus.get(c.status.id as StatusApplication)?.orderNum
+          sortStatus: actionStatus.get(c.status.id as StatusApplication)
+            ?.orderNum,
         };
         a.push(parent);
       }
@@ -46,12 +62,11 @@ export const getWaresGroupsTable = (data: IWaresGroupsApi[]) => {
       id: element.id,
       date: moment(element.date, moment.ISO_8601).format("DD.MM.YYYY"),
       name: element.name,
-      active: element.active
+      active: element.active,
     } as IWaresGroupsResponse);
   });
   return tableContent;
 };
-
 
 export const getTableWaresListContent = (data: IWaresListsApi[]) => {
   const tableContent: IWaresLists[] = [];
@@ -59,8 +74,7 @@ export const getTableWaresListContent = (data: IWaresListsApi[]) => {
   const positions: string[] = [];
   const regions: IValue[] = [];
   const changedWaresId: string[] = [];
-  const changedWaresPrice: { id: string; regId: string; price: number }[] =
-    [];
+  const changedWaresPrice: { id: string; regId: string; price: number }[] = [];
 
   data.forEach((i: IWaresListsApi) => {
     i.regionsPrice.forEach((r: IRegionPriceWaresApi) => {
@@ -98,14 +112,18 @@ export const getTableWaresListContent = (data: IWaresListsApi[]) => {
     changedWaresPrice: changedWaresPrice,
     approvalPositions: positions,
   };
-}
+};
 
-export const updateApplicationTableData = (supplierId: string, applicationId: string, dispatch:any)=>{
-  
-  const { data } = priceChangeApi.endpoints.getApplications.useQuery({
-    supplierId: supplierId,
-    applicationId: applicationId,
-  });
+export const updateApplicationTableData = (
+  supplierId: string,
+  data: IApplicationsResponse,
+  dispatch: any,
+  // priceChangeAppId? : string
+) => {
+  // const { data } = priceChangeApi.endpoints.getApplications.useQuery({
+  //   supplierId: supplierId,
+  //   applicationId: applicationId,
+  // });
   dispatch(
     priceChangeApi.util.updateQueryData(
       "getApplications",
@@ -114,9 +132,7 @@ export const updateApplicationTableData = (supplierId: string, applicationId: st
         if (data?.dataApi[0]) {
           const contentApi = { ...data?.dataApi[0] };
           contentApi.focus = true;
-          const index = draft.dataApi.findIndex(
-            (s) => s.id === contentApi.id
-          );
+          const index = draft.dataApi.findIndex((s) => s.id === contentApi.id);
           if (index > -1) {
             draft.dataApi[index] = contentApi;
           } else {
@@ -124,14 +140,30 @@ export const updateApplicationTableData = (supplierId: string, applicationId: st
           }
         }
         if (data?.tableContent[0]) {
-          const content = { ...data?.tableContent[0] };
-          content.focus = true;
-          const index = draft.tableContent.findIndex(
+          let content = _.cloneDeep( data?.tableContent[0])
+          const indexParentStatus = draft.tableContent.findIndex(
             (s) => s.key === content.key
           );
-          if (index > -1) {
-            draft.tableContent[index] = content;
+          if (indexParentStatus > -1) {
+            const indexTableContent = draft.tableContent[
+              indexParentStatus
+            ].children.findIndex(
+              (s) => s.applicationId === content.children[0].applicationId
+            );
+            content.children[0].focus = true;
+            // const tr = Object.assign(content.children[0], {focus: true})
+
+            if (indexTableContent > -1) {
+              draft.tableContent[indexParentStatus].children[
+                indexTableContent
+              ] = content.children[0];
+            } else {
+              draft.tableContent[indexParentStatus].children.push(
+                content.children[0]
+              );
+            }
           } else {
+            content.focus = true;
             draft.tableContent.push(content);
           }
         }
@@ -142,4 +174,44 @@ export const updateApplicationTableData = (supplierId: string, applicationId: st
   // if (!expandedRowKeys.includes(content.status.id)){
   //   yield put(priceChangeActions.setExpandedRowKeys([...expandedRowKeys, content.status.id]));
   // }
+};
+
+export const deleteApplicationTableData = (
+  supplierId: string,
+  applicationId: string,
+  statusKey: string,
+  dispatch: any,
+) => {
+  dispatch(
+    priceChangeApi.util.updateQueryData(
+      "getApplications",
+      { supplierId: supplierId },
+      (draft) => {
+        const index = draft.dataApi.findIndex(
+          (s) => s.id === applicationId
+        );
+        if (index > -1) {
+          draft.dataApi.splice(index, 1);
+        }
+
+        const indexParentStatus = draft.tableContent.findIndex(
+          (s) => s.key === statusKey
+        );
+        if (indexParentStatus > -1) {
+          const indexTableContent = draft.tableContent[
+            indexParentStatus
+          ].children.findIndex(
+            (s) => s.applicationId === applicationId
+          );
+
+          if (indexTableContent > -1) {
+            draft.tableContent[
+              indexParentStatus
+            ].children.splice(indexTableContent, 1);
+          }
+        }
+      }
+    )
+  );
+
 }

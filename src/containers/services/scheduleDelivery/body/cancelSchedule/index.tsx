@@ -82,43 +82,6 @@ export const ModalCancelScheduleDeliveryContainer: React.FC<
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [form, filterStores]);
 
-  const applyParameters = async () => {
-    try {
-      const values = await form.validateFields();
-      let requestData: ICancelScheduleRequest = {} as ICancelScheduleRequest;
-      if (_.isEmpty(props.rowDelete)) {
-        requestData = {
-          supplierCode: userState.currentSupplier.id,
-          userUuid: userState.uuid,
-          dateFrom: values.dateFrom.format("DD.MM.YYYY"),
-          comment: values.comment,
-          storeList: values.stores.join(","),
-          waresGroups: values.waresGroup as string,
-          producers: values.producer as string,
-          tempMode: values.tempMode.join(","),
-        };
-      } else {
-        requestData = {
-          supplierCode: userState.currentSupplier.id,
-          userUuid: userState.uuid,
-          dateFrom: values.dateFrom.format("DD.MM.YYYY"),
-          comment: values.comment,
-          storeList: props.rowDelete.storeList.map((s) => s.id).join(","),
-          waresGroups: props.rowDelete.waresGroups.map((s) => s.id).join(","),
-          producers: props.rowDelete.producers.map((s) => s.id).join(","),
-          tempMode: props.rowDelete.tempMode.map((s) => s.id).join(","),
-        };
-      }
-
-      const response = await cancelSchedulePerformFetch(requestData).unwrap();
-      closeModal();
-      dispatch(
-        scheduleDeliveryActions.setSdApplicationIdUpdateTbl(response.data.id)
-      );
-    } finally {
-    }
-  };
-
   const closeModal = useCallback(() => {
     props.setVisible(false);
     props.setRowDelete({});
@@ -132,6 +95,62 @@ export const ModalCancelScheduleDeliveryContainer: React.FC<
     setCitiesParamsValue(arrCities);
     setFormatsParamsValue(arrFormats);
   }, [form, props, stateCommon.availableCities, stateCommon.availableFormats]);
+
+  const applyParameters = useCallback(() => {
+    try {
+      form
+        .validateFields()
+        .then(async (values) => {
+          let requestData: ICancelScheduleRequest =
+            {} as ICancelScheduleRequest;
+          if (_.isEmpty(props.rowDelete)) {
+            requestData = {
+              supplierCode: userState.currentSupplier.id,
+              userUuid: userState.uuid,
+              dateFrom: values.dateFrom.format("DD.MM.YYYY"),
+              comment: values.comment,
+              storeList: values.stores.join(","),
+              waresGroups: values.waresGroup as string,
+              producers: values.producer as string,
+              tempMode: values.tempMode.join(","),
+            };
+          } else {
+            requestData = {
+              supplierCode: userState.currentSupplier.id,
+              userUuid: userState.uuid,
+              dateFrom: values.dateFrom.format("DD.MM.YYYY"),
+              comment: values.comment,
+              storeList: props.rowDelete.storeList.map((s) => s.id).join(","),
+              waresGroups: props.rowDelete.waresGroups
+                .map((s) => s.id)
+                .join(","),
+              producers: props.rowDelete.producers.map((s) => s.id).join(","),
+              tempMode: props.rowDelete.tempMode.map((s) => s.id).join(","),
+            };
+          }
+
+          const response = await cancelSchedulePerformFetch(
+            requestData
+          ).unwrap();
+          closeModal();
+          dispatch(
+            scheduleDeliveryActions.setSdApplicationIdUpdateTbl(
+              response.data.id
+            )
+          );
+        })
+        .catch((error) => {});
+    } finally {
+    }
+  }, [
+    cancelSchedulePerformFetch,
+    closeModal,
+    dispatch,
+    form,
+    props.rowDelete,
+    userState.currentSupplier.id,
+    userState.uuid,
+  ]);
 
   return (
     <ModalCancelScheduleDelivery
