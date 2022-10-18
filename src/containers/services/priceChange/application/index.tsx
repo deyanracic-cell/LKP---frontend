@@ -125,57 +125,71 @@ export const ApplicationContainer: React.FC = () => {
     },
     [updateWaresPrice]
   );
+  const fetchDataApplication = useCallback(async () => {
+    const responseApplication = await applicationPerformFetch({
+      applicationId: priceChangeState.editApplicationId,
+      activity: activeWares,
+      searchedWares: searchedColumn,
+    }).unwrap();
+
+    form.setFieldsValue({
+      direction: responseApplication.data.direction.id,
+      dateFrom: responseApplication.data.dateFrom
+        ? moment(responseApplication.data.dateFrom, moment.ISO_8601)
+        : "",
+      // status: result.status.value,
+      comment: responseApplication.data.comment,
+      // ...newPrice
+    });
+    updateWaresTablePrice(responseApplication.data.waresList);
+    setTitleApplication(
+      "Заявка №" +
+        responseApplication.data.number +
+        " на изменение цен прайса " +
+        responseApplication.data.priceList.value
+    );
+    setBaseDocument(responseApplication.data.base);
+    setEditWaresGroup(responseApplication.data.priceList.id);
+    setStatusApplication(responseApplication.data.status);
+    dispatch(priceChangeActions.loadingApplicationModal(false));
+  }, [
+    activeWares,
+    applicationPerformFetch,
+    dispatch,
+    form,
+    priceChangeState.editApplicationId,
+    searchedColumn,
+    updateWaresTablePrice,
+  ]);
+  const fetchDataWaresList = useCallback(async () => {
+    const responseWaresList = await waresListPerformFetch({
+      supplierId: currentSupplier.id,
+      waresGroup: priceChangeState.waresGroup?.id,
+      activity: activeWares,
+      searchedWares: searchedColumn,
+    }).unwrap();
+
+    setTitleApplication(
+      "Заявка на изменение цен прайса " +
+        (priceChangeState.waresGroup ? priceChangeState.waresGroup.value : "")
+    );
+    setEditPriceRows([]);
+    setTableContent(responseWaresList.tableContent);
+    setRegions(responseWaresList.regions);
+    setEditWaresGroup(
+      priceChangeState.waresGroup ? priceChangeState.waresGroup.id : ""
+    );
+    dispatch(priceChangeActions.loadingApplicationModal(false));
+  }, [
+    activeWares,
+    currentSupplier.id,
+    dispatch,
+    priceChangeState.waresGroup,
+    searchedColumn,
+    waresListPerformFetch,
+  ]);
 
   useEffect(() => {
-    async function fetchDataApplication() {
-      const responseApplication = await applicationPerformFetch({
-        applicationId: priceChangeState.editApplicationId,
-        activity: activeWares,
-        searchedWares: searchedColumn,
-      }).unwrap();
-
-      form.setFieldsValue({
-        direction: responseApplication.data.direction.id,
-        dateFrom: responseApplication.data.dateFrom
-          ? moment(responseApplication.data.dateFrom, moment.ISO_8601)
-          : "",
-        // status: result.status.value,
-        comment: responseApplication.data.comment,
-        // ...newPrice
-      });
-      updateWaresTablePrice(responseApplication.data.waresList);
-      setTitleApplication(
-        "Заявка №" +
-          responseApplication.data.number +
-          " на изменение цен прайса " +
-          responseApplication.data.priceList.value
-      );
-      setBaseDocument(responseApplication.data.base);
-      setEditWaresGroup(responseApplication.data.priceList.id);
-      setStatusApplication(responseApplication.data.status);
-      dispatch(priceChangeActions.loadingApplicationModal(false));
-    }
-    async function fetchDataWaresList() {
-      const responseWaresList = await waresListPerformFetch({
-        supplierId: currentSupplier.id,
-        waresGroup: priceChangeState.waresGroup?.id,
-        activity: activeWares,
-        searchedWares: searchedColumn,
-      }).unwrap();
-
-      setTitleApplication(
-        "Заявка на изменение цен прайса " +
-          (priceChangeState.waresGroup ? priceChangeState.waresGroup.value : "")
-      );
-      setEditPriceRows([]);
-      setTableContent(responseWaresList.tableContent);
-      setRegions(responseWaresList.regions);
-      setEditWaresGroup(
-        priceChangeState.waresGroup ? priceChangeState.waresGroup.id : ""
-      );
-      dispatch(priceChangeActions.loadingApplicationModal(false));
-    }
-
     if (priceChangeState.viewApplicationAdd) {
       dispatch(priceChangeActions.loadingApplicationModal(true));
       try {
@@ -200,6 +214,8 @@ export const ApplicationContainer: React.FC = () => {
     dispatch,
     form,
     updateWaresTablePrice,
+    fetchDataApplication,
+    fetchDataWaresList,
   ]);
 
   function nameNewPriceCommon(id: string, regionId?: string) {
@@ -604,6 +620,7 @@ export const ApplicationContainer: React.FC = () => {
               const response1 = await chgPriceChangeApplicationPerformFetch({
                 applicationId: priceChangeState.editApplicationId,
                 body: requestData,
+                oldStatus: statusApplication.id,
               }).unwrap();
               statusId = response1.dataApi[0].status.id;
             } else {
@@ -639,6 +656,7 @@ export const ApplicationContainer: React.FC = () => {
       form,
       priceChangeState.editApplicationId,
       priceChangeState.expandedRowKeys,
+      statusApplication.id,
       tableContent,
     ]
   );
@@ -789,7 +807,13 @@ export const ApplicationContainer: React.FC = () => {
         userUuid: user.uuid,
         supplierId: currentSupplier.id,
       }).unwrap();
-      dispatch(priceChangeActions.setEditApplicationID(response.dataApi[0].id));
+      if (priceChangeState.editApplicationId === response.dataApi[0].id) {
+        fetchDataApplication()
+      } else {
+        dispatch(
+          priceChangeActions.setEditApplicationID(response.dataApi[0].id)
+        );
+      }
 
       if (
         !priceChangeState.expandedRowKeys.includes(
@@ -858,6 +882,7 @@ export const ApplicationContainer: React.FC = () => {
             userUuid: user.uuid,
             data: requestData,
             supplierId: currentSupplier.id,
+            oldStatus: statusApplication.id,
           }).unwrap();
           closeModal();
 
@@ -888,6 +913,7 @@ export const ApplicationContainer: React.FC = () => {
     priceChangeState.editApplicationId,
     priceChangeState.expandedRowKeys,
     sendToApprovePerformFetch,
+    statusApplication.id,
     tableContent,
     user.uuid,
   ]);

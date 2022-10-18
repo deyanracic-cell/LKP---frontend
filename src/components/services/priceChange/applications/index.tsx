@@ -1,6 +1,6 @@
 import React from "react";
 import { Table } from "antd";
-import { getColumnSearchProps, noWrapTitle } from "modules/utils";
+import { noWrapTitle } from "modules/utils";
 import { IApplicationsProps } from "types";
 import "./style.css";
 import { IApplications } from "api/priceChange/types";

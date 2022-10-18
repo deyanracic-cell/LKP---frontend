@@ -4,7 +4,6 @@ import { baseQueryWithReauth } from "services";
 import { IValue, StatusApplication } from "types";
 import {
   IApplicationsApi,
-  IApplications,
   IExcelPriceChangeRequest,
   IApplicationsResponse,
   IWaresGroupsRequest,
@@ -213,36 +212,6 @@ export const priceChangeApi = createApi({
             response.data,
             dispatch
           );
-          // const { data } = priceChangeApi.endpoints.getApplications.useQuery({
-          //   supplierId: params.supplierCode,
-          //   applicationId: response.data.data.id,
-          // });
-          // const t =  waresList?.dataApi
-          // dispatch(
-          //   priceChangeApi.util.updateQueryData(
-          //     "getApplications",
-          //     { supplierId: params.supplierCode },
-          //     (draft) => {
-          //       if (data?.dataApi[0]) {
-          //         const content = { ...data?.dataApi[0] };
-          //         //НАДО ЛИ КОНТЕНТ ОБНОВЛЯТЬ
-          //         content.focus = true;
-          //         const index = draft.dataApi.findIndex(
-          //           (s) => s.id === content.id
-          //         );
-          //         if (index > -1) {
-          //           draft.dataApi[index] = content;
-          //         } else {
-          //           draft.dataApi.push(content);
-          //         }
-          //       }
-          //     }
-          //   )
-          // );
-          // const expandedRowKeys: string[] = yield select(getExpandedRowKeysState);
-          // if (!expandedRowKeys.includes(content.status.id)){
-          //   yield put(priceChangeActions.setExpandedRowKeys([...expandedRowKeys, content.status.id]));
-          // }
         } catch {}
       },
     }),
@@ -268,6 +237,13 @@ export const priceChangeApi = createApi({
         // so it knows which piece of cache state to update
         try {
           const response = await queryFulfilled;
+          //delete old application
+          deleteApplicationTableData(
+            params.body.supplierCode,
+            params.applicationId,
+           params.oldStatus,
+            dispatch
+          );
 
           updateApplicationTableData(
             params.body.supplierCode,
@@ -339,6 +315,13 @@ export const priceChangeApi = createApi({
         // so it knows which piece of cache state to update
         try {
           const response = await queryFulfilled;
+          //delete old application
+          deleteApplicationTableData(
+            params.supplierId,
+            params.priceChangeAppId,
+           params.oldStatus,
+            dispatch
+          );
           updateApplicationTableData(
             params.supplierId,
             response.data,

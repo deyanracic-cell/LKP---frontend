@@ -176,6 +176,7 @@ export interface IPostApplicationRequest {
 
 export interface IPutApplicationRequest {
   applicationId: string
+  oldStatus: string
   body: IPostApplicationRequest
 }
 
@@ -187,6 +188,7 @@ export interface IReApproveApplicationRequest {
 export interface ICancelFormationApplicationRequest extends IReApproveApplicationRequest{}
 export interface ISendToApproveApplicationRequest extends IReApproveApplicationRequest{
   data: IPostApplicationRequest
+  oldStatus: string
 
 }
 export interface IWaresPriceHistoryRequest {
