@@ -14,9 +14,14 @@ import { IModalChangeApplicationFormProps, IOptions } from "types";
 import { ReactComponent as ButtonOkWhiteIcon } from "icons/button_ok_white.svg";
 import { ReactComponent as ButtonCancelWhiteIcon } from "icons/button_cancel_white.svg";
 import locale from "antd/es/date-picker/locale/ru_RU";
-import { arrWeeksDay, getWeekNumber } from "modules/weeksday";
+import {
+  arrWeeksDay,
+  getDisabledWeekendsDays,
+  getWeekNumber,
+} from "modules/weeksday";
 import { Fragment } from "react";
 import moment, { Moment } from "moment";
+import _ from "lodash";
 
 const { Option } = Select;
 const { TextArea } = Input;
@@ -467,35 +472,73 @@ export const ModalChangeApplicationForm: React.FC<
               format={"HH:mm"}
             />
           </Form.Item>
-
           <Form.Item
-            name="weekendsOrder"
-            label="Выходные дни для заказа"
-            // rules={[{ required: true, message: "" }]}
+            noStyle
+            shouldUpdate={(prevValues, currentValues) =>!(
+              _.isEqual(
+                prevValues.itemsOrderDays,
+                currentValues.itemsOrderDays
+              ) || _.isEqual(prevValues.dayDelivery, currentValues.dayDelivery))
+            }
           >
-            <Select
-              mode="multiple"
-              maxTagCount="responsive"
-              placeholder="Укажите выходные дни для заказа"
-              optionFilterProp="children"
-              allowClear={true}
-              onChange={(value: string | string[]) => {
-                //@ts-ignore
-                if (value.includes("all")) {
-                  let fr = weeksday.map((param) => param.name);
-                  props.form.setFieldsValue({
-                    weekendsOrder: fr,
-                  });
-                }
-              }}
-            >
-              <Option value="all">Выбрать всё</Option>
-              {weeksday.map((param) => (
-                <Option key={param.key} value={param.name}>
-                  {param.name}
-                </Option>
-              ))}
-            </Select>
+            {({ getFieldValue }) => (
+              // {const t = getDisabledWeekendsDays(getFieldValue("itemsOrderDays"))}
+              <Form.Item
+                name="weekendsOrder"
+                label="Выходные дни для заказа"
+                // hasFeedback
+                rules={[
+                  ({ getFieldValue }) => ({
+                    validator(_, value) {
+                      const arrDisabled = getDisabledWeekendsDays(
+                        getFieldValue("itemsOrderDays"),
+                        getFieldValue("dayDelivery")
+                      );
+                      if (
+                        !value ||
+                        !value.some((v: string) => arrDisabled.includes(v))
+                      ) {
+                        return Promise.resolve();
+                      }
+                      return Promise.reject(
+                        new Error("Выходные дни пересекаются с днями заказа")
+                      );
+                    },
+                  }),
+                ]}
+                // rules={[{ required: true, message: "" }]}
+              >
+                <Select
+                  mode="multiple"
+                  maxTagCount="responsive"
+                  placeholder="Укажите выходные дни для заказа"
+                  optionFilterProp="children"
+                  allowClear={true}
+                  onChange={(value: string | string[]) => {
+                    //@ts-ignore
+                    if (value.includes("all")) {
+                      let fr = weeksday.map((param) => param.name);
+                      props.form.setFieldsValue({
+                        weekendsOrder: fr,
+                      });
+                    }
+                  }}
+                >
+                  <Option value="all">Выбрать всё</Option>
+                  {weeksday.map((param) => (
+                    <Option
+                      key={param.key}
+                      value={param.name}
+                      disabled={getDisabledWeekendsDays(
+                        getFieldValue("itemsOrderDays"), getFieldValue("dayDelivery")
+                      ).includes(param.name)}
+                    >
+                      {param.name}
+                    </Option>
+                  ))}
+                </Select>
+              </Form.Item>
+            )}
           </Form.Item>
           <Form.Item
             name="dateFrom"
