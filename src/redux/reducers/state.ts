@@ -27,4 +27,5 @@ export interface IRootState {
     scheduleDeliveryApi: any
     invoiceApi: any
     priceChangeApi: any
+    commonApi: any
 }

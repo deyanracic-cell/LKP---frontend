@@ -15,6 +15,7 @@ import { undersupplyApi } from 'api/undersupply/api'
 import { scheduleDeliveryApi } from 'api/scheduleDelivery/api'
 import { priceChangeApi } from 'api/priceChange/api'
 import { invoiceApi } from 'api/invoice/api'
+import { commonApi } from 'api/common/api'
 
 const rootReducer = () =>
     combineReducers<IRootState>({
@@ -32,6 +33,7 @@ const rootReducer = () =>
         scheduleDeliveryApi: scheduleDeliveryApi.reducer,
         invoiceApi: invoiceApi.reducer,
         priceChangeApi: priceChangeApi.reducer,
+        commonApi: commonApi.reducer,
         priceChange: priceChangeReducer,
     })
 

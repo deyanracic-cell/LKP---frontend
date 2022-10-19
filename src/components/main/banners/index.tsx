@@ -1,18 +1,12 @@
-import { Carousel, Typography } from 'antd'
+import { Carousel,  Typography } from 'antd'
+import { commonApi } from 'api/common/api'
 import React, { Fragment } from 'react'
-import { IBannerProps } from 'types/banner'
+import { dotPositions } from 'types/banner'
 import './styles.css'
 
 const { Title } = Typography
 
-enum dotPositions {
-    right = 'right',
-    top = 'top',
-    bottom = 'bottom',
-    left = 'left',
-}
-
-export const Banner: React.FC<IBannerProps> = (props: IBannerProps) => {
+export const Banner: React.FC = () => {
     const settings = {
         dots: true,
         infinite: true,
@@ -22,14 +16,17 @@ export const Banner: React.FC<IBannerProps> = (props: IBannerProps) => {
         dotPosition: dotPositions.bottom,
         autoplaySpeed: 10000,
     }
+    const { data:response, isFetching: loading } = commonApi.endpoints.getBanners.useQuery();
 
-    if (!props || !props.banners || props.banners.length === 0)
+    if (!response || !response.data || response.data.length === 0)
         return <Fragment />
 
     return (
         <div className="banner">
+                {/* <Spin spinning={loading} delay={300}> */}
             <Carousel {...settings}>
-                {props.banners.map(({ title, background, innerHTML }, index: number) => (
+                    
+                {response?.data.map(({ title, background, innerHTML }, index: number) => (
                     <div key={index}>
                         <img src={background} alt="" />
                         <Title
@@ -48,6 +45,7 @@ export const Banner: React.FC<IBannerProps> = (props: IBannerProps) => {
                     </div>
                 ))}
             </Carousel>
+                {/* </Spin> */}
         </div>
     )
 }
