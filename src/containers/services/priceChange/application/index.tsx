@@ -1104,7 +1104,7 @@ export const ApplicationContainer: React.FC = () => {
     setVisibleGroup(true);
   }, []);
 
-  const confirmSearch = useCallback((value: string) => {
+  const confirmSearch = useCallback((value: string, field: string) => {
     setSearchedColumn(value);
   }, []);
 

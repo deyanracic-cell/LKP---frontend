@@ -105,6 +105,8 @@ export interface IInvoicesProps {
     createRegister: boolean
     editRegister: boolean
     currentPage: number
+    confirmSearch: (value: string, field: string) => void
+    textSearchFilter: IInvoicesTableTextSearchFilters | false
 }
 
 export interface ITransferProps {
@@ -207,6 +209,11 @@ export interface IInvoicesTableFilters {
     errors: string[] | null
     status: string[] | null
 }
+export interface IInvoicesTableTextSearchFilters {
+    orderNumber?: string | null
+    number?: string | null
+    supplierInvoiceNumber?: string | null
+}
 
 export interface IStateInvoices {
     loadingCommon: boolean
@@ -275,6 +282,9 @@ export interface IInvoicesQueryApi {
     storages: string
     errors: string
     statuses: string
+    supplierInvoiceNumber: string
+    orderNumber: string
+    number: string
 }
 
 export interface IInvoicesExcelQueryApi {

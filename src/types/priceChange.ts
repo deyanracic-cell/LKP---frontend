@@ -134,7 +134,7 @@ export interface IApplicationProps {
   groupClick: () => void;
   editApplicationId: string;
   baseDocument: IValue;
-  confirmSearch: (value: string) => void;
+  confirmSearch: (value: string, field: string) => void;
 }
 
 export interface IPriceWaresApi {

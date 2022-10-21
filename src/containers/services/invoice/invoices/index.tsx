@@ -7,6 +7,7 @@ import {
   IInvoicesFiltersQueryApi,
   IInvoicesQueryApi,
   IInvoicesTableFilters,
+  IInvoicesTableTextSearchFilters,
   IRegisterItemsData,
 } from "types/invoice";
 import React, { useState, useEffect, useCallback } from "react";
@@ -40,6 +41,19 @@ export const InvoicesContainer: React.FC = () => {
   const [totalPages, setTotalPages] = useState(1);
   const [pageSize, setPageSize] = useState(1);
   const [currentPage, setCurrentPage] = useState(1);
+  const [limit, setLimit] = useState(1);
+  const [offset, setOffset] = useState(1);
+  const [params, setParams] = useState(
+    false as
+      | {
+          filters: IInvoicesTableFilters | null;
+          order: { field: string; dir: string } | null;
+        }
+      | false
+  );
+  const [textSearchFilter, setTextSearchFilter] = useState(
+    false as IInvoicesTableTextSearchFilters | false
+  );
   // const [filteredValue, setFilteredValue] = useState(
   //     null as null | IInvoicesTableFilters
   // )
@@ -112,7 +126,7 @@ export const InvoicesContainer: React.FC = () => {
       const indexElement = currentPage * pageSize - pageSize + indexTr;
       const offset = Math.floor(indexElement / page) * page;
       setCurrentPage(indexElement ? Math.ceil(indexElement / page) : 1);
-      refreshTablePageInvoices(offset, page, params);
+      refreshTablePageInvoices(offset, page, params, textSearchFilter);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stateInvoices.collapseRegisters]);
@@ -134,7 +148,7 @@ export const InvoicesContainer: React.FC = () => {
     // setFilteredValue(null)
     setSortInfo(null);
     setCurrentPage(1);
-    refreshTablePageInvoices(0, page, false);
+    refreshTablePageInvoices(0, page, false, false);
   };
 
   const refreshTablePageInvoices = useCallback(
@@ -146,10 +160,15 @@ export const InvoicesContainer: React.FC = () => {
             filters: IInvoicesTableFilters | null;
             order: { field: string; dir: string } | null;
           }
-        | false
+        | false,
+      paramsSearchText: IInvoicesTableTextSearchFilters | false
     ) => {
       if (currentSupplier.id !== "") {
         setLoading(true);
+        setParams(params);
+        setOffset(offset);
+        setLimit(limit);
+        setTextSearchFilter(paramsSearchText);
         const query = {
           supplierId: currentSupplier.id,
           dateFrom: stateInvoices.period.startDate.moment.format("YYYY-MM-DD"),
@@ -195,6 +214,18 @@ export const InvoicesContainer: React.FC = () => {
             params && params.filters && params.filters.status
               ? params.filters.status.join(",")
               : "",
+          orderNumber:
+            paramsSearchText && paramsSearchText && paramsSearchText.orderNumber
+              ? paramsSearchText.orderNumber
+              : "",
+          supplierInvoiceNumber:
+          paramsSearchText && paramsSearchText && paramsSearchText.supplierInvoiceNumber
+              ? paramsSearchText.supplierInvoiceNumber
+              : "",
+          number:
+          paramsSearchText && paramsSearchText && paramsSearchText.number
+              ? paramsSearchText.number
+              : "",
         } as IInvoicesQueryApi;
         invoicesPerformFetch({
           query: query,
@@ -211,7 +242,6 @@ export const InvoicesContainer: React.FC = () => {
       stateInvoices.paymentPeriod.startDate.moment,
     ]
   );
-
   const handleChange = (
     pagination: any,
     filters: IInvoicesTableFilters,
@@ -236,7 +266,7 @@ export const InvoicesContainer: React.FC = () => {
       };
     }
 
-    refreshTablePageInvoices(offset, limit, params);
+    refreshTablePageInvoices(offset, limit, params, textSearchFilter);
   };
 
   const getRowData = (element: IInvoiceApi) => {
@@ -267,7 +297,9 @@ export const InvoicesContainer: React.FC = () => {
       payer: element.payer,
       items: element.items,
       orderNumber: element.orderNumber,
-      orderDate: element.orderDate?  moment(element.orderDate, moment.ISO_8601).format("DD.MM.YYYY") : '',
+      orderDate: element.orderDate
+        ? moment(element.orderDate, moment.ISO_8601).format("DD.MM.YYYY")
+        : "",
     };
     return data;
   };
@@ -438,6 +470,19 @@ export const InvoicesContainer: React.FC = () => {
     [dispatch, stateInvoices.createRegister, stateInvoices.editRegister]
   );
 
+  const confirmSearch = useCallback(
+    (value: string, field: string) => {
+      let newParams = Object.assign({}, textSearchFilter);
+      if (!newParams) {
+        newParams = {};
+      }
+      newParams = Object.assign(newParams, { [field]: value });
+
+      refreshTablePageInvoices(offset, limit, params, newParams);
+    },
+    [limit, offset, params, refreshTablePageInvoices, textSearchFilter]
+  );
+
   return (
     <Invoices
       invoices={stateInvoices.invoices}
@@ -460,6 +505,8 @@ export const InvoicesContainer: React.FC = () => {
       sortInfo={sortInfo}
       rowInfoClick={rowInfoClick}
       currentPage={currentPage}
+      confirmSearch={confirmSearch}
+      textSearchFilter={textSearchFilter}
       // setCurrentPage={setCurrentPage}
     />
   );
