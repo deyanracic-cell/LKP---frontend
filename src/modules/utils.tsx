@@ -7,10 +7,10 @@ const handleSearch = (
   selectedKeys: string[],
   confirm: () => void,
   dataIndex: string,
-  confirmUser?: (value: string) => void
+  confirmUser?: (value: string, dataIndex: string) => void
 ) => {
   if (confirmUser) {
-    confirmUser(selectedKeys[0]);
+    confirmUser(selectedKeys[0], dataIndex);
   } else {
     confirm();
   }
@@ -21,11 +21,12 @@ const handleSearch = (
 const handleReset = (
   clearFilters: () => void,
   confirm: () => void,
-  confirmUser?: (value: string) => void
+  dataIndex: string,
+  confirmUser?: (value: string, dataIndex: string) => void
 ) => {
   clearFilters();
   if (confirmUser) {
-    confirmUser("");
+    confirmUser("",dataIndex);
   } else {
     confirm();
   }
@@ -35,7 +36,7 @@ const handleReset = (
 export const getColumnSearchProps = (
   dataIndex: string,
   title?: string,
-  confirmUser?: (value: string) => void
+  confirmUser?: (value: string, dataIndex: string) => void
 ) => ({
   // @ts-ignore
   filterDropdown: ({
@@ -77,7 +78,7 @@ export const getColumnSearchProps = (
         </Button>
         <Button
           className="button-search"
-          onClick={() => handleReset(clearFilters, confirm, confirmUser)}
+          onClick={() => handleReset(clearFilters, confirm, dataIndex, confirmUser)}
           size="small"
         >
           Сбросить

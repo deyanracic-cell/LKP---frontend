@@ -43,6 +43,9 @@ export interface IInvoicesRequest {
   storages: string;
   errors: string;
   statuses: string;
+  orderNumber: string
+  supplierInvoiceNumber: string
+  number: string
 }
 export interface IInvoicesFilters {
     firms: IValue[]

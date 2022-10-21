@@ -1,5 +1,8 @@
 import { Invoices } from "components/services/invoice/invoices";
-import { IInvoicesTableFilters } from "types/invoice";
+import {
+  IInvoicesTableFilters,
+  IInvoicesTableTextSearchFilters,
+} from "types/invoice";
 import React, { useState, useEffect, useCallback } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
@@ -25,7 +28,11 @@ export const InvoicesContainer: React.FC = () => {
           order: { field: string; dir: string } | null;
         }
       | false,
+    textSearchFilter: false as IInvoicesTableTextSearchFilters | false,
   });
+  const [textSearchFilter, setTextSearchFilter] = useState(
+    false as IInvoicesTableTextSearchFilters | false
+  );
 
   const { data: invoicesFilters, isFetching: loadingInvoicesFilters } =
     invoiceApi.endpoints.getInvoicesFilters.useQuery({
@@ -103,6 +110,21 @@ export const InvoicesContainer: React.FC = () => {
         paramsPagination.params.filters.status
           ? paramsPagination.params.filters.status.join(",")
           : "",
+      orderNumber:
+        paramsPagination.textSearchFilter &&
+        paramsPagination.textSearchFilter.orderNumber
+          ? paramsPagination.textSearchFilter.orderNumber
+          : "",
+      supplierInvoiceNumber:
+        paramsPagination.textSearchFilter &&
+        paramsPagination.textSearchFilter.supplierInvoiceNumber
+          ? paramsPagination.textSearchFilter.supplierInvoiceNumber
+          : "",
+      number:
+        paramsPagination.textSearchFilter &&
+        paramsPagination.textSearchFilter.number
+          ? paramsPagination.textSearchFilter.number
+          : "",
     });
 
   const [addNewRegisterData] =
@@ -179,7 +201,12 @@ export const InvoicesContainer: React.FC = () => {
       const offset = Math.floor(indexElement / page) * page;
       setCurrentPage(indexElement ? Math.ceil(indexElement / page) : 1);
 
-      setParamsPagination({ offset: offset, limit: page, params: params });
+      setParamsPagination({
+        offset: offset,
+        limit: page,
+        params: params,
+        textSearchFilter: textSearchFilter,
+      });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stateInvoices.collapseRegisters]);
@@ -189,7 +216,13 @@ export const InvoicesContainer: React.FC = () => {
     dispatch(invoicesActions.setInvoicesFiltersValue(null));
     setSortInfo(null);
     setCurrentPage(1);
-    setParamsPagination({ offset: 0, limit: page, params: false });
+    setTextSearchFilter(false)
+    setParamsPagination({
+      offset: 0,
+      limit: page,
+      params: false,
+      textSearchFilter: false,
+    });
   };
 
   const handleChange = (
@@ -215,7 +248,7 @@ export const InvoicesContainer: React.FC = () => {
       };
     }
 
-    setParamsPagination({ offset: offset, limit: limit, params: params });
+    setParamsPagination({ offset: offset, limit: limit, params: params, textSearchFilter: textSearchFilter });
   };
 
   const addRowInvoiceRegisterItem = useCallback(
@@ -356,6 +389,21 @@ export const InvoicesContainer: React.FC = () => {
     [paramsPagination]
   );
 
+  const confirmSearch = useCallback(
+    (value: string, field: string) => {
+      let newParams = Object.assign({}, textSearchFilter);
+      if (!newParams) {
+        newParams = {};
+      }
+      newParams = Object.assign(newParams, { [field]: value });
+      setTextSearchFilter(newParams);
+      setParamsPagination(
+        Object.assign(paramsPagination, { textSearchFilter: newParams })
+      );
+    },
+    [paramsPagination, textSearchFilter]
+  );
+
   return (
     <Invoices
       invoices={invoices ? invoices.tableContent : []}
@@ -379,6 +427,8 @@ export const InvoicesContainer: React.FC = () => {
       sortInfo={sortInfo}
       rowInfoClick={rowInfoClick}
       currentPage={currentPage}
+      confirmSearch={confirmSearch}
+      textSearchFilter={textSearchFilter}
     />
   );
 };

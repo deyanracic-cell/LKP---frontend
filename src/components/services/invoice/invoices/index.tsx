@@ -3,10 +3,11 @@ import "./styles.css";
 import { IInvoicesProps } from "types/invoice";
 import { Button, Space, Spin, Table, Tag, Tooltip } from "antd";
 import { IValue } from "types";
-import { filterSearch, noWrapTitle } from "modules/utils";
+import { filterSearch, getColumnSearchProps, noWrapTitle } from "modules/utils";
 import { InfoCircleOutlined } from "@ant-design/icons";
 import { ReactComponent as ArrowRightIcon } from "icons/arrow_right.svg";
 import { IInvoicesResponse } from "api/invoice/types";
+import { SearchOutlined } from "@ant-design/icons";
 
 export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
   const filterList = (arrayValues: IValue[] | undefined) => {
@@ -39,7 +40,11 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
           props.sortInfo &&
           props.sortInfo.field === "orderNumber" &&
           props.sortInfo.order,
-        ellipsis: true,
+        ellipsis: true,        
+        ...getColumnSearchProps("orderNumber", "по номеру заказа", props.confirmSearch),
+        filterIcon: (filtered: boolean) => (
+          <SearchOutlined className={props.textSearchFilter && props.textSearchFilter.orderNumber ? "search-outlined" : undefined} />
+        ),
       },
       {
         title: noWrapTitle("Дата ПН"),
@@ -64,6 +69,10 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
           props.sortInfo.field === "number" &&
           props.sortInfo.order,
         ellipsis: true,
+        ...getColumnSearchProps("number", "по номеру ПН", props.confirmSearch),
+        filterIcon: (filtered: boolean) => (
+          <SearchOutlined className={props.textSearchFilter && props.textSearchFilter.number ? "search-outlined" : undefined} />
+        ),
         render: (number: string, record: IInvoicesResponse) => {
           return (
             <Button
@@ -107,6 +116,12 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
           props.sortInfo.field === "supplierInvoiceNumber" &&
           props.sortInfo.order,
         ellipsis: true,
+        
+        ...getColumnSearchProps("supplierInvoiceNumber", "по номеру ТТН", props.confirmSearch),
+        filterIcon: (filtered: boolean) => (
+          <SearchOutlined className={props.textSearchFilter && props.textSearchFilter.supplierInvoiceNumber ? "search-outlined" : undefined} />
+        ),
+      
       },
       {
         title: noWrapTitle("Организация"),
