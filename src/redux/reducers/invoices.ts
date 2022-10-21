@@ -32,11 +32,7 @@ const initialState: IStateInvoices = {
   selectedRowInvoicesKey: "",
   selectedRowInvoicesKeyForRegisterData: [],
   selectedRowInvoicesForNewRegisterData: [],
-  // invoiceData: null,
   loadingInvoices: false,
-  // loadingInvoice: false,
-  // registers: [] as IRegisterHeader[],
-  // registerData: null,
   loadingRegisters: false,
   loadingRegister: false,
   reLoadRegisters: true,
@@ -45,7 +41,6 @@ const initialState: IStateInvoices = {
   showModalInvoiceData: false,
   showRegisterData: false,
   errorsChk: true,
-  // invoicesFilters: {} as IInvoicesFilters,
   createRegister: false,
   editRegister: false,
   newRegisterData: [],
@@ -81,36 +76,11 @@ export const invoicesReducer = (
         ...state,
         loadingCommon: action.payload,
       };
-    // case INVOICES_ACTIONS.LOADING_INVOICE:
-    //     return {
-    //         ...state,
-    //         loadingInvoice: action.payload,
-    //     }
     case INVOICES_ACTIONS.SET_INVOICES:
       return {
         ...state,
         invoices: action.payload,
       };
-    // case INVOICES_ACTIONS.LOAD_INVOICE_DATA:
-    //     return {
-    //         ...state,
-    //         invoiceData: action.payload,
-    //     }
-    // case INVOICES_ACTIONS.SET_REGISTERS:
-    //     return {
-    //         ...state,
-    //         registers: action.payload,
-    //     }
-    // case INVOICES_ACTIONS.ADD_REGISTERS:
-    //     return {
-    //         ...state,
-    //         registers: [...state.registers, action.payload],
-    //     }
-    // case INVOICES_ACTIONS.LOAD_REGISTER_DATA:
-    //     return {
-    //         ...state,
-    //         registerData: action.payload,
-    //     }
     case INVOICES_ACTIONS.LOADING_REGISTERS:
       return {
         ...state,
@@ -151,19 +121,6 @@ export const invoicesReducer = (
         ...state,
         errorsChk: action.payload,
       };
-    // case INVOICES_ACTIONS.SET_INVOICES_FILTERS:
-    //   return {
-    //     ...state,
-    //     invoicesFilters: action.payload,
-    //   };
-    // case INVOICES_ACTIONS.SET_INVOICES_FILTERS_LOADING:
-    //   return {
-    //     ...state,
-    //     invoicesFilters: {
-    //       ...state.invoicesFilters,
-    //       loading: action.payload,
-    //     },
-    //   };
     case INVOICES_ACTIONS.LOAD_NEW_REGISTER_DATA:
       return {
         ...state,

@@ -1,4 +1,5 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
+import { IValueResponse } from "api/types";
 import { baseQueryWithReauth } from "services";
 import { IBannerResponse, IDocumentResponse } from "./types";
 
@@ -12,6 +13,9 @@ export const commonApi = createApi({
     }),
     getDocuments: builder.query<IDocumentResponse, string>({
       query: (codeDocument) => `/documents/${codeDocument}`,
+    }),
+    getSegments: builder.query<IValueResponse, void>({
+      query: () => `comm/core/segments`,
     }),
   }),
 });

@@ -60,11 +60,6 @@ export const scheduleReducer = (
                 ...state,
                 reloadApplications: action.payload,
             }
-        // case SCHEDULE_DELIVERY_ACTIONS.SET_POSSIBLE_OPTIONS:
-        //     return {
-        //         ...state,
-        //         possibleOptions: action.payload,
-        //     }
         case SCHEDULE_DELIVERY_ACTIONS.SET_APPLICATION_ID_UPDATE:
             return {
                 ...state,
