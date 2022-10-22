@@ -1,6 +1,7 @@
 import { RouteProps } from "react-router-dom"
 
-export interface IRouter extends RouteProps {
+export type IRouter = RouteProps & {
+// export interface IRouter extends RouteProps {
     accessToken: string | null
     appInitialized: boolean
     roles: string[]
@@ -8,7 +9,8 @@ export interface IRouter extends RouteProps {
 
 }
 
-export interface IRouterProps extends IRouter {
+export type IRouterProps = IRouter & {
+// export interface IRouterProps extends IRouter {
     unauthorizedZone: IRoute[],
     authorizedZone: IRoute[]
 }

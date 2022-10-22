@@ -35,3 +35,22 @@
     background-color: #f8f8f8;
     font-size: 8pt;
 }
+
+
+.input-search {
+    width: 188px;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.button-search {
+    width: 90px;
+}
+
+.search-outlined {
+    color: #1890ff !important;
+}
+
+.div-search {
+    padding: 8px;
+}
