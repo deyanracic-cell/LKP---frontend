@@ -108,10 +108,17 @@ export interface IInvoicesProps {
     currentPage: number
     confirmSearch: (value: string, field: string) => void
     textSearchFilter: IInvoicesTableTextSearchFilters | false
+    checkAllRow: () => void
 }
 
 export interface ITransferProps {
     addInvoicesRowsRegister: () => void
+    checkAllRow: () => void
+}
+
+
+export interface ITransferContainerProps {
+    checkAllRow: () => void
 }
 
 export interface IInvoiceProps {
