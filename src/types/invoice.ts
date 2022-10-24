@@ -99,6 +99,7 @@ export interface IInvoicesProps {
     handleChange: (pagination: any, filters: any, sorter: any) => void
     invoicesFilters: IInvoicesFilters
     pageSize: number
+    defaultPageSize: number
     setPageSize: (pageSize: number) => void
     filteredValue: null | IInvoicesTableFilters
     sortInfo: null | any
