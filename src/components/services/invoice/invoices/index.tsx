@@ -206,6 +206,15 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
         className: "min-width",
         ellipsis: true,
         ...getColumnSearchProps("sum", "по сумме", props.confirmSearch, "number"),
+        filterIcon: (filtered: boolean) => (
+          <SearchOutlined
+            className={
+              props.textSearchFilter && props.textSearchFilter.sum
+                ? "search-outlined"
+                : undefined
+            }
+          />
+        ),
       },
       {
         title: noWrapTitle("Сумма НДС"),
@@ -220,6 +229,15 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
         align: "right",
         className: "min-width",
         ...getColumnSearchProps("supplierInvoiceSum", "по сумме ТТН", props.confirmSearch, "number"),
+        filterIcon: (filtered: boolean) => (
+          <SearchOutlined
+            className={
+              props.textSearchFilter && props.textSearchFilter.supplierInvoiceSum
+                ? "search-outlined"
+                : undefined
+            }
+          />
+        ), 
         render: (supplierInvoiceSum: number, record: IInvoice) => {
           let key = "sum_ttn_" + record.id;
           let color =
