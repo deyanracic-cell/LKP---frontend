@@ -46,6 +46,8 @@ export interface IInvoicesRequest {
   orderNumber: string
   supplierInvoiceNumber: string
   number: string
+  sum: string | number
+  supplierInvoiceSum: string | number
 }
 export interface IInvoicesFilters {
     firms: IValue[]

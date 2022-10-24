@@ -6,8 +6,9 @@ import React, { Fragment, useCallback } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { invoicesActions } from "redux/actions/invoices";
 import { IRootState } from "redux/reducers/state";
+import { ITransferContainerProps } from "types";
 
-export const TransferContainer: React.FC = () => {
+export const TransferContainer: React.FC<ITransferContainerProps> = (props) => {
   const dispatch = useDispatch();
   const stateInvoices = useSelector((state: IRootState) => state.invoices);
 
@@ -49,7 +50,7 @@ export const TransferContainer: React.FC = () => {
   return (
     <Fragment>
       {(stateInvoices.createRegister || stateInvoices.editRegister) && (
-        <TransferComponent addInvoicesRowsRegister={addInvoicesRowsRegister} />
+        <TransferComponent addInvoicesRowsRegister={addInvoicesRowsRegister} checkAllRow={props.checkAllRow} />
       )}
     </Fragment>
   );

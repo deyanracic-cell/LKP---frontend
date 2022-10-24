@@ -24,12 +24,13 @@ export default function InvoicePage() {
             <HeaderContainer/>
 
             <Row style={{maxHeight: 'var(--CONTENT_WITHOUT_HEAD_HEIGHT)', height: 'var(--CONTENT_WITHOUT_HEAD_HEIGHT)'}}>
-               <Col flex="1 0 68%" className={stateCollapseRegister ? 'col-invoices collapse' : 'col-invoices'}>
+                    <InvoicesContainer />  
+               {/* <Col flex="1 0 68%" className={stateCollapseRegister ? 'col-invoices collapse' : 'col-invoices'}>
                     <InvoicesContainer />                   
                 </Col> 
                <Col flex="1 0 2%" className={stateCollapseRegister ? 'col-transfer collapse' : 'col-transfer'}>  
                     <TransferContainer/>                
-                </Col> 
+                </Col>  */}
                <Col flex="1 0 30%" className={stateCollapseRegister ? 'col-data collapse' : 'col-data'}>  
                     <InvoiceDataContainer />                 
                     <RegisterDataContainer />                 

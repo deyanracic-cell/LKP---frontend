@@ -102,6 +102,7 @@ export interface IInvoicesProps {
     invoicesFilters: IInvoicesFilters | undefined
     invoicesFiltersLoading: boolean
     pageSize: number
+    defaultPageSize: number
     setPageSize: (pageSize: number) => void
     filteredValue: null | IInvoicesTableFilters
     sortInfo: null | any
@@ -110,10 +111,17 @@ export interface IInvoicesProps {
     currentPage: number
     confirmSearch: (value: string, field: string) => void
     textSearchFilter: IInvoicesTableTextSearchFilters | false
+    checkAllRow: () => void
 }
 
 export interface ITransferProps {
     addInvoicesRowsRegister: () => void
+    checkAllRow: () => void
+}
+
+
+export interface ITransferContainerProps {
+    checkAllRow: () => void
 }
 
 export interface IInvoiceProps {
@@ -219,6 +227,8 @@ export interface IInvoicesTableTextSearchFilters {
     orderNumber?: string | null
     number?: string | null
     supplierInvoiceNumber?: string | null
+    sum? :number | null
+    supplierInvoiceSum?: number | null
 }
 
 export interface IStateInvoices {
@@ -255,10 +265,6 @@ export interface IStateInvoices {
 
 // export interface IRegisterItemBodyApi {
 //     invoiceId: string
-// }
-
-// export interface IRegisterChgBodyApi {
-//     items: IRegisterItemBodyApi[]
 // }
 
 // export interface IRegisterStatusDataApi {
