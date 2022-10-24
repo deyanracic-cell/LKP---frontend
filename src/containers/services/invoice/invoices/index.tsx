@@ -40,6 +40,7 @@ export const InvoicesContainer: React.FC = () => {
   const [scroll, setScroll] = useState(10);
   const [totalPages, setTotalPages] = useState(1);
   const [pageSize, setPageSize] = useState(1);
+  const [defaultPageSize, setDefaultPageSize] = useState(1);
   const [currentPage, setCurrentPage] = useState(1);
   // const [filteredValue, setFilteredValue] = useState(
   //     null as null | IInvoicesTableFilters
@@ -93,6 +94,7 @@ export const InvoicesContainer: React.FC = () => {
     const page = Math.floor(heightScroll / 39);
 
     setPageSize(page);
+    setDefaultPageSize(page)
     setScroll(heightScroll);
     return { pageSize: page, scroll: heightScroll };
   }, []);
@@ -500,6 +502,7 @@ export const InvoicesContainer: React.FC = () => {
       handleChange={handleChange}
       pageSize={pageSize}
       setPageSize={setPageSize}
+      defaultPageSize={defaultPageSize}
       filteredValue={stateInvoices.invoicesFiltersValue}
       sortInfo={sortInfo}
       rowInfoClick={rowInfoClick}

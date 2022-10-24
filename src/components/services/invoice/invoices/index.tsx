@@ -350,6 +350,10 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
   }
 
   const columns = getColumns();
+  const arrPageSize=()=>{
+    const uniqueNames = new Set([props.defaultPageSize,10,20,50, props.totalPages])
+    return Array.from(uniqueNames).sort((a:number, b:number)=> a-b)
+  }
 
   return (
     <Table
@@ -365,10 +369,11 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
         current: props.currentPage,
         position: ["bottomRight"],
         showSizeChanger: true,
-        hideOnSinglePage: true,
+        hideOnSinglePage: false,
         size: "small",
         total: props.totalPages,
         pageSize: props.pageSize,
+        pageSizeOptions: arrPageSize(),
         onShowSizeChange: (current, size) => props.setPageSize(size),
       }}
       scroll={{ x: "max-content", y: props.scroll }}
