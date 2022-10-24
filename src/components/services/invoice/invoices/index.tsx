@@ -6,6 +6,7 @@ import { IValue } from "types";
 import { filterSearch, getColumnSearchProps, noWrapTitle } from "modules/utils";
 import { InfoCircleOutlined } from "@ant-design/icons";
 import { ReactComponent as ArrowRightIcon } from "icons/arrow_right.svg";
+import { ReactComponent as CheckAllIcon } from "icons/check-all.svg";
 import { SearchOutlined } from "@ant-design/icons";
 
 export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
@@ -204,6 +205,7 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
         align: "right",
         className: "min-width",
         ellipsis: true,
+        ...getColumnSearchProps("sum", "по сумме", props.confirmSearch, "number"),
       },
       {
         title: noWrapTitle("Сумма НДС"),
@@ -217,6 +219,7 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
         dataIndex: "supplierInvoiceSum",
         align: "right",
         className: "min-width",
+        ...getColumnSearchProps("supplierInvoiceSum", "по сумме ТТН", props.confirmSearch, "number"),
         render: (supplierInvoiceSum: number, record: IInvoice) => {
           let key = "sum_ttn_" + record.id;
           let color =
@@ -315,7 +318,17 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
         ellipsis: true,
       },
       {
-        title: "",
+        title: 
+          (props.createRegister || props.editRegister) && (props.invoices.length) ? (
+            <Button
+            title="Выбрать все на странице"
+              type="primary"
+              size="small"
+              style={{ padding: 0 }}
+              icon={ <CheckAllIcon  style={{ verticalAlign: "inherit", fill: "white" }} />}
+              onClick={props.checkAllRow}
+            />
+          ) : "",
         dataIndex: "key",
         align: "left",
         fixed: props.createRegister || props.editRegister ? "right" : false,
