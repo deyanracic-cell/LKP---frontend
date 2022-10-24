@@ -10,7 +10,7 @@ import {
   IInvoicesTableTextSearchFilters,
   IRegisterItemsData,
 } from "types/invoice";
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, Fragment } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
 import { useFetch } from "hooks";
@@ -19,6 +19,8 @@ import { checkFetchResponse, openNotification } from "modules/common";
 import { invoicesActions } from "redux/actions/invoices";
 import moment from "moment";
 import { emptyDate } from "modules/undersupply";
+import { Col } from "antd";
+import { TransferContainer } from "../transfer";
 
 export const InvoicesContainer: React.FC = () => {
   const dispatch = useDispatch();
@@ -26,6 +28,9 @@ export const InvoicesContainer: React.FC = () => {
     (state: IRootState) => state.user.currentSupplier
   );
   const stateInvoices = useSelector((state: IRootState) => state.invoices);
+  const stateCollapseRegister = useSelector(
+    (state: IRootState) => state.invoices.collapseRegisters
+  );
 
   const [loading, setLoading] = useState(false);
 
@@ -94,7 +99,7 @@ export const InvoicesContainer: React.FC = () => {
     const page = Math.floor(heightScroll / 39);
 
     setPageSize(page);
-    setDefaultPageSize(page)
+    setDefaultPageSize(page);
     setScroll(heightScroll);
     return { pageSize: page, scroll: heightScroll };
   }, []);
@@ -147,6 +152,9 @@ export const InvoicesContainer: React.FC = () => {
 
     const page = refreshPageSizeScroll().pageSize;
     dispatch(invoicesActions.setInvoicesFiltersValue(null));
+
+    dispatch(invoicesActions.setSelectedRowInvoiceRegisterItem([]));
+    dispatch(invoicesActions.setSelectedRowKeyInvoicesForRegisterData([]));
     // setFilteredValue(null)
     setSortInfo(null);
     setCurrentPage(1);
@@ -163,7 +171,7 @@ export const InvoicesContainer: React.FC = () => {
             order: { field: string; dir: string } | null;
           }
         | false,
-        paramsSearchText: IInvoicesTableTextSearchFilters | false
+      paramsSearchText: IInvoicesTableTextSearchFilters | false
     ) => {
       if (currentSupplier.id !== "") {
         setLoading(true);
@@ -216,18 +224,28 @@ export const InvoicesContainer: React.FC = () => {
             params && params.filters && params.filters.status
               ? params.filters.status.join(",")
               : "",
-              orderNumber:
-                paramsSearchText && paramsSearchText && paramsSearchText.orderNumber
-                  ? paramsSearchText.orderNumber
-                  : "",
-              supplierInvoiceNumber:
-              paramsSearchText && paramsSearchText && paramsSearchText.supplierInvoiceNumber
-                  ? paramsSearchText.supplierInvoiceNumber
-                  : "",
-              number:
-              paramsSearchText && paramsSearchText && paramsSearchText.number
-                  ? paramsSearchText.number
-                  : "",
+          orderNumber:
+            paramsSearchText && paramsSearchText && paramsSearchText.orderNumber
+              ? paramsSearchText.orderNumber
+              : "",
+          supplierInvoiceNumber:
+            paramsSearchText &&
+            paramsSearchText &&
+            paramsSearchText.supplierInvoiceNumber
+              ? paramsSearchText.supplierInvoiceNumber
+              : "",
+          number:
+            paramsSearchText && paramsSearchText && paramsSearchText.number
+              ? paramsSearchText.number
+              : "",
+          sum:
+            paramsSearchText && paramsSearchText && paramsSearchText.sum
+              ? paramsSearchText.sum
+              : "",
+          supplierInvoiceSum:
+            paramsSearchText && paramsSearchText && paramsSearchText.supplierInvoiceSum
+              ? paramsSearchText.supplierInvoiceSum
+              : "",
         } as IInvoicesQueryApi;
         invoicesPerformFetch({
           query: query,
@@ -300,7 +318,9 @@ export const InvoicesContainer: React.FC = () => {
       payer: element.payer,
       items: element.items,
       orderNumber: element.orderNumber,
-      orderDate: element.orderDate?  moment(element.orderDate, moment.ISO_8601).format("DD.MM.YYYY") : '',
+      orderDate: element.orderDate
+        ? moment(element.orderDate, moment.ISO_8601).format("DD.MM.YYYY")
+        : "",
     };
     return data;
   };
@@ -397,6 +417,41 @@ export const InvoicesContainer: React.FC = () => {
       stateInvoices.selectedRowInvoicesKeyForRegisterData,
     ]
   );
+  const checkAllRow = useCallback(() => {
+    const records = [...stateInvoices.invoices];
+
+    const recordsWithoutError = records.filter(
+      (record) => !record.paymentSuspended
+    );
+    if (recordsWithoutError.length) {
+      openNotification(
+        "error",
+        "Ошибка",
+        "Пожалуйста, выберите для добавления в реестр Приходную накладную с ошибками! Данные накладные не содержат ошибок: " +
+          recordsWithoutError.map((record) => record.number)
+      );
+      return false;
+    }
+    dispatch(
+      invoicesActions.setSelectedRowInvoiceRegisterItem(
+        records.map(
+          (record) =>
+            ({
+              invoiceId: record.id,
+              invoiceNumber: record.number,
+              invoiceDate: record.fullDate,
+              supplierInvoiceNumber: record.supplierInvoiceNumber,
+              errors: record.paymentSuspended,
+            } as IRegisterItemsData)
+        )
+      )
+    );
+    dispatch(
+      invoicesActions.setSelectedRowKeyInvoicesForRegisterData(
+        records.map((record) => record.key)
+      )
+    );
+  }, [dispatch, stateInvoices.invoices]);
 
   const rowOnClick = useCallback(
     (record: IInvoice, rowIndex: number) => {
@@ -485,31 +540,49 @@ export const InvoicesContainer: React.FC = () => {
   );
 
   return (
-    <Invoices
-      invoices={stateInvoices.invoices}
-      invoicesFilters={stateInvoices.invoicesFilters}
-      rowOnClick={rowOnClick}
-      rowOnDoubleClick={rowOnDoubleClick}
-      loading={loading}
-      selectedRowKey={stateInvoices.selectedRowInvoicesKey}
-      selectedRowKeyForRegisterData={
-        stateInvoices.selectedRowInvoicesKeyForRegisterData
-      }
-      createRegister={stateInvoices.createRegister}
-      editRegister={stateInvoices.editRegister}
-      scroll={scroll}
-      totalPages={totalPages}
-      handleChange={handleChange}
-      pageSize={pageSize}
-      setPageSize={setPageSize}
-      defaultPageSize={defaultPageSize}
-      filteredValue={stateInvoices.invoicesFiltersValue}
-      sortInfo={sortInfo}
-      rowInfoClick={rowInfoClick}
-      currentPage={currentPage}
-      confirmSearch={confirmSearch}
-      textSearchFilter={textSearchFilter}
-      // setCurrentPage={setCurrentPage}
-    />
+    <Fragment>
+      <Col
+        flex="1 0 68%"
+        className={
+          stateCollapseRegister ? "col-invoices collapse" : "col-invoices"
+        }
+      >
+        <Invoices
+          invoices={stateInvoices.invoices}
+          invoicesFilters={stateInvoices.invoicesFilters}
+          rowOnClick={rowOnClick}
+          rowOnDoubleClick={rowOnDoubleClick}
+          loading={loading}
+          selectedRowKey={stateInvoices.selectedRowInvoicesKey}
+          selectedRowKeyForRegisterData={
+            stateInvoices.selectedRowInvoicesKeyForRegisterData
+          }
+          createRegister={stateInvoices.createRegister}
+          editRegister={stateInvoices.editRegister}
+          scroll={scroll}
+          totalPages={totalPages}
+          handleChange={handleChange}
+          pageSize={pageSize}
+          defaultPageSize={defaultPageSize}
+          setPageSize={setPageSize}
+          filteredValue={stateInvoices.invoicesFiltersValue}
+          sortInfo={sortInfo}
+          rowInfoClick={rowInfoClick}
+          currentPage={currentPage}
+          confirmSearch={confirmSearch}
+          textSearchFilter={textSearchFilter}
+          checkAllRow={checkAllRow}
+          // setCurrentPage={setCurrentPage}
+        />
+      </Col>
+      <Col
+        flex="1 0 2%"
+        className={
+          stateCollapseRegister ? "col-transfer collapse" : "col-transfer"
+        }
+      >
+        <TransferContainer checkAllRow={checkAllRow} />
+      </Col>
+    </Fragment>
   );
 };

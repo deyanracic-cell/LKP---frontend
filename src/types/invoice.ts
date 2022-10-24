@@ -108,12 +108,17 @@ export interface IInvoicesProps {
     currentPage: number
     confirmSearch: (value: string, field: string) => void
     textSearchFilter: IInvoicesTableTextSearchFilters | false
+    checkAllRow: () => void
 }
 
 export interface ITransferProps {
     addInvoicesRowsRegister: () => void
+    checkAllRow: () => void
 }
 
+export interface ITransferContainerProps {
+    checkAllRow: () => void
+}
 export interface IInvoiceProps {
     invoice: IInvoice | null
     loading: boolean
@@ -214,6 +219,8 @@ export interface IInvoicesTableTextSearchFilters {
     orderNumber?: string | null
     number?: string | null
     supplierInvoiceNumber?: string | null
+    sum? :number | null
+    supplierInvoiceSum?: number | null
 }
 
 export interface IStateInvoices {
@@ -286,6 +293,8 @@ export interface IInvoicesQueryApi {
     supplierInvoiceNumber: string
     orderNumber: string
     number: string
+    supplierInvoiceSum: string
+    sum :string
 }
 
 export interface IInvoicesExcelQueryApi {

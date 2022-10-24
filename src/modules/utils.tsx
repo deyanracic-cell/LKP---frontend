@@ -36,7 +36,8 @@ const handleReset = (
 export const getColumnSearchProps = (
   dataIndex: string,
   title?: string,
-  confirmUser?: (value: string, dataIndex: string) => void
+  confirmUser?: (value: string, dataIndex: string) => void,
+  inputType?: string
 ) => ({
   // @ts-ignore
   filterDropdown: ({
@@ -52,6 +53,7 @@ export const getColumnSearchProps = (
     <div className="div-search">
       <Input
         className="input-search"
+        type={inputType ? inputType : "text"}
         ref={(node) => {
           searchInput = node;
         }}
