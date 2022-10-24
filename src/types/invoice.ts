@@ -221,6 +221,8 @@ export interface IInvoicesTableTextSearchFilters {
     orderNumber?: string | null
     number?: string | null
     supplierInvoiceNumber?: string | null
+    sum? :number | null
+    supplierInvoiceSum?: number | null
 }
 
 export interface IStateInvoices {
@@ -293,6 +295,8 @@ export interface IInvoicesQueryApi {
     supplierInvoiceNumber: string
     orderNumber: string
     number: string
+    supplierInvoiceSum: string
+    sum :string
 }
 
 export interface IInvoicesExcelQueryApi {

@@ -152,12 +152,9 @@ export const InvoicesContainer: React.FC = () => {
 
     const page = refreshPageSizeScroll().pageSize;
     dispatch(invoicesActions.setInvoicesFiltersValue(null));
-    
-    dispatch(
-      invoicesActions.setSelectedRowInvoiceRegisterItem([]));
-    dispatch(
-      invoicesActions.setSelectedRowKeyInvoicesForRegisterData([])
-    );
+
+    dispatch(invoicesActions.setSelectedRowInvoiceRegisterItem([]));
+    dispatch(invoicesActions.setSelectedRowKeyInvoicesForRegisterData([]));
     // setFilteredValue(null)
     setSortInfo(null);
     setCurrentPage(1);
@@ -240,6 +237,16 @@ export const InvoicesContainer: React.FC = () => {
           number:
             paramsSearchText && paramsSearchText && paramsSearchText.number
               ? paramsSearchText.number
+              : "",
+          sum:
+            paramsSearchText && paramsSearchText && paramsSearchText.sum
+              ? paramsSearchText.sum
+              : "",
+          supplierInvoiceSum:
+            paramsSearchText &&
+            paramsSearchText &&
+            paramsSearchText.supplierInvoiceSum
+              ? paramsSearchText.supplierInvoiceSum
               : "",
         } as IInvoicesQueryApi;
         invoicesPerformFetch({
@@ -411,32 +418,41 @@ export const InvoicesContainer: React.FC = () => {
       stateInvoices.selectedRowInvoicesKeyForRegisterData,
     ]
   );
-  const checkAllRow= useCallback(()=>{
-    const records = [...stateInvoices.invoices]
-    
-    const recordsWithoutError = records.filter((record)=> !record.paymentSuspended)
+  const checkAllRow = useCallback(() => {
+    const records = [...stateInvoices.invoices];
+
+    const recordsWithoutError = records.filter(
+      (record) => !record.paymentSuspended
+    );
     if (recordsWithoutError.length) {
       openNotification(
         "error",
         "Ошибка",
-        "Пожалуйста, выберите для добавления в реестр Приходную накладную с ошибками! Данные накладные не содержат ошибок: " + recordsWithoutError.map((record)=> record.number)
+        "Пожалуйста, выберите для добавления в реестр Приходную накладную с ошибками! Данные накладные не содержат ошибок: " +
+          recordsWithoutError.map((record) => record.number)
       );
-      return false
+      return false;
     }
     dispatch(
-      invoicesActions.setSelectedRowInvoiceRegisterItem(records.map((record)=> ({
-        invoiceId: record.id,
-        invoiceNumber: record.number,
-        invoiceDate: record.fullDate,
-        supplierInvoiceNumber: record.supplierInvoiceNumber,
-        errors: record.paymentSuspended,
-      } as IRegisterItemsData)) )
+      invoicesActions.setSelectedRowInvoiceRegisterItem(
+        records.map(
+          (record) =>
+            ({
+              invoiceId: record.id,
+              invoiceNumber: record.number,
+              invoiceDate: record.fullDate,
+              supplierInvoiceNumber: record.supplierInvoiceNumber,
+              errors: record.paymentSuspended,
+            } as IRegisterItemsData)
+        )
+      )
     );
     dispatch(
-      invoicesActions.setSelectedRowKeyInvoicesForRegisterData(records.map((record)=>record.key) )
+      invoicesActions.setSelectedRowKeyInvoicesForRegisterData(
+        records.map((record) => record.key)
+      )
     );
-
-  }, [dispatch, stateInvoices.invoices])
+  }, [dispatch, stateInvoices.invoices]);
 
   const rowOnClick = useCallback(
     (record: IInvoice, rowIndex: number) => {

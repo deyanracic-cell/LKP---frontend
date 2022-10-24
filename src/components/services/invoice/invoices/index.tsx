@@ -233,6 +233,7 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
         align: "right",
         className: "min-width",
         ellipsis: true,
+        ...getColumnSearchProps("sum", "по сумме", props.confirmSearch, "number"),
       },
       {
         title: noWrapTitle("Сумма НДС"),
@@ -246,6 +247,7 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
         dataIndex: "supplierInvoiceSum",
         align: "right",
         className: "min-width",
+        ...getColumnSearchProps("supplierInvoiceSum", "по сумме ТТН", props.confirmSearch, "number"),        
         render: (supplierInvoiceSum: number, record: IInvoice) => {
           let key = "sum_ttn_" + record.id;
           let color =
