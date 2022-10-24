@@ -125,11 +125,11 @@ const getRegisterData = (payload: any) => {
   return api.fetch(INVOICE_REGISTER, { id: payload });
 };
 
-const checkInvoices = (registerId: string, arrInvoices: string) => {
+const checkInvoices = (registerId: string, arrInvoices: string[]) => {
   return api.fetch(INVOICE_CHECK,  {
     registerId: registerId,
-    invoicesId: arrInvoices,
-  }, undefined,);
+    
+  }, {invoices: arrInvoices},);
 };
 
 function* GetRegisterData(action: InvoicesActionsType) {
@@ -200,7 +200,7 @@ function* AddNewRegisterData(action: InvoicesActionsType) {
     const { resultCode, messages } = yield call(
       checkInvoices as any,
       store.registerData ? store.registerData.id : "new",
-      newData.map((i: IRegisterItemsData) => i.invoiceId).join(",")
+      newData.map((i: IRegisterItemsData) => i.invoiceId)
     );
     if (resultCode === 1) {
       openNotification(
