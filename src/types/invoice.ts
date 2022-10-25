@@ -5,6 +5,7 @@ export interface IInvoiceItem {
     line: number
     productName: string
     amount: number
+    sum: number
     unit: string
     price: number
 }

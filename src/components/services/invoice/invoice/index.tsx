@@ -1,15 +1,7 @@
 import React from "react";
 import "./styles.css";
 import { IInvoiceProps } from "types/invoice";
-import {
-  Button,
-  Col,
-  InputNumber,
-  Row,
-  Spin,
-  Table,
-  Typography,
-} from "antd";
+import { Button, Col, InputNumber, Row, Spin, Table, Typography } from "antd";
 import { CloseOutlined } from "@ant-design/icons";
 
 const { Text } = Typography;
@@ -45,6 +37,12 @@ export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {
       align: "right",
       width: 70,
     },
+    {
+      title: "Сумма",
+      dataIndex: "sum",
+      width: 70,
+      align: "right",
+    },
   ];
 
   return (
@@ -53,7 +51,7 @@ export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {
         <div className="div-before">
           <Row align="middle" className="header-ttn" justify="center">
             <Col flex={"33px"}></Col>
-            <Col flex={"auto"} style={{textAlign: "center"}}>
+            <Col flex={"auto"} style={{ textAlign: "center" }}>
               ТОВАРНАЯ НАКЛАДНАЯ
             </Col>
 
@@ -112,9 +110,6 @@ export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {
           <Row>
             <Col span={12}>
               <Text strong>Организация</Text>
-            </Col>
-            <Col span={12}>
-              <Text strong>Склад</Text>
             </Col>
             <Col span={12}>{props.invoice?.firm}</Col>
             <Col span={12}>{props.invoice?.storage}</Col>
