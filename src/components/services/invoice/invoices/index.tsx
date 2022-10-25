@@ -40,10 +40,20 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
           props.sortInfo &&
           props.sortInfo.field === "orderNumber" &&
           props.sortInfo.order,
-        ellipsis: true,     
-        ...getColumnSearchProps("orderNumber", "по номеру заказа", props.confirmSearch),
+        ellipsis: true,
+        ...getColumnSearchProps(
+          "orderNumber",
+          "по номеру заказа",
+          props.confirmSearch
+        ),
         filterIcon: (filtered: boolean) => (
-          <SearchOutlined className={props.textSearchFilter && props.textSearchFilter.orderNumber ? "search-outlined" : undefined} />
+          <SearchOutlined
+            className={
+              props.textSearchFilter && props.textSearchFilter.orderNumber
+                ? "search-outlined"
+                : undefined
+            }
+          />
         ),
       },
       {
@@ -69,11 +79,18 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
           props.sortInfo.field === "number" &&
           props.sortInfo.order,
         ellipsis: true,
-        
+
         ...getColumnSearchProps("number", "по номеру ПН", props.confirmSearch),
         filterIcon: (filtered: boolean) => (
-          <SearchOutlined className={props.textSearchFilter && props.textSearchFilter.number ? "search-outlined" : undefined} />
+          <SearchOutlined
+            className={
+              props.textSearchFilter && props.textSearchFilter.number
+                ? "search-outlined"
+                : undefined
+            }
+          />
         ),
+
         render: (number: string, record: IInvoice) => {
           return (
             <Button
@@ -117,10 +134,21 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
           props.sortInfo.field === "supplierInvoiceNumber" &&
           props.sortInfo.order,
         ellipsis: true,
-        
-        ...getColumnSearchProps("supplierInvoiceNumber", "по номеру ТТН", props.confirmSearch),
+
+        ...getColumnSearchProps(
+          "supplierInvoiceNumber",
+          "по номеру ТТН",
+          props.confirmSearch
+        ),
         filterIcon: (filtered: boolean) => (
-          <SearchOutlined className={props.textSearchFilter && props.textSearchFilter.supplierInvoiceNumber ? "search-outlined" : undefined} />
+          <SearchOutlined
+            className={
+              props.textSearchFilter &&
+              props.textSearchFilter.supplierInvoiceNumber
+                ? "search-outlined"
+                : undefined
+            }
+          />
         ),
       },
       {
@@ -184,28 +212,33 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
         filterSearch: (input: any, record: any) => filterSearch(input, record),
         ellipsis: true,
       },
-      {
-        title: noWrapTitle("Склад"),
-        dataIndex: "storage",
-        align: "left",
-        className: "min-width",
-        sorter: true,
-        sortOrder:
-          props.sortInfo &&
-          props.sortInfo.field === "storage" &&
-          props.sortInfo.order,
-        filters: filterList(props.invoicesFilters.storages),
-        filteredValue: props.filteredValue && props.filteredValue["storage"],
-        filterSearch: (input: any, record: any) => filterSearch(input, record),
-        ellipsis: true,
-      },
+      // {
+      //   title: noWrapTitle("Склад"),
+      //   dataIndex: "storage",
+      //   align: "left",
+      //   className: "min-width",
+      //   sorter: true,
+      //   sortOrder:
+      //     props.sortInfo &&
+      //     props.sortInfo.field === "storage" &&
+      //     props.sortInfo.order,
+      //   filters: filterList(props.invoicesFilters.storages),
+      //   filteredValue: props.filteredValue && props.filteredValue["storage"],
+      //   filterSearch: (input: any, record: any) => filterSearch(input, record),
+      //   ellipsis: true,
+      // },
       {
         title: noWrapTitle("Сумма"),
         dataIndex: "sum",
         align: "right",
         className: "min-width",
         ellipsis: true,
-        ...getColumnSearchProps("sum", "по сумме", props.confirmSearch, "number"),
+        ...getColumnSearchProps(
+          "sum",
+          "по сумме",
+          props.confirmSearch,
+          "number"
+        ),
         filterIcon: (filtered: boolean) => (
           <SearchOutlined
             className={
@@ -228,16 +261,22 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
         dataIndex: "supplierInvoiceSum",
         align: "right",
         className: "min-width",
-        ...getColumnSearchProps("supplierInvoiceSum", "по сумме ТТН", props.confirmSearch, "number"),
+        ...getColumnSearchProps(
+          "supplierInvoiceSum",
+          "по сумме ТТН",
+          props.confirmSearch,
+          "number"
+        ),
         filterIcon: (filtered: boolean) => (
           <SearchOutlined
             className={
-              props.textSearchFilter && props.textSearchFilter.supplierInvoiceSum
+              props.textSearchFilter &&
+              props.textSearchFilter.supplierInvoiceSum
                 ? "search-outlined"
                 : undefined
             }
           />
-        ), 
+        ),
         render: (supplierInvoiceSum: number, record: IInvoice) => {
           let key = "sum_ttn_" + record.id;
           let color =
@@ -336,17 +375,27 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
         ellipsis: true,
       },
       {
-        title: 
-          (props.createRegister || props.editRegister) && (props.invoices.length) ? (
+        title:
+          (props.createRegister || props.editRegister) &&
+          props.invoices.length ? (
             <Button
-            title="Выбрать все на странице"
+              title="Выбрать все на странице"
               type="primary"
               size="small"
               style={{ padding: 0 }}
-              icon={ <CheckAllIcon  style={{ verticalAlign: "inherit", fill: "white" }} />}
+              icon={
+                <CheckAllIcon
+                  style={{
+                    verticalAlign: "inherit",
+                    fill: "white",
+                  }}
+                />
+              }
               onClick={props.checkAllRow}
             />
-          ) : "",
+          ) : (
+            ""
+          ),
         dataIndex: "key",
         align: "left",
         fixed: props.createRegister || props.editRegister ? "right" : false,
@@ -381,10 +430,16 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
   }
 
   const columns = getColumns();
-  const arrPageSize=()=>{
-    const uniqueNames = new Set([props.defaultPageSize,10,20,50, props.totalPages])
-    return Array.from(uniqueNames).sort((a:number, b:number)=> a-b)
-  }
+  const arrPageSize = () => {
+    const uniqueNames = new Set([
+      props.defaultPageSize,
+      10,
+      20,
+      50,
+      props.totalPages,
+    ]);
+    return Array.from(uniqueNames).sort((a: number, b: number) => a - b);
+  };
 
   return (
     <Table
@@ -405,7 +460,10 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
         total: props.totalPages,
         pageSize: props.pageSize,
         pageSizeOptions: arrPageSize(),
-        onShowSizeChange: (current, size) => props.setPageSize(size),
+        // pageSizeOptions: [props.pageSize, "Все"],
+        onShowSizeChange: (current, size) => {
+          props.setPageSize(size);
+        },
       }}
       scroll={{ x: "max-content", y: props.scroll }}
       onRow={(record, rowIndex) => {
