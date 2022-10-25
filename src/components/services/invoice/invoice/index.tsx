@@ -111,9 +111,6 @@ export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {
                         <Col span={12}>
                             <Text strong>Организация</Text>
                         </Col>
-                        <Col span={12}>
-                            <Text strong>Склад</Text>
-                        </Col>
                         <Col span={12}>{props.invoice?.firm}</Col>
                         <Col span={12}>{props.invoice?.storage}</Col>
                     </Row>
