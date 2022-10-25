@@ -5,6 +5,7 @@ export interface IInvoiceItem {
     line: number
     productName: string
     amount: number
+    sum: number
     unit: string
     price: number
 }
@@ -116,7 +117,6 @@ export interface ITransferProps {
     checkAllRow: () => void
 }
 
-
 export interface ITransferContainerProps {
     checkAllRow: () => void
 }
@@ -221,7 +221,7 @@ export interface IInvoicesTableTextSearchFilters {
     orderNumber?: string | null
     number?: string | null
     supplierInvoiceNumber?: string | null
-    sum? :number | null
+    sum?: number | null
     supplierInvoiceSum?: number | null
 }
 
@@ -254,7 +254,7 @@ export interface IStateInvoices {
     selectedRowRegistersKey: string
     selectedRowRegisterItemsKey: string
     collapseRegisters: boolean
-    invoicesFiltersValue:  null | IInvoicesTableFilters
+    invoicesFiltersValue: null | IInvoicesTableFilters
 }
 
 export interface IRegisterItemBodyApi {
@@ -296,7 +296,7 @@ export interface IInvoicesQueryApi {
     orderNumber: string
     number: string
     supplierInvoiceSum: string
-    sum :string
+    sum: string
 }
 
 export interface IInvoicesExcelQueryApi {
