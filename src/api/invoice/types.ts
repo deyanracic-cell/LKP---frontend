@@ -43,34 +43,34 @@ export interface IInvoicesRequest {
   storages: string;
   errors: string;
   statuses: string;
-  orderNumber: string
-  supplierInvoiceNumber: string
-  number: string
-  sum: string | number
-  supplierInvoiceSum: string | number
+  orderNumber: string;
+  supplierInvoiceNumber: string;
+  number: string;
+  sum: string | number;
+  supplierInvoiceSum: string | number;
 }
 export interface IInvoicesFilters {
-    firms: IValue[]
-    cities: IValue[]
-    stores: IValue[]
-    storeFormats: IValue[]
-    storages: IValue[]
-    errors: IValue[]
-    statuses: IValue[]
-    paymentDateFrom: string
-    paymentDateTo: string
+  firms: IValue[];
+  cities: IValue[];
+  stores: IValue[];
+  storeFormats: IValue[];
+  storages: IValue[];
+  errors: IValue[];
+  statuses: IValue[];
+  paymentDateFrom: string;
+  paymentDateTo: string;
 }
 export interface IInvoicesFiltersResponse extends ICommonResponse {
-  data: IInvoicesFilters
+  data: IInvoicesFilters;
 }
 
 export interface IInvoicesFiltersRequest {
-  supplierId: string
-  dateFrom: string
-  dateTo: string
-  paymentDateFrom: string
-  paymentDateTo: string
-  error: boolean
+  supplierId: string;
+  dateFrom: string;
+  dateTo: string;
+  paymentDateFrom: string;
+  paymentDateTo: string;
+  error: boolean;
 }
 
 export interface IInvoicesApi {
@@ -82,6 +82,7 @@ export interface IInvoiceItem {
   line: number;
   productName: string;
   amount: number;
+  sum: number;
   unit: string;
   price: number;
 }
@@ -202,6 +203,7 @@ export interface IRegisterChangeRequest {
 
 export interface ICheckInvoicesRequest {
   registerId: string;
-  invoicesId: string;
+  body: { invoices: string[] };
+  // invoicesId: string;
   newData: IRegisterItemsData[];
 }

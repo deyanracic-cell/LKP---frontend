@@ -158,8 +158,13 @@ export const invoiceApi = createApi({
       ICommonResponse,
       ICheckInvoicesRequest
     >({
-      query: (params) =>
-        `/invoices/documents/check/${params.registerId}/${params.invoicesId}`,
+      query: (params) => {
+        return {
+          url: `/invoices/documents/check/${params.registerId}`,
+          method: "POST",
+          body: params.body,
+        };
+      },
       async onQueryStarted(params, { dispatch, queryFulfilled }) {
         // `updateQueryData` requires the endpoint name and cache key arguments,
         // so it knows which piece of cache state to update

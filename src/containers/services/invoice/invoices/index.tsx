@@ -405,7 +405,8 @@ export const InvoicesContainer: React.FC = () => {
             registerId: stateInvoices.selectedRowRegistersKey
               ? stateInvoices.selectedRowRegistersKey
               : "new",
-            invoicesId: record.id,
+              body:{invoices: [record.id]},
+            // invoicesId: record.id,
             newData: [newData],
           }).unwrap();
         } finally {

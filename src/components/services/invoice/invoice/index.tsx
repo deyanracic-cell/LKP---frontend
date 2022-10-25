@@ -5,40 +5,46 @@ import { Button, Col, InputNumber, Row, Spin, Table, Typography } from "antd";
 import { CloseOutlined } from "@ant-design/icons";
 import { invoiceApi } from "api/invoice/api";
 
-const { Text } = Typography;
+const { Text } = Typography
 export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {
-  const columns = [
-    {
-      title: "№",
-      dataIndex: "line",
-      width: 40,
-      align: "left",
-    },
-    {
-      title: "Номенклатура",
-      dataIndex: "productName",
-      align: "left",
-      ellipsis: true,
-    },
-    {
-      title: "Кол-во",
-      dataIndex: "amount",
-      width: 70,
-      align: "right",
-    },
-    {
-      title: "ЕИ",
-      dataIndex: "unit",
-      align: "right",
-      width: 40,
-    },
-    {
-      title: "Цена",
-      dataIndex: "price",
-      align: "right",
-      width: 70,
-    },
-  ];
+    const columns = [
+        {
+            title: '№',
+            dataIndex: 'line',
+            width: 40,
+            align: 'left',
+        },
+        {
+            title: 'Номенклатура',
+            dataIndex: 'productName',
+            align: 'left',
+            ellipsis: true,
+        },
+        {
+            title: 'Кол-во',
+            dataIndex: 'amount',
+            width: 70,
+            align: 'right',
+        },
+        {
+            title: 'ЕИ',
+            dataIndex: 'unit',
+            align: 'right',
+            width: 40,
+        },
+        {
+            title: 'Цена',
+            dataIndex: 'price',
+            align: 'right',
+            width: 70,
+        },
+        {
+            title: 'Сумма',
+            dataIndex: 'sum',
+            width: 70,
+            align: 'right',
+        },
+    ]
   const { data: invoice, isFetching: loading } =
     invoiceApi.endpoints.getInvoice.useQuery(props.invoiceId, {
       skip: !props.visible || props.invoiceId === "",

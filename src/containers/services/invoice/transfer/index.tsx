@@ -32,9 +32,14 @@ export const TransferContainer: React.FC<ITransferContainerProps> = (props) => {
           ? stateInvoices.selectedRowRegistersKey
           : "new",
         // invoicesId: record.id,
-        invoicesId: stateInvoices.selectedRowInvoicesForNewRegisterData
-          .map((i: IRegisterItemsData) => i.invoiceId)
-          .join(","),
+        body: {
+          invoices: stateInvoices.selectedRowInvoicesForNewRegisterData.map(
+            (i: IRegisterItemsData) => i.invoiceId
+          ),
+        },
+        // invoicesId: stateInvoices.selectedRowInvoicesForNewRegisterData
+        //   .map((i: IRegisterItemsData) => i.invoiceId)
+        //   .join(","),
         newData: stateInvoices.selectedRowInvoicesForNewRegisterData,
       }).unwrap();
     } finally {
@@ -50,7 +55,10 @@ export const TransferContainer: React.FC<ITransferContainerProps> = (props) => {
   return (
     <Fragment>
       {(stateInvoices.createRegister || stateInvoices.editRegister) && (
-        <TransferComponent addInvoicesRowsRegister={addInvoicesRowsRegister} checkAllRow={props.checkAllRow} />
+        <TransferComponent
+          addInvoicesRowsRegister={addInvoicesRowsRegister}
+          checkAllRow={props.checkAllRow}
+        />
       )}
     </Fragment>
   );
