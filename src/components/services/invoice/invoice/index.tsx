@@ -50,7 +50,14 @@ export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {
       <Spin size="large" spinning={props.loading}>
         <div className="div-before">
           <Row align="middle" className="header-ttn" justify="center">
-            <Col flex={"33px"}></Col>
+            <Col flex={"33px"}>
+                            {/* <Button
+                                className="close-button"
+                                title='Счет Фактура'
+                                icon={<PrintIcon /> }
+                                ghost={true}
+                                onClick={() => props.excelInvoice()}
+                            /> */}</Col>
             <Col flex={"auto"} style={{ textAlign: "center" }}>
               ТОВАРНАЯ НАКЛАДНАЯ
             </Col>
