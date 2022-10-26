@@ -1,10 +1,10 @@
 import { Modal } from "antd";
-import { Invoice } from "components/services/invoice/invoice";
 import { getScrollPaginationTable } from "modules/utils";
 import React, { useCallback, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { invoicesActions } from "redux/actions/invoices";
 import { IRootState } from "redux/reducers/state";
+import { InvoiceCommonContainer } from "./common";
 import "./styles.css";
 
 export const InvoiceDataModalContainer: React.FC = () => {
@@ -45,7 +45,7 @@ export const InvoiceDataModalContainer: React.FC = () => {
       onCancel={closeInvoiceData}
       destroyOnClose={true}
     >
-      <Invoice
+      <InvoiceCommonContainer
         visible={stateInvoices.showModalInvoiceData}
         invoiceId={stateInvoices.selectedRowInvoicesKey}
         divId={divId}

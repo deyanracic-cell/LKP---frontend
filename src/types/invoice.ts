@@ -131,6 +131,7 @@ export interface IInvoiceProps {
     divId: string
     closeInvoiceData: () => void
     scroll: number
+    excelInvoice: (invoiceId: string, title: string) => void
 }
 export interface IRegistersProps {
     registers: IRegistersTable[]
@@ -284,3 +285,12 @@ export interface IRegistersQueryApi {
 //     paymentDateTo: string
 //     error: boolean
 // }
+
+export interface ICommonInvoiceProps{
+    invoiceId: string
+    visible: boolean
+    divId: string
+    closeInvoiceData: () => void
+    scroll: number
+
+}

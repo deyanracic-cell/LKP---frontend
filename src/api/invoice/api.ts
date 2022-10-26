@@ -51,6 +51,10 @@ export const invoiceApi = createApi({
         };
       },
     }),
+    getExcelInvoice: builder.query<IExcelResponse, string>({
+      query: (invoiceId) =>
+        `/invoices/documents/invoice/excel/${invoiceId}`,
+    }),
     getInvoices: builder.query<IInvoicesFullResponse, IInvoicesRequest>({
       query: (params) => {
         return {
