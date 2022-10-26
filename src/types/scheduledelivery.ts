@@ -1,7 +1,7 @@
 import { FormInstance } from 'antd'
 import { DateType, ISupplier, IUser, IValue } from 'types'
 import moment, { Moment } from 'moment'
-import { ICommon } from './common'
+import { ICommon, IPeriod } from './common'
 
 export interface IAvailableStores extends IValue {
     city: IValue
@@ -23,12 +23,14 @@ export interface IPossibleOptions {
 export interface IScheduleDelivery {
     period: IPeriodSchedule
     loading: boolean
+    loadingUpsertApplication: boolean
     initialModalValue: null | IScheduleInitialModalContent
     newModalValue: null | IScheduleInitialModalContent
     reloadConditions: boolean
     reloadCommon: boolean
     reloadApplications: boolean
     possibleOptions: IPossibleOptions[]
+    temporaryPeriod: IPeriod | undefined
 }
 
 export interface IPageHeaderScheduleDeliveryForm {
@@ -222,6 +224,7 @@ export interface IScheduleDeliveryPropsData {
 
 export interface IScheduleDeliveryComm {
     date: string
+    isTemporarySchedule: boolean
     propsData: IScheduleDeliveryPropsData[]
 }
 
@@ -247,6 +250,7 @@ export interface IScheduleTableConditionsContentApi {
     tempMode: IValue[]
     dateFrom: string
     dateTo: string
+    isTemporarySchedule: boolean
     deliveryDays: IScheduleDeliveryDays[]
 }
 
@@ -272,6 +276,9 @@ export interface IScheduleTableConditionsContent {
     storeList: IAvailableStores[]
     deliveryDays: IScheduleDeliveryDays[]
     dateFromTo: string
+    dateFrom: string
+    dateTo: string
+    isTemporarySchedule: boolean
     rowClass: string
 }
 
@@ -460,7 +467,9 @@ export interface IScheduleInitialModalContent {
     timeOrder: Moment | null
     // countDaysDelivery: number
     dayDelivery: string[]
-    // dateFrom: Moment
+    dateFrom: string
+    dateTo: string
+    temporarySchedule: boolean
     itemsOrderDays: {}
     deliveryDays: IScheduleDeliveryDays[]
 }
@@ -476,6 +485,7 @@ export interface IScheduleApplicationDataAddApi {
     sending: string
     comment: string
     dateFrom: string
+    dateTo: string
     deliveryDays: IScheduleDeliveryDays[]
 }
 

@@ -20,6 +20,7 @@ export const SCHEDULE_DELIVERY_SETTINGS_EDIT = `${API_VERSION}/schedule_delivery
 export const SCHEDULE_DELIVERY_CANCEL = `${API_VERSION}/schedule_delivery/applications/conditions/delete`
 export const SCHEDULE_POSSIBLE_OPTIONS = `${API_VERSION}/schedule_delivery/possible_options`
 export const SCHEDULE_APPLICATION_PREVIEW = `${API_VERSION}/schedule_delivery/application/preview`
+export const SCHEDULE_DELIVERY_TEMPORARY_PERIOD= `${API_VERSION}/schedule_delivery/temporary_period`
 
 export const SCHEDULE_ENDPOINTS = {
     [SCHEDULE_DELIVERY_TABLE]: {
@@ -128,6 +129,11 @@ export const SCHEDULE_ENDPOINTS = {
     [SCHEDULE_DELIVERY_CANCEL]: {
         uri: SCHEDULE_DELIVERY_CANCEL,
         method: 'POST',
+        parameters: [],
+    },
+    [SCHEDULE_DELIVERY_TEMPORARY_PERIOD]: {
+        uri: SCHEDULE_DELIVERY_TEMPORARY_PERIOD,
+        method: 'GET',
         parameters: [],
     },
 }

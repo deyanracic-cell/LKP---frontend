@@ -21,7 +21,8 @@ import { useDispatch, useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
 import { arrWeeksDay } from "modules/weeksday";
 import _ from "lodash";
-import { commonActions } from "redux/actions";
+import { commonActions, scheduleDeliveryActions } from "redux/actions";
+import moment from "moment";
 
 export const ModalChangeApplicationContainer: React.FC<
   IModalChangeApplicationContainerProps
@@ -39,7 +40,7 @@ export const ModalChangeApplicationContainer: React.FC<
   const [citiesParamsValue, setCitiesParamsValue] = useState(
     stateCommon.availableCities.map((param: IValue) => param.id)
   );
-  const [upsertLoad, setUpsertLoad] = useState(false);
+  // const [upsertLoad, setUpsertLoad] = useState(false);
   const [formChange, setFormChange] = useState(true);
   const [sendApplication, setSendApplication] = useState(false);
   const currentUser = useSelector((state: IRootState) => state.user);
@@ -112,7 +113,7 @@ export const ModalChangeApplicationContainer: React.FC<
     const checkResult = checkFetchResponse(addScheduleApplicationResponse);
     if (checkResult.loading) return;
     if (checkResult.error) {
-      setUpsertLoad(false);
+      dispatch(scheduleDeliveryActions.loadingUpsertApplication(false));
       openNotification(
         "error",
         "Ошибка при сохранении заявки на изменение графика",
@@ -125,14 +126,15 @@ export const ModalChangeApplicationContainer: React.FC<
       props.sendSheduleApplication(checkResult.data.id);
     }
     props.setVisible(false);
-    setUpsertLoad(false);
     setDefaultParameters();
     //инициируем обновление записи в таблице заявок
     props.setSdApplicationIdUpdateTbl(checkResult.data.id);
+    dispatch(scheduleDeliveryActions.loadingUpsertApplication(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [addScheduleApplicationResponse]);
 
   useEffect(() => {
+    dispatch(scheduleDeliveryActions.loadingUpsertApplication(true));
     const values = scheduleState.newModalValue
       ? scheduleState.newModalValue
       : scheduleState.initialModalValue;
@@ -150,6 +152,18 @@ export const ModalChangeApplicationContainer: React.FC<
           stores: values.stores,
         });
       }
+      if (values.temporarySchedule) {
+        if (values.dateFrom) {
+          form.setFieldsValue({
+            dateFrom: moment(values.dateFrom),
+          });
+        }
+        if (values.dateTo) {
+          form.setFieldsValue({
+            dateTo: moment(values.dateTo),
+          });
+        }
+      }
       if ("deliveryDays" in values) {
         const t = values.deliveryDays.map(
           (p: IScheduleDeliveryDays, i: number) => ({
@@ -164,6 +178,7 @@ export const ModalChangeApplicationContainer: React.FC<
     } else {
       setInputList([]);
     }
+    dispatch(scheduleDeliveryActions.loadingUpsertApplication(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [form, scheduleState.initialModalValue, scheduleState.newModalValue]);
 
@@ -220,6 +235,7 @@ export const ModalChangeApplicationContainer: React.FC<
         sending: "",
         comment: "",
         dateFrom: "",
+        dateTo: "",
         deliveryDays: [],
       };
       const newDataObj: IScheduleApplicationDataAddApi = { ...data };
@@ -231,11 +247,16 @@ export const ModalChangeApplicationContainer: React.FC<
       newDataObj.producers = values.producers ? values.producers.join(",") : "";
       newDataObj.tempMode = values.tempMode ? values.tempMode.join(",") : "";
       newDataObj.periodicity = values.periodicity;
-      newDataObj.weekendsOrder = values.weekendsOrder ? values.weekendsOrder.join(",") : "";
+      newDataObj.weekendsOrder = values.weekendsOrder
+        ? values.weekendsOrder.join(",")
+        : "";
       newDataObj.timeOrder = values.timeOrder.format("HH:mm");
       newDataObj.sending = values.sending;
       newDataObj.comment = values.comment ? values.comment : "";
       newDataObj.dateFrom = values.dateFrom.format("YYYY-MM-DD");
+      newDataObj.dateTo = values.temporarySchedule
+        ? values.dateTo.format("YYYY-MM-DD")
+        : "";
       const deliveryDays: IScheduleDeliveryDays[] = [];
       values.dayDelivery.map((i: string) =>
         deliveryDays.push({
@@ -269,6 +290,14 @@ export const ModalChangeApplicationContainer: React.FC<
         oldDataObj.deliveryDays = scheduleState.initialModalValue.deliveryDays
           ? scheduleState.initialModalValue.deliveryDays
           : [];
+        oldDataObj.dateFrom = scheduleState.initialModalValue.dateFrom
+          ? moment(scheduleState.initialModalValue.dateFrom).format(
+              "YYYY-MM-DD"
+            )
+          : "";
+        oldDataObj.dateTo = scheduleState.initialModalValue.dateTo
+          ? moment(scheduleState.initialModalValue.dateTo).format("YYYY-MM-DD")
+          : "";
       }
 
       const requestData: IScheduleApplicationAddApi = {
@@ -290,7 +319,7 @@ export const ModalChangeApplicationContainer: React.FC<
 
   const applyParameters = async (needSend: boolean) => {
     try {
-      setUpsertLoad(true);
+      dispatch(scheduleDeliveryActions.loadingUpsertApplication(true));
       setSendApplication(needSend);
       const values = await form.validateFields();
       if (scheduleState.initialModalValue || scheduleState.newModalValue) {
@@ -313,7 +342,7 @@ export const ModalChangeApplicationContainer: React.FC<
         },
       });
     } catch (error: any) {
-      setUpsertLoad(false);
+      dispatch(scheduleDeliveryActions.loadingUpsertApplication(false));
       if (error && "message" in error)
         openNotification(
           "error",
@@ -469,11 +498,12 @@ export const ModalChangeApplicationContainer: React.FC<
             dispatch(commonActions.loadAvailableWaresGroups(newState)),
         },
         {
-            optionName: 'tempModeId',
-            state: stateCommon.availableTempModes,
-            fieldName: 'tempModes',
-            funcAfter: (newState: IOptions[])=>dispatch(commonActions.loadAvailableTempModes(newState))
-        }
+          optionName: "tempModeId",
+          state: stateCommon.availableTempModes,
+          fieldName: "tempModes",
+          funcAfter: (newState: IOptions[]) =>
+            dispatch(commonActions.loadAvailableTempModes(newState)),
+        },
       ];
 
       changePossibleOptionsForm(
@@ -489,7 +519,7 @@ export const ModalChangeApplicationContainer: React.FC<
       dispatch,
       stateCommon.availableProducers,
       stateCommon.availableWaresGroups,
-      stateCommon.availableTempModes
+      stateCommon.availableTempModes,
     ]
   );
 
@@ -504,11 +534,12 @@ export const ModalChangeApplicationContainer: React.FC<
             dispatch(commonActions.loadAvailableProducers(newState)),
         },
         {
-            optionName: 'tempModeId',
-            state: stateCommon.availableTempModes,
-            fieldName: 'tempModes',
-            funcAfter: (newState: IOptions[])=>dispatch(commonActions.loadAvailableTempModes(newState))
-        }
+          optionName: "tempModeId",
+          state: stateCommon.availableTempModes,
+          fieldName: "tempModes",
+          funcAfter: (newState: IOptions[]) =>
+            dispatch(commonActions.loadAvailableTempModes(newState)),
+        },
       ];
 
       changePossibleOptionsForm(
@@ -544,7 +575,7 @@ export const ModalChangeApplicationContainer: React.FC<
           fieldName: "producers",
           funcAfter: (newState: IOptions[]) =>
             dispatch(commonActions.loadAvailableProducers(newState)),
-        }
+        },
       ];
 
       changePossibleOptionsForm(
@@ -585,7 +616,7 @@ export const ModalChangeApplicationContainer: React.FC<
       citiesParamsValue={citiesParamsValue}
       setCitiesParamsValue={setCitiesParamsValue}
       filterStores={filterStores}
-      upsertLoad={upsertLoad}
+      upsertLoad={props.stateSchedule.loadingUpsertApplication}
       sending={props.sending}
       formChange={formChange}
       setFormChange={setFormChange}

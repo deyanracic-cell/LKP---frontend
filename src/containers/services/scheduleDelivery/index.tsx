@@ -36,6 +36,11 @@ export const ScheduleDeliveryContainer: React.FC = () => {
   }, [currentSupplier.id]);
 
   useEffect(() => {
+    dispatch(scheduleDeliveryActions.getAvailableTemporaryPeriod());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
     dispatch(
       commonActions.getFilterStores({
         formats: formatsParamsValue,

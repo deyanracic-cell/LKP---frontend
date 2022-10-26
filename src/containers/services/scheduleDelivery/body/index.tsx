@@ -113,6 +113,7 @@ export const TabsScheduleDeliveryContainer: React.FC<
 
   const editScheduleDelivery = useCallback(
     (row: IScheduleTableConditionsContent) => {
+      dispatch(scheduleDeliveryActions.loadingUpsertApplication(true));
       let orderDays = {};
       row.deliveryDays.map(
         (
@@ -134,11 +135,15 @@ export const TabsScheduleDeliveryContainer: React.FC<
         itemsOrderDays: orderDays,
         dayDelivery: row.deliveryDays.map((p: IScheduleDeliveryDays) => p.day),
         deliveryDays: row.deliveryDays,
+        dateFrom: row.dateFrom,
+        dateTo: row.dateTo,
+        temporarySchedule: row.isTemporarySchedule,
       };
       dispatch(scheduleDeliveryActions.setInitialModalValue(data));
       setModalEdit(true);
       props.setVisibleModalChg(true);
       props.setTitle("Редактирование условий поставки");
+      dispatch(scheduleDeliveryActions.loadingUpsertApplication(false));
     },
     [dispatch, props]
   );
@@ -329,6 +334,9 @@ export const TabsScheduleDeliveryContainer: React.FC<
           ? "по " + element.dateTo
           : "",
         rowClass: element.dateFrom !== "" ? "newCondition" : "",
+        isTemporarySchedule: element.isTemporarySchedule,
+        dateFrom: element.dateFrom,
+        dateTo: element.dateTo,
       });
     });
     return {

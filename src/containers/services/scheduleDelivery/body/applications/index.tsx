@@ -274,7 +274,8 @@ export const ScheduleApplicationContainer: React.FC<
         applicationNumber: number,
         comment: string
     ) => {
-        setLoading(true)
+        dispatch(scheduleDeliveryActions.loadingUpsertApplication(true))
+        // setLoading(true)
         setComment(comment)
         scheduleApplicationEditDataPerformFetch({
             parameters: { sdApplicationId: sdApplicationId },
@@ -337,10 +338,13 @@ export const ScheduleApplicationContainer: React.FC<
             dayDelivery: row.deliveryDays.map(
                 (p: IScheduleDeliveryDays) => p.day
             ),
-            dateFrom:
-                row.dateFrom && row.dateFrom !== ''
-                    ? moment(row.dateFrom)
-                    : null,
+            // dateFrom:
+            //     row.dateFrom && row.dateFrom !== ''
+            //         ? moment(row.dateFrom)
+            //         : null,
+            dateFrom: row.dateFrom,
+            dateTo: row.dateTo,
+            temporarySchedule: row.isTemporarySchedule,
             comment: comment,
             deliveryDays: row.deliveryDays,
         } as IScheduleInitialModalContent
@@ -351,7 +355,8 @@ export const ScheduleApplicationContainer: React.FC<
         )
         if (checkResult.loading) return
         if (checkResult.error) {
-            setLoading(false)
+            // setLoading(false)
+            dispatch(scheduleDeliveryActions.loadingUpsertApplication(false))
             openNotification('error', 'Ошибка', checkResult.message)
             return
         }
@@ -369,7 +374,8 @@ export const ScheduleApplicationContainer: React.FC<
         const newData = getContentOldNewData(result.newData)
 
         dispatch(scheduleDeliveryActions.setNewModalValue(newData))
-        setLoading(false)
+        // setLoading(false)
+        dispatch(scheduleDeliveryActions.loadingUpsertApplication(false))
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [scheduleApplicationEditDataResponse])
 
