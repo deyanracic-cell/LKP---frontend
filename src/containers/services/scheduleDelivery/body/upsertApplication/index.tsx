@@ -22,6 +22,7 @@ import {
   IPossibleOptions,
 } from "api/scheduleDelivery/types";
 import { scheduleDeliveryApi } from "api/scheduleDelivery/api";
+import moment from "moment";
 
 export const ModalChangeApplicationContainer: React.FC<
   IModalChangeApplicationContainerProps
@@ -30,6 +31,7 @@ export const ModalChangeApplicationContainer: React.FC<
   const [form] = Form.useForm();
 
   const stateCommon = useSelector((state: IRootState) => state.common);
+  const stateSchedule = useSelector((state: IRootState) => state.schedule);
   const [filterStores, setFilterStores] = useState(stateCommon.availableStores);
   const [selAllFilterStores, setSelAllFilterStores] = useState(true);
 
@@ -118,6 +120,7 @@ export const ModalChangeApplicationContainer: React.FC<
   }, [form, filterStores]);
 
   useEffect(() => {
+    dispatch(scheduleDeliveryActions.loadingUpsertApplication(true));
     const values = scheduleState.newModalValue
       ? scheduleState.newModalValue
       : scheduleState.initialModalValue;
@@ -135,6 +138,18 @@ export const ModalChangeApplicationContainer: React.FC<
           stores: values.stores,
         });
       }
+      if (values.temporarySchedule) {
+        if (values.dateFrom) {
+          form.setFieldsValue({
+            dateFrom: moment(values.dateFrom),
+          });
+        }
+        if (values.dateTo) {
+          form.setFieldsValue({
+            dateTo: moment(values.dateTo),
+          });
+        }
+      }
       if ("deliveryDays" in values) {
         const t = values.deliveryDays.map(
           (p: IScheduleDeliveryDays, i: number) => ({
@@ -149,6 +164,7 @@ export const ModalChangeApplicationContainer: React.FC<
     } else {
       setInputList([]);
     }
+    dispatch(scheduleDeliveryActions.loadingUpsertApplication(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [scheduleState.initialModalValue, scheduleState.newModalValue]);
 
@@ -205,6 +221,7 @@ export const ModalChangeApplicationContainer: React.FC<
         sending: "",
         comment: "",
         dateFrom: "",
+        dateTo: "",
         deliveryDays: [],
       };
       const newDataObj: IScheduleApplicationDataAddApi = { ...data };
@@ -223,6 +240,9 @@ export const ModalChangeApplicationContainer: React.FC<
       newDataObj.sending = values.sending;
       newDataObj.comment = values.comment ? values.comment : "";
       newDataObj.dateFrom = values.dateFrom.format("YYYY-MM-DD");
+      newDataObj.dateTo = values.temporarySchedule
+        ? values.dateTo.format("YYYY-MM-DD")
+        : "";
       const deliveryDays: IScheduleDeliveryDays[] = [];
       values.dayDelivery.map((i: string) =>
         deliveryDays.push({
@@ -256,6 +276,14 @@ export const ModalChangeApplicationContainer: React.FC<
         oldDataObj.deliveryDays = scheduleState.initialModalValue.deliveryDays
           ? scheduleState.initialModalValue.deliveryDays
           : [];
+        oldDataObj.dateFrom = scheduleState.initialModalValue.dateFrom
+          ? moment(scheduleState.initialModalValue.dateFrom).format(
+              "YYYY-MM-DD"
+            )
+          : "";
+        oldDataObj.dateTo = scheduleState.initialModalValue.dateTo
+          ? moment(scheduleState.initialModalValue.dateTo).format("YYYY-MM-DD")
+          : "";
       }
 
       const requestData: IApplicationAddRequest = {
@@ -606,7 +634,7 @@ export const ModalChangeApplicationContainer: React.FC<
       citiesParamsValue={citiesParamsValue}
       setCitiesParamsValue={setCitiesParamsValue}
       filterStores={filterStores}
-      upsertLoad={upsertLoad}
+      upsertLoad={upsertLoad || stateSchedule.loadingUpsertApplication}
       formChange={formChange}
       setFormChange={setFormChange}
       title={props.title}

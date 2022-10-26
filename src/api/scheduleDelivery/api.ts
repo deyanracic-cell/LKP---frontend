@@ -1,7 +1,10 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
 import { ICommonResponse, IExcelResponse, IValueResponse } from "api/types";
+import _ from "lodash";
+import moment from "moment";
 import scrollIntoView from "scroll-into-view";
 import { baseQueryWithReauth } from "services";
+import { DateType, IPeriod } from "types";
 import {
   IApplicationPreviewRequest,
   IApplicationsInfoResponse,
@@ -308,6 +311,32 @@ export const scheduleDeliveryApi = createApi({
           method: "POST",
           body: body,
         };
+      },
+    }),
+    getTemporaryPeriod: builder.query<IPeriod | undefined, void>({
+      query: (params) => `/schedule_delivery/temporary_period`,
+      transformResponse: (response: {
+        data: { dateFrom: string; dateTo: string } | {};
+      }) => {
+        let object: IPeriod | undefined = undefined;
+        if (!_.isEmpty(response.data) && "dateFrom" in response.data) {
+          const momentDateFrom = moment(
+            response.data.dateFrom,
+            moment.ISO_8601
+          );
+          const momentDateTo = moment(response.data.dateTo, moment.ISO_8601);
+          object = {
+            startDate: {
+              moment: momentDateFrom,
+              dateString: momentDateFrom.format("DD-MM-YYYY"),
+            } as DateType,
+            endDate: {
+              moment: momentDateTo,
+              dateString: momentDateTo.format("DD-MM-YYYY"),
+            } as DateType,
+          };
+        }
+        return object;
       },
     }),
   }),

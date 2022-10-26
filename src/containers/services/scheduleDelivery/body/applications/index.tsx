@@ -147,6 +147,7 @@ export const ScheduleApplicationContainer: React.FC<
     comment: string
   ) => {
     try {
+      dispatch(scheduleDeliveryActions.loadingUpsertApplication(true))
       props.setVisibleModalChg(true);
       setComment(comment);
       props.setTitle("Редактирование заявки №" + applicationNumber);
@@ -167,6 +168,7 @@ export const ScheduleApplicationContainer: React.FC<
 
       dispatch(scheduleDeliveryActions.setNewModalValue(newData));
     } finally {
+      dispatch(scheduleDeliveryActions.loadingUpsertApplication(false))
     }
   };
 
@@ -218,10 +220,13 @@ export const ScheduleApplicationContainer: React.FC<
       timeOrder: row.timeOrder !== "" ? moment(row.timeOrder, "HH:mm") : null,
       itemsOrderDays: orderDays,
       dayDelivery: row.deliveryDays.map((p: IScheduleDeliveryDays) => p.day),
-      dateFrom:
-        row.dateFrom && row.dateFrom !== "" ? moment(row.dateFrom) : null,
+      // dateFrom:
+      //   row.dateFrom && row.dateFrom !== "" ? moment(row.dateFrom) : null,
       comment: comment,
       deliveryDays: row.deliveryDays,
+      dateFrom: row.dateFrom,
+      dateTo: row.dateTo,
+      temporarySchedule: row.isTemporarySchedule,
     } as IScheduleInitialModalContent;
   };
 

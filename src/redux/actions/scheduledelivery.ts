@@ -17,6 +17,7 @@ export enum SCHEDULE_DELIVERY_ACTIONS {
   // GET_POSSIBLE_OPTIONS = "LKP/SCHEDULE_DELIVERY/GET_POSSIBLE_OPTIONS",
   // SET_POSSIBLE_OPTIONS = "LKP/SCHEDULE_DELIVERY/SET_POSSIBLE_OPTIONS",
   SET_APPLICATION_ID_UPDATE = "LKP/SCHEDULE_DELIVERY/SET_APPLICATION_ID_UPDATE",
+  LOADING_UPSERT_APPLICATION = "LKP/SCHEDULE_DELIVERY/LOADING_UPSERT_APPLICATION",
 }
 
 export const scheduleDeliveryActions = {
@@ -30,6 +31,11 @@ export const scheduleDeliveryActions = {
       type: SCHEDULE_DELIVERY_ACTIONS.LOADING,
       payload,
     } as const),
+    loadingUpsertApplication: (payload: boolean) =>
+      ({
+        type: SCHEDULE_DELIVERY_ACTIONS.LOADING_UPSERT_APPLICATION,
+        payload,
+      } as const),
   setInitialModalValue: (payload: null | IScheduleInitialModalContent) =>
     ({
       type: SCHEDULE_DELIVERY_ACTIONS.SET_INITIAL_MODAL_VALUE,

@@ -431,6 +431,9 @@ export const getConditionsTable = (
         ? "по " + element.dateTo
         : "",
       rowClass: element.dateFrom !== "" ? "newCondition" : "",
+      isTemporarySchedule: element.isTemporarySchedule,
+      dateFrom: element.dateFrom,
+      dateTo: element.dateTo,
     });
   });
   return {

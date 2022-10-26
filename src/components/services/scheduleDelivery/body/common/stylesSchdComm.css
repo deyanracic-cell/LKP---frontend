@@ -1,6 +1,10 @@
 .schedule-td {
+    background-color: #98bd59;
+    height: 100%;
+    width: 100%;
+}
+.schedule-td-temporary {
     background-color: #bbda87;
-    /* display: table-cell; */
     height: 100%;
     width: 100%;
 }

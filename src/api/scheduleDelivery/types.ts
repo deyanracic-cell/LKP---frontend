@@ -46,6 +46,7 @@ export interface IScheduleDeliveryPropsData {
 }
 export interface IScheduleDeliveryComm {
   date: string;
+  isTemporarySchedule: boolean
   propsData: IScheduleDeliveryPropsData[];
 }
 
@@ -70,6 +71,7 @@ export interface IScheduleTableConditionsContentApi {
   tempMode: IValue[];
   dateFrom: string;
   dateTo: string;
+  isTemporarySchedule: boolean
   deliveryDays: IScheduleDeliveryDays[];
 }
 
@@ -94,7 +96,10 @@ export interface IScheduleTableConditionsContent {
   arrObjFormats: IValue[];
   storeList: IAvailableStores[];
   deliveryDays: IScheduleDeliveryDays[];
-  dateFromTo: string;
+  dateFromTo: string
+  dateFrom: string
+  dateTo: string
+  isTemporarySchedule: boolean
   rowClass: string;
 }
 
@@ -129,6 +134,7 @@ export interface IScheduleApplicationDataAddApi {
   sending: string;
   comment: string;
   dateFrom: string;
+  dateTo: string;
   deliveryDays: IScheduleDeliveryDays[];
 }
 
@@ -267,4 +273,18 @@ export interface IPossibleOptions {
 
 export interface IPossibleOptionsResponse extends ICommonResponse {
   data: IPossibleOptions[];
+}
+
+export interface IScheduleTableConditionsContentApi {
+  storeList: IAvailableStores[];
+  waresGroups: IValue[];
+  producers: IValue[];
+  periodicity: { value: number; name: string };
+  weekendsOrder: string;
+  timeOrder: string;
+  sending: IValue;
+  tempMode: IValue[];
+  dateFrom: string;
+  dateTo: string;
+  deliveryDays: IScheduleDeliveryDays[];
 }

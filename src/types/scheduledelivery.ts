@@ -19,6 +19,7 @@ export interface IPeriodSchedule {
 export interface IScheduleDelivery {
   period: IPeriodSchedule;
   loading: boolean;
+  loadingUpsertApplication: boolean
   initialModalValue: null | IScheduleInitialModalContent;
   newModalValue: null | IScheduleInitialModalContent;
   reloadConditions: boolean;
@@ -294,6 +295,9 @@ export interface IScheduleInitialModalContent {
   dayDelivery: string[];
   itemsOrderDays: {};
   deliveryDays: IScheduleDeliveryDays[];
+  dateFrom: string
+  dateTo: string
+  temporarySchedule: boolean
 }
 
 export enum NotCompareWithInitial {

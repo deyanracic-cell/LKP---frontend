@@ -139,9 +139,9 @@ export const TableScheduleFormContainer: React.FC = () => {
                 return (
                   <Popover
                     content={getPopover(row.propsData)}
-                    title="Условия поставки"
+                    title={"Условия поставки"+(row.isTemporarySchedule ? " (временные)": "")}
                   >
-                    <div className="schedule-td"></div>
+                    <div className={row.isTemporarySchedule ? "schedule-td-temporary" : "schedule-td"}></div>
                   </Popover>
                 );
               }
