@@ -11,6 +11,7 @@ export const INVOICE_REGISTER_SAVE = `${API_VERSION}/invoices/documents/register
 export const INVOICE_REGISTER_EDIT = `${API_VERSION}/invoices/documents/registers/edit`;
 export const INVOICE_REGISTER_DELETE = `${API_VERSION}/invoices/documents/registers/delete`;
 export const INVOICES_EXCEL_DOWNLOAD = `${API_VERSION}/invoices/documents/invoices/excel`;
+export const INVOICE_EXCEL_DOWNLOAD = `${API_VERSION}/invoices/documents/invoice/excel`;
 
 export const INVOICE_ENDPOINTS = {
   [INVOICE_INVOICES]: {
@@ -110,5 +111,10 @@ export const INVOICE_ENDPOINTS = {
     uri: INVOICE_CHECK,
     method: "POST",
     parameters: ["registerId"],
+  },
+  [INVOICE_EXCEL_DOWNLOAD]: {
+    uri: INVOICE_EXCEL_DOWNLOAD,
+    method: "GET",
+    parameters: ["invoiceId"],
   },
 };

@@ -1,9 +1,9 @@
-import { Invoice } from "components/services/invoice/invoice";
 import { getScrollPaginationTable } from "modules/utils";
 import React, { Fragment, useCallback, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { invoicesActions } from "redux/actions/invoices";
 import { IRootState } from "redux/reducers/state";
+import { InvoiceCommonContainer } from "./common";
 
 export const InvoiceDataContainer: React.FC = () => {
   const stateInvoices = useSelector((state: IRootState) => state.invoices);
@@ -36,9 +36,7 @@ export const InvoiceDataContainer: React.FC = () => {
   return (
     <Fragment>
       {stateInvoices.showInvoiceData && (
-        <Invoice
-          invoice={stateInvoices.invoiceData}
-          loading={stateInvoices.loadingInvoice}
+        <InvoiceCommonContainer
           divId={divId}
           closeInvoiceData={closeInvoiceData}
           scroll={scroll}
