@@ -1,5 +1,6 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
 import { ICommonResponse } from "api/types";
+import { downloadBlobFile } from "containers/main/excel";
 import { uuidv4 } from "modules/undersupply";
 import moment from "moment";
 import { baseQueryWithReauth } from "services";
@@ -85,11 +86,21 @@ export const undersupplyApi = createApi({
         return tableContent;
       },
     }),
-    excelDownload: builder.query<ExcelDownloadResponse, ExcelDownloadRequest>({
+    // excelDownload: builder.query<ExcelDownloadResponse, ExcelDownloadRequest>({
+    //   query: (params) => {
+    //     return {
+    //       url: `/undersupply/excel/supplier/${params.orderStatus}/${params.currentSupplier.id}/${params.storeCode}/${params.itemCode}/${params.orderNumber}/${params.orderDate}`,
+    //       //   params: {'test': 'test'},
+    //       method: "GET",
+    //     };
+    //   },
+    // }),
+    excelDownloadBlob: builder.mutation<any, ExcelDownloadRequest>({
       query: (params) => {
         return {
-          url: `/undersupply/excel/supplier/${params.orderStatus}/${params.supplierCode}/${params.storeCode}/${params.itemCode}/${params.orderNumber}/${params.orderDate}`,
-          //   params: {'test': 'test'},
+          url: `/undersupply/excel/supplier/${params.orderStatus}/${params.currentSupplier.id}/${params.storeCode}/${params.itemCode}/${params.orderNumber}/${params.orderDate}`,
+          responseHandler: async (response: any) => downloadBlobFile(await response.blob(),`Недопоставки_${params.currentSupplier.value}.xlsx` ),
+          cache: "no-cache",
           method: "GET",
         };
       },
@@ -291,7 +302,7 @@ export const undersupplyApi = createApi({
   }),
 });
 export const {
-  useLazyExcelDownloadQuery,
+  // useLazyExcelDownloadQuery,
   useLazyExcelUploadQuery,
   useLazyGetBatchParametersQuery,
 } = undersupplyApi;

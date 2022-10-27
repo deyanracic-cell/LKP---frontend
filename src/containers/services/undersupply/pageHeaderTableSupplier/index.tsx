@@ -18,8 +18,10 @@ export const PageHeaderTableSupplierContainer: React.FC<
   PageHeaderTableSupplierContainerPropsType
 > = (props) => {
   const dispatch = useDispatch();
-  const [excelDownloadPerformFetch] =
-    undersupplyApi.endpoints.excelDownload.useLazyQuery();
+  // const [excelDownloadPerformFetch] =
+  //   undersupplyApi.endpoints.excelDownload.useLazyQuery();
+  const [excelBlobDownloadPerformFetch] =
+    undersupplyApi.endpoints.excelDownloadBlob.useMutation();
   const [excelUploadPerformFetch] =
     undersupplyApi.endpoints.excelUpload.useLazyQuery();
 
@@ -29,19 +31,20 @@ export const PageHeaderTableSupplierContainer: React.FC<
         case "excelDownload":
           dispatch(undersupplyActions.loading(true));
           try {
-            const response = await excelDownloadPerformFetch({
+            await excelBlobDownloadPerformFetch({
               orderStatus: props.status.id,
-              supplierCode: props.currentSupplier.id,
+              currentSupplier: props.currentSupplier,
               storeCode: "null",
               itemCode: "null",
               orderNumber: "null",
               orderDate: "null",
             }).unwrap();
-            downloadExcel(
-              response.data,
-              `Недопоставки_${props.currentSupplier.value}.xlsx`,
-              () => dispatch(undersupplyActions.loading(false))
-            );
+            // downloadBlobFile( response.data, excelMimeTypes[1], `Недопоставки_${props.currentSupplier.value}.xlsx`, () => dispatch(undersupplyActions.loading(false)));
+            // downloadExcel(
+            //   response.data,
+            //   `Недопоставки_${props.currentSupplier.value}.xlsx`,
+            //   () => dispatch(undersupplyActions.loading(false))
+            // );
           } finally {
             dispatch(undersupplyActions.loading(false));
           }
@@ -50,13 +53,7 @@ export const PageHeaderTableSupplierContainer: React.FC<
           break;
       }
     },
-    [
-      dispatch,
-      excelDownloadPerformFetch,
-      props.currentSupplier.id,
-      props.currentSupplier.value,
-      props.status.id,
-    ]
+    [dispatch, excelBlobDownloadPerformFetch, props.currentSupplier, props.status.id]
   );
 
   const beforeUpload = (file: any) => {

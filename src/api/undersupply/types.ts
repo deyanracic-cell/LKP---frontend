@@ -1,5 +1,5 @@
 import { ICommonResponse } from "api/types";
-import { IValue } from "types";
+import { ISupplier, IValue } from "types";
 
 export interface IUndersupplyTableItemApi {
   store: IValue
@@ -65,7 +65,7 @@ export interface ExcelDownloadResponse extends ICommonResponse {
 
 export type ExcelDownloadRequest = {
   orderStatus: string;
-  supplierCode: string;
+  currentSupplier: ISupplier;
   storeCode: string;
   itemCode: string;
   orderNumber: string;
