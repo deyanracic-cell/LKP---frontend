@@ -13,7 +13,7 @@ import {
 import { checkFetchResponse, openNotification } from "modules/common";
 import { undersupplyActions } from "redux/actions";
 import {
-  downloadExcel,
+  downloadBlobFile,
   excelMimeTypes,
   fileToBase64,
 } from "containers/main/excel";
@@ -50,10 +50,9 @@ export const PageHeaderTableSupplierContainer: React.FC<
       setExcelFetch(false);
       return;
     }
-    downloadExcel(
+    downloadBlobFile(
       checkResult.data,
       `Недопоставки_${props.currentSupplier.value}.xlsx`,
-      "undersupplyDownloadExcel",
       () => dispatch(undersupplyActions.loading(false))
     );
     setExcelFetch(false);
@@ -94,6 +93,7 @@ export const PageHeaderTableSupplierContainer: React.FC<
               orderNumber: "null",
               orderDate: "null",
             },
+            contentType: excelMimeTypes[1],
           });
           break;
         default:
