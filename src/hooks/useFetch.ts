@@ -15,7 +15,8 @@ export function objToQueryString(obj: any) {
 type FetchParametersType = {
     parameters?: { [key: string]: any; }
     query?: { [key: string]: any; }
-    data?: any
+    data?: any,
+    contentType?: string
 }
 export const useFetch = (endpoint: string) => {
     const dispatch = useDispatch()

@@ -55,6 +55,26 @@ export const downloadFile = (
   }
 };
 
+export const downloadBlobFile = (
+  blob: any,
+  // contentType: string,
+  linkDownload: string,
+  funcAfter?: () => void
+) => {
+  const blobUrl = URL.createObjectURL(blob);
+  const link: any = document.createElement('a');
+  if (link === null) return;
+  link.href = blobUrl;
+  link.download = linkDownload;
+  document.body.appendChild(link)
+  link.click();
+  URL.revokeObjectURL(blobUrl);
+  if (funcAfter) {
+    funcAfter();
+  }
+  link.parentNode.removeChild(link)
+};
+
 export const downloadExcel = (
   data: string,
   linkDownload: string,
