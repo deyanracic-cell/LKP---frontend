@@ -1,9 +1,8 @@
-import { createApi } from "@reduxjs/toolkit/query/react";
+import { apiSlice } from "api/apiSlice";
 import { ICommonResponse, IExcelResponse, IValueResponse } from "api/types";
 import _ from "lodash";
 import moment from "moment";
 import scrollIntoView from "scroll-into-view";
-import { baseQueryWithReauth } from "services";
 import { DateType, IPeriod } from "types";
 import {
   IApplicationPreviewRequest,
@@ -40,11 +39,7 @@ import {
   getTableApplicationsContent,
 } from "./util";
 
-export const SCHEDULE_DELIVERY_API_REDUCER_KEY = "scheduleDeliveryApi";
-export const scheduleDeliveryApi = createApi({
-  reducerPath: SCHEDULE_DELIVERY_API_REDUCER_KEY,
-  baseQuery: baseQueryWithReauth,
-  tagTypes: ["Settings"],
+export const scheduleDeliveryApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getApplicationsInfo: builder.query<IApplicationsInfoResponse, string>({
       query: (supplierCode) =>

@@ -23,9 +23,5 @@ export interface IRootState {
     schedule: IScheduleDelivery
     invoices: IStateInvoices
     priceChange: IStatePriceChange
-    undersupplyApi: any
-    scheduleDeliveryApi: any
-    invoiceApi: any
-    priceChangeApi: any
-    commonApi: any
+    apiSlice: any
 }

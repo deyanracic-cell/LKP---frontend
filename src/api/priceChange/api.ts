@@ -1,6 +1,4 @@
-import { createApi } from "@reduxjs/toolkit/query/react";
 import { IExcelResponse, IIdResponse } from "api/types";
-import { baseQueryWithReauth } from "services";
 import { IValue, StatusApplication } from "types";
 import {
   IApplicationsApi,
@@ -36,12 +34,9 @@ import {
   updateApplicationTableData,
 } from "./util";
 import moment from "moment";
+import { apiSlice } from "api/apiSlice";
 
-export const PRICE_CHANGE_API_REDUCER_KEY = "priceChangeApi";
-export const priceChangeApi = createApi({
-  reducerPath: PRICE_CHANGE_API_REDUCER_KEY,
-  baseQuery: baseQueryWithReauth,
-  tagTypes: ["Invoices", "Register", "InvoicesFilters"],
+export const priceChangeApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getExcelWaresGroup: builder.query<IExcelResponse, IExcelPriceChangeRequest>(
       {

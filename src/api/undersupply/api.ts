@@ -1,12 +1,10 @@
-import { createApi } from "@reduxjs/toolkit/query/react";
+import { apiSlice } from "api/apiSlice";
 import { ICommonResponse } from "api/types";
 import { downloadBlobFile } from "containers/main/excel";
 import { uuidv4 } from "modules/undersupply";
 import moment from "moment";
-import { baseQueryWithReauth } from "services";
 import { PenaltyRegistrySupplierTableContentApiType } from "types";
 import {
-  ExcelDownloadResponse,
   ExcelDownloadRequest,
   ExcelUploadRequest,
   ExcelUploadResponse,
@@ -33,10 +31,7 @@ import {
   // PenaltyRegistryResponse,
 } from "./types";
 
-export const UNDERSUPPLY_API_REDUCER_KEY = "undersupplyApi";
-export const undersupplyApi = createApi({
-  reducerPath: UNDERSUPPLY_API_REDUCER_KEY,
-  baseQuery: baseQueryWithReauth,
+export const undersupplyApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getUndersupplyTable: builder.query<
       IUndersupplyTableResponse,

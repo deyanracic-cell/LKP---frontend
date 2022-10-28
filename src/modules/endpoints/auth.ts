@@ -6,7 +6,7 @@ export const AUTH_LOGOUT = `${API_VERSION}/auth/logout`
 export const AUTH_REFRESH_TOKEN = `${API_VERSION}/auth/tokenrefresh`
 export const AUTH_CHECK_FORM = `${API_VERSION}/auth/check_form`
 export const AUTH_SEND_SMS = `${API_VERSION}/auth/sms`
-export const AUTH_SMS_RESULT = `${API_VERSION}/auth/sms_result`
+// export const AUTH_SMS_RESULT = `${API_VERSION}/auth/sms_result`
 export const AUTH_CONFIRM_SMS = `${API_VERSION}/auth/confirm_sms`
 export const AUTH_SEND_LEGITIMACY = `${API_VERSION}/auth/send_legitimacy`
 
@@ -51,11 +51,11 @@ export const AUTH_ENDPOINTS = {
         method: 'POST',
         parameters: [],
     },
-    [AUTH_SMS_RESULT]: {
-        uri: AUTH_SMS_RESULT,
-        method: 'GET',
-        parameters: ['login', 'phone'],
-    },
+    // [AUTH_SMS_RESULT]: {
+    //     uri: AUTH_SMS_RESULT,
+    //     method: 'GET',
+    //     parameters: ['login', 'phone'],
+    // },
     [AUTH_SEND_LEGITIMACY]: {
         uri: AUTH_SEND_LEGITIMACY,
         method: 'POST',

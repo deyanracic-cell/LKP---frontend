@@ -1,7 +1,6 @@
 // Need to use the React-specific entry point to import createApi
 import {
     BaseQueryFn,
-    createApi,
     FetchArgs,
     fetchBaseQuery,
     FetchBaseQueryError,
@@ -11,8 +10,7 @@ import {
   import { AUTH_REFRESH_TOKEN } from "modules/endpoints";
   import { API_VERSION } from "modules/endpoints/base";
   import { lsAccessToken, lsSaveToken } from "modules/local_storage/token";
-  import { IRootState } from "redux/reducers/state";
-  import { IToken, ITokenData, ResponseSegmentsType } from "types";
+  import { ITokenData } from "types";
   
   const baseQueryWithoutAuth = fetchBaseQuery({
     baseUrl: `${BASE_URL}`,
