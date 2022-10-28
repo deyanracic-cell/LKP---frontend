@@ -1,6 +1,5 @@
 import { apiSlice } from "api/apiSlice";
 import { ICommonResponse, IExcelResponse, IValueResponse } from "api/types";
-import _ from "lodash";
 import moment from "moment";
 import scrollIntoView from "scroll-into-view";
 import { DateType, IPeriod } from "types";

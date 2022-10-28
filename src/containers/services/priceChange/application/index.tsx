@@ -809,7 +809,7 @@ export const ApplicationContainer: React.FC = () => {
         supplierId: currentSupplier.id,
       }).unwrap();
       if (priceChangeState.editApplicationId === response.dataApi[0].id) {
-        fetchDataApplication()
+        fetchDataApplication();
       } else {
         dispatch(
           priceChangeActions.setEditApplicationID(response.dataApi[0].id)
@@ -835,6 +835,7 @@ export const ApplicationContainer: React.FC = () => {
     cancelFormationPerformFetch,
     currentSupplier.id,
     dispatch,
+    fetchDataApplication,
     priceChangeState.editApplicationId,
     priceChangeState.expandedRowKeys,
     user.uuid,
