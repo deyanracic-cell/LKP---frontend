@@ -11,6 +11,7 @@ import { appReducer } from './appl'
 import { scheduleReducer } from 'redux/reducers/scheduledelivery'
 import { invoicesReducer } from './invoices'
 import { priceChangeReducer } from './priceChange'
+import { apiSlice } from 'api/apiSlice'
 
 const rootReducer = () =>
     combineReducers<IRootState>({
@@ -25,6 +26,7 @@ const rootReducer = () =>
         schedule: scheduleReducer,
         invoices: invoicesReducer,
         priceChange: priceChangeReducer,
+        apiSlice: apiSlice.reducer,
     })
 
 export default rootReducer

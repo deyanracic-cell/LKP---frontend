@@ -8,6 +8,7 @@ import {
   Select,
   Space,
   Spin,
+  Switch,
   TimePicker,
 } from "antd";
 import { IModalChangeApplicationFormProps, IOptions } from "types";
@@ -21,6 +22,7 @@ import {
 } from "modules/weeksday";
 import { Fragment } from "react";
 import moment, { Moment } from "moment";
+import { scheduleDeliveryApi } from "api/scheduleDelivery/api";
 import _ from "lodash";
 
 const { Option } = Select;
@@ -32,7 +34,62 @@ export const ModalChangeApplicationForm: React.FC<
 > = (props) => {
   const closeModal = () => {
     props.setVisible(false);
-    props.setDefaultParameters();
+    // props.setDefaultParameters();
+  };
+  const { data: responseSending } =
+    scheduleDeliveryApi.endpoints.getSending.useQuery(
+      props.user.currentSupplier.id,
+      { skip: !props.visible }
+    );
+  const { data: temporaryPeriod } =
+    scheduleDeliveryApi.endpoints.getTemporaryPeriod.useQuery();
+
+  const disabledDate = (currentDate: Moment, getFieldValue: any) => {
+    // let ruCurrentDate = currentDate.locale('ru')
+    const dayDelivery = getFieldValue("dayDelivery")?.map((i: string) =>
+      getWeekNumber(i)
+    );
+    const currentWeekDay = currentDate.isoWeekday();
+    const disabledWeekDay = dayDelivery
+      ? !dayDelivery.includes(currentWeekDay)
+      : true;
+    if (getFieldValue("temporarySchedule")) {
+      return (
+        !currentDate.isBetween(
+          temporaryPeriod?.startDate.moment,
+          temporaryPeriod?.endDate.moment,
+          "days",
+          "[]"
+        ) || disabledWeekDay
+      );
+    }
+    return currentDate < moment().startOf("day") || disabledWeekDay;
+  };
+  const validatorDate = (value: Moment, getFieldValue: any) => {
+    const dayDelivery = getFieldValue("dayDelivery")?.map((i: string) =>
+      getWeekNumber(i)
+    );
+    if (!value) {
+      return Promise.resolve();
+    }
+    const currentWeekDay = value.isoWeekday();
+    if (!dayDelivery || dayDelivery.includes(currentWeekDay)) {
+      if (getFieldValue("temporarySchedule")) {
+        if (
+          value.isBetween(
+            temporaryPeriod?.startDate.moment,
+            temporaryPeriod?.endDate.moment,
+            "days",
+            "[]"
+          )
+        ) {
+          return Promise.resolve();
+        }
+      } else {
+        return Promise.resolve();
+      }
+    }
+    return Promise.reject();
   };
 
   return (
@@ -61,7 +118,7 @@ export const ModalChangeApplicationForm: React.FC<
           </Button>
           <Button
             className="primary"
-            disabled={!props.formChange}
+            disabled={props.upsertLoad}
             key={"save"}
             onClick={() => props.applyParameters(false)}
           >
@@ -72,7 +129,7 @@ export const ModalChangeApplicationForm: React.FC<
           </Button>
           <Button
             className="green"
-            disabled={!props.formChange}
+            disabled={props.upsertLoad}
             key={"send"}
             onClick={() => props.applyParameters(true)}
           >
@@ -346,7 +403,7 @@ export const ModalChangeApplicationForm: React.FC<
             rules={[{ required: true, message: "" }]}
           >
             <Select placeholder="Укажите способ отправки" allowClear={true}>
-              {props.sending.map((param) => (
+              {responseSending?.data?.map((param) => (
                 <Option key={param.id} value={param.id}>
                   {param.value}
                 </Option>
@@ -474,11 +531,14 @@ export const ModalChangeApplicationForm: React.FC<
           </Form.Item>
           <Form.Item
             noStyle
-            shouldUpdate={(prevValues, currentValues) =>!(
-              _.isEqual(
-                prevValues.itemsOrderDays,
-                currentValues.itemsOrderDays
-              ) || _.isEqual(prevValues.dayDelivery, currentValues.dayDelivery))
+            shouldUpdate={(prevValues, currentValues) =>
+              !(
+                _.isEqual(
+                  prevValues.itemsOrderDays,
+                  currentValues.itemsOrderDays
+                ) ||
+                _.isEqual(prevValues.dayDelivery, currentValues.dayDelivery)
+              )
             }
           >
             {({ getFieldValue }) => (
@@ -530,7 +590,8 @@ export const ModalChangeApplicationForm: React.FC<
                       key={param.key}
                       value={param.name}
                       disabled={getDisabledWeekendsDays(
-                        getFieldValue("itemsOrderDays"), getFieldValue("dayDelivery")
+                        getFieldValue("itemsOrderDays"),
+                        getFieldValue("dayDelivery")
                       ).includes(param.name)}
                     >
                       {param.name}
@@ -540,51 +601,94 @@ export const ModalChangeApplicationForm: React.FC<
               </Form.Item>
             )}
           </Form.Item>
+          {temporaryPeriod ? (
+            <Form.Item
+              name="temporarySchedule"
+              label="Временный график"
+              valuePropName="checked"
+              colon={false}
+            >
+              <Switch className="switch-crash" defaultChecked={false} />
+            </Form.Item>
+          ) : (
+            ""
+          )}
           <Form.Item
-            name="dateFrom"
-            label="Применить график с"
-            rules={[
-              { required: true, message: "" },
-              ({ getFieldValue }) => ({
-                validator(_, value) {
-                  let dayDelivery = props.form
-                    .getFieldValue("dayDelivery")
-                    .map((i: string) => getWeekNumber(i));
-                  if (!value) {
-                    return Promise.resolve();
-                  }
-                  let currentWeekDay = value.isoWeekday();
-                  if (!dayDelivery || dayDelivery.includes(currentWeekDay)) {
-                    return Promise.resolve();
-                  }
-
-                  return Promise.reject(
-                    new Error(
-                      "Выберите дату применения графика в соответствии с днями поставок"
-                    )
-                  );
-                },
-              }),
-            ]}
+            noStyle
+            shouldUpdate={(prevValues, currentValues) =>
+              prevValues.temporarySchedule !==
+                currentValues.temporarySchedule ||
+              prevValues.dayDelivery !== currentValues.dayDelivery
+            }
           >
-            <DatePicker
-              format="DD.MM.YYYY"
-              size="small"
-              style={{ width: "100%" }}
-              locale={locale}
-              disabledDate={(currentDate: Moment) => {
-                // let ruCurrentDate = currentDate.locale('ru')
-                let dayDelivery = props.form
-                  .getFieldValue("dayDelivery")
-                  ?.map((i: string) => getWeekNumber(i));
-                let currentWeekDay = currentDate.isoWeekday();
-                let disabledWeekDay = dayDelivery
-                  ? !dayDelivery.includes(currentWeekDay)
-                  : true;
-                return currentDate < moment().startOf("day") || disabledWeekDay;
-              }}
-            />
+            {({ getFieldValue }) => (
+              <Form.Item
+                name="dateFrom"
+                label="Применить график с"
+                rules={[
+                  { required: true, message: "" },
+                  ({ getFieldValue }) => ({
+                    validator(_, value) {
+                      return validatorDate(value, getFieldValue);
+                    },
+                  }),
+                ]}
+              >
+                <DatePicker
+                  format="DD.MM.YYYY"
+                  size="small"
+                  style={{ width: "100%" }}
+                  locale={locale}
+                  disabledDate={(currentDate: Moment) => {
+                    return disabledDate(currentDate, getFieldValue);
+                  }}
+                />
+              </Form.Item>
+            )}
           </Form.Item>
+          {temporaryPeriod ? (
+            //Поле окончание графиков - действует только, если заполнен интервал временных графиков в 1с и поставлена галочка Временный график temporarySchedule
+            <Form.Item
+              noStyle
+              shouldUpdate={(prevValues, currentValues) =>
+                prevValues.temporarySchedule !== currentValues.temporarySchedule
+              }
+            >
+              {({ getFieldValue }) => (
+                <Form.Item
+                  name="dateTo"
+                  label="Действует по"
+                  rules={[
+                    {
+                      required: getFieldValue("temporarySchedule"),
+                      message: "",
+                    },
+                    ({ getFieldValue }) => ({
+                      validator(_, value) {
+                        return validatorDate(value, getFieldValue);
+                      },
+                    }),
+                  ]}
+                >
+                  <DatePicker
+                    format="DD.MM.YYYY"
+                    disabled={!getFieldValue("temporarySchedule")}
+                    defaultPickerValue={
+                      temporaryPeriod?.startDate.moment
+                    }
+                    style={{ width: "100%" }}
+                    size="small"
+                    locale={locale}
+                    disabledDate={(currentDate: Moment) => {
+                      return disabledDate(currentDate, getFieldValue);
+                    }}
+                  />
+                </Form.Item>
+              )}
+            </Form.Item>
+          ) : (
+            ""
+          )}
           <Form.Item
             name="comment"
             label="Комментарий"

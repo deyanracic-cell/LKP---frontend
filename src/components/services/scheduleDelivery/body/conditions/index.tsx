@@ -3,12 +3,12 @@ import "./stylesConditions.css";
 import { Button, Space, Spin, Table, Tag } from "antd";
 import {
   IValue,
-  IScheduleTableConditionsContent,
   ITableScheduleConditionsFormProps,
   IScheduleDeliveryDays,
 } from "types";
 import { filterSearch } from "modules/utils";
 import { RightOutlined, LeftOutlined } from "@ant-design/icons";
+import { IScheduleTableConditionsContent } from "api/scheduleDelivery/types";
 
 export const TableScheduleConditions: React.FC<
   ITableScheduleConditionsFormProps

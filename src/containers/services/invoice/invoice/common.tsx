@@ -1,63 +1,45 @@
 import { Invoice } from "components/services/invoice/invoice";
 import { downloadExcel } from "containers/main/excel";
-import { checkFetchResponse, openNotification } from "modules/common";
-import { INVOICE_EXCEL_DOWNLOAD } from "modules/endpoints/invoice";
-import React, {  useCallback, useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import React, { useCallback } from "react";
 import { invoicesActions } from "redux/actions/invoices";
-import { IRootState } from "redux/reducers/state";
-import { useFetch } from "hooks";
 import { ICommonInvoiceProps } from "types";
+import { invoiceApi } from "api/invoice/api";
+import { useAppDispatch } from "redux/store";
 
-export const InvoiceCommonContainer: React.FC<ICommonInvoiceProps> = (props) => {
-  const stateInvoices = useSelector((state: IRootState) => state.invoices);
-  const dispatch = useDispatch();
+export const InvoiceCommonContainer: React.FC<ICommonInvoiceProps> = (
+  props
+) => {
+  const dispatch = useAppDispatch();
 
-  const {
-    response: excelInvoiceDownloadResponse,
-    performFetch: excelInvoiceDownloadPerformFetch,
-  } = useFetch(INVOICE_EXCEL_DOWNLOAD);
-  const [excelFetch, setExcelFetch] = useState(false);
+  const [excelInvoicesDownloadPerformFetch] =
+    invoiceApi.endpoints.getExcelInvoice.useLazyQuery();
 
-  const excelInvoice = useCallback(() => {
-    if(!stateInvoices.invoiceData?.id){
-      openNotification("error", "Ошибка", "Не выбрана приходная накладная");
-      return;
-
-    }
-    setExcelFetch(true)
-    excelInvoiceDownloadPerformFetch({parameters:{
-      invoiceId: stateInvoices.invoiceData?.id,
-    }});
-  }, [excelInvoiceDownloadPerformFetch, stateInvoices.invoiceData?.id]);
-
-  useEffect(() => {
-    if (!excelFetch) return;
-    const checkResult = checkFetchResponse(excelInvoiceDownloadResponse);
-    if (checkResult.loading) return;
-    if (checkResult.error) {
+  const excelInvoice = useCallback(async (invoiceId: string, title: string) => {
+    // if(!invoiceId){
+    //   openNotification("error", "Ошибка", "Не выбрана приходная накладная");
+    //   return;
+    // }
+    try {
+      dispatch(invoicesActions.loadingCommon(true));
+      const response = await excelInvoicesDownloadPerformFetch(
+        invoiceId
+      ).unwrap();
+      downloadExcel(response.data, `СчетФактура_${title}.xlsx`, () =>
+        dispatch(invoicesActions.loadingCommon(false))
+      );
+    } finally {
       dispatch(invoicesActions.loadingCommon(false));
-      openNotification("error", "Ошибка", checkResult.message);
-      setExcelFetch(false)
-      return;
     }
-    if (checkResult.data === undefined) return;
-    downloadExcel(
-      checkResult.data,
-      `СчетФактура_${stateInvoices.invoiceData?.number}.xlsx`,
-      ()=>dispatch(invoicesActions.loadingCommon(false))
+  }, [dispatch, excelInvoicesDownloadPerformFetch]);
 
-    );
-    setExcelFetch(false)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [excelInvoiceDownloadResponse]);
-
-  return  <Invoice
-          invoice={stateInvoices.invoiceData}
-          loading={stateInvoices.loadingInvoice}
-          divId={props.divId}
-          closeInvoiceData={props.closeInvoiceData}
-          scroll={props.scroll}
-          excelInvoice={excelInvoice}
-        />
+  return (
+    <Invoice
+      visible={props.visible}
+      invoiceId={props.invoiceId}
+      divId={props.divId}
+      closeInvoiceData={props.closeInvoiceData}
+      scroll={props.scroll}
+      excelInvoice={excelInvoice}
+    />
+  );
 };

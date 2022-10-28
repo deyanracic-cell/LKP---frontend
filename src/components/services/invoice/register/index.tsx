@@ -1,11 +1,12 @@
 import React from "react";
 import "./styles.css";
-import { IRegisterHeader, IRegistersProps } from "types/invoice";
+import { IRegistersProps } from "types/invoice";
 import { Button, Space, Table, Tooltip, Typography } from "antd";
 import { Collapse } from "antd";
 import { PlusCircleOutlined } from "@ant-design/icons";
 import { ReactComponent as RefreshIcon } from "icons/refresh.svg";
 import { filterList, filterSearch, getColumnSearchProps } from "modules/utils";
+import { IRegistersTable } from "api/invoice/types";
 
 const { Panel } = Collapse;
 
@@ -33,14 +34,14 @@ export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
         sorter: (a: any, b: any) => a.status.localeCompare(b.status),
         filters: filterList(props.statusFilter, props.loading),
         filterSearch: (input: any, record: any) => filterSearch(input, record),
-        onFilter: (value: string, record: IRegisterHeader) =>
+        onFilter: (value: string, record: IRegistersTable) =>
           record.status === value,
       },
       {
         title: "Отработано",
         dataIndex: "completed",
         align: "right",
-        render: (completed: number, record: IRegisterHeader) => {
+        render: (completed: number, record: IRegistersTable) => {
           return (
             <span>
               {completed} из {record.numberDocuments}
@@ -57,7 +58,7 @@ export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
         title: "Ошибки",
         dataIndex: "errors",
         align: "left",
-        render: (errors: boolean, record: IRegisterHeader) => {
+        render: (errors: boolean, record: IRegistersTable) => {
           return errors ? <Text type="danger">Да</Text> : "";
         },
       },

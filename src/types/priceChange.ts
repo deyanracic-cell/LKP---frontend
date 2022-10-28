@@ -1,4 +1,10 @@
-import { CheckboxOptionType, FormInstance } from "antd";
+import { FormInstance } from "antd";
+import {
+  IApplications,
+  IWaresGroupsResponse,
+  IRegionPriceWaresApi,
+  IWaresPriceHistoryRequest,
+} from "api/priceChange/types";
 import { IValue } from "./common";
 
 export enum StatusApplication {
@@ -14,19 +20,56 @@ export enum StatusApplication {
 export const actionStatus = new Map([
   [
     StatusApplication.formation,
-    {value:"Формирование", access: ["formation", "save", "delete", "upload", "group", "editPrice", "edit"], orderNum: 1},
+    {
+      value: "Формирование",
+      access: [
+        "formation",
+        "save",
+        "delete",
+        "upload",
+        "group",
+        "editPrice",
+        "edit",
+      ],
+      orderNum: 1,
+    },
   ],
-  [StatusApplication.formed, {value:"Сформирована", access: ["cancelFormation", "sendToApprove", "download"], orderNum: 2}],
-  [StatusApplication.toBeAgreed, {value:"На согласовании", access: ["download"], orderNum: 3}],
-  [StatusApplication.agreed, {value:"Согласована", access: ["download", "reApprove"], orderNum: 4}],
-  [StatusApplication.processedSupplier, {value:"Обработано поставщиком", access: [], orderNum: 5}],
-  [StatusApplication.rejected, {value:"Отклонена", access: ["download", "reApprove"], orderNum: 6}],
-  [StatusApplication.reApprove, {value:"Пересогласование", access: ["download", "sendToApprove", "edit",  "saveReApprove"], orderNum: 7}],
+  [
+    StatusApplication.formed,
+    {
+      value: "Сформирована",
+      access: ["cancelFormation", "sendToApprove", "download"],
+      orderNum: 2,
+    },
+  ],
+  [
+    StatusApplication.toBeAgreed,
+    { value: "На согласовании", access: ["download"], orderNum: 3 },
+  ],
+  [
+    StatusApplication.agreed,
+    { value: "Согласована", access: ["download", "reApprove"], orderNum: 4 },
+  ],
+  [
+    StatusApplication.processedSupplier,
+    { value: "Обработано поставщиком", access: [], orderNum: 5 },
+  ],
+  [
+    StatusApplication.rejected,
+    { value: "Отклонена", access: ["download", "reApprove"], orderNum: 6 },
+  ],
+  [
+    StatusApplication.reApprove,
+    {
+      value: "Пересогласование",
+      access: ["download", "sendToApprove", "edit", "saveReApprove"],
+      orderNum: 7,
+    },
+  ],
 ]);
 
 export interface IStatePriceChange {
   loading: boolean;
-  loadingApplications: boolean;
   loadingApplicationModal: boolean;
   waresGroup: null | IValue;
   waresGroupDisabled: boolean;
@@ -34,9 +77,7 @@ export interface IStatePriceChange {
   reLoadApplications: boolean;
   reLoadWaresGroups: boolean;
   editApplicationId: string;
-  applications: IApplications[];
-  applicationsApi: IApplicationsApi[];
-  expandedRowKeys: string[]
+  expandedRowKeys: string[];
 }
 
 export interface IHeaderPriceChangeComponent {
@@ -48,29 +89,6 @@ export interface IHeaderPriceChangeComponent {
   reLoad: () => void;
 }
 
-export interface IApplicationsApi {
-  id: string;
-  name: string;
-  number: string;
-  date: string;
-  status: IValue;
-  focus:boolean;
-}
-
-export interface IApplicationsColumn {
-  key: string;
-  name: string;
-  number: string;
-  date: string;
-  applicationId: string;
-  focus:boolean;
-}
-
-export interface IApplications extends IApplicationsColumn {
-  children: IApplicationsColumn[];
-  sortStatus: number | undefined;
-}
-
 export interface IApplicationAdd {
   supplierId: string;
   applicationId: string;
@@ -80,30 +98,15 @@ export interface IApplicationsProps {
   loading: boolean;
   data: IApplications[];
   rowOnClick: (record: IApplications, rowIndex: number) => void;
-  expandedRowKeys: string[]
+  expandedRowKeys: string[];
   onExpand: (expanded: boolean, key: string) => void;
-  editApplicationId: string
-}
-
-export interface IWaresGroupsApi {
-  id: string;
-  name: string;
-  date: string;
-  active: boolean;
-}
-
-export interface IWaresGroups {
-  key: string;
-  id: string;
-  name: string;
-  date: string;
-  active: boolean;
+  editApplicationId: string;
 }
 
 export interface IWaresGroupsProps {
   loading: boolean;
-  data: IWaresGroups[];
-  rowOnClick: (record: IWaresGroups) => void;
+  data: IWaresGroupsResponse[];
+  rowOnClick: (record: IWaresGroupsResponse) => void;
   waresGroupState: IValue | null;
 }
 
@@ -113,7 +116,6 @@ export interface IApplicationProps {
   closeModal: () => void;
   applyParameters: (status: string) => void;
   data: IWaresLists[];
-  directions: CheckboxOptionType[];
   waresGroup?: string;
   activeWares: boolean;
   setActiveWares: (activeWares: boolean) => void;
@@ -137,31 +139,6 @@ export interface IApplicationProps {
   confirmSearch: (value: string, field: string) => void;
 }
 
-export interface IPriceWaresApi {
-  lastPrice: number;
-  lastDate: string;
-  newPrice: number;
-  yearPrice: number;
-  comment: string;
-}
-
-export interface IRegionPriceWaresApi extends IPriceWaresApi {
-  id: string;
-  value: string;
-  approval?: IApprovalApi[];
-}
-
-export interface IWaresListsApi {
-  id: string;
-  activity: boolean;
-  changed?: boolean;
-  name: string;
-  code: string;
-  // priceGroup: IValue;
-  producer: string;
-  regionsPrice: IRegionPriceWaresApi[];
-}
-
 export interface IWaresLists {
   id: string;
   activity: boolean;
@@ -171,31 +148,6 @@ export interface IWaresLists {
   regionsPrice: IRegionPriceWaresApi[];
 }
 
-export interface IRegionsPriceApi {
-  newPrice: number;
-  comment: string;
-  id: string;
-  lastPrice: number;
-  lastDate: string;
-  yearPrice: number;
-}
-
-export interface IChangeWaresPriceApi {
-  id: string;
-  regions: IRegionsPriceApi[];
-}
-
-export interface IPriceChangeApplicationDataAddApi {
-  direction: string;
-  priceGroup: string | undefined;
-  dateFrom: string;
-  changeWares: IChangeWaresPriceApi[];
-  supplierCode: string;
-  status: string;
-  comment: string;
-  // applicationId: string;
-}
-
 export interface ICommentProps {
   visible: boolean;
   closeModal: () => void;
@@ -203,41 +155,11 @@ export interface ICommentProps {
   form: FormInstance<any>;
 }
 
-export interface IHistoryWaresLists {
-  id: string;
-  period: string;
-  waresgroupName: string;
-  wares: string;
-  region: string;
-  percent: number;
-  price: number;
-}
-
 export interface IHistoryProps {
-  loading: boolean;
   visible: boolean;
   closeModal: () => void;
-  data: IHistoryWaresLists[];
+  historyParams: IWaresPriceHistoryRequest;
 }
-
-export interface IApprovalApi {
-  position: string;
-  comment: string;
-  approval: boolean;
-}
-
-export interface IApplicationApi {
-  id: string;
-  number: string;
-  comment: string;
-  dateFrom: string;
-  status: IValue;
-  direction: IValue;
-  waresList: IWaresListsApi[];
-  priceList: IValue;
-  base: IValue;
-}
-
 export interface IGroupProps {
   loading: boolean;
   visible: boolean;
@@ -265,8 +187,10 @@ export interface IGroupContainersProps {
   setVisibleGroup: (visibleGroup: boolean) => void;
   data: IWaresLists[];
   regions: IValue[];
-  applicationInputChange: (key: string, records: IChangeData[]) => void;
-  applicationInputChangePrice: (records: IChangePriceData[]) => void;
+  changeGroupApplication: (
+    recordsPrice: IChangePriceData[],
+    recordsComment: IChangeData[]
+  ) => void;
   formApplication: FormInstance<any>;
   nameNewPriceCommon: (id: string, regionId?: string) => string;
 }
@@ -299,15 +223,10 @@ export interface IGroupCopyProps {
   setSelectedRowKeys: (selectedRowKeys: any) => void;
   copyParams: { field: string; value: string };
 }
-export interface IAttachmentsData {
-  id: string;
-  name: string;
-  date: string;
-  author: string;
-}
 
 export interface IAttachmentsProps {
-  data: IAttachmentsData[];
+  applicationId: string;
+  visible: boolean;
   uploadFile: any;
   deleteFile: (fileId: string) => void;
 }

@@ -7,6 +7,7 @@ import "./styles.css";
 export const ServicesMenu: React.FC<IMenu> = (props: IMenu) => {
   const menuItems = props.menuItems;
   const locationPath = props.pathname;
+  
   return (
     <div className="services-menu">
       <div className="hr-line"></div>

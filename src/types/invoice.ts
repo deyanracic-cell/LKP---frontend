@@ -1,104 +1,106 @@
 import { FormInstance } from 'antd'
+import { IInvoicesResponse, IRegistersTable, IRegisterItemsData, IInvoicesFilters } from 'api/invoice/types'
 import { IPeriod, IValue } from './common'
+import { IUser } from './user'
 
-export interface IInvoiceItem {
-    line: number
-    productName: string
-    amount: number
-    sum: number
-    unit: string
-    price: number
-}
+// export interface IInvoiceItem {
+//     line: number
+//     productName: string
+//     amount: number
+//     unit: string
+//     price: number
+// }
 
-export interface IInvoicesApi {
-    invoices: IInvoiceApi[]
-    totalCount: number
-}
+// export interface IInvoicesApi {
+//     invoices: IInvoiceApi[]
+//     totalCount: number
+// }
 
-export interface IInvoiceApi {
-    id: string
-    number: string
-    date: string
-    sum: number
-    vatAmount: number
-    supplierInvoiceNumber: string
-    supplierInvoiceDate: string
-    supplierInvoiceSum: number
-    supplierInvoiceVatAmount: number
-    firm: string
-    city: string
-    store: string
-    storeFormat: string
-    storage: string
-    errors: string
-    paymentSuspended: boolean
-    status: string
-    paymentOrders: string
-    payer: string
-    items: IInvoiceItem[]
-    orderNumber: string
-    orderDate: string
-}
+// export interface IInvoiceApi {
+//     id: string
+//     number: string
+//     date: string
+//     sum: number
+//     vatAmount: number
+//     supplierInvoiceNumber: string
+//     supplierInvoiceDate: string
+//     supplierInvoiceSum: number
+//     supplierInvoiceVatAmount: number
+//     firm: string
+//     city: string
+//     store: string
+//     storeFormat: string
+//     storage: string
+//     errors: string
+//     paymentSuspended: boolean
+//     status: string
+//     paymentOrders: string
+//     payer: string
+//     items: IInvoiceItem[]
+//     orderNumber: string
+//     orderDate: string
+// }
 
-export interface IInvoice extends IInvoiceApi {
-    key: string
-    fullDate: string
-}
+// export interface IInvoicesResponse extends IInvoiceApi {
+//     key: string
+//     fullDate: string
+// }
 
-export interface IRegisterHeaderApi {
-    id: string
-    number: string
-    date: string
-    status: string
-    completed: number
-    numberDocuments: number
-    errors: string
-    dateStart: string
-    editable: boolean
-}
+// export interface IRegisterHeaderApi {
+//     id: string
+//     number: string
+//     date: string
+//     status: string
+//     completed: number
+//     numberDocuments: number
+//     errors: string
+//     dateStart: string
+//     editable: boolean
+// }
 
-export interface IRegisterDataApi extends IRegisterHeaderApi {
-    items: IRegisterItemsData[]
-}
+// export interface IRegisterDataApi extends IRegisterHeaderApi {
+//     items: IRegisterItemsData[]
+// }
 
-export interface IRegisterItemsData {
-    invoiceId: string
-    invoiceNumber: string
-    invoiceDate: string
-    supplierInvoiceNumber: string
-    errors: boolean
-}
+// export interface IRegisterItemsData {
+//     invoiceId: string
+//     invoiceNumber: string
+//     invoiceDate: string
+//     supplierInvoiceNumber: string
+//     errors: boolean
+// }
 
-export interface IRegisterHeader {
-    key: string
-    id: string
-    number: string
-    date: string
-    status: string
-    completed: number
-    numberDocuments: number
-    errors: string
-    dateStart: string
-    editable: boolean
-    percentReady: string
-}
+// export interface IRegisterHeader {
+//     key: string
+//     id: string
+//     number: string
+//     date: string
+//     status: string
+//     completed: number
+//     numberDocuments: number
+//     errors: string
+//     dateStart: string
+//     editable: boolean
+//     percentReady: string
+// }
 
-export interface IRegisterData extends IRegisterHeader {
-    items: IRegisterItemsData[]
-}
+// export interface IRegisterResponse extends IRegisterHeader {
+//     items: IRegisterItemsData[]
+// }
 
 export interface IInvoicesProps {
-    invoices: IInvoice[]
+    invoices: IInvoicesResponse[]
     loading: boolean
-    rowOnClick: (record: IInvoice, rowIndex: number) => void
-    rowOnDoubleClick: (record: IInvoice) => void
-    rowInfoClick: (record: IInvoice) => void
+    rowOnClick: (record: IInvoicesResponse, rowIndex: number) => void
+    rowOnDoubleClick: (record: IInvoicesResponse) => void
+    rowInfoClick: (record: IInvoicesResponse) => void
     selectedRowKey: string
     selectedRowKeyForRegisterData: string[]
     scroll: number
     totalPages: number
     handleChange: (pagination: any, filters: any, sorter: any) => void
-    invoicesFilters: IInvoicesFilters
+    invoicesFilters: IInvoicesFilters | undefined
+    invoicesFiltersLoading: boolean
     pageSize: number
     defaultPageSize: number
     setPageSize: (pageSize: number) => void
@@ -122,17 +124,19 @@ export interface ITransferContainerProps {
 }
 
 export interface IInvoiceProps {
-    invoice: IInvoice | null
-    loading: boolean
+    // invoice: IInvoicesResponse | null
+    // loading: boolean
+    invoiceId: string
+    visible: boolean
     divId: string
     closeInvoiceData: () => void
     scroll: number
-    excelInvoice: () => void
+    excelInvoice: (invoiceId: string, title: string) => void
 }
 export interface IRegistersProps {
-    registers: IRegisterHeader[]
+    registers: IRegistersTable[]
     loading: boolean
-    rowOnClick: (record: IRegisterHeader, rowIndex: number) => void
+    rowOnClick: (record: IRegistersTable, rowIndex: number) => void
     selectedRowKey: string
     createRegister: () => void
     chgCollapse: () => void
@@ -142,15 +146,16 @@ export interface IRegistersProps {
 }
 
 export type IRegisterInfoFormProps = {
-    registerInfo: {
-        sent: string
-        accepted: string
-        completed: string
-        numberDocuments: string
-        reportingDate: string
-    }
-    loading: boolean
-    path: string
+    user: IUser
+    // registerInfo: {
+    //     sent: string
+    //     accepted: string
+    //     completed: string
+    //     numberDocuments: string
+    //     reportingDate: string
+    // }
+    // loading: boolean
+    // path: string
 }
 export interface IHeaderComponent {
     setParametersVisible: (visible: boolean) => void
@@ -186,29 +191,29 @@ export interface IParamsInvoiceFormProps {
     datePickerOnChangeHandler: (date: any, dateString: string[]) => void
     datePaymentPickerOnChangeHandler: (date: any, dateString: string[]) => void
 }
-export interface IInvoicesFiltersApi {
-    firms: IValue[]
-    cities: IValue[]
-    stores: IValue[]
-    storeFormats: IValue[]
-    storages: IValue[]
-    errors: IValue[]
-    statuses: IValue[]
-    paymentDateFrom: string
-    paymentDateTo: string
-}
-export interface IInvoicesFilters {
-    loading: boolean
-    firms: IValue[]
-    cities: IValue[]
-    stores: IValue[]
-    storeFormats: IValue[]
-    storages: IValue[]
-    errors: IValue[]
-    statuses: IValue[]
-    paymentDateFrom: string
-    paymentDateTo: string
-}
+// export interface IInvoicesFiltersApi {
+//     firms: IValue[]
+//     cities: IValue[]
+//     stores: IValue[]
+//     storeFormats: IValue[]
+//     storages: IValue[]
+//     errors: IValue[]
+//     statuses: IValue[]
+//     paymentDateFrom: string
+//     paymentDateTo: string
+// }
+// export interface IInvoicesFilters {
+//     loading: boolean
+//     firms: IValue[]
+//     cities: IValue[]
+//     stores: IValue[]
+//     storeFormats: IValue[]
+//     storages: IValue[]
+//     errors: IValue[]
+//     statuses: IValue[]
+//     paymentDateFrom: string
+//     paymentDateTo: string
+// }
 export interface IInvoicesTableFilters {
     firm: string[] | null
     city: string[] | null
@@ -232,14 +237,14 @@ export interface IStateInvoices {
     periodRegisters: IPeriod
     paymentPeriod: IPeriod
     loadingInvoices: boolean
-    loadingInvoice: boolean
-    invoices: IInvoice[]
-    invoiceData: IInvoice | null
+    // loadingInvoice: boolean
+    invoices: IInvoicesResponse[]
+    // invoiceData: IInvoicesResponse | null
     selectedRowInvoicesKey: string
     selectedRowInvoicesKeyForRegisterData: string[]
     selectedRowInvoicesForNewRegisterData: IRegisterItemsData[]
-    registers: IRegisterHeader[]
-    registerData: IRegisterData | null
+    // registers: IRegistersTable[]
+    // registerData: IRegisterData | null
     loadingRegisters: boolean
     loadingRegister: boolean
     reLoadInvoices: boolean
@@ -248,7 +253,7 @@ export interface IStateInvoices {
     showModalInvoiceData: boolean
     showRegisterData: boolean
     errorsChk: boolean
-    invoicesFilters: IInvoicesFilters
+    // invoicesFilters: IInvoicesFilters
     createRegister: boolean
     editRegister: boolean
     newRegisterData: IRegisterItemsData[]
@@ -258,79 +263,32 @@ export interface IStateInvoices {
     invoicesFiltersValue: null | IInvoicesTableFilters
 }
 
-export interface IRegisterItemBodyApi {
-    invoiceId: string
-}
+// export interface IRegisterItemBodyApi {
+//     invoiceId: string
+// }
 
-export interface IRegisterAddBodyApi {
-    items: IRegisterItemBodyApi[]
-    supplierId: string
-}
-
-export interface IRegisterChgBodyApi {
-    items: IRegisterItemBodyApi[]
-}
-
-export interface IRegisterStatusDataApi {
-    id: string
-    status: string
-}
-
-export interface IInvoicesQueryApi {
-    supplierId: string
-    dateFrom: string
-    dateTo: string
-    paymentDateFrom: string
-    paymentDateTo: string
-    error: boolean
-    offset: string
-    limit: string
-    sort: string
-    firms: string
-    cities: string
-    stores: string
-    storeFormats: string
-    storages: string
-    errors: string
-    statuses: string
-    supplierInvoiceNumber: string
-    orderNumber: string
-    number: string
-    supplierInvoiceSum: string
-    sum: string
-}
-
-export interface IInvoicesExcelQueryApi {
-    supplierId: string
-    dateFrom: string
-    dateTo: string
-    error: boolean
-    firms: string
-    cities: string
-    stores: string
-    storeFormat: string
-    storages: string
-    errors: string
-    statuses: string
-    paymentDateFrom: string
-    paymentDateTo: string
-}
-
+// export interface IRegisterStatusDataApi {
+//     id: string
+//     status: string
+// }
 export interface IRegistersQueryApi {
     supplierId: string
     dateFrom: string
     dateTo: string
 }
 
-export interface IInvoicesFiltersQueryApi {
-    supplierId: string
-    dateFrom: string
-    dateTo: string
-    paymentDateFrom: string
-    paymentDateTo: string
-    error: boolean
-}
+// export interface IInvoicesFiltersQueryApi {
+//     supplierId: string
+//     dateFrom: string
+//     dateTo: string
+//     paymentDateFrom: string
+//     paymentDateTo: string
+//     error: boolean
+// }
+
 export interface ICommonInvoiceProps{
+    invoiceId: string
+    visible: boolean
     divId: string
     closeInvoiceData: () => void
     scroll: number

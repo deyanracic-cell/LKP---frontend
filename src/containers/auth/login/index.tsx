@@ -1,4 +1,3 @@
-import { useDispatch } from 'react-redux'
 import { shallowEqual, useSelector } from 'react-redux'
 import { selectUserState } from 'selectors/layout'
 import './styles.css';
@@ -7,12 +6,13 @@ import { authActions } from 'redux/actions'
 import {CheckLoginForm} from 'components/auth/checkLogin/checkLoginForm'
 import { useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useAppDispatch } from 'redux/store';
 
 
 export default function LoginContainer() {
     const userState = useSelector(selectUserState, shallowEqual)
     const navigate= useNavigate()
-    const dispatch = useDispatch();
+    const dispatch = useAppDispatch();
     const checkLogin=useCallback((payload: ICheckLogin)=>{
         dispatch(authActions.checkLogin({login: payload.login, navigate: navigate} as ICheckLogin))
     },[dispatch, navigate])

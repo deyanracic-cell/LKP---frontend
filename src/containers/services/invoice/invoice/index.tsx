@@ -1,13 +1,14 @@
 import { getScrollPaginationTable } from "modules/utils";
 import React, { Fragment, useCallback, useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { invoicesActions } from "redux/actions/invoices";
 import { IRootState } from "redux/reducers/state";
+import { useAppDispatch } from "redux/store";
 import { InvoiceCommonContainer } from "./common";
 
 export const InvoiceDataContainer: React.FC = () => {
   const stateInvoices = useSelector((state: IRootState) => state.invoices);
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const [scroll, setScroll] = useState(0);
 
   const closeInvoiceData = useCallback(() => {
@@ -27,16 +28,14 @@ export const InvoiceDataContainer: React.FC = () => {
       if (yScroll) setScroll(yScroll);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    stateInvoices.showInvoiceData,
-    stateInvoices.invoiceData,
-    stateInvoices.collapseRegisters,
-  ]);
+  }, [stateInvoices.showInvoiceData, stateInvoices.collapseRegisters]);
 
   return (
     <Fragment>
       {stateInvoices.showInvoiceData && (
         <InvoiceCommonContainer
+          visible={stateInvoices.showInvoiceData}
+          invoiceId={stateInvoices.selectedRowInvoicesKey}
           divId={divId}
           closeInvoiceData={closeInvoiceData}
           scroll={scroll}

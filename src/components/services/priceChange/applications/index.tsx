@@ -1,8 +1,9 @@
 import React from "react";
 import { Table } from "antd";
 import { noWrapTitle } from "modules/utils";
-import { IApplications, IApplicationsProps } from "types";
+import { IApplicationsProps } from "types";
 import "./style.css";
+import { IApplications } from "api/priceChange/types";
 
 export const ApplicationsComponent: React.FC<IApplicationsProps> = (
   props: IApplicationsProps
@@ -22,6 +23,7 @@ export const ApplicationsComponent: React.FC<IApplicationsProps> = (
         dataIndex: "number",
         key: "number",
         align: "left",
+        // ...getColumnSearchProps("number", "по номеру"),
       },
       {
         title: noWrapTitle("Дата применения цены"),

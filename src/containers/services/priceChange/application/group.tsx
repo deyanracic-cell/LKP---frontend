@@ -78,55 +78,58 @@ export const GroupContainer: React.FC<IGroupContainersProps> = (
     setFieldValue(form.getFieldValue("field"));
   }, [form, props]);
 
-  const applyParametersGroup = useCallback(async () => {
-    const values = await form.validateFields();
-    setLoading(true);
-    if (!selectedRowKeys.length) {
-      openNotification(
-        "error",
-        "Ошибка при сохранении заявки",
-        "Нет данных для изменения"
-      );
-      setLoading(false);
-      return false;
-    }
-    const newPrice = {};
-    const changePrice: IChangePriceData[] = [];
-    const changeComment: IChangeData[] = [];
-    data.forEach((record: IGroupData, rowIndex: number) => {
-      if (selectedRowKeys.includes(record.id)) {
-        // const price = form.getFieldValue(nameNewPrice(record.id));
-        if (values.field?.includes("price")) {
-          values.region.forEach((regId: string) => {
-            Object.assign(newPrice, {
-              [props.nameNewPriceCommon(record.id, regId)]: record.price,
-            });
-            changePrice.push({
-              index: rowIndex,
-              value: record.price,
-              regionId: regId,
-              recordId: record.id,
-            });
-          });
+  const applyParametersGroup = useCallback(() => {
+    form
+      .validateFields()
+      .then((values) => {
+        setLoading(true);
+        if (!selectedRowKeys.length) {
+          openNotification(
+            "error",
+            "Ошибка при сохранении заявки",
+            "Нет данных для изменения"
+          );
+          setLoading(false);
+          return false;
         }
-        if (values.field?.includes("comment")) {
-          values.region.forEach((regId: string) => {
-            changeComment.push({
-              index: rowIndex,
-              value: record.comment,
-              regionId: regId,
-            });
-          });
-        }
-      }
-    });
-    props.applicationInputChangePrice(changePrice);
-    props.applicationInputChange("comment", changeComment);
-    props.formApplication.setFieldsValue({
-      ...newPrice,
-    });
-    closeModalGroup();
-    setLoading(false);
+        const newPrice = {};
+        const changePrice: IChangePriceData[] = [];
+        const changeComment: IChangeData[] = [];
+        data.forEach((record: IGroupData, rowIndex: number) => {
+          if (selectedRowKeys.includes(record.id)) {
+            if (values.field?.includes("price")) {
+              values.region.forEach((regId: string) => {
+                Object.assign(newPrice, {
+                  [props.nameNewPriceCommon(record.id, regId)]: record.price,
+                });
+                changePrice.push({
+                  index: rowIndex,
+                  value: record.price,
+                  regionId: regId,
+                  recordId: record.id,
+                });
+              });
+            }
+            if (values.field?.includes("comment")) {
+              values.region.forEach((regId: string) => {
+                changeComment.push({
+                  index: rowIndex,
+                  value: record.comment,
+                  regionId: regId,
+                });
+              });
+            }
+          }
+        });
+        props.changeGroupApplication(changePrice, changeComment);
+        props.formApplication.setFieldsValue({
+          ...newPrice,
+        });
+        closeModalGroup();
+        setLoading(false);
+      })
+
+      .catch((errorInfo) => {});
   }, [closeModalGroup, data, form, props, selectedRowKeys]);
 
   const copyPriceClick = useCallback(
@@ -156,12 +159,16 @@ export const GroupContainer: React.FC<IGroupContainersProps> = (
     formComment.resetFields();
   }, [formComment]);
 
-  const applyParametersComment = useCallback(async () => {
-    const values = await formComment.validateFields();
-    onInputChange("comment", [
-      { index: commentParams.rowIndex, value: values.comment },
-    ]);
-    closeModalComment();
+  const applyParametersComment = useCallback(() => {
+    formComment
+      .validateFields()
+      .then((values) => {
+        onInputChange("comment", [
+          { index: commentParams.rowIndex, value: values.comment },
+        ]);
+        closeModalComment();
+      })
+      .catch((error) => {});
   }, [closeModalComment, commentParams.rowIndex, formComment, onInputChange]);
 
   const openCommentModal = useCallback(
@@ -205,7 +212,6 @@ export const GroupContainer: React.FC<IGroupContainersProps> = (
       });
     }
     onInputChange(copyParams.field, dataChg);
-    // setSelectedRowKeys(selectedCopyRowKeys);
     closeModalGroupCopy();
   }, [
     closeModalGroupCopy,

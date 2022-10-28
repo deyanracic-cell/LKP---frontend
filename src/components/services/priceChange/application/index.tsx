@@ -44,10 +44,12 @@ import {
 } from "containers/main/excel";
 import { ModalDraggable } from "containers/main/draggableModal";
 import { AttachmentsContainer } from "containers/services/priceChange/application/attachments";
+import { priceChangeApi } from "api/priceChange/api";
 
 export const ApplicationComponent: React.FC<IApplicationProps> = (
   props: IApplicationProps
 ) => {
+  const { data: directions } = priceChangeApi.endpoints.getDirections.useQuery();
   function getColumns() {
     const commonColumns = [
       {
@@ -151,7 +153,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
           layout="inline"
           size="small"
           initialValues={{
-            direction: props.directions[0]?.value,
+            direction: directions ? directions[0].value : '',
           }}
         >
           <Row style={{ width: "100%" }}>
@@ -162,7 +164,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                 // labelCol={{ span: 7 }}
                 rules={[{ required: true, message: "" }]}
               >
-                <Radio.Group options={props.directions} optionType="button" />
+                <Radio.Group options={directions} optionType="button" />
               </Form.Item>
             </Col>
             <Col>
@@ -175,7 +177,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                   { required: true, message: "" },
                   ({ getFieldValue }) => ({
                     validator(_, value) {
-                      if (value < moment().startOf("day")) {
+                      if (moment().isSameOrAfter(value, 'day' )) {
                         return Promise.reject(
                           new Error("Выберите дату применения больше текущей")
                         );
@@ -190,7 +192,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                   size="small"
                   locale={locale}
                   disabledDate={(currentDate: Moment) => {
-                    return currentDate < moment().startOf("day");
+                    return moment().isSameOrAfter(currentDate, 'day' );
                   }}
                 />
               </Form.Item>

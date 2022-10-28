@@ -1,15 +1,15 @@
+import { priceChangeApi } from "api/priceChange/api";
 import { HeaderPriceChangeComponent } from "components/services/priceChange/header";
 import { downloadExcel } from "containers/main/excel";
-import { useFetch } from "hooks";
-import { checkFetchResponse, openNotification } from "modules/common";
-import { EXCEL_PRICE_DOWNLOAD } from "modules/endpoints";
-import { useCallback, useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { openNotification } from "modules/common";
+import { useCallback } from "react";
+import { useSelector } from "react-redux";
 import { priceChangeActions } from "redux/actions";
 import { IRootState } from "redux/reducers/state";
+import { useAppDispatch } from "redux/store";
 
 export const HeaderPriceChangeContainer: React.FC = () => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const instruction = useSelector(
     (state: IRootState) => state.common.instruction.priceChange
   );
@@ -19,30 +19,35 @@ export const HeaderPriceChangeContainer: React.FC = () => {
   const priceChangeState = useSelector(
     (state: IRootState) => state.priceChange
   );
-  const [excelFetch, setExcelFetch] = useState(false);
 
-  const {
-    response: excelPriceDownloadResponse,
-    performFetch: excelPriceDownloadPerformFetch,
-  } = useFetch(EXCEL_PRICE_DOWNLOAD);
+  const [excelPriceDownloadPerformFetch] =
+    priceChangeApi.endpoints.getExcelWaresGroup.useLazyQuery();
 
   const handleClickExcel = useCallback(
-    (event: any) => {
-      if (!priceChangeState.waresGroup) {
-        openNotification("error", "Ошибка", "Выберите прайс-лист");
-        return false;
-      }
-      dispatch(priceChangeActions.loading(true));
-      setExcelFetch(true)
-      excelPriceDownloadPerformFetch({
-        parameters: {
+    async (event: any) => {
+      try {
+        if (!priceChangeState.waresGroup) {
+          openNotification("error", "Ошибка", "Выберите прайс-лист");
+          return false;
+        }
+        dispatch(priceChangeActions.loading(true));
+        const response = await excelPriceDownloadPerformFetch({
           supplierId: currentSupplier.id,
           waresGroup: priceChangeState.waresGroup?.id,
-        },
-      });
+        }).unwrap();
+
+        downloadExcel(
+          response.data,
+          `ПрайсЛист(${priceChangeState.waresGroup?.value})_${currentSupplier.value}.xlsx`,
+          () => dispatch(priceChangeActions.loading(false))
+        );
+      } finally {
+        dispatch(priceChangeActions.loading(false));
+      }
     },
     [
       currentSupplier.id,
+      currentSupplier.value,
       dispatch,
       excelPriceDownloadPerformFetch,
       priceChangeState.waresGroup,
@@ -71,28 +76,6 @@ export const HeaderPriceChangeContainer: React.FC = () => {
     dispatch(priceChangeActions.reLoadApplications(true));
     dispatch(priceChangeActions.reLoadWaresgroups(true));
   }, [dispatch]);
-
-
-  useEffect(() => {
-    const checkResult = checkFetchResponse(excelPriceDownloadResponse);
-    if (checkResult.loading) return;
-    if (checkResult.error) {
-      dispatch(priceChangeActions.loading(false));
-      openNotification("error", "Ошибка", checkResult.message);
-      setExcelFetch(false)
-      return;
-    }
-    if (checkResult.data === undefined || !excelFetch) return;
-    
-    downloadExcel(
-      checkResult.data,
-      `ПрайсЛист(${priceChangeState.waresGroup?.value})_${currentSupplier.value}.xlsx`,
-      () => dispatch(priceChangeActions.loading(false))
-    );
-    setExcelFetch(false)
-    
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [excelPriceDownloadResponse]);
 
   return (
     <HeaderPriceChangeComponent

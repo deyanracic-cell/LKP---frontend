@@ -1,21 +1,21 @@
 import { Modal } from "antd";
 import { getScrollPaginationTable } from "modules/utils";
 import React, { useCallback, useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { invoicesActions } from "redux/actions/invoices";
 import { IRootState } from "redux/reducers/state";
+import { useAppDispatch } from "redux/store";
 import { InvoiceCommonContainer } from "./common";
 import "./styles.css";
 
 export const InvoiceDataModalContainer: React.FC = () => {
   const stateInvoices = useSelector((state: IRootState) => state.invoices);
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const [scroll, setScroll] = useState(0);
   const divId = "modal-invoice-data";
 
   const closeInvoiceData = useCallback(() => {
     dispatch(invoicesActions.showModalInvoiceData(false));
-    dispatch(invoicesActions.loadInvoiceData(null));
   }, [dispatch]);
 
   useEffect(() => {
@@ -31,7 +31,7 @@ export const InvoiceDataModalContainer: React.FC = () => {
       }, 500);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [stateInvoices.showModalInvoiceData, stateInvoices.invoiceData]);
+  }, [stateInvoices.showModalInvoiceData]);
 
   return (
     <Modal
@@ -47,6 +47,8 @@ export const InvoiceDataModalContainer: React.FC = () => {
       destroyOnClose={true}
     >
       <InvoiceCommonContainer
+        visible={stateInvoices.showModalInvoiceData}
+        invoiceId={stateInvoices.selectedRowInvoicesKey}
         divId={divId}
         closeInvoiceData={closeInvoiceData}
         scroll={scroll}

@@ -80,7 +80,7 @@ export const downloadBlobFile = (
 };
 
 export const downloadExcel = (
-  data: string,
+  data: string | undefined,
   linkDownload: string,
   funcAfter?: () => void
 ) => {

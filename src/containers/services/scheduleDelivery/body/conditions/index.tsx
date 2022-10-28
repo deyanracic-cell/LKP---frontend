@@ -1,35 +1,31 @@
 import { Fragment, useCallback, useEffect, useState } from "react";
-import {
-  IValue,
-  IScheduleTableConditionsContent,
-  ITableScheduleCondContainerProps,
-  ITableScheduleConditionsFilters,
-} from "types";
+import { IValue, ITableScheduleCondContainerProps } from "types";
 import { TableScheduleConditions } from "components/services/scheduleDelivery/body/conditions";
-import { checkFetchResponse, openNotification } from "modules/common";
-import { SCHEDULE_CONDITIONS_TABLE } from "modules/endpoints";
-import { useFetch } from "hooks";
 import { getScrollPaginationTable } from "modules/utils";
 import { IRootState } from "redux/reducers/state";
-import { useSelector, useDispatch } from "react-redux";
+import { useSelector } from "react-redux";
 import { scheduleDeliveryActions } from "redux/actions";
 import Space from "antd/lib/space";
 import { Button, Tooltip } from "antd";
 import { COLOR_GREEN_BUTTON } from "const/constants";
 import { EditOutlined } from "@ant-design/icons";
 import { ReactComponent as CanselIcon } from "icons/cancel.svg";
+import { scheduleDeliveryApi } from "api/scheduleDelivery/api";
+import {
+  IScheduleTableConditionsContent,
+  ITableScheduleConditionsFilters,
+} from "api/scheduleDelivery/types";
+import { useAppDispatch } from "redux/store";
 
 export const TableScheduleConditionsContainer: React.FC<
   ITableScheduleCondContainerProps
 > = (props) => {
-  const dispatch = useDispatch();
-  const [tableConditionsContent, setTableConditionsContent] = useState(
-    [] as IScheduleTableConditionsContent[]
-  );
-  const [loadingConditions, setLoadingConditions] = useState(false);
+  const dispatch = useAppDispatch();
   const [scroll, setScroll] = useState(0);
   const stateCommon = useSelector((state: IRootState) => state.common);
-  const [tableConditionsFilters, setTableConditionsFilters] = useState({
+  const stateSchedule = useSelector((state: IRootState) => state.schedule);
+  const user = useSelector((state: IRootState) => state.user);
+  const defaultFilters = {
     format: null,
     region: null,
     city: null,
@@ -37,7 +33,7 @@ export const TableScheduleConditionsContainer: React.FC<
     waresGroup: null,
     producer: null,
     sending: null,
-  } as ITableScheduleConditionsFilters);
+  } as ITableScheduleConditionsFilters;
 
   const [tableConditionsFiltersValue, setTableConditionsFiltersValue] =
     useState(null as null | ITableScheduleConditionsFilters);
@@ -92,27 +88,30 @@ export const TableScheduleConditionsContainer: React.FC<
   ];
 
   const {
-    response: scheduleConditionsResponse,
-    performFetch: scheduleConditionsPerformFetch,
-  } = useFetch(SCHEDULE_CONDITIONS_TABLE);
-
-  useEffect(() => {
-    refreshTableScheduleConditions();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [props.user.currentSupplier.id, stateCommon.checkStores]);
+    data: tableConditionsContent,
+    refetch: refreshTableScheduleConditions,
+    isFetching: loadingConditions,
+  } = scheduleDeliveryApi.endpoints.getSheduleCondition.useQuery({
+    login: user.login,
+    supplierCode: user.currentSupplier.id,
+    stores:
+      stateCommon.checkStores.length !== stateCommon.availableStores.length
+        ? stateCommon.checkStores.map((param: IValue) => param.id).join(",")
+        : "None",
+  });
 
   useEffect(() => {
     setTableConditionsFiltersValue(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [props.user.currentSupplier.id]);
+  }, [user.currentSupplier.id]);
 
   useEffect(() => {
-    if (props.stateSchedule.reloadConditions) {
+    if (stateSchedule.reloadConditions) {
       refreshTableScheduleConditions();
       dispatch(scheduleDeliveryActions.setReloadConditions(false));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [props.stateSchedule.reloadConditions]);
+  }, [stateSchedule.reloadConditions]);
 
   useEffect(() => {
     const scroll = getScrollPaginationTable(
@@ -124,48 +123,6 @@ export const TableScheduleConditionsContainer: React.FC<
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tableConditionsContent]);
-
-  const refreshTableScheduleConditions = useCallback(() => {
-    if (
-      props.user.currentSupplier.id !== "" &&
-      stateCommon.checkStores.length > 0
-    ) {
-      setLoadingConditions(true);
-      const checkStores =
-        stateCommon.checkStores.length !== stateCommon.availableStores.length
-          ? stateCommon.checkStores.map((param: IValue) => param.id).join(",")
-          : "None";
-      scheduleConditionsPerformFetch({
-        parameters: {
-          login: props.user.login,
-          supplierCode: props.user.currentSupplier.id,
-          stores: checkStores,
-        },
-      });
-    }
-  }, [
-    props.user.currentSupplier.id,
-    props.user.login,
-    scheduleConditionsPerformFetch,
-    stateCommon.availableStores.length,
-    stateCommon.checkStores,
-  ]);
-
-  useEffect(() => {
-    const checkResult = checkFetchResponse(scheduleConditionsResponse);
-    if (checkResult.loading) return;
-    if (checkResult.error) {
-      setLoadingConditions(false);
-      openNotification("error", "Ошибка", checkResult.message);
-      return;
-    }
-    if (checkResult.data === undefined) return;
-    const content = props.getTableConditionsContent(checkResult.data);
-    setTableConditionsContent(content.data);
-    setTableConditionsFilters(content.filter);
-    setLoadingConditions(false);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [scheduleConditionsResponse]);
 
   const onTableChange = (pagination: any, filters: any) => {
     setTableConditionsFiltersValue({
@@ -186,12 +143,12 @@ export const TableScheduleConditionsContainer: React.FC<
   return (
     <TableScheduleConditions
       id={"schedule-conditions-table"}
-      tableContent={tableConditionsContent}
+      tableContent={tableConditionsContent ? tableConditionsContent.data : []}
       loading={loadingConditions}
-      // editScheduleDelivery={props.editScheduleDelivery}
-      // cancelScheduleDelivery={props.cancelScheduleDelivery}
       scroll={scroll}
-      tableConditionsFilters={tableConditionsFilters}
+      tableConditionsFilters={
+        tableConditionsContent ? tableConditionsContent.filter : defaultFilters
+      }
       tableConditionsFiltersValue={tableConditionsFiltersValue}
       onTableChange={onTableChange}
       columnsAdd={columnsAdd}

@@ -1,56 +1,70 @@
-import React from 'react'
-import { Button, Card } from 'antd'
-import './styles.css'
-import { IApplicationsInfoFormProps } from 'types'
-import { NavLink } from 'react-router-dom'
+import React from "react";
+import { Button, Card } from "antd";
+import "./styles.css";
+import { IApplicationsInfoFormProps } from "types";
+import { NavLink } from "react-router-dom";
+import { authorizedServices, Services } from "base/router";
+import { scheduleDeliveryApi } from "api/scheduleDelivery/api";
 
+export const ApplicationsInfoForm: React.FC<IApplicationsInfoFormProps> = (
+  props
+) => {
+  let authServices = authorizedServices(props.user.roles);
+  const { data: applicationsInfo, isFetching: loading } =
+    scheduleDeliveryApi.endpoints.getApplicationsInfo.useQuery(
+      props.user.currentSupplier.id
+    );
+  return (
+    <Card
+      size="small"
+      type="inner"
+      loading={loading}
+      className="schedule-applications-info"
+    >
+      <div className="div-heading">
+        <div className="div-heading-name">{`ГРАФИК ПОСТАВКИ`}</div>
+        <p>{`Заявки на изменение условий`}</p>
+      </div>
+      <table cellPadding={5} width={"100%"}>
+        <thead>
+          <tr>
+            <td>Заявок создано</td>
+            <td className="td-value">
+              {applicationsInfo?.data.creating
+                ? applicationsInfo?.data.creating
+                : "--"}
+            </td>
+          </tr>
+          <tr>
+            <td>На согласовании у меня (всего)</td>
+            <td className="td-value">
+              {applicationsInfo?.data.toBeAgreed
+                ? applicationsInfo?.data.toBeAgreedSupplier +
+                  applicationsInfo?.data.toBeAgreed
+                : "--"}
+            </td>
+          </tr>
+          <tr>
+            <td>Просрочено</td>
+            <td className="td-value">
+              {applicationsInfo?.data.overdue
+                ? applicationsInfo?.data.overdue
+                : "--"}
+            </td>
+          </tr>
+        </thead>
+      </table>
+      {authServices.has(Services.scheduleDelivery) ? (
+        <NavLink to={authServices.get(Services.scheduleDelivery).path}>
+          <Button className="button-detail" type="primary" size="small" block>
+            Подробнее
+          </Button>
+        </NavLink>
+      ) : (
+        ""
+      )}
+    </Card>
+  );
+};
 
-export const ApplicationsInfoForm: React.FC<IApplicationsInfoFormProps> = (props) => {
-    return (
-        <Card
-            size="small"
-            type="inner"
-            loading={props.loading}
-            className="schedule-applications-info"
-        >
-            <div className="div-heading">
-                <div className="div-heading-name">{`ГРАФИК ПОСТАВКИ`}</div>
-                <p>{`Заявки на изменение условий`}</p>
-            </div>
-            <table cellPadding={5} width={'100%'}>
-                <thead>
-                    <tr>
-                        <td>Заявок создано</td>
-                        <td className="td-value">
-                            {props.applicationsInfo.creating}
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>На согласовании у меня (всего)</td>
-                        <td className="td-value">
-                            {props.applicationsInfo.toBeAgreedSupplier} ({props.applicationsInfo.toBeAgreed})
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>Просрочено</td>
-                        <td className="td-value">
-                            {props.applicationsInfo.overdue}
-                        </td>
-                    </tr>
-                </thead>
-            </table>
-            <NavLink to={props.path}>
-                <Button
-                    className="button-detail"
-                    type="primary"
-                    size="small"
-                    block
-                >
-                    Подробнее
-                </Button>
-            </NavLink> 
-        </Card>
-    )
-}
-
-export default ApplicationsInfoForm
+export default ApplicationsInfoForm;

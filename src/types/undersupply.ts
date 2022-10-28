@@ -1,482 +1,474 @@
-import React, { Dispatch, SetStateAction } from 'react'
-import { FormInstance } from 'antd'
-import { Breakpoint } from 'antd/lib/_util/responsiveObserve'
-import { ISupplier, IUser, IValue } from 'types'
-import { ICommon, IOptions } from './common'
+import React, { Dispatch, SetStateAction } from "react";
+import { FormInstance } from "antd";
+import { Breakpoint } from "antd/lib/_util/responsiveObserve";
+import { ISupplier, IUser, IValue } from "types";
+import { ICommon, IOptions } from "./common";
+import {
+  BatchParametersRequest,
+  IUndersupplyTableItem,
+  PenaltyRegistryResponse,
+  UndersupplyReportResponse,
+} from "api/undersupply/types";
 
 export interface IUndersupply {
-    status: StatusType
-    period: PeriodType
-    tableContent: IUndersupplyTableContent
-    reasons: ReasonsType
-    loading: boolean
+  status: StatusType;
+  period: PeriodType;
+  // tableContent: IUndersupplyTableContent
+  // reasons: ReasonsType
+  loading: boolean;
 }
 
 export type DateType = {
-    moment: any
-    dateString: string
-}
+  moment: any;
+  dateString: string;
+};
 
 export type PeriodType = {
-    startDate: DateType
-    endDate: DateType
-}
+  startDate: DateType;
+  endDate: DateType;
+};
 
 export type UndersupplyTableContentParametersType = {
-    supplierCode: string
-    orderStatus: string
-    startDate: string
-    endDate: string
-    offset?: string | null
-    limit?: string | null
-    sort?: string | null
-    stores?: string | null
-    producers?: string | null
-    // status?: string | null
-    orderNumber?: string | null
-    ttnNumber?: string | null
-    code?: string | null
-    name?: string | null
-}
+  supplierCode: string;
+  orderStatus: string;
+  startDate: string;
+  endDate: string;
+  offset?: string | null;
+  limit?: string | null;
+  sort?: string | null;
+  stores?: string | null;
+  producers?: string | null;
+  // status?: string | null
+  orderNumber?: string | null;
+  ttnNumber?: string | null;
+  code?: string | null;
+  name?: string | null;
+};
 
-export type IUndersupplyTableItem = {
-    key: string
-    orderDate: string
-    orderNumber: string
-    store: string
-    ttnNumber: string
-    receiptDatePlan: string
-    receiptDateFact: string
-    name: string
-    code: string
-    producer: string
-    quantity: number
-    sum: number
-}
-export interface IUndersupplyTableContent {
-    totalCount: number
-    orders: IUndersupplyTableItem[]
-}
-export interface IUndersupplyTableItemApi {
-    store: IValue
-    receiptDate: string
-    supplierOrder: IValue
-    nomenclature: IValue
-    producer: IValue
-    quantity: number
-    sum: number
-    reason: string
-    managerСomment: string
-    numberTtn: string
-    documentDate: string
-    barcode: string
-}
+// export type IUndersupplyTableItem = {
+//     key: string
+//     orderDate: string
+//     orderNumber: string
+//     store: string
+//     ttnNumber: string
+//     receiptDatePlan: string
+//     receiptDateFact: string
+//     name: string
+//     code: string
+//     producer: string
+//     quantity: number
+//     sum: number
+// }
+// export interface IUndersupplyTableContent {
+//     totalCount: number
+//     orders: IUndersupplyTableItem[]
+// }
+// export interface IUndersupplyTableItemApi {
+//     store: IValue
+//     receiptDate: string
+//     supplierOrder: IValue
+//     nomenclature: IValue
+//     producer: IValue
+//     quantity: number
+//     sum: number
+//     reason: string
+//     managerСomment: string
+//     numberTtn: string
+//     documentDate: string
+//     barcode: string
+// }
 
-export interface IUndersupplyTableContentApi {
-    totalCount: number
-    orders: IUndersupplyTableItemApi[]
-}
+// export interface IUndersupplyTableContentApi {
+//     totalCount: number
+//     orders: IUndersupplyTableItemApi[]
+// }
 
-export type ReasonsType = {
-    id: string
-    value: string
-}[]
+// export type ReasonsType = {
+//     id: string
+//     value: string
+// }[]
 
 export type StatusType = {
-    id: string
-    value: string
-}
+  id: string;
+  value: string;
+};
 
 export type OrderStatusChangeType = {
-    feature: string
-    supplierCode: string
-    orderNumber: string
-    orderDate: string
-    storeCode: string
-    productCode: string
-    receiptDate: string
-    currentOrderStatus: string
-    periodStart: string
-    periodEnd: string
-    orderStatus: string
-    reasonCode: string
-    comment: string
-}
+  feature: string;
+  supplierCode: string;
+  orderNumber: string;
+  orderDate: string;
+  storeCode: string;
+  productCode: string;
+  receiptDate: string;
+  currentOrderStatus: string;
+  periodStart: string;
+  periodEnd: string;
+  orderStatus: string;
+  reasonCode: string;
+  comment: string;
+};
 
 export type TableContentActionType = {
-    type: string
-    payload: UndersupplyTableContentParametersType
-}
+  type: string;
+  payload: UndersupplyTableContentParametersType;
+};
 
 export type SetStatusActionType = {
-    type: string
-    payload: IValue
-}
+  type: string;
+  payload: IValue;
+};
 
 export type SetPeriodActionType = {
-    type: string
-    payload: PeriodType
-}
+  type: string;
+  payload: PeriodType;
+};
 
 export type TableSupplierFormPropsType = {
-    tableContent: IUndersupplyTableContent
-    actionComposition: string[]
-    handleActionOnClick: (row: IUndersupplyTableItem, type: string) => void
-    totalPages: number
-    handleChange: (pagination: any, filters: any, sorter: any) => void
-    pageSize: number
-    setPageSize: (pageSize: number) => void
-    sortInfo: null | any
-    scroll: number
-    currentPage: number
-    filteredValue: null | IUndersupplyTableFilters
-    stores: IValue[]
-    availableProducers: IOptions[]
-}
+  tableContent: IUndersupplyTableItem[];
+  loading: boolean;
+  actionComposition: string[];
+  handleActionOnClick: (row: IUndersupplyTableItem, type: string) => void;
+  totalPages: number;
+  handleChange: (pagination: any, filters: any, sorter: any) => void;
+  pageSize: number;
+  setPageSize: (pageSize: number) => void;
+  sortInfo: null | any;
+  scroll: number;
+  currentPage: number;
+  filteredValue: null | IUndersupplyTableFilters;
+  stores: IValue[];
+  availableProducers: IOptions[];
+};
 
 export type UserActionContainerPropsType = {
-    actionVisible: boolean
-    batchParameters: IValue[]
-    setActionVisible: (visible: boolean) => void
-    rowProps: IUndersupplyTableItem
-    handleUserAction: (
-        batchParameter: string,
-        reason: string,
-        comment: string
-    ) => void
-    actionType: string
-}
+  actionVisible: boolean;
+  // batchParameters: IValue[]
+  setActionVisible: (visible: boolean) => void;
+  rowProps: IUndersupplyTableItem;
+  handleUserAction: (
+    batchParameter: string,
+    reason: string,
+    comment: string
+  ) => void;
+  actionType: string;
+  batchParametersRequest: BatchParametersRequest;
+};
 
 export type UserActionFormPropsType = {
-    actionVisible: boolean
-    actionType: string
-    batchParameters: IValue[]
-    reasons: IValue[]
-    reasonId: string
-    setReasonValue: (value: string) => void
-    commentValue: string
-    setCommentValue: (value: string) => void
-    batchParameterValue: string
-    setBatchParameterValue: (value: string) => void
-    clearLocalState: () => void
-    handleButtonClick: (
-        event:
-            | React.FormEvent<HTMLSelectElement>
-            | React.MouseEvent<HTMLElement, MouseEvent>
-    ) => void
+  actionVisible: boolean;
+  actionType: string;
+  // batchParameters: IValue[]
+  // reasons: IValue[]
+  reasonId: string;
+  setReasonValue: (value: string) => void;
+  commentValue: string;
+  setCommentValue: (value: string) => void;
+  batchParameterValue: string;
+  setBatchParameterValue: (value: string) => void;
+  clearLocalState: () => void;
+  handleButtonClick: (
+    event:
+      | React.FormEvent<HTMLSelectElement>
+      | React.MouseEvent<HTMLElement, MouseEvent>
+  ) => void;
+  batchParametersRequest: BatchParametersRequest;
+};
+
+export interface ISelectBatchParametersPropsType {
+  batchParameterValue: string;
+  batchParametersRequest: BatchParametersRequest;
+  setBatchParameterValue: (value: string) => void;
+}
+
+export interface ISelectReasonsPropsType {
+  reasonId: string;
+  setReasonValue: (value: string) => void;
 }
 
 export type ParametersTableSupplierContainerPropsType = {
-    parametersVisible: boolean
-    setParametersVisible: (visible: boolean) => void
-    status: StatusType
-    period: PeriodType
-}
+  parametersVisible: boolean;
+  setParametersVisible: (visible: boolean) => void;
+  status: StatusType;
+  period: PeriodType;
+};
 
 export type ParametersPenaltyRegistryContainerPropsType = {
-    parametersVisible: boolean
-    setParametersVisible: (visible: boolean) => void
-    period: PeriodType
-    setPeriod: (period: PeriodType) => void
-}
+  parametersVisible: boolean;
+  setParametersVisible: (visible: boolean) => void;
+  period: PeriodType;
+  setPeriod: (period: PeriodType) => void;
+};
 
 export type PageHeaderTableSupplierContainerPropsType = {
-    setParametersVisible: (visible: boolean) => void
-    refreshTableContent: () => void
-    currentSupplier: ISupplier
-    status: StatusType
-    period: PeriodType
-    user: IUser
-    instruction: string | null
-}
+  setParametersVisible: (visible: boolean) => void;
+  refreshTableContent: () => void;
+  currentSupplier: ISupplier;
+  status: StatusType;
+  period: PeriodType;
+  user: IUser;
+  instruction: string | null;
+};
 
 export type PageHeaderPenaltyRegistryPropsType = {
-    setParametersVisible: (visible: boolean) => void
-    refreshTableContent: () => void
-    user: IUser
-    instruction: string | null
-}
+  setParametersVisible: (visible: boolean) => void;
+  refreshTableContent: () => void;
+  user: IUser;
+  instruction: string | null;
+};
 
 export type PageHeaderTableSupplierFormPropsType = {
-    setParametersVisible: (visible: boolean) => void
-    refreshTableContent: () => void
-    handleClickExcel: (e: any) => void
-    beforeUpload: any
-    uploadExcel: any
-    onChangeUpload: (info: any) => void
-    excelMimeTypes: string[]
-    excelSubMenuDisabled: boolean
-    user: IUser
-    instruction: string |null
-}
+  setParametersVisible: (visible: boolean) => void;
+  refreshTableContent: () => void;
+  handleClickExcel: (e: any) => void;
+  beforeUpload: any;
+  uploadExcel: any;
+  onChangeUpload: (info: any) => void;
+  excelMimeTypes: string[];
+  excelSubMenuDisabled: boolean;
+  user: IUser;
+  instruction: string | null;
+};
 
 export type PageHeaderReportSupplierFormPropsType = {
-    refreshTableContent: () => void
-    datePickerOnChangeHandler: (date: any, dateString: string[]) => void
-    setParametersVisible: (visible: boolean) => void
-    startDate: DateType
-    endDate: DateType
-    instruction: string |null
-}
+  refreshTableContent: () => void;
+  datePickerOnChangeHandler: (date: any, dateString: string[]) => void;
+  setParametersVisible: (visible: boolean) => void;
+  startDate: DateType;
+  endDate: DateType;
+  instruction: string | null;
+};
 
 export type ActionsColumnsType = {
-    key: string
-    responsive: Breakpoint[]
-    align: string
-    render: (row: IUndersupplyTableItem) => JSX.Element
-}
+  key: string;
+  responsive: Breakpoint[];
+  align: string;
+  render: (row: IUndersupplyTableItem) => JSX.Element;
+};
 
 export type ParametersTableSupplierFormPropsType = {
-    form: FormInstance<any>
-    parametersVisible: boolean
-    setParametersVisible: (visible: boolean) => void
-    applyParameters: () => void
-    status: IValue
-    statusList: IValue[]
-    setNewStatus: Dispatch<SetStateAction<IValue>>
-    setDefaultParameters: () => void
-    period: PeriodType
-    datePickerOnChangeHandler: (date: any, dateString: string[]) => void
-}
+  form: FormInstance<any>;
+  parametersVisible: boolean;
+  setParametersVisible: (visible: boolean) => void;
+  applyParameters: () => void;
+  status: IValue;
+  statusList: IValue[];
+  setNewStatus: Dispatch<SetStateAction<IValue>>;
+  setDefaultParameters: () => void;
+  period: PeriodType;
+  datePickerOnChangeHandler: (date: any, dateString: string[]) => void;
+};
 
 export type MenuPenaltyRegistryContainerPropsType = {
-    period: PeriodType
-    setPeriod: Dispatch<SetStateAction<PeriodType>>
-}
+  period: PeriodType;
+  setPeriod: Dispatch<SetStateAction<PeriodType>>;
+};
 
 export type PenaltyRegistryFormPropsType = {
-    onConfirmHandler: (
-        e: React.MouseEvent<HTMLElement> | undefined,
-        record: PenaltyRegistrySupplierTableContentType
-    ) => void
-    tableContent: PenaltyRegistrySupplierTableContentType[]
-    handleSearch: (
-        selectedKeys: string[],
-        confirm: () => void,
-        dataIndex: string
-    ) => void
-    handleReset: (clearFilters: () => void) => void
-    form: FormInstance<any>
-    isEditing: (record: PenaltyRegistrySupplierTableContentType) => void
-    supplierSolutionOnChangeHandler: (
-        value: string,
-        record: PenaltyRegistrySupplierTableContentType
-    ) => void
-    supplierSolutionOnClear: (
-        record: PenaltyRegistrySupplierTableContentType
-    ) => void
-    penaltyRegistryVisible: boolean
-    onCloseHandler: () => void
-    paymentOptions: TypePaymentOptions[]
-    period: PeriodType
-    setPeriod: Dispatch<SetStateAction<PeriodType>>
-    loading: boolean
-    pageSize: number
-    setPageSize: (pageSize: number) => void
-    downloadFileClick: (segment: string, date: string) => void
-    managerSolutionsFilter: string[]
-}
+  onConfirmHandler: (
+    e: React.MouseEvent<HTMLElement> | undefined,
+    record: PenaltyRegistryResponse
+  ) => void;
+  tableContent: PenaltyRegistryResponse[];
+  // handleSearch: (
+  //     selectedKeys: string[],
+  //     confirm: () => void,
+  //     dataIndex: string
+  // ) => void
+  // handleReset: (clearFilters: () => void) => void
+  form: FormInstance<any>;
+  isEditing: (record: PenaltyRegistryResponse) => void;
+  supplierSolutionOnChangeHandler: (
+    value: string,
+    record: PenaltyRegistryResponse
+  ) => void;
+  supplierSolutionOnClear: (record: PenaltyRegistryResponse) => void;
+  penaltyRegistryVisible: boolean;
+  onCloseHandler: () => void;
+  period: PeriodType;
+  setPeriod: Dispatch<SetStateAction<PeriodType>>;
+  loading: boolean;
+  pageSize: number;
+  setPageSize: (pageSize: number) => void;
+  downloadFileClick: (segment: string, date: string) => void;
+  managerSolutionsFilter: string[];
+  paymentOptions: IValue[] | undefined;
+  paymentOptionsLoading: boolean;
+};
 
 export type ParametersPenaltyRegistryFormPropsType = {
-    form: FormInstance<any>
-    parametersVisible: boolean
-    setParametersVisible: (visible: boolean) => void
-    applyParameters: () => void
-    setDefaultParameters: () => void
-    period: PeriodType
-    datePickerOnChangeHandler: (date: any, dateString: string[]) => void
-}
+  form: FormInstance<any>;
+  parametersVisible: boolean;
+  setParametersVisible: (visible: boolean) => void;
+  applyParameters: () => void;
+  setDefaultParameters: () => void;
+  period: PeriodType;
+  datePickerOnChangeHandler: (date: any, dateString: string[]) => void;
+};
 
 export type UploadCustomRequestType = {
-    onProgress: (event: { percent: number }) => void
-    onError: (event: Error, body?: Object) => void
-    onSuccess: (body: Object) => void
-    data: object
-    filename: string
-    file: any
-    withCredentials: boolean
-    action: string
-    headers: object
-}
+  onProgress: (event: { percent: number }) => void;
+  onError: (event: Error, body?: Object) => void;
+  onSuccess: (body: Object) => void;
+  data: object;
+  filename: string;
+  file: any;
+  withCredentials: boolean;
+  action: string;
+  headers: object;
+};
 
 export interface IEditableCellProps extends React.HTMLAttributes<HTMLElement> {
-    editing: boolean
-    dataIndex: string
-    title: any
-    inputType: 'text'
-    record: PenaltyRegistrySupplierTableContentType
-    index: number
-    children: React.ReactNode
+  editing: boolean;
+  dataIndex: string;
+  title: any;
+  inputType: "text";
+  record: PenaltyRegistryResponse;
+  index: number;
+  children: React.ReactNode;
 }
 
 export type PenaltyInfoFormPropsType = {
-    penaltyInfo: {
-        reportingDate: string
-        undersupplyAmount: string
-        fineAmount: string
-        pureServiceLevel: string
-    }
-    loading: boolean
-    user: IUser
-}
-
-export type PenaltyRegistrySupplierTableContentType = {
-    key: string
-    date: string
-    segment: string
-    segmentId: string
-    serviceLevel: number
-    quantity: number
-    sum: number
-    penaltyPercentage: number
-    penaltySum: number
-    managerSolution: string
-    amountToPay: number
-    comment: string
-    supplierSolution: string
-    supplierSolutionId: string
-    isAvailable: boolean
-    attachments: boolean
-}
+  // penaltyInfo: {
+  //     reportingDate: string
+  //     undersupplyAmount: string
+  //     fineAmount: string
+  //     pureServiceLevel: string
+  // }
+  // loading: boolean
+  user: IUser;
+};
 
 export type PenaltyRegistrySupplierTableContentApiType = {
-    supplier: IValue
-    date: string
-    segment: IValue
-    managerSolution: IValue
-    amountToPay: number
-    comment: string
-    supplierSolution: IValue
-    undersupplyQuantity: number
-    undersupplySum: number
-    penaltyAmount: number
-    penaltyPercentage: number
-    pureServiceLevel: number
-    isAvailable: boolean
-    attachments: boolean
-}
+  supplier: IValue;
+  date: string;
+  segment: IValue;
+  managerSolution: IValue;
+  amountToPay: number;
+  comment: string;
+  supplierSolution: IValue;
+  undersupplyQuantity: number;
+  undersupplySum: number;
+  penaltyAmount: number;
+  penaltyPercentage: number;
+  pureServiceLevel: number;
+  isAvailable: boolean;
+  attachments: boolean;
+};
 
-export type BatchParametersApiType = {
-    quantityOfGoods: number
-    quantityOfStores: number
-    quantityOfDocuments: number
-}
-
-export type TypePaymentOptions = {
-    id: string
-    value: string
-}
+// export type BatchParametersApiType = {
+//     quantityOfGoods: number
+//     quantityOfStores: number
+//     quantityOfDocuments: number
+// }
 
 export type UndersupplyInfoFormPropsType = {
-    data: IUndersupplyReportInfo[]
-    gridRef: any
-    onFirstDataRendered: () => void
-}
+  data: UndersupplyReportResponse[];
+  gridRef: any;
+  onFirstDataRendered: () => void;
+};
 
 export interface IUndersupplyTableFilters {
-    store: string[] | null
-    producer: string[] | null
-    // status: string[] | null
-    orderNumber: string | null
-    ttnNumber: string | null
-    code: string | null
-    name: string | null
+  store: string[] | null;
+  producer: string[] | null;
+  // status: string[] | null
+  orderNumber: string | null;
+  ttnNumber: string | null;
+  code: string | null;
+  name: string | null;
 }
 
 export interface IParamsUndersupplyReportFormProps {
-    form: FormInstance<any>
-    parametersVisible: boolean
-    setParametersVisible: (visible: boolean) => void
-    refreshTableContent: () => void
-    setDefaultParameters: () => void
-    // startDate: DateType
-    // endDate: DateType
-    datePickerOnChangeHandler: (date: any, dateString: string[]) => void
-    stateCommon: ICommon
+  form: FormInstance<any>;
+  parametersVisible: boolean;
+  setParametersVisible: (visible: boolean) => void;
+  refreshTableContent: () => void;
+  setDefaultParameters: () => void;
+  // startDate: DateType
+  // endDate: DateType
+  datePickerOnChangeHandler: (date: any, dateString: string[]) => void;
+  stateCommon: ICommon;
 
-    // stateSchedule: IPeriod
-    formatsParamsValue: any
-    setFormatsParamsValue: (value: any) => void
-    citiesParamsValue: any
-    setCitiesParamsValue: (value: any) => void
-    // setCheckStoresValue: (value: any) => void
+  // stateSchedule: IPeriod
+  formatsParamsValue: any;
+  setFormatsParamsValue: (value: any) => void;
+  citiesParamsValue: any;
+  setCitiesParamsValue: (value: any) => void;
+  // setCheckStoresValue: (value: any) => void
 }
 
-export interface IUndersupplyReportInfoApi {
-    store: string
-    item: string
-    quantityOrdered: number
-    sumOrdered: number
-    quantityBrought: number
-    sumBrought: number
-    quantityUnderdelivery: number
-    sumUnderdelivery: number
-    segment: string
-    category: string
-    family: string
-    itemCode: string
-    vendorCode: string
-    producer: string
-    orderNumber: string
-    orderDate: string
-    receiptDate: string
-    documentDate: string
-    numberTtn: string
-    city: string
-    format: string
-    promoType: string
-    promoStartDate: string
-    promoEndDate: string
-    promoStartDatePurchase: string
-    promoEndDatePurchase: string
-    providerUnderdeliveryQuantity: number
-    providerUnderdeliverySum: number
-    customerUnderdeliveryQuantity: number
-    customerUnderdeliverySum: number
-    reasonUnderdelivery: string
-    serviceLevelQuantity: number
-    serviceLevelSum: number
-}
+// export interface IUndersupplyReportInfoApi {
+//     store: string
+//     item: string
+//     quantityOrdered: number
+//     sumOrdered: number
+//     quantityBrought: number
+//     sumBrought: number
+//     quantityUnderdelivery: number
+//     sumUnderdelivery: number
+//     segment: string
+//     category: string
+//     family: string
+//     itemCode: string
+//     vendorCode: string
+//     producer: string
+//     orderNumber: string
+//     orderDate: string
+//     receiptDate: string
+//     documentDate: string
+//     numberTtn: string
+//     city: string
+//     format: string
+//     promoType: string
+//     promoStartDate: string
+//     promoEndDate: string
+//     promoStartDatePurchase: string
+//     promoEndDatePurchase: string
+//     providerUnderdeliveryQuantity: number
+//     providerUnderdeliverySum: number
+//     customerUnderdeliveryQuantity: number
+//     customerUnderdeliverySum: number
+//     reasonUnderdelivery: string
+//     serviceLevelQuantity: number
+//     serviceLevelSum: number
+// }
 
-export interface IUndersupplyReportInfo {
-    store: string
-    item: string
-    quantityOrdered: number
-    sumOrdered: number
-    quantityBrought: number
-    sumBrought: number
-    quantityUnderdelivery: number
-    sumUnderdelivery: number
-    segment: string
-    category: string
-    family: string
-    itemCode: string
-    vendorCode: string
-    producer: string
-    orderNumber: string
-    orderDate: string
-    receiptDate: string
-    documentDate: string
-    numberTtn: string
-    city: string
-    format: string
-    promoType: string
-    promoPeriod: string
-    promoPeriodPurchase: string
-    providerUnderdeliveryQuantity: number
-    providerUnderdeliverySum: number
-    customerUnderdeliveryQuantity: number
-    customerUnderdeliverySum: number
-    reasonUnderdelivery: string
-    serviceLevelQuantity: number
-    serviceLevelSum: number
-}
+// export interface UndersupplyReportResponse {
+//     store: string
+//     item: string
+//     quantityOrdered: number
+//     sumOrdered: number
+//     quantityBrought: number
+//     sumBrought: number
+//     quantityUnderdelivery: number
+//     sumUnderdelivery: number
+//     segment: string
+//     category: string
+//     family: string
+//     itemCode: string
+//     vendorCode: string
+//     producer: string
+//     orderNumber: string
+//     orderDate: string
+//     receiptDate: string
+//     documentDate: string
+//     numberTtn: string
+//     city: string
+//     format: string
+//     promoType: string
+//     promoPeriod: string
+//     promoPeriodPurchase: string
+//     providerUnderdeliveryQuantity: number
+//     providerUnderdeliverySum: number
+//     customerUnderdeliveryQuantity: number
+//     customerUnderdeliverySum: number
+//     reasonUnderdelivery: string
+//     serviceLevelQuantity: number
+//     serviceLevelSum: number
+// }
 
-export type IPenaltyRegistryAttachmentsDownloadApi = {
-    name: string
-    base64: string
-    extension: string
-}
-
-
-
+// export type IPenaltyRegistryAttachmentsDownloadApi = {
+//     name: string
+//     base64: string
+//     extension: string
+// }

@@ -1,0 +1,127 @@
+import moment from "moment";
+import { IInvoiceApi, IInvoicesApi, IInvoicesResponse, IRegisterDataApi, IRegistersTable, IRegisterResponse, IRegisterHeaderApi } from "./types";
+
+const getRowData = (element: IInvoiceApi) => {
+  const data: IInvoicesResponse = {
+    key: element.id,
+    id: element.id,
+    number: element.number,
+    date: moment(element.date, moment.ISO_8601).format("DD.MM.YYYY"),
+    fullDate: element.date,
+    sum: element.sum,
+    vatAmount: element.vatAmount,
+    supplierInvoiceNumber: element.supplierInvoiceNumber,
+    supplierInvoiceDate: moment(
+      element.supplierInvoiceDate,
+      moment.ISO_8601
+    ).format("DD.MM.YYYY"),
+    supplierInvoiceSum: element.supplierInvoiceSum,
+    supplierInvoiceVatAmount: element.supplierInvoiceVatAmount,
+    firm: element.firm,
+    city: element.city,
+    store: element.store,
+    storeFormat: element.storeFormat,
+    storage: element.storage,
+    errors: element.errors,
+    status: element.status,
+    paymentOrders: element.paymentOrders,
+    paymentSuspended: element.paymentSuspended,
+    payer: element.payer,
+    items: element.items,
+    orderNumber: element.orderNumber,
+    orderDate: element.orderDate
+      ? moment(element.orderDate, moment.ISO_8601).format("DD.MM.YYYY")
+      : "",
+  };
+  return data;
+};
+
+export const getInvoicesTable = (data: IInvoicesApi) => {
+  const tableContent: IInvoicesResponse[] = [];
+  data.invoices.forEach((element: IInvoiceApi, index) => {
+    tableContent.push(getRowData(element));
+  });
+  return tableContent;
+};
+
+export const getInvoiceTable = (data: IInvoiceApi) => {
+  const tableContent: IInvoicesResponse = getRowData(data);
+  return tableContent;
+};
+
+
+export const getTableRegisterContent = (element: IRegisterDataApi) => {
+    return {
+      key: element.id,
+      id: element.id,
+      number: element.number,
+      date: moment(element.date, moment.ISO_8601).format("DD.MM.YYYY"),
+      status: element.status,
+      completed: element.completed,
+      numberDocuments: element.numberDocuments,
+      errors: element.errors,
+      dateStart: element.dateStart
+        ? moment(element.dateStart, moment.ISO_8601).format("DD.MM.YYYY")
+        : "",
+      percentReady:
+        Math.round((element.completed / element.numberDocuments) * 100) + "%",
+      editable: element.editable,
+      items: element.items,
+    } as IRegisterResponse;
+  };
+
+export const getTableRegistersHeaderContent = (element: IRegisterDataApi) => {
+    return {
+      key: element.id,
+      id: element.id,
+      number: element.number,
+      date: moment(element.date, moment.ISO_8601).format("DD.MM.YYYY"),
+      status: element.status,
+      completed: element.completed,
+      numberDocuments: element.numberDocuments,
+      errors: element.errors,
+      dateStart: element.dateStart
+        ? moment(element.dateStart, moment.ISO_8601).format("DD.MM.YYYY")
+        : "",
+      percentReady:
+        Math.round((element.completed / element.numberDocuments) * 100) + "%",
+      editable: element.editable,
+    } as IRegistersTable;
+  };
+
+
+  
+
+ export const getRegistersRowData = (element: IRegisterHeaderApi) => {
+    return {
+      key: element.id,
+      id: element.id,
+      number: element.number,
+      date: moment(element.date, moment.ISO_8601).format("DD.MM.YYYY"),
+      status: element.status,
+      completed: element.completed,
+      numberDocuments: element.numberDocuments,
+      errors: element.errors,
+      dateStart: element.dateStart
+        ? moment(element.dateStart, moment.ISO_8601).format("DD.MM.YYYY")
+        : "",
+      percentReady:
+        Math.round((element.completed / element.numberDocuments) * 100) + "%",
+      editable: element.editable,
+      // items: element.items
+    } as IRegistersTable;
+  };
+
+export const getRegistersTable = (data: IRegisterHeaderApi[]) => {
+    const tableContent: IRegistersTable[] = [];
+    let filterStatus: string[] = [];
+    data.forEach((element: IRegisterHeaderApi, index) => {
+      tableContent.push(getRegistersRowData(element));
+
+      //ЗАПОЛНЯЕМ ФИЛЬТРЫ
+      if (!filterStatus.includes(element.status)) {
+        filterStatus.push(element.status);
+      }
+    });
+    return { tableContent: tableContent, filter: { status: filterStatus } };
+  };

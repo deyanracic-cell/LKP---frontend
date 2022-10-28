@@ -3,14 +3,14 @@ import { shallowEqual, useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
 import { selectUserState } from 'selectors/layout'
 import {LegitimacyComponent} from 'components/services/legitimacy'
-import { useDispatch } from 'react-redux'
 import { authActions, appActions } from 'redux/actions'
 import { openNotification } from 'modules/common'
 import { useNavigate } from 'react-router-dom'
 import Reaptcha from 'reaptcha'
+import { useAppDispatch } from 'redux/store'
 
 export const ModalLegitimacy: React.FC = () => {
-    const dispatch = useDispatch()
+    const dispatch = useAppDispatch()
     const navigate= useNavigate()
     const userState = useSelector(selectUserState, shallowEqual)
     const visibleModal = useSelector(

@@ -103,6 +103,13 @@ function* StoresWorker(action: CommonActionsType) {
 function* SegmentsWorker(action: CommonActionsType) {
     try {
         const response: ResponseSegmentsType = yield api.fetch(COMMON_SEGMENTS)
+        // const data: ResponseSegmentsType =  yield select(newApi.endpoints.getSegments.initiate)
+        // console.log('')
+        // const data: ResponseSegmentsType =  yield baseQuery(
+        //     {
+        //       url: '/comm/core/segments',
+        //       method: "GET",
+        //     }, newApi.endpoints.getSegments.initiate, {})
         yield put(commonActions.loadSegments(response.data))
     } catch (e: any) {
         openNotification('error', 'Ошибка', `${e.message}`)

@@ -2,107 +2,59 @@ import { Fragment, useEffect, useState } from "react";
 import { Popover, Radio, Space } from "antd";
 import { TableScheduleForm } from "components/services/scheduleDelivery/body/common";
 import {
-  IScheduleDeliveryComm,
-  IScheduleDeliveryPropsData,
   IValue,
   mapPeriodsSchedule,
   PeriodsSchedule,
-  IScheduleTableContentApi,
-  ITableScheduleFormContainerProps,
+  // ITableScheduleFormContainerProps,
 } from "types";
 import moment from "moment";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { scheduleDeliveryActions } from "redux/actions";
-import { SCHEDULE_DELIVERY_TABLE } from "modules/endpoints";
-import { useFetch } from "hooks";
-import { checkFetchResponse, openNotification } from "modules/common";
 import { getWeekDay } from "modules/weeksday";
 import { IRootState } from "redux/reducers/state";
+import { scheduleDeliveryApi } from "api/scheduleDelivery/api";
+import {
+  IScheduleDeliveryPropsData,
+  IScheduleDeliveryComm,
+} from "api/scheduleDelivery/types";
+import { useAppDispatch } from "redux/store";
 
-export const TableScheduleFormContainer: React.FC<
-  ITableScheduleFormContainerProps
-> = (props) => {
-  const dispatch = useDispatch();
+export const TableScheduleFormContainer: React.FC = () => {
+  const dispatch = useAppDispatch();
   const [selectedTags, setSelectedTags] = useState(PeriodsSchedule.week);
   const [columnsAdd, setColumnsAdd] = useState([]);
-  const [tableContent, setTableContent] = useState([]);
-  const [loadingComm, setLoadingComm] = useState(false);
-
   const stateCommon = useSelector((state: IRootState) => state.common);
+  const stateSchedule = useSelector((state: IRootState) => state.schedule);
+  const currentSupplier = useSelector(
+    (state: IRootState) => state.user.currentSupplier
+  );
 
   const {
-    response: scheduleCommResponse,
-    performFetch: scheduleCommPerformFetch,
-  } = useFetch(SCHEDULE_DELIVERY_TABLE);
+    data: tableContent,
+    refetch: refreshTableScheduleCommon,
+    isFetching: loadingComm,
+  } = scheduleDeliveryApi.endpoints.getSheduleCommon.useQuery({
+    supplierCode: currentSupplier.id,
+    dateFrom: stateSchedule.period.startDate.moment.format("DD.MM.YYYY"),
+    dateTo: stateSchedule.period.endDate.moment.format("DD.MM.YYYY"),
+    stores:
+      stateCommon.checkStores.length !== stateCommon.availableStores.length
+        ? stateCommon.checkStores.map((param) => param.id).join(",")
+        : "None",
+  });
 
   useEffect(() => {
-    refreshTableScheduleCommon();
+    getColumnsAdd();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [props.user.currentSupplier.id, props.period, stateCommon.checkStores]);
+  }, [tableContent]);
 
   useEffect(() => {
-    if (props.stateSchedule.reloadCommon) {
+    if (stateSchedule.reloadCommon) {
       refreshTableScheduleCommon();
       dispatch(scheduleDeliveryActions.setReloadCommon(false));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [props.stateSchedule.reloadCommon]);
-
-  const refreshTableScheduleCommon = () => {
-    if (
-      props.user.currentSupplier.id !== "" &&
-      stateCommon.checkStores.length > 0 &&
-      props.period.startDate.moment &&
-      props.period.endDate.moment
-    ) {
-      setLoadingComm(true);
-      scheduleCommPerformFetch({
-        parameters: {
-          supplierCode: props.user.currentSupplier.id,
-          dateFrom: props.period.startDate.moment.format("DD.MM.YYYY"),
-          dateTo: props.period.endDate.moment.format("DD.MM.YYYY"),
-          stores:
-            stateCommon.checkStores.length !==
-            stateCommon.availableStores.length
-              ? stateCommon.checkStores.map((param) => param.id).join(",")
-              : "None",
-        },
-      });
-    }
-  };
-
-  const getTableContent = (data: IScheduleTableContentApi[]) => {
-    const tableContent: any[] = [];
-    data.forEach((element: IScheduleTableContentApi) => {
-      //@ts-ignore
-      let obj = {
-        key: element.id,
-        store: element.value,
-      };
-      element.scheduleDelivery.forEach((d: IScheduleDeliveryComm) => {
-        //@ts-ignore
-        obj[d.date] = d;
-      });
-      tableContent.push(obj);
-    });
-    return tableContent;
-  };
-
-  useEffect(() => {
-    const checkResult = checkFetchResponse(scheduleCommResponse);
-    if (checkResult.loading) return;
-    if (checkResult.error) {
-      setLoadingComm(false);
-      openNotification("error", "Ошибка", checkResult.message);
-      return;
-    }
-    if (checkResult.data === undefined) return;
-    //@ts-ignore
-    setTableContent(getTableContent(checkResult.data));
-    getColumnsAdd();
-    setLoadingComm(false);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [scheduleCommResponse]);
+  }, [stateSchedule.reloadCommon]);
 
   const handleChangeTagsPeriod = (e: any) => {
     //@ts-ignore
@@ -164,8 +116,8 @@ export const TableScheduleFormContainer: React.FC<
 
   const getColumnsAdd = () => {
     const columns: any = [];
-    let day1 = props.period.startDate.moment.clone();
-    let day2 = props.period.endDate.moment.clone();
+    let day1 = stateSchedule.period.startDate.moment.clone();
+    let day2 = stateSchedule.period.endDate.moment.clone();
 
     const options: any = [];
     mapPeriodsSchedule().forEach((value, key) => {
@@ -188,9 +140,9 @@ export const TableScheduleFormContainer: React.FC<
                 return (
                   <Popover
                     content={getPopover(row.propsData)}
-                    title="Условия поставки"
+                    title={"Условия поставки"+(row.isTemporarySchedule ? " (временные)": "")}
                   >
-                    <div className="schedule-td"></div>
+                    <div className={row.isTemporarySchedule ? "schedule-td-temporary" : "schedule-td"}></div>
                   </Popover>
                 );
               }
@@ -223,7 +175,7 @@ export const TableScheduleFormContainer: React.FC<
 
   return (
     <TableScheduleForm
-      tableContent={tableContent}
+      tableContent={tableContent ? tableContent.data : []}
       columnsAdd={columnsAdd}
       loading={loadingComm}
     />
