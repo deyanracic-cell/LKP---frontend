@@ -8,7 +8,6 @@ import { useDispatch } from "react-redux";
 import { openNotification } from "modules/common";
 import { undersupplyActions } from "redux/actions";
 import {
-  downloadExcel,
   excelMimeTypes,
   fileToBase64,
 } from "containers/main/excel";
@@ -18,8 +17,6 @@ export const PageHeaderTableSupplierContainer: React.FC<
   PageHeaderTableSupplierContainerPropsType
 > = (props) => {
   const dispatch = useDispatch();
-  // const [excelDownloadPerformFetch] =
-  //   undersupplyApi.endpoints.excelDownload.useLazyQuery();
   const [excelBlobDownloadPerformFetch] =
     undersupplyApi.endpoints.excelDownloadBlob.useMutation();
   const [excelUploadPerformFetch] =

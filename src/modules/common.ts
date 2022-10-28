@@ -20,6 +20,24 @@ export const openNotification = (
   });
 };
 
+export const checkFetchErrorMessage = (error: any) => {
+  let errorMsg = "";
+  if (isString(error)) {
+    errorMsg = error;
+  } else if ("data" in error) {
+    if ("messages" in error.data) {
+      errorMsg = error.data.messages[0];
+    } else if ("detail" in error.data) {
+      errorMsg = error.data.detail;
+    } else {
+      errorMsg = error.data;
+    }
+  } else if ("error" in error) {
+    errorMsg = error.error;
+  }
+  return errorMsg;
+};
+
 export const checkFetchResponse = (resp: any) => {
   let result: CheckFetchResponseResultType = {
     error: false,
@@ -42,27 +60,9 @@ export const checkFetchResponse = (resp: any) => {
       result.message = resp.data.messages;
       return result;
     }
-    result.data = resp.data.data;
+    result.data = "data" in resp.data ? resp.data.data : resp.data
   }
   return result;
-};
-
-export const checkFetchErrorMessage = (error: any) => {
-  let errorMsg = "";
-  if (isString(error)) {
-    errorMsg = error;
-  } else if ("data" in error) {
-    if ("messages" in error.data) {
-      errorMsg = error.data.messages[0];
-    } else if ("detail" in error.data) {
-      errorMsg = error.data.detail;
-    } else {
-      errorMsg = error.data;
-    }
-  } else if ("error" in error) {
-    errorMsg = error.error;
-  }
-  return errorMsg;
 };
 
 export function objToQueryString(obj: any) {

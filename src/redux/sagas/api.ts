@@ -11,7 +11,8 @@ export function* onApiLoad({ payload, type }: any) {
             actionType,
             payload.parameters,
             payload.data,
-            payload.query
+            payload.query,
+            payload.contentType
         )
         yield put(apiActions.fetchSuccess(actionType, response))
     } catch (e) {

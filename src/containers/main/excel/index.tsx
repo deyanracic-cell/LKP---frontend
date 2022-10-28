@@ -65,9 +65,7 @@ export const downloadBlobFile = (
   linkDownload: string,
   funcAfter?: () => void
 ) => {
-  // const blob =new Blob(data, { type: contentType });
   const blobUrl = URL.createObjectURL(blob);
-  // const link: any = document.getElementById(hrefDownload);
   const link: any = document.createElement('a');
   if (link === null) return;
   link.href = blobUrl;
