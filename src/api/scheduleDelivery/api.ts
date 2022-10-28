@@ -311,10 +311,10 @@ export const scheduleDeliveryApi = apiSlice.injectEndpoints({
     getTemporaryPeriod: builder.query<IPeriod | undefined, void>({
       query: (params) => `/schedule_delivery/temporary_period`,
       transformResponse: (response: {
-        data: { dateFrom: string; dateTo: string } | {};
+        data: { dateFrom: string; dateTo: string };
       }) => {
         let object: IPeriod | undefined = undefined;
-        if (!_.isEmpty(response.data) && "dateFrom" in response.data) {
+        if (response.data?.dateFrom) {
           const momentDateFrom = moment(
             response.data.dateFrom,
             moment.ISO_8601
