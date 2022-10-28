@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { ParamsScheduleDeliveryForm } from "components/services/scheduleDelivery/params";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import {
   IParamsScheduleDeliveryContainerProps,
   IPeriodSchedule,
@@ -10,11 +10,12 @@ import { commonActions, scheduleDeliveryActions } from "redux/actions";
 import { openNotification } from "modules/common";
 import { Form } from "antd";
 import { IRootState } from "redux/reducers/state";
+import { useAppDispatch } from "redux/store";
 
 export const ParamsScheduleDeliveryContainer: React.FC<
   IParamsScheduleDeliveryContainerProps
 > = (props) => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const stateCommon = useSelector((state: IRootState) => state.common);
   const period = useSelector((state: IRootState) => state.schedule.period);
 

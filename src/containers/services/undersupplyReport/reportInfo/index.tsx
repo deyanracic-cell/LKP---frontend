@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
 import { PageHeaderReportSupplierForm } from "components/services/undersupplyReport/pageHeader";
 import { UndersupplyInfoForm } from "components/services/undersupplyReport/reportInfo";
@@ -11,9 +11,10 @@ import { Form } from "antd";
 import moment from "moment";
 import { commonActions } from "redux/actions";
 import { undersupplyApi } from "api/undersupply/api";
+import { useAppDispatch } from "redux/store";
 
 export const UndersupplyReportContainer: React.FC = () => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const currentSupplier = useSelector(
     (state: IRootState) => state.user.currentSupplier
   );

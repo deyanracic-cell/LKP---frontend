@@ -1,5 +1,5 @@
 import React, { Fragment, useCallback, useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
 import { RegisterData } from "components/services/invoice/registerData";
 import { invoicesActions } from "redux/actions/invoices";
@@ -11,7 +11,6 @@ import { IRegisterItemsData } from "api/invoice/types";
 import { useAppDispatch } from "redux/store";
 
 export const RegisterDataContainer: React.FC = () => {
-  const newDispatch = useAppDispatch();
   const stateInvoices = useSelector((state: IRootState) => state.invoices);
   const currentSupplier = useSelector(
     (state: IRootState) => state.user.currentSupplier
@@ -20,7 +19,7 @@ export const RegisterDataContainer: React.FC = () => {
     undefined as IRegisterItemsData[] | undefined
   );
   const [needPrintAfterSave, setNeedPrintAfterSave] = useState(false);
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const {
     data: registerData,
     isFetching: loadingRegister,
@@ -129,7 +128,7 @@ export const RegisterDataContainer: React.FC = () => {
         })),
       }).unwrap();
 
-      newDispatch(
+      dispatch(
         invoiceApi.util.updateQueryData(
           "getRegisters",
           {
@@ -181,7 +180,7 @@ export const RegisterDataContainer: React.FC = () => {
       }).unwrap();
       dispatch(invoicesActions.editRegister(response.editable));
 
-      newDispatch(
+      dispatch(
         invoiceApi.util.updateQueryData(
           "getRegisters",
           {

@@ -1,13 +1,14 @@
 import React, { useEffect, useCallback } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
 import { WaresGroupsComponent } from "components/services/priceChange/waresGroups";
 import { priceChangeActions } from "redux/actions";
 import { priceChangeApi } from "api/priceChange/api";
 import { IWaresGroupsResponse } from "api/priceChange/types";
+import { useAppDispatch } from "redux/store";
 
 export const WaresGroupsContainer: React.FC = () => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const currentSupplier = useSelector(
     (state: IRootState) => state.user.currentSupplier
   );

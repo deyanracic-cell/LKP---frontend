@@ -1,5 +1,5 @@
 import { useCallback, useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { ISettingsScheduleDeliveryContainerProps } from "types";
 import { Form } from "antd";
 import { SettingsScheduleDeliveryForm } from "components/services/scheduleDelivery/settings";
@@ -7,11 +7,12 @@ import { IRootState } from "redux/reducers/state";
 import { scheduleDeliveryActions } from "redux/actions";
 import { scheduleDeliveryApi } from "api/scheduleDelivery/api";
 import { IEditSettingsRequest } from "api/scheduleDelivery/types";
+import { useAppDispatch } from "redux/store";
 
 export const SettingsScheduleDeliveryContainer: React.FC<
   ISettingsScheduleDeliveryContainerProps
 > = (props: ISettingsScheduleDeliveryContainerProps) => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const user = useSelector((state: IRootState) => state.user);
 
   const [settingsEditPerformFetch, { isLoading: loading }] =

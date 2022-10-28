@@ -12,17 +12,18 @@ import { TableScheduleApplication } from "components/services/scheduleDelivery/b
 import { openNotification } from "modules/common";
 import moment from "moment";
 import { scheduleDeliveryActions } from "redux/actions";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
 import { getScrollPaginationTable } from "modules/utils";
 import { IScheduleTableConditionsContentApi } from "api/scheduleDelivery/types";
 import { ModalInfoApplicationContainer } from "./modalInfo";
 import { scheduleDeliveryApi } from "api/scheduleDelivery/api";
+import { useAppDispatch } from "redux/store";
 
 export const ScheduleApplicationContainer: React.FC<
   IScheduleApplicationContainerProps
 > = (props) => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const stateCommon = useSelector((state: IRootState) => state.common);
   const stateSchedule = useSelector((state: IRootState) => state.schedule);
   const user = useSelector((state: IRootState) => state.user);

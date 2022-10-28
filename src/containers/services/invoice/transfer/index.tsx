@@ -3,13 +3,14 @@ import { IRegisterItemsData } from "api/invoice/types";
 import { TransferComponent } from "components/services/invoice/transfer";
 import { openNotification } from "modules/common";
 import React, { Fragment, useCallback } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { invoicesActions } from "redux/actions/invoices";
 import { IRootState } from "redux/reducers/state";
+import { useAppDispatch } from "redux/store";
 import { ITransferContainerProps } from "types";
 
 export const TransferContainer: React.FC<ITransferContainerProps> = (props) => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const stateInvoices = useSelector((state: IRootState) => state.invoices);
 
   const [addNewRegisterData] =

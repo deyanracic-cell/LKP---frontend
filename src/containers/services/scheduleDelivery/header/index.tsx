@@ -2,14 +2,16 @@ import { PageHeaderScheduleDeliveryForm } from "components/services/scheduleDeli
 import { openNotification } from "modules/common";
 import { IPageHeaderScheduleDeliveryContainerProps } from "types";
 import { downloadExcel } from "containers/main/excel";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { scheduleDeliveryActions } from "redux/actions";
 import { IRootState } from "redux/reducers/state";
 import { scheduleDeliveryApi } from "api/scheduleDelivery/api";
+import { useAppDispatch } from "redux/store";
 
 export const PageHeaderScheduleDeliveryContainer: React.FC<
   IPageHeaderScheduleDeliveryContainerProps
 > = (props) => {
+  const dispatch = useAppDispatch();
   const instruction = useSelector(
     (state: IRootState) => state.common.instruction.scheduleDelivery
   );
@@ -21,8 +23,6 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<
     scheduleDeliveryApi.endpoints.getExcelSchedule.useLazyQuery();
   const [excelConditionsDownloadPerformFetch] =
     scheduleDeliveryApi.endpoints.getExcelConditions.useLazyQuery();
-
-  const dispatch = useDispatch();
 
   const handleClickExcel = async (event: any) => {
     switch (props.activeTab) {

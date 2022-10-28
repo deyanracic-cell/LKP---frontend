@@ -1,15 +1,16 @@
 import { Register } from "components/services/invoice/register";
 import React, { useEffect, useCallback, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
 import { invoicesActions } from "redux/actions/invoices";
 import scrollIntoView from "scroll-into-view";
 import { getScrollPaginationTable } from "modules/utils";
 import { IRegistersTable } from "api/invoice/types";
 import { invoiceApi } from "api/invoice/api";
+import { useAppDispatch } from "redux/store";
 
 export const RegisterContainer: React.FC = () => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const currentSupplier = useSelector(
     (state: IRootState) => state.user.currentSupplier
   );

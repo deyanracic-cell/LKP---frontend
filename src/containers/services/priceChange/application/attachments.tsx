@@ -1,15 +1,16 @@
 import React, { useCallback } from "react";
 import { UploadCustomRequestType } from "types";
 import { openNotification } from "modules/common";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
 import { AttachmentsComponent } from "components/services/priceChange/application/attachments";
 import { priceChangeActions } from "redux/actions";
 import { fileToBase64 } from "containers/main/excel";
 import { priceChangeApi } from "api/priceChange/api";
+import { useAppDispatch } from "redux/store";
 
 export const AttachmentsContainer: React.FC = () => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const userUuid = useSelector((state: IRootState) => state.user.uuid);
   const priceChangeState = useSelector(
     (state: IRootState) => state.priceChange

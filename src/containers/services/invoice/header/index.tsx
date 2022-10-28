@@ -2,7 +2,7 @@ import { Form } from "antd";
 import { Fragment, useCallback, useEffect, useState } from "react";
 import { HeaderComponent } from "components/services/invoice/header";
 import { ParamsInvoiceForm } from "components/services/invoice/params";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
 import { invoicesActions } from "redux/actions/invoices";
 import { emptyDate } from "modules/undersupply";
@@ -10,9 +10,10 @@ import { downloadExcel } from "containers/main/excel";
 import { invoiceApi } from "api/invoice/api";
 import { IExcelInvoicesRequest } from "api/invoice/types";
 import { IPeriod } from "types";
+import { useAppDispatch } from "redux/store";
 
 export const HeaderContainer: React.FC = () => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const user = useSelector((state: IRootState) => state.user);
   const instruction = useSelector(
     (state: IRootState) => state.common.instruction.invoice

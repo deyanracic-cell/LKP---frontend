@@ -11,7 +11,7 @@ import { ScheduleApplicationContainer } from "containers/services/scheduleDelive
 import { ModalChangeApplicationContainer } from "containers/services/scheduleDelivery/body/upsertApplication";
 import moment from "moment";
 import { openNotification } from "modules/common";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { scheduleDeliveryActions } from "redux/actions";
 import { IRootState } from "redux/reducers/state";
 import { ModalCancelScheduleDeliveryContainer } from "./cancelSchedule";
@@ -21,10 +21,12 @@ import {
   IApplicationPreviewRequest,
 } from "api/scheduleDelivery/types";
 import { scheduleDeliveryApi } from "api/scheduleDelivery/api";
+import { useAppDispatch } from "redux/store";
 
 export const TabsScheduleDeliveryContainer: React.FC<
   ITabsScheduleDeliveryContainerProps
 > = (props) => {
+  const dispatch = useAppDispatch();
   const newModalValue = useSelector(
     (state: IRootState) => state.schedule.newModalValue
   );
@@ -44,8 +46,6 @@ export const TabsScheduleDeliveryContainer: React.FC<
 
   const [sendScheduleApplicationPerformFetch] =
     scheduleDeliveryApi.endpoints.sendApplication.useMutation();
-
-  const dispatch = useDispatch();
 
   useEffect(() => {
     if (!props.visibleModalChg && (initialModalValue || newModalValue)) {

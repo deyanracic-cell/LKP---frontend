@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import { shallowEqual, useDispatch, useSelector } from "react-redux";
+import { shallowEqual, useSelector } from "react-redux";
 import "./styles.css";
 import { ISendSms, IConfirmSms } from "types/auth";
 import { authActions } from "redux/actions";
@@ -7,11 +7,12 @@ import { PhoneForm } from "components/auth/phone/PhoneForm";
 import { selectUserState } from "selectors";
 import { useNavigate } from "react-router-dom";
 import { authApi } from "api/auth/api";
+import { useAppDispatch } from "redux/store";
 
 export default function PhoneContainer() {
   const userState = useSelector(selectUserState, shallowEqual);
   const navigate = useNavigate();
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const timeMs = 10;
 
   const [time, setTime] = useState(10);

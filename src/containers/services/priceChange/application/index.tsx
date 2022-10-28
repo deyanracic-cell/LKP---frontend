@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, Fragment } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
 import { openNotification } from "modules/common";
 import moment from "moment";
@@ -35,9 +35,10 @@ import {
 import { getTableWaresListContent } from "api/priceChange/util";
 
 import _ from "lodash";
+import { useAppDispatch } from "redux/store";
 
 export const ApplicationContainer: React.FC = () => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   const [form] = Form.useForm();
   const [formComment] = Form.useForm();

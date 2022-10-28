@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
 import { PenaltyRegistryForm } from "components/services/undersupply/penaltyRegistry";
 import { IValue } from "types";
@@ -43,8 +43,7 @@ const getSupplierSolutions = () => {
 };
 
 export const PenaltyRegistryContainer: React.FC<any> = (props) => {
-  const dispatch = useDispatch();
-  const newDispatch = useAppDispatch();
+  const dispatch = useAppDispatch();
   const instruction = useSelector(
     (state: IRootState) => state.common.instruction.penaltyregistry
   );
@@ -143,7 +142,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
     ) => {
       const index = tableContent?.findIndex((item) => recordKey === item.key);
       if (index && index > -1) {
-        newDispatch(
+        dispatch(
           undersupplyApi.util.updateQueryData(
             "getPenaltyRegistry",
             {
@@ -159,7 +158,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
       }
     },
     [
-      newDispatch,
+      dispatch,
       period.endDate.dateString,
       period.startDate.dateString,
       tableContent,

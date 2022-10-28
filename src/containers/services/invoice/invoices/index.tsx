@@ -4,7 +4,7 @@ import {
   IInvoicesTableTextSearchFilters,
 } from "types/invoice";
 import React, { useState, useEffect, useCallback, Fragment } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
 import { openNotification } from "modules/common";
 import { invoicesActions } from "redux/actions/invoices";
@@ -13,9 +13,10 @@ import { IInvoicesResponse, IRegisterItemsData } from "api/invoice/types";
 import { invoiceApi } from "api/invoice/api";
 import { Col, Space } from "antd";
 import { TransferContainer } from "../transfer";
+import { useAppDispatch } from "redux/store";
 
 export const InvoicesContainer: React.FC = () => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const currentSupplier = useSelector(
     (state: IRootState) => state.user.currentSupplier
   );

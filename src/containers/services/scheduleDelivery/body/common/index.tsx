@@ -8,7 +8,7 @@ import {
   // ITableScheduleFormContainerProps,
 } from "types";
 import moment from "moment";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { scheduleDeliveryActions } from "redux/actions";
 import { getWeekDay } from "modules/weeksday";
 import { IRootState } from "redux/reducers/state";
@@ -17,9 +17,10 @@ import {
   IScheduleDeliveryPropsData,
   IScheduleDeliveryComm,
 } from "api/scheduleDelivery/types";
+import { useAppDispatch } from "redux/store";
 
 export const TableScheduleFormContainer: React.FC = () => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const [selectedTags, setSelectedTags] = useState(PeriodsSchedule.week);
   const [columnsAdd, setColumnsAdd] = useState([]);
   const stateCommon = useSelector((state: IRootState) => state.common);

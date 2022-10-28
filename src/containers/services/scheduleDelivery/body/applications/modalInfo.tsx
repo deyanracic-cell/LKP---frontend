@@ -4,15 +4,16 @@ import { ModalInfoApplicationComponent } from "components/services/scheduleDeliv
 import { Form } from "antd";
 import { ModalChangeApproval } from "components/services/scheduleDelivery/body/applications/changeApproval";
 import { scheduleDeliveryActions } from "redux/actions";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
 import { scheduleDeliveryApi } from "api/scheduleDelivery/api";
 import { ISetApprovalRequest } from "api/scheduleDelivery/types";
+import { useAppDispatch } from "redux/store";
 
 export const ModalInfoApplicationContainer: React.FC<
   IScheduleModalInfoContainerProps
 > = (props) => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const user = useSelector((state: IRootState) => state.user);
   const [visibleModalChangeApproval, setVisibleModalChangeApproval] =
     useState(false);

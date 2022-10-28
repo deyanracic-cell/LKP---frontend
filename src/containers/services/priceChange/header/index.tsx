@@ -3,12 +3,13 @@ import { HeaderPriceChangeComponent } from "components/services/priceChange/head
 import { downloadExcel } from "containers/main/excel";
 import { openNotification } from "modules/common";
 import { useCallback } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { priceChangeActions } from "redux/actions";
 import { IRootState } from "redux/reducers/state";
+import { useAppDispatch } from "redux/store";
 
 export const HeaderPriceChangeContainer: React.FC = () => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const instruction = useSelector(
     (state: IRootState) => state.common.instruction.priceChange
   );

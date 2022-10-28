@@ -4,9 +4,10 @@ import { ICancelScheduleRequest } from "api/scheduleDelivery/types";
 import { ModalCancelScheduleDelivery } from "components/services/scheduleDelivery/body/cancelSchedule";
 import _ from "lodash";
 import { useCallback, useEffect, useState } from "react";
-import { shallowEqual, useDispatch, useSelector } from "react-redux";
+import { shallowEqual, useSelector } from "react-redux";
 import { scheduleDeliveryActions } from "redux/actions";
 import { IRootState } from "redux/reducers/state";
+import { useAppDispatch } from "redux/store";
 import { selectUserState } from "selectors";
 import {
   IAvailableStores,
@@ -17,7 +18,7 @@ import {
 export const ModalCancelScheduleDeliveryContainer: React.FC<
   ICancelScheduleCondContainerProps
 > = (props) => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const [form] = Form.useForm();
   const userState = useSelector(selectUserState, shallowEqual);
   const stateCommon = useSelector((state: IRootState) => state.common);

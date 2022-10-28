@@ -1,15 +1,16 @@
 import { Modal } from "antd";
 import { getScrollPaginationTable } from "modules/utils";
 import React, { useCallback, useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { invoicesActions } from "redux/actions/invoices";
 import { IRootState } from "redux/reducers/state";
+import { useAppDispatch } from "redux/store";
 import { InvoiceCommonContainer } from "./common";
 import "./styles.css";
 
 export const InvoiceDataModalContainer: React.FC = () => {
   const stateInvoices = useSelector((state: IRootState) => state.invoices);
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const [scroll, setScroll] = useState(0);
   const divId = "modal-invoice-data";
 

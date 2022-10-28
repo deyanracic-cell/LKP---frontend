@@ -2,15 +2,16 @@ import React, { useState, useEffect } from "react";
 import PageHeaderScheduleDeliveryContainer from "containers/services/scheduleDelivery/header";
 import { IRootState } from "redux/reducers/state";
 import "./styles.css";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import ParamsScheduleDeliveryContainer from "containers/services/scheduleDelivery/params";
 import { commonActions, scheduleDeliveryActions } from "redux/actions";
 import { TabsScheduleDeliveryContainer } from "containers/services/scheduleDelivery/body";
 import { Spin } from "antd";
 import { SettingsScheduleDeliveryContainer } from "./settings";
+import { useAppDispatch } from "redux/store";
 
 export const ScheduleDeliveryContainer: React.FC = () => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const [parametersVisible, setParametersVisible] = useState(false);
   const [settingsVisible, setSettingsVisible] = useState(false);
   const stateScheduleLoading = useSelector(

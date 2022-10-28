@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { ParametersTableSupplierForm } from "components/services/undersupply/parametersTableSupplier";
-import { useDispatch } from "react-redux";
 import {
   DateType,
   ParametersTableSupplierContainerPropsType,
@@ -9,11 +8,12 @@ import {
 import { emptyDate } from "modules/undersupply";
 import { undersupplyActions } from "redux/actions";
 import { Form } from "antd";
+import { useAppDispatch } from "redux/store";
 
 export const ParametersTableSupplierContainer: React.FC<
   ParametersTableSupplierContainerPropsType
 > = (props) => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   const [newStatus, setNewStatus] = useState({
     id: "",

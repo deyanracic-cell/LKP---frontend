@@ -4,7 +4,6 @@ import {
   PageHeaderTableSupplierContainerPropsType,
   UploadCustomRequestType,
 } from "types";
-import { useDispatch } from "react-redux";
 import { openNotification } from "modules/common";
 import { undersupplyActions } from "redux/actions";
 import {
@@ -12,11 +11,12 @@ import {
   fileToBase64,
 } from "containers/main/excel";
 import { undersupplyApi } from "api/undersupply/api";
+import { useAppDispatch } from "redux/store";
 
 export const PageHeaderTableSupplierContainer: React.FC<
   PageHeaderTableSupplierContainerPropsType
 > = (props) => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const [excelBlobDownloadPerformFetch] =
     undersupplyApi.endpoints.excelDownloadBlob.useMutation();
   const [excelUploadPerformFetch] =

@@ -3,7 +3,7 @@ import { IValue, ITableScheduleCondContainerProps } from "types";
 import { TableScheduleConditions } from "components/services/scheduleDelivery/body/conditions";
 import { getScrollPaginationTable } from "modules/utils";
 import { IRootState } from "redux/reducers/state";
-import { useSelector, useDispatch } from "react-redux";
+import { useSelector } from "react-redux";
 import { scheduleDeliveryActions } from "redux/actions";
 import Space from "antd/lib/space";
 import { Button, Tooltip } from "antd";
@@ -15,11 +15,12 @@ import {
   IScheduleTableConditionsContent,
   ITableScheduleConditionsFilters,
 } from "api/scheduleDelivery/types";
+import { useAppDispatch } from "redux/store";
 
 export const TableScheduleConditionsContainer: React.FC<
   ITableScheduleCondContainerProps
 > = (props) => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const [scroll, setScroll] = useState(0);
   const stateCommon = useSelector((state: IRootState) => state.common);
   const stateSchedule = useSelector((state: IRootState) => state.schedule);

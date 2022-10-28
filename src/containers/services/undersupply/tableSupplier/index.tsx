@@ -6,7 +6,7 @@ import { Spin } from "antd";
 import { commonActions, undersupplyActions } from "redux/actions";
 import { IRootState } from "redux/reducers/state";
 import "./styles.css";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { PageHeaderTableSupplierContainer } from "../pageHeaderTableSupplier";
 import { ParametersTableSupplierContainer } from "../parametersTableSupplier";
 import { undersupplyApi } from "api/undersupply/api";
@@ -15,9 +15,10 @@ import {
   ChangeOrderStatusRequest,
   IUndersupplyTableItem,
 } from "api/undersupply/types";
+import { useAppDispatch } from "redux/store";
 
 export const TableSupplierContainer: React.FC = () => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const instruction = useSelector(
     (state: IRootState) => state.common.instruction.undersupply
   );

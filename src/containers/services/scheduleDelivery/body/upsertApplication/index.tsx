@@ -11,7 +11,7 @@ import {
 } from "types";
 import { ModalChangeApplicationForm } from "components/services/scheduleDelivery/body/upsertApplication";
 import { openNotification } from "modules/common";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
 import { arrWeeksDay } from "modules/weeksday";
 import _ from "lodash";
@@ -23,11 +23,12 @@ import {
 } from "api/scheduleDelivery/types";
 import { scheduleDeliveryApi } from "api/scheduleDelivery/api";
 import moment from "moment";
+import { useAppDispatch } from "redux/store";
 
 export const ModalChangeApplicationContainer: React.FC<
   IModalChangeApplicationContainerProps
 > = (props) => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const [form] = Form.useForm();
 
   const stateCommon = useSelector((state: IRootState) => state.common);
