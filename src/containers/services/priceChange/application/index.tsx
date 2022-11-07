@@ -426,7 +426,7 @@ export const ApplicationContainer: React.FC = () => {
               const price = recordRegionPrice(record, r.id);
               return (
                 <Space>
-                  {price?.comment}
+                  <span style={{ whiteSpace: "nowrap" }}>{price?.comment}</span>
                   <Button
                     title="Редактировать комментарий"
                     icon={<EditOutlined />}

@@ -104,22 +104,21 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
             width: 120,
             render: (name: string, record: IWaresLists) => {
               return (
+                  <Space direction="horizontal">
+                    <span style={{whiteSpace: "nowrap"}}>{name}</span>
                 <Button
                   type="link"
                   size="small"
                   title="История изменения цены"
                   style={{ padding: 0 }}
+                  icon= {<InfoCircleOutlined />}
                   onClick={(event) => {
                     // If you don't want click extra trigger collapse, you can prevent this:
                     event.stopPropagation();
                     props.historyClick(record);
                   }}
-                >
-                  <Space>
-                    {name}
-                    {<InfoCircleOutlined />}
+                />
                   </Space>
-                </Button>
               );
             },
           },
