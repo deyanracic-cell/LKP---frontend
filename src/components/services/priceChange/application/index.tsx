@@ -251,25 +251,25 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
             sticky={true}
             scroll={{ x: "max-content", y: "calc(30vh)" }}
             rowClassName={() => "editable-row"}
-            onRow={(record, rowIndex) => {
-              return {
-                onDoubleClick: (event) => {
-                  if (
-                    //@ts-ignore
-                    !event.target.classList.contains("comment") ||
-                    rowIndex === undefined ||
-                    !actionStatus
-                      .get(props.statusApplication.id as StatusApplication)
-                      ?.access.includes("edit")
-                  )
-                    return false;
-                  //@ts-ignore
-                  const td = event.target.querySelector("[data-region]");
-                  const regId = td.getAttribute("data-region");
-                  props.openCommentModal(rowIndex, regId, td.innerText);
-                },
-              };
-            }}
+            // onRow={(record, rowIndex) => {
+            //   return {
+            //     onDoubleClick: (event) => {
+            //       if (
+            //         //@ts-ignore
+            //         !event.target.classList.contains("comment") ||
+            //         rowIndex === undefined ||
+            //         !actionStatus
+            //           .get(props.statusApplication.id as StatusApplication)
+            //           ?.access.includes("edit")
+            //       )
+            //         return false;
+            //       //@ts-ignore
+            //       const td = event.target.querySelector("[data-region]");
+            //       const regId = td.getAttribute("data-region");
+            //       props.openCommentModal(rowIndex, regId, td.innerText);
+            //     },
+            //   };
+            // }}
           />
           <Form.Item
             name="comment"

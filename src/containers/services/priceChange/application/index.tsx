@@ -14,13 +14,13 @@ import {
   UploadCustomRequestType,
 } from "types";
 import { priceChangeActions } from "redux/actions";
-import { Form, InputNumber } from "antd";
+import { Button, Form, InputNumber, Space } from "antd";
 import { noWrapTitle } from "modules/utils";
 import { CommentComponent } from "components/services/priceChange/application/comment";
 import { HistoryComponent } from "components/services/priceChange/application/history";
 import { downloadExcel, fileToBase64 } from "containers/main/excel";
 import { ReactComponent as ButtonDeleteIcon } from "icons/delete.svg";
-import { CheckOutlined } from "@ant-design/icons";
+import { CheckOutlined, EditOutlined } from "@ant-design/icons";
 import { GroupContainer } from "./group";
 import { priceChangeApi } from "api/priceChange/api";
 import {
@@ -36,6 +36,7 @@ import { getTableWaresListContent } from "api/priceChange/util";
 
 import _ from "lodash";
 import { useAppDispatch } from "redux/store";
+import { COLOR_GREEN_BUTTON } from "const/constants";
 
 export const ApplicationContainer: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -319,6 +320,15 @@ export const ApplicationContainer: React.FC = () => {
     [editPriceRows, onInputChange]
   );
 
+  const openCommentModal = useCallback(
+    (rowIndex: number, regId: string, text: string | null | undefined) => {
+      formComment.setFieldsValue({ comment: text ? text : "" });
+      setCommentParams({ rowIndex: rowIndex, regId: regId });
+      setVisibleComment(true);
+    },
+    [formComment]
+  );
+
   const getColumnsAdd = useCallback(
     (regions: IValue[], approvalPosition: string[]) => {
       function recordRegionPrice(record: IWaresLists, regionId: string) {
@@ -414,7 +424,23 @@ export const ApplicationContainer: React.FC = () => {
               index: number
             ) => {
               const price = recordRegionPrice(record, r.id);
-              return <span data-region={r.id}>{price?.comment}</span>;
+              return (
+                <Space>
+                  {price?.comment}
+                  <Button
+                    title="Редактировать комментарий"
+                    icon={<EditOutlined />}
+                    style={{
+                      color: COLOR_GREEN_BUTTON,
+                    }}
+                    ghost={true}
+                    shape="circle"
+                    onClick={() => {
+                      openCommentModal(index, r.id, price?.comment);
+                    }}
+                  />
+                </Space>
+              );
             },
           },
           {
@@ -548,7 +574,13 @@ export const ApplicationContainer: React.FC = () => {
         };
       });
     },
-    [check, countPer, onInputChangePrice, statusApplication.id]
+    [
+      check,
+      countPer,
+      onInputChangePrice,
+      openCommentModal,
+      statusApplication.id,
+    ]
   );
 
   const closeModal = useCallback(() => {
@@ -689,15 +721,6 @@ export const ApplicationContainer: React.FC = () => {
     formComment,
     onInputChange,
   ]);
-
-  const openCommentModal = useCallback(
-    (rowIndex: number, regId: string, text: string) => {
-      formComment.setFieldsValue({ comment: text });
-      setCommentParams({ rowIndex: rowIndex, regId: regId });
-      setVisibleComment(true);
-    },
-    [formComment]
-  );
 
   const historyClick = useCallback(
     (record: IWaresLists) => {

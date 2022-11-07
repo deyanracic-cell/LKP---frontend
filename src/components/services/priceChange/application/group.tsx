@@ -15,9 +15,11 @@ import {
   CopyOutlined,
   CloseOutlined,
   CheckCircleOutlined,
+  EditOutlined,
 } from "@ant-design/icons";
 import "./styles.css";
 import { ModalDraggable } from "containers/main/draggableModal";
+import { COLOR_GREEN_BUTTON } from "const/constants";
 
 const { Option } = Select;
 export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
@@ -27,11 +29,10 @@ export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
         title: "Номенклатура",
         dataIndex: "name",
         align: "left",
-      }
-    ]
-    if (props.fieldValue.includes("price")){
-      commonColumns.push(
-      {
+      },
+    ];
+    if (props.fieldValue.includes("price")) {
+      commonColumns.push({
         title: "Новая цена",
         // dataIndex: "name",
         align: "right",
@@ -49,7 +50,7 @@ export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
                   style={{ width: "100%" }}
                   onChange={(value: string | null) =>
                     props.onInputChange("price", [
-                      { index: index, value: value ? value : '' },
+                      { index: index, value: value ? value : "" },
                     ])
                   }
                 />
@@ -63,12 +64,11 @@ export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
               />
             </Space>
           );
-        }
-      })
+        },
+      });
     }
-    if (props.fieldValue.includes("comment")){
-      commonColumns.push(
-      {
+    if (props.fieldValue.includes("comment")) {
+      commonColumns.push({
         title: "Комментарий",
         dataIndex: "comment",
         className: "comment min-width",
@@ -76,7 +76,7 @@ export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
         render: (comment: string, record: IGroupData, index: number) => {
           return (
             <Space size={1}>
-              <span data-comment>{comment}</span>
+              {comment}
               <Button
                 title="Копировать комментарий"
                 type="link"
@@ -84,10 +84,22 @@ export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
                 onClick={() => props.copyCommentClick(record.id, comment)}
                 icon={<CopyOutlined />}
               />
+              <Button
+                icon={<EditOutlined />}
+                style={{
+                  color: COLOR_GREEN_BUTTON,
+                }}
+                title="Редактировать комментарий"
+                type="link"
+                size="small"
+                onClick={() => {
+                  props.openCommentModal(index, comment);
+                }}
+              />
             </Space>
           );
         },
-      })
+      });
     }
 
     return commonColumns;
@@ -225,21 +237,21 @@ export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
                 name: record.name,
               }),
             }}
-            onRow={(record, rowIndex) => {
-              return {
-                onDoubleClick: (event) => {
-                  if (
-                    //@ts-ignore
-                    !event.target.classList.contains("comment") ||
-                    rowIndex === undefined
-                  )
-                    return false;
-                  //@ts-ignore
-                  const td = event.target.querySelector("[data-comment]");
-                  props.openCommentModal(rowIndex, td.innerText);
-                },
-              };
-            }}
+            // onRow={(record, rowIndex) => {
+            //   return {
+            //     onDoubleClick: (event) => {
+            //       if (
+            //         //@ts-ignore
+            //         !event.target.classList.contains("comment") ||
+            //         rowIndex === undefined
+            //       )
+            //         return false;
+            //       //@ts-ignore
+            //       const td = event.target.querySelector("[data-comment]");
+            //       props.openCommentModal(rowIndex, td.innerText);
+            //     },
+            //   };
+            // }}
           />
         </Form>
       </Spin>
