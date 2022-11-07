@@ -5,6 +5,8 @@ import { ReactComponent as UndersupplyIconMini } from 'icons/undersupply_mini.sv
 import { ReactComponent as ScheduleDeliveryIcon } from 'icons/schedule_delivery.svg'
 import { ReactComponent as DocumentManager } from 'icons/document_manager.svg'
 import { ReactComponent as DocumentManagerMini } from 'icons/document_manager_mini.svg'
+import { ReactComponent as PriceChangeIcon } from 'icons/price_change.svg'
+import { ReactComponent as PriceChangeIconMini } from 'icons/price_change_mini.svg'
 import { ScheduleOutlined } from '@ant-design/icons'
 
 const UndersupplyPage = React.lazy(() => import('pages/undersupply'))
@@ -77,8 +79,8 @@ export const authorizedServices = (roles: string[]) => {
             path: '/services/priceChange',
             component: PriceChange,
             title: 'Переоценка',
-            icon: DocumentManager,
-            icon_mini: DocumentManagerMini,
+            icon: PriceChangeIconMini,
+            icon_mini: PriceChangeIcon,
         })
     }
     return arr
