@@ -426,19 +426,25 @@ export const ApplicationContainer: React.FC = () => {
               const price = recordRegionPrice(record, r.id);
               return (
                 <Space>
-                  <span style={{ whiteSpace: "nowrap" }}>{price?.comment}</span>
-                  <Button
-                    title="Редактировать комментарий"
-                    icon={<EditOutlined />}
-                    style={{
-                      color: COLOR_GREEN_BUTTON,
-                    }}
-                    ghost={true}
-                    shape="circle"
-                    onClick={() => {
-                      openCommentModal(index, r.id, price?.comment);
-                    }}
-                  />
+                  <span data-region={r.id} style={{ whiteSpace: "nowrap" }}>{price?.comment}</span>
+                  {actionStatus
+                    .get(statusApplication.id as StatusApplication)
+                    ?.access.includes("edit") ? (
+                    <Button
+                      title="Редактировать комментарий"
+                      icon={<EditOutlined />}
+                      style={{
+                        color: COLOR_GREEN_BUTTON,
+                      }}
+                      ghost={true}
+                      shape="circle"
+                      onClick={() => {
+                        openCommentModal(index, r.id, price?.comment);
+                      }}
+                    />
+                  ) : (
+                    ""
+                  )}
                 </Space>
               );
             },

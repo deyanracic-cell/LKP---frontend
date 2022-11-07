@@ -76,7 +76,7 @@ export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
         render: (comment: string, record: IGroupData, index: number) => {
           return (
             <Space size={1}>
-              {comment}
+              <span data-comment>{comment}</span>
               <Button
                 title="Копировать комментарий"
                 type="link"
@@ -237,21 +237,23 @@ export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
                 name: record.name,
               }),
             }}
-            // onRow={(record, rowIndex) => {
-            //   return {
-            //     onDoubleClick: (event) => {
-            //       if (
-            //         //@ts-ignore
-            //         !event.target.classList.contains("comment") ||
-            //         rowIndex === undefined
-            //       )
-            //         return false;
-            //       //@ts-ignore
-            //       const td = event.target.querySelector("[data-comment]");
-            //       props.openCommentModal(rowIndex, td.innerText);
-            //     },
-            //   };
-            // }}
+            onRow={(record, rowIndex) => {
+              return {
+                onDoubleClick: (event) => {
+                  //@ts-ignore                  
+                  const td= event.target.closest("td")
+                  if (
+                    //@ts-ignore
+                    !td.classList.contains("comment") ||
+                    rowIndex === undefined
+                  )
+                    return false;
+                  //@ts-ignore
+                  const text = td.querySelector("[data-comment]");
+                  props.openCommentModal(rowIndex, text.innerText);
+                },
+              };
+            }}
           />
         </Form>
       </Spin>
