@@ -126,7 +126,7 @@ export const updateApplicationTableData = (
   // });
   dispatch(
     priceChangeApi.util.updateQueryData(
-      "getApplications",
+      "getApplicationsPriceChange",
       { supplierId: supplierId },
       (draft) => {
         if (data?.dataApi[0]) {
@@ -184,7 +184,7 @@ export const deleteApplicationTableData = (
 ) => {
   dispatch(
     priceChangeApi.util.updateQueryData(
-      "getApplications",
+      "getApplicationsPriceChange",
       { supplierId: supplierId },
       (draft) => {
         const index = draft.dataApi.findIndex(

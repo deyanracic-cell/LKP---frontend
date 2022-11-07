@@ -93,13 +93,13 @@ export const ApplicationContainer: React.FC = () => {
     priceChangeApi.endpoints.cancelFormationApplication.useMutation();
 
   const [excelUploadPerformFetch] =
-    priceChangeApi.endpoints.excelUpload.useMutation();
+    priceChangeApi.endpoints.excelUploadApplication.useMutation();
 
   const [waresListPerformFetch] =
     priceChangeApi.endpoints.getWaresList.useLazyQuery();
 
   const [applicationPerformFetch] =
-    priceChangeApi.endpoints.getApplication.useLazyQuery();
+    priceChangeApi.endpoints.getApplicationPriceChange.useLazyQuery();
 
   const updateWaresPrice = useCallback(
     (

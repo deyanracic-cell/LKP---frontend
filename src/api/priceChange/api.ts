@@ -48,7 +48,7 @@ export const priceChangeApi = apiSlice.injectEndpoints({
       query: (applicationId) =>
         `/price_change/application/excel/${applicationId}`,
     }),
-    getApplications: builder.query<IApplicationsResponse, IApplicationsRequest>(
+    getApplicationsPriceChange: builder.query<IApplicationsResponse, IApplicationsRequest>(
       {
         query: (params) => {
           return {
@@ -67,7 +67,7 @@ export const priceChangeApi = apiSlice.injectEndpoints({
         },
       }
     ),
-    getApplication: builder.query<IApplicationResponse, IApplicationRequest>({
+    getApplicationPriceChange: builder.query<IApplicationResponse, IApplicationRequest>({
       query: (params) => {
         return {
           url: `/price_change/application/${params.applicationId}`,
@@ -388,7 +388,7 @@ export const priceChangeApi = apiSlice.injectEndpoints({
         }));
       },
     }),
-    excelUpload: builder.mutation<IWaresListResponse, IExcelUploadRequest>({
+    excelUploadApplication: builder.mutation<IWaresListResponse, IExcelUploadRequest>({
       query: (params) => {
         return {
           url: `/price_change/application/excel/upload/${params.supplierId}/${params.waresGroup}`,

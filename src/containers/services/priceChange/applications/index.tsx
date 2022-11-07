@@ -21,7 +21,7 @@ export const ApplicationsContainer: React.FC = () => {
     data: applications,
     isFetching: loadingApplications,
     refetch: reLoadApplications,
-  } = priceChangeApi.endpoints.getApplications.useQuery({
+  } = priceChangeApi.endpoints.getApplicationsPriceChange.useQuery({
     supplierId: currentSupplier.id,
   });
 
