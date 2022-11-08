@@ -292,7 +292,7 @@ export const TableScheduleConditions: React.FC<
       }}
       scroll={{ x: "max-content", y: props.scroll }}
       rowClassName={(record, index) =>
-        record.rowClass +
+        record.rowClass + (record.isTemporarySchedule ? " temporarySchedule" : "" )+
         (index % 2 === 0 ? " table-row-light" : " table-row-dark")
       }
       onChange={props.onTableChange}

@@ -14,10 +14,9 @@ export enum SCHEDULE_DELIVERY_ACTIONS {
   SET_RELOAD_TABLE_APPLICATIONS = "LKP/SCHEDULE_DELIVERY/SET_RELOAD_TABLE_APPLICATIONS",
   SET_RELOAD_TABLE_COMMON = "LKP/SCHEDULE_DELIVERY/SET_RELOAD_TABLE_COMMON",
   SET_RELOAD_ALL_TABLES = "LKP/SCHEDULE_DELIVERY/SET_RELOAD_ALL_TABLES",
-  // GET_POSSIBLE_OPTIONS = "LKP/SCHEDULE_DELIVERY/GET_POSSIBLE_OPTIONS",
-  // SET_POSSIBLE_OPTIONS = "LKP/SCHEDULE_DELIVERY/SET_POSSIBLE_OPTIONS",
   SET_APPLICATION_ID_UPDATE = "LKP/SCHEDULE_DELIVERY/SET_APPLICATION_ID_UPDATE",
   LOADING_UPSERT_APPLICATION = "LKP/SCHEDULE_DELIVERY/LOADING_UPSERT_APPLICATION",
+  SET_VIEW_TEMPORARY_OR_REGULAR = "LKP/SCHEDULE_DELIVERY/SET_VIEW_TEMPORARY_OR_REGULAR",
 }
 
 export const scheduleDeliveryActions = {
@@ -66,16 +65,11 @@ export const scheduleDeliveryActions = {
       type: SCHEDULE_DELIVERY_ACTIONS.SET_RELOAD_ALL_TABLES,
       payload,
     } as const),
-  // getPossibleOptions: (payload: string) =>
-  //   ({
-  //     type: SCHEDULE_DELIVERY_ACTIONS.GET_POSSIBLE_OPTIONS,
-  //     payload,
-  //   } as const),
-  // setPossibleOptions: (payload: IPossibleOptions[]) =>
-  //   ({
-  //     type: SCHEDULE_DELIVERY_ACTIONS.SET_POSSIBLE_OPTIONS,
-  //     payload,
-  //   } as const),
+  setViewTemporaryOrRegular: (payload: string) =>
+    ({
+      type: SCHEDULE_DELIVERY_ACTIONS.SET_VIEW_TEMPORARY_OR_REGULAR,
+      payload,
+    } as const),
   setSdApplicationIdUpdateTbl: (payload: string) =>
     ({
       type: SCHEDULE_DELIVERY_ACTIONS.SET_APPLICATION_ID_UPDATE,

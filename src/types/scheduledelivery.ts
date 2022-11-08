@@ -26,6 +26,7 @@ export interface IScheduleDelivery {
   reloadCommon: boolean;
   reloadApplications: boolean;
   sdApplicationIdUpdateTbl: string;
+  temporaryOrRegularSchedule: string;
 }
 
 export interface IPageHeaderScheduleDeliveryForm {

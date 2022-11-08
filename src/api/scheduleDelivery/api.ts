@@ -80,7 +80,7 @@ export const scheduleDeliveryApi = apiSlice.injectEndpoints({
       IScheduleConditionRequest
     >({
       query: (params) =>
-        `/schedule_delivery/conditions/${params.login}/${params.supplierCode}/${params.stores}`,
+        `/schedule_delivery/conditions/${params.login}/${params.supplierCode}/${params.stores}/${params.temporaryOrRegular}`,
       transformResponse: (response: {
         data: IScheduleTableConditionsContentApi[];
       }) => {

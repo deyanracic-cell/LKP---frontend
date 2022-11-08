@@ -1,8 +1,18 @@
-import { Modal, Button, Tooltip, Form, Space, Switch, Spin, Input } from "antd";
+import {
+  Modal,
+  Button,
+  Tooltip,
+  Form,
+  Space,
+  Switch,
+  Spin,
+  Input,
+  Select,
+} from "antd";
 import { ReactComponent as ButtonOkIcon } from "icons/button_ok.svg";
 import "./style.css";
 import { ISettingsScheduleDeliveryFormProps } from "types";
-
+const { Option } = Select;
 export const SettingsScheduleDeliveryForm: React.FC<
   ISettingsScheduleDeliveryFormProps
 > = (props: ISettingsScheduleDeliveryFormProps) => {
@@ -10,7 +20,7 @@ export const SettingsScheduleDeliveryForm: React.FC<
     <Modal
       className="modal"
       forceRender
-      width={300}
+      width={400}
       title={
         <Space>
           НАСТРОЙКИ
@@ -36,7 +46,8 @@ export const SettingsScheduleDeliveryForm: React.FC<
     >
       <Spin size="large" spinning={props.loading}>
         <Form
-          labelCol={{ span: 18 }}
+          labelCol={{ span: 12 }}
+          initialValues={{ temporaryOrRegular: "None" }}
           form={props.form}
           layout="horizontal"
           size="large"
@@ -89,6 +100,25 @@ export const SettingsScheduleDeliveryForm: React.FC<
                 />
               </Form.Item>
             )}
+          </Form.Item>
+          <Form.Item
+            name="temporaryOrRegular"
+            label="Отображать"
+            rules={[{ required: true, message: "" }]}
+            // valuePropName="checked"
+            colon={false}
+          >
+            <Select size="small">
+              <Option key="None" value="None">
+                Все графики
+              </Option>
+              <Option key="regular" value="R">
+                Только постоянные
+              </Option>
+              <Option key="temporary" value="T">
+                Только временные
+              </Option>
+            </Select>
           </Form.Item>
         </Form>
       </Spin>

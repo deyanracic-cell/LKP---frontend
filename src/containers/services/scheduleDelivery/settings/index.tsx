@@ -14,6 +14,7 @@ export const SettingsScheduleDeliveryContainer: React.FC<
 > = (props: ISettingsScheduleDeliveryContainerProps) => {
   const dispatch = useAppDispatch();
   const user = useSelector((state: IRootState) => state.user);
+  const schedule = useSelector((state: IRootState) => state.schedule);
 
   const [settingsEditPerformFetch, { isLoading: loading }] =
     scheduleDeliveryApi.endpoints.editSettings.useMutation();
@@ -36,7 +37,11 @@ export const SettingsScheduleDeliveryContainer: React.FC<
 
   const applyParameters = useCallback(async () => {
     try {
-      const formValues = form.getFieldsValue(["crashByRegion", "crashByCity"]);
+      const formValues = form.getFieldsValue([
+        "crashByRegion",
+        "crashByCity",
+        "temporaryOrRegular",
+      ]);
 
       const requestData: IEditSettingsRequest = {
         login: user.login,
@@ -47,13 +52,32 @@ export const SettingsScheduleDeliveryContainer: React.FC<
       };
 
       await settingsEditPerformFetch(requestData).unwrap();
+      if (
+        schedule.temporaryOrRegularSchedule !== formValues.temporaryOrRegular
+      ) {
+        //здесь запрос по условиям сам обновится RTK
+        dispatch(
+          scheduleDeliveryActions.setViewTemporaryOrRegular(
+            formValues.temporaryOrRegular
+          )
+        );
+      } else {
+        dispatch(scheduleDeliveryActions.setReloadConditions(true));
+      }
       props.setSettingsVisible(false);
-      dispatch(scheduleDeliveryActions.setReloadConditions(true));
     } finally {
     }
-  }, [dispatch, form, props, settingsEditPerformFetch, user.login]);
+  }, [
+    dispatch,
+    form,
+    props,
+    schedule.temporaryOrRegularSchedule,
+    settingsEditPerformFetch,
+    user.login,
+  ]);
 
   const setDefaultParameters = useCallback(() => {
+    form.resetFields();
     form.setFieldsValue({
       crashByRegion: settingsData?.data.crashByRegion,
       crashByCity: settingsData?.data.crashByCity,

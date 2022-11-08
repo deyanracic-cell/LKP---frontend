@@ -122,6 +122,7 @@ export interface IScheduleConditionRequest {
   login: string | null;
   supplierCode: string;
   stores: string;
+  temporaryOrRegular: string
 }
 export interface IScheduleApplicationDataAddApi {
   storeList: string;
