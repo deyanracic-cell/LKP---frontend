@@ -510,15 +510,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                 centered: true,
                 icon: <ExclamationCircleOutlined />,
                 onOk() {
-                  let err = false;
-                  try {
                     props.applyParameters(StatusApplication.formation, ()=>setActiveKey(key));
-                    // setActiveKey(key);
-                  } catch {
-                    err = true;
-                  } finally {
-                    // if (!err) setActiveKey(key);
-                  }
                 },
               });
             } else {

@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useState } from "react";
-import { Popover, Radio, Space } from "antd";
+import { Col, Popover, Radio, Row, Space } from "antd";
 import { TableScheduleForm } from "components/services/scheduleDelivery/body/common";
 import {
   IValue,
@@ -134,17 +134,40 @@ export const TableScheduleFormContainer: React.FC = () => {
             dataIndex: day1.format("YYYY-MM-DD"),
             align: "center",
             className: "schedule-datetd",
-            width: 50,
+            width: 80,
             render: (row: IScheduleDeliveryComm) => {
               if (row) {
-                return (
+                if (row.propsData && row.propsDataTemporary) {
+                  return <Row style={{height: "100%"}}>
                   <Popover
                     content={getPopover(row.propsData)}
-                    title={"Условия поставки"+(row.isTemporarySchedule ? " (временные)": "")}
-                  >
-                    <div className={row.isTemporarySchedule ? "schedule-td-temporary" : "schedule-td"}></div>
+                    title={"Условия поставки"}
+                  ><Col span={12} className="half-td regular"></Col>
                   </Popover>
-                );
+                  <Popover
+                    content={getPopover(row.propsDataTemporary)}
+                    title={"Условия поставки (временные)"}
+                  ><Col span={12} className="half-td temporary"></Col>
+                    </Popover></Row>
+                } else if (row.propsData) {
+                  return (
+                    <Popover
+                      content={getPopover(row.propsData)}
+                      title={"Условия поставки"}
+                    >
+                      <div className="schedule-td regular"></div>
+                    </Popover>
+                  );
+                } else if (row.propsDataTemporary) {
+                  return (
+                    <Popover
+                      content={getPopover(row.propsDataTemporary)}
+                      title={"Условия поставки (временные)"}
+                    >
+                      <div className="schedule-td temporary"></div>
+                    </Popover>
+                  );
+                }
               }
             },
           },

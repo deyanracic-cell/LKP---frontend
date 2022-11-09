@@ -254,6 +254,9 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (
         pageSize: props.pageSize,
         size: "small",
       }}
+      rowClassName={(record, index) =>
+        record.isTemporarySchedule ? " temporarySchedule" : ""
+      }
     />
   );
 };

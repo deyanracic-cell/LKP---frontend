@@ -18,3 +18,8 @@
 #application-table thead .anticon-loading.anticon-spin {
     color: #1890ff
 }
+
+
+#application-table .temporarySchedule>td{
+    background-color: rgba(124, 205, 216, 0.25) !important;
+}

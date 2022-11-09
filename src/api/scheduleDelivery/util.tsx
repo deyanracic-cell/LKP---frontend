@@ -329,6 +329,7 @@ export const getTableApplicationsContent = (
       needApprovalSupplier: element.needApprovalSupplier,
       commentStatus: element.commentStatus,
       authorIsSupplier: element.authorIsSupplier,
+      isTemporarySchedule: element.isTemporarySchedule
       // orderDays: element.orderDays,
     };
     tableContent.push(obj);

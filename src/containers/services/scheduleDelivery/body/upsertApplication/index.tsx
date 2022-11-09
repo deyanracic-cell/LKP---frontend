@@ -293,6 +293,7 @@ export const ModalChangeApplicationContainer: React.FC<
         supplierCode: currentUser.currentSupplier.id,
         sdApplicationId: props.sdApplicationId ? props.sdApplicationId : "",
         userUuid: currentUser.uuid,
+        isTemporarySchedule: values.temporarySchedule
       };
       return requestData;
     },

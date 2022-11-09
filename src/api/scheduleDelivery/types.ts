@@ -44,16 +44,22 @@ export interface IScheduleDeliveryPropsData {
   producers: IValue[];
   tempMode: IValue[];
 }
+export interface IScheduleDeliveryCommApi {
+  date: string;
+  propsData: IScheduleDeliveryPropsData[];
+}
 export interface IScheduleDeliveryComm {
   date: string;
-  isTemporarySchedule: boolean
+  // isTemporarySchedule: boolean
   propsData: IScheduleDeliveryPropsData[];
+  propsDataTemporary: IScheduleDeliveryPropsData[];
 }
 
 export interface IScheduleTableContentApi extends IValue {
   city: IValue;
   format: IValue;
-  scheduleDelivery: IScheduleDeliveryComm[];
+  scheduleDelivery: IScheduleDeliveryCommApi[];
+  temporaryScheduleDelivery: IScheduleDeliveryCommApi[];
 }
 
 export interface IScheduleDeliveryDays {
@@ -145,6 +151,7 @@ export interface IApplicationAddRequest {
   supplierCode: string;
   sdApplicationId: string;
   userUuid: string | null;
+  isTemporarySchedule: boolean
 }
 
 export interface IApplicationPreviewRequest extends IApplicationAddRequest {}
@@ -239,6 +246,7 @@ export interface IApplicationsResponse {
   needApprovalSupplier: boolean;
   commentStatus: string;
   authorIsSupplier: boolean;
+  isTemporarySchedule: boolean;
   // orderDays: number
 }
 
@@ -252,6 +260,7 @@ export interface IScheduleTableApplicationContentApi {
   needApprovalSupplier: boolean;
   commentStatus: string;
   authorIsSupplier: boolean;
+  isTemporarySchedule: boolean;
   // orderDays: number
 }
 

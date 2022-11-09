@@ -1,15 +1,36 @@
 .schedule-td {
+    height: 100%;
+    width: 100%;
+}
+/* .triangle-td-temporary{
+    position: absolute;
+    top: 0;
+    left: 0;
+border-style: solid;
+border-width: 0 80px 24px 0;
+border-color: transparent #bbda87 transparent transparent;
+}
+.triangle-td{
+    position: absolute;
+    top: 0;
+    left: 0;
+border-style: solid;
+border-width: 24px 0 0 80px;
+border-color: transparent transparent transparent #98bd59 ;
+}
+.triangle-td:hover .test{
+    display: block;
+} */
+
+.regular{
     background-color: #98bd59;
-    height: 100%;
-    width: 100%;
+
 }
-.schedule-td-temporary {
+.temporary{
     background-color: #bbda87;
-    height: 100%;
-    width: 100%;
 }
+
 .schedule-table tbody .schedule-datetd{    
-    /* height: 23px; */
     padding: 0 !important;
 }
 .schedule-table tbody .schedule-tr td{    

@@ -608,7 +608,11 @@ export const ModalChangeApplicationForm: React.FC<
               valuePropName="checked"
               colon={false}
             >
-              <Switch className="switch-crash" defaultChecked={false} />
+              <Switch
+                className="switch-crash"
+                defaultChecked={false}
+                disabled={props.modalEdit}
+              />
             </Form.Item>
           ) : (
             ""
@@ -673,9 +677,7 @@ export const ModalChangeApplicationForm: React.FC<
                   <DatePicker
                     format="DD.MM.YYYY"
                     disabled={!getFieldValue("temporarySchedule")}
-                    defaultPickerValue={
-                      temporaryPeriod?.startDate.moment
-                    }
+                    defaultPickerValue={temporaryPeriod?.startDate.moment}
                     style={{ width: "100%" }}
                     size="small"
                     locale={locale}

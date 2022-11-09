@@ -31,6 +31,7 @@ import {
   IApplicationEditDataResponse,
   IPossibleOptionsResponse,
   IApplicationAddRequest,
+  IScheduleDeliveryCommApi,
 } from "./types";
 import {
   getConditionsTable,
@@ -66,9 +67,13 @@ export const scheduleDeliveryApi = apiSlice.injectEndpoints({
             key: element.id,
             store: element.value,
           };
-          element.scheduleDelivery.forEach((d: IScheduleDeliveryComm) => {
+          element.scheduleDelivery.forEach((d: IScheduleDeliveryCommApi) => {
             //@ts-ignore
             obj[d.date] = d;
+          });
+          element.temporaryScheduleDelivery?.forEach((d: IScheduleDeliveryCommApi) => {
+            //@ts-ignore
+            obj[d.date] = Object.assign(d.date in obj ? obj[d.date] : {date: d.date}, {propsDataTemporary: d.propsData});
           });
           tableContent.push(obj);
         });
