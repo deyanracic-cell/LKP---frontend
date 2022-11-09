@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   Button,
   Form,
@@ -15,6 +15,7 @@ import {
   Col,
   Popconfirm,
   Tabs,
+  Modal,
 } from "antd";
 import { getColumnSearchProps, noWrapTitle } from "modules/utils";
 import {
@@ -35,6 +36,7 @@ import {
   CheckCircleOutlined,
   CopyOutlined,
   CheckOutlined,
+  ExclamationCircleOutlined,
 } from "@ant-design/icons";
 import "./styles.css";
 import {
@@ -45,11 +47,14 @@ import {
 import { ModalDraggable } from "containers/main/draggableModal";
 import { AttachmentsContainer } from "containers/services/priceChange/application/attachments";
 import { priceChangeApi } from "api/priceChange/api";
+const { confirm } = Modal;
 
 export const ApplicationComponent: React.FC<IApplicationProps> = (
   props: IApplicationProps
 ) => {
-  const { data: directions } = priceChangeApi.endpoints.getDirections.useQuery();
+  const [activeKey, setActiveKey] = useState("main");
+  const { data: directions } =
+    priceChangeApi.endpoints.getDirections.useQuery();
   function getColumns() {
     const commonColumns = [
       {
@@ -104,21 +109,21 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
             width: 120,
             render: (name: string, record: IWaresLists) => {
               return (
-                  <Space direction="horizontal">
-                    <span style={{whiteSpace: "nowrap"}}>{name}</span>
-                <Button
-                  type="link"
-                  size="small"
-                  title="История изменения цены"
-                  style={{ padding: 0 }}
-                  icon= {<InfoCircleOutlined />}
-                  onClick={(event) => {
-                    // If you don't want click extra trigger collapse, you can prevent this:
-                    event.stopPropagation();
-                    props.historyClick(record);
-                  }}
-                />
-                  </Space>
+                <Space direction="horizontal">
+                  <span style={{ whiteSpace: "nowrap" }}>{name}</span>
+                  <Button
+                    type="link"
+                    size="small"
+                    title="История изменения цены"
+                    style={{ padding: 0 }}
+                    icon={<InfoCircleOutlined />}
+                    onClick={(event) => {
+                      // If you don't want click extra trigger collapse, you can prevent this:
+                      event.stopPropagation();
+                      props.historyClick(record);
+                    }}
+                  />
+                </Space>
               );
             },
           },
@@ -152,7 +157,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
           layout="inline"
           size="small"
           initialValues={{
-            direction: directions ? directions[0].value : '',
+            direction: directions ? directions[0].value : "",
           }}
         >
           <Row style={{ width: "100%" }}>
@@ -176,7 +181,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                   { required: true, message: "" },
                   ({ getFieldValue }) => ({
                     validator(_, value) {
-                      if (moment().isSameOrAfter(value, 'day' )) {
+                      if (moment().isSameOrAfter(value, "day")) {
                         return Promise.reject(
                           new Error("Выберите дату применения больше текущей")
                         );
@@ -191,7 +196,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                   size="small"
                   locale={locale}
                   disabledDate={(currentDate: Moment) => {
-                    return moment().isSameOrAfter(currentDate, 'day' );
+                    return moment().isSameOrAfter(currentDate, "day");
                   }}
                 />
               </Form.Item>
@@ -253,8 +258,8 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
             onRow={(record, rowIndex) => {
               return {
                 onDoubleClick: (event) => {
-                  //@ts-ignore                  
-                  const td= event.target.closest("td")
+                  //@ts-ignore
+                  const td = event.target.closest("td");
                   if (
                     !td.classList.contains("comment") ||
                     rowIndex === undefined ||
@@ -263,7 +268,9 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                       ?.access.includes("edit")
                   )
                     return false;
-                  const regId = td.querySelector("[data-region]").getAttribute("data-region");
+                  const regId = td
+                    .querySelector("[data-region]")
+                    .getAttribute("data-region");
                   props.openCommentModal(rowIndex, regId, td.innerText);
                 },
               };
@@ -282,13 +289,13 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
       ),
     },
   ];
-  if (props.editApplicationId) {
-    items.push({
-      label: "Вложения",
-      key: "attachments",
-      children: <AttachmentsContainer />,
-    });
-  }
+  // if (props.editApplicationId) {
+  items.push({
+    label: "Вложения",
+    key: "attachments",
+    children: <AttachmentsContainer />,
+  });
+  // }
 
   return (
     <ModalDraggable
@@ -415,7 +422,9 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                 className="primary"
                 key="saveReApprove"
                 icon={<CheckCircleOutlined />}
-                onClick={() => props.applyParameters(StatusApplication.reApprove)}
+                onClick={() =>
+                  props.applyParameters(StatusApplication.reApprove)
+                }
               >
                 Сохранить
               </Button>
@@ -490,7 +499,33 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
       }
     >
       <Spin spinning={props.loading} delay={300}>
-        <Tabs items={items}></Tabs>
+        <Tabs
+          activeKey={activeKey}
+          items={items}
+          onTabClick={(key: string, event: any) => {
+            if (key === "attachments" && !props.editApplicationId) {
+              confirm({
+                title:
+                  "Перед добавлением вложений необходимо записать заявку. Записать?",
+                centered: true,
+                icon: <ExclamationCircleOutlined />,
+                onOk() {
+                  let err = false;
+                  try {
+                    props.applyParameters(StatusApplication.formation, ()=>setActiveKey(key));
+                    // setActiveKey(key);
+                  } catch {
+                    err = true;
+                  } finally {
+                    // if (!err) setActiveKey(key);
+                  }
+                },
+              });
+            } else {
+              setActiveKey(key);
+            }
+          }}
+        ></Tabs>
       </Spin>
     </ModalDraggable>
   );

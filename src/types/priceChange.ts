@@ -114,7 +114,7 @@ export interface IApplicationProps {
   loading: boolean;
   visible: boolean;
   closeModal: () => void;
-  applyParameters: (status: string) => void;
+  applyParameters: (status: string, funcAfter?: ()=> void) => void;
   data: IWaresLists[];
   waresGroup?: string;
   activeWares: boolean;

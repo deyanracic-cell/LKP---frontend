@@ -426,7 +426,9 @@ export const ApplicationContainer: React.FC = () => {
               const price = recordRegionPrice(record, r.id);
               return (
                 <Space>
-                  <span data-region={r.id} style={{ whiteSpace: "nowrap" }}>{price?.comment}</span>
+                  <span data-region={r.id} style={{ whiteSpace: "nowrap" }}>
+                    {price?.comment}
+                  </span>
                   {actionStatus
                     .get(statusApplication.id as StatusApplication)
                     ?.access.includes("edit") ? (
@@ -606,7 +608,7 @@ export const ApplicationContainer: React.FC = () => {
   }, [dispatch, form]);
 
   const applyParameters = useCallback(
-    (status: string) => {
+    (status: string, funcAfter?: () => void) => {
       try {
         dispatch(priceChangeActions.loadingApplicationModal(true));
         form
@@ -655,6 +657,7 @@ export const ApplicationContainer: React.FC = () => {
               // applicationId: priceChangeState.editApplicationId,
             };
             let statusId = "";
+            let applicationId = "";
             if (priceChangeState.editApplicationId) {
               const response1 = await chgPriceChangeApplicationPerformFetch({
                 applicationId: priceChangeState.editApplicationId,
@@ -662,13 +665,20 @@ export const ApplicationContainer: React.FC = () => {
                 oldStatus: statusApplication.id,
               }).unwrap();
               statusId = response1.dataApi[0].status.id;
+              applicationId = priceChangeState.editApplicationId;
             } else {
               const response2 = await addPriceChangeApplicationPerformFetch(
                 requestData
               ).unwrap();
               statusId = response2.dataApi[0].status.id;
+              applicationId = response2.dataApi[0].id;
             }
-            closeModal();
+            if (funcAfter) {
+              funcAfter();
+              dispatch(priceChangeActions.setEditApplicationID(applicationId));
+            } else {
+              closeModal();
+            }
 
             if (!priceChangeState.expandedRowKeys.includes(statusId)) {
               dispatch(
