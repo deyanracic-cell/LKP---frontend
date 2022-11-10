@@ -55,6 +55,7 @@ export const ModalChangeApplicationForm: React.FC<
       : true;
     if (getFieldValue("temporarySchedule")) {
       return (
+        currentDate < moment().startOf("day")||
         !currentDate.isBetween(
           temporaryPeriod?.startDate.moment,
           temporaryPeriod?.endDate.moment,
