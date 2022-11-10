@@ -152,6 +152,7 @@ export interface IApplicationAddRequest {
   sdApplicationId: string;
   userUuid: string | null;
   isTemporarySchedule: boolean
+  needSend: boolean
 }
 
 export interface IApplicationPreviewRequest extends IApplicationAddRequest {}

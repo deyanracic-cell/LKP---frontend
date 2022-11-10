@@ -210,7 +210,7 @@ export const ModalChangeApplicationContainer: React.FC<
   };
 
   const getApplicationDataAddApi = useCallback(
-    (values: any) => {
+    (values: any, needSend: boolean) => {
       const data: IScheduleApplicationDataAddApi = {
         storeList: "",
         waresGroups: "",
@@ -223,7 +223,7 @@ export const ModalChangeApplicationContainer: React.FC<
         comment: "",
         dateFrom: "",
         dateTo: "",
-        deliveryDays: [],
+        deliveryDays: []
       };
       const newDataObj: IScheduleApplicationDataAddApi = { ...data };
       const oldDataObj: IScheduleApplicationDataAddApi = { ...data };
@@ -293,7 +293,8 @@ export const ModalChangeApplicationContainer: React.FC<
         supplierCode: currentUser.currentSupplier.id,
         sdApplicationId: props.sdApplicationId ? props.sdApplicationId : "",
         userUuid: currentUser.uuid,
-        isTemporarySchedule: values.temporarySchedule
+        isTemporarySchedule: values.temporarySchedule,
+        needSend: needSend
       };
       return requestData;
     },
@@ -350,15 +351,15 @@ export const ModalChangeApplicationContainer: React.FC<
               }
             }
             const requestData: IApplicationAddRequest =
-              getApplicationDataAddApi(values);
+              getApplicationDataAddApi(values, needSend);
 
             const response = await addScheduleApplicationPerformFetch(
               requestData
             ).unwrap();
 
-            if (sendApplication) {
-              props.sendSheduleApplication(response.data.id);
-            }
+            // if (needSend) {
+            //   props.sendSheduleApplication(response.data.id);
+            // }
             props.setVisible(false);
             setDefaultParameters();
             //инициируем обновление записи в таблице заявок
@@ -373,17 +374,7 @@ export const ModalChangeApplicationContainer: React.FC<
       } finally {
       }
     },
-    [
-      addScheduleApplicationPerformFetch,
-      dispatch,
-      form,
-      getApplicationDataAddApi,
-      props,
-      scheduleState.initialModalValue,
-      scheduleState.newModalValue,
-      sendApplication,
-      setDefaultParameters,
-    ]
+    [addScheduleApplicationPerformFetch, dispatch, form, getApplicationDataAddApi, props, scheduleState.initialModalValue, scheduleState.newModalValue, setDefaultParameters]
   );
 
   const handleInputChange = useCallback(
@@ -618,7 +609,7 @@ export const ModalChangeApplicationContainer: React.FC<
       .validateFields()
       .then((values) => {
         const requestData: IApplicationAddRequest =
-          getApplicationDataAddApi(values);
+          getApplicationDataAddApi(values, false);
         props.previewClick(requestData);
       })
       .catch((error) => {});
