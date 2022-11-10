@@ -27,7 +27,8 @@ border-color: transparent transparent transparent #98bd59 ;
 
 }
 .temporary{
-    background-color: #bbda87;
+    background-color: rgba(124, 205, 216, 0.25);
+    /* background-color: #bbda87; */
 }
 
 .schedule-table tbody .schedule-datetd{    
