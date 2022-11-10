@@ -329,7 +329,7 @@ export const getTableApplicationsContent = (
       needApprovalSupplier: element.needApprovalSupplier,
       commentStatus: element.commentStatus,
       authorIsSupplier: element.authorIsSupplier,
-      isTemporarySchedule: element.isTemporarySchedule
+      isTemporarySchedule: element.isTemporarySchedule,
       // orderDays: element.orderDays,
     };
     tableContent.push(obj);
@@ -426,11 +426,14 @@ export const getConditionsTable = (
       arrObjFormats: arrObjFormats,
       storeList: element.storeList,
       deliveryDays: element.deliveryDays ? element.deliveryDays : [],
-      dateFromTo: element.dateFrom
-        ? "с " + element.dateFrom
-        : element.dateTo
-        ? "по " + element.dateTo
-        : "",
+      dateFromTo:
+        element.dateFrom && element.dateTo
+          ? "с " + element.dateFrom + " по " + element.dateTo
+          : element.dateFrom
+          ? "с " + element.dateFrom
+          : element.dateTo
+          ? "по " + element.dateTo
+          : "",
       rowClass: element.dateFrom !== "" ? "newCondition" : "",
       isTemporarySchedule: element.isTemporarySchedule,
       dateFrom: element.dateFrom,
