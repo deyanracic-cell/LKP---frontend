@@ -46,20 +46,20 @@ export interface IScheduleDeliveryPropsData {
 }
 export interface IScheduleDeliveryCommApi {
   date: string;
-  propsData: IScheduleDeliveryPropsData[];
+  scheduleData: IScheduleDeliveryPropsData[];
+  temporaryScheduleData: IScheduleDeliveryPropsData[];
 }
 export interface IScheduleDeliveryComm {
   date: string;
   // isTemporarySchedule: boolean
-  propsData: IScheduleDeliveryPropsData[];
-  propsDataTemporary: IScheduleDeliveryPropsData[];
+  scheduleData: IScheduleDeliveryPropsData[];
+  temporaryScheduleData: IScheduleDeliveryPropsData[];
 }
 
 export interface IScheduleTableContentApi extends IValue {
   city: IValue;
   format: IValue;
   scheduleDelivery: IScheduleDeliveryCommApi[];
-  temporaryScheduleDelivery: IScheduleDeliveryCommApi[];
 }
 
 export interface IScheduleDeliveryDays {

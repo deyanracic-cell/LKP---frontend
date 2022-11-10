@@ -71,10 +71,10 @@ export const scheduleDeliveryApi = apiSlice.injectEndpoints({
             //@ts-ignore
             obj[d.date] = d;
           });
-          element.temporaryScheduleDelivery?.forEach((d: IScheduleDeliveryCommApi) => {
-            //@ts-ignore
-            obj[d.date] = Object.assign(d.date in obj ? obj[d.date] : {date: d.date}, {propsDataTemporary: d.propsData});
-          });
+          // element.temporaryScheduleDelivery?.forEach((d: IScheduleDeliveryCommApi) => {
+          //   //@ts-ignore
+          //   obj[d.date] = Object.assign(d.date in obj ? obj[d.date] : {date: d.date}, {propsDataTemporary: d.propsData});
+          // });
           tableContent.push(obj);
         });
         return { data: tableContent };

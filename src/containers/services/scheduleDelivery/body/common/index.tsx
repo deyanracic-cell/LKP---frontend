@@ -137,31 +137,31 @@ export const TableScheduleFormContainer: React.FC = () => {
             width: 80,
             render: (row: IScheduleDeliveryComm) => {
               if (row) {
-                if (row.propsData && row.propsDataTemporary) {
+                if (row.scheduleData.length && row.temporaryScheduleData.length) {
                   return <Row style={{height: "100%"}}>
                   <Popover
-                    content={getPopover(row.propsData)}
+                    content={getPopover(row.scheduleData)}
                     title={"Условия поставки"}
                   ><Col span={12} className="half-td regular"></Col>
                   </Popover>
                   <Popover
-                    content={getPopover(row.propsDataTemporary)}
+                    content={getPopover(row.temporaryScheduleData)}
                     title={"Условия поставки (временные)"}
                   ><Col span={12} className="half-td temporary"></Col>
                     </Popover></Row>
-                } else if (row.propsData) {
+                } else if (row.scheduleData.length) {
                   return (
                     <Popover
-                      content={getPopover(row.propsData)}
+                      content={getPopover(row.scheduleData)}
                       title={"Условия поставки"}
                     >
                       <div className="schedule-td regular"></div>
                     </Popover>
                   );
-                } else if (row.propsDataTemporary) {
+                } else if (row.temporaryScheduleData.length) {
                   return (
                     <Popover
-                      content={getPopover(row.propsDataTemporary)}
+                      content={getPopover(row.temporaryScheduleData)}
                       title={"Условия поставки (временные)"}
                     >
                       <div className="schedule-td temporary"></div>
