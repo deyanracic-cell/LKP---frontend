@@ -23,11 +23,11 @@ border-color: transparent transparent transparent #98bd59 ;
 } */
 
 .regular{
-    background-color: #98bd59;
+    background-color: #66CC33;
 
 }
 .temporary{
-    background-color: rgba(124, 205, 216, 0.25);
+    background-color: #33CCCC;
     /* background-color: #bbda87; */
 }
 

@@ -151,6 +151,11 @@ export const ModalChangeApplicationContainer: React.FC<
           });
         }
       }
+      else{
+        form.setFieldsValue({
+          dateTo: null,
+          dateFrom: null,
+        });}
       if ("deliveryDays" in values) {
         const t = values.deliveryDays.map(
           (p: IScheduleDeliveryDays, i: number) => ({
