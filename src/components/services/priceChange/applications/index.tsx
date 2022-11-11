@@ -28,13 +28,14 @@ export const ApplicationsComponent: React.FC<IApplicationsProps> = (
                         <Button
                             type="link"
                             size="small"
-                            style={{ padding: 0 }}
+                            style={{ padding: 0 , whiteSpace: "break-spaces", width: "80%", textAlign: "left"}}
                             onClick={(event) => {
                                 event.stopPropagation()
                                 props.rowOnClick(record, rowIndex as number)
                             }}
                         >
-                            <Space>{name}</Space>
+                            {/* <span style={{whiteSpace: "break-spaces", textAlign: "left"}}>{name}</span> */}
+                            {name}
                         </Button>
                     )
                 },
