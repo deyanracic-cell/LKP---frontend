@@ -4,6 +4,7 @@ import { IAttachmentsProps } from "types";
 import { DeleteOutlined, PlusCircleOutlined } from "@ant-design/icons";
 import { onChangeUpload } from "containers/main/excel";
 import { priceChangeApi } from "api/priceChange/api";
+import moment from "moment";
 
 export const AttachmentsComponent: React.FC<IAttachmentsProps> = (
   props: IAttachmentsProps
@@ -26,6 +27,7 @@ export const AttachmentsComponent: React.FC<IAttachmentsProps> = (
         dataIndex: "date",
         align: "left",
         className: "min-width",
+        render: (date: string) => {return moment(date).format("DD.MM.YYYY HH:mm")}
       },
       {
         title: "Изменил",
