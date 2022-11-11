@@ -265,7 +265,7 @@ export const ModalChangeApplicationForm: React.FC<
                     let fr = props.filterStores.map((param) => param.id);
                     // props.setCheckStoresValue(fr)
                     props.form.setFieldsValue({
-                      store: fr,
+                      stores: fr,
                     });
                   } else {
                     // props.setCheckStoresValue(value)
