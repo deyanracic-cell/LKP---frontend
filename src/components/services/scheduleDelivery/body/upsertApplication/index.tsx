@@ -55,13 +55,14 @@ export const ModalChangeApplicationForm: React.FC<
       : true;
     if (getFieldValue("temporarySchedule")) {
       return (
-        currentDate < moment().startOf("day")||
+        currentDate < moment().startOf("day") ||
         !currentDate.isBetween(
           temporaryPeriod?.startDate.moment,
           temporaryPeriod?.endDate.moment,
           "days",
           "[]"
-        ) || disabledWeekDay
+        ) ||
+        disabledWeekDay
       );
     }
     return currentDate < moment().startOf("day") || disabledWeekDay;
@@ -670,7 +671,24 @@ export const ModalChangeApplicationForm: React.FC<
                     },
                     ({ getFieldValue }) => ({
                       validator(_, value) {
-                        return validatorDate(value, getFieldValue);
+                        // return validatorDate(value, getFieldValue);
+                        if (getFieldValue("temporarySchedule")) {
+                          if (
+                            value.isBetween(
+                              getFieldValue("dateFrom")
+                                ? getFieldValue("dateFrom")
+                                : temporaryPeriod?.startDate.moment,
+                              temporaryPeriod?.endDate.moment,
+                              "days",
+                              "[]"
+                            )
+                          ) {
+                            return Promise.resolve();
+                          }
+                        } else {
+                          return Promise.resolve();
+                        }
+                        return Promise.reject();
                       },
                     }),
                   ]}
@@ -683,7 +701,22 @@ export const ModalChangeApplicationForm: React.FC<
                     size="small"
                     locale={locale}
                     disabledDate={(currentDate: Moment) => {
-                      return disabledDate(currentDate, getFieldValue);
+                      // return disabledDate(currentDate, getFieldValue);
+
+                      if (getFieldValue("temporarySchedule")) {
+                        return (
+                          currentDate < moment().startOf("day") ||
+                          !currentDate.isBetween(
+                            getFieldValue("dateFrom")
+                              ? getFieldValue("dateFrom")
+                              : temporaryPeriod?.startDate.moment,
+                            temporaryPeriod?.endDate.moment,
+                            "days",
+                            "[]"
+                          )
+                        );
+                      }
+                      return false;
                     }}
                   />
                 </Form.Item>
