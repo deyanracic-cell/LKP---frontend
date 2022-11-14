@@ -137,6 +137,8 @@ export interface IApplicationProps {
   editApplicationId: string;
   baseDocument: IValue;
   confirmSearch: (value: string, field: string) => void;
+  activeKey: string
+  setActiveKey: (activeKey: string) => void;
 }
 
 export interface IWaresLists {

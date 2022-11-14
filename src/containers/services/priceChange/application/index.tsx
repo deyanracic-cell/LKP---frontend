@@ -70,6 +70,7 @@ export const ApplicationContainer: React.FC = () => {
     value: actionStatus.get(StatusApplication.formation)?.value,
   } as IValue);
   const [baseDocument, setBaseDocument] = useState({} as IValue);
+  const [activeKey, setActiveKey] = useState("main");
 
   const [visibleGroup, setVisibleGroup] = useState(false);
   const [searchedColumn, setSearchedColumn] = useState("");
@@ -604,6 +605,7 @@ export const ApplicationContainer: React.FC = () => {
       value: actionStatus.get(StatusApplication.formation)?.value,
     } as IValue);
     setBaseDocument({} as IValue);
+    setActiveKey("main")
     form.resetFields();
   }, [dispatch, form]);
 
@@ -995,6 +997,8 @@ export const ApplicationContainer: React.FC = () => {
         editApplicationId={priceChangeState.editApplicationId}
         baseDocument={baseDocument}
         confirmSearch={confirmSearch}
+        activeKey={activeKey}
+        setActiveKey={setActiveKey}
       />
       <CommentComponent
         form={formComment}

@@ -163,7 +163,7 @@ export const priceChangeApi = apiSlice.injectEndpoints({
               params.applicationId,
               (draft) => {
                 // The `draft` is Immer-wrapped and can be "mutated" like in createSlice
-                draft.data.concat(response.data.data[0]);
+                draft.data = draft.data.concat(response.data.data[0]);
               }
             )
           );

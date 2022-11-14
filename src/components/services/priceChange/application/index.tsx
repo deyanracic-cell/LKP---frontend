@@ -52,7 +52,6 @@ const { confirm } = Modal;
 export const ApplicationComponent: React.FC<IApplicationProps> = (
   props: IApplicationProps
 ) => {
-  const [activeKey, setActiveKey] = useState("main");
   const { data: directions } =
     priceChangeApi.endpoints.getDirections.useQuery();
   function getColumns() {
@@ -500,7 +499,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
     >
       <Spin spinning={props.loading} delay={300}>
         <Tabs
-          activeKey={activeKey}
+          activeKey={props.activeKey}
           items={items}
           onTabClick={(key: string, event: any) => {
             if (key === "attachments" && !props.editApplicationId) {
@@ -510,11 +509,11 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                 centered: true,
                 icon: <ExclamationCircleOutlined />,
                 onOk() {
-                    props.applyParameters(StatusApplication.formation, ()=>setActiveKey(key));
+                    props.applyParameters(StatusApplication.formation, ()=>props.setActiveKey(key));
                 },
               });
             } else {
-              setActiveKey(key);
+              props.setActiveKey(key);
             }
           }}
         ></Tabs>
