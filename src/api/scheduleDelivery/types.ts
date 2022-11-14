@@ -175,6 +175,7 @@ export interface ICancelScheduleRequest {
   tempMode: string;
   supplierCode: string;
   userUuid: string | null;
+  isTemporarySchedule: boolean
 }
 
 export interface ISettingsResponse extends ICommonResponse {

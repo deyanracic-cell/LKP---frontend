@@ -114,6 +114,7 @@ export const ModalCancelScheduleDeliveryContainer: React.FC<
               waresGroups: values.waresGroup as string,
               producers: values.producer as string,
               tempMode: values.tempMode.join(","),
+              isTemporarySchedule: false
             };
           } else {
             requestData = {
@@ -127,6 +128,7 @@ export const ModalCancelScheduleDeliveryContainer: React.FC<
                 .join(","),
               producers: props.rowDelete.producers.map((s) => s.id).join(","),
               tempMode: props.rowDelete.tempMode.map((s) => s.id).join(","),
+              isTemporarySchedule: props.rowDelete.isTemporarySchedule
             };
           }
 

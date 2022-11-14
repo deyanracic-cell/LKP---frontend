@@ -31,7 +31,11 @@ export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (
       maskClosable={false}
       getContainer={false}
       forceRender
-      title="Отключение графика поставки"
+      title={
+        "Отключение " +
+        (props.rowDelete?.isTemporarySchedule ? "временного" : "регулярного") +
+        " графика поставки"
+      }
       open={props.visible}
       onCancel={props.closeModal}
       footer={
