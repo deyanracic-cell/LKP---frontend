@@ -113,7 +113,7 @@ export const SettingsScheduleDeliveryForm: React.FC<
                 Все графики
               </Option>
               <Option key="regular" value="R">
-                Только постоянные
+                Только регулярные
               </Option>
               <Option key="temporary" value="T">
                 Только временные

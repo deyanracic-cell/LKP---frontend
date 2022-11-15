@@ -3,6 +3,7 @@ import { scheduleDeliveryApi } from "api/scheduleDelivery/api";
 import { ICancelScheduleRequest } from "api/scheduleDelivery/types";
 import { ModalCancelScheduleDelivery } from "components/services/scheduleDelivery/body/cancelSchedule";
 import _ from "lodash";
+import moment from "moment";
 import { useCallback, useEffect, useState } from "react";
 import { shallowEqual, useSelector } from "react-redux";
 import { scheduleDeliveryActions } from "redux/actions";
@@ -114,7 +115,8 @@ export const ModalCancelScheduleDeliveryContainer: React.FC<
               waresGroups: values.waresGroup as string,
               producers: values.producer as string,
               tempMode: values.tempMode.join(","),
-              isTemporarySchedule: false
+              isTemporarySchedule: false,
+              originalDateFrom: ""
             };
           } else {
             requestData = {
@@ -128,7 +130,8 @@ export const ModalCancelScheduleDeliveryContainer: React.FC<
                 .join(","),
               producers: props.rowDelete.producers.map((s) => s.id).join(","),
               tempMode: props.rowDelete.tempMode.map((s) => s.id).join(","),
-              isTemporarySchedule: props.rowDelete.isTemporarySchedule
+              isTemporarySchedule: props.rowDelete.isTemporarySchedule,
+              originalDateFrom:  moment(props.rowDelete.dateFrom).format("DD.MM.YYYY"),
             };
           }
 

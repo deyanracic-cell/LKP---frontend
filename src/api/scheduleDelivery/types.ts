@@ -168,6 +168,7 @@ export interface IDataIdResponse extends ICommonResponse {
 
 export interface ICancelScheduleRequest {
   dateFrom: string;
+  originalDateFrom: string;
   comment: string;
   storeList: string;
   waresGroups: string;
