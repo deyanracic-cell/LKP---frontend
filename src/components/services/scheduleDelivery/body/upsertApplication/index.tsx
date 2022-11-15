@@ -664,6 +664,14 @@ export const ModalChangeApplicationForm: React.FC<
                 <Form.Item
                   name="dateTo"
                   label="Действует по"
+                  help={
+                    getFieldValue("temporarySchedule")
+                      ? "Доступный период для временного графика: " +
+                        temporaryPeriod?.startDate.moment.format("DD.MM.YYYY") +
+                        " - " +
+                        temporaryPeriod?.endDate.moment.format("DD.MM.YYYY")
+                      : ""
+                  }
                   rules={[
                     {
                       required: getFieldValue("temporarySchedule"),
