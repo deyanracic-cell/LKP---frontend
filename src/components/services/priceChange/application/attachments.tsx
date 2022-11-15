@@ -27,7 +27,7 @@ export const AttachmentsComponent: React.FC<IAttachmentsProps> = (
         dataIndex: "date",
         align: "left",
         className: "min-width",
-        render: (date: string) => {return moment(date).format("DD.MM.YYYY HH:mm")}
+        render: (date: string) => {return moment(date, moment.ISO_8601).format("DD.MM.YYYY HH:mm")}
       },
       {
         title: "Изменил",

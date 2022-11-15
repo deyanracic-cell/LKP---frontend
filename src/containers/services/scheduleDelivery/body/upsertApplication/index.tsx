@@ -142,12 +142,12 @@ export const ModalChangeApplicationContainer: React.FC<
       if (values.temporarySchedule) {
         if (values.dateFrom) {
           form.setFieldsValue({
-            dateFrom: moment(values.dateFrom),
+            dateFrom: moment(values.dateFrom, "DD.MM.YYYY"),
           });
         }
         if (values.dateTo) {
           form.setFieldsValue({
-            dateTo: moment(values.dateTo),
+            dateTo: moment(values.dateTo, "DD.MM.YYYY"),
           });
         }
       }

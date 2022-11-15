@@ -43,28 +43,32 @@ export const TableScheduleConditionsContainer: React.FC<
     {
       title: "",
       dataIndex: "key",
-      align: "left",
+      align: "center",
       fixed: "right",
       // width: 90,
       render: (text: string, record: IScheduleTableConditionsContent) => {
         return (
           <Fragment>
             <Space>
-              <Tooltip title="Редактировать условия поставки" key={"edit"}>
-                <Button
-                  className="button-action"
-                  icon={<EditOutlined />}
-                  style={{
-                    backgroundColor: COLOR_GREEN_BUTTON,
-                    color: "white",
-                  }}
-                  // ghost={true}
-                  shape="circle"
-                  onClick={() => {
-                    props.editScheduleDelivery(record);
-                  }}
-                />
-              </Tooltip>
+              {!record.isTemporarySchedule ? (
+                <Tooltip title="Редактировать условия поставки" key={"edit"}>
+                  <Button
+                    className="button-action"
+                    icon={<EditOutlined />}
+                    style={{
+                      backgroundColor: COLOR_GREEN_BUTTON,
+                      color: "white",
+                    }}
+                    // ghost={true}
+                    shape="circle"
+                    onClick={() => {
+                      props.editScheduleDelivery(record);
+                    }}
+                  />
+                </Tooltip>
+              ) : (
+                ""
+              )}
               <Tooltip title="Отключить график поставки" key={"cancel"}>
                 <Button
                   className="button-action"
