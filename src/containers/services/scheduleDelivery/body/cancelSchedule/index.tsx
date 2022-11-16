@@ -131,7 +131,7 @@ export const ModalCancelScheduleDeliveryContainer: React.FC<
               producers: props.rowDelete.producers.map((s) => s.id).join(","),
               tempMode: props.rowDelete.tempMode.map((s) => s.id).join(","),
               isTemporarySchedule: props.rowDelete.isTemporarySchedule,
-              originalDateFrom:  moment(props.rowDelete.dateFrom).format("DD.MM.YYYY"),
+              originalDateFrom:  moment(props.rowDelete.dateFrom, "DD.MM.YYYY").format("DD.MM.YYYY"),
             };
           }
 
