@@ -221,8 +221,6 @@ export const ScheduleApplicationContainer: React.FC<
       timeOrder: row.timeOrder !== "" ? moment(row.timeOrder, "HH:mm") : null,
       itemsOrderDays: orderDays,
       dayDelivery: row.deliveryDays.map((p: IScheduleDeliveryDays) => p.day),
-      // dateFrom:
-      //   row.dateFrom && row.dateFrom !== "" ? moment(row.dateFrom) : null,
       comment: comment,
       deliveryDays: row.deliveryDays,
       dateFrom: row.dateFrom,

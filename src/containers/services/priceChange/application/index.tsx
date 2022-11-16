@@ -369,7 +369,7 @@ export const ApplicationContainer: React.FC = () => {
                 ) => {
                   const price = recordRegionPrice(record, r.id);
                   return price?.lastDate
-                    ? moment(price?.lastDate, moment.ISO_8601).format(
+                    ? moment(price.lastDate, moment.ISO_8601).format(
                         "DD.MM.YYYY"
                       )
                     : "";
@@ -808,8 +808,8 @@ export const ApplicationContainer: React.FC = () => {
   ]);
 
   const reApproveClick = useCallback(async () => {
-    dispatch(priceChangeActions.loadingApplicationModal(true));
     try {
+    dispatch(priceChangeActions.loadingApplicationModal(true));
       const response = await reApprovePerformFetch({
         priceChangeAppId: priceChangeState.editApplicationId,
         userUuid: user.uuid,

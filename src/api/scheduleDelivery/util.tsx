@@ -316,7 +316,7 @@ export const getTableApplicationsContent = (
     const obj: IApplicationsResponse = {
       key: element.id,
       number: element.number,
-      date: moment(element.date).format("DD.MM.YY"),
+      date: moment(element.date, moment.ISO_8601).format("DD.MM.YY"),
       status: {
         value: element.status.value,
         class: statusClass(element.status.id),
