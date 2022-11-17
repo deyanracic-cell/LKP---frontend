@@ -2,15 +2,31 @@ import { Modal } from "antd";
 import { ITableScheduleConditionsPreviewFormProps } from "types";
 import { TableScheduleConditions } from "../conditions";
 import { useCallback, useState } from "react";
+import { scheduleDeliveryApi } from "api/scheduleDelivery/api";
+import { ITableScheduleConditionsFilters } from "api/scheduleDelivery/types";
 
 export const TableScheduleConditionsPreview: React.FC<
   ITableScheduleConditionsPreviewFormProps
 > = (props) => {
   const [collapsed, setCollapsed] = useState(true);
+  const defaultFilter = {
+    format: null,
+    region: null,
+    city: null,
+    store: null,
+    waresGroup: null,
+    producer: null,
+    sending: null,
+  } as ITableScheduleConditionsFilters;
 
   const collapsedClick = useCallback(() => {
     setCollapsed(!collapsed);
   }, [collapsed]);
+  const { data, isFetching: loading } =
+    scheduleDeliveryApi.endpoints.getApplicationPreview.useQuery(
+      props.paramsApplicationRequest,
+      { skip: !props.visible }
+    );
 
   return (
     <Modal
@@ -22,16 +38,16 @@ export const TableScheduleConditionsPreview: React.FC<
       maskClosable={false}
       getContainer={false}
       title="Предварительный просмотр графиков"
-      visible={props.visible}
-      onCancel={props.closeModal}
+      open={props.visible}
+      onCancel={() => props.setVisible(false)}
       footer={null}
     >
       <TableScheduleConditions
         id="schedule-conditions-preview-table"
-        loading={props.loading}
-        tableContent={props.tableContent}
+        loading={loading}
+        tableContent={data ? data.data : []}
         scroll={"calc(50vh)"}
-        tableConditionsFilters={props.tableConditionsFilters}
+        tableConditionsFilters={data ? data.filter : defaultFilter}
         onTableChange={props.onTableChange}
         tableConditionsFiltersValue={props.tableConditionsFiltersValue}
         columnsAdd={[]}

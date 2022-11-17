@@ -1,143 +1,97 @@
-import { useState, useEffect, useCallback } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import {
-  ISettingsScheduleDeliveryContainerProps,
-  IScheduleSettingsData,
-  IScheduleDeliverySettingsEditApi,
-} from "types";
-import { checkFetchResponse, openNotification } from "modules/common";
+import { useCallback, useEffect } from "react";
+import { useSelector } from "react-redux";
+import { ISettingsScheduleDeliveryContainerProps } from "types";
 import { Form } from "antd";
 import { SettingsScheduleDeliveryForm } from "components/services/scheduleDelivery/settings";
-import { useFetch } from "hooks";
-import {
-  SCHEDULE_DELIVERY_SETTINGS,
-  SCHEDULE_DELIVERY_SETTINGS_EDIT,
-} from "modules/endpoints";
 import { IRootState } from "redux/reducers/state";
 import { scheduleDeliveryActions } from "redux/actions";
+import { scheduleDeliveryApi } from "api/scheduleDelivery/api";
+import { IEditSettingsRequest } from "api/scheduleDelivery/types";
+import { useAppDispatch } from "redux/store";
 
 export const SettingsScheduleDeliveryContainer: React.FC<
   ISettingsScheduleDeliveryContainerProps
 > = (props: ISettingsScheduleDeliveryContainerProps) => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const user = useSelector((state: IRootState) => state.user);
+  const schedule = useSelector((state: IRootState) => state.schedule);
 
-  function settingsDataDefault() {
-    return {
-      crashByRegion: false,
-      crashByCity: true,
-    } as IScheduleSettingsData;
-  }
-  const [settingsData, setSettingsData] = useState(settingsDataDefault);
-  const [loading, setLoading] = useState(false);
-  const [disabledRegion, setDisabledRegion] = useState(false);
-  const [disabledCity, setDisabledCity] = useState(false);
+  const [settingsEditPerformFetch, { isLoading: loading }] =
+    scheduleDeliveryApi.endpoints.editSettings.useMutation();
 
-  const { response: settingsResponse, performFetch: settingsPerformFetch } =
-    useFetch(SCHEDULE_DELIVERY_SETTINGS);
-
-  const {
-    response: settingsEditResponse,
-    performFetch: settingsEditPerformFetch,
-  } = useFetch(SCHEDULE_DELIVERY_SETTINGS_EDIT);
-
-  useEffect(() => {
-    const checkResult = checkFetchResponse(settingsResponse);
-    if (checkResult.loading) return;
-    if (checkResult.error) {
-      setLoading(false);
-      openNotification("error", "Ошибка", checkResult.message);
-      return;
-    }
-    if (checkResult.data === undefined) return;
-    if (checkResult.data) {
-      const data = checkResult.data as IScheduleSettingsData;
-      setSettingsData(data);
-      setDisabledRegion(data.crashByCity);
-      setDisabledCity(data.crashByRegion);
-    }
-    setLoading(false);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [settingsResponse]);
+  const { data: settingsData, isFetching: loadingData } =
+    scheduleDeliveryApi.endpoints.getSettings.useQuery(user.login, {
+      skip: !props.settingsVisible,
+    });
 
   const [form] = Form.useForm();
 
   useEffect(() => {
-    getSettings();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  const getSettings = useCallback(() => {
-    setLoading(true);
-    settingsPerformFetch({
-      parameters: { login: user.login },
-    });
-  }, [settingsPerformFetch, user.login]);
-
-  const applyParameters = useCallback(() => {
-    setLoading(true);
-    const formValues = form.getFieldsValue(["crashByRegion", "crashByCity"]);
-
-    const requestData: IScheduleDeliverySettingsEditApi = {
-      login: user.login,
-      crashByRegion: formValues.crashByRegion
-        ? formValues.crashByRegion
-        : false,
-      crashByCity: formValues.crashByCity ? formValues.crashByCity : false,
-    };
-
-    settingsEditPerformFetch({
-      data: requestData,
-    });
-
-    props.setSettingsVisible(false);
-  }, [form, props, settingsEditPerformFetch, user.login]);
-
-  useEffect(() => {
-    const checkResult = checkFetchResponse(settingsEditResponse);
-    if (checkResult.loading) return;
-    if (checkResult.error) {
-      setLoading(false);
-      openNotification("error", "Ошибка", checkResult.message);
-      return;
+    if (settingsData && settingsData.data) {
+      form.setFieldsValue({
+        crashByRegion: settingsData.data.crashByRegion,
+        crashByCity: settingsData.data.crashByCity,
+      });
     }
-    if (checkResult.data === undefined) return;
-    props.setSettingsVisible(false);
-    setLoading(false);
-    getSettings();
-    dispatch(scheduleDeliveryActions.setReloadConditions(true));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [settingsEditResponse]);
+  }, [settingsData]);
+
+  const applyParameters = useCallback(async () => {
+    try {
+      const formValues = form.getFieldsValue([
+        "crashByRegion",
+        "crashByCity",
+        "temporaryOrRegular",
+      ]);
+
+      const requestData: IEditSettingsRequest = {
+        login: user.login,
+        crashByRegion: formValues.crashByRegion
+          ? formValues.crashByRegion
+          : false,
+        crashByCity: formValues.crashByCity ? formValues.crashByCity : false,
+      };
+
+      await settingsEditPerformFetch(requestData).unwrap();
+      if (
+        schedule.temporaryOrRegularSchedule !== formValues.temporaryOrRegular
+      ) {
+        //здесь запрос по условиям сам обновится RTK
+        dispatch(
+          scheduleDeliveryActions.setViewTemporaryOrRegular(
+            formValues.temporaryOrRegular
+          )
+        );
+      } else {
+        dispatch(scheduleDeliveryActions.setReloadConditions(true));
+      }
+      props.setSettingsVisible(false);
+    } finally {
+    }
+  }, [
+    dispatch,
+    form,
+    props,
+    schedule.temporaryOrRegularSchedule,
+    settingsEditPerformFetch,
+    user.login,
+  ]);
 
   const setDefaultParameters = useCallback(() => {
+    form.resetFields();
     form.setFieldsValue({
-      crashByRegion: settingsData.crashByRegion,
-      crashByCity: settingsData.crashByCity,
+      crashByRegion: settingsData?.data.crashByRegion,
+      crashByCity: settingsData?.data.crashByCity,
     });
-    setDisabledRegion(settingsData.crashByCity);
-    setDisabledCity(settingsData.crashByRegion);
-  }, [form, settingsData.crashByCity, settingsData.crashByRegion]);
-
-  const onChangeSwitch = useCallback((checked: boolean, name: string) => {
-    if (name === "crashByCity") {
-      setDisabledRegion(checked);
-    } else {
-      setDisabledCity(checked);
-    }
-  }, []);
+  }, [form, settingsData?.data.crashByCity, settingsData?.data.crashByRegion]);
 
   return (
     <SettingsScheduleDeliveryForm
       form={form}
       settingsVisible={props.settingsVisible}
       setSettingsVisible={props.setSettingsVisible}
-      settingsData={settingsData}
-      loading={loading}
+      loading={loading || loadingData}
       applyParameters={applyParameters}
       setDefaultParameters={setDefaultParameters}
-      onChangeSwitch={onChangeSwitch}
-      disabledRegion={disabledRegion}
-      disabledCity={disabledCity}
     />
   );
 };

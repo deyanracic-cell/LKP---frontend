@@ -1,35 +1,38 @@
-/* eslint-disable react-hooks/exhaustive-deps */
 import { useCallback, useEffect, useState } from "react";
 import { Form } from "antd";
 import {
   IAvailableStores,
   IModalChangeApplicationContainerProps,
   NotCompareWithInitial,
-  IScheduleApplicationAddApi,
-  IScheduleApplicationDataAddApi,
   IScheduleInitialModalContent,
   IScheduleDeliveryDays,
   IValue,
   IOptions,
-  IPossibleOptions,
 } from "types";
 import { ModalChangeApplicationForm } from "components/services/scheduleDelivery/body/upsertApplication";
-import { checkFetchResponse, openNotification } from "modules/common";
-import { SCHEDULE_APPLICATION_ADD } from "modules/endpoints";
-import { useFetch } from "hooks";
-import { useDispatch, useSelector } from "react-redux";
+import { openNotification } from "modules/common";
+import { useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
 import { arrWeeksDay } from "modules/weeksday";
 import _ from "lodash";
-import { commonActions } from "redux/actions";
+import { commonActions, scheduleDeliveryActions } from "redux/actions";
+import {
+  IScheduleApplicationDataAddApi,
+  IApplicationAddRequest,
+  IPossibleOptions,
+} from "api/scheduleDelivery/types";
+import { scheduleDeliveryApi } from "api/scheduleDelivery/api";
+import moment from "moment";
+import { useAppDispatch } from "redux/store";
 
 export const ModalChangeApplicationContainer: React.FC<
   IModalChangeApplicationContainerProps
 > = (props) => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const [form] = Form.useForm();
 
   const stateCommon = useSelector((state: IRootState) => state.common);
+  const stateSchedule = useSelector((state: IRootState) => state.schedule);
   const [filterStores, setFilterStores] = useState(stateCommon.availableStores);
   const [selAllFilterStores, setSelAllFilterStores] = useState(true);
 
@@ -39,17 +42,20 @@ export const ModalChangeApplicationContainer: React.FC<
   const [citiesParamsValue, setCitiesParamsValue] = useState(
     stateCommon.availableCities.map((param: IValue) => param.id)
   );
-  const [upsertLoad, setUpsertLoad] = useState(false);
   const [formChange, setFormChange] = useState(true);
   const [sendApplication, setSendApplication] = useState(false);
   const currentUser = useSelector((state: IRootState) => state.user);
   const scheduleState = useSelector((state: IRootState) => state.schedule);
   const [inputList, setInputList] = useState([]);
 
-  const {
-    response: addScheduleApplicationResponse,
-    performFetch: addScheduleApplicationPerformFetch,
-  } = useFetch(SCHEDULE_APPLICATION_ADD);
+  const { data: possibleOptions, isFetching: loadingPossibleOptions } =
+    scheduleDeliveryApi.endpoints.getPossibleOptions.useQuery(
+      currentUser.currentSupplier.id,
+      { skip: !props.visible }
+    );
+
+  const [addScheduleApplicationPerformFetch, { isLoading: upsertLoad }] =
+    scheduleDeliveryApi.endpoints.addApplication.useMutation();
 
   useEffect(() => {
     setFormatsParamsValue(
@@ -57,6 +63,12 @@ export const ModalChangeApplicationContainer: React.FC<
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stateCommon.availableFormats]);
+
+  useEffect(() => {
+    if (!props.visible) {
+      setDefaultParameters();
+    }
+  }, [props.visible]);
 
   useEffect(() => {
     if (props.needSetDefaultParams) {
@@ -109,30 +121,7 @@ export const ModalChangeApplicationContainer: React.FC<
   }, [form, filterStores]);
 
   useEffect(() => {
-    const checkResult = checkFetchResponse(addScheduleApplicationResponse);
-    if (checkResult.loading) return;
-    if (checkResult.error) {
-      setUpsertLoad(false);
-      openNotification(
-        "error",
-        "Ошибка при сохранении заявки на изменение графика",
-        checkResult.message
-      );
-      return;
-    }
-    if (checkResult.data === undefined) return;
-    if (sendApplication) {
-      props.sendSheduleApplication(checkResult.data.id);
-    }
-    props.setVisible(false);
-    setUpsertLoad(false);
-    setDefaultParameters();
-    //инициируем обновление записи в таблице заявок
-    props.setSdApplicationIdUpdateTbl(checkResult.data.id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [addScheduleApplicationResponse]);
-
-  useEffect(() => {
+    dispatch(scheduleDeliveryActions.loadingUpsertApplication(true));
     const values = scheduleState.newModalValue
       ? scheduleState.newModalValue
       : scheduleState.initialModalValue;
@@ -150,6 +139,23 @@ export const ModalChangeApplicationContainer: React.FC<
           stores: values.stores,
         });
       }
+      if (values.temporarySchedule) {
+        if (values.dateFrom) {
+          form.setFieldsValue({
+            dateFrom: moment(values.dateFrom, "DD.MM.YYYY"),
+          });
+        }
+        if (values.dateTo) {
+          form.setFieldsValue({
+            dateTo: moment(values.dateTo, "DD.MM.YYYY"),
+          });
+        }
+      }
+      else{
+        form.setFieldsValue({
+          dateTo: null,
+          dateFrom: null,
+        });}
       if ("deliveryDays" in values) {
         const t = values.deliveryDays.map(
           (p: IScheduleDeliveryDays, i: number) => ({
@@ -164,8 +170,9 @@ export const ModalChangeApplicationContainer: React.FC<
     } else {
       setInputList([]);
     }
+    dispatch(scheduleDeliveryActions.loadingUpsertApplication(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [form, scheduleState.initialModalValue, scheduleState.newModalValue]);
+  }, [scheduleState.initialModalValue, scheduleState.newModalValue]);
 
   const checkChangeOnForm = (
     oldValues: IScheduleInitialModalContent | null,
@@ -208,7 +215,7 @@ export const ModalChangeApplicationContainer: React.FC<
   };
 
   const getApplicationDataAddApi = useCallback(
-    (values: any) => {
+    (values: any, needSend: boolean) => {
       const data: IScheduleApplicationDataAddApi = {
         storeList: "",
         waresGroups: "",
@@ -220,7 +227,8 @@ export const ModalChangeApplicationContainer: React.FC<
         sending: "",
         comment: "",
         dateFrom: "",
-        deliveryDays: [],
+        dateTo: "",
+        deliveryDays: []
       };
       const newDataObj: IScheduleApplicationDataAddApi = { ...data };
       const oldDataObj: IScheduleApplicationDataAddApi = { ...data };
@@ -231,11 +239,16 @@ export const ModalChangeApplicationContainer: React.FC<
       newDataObj.producers = values.producers ? values.producers.join(",") : "";
       newDataObj.tempMode = values.tempMode ? values.tempMode.join(",") : "";
       newDataObj.periodicity = values.periodicity;
-      newDataObj.weekendsOrder = values.weekendsOrder ? values.weekendsOrder.join(",") : "";
+      newDataObj.weekendsOrder = values.weekendsOrder
+        ? values.weekendsOrder.join(",")
+        : "";
       newDataObj.timeOrder = values.timeOrder.format("HH:mm");
       newDataObj.sending = values.sending;
       newDataObj.comment = values.comment ? values.comment : "";
       newDataObj.dateFrom = values.dateFrom.format("YYYY-MM-DD");
+      newDataObj.dateTo = values.temporarySchedule
+        ? values.dateTo.format("YYYY-MM-DD")
+        : "";
       const deliveryDays: IScheduleDeliveryDays[] = [];
       values.dayDelivery.map((i: string) =>
         deliveryDays.push({
@@ -269,59 +282,34 @@ export const ModalChangeApplicationContainer: React.FC<
         oldDataObj.deliveryDays = scheduleState.initialModalValue.deliveryDays
           ? scheduleState.initialModalValue.deliveryDays
           : [];
+        oldDataObj.dateFrom = scheduleState.initialModalValue.dateFrom
+          ? moment(scheduleState.initialModalValue.dateFrom).format(
+              "YYYY-MM-DD"
+            )
+          : "";
+        oldDataObj.dateTo = scheduleState.initialModalValue.dateTo
+          ? moment(scheduleState.initialModalValue.dateTo).format("YYYY-MM-DD")
+          : "";
       }
 
-      const requestData: IScheduleApplicationAddApi = {
+      const requestData: IApplicationAddRequest = {
         oldData: scheduleState.initialModalValue ? { ...oldDataObj } : null,
         newData: { ...newDataObj },
-        supplierCode: props.currentSupplier.id,
+        supplierCode: currentUser.currentSupplier.id,
         sdApplicationId: props.sdApplicationId ? props.sdApplicationId : "",
         userUuid: currentUser.uuid,
+        isTemporarySchedule: values.temporarySchedule,
+        needSend: needSend
       };
       return requestData;
     },
     [
       currentUser.uuid,
-      props.currentSupplier.id,
+      currentUser.currentSupplier.id,
       props.sdApplicationId,
       scheduleState.initialModalValue,
     ]
   );
-
-  const applyParameters = async (needSend: boolean) => {
-    try {
-      setUpsertLoad(true);
-      setSendApplication(needSend);
-      const values = await form.validateFields();
-      if (scheduleState.initialModalValue || scheduleState.newModalValue) {
-        const bool = checkChangeOnForm(
-          scheduleState.newModalValue
-            ? scheduleState.newModalValue
-            : scheduleState.initialModalValue,
-          values
-        );
-        if (!bool) {
-          throw new Error("Нет данных для изменения!'");
-        }
-      }
-      const requestData: IScheduleApplicationAddApi =
-        getApplicationDataAddApi(values);
-
-      addScheduleApplicationPerformFetch({
-        data: {
-          app: requestData,
-        },
-      });
-    } catch (error: any) {
-      setUpsertLoad(false);
-      if (error && "message" in error)
-        openNotification(
-          "error",
-          "Ошибка при сохранении заявки",
-          error.message
-        );
-    }
-  };
 
   const setDefaultParameters = useCallback(() => {
     form.resetFields();
@@ -345,6 +333,54 @@ export const ModalChangeApplicationContainer: React.FC<
     stateCommon.availableFormats,
     stateCommon.availableStores,
   ]);
+
+  const applyParameters = useCallback(
+    (needSend: boolean) => {
+      try {
+        form
+          .validateFields()
+          .then(async (values) => {
+            setSendApplication(needSend);
+            if (
+              scheduleState.initialModalValue ||
+              scheduleState.newModalValue
+            ) {
+              const bool = checkChangeOnForm(
+                scheduleState.newModalValue
+                  ? scheduleState.newModalValue
+                  : scheduleState.initialModalValue,
+                values
+              );
+              if (!bool) {
+                throw new Error("Нет данных для изменения!'");
+              }
+            }
+            const requestData: IApplicationAddRequest =
+              getApplicationDataAddApi(values, needSend);
+
+            const response = await addScheduleApplicationPerformFetch(
+              requestData
+            ).unwrap();
+
+            // if (needSend) {
+            //   props.sendSheduleApplication(response.data.id);
+            // }
+            props.setVisible(false);
+            setDefaultParameters();
+            //инициируем обновление записи в таблице заявок
+            // props.setSdApplicationIdUpdateTbl(checkResult.data.id);
+            dispatch(
+              scheduleDeliveryActions.setSdApplicationIdUpdateTbl(
+                response.data.id
+              )
+            );
+          })
+          .catch((error) => {});
+      } finally {
+      }
+    },
+    [addScheduleApplicationPerformFetch, dispatch, form, getApplicationDataAddApi, props, scheduleState.initialModalValue, scheduleState.newModalValue, setDefaultParameters]
+  );
 
   const handleInputChange = useCallback(
     (e: any, index: number) => {
@@ -409,6 +445,13 @@ export const ModalChangeApplicationContainer: React.FC<
       }[]
     ) => {
       let valueString: string[] = [];
+      if (loadingPossibleOptions) {
+        openNotification(
+          "error",
+          "Ошибка",
+          "Не загружено соответствие Товарная группа - Производитель - Температурный режим. Попробуйте ещё раз"
+        );
+      }
       if (value.includes("all")) {
         valueString = stateCurrent
           .filter((param: IOptions) => !param.disabled)
@@ -429,7 +472,7 @@ export const ModalChangeApplicationContainer: React.FC<
           funcAfter: (newState: IOptions[]) => void;
         }) => {
           const enabled: string[] = [];
-          scheduleState.possibleOptions.forEach((i: IPossibleOptions) => {
+          possibleOptions?.data.forEach((i: IPossibleOptions) => {
             //@ts-ignore
             if (valueString.includes(i[optionNameCurrent])) {
               //@ts-ignore
@@ -455,7 +498,7 @@ export const ModalChangeApplicationContainer: React.FC<
         }
       );
     },
-    [form, scheduleState.possibleOptions]
+    [form, loadingPossibleOptions, possibleOptions?.data]
   );
 
   const changeProducersForm = useCallback(
@@ -469,11 +512,12 @@ export const ModalChangeApplicationContainer: React.FC<
             dispatch(commonActions.loadAvailableWaresGroups(newState)),
         },
         {
-            optionName: 'tempModeId',
-            state: stateCommon.availableTempModes,
-            fieldName: 'tempModes',
-            funcAfter: (newState: IOptions[])=>dispatch(commonActions.loadAvailableTempModes(newState))
-        }
+          optionName: "tempModeId",
+          state: stateCommon.availableTempModes,
+          fieldName: "tempModes",
+          funcAfter: (newState: IOptions[]) =>
+            dispatch(commonActions.loadAvailableTempModes(newState)),
+        },
       ];
 
       changePossibleOptionsForm(
@@ -489,7 +533,7 @@ export const ModalChangeApplicationContainer: React.FC<
       dispatch,
       stateCommon.availableProducers,
       stateCommon.availableWaresGroups,
-      stateCommon.availableTempModes
+      stateCommon.availableTempModes,
     ]
   );
 
@@ -504,11 +548,12 @@ export const ModalChangeApplicationContainer: React.FC<
             dispatch(commonActions.loadAvailableProducers(newState)),
         },
         {
-            optionName: 'tempModeId',
-            state: stateCommon.availableTempModes,
-            fieldName: 'tempModes',
-            funcAfter: (newState: IOptions[])=>dispatch(commonActions.loadAvailableTempModes(newState))
-        }
+          optionName: "tempModeId",
+          state: stateCommon.availableTempModes,
+          fieldName: "tempModes",
+          funcAfter: (newState: IOptions[]) =>
+            dispatch(commonActions.loadAvailableTempModes(newState)),
+        },
       ];
 
       changePossibleOptionsForm(
@@ -544,7 +589,7 @@ export const ModalChangeApplicationContainer: React.FC<
           fieldName: "producers",
           funcAfter: (newState: IOptions[]) =>
             dispatch(commonActions.loadAvailableProducers(newState)),
-        }
+        },
       ];
 
       changePossibleOptionsForm(
@@ -564,29 +609,30 @@ export const ModalChangeApplicationContainer: React.FC<
     ]
   );
 
-  const previewClick = useCallback(async () => {
-    const values = await form.validateFields();
-    const requestData: IScheduleApplicationAddApi =
-      getApplicationDataAddApi(values);
-    props.previewClick(requestData);
-  }, [form, getApplicationDataAddApi]);
+  const previewClick = useCallback(() => {
+    form
+      .validateFields()
+      .then((values) => {
+        const requestData: IApplicationAddRequest =
+          getApplicationDataAddApi(values, false);
+        props.previewClick(requestData);
+      })
+      .catch((error) => {});
+  }, [form, getApplicationDataAddApi, props]);
 
   return (
     <ModalChangeApplicationForm
       form={form}
       visible={props.visible}
       setVisible={props.setVisible}
-      stateSchedule={props.stateSchedule}
       stateCommon={stateCommon}
       applyParameters={applyParameters}
-      setDefaultParameters={setDefaultParameters}
       formatsParamsValue={formatsParamsValue}
       setFormatsParamsValue={setFormatsParamsValue}
       citiesParamsValue={citiesParamsValue}
       setCitiesParamsValue={setCitiesParamsValue}
       filterStores={filterStores}
-      upsertLoad={upsertLoad}
-      sending={props.sending}
+      upsertLoad={upsertLoad || stateSchedule.loadingUpsertApplication}
       formChange={formChange}
       setFormChange={setFormChange}
       title={props.title}
@@ -600,6 +646,7 @@ export const ModalChangeApplicationContainer: React.FC<
       changeProducersForm={changeProducersForm}
       changeTempModeForm={changeTempModeForm}
       previewClick={previewClick}
+      user={currentUser}
     />
   );
 };

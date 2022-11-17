@@ -6,22 +6,20 @@ import {
   lsSaveToken,
 } from "./local_storage/token";
 import api from "modules/api";
-import { objToQueryString } from "hooks";
 
-// const BASE_URL = 'https://rn-lkp-fe01-test.samberi.com'
-const BASE_URL = "";
-// const BASE_URL = 'http://127.0.0.1:8080'
-// function sleep(ms: number) {
-//     return new Promise((resolve) => setTimeout(resolve, ms))
-// }
+// export const BASE_URL = 'https://rn-lkp-fe01-test.samberi.com'
+export const BASE_URL = "";
+// export const BASE_URL = 'http://127.0.0.1:8000'
 
-// async function waitTokenRefresh() {
-//     for (let i = 0; i < 4; i++) {
-//         const storeAuth = store.getState().auth
-//         if (!storeAuth || storeAuth.tokenIsRefresh) await sleep(200)
-//         else return
-//     }
-// }
+function objToQueryString(obj: any) {
+  const keyValuePairs = [];
+  for (const key in obj) {
+    keyValuePairs.push(
+      encodeURIComponent(key) + "=" + encodeURIComponent(obj[key])
+    );
+  }
+  return keyValuePairs.join("&");
+}
 
 const refreshToken = async () => {
   const refresh = lsRefreshToken();
@@ -126,7 +124,13 @@ class Api {
     contentType?: string
   ) {
     try {
-      let response = await this._fetch(endpoint, parameters, data, query, contentType);
+      let response = await this._fetch(
+        endpoint,
+        parameters,
+        data,
+        query,
+        contentType
+      );
 
       if (response.status === 401 || response.status === 403) {
         await refreshToken();

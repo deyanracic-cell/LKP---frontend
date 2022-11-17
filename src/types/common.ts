@@ -1,5 +1,10 @@
-import { DateType, IAvailableStores } from 'types'
+import { DateType } from 'types'
 
+export interface IAvailableStores extends IValue {
+    city: IValue
+    format: IValue
+    region: IValue
+}
 export interface ICommon {
     stores: IValue[]
     segments: IValue[]
@@ -53,4 +58,5 @@ export interface IInstruction {
     invoice: string | null
     penaltyregistry: string | null
     undersupplyReport: string | null
+    priceChange: string | null
 }

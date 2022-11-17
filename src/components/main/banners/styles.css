@@ -49,10 +49,10 @@
 }
 
 .ant-carousel .slick-dots li button {
-    background: #a1a1a1;
-    height: 5px;
-    border-radius: 50%/10%;
-    position: relative;
+    background: #a1a1a1 !important;
+    height: 5px !important;
+    border-radius: 50%/10% !important;
+    position: relative !important;
 }
 
 /* .ant-carousel {

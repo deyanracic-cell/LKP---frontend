@@ -1,28 +1,24 @@
 import { useState, useEffect, Fragment, useCallback } from "react";
-import {
-  IUndersupplyTableItem,
-  IValue,
-  BatchParametersApiType,
-  IUndersupplyTableFilters,
-} from "types";
+import { IValue, IUndersupplyTableFilters } from "types";
 import { TableSupplierForm } from "components/services/undersupply/tableSupplier";
 import { UserActionContainer } from "../userAction";
 import { Spin } from "antd";
-import {
-  UNDERSUPPLY_BATCH_PARAMETERS,
-  UNDERSUPPLY_CHANGE_ORDER_STATUS,
-} from "modules/endpoints";
 import { commonActions, undersupplyActions } from "redux/actions";
 import { IRootState } from "redux/reducers/state";
 import "./styles.css";
-import { useDispatch, useSelector } from "react-redux";
-import { useFetch } from "hooks";
-import { checkFetchResponse, openNotification } from "modules/common";
+import { useSelector } from "react-redux";
 import { PageHeaderTableSupplierContainer } from "../pageHeaderTableSupplier";
 import { ParametersTableSupplierContainer } from "../parametersTableSupplier";
+import { undersupplyApi } from "api/undersupply/api";
+import {
+  BatchParametersRequest,
+  ChangeOrderStatusRequest,
+  IUndersupplyTableItem,
+} from "api/undersupply/types";
+import { useAppDispatch } from "redux/store";
 
 export const TableSupplierContainer: React.FC = () => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const instruction = useSelector(
     (state: IRootState) => state.common.instruction.undersupply
   );
@@ -34,9 +30,6 @@ export const TableSupplierContainer: React.FC = () => {
   const availableProducers = useSelector(
     (state: IRootState) => state.common.availableProducers
   );
-  const tableContent = useSelector(
-    (state: IRootState) => state.undersupply.tableContent
-  );
   const status = useSelector((state: IRootState) => state.undersupply.status);
   const period = useSelector((state: IRootState) => state.undersupply.period);
   const loading = useSelector((state: IRootState) => state.undersupply.loading);
@@ -44,10 +37,6 @@ export const TableSupplierContainer: React.FC = () => {
   const [actionVisible, setActionVisible] = useState(false);
   const [parametersVisible, setParametersVisible] = useState(false);
   const [actionType, setActionType] = useState("");
-  const [batchParameters, setActionBatchParameters] = useState(
-    defaultBatchParameters()
-  );
-  const [, setBatchParameter] = useState("");
   const [rowProps, setRowProps] = useState({} as IUndersupplyTableItem);
 
   const [actionComposition, setActionComposition] = useState([] as string[]);
@@ -59,118 +48,17 @@ export const TableSupplierContainer: React.FC = () => {
     null as null | IUndersupplyTableFilters
   );
   const [sortInfo, setSortInfo] = useState(null as null | any);
+  const [changeOrderStatusPerformFetch] =
+    undersupplyApi.endpoints.changeOrderStatus.useMutation();
 
-  const {
-    response: batchParametersResponse,
-    performFetch: batchParametersPerformFetch,
-  } = useFetch(UNDERSUPPLY_BATCH_PARAMETERS);
-  const {
-    response: changeOrderStatusResponse,
-    performFetch: changeOrderStatusPerformFetch,
-  } = useFetch(UNDERSUPPLY_CHANGE_ORDER_STATUS);
-
-  const getOrderParams = useCallback((sorter: any) => {
-    let order = null;
-    if (sorter && sorter.hasOwnProperty("column") && sorter.order) {
-      order = {
-        field: sorter.field,
-        dir: sorter.order === "ascend" ? "asc" : "desc",
-      };
-    }
-    return order;
-  }, []);
-  const dispatchGetTableContent = useCallback(
-    (
-      limit: number,
-      offset: number,
-      params: {
-        filters: IUndersupplyTableFilters | null;
-        order: { field: string; dir: string } | null;
-      }
-    ) => {
-      dispatch(
-        undersupplyActions.getTableContent({
-          supplierCode: currentSupplier.id,
-          orderStatus: status.id,
-          startDate: period.startDate.dateString,
-          endDate: period.endDate.dateString,
-          limit: limit.toString(),
-          offset: offset.toString(),
-          sort: params.order ? params.order.field + "+" + params.order.dir : "",
-          // stores:'',
-          stores:
-            params.filters && params.filters.store
-              ? params.filters.store.join(",")
-              : "",
-          producers:
-            params.filters && params.filters.producer
-              ? params.filters.producer.join(",")
-              : "",
-          orderNumber:
-            params.filters && params.filters.orderNumber
-              ? params.filters.orderNumber
-              : "",
-          ttnNumber:
-            params.filters && params.filters.ttnNumber
-              ? params.filters.ttnNumber
-              : "",
-          code:
-            params.filters && params.filters.code ? params.filters.code : "",
-          name:
-            params.filters && params.filters.name ? params.filters.name : "",
-          // status: '',
-        })
-      );
-    },
-    [
-      currentSupplier.id,
-      dispatch,
-      period.endDate.dateString,
-      period.startDate.dateString,
-      status.id,
-    ]
+  const [batchParametersRequest, setBatchParametersRequest] = useState(
+    {} as BatchParametersRequest
   );
 
-  const handleChange = (
-    pagination: any,
-    filters: IUndersupplyTableFilters,
-    sorter: any
-  ) => {
-    const offset =
-      pagination.current * pagination.pageSize - pagination.pageSize;
-    const limit = pagination.pageSize as number;
-    setCurrentPage(pagination.current);
-    setFilteredValue(filters);
-    setSortInfo(sorter);
-    const params = {
-      filters: filters,
-      order: getOrderParams(sorter) as {
-        field: string;
-        dir: string;
-      } | null,
-    };
-
-    setPageSize(limit);
-    dispatchGetTableContent(limit, offset, params);
-  };
-
-  useEffect(() => {
-    setTotalPages(tableContent.totalCount);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tableContent]);
-
-  useEffect(() => {
-    // TODO: перенести получение (помещение в редакс) магазинов во что-нибудь "общее"
-    dispatch(commonActions.getStores());
-    dispatch(undersupplyActions.getReasons());
-    dispatch(
-      undersupplyActions.changeStatus({
-        id: "undersupply",
-        value: "Недопоставка",
-      })
-    );
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  const [
+    getUndersupplyTable,
+    { data: tableContent, isFetching: tableLoading },
+  ] = undersupplyApi.endpoints.getUndersupplyTable.useLazyQuery();
 
   const refreshPageSizeScroll = useCallback(() => {
     const divCom = document.getElementsByClassName("div-table-undersupply")[0];
@@ -212,8 +100,100 @@ export const TableSupplierContainer: React.FC = () => {
     return { pageSize: page, scroll: heightScroll };
   }, []);
 
+  const getOrderParams = useCallback((sorter: any) => {
+    let order = null;
+    if (sorter && sorter.hasOwnProperty("column") && sorter.order) {
+      order = {
+        field: sorter.field,
+        dir: sorter.order === "ascend" ? "asc" : "desc",
+      };
+    }
+    return order;
+  }, []);
+  const dispatchGetTableContent = useCallback(
+    (
+      limit: number,
+      offset: number,
+      params: {
+        filters: IUndersupplyTableFilters | null;
+        order: { field: string; dir: string } | null;
+      }
+    ) => {
+      getUndersupplyTable({
+        supplierCode: currentSupplier.id,
+        orderStatus: status.id,
+        dateFrom: period.startDate.dateString,
+        dateTo: period.endDate.dateString,
+        limit: limit.toString(),
+        offset: offset.toString(),
+        sort: params.order ? params.order.field + "+" + params.order.dir : "",
+        // stores:'',
+        stores:
+          params.filters && params.filters.store
+            ? params.filters.store.join(",")
+            : "",
+        producers:
+          params.filters && params.filters.producer
+            ? params.filters.producer.join(",")
+            : "",
+        orderNumber:
+          params.filters && params.filters.orderNumber
+            ? params.filters.orderNumber
+            : "",
+        ttnNumber:
+          params.filters && params.filters.ttnNumber
+            ? params.filters.ttnNumber
+            : "",
+        code: params.filters && params.filters.code ? params.filters.code : "",
+        name: params.filters && params.filters.name ? params.filters.name : "",
+        // status: '',
+      });
+    },
+    [
+      currentSupplier.id,
+      getUndersupplyTable,
+      period.endDate.dateString,
+      period.startDate.dateString,
+      status.id,
+    ]
+  );
+
+  const handleChange = (
+    pagination: any,
+    filters: IUndersupplyTableFilters,
+    sorter: any
+  ) => {
+    const offset =
+      pagination.current * pagination.pageSize - pagination.pageSize;
+    const limit = pagination.pageSize as number;
+    setCurrentPage(pagination.current);
+    setFilteredValue(filters);
+    setSortInfo(sorter);
+    const params = {
+      filters: filters,
+      order: getOrderParams(sorter) as {
+        field: string;
+        dir: string;
+      } | null,
+    };
+
+    setPageSize(limit);
+    dispatchGetTableContent(limit, offset, params);
+  };
+
   useEffect(() => {
-    if (currentSupplier.id !== "" && status.id !== "") {
+    setTotalPages(tableContent?.totalCount ? tableContent?.totalCount : 0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tableContent]);
+
+  useEffect(() => {
+    // TODO: перенести получение (помещение в редакс) магазинов во что-нибудь "общее"
+    dispatch(commonActions.getStores());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    if (currentSupplier.id !== "") {
       refreshTableContent();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -223,20 +203,17 @@ export const TableSupplierContainer: React.FC = () => {
     const pageSizeScroll = refreshPageSizeScroll();
     setSortInfo(null);
     setCurrentPage(1);
-
-    dispatch(
-      undersupplyActions.getTableContent({
-        supplierCode: currentSupplier.id,
-        orderStatus: status.id,
-        startDate: period.startDate.dateString,
-        endDate: period.endDate.dateString,
-        limit: pageSizeScroll.pageSize.toString(),
-        offset: "0",
-      })
-    );
+    getUndersupplyTable({
+      supplierCode: currentSupplier.id,
+      orderStatus: status.id,
+      dateFrom: period.startDate.dateString,
+      dateTo: period.endDate.dateString,
+      limit: pageSizeScroll.pageSize.toString(),
+      offset: "0",
+    });
   }, [
     currentSupplier.id,
-    dispatch,
+    getUndersupplyTable,
     period.endDate.dateString,
     period.startDate.dateString,
     refreshPageSizeScroll,
@@ -253,41 +230,6 @@ export const TableSupplierContainer: React.FC = () => {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [status.id, tableContent]); // status.id
-
-  useEffect(() => {
-    const checkResult = checkFetchResponse(batchParametersResponse);
-    if (checkResult.loading) return;
-    if (checkResult.error) {
-      openNotification("error", "Ошибка", checkResult.message);
-      return;
-    }
-    if (checkResult.data === undefined) return;
-    getBatchParameters(checkResult.data);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [batchParametersResponse]);
-
-  useEffect(() => {
-    const checkResult = checkFetchResponse(changeOrderStatusResponse);
-    if (checkResult.loading) return;
-    if (checkResult.error) {
-      dispatch(undersupplyActions.loading(false));
-      openNotification("error", "Ошибка", checkResult.message);
-      return;
-    }
-    if (checkResult.data === undefined) return;
-    changeOrderStatus();
-    // dispatch(undersupplyActions.loading(false))
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [changeOrderStatusResponse]);
-
-  function defaultBatchParameters() {
-    return [
-      {
-        id: "default",
-        value: "текущей строки",
-      },
-    ];
-  }
 
   const changeOrderStatus = useCallback(() => {
     const params = {
@@ -311,30 +253,6 @@ export const TableSupplierContainer: React.FC = () => {
     sortInfo,
   ]);
 
-  const getBatchParameters = (data: BatchParametersApiType | undefined) => {
-    let batchParameters = defaultBatchParameters();
-    if (data === undefined) return;
-    if (data.quantityOfGoods > 1) {
-      batchParameters.push({
-        id: "document",
-        value: "всех товаров текущего заказа",
-      });
-    }
-    if (data.quantityOfStores > 1) {
-      batchParameters.push({
-        id: "stores",
-        value: "всех магазинов на дату заказа",
-      });
-    }
-    if (data.quantityOfDocuments > 1) {
-      batchParameters.push({
-        id: "allDocuments",
-        value: "текущего товара во всех заказах",
-      });
-    }
-    setActionBatchParameters(batchParameters);
-  };
-
   const getOrderStatus = () => {
     switch (actionType) {
       case "accept":
@@ -353,7 +271,6 @@ export const TableSupplierContainer: React.FC = () => {
     reason: string,
     comment: string
   ) => {
-    setBatchParameter(bParameter);
     const orderStatus = getOrderStatus();
     switch (bParameter) {
       case "default":
@@ -399,7 +316,9 @@ export const TableSupplierContainer: React.FC = () => {
     );
     if (store === undefined) return;
 
-    const requestData = orderStatusRequestStructure();
+    dispatch(undersupplyActions.loading(true));
+
+    const requestData: ChangeOrderStatusRequest = orderStatusRequestStructure();
     requestData.orderNumber = rowProps.orderNumber;
     requestData.orderDate = rowProps.orderDate;
     requestData.storeCode = store.id;
@@ -408,18 +327,30 @@ export const TableSupplierContainer: React.FC = () => {
     requestData.reasonCode = reasonId;
     requestData.comment = comment;
 
-    dispatch(undersupplyActions.loading(true));
-    changeOrderStatusPerformFetch({
-      data: requestData,
-    });
+    changeOrderStatusPerformFetchRequest(requestData);
   };
 
-  const changeOrderStatusStores = (
+  const changeOrderStatusPerformFetchRequest = async (
+    requestData: ChangeOrderStatusRequest
+  ) => {
+    try {
+      await changeOrderStatusPerformFetch(requestData).unwrap();
+      changeOrderStatus();
+    } finally {
+      // catch(err:any){
+      //   вывод ошибки в мидлвере rtkQueryErrorLogger
+      // }
+      dispatch(undersupplyActions.loading(false));
+    }
+  };
+
+  const changeOrderStatusStores = async (
     reasonId: string,
     comment: string,
     orderStatus: string
   ) => {
-    const requestData = orderStatusRequestStructure();
+    dispatch(undersupplyActions.loading(true));
+    const requestData: ChangeOrderStatusRequest = orderStatusRequestStructure();
     requestData.feature = "stores";
     requestData.productCode = rowProps.code;
     requestData.receiptDate = rowProps.receiptDatePlan;
@@ -427,13 +358,10 @@ export const TableSupplierContainer: React.FC = () => {
     requestData.reasonCode = reasonId;
     requestData.comment = comment;
 
-    dispatch(undersupplyActions.loading(true));
-    changeOrderStatusPerformFetch({
-      data: requestData,
-    });
+    changeOrderStatusPerformFetchRequest(requestData);
   };
 
-  const changeOrderStatusDocument = (
+  const changeOrderStatusDocument = async (
     reasonId: string,
     comment: string,
     orderStatus: string
@@ -443,7 +371,9 @@ export const TableSupplierContainer: React.FC = () => {
     );
     if (store === undefined) return;
 
-    const requestData = orderStatusRequestStructure();
+    dispatch(undersupplyActions.loading(true));
+
+    const requestData: ChangeOrderStatusRequest = orderStatusRequestStructure();
     requestData.feature = "document";
     requestData.orderNumber = rowProps.orderNumber;
     requestData.orderDate = rowProps.orderDate;
@@ -452,18 +382,16 @@ export const TableSupplierContainer: React.FC = () => {
     requestData.reasonCode = reasonId;
     requestData.comment = comment;
 
-    dispatch(undersupplyActions.loading(true));
-    changeOrderStatusPerformFetch({
-      data: requestData,
-    });
+    changeOrderStatusPerformFetchRequest(requestData);
   };
 
-  const changeOrderStatusAllDocuments = (
+  const changeOrderStatusAllDocuments = async (
     reasonId: string,
     comment: string,
     orderStatus: string
   ) => {
-    const requestData = orderStatusRequestStructure();
+    dispatch(undersupplyActions.loading(true));
+    const requestData: ChangeOrderStatusRequest = orderStatusRequestStructure();
     requestData.feature = "allDocuments";
     requestData.productCode = rowProps.code;
     requestData.receiptDate = rowProps.receiptDatePlan;
@@ -473,23 +401,18 @@ export const TableSupplierContainer: React.FC = () => {
     requestData.reasonCode = reasonId;
     requestData.comment = comment;
 
-    dispatch(undersupplyActions.loading(true));
-    changeOrderStatusPerformFetch({
-      data: requestData,
-    });
+    changeOrderStatusPerformFetchRequest(requestData);
   };
 
   const handleActionOnClick = (row: IUndersupplyTableItem, type: string) => {
-    batchParametersPerformFetch({
-      parameters: {
-        orderNumber: row.orderNumber,
-        orderDate: row.orderDate,
-        productCode: row.code,
-        orderStatus: status.id,
-        receiptDate: row.receiptDatePlan,
-        periodStart: period.startDate.dateString,
-        periodEnd: period.endDate.dateString,
-      },
+    setBatchParametersRequest({
+      orderNumber: row.orderNumber,
+      orderDate: row.orderDate,
+      productCode: row.code,
+      orderStatus: status.id,
+      receiptDate: row.receiptDatePlan,
+      periodStart: period.startDate.dateString,
+      periodEnd: period.endDate.dateString,
     });
     setActionType(type);
     setActionVisible(true);
@@ -523,7 +446,8 @@ export const TableSupplierContainer: React.FC = () => {
             }}
           >
             <TableSupplierForm
-              tableContent={tableContent}
+              loading={tableLoading}
+              tableContent={tableContent ? tableContent.orders : []}
               actionComposition={actionComposition}
               handleActionOnClick={handleActionOnClick}
               totalPages={totalPages}
@@ -541,11 +465,11 @@ export const TableSupplierContainer: React.FC = () => {
         </div>
         <UserActionContainer
           actionVisible={actionVisible}
-          batchParameters={batchParameters}
           setActionVisible={setActionVisible}
           rowProps={rowProps}
           handleUserAction={handleUserAction}
           actionType={actionType}
+          batchParametersRequest={batchParametersRequest}
         />
       </Spin>
     </Fragment>

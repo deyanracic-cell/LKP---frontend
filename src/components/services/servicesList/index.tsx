@@ -153,6 +153,52 @@ export const ServicesList: React.FC<Props> = (props) => {
                             ''
                         )}
                     </tr>
+                    <tr>
+                        {authServices.has(Services.priceChange) ? (
+                            <td>
+                                {/* {' '} */}
+                                <table cellPadding={3}>
+                                    <thead>
+                                        <tr>
+                                            <td>
+                                                <NavLink
+                                                    to={
+                                                        authServices.get(
+                                                            Services.priceChange
+                                                        ).path
+                                                    }
+                                                >
+                                                    {React.createElement(
+                                                        authServices.get(
+                                                            Services.priceChange
+                                                        ).icon
+                                                    )}
+                                                </NavLink>
+                                            </td>
+                                            <td>
+                                                <NavLink
+                                                    className="nav-link"
+                                                    to={
+                                                        authServices.get(
+                                                            Services.priceChange
+                                                        ).path
+                                                    }
+                                                >
+                                                    {
+                                                        authServices.get(
+                                                            Services.priceChange
+                                                        ).title
+                                                    }
+                                                </NavLink>
+                                            </td>
+                                        </tr>
+                                    </thead>
+                                </table>
+                            </td>
+                        ) : (
+                            ''
+                        )}
+                        </tr>
                 </thead>
             </table>
         </Card>

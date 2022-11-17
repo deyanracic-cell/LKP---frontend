@@ -31,7 +31,7 @@ interface LegatimacyModalProps {
 export const LegitimacyComponent: React.FC<LegatimacyModalProps> = (props) => {
   return (
     <Modal
-      visible={props.visibleModal}
+    open={props.visibleModal}
       title="Юридическая легитимность"
       width={"80%"}
       closable={false}

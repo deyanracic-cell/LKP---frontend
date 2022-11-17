@@ -5,6 +5,8 @@ import { ReactComponent as UndersupplyIconMini } from 'icons/undersupply_mini.sv
 import { ReactComponent as ScheduleDeliveryIcon } from 'icons/schedule_delivery.svg'
 import { ReactComponent as DocumentManager } from 'icons/document_manager.svg'
 import { ReactComponent as DocumentManagerMini } from 'icons/document_manager_mini.svg'
+import { ReactComponent as PriceChangeIcon } from 'icons/price_change.svg'
+import { ReactComponent as PriceChangeIconMini } from 'icons/price_change_mini.svg'
 import { ScheduleOutlined } from '@ant-design/icons'
 
 const UndersupplyPage = React.lazy(() => import('pages/undersupply'))
@@ -12,6 +14,7 @@ const PenaltyRegistry = React.lazy(() => import('pages/penaltyRegistry'))
 const UndersupplyReport = React.lazy(() => import('pages/undersupplyReport'))
 const ScheduleDelivery = React.lazy(() => import('pages/scheduleDelivery'))
 const Invoice = React.lazy(() => import('pages/invoice'))
+const PriceChange = React.lazy(() => import('pages/priceChange'))
 
 export enum Services {
     supplierUndersupply = 'undersupply',
@@ -19,6 +22,7 @@ export enum Services {
     undersupplyReport = 'undersupplyReport',
     scheduleDelivery = 'scheduleDelivery',
     invoice = 'invoice',
+    priceChange = 'priceChange',
 }
 
 export const authorizedServices = (roles: string[]) => {
@@ -66,6 +70,17 @@ export const authorizedServices = (roles: string[]) => {
             title: 'Диспетчер документов',
             icon: DocumentManager,
             icon_mini: DocumentManagerMini,
+        })
+    }
+
+    if (roles.indexOf('supplier-pricelist') > -1) {
+        arr.set(Services.priceChange, {
+            exact: true,
+            path: '/services/priceChange',
+            component: PriceChange,
+            title: 'Переоценка',
+            icon: PriceChangeIconMini,
+            icon_mini: PriceChangeIcon,
         })
     }
     return arr

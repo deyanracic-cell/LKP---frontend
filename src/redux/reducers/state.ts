@@ -8,6 +8,7 @@ import {
     IServices,
     IScheduleDelivery,
     IStateInvoices,
+    IStatePriceChange
 } from 'types'
 
 export interface IRootState {
@@ -21,4 +22,6 @@ export interface IRootState {
     services: IServices
     schedule: IScheduleDelivery
     invoices: IStateInvoices
+    priceChange: IStatePriceChange
+    apiSlice: any
 }

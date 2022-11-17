@@ -10,7 +10,7 @@ export const ParamsUndersupplyReportForm: React.FC<
 > = (props) => {
   return (
     <Modal
-    forceRender 
+      forceRender
       className="modal"
       title={
         <div>
@@ -29,7 +29,7 @@ export const ParamsUndersupplyReportForm: React.FC<
           </Tooltip>
         </div>
       }
-      visible={props.parametersVisible}
+      open={props.parametersVisible}
       onCancel={() => {
         props.setParametersVisible(false);
         props.setDefaultParameters();

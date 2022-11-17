@@ -3,12 +3,12 @@ import "./stylesConditions.css";
 import { Button, Space, Spin, Table, Tag } from "antd";
 import {
   IValue,
-  IScheduleTableConditionsContent,
   ITableScheduleConditionsFormProps,
   IScheduleDeliveryDays,
 } from "types";
 import { filterSearch } from "modules/utils";
 import { RightOutlined, LeftOutlined } from "@ant-design/icons";
+import { IScheduleTableConditionsContent } from "api/scheduleDelivery/types";
 
 export const TableScheduleConditions: React.FC<
   ITableScheduleConditionsFormProps
@@ -292,7 +292,7 @@ export const TableScheduleConditions: React.FC<
       }}
       scroll={{ x: "max-content", y: props.scroll }}
       rowClassName={(record, index) =>
-        record.rowClass +
+        record.rowClass + (record.isTemporarySchedule ? " temporarySchedule" : "" )+
         (index % 2 === 0 ? " table-row-light" : " table-row-dark")
       }
       onChange={props.onTableChange}

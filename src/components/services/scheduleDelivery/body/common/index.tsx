@@ -12,7 +12,7 @@ export const TableScheduleForm: React.FC<ITableScheduleFormProps> = (props) => {
         dataIndex: "store",
         align: "left",
         fixed: "left",
-        width: 500,
+        // width: 500,
         //@ts-ignore
         sorter: (a, b) => a.store.localeCompare(b.store),
         ...getColumnSearchProps("store", "Магазинов"),

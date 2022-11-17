@@ -1,4 +1,5 @@
 import { notification } from "antd";
+import { isString } from "lodash";
 
 type CheckFetchResponseResultType = {
   error: boolean;
@@ -17,6 +18,24 @@ export const openNotification = (
     message: message,
     description: description,
   });
+};
+
+export const checkFetchErrorMessage = (error: any) => {
+  let errorMsg = "";
+  if (isString(error)) {
+    errorMsg = error;
+  } else if ("data" in error) {
+    if ("messages" in error.data) {
+      errorMsg = error.data.messages[0];
+    } else if ("detail" in error.data) {
+      errorMsg = error.data.detail;
+    } else {
+      errorMsg = error.data;
+    }
+  } else if ("error" in error) {
+    errorMsg = error.error;
+  }
+  return errorMsg;
 };
 
 export const checkFetchResponse = (resp: any) => {
@@ -41,7 +60,7 @@ export const checkFetchResponse = (resp: any) => {
       result.message = resp.data.messages;
       return result;
     }
-    result.data = "data" in resp.data ? resp.data.data : resp.data;
+    result.data = "data" in resp.data ? resp.data.data : resp.data
   }
   return result;
 };

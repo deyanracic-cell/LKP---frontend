@@ -1,8 +1,9 @@
 import "../styles.css";
-import { Button, Modal, Table } from "antd";
+import { Button, Modal, Space, Table } from "antd";
 import { IModalInfoApplicationProps } from "types";
 import { ReactComponent as ButtonOkWhiteIcon } from "icons/button_ok_white.svg";
 import { ReactComponent as ButtonCancelWhiteIcon } from "icons/button_cancel_white.svg";
+import { scheduleDeliveryApi } from "api/scheduleDelivery/api";
 
 export const ModalInfoApplicationComponent: React.FC<
   IModalInfoApplicationProps
@@ -103,6 +104,11 @@ export const ModalInfoApplicationComponent: React.FC<
   }
 
   const columns = getColumns();
+  const { data, isFetching: loading } =
+    scheduleDeliveryApi.endpoints.getApplicationInfo.useQuery(
+      props.modalInfoParams.sdApplicationId,
+      { skip: !props.visible }
+    );
 
   return (
     <Modal
@@ -113,28 +119,37 @@ export const ModalInfoApplicationComponent: React.FC<
       bodyStyle={{ overflowY: "auto" }}
       maskClosable={false}
       getContainer={false}
-      title={props.title}
-      visible={props.visible}
+      title={
+        <Space size={1} direction="horizontal">
+          Заявка № {props.modalInfoParams.applicationNumber}{" "}
+          {props.modalInfoParams.statusTag}
+        </Space>
+      }
+      open={props.visible}
       onCancel={closeModal}
       footer={
-        props.needApprovalSupplier ? (
-          <div>
+        props.modalInfoParams.needApprovalSupplier ? (
+          <Space>
             <Button
               className="red"
               onClick={() => props.applicationApproval(false)}
             >
-              <ButtonCancelWhiteIcon />
-              <span style={{ marginLeft: "10px" }}>Отклонить</span>
+              <Space>
+                <ButtonCancelWhiteIcon />
+                Отклонить
+              </Space>
             </Button>
 
             <Button
               className="green"
               onClick={() => props.applicationApproval(true)}
             >
-              <ButtonOkWhiteIcon />
-              <span style={{ marginLeft: "10px" }}>Согласовать</span>
+              <Space>
+                <ButtonOkWhiteIcon />
+                Согласовать
+              </Space>
             </Button>
-          </div>
+          </Space>
         ) : (
           ""
         )
@@ -144,8 +159,8 @@ export const ModalInfoApplicationComponent: React.FC<
         //@ts-ignore
         columns={columns}
         className="info-application-table"
-        dataSource={props.info}
-        loading={props.loading}
+        dataSource={data}
+        loading={loading}
         bordered
         size={"small"}
         pagination={false}

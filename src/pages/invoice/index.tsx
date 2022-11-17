@@ -24,7 +24,7 @@ export default function InvoicePage() {
             <HeaderContainer/>
 
             <Row style={{maxHeight: 'var(--CONTENT_WITHOUT_HEAD_HEIGHT)', height: 'var(--CONTENT_WITHOUT_HEAD_HEIGHT)'}}>
-                    <InvoicesContainer />     
+                    <InvoicesContainer />  
                {/* <Col flex="1 0 68%" className={stateCollapseRegister ? 'col-invoices collapse' : 'col-invoices'}>
                     <InvoicesContainer />                   
                 </Col> 

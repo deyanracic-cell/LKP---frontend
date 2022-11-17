@@ -1,3 +1,5 @@
+import { openNotification } from "modules/common";
+
 export const excelMimeTypes = [
   "application/vnd.ms-excel",
   "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
@@ -39,20 +41,22 @@ export const downloadFile = (
   data: string,
   contentType: string,
   linkDownload: string,
-  hrefDownload: string,
   funcAfter?: () => void
 ) => {
   const blob = base64ToBlob(data, contentType);
   const blobUrl = URL.createObjectURL(blob);
-  const link: any = document.getElementById(hrefDownload);
+  // const link: any = document.getElementById(hrefDownload);
+  const link: any = document.createElement('a');
   if (link === null) return;
   link.href = blobUrl;
   link.download = linkDownload;
+  document.body.appendChild(link)
   link.click();
   URL.revokeObjectURL(blobUrl);
   if (funcAfter) {
     funcAfter();
   }
+  link.parentNode.removeChild(link)
 };
 
 export const downloadBlobFile = (
@@ -76,10 +80,29 @@ export const downloadBlobFile = (
 };
 
 export const downloadExcel = (
-  data: string,
+  data: string | undefined,
   linkDownload: string,
-  hrefDownload: string,
   funcAfter?: () => void
 ) => {
-  downloadFile(data, excelMimeTypes[1], linkDownload, hrefDownload, funcAfter);
+  if(!data){
+    openNotification('error', 'Ошибка', 'По установленным фильтрам данных для сохранения не обнаружено');
+    if (funcAfter) {
+      funcAfter();
+    }
+    return
+  }
+  downloadFile(data, excelMimeTypes[1], linkDownload, funcAfter);
 };
+
+export const beforeUploadExcel = (file: any) => {
+  const isExcel = excelMimeTypes.find((item: string) => item === file.type);
+  if (isExcel === undefined) {
+    openNotification("error", "Ошибка", "Указан некорректный формат файла.");
+  }
+  return isExcel;
+};
+
+export const onChangeUpload = (info: any) => {
+  info.fileList.length = 0;
+};
+
