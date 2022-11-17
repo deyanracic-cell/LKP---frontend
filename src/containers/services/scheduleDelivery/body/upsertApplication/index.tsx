@@ -43,10 +43,15 @@ export const ModalChangeApplicationContainer: React.FC<
     stateCommon.availableCities.map((param: IValue) => param.id)
   );
   const [formChange, setFormChange] = useState(true);
-  const [sendApplication, setSendApplication] = useState(false);
   const currentUser = useSelector((state: IRootState) => state.user);
   const scheduleState = useSelector((state: IRootState) => state.schedule);
-  const [inputList, setInputList] = useState([]);
+  const [inputList, setInputList] = useState(
+    [] as {
+      name: string;
+      number: number;
+      orderDays: number;
+    }[]
+  );
 
   const { data: possibleOptions, isFetching: loadingPossibleOptions } =
     scheduleDeliveryApi.endpoints.getPossibleOptions.useQuery(
@@ -69,6 +74,12 @@ export const ModalChangeApplicationContainer: React.FC<
       setDefaultParameters();
     }
   }, [props.visible]);
+
+  useEffect(() => {
+    if (inputList.length > 0) {
+      form.validateFields(inputList.map((i) => ["itemsOrderDays", i.name]));
+    }
+  }, [inputList]);
 
   useEffect(() => {
     if (props.needSetDefaultParams) {
@@ -150,12 +161,12 @@ export const ModalChangeApplicationContainer: React.FC<
             dateTo: moment(values.dateTo, "DD.MM.YYYY"),
           });
         }
-      }
-      else{
+      } else {
         form.setFieldsValue({
           dateTo: null,
           dateFrom: null,
-        });}
+        });
+      }
       if ("deliveryDays" in values) {
         const t = values.deliveryDays.map(
           (p: IScheduleDeliveryDays, i: number) => ({
@@ -164,7 +175,6 @@ export const ModalChangeApplicationContainer: React.FC<
             orderDays: p.orderDays,
           })
         );
-        //@ts-ignore
         setInputList(t);
       }
     } else {
@@ -228,7 +238,7 @@ export const ModalChangeApplicationContainer: React.FC<
         comment: "",
         dateFrom: "",
         dateTo: "",
-        deliveryDays: []
+        deliveryDays: [],
       };
       const newDataObj: IScheduleApplicationDataAddApi = { ...data };
       const oldDataObj: IScheduleApplicationDataAddApi = { ...data };
@@ -299,7 +309,7 @@ export const ModalChangeApplicationContainer: React.FC<
         sdApplicationId: props.sdApplicationId ? props.sdApplicationId : "",
         userUuid: currentUser.uuid,
         isTemporarySchedule: values.temporarySchedule,
-        needSend: needSend
+        needSend: needSend,
       };
       return requestData;
     },
@@ -340,7 +350,6 @@ export const ModalChangeApplicationContainer: React.FC<
         form
           .validateFields()
           .then(async (values) => {
-            setSendApplication(needSend);
             if (
               scheduleState.initialModalValue ||
               scheduleState.newModalValue
@@ -379,14 +388,22 @@ export const ModalChangeApplicationContainer: React.FC<
       } finally {
       }
     },
-    [addScheduleApplicationPerformFetch, dispatch, form, getApplicationDataAddApi, props, scheduleState.initialModalValue, scheduleState.newModalValue, setDefaultParameters]
+    [
+      addScheduleApplicationPerformFetch,
+      dispatch,
+      form,
+      getApplicationDataAddApi,
+      props,
+      scheduleState.initialModalValue,
+      scheduleState.newModalValue,
+      setDefaultParameters,
+    ]
   );
 
   const handleInputChange = useCallback(
     (e: any, index: number) => {
       const { value } = e.target;
       const list = [...inputList];
-      //@ts-ignore
       list[index].orderDays = value;
       setInputList(list);
     },
@@ -407,14 +424,13 @@ export const ModalChangeApplicationContainer: React.FC<
   );
 
   const handleAddClick = useCallback(
-    (name: string, number: string) => {
+    (name: string, number: number) => {
       const newList = [
         ...inputList,
         { name: name, number: number, orderDays: 1 },
       ].sort((a, b) => {
         return a.number > b.number ? 1 : -1;
       });
-      //@ts-ignore
       setInputList(newList);
     },
     [inputList]
@@ -427,7 +443,6 @@ export const ModalChangeApplicationContainer: React.FC<
       number: param.number,
       orderDays: 1,
     }));
-    //@ts-ignore
     setInputList(fr);
   }, []);
 
@@ -613,8 +628,10 @@ export const ModalChangeApplicationContainer: React.FC<
     form
       .validateFields()
       .then((values) => {
-        const requestData: IApplicationAddRequest =
-          getApplicationDataAddApi(values, false);
+        const requestData: IApplicationAddRequest = getApplicationDataAddApi(
+          values,
+          false
+        );
         props.previewClick(requestData);
       })
       .catch((error) => {});

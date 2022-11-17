@@ -271,7 +271,7 @@ export interface IModalChangeApplicationFormProps {
   title: string;
   inputList: { name: string; number: number; orderDays: number }[] | [];
   handleAddFullClick: () => void;
-  handleAddClick: (name: string, number: string) => void;
+  handleAddClick: (name: string, number: number) => void;
   handleRemoveClick: (name: string) => void;
   handleInputChange: (e: any, index: number) => void;
   modalEdit: boolean;
