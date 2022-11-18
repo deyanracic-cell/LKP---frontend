@@ -84,6 +84,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
 
   useEffect(() => {
     if (tableContent) fillFormInitialValues(tableContent);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tableContent]);
 
   useEffect(() => {

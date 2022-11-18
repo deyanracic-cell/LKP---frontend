@@ -9,7 +9,6 @@ import { InvoiceDataContainer } from 'containers/services/invoice/invoice'
 import { useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
 import { InvoiceDataModalContainer } from 'containers/services/invoice/invoice/modal'
-import { TransferContainer } from 'containers/services/invoice/transfer'
 import './styles.css'
 
 export default function InvoicePage() {

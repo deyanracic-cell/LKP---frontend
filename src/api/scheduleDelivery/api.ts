@@ -12,7 +12,6 @@ import {
   IScheduleCommonResponse,
   IScheduleConditionRequest,
   IScheduleConditionResponse,
-  IScheduleDeliveryComm,
   IScheduleTableConditionsContentApi,
   IScheduleTableContentApi,
   ISendApplicationRequest,

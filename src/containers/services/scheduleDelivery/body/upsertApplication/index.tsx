@@ -43,7 +43,6 @@ export const ModalChangeApplicationContainer: React.FC<
     stateCommon.availableCities.map((param: IValue) => param.id)
   );
   const [formChange, setFormChange] = useState(true);
-  const [sendApplication, setSendApplication] = useState(false);
   const currentUser = useSelector((state: IRootState) => state.user);
   const scheduleState = useSelector((state: IRootState) => state.schedule);
   const [inputList, setInputList] = useState([]);
@@ -68,6 +67,7 @@ export const ModalChangeApplicationContainer: React.FC<
     if (!props.visible) {
       setDefaultParameters();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [props.visible]);
 
   useEffect(() => {
@@ -340,7 +340,6 @@ export const ModalChangeApplicationContainer: React.FC<
         form
           .validateFields()
           .then(async (values) => {
-            setSendApplication(needSend);
             if (
               scheduleState.initialModalValue ||
               scheduleState.newModalValue

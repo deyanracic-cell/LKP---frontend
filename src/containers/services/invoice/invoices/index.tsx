@@ -11,7 +11,7 @@ import { invoicesActions } from "redux/actions/invoices";
 import { emptyDate } from "modules/undersupply";
 import { IInvoicesResponse, IRegisterItemsData } from "api/invoice/types";
 import { invoiceApi } from "api/invoice/api";
-import { Col, Space } from "antd";
+import { Col } from "antd";
 import { TransferContainer } from "../transfer";
 import { useAppDispatch } from "redux/store";
 
