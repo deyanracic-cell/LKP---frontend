@@ -25,7 +25,8 @@ export const InvoiceDataContainer: React.FC = () => {
         "div-after",
         divId
       ).scroll;
-      if (yScroll) setScroll(yScroll);
+      if (yScroll && yScroll > 100) setScroll(yScroll);
+      else setScroll(100);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stateInvoices.showInvoiceData, stateInvoices.collapseRegisters]);
