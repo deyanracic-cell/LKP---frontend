@@ -1,6 +1,6 @@
 import { FormInstance } from 'antd'
 import { IInvoicesResponse, IRegistersTable, IRegisterItemsData, IInvoicesFilters } from 'api/invoice/types'
-import { IPeriod, IValue } from './common'
+import { IPeriod } from './common'
 import { IUser } from './user'
 
 // export interface IInvoiceItem {

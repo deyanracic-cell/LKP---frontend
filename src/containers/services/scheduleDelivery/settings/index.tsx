@@ -33,6 +33,7 @@ export const SettingsScheduleDeliveryContainer: React.FC<
         crashByCity: settingsData.data.crashByCity,
       });
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [settingsData]);
 
   const applyParameters = useCallback(async () => {

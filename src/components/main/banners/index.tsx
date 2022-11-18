@@ -16,7 +16,7 @@ export const Banner: React.FC = () => {
         dotPosition: dotPositions.bottom,
         autoplaySpeed: 10000,
     }
-    const { data:response, isFetching: loading } = commonApi.endpoints.getBanners.useQuery();
+    const { data:response } = commonApi.endpoints.getBanners.useQuery();
 
     if (!response || !response.data || response.data.length === 0)
         return <Fragment />

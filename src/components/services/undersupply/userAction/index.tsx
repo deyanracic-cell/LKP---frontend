@@ -1,12 +1,10 @@
-import { Input, Button, Modal, Select, Typography } from "antd";
-import { inputContainOption } from "modules/antd/utils";
+import { Input, Button, Modal, Typography } from "antd";
 import React from "react";
 import { UserActionFormPropsType } from "types";
 import { SelectBatchParameters } from "./selectBatchParameters";
 import { SelectReasons } from "./selectReasons";
 import "./styles.css";
 
-const { Option } = Select;
 const { Title } = Typography;
 const { TextArea } = Input;
 

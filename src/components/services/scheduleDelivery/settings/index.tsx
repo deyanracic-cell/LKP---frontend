@@ -6,7 +6,6 @@ import {
   Space,
   Switch,
   Spin,
-  Input,
   Select,
 } from "antd";
 import { ReactComponent as ButtonOkIcon } from "icons/button_ok.svg";

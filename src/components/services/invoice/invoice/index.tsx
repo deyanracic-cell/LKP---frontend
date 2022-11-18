@@ -4,7 +4,7 @@ import { IInvoiceProps } from "types/invoice";
 import { Button, Col, InputNumber, Row, Spin, Table, Typography } from "antd";
 import { CloseOutlined } from "@ant-design/icons";
 import { invoiceApi } from "api/invoice/api";
-import { ReactComponent as PrintIcon } from "icons/print.svg";
+// import { ReactComponent as PrintIcon } from "icons/print.svg";
 
 const { Text } = Typography;
 export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {

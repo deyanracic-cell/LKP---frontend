@@ -1,7 +1,6 @@
 import { InferActionsTypes } from "redux/store";
 import {
   IPeriodSchedule,
-  // IPossibleOptions,
   IScheduleInitialModalContent,
 } from "types";
 
