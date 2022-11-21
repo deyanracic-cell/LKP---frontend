@@ -130,14 +130,14 @@ export const undersupplyApi = apiSlice.injectEndpoints({
     }),
     getPenaltyInfo: builder.query<PenaltyInfoResponse, PenaltyInfoRequest>({
       query: (params) =>
-        `/undersupply/penalty/information/supplier/${params.supplierCode}/`,
+        `/undersupply/penalty/information/supplier/${params.supplierCode}`,
     }),
     getPenaltyRegistry: builder.query<
       PenaltyRegistryResponse[],
       PenaltyRegistryRequest
     >({
       query: (params) =>
-        `/undersupply/penalty/registry/supplier/${params.supplierCode}/${params.periodStart}/${params.periodEnd}/`,
+        `/undersupply/penalty/registry/supplier/${params.supplierCode}/${params.periodStart}/${params.periodEnd}`,
       transformResponse: (response: {
         data: PenaltyRegistrySupplierTableContentApiType[];
       }) => {
