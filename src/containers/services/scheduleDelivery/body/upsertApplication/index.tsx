@@ -46,11 +46,14 @@ export const ModalChangeApplicationContainer: React.FC<
   const currentUser = useSelector((state: IRootState) => state.user);
   const scheduleState = useSelector((state: IRootState) => state.schedule);
   const [inputList, setInputList] = useState(
-    [] as {
-      name: string;
-      number: number;
-      orderDays: number;
-    }[]
+    {} as {
+      data: {
+        name: string;
+        number: number;
+        orderDays: number;
+      }[];
+      needValidate: boolean;
+    }
   );
 
   const { data: possibleOptions, isFetching: loadingPossibleOptions } =
@@ -77,9 +80,12 @@ export const ModalChangeApplicationContainer: React.FC<
   }, [props.visible]);
 
   useEffect(() => {
-    if (inputList.length > 0) {
-      form.validateFields(inputList.map((i) => ["itemsOrderDays", i.name]));
+    if (inputList && inputList.needValidate && inputList.data.length > 0) {
+      form.validateFields(
+        inputList.data.map((i) => ["itemsOrderDays", i.name])
+      );
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [inputList]);
 
   useEffect(() => {
@@ -169,17 +175,19 @@ export const ModalChangeApplicationContainer: React.FC<
         });
       }
       if ("deliveryDays" in values) {
-        const t = values.deliveryDays.map(
-          (p: IScheduleDeliveryDays, i: number) => ({
-            name: p.day,
-            number: i,
-            orderDays: p.orderDays,
-          })
-        );
-        setInputList(t);
+        setInputList({
+          data: values.deliveryDays.map(
+            (p: IScheduleDeliveryDays, i: number) => ({
+              name: p.day,
+              number: i,
+              orderDays: p.orderDays,
+            })
+          ),
+          needValidate: true,
+        });
       }
     } else {
-      setInputList([]);
+      setInputList({ data: [], needValidate: false });
     }
     dispatch(scheduleDeliveryActions.loadingUpsertApplication(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -337,7 +345,7 @@ export const ModalChangeApplicationContainer: React.FC<
       cities: arrCities,
       stores: stateCommon.availableStores.map((param: IValue) => param.id),
     });
-    setInputList([]);
+    setInputList({ data: [], needValidate: false });
   }, [
     form,
     stateCommon.availableCities,
@@ -404,22 +412,23 @@ export const ModalChangeApplicationContainer: React.FC<
   const handleInputChange = useCallback(
     (e: any, index: number) => {
       const { value } = e.target;
-      const list = [...inputList];
+      const list = [...inputList.data];
       list[index].orderDays = value;
-      setInputList(list);
+      setInputList({ data: list, needValidate: false });
     },
     [inputList]
   );
 
   const handleRemoveClick = useCallback(
     (name: string) => {
-      const list = [...inputList];
-      setInputList(
-        list.filter(
+      const list = [...inputList.data];
+      setInputList({
+        data: list.filter(
           (l: { name: string; number: number; orderDays: number }) =>
             l.name !== name
-        )
-      );
+        ),
+        needValidate: true,
+      });
     },
     [inputList]
   );
@@ -427,24 +436,26 @@ export const ModalChangeApplicationContainer: React.FC<
   const handleAddClick = useCallback(
     (name: string, number: number) => {
       const newList = [
-        ...inputList,
+        ...inputList.data,
         { name: name, number: number, orderDays: 1 },
       ].sort((a, b) => {
         return a.number > b.number ? 1 : -1;
       });
-      setInputList(newList);
+      setInputList({ data: newList, needValidate: true });
     },
     [inputList]
   );
 
   const handleAddFullClick = useCallback(() => {
     const weeksday = arrWeeksDay();
-    const fr = weeksday.map((param) => ({
-      name: param.name,
-      number: param.number,
-      orderDays: 1,
-    }));
-    setInputList(fr);
+    setInputList({
+      data: weeksday.map((param) => ({
+        name: param.name,
+        number: param.number,
+        orderDays: 1,
+      })),
+      needValidate: false,
+    });
   }, []);
 
   const changePossibleOptionsForm = useCallback(

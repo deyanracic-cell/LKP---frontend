@@ -473,7 +473,7 @@ export const ModalChangeApplicationForm: React.FC<
           </Form.Item>
           <Form.List name="itemsOrderDays">
             {() =>
-              props.inputList.length ? (
+              props.inputList.data?.length ? (
                 <>
                   <Form.Item
                     label="Кол-во дней до заказа"
@@ -482,7 +482,7 @@ export const ModalChangeApplicationForm: React.FC<
                     <Space size={[8, 0]} direction="horizontal" wrap>
                       {
                         //@ts-ignore
-                        props.inputList.map(
+                        props.inputList.data.map(
                           (
                             value: {
                               name: string;
@@ -506,6 +506,8 @@ export const ModalChangeApplicationForm: React.FC<
                                     if (!valueInput) {
                                       return Promise.resolve();
                                     }
+                                    const daysDelivery =
+                                      getFieldValue("dayDelivery");
                                     const itemsOrderDays =
                                       getFieldValue("itemsOrderDays");
                                     const arrDays = [1, 2, 3, 4, 5, 6, 7];
@@ -513,7 +515,8 @@ export const ModalChangeApplicationForm: React.FC<
                                     //{День заказа: [День поставки]}
                                     const orderDaySeliveryDays: any =
                                       new Object();
-                                    for (let i in itemsOrderDays) {
+                                    for (let d in daysDelivery) {
+                                      const i = daysDelivery[d]
                                       const deliveryDay = getWeekNumber(i) - 1;
                                       const daysBefore = itemsOrderDays[i];
                                       if (
@@ -552,7 +555,7 @@ export const ModalChangeApplicationForm: React.FC<
                                         "Ошибка",
                                         "Недопустимый график поставки. На день заказа " +
                                           getWeekDay(currentIndex) +
-                                          "приходится более одного дня поставки: " +
+                                          " приходится более одного дня поставки: " +
                                           currentDays.join(", ") +
                                           ". Измените срок поставки"
                                       );
@@ -580,7 +583,7 @@ export const ModalChangeApplicationForm: React.FC<
                                         "Ошибка",
                                         "Недопустимый график поставки. На день заказа " +
                                           getWeekDay(currentIndex) +
-                                          "приходится более 3 дней поставки: " +
+                                          " приходится более 3 дней поставки: " +
                                           currentDays.join(", ") +
                                           ". Измените срок поставки"
                                       );
@@ -588,7 +591,7 @@ export const ModalChangeApplicationForm: React.FC<
                                     }
                                     //если с текущим полем все хорошо, нужно перепроверить поля с ошибками
                                     const needValidateFields: string[][] = [];
-                                    props.inputList.forEach((i) => {
+                                    props.inputList.data.forEach((i) => {
                                       if (
                                         i.name !== value.name &&
                                         props.form.getFieldError([

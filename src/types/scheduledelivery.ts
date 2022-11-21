@@ -269,7 +269,7 @@ export interface IModalChangeApplicationFormProps {
   formChange: boolean;
   setFormChange: (visible: boolean) => void;
   title: string;
-  inputList: { name: string; number: number; orderDays: number }[] | [];
+  inputList: {data:{ name: string; number: number; orderDays: number }[] |[], needValidate: boolean};
   handleAddFullClick: () => void;
   handleAddClick: (name: string, number: number) => void;
   handleRemoveClick: (name: string) => void;
