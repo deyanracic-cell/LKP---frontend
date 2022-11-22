@@ -59,7 +59,7 @@ export const ModalChangeApplicationContainer: React.FC<
   const { data: possibleOptions, isFetching: loadingPossibleOptions } =
     scheduleDeliveryApi.endpoints.getPossibleOptions.useQuery(
       currentUser.currentSupplier.id,
-      { skip: !props.visible }
+      // { skip: !props.visible }
     );
 
   const [addScheduleApplicationPerformFetch, { isLoading: upsertLoad }] =
@@ -185,6 +185,15 @@ export const ModalChangeApplicationContainer: React.FC<
           ),
           needValidate: true,
         });
+      }
+      if('tempMode' in values){
+        changeTempModeForm(values.tempMode);
+      }
+      if('producers' in values){
+        changeProducersForm(values.producers);
+      }
+      if('waresGroups' in values){
+        changeWaresGroupsForm(values.waresGroups);
       }
     } else {
       setInputList({ data: [], needValidate: false });
@@ -346,11 +355,39 @@ export const ModalChangeApplicationContainer: React.FC<
       stores: stateCommon.availableStores.map((param: IValue) => param.id),
     });
     setInputList({ data: [], needValidate: false });
+    dispatch(
+      commonActions.loadAvailableProducers(
+        stateCommon.availableProducers.map(
+          (i: IValue) =>
+            ({ id: i.id, value: i.value, disabled: false } as IOptions)
+        )
+      )
+    );
+    dispatch(
+      commonActions.loadAvailableTempModes(
+        stateCommon.availableTempModes.map(
+          (i: IValue) =>
+            ({ id: i.id, value: i.value, disabled: false } as IOptions)
+        )
+      )
+    );
+    dispatch(
+      commonActions.loadAvailableWaresGroups(
+        stateCommon.availableWaresGroups.map(
+          (i: IValue) =>
+            ({ id: i.id, value: i.value, disabled: false } as IOptions)
+        )
+      )
+    );
   }, [
+    dispatch,
     form,
     stateCommon.availableCities,
     stateCommon.availableFormats,
+    stateCommon.availableProducers,
     stateCommon.availableStores,
+    stateCommon.availableTempModes,
+    stateCommon.availableWaresGroups,
   ]);
 
   const applyParameters = useCallback(
@@ -661,7 +698,7 @@ export const ModalChangeApplicationContainer: React.FC<
       citiesParamsValue={citiesParamsValue}
       setCitiesParamsValue={setCitiesParamsValue}
       filterStores={filterStores}
-      upsertLoad={upsertLoad || stateSchedule.loadingUpsertApplication}
+      upsertLoad={upsertLoad || stateSchedule.loadingUpsertApplication || loadingPossibleOptions}
       formChange={formChange}
       setFormChange={setFormChange}
       title={props.title}
