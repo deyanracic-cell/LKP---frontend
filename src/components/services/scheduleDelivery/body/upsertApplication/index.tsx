@@ -516,28 +516,30 @@ export const ModalChangeApplicationForm: React.FC<
                                     const orderDaySeliveryDays: any =
                                       new Object();
                                     for (let d in daysDelivery) {
-                                      const i = daysDelivery[d]
+                                      const i = daysDelivery[d];
                                       const deliveryDay = getWeekNumber(i) - 1;
                                       const daysBefore = itemsOrderDays[i];
-                                      if (
-                                        deliveryDay === 4 &&
-                                        daysBefore === "0"
-                                      ) {
-                                        fridayZero = true;
-                                      }
-                                      const orderDay = arrDays.at(
-                                        deliveryDay - daysBefore
-                                      );
-                                      if (orderDay) {
-                                        // arrOrderDays.push(orderDay);
-                                        orderDaySeliveryDays[
-                                          orderDay.toString()
-                                        ] = [
-                                          ...(orderDaySeliveryDays[orderDay]
-                                            ? orderDaySeliveryDays[orderDay]
-                                            : []),
-                                          i,
-                                        ];
+                                      if (daysBefore) {
+                                        if (
+                                          deliveryDay === 4 &&
+                                          daysBefore === "0"
+                                        ) {
+                                          fridayZero = true;
+                                        }
+                                        const orderDay = arrDays.at(
+                                          deliveryDay - daysBefore
+                                        );
+                                        if (orderDay) {
+                                          // arrOrderDays.push(orderDay);
+                                          orderDaySeliveryDays[
+                                            orderDay.toString()
+                                          ] = [
+                                            ...(orderDaySeliveryDays[orderDay]
+                                              ? orderDaySeliveryDays[orderDay]
+                                              : []),
+                                            i,
+                                          ];
+                                        }
                                       }
                                     }
                                     //@ts-ignore
@@ -550,15 +552,20 @@ export const ModalChangeApplicationForm: React.FC<
                                       currentIndex !== 5 &&
                                       currentDays.length > 1
                                     ) {
-                                      openNotification(
-                                        "error",
-                                        "Ошибка",
-                                        "Недопустимый график поставки. На день заказа " +
-                                          getWeekDay(currentIndex) +
-                                          " приходится более одного дня поставки: " +
-                                          currentDays.join(", ") +
-                                          ". Измените срок поставки"
-                                      );
+                                      if (
+                                        currentDays.slice(-1)[0] === value.name
+                                      ) {
+                                        //выводим ошибку, только на последнем элементе
+                                        openNotification(
+                                          "error",
+                                          "Ошибка",
+                                          "Недопустимый график поставки. На день заказа " +
+                                            getWeekDay(currentIndex) +
+                                            " приходится более одного дня поставки: " +
+                                            currentDays.join(", ") +
+                                            ". Измените срок поставки"
+                                        );
+                                      }
                                       return Promise.reject();
                                     }
                                     if (
@@ -566,11 +573,15 @@ export const ModalChangeApplicationForm: React.FC<
                                       fridayZero &&
                                       currentDays.length > 1
                                     ) {
-                                      openNotification(
-                                        "error",
-                                        "Ошибка",
-                                        "Не допустима установка на день заказа ПТ более одного дня поставки при наличии графика ПТ-0"
-                                      );
+                                      if (
+                                        currentDays.slice(-1)[0] === value.name
+                                      ) {
+                                        openNotification(
+                                          "error",
+                                          "Ошибка",
+                                          "Не допустима установка на день заказа ПТ более одного дня поставки при наличии графика ПТ-0"
+                                        );
+                                      }
                                       return Promise.reject();
                                     }
 
@@ -578,15 +589,19 @@ export const ModalChangeApplicationForm: React.FC<
                                       currentIndex === 5 &&
                                       currentDays.length > 3
                                     ) {
-                                      openNotification(
-                                        "error",
-                                        "Ошибка",
-                                        "Недопустимый график поставки. На день заказа " +
-                                          getWeekDay(currentIndex) +
-                                          " приходится более 3 дней поставки: " +
-                                          currentDays.join(", ") +
-                                          ". Измените срок поставки"
-                                      );
+                                      if (
+                                        currentDays.slice(-1)[0] === value.name
+                                      ) {
+                                        openNotification(
+                                          "error",
+                                          "Ошибка",
+                                          "Недопустимый график поставки. На день заказа " +
+                                            getWeekDay(currentIndex) +
+                                            " приходится более 3 дней поставки: " +
+                                            currentDays.join(", ") +
+                                            ". Измените срок поставки"
+                                        );
+                                      }
                                       return Promise.reject();
                                     }
                                     //если с текущим полем все хорошо, нужно перепроверить поля с ошибками
@@ -597,7 +612,11 @@ export const ModalChangeApplicationForm: React.FC<
                                         props.form.getFieldError([
                                           "itemsOrderDays",
                                           i.name,
-                                        ]).length > 0
+                                        ]).length > 0 &&
+                                        props.form.getFieldValue([
+                                          "itemsOrderDays",
+                                          i.name,
+                                        ]) !== undefined
                                       ) {
                                         needValidateFields.push([
                                           "itemsOrderDays",
