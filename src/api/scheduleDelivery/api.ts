@@ -323,16 +323,18 @@ export const scheduleDeliveryApi = apiSlice.injectEndpoints({
             moment.ISO_8601
           );
           const momentDateTo = moment(response.data.dateTo, moment.ISO_8601);
-          object = {
-            startDate: {
-              moment: momentDateFrom,
-              dateString: momentDateFrom.format("DD-MM-YYYY"),
-            } as DateType,
-            endDate: {
-              moment: momentDateTo,
-              dateString: momentDateTo.format("DD-MM-YYYY"),
-            } as DateType,
-          };
+          if (momentDateTo > moment().startOf("day")) {
+            object = {
+              startDate: {
+                moment: momentDateFrom,
+                dateString: momentDateFrom.format("DD-MM-YYYY"),
+              } as DateType,
+              endDate: {
+                moment: momentDateTo,
+                dateString: momentDateTo.format("DD-MM-YYYY"),
+              } as DateType,
+            };
+          }
         }
         return object;
       },
