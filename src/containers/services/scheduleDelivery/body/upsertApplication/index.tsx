@@ -45,12 +45,21 @@ export const ModalChangeApplicationContainer: React.FC<
   const [formChange, setFormChange] = useState(true);
   const currentUser = useSelector((state: IRootState) => state.user);
   const scheduleState = useSelector((state: IRootState) => state.schedule);
-  const [inputList, setInputList] = useState([]);
+  const [inputList, setInputList] = useState(
+    {} as {
+      data: {
+        name: string;
+        number: number;
+        orderDays: number;
+      }[];
+      needValidate: boolean;
+    }
+  );
 
   const { data: possibleOptions, isFetching: loadingPossibleOptions } =
     scheduleDeliveryApi.endpoints.getPossibleOptions.useQuery(
       currentUser.currentSupplier.id,
-      { skip: !props.visible }
+      // { skip: !props.visible }
     );
 
   const [addScheduleApplicationPerformFetch, { isLoading: upsertLoad }] =
@@ -69,6 +78,15 @@ export const ModalChangeApplicationContainer: React.FC<
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [props.visible]);
+
+  useEffect(() => {
+    if (inputList && inputList.needValidate && inputList.data.length > 0) {
+      form.validateFields(
+        inputList.data.map((i) => ["itemsOrderDays", i.name])
+      );
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [inputList]);
 
   useEffect(() => {
     if (props.needSetDefaultParams) {
@@ -150,25 +168,35 @@ export const ModalChangeApplicationContainer: React.FC<
             dateTo: moment(values.dateTo, "DD.MM.YYYY"),
           });
         }
-      }
-      else{
+      } else {
         form.setFieldsValue({
           dateTo: null,
           dateFrom: null,
-        });}
+        });
+      }
       if ("deliveryDays" in values) {
-        const t = values.deliveryDays.map(
-          (p: IScheduleDeliveryDays, i: number) => ({
-            name: p.day,
-            number: i,
-            orderDays: p.orderDays,
-          })
-        );
-        //@ts-ignore
-        setInputList(t);
+        setInputList({
+          data: values.deliveryDays.map(
+            (p: IScheduleDeliveryDays, i: number) => ({
+              name: p.day,
+              number: i,
+              orderDays: p.orderDays,
+            })
+          ),
+          needValidate: true,
+        });
+      }
+      if('tempMode' in values){
+        changeTempModeForm(values.tempMode);
+      }
+      if('producers' in values){
+        changeProducersForm(values.producers);
+      }
+      if('waresGroups' in values){
+        changeWaresGroupsForm(values.waresGroups);
       }
     } else {
-      setInputList([]);
+      setInputList({ data: [], needValidate: false });
     }
     dispatch(scheduleDeliveryActions.loadingUpsertApplication(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -228,7 +256,7 @@ export const ModalChangeApplicationContainer: React.FC<
         comment: "",
         dateFrom: "",
         dateTo: "",
-        deliveryDays: []
+        deliveryDays: [],
       };
       const newDataObj: IScheduleApplicationDataAddApi = { ...data };
       const oldDataObj: IScheduleApplicationDataAddApi = { ...data };
@@ -299,7 +327,7 @@ export const ModalChangeApplicationContainer: React.FC<
         sdApplicationId: props.sdApplicationId ? props.sdApplicationId : "",
         userUuid: currentUser.uuid,
         isTemporarySchedule: values.temporarySchedule,
-        needSend: needSend
+        needSend: needSend,
       };
       return requestData;
     },
@@ -326,12 +354,40 @@ export const ModalChangeApplicationContainer: React.FC<
       cities: arrCities,
       stores: stateCommon.availableStores.map((param: IValue) => param.id),
     });
-    setInputList([]);
+    setInputList({ data: [], needValidate: false });
+    dispatch(
+      commonActions.loadAvailableProducers(
+        stateCommon.availableProducers.map(
+          (i: IValue) =>
+            ({ id: i.id, value: i.value, disabled: false } as IOptions)
+        )
+      )
+    );
+    dispatch(
+      commonActions.loadAvailableTempModes(
+        stateCommon.availableTempModes.map(
+          (i: IValue) =>
+            ({ id: i.id, value: i.value, disabled: false } as IOptions)
+        )
+      )
+    );
+    dispatch(
+      commonActions.loadAvailableWaresGroups(
+        stateCommon.availableWaresGroups.map(
+          (i: IValue) =>
+            ({ id: i.id, value: i.value, disabled: false } as IOptions)
+        )
+      )
+    );
   }, [
+    dispatch,
     form,
     stateCommon.availableCities,
     stateCommon.availableFormats,
+    stateCommon.availableProducers,
     stateCommon.availableStores,
+    stateCommon.availableTempModes,
+    stateCommon.availableWaresGroups,
   ]);
 
   const applyParameters = useCallback(
@@ -378,56 +434,65 @@ export const ModalChangeApplicationContainer: React.FC<
       } finally {
       }
     },
-    [addScheduleApplicationPerformFetch, dispatch, form, getApplicationDataAddApi, props, scheduleState.initialModalValue, scheduleState.newModalValue, setDefaultParameters]
+    [
+      addScheduleApplicationPerformFetch,
+      dispatch,
+      form,
+      getApplicationDataAddApi,
+      props,
+      scheduleState.initialModalValue,
+      scheduleState.newModalValue,
+      setDefaultParameters,
+    ]
   );
 
   const handleInputChange = useCallback(
     (e: any, index: number) => {
       const { value } = e.target;
-      const list = [...inputList];
-      //@ts-ignore
+      const list = [...inputList.data];
       list[index].orderDays = value;
-      setInputList(list);
+      setInputList({ data: list, needValidate: false });
     },
     [inputList]
   );
 
   const handleRemoveClick = useCallback(
     (name: string) => {
-      const list = [...inputList];
-      setInputList(
-        list.filter(
+      const list = [...inputList.data];
+      setInputList({
+        data: list.filter(
           (l: { name: string; number: number; orderDays: number }) =>
             l.name !== name
-        )
-      );
+        ),
+        needValidate: true,
+      });
     },
     [inputList]
   );
 
   const handleAddClick = useCallback(
-    (name: string, number: string) => {
+    (name: string, number: number) => {
       const newList = [
-        ...inputList,
+        ...inputList.data,
         { name: name, number: number, orderDays: 1 },
       ].sort((a, b) => {
         return a.number > b.number ? 1 : -1;
       });
-      //@ts-ignore
-      setInputList(newList);
+      setInputList({ data: newList, needValidate: true });
     },
     [inputList]
   );
 
   const handleAddFullClick = useCallback(() => {
     const weeksday = arrWeeksDay();
-    const fr = weeksday.map((param) => ({
-      name: param.name,
-      number: param.number,
-      orderDays: 1,
-    }));
-    //@ts-ignore
-    setInputList(fr);
+    setInputList({
+      data: weeksday.map((param) => ({
+        name: param.name,
+        number: param.number,
+        orderDays: 1,
+      })),
+      needValidate: false,
+    });
   }, []);
 
   const changePossibleOptionsForm = useCallback(
@@ -612,8 +677,10 @@ export const ModalChangeApplicationContainer: React.FC<
     form
       .validateFields()
       .then((values) => {
-        const requestData: IApplicationAddRequest =
-          getApplicationDataAddApi(values, false);
+        const requestData: IApplicationAddRequest = getApplicationDataAddApi(
+          values,
+          false
+        );
         props.previewClick(requestData);
       })
       .catch((error) => {});
@@ -631,7 +698,7 @@ export const ModalChangeApplicationContainer: React.FC<
       citiesParamsValue={citiesParamsValue}
       setCitiesParamsValue={setCitiesParamsValue}
       filterStores={filterStores}
-      upsertLoad={upsertLoad || stateSchedule.loadingUpsertApplication}
+      upsertLoad={upsertLoad || stateSchedule.loadingUpsertApplication || loadingPossibleOptions}
       formChange={formChange}
       setFormChange={setFormChange}
       title={props.title}
