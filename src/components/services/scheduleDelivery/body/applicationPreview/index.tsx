@@ -22,11 +22,14 @@ export const TableScheduleConditionsPreview: React.FC<
   const collapsedClick = useCallback(() => {
     setCollapsed(!collapsed);
   }, [collapsed]);
-  const { data, isFetching: loading } =
-    scheduleDeliveryApi.endpoints.getApplicationPreview.useQuery(
-      props.paramsApplicationRequest,
-      { skip: !props.visible }
-    );
+  const {
+    data,
+    isFetching: loading,
+    isError,
+  } = scheduleDeliveryApi.endpoints.getApplicationPreview.useQuery(
+    props.paramsApplicationRequest,
+    { skip: !props.visible }
+  );
 
   return (
     <Modal
@@ -45,7 +48,7 @@ export const TableScheduleConditionsPreview: React.FC<
       <TableScheduleConditions
         id="schedule-conditions-preview-table"
         loading={loading}
-        tableContent={data ? data.data : []}
+        tableContent={isError ? [] : (data ? data.data : [])}
         scroll={"calc(50vh)"}
         tableConditionsFilters={data ? data.filter : defaultFilter}
         onTableChange={props.onTableChange}
