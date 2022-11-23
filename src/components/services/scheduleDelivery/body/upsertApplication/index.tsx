@@ -527,7 +527,7 @@ export const ModalChangeApplicationForm: React.FC<
                                           fridayZero = true;
                                         }
                                         const orderDay = arrDays.at(
-                                          deliveryDay - daysBefore
+                                          deliveryDay - Number(daysBefore)%7
                                         );
                                         if (orderDay) {
                                           // arrOrderDays.push(orderDay);
@@ -544,7 +544,7 @@ export const ModalChangeApplicationForm: React.FC<
                                     }
                                     //@ts-ignore
                                     const currentIndex: number = arrDays.at(
-                                      getWeekNumber(value.name) - 1 - valueInput
+                                      getWeekNumber(value.name) - 1 - Number(valueInput)%7
                                     );
                                     const currentDays =
                                       orderDaySeliveryDays[currentIndex];
@@ -639,6 +639,7 @@ export const ModalChangeApplicationForm: React.FC<
                                 value={value.orderDays}
                                 onChange={(e) => props.handleInputChange(e, i)}
                                 min="1"
+                                max="99"
                               />
                             </Form.Item>
                           )
