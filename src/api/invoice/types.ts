@@ -26,6 +26,10 @@ export interface IExcelInvoicesRequest {
   paymentDateTo: string;
 }
 
+export interface IExcelInvoiceRequest {
+  invoiceId: string;
+  title: string
+}
 export interface IInvoicesRequest {
   supplierId: string;
   dateFrom: string;

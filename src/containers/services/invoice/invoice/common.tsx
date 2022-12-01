@@ -11,25 +11,24 @@ export const InvoiceCommonContainer: React.FC<ICommonInvoiceProps> = (
 ) => {
   const dispatch = useAppDispatch();
 
+  // const [excelInvoicesDownloadPerformFetch] =
+  //   invoiceApi.endpoints.getExcelInvoice.useLazyQuery();
+    
   const [excelInvoicesDownloadPerformFetch] =
-    invoiceApi.endpoints.getExcelInvoice.useLazyQuery();
+  invoiceApi.endpoints.excelInvoiceDownloadBlob.useMutation();
 
-  const excelInvoice = useCallback(async (invoiceId: string, title: string) => {
-    // if(!invoiceId){
-    //   openNotification("error", "Ошибка", "Не выбрана приходная накладная");
-    //   return;
-    // }
+  const excelInvoice = useCallback(async (invoiceId: string, title: string) => {    
+    dispatch(invoicesActions.loadingCommon(true));
     try {
-      dispatch(invoicesActions.loadingCommon(true));
-      const response = await excelInvoicesDownloadPerformFetch(
-        invoiceId
-      ).unwrap();
-      downloadExcel(response.data, `СчетФактура_${title}.xlsx`, () =>
-        dispatch(invoicesActions.loadingCommon(false))
-      );
+      await excelInvoicesDownloadPerformFetch({
+        invoiceId: invoiceId,
+        title: title
+      }).unwrap();
     } finally {
       dispatch(invoicesActions.loadingCommon(false));
     }
+
+
   }, [dispatch, excelInvoicesDownloadPerformFetch]);
 
   return (

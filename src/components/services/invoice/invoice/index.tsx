@@ -4,7 +4,7 @@ import { IInvoiceProps } from "types/invoice";
 import { Button, Col, InputNumber, Row, Spin, Table, Typography } from "antd";
 import { CloseOutlined } from "@ant-design/icons";
 import { invoiceApi } from "api/invoice/api";
-// import { ReactComponent as PrintIcon } from "icons/print.svg";
+import { ReactComponent as PrintIcon } from "icons/print.svg";
 
 const { Text } = Typography;
 export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {
@@ -57,7 +57,7 @@ export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {
         <div className="div-before">
           <Row align="middle" className="header-ttn" justify="center">
             <Col flex={"33px"}>
-              {/* {invoice ? (
+              {invoice ? (
                 <Button
                   className="close-button"
                   title="Счет Фактура"
@@ -72,7 +72,7 @@ export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {
                 />
               ) : (
                 ""
-              )} */}
+              )}
             </Col>
             <Col flex={"auto"} style={{ textAlign: "center" }}>
               ТОВАРНАЯ НАКЛАДНАЯ
