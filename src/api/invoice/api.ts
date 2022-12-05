@@ -1,8 +1,10 @@
 import { apiSlice } from "api/apiSlice";
 import { ICommonResponse, IExcelResponse } from "api/types";
+import { downloadBlobFile } from "containers/main/excel";
 import { invoicesActions } from "redux/actions/invoices";
 import {
   ICheckInvoicesRequest,
+  IExcelInvoiceRequest,
   IExcelInvoicesRequest,
   IInvoiceApi,
   IInvoicesApi,
@@ -47,8 +49,18 @@ export const invoiceApi = apiSlice.injectEndpoints({
         };
       },
     }),
-    getExcelInvoice: builder.query<IExcelResponse, string>({
-      query: (invoiceId) => `/invoices/documents/invoice/excel/${invoiceId}`,
+    // getExcelInvoice: builder.query<IExcelResponse, string>({
+    //   query: (invoiceId) => `/invoices/documents/invoice/excel/${invoiceId}`,
+    // }),
+    excelInvoiceDownloadBlob: builder.mutation<any, IExcelInvoiceRequest>({
+      query: (params) => {
+        return {
+          url: `/invoices/documents/invoice/excel/${params.invoiceId}`,
+          responseHandler: async (response: any) => downloadBlobFile(await response.blob(),`Счет-фактура${params.title}.xlsx` ),
+          cache: "no-cache",
+          method: "GET",
+        };
+      },
     }),
     getInvoices: builder.query<IInvoicesFullResponse, IInvoicesRequest>({
       query: (params) => {
