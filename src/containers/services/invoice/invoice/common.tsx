@@ -1,5 +1,4 @@
 import { Invoice } from "components/services/invoice/invoice";
-import { downloadExcel } from "containers/main/excel";
 import React, { useCallback } from "react";
 import { invoicesActions } from "redux/actions/invoices";
 import { ICommonInvoiceProps } from "types";
@@ -10,9 +9,6 @@ export const InvoiceCommonContainer: React.FC<ICommonInvoiceProps> = (
   props
 ) => {
   const dispatch = useAppDispatch();
-
-  // const [excelInvoicesDownloadPerformFetch] =
-  //   invoiceApi.endpoints.getExcelInvoice.useLazyQuery();
     
   const [excelInvoicesDownloadPerformFetch] =
   invoiceApi.endpoints.excelInvoiceDownloadBlob.useMutation();
