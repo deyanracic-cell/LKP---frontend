@@ -19,6 +19,7 @@ export const InvoiceDataContainer: React.FC = () => {
   const divId = "invoice-data";
   useEffect(() => {
     if (stateInvoices.showInvoiceData) {
+      setTimeout(() => {
       const yScroll = getScrollPaginationTable(
         "",
         divId + "table",
@@ -27,9 +28,10 @@ export const InvoiceDataContainer: React.FC = () => {
       ).scroll;
       if (yScroll && yScroll > 100) setScroll(yScroll);
       else setScroll(100);
+    }, 500);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [stateInvoices.showInvoiceData, stateInvoices.collapseRegisters]);
+  }, [stateInvoices.showInvoiceData, stateInvoices.collapseRegisters, stateInvoices.selectedRowInvoicesKey]);
 
   return (
     <Fragment>
