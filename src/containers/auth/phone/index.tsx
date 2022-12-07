@@ -33,7 +33,7 @@ export default function PhoneContainer() {
   );
   const submit = useCallback(
     (payload: ISendSms) => {
-      reFetchSmsResult();
+      // reFetchSmsResult(); //вручную обновлять не надо, само после диспатча обновиться
       dispatch(
         authActions.sendSms({
           login: payload.login,
@@ -42,7 +42,7 @@ export default function PhoneContainer() {
         })
       );
     },
-    [dispatch, navigate, reFetchSmsResult]
+    [dispatch, navigate]
   );
   const confirm = useCallback(
     (payload: IConfirmSms) => {
