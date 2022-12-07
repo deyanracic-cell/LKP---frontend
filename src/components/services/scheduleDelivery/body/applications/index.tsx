@@ -66,7 +66,7 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (
             </Button>
           );
         },
-        ...getColumnSearchProps("name", "Заявок"),
+        ...getColumnSearchProps("number", "Заявок"),
       },
       {
         title: (
