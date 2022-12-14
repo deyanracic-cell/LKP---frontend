@@ -52,8 +52,8 @@ export const TableScheduleConditions: React.FC<
           filters: filterList(props.tableConditionsFilters.format),
           filterSearch: (input: any, record: any) =>
             filterSearch(input, record),
-          onFilter: (value: string, record: IScheduleTableConditionsContent) =>
-            record.arrFormats.indexOf(value) !== -1,
+          // onFilter: (value: string, record: IScheduleTableConditionsContent) =>
+          //   record.arrFormats.indexOf(value) !== -1,
         },
         {
           title: "Регион",
@@ -76,8 +76,8 @@ export const TableScheduleConditions: React.FC<
           filters: filterList(props.tableConditionsFilters.region),
           filterSearch: (input: any, record: any) =>
             filterSearch(input, record),
-          onFilter: (value: string, record: IScheduleTableConditionsContent) =>
-            record.arrRegions.indexOf(value) !== -1,
+          // onFilter: (value: string, record: IScheduleTableConditionsContent) =>
+          //   record.arrRegions.indexOf(value) !== -1,
         },
         {
           title: "Город",
@@ -100,8 +100,8 @@ export const TableScheduleConditions: React.FC<
             props.tableConditionsFiltersValue.city,
           filterSearch: (input: any, record: any) =>
             filterSearch(input, record),
-          onFilter: (value: string, record: IScheduleTableConditionsContent) =>
-            record.arrCities.indexOf(value) !== -1,
+          // onFilter: (value: string, record: IScheduleTableConditionsContent) =>
+          //   record.arrCities.indexOf(value) !== -1,
         },
         {
           title: (

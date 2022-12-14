@@ -16,6 +16,7 @@ import {
   ITableScheduleConditionsFilters,
 } from "api/scheduleDelivery/types";
 import { useAppDispatch } from "redux/store";
+import { isNull } from "lodash";
 
 export const TableScheduleConditionsContainer: React.FC<
   ITableScheduleCondContainerProps
@@ -38,6 +39,10 @@ export const TableScheduleConditionsContainer: React.FC<
   const [tableConditionsFiltersValue, setTableConditionsFiltersValue] =
     useState(null as null | ITableScheduleConditionsFilters);
   const [collapsed, setCollapsed] = useState(true);
+  const [loading, setLoading] = useState(false);
+  const [dataSource, setDataSource] = useState(
+    [] as IScheduleTableConditionsContent[]
+  );
 
   const columnsAdd = [
     {
@@ -119,6 +124,66 @@ export const TableScheduleConditionsContainer: React.FC<
   }, [stateSchedule.reloadConditions]);
 
   useEffect(() => {
+    if (tableConditionsContent?.data) {
+      setDataSource(tableConditionsContent?.data);
+    } else {
+      setDataSource([]);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tableConditionsContent]);
+
+  const filterRow = (
+    key: "arrFormats" | "arrRegions" | "arrCities",
+    filters: string[] | null | undefined,
+    row: IScheduleTableConditionsContent
+  ) => {
+    let filter = false;
+    filters?.some((f) => {
+      if (row[key].includes(f)) {
+        filter = true;
+        return filter;
+      }
+    });
+    return filter;
+  };
+
+  useEffect(() => {
+    //при фильтрации скрываемых столбцов, нужно фильтровать вручную, чтобы при сворачивании фильтры работали
+    setLoading(true)
+    if (
+      (tableConditionsFiltersValue?.city ||
+        tableConditionsFiltersValue?.region ||
+        tableConditionsFiltersValue?.format) &&
+      tableConditionsContent?.data
+    ) {
+      setDataSource(
+        tableConditionsContent?.data.filter((i) => {
+          const filterCities = tableConditionsFiltersValue?.city
+            ? filterRow("arrCities", tableConditionsFiltersValue?.city, i)
+            : true;
+          const filterRegions = tableConditionsFiltersValue?.region
+            ? filterRow("arrRegions", tableConditionsFiltersValue?.region, i)
+            : true;
+          const filterFormats = tableConditionsFiltersValue?.format
+            ? filterRow("arrFormats", tableConditionsFiltersValue?.format, i)
+            : true;
+          return filterCities && filterRegions && filterFormats;
+        })
+      );
+    } else if (tableConditionsContent?.data) {
+      setDataSource(tableConditionsContent?.data);
+    } else {
+      setDataSource([]);
+    }
+    setLoading(false)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    tableConditionsFiltersValue?.city,
+    tableConditionsFiltersValue?.region,
+    tableConditionsFiltersValue?.format,
+  ]);
+
+  useEffect(() => {
     const scroll = getScrollPaginationTable(
       "conditions-div",
       "schedule-conditions-table"
@@ -127,7 +192,7 @@ export const TableScheduleConditionsContainer: React.FC<
       setScroll(scroll);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tableConditionsContent]);
+  }, [dataSource]);
 
   const onTableChange = (pagination: any, filters: any) => {
     setTableConditionsFiltersValue({
@@ -148,8 +213,8 @@ export const TableScheduleConditionsContainer: React.FC<
   return (
     <TableScheduleConditions
       id={"schedule-conditions-table"}
-      tableContent={tableConditionsContent ? tableConditionsContent.data : []}
-      loading={loadingConditions}
+      tableContent={dataSource}
+      loading={loadingConditions || loading}
       scroll={scroll}
       tableConditionsFilters={
         tableConditionsContent ? tableConditionsContent.filter : defaultFilters
