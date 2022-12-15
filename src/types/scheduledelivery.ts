@@ -10,6 +10,12 @@ import {
   IScheduleTableConditionsContent,
   ITableScheduleConditionsFilters,
 } from "api/scheduleDelivery/types";
+import {
+  FilterValue,
+  SorterResult,
+  TableCurrentDataSource,
+  TablePaginationConfig,
+} from "antd/lib/table/interface";
 
 export interface IPeriodSchedule {
   startDate: DateType;
@@ -19,7 +25,7 @@ export interface IPeriodSchedule {
 export interface IScheduleDelivery {
   period: IPeriodSchedule;
   loading: boolean;
-  loadingUpsertApplication: boolean
+  loadingUpsertApplication: boolean;
   initialModalValue: null | IScheduleInitialModalContent;
   newModalValue: null | IScheduleInitialModalContent;
   reloadConditions: boolean;
@@ -137,7 +143,14 @@ export interface ITableScheduleConditionsFormProps {
   scroll: number | string;
   tableConditionsFilters: ITableScheduleConditionsFilters;
   tableConditionsFiltersValue: null | ITableScheduleConditionsFilters;
-  onTableChange: (pagination: any, filters: any) => void;
+  onTableChange: (
+    pagination: TablePaginationConfig,
+    filters: Record<string, FilterValue | null>,
+    sorter:
+      | SorterResult<IScheduleTableConditionsContent>
+      | SorterResult<IScheduleTableConditionsContent>[],
+    extra: TableCurrentDataSource<IScheduleTableConditionsContent>
+  ) => void;
   columnsAdd: any;
   isPreview: boolean;
   collapsedClick: () => void;
@@ -269,7 +282,10 @@ export interface IModalChangeApplicationFormProps {
   formChange: boolean;
   setFormChange: (visible: boolean) => void;
   title: string;
-  inputList: {data:{ name: string; number: number; orderDays: number }[] |[], needValidate: boolean};
+  inputList: {
+    data: { name: string; number: number; orderDays: number }[] | [];
+    needValidate: boolean;
+  };
   handleAddFullClick: () => void;
   handleAddClick: (name: string, number: number) => void;
   handleRemoveClick: (name: string) => void;
@@ -296,9 +312,9 @@ export interface IScheduleInitialModalContent {
   dayDelivery: string[];
   itemsOrderDays: {};
   deliveryDays: IScheduleDeliveryDays[];
-  dateFrom: string
-  dateTo: string
-  temporarySchedule: boolean
+  dateFrom: string;
+  dateTo: string;
+  temporarySchedule: boolean;
 }
 
 export enum NotCompareWithInitial {

@@ -6,7 +6,7 @@ import { IRootState } from "redux/reducers/state";
 import { useSelector } from "react-redux";
 import { scheduleDeliveryActions } from "redux/actions";
 import Space from "antd/lib/space";
-import { Button, Tooltip } from "antd";
+import { Button, TablePaginationConfig, Tooltip } from "antd";
 import { COLOR_GREEN_BUTTON } from "const/constants";
 import { EditOutlined } from "@ant-design/icons";
 import { ReactComponent as CanselIcon } from "icons/cancel.svg";
@@ -17,6 +17,11 @@ import {
 } from "api/scheduleDelivery/types";
 import { useAppDispatch } from "redux/store";
 import { isNull } from "lodash";
+import {
+  FilterValue,
+  SorterResult,
+  TableCurrentDataSource,
+} from "antd/lib/table/interface";
 
 export const TableScheduleConditionsContainer: React.FC<
   ITableScheduleCondContainerProps
@@ -149,7 +154,7 @@ export const TableScheduleConditionsContainer: React.FC<
 
   useEffect(() => {
     //при фильтрации скрываемых столбцов, нужно фильтровать вручную, чтобы при сворачивании фильтры работали
-    setLoading(true)
+    setLoading(true);
     if (
       (tableConditionsFiltersValue?.city ||
         tableConditionsFiltersValue?.region ||
@@ -175,7 +180,7 @@ export const TableScheduleConditionsContainer: React.FC<
     } else {
       setDataSource([]);
     }
-    setLoading(false)
+    setLoading(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     tableConditionsFiltersValue?.city,
@@ -194,16 +199,32 @@ export const TableScheduleConditionsContainer: React.FC<
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dataSource]);
 
-  const onTableChange = (pagination: any, filters: any) => {
-    setTableConditionsFiltersValue({
-      format: filters.arrFormats,
-      region: filters.arrRegions,
-      city: filters.arrCities,
-      store: filters.arrStores,
-      waresGroup: filters.waresGroups,
-      producer: filters.producers,
-      sending: filters.sendingValue,
-    });
+  const onTableChange = (
+    pagination: TablePaginationConfig,
+    filters: Record<string, FilterValue | null>,
+    sorter:
+      | SorterResult<IScheduleTableConditionsContent>
+      | SorterResult<IScheduleTableConditionsContent>[],
+    extra: TableCurrentDataSource<IScheduleTableConditionsContent>
+  ) => {
+    if (extra.action === "filter") {
+      setTableConditionsFiltersValue({
+        //@ts-ignore
+        format: filters.arrFormats,
+        //@ts-ignore
+        region: filters.arrRegions,
+        //@ts-ignore
+        city: filters.arrCities,
+        //@ts-ignore
+        store: filters.arrStores,
+        //@ts-ignore
+        waresGroup: filters.waresGroups,
+        //@ts-ignore
+        producer: filters.producers,
+        //@ts-ignore
+        sending: filters.sendingValue,
+      });
+    }
   };
 
   const collapsedClick = useCallback(() => {
