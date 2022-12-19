@@ -21,6 +21,8 @@ const { TextArea } = Input;
 export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (
   props
 ) => {
+  // const { data: prohibitionRegularPeriod } =
+  //   scheduleDeliveryApi.endpoints.getProhibitionRegularPeriod.useQuery();
   return (
     <Modal
       className="modal"
@@ -312,6 +314,14 @@ export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (
           <Form.Item
             name="dateFrom"
             label="Отключить график с"
+            // help={
+            //   prohibitionRegularPeriod
+            //     ? "Установлен запрет на изменение графиков в период: " +
+            //     prohibitionRegularPeriod?.startDate.moment.format("DD.MM.YYYY") +
+            //       " - " +
+            //       prohibitionRegularPeriod?.endDate.moment.format("DD.MM.YYYY")
+            //     : ""
+            // }
             rules={[{ required: true, message: "" }]}
           >
             <DatePicker
@@ -320,7 +330,13 @@ export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (
               style={{ width: "100%" }}
               locale={locale}
               disabledDate={(currentDate: Moment) => {
-                return currentDate < moment().startOf("day");
+                return currentDate < moment().startOf("day")
+                // || currentDate.isBetween(
+                //   prohibitionRegularPeriod?.startDate.moment,
+                //   prohibitionRegularPeriod?.endDate.moment,
+                //   "days",
+                //   "[]"
+                // );
               }}
             />
           </Form.Item>

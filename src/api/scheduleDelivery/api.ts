@@ -339,6 +339,34 @@ export const scheduleDeliveryApi = apiSlice.injectEndpoints({
         return object;
       },
     }),
+    getProhibitionRegularPeriod: builder.query<IPeriod | undefined, void>({
+      query: (params) => `/schedule_delivery/prohibition_period`,
+      transformResponse: (response: {
+        data: { dateFrom: string; dateTo: string };
+      }) => {
+        let object: IPeriod | undefined = undefined;
+        if (response.data?.dateFrom) {
+          const momentDateFrom = moment(
+            response.data.dateFrom,
+            moment.ISO_8601
+          );
+          const momentDateTo = moment(response.data.dateTo, moment.ISO_8601);
+          if (momentDateTo > moment().startOf("day")) {
+            object = {
+              startDate: {
+                moment: momentDateFrom,
+                dateString: momentDateFrom.format("DD-MM-YYYY"),
+              } as DateType,
+              endDate: {
+                moment: momentDateTo,
+                dateString: momentDateTo.format("DD-MM-YYYY"),
+              } as DateType,
+            };
+          }
+        }
+        return object;
+      },
+    }),
   }),
 });
 // export const {

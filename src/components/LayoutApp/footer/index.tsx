@@ -18,7 +18,7 @@ const FooterApp: React.FC = () => {
                     </Row>
                     <Row justify="space-around">
                         <Col flex={1} className="upper-case">
-                            ООО ДВ-Невада”, 2022 г
+                            ООО "ДВ Невада", 2022 г
                         </Col>
                     </Row>
                 </Col>

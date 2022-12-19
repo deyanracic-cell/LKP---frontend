@@ -45,6 +45,8 @@ export const ModalChangeApplicationForm: React.FC<
     );
   const { data: temporaryPeriod } =
     scheduleDeliveryApi.endpoints.getTemporaryPeriod.useQuery();
+  const { data: prohibitionRegularPeriod } =
+    scheduleDeliveryApi.endpoints.getProhibitionRegularPeriod.useQuery();
 
   const disabledDate = (currentDate: Moment, getFieldValue: any) => {
     // let ruCurrentDate = currentDate.locale('ru')
@@ -61,6 +63,17 @@ export const ModalChangeApplicationForm: React.FC<
         !currentDate.isBetween(
           temporaryPeriod?.startDate.moment,
           temporaryPeriod?.endDate.moment,
+          "days",
+          "[]"
+        ) ||
+        disabledWeekDay
+      );
+    } else if (prohibitionRegularPeriod) {
+      return (
+        currentDate < moment().startOf("day") ||
+        currentDate.isBetween(
+          prohibitionRegularPeriod?.startDate.moment,
+          prohibitionRegularPeriod?.endDate.moment,
           "days",
           "[]"
         ) ||
@@ -89,7 +102,21 @@ export const ModalChangeApplicationForm: React.FC<
         ) {
           return Promise.resolve();
         }
-      } else {
+      } 
+      else if(prohibitionRegularPeriod){
+        if (
+          !value.isBetween(
+            prohibitionRegularPeriod?.startDate.moment,
+            prohibitionRegularPeriod?.endDate.moment,
+            "days",
+            "[]"
+          )
+        ) {
+          return Promise.resolve();
+        }
+
+      }
+      else {
         return Promise.resolve();
       }
     }
@@ -527,7 +554,7 @@ export const ModalChangeApplicationForm: React.FC<
                                           fridayZero = true;
                                         }
                                         const orderDay = arrDays.at(
-                                          deliveryDay - Number(daysBefore)%7
+                                          deliveryDay - (Number(daysBefore) % 7)
                                         );
                                         if (orderDay) {
                                           // arrOrderDays.push(orderDay);
@@ -544,7 +571,9 @@ export const ModalChangeApplicationForm: React.FC<
                                     }
                                     //@ts-ignore
                                     const currentIndex: number = arrDays.at(
-                                      getWeekNumber(value.name) - 1 - Number(valueInput)%7
+                                      getWeekNumber(value.name) -
+                                        1 -
+                                        (Number(valueInput) % 7)
                                     );
                                     const currentDays =
                                       orderDaySeliveryDays[currentIndex];
@@ -765,6 +794,14 @@ export const ModalChangeApplicationForm: React.FC<
               <Form.Item
                 name="dateFrom"
                 label="Применить график с"
+                help={
+                  !getFieldValue("temporarySchedule") && prohibitionRegularPeriod
+                    ? "Установлен запрет на изменение графиков в период: " +
+                    prohibitionRegularPeriod?.startDate.moment.format("DD.MM.YYYY") +
+                      " - " +
+                      prohibitionRegularPeriod?.endDate.moment.format("DD.MM.YYYY")
+                    : ""
+                }
                 rules={[
                   { required: true, message: "" },
                   ({ getFieldValue }) => ({

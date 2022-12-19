@@ -2,12 +2,13 @@ import { useState, useEffect, useCallback } from "react";
 import { shallowEqual, useSelector } from "react-redux";
 import "./styles.css";
 import { ISendSms, IConfirmSms } from "types/auth";
-import { authActions } from "redux/actions";
+import { authActions, userActions } from "redux/actions";
 import { PhoneForm } from "components/auth/phone/PhoneForm";
 import { selectUserState } from "selectors";
 import { useNavigate } from "react-router-dom";
 import { authApi } from "api/auth/api";
 import { useAppDispatch } from "redux/store";
+import { openNotification } from "modules/common";
 
 export default function PhoneContainer() {
   const userState = useSelector(selectUserState, shallowEqual);
@@ -21,6 +22,7 @@ export default function PhoneContainer() {
   const [timeCount, setTimeCount] = useState("");
 
   const {
+    data,
     isFetching: loading,
     refetch: reFetchSmsResult,
   } = authApi.endpoints.getSmsResult.useQuery(
@@ -31,6 +33,16 @@ export default function PhoneContainer() {
     },
     { skip: !(userState.unauth.login && userState.unauth.phone) }
   );
+  
+
+  useEffect(() => {
+    if( data?.data && !data.data.sended){
+      openNotification('error', 'Ошибка при отправке sms ', data.data.text)
+      dispatch(userActions.showPhone(false))
+
+    }
+  }, [data]);
+
   const submit = useCallback(
     (payload: ISendSms) => {
       // reFetchSmsResult(); //вручную обновлять не надо, само после диспатча обновиться
