@@ -1,6 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
 import { shallowEqual, useSelector } from "react-redux";
-import "./styles.css";
 import { ISendSms, IConfirmSms } from "types/auth";
 import { authActions, userActions } from "redux/actions";
 import { PhoneForm } from "components/auth/phone/PhoneForm";
@@ -39,6 +38,8 @@ export default function PhoneContainer() {
     if( data?.data && !data.data.sended){
       openNotification('error', 'Ошибка при отправке sms ', data.data.text)
       dispatch(userActions.showPhone(false))
+      dispatch(userActions.showPassword(true))
+      dispatch(userActions.setNotUsePhone(true))
 
     }
   }, [data]);

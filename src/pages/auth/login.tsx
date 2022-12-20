@@ -9,7 +9,7 @@ export default function LoginPage() {
     const userState = useSelector(selectUserState, shallowEqual)
     return (
         <div>
-        {userState && userState.unauth.show_phone === true ? 
+        {userState && userState.unauth.showPhone === true ? 
             <PhoneContainer />
             :
             <LoginContainer />
