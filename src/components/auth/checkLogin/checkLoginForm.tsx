@@ -58,7 +58,7 @@ export const CheckLoginForm: React.FC<CheckLoginFormProps> = (props) => {
       </Form.Item>
       {props.user &&
       props.user.unauth.login &&
-      props.user.unauth.show_password ? (
+      props.user.unauth.showPassword ? (
         <Form.Item
           name="password"
           rules={[{ required: true, message: "Пожалуйста, введите пароль!" }]}
