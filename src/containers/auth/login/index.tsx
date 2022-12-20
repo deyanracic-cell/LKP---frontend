@@ -1,6 +1,5 @@
 import { shallowEqual, useSelector } from 'react-redux'
 import { selectUserState } from 'selectors/layout'
-import './styles.css';
 import { ILogin, ICheckLogin } from 'types/auth'
 import { authActions } from 'redux/actions'
 import {CheckLoginForm} from 'components/auth/checkLogin/checkLoginForm'

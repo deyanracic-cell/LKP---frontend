@@ -29,3 +29,11 @@
 #normal-login .login-form-button {
     width: 100%;
 }
+.login-form-container{
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: center;
+    align-content: center;
+    width: 90%;
+    height: 90%;
+}

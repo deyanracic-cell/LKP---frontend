@@ -37,8 +37,8 @@ const unAuthUser = [
     'phone',
     'notUsePhone',
     'smsWasSend',
-    'show_password',
-    'show_phone',
+    'showPassword',
+    'showPhone',
 ]
 const getUnauth = (state: IRootState) : IUnAuthUser => state.user.unauth
 

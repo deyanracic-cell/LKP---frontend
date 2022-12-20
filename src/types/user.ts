@@ -8,8 +8,8 @@ export interface IUnAuthUser {
     notUsePhone: boolean | null
     phone: string | null
     smsWasSend: boolean | null
-    show_phone: boolean | null
-    show_password: boolean | null
+    showPhone: boolean | null
+    showPassword: boolean | null
 }
 
 export interface IUser {
@@ -21,7 +21,7 @@ export interface IUser {
     roles: string[]
     suppliers: ISupplier[]
     currentSupplier: ISupplier
-    notUsePhone: boolean | null
+    // notUsePhone: boolean | null
     phone: string | null
     smsWasSend: boolean | null
     unauth: IUnAuthUser
