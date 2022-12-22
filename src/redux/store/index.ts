@@ -27,7 +27,7 @@ export const rtkQueryErrorLogger: Middleware =
         "Ошибка",
         checkFetchErrorMessage(action.payload)
       );
-    } else if (isFulfilled(action) && action.payload.resultCode === 1) {
+    } else if (isFulfilled(action) && ( "payload" in action && typeof action.payload === "object" && "resultCode" in action.payload && action.payload.resultCode === 1)) {
       openNotification(
         "error",
         "Ошибка",

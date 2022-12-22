@@ -9,6 +9,9 @@
     font-weight: 700;
     box-shadow: var(--BORDER_SHADOW);
 }
+.services-list .anticon {
+    font-size: 25pt;
+}
 
 .div-heading {
     text-align: center;
@@ -41,4 +44,7 @@
     stroke-width: 20;
     stroke: white ;
     font-size: 43px !important;
+}
+.services-list svg{
+    color: #6B6B6B !important;
 }
