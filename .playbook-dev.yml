@@ -16,6 +16,7 @@
             rsync_opts:
                 - '--exclude=.*'
                 - '--exclude-from=.gitignore'
+                - '--exclude-from=supportedBrowsers.js'
 
       - name: Install packages based on package.json
         yarn:
