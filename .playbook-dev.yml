@@ -21,6 +21,11 @@
         yarn:
             path: /home/dev/projects/lkp_front
 
+      - name: Generate supported browsers
+        command: yarn supportedBrowsers
+        args:
+            chdir: '/home/dev/projects/lkp_front'
+
       - name: Build project
         command: yarn run build
         args:
@@ -33,10 +38,5 @@
 
       - name: Copy build to live directory
         command: cp -Rv build /var/www/
-        args:
-            chdir: '/home/dev/projects/lkp_front'
-
-      - name: Generate supported browsers
-        command: yarn supportedBrowsers
         args:
             chdir: '/home/dev/projects/lkp_front'
