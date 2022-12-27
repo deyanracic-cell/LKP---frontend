@@ -16,16 +16,15 @@
             rsync_opts:
                 - '--exclude=.*'
                 - '--exclude-from=.gitignore'
-                - '--exclude-from=src/supportedBrowsers.js'
 
       - name: Install packages based on package.json
         yarn:
             path: /home/dev/projects/lkp_front
 
-      - name: Generate supported browsers
-        command: yarn supportedBrowsers
-        args:
-            chdir: '/home/dev/projects/lkp_front'
+      # - name: Generate supported browsers
+      #   command: yarn supportedBrowsers
+      #   args:
+      #       chdir: '/home/dev/projects/lkp_front'
 
       - name: Build project
         command: yarn run build
