@@ -38,3 +38,5 @@
 
       - name: Generate supported browsers
         command: yarn supportedBrowsers
+        args:
+            chdir: '/home/dev/projects/lkp_front'
