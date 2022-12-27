@@ -35,3 +35,6 @@
         command: cp -Rv build /var/www/
         args:
             chdir: '/home/dev/projects/lkp_front'
+
+      - name: Generate supported browsers
+        command: yarn supportedBrowsers

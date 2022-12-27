@@ -12,8 +12,8 @@ const App: React.FC = () => {
   let block = (
     <Result
       status="500"
-      title="500"
-      subTitle="Ваша версия браузера не поддерживается. Пожалуйста, обновите браузер"
+      title="Пожалуйста, обновите браузер"
+      subTitle={"Ваша версия браузера "+navigator.userAgent+" не поддерживается. "}
     />
   );
   if (supportedBrowsers.test(navigator.userAgent)) {
