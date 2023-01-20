@@ -1,49 +1,54 @@
 // Need to use the React-specific entry point to import createApi
 import {
-    BaseQueryFn,
-    FetchArgs,
-    fetchBaseQuery,
-    FetchBaseQueryError,
-  } from "@reduxjs/toolkit/query/react";
-  import { Mutex } from "async-mutex";
-  import { BASE_URL } from "modules/api";
-  import { AUTH_REFRESH_TOKEN } from "modules/endpoints";
-  import { API_VERSION } from "modules/endpoints/base";
-  import { lsAccessToken, lsSaveToken } from "modules/local_storage/token";
-  import { ITokenData } from "types";
-  
-  const baseQueryWithoutAuth = fetchBaseQuery({
-    baseUrl: `${BASE_URL}`,
-  });
-  
-  export const baseQuery = fetchBaseQuery({
-    baseUrl: `${BASE_URL}${API_VERSION}`,
-    prepareHeaders: (headers, { getState }) => {
-      // const t = (getState() as IRootState)
-      // const token = (getState() as IRootState).auth.accessToken;
-      const token = lsAccessToken();
-      headers.set("Content-Type", "application/json");
-      headers.set("Allowed-Origins", "*");
-      if (token) {
-        headers.set("authorization", `JWT ${token}`);
-      }
-      return headers;
-    },
-  });
-  const mutex = new Mutex();
-  
- export const baseQueryWithReauth: BaseQueryFn<
-    string | FetchArgs,
-    unknown,
-    FetchBaseQueryError
-  > = async (args, api, extraOptions) => {
-    await mutex.waitForUnlock();
-    let result = await baseQuery(args, api, extraOptions);
-    //   if (true) {
-    if (result.error && result.error.status === 401) {
-      if (!mutex.isLocked()) {
+  BaseQueryFn,
+  FetchArgs,
+  fetchBaseQuery,
+  FetchBaseQueryError,
+} from "@reduxjs/toolkit/query/react";
+import { mutex } from "api/apiSlice";
+import { BASE_URL } from "modules/api";
+import { AUTH_REFRESH_TOKEN } from "modules/endpoints";
+import { API_VERSION } from "modules/endpoints/base";
+import {
+  lsAccessToken,
+  lsRefreshToken,
+  lsSaveToken,
+} from "modules/local_storage/token";
+import { IToken } from "types";
+
+const baseQueryWithoutAuth = fetchBaseQuery({
+  baseUrl: `${BASE_URL}`,
+});
+
+export const baseQuery = fetchBaseQuery({
+  baseUrl: `${BASE_URL}${API_VERSION}`,
+  prepareHeaders: (headers, { getState }) => {
+    // const t = (getState() as IRootState)
+    // const token = (getState() as IRootState).auth.accessToken;
+    const token = lsAccessToken();
+    headers.set("Content-Type", "application/json");
+    headers.set("Allowed-Origins", "*");
+    if (token) {
+      headers.set("authorization", `JWT ${token}`);
+    }
+    return headers;
+  },
+});
+
+export const baseQueryWithReauth: BaseQueryFn<
+  string | FetchArgs,
+  unknown,
+  FetchBaseQueryError
+> = async (args, api, extraOptions) => {
+  await mutex.waitForUnlock();
+  let result = await baseQuery(args, api, extraOptions);
+  //   if (true) {
+  if (result.error && result.error.status === 401) {
+    if (!mutex.isLocked()) {
+      const release = await mutex.acquire();
+      try {
         // try to get a new token
-        const refresh = lsAccessToken();
+        const refresh = lsRefreshToken();
         const refreshResult = await baseQueryWithoutAuth(
           {
             url: AUTH_REFRESH_TOKEN,
@@ -54,20 +59,20 @@ import {
           extraOptions
         );
         if (refreshResult.data) {
-          lsSaveToken({ data: refreshResult.data as ITokenData });
+          lsSaveToken(refreshResult.data as IToken);
           // store the new token
-          //   api.dispatch(tokenReceived(refreshResult.data));
           // retry the initial query
           result = await baseQuery(args, api, extraOptions);
         } else {
           window.location.href = "/";
-          //   api.dispatch(loggedOut());
         }
-      } else {
-        await mutex.waitForUnlock();
-        result = await baseQuery(args, api, extraOptions);
+      } finally {
+        release();
       }
+    } else {
+      await mutex.waitForUnlock();
+      result = await baseQuery(args, api, extraOptions);
     }
-    return result;
-  };
-  
+  }
+  return result;
+};
