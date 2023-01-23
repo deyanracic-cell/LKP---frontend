@@ -6,10 +6,11 @@ import {
   lsSaveToken,
 } from "./local_storage/token";
 import api from "modules/api";
+import { mutex } from "api/apiSlice";
 
 // export const BASE_URL = 'https://rn-lkp-fe01-test.samberi.com'
 export const BASE_URL = "";
-// export const BASE_URL = 'http://127.0.0.1:8000'
+// export const BASE_URL = "http://127.0.0.1:8000";
 
 function objToQueryString(obj: any) {
   const keyValuePairs = [];
@@ -124,6 +125,7 @@ class Api {
     contentType?: string
   ) {
     try {
+      await mutex.waitForUnlock();
       let response = await this._fetch(
         endpoint,
         parameters,
@@ -132,9 +134,19 @@ class Api {
         contentType
       );
 
-      if (response.status === 401 || response.status === 403) {
-        await refreshToken();
-        response = await this._fetch(endpoint, parameters, data, query);
+      if (response.status === 401) {
+        if (!mutex.isLocked()) {
+          const release = await mutex.acquire();
+          try {
+            await refreshToken();
+            response = await this._fetch(endpoint, parameters, data, query);
+          } finally {
+            release();
+          }
+        } else {
+          await mutex.waitForUnlock();
+          response = await this._fetch(endpoint, parameters, data, query);
+        }
       }
       if (response.headers.get("Content-type")?.includes("json")) {
         const result = await response.json();
