@@ -37,6 +37,7 @@ import {
   CopyOutlined,
   CheckOutlined,
   ExclamationCircleOutlined,
+  WarningTwoTone
 } from "@ant-design/icons";
 import "./styles.css";
 import {
@@ -47,7 +48,8 @@ import {
 import { ModalDraggable } from "containers/main/draggableModal";
 import { AttachmentsContainer } from "containers/services/priceChange/application/attachments";
 import { priceChangeApi } from "api/priceChange/api";
-const { confirm } = Modal;
+import { COLOR_SELECTED_ITEMS } from "const/constants";
+// const { confirm } = Modal;
 
 export const ApplicationComponent: React.FC<IApplicationProps> = (
   props: IApplicationProps
@@ -104,25 +106,61 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
             title: noWrapTitle("Наименование"),
             dataIndex: "name",
             key: "name",
-            align: "left",
+            align: "center",
             width: 120,
             render: (name: string, record: IWaresLists) => {
               return (
-                <Space direction="horizontal">
-                  <span style={{ whiteSpace: "nowrap" }}>{name}</span>
-                  <Button
-                    type="link"
-                    size="small"
-                    title="История изменения цены"
-                    style={{ padding: 0 }}
-                    icon={<InfoCircleOutlined />}
-                    onClick={(event) => {
-                      // If you don't want click extra trigger collapse, you can prevent this:
-                      event.stopPropagation();
-                      props.historyClick(record);
-                    }}
-                  />
-                </Space>
+                <Row align="middle" wrap={false}>
+                  <Col flex={"24px"}>
+                    {record.warning ? (
+                      <Button
+                        type="link"
+                        size="small"
+                        title="Подробнее об ошибке"
+                        style={{ padding: 0 }}
+                        icon={<WarningTwoTone twoToneColor={COLOR_SELECTED_ITEMS} />}
+                        onClick={(event) => {
+                          Modal.warning({title:'Внимание!', content:record.warningDescription});
+                        }}
+                      />
+                    ) : (
+                      ""
+                    )}
+                  </Col>
+                  <Col>
+                    <span style={{ whiteSpace: "nowrap" }}>{name}</span>
+                  </Col>
+                  <Col flex="auto" style={{ textAlign: "right" }}>
+                    <Button
+                      type="link"
+                      size="small"
+                      title="История изменения цены"
+                      style={{ padding: 0 }}
+                      icon={<InfoCircleOutlined />}
+                      onClick={(event) => {
+                        // If you don't want click extra trigger collapse, you can prevent this:
+                        event.stopPropagation();
+                        props.historyClick(record);
+                      }}
+                    />
+                  </Col>
+                </Row>
+
+                // <Space direction="horizontal">
+                //   <span style={{ whiteSpace: "nowrap" }}>{name}</span>
+                //   <Button
+                //     type="link"
+                //     size="small"
+                //     title="История изменения цены"
+                //     style={{ padding: 0 }}
+                //     icon={<InfoCircleOutlined />}
+                //     onClick={(event) => {
+                //       // If you don't want click extra trigger collapse, you can prevent this:
+                //       event.stopPropagation();
+                //       props.historyClick(record);
+                //     }}
+                //   />
+                // </Space>
               );
             },
           },
@@ -503,13 +541,15 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
           items={items}
           onTabClick={(key: string, event: any) => {
             if (key === "attachments" && !props.editApplicationId) {
-              confirm({
+              Modal.confirm({
                 title:
                   "Перед добавлением вложений необходимо записать заявку. Записать?",
                 centered: true,
                 icon: <ExclamationCircleOutlined />,
                 onOk() {
-                    props.applyParameters(StatusApplication.formation, ()=>props.setActiveKey(key));
+                  props.applyParameters(StatusApplication.formation, () =>
+                    props.setActiveKey(key)
+                  );
                 },
               });
             } else {
