@@ -148,6 +148,8 @@ export interface IWaresLists {
   code: string;
   producer: string;
   regionsPrice: IRegionPriceWaresApi[];
+  warning: boolean;
+  warningDescription: string;
 }
 
 export interface ICommentProps {

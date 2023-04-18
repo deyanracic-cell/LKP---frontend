@@ -100,6 +100,8 @@ export const getTableWaresListContent = (data: IWaresListsApi[]) => {
       code: i.code,
       producer: i.producer,
       regionsPrice: i.regionsPrice,
+      warning: i.warning,
+      warningDescription: i.warningDescription,
     });
     if (i.changed) {
       changedWaresId.push(i.id);

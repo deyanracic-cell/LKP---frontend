@@ -32,10 +32,9 @@ export interface IApplicationsResponse {
   tableContent: IApplications[];
   dataApi: IApplicationsApi[];
 }
-export interface IApplicationsRequest{
+export interface IApplicationsRequest {
   supplierId: string;
   applicationId?: string;
-
 }
 
 export interface IWaresGroupsRequest {
@@ -93,7 +92,7 @@ export interface IPriceWaresApi {
   lastDate: string;
   newPrice: number;
   yearPrice: number;
-  comment: string |  null;
+  comment: string | null;
 }
 
 export interface IApprovalApi {
@@ -113,6 +112,8 @@ export interface IWaresListsApi {
   changed?: boolean;
   name: string;
   code: string;
+  warning: boolean;
+  warningDescription: string;
   // priceGroup: IValue;
   producer: string;
   regionsPrice: IRegionPriceWaresApi[];
@@ -140,14 +141,13 @@ export interface IWaresListRequest {
   searchedWares: string;
 }
 
-export interface IWaresListResponse{
+export interface IWaresListResponse {
   tableContent: IWaresLists[];
   regions: IValue[];
   changedWaresId: string[];
   changedWaresPrice: { id: string; regId: string; price: number }[];
   approvalPositions: string[];
 }
-
 
 export interface IRegionsPriceApi {
   newPrice: number;
@@ -175,26 +175,27 @@ export interface IPostApplicationRequest {
 }
 
 export interface IPutApplicationRequest {
-  applicationId: string
-  oldStatus: string
-  body: IPostApplicationRequest
+  applicationId: string;
+  oldStatus: string;
+  body: IPostApplicationRequest;
 }
 
 export interface IReApproveApplicationRequest {
-  priceChangeAppId: string
-  userUuid: string | null
-  supplierId: string
+  priceChangeAppId: string;
+  userUuid: string | null;
+  supplierId: string;
 }
-export interface ICancelFormationApplicationRequest extends IReApproveApplicationRequest{}
-export interface ISendToApproveApplicationRequest extends IReApproveApplicationRequest{
-  data: IPostApplicationRequest
-  oldStatus: string
-
+export interface ICancelFormationApplicationRequest
+  extends IReApproveApplicationRequest {}
+export interface ISendToApproveApplicationRequest
+  extends IReApproveApplicationRequest {
+  data: IPostApplicationRequest;
+  oldStatus: string;
 }
 export interface IWaresPriceHistoryRequest {
-  supplierId: string
-  wares: string
-  waresGroup: string
+  supplierId: string;
+  wares: string;
+  waresGroup: string;
 }
 
 export interface IHistoryWaresResponse {
@@ -206,7 +207,6 @@ export interface IHistoryWaresResponse {
   percent: number;
   price: number;
 }
-
 
 export interface IExcelUploadRequest {
   supplierId: string;

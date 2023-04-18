@@ -36,7 +36,7 @@ const defaultPeriod = () => {
 
 const getSupplierSolutions = () => {
   return {
-    offsetting: "Взаиморасчет",
+    offsetting: "Взаимозачет",
     payInvoice: "Оплатить счет",
     promoDiscount: "Скидка на промо",
   };
