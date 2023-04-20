@@ -11,7 +11,7 @@ export const WaresGroupsComponent: React.FC<IWaresGroupsProps> = (
   function getColumns() {
     const commonColumns = [
       {
-        title: noWrapTitle("Наименование"),
+        title: noWrapTitle("Наименование прайс-листа"),
         dataIndex: "name",
         key: "name",
         align: "left",
