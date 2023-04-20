@@ -6,11 +6,14 @@ let searchInput: any;
 const handleSearch = (
   selectedKeys: string[],
   confirm: () => void,
+  close: () => void,
   dataIndex: string,
   confirmUser?: (value: string, dataIndex: string) => void
 ) => {
   if (confirmUser) {
     confirmUser(selectedKeys[0], dataIndex);
+    close()
+    // document.querySelector('.ant-dropdown')?.classList.add('ant-dropdown-hidden');
   } else {
     confirm();
   }
@@ -21,12 +24,15 @@ const handleSearch = (
 const handleReset = (
   clearFilters: () => void,
   confirm: () => void,
+  close: () => void,
   dataIndex: string,
   confirmUser?: (value: string, dataIndex: string) => void
 ) => {
   clearFilters();
   if (confirmUser) {
     confirmUser("",dataIndex);
+    close()
+    // document.querySelector('.ant-dropdown')?.classList.add('ant-dropdown-hidden');
   } else {
     confirm();
   }
@@ -39,6 +45,7 @@ export const getColumnSearchProps = (
   confirmUser?: (value: string, dataIndex: string) => void,
   inputType?: string
 ) => ({
+  // filterDropdownOpen: false,
   // @ts-ignore
   filterDropdown: ({
     // @ts-ignore
@@ -49,6 +56,8 @@ export const getColumnSearchProps = (
     confirm,
     // @ts-ignore
     clearFilters,
+    // @ts-ignore
+    close
   }) => (
     <div className="div-search">
       <Input
@@ -63,7 +72,7 @@ export const getColumnSearchProps = (
           setSelectedKeys(e.target.value ? [e.target.value] : [])
         }
         onPressEnter={() =>
-          handleSearch(selectedKeys, confirm, dataIndex, confirmUser)
+          handleSearch(selectedKeys, confirm, close, dataIndex, confirmUser)
         }
       />
       <Space>
@@ -71,7 +80,7 @@ export const getColumnSearchProps = (
           className="button-search"
           type="primary"
           onClick={() =>
-            handleSearch(selectedKeys, confirm, dataIndex, confirmUser)
+            handleSearch(selectedKeys, confirm, close, dataIndex, confirmUser)
           }
           icon={<SearchOutlined />}
           size="small"
@@ -80,7 +89,7 @@ export const getColumnSearchProps = (
         </Button>
         <Button
           className="button-search"
-          onClick={() => handleReset(clearFilters, confirm, dataIndex, confirmUser)}
+          onClick={() => handleReset(clearFilters, confirm, close, dataIndex, confirmUser)}
           size="small"
         >
           Сбросить
