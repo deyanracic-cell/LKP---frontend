@@ -43,7 +43,8 @@ export const getColumnSearchProps = (
   dataIndex: string,
   title?: string,
   confirmUser?: (value: string, dataIndex: string) => void,
-  inputType?: string
+  inputType?: string,
+  componentIcon?: JSX.Element
 ) => ({
   // filterDropdownOpen: false,
   // @ts-ignore
@@ -59,7 +60,7 @@ export const getColumnSearchProps = (
     // @ts-ignore
     close
   }) => (
-    <div className="div-search">
+    <div className="div-search"  onKeyDown={(e) => e.stopPropagation()}>
       <Input
         className="input-search"
         type={inputType ? inputType : "text"}
@@ -98,7 +99,7 @@ export const getColumnSearchProps = (
     </div>
   ),
   filterIcon: (filtered: boolean) => (
-    <SearchOutlined className={filtered ? "search-outlined" : undefined} />
+    componentIcon ? componentIcon : <SearchOutlined style={{ fontSize: '18px' }} className={filtered ? "search-outlined" : undefined} />
   ),
   //@ts-ignore
   onFilter: (value: string, record: any) =>

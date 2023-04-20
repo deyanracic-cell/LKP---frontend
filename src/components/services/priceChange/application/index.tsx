@@ -37,7 +37,8 @@ import {
   CopyOutlined,
   CheckOutlined,
   ExclamationCircleOutlined,
-  WarningTwoTone
+  WarningTwoTone,
+  SearchOutlined,
 } from "@ant-design/icons";
 import "./styles.css";
 import {
@@ -118,9 +119,14 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                         size="small"
                         title="Подробнее об ошибке"
                         style={{ padding: 0 }}
-                        icon={<WarningTwoTone twoToneColor={COLOR_SELECTED_ITEMS} />}
+                        icon={
+                          <WarningTwoTone twoToneColor={COLOR_SELECTED_ITEMS} />
+                        }
                         onClick={(event) => {
-                          Modal.warning({title:'Внимание!', content:record.warningDescription});
+                          Modal.warning({
+                            title: "Внимание!",
+                            content: record.warningDescription,
+                          });
                         }}
                       />
                     ) : (
@@ -173,7 +179,15 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
           },
         ],
 
-        ...getColumnSearchProps("", "по ШК/Артикулу", props.confirmSearch),
+        ...getColumnSearchProps(
+          "",
+          "по ШК/Артикулу",
+          props.confirmSearch,
+          undefined,
+          <Button type="dashed">
+            <SearchOutlined style={{ fontSize: "18px" }} />
+          </Button>
+        ),
       },
 
       ...props.getColumnsAdd(props.regions, props.approvalPositions),

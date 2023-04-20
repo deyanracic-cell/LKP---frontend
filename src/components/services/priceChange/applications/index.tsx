@@ -1,6 +1,6 @@
 import React from "react";
 import { Button, Table, Typography } from "antd";
-import { noWrapTitle } from "modules/utils";
+import { getColumnSearchProps, noWrapTitle } from "modules/utils";
 import { IApplicationsProps } from "types";
 import "./style.css";
 import { IApplications } from "api/priceChange/types";
@@ -39,13 +39,14 @@ export const ApplicationsComponent: React.FC<IApplicationsProps> = (
             </Button>
           );
         },
+        ...getColumnSearchProps("name", "по заявку", props.confirmSearch),
       },
       {
         title: noWrapTitle("Номер"),
         dataIndex: "number",
         key: "number",
         align: "left",
-        // ...getColumnSearchProps("number", "по номеру"),
+        ...getColumnSearchProps("number", "по номеру", props.confirmSearch),
       },
       {
         title: noWrapTitle("Дата применения цены"),

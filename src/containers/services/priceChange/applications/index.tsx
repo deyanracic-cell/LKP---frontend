@@ -1,12 +1,13 @@
-import React, { useEffect, useCallback } from "react";
+import React, { useEffect, useCallback, useState } from "react";
 import { useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
 import { ApplicationsComponent } from "components/services/priceChange/applications";
 import { priceChangeActions } from "redux/actions";
 import scrollIntoView from "scroll-into-view";
 import { priceChangeApi } from "api/priceChange/api";
-import { IApplications } from "api/priceChange/types";
+import { IApplications, IApplicationsResponse } from "api/priceChange/types";
 import { useAppDispatch } from "redux/store";
+import { getTableContent } from "api/priceChange/util";
 
 export const ApplicationsContainer: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -24,6 +25,9 @@ export const ApplicationsContainer: React.FC = () => {
   } = priceChangeApi.endpoints.getApplicationsPriceChange.useQuery({
     supplierId: currentSupplier.id,
   });
+  const [applicationsState, setApplicationsState] = useState(
+    [] as IApplications[]
+  );
 
   useEffect(() => {
     if (priceChangeState.reLoadApplications) {
@@ -34,6 +38,9 @@ export const ApplicationsContainer: React.FC = () => {
   }, [currentSupplier, priceChangeState.reLoadApplications]);
 
   useEffect(() => {
+    setApplicationsState(
+      applications?.tableContent ? applications?.tableContent : []
+    );
     //@ts-ignore
     scrollIntoView(document.querySelector(".scroll-to-row"), {
       align: {
@@ -53,6 +60,25 @@ export const ApplicationsContainer: React.FC = () => {
     [dispatch]
   );
 
+  const confirmSearch = useCallback(
+    (value: string, field: string) => {
+      if (!value) {
+        setApplicationsState(
+          applications?.tableContent ? applications?.tableContent : []
+        );
+      } else {
+        const filterDataApi = applications?.dataApi.filter((a) => {
+          //@ts-ignore
+          return a[field].toUpperCase().includes(value.toUpperCase());
+        });
+        setApplicationsState(
+          filterDataApi ? getTableContent(filterDataApi) : []
+        );
+      }
+    },
+    [applications?.dataApi, applications?.tableContent]
+  );
+
   const onExpand = useCallback(
     (expanded: boolean, key: string) => {
       let newKeys: string[] = [];
@@ -69,11 +95,12 @@ export const ApplicationsContainer: React.FC = () => {
   return (
     <ApplicationsComponent
       loading={loadingApplications}
-      data={applications ? applications.tableContent : []}
+      data={applicationsState}
       rowOnClick={rowOnClick}
       expandedRowKeys={priceChangeState.expandedRowKeys}
       onExpand={onExpand}
       editApplicationId={priceChangeState.editApplicationId}
+      confirmSearch={confirmSearch}
     />
   );
 };

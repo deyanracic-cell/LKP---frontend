@@ -101,6 +101,7 @@ export interface IApplicationsProps {
   expandedRowKeys: string[];
   onExpand: (expanded: boolean, key: string) => void;
   editApplicationId: string;
+  confirmSearch: (value: string, field: string) => void
 }
 
 export interface IWaresGroupsProps {

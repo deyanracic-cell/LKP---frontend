@@ -10,6 +10,7 @@
     margin-bottom: 15px;
 }
 #application-wares-table td, #application-wares-table th, 
+#applications-table td, #waresgroups-table td,
 #group-table td, #group-table th,
 #group-copy-table td, #group-copy-table th{
     padding-top: 2px;
