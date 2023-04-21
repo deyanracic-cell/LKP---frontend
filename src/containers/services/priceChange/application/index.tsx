@@ -102,6 +102,8 @@ export const ApplicationContainer: React.FC = () => {
   const [applicationPerformFetch] =
     priceChangeApi.endpoints.getApplicationPriceChange.useLazyQuery();
 
+  const [effectReloadApplication, setEffectReloadApplication] = useState(false);
+
   const updateWaresPrice = useCallback(
     (
       changedWaresPrice: { id: string; regId: string; price: number }[],
@@ -211,6 +213,7 @@ export const ApplicationContainer: React.FC = () => {
     priceChangeState.waresGroup,
     activeWares,
     priceChangeState.editApplicationId,
+    effectReloadApplication,
     applicationPerformFetch,
     waresListPerformFetch,
     searchedColumn,
@@ -605,7 +608,7 @@ export const ApplicationContainer: React.FC = () => {
       value: actionStatus.get(StatusApplication.formation)?.value,
     } as IValue);
     setBaseDocument({} as IValue);
-    setActiveKey("main")
+    setActiveKey("main");
     form.resetFields();
   }, [dispatch, form]);
 
@@ -676,8 +679,14 @@ export const ApplicationContainer: React.FC = () => {
               applicationId = response2.dataApi[0].id;
             }
             if (funcAfter) {
+              if (applicationId === priceChangeState.editApplicationId) {
+                setEffectReloadApplication(!effectReloadApplication);
+              } else {
+                dispatch(
+                  priceChangeActions.setEditApplicationID(applicationId)
+                );
+              }
               funcAfter();
-              dispatch(priceChangeActions.setEditApplicationID(applicationId));
             } else {
               closeModal();
             }
@@ -704,6 +713,7 @@ export const ApplicationContainer: React.FC = () => {
       dispatch,
       editPriceRows,
       editWaresGroup,
+      effectReloadApplication,
       form,
       priceChangeState.editApplicationId,
       priceChangeState.expandedRowKeys,
@@ -809,7 +819,7 @@ export const ApplicationContainer: React.FC = () => {
 
   const reApproveClick = useCallback(async () => {
     try {
-    dispatch(priceChangeActions.loadingApplicationModal(true));
+      dispatch(priceChangeActions.loadingApplicationModal(true));
       const response = await reApprovePerformFetch({
         priceChangeAppId: priceChangeState.editApplicationId,
         userUuid: user.uuid,
@@ -850,7 +860,7 @@ export const ApplicationContainer: React.FC = () => {
         supplierId: currentSupplier.id,
       }).unwrap();
       if (priceChangeState.editApplicationId === response.dataApi[0].id) {
-        fetchDataApplication();
+        setEffectReloadApplication(!effectReloadApplication);
       } else {
         dispatch(
           priceChangeActions.setEditApplicationID(response.dataApi[0].id)
@@ -876,7 +886,7 @@ export const ApplicationContainer: React.FC = () => {
     cancelFormationPerformFetch,
     currentSupplier.id,
     dispatch,
-    fetchDataApplication,
+    effectReloadApplication,
     priceChangeState.editApplicationId,
     priceChangeState.expandedRowKeys,
     user.uuid,

@@ -456,7 +456,19 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                 className="primary"
                 key="formation"
                 icon={<CheckCircleOutlined />}
-                onClick={() => props.applyParameters(StatusApplication.formed)}
+                onClick={() =>
+                  props.applyParameters(StatusApplication.formed, () => {
+                    Modal.confirm({
+                      title:
+                        "Отправить заявку на согласование?",
+                      centered: true,
+                      icon: <ExclamationCircleOutlined />,
+                      onOk() {
+                        props.sendToApproveClick();
+                      },
+                    });
+                  })
+                }
               >
                 Сформировать заявку
               </Button>

@@ -39,7 +39,7 @@ export const ApplicationsComponent: React.FC<IApplicationsProps> = (
             </Button>
           );
         },
-        ...getColumnSearchProps("name", "по заявку", props.confirmSearch),
+        ...getColumnSearchProps("name", "по заявке", props.confirmSearch),
       },
       {
         title: noWrapTitle("Номер"),
