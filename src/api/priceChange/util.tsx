@@ -17,7 +17,7 @@ import {
 import moment from "moment";
 import { IValue } from "types";
 import { priceChangeApi } from "./api";
-import _ from "lodash"
+import _ from "lodash";
 
 export const getTableContent = (data: IApplicationsApi[]) => {
   //собираем в древоводиный массив
@@ -30,6 +30,7 @@ export const getTableContent = (data: IApplicationsApi[]) => {
         date: moment(c.date, moment.ISO_8601).format("DD.MM.YYYY"),
         applicationId: c.id,
         focus: c.focus,
+        error: c.error,
       };
       const index = a.findIndex((i: IApplications) => i.key === c.status.id);
       if (index > -1) {
@@ -119,7 +120,7 @@ export const getTableWaresListContent = (data: IWaresListsApi[]) => {
 export const updateApplicationTableData = (
   supplierId: string,
   data: IApplicationsResponse,
-  dispatch: any,
+  dispatch: any
   // priceChangeAppId? : string
 ) => {
   // const { data } = priceChangeApi.endpoints.getApplications.useQuery({
@@ -142,7 +143,7 @@ export const updateApplicationTableData = (
           }
         }
         if (data?.tableContent[0]) {
-          let content = _.cloneDeep( data?.tableContent[0])
+          let content = _.cloneDeep(data?.tableContent[0]);
           const indexParentStatus = draft.tableContent.findIndex(
             (s) => s.key === content.key
           );
@@ -182,16 +183,14 @@ export const deleteApplicationTableData = (
   supplierId: string,
   applicationId: string,
   statusKey: string,
-  dispatch: any,
+  dispatch: any
 ) => {
   dispatch(
     priceChangeApi.util.updateQueryData(
       "getApplicationsPriceChange",
       { supplierId: supplierId },
       (draft) => {
-        const index = draft.dataApi.findIndex(
-          (s) => s.id === applicationId
-        );
+        const index = draft.dataApi.findIndex((s) => s.id === applicationId);
         if (index > -1) {
           draft.dataApi.splice(index, 1);
         }
@@ -202,18 +201,16 @@ export const deleteApplicationTableData = (
         if (indexParentStatus > -1) {
           const indexTableContent = draft.tableContent[
             indexParentStatus
-          ].children.findIndex(
-            (s) => s.applicationId === applicationId
-          );
+          ].children.findIndex((s) => s.applicationId === applicationId);
 
           if (indexTableContent > -1) {
-            draft.tableContent[
-              indexParentStatus
-            ].children.splice(indexTableContent, 1);
+            draft.tableContent[indexParentStatus].children.splice(
+              indexTableContent,
+              1
+            );
           }
         }
       }
     )
   );
-
-}
+};

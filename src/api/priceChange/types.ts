@@ -13,6 +13,7 @@ export interface IApplicationsApi {
   date: string;
   status: IValue;
   focus: boolean;
+  error: boolean;
 }
 
 export interface IApplicationsColumn {
@@ -22,6 +23,7 @@ export interface IApplicationsColumn {
   date: string;
   applicationId: string;
   focus: boolean;
+  error?: boolean;
 }
 
 export interface IApplications extends IApplicationsColumn {

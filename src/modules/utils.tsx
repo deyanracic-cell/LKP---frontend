@@ -6,11 +6,14 @@ let searchInput: any;
 const handleSearch = (
   selectedKeys: string[],
   confirm: () => void,
+  close: () => void,
   dataIndex: string,
   confirmUser?: (value: string, dataIndex: string) => void
 ) => {
   if (confirmUser) {
     confirmUser(selectedKeys[0], dataIndex);
+    close()
+    // document.querySelector('.ant-dropdown')?.classList.add('ant-dropdown-hidden');
   } else {
     confirm();
   }
@@ -21,12 +24,15 @@ const handleSearch = (
 const handleReset = (
   clearFilters: () => void,
   confirm: () => void,
+  close: () => void,
   dataIndex: string,
   confirmUser?: (value: string, dataIndex: string) => void
 ) => {
   clearFilters();
   if (confirmUser) {
     confirmUser("",dataIndex);
+    close()
+    // document.querySelector('.ant-dropdown')?.classList.add('ant-dropdown-hidden');
   } else {
     confirm();
   }
@@ -37,8 +43,10 @@ export const getColumnSearchProps = (
   dataIndex: string,
   title?: string,
   confirmUser?: (value: string, dataIndex: string) => void,
-  inputType?: string
+  inputType?: string,
+  componentIcon?: JSX.Element
 ) => ({
+  // filterDropdownOpen: false,
   // @ts-ignore
   filterDropdown: ({
     // @ts-ignore
@@ -49,8 +57,10 @@ export const getColumnSearchProps = (
     confirm,
     // @ts-ignore
     clearFilters,
+    // @ts-ignore
+    close
   }) => (
-    <div className="div-search">
+    <div className="div-search"  onKeyDown={(e) => e.stopPropagation()}>
       <Input
         className="input-search"
         type={inputType ? inputType : "text"}
@@ -63,7 +73,7 @@ export const getColumnSearchProps = (
           setSelectedKeys(e.target.value ? [e.target.value] : [])
         }
         onPressEnter={() =>
-          handleSearch(selectedKeys, confirm, dataIndex, confirmUser)
+          handleSearch(selectedKeys, confirm, close, dataIndex, confirmUser)
         }
       />
       <Space>
@@ -71,7 +81,7 @@ export const getColumnSearchProps = (
           className="button-search"
           type="primary"
           onClick={() =>
-            handleSearch(selectedKeys, confirm, dataIndex, confirmUser)
+            handleSearch(selectedKeys, confirm, close, dataIndex, confirmUser)
           }
           icon={<SearchOutlined />}
           size="small"
@@ -80,7 +90,7 @@ export const getColumnSearchProps = (
         </Button>
         <Button
           className="button-search"
-          onClick={() => handleReset(clearFilters, confirm, dataIndex, confirmUser)}
+          onClick={() => handleReset(clearFilters, confirm, close, dataIndex, confirmUser)}
           size="small"
         >
           Сбросить
@@ -89,7 +99,7 @@ export const getColumnSearchProps = (
     </div>
   ),
   filterIcon: (filtered: boolean) => (
-    <SearchOutlined className={filtered ? "search-outlined" : undefined} />
+    componentIcon ? componentIcon : <SearchOutlined style={{ fontSize: '18px' }} className={filtered ? "search-outlined" : undefined} />
   ),
   //@ts-ignore
   onFilter: (value: string, record: any) =>

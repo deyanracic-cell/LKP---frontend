@@ -37,7 +37,8 @@ import {
   CopyOutlined,
   CheckOutlined,
   ExclamationCircleOutlined,
-  WarningTwoTone
+  WarningTwoTone,
+  SearchOutlined,
 } from "@ant-design/icons";
 import "./styles.css";
 import {
@@ -111,16 +112,21 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
             render: (name: string, record: IWaresLists) => {
               return (
                 <Row align="middle" wrap={false}>
-                  <Col flex={"24px"}>
+                  <Col >
                     {record.warning ? (
                       <Button
                         type="link"
                         size="small"
                         title="Подробнее об ошибке"
                         style={{ padding: 0 }}
-                        icon={<WarningTwoTone twoToneColor={COLOR_SELECTED_ITEMS} />}
+                        icon={
+                          <WarningTwoTone twoToneColor={COLOR_SELECTED_ITEMS} />
+                        }
                         onClick={(event) => {
-                          Modal.warning({title:'Внимание!', content:record.warningDescription});
+                          Modal.warning({
+                            title: "Внимание!",
+                            content: record.warningDescription,
+                          });
                         }}
                       />
                     ) : (
@@ -173,7 +179,15 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
           },
         ],
 
-        ...getColumnSearchProps("", "по ШК/Артикулу", props.confirmSearch),
+        ...getColumnSearchProps(
+          "",
+          "по ШК/Артикулу",
+          props.confirmSearch,
+          undefined,
+          <Button type="dashed">
+            <SearchOutlined style={{ fontSize: "18px" }} />
+          </Button>
+        ),
       },
 
       ...props.getColumnsAdd(props.regions, props.approvalPositions),
@@ -442,7 +456,19 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                 className="primary"
                 key="formation"
                 icon={<CheckCircleOutlined />}
-                onClick={() => props.applyParameters(StatusApplication.formed)}
+                onClick={() =>
+                  props.applyParameters(StatusApplication.formed, () => {
+                    Modal.confirm({
+                      title:
+                        "Отправить заявку на согласование?",
+                      centered: true,
+                      icon: <ExclamationCircleOutlined />,
+                      onOk() {
+                        props.sendToApproveClick();
+                      },
+                    });
+                  })
+                }
               >
                 Сформировать заявку
               </Button>

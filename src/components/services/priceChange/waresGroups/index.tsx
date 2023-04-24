@@ -1,6 +1,6 @@
 import React from "react";
 import { Table, Tooltip, Typography } from "antd";
-import { noWrapTitle } from "modules/utils";
+import { getColumnSearchProps, noWrapTitle } from "modules/utils";
 import { IWaresGroupsProps } from "types";
 import { IWaresGroupsResponse } from "api/priceChange/types";
 
@@ -11,12 +11,13 @@ export const WaresGroupsComponent: React.FC<IWaresGroupsProps> = (
   function getColumns() {
     const commonColumns = [
       {
-        title: noWrapTitle("Наименование"),
+        title: noWrapTitle("Наименование прайс-листа"),
         dataIndex: "name",
         key: "name",
         align: "left",
         sorter: (a:IWaresGroupsResponse, b:IWaresGroupsResponse) =>  a.name.localeCompare(b.name),
-        render: (name: string, record:IWaresGroupsResponse)=> !record.active ? <Tooltip title="Неактивный прайс-лист"><Text type="danger" >{name}</Text></Tooltip>: name
+        render: (name: string, record:IWaresGroupsResponse)=> !record.active ? <Tooltip title="Неактивный прайс-лист"><Text type="danger" >{name}</Text></Tooltip>: name,
+        ...getColumnSearchProps('name', "прайс-листа")
       },
       {
         title: noWrapTitle("Дата"),
