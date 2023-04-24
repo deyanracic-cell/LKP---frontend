@@ -102,6 +102,7 @@ export interface IApplicationsProps {
   onExpand: (expanded: boolean, key: string) => void;
   editApplicationId: string;
   confirmSearch: (value: string, field: string) => void
+  datePickerOnChangeHandler: (date: any) => void
 }
 
 export interface IWaresGroupsProps {

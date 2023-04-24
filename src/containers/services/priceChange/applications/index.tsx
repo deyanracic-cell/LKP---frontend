@@ -8,6 +8,7 @@ import { priceChangeApi } from "api/priceChange/api";
 import { IApplications, IApplicationsResponse } from "api/priceChange/types";
 import { useAppDispatch } from "redux/store";
 import { getTableContent } from "api/priceChange/util";
+import moment from "moment";
 
 export const ApplicationsContainer: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -25,6 +26,8 @@ export const ApplicationsContainer: React.FC = () => {
   } = priceChangeApi.endpoints.getApplicationsPriceChange.useQuery({
     supplierId: currentSupplier.id,
   });
+  const [loading, setLoading] = useState(false);
+
   const [applicationsState, setApplicationsState] = useState(
     [] as IApplications[]
   );
@@ -62,6 +65,7 @@ export const ApplicationsContainer: React.FC = () => {
 
   const confirmSearch = useCallback(
     (value: string, field: string) => {
+      setLoading(true)
       if (!value) {
         setApplicationsState(
           applications?.tableContent ? applications?.tableContent : []
@@ -75,6 +79,7 @@ export const ApplicationsContainer: React.FC = () => {
           filterDataApi ? getTableContent(filterDataApi) : []
         );
       }
+      setLoading(false)
     },
     [applications?.dataApi, applications?.tableContent]
   );
@@ -91,6 +96,29 @@ export const ApplicationsContainer: React.FC = () => {
     },
     [dispatch, priceChangeState.expandedRowKeys]
   );
+  
+
+  const datePickerOnChangeHandler = useCallback(
+    (date: any) => {    
+      setLoading(true)  
+      if (!date) {
+        setApplicationsState(
+          applications?.tableContent ? applications?.tableContent : []
+        );
+      } else {
+        const filterDataApi = applications?.dataApi.filter((a) => {
+          return moment(a.date, moment.ISO_8601).isBetween(date[0], date[1],
+            "days",
+            "[]");
+        });
+        setApplicationsState(
+          filterDataApi ? getTableContent(filterDataApi) : []
+        );
+      }
+      setLoading(false)
+    },
+    [applications?.dataApi, applications?.tableContent]
+  );
 
   return (
     <ApplicationsComponent
@@ -101,6 +129,7 @@ export const ApplicationsContainer: React.FC = () => {
       onExpand={onExpand}
       editApplicationId={priceChangeState.editApplicationId}
       confirmSearch={confirmSearch}
+      datePickerOnChangeHandler={datePickerOnChangeHandler}
     />
   );
 };
