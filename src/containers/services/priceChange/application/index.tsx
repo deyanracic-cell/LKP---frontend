@@ -110,7 +110,7 @@ export const ApplicationContainer: React.FC = () => {
     priceChangeApi.endpoints.getApplicationPriceChange.useLazyQuery();
 
   const [effectReloadApplication, setEffectReloadApplication] = useState(false);
-  const checkWaresRules = (record: IWaresLists, date?: string) => {
+  const checkWaresRules = useCallback((record: IWaresLists, date?: string) => {
     if (!responseWaresRules?.data.inflation && !responseWaresRules?.data.day) {
       return { warning: false, desc: "" };
     }
@@ -159,7 +159,7 @@ export const ApplicationContainer: React.FC = () => {
         '" дней.';
     }
     return { warning: warning, desc: desc };
-  };
+  },[responseWaresRules?.data.day, responseWaresRules?.data.inflation]);
 
   const updateWaresPrice = useCallback(
     (
@@ -311,7 +311,7 @@ export const ApplicationContainer: React.FC = () => {
     },
     [form]
   );
-  const newTableData = (
+  const newTableData = useCallback((
     key: string,
     records: IChangeData[],
     tableContent: IWaresLists[]
@@ -335,7 +335,7 @@ export const ApplicationContainer: React.FC = () => {
       }
     });
     return newData;
-  };
+  },[checkWaresRules, form]);
   const changeGroupApplication = (
     recordsPrice: IChangePriceData[],
     recordsComment: IChangeData[]
@@ -357,7 +357,7 @@ export const ApplicationContainer: React.FC = () => {
       }
       return newData;
     },
-    [tableContent]
+    [newTableData, tableContent]
   );
 
   const onInputChangePrice = useCallback(
