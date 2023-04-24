@@ -216,3 +216,10 @@ export interface IExcelUploadRequest {
   applicationId: string;
   data: string;
 }
+
+export interface IWaresRulesResponse extends ICommonResponse {
+  data: {
+    inflation: number;
+    day: number;
+  };
+}

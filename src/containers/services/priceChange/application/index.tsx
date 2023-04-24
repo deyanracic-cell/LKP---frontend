@@ -14,13 +14,17 @@ import {
   UploadCustomRequestType,
 } from "types";
 import { priceChangeActions } from "redux/actions";
-import { Button, Form, InputNumber, Space } from "antd";
+import { Button, Form, InputNumber, Modal, Space } from "antd";
 import { noWrapTitle } from "modules/utils";
 import { CommentComponent } from "components/services/priceChange/application/comment";
 import { HistoryComponent } from "components/services/priceChange/application/history";
 import { downloadExcel, fileToBase64 } from "containers/main/excel";
 import { ReactComponent as ButtonDeleteIcon } from "icons/delete.svg";
-import { CheckOutlined, EditOutlined } from "@ant-design/icons";
+import {
+  CheckOutlined,
+  EditOutlined,
+  ExclamationCircleOutlined,
+} from "@ant-design/icons";
 import { GroupContainer } from "./group";
 import { priceChangeApi } from "api/priceChange/api";
 import {
@@ -75,6 +79,9 @@ export const ApplicationContainer: React.FC = () => {
   const [visibleGroup, setVisibleGroup] = useState(false);
   const [searchedColumn, setSearchedColumn] = useState("");
 
+  const { data: responseWaresRules, isFetching: loadingWaresRules } =
+    priceChangeApi.endpoints.getWaresRulesPriceChange.useQuery();
+
   const [excelApplicationDownloadPerformFetch] =
     priceChangeApi.endpoints.getExcelApplication.useLazyQuery();
 
@@ -103,6 +110,56 @@ export const ApplicationContainer: React.FC = () => {
     priceChangeApi.endpoints.getApplicationPriceChange.useLazyQuery();
 
   const [effectReloadApplication, setEffectReloadApplication] = useState(false);
+  const checkWaresRules = (record: IWaresLists, date?: string) => {
+    if (!responseWaresRules?.data.inflation && !responseWaresRules?.data.day) {
+      return { warning: false, desc: "" };
+    }
+
+    let warningInflation = false,
+      warningDay = false,
+      warning = false;
+    for (let i in record.regionsPrice) {
+      const region = record.regionsPrice[i];
+      if (warningInflation && warningDay ) {
+        break;
+      }
+      if(!region.newPrice){
+        continue;
+      }
+      if (
+        !warningInflation &&
+        (region.yearPrice * (100 + responseWaresRules?.data.inflation)) / 100 <
+          region.newPrice
+      ) {
+        warningInflation = true;
+      }
+      if (
+        !warningDay &&
+        date &&
+        moment(date, "DD.MM.YYYY").diff(
+          moment(region.lastDate, "DD.MM.YYYY"),
+          "days"
+        ) < responseWaresRules?.data.day
+      ) {
+        warningDay = true;
+      }
+    }
+    warning = warningInflation || warningDay;
+    let desc = "";
+    if (warningInflation) {
+      desc +=
+        "Общий уровень изменения цены за год не должен превышать процент инфляции(" +
+        responseWaresRules?.data.inflation +
+        "%).";
+    }
+    if (warningDay) {
+      desc +=
+        ' Цена не должна изменяться, если с момента последнего изменения цены не прошло "' +
+        responseWaresRules?.data.day +
+        '" дней.';
+    }
+    return { warning: warning, desc: desc };
+  };
 
   const updateWaresPrice = useCallback(
     (
@@ -268,6 +325,14 @@ export const ApplicationContainer: React.FC = () => {
         }
         return i;
       });
+      if (key === "newPrice") {
+        const warning = checkWaresRules(
+          newData[record.index],
+          form.getFieldValue("dateFrom")
+        );
+        newData[record.index].warning = warning.warning;
+        newData[record.index].warningDescription = warning.desc;
+      }
     });
     return newData;
   };
@@ -613,6 +678,61 @@ export const ApplicationContainer: React.FC = () => {
   }, [dispatch, form]);
 
   const applyParameters = useCallback(
+    async (requestData: IPostApplicationRequest, funcAfter?: () => void) => {
+      try {
+        let statusId = "";
+        let applicationId = "";
+        if (priceChangeState.editApplicationId) {
+          const response1 = await chgPriceChangeApplicationPerformFetch({
+            applicationId: priceChangeState.editApplicationId,
+            body: requestData,
+            oldStatus: statusApplication.id,
+          }).unwrap();
+          statusId = response1.dataApi[0].status.id;
+          applicationId = priceChangeState.editApplicationId;
+        } else {
+          const response2 = await addPriceChangeApplicationPerformFetch(
+            requestData
+          ).unwrap();
+          statusId = response2.dataApi[0].status.id;
+          applicationId = response2.dataApi[0].id;
+        }
+        if (funcAfter) {
+          if (applicationId === priceChangeState.editApplicationId) {
+            setEffectReloadApplication(!effectReloadApplication);
+          } else {
+            dispatch(priceChangeActions.setEditApplicationID(applicationId));
+          }
+          funcAfter();
+        } else {
+          closeModal();
+        }
+
+        if (!priceChangeState.expandedRowKeys.includes(statusId)) {
+          dispatch(
+            priceChangeActions.setExpandedRowKeys([
+              ...priceChangeState.expandedRowKeys,
+              statusId,
+            ])
+          );
+        }
+      } finally {
+        dispatch(priceChangeActions.loadingApplicationModal(false));
+      }
+    },
+    [
+      addPriceChangeApplicationPerformFetch,
+      chgPriceChangeApplicationPerformFetch,
+      closeModal,
+      dispatch,
+      effectReloadApplication,
+      priceChangeState.editApplicationId,
+      priceChangeState.expandedRowKeys,
+      statusApplication.id,
+    ]
+  );
+
+  const validateContent = useCallback(
     (status: string, funcAfter?: () => void) => {
       try {
         dispatch(priceChangeActions.loadingApplicationModal(true));
@@ -630,8 +750,19 @@ export const ApplicationContainer: React.FC = () => {
             }
 
             const changeWaresPrice: IChangeWaresPriceApi[] = [];
+            let warningText: string[] = [];
             tableContent.forEach((record: IWaresLists) => {
               if (editPriceRows.includes(record.id)) {
+                if (record.warning) {
+                  warningText.push(
+                    "(" +
+                      record.code +
+                      ") " +
+                      record.name +
+                      ": " +
+                      record.warningDescription
+                  );
+                }
                 const regionsPrice: IRegionsPriceApi[] = [];
                 record.regionsPrice.forEach((p: IRegionPriceWaresApi) => {
                   if (p.newPrice)
@@ -661,43 +792,18 @@ export const ApplicationContainer: React.FC = () => {
               status: status,
               // applicationId: priceChangeState.editApplicationId,
             };
-            let statusId = "";
-            let applicationId = "";
-            if (priceChangeState.editApplicationId) {
-              const response1 = await chgPriceChangeApplicationPerformFetch({
-                applicationId: priceChangeState.editApplicationId,
-                body: requestData,
-                oldStatus: statusApplication.id,
-              }).unwrap();
-              statusId = response1.dataApi[0].status.id;
-              applicationId = priceChangeState.editApplicationId;
+            if (warningText.length) {
+              Modal.confirm({
+                title: "Подтвердите проблемные номенклатуры",
+                content: <Space>{warningText.map((w) => w)}</Space>,
+                centered: true,
+                icon: <ExclamationCircleOutlined />,
+                onOk() {
+                  applyParameters(requestData, funcAfter);
+                },
+              });
             } else {
-              const response2 = await addPriceChangeApplicationPerformFetch(
-                requestData
-              ).unwrap();
-              statusId = response2.dataApi[0].status.id;
-              applicationId = response2.dataApi[0].id;
-            }
-            if (funcAfter) {
-              if (applicationId === priceChangeState.editApplicationId) {
-                setEffectReloadApplication(!effectReloadApplication);
-              } else {
-                dispatch(
-                  priceChangeActions.setEditApplicationID(applicationId)
-                );
-              }
-              funcAfter();
-            } else {
-              closeModal();
-            }
-
-            if (!priceChangeState.expandedRowKeys.includes(statusId)) {
-              dispatch(
-                priceChangeActions.setExpandedRowKeys([
-                  ...priceChangeState.expandedRowKeys,
-                  statusId,
-                ])
-              );
+              applyParameters(requestData, funcAfter);
             }
           })
           .catch((error) => {});
@@ -706,18 +812,12 @@ export const ApplicationContainer: React.FC = () => {
       }
     },
     [
-      addPriceChangeApplicationPerformFetch,
-      chgPriceChangeApplicationPerformFetch,
-      closeModal,
+      applyParameters,
       currentSupplier.id,
       dispatch,
       editPriceRows,
       editWaresGroup,
-      effectReloadApplication,
       form,
-      priceChangeState.editApplicationId,
-      priceChangeState.expandedRowKeys,
-      statusApplication.id,
       tableContent,
     ]
   );
@@ -983,7 +1083,7 @@ export const ApplicationContainer: React.FC = () => {
     <Fragment>
       <ApplicationComponent
         form={form}
-        loading={priceChangeState.loadingApplicationModal}
+        loading={priceChangeState.loadingApplicationModal || loadingWaresRules}
         data={tableContent}
         closeModal={closeModal}
         visible={priceChangeState.viewApplicationAdd}
@@ -993,7 +1093,7 @@ export const ApplicationContainer: React.FC = () => {
         regions={regions}
         getColumnsAdd={getColumnsAdd}
         approvalPositions={approvalPositions}
-        applyParameters={applyParameters}
+        applyParameters={validateContent}
         openCommentModal={openCommentModal}
         historyClick={historyClick}
         titleApplication={titleApplication}
