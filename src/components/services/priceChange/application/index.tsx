@@ -112,7 +112,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
             render: (name: string, record: IWaresLists) => {
               return (
                 <Row align="middle" wrap={false}>
-                  <Col flex={"24px"}>
+                  <Col >
                     {record.warning ? (
                       <Button
                         type="link"
