@@ -103,6 +103,7 @@ export interface IApplicationsProps {
   editApplicationId: string;
   confirmSearch: (value: string, field: string) => void
   datePickerOnChangeHandler: (date: any) => void
+  filterParams: { name: string; number: string; date: any }
 }
 
 export interface IWaresGroupsProps {

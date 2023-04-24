@@ -5,7 +5,7 @@ import { ApplicationsComponent } from "components/services/priceChange/applicati
 import { priceChangeActions } from "redux/actions";
 import scrollIntoView from "scroll-into-view";
 import { priceChangeApi } from "api/priceChange/api";
-import { IApplications, IApplicationsResponse } from "api/priceChange/types";
+import { IApplications } from "api/priceChange/types";
 import { useAppDispatch } from "redux/store";
 import { getTableContent } from "api/priceChange/util";
 import moment from "moment";
@@ -30,6 +30,10 @@ export const ApplicationsContainer: React.FC = () => {
 
   const [applicationsState, setApplicationsState] = useState(
     [] as IApplications[]
+  );
+
+  const [filterParams, setFilterParams] = useState(
+    {} as { name: string; number: string; date: any }
   );
 
   useEffect(() => {
@@ -65,23 +69,13 @@ export const ApplicationsContainer: React.FC = () => {
 
   const confirmSearch = useCallback(
     (value: string, field: string) => {
-      setLoading(true)
-      if (!value) {
-        setApplicationsState(
-          applications?.tableContent ? applications?.tableContent : []
-        );
+      if (field === "name") {
+        setFilterParams(Object.assign({}, filterParams, { name: value }));
       } else {
-        const filterDataApi = applications?.dataApi.filter((a) => {
-          //@ts-ignore
-          return a[field].toUpperCase().includes(value.toUpperCase());
-        });
-        setApplicationsState(
-          filterDataApi ? getTableContent(filterDataApi) : []
-        );
+        setFilterParams(Object.assign({}, filterParams, { number: value }));
       }
-      setLoading(false)
     },
-    [applications?.dataApi, applications?.tableContent]
+    [filterParams]
   );
 
   const onExpand = useCallback(
@@ -96,33 +90,54 @@ export const ApplicationsContainer: React.FC = () => {
     },
     [dispatch, priceChangeState.expandedRowKeys]
   );
-  
 
   const datePickerOnChangeHandler = useCallback(
-    (date: any) => {    
-      setLoading(true)  
-      if (!date) {
-        setApplicationsState(
-          applications?.tableContent ? applications?.tableContent : []
-        );
-      } else {
-        const filterDataApi = applications?.dataApi.filter((a) => {
-          return moment(a.date, moment.ISO_8601).isBetween(date[0], date[1],
-            "days",
-            "[]");
-        });
-        setApplicationsState(
-          filterDataApi ? getTableContent(filterDataApi) : []
-        );
-      }
-      setLoading(false)
+    (date: any) => {
+      setFilterParams(Object.assign({}, filterParams, { date: date }));
     },
-    [applications?.dataApi, applications?.tableContent]
+    [filterParams]
   );
+
+  useEffect(() => {
+    setLoading(true);
+    if (!filterParams.date && !filterParams.name && !filterParams.number) {
+      setApplicationsState(
+        applications?.tableContent ? applications?.tableContent : []
+      );
+    } else {
+      const filterDataApi = applications?.dataApi.filter((a) => {
+        const fDate = filterParams.date
+          ? moment(a.date, moment.ISO_8601).isBetween(
+              filterParams.date[0],
+              filterParams.date[1],
+              "days",
+              "[]"
+            )
+          : true;
+        if (!fDate) {
+          return false;
+        }
+        const fNumber = filterParams.number
+          ? a.number.toUpperCase().includes(filterParams.number.toUpperCase())
+          : true;
+        if (!fNumber) {
+          return false;
+        }
+        const fName = filterParams.name
+          ? a.name.toUpperCase().includes(filterParams.name.toUpperCase())
+          : true;
+        return fName;
+      });
+      setApplicationsState(filterDataApi ? getTableContent(filterDataApi) : []);
+      // setApplicationsApiState(filterDataApi ? filterDataApi : []);
+    }
+    setLoading(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filterParams]);
 
   return (
     <ApplicationsComponent
-      loading={loadingApplications}
+      loading={loadingApplications || loading}
       data={applicationsState}
       rowOnClick={rowOnClick}
       expandedRowKeys={priceChangeState.expandedRowKeys}
@@ -130,6 +145,7 @@ export const ApplicationsContainer: React.FC = () => {
       editApplicationId={priceChangeState.editApplicationId}
       confirmSearch={confirmSearch}
       datePickerOnChangeHandler={datePickerOnChangeHandler}
+      filterParams={filterParams}
     />
   );
 };
