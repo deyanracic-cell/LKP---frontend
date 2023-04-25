@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback, Fragment } from "react";
 import { useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
 import { openNotification } from "modules/common";
-import moment from "moment";
+import moment, { Moment } from "moment";
 import { ApplicationComponent } from "components/services/priceChange/application";
 import {
   actionStatus,
@@ -110,7 +110,7 @@ export const ApplicationContainer: React.FC = () => {
     priceChangeApi.endpoints.getApplicationPriceChange.useLazyQuery();
 
   const [effectReloadApplication, setEffectReloadApplication] = useState(false);
-  const checkWaresRules = useCallback((record: IWaresLists, date?: string) => {
+  const checkWaresRules = useCallback((record: IWaresLists, date?: Moment) => {
     if (!responseWaresRules?.data.inflation && !responseWaresRules?.data.day) {
       return { warning: false, desc: "" };
     }
@@ -136,8 +136,8 @@ export const ApplicationContainer: React.FC = () => {
       if (
         !warningDay &&
         date &&
-        moment(date, "DD.MM.YYYY").diff(
-          moment(region.lastDate, "DD.MM.YYYY"),
+        date.diff(
+          moment(region.lastDate,  moment.ISO_8601),
           "days"
         ) < responseWaresRules?.data.day
       ) {
