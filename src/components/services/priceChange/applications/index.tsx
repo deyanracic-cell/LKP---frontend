@@ -1,11 +1,10 @@
 import React from "react";
-import { Button, Col, DatePicker, Row, Table, Typography } from "antd";
+import { Button, Col, DatePicker, Row, Space, Table, Typography } from "antd";
 import { getColumnSearchProps, noWrapTitle } from "modules/utils";
 import { IApplicationsProps } from "types";
 import locale from "antd/es/date-picker/locale/ru_RU";
 import "./style.css";
 import { IApplications } from "api/priceChange/types";
-import { SearchOutlined } from "@ant-design/icons";
 const { Text } = Typography;
 
 export const ApplicationsComponent: React.FC<IApplicationsProps> = (
@@ -66,10 +65,9 @@ export const ApplicationsComponent: React.FC<IApplicationsProps> = (
       },
       {
         title: (
-          <Row>
-            <Col flex={2}>{noWrapTitle("Дата применения цены")}</Col>
-            <Col flex={"auto"}>
-              <DatePicker.RangePicker
+          <Space>
+            {noWrapTitle("Дата применения цены")}
+              <DatePicker
                 className="range-picker"
                 format="DD.MM.YYYY"
                 size="small"
@@ -77,8 +75,7 @@ export const ApplicationsComponent: React.FC<IApplicationsProps> = (
                 allowClear={true}
                 onChange={props.datePickerOnChangeHandler}
               />
-            </Col>
-          </Row>
+          </Space>
         ),
         dataIndex: "date",
         key: "date",

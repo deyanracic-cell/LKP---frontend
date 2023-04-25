@@ -801,10 +801,11 @@ export const ApplicationContainer: React.FC = () => {
             };
             if (warningText.length) {
               Modal.confirm({
-                title: "Подтвердите проблемные номенклатуры",
+                title: "Противоречия условиям изменения цены",
                 content: <Space>{warningText.map((w) => w)}</Space>,
                 centered: true,
                 icon: <ExclamationCircleOutlined />,
+                okText:"Подтвердить",
                 onOk() {
                   applyParameters(requestData, funcAfter);
                 },

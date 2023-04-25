@@ -6,6 +6,7 @@ import {
   IWaresPriceHistoryRequest,
 } from "api/priceChange/types";
 import { IValue } from "./common";
+import { Moment } from "moment";
 
 export enum StatusApplication {
   formation = "Формирование",
@@ -102,7 +103,7 @@ export interface IApplicationsProps {
   onExpand: (expanded: boolean, key: string) => void;
   editApplicationId: string;
   confirmSearch: (value: string, field: string) => void
-  datePickerOnChangeHandler: (date: any) => void
+  datePickerOnChangeHandler: (date: Moment | null) => void
   filterParams: { name: string; number: string; date: any }
 }
 

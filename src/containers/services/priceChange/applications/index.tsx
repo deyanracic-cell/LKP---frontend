@@ -8,7 +8,7 @@ import { priceChangeApi } from "api/priceChange/api";
 import { IApplications } from "api/priceChange/types";
 import { useAppDispatch } from "redux/store";
 import { getTableContent } from "api/priceChange/util";
-import moment from "moment";
+import moment, { Moment } from "moment";
 
 export const ApplicationsContainer: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -33,7 +33,7 @@ export const ApplicationsContainer: React.FC = () => {
   );
 
   const [filterParams, setFilterParams] = useState(
-    {} as { name: string; number: string; date: any }
+    {} as { name: string; number: string; date: Moment | null }
   );
 
   useEffect(() => {
@@ -92,7 +92,7 @@ export const ApplicationsContainer: React.FC = () => {
   );
 
   const datePickerOnChangeHandler = useCallback(
-    (date: any) => {
+    (date: Moment | null) => {
       setFilterParams(Object.assign({}, filterParams, { date: date }));
     },
     [filterParams]
@@ -107,13 +107,14 @@ export const ApplicationsContainer: React.FC = () => {
     } else {
       const filterDataApi = applications?.dataApi.filter((a) => {
         const fDate = filterParams.date
-          ? moment(a.date, moment.ISO_8601).isBetween(
-              filterParams.date[0],
-              filterParams.date[1],
-              "days",
-              "[]"
-            )
-          : true;
+          ? filterParams.date?.isSame(a.date, "day")
+          : // ? moment(a.date, moment.ISO_8601).isBetween(
+            //     filterParams.date[0],
+            //     filterParams.date[1],
+            //     "days",
+            //     "[]"
+            //   )
+            true;
         if (!fDate) {
           return false;
         }
@@ -129,7 +130,6 @@ export const ApplicationsContainer: React.FC = () => {
         return fName;
       });
       setApplicationsState(filterDataApi ? getTableContent(filterDataApi) : []);
-      // setApplicationsApiState(filterDataApi ? filterDataApi : []);
     }
     setLoading(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
