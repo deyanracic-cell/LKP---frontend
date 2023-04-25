@@ -373,6 +373,13 @@ export const priceChangeApi = apiSlice.injectEndpoints({
         } catch {}
       },
     }),
+    getExcelApplicationWaresHistory: builder.query<
+      IExcelResponse,
+      IWaresPriceHistoryRequest
+    >({
+      query: (params) =>
+        `/price_change/wares/history/excel/${params.supplierId}/${params.wares}/${params.waresGroup}`,
+    }),
     getWaresPriceHistory: builder.query<
       IHistoryWaresResponse[],
       IWaresPriceHistoryRequest

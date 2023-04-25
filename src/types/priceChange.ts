@@ -166,6 +166,8 @@ export interface IHistoryProps {
   visible: boolean;
   closeModal: () => void;
   historyParams: IWaresPriceHistoryRequest;
+  handleClickDownloadHistoryExcel: () => void;
+  loading: boolean;
 }
 export interface IGroupProps {
   loading: boolean;

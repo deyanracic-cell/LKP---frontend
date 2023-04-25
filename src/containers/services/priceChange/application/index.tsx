@@ -85,6 +85,9 @@ export const ApplicationContainer: React.FC = () => {
   const [excelApplicationDownloadPerformFetch] =
     priceChangeApi.endpoints.getExcelApplication.useLazyQuery();
 
+  const [excelApplicationDownloadHistoryPerformFetch] =
+    priceChangeApi.endpoints.getExcelApplicationWaresHistory.useLazyQuery();
+
   const [addPriceChangeApplicationPerformFetch] =
     priceChangeApi.endpoints.postApplication.useMutation();
 
@@ -110,56 +113,61 @@ export const ApplicationContainer: React.FC = () => {
     priceChangeApi.endpoints.getApplicationPriceChange.useLazyQuery();
 
   const [effectReloadApplication, setEffectReloadApplication] = useState(false);
-  const checkWaresRules = useCallback((record: IWaresLists, date?: Moment) => {
-    if (!responseWaresRules?.data.inflation && !responseWaresRules?.data.day) {
-      return { warning: false, desc: "" };
-    }
+  const checkWaresRules = useCallback(
+    (record: IWaresLists, date?: Moment) => {
+      if (
+        !responseWaresRules?.data.inflation &&
+        !responseWaresRules?.data.day
+      ) {
+        return { warning: false, desc: "" };
+      }
 
-    let warningInflation = false,
-      warningDay = false,
-      warning = false;
-    for (let i in record.regionsPrice) {
-      const region = record.regionsPrice[i];
-      if (warningInflation && warningDay ) {
-        break;
+      let warningInflation = false,
+        warningDay = false,
+        warning = false;
+      for (let i in record.regionsPrice) {
+        const region = record.regionsPrice[i];
+        if (warningInflation && warningDay) {
+          break;
+        }
+        if (!region.newPrice) {
+          continue;
+        }
+        if (
+          !warningInflation &&
+          (region.yearPrice * (100 + responseWaresRules?.data.inflation)) /
+            100 <
+            region.newPrice
+        ) {
+          warningInflation = true;
+        }
+        if (
+          !warningDay &&
+          date &&
+          date.diff(moment(region.lastDate, moment.ISO_8601), "days") <
+            responseWaresRules?.data.day
+        ) {
+          warningDay = true;
+        }
       }
-      if(!region.newPrice){
-        continue;
+      warning = warningInflation || warningDay;
+      let desc = "";
+      if (warningInflation) {
+        desc +=
+          "Общий уровень изменения цены за год не должен превышать процент инфляции(" +
+          responseWaresRules?.data.inflation +
+          "%).";
       }
-      if (
-        !warningInflation &&
-        (region.yearPrice * (100 + responseWaresRules?.data.inflation)) / 100 <
-          region.newPrice
-      ) {
-        warningInflation = true;
+      if (warningDay) {
+        desc +=
+          ' Цена не должна изменяться, если с момента последнего изменения цены не прошло "' +
+          responseWaresRules?.data.day +
+          '" дней.';
       }
-      if (
-        !warningDay &&
-        date &&
-        date.diff(
-          moment(region.lastDate,  moment.ISO_8601),
-          "days"
-        ) < responseWaresRules?.data.day
-      ) {
-        warningDay = true;
-      }
-    }
-    warning = warningInflation || warningDay;
-    let desc = "";
-    if (warningInflation) {
-      desc +=
-        "Общий уровень изменения цены за год не должен превышать процент инфляции(" +
-        responseWaresRules?.data.inflation +
-        "%).";
-    }
-    if (warningDay) {
-      desc +=
-        ' Цена не должна изменяться, если с момента последнего изменения цены не прошло "' +
-        responseWaresRules?.data.day +
-        '" дней.';
-    }
-    return { warning: warning, desc: desc };
-  },[responseWaresRules?.data.day, responseWaresRules?.data.inflation]);
+      return { warning: warning, desc: desc };
+    },
+    [responseWaresRules?.data.day, responseWaresRules?.data.inflation]
+  );
 
   const updateWaresPrice = useCallback(
     (
@@ -311,31 +319,30 @@ export const ApplicationContainer: React.FC = () => {
     },
     [form]
   );
-  const newTableData = useCallback((
-    key: string,
-    records: IChangeData[],
-    tableContent: IWaresLists[]
-  ) => {
-    const newData = _.cloneDeep(tableContent);
-    records.forEach((record) => {
-      newData[record.index].regionsPrice.map((i: IRegionPriceWaresApi) => {
-        if (i.id === record.regionId) {
-          //@ts-ignore
-          i[key] = record.value;
+  const newTableData = useCallback(
+    (key: string, records: IChangeData[], tableContent: IWaresLists[]) => {
+      const newData = _.cloneDeep(tableContent);
+      records.forEach((record) => {
+        newData[record.index].regionsPrice.map((i: IRegionPriceWaresApi) => {
+          if (i.id === record.regionId) {
+            //@ts-ignore
+            i[key] = record.value;
+          }
+          return i;
+        });
+        if (key === "newPrice") {
+          const warning = checkWaresRules(
+            newData[record.index],
+            form.getFieldValue("dateFrom")
+          );
+          newData[record.index].warning = warning.warning;
+          newData[record.index].warningDescription = warning.desc;
         }
-        return i;
       });
-      if (key === "newPrice") {
-        const warning = checkWaresRules(
-          newData[record.index],
-          form.getFieldValue("dateFrom")
-        );
-        newData[record.index].warning = warning.warning;
-        newData[record.index].warningDescription = warning.desc;
-      }
-    });
-    return newData;
-  },[checkWaresRules, form]);
+      return newData;
+    },
+    [checkWaresRules, form]
+  );
   const changeGroupApplication = (
     recordsPrice: IChangePriceData[],
     recordsComment: IChangeData[]
@@ -1079,6 +1086,28 @@ export const ApplicationContainer: React.FC = () => {
     setSearchedColumn(value);
   }, []);
 
+  const handleClickDownloadHistoryExcel = useCallback(async () => {
+    dispatch(priceChangeActions.loadingApplicationModal(true));
+    try {
+      const response = await excelApplicationDownloadHistoryPerformFetch(
+        historyParams
+      ).unwrap();
+
+      downloadExcel(
+        response.data,
+        `История изменения цены прайс-листа_${historyParams.wares}_${currentSupplier.value}.xlsx`,
+        () => dispatch(priceChangeActions.loadingApplicationModal(false))
+      );
+    } finally {
+      dispatch(priceChangeActions.loadingApplicationModal(false));
+    }
+  }, [
+    currentSupplier.value,
+    dispatch,
+    excelApplicationDownloadHistoryPerformFetch,
+    historyParams,
+  ]);
+
   return (
     <Fragment>
       <ApplicationComponent
@@ -1117,9 +1146,11 @@ export const ApplicationContainer: React.FC = () => {
         applyParameters={applyParametersComment}
       />
       <HistoryComponent
+        loading={priceChangeState.loadingApplicationModal}
         closeModal={closeModalHistory}
         visible={visibleHistory}
         historyParams={historyParams}
+        handleClickDownloadHistoryExcel={handleClickDownloadHistoryExcel}
       />
       <GroupContainer
         setVisibleGroup={setVisibleGroup}
