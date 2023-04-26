@@ -25,6 +25,7 @@ import {
   IWaresPriceHistoryRequest,
   IHistoryWaresResponse,
   IExcelUploadRequest,
+  IWaresRulesResponse,
 } from "./types";
 import {
   deleteApplicationTableData,
@@ -48,26 +49,30 @@ export const priceChangeApi = apiSlice.injectEndpoints({
       query: (applicationId) =>
         `/price_change/application/excel/${applicationId}`,
     }),
-    getApplicationsPriceChange: builder.query<IApplicationsResponse, IApplicationsRequest>(
-      {
-        query: (params) => {
-          return {
-            url: `/price_change/applications/${params.supplierId}`,
-            method: "GET",
-            params: params.applicationId
-              ? { applicationId: params.applicationId }
-              : {},
-          };
-        },
-        transformResponse: (response: { data: IApplicationsApi[] }) => {
-          return {
-            tableContent: getTableContent(response.data),
-            dataApi: response.data,
-          };
-        },
-      }
-    ),
-    getApplicationPriceChange: builder.query<IApplicationResponse, IApplicationRequest>({
+    getApplicationsPriceChange: builder.query<
+      IApplicationsResponse,
+      IApplicationsRequest
+    >({
+      query: (params) => {
+        return {
+          url: `/price_change/applications/${params.supplierId}`,
+          method: "GET",
+          params: params.applicationId
+            ? { applicationId: params.applicationId }
+            : {},
+        };
+      },
+      transformResponse: (response: { data: IApplicationsApi[] }) => {
+        return {
+          tableContent: getTableContent(response.data),
+          dataApi: response.data,
+        };
+      },
+    }),
+    getApplicationPriceChange: builder.query<
+      IApplicationResponse,
+      IApplicationRequest
+    >({
       query: (params) => {
         return {
           url: `/price_change/application/${params.applicationId}`,
@@ -236,7 +241,7 @@ export const priceChangeApi = apiSlice.injectEndpoints({
           deleteApplicationTableData(
             params.body.supplierCode,
             params.applicationId,
-           params.oldStatus,
+            params.oldStatus,
             dispatch
           );
 
@@ -314,7 +319,7 @@ export const priceChangeApi = apiSlice.injectEndpoints({
           deleteApplicationTableData(
             params.supplierId,
             params.priceChangeAppId,
-           params.oldStatus,
+            params.oldStatus,
             dispatch
           );
           updateApplicationTableData(
@@ -368,6 +373,13 @@ export const priceChangeApi = apiSlice.injectEndpoints({
         } catch {}
       },
     }),
+    getExcelApplicationWaresHistory: builder.query<
+      IExcelResponse,
+      IWaresPriceHistoryRequest
+    >({
+      query: (params) =>
+        `/price_change/wares/history/excel/${params.supplierId}/${params.wares}/${params.waresGroup}`,
+    }),
     getWaresPriceHistory: builder.query<
       IHistoryWaresResponse[],
       IWaresPriceHistoryRequest
@@ -388,7 +400,10 @@ export const priceChangeApi = apiSlice.injectEndpoints({
         }));
       },
     }),
-    excelUploadApplication: builder.mutation<IWaresListResponse, IExcelUploadRequest>({
+    excelUploadApplication: builder.mutation<
+      IWaresListResponse,
+      IExcelUploadRequest
+    >({
       query: (params) => {
         return {
           url: `/price_change/application/excel/upload/${params.supplierId}/${params.waresGroup}`,
@@ -402,6 +417,9 @@ export const priceChangeApi = apiSlice.injectEndpoints({
       transformResponse: (response: { data: IWaresListsApi[] }) => {
         return getTableWaresListContent(response.data);
       },
+    }),
+    getWaresRulesPriceChange: builder.query<IWaresRulesResponse, void>({
+      query: () => `/price_change/wares/rules`,
     }),
   }),
 });

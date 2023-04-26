@@ -16,7 +16,6 @@ import {
   ITableScheduleConditionsFilters,
 } from "api/scheduleDelivery/types";
 import { useAppDispatch } from "redux/store";
-import { isNull } from "lodash";
 import {
   FilterValue,
   SorterResult,

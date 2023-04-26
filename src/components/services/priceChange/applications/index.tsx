@@ -1,7 +1,8 @@
 import React from "react";
-import { Button, Table, Typography } from "antd";
+import { Button, Col, DatePicker, Row, Space, Table, Typography } from "antd";
 import { getColumnSearchProps, noWrapTitle } from "modules/utils";
 import { IApplicationsProps } from "types";
+import locale from "antd/es/date-picker/locale/ru_RU";
 import "./style.css";
 import { IApplications } from "api/priceChange/types";
 const { Text } = Typography;
@@ -39,17 +40,43 @@ export const ApplicationsComponent: React.FC<IApplicationsProps> = (
             </Button>
           );
         },
-        ...getColumnSearchProps("name", "по заявке", props.confirmSearch),
+        ...getColumnSearchProps(
+          "name",
+          "по заявке",
+          props.confirmSearch,
+          undefined,
+          undefined,
+          props.filterParams.name ? true : false
+        ),
       },
       {
         title: noWrapTitle("Номер"),
         dataIndex: "number",
         key: "number",
         align: "left",
-        ...getColumnSearchProps("number", "по номеру", props.confirmSearch),
+        ...getColumnSearchProps(
+          "number",
+          "по номеру",
+          props.confirmSearch,
+          undefined,
+          undefined,
+          props.filterParams.number ? true : false
+        ),
       },
       {
-        title: noWrapTitle("Дата применения цены"),
+        title: (
+          <Space>
+            {noWrapTitle("Дата применения цены")}
+              <DatePicker
+                className="range-picker"
+                format="DD.MM.YYYY"
+                size="small"
+                locale={locale}
+                allowClear={true}
+                onChange={props.datePickerOnChangeHandler}
+              />
+          </Space>
+        ),
         dataIndex: "date",
         key: "date",
         align: "left",
