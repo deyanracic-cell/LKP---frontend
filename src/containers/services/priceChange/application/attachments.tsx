@@ -8,6 +8,7 @@ import { priceChangeActions } from "redux/actions";
 import { fileToBase64 } from "containers/main/excel";
 import { priceChangeApi } from "api/priceChange/api";
 import { useAppDispatch } from "redux/store";
+import { isString } from "lodash";
 
 export const AttachmentsContainer: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -48,7 +49,10 @@ export const AttachmentsContainer: React.FC = () => {
       })
       .catch((e) => {
         dispatch(priceChangeActions.loadingApplicationModal(false));
-        openNotification("error", "Ошибка", e);
+        if (isString(e)) {
+          //не знаю для каких случаев
+          openNotification("error", "Ошибка", e);
+        }
       });
   };
 
