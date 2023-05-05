@@ -127,8 +127,8 @@ export const ApplicationContainer: React.FC = () => {
         warning = false;
       for (let i in record.regionsPrice) {
         const region = record.regionsPrice[i];
-        if (warningInflation) {
-          // if (warningInflation && warningDay) {
+        // if (warningInflation) {
+        if (warningInflation && warningDay) {
           break;
         }
         if (!region.newPrice) {
@@ -142,14 +142,14 @@ export const ApplicationContainer: React.FC = () => {
         ) {
           warningInflation = true;
         }
-        // if (
-        //   !warningDay &&
-        //   date &&
-        //   date.diff(moment(region.lastDate, moment.ISO_8601), "days") <
-        //     responseWaresRules?.data.day
-        // ) {
-        //   warningDay = true;
-        // }
+        if (
+          !warningDay &&
+          date &&
+          date.diff(moment(region.lastDate, moment.ISO_8601), "days") <
+            responseWaresRules?.data.day
+        ) {
+          warningDay = true;
+        }
       }
       warning = warningInflation || warningDay;
       let desc = "";
