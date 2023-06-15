@@ -109,6 +109,27 @@ export const ServicesList: React.FC<Props> = (props) => {
         ) : (
           ""
         )}
+        {authServices.has(Services.outsourcing) ? (
+          <Col span={7}>
+            <Row align="middle" gutter={8} wrap={false}>
+              <Col>
+                <NavLink to={authServices.get(Services.outsourcing).path}>
+                  {React.createElement(authServices.get(Services.outsourcing).icon)}
+                </NavLink>
+              </Col>
+              <Col>
+                <NavLink
+                  className="nav-link"
+                  to={authServices.get(Services.outsourcing).path}
+                >
+                  {authServices.get(Services.outsourcing).title}
+                </NavLink>
+              </Col>
+            </Row>
+          </Col>
+        ) : (
+          ""
+        )}
       </Row>
     </Card>
   );

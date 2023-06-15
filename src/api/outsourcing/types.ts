@@ -1,0 +1,95 @@
+import { ICommonResponse } from "api/types";
+import { IValue } from "types";
+
+export interface IOutsourcingApplicationsTableRow{
+  key: number
+  shop: string;
+  shopId: string;
+  direction: string;
+  directionId: string;
+  typeWork: string;
+  typeWorkId: string;
+  //ля конструкции Дата: outsourcingApplication
+  [key: string]: any
+}
+
+export interface IOutsourcingApplicationsResponse{
+  tableContent: IOutsourcingApplicationsTableRow[]
+  typeWork: string[]
+  direction: string[]
+  shop: string[]
+
+}
+
+export interface IOutsourcingApplicationsRequest {
+  supplierCode: string;
+  dateFrom: string;
+  dateTo: string;
+  stores: string;
+}
+
+export interface IOutsourcingApplicationsApi {
+  date: string;
+  // scheduleData: IScheduleDeliveryPropsData[];
+  // temporaryScheduleData: IScheduleDeliveryPropsData[];
+}
+// export interface IScheduleDeliveryComm {
+//   date: string;
+//   // isTemporarySchedule: boolean
+//   scheduleData: IScheduleDeliveryPropsData[];
+//   temporaryScheduleData: IScheduleDeliveryPropsData[];
+// }
+
+export interface IOutsourcingApplications 
+{
+  date: string;
+  timeStart: string;
+  timeEnd: string;
+  comment: string;
+  countFact: number;
+  countPlan: number;
+}
+
+export interface IOutsourcingApplicationsTableContentApi {
+      shop: IValue;
+      direction: IValue;
+      typeWork: IValue;
+      outsourcingApplication: IOutsourcingApplications[];
+}
+
+
+export interface IOutsourcingEmployeesTableRow{
+  employee: string;
+  employeeGuid: string;
+  city: string;
+  cityGuid: string;
+  date: string;
+}
+
+export interface IOutsourcingEmployeesResponse{
+  tableContent: IOutsourcingEmployeesTableRow[]
+  city: string[]
+
+}
+
+export interface IOutsourcingEmployeesApiResponse extends ICommonResponse{
+
+  data: IOutsourcingEmployeesTableRow[]
+}
+
+export interface IOutsourcingEmployeesRequest {
+  supplierCode: string;
+  stores: string;
+}
+
+
+export interface IOutsourcingEmployeeAddRequest extends IOutsourcingEmployeesRequest {
+  name: string;
+  date: string;
+  cityGuid: string;
+}
+
+export interface IExcelUploadOutsourcingEmployeesRequest extends IOutsourcingEmployeesRequest  {
+  data: string;
+  // extension: string
+};

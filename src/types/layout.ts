@@ -11,7 +11,8 @@ export enum MenuKeys {
     SupplierUndersupply = 'supplier-undersupply',
     ScheduleDelivery = 'schedule-delivery',
     Invoice = 'supplier-invoice',
-    PriceChange = 'supplier-price'
+    PriceChange = 'supplier-price',
+    Outsourcing = 'supplier-outsourcing'
 }
 
 export interface IMenuItem {
@@ -19,6 +20,7 @@ export interface IMenuItem {
     link: string
     title: string
     icon: any
+    itAntIcon: boolean
 }
 export interface IMenu {
     menuItems: IMenuItem[]

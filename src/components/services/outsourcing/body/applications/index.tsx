@@ -1,0 +1,74 @@
+import "./styles.css";
+import { Table } from "antd";
+import { IOutsourcingApplicationsComponentProps } from "types";
+import { filterList, filterSearch, getColumnSearchProps } from "modules/utils";
+import { IOutsourcingApplicationsTableRow } from "api/outsourcing/types";
+
+export const OutsourcingApplicationsComponent: React.FC<
+  IOutsourcingApplicationsComponentProps
+> = (props) => {
+  function getColumns() {
+    const commonColumns = [
+      {
+        title: "Магазины",
+        dataIndex: "shop",
+        align: "left",
+        fixed: "left",
+        //@ts-ignore
+        sorter: (a, b) => a.shop.localeCompare(b.shop),
+        filters: filterList(props.filterListShop),
+        filterSearch: (input: any, record: any) => filterSearch(input, record),
+        onFilter: (value: string, record: IOutsourcingApplicationsTableRow) =>
+          record.shop === value,
+      },
+      {
+        title: "Направление",
+        dataIndex: "direction",
+        align: "left",
+        fixed: "left",
+        //@ts-ignore
+        sorter: (a, b) => a.direction.localeCompare(b.direction),
+        filters: filterList(props.filterListDirection),
+        filterSearch: (input: any, record: any) => filterSearch(input, record),
+        onFilter: (value: string, record: IOutsourcingApplicationsTableRow) =>
+          record.direction === value,
+      },
+      {
+        title: "Вид работы",
+        dataIndex: "typeWork",
+        align: "left",
+        fixed: "left",
+        //@ts-ignore
+        sorter: (a, b) => a.typeWork.localeCompare(b.typeWork),
+        filters: filterList(props.filterListTypeWork),
+        filterSearch: (input: any, record: any) => filterSearch(input, record),
+        onFilter: (value: string, record: IOutsourcingApplicationsTableRow) =>
+          record.typeWork === value,
+      },
+      ...props.columnsAdd,
+    ];
+
+    return commonColumns;
+  }
+
+  const columns = getColumns();
+
+  return (
+    <Table
+      className="outsourcing-table"
+      id="outsourcing-table"
+      loading={props.loading}
+      columns={columns}
+      dataSource={props.tableContent}
+      bordered
+      pagination={false}
+      size={"small"}
+      scroll={{ x: "max-content" }}
+      rowClassName={(record, index) =>
+        "outsourcing-tr " +
+        (index % 2 === 0 ? "table-row-light" : "table-row-dark")
+      }
+      sticky={true}
+    />
+  );
+};

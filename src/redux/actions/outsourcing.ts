@@ -1,0 +1,54 @@
+import { InferActionsTypes } from "redux/store";
+import { IPeriodOutsourcing } from "types";
+
+export enum OUTSOURCING_ACTIONS {
+  SET_PERIOD = "LKP/SCHEDULE_DELIVERY/SET_PERIOD",
+  LOADING = "LKP/SCHEDULE_DELIVERY/LOADING",
+  SET_RELOAD_TABLE_APPLICATIONS = "LKP/SCHEDULE_DELIVERY/SET_RELOAD_TABLE_APPLICATIONS",
+  SET_RELOAD_TABLE_EMPLOYEES = "LKP/SCHEDULE_DELIVERY/SET_RELOAD_TABLE_EMPLOYEES",
+  SET_RELOAD_TABLE_PRETENSIONS = "LKP/SCHEDULE_DELIVERY/SET_RELOAD_TABLE_PRETENSIONS",
+  SET_RELOAD_ALL_TABLES = "LKP/SCHEDULE_DELIVERY/SET_RELOAD_ALL_TABLES",
+  SET_VIEW_ADD_EMPLOYEE = "LKP/SCHEDULE_DELIVERY/SET_VIEW_ADD_EMPLOYEE",
+}
+
+export const outsourcingActions = {
+  setPeriod: (payload: IPeriodOutsourcing) =>
+    ({
+      type: OUTSOURCING_ACTIONS.SET_PERIOD,
+      payload,
+    } as const),
+  loading: (payload: boolean) =>
+    ({
+      type: OUTSOURCING_ACTIONS.LOADING,
+      payload,
+    } as const),
+  setReloadApplications: (payload: boolean) =>
+    ({
+      type: OUTSOURCING_ACTIONS.SET_RELOAD_TABLE_APPLICATIONS,
+      payload,
+    } as const),
+  setReloadEmployees: (payload: boolean) =>
+    ({
+      type: OUTSOURCING_ACTIONS.SET_RELOAD_TABLE_EMPLOYEES,
+      payload,
+    } as const),
+  setReloadPretensions: (payload: boolean) =>
+    ({
+      type: OUTSOURCING_ACTIONS.SET_RELOAD_TABLE_PRETENSIONS,
+      payload,
+    } as const),
+  setReloadAllTables: (payload: boolean) =>
+    ({
+      type: OUTSOURCING_ACTIONS.SET_RELOAD_ALL_TABLES,
+      payload,
+    } as const),
+  setViewAddEmployee: (payload: boolean) =>
+    ({
+      type: OUTSOURCING_ACTIONS.SET_VIEW_ADD_EMPLOYEE,
+      payload,
+    } as const),
+};
+
+export type OutsourcingActionsType = InferActionsTypes<
+  typeof outsourcingActions
+>;

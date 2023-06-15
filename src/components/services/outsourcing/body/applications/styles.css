@@ -1,0 +1,23 @@
+.outsourcing-td {
+    height: 100%;
+    width: 100%;
+    background-color: #75914b;
+    color: #ffffff;
+}
+
+.outsourcing-table tbody .outsourcing-datetd{    
+    padding: 0 !important;
+}
+.outsourcing-table tbody .outsourcing-tr td{    
+    height: 24px;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+.outsourcing-table th.outsourcing-datetd{    
+    font-size: 12px !important;
+}
+
+.outsourcing-table thead th.head-dt, .outsourcing-table thead th.outsourcing-datetd{    
+    padding: 0 !important;
+}

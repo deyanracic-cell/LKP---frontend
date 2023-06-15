@@ -248,6 +248,7 @@ function* GetInstructions(action: CommonActionsType) {
         penaltyregistry: findPath(listInstruction, Services.penaltyregistry),
         undersupplyReport: findPath(listInstruction, Services.undersupplyReport),
         priceChange: findPath(listInstruction, Services.priceChange),
+        outsourcing: findPath(listInstruction, Services.outsourcing),
     }
     yield put(commonActions.loadInstructions(obginstructionStore as IInstruction))
 }

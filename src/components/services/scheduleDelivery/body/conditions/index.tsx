@@ -6,18 +6,13 @@ import {
   ITableScheduleConditionsFormProps,
   IScheduleDeliveryDays,
 } from "types";
-import { filterSearch } from "modules/utils";
+import { filterList, filterSearch } from "modules/utils";
 import { RightOutlined, LeftOutlined } from "@ant-design/icons";
 import { IScheduleTableConditionsContent } from "api/scheduleDelivery/types";
 
 export const TableScheduleConditions: React.FC<
   ITableScheduleConditionsFormProps
 > = (props) => {
-  const filterList = (arrayValues: string[] | null) => {
-    return !props.loading && arrayValues
-      ? arrayValues.map((t: string) => ({ text: t, value: t }))
-      : [{ text: <Spin size="small" spinning={true}></Spin> }];
-  };
   function getColumns() {
     const commonColumns = [];
     if (!props.isPreview) {
@@ -49,7 +44,7 @@ export const TableScheduleConditions: React.FC<
           filteredValue:
             props.tableConditionsFiltersValue &&
             props.tableConditionsFiltersValue.format,
-          filters: filterList(props.tableConditionsFilters.format),
+          filters: filterList(props.tableConditionsFilters.format,props.loading),
           filterSearch: (input: any, record: any) =>
             filterSearch(input, record),
           // onFilter: (value: string, record: IScheduleTableConditionsContent) =>
@@ -73,7 +68,7 @@ export const TableScheduleConditions: React.FC<
           filteredValue:
             props.tableConditionsFiltersValue &&
             props.tableConditionsFiltersValue.region,
-          filters: filterList(props.tableConditionsFilters.region),
+          filters: filterList(props.tableConditionsFilters.region,props.loading),
           filterSearch: (input: any, record: any) =>
             filterSearch(input, record),
           // onFilter: (value: string, record: IScheduleTableConditionsContent) =>
@@ -94,7 +89,7 @@ export const TableScheduleConditions: React.FC<
               </Space>
             );
           },
-          filters: filterList(props.tableConditionsFilters.city),
+          filters: filterList(props.tableConditionsFilters.city,props.loading),
           filteredValue:
             props.tableConditionsFiltersValue &&
             props.tableConditionsFiltersValue.city,
@@ -130,7 +125,7 @@ export const TableScheduleConditions: React.FC<
               </Space>
             );
           },
-          filters: filterList(props.tableConditionsFilters.store),
+          filters: filterList(props.tableConditionsFilters.store,props.loading),
           filteredValue:
             props.tableConditionsFiltersValue &&
             props.tableConditionsFiltersValue.store,
@@ -159,7 +154,7 @@ export const TableScheduleConditions: React.FC<
             </Space>
           );
         },
-        filters: filterList(props.tableConditionsFilters.waresGroup),
+        filters: filterList(props.tableConditionsFilters.waresGroup,props.loading),
         filteredValue:
           props.tableConditionsFiltersValue &&
           props.tableConditionsFiltersValue.waresGroup,
@@ -194,7 +189,7 @@ export const TableScheduleConditions: React.FC<
             </Space>
           );
         },
-        filters: filterList(props.tableConditionsFilters.producer),
+        filters: filterList(props.tableConditionsFilters.producer,props.loading),
         filteredValue:
           props.tableConditionsFiltersValue &&
           props.tableConditionsFiltersValue.producer,
@@ -211,7 +206,7 @@ export const TableScheduleConditions: React.FC<
           a: IScheduleTableConditionsContent,
           b: IScheduleTableConditionsContent
         ) => a.sendingValue.localeCompare(b.sendingValue),
-        filters: filterList(props.tableConditionsFilters.sending),
+        filters: filterList(props.tableConditionsFilters.sending,props.loading),
         filteredValue:
           props.tableConditionsFiltersValue &&
           props.tableConditionsFiltersValue.sending,

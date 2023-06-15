@@ -1,14 +1,38 @@
-import { Modal, Button, Tooltip, Select, Form } from "antd";
+import {
+  Modal,
+  Button,
+  Tooltip,
+  Select,
+  Form,
+  FormInstance,
+  DatePicker,
+} from "antd";
 import { ReactComponent as ButtonOkIcon } from "icons/button_ok.svg";
 import "./style.css";
-import { IParamsScheduleDeliveryFormProps } from "types";
+import { ICommon, IPeriod } from "types";
 import { inputContainOption } from "modules/antd/utils";
+import locale from "antd/es/date-picker/locale/ru_RU";
 
 const { Option } = Select;
 
-export const ParamsScheduleDeliveryForm: React.FC<
-  IParamsScheduleDeliveryFormProps
-> = (props) => {
+interface Props {
+  form: FormInstance<any>;
+  parametersVisible: boolean;
+  periodVisible: boolean;
+  setParametersVisible: (visible: boolean) => void;
+  applyParameters: () => void;
+  setDefaultParameters: () => void;
+  period: IPeriod;
+  datePickerOnChangeHandler: (date: any, dateString: string[]) => void;
+  stateCommon: ICommon;
+  formatsParamsValue: any;
+  setFormatsParamsValue: (value: any) => void;
+  citiesParamsValue: any;
+  setCitiesParamsValue: (value: any) => void;
+  setCheckStoresValue: (value: any) => void;
+}
+
+export const ModalParamsShopsComponent: React.FC<Props> = (props) => {
   return (
     <Modal
       forceRender
@@ -53,16 +77,20 @@ export const ParamsScheduleDeliveryForm: React.FC<
             : props.stateCommon.availableCities.map((param) => param.id),
         }}
       >
-        {/* <Form.Item name="period" label="Период">
-                    <DatePicker.RangePicker
-                        className="range-picker"
-                        format="DD.MM.YYYY"
-                        locale={locale}
-                        // @ts-ignore
-                        getPopupContainer={(trigger) => trigger.parentElement}
-                        onChange={props.datePickerOnChangeHandler}
-                    />
-                </Form.Item> */}
+        {props.periodVisible ? (
+          <Form.Item name="period" label="Период">
+            <DatePicker.RangePicker
+              className="range-picker"
+              format="DD.MM.YYYY"
+              locale={locale}
+              // @ts-ignore
+              getPopupContainer={(trigger) => trigger.parentElement}
+              onChange={props.datePickerOnChangeHandler}
+            />
+          </Form.Item>
+        ) : (
+          ""
+        )}
         <Form.Item
           name="formats"
           label="Форматы"

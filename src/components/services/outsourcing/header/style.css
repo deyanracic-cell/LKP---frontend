@@ -1,0 +1,23 @@
+.button-active {
+    border-color: var(--COLOR_GREEN_BUTTON) !important;
+}
+#outsourcing-content .outsourcing-page-header{
+    padding:  0 !important;
+}
+#outsourcing-content .div-table {
+    height: 100%;
+} 
+#outsourcing-content .ant-tabs-nav{
+    margin-bottom: 0 !important;
+    padding-bottom: 16px;
+}
+#outsourcing-content .ant-table-small td{
+    padding-top: 2px;
+    padding-bottom: 2px;
+}
+.height-without-tab-div{
+    max-height: var(--CONTENT_WITHOUT_HEAD_AND_TABS_HEIGHT);
+    height: var(--CONTENT_WITHOUT_HEAD_AND_TABS_HEIGHT);
+    overflow-y: auto;
+
+}

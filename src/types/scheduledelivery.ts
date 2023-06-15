@@ -80,21 +80,21 @@ export interface ITabsScheduleDeliveryContainerProps {
   setVisibleModalCancel: (i: boolean) => void;
 }
 
-export interface IParamsScheduleDeliveryFormProps {
-  form: FormInstance<any>;
-  parametersVisible: boolean;
-  setParametersVisible: (visible: boolean) => void;
-  applyParameters: () => void;
-  setDefaultParameters: () => void;
-  period: IPeriodSchedule;
-  datePickerOnChangeHandler: (date: any, dateString: string[]) => void;
-  stateCommon: ICommon;
-  formatsParamsValue: any;
-  setFormatsParamsValue: (value: any) => void;
-  citiesParamsValue: any;
-  setCitiesParamsValue: (value: any) => void;
-  setCheckStoresValue: (value: any) => void;
-}
+// export interface IParamsScheduleDeliveryFormProps {
+//   form: FormInstance<any>;
+//   parametersVisible: boolean;
+//   setParametersVisible: (visible: boolean) => void;
+//   applyParameters: () => void;
+//   setDefaultParameters: () => void;
+//   period: IPeriodSchedule;
+//   datePickerOnChangeHandler: (date: any, dateString: string[]) => void;
+//   stateCommon: ICommon;
+//   formatsParamsValue: any;
+//   setFormatsParamsValue: (value: any) => void;
+//   citiesParamsValue: any;
+//   setCitiesParamsValue: (value: any) => void;
+//   setCheckStoresValue: (value: any) => void;
+// }
 
 export interface ISettingsScheduleDeliveryFormProps {
   form: FormInstance<any>;

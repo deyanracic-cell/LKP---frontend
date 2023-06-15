@@ -1,0 +1,99 @@
+import { Fragment, useEffect, useState } from "react";
+import { Col, Row, Tabs } from "antd";
+import { IOutsourcingApplicationsContainerProps } from "types";
+import { useSelector } from "react-redux";
+import { IRootState } from "redux/reducers/state";
+import { useAppDispatch } from "redux/store";
+import { outsourcingApi } from "api/outsourcing/api";
+import { getWeekDay } from "modules/weeksday";
+import { IOutsourcingApplications, IOutsourcingApplicationsTableRow } from "api/outsourcing/types";
+import { OutsourcingApplicationsComponent } from "components/services/outsourcing/body/applications";
+import { outsourcingActions } from "redux/actions";
+import moment from "moment";
+
+export const OutsourcingApplicationsContainer: React.FC<
+  IOutsourcingApplicationsContainerProps
+> = (props) => {
+  const dispatch = useAppDispatch();
+  const stateOutsourcing = useSelector(
+    (state: IRootState) => state.outsourcing
+  );
+  const stateCommon = useSelector((state: IRootState) => state.common);
+  const currentSupplier = useSelector(
+    (state: IRootState) => state.user.currentSupplier
+  );
+  const [columnsAdd, setColumnsAdd] = useState([]);
+
+  const {
+    data: dataApi,
+    refetch: refreshTableApplications,
+    isFetching: loadingApplications,
+  } = outsourcingApi.endpoints.getOtsourcingApplications.useQuery({
+    supplierCode: currentSupplier.id,
+    dateFrom: stateOutsourcing.period.startDate.moment.format("DD.MM.YYYY"),
+    dateTo: stateOutsourcing.period.endDate.moment.format("DD.MM.YYYY"),
+    stores:
+      stateCommon.checkStores.length !== stateCommon.availableStores.length
+        ? stateCommon.checkStores.map((param) => param.id).join(",")
+        : "None",
+  });
+
+  useEffect(() => {
+    if (stateOutsourcing.reloadApplications) {
+      refreshTableApplications();
+      dispatch(outsourcingActions.setReloadApplications(false));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stateOutsourcing.reloadApplications]);
+
+  const getColumnsAdd = () => {
+    const columns: any = [];
+    let day1 = stateOutsourcing.period.startDate.moment.clone();
+    let day2 = stateOutsourcing.period.endDate.moment.clone();
+
+    while (day1 <= day2) {
+      columns.push({
+        title: day1.format("DD.MM"),
+        className: "head-dt",
+        align: "center",
+        children: [
+          {
+            title: getWeekDay(day1.isoWeekday())?.toUpperCase(),
+            dataIndex: day1.format("YYYY-MM-DD"),
+            align: "center",
+            className: "outsourcing-datetd",
+            width: 55,
+            render: (row: IOutsourcingApplications) => {
+              if (row) {
+                return <Row gutter={[0,0]} justify={'center'} className="outsourcing-td">
+                  <Col span={24}>{row.countFact}/{row.countPlan}</Col>
+                  <Col span={24}>{moment(row.timeStart, "HH:mm:ss").format("HH")}-{moment(row.timeEnd, "HH:mm:ss").format("HH")}</Col>
+                </Row>;
+              }
+            },
+          },
+        ],
+        // responsive: ['xs'],
+      });
+      day1.add(1, "day");
+    }
+    //@ts-ignore
+    setColumnsAdd(columns);
+  };
+
+  useEffect(() => {
+    getColumnsAdd();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [dataApi]);
+
+  return (
+    <OutsourcingApplicationsComponent
+      tableContent={dataApi ? dataApi.tableContent : []}
+      columnsAdd={columnsAdd}
+      loading={loadingApplications}
+      filterListDirection={dataApi ? dataApi.direction : []}
+      filterListTypeWork={dataApi ? dataApi.typeWork : []}
+      filterListShop={dataApi ? dataApi.shop : []}
+    />
+  );
+};

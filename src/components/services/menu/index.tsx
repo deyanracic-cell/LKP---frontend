@@ -1,7 +1,7 @@
 import React from "react";
 import { Menu } from "antd";
 import { NavLink } from "react-router-dom";
-import { IMenu } from "types";
+import { IMenu, MenuKeys } from "types";
 import "./styles.css";
 
 export const ServicesMenu: React.FC<IMenu> = (props: IMenu) => {
@@ -15,7 +15,7 @@ export const ServicesMenu: React.FC<IMenu> = (props: IMenu) => {
         selectedKeys={[props.selectedKeys]}
         mode="inline"
         theme="light"
-        items={menuItems.map(({ key, link, title, icon }) => ({
+        items={menuItems.map(({ key, link, title, icon, itAntIcon }) => ({
           label: (
             <NavLink
               to={link}
@@ -31,7 +31,7 @@ export const ServicesMenu: React.FC<IMenu> = (props: IMenu) => {
           ),
           key: key,
           icon: React.createElement(icon, {
-            className: ["main", "schedule-delivery"].includes(key)
+            className: itAntIcon
               ? "iconMenu iconMenuAnt"
               : "iconMenu",
           }),
