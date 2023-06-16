@@ -3,12 +3,13 @@ import PageHeaderScheduleDeliveryContainer from "containers/services/scheduleDel
 import { IRootState } from "redux/reducers/state";
 import "./styles.css";
 import { useSelector } from "react-redux";
-import ParamsScheduleDeliveryContainer from "containers/services/scheduleDelivery/params";
 import { commonActions, scheduleDeliveryActions } from "redux/actions";
 import { TabsScheduleDeliveryContainer } from "containers/services/scheduleDelivery/body";
 import { Spin } from "antd";
 import { SettingsScheduleDeliveryContainer } from "./settings";
 import { useAppDispatch } from "redux/store";
+import { ModalParamsShopsContainer } from "containers/main/modalParamsShop";
+import { IPeriod } from "types";
 
 export const ScheduleDeliveryContainer: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -16,6 +17,9 @@ export const ScheduleDeliveryContainer: React.FC = () => {
   const [settingsVisible, setSettingsVisible] = useState(false);
   const stateScheduleLoading = useSelector(
     (state: IRootState) => state.schedule.loading
+  );
+  const stateSchedulePeriod = useSelector(
+    (state: IRootState) => state.schedule.period
   );
 
   const [formatsParamsValue, setFormatsParamsValue] = useState(false);
@@ -27,15 +31,15 @@ export const ScheduleDeliveryContainer: React.FC = () => {
     dispatch(scheduleDeliveryActions.setReloadAllTables(true));
   };
 
-  useEffect(() => {
-    dispatch(
-      commonActions.getFilterStores({
-        formats: formatsParamsValue,
-        cities: citiesParamsValue,
-      })
-    );
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [formatsParamsValue, citiesParamsValue, dispatch]);
+  // useEffect(() => {
+  //   dispatch(
+  //     commonActions.getFilterStores({
+  //       formats: formatsParamsValue,
+  //       cities: citiesParamsValue,
+  //     })
+  //   );
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [formatsParamsValue, citiesParamsValue, dispatch]);
 
   const [title, setTitle] = useState("");
   const [needSetDefaultParams, setNeedSetDefaultParams] = useState(false);
@@ -56,6 +60,11 @@ export const ScheduleDeliveryContainer: React.FC = () => {
     }
   };
 
+  const applyParameters = (period: IPeriod) => {
+    dispatch(scheduleDeliveryActions.setPeriod(period));
+    dispatch(scheduleDeliveryActions.setReloadAllTables(true));
+  };
+
   return (
     <div id="div-common" className="div-table">
       <Spin size="large" spinning={stateScheduleLoading}>
@@ -66,13 +75,16 @@ export const ScheduleDeliveryContainer: React.FC = () => {
           activeTab={activeTab}
           handleClickAddConditions={handleClickAddConditions}
         />
-        <ParamsScheduleDeliveryContainer
+        <ModalParamsShopsContainer
           parametersVisible={parametersVisible}
           setParametersVisible={setParametersVisible}
           formatsParamsValue={formatsParamsValue}
           setFormatsParamsValue={setFormatsParamsValue}
           citiesParamsValue={citiesParamsValue}
           setCitiesParamsValue={setCitiesParamsValue}
+          period={stateSchedulePeriod}
+          applyParameters={applyParameters}
+          periodVisible={false}
         />
         <SettingsScheduleDeliveryContainer
           settingsVisible={settingsVisible}
