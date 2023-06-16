@@ -1,9 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { useSelector } from "react-redux";
-import {
-  IAvailableStores,
-  IPeriod,
-} from "types";
+import { IAvailableStores, IPeriod } from "types";
 import { commonActions } from "redux/actions";
 import { openNotification } from "modules/common";
 import { Form } from "antd";
@@ -19,13 +16,12 @@ interface Props {
   citiesParamsValue: any;
   setCitiesParamsValue: (value: any) => void;
   period: IPeriod;
-  applyParameters: ( period:IPeriod ) => void;
+  applyParameters: (period: IPeriod) => void;
   periodVisible: boolean;
 }
 export const ModalParamsShopsContainer: React.FC<Props> = (props) => {
   const dispatch = useAppDispatch();
   const stateCommon = useSelector((state: IRootState) => state.common);
-  // const period = useSelector((state: IRootState) => state.schedule.period);
 
   const [newStartDate, setNewStartDate] = useState(props.period.startDate);
   const [newEndDate, setNewEndDate] = useState(props.period.endDate);
@@ -73,14 +69,7 @@ export const ModalParamsShopsContainer: React.FC<Props> = (props) => {
       return;
     }
     dispatch(commonActions.loadCheckStores(tableContent));
-    // dispatch(
-    //   scheduleDeliveryActions.setPeriod({
-    //     startDate: newStartDate,
-    //     endDate: newEndDate,
-    //   } as IPeriodSchedule)
-    // );
     props.setParametersVisible(false);
-    // dispatch(scheduleDeliveryActions.setReloadAllTables(true));
     props.applyParameters({
       startDate: newStartDate,
       endDate: newEndDate,
@@ -134,5 +123,3 @@ export const ModalParamsShopsContainer: React.FC<Props> = (props) => {
     />
   );
 };
-
-// export default ParamsScheduleDeliveryContainer;

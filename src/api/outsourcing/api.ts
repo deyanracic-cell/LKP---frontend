@@ -11,9 +11,15 @@ import {
   IOutsourcingEmployeeAddRequest,
   IOutsourcingEmployeesApiResponse,
   IExcelUploadOutsourcingEmployeesRequest,
+  IOutsourcingEmployeeDeleteRequest,
 } from "./types";
-import { getTableApplicationsContent, getTableEmployeesContent, updateEmployees } from "./util";
+import {
+  getTableApplicationsContent,
+  getTableEmployeesContent,
+  updateEmployees,
+} from "./util";
 import { current } from "@reduxjs/toolkit";
+import { ICommonResponse } from "api/types";
 
 export const outsourcingApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
@@ -40,7 +46,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
       },
     }),
     addOtsourcingEmployee: builder.mutation<
-    IOutsourcingEmployeesResponse,
+      IOutsourcingEmployeesResponse,
       IOutsourcingEmployeeAddRequest
     >({
       query: (body) => {
@@ -60,20 +66,24 @@ export const outsourcingApi = apiSlice.injectEndpoints({
       async onQueryStarted(params, { dispatch, queryFulfilled }) {
         try {
           const response = await queryFulfilled;
-          updateEmployees(params.supplierCode, params.stores, response.data, dispatch)
-        } catch {
-        }
+          updateEmployees(
+            params.supplierCode,
+            params.stores,
+            response.data,
+            dispatch
+          );
+        } catch {}
       },
     }),
     postFileEmployees: builder.mutation<
-    IOutsourcingEmployeesResponse,
-    IExcelUploadOutsourcingEmployeesRequest
+      IOutsourcingEmployeesResponse,
+      IExcelUploadOutsourcingEmployeesRequest
     >({
       query: (body) => {
         return {
           url: `/outsourcing/employees/excel/${body.supplierCode}`,
           method: "POST",
-          body: {data: body.data},
+          body: { data: body.data },
         };
       },
       transformResponse: (response: IOutsourcingEmployeesApiResponse) => {
@@ -82,9 +92,43 @@ export const outsourcingApi = apiSlice.injectEndpoints({
       async onQueryStarted(params, { dispatch, queryFulfilled }) {
         try {
           const response = await queryFulfilled;
-          updateEmployees(params.supplierCode, params.stores, response.data, dispatch)
-        } catch {
-        }
+          updateEmployees(
+            params.supplierCode,
+            params.stores,
+            response.data,
+            dispatch
+          );
+        } catch {}
+      },
+    }),
+    deleteOtsourcingEmployee: builder.mutation<
+      ICommonResponse,
+      IOutsourcingEmployeeDeleteRequest
+    >({
+      query: (body) => {
+        return {
+          url: `/outsourcing/employees/${body.supplierCode}/${body.employeeGuid}`,
+          method: "DELETE",
+        };
+      },
+      // transformResponse: (response: IOutsourcingEmployeesApiResponse) => {
+      //   return getTableEmployeesContent(response);
+      // },
+      async onQueryStarted(params, { dispatch, queryFulfilled }) {
+        try {
+          const response = await queryFulfilled;
+          dispatch(
+            outsourcingApi.util.updateQueryData(
+              "getOtsourcingEmployees",
+              { supplierCode: params.supplierCode, stores: params.stores },
+              (draft) => {
+                draft.tableContent = draft.tableContent.filter(
+                  (i) => i.employeeGuid !== params.employeeGuid
+                );
+              }
+            )
+          );
+        } catch {}
       },
     }),
   }),

@@ -69,6 +69,7 @@ export interface IOutsourcingEmployeesComponentProps {
   tableContent: IOutsourcingEmployeesTableRow[];
   loading: boolean;
   filterListCity: string[]
+  deleteEmployee: (record: IOutsourcingEmployeesTableRow) => void;
 }
 
 

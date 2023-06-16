@@ -7,6 +7,7 @@ import {
   IOutsourcingEmployeesTableRow,
 } from "./types";
 import { outsourcingApi } from "./api";
+import scrollIntoView from "scroll-into-view";
 
 export const getTableApplicationsContent = (response: {
   data: IOutsourcingApplicationsTableContentApi[];
@@ -57,8 +58,7 @@ export const getTableEmployeesContent = (response: {
     if (!city.includes(element.city)) {
       city.push(element.city);
     }
-    // const t = moment(element.date, moment.ISO_8601)
-    element.date = moment(element.date, "YYYY-MM-DD").format("DD.MM.YYYY");
+    element.date = moment(element.date, moment.ISO_8601).format("DD.MM.YYYY");
   });
   const data: IOutsourcingEmployeesResponse = {
     tableContent: response.data,
@@ -79,18 +79,12 @@ export const updateEmployees = async (
       { supplierCode: supplierCode, stores: stores },
       (draft) => {
         if (data.tableContent.length) {
-          // console.log(current(draft))
-          // draft.tableContent = draft.tableContent.concat(newData);
           draft.tableContent = draft.tableContent.concat(data.tableContent);
           draft.city = [...new Set([...draft.city, ...data.city])]
-          // if (!draft.city.includes(newData.city)) {
-          //   draft.city.push(newData.city);
-          // }
-          // console.log(current(draft))
-          //@ts-ignore
+          // @ts-ignore
           scrollIntoView(document.getElementById("employees-table"), {
             align: {
-              top: 0.5,
+              top: 1,
             },
           });
         }

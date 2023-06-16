@@ -1,24 +1,11 @@
-import {
-  Button,
-  Dropdown,
-  Menu,
-  PageHeader,
-  Space,
-  Tooltip,
-  Upload,
-} from "antd";
+import { Button, PageHeader, Space, Tooltip, Upload } from "antd";
 import "./style.css";
 import { ReactComponent as FilterIcon } from "icons/filter.svg";
 import { ReactComponent as RefreshIcon } from "icons/refresh.svg";
 import { IPageHeaderOutsourcingComponentProps } from "types";
 import { ReactComponent as ExcelIcon } from "icons/excel.svg";
 import { ReactComponent as ManualIcon } from "icons/manual.svg";
-import {
-  SettingOutlined,
-  MinusOutlined,
-  PlusOutlined,
-  PlusCircleOutlined,
-} from "@ant-design/icons";
+import { PlusCircleOutlined } from "@ant-design/icons";
 import {
   excelMimeTypes,
   beforeUploadExcel,

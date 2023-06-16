@@ -1,12 +1,12 @@
-import { Fragment, useEffect, useState } from "react";
-import { Col, Row, Tabs } from "antd";
+import { useEffect, useState } from "react";
+import { Col, Row } from "antd";
 import { IOutsourcingApplicationsContainerProps } from "types";
 import { useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
 import { useAppDispatch } from "redux/store";
 import { outsourcingApi } from "api/outsourcing/api";
 import { getWeekDay } from "modules/weeksday";
-import { IOutsourcingApplications, IOutsourcingApplicationsTableRow } from "api/outsourcing/types";
+import { IOutsourcingApplications } from "api/outsourcing/types";
 import { OutsourcingApplicationsComponent } from "components/services/outsourcing/body/applications";
 import { outsourcingActions } from "redux/actions";
 import moment from "moment";
@@ -65,15 +65,25 @@ export const OutsourcingApplicationsContainer: React.FC<
             width: 55,
             render: (row: IOutsourcingApplications) => {
               if (row) {
-                return <Row gutter={[0,0]} justify={'center'} className="outsourcing-td">
-                  <Col span={24}>{row.countFact}/{row.countPlan}</Col>
-                  <Col span={24}>{moment(row.timeStart, "HH:mm:ss").format("HH")}-{moment(row.timeEnd, "HH:mm:ss").format("HH")}</Col>
-                </Row>;
+                return (
+                  <Row
+                    gutter={[0, 0]}
+                    justify={"center"}
+                    className="outsourcing-td"
+                  >
+                    <Col span={24}>
+                      {row.countFact}/{row.countPlan}
+                    </Col>
+                    <Col span={24}>
+                      {moment(row.timeStart, "HH:mm:ss").format("HH")}-
+                      {moment(row.timeEnd, "HH:mm:ss").format("HH")}
+                    </Col>
+                  </Row>
+                );
               }
             },
           },
         ],
-        // responsive: ['xs'],
       });
       day1.add(1, "day");
     }

@@ -93,3 +93,8 @@ export interface IExcelUploadOutsourcingEmployeesRequest extends IOutsourcingEmp
   data: string;
   // extension: string
 };
+
+
+export interface IOutsourcingEmployeeDeleteRequest extends IOutsourcingEmployeesRequest {
+  employeeGuid: string;
+}

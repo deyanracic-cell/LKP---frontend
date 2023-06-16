@@ -22,8 +22,6 @@ export const PageHeaderOutsourcingContainer: React.FC<
     (state: IRootState) => state.user.currentSupplier
   );
   const stateCommon = useSelector((state: IRootState) => state.common);
-  // const period = useSelector((state: IRootState) => state.outsourcing.period);
-  // const stateUser = useSelector((state: IRootState) => state.user);
   function handleClickAddEmployee() {
     dispatch(outsourcingActions.setViewAddEmployee(true));
   }
@@ -38,21 +36,23 @@ export const PageHeaderOutsourcingContainer: React.FC<
         if (typeof fileBase64 !== "string") return;
         const k = "base64,";
         const i = fileBase64.indexOf(k);
-        // if (i === -1) return;
-        // const b = file.name.lastIndexOf(".");
 
         dispatch(outsourcingActions.loading(true));
         try {
           const data = await postFileEmployeesPerformFetch({
             supplierCode: currentSupplier.id,
-            // extension: file.name.slice(b + 1),
             data: fileBase64.slice(i + k.length),
             stores:
-              stateCommon.checkStores.length !== stateCommon.availableStores.length
+              stateCommon.checkStores.length !==
+              stateCommon.availableStores.length
                 ? stateCommon.checkStores.map((param) => param.id).join(",")
                 : "None",
           }).unwrap();
-          openNotification("success", "Готово", "Файл загружен. Добавлено "+data.tableContent.length + " сотрудников");
+          openNotification(
+            "success",
+            "Готово",
+            `Файл загружен. Добавлено ${data.tableContent.length} сотрудников`
+          );
         } finally {
           dispatch(outsourcingActions.loading(false));
         }
@@ -65,15 +65,12 @@ export const PageHeaderOutsourcingContainer: React.FC<
   return (
     <PageHeaderOutsourcingForm
       setParametersVisible={props.setParametersVisible}
-      // setSettingsVisible={props.setSettingsVisible}
       refreshTbls={props.refreshTbls}
       stateCommon={stateCommon}
-      // handleClickExcel={handleClickExcel}
       activeTab={props.activeTab}
       instruction={instruction}
       handleClickAddEmployee={handleClickAddEmployee}
       uploadFileEmployees={uploadFileEmployees}
-      // handleClickAddConditions={props.handleClickAddConditions}
     />
   );
 };

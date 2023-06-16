@@ -1,7 +1,7 @@
 import "./styles.css";
 import { Table } from "antd";
 import { IOutsourcingApplicationsComponentProps } from "types";
-import { filterList, filterSearch, getColumnSearchProps } from "modules/utils";
+import { filterList, filterSearch } from "modules/utils";
 import { IOutsourcingApplicationsTableRow } from "api/outsourcing/types";
 
 export const OutsourcingApplicationsComponent: React.FC<
@@ -14,8 +14,10 @@ export const OutsourcingApplicationsComponent: React.FC<
         dataIndex: "shop",
         align: "left",
         fixed: "left",
-        //@ts-ignore
-        sorter: (a, b) => a.shop.localeCompare(b.shop),
+        sorter: (
+          a: IOutsourcingApplicationsTableRow,
+          b: IOutsourcingApplicationsTableRow
+        ) => a.shop.localeCompare(b.shop),
         filters: filterList(props.filterListShop),
         filterSearch: (input: any, record: any) => filterSearch(input, record),
         onFilter: (value: string, record: IOutsourcingApplicationsTableRow) =>
@@ -26,8 +28,10 @@ export const OutsourcingApplicationsComponent: React.FC<
         dataIndex: "direction",
         align: "left",
         fixed: "left",
-        //@ts-ignore
-        sorter: (a, b) => a.direction.localeCompare(b.direction),
+        sorter: (
+          a: IOutsourcingApplicationsTableRow,
+          b: IOutsourcingApplicationsTableRow
+        ) => a.direction.localeCompare(b.direction),
         filters: filterList(props.filterListDirection),
         filterSearch: (input: any, record: any) => filterSearch(input, record),
         onFilter: (value: string, record: IOutsourcingApplicationsTableRow) =>
@@ -38,8 +42,10 @@ export const OutsourcingApplicationsComponent: React.FC<
         dataIndex: "typeWork",
         align: "left",
         fixed: "left",
-        //@ts-ignore
-        sorter: (a, b) => a.typeWork.localeCompare(b.typeWork),
+        sorter: (
+          a: IOutsourcingApplicationsTableRow,
+          b: IOutsourcingApplicationsTableRow
+        ) => a.typeWork.localeCompare(b.typeWork),
         filters: filterList(props.filterListTypeWork),
         filterSearch: (input: any, record: any) => filterSearch(input, record),
         onFilter: (value: string, record: IOutsourcingApplicationsTableRow) =>

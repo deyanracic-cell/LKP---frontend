@@ -1,10 +1,11 @@
-import { Table } from "antd";
-import { IOutsourcingApplicationsComponentProps, IOutsourcingEmployeesComponentProps } from "types";
+import { Button, Popconfirm, Table } from "antd";
+import { IOutsourcingEmployeesComponentProps } from "types";
 import { filterList, filterSearch, getColumnSearchProps } from "modules/utils";
-import { IOutsourcingApplicationsTableRow, IOutsourcingEmployeesTableRow } from "api/outsourcing/types";
+import { IOutsourcingEmployeesTableRow } from "api/outsourcing/types";
+import { DeleteOutlined } from "@ant-design/icons";
 
 export const OutsourcingEmployeesComponent: React.FC<
-IOutsourcingEmployeesComponentProps
+  IOutsourcingEmployeesComponentProps
 > = (props) => {
   function getColumns() {
     const commonColumns = [
@@ -13,15 +14,21 @@ IOutsourcingEmployeesComponentProps
         dataIndex: "employee",
         align: "left",
         fixed: "left",
-        sorter: (a:IOutsourcingEmployeesTableRow, b:IOutsourcingEmployeesTableRow) => a.employee.localeCompare(b.employee),
-        ...getColumnSearchProps('employee', "сотрудника")
+        sorter: (
+          a: IOutsourcingEmployeesTableRow,
+          b: IOutsourcingEmployeesTableRow
+        ) => a.employee.localeCompare(b.employee),
+        ...getColumnSearchProps("employee", "сотрудника"),
       },
       {
         title: "Город",
         dataIndex: "city",
         align: "left",
         fixed: "left",
-        sorter: (a:IOutsourcingEmployeesTableRow, b:IOutsourcingEmployeesTableRow) => a.city.localeCompare(b.city),
+        sorter: (
+          a: IOutsourcingEmployeesTableRow,
+          b: IOutsourcingEmployeesTableRow
+        ) => a.city.localeCompare(b.city),
         filters: filterList(props.filterListCity),
         filterSearch: (input: any, record: any) => filterSearch(input, record),
         onFilter: (value: string, record: IOutsourcingEmployeesTableRow) =>
@@ -32,8 +39,39 @@ IOutsourcingEmployeesComponentProps
         dataIndex: "date",
         align: "left",
         fixed: "left",
-        sorter: (a:IOutsourcingEmployeesTableRow, b:IOutsourcingEmployeesTableRow) => a.date.localeCompare(b.date),
-      }
+        sorter: (
+          a: IOutsourcingEmployeesTableRow,
+          b: IOutsourcingEmployeesTableRow
+        ) => a.date.localeCompare(b.date),
+      },
+      {
+        title: "",
+        dataIndex: "employeeGuid",
+        align: "center",
+        width: 60,
+        render: (
+          employeeGuid: string,
+          record: IOutsourcingEmployeesTableRow
+        ) => {
+          return (
+            <Popconfirm
+              title={`Деактивировать сотрудника ${record.employee}?`}
+              okText="Да"
+              cancelText="Отмена"
+              onConfirm={() => {
+                props.deleteEmployee(record);
+              }}
+            >
+              <Button
+                // size="small"
+                className="red"
+                icon={<DeleteOutlined />}
+                shape="circle"
+              />
+            </Popconfirm>
+          );
+        },
+      },
     ];
 
     return commonColumns;
@@ -52,12 +90,7 @@ IOutsourcingEmployeesComponentProps
       bordered
       pagination={false}
       size={"small"}
-      // scroll={{ x: "max-content" }}
-      rowKey={'employeeGuid'}
-      // rowClassName={(record, index) =>
-      //   "outsourcing-tr " +
-      //   (index % 2 === 0 ? "table-row-light" : "table-row-dark")
-      // }
+      rowKey={"employeeGuid"}
       sticky={true}
     />
   );

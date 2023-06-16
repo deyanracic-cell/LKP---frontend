@@ -1,21 +1,18 @@
 import {
   Modal,
   Button,
-  Tooltip,
   Select,
   Form,
-  FormInstance,
   DatePicker,
   Spin,
   Space,
   Input,
 } from "antd";
-import { ICommon, IOutsourcingEmployeeAddComponentProps, IPeriod } from "types";
-import { inputContainOption } from "modules/antd/utils";
+import { IOutsourcingEmployeeAddComponentProps } from "types";
 import locale from "antd/es/date-picker/locale/ru_RU";
-import TextArea from "antd/lib/input/TextArea";
 import { ReactComponent as ButtonOkWhiteIcon } from "icons/button_ok_white.svg";
 import { ReactComponent as ButtonCancelWhiteIcon } from "icons/button_cancel_white.svg";
+import moment, { Moment } from "moment";
 
 const { Option } = Select;
 
@@ -32,7 +29,7 @@ export const OutsourcingEmployeeAddComponent: React.FC<
       maskClosable={false}
       getContainer={false}
       forceRender
-      title={'Добавление сотрудника'}
+      title={"Добавление сотрудника"}
       open={props.visible}
       onCancel={props.close}
       footer={
@@ -68,7 +65,6 @@ export const OutsourcingEmployeeAddComponent: React.FC<
             name="name"
             label="Сотрудник"
             rules={[{ required: true, message: "" }]}
-            // style={{ marginBottom: 0 }}
           >
             <Input />
           </Form.Item>
@@ -99,15 +95,15 @@ export const OutsourcingEmployeeAddComponent: React.FC<
               ))}
             </Select>
           </Form.Item>
-          <Form.Item name="date" label="Применить график с">
+          <Form.Item name="date" label="Применить с">
             <DatePicker
               format="DD.MM.YYYY"
               size="small"
               style={{ width: "100%" }}
               locale={locale}
-              // disabledDate={(currentDate: Moment) => {
-              //   return disabledDate(currentDate, getFieldValue);
-              // }}
+              disabledDate={(currentDate: Moment) => {
+                return moment().isAfter(currentDate, "day");
+              }}
             />
           </Form.Item>
         </Spin>
