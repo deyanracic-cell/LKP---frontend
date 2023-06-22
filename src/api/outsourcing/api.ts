@@ -12,14 +12,26 @@ import {
   IOutsourcingEmployeesApiResponse,
   IExcelUploadOutsourcingEmployeesRequest,
   IOutsourcingEmployeeDeleteRequest,
+  IOutsourcingPretensionsRequest,
+  IOutsourcingPretensionsResponse,
+  IOutsourcingPretensionsTableApi,
+  IOutsourcingPretensionAddRequest,
+  IOutsourcingSelectionEmployeesRequest,
+  IOutsourcingSelectionEmployeesResponse,
+  IOutsourcingSelectionEmployeesApi,
+  IAttachmentPostRequest,
+  IAttachmentDeleteRequest,
 } from "./types";
 import {
   getTableApplicationsContent,
   getTableEmployeesContent,
+  getTablePretensionsContent,
+  getTableSelectionEmployeesContent,
   updateEmployees,
+  updatePretensions,
 } from "./util";
 import { current } from "@reduxjs/toolkit";
-import { ICommonResponse } from "api/types";
+import { IAttachmentsResponse, ICommonResponse, IIdResponse } from "api/types";
 
 export const outsourcingApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
@@ -125,6 +137,124 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                 draft.tableContent = draft.tableContent.filter(
                   (i) => i.employeeGuid !== params.employeeGuid
                 );
+              }
+            )
+          );
+        } catch {}
+      },
+    }),
+    getOtsourcingPretensions: builder.query<
+      IOutsourcingPretensionsResponse,
+      IOutsourcingPretensionsRequest
+    >({
+      query: (params) =>
+        `/outsourcing/pretensions/${params.supplierCode}/${params.dateFrom}/${params.dateTo}/${params.stores}`,
+      transformResponse: (response: {
+        data: IOutsourcingPretensionsTableApi[];
+      }) => {
+        return getTablePretensionsContent(response);
+      },
+    }),
+    addOtsourcingPretension: builder.mutation<
+      IOutsourcingPretensionsResponse,
+      IOutsourcingPretensionAddRequest
+    >({
+      query: (body) => {
+        return {
+          url: `/outsourcing/pretensions/${body.supplierCode}`,
+          method: "POST",
+          body: body.data,
+        };
+      },
+      transformResponse: (response: {
+        data: IOutsourcingPretensionsTableApi[];
+      }) => {
+        return getTablePretensionsContent(response);
+      },
+      async onQueryStarted(params, { dispatch, queryFulfilled }) {
+        try {
+          const response = await queryFulfilled;
+          updatePretensions(
+            params.supplierCode,
+            params.stores,
+            params.dateFrom,
+            params.dateTo,
+            response.data,
+            dispatch
+          );
+        } catch {}
+      },
+    }),
+    getSelectionEmployees: builder.query<
+      IOutsourcingSelectionEmployeesResponse,
+      IOutsourcingSelectionEmployeesRequest
+    >({
+      query: (params) =>
+        `/outsourcing/employees/work_time/${params.supplierCode}/${params.dateFrom}/${params.dateTo}/${params.store}`,
+      transformResponse: (response: {
+        data: IOutsourcingSelectionEmployeesApi[];
+      }) => {
+        return getTableSelectionEmployeesContent(response);
+      },
+    }),
+    getAttachments: builder.query<IAttachmentsResponse, string>({
+      query: (applicationId) =>
+        `/outsourcing/pretension/${applicationId}/attachments`,
+    }),
+    delAttachment: builder.mutation<IIdResponse, IAttachmentDeleteRequest>({
+      query: (params) => {
+        return {
+          url: `/outsourcing/pretension/${params.applicationId}/attachments/${params.fileId }`,
+          method: "DELETE",
+          // body: { id: params.fileId },
+        };
+      },
+      async onQueryStarted(params, { dispatch, queryFulfilled }) {
+        // `updateQueryData` requires the endpoint name and cache key arguments,
+        // so it knows which piece of cache state to update
+        try {
+          await queryFulfilled;
+          dispatch(
+            outsourcingApi.util.updateQueryData(
+              "getAttachments",
+              params.applicationId,
+              (draft) => {
+                // The `draft` is Immer-wrapped and can be "mutated" like in createSlice
+                draft.data = draft.data.filter((i) => i.id !== params.fileId);
+              }
+            )
+          );
+        } catch {}
+      },
+    }),
+    postAttachment: builder.mutation<
+      IAttachmentsResponse,
+      IAttachmentPostRequest
+    >({
+      query: (params) => {
+        return {
+          url: `/outsourcing/pretension/${params.applicationId}/attachments`,
+          method: "POST",
+          body: {
+            name: params.name,
+            extension: params.extension,
+            data: params.data,
+            userUuid: params.userUuid,
+          },
+        };
+      },
+      async onQueryStarted(params, { dispatch, queryFulfilled }) {
+        // `updateQueryData` requires the endpoint name and cache key arguments,
+        // so it knows which piece of cache state to update
+        try {
+          const response = await queryFulfilled;
+          dispatch(
+            outsourcingApi.util.updateQueryData(
+              "getAttachments",
+              params.applicationId,
+              (draft) => {
+                // The `draft` is Immer-wrapped and can be "mutated" like in createSlice
+                draft.data = draft.data.concat(response.data.data[0]);
               }
             )
           );

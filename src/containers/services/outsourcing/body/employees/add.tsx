@@ -30,9 +30,7 @@ export const OutsourcingEmployeeAddContainer: React.FC = () => {
   }, [dispatch, form]);
 
   const applyParameters = useCallback(async () => {
-    try {
-      const formValues = form.getFieldsValue(["name", "city", "date"]);
-
+    form.validateFields().then(async (formValues) => {
       const requestData: IOutsourcingEmployeeAddRequest = {
         supplierCode: currentSupplier.id,
         stores:
@@ -47,8 +45,27 @@ export const OutsourcingEmployeeAddContainer: React.FC = () => {
       await employeeAddPerformFetch(requestData).unwrap();
       openNotification("success", "Готово", "Сотрудник добавлен");
       close();
-    } finally {
-    }
+    });
+
+    // try {
+    //   const formValues = form.getFieldsValue(["name", "city", "date"]);
+
+    //   const requestData: IOutsourcingEmployeeAddRequest = {
+    //     supplierCode: currentSupplier.id,
+    //     stores:
+    //       stateCommon.checkStores.length !== stateCommon.availableStores.length
+    //         ? stateCommon.checkStores.map((param) => param.id).join(",")
+    //         : "None",
+    //     cityGuid: formValues.city,
+    //     name: formValues.name,
+    //     date: formValues.date.format("YYYY-MM-DD"),
+    //   };
+
+    //   await employeeAddPerformFetch(requestData).unwrap();
+    //   openNotification("success", "Готово", "Сотрудник добавлен");
+    //   close();
+    // } finally {
+    // }
   }, [
     close,
     currentSupplier.id,

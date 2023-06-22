@@ -25,6 +25,9 @@ export const PageHeaderOutsourcingContainer: React.FC<
   function handleClickAddEmployee() {
     dispatch(outsourcingActions.setViewAddEmployee(true));
   }
+  function handleClickAddPretension() {
+    dispatch(outsourcingActions.setViewAddPretension(true));
+  }
 
   const [postFileEmployeesPerformFetch] =
     outsourcingApi.endpoints.postFileEmployees.useMutation();
@@ -71,6 +74,7 @@ export const PageHeaderOutsourcingContainer: React.FC<
       instruction={instruction}
       handleClickAddEmployee={handleClickAddEmployee}
       uploadFileEmployees={uploadFileEmployees}
+      handleClickAddPretension={handleClickAddPretension}
     />
   );
 };

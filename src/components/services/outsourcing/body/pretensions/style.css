@@ -1,0 +1,17 @@
+
+.add-pretension .range-picker{
+    width:  100% !important
+}
+.pretension-employees-table .ant-form-item {
+    margin-bottom: 0;
+}
+.pretension-employees-table .pretension-hour {
+    color: red
+}
+.add-pretension .ant-modal-body {
+    padding-top: 0;
+}
+.add-pretension .ant-tabs-nav{
+    margin-bottom: 16px !important;
+    padding-bottom: 0 !important;
+}

@@ -1,0 +1,53 @@
+import { useEffect } from "react";
+import { useSelector } from "react-redux";
+import { IRootState } from "redux/reducers/state";
+import { useAppDispatch } from "redux/store";
+import { outsourcingApi } from "api/outsourcing/api";
+import { outsourcingActions } from "redux/actions";
+import { OutsourcingPretensionsComponent } from "components/services/outsourcing/body/pretensions";
+
+export const OutsourcingPretensionsContainer: React.FC = () => {
+  const dispatch = useAppDispatch();
+  const stateOutsourcing = useSelector(
+    (state: IRootState) => state.outsourcing
+  );
+  const stateCommon = useSelector((state: IRootState) => state.common);
+  const currentSupplier = useSelector(
+    (state: IRootState) => state.user.currentSupplier
+  );
+
+  // const [employeeDeletePerformFetch] =
+  //   outsourcingApi.endpoints.deleteOtsourcingEmployee.useMutation();
+
+  const {
+    data: dataApi,
+    refetch: refreshTablePretensions,
+    isFetching: loadingPretensions,
+  } = outsourcingApi.endpoints.getOtsourcingPretensions.useQuery({
+    supplierCode: currentSupplier.id,
+    dateFrom: stateOutsourcing.period.startDate.moment.format("DD.MM.YYYY"),
+    dateTo: stateOutsourcing.period.endDate.moment.format("DD.MM.YYYY"),
+    stores:
+      stateCommon.checkStores.length !== stateCommon.availableStores.length
+        ? stateCommon.checkStores.map((param) => param.id).join(",")
+        : "None",
+  });
+
+  useEffect(() => {
+    if (stateOutsourcing.reloadPretensions) {
+      refreshTablePretensions();
+      dispatch(outsourcingActions.setReloadPretensions(false));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stateOutsourcing.reloadPretensions]);
+
+  return (
+    <OutsourcingPretensionsComponent
+      tableContent={dataApi ? dataApi.tableContent : []}
+      loading={loadingPretensions}
+      filterListShop={dataApi ? dataApi.shop : []}
+      filterListStatus={dataApi ? dataApi.status : []}
+      filterListResponsible={dataApi ? dataApi.responsible : []}
+    />
+  );
+};

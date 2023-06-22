@@ -24,7 +24,7 @@ export const OutsourcingContainer: React.FC = () => {
     stateCommon.availableFormats.map((param) => param.id)
   );
   const [citiesParamsValue, setCitiesParamsValue] = useState(false);
-  const [activeTab, setActiveTab] = useState("application");
+  const [activeTab, setActiveTab] = useState("applications");
 
   const refreshTbls = () => {
     dispatch(outsourcingActions.setReloadAllTables(true));

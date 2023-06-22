@@ -22,7 +22,7 @@ export const PageHeaderOutsourcingForm: React.FC<
       title="АУТСОРС"
       subTitle={[
         <Space key="outsourcing-header-subtitle">
-          {["employees"].includes(props.activeTab) ? (
+          {"employees" === props.activeTab ? (
             <>
               <Button
                 onClick={(e) => {
@@ -55,6 +55,28 @@ export const PageHeaderOutsourcingForm: React.FC<
                   icon={<ExcelIcon />}
                 />
               </Upload>
+            </>
+          ) : (
+            ""
+          )}
+          {"pretensions" === props.activeTab ? (
+            <>
+              <Button
+                onClick={(e) => {
+                  props.handleClickAddPretension(e);
+                }}
+                icon={
+                  <PlusCircleOutlined
+                    style={{
+                      color: "var(--COLOR_GREEN_BUTTON)",
+                      fontSize: 15,
+                      verticalAlign: "middle",
+                    }}
+                  />
+                }
+              >
+                СОЗДАТЬ
+              </Button>
             </>
           ) : (
             ""

@@ -41,10 +41,6 @@ export const OutsourcingEmployeesContainer: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stateOutsourcing.reloadEmployees]);
 
-  useEffect(() => {
-    console.log(dataApi);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dataApi]);
 
   const deleteEmployee = useCallback(
     async (record: IOutsourcingEmployeesTableRow) => {

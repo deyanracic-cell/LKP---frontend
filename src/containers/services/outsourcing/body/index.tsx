@@ -4,6 +4,8 @@ import { ITabsOutsourcingContainerProps } from "types";
 import { OutsourcingApplicationsContainer } from "./applications";
 import { OutsourcingEmployeesContainer } from "./employees";
 import { OutsourcingEmployeeAddContainer } from "./employees/add";
+import { OutsourcingPretensionsContainer } from "./pretensions";
+import { OutsourcingPretensionsAddContainer } from "./pretensions/add";
 
 export const TabsOutsourcingContainer: React.FC<
   ITabsOutsourcingContainerProps
@@ -18,7 +20,7 @@ export const TabsOutsourcingContainer: React.FC<
         items={[
           {
             label: "ЗАЯВКИ",
-            key: "application",
+            key: "applications",
             children: (
               <div className="height-without-tab-div">
                 <OutsourcingApplicationsContainer />
@@ -37,10 +39,11 @@ export const TabsOutsourcingContainer: React.FC<
           },
           {
             label: "ПРЕТЕНЗИИ",
-            key: "pretension",
+            key: "pretensions",
             children: (
               <div className="height-without-tab-div">
-                {/* <OutsourcingEmployeesContainer /> */}
+                <OutsourcingPretensionsContainer />
+                <OutsourcingPretensionsAddContainer />
               </div>
             ),
           },

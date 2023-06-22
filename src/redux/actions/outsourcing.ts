@@ -9,6 +9,9 @@ export enum OUTSOURCING_ACTIONS {
   SET_RELOAD_TABLE_PRETENSIONS = "LKP/SCHEDULE_DELIVERY/SET_RELOAD_TABLE_PRETENSIONS",
   SET_RELOAD_ALL_TABLES = "LKP/SCHEDULE_DELIVERY/SET_RELOAD_ALL_TABLES",
   SET_VIEW_ADD_EMPLOYEE = "LKP/SCHEDULE_DELIVERY/SET_VIEW_ADD_EMPLOYEE",
+  SET_VIEW_ADD_PRETENSION = "LKP/SCHEDULE_DELIVERY/SET_VIEW_ADD_PRETENSION",
+  SET_EDIT_PRETENSION_ID = "LKP/SCHEDULE_DELIVERY/SET_EDIT_PRETENSION_ID",
+  SET_LOADING_PRETENSION = "LKP/SCHEDULE_DELIVERY/SET_LOADING_PRETENSION",
 }
 
 export const outsourcingActions = {
@@ -45,6 +48,21 @@ export const outsourcingActions = {
   setViewAddEmployee: (payload: boolean) =>
     ({
       type: OUTSOURCING_ACTIONS.SET_VIEW_ADD_EMPLOYEE,
+      payload,
+    } as const),
+  setViewAddPretension: (payload: boolean) =>
+    ({
+      type: OUTSOURCING_ACTIONS.SET_VIEW_ADD_PRETENSION,
+      payload,
+    } as const),
+  setEditPretensionId: (payload: string) =>
+    ({
+      type: OUTSOURCING_ACTIONS.SET_EDIT_PRETENSION_ID,
+      payload,
+    } as const),
+  setLoadingPretension: (payload: boolean) =>
+    ({
+      type: OUTSOURCING_ACTIONS.SET_LOADING_PRETENSION,
       payload,
     } as const),
 };

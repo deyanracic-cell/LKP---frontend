@@ -1,18 +1,23 @@
 import React, { Fragment } from "react";
 import { Button, Table, Upload, Popconfirm, Row, Col } from "antd";
-import { IAttachmentsProps } from "types";
 import { DeleteOutlined, PlusCircleOutlined } from "@ant-design/icons";
 import { onChangeUpload } from "containers/main/excel";
-import { priceChangeApi } from "api/priceChange/api";
 import moment from "moment";
+import { IAttachmentsResponse } from "api/types";
+
+
+interface IAttachmentsProps {
+  applicationId: string;
+  visible: boolean;
+  loading: boolean;
+  uploadFile: any;
+  deleteFile: (fileId: string) => void;
+  response: IAttachmentsResponse | undefined
+}
 
 export const AttachmentsComponent: React.FC<IAttachmentsProps> = (
   props: IAttachmentsProps
 ) => {
-  
-  const { data: response, isFetching: loading} =
-    priceChangeApi.endpoints.getAttachments.useQuery(props.applicationId, {skip: !props.visible})
-
 
   function getColumns() {
     const commonColumns = [
@@ -91,15 +96,15 @@ export const AttachmentsComponent: React.FC<IAttachmentsProps> = (
       </Row>
       <Table
         id="application-file-table"
-        loading={loading}
+        loading={props.loading}
         //@ts-ignore
         columns={columns}
-        dataSource={response ? response.data : []}
+        dataSource={props.response ? props.response.data : []}
         rowKey="id"
         bordered
         size={"small"}
         pagination={false}
-        scroll={{ x: "max-content" }}
+        scroll={{ x: "max-content", y: 300 }}
       />
     </Fragment>
   );

@@ -1,7 +1,13 @@
 import { DateType, UploadCustomRequestType } from "types";
 import { ICommon, IValue } from "./common";
-import { IOutsourcingApplicationsTableRow, IOutsourcingEmployeesTableRow } from "api/outsourcing/types";
+import { IOutsourcingApplicationsTableRow, IOutsourcingEmployeesTableRow, IOutsourcingPretensionEmployeeTableRow, IOutsourcingPretensionsTableRow, IOutsourcingSelectionEmployeesResponse } from "api/outsourcing/types";
 import { FormInstance } from "antd";
+
+export enum StatusPretension {
+  formed = "Сформирована",
+  toBeAgreed = "НаСогласовании",
+  agreed = "Согласована",
+}
 
 export interface IPeriodOutsourcing {
   startDate: DateType;
@@ -11,12 +17,15 @@ export interface IPeriodOutsourcing {
 export interface IOutsourcingState {
   period: IPeriodOutsourcing;
   loading: boolean;
+  loadingPretension: boolean;
   // reloadConditions: boolean;
   // reloadCommon: boolean;
   reloadApplications: boolean;
   reloadEmployees: boolean;
   reloadPretensions: boolean;
   viewAddEmployee: boolean;
+  viewAddPretension: boolean;
+  editPretensionId: string
 }
 
 export interface IPageHeaderOutsourcingComponentProps {
@@ -29,6 +38,7 @@ export interface IPageHeaderOutsourcingComponentProps {
   instruction: string | null;
   handleClickAddEmployee: (e: any) => void;
   uploadFileEmployees: (options: any) => void;
+  handleClickAddPretension: (e: any) => void;
 }
 
 export interface IPageHeaderOutsourcingContainerProps {
@@ -80,4 +90,34 @@ export interface IOutsourcingEmployeeAddComponentProps {
   applyParameters: () => void;
   form: FormInstance<any>;
   listCities: IValue[]
+}
+
+
+export interface IOutsourcingPretensionsComponentProps {
+  tableContent: IOutsourcingPretensionsTableRow[];
+  loading: boolean;
+  filterListShop: string[]
+  filterListStatus: string[]
+  filterListResponsible: string[]
+}
+
+
+export interface IOutsourcingPretensionAddComponentProps {
+  visible: boolean;
+  loading: boolean;
+  close: () => void;
+  applyParameters: (status: string, funcAfter?: ()=> void) => void;
+  selectionEmployeeClick: () => void;
+  form: FormInstance<any>;
+  listStores: IValue[]
+  // filterListEmployee: string[]
+  // filterListDirection: string[]
+  // filterListTypeWork: string[]
+  dataEmployees: IOutsourcingSelectionEmployeesResponse | undefined
+  onInputChangeHours: (record: IOutsourcingPretensionEmployeeTableRow,
+    index: number,
+    value: number | null) => void;
+  activeKey: string
+  setActiveKey: (activeKey: string) => void;
+  editPretensionId: string;
 }

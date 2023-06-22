@@ -58,16 +58,6 @@ export interface IWaresGroupsResponse {
   date: string;
   active: boolean;
 }
-export interface IAttachmentsData {
-  id: string;
-  name: string;
-  date: string;
-  author: string;
-}
-
-export interface IAttachmentsResponse extends ICommonResponse {
-  data: IAttachmentsData[];
-}
 export interface IApplicationsDeleteRequest {
   applicationId: string;
   fileId: string;
