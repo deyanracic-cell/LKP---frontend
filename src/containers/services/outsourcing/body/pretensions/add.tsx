@@ -49,7 +49,11 @@ export const OutsourcingPretensionsAddContainer: React.FC = () => {
   const { data: pretensionData, isFetching: loadingPretensionData } =
     outsourcingApi.endpoints.getOtsourcingPretensionInfo.useQuery(
       stateOutsourcing.editPretensionId,
-      { skip: !stateOutsourcing.editPretensionId || !stateOutsourcing.viewAddPretension }
+      {
+        skip:
+          !stateOutsourcing.editPretensionId ||
+          !stateOutsourcing.viewAddPretension,
+      }
     );
 
   useEffect(() => {
@@ -144,6 +148,8 @@ export const OutsourcingPretensionsAddContainer: React.FC = () => {
             employees: employees,
             needSendToApprove: needSendToApprove ? needSendToApprove : false,
             pretensionId: stateOutsourcing.editPretensionId,
+            dateFrom: formValues.period[0].format("YYYY-MM-DD"),
+            dateTo: formValues.period[1].format("YYYY-MM-DD"),
           },
         };
 

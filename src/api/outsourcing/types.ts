@@ -139,8 +139,8 @@ export interface IOutsourcingPretensionAddEmployeeBody {
 }
 
 export interface IOutsourcingPretensionAddBody {
-  // dateFrom: string;
-  // dateTo: string;
+  dateFrom: string;
+  dateTo: string;
   store: string;
   comment: string;
   employees: IOutsourcingPretensionAddEmployeeBody[]
