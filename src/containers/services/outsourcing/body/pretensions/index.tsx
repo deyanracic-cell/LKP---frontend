@@ -1,10 +1,11 @@
-import { useEffect } from "react";
+import { useCallback, useEffect } from "react";
 import { useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
 import { useAppDispatch } from "redux/store";
 import { outsourcingApi } from "api/outsourcing/api";
 import { outsourcingActions } from "redux/actions";
 import { OutsourcingPretensionsComponent } from "components/services/outsourcing/body/pretensions";
+import { IOutsourcingPretensionsTableRow } from "api/outsourcing/types";
 
 export const OutsourcingPretensionsContainer: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -41,6 +42,12 @@ export const OutsourcingPretensionsContainer: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stateOutsourcing.reloadPretensions]);
 
+  const pretensionInfo = useCallback((record: IOutsourcingPretensionsTableRow, index: number) => {
+    dispatch(outsourcingActions.setEditPretensionId(record.guid));
+    dispatch(outsourcingActions.setViewAddPretension(true));
+  }, [dispatch,]);
+
+
   return (
     <OutsourcingPretensionsComponent
       tableContent={dataApi ? dataApi.tableContent : []}
@@ -48,6 +55,7 @@ export const OutsourcingPretensionsContainer: React.FC = () => {
       filterListShop={dataApi ? dataApi.shop : []}
       filterListStatus={dataApi ? dataApi.status : []}
       filterListResponsible={dataApi ? dataApi.responsible : []}
+      pretensionInfo={pretensionInfo}
     />
   );
 };

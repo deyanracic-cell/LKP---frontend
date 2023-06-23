@@ -1,4 +1,4 @@
-import { Table } from "antd";
+import { Button, Table } from "antd";
 import { IOutsourcingPretensionsComponentProps } from "types";
 import { filterList, filterSearch, getColumnSearchProps } from "modules/utils";
 import { IOutsourcingPretensionsTableRow } from "api/outsourcing/types";
@@ -18,6 +18,26 @@ export const OutsourcingPretensionsComponent: React.FC<
           a: IOutsourcingPretensionsTableRow,
           b: IOutsourcingPretensionsTableRow
         ) => a.name.localeCompare(b.name),
+        render: (name: string, record: IOutsourcingPretensionsTableRow, rowIndex: Number) => {
+          return (
+            <Button
+              type="link"
+              size="small"
+              style={{
+                padding: 0,
+                whiteSpace: "break-spaces",
+                width: "80%",
+                textAlign: "left",
+              }}
+              onClick={(event) => {
+                event.stopPropagation();
+                props.pretensionInfo(record, rowIndex as number);
+              }}
+            >
+              {name}
+            </Button>
+          );
+        },
         ...getColumnSearchProps("name", "документа"),
       },
       {

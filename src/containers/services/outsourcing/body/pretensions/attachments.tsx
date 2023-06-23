@@ -20,7 +20,7 @@ export const OutsourcingAttachmentsContainer: React.FC = () => {
   const { data: response, isFetching: loading } =
     outsourcingApi.endpoints.getAttachments.useQuery(
       outsourcingState.editPretensionId,
-      { skip: !outsourcingState.viewAddPretension }
+      { skip: !outsourcingState.viewAddPretension || !outsourcingState.editPretensionId }
     );
 
   const [attachmentsDelPerformFetch] =
@@ -86,6 +86,7 @@ export const OutsourcingAttachmentsContainer: React.FC = () => {
       deleteFile={deleteFile}
       response={response}
       loading={loading}
+      accept={['.jpg', '.jpeg']}
     />
   );
 };

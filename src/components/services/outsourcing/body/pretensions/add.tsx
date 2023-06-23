@@ -23,7 +23,10 @@ import {
   WarningTwoTone,
   SearchOutlined,
 } from "@ant-design/icons";
-import { IOutsourcingPretensionAddComponentProps, StatusPretension } from "types";
+import {
+  IOutsourcingPretensionAddComponentProps,
+  StatusPretension,
+} from "types";
 import locale from "antd/es/date-picker/locale/ru_RU";
 import { ReactComponent as ButtonOkWhiteIcon } from "icons/button_ok_white.svg";
 import { ReactComponent as ButtonCancelWhiteIcon } from "icons/button_cancel_white.svg";
@@ -156,7 +159,7 @@ export const OutsourcingPretensionAddComponent: React.FC<
   }
 
   const columns = getColumns();
-  
+
   const items = [
     {
       label: "Основное",
@@ -167,6 +170,9 @@ export const OutsourcingPretensionAddComponent: React.FC<
           form={props.form}
           layout="horizontal"
           size="small"
+          disabled={
+            props.pretensionData ? !props.pretensionData.canEdit : false
+          }
         >
           <Spin spinning={props.loading} delay={300}>
             <Form.Item
@@ -212,7 +218,7 @@ export const OutsourcingPretensionAddComponent: React.FC<
                 ))}
               </Select>
             </Form.Item>
-  
+
             {/* <Button
               // className="primary"
               // disabled={props.loading}
@@ -251,18 +257,16 @@ export const OutsourcingPretensionAddComponent: React.FC<
               label="Комментарий"
               // rules={[{ required: true, message: "" }]}
             >
-              <TextArea />
+              <Input />
             </Form.Item>
           </Spin>
         </Form>
       ),
     },
   ];
-  // if (props.editApplicationId) {
   items.push({
     label: "Вложения",
     key: "attachments",
-    // children: <></>,
     children: <OutsourcingAttachmentsContainer />,
   });
 
@@ -276,7 +280,7 @@ export const OutsourcingPretensionAddComponent: React.FC<
       maskClosable={false}
       getContainer={false}
       forceRender
-      title={"Претензия по отработанным часам"}
+      title={props.title ? props.title : "Претензия по отработанным часам"}
       open={props.visible}
       onCancel={props.close}
       footer={
@@ -287,43 +291,62 @@ export const OutsourcingPretensionAddComponent: React.FC<
               Отмена
             </Space>
           </Button>
-          <Button
-            className="primary"
-            disabled={props.loading}
-            key={"save"}
-            onClick={() => props.applyParameters(StatusPretension.formed)}
-          >
-            <Space>
-              <ButtonOkWhiteIcon />
-              Сохранить
-            </Space>
-          </Button>
+          {!props.editPretensionId || props.pretensionData?.canEdit ? (
+            <Button
+              className="primary"
+              disabled={props.loading}
+              key={"save"}
+              onClick={() => props.applyParameters()}
+            >
+              <Space>
+                <ButtonOkWhiteIcon />
+                Сохранить
+              </Space>
+            </Button>
+          ) : (
+            ""
+          )}
+          {!props.editPretensionId || props.pretensionData?.canSendToApprove ? (
+            <Button
+              className="green"
+              disabled={props.loading}
+              key={"approve"}
+              onClick={() => props.applyParameters(true)}
+            >
+              <Space>
+                <ButtonOkWhiteIcon />
+                Сохранить и отправить на согласование
+              </Space>
+            </Button>
+          ) : (
+            ""
+          )}
         </Space>
       }
     >
-    <Spin spinning={props.loading} delay={300}>
-      <Tabs
-        activeKey={props.activeKey}
-        items={items}
-        onTabClick={(key: string, event: any) => {
-          if (key === "attachments" && !props.editPretensionId) {
-            Modal.confirm({
-              title:
-                "Перед добавлением вложений необходимо сохранить претензию. Сохранить?",
-              centered: true,
-              icon: <ExclamationCircleOutlined />,
-              onOk() {
-                props.applyParameters(StatusPretension.formed, () =>
-                  props.setActiveKey(key)
-                );
-              },
-            });
-          } else {
-            props.setActiveKey(key);
-          }
-        }}
-      ></Tabs>
-    </Spin>
+      <Spin spinning={props.loading} delay={300}>
+        <Tabs
+          activeKey={props.activeKey}
+          items={items}
+          onTabClick={(key: string, event: any) => {
+            if (key === "attachments" && !props.editPretensionId) {
+              Modal.confirm({
+                title:
+                  "Перед добавлением вложений необходимо сохранить претензию. Сохранить?",
+                centered: true,
+                icon: <ExclamationCircleOutlined />,
+                onOk() {
+                  props.applyParameters(false, () =>
+                    props.setActiveKey(key)
+                  );
+                },
+              });
+            } else {
+              props.setActiveKey(key);
+            }
+          }}
+        ></Tabs>
+      </Spin>
     </Modal>
   );
 };

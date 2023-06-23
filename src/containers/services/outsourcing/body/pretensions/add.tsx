@@ -21,6 +21,7 @@ export const OutsourcingPretensionsAddContainer: React.FC = () => {
 
   const [form] = Form.useForm();
   const [activeKey, setActiveKey] = useState("main");
+  const [title, setTitle] = useState("");
   const stateOutsourcing = useSelector(
     (state: IRootState) => state.outsourcing
   );
@@ -45,18 +46,39 @@ export const OutsourcingPretensionsAddContainer: React.FC = () => {
       { skip: !viewSelectionEmployee }
     );
 
+  const { data: pretensionData, isFetching: loadingPretensionData } =
+    outsourcingApi.endpoints.getOtsourcingPretensionInfo.useQuery(
+      stateOutsourcing.editPretensionId,
+      { skip: !stateOutsourcing.editPretensionId || !stateOutsourcing.viewAddPretension }
+    );
+
+  useEffect(() => {
+    if (pretensionData) {
+      setDataEmployees(pretensionData?.employees);
+      setTitle(
+        `${pretensionData.name} № ${pretensionData.number} от ${pretensionData.date}`
+      );
+      form.setFieldsValue({
+        comment: pretensionData.comment,
+        store: pretensionData.shop,
+        period: [pretensionData.dateFrom, pretensionData.dateFrom],
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pretensionData]);
+
   useEffect(() => {
     setDataEmployees(selectionEmployeeData);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectionEmployeeData]);
 
-
   const close = useCallback(() => {
-    form.resetFields();
-    setViewSelectionEmployee(false)
-    setDataEmployees(undefined)
-    setActiveKey("main");
     dispatch(outsourcingActions.setViewAddPretension(false));
+    form.resetFields();
+    setViewSelectionEmployee(false);
+    setDataEmployees(undefined);
+    setActiveKey("main");
+    dispatch(outsourcingActions.setEditPretensionId(""));
   }, [dispatch, form]);
 
   const selectionEmployeeClick = useCallback(async () => {
@@ -83,70 +105,81 @@ export const OutsourcingPretensionsAddContainer: React.FC = () => {
     setViewSelectionEmployee(true);
   }, [form, currentSupplier.id]);
 
-  const applyParameters = useCallback(async (status: string, funcAfter?: () => void) => {
-    form.validateFields().then(async (formValues) => {
-      let employees: IOutsourcingPretensionAddEmployeeBody[] = [];
-      dataEmployees?.tableContent.forEach((r) => {
-        if (r.countPretension && r.countPretension !== r.countFact) {
-          employees.push({
-            employee: r.employeeGuid,
-            direction: r.directionGuid,
-            typeWork: r.typeWorkGuid,
-            hours: r.countPretension,
-            date: r.date,
-          });
+  const applyParameters = useCallback(
+    async (needSendToApprove?: boolean, funcAfter?: () => void) => {
+      form.validateFields().then(async (formValues) => {
+        let employees: IOutsourcingPretensionAddEmployeeBody[] = [];
+        dataEmployees?.tableContent.forEach((r) => {
+          if (r.countPretension && r.countPretension !== r.countFact) {
+            employees.push({
+              employee: r.employeeGuid,
+              direction: r.directionGuid,
+              typeWork: r.typeWorkGuid,
+              hours: r.countPretension,
+              date: r.date,
+            });
+          }
+        });
+        if (!employees.length) {
+          openNotification(
+            "error",
+            "Ошибка",
+            "Необходимо отредактировать часы сотрудников, по которым составляется претензия"
+          );
+          return false;
+        }
+        const requestData: IOutsourcingPretensionAddRequest = {
+          supplierCode: currentSupplier.id,
+          dateFrom:
+            stateOutsourcing.period.startDate.moment.format("DD.MM.YYYY"),
+          dateTo: stateOutsourcing.period.endDate.moment.format("DD.MM.YYYY"),
+          stores:
+            stateCommon.checkStores.length !==
+            stateCommon.availableStores.length
+              ? stateCommon.checkStores.map((param) => param.id).join(",")
+              : "None",
+          data: {
+            store: formValues.store,
+            comment: formValues.comment,
+            employees: employees,
+            needSendToApprove: needSendToApprove ? needSendToApprove : false,
+            pretensionId: stateOutsourcing.editPretensionId,
+          },
+        };
+
+        const response = await pretensionAddPerformFetch(requestData).unwrap();
+        openNotification("success", "Готово", "Претензия сохранена");
+
+        if (funcAfter) {
+          if (
+            response.tableContent[0].guid !== stateOutsourcing.editPretensionId
+          ) {
+            dispatch(
+              outsourcingActions.setEditPretensionId(
+                response.tableContent[0].guid
+              )
+            );
+          }
+          funcAfter();
+        } else {
+          close();
         }
       });
-      if (!employees.length) {
-        openNotification(
-          "error",
-          "Ошибка",
-          "Необходимо отредактировать часы сотрудников, по которым составляется претензия"
-        );
-        return false;
-      }
-      const requestData: IOutsourcingPretensionAddRequest = {
-        supplierCode: currentSupplier.id,
-        dateFrom: stateOutsourcing.period.startDate.moment.format("DD.MM.YYYY"),
-        dateTo: stateOutsourcing.period.endDate.moment.format("DD.MM.YYYY"),
-        stores:
-          stateCommon.checkStores.length !== stateCommon.availableStores.length
-            ? stateCommon.checkStores.map((param) => param.id).join(",")
-            : "None",
-        data: {
-          store: formValues.store,
-          comment: formValues.comment,
-          employees: employees,
-        },
-      };
-
-      const response = await pretensionAddPerformFetch(requestData).unwrap();
-      openNotification("success", "Готово", "Претензия сохранена");
-      
-      if (funcAfter) {
-        // if (applicationId === priceChangeState.editApplicationId) {
-        //   setEffectReloadApplication(!effectReloadApplication);
-        // } else {
-        //   dispatch(priceChangeActions.setEditApplicationID(applicationId));
-        // }
-        funcAfter();
-      }
-      else{
-      close();
-
-      }
-    });
-  }, [
-    form,
-    dataEmployees?.tableContent,
-    currentSupplier.id,
-    stateOutsourcing.period.startDate.moment,
-    stateOutsourcing.period.endDate.moment,
-    stateCommon.checkStores,
-    stateCommon.availableStores.length,
-    pretensionAddPerformFetch,
-    close,
-  ]);
+    },
+    [
+      form,
+      dataEmployees?.tableContent,
+      currentSupplier.id,
+      stateOutsourcing.period.startDate.moment,
+      stateOutsourcing.period.endDate.moment,
+      stateOutsourcing.editPretensionId,
+      stateCommon.checkStores,
+      stateCommon.availableStores.length,
+      pretensionAddPerformFetch,
+      dispatch,
+      close,
+    ]
+  );
 
   const onInputChangeHours = useCallback(
     (
@@ -168,7 +201,12 @@ export const OutsourcingPretensionsAddContainer: React.FC = () => {
   return (
     <OutsourcingPretensionAddComponent
       visible={stateOutsourcing.viewAddPretension}
-      loading={loading || loadingSelectionEmployee || stateOutsourcing.loadingPretension}
+      loading={
+        loading ||
+        loadingSelectionEmployee ||
+        loadingPretensionData ||
+        stateOutsourcing.loadingPretension
+      }
       applyParameters={applyParameters}
       close={close}
       form={form}
@@ -179,7 +217,8 @@ export const OutsourcingPretensionsAddContainer: React.FC = () => {
       activeKey={activeKey}
       setActiveKey={setActiveKey}
       editPretensionId={stateOutsourcing.editPretensionId}
-     
+      title={title}
+      pretensionData={pretensionData}
     />
   );
 };

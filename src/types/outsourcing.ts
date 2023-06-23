@@ -1,12 +1,12 @@
 import { DateType, UploadCustomRequestType } from "types";
 import { ICommon, IValue } from "./common";
-import { IOutsourcingApplicationsTableRow, IOutsourcingEmployeesTableRow, IOutsourcingPretensionEmployeeTableRow, IOutsourcingPretensionsTableRow, IOutsourcingSelectionEmployeesResponse } from "api/outsourcing/types";
+import { IOutsourcingApplicationsTableRow, IOutsourcingEmployeesTableRow, IOutsourcingPretensionEmployeeTableRow, IOutsourcingPretensionInfoResponse, IOutsourcingPretensionsTableRow, IOutsourcingSelectionEmployeesResponse } from "api/outsourcing/types";
 import { FormInstance } from "antd";
 
 export enum StatusPretension {
   formed = "Сформирована",
-  toBeAgreed = "НаСогласовании",
-  agreed = "Согласована",
+  toBeApprove = "НаСогласовании",
+  approve = "Согласована",
 }
 
 export interface IPeriodOutsourcing {
@@ -99,6 +99,7 @@ export interface IOutsourcingPretensionsComponentProps {
   filterListShop: string[]
   filterListStatus: string[]
   filterListResponsible: string[]
+  pretensionInfo: (record:IOutsourcingPretensionsTableRow, index: number) => void;
 }
 
 
@@ -106,7 +107,7 @@ export interface IOutsourcingPretensionAddComponentProps {
   visible: boolean;
   loading: boolean;
   close: () => void;
-  applyParameters: (status: string, funcAfter?: ()=> void) => void;
+  applyParameters: (needSendToApprove?: boolean, funcAfter?: ()=> void) => void;
   selectionEmployeeClick: () => void;
   form: FormInstance<any>;
   listStores: IValue[]
@@ -120,4 +121,6 @@ export interface IOutsourcingPretensionAddComponentProps {
   activeKey: string
   setActiveKey: (activeKey: string) => void;
   editPretensionId: string;
+  title: string;
+  pretensionData: IOutsourcingPretensionInfoResponse | undefined
 }

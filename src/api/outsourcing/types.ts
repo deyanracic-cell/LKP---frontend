@@ -1,4 +1,5 @@
 import { ICommonResponse } from "api/types";
+import { Moment } from "moment";
 import { IValue } from "types";
 
 export interface IOutsourcingApplicationsTableRow {
@@ -143,6 +144,8 @@ export interface IOutsourcingPretensionAddBody {
   store: string;
   comment: string;
   employees: IOutsourcingPretensionAddEmployeeBody[]
+  needSendToApprove: boolean
+  pretensionId: string
 }
 
 export interface IOutsourcingPretensionAddRequest
@@ -183,6 +186,7 @@ export interface IOutsourcingSelectionEmployeesApi {
   typeWork: IValue;
   date: string;
   countFact: number;
+  countPretension: number;
 }
 
 export interface IAttachmentDeleteRequest {
@@ -195,4 +199,22 @@ export interface IAttachmentPostRequest {
   extension: string;
   data: string;
   userUuid: string | null;
+}
+
+export interface IOutsourcingPretensionInfoApi extends IOutsourcingPretensionsTableApi {
+  employees: IOutsourcingSelectionEmployeesApi[]
+  dateFrom: string;
+  dateTo: string;
+  comment: string;
+  canEdit: boolean;
+  canSendToApprove: boolean;
+}
+
+export interface IOutsourcingPretensionInfoResponse extends IOutsourcingPretensionsTableRow {
+  employees: IOutsourcingSelectionEmployeesResponse
+  dateFrom: Moment;
+  dateTo: Moment;
+  comment: string;
+  canEdit: boolean;
+  canSendToApprove: boolean;
 }

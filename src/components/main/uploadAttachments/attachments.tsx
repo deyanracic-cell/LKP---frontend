@@ -1,7 +1,7 @@
 import React, { Fragment } from "react";
 import { Button, Table, Upload, Popconfirm, Row, Col } from "antd";
 import { DeleteOutlined, PlusCircleOutlined } from "@ant-design/icons";
-import { onChangeUpload } from "containers/main/excel";
+import { beforeUploadFile, onChangeUpload } from "containers/main/excel";
 import moment from "moment";
 import { IAttachmentsResponse } from "api/types";
 
@@ -13,6 +13,7 @@ interface IAttachmentsProps {
   uploadFile: any;
   deleteFile: (fileId: string) => void;
   response: IAttachmentsResponse | undefined
+  accept?: string[]
 }
 
 export const AttachmentsComponent: React.FC<IAttachmentsProps> = (
@@ -78,6 +79,8 @@ export const AttachmentsComponent: React.FC<IAttachmentsProps> = (
             customRequest={props.uploadFile}
             onChange={onChangeUpload}
             showUploadList={false}
+            {...(props.accept ? { accept: props.accept.toString() } : {})}
+            {...(props.accept ? { beforeUpload: (file)=>beforeUploadFile(file, props.accept) } : {})}
           >
             <Button
               size="small"

@@ -21,8 +21,11 @@ import {
   IOutsourcingSelectionEmployeesApi,
   IAttachmentPostRequest,
   IAttachmentDeleteRequest,
+  IOutsourcingPretensionInfoApi,
+  IOutsourcingPretensionInfoResponse,
 } from "./types";
 import {
+  getPretensionInfoContent,
   getTableApplicationsContent,
   getTableEmployeesContent,
   getTablePretensionsContent,
@@ -153,6 +156,18 @@ export const outsourcingApi = apiSlice.injectEndpoints({
         data: IOutsourcingPretensionsTableApi[];
       }) => {
         return getTablePretensionsContent(response);
+      },
+    }),
+    getOtsourcingPretensionInfo: builder.query<
+    IOutsourcingPretensionInfoResponse,
+      string
+    >({
+      query: (pretensionId) =>
+        `/outsourcing/pretension/${pretensionId}`,
+      transformResponse: (response: {
+        data: IOutsourcingPretensionInfoApi;
+      }) => {
+        return getPretensionInfoContent(response);
       },
     }),
     addOtsourcingPretension: builder.mutation<
