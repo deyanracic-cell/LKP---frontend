@@ -1,180 +1,212 @@
-import { Button, Input, Space, Spin } from "antd";
-import { SearchOutlined } from "@ant-design/icons";
+import { Button, Input, Space, Spin } from 'antd'
+import { SearchOutlined } from '@ant-design/icons'
 
-let searchInput: any;
+let searchInput: any
 
 const handleSearch = (
-  selectedKeys: string[],
-  confirm: () => void,
-  close: () => void,
-  dataIndex: string,
-  confirmUser?: (value: string, dataIndex: string) => void
+    selectedKeys: string[],
+    confirm: () => void,
+    close: () => void,
+    dataIndex: string,
+    confirmUser?: (value: string, dataIndex: string) => void
 ) => {
-  if (confirmUser) {
-    confirmUser(selectedKeys[0], dataIndex);
-    close()
-    // document.querySelector('.ant-dropdown')?.classList.add('ant-dropdown-hidden');
-  } else {
-    confirm();
-  }
-  // setSearchText(selectedKeys[0])
-  // setSearchedColumn(dataIndex)
-};
+    if (confirmUser) {
+        confirmUser(selectedKeys[0], dataIndex)
+        close()
+        // document.querySelector('.ant-dropdown')?.classList.add('ant-dropdown-hidden');
+    } else {
+        confirm()
+    }
+    // setSearchText(selectedKeys[0])
+    // setSearchedColumn(dataIndex)
+}
 
 const handleReset = (
-  clearFilters: () => void,
-  confirm: () => void,
-  close: () => void,
-  dataIndex: string,
-  confirmUser?: (value: string, dataIndex: string) => void
+    clearFilters: () => void,
+    confirm: () => void,
+    close: () => void,
+    dataIndex: string,
+    confirmUser?: (value: string, dataIndex: string) => void
 ) => {
-  clearFilters();
-  if (confirmUser) {
-    confirmUser("",dataIndex);
-    close()
-    // document.querySelector('.ant-dropdown')?.classList.add('ant-dropdown-hidden');
-  } else {
-    confirm();
-  }
-  // setSearchText('')
-};
+    clearFilters()
+    if (confirmUser) {
+        confirmUser('', dataIndex)
+        close()
+        // document.querySelector('.ant-dropdown')?.classList.add('ant-dropdown-hidden');
+    } else {
+        confirm()
+    }
+    // setSearchText('')
+}
 
 export const getColumnSearchProps = (
-  dataIndex: string,
-  title?: string,
-  confirmUser?: (value: string, dataIndex: string) => void,
-  inputType?: string,
-  componentIcon?: JSX.Element,
-  filteredUser?: boolean
+    dataIndex: string,
+    title?: string,
+    confirmUser?: (value: string, dataIndex: string) => void,
+    inputType?: string,
+    componentIcon?: JSX.Element,
+    filteredUser?: boolean
 ) => ({
-  // filterDropdownOpen: false,
-  // @ts-ignore
-  filterDropdown: ({
+    // filterDropdownOpen: false,
     // @ts-ignore
-    setSelectedKeys,
-    // @ts-ignore
-    selectedKeys,
-    // @ts-ignore
-    confirm,
-    // @ts-ignore
-    clearFilters,
-    // @ts-ignore
-    close
-  }) => (
-    <div className="div-search"  onKeyDown={(e) => e.stopPropagation()}>
-      <Input
-        className="input-search"
-        type={inputType ? inputType : "text"}
-        ref={(node) => {
-          searchInput = node;
-        }}
-        placeholder={`Поиск ${title}`}
-        value={selectedKeys[0]}
-        onChange={(e) =>
-          setSelectedKeys(e.target.value ? [e.target.value] : [])
+    filterDropdown: ({
+        // @ts-ignore
+        setSelectedKeys,
+        // @ts-ignore
+        selectedKeys,
+        // @ts-ignore
+        confirm,
+        // @ts-ignore
+        clearFilters,
+        // @ts-ignore
+        close,
+    }) => (
+        <div className="div-search" onKeyDown={(e) => e.stopPropagation()}>
+            <Input
+                className="input-search"
+                type={inputType ? inputType : 'text'}
+                ref={(node) => {
+                    searchInput = node
+                }}
+                placeholder={`Поиск ${title}`}
+                value={selectedKeys[0]}
+                onChange={(e) =>
+                    setSelectedKeys(e.target.value ? [e.target.value] : [])
+                }
+                onPressEnter={() =>
+                    handleSearch(
+                        selectedKeys,
+                        confirm,
+                        close,
+                        dataIndex,
+                        confirmUser
+                    )
+                }
+            />
+            <Space>
+                <Button
+                    className="button-search"
+                    type="primary"
+                    onClick={() =>
+                        handleSearch(
+                            selectedKeys,
+                            confirm,
+                            close,
+                            dataIndex,
+                            confirmUser
+                        )
+                    }
+                    icon={<SearchOutlined rev={undefined} />}
+                    size="small"
+                >
+                    Поиск
+                </Button>
+                <Button
+                    className="button-search"
+                    onClick={() =>
+                        handleReset(
+                            clearFilters,
+                            confirm,
+                            close,
+                            dataIndex,
+                            confirmUser
+                        )
+                    }
+                    size="small"
+                >
+                    Сбросить
+                </Button>
+            </Space>
+        </div>
+    ),
+    filterIcon: (filtered: boolean) =>
+        componentIcon ? (
+            componentIcon
+        ) : (
+            <SearchOutlined
+                style={{ fontSize: '18px' }}
+                className={
+                    filtered || filteredUser ? 'search-outlined' : undefined
+                }
+                rev={undefined}
+            />
+        ),
+    //@ts-ignore
+    onFilter: (value: string, record: any) =>
+        record[dataIndex]
+            ? record[dataIndex]
+                  .toString()
+                  .toLowerCase()
+                  .includes(value.toLowerCase())
+            : '',
+    onFilterDropdownVisibleChange: (visible: boolean) => {
+        if (visible) {
+            setTimeout(() => searchInput.select(), 100)
         }
-        onPressEnter={() =>
-          handleSearch(selectedKeys, confirm, close, dataIndex, confirmUser)
-        }
-      />
-      <Space>
-        <Button
-          className="button-search"
-          type="primary"
-          onClick={() =>
-            handleSearch(selectedKeys, confirm, close, dataIndex, confirmUser)
-          }
-          icon={<SearchOutlined />}
-          size="small"
-        >
-          Поиск
-        </Button>
-        <Button
-          className="button-search"
-          onClick={() => handleReset(clearFilters, confirm, close, dataIndex, confirmUser)}
-          size="small"
-        >
-          Сбросить
-        </Button>
-      </Space>
-    </div>
-  ),
-  filterIcon: (filtered: boolean) => (
-    componentIcon ? componentIcon : <SearchOutlined style={{ fontSize: '18px' }} className={filtered || filteredUser ? "search-outlined" : undefined} />
-  ),
-  //@ts-ignore
-  onFilter: (value: string, record: any) =>
-    record[dataIndex]
-      ? record[dataIndex].toString().toLowerCase().includes(value.toLowerCase())
-      : "",
-  onFilterDropdownVisibleChange: (visible: boolean) => {
-    if (visible) {
-      setTimeout(() => searchInput.select(), 100);
-    }
-  },
-});
+    },
+})
 
 export const filterSearch = (input: any, record: any) => {
-  return record.text.toUpperCase().includes(input.toUpperCase());
-};
+    return record.text.toUpperCase().includes(input.toUpperCase())
+}
 
 export const filterList = (arrayValues: string[] | null, loading?: boolean) => {
-  return !loading && arrayValues
-    ? arrayValues.map((t: string) => ({ text: t, value: t }))
-    : [{ text: <Spin size="small" spinning={true}></Spin> }];
-};
+    return !loading && arrayValues
+        ? arrayValues.map((t: string) => ({ text: t, value: t }))
+        : [{ text: <Spin size="small" spinning={true}></Spin> }]
+}
 export function getScrollPaginationTable(
-  classParent: string,
-  idTable: string,
-  listClassAfter?: string,
-  idParent?: string
+    classParent: string,
+    idTable: string,
+    listClassAfter?: string,
+    idParent?: string
 ) {
-  const divCom = idParent
-    ? document.getElementById(idParent)
-    : document.getElementsByClassName(classParent)[0];
-  const divTbl = document.getElementById(idTable);
-  let yTblHead = 0;
-  let yDivComm = 0;
-  let yDivAfter = 0;
-  let yDivPag = 0;
-  let yDivSummary = 0;
-  let divTr;
-  let pagination;
-  let heightScroll;
-  if (divCom && divCom.getBoundingClientRect().bottom > 0) {
-    yDivComm = divCom.getBoundingClientRect().bottom;
-    if (divTbl) {
-      yTblHead = divTbl
-        .getElementsByClassName("ant-table-thead")[0]
-        .getBoundingClientRect().bottom;
-      divTr = divTbl.getElementsByClassName("ant-table-row");
-    }
-    const divPag = divCom.getElementsByClassName("ant-table-pagination")[0];
-    if (divPag) {
-      yDivPag = divPag.getBoundingClientRect().height;
-    }
-    const divSummary = divCom.getElementsByClassName("ant-table-summary")[0];
-    if (divSummary) {
-      yDivSummary = divSummary.getBoundingClientRect().height;
-    }
-    if (listClassAfter) {
-      listClassAfter.split("/").forEach((value: string) => {
-        let divAfter = divCom.getElementsByClassName(value)[0];
-        if (divAfter) {
-          yDivAfter += divAfter.getBoundingClientRect().height;
+    const divCom = idParent
+        ? document.getElementById(idParent)
+        : document.getElementsByClassName(classParent)[0]
+    const divTbl = document.getElementById(idTable)
+    let yTblHead = 0
+    let yDivComm = 0
+    let yDivAfter = 0
+    let yDivPag = 0
+    let yDivSummary = 0
+    let divTr
+    let pagination
+    let heightScroll
+    if (divCom && divCom.getBoundingClientRect().bottom > 0) {
+        yDivComm = divCom.getBoundingClientRect().bottom
+        if (divTbl) {
+            yTblHead = divTbl
+                .getElementsByClassName('ant-table-thead')[0]
+                .getBoundingClientRect().bottom
+            divTr = divTbl.getElementsByClassName('ant-table-row')
         }
-      });
+        const divPag = divCom.getElementsByClassName('ant-table-pagination')[0]
+        if (divPag) {
+            yDivPag = divPag.getBoundingClientRect().height
+        }
+        const divSummary = divCom.getElementsByClassName('ant-table-summary')[0]
+        if (divSummary) {
+            yDivSummary = divSummary.getBoundingClientRect().height
+        }
+        if (listClassAfter) {
+            listClassAfter.split('/').forEach((value: string) => {
+                let divAfter = divCom.getElementsByClassName(value)[0]
+                if (divAfter) {
+                    yDivAfter += divAfter.getBoundingClientRect().height
+                }
+            })
+        }
+        heightScroll = yDivComm - yTblHead - yDivPag - yDivAfter - yDivSummary
+        // setScroll(heightScroll)
+        if (divTr && divTr?.length) {
+            const hTr = divTr[0].clientHeight
+            pagination = Math.floor((heightScroll - 10) / hTr)
+        }
     }
-    heightScroll = yDivComm - yTblHead - yDivPag - yDivAfter - yDivSummary;
-    // setScroll(heightScroll)
-    if (divTr && divTr?.length) {
-      const hTr = divTr[0].clientHeight;
-      pagination = Math.floor((heightScroll - 10) / hTr);
-    }
-  }
-  return { pagination: pagination, scroll: heightScroll };
+    return { pagination: pagination, scroll: heightScroll }
 }
 
 export function noWrapTitle(title: string) {
-  return <span style={{ whiteSpace: "nowrap" }}>{title}</span>;
+    return <span style={{ whiteSpace: 'nowrap' }}>{title}</span>
 }
