@@ -9,7 +9,7 @@ import { VariableSizeGrid as Grid } from 'react-window';
 export const VirtualTable = <RecordType extends object>(props: TableProps<RecordType>) => {
   const { columns, scroll } = props;
   const [tableWidth, setTableWidth] = useState(0);
-//   const { token } = theme?.useToken();
+  const { token } = theme?.useToken();
 
   const widthColumnCount = columns!.filter(({ width }) => !width).length;
   const mergedColumns = columns!.map((column) => {
@@ -91,9 +91,9 @@ export const VirtualTable = <RecordType extends object>(props: TableProps<Record
             style={{
               ...style,
               boxSizing: 'border-box',
-            //   padding: token.padding,
-            //   borderBottom: `${token.lineWidth}px ${token.lineType} ${token.colorSplit}`,
-            //   background: token.colorBgContainer,
+              padding: token.padding,
+              borderBottom: `${token.lineWidth}px ${token.lineType} ${token.colorSplit}`,
+              background: token.colorBgContainer,
             }}
           >
             {(rawData[rowIndex] as any)[(mergedColumns as any)[columnIndex].dataIndex]}
