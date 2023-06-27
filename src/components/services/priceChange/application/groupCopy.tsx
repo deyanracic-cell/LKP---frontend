@@ -15,6 +15,7 @@ export const GroupCopyComponent: React.FC<IGroupCopyProps> = (
         title: "Номенклатура",
         dataIndex: "name",
         align: "left",
+        width: 300
       },
     ];
 
@@ -72,7 +73,7 @@ export const GroupCopyComponent: React.FC<IGroupCopyProps> = (
         bordered
         size={"small"}
         pagination={false}
-        scroll={{ x: "max-content", y:"calc(50vh)" }}
+        scroll={{ x: "max-content", y:300 }}
         rowSelection={{
           type: "checkbox",
           selectedRowKeys: props.selectedRowKeys,
