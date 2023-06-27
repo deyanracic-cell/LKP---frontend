@@ -225,7 +225,7 @@ export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
             rowKey="id"
             bordered
             size={"small"}
-            pagination={false}
+            // pagination={false}
             scroll={{ x: "max-content", y: "calc(50vh)" }}
             rowSelection={{
               type: "checkbox",

@@ -4,6 +4,7 @@ import { IGroupCopyProps } from "types";
 import { CloseOutlined, CheckCircleOutlined } from "@ant-design/icons";
 import "./styles.css";
 import { ModalDraggable } from "containers/main/draggableModal";
+import { VirtualTable } from "containers/main/virtualListTable";
 
 export const GroupCopyComponent: React.FC<IGroupCopyProps> = (
   props: IGroupCopyProps
@@ -61,7 +62,7 @@ export const GroupCopyComponent: React.FC<IGroupCopyProps> = (
         </Space>
       }
     >
-      <Table
+      <VirtualTable 
         id="group-copy-table"
         style={{ width: "100%" }}
         //@ts-ignore
