@@ -16,8 +16,6 @@
             rsync_opts:
                 - '--exclude=.*'
                 - '--exclude-from=.gitignore'
-                - '--chmod=F640,D750'
-                - '--chown=dev:dev'
 
       - name: Install packages based on package.json
         yarn:
