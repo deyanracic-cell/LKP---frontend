@@ -28,12 +28,14 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
             dataIndex: "orderDate",
             align: "left",
             responsive: ["xs"],
+            filteredValue: null,
           },
           {
             title: noWrapTitle("Номер"),
             dataIndex: "orderNumber",
             align: "left",
             responsive: ["xs"],
+            filteredValue: null,
             ...getColumnSearchProps("orderNumber", "по номеру заказа"),
           },
           {
@@ -54,6 +56,7 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
         dataIndex: "ttnNumber",
         align: "left",
         width: 70,
+        filteredValue: null,
         ...getColumnSearchProps("ttnNumber", "по номеру ТТН"),
       },
       {
@@ -65,6 +68,7 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
             dataIndex: "receiptDatePlan",
             align: "left",
             width: 90,
+            filteredValue: null,
             // responsive: ['xs'],
           },
           {
@@ -72,6 +76,7 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
             dataIndex: "receiptDateFact",
             align: "left",
             width: 90,
+            filteredValue: null,
             // responsive: ['xs'],
           },
         ],
@@ -85,6 +90,7 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
             align: "left",
             responsive: ["xs"],
             sorter: false,
+            filteredValue: null,
 
             ...getColumnSearchProps("code", "по коду"),
           },
@@ -93,6 +99,7 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
             dataIndex: "name",
             align: "left",
             sorter: true,
+            filteredValue: null,
             sortOrder:
               props.sortInfo &&
               props.sortInfo.field === "name" &&
@@ -120,12 +127,14 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
             align: "right",
             width: 70,
             responsive: ["xs"],
+            filteredValue: null,
           },
           {
             title: noWrapTitle("Сумма"),
             dataIndex: "sum",
             align: "right",
             responsive: ["xs"],
+            filteredValue: null,
           },
         ],
       },
@@ -167,6 +176,7 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
       commonColumns.push({
         title: "Действие",
         align: "center",
+        filteredValue: null,
         // @ts-ignore
         children: actionsColumns,
       });
@@ -207,7 +217,7 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
     };
   }
 
-  const columns = getColumns();
+  const columns = getColumns()
 
   return (
     <Table

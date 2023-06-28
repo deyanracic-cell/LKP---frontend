@@ -1,4 +1,4 @@
-import { Button, Dropdown, Menu, Tooltip } from 'antd'
+import { Button, Dropdown, Tooltip } from 'antd'
 import { PageHeader } from '@ant-design/pro-layout'
 import './style.css'
 import { ReactComponent as FilterIcon } from 'icons/filter.svg'
@@ -12,29 +12,27 @@ import {
     PlusOutlined,
     PlusCircleOutlined,
 } from '@ant-design/icons'
+import type { MenuProps } from "antd";
 
 export const PageHeaderScheduleDeliveryForm: React.FC<
     IPageHeaderScheduleDeliveryForm
 > = (props) => {
-    const menu = (
-        <Menu
-            onClick={(e) => {
-                props.handleClickAddConditions(e)
-            }}
-            items={[
-                {
-                    label: 'Заявка на новый график поставки',
-                    key: 'add',
-                    icon: <PlusOutlined rev={undefined} />,
-                },
-                {
-                    label: 'Заявка на отключение графиков поставки',
-                    key: 'del',
-                    icon: <MinusOutlined rev={undefined} />,
-                },
-            ]}
-        />
-    )
+    const onClick: MenuProps["onClick"] = ({ key }: { key: string }) => {
+        props.handleClickAddConditions(key)
+    };
+  
+    const items: MenuProps["items"] = [
+        {
+            label: 'Заявка на новый график поставки',
+            key: 'add',
+            icon: <PlusOutlined rev={undefined} />,
+        },
+        {
+            label: 'Заявка на отключение графиков поставки',
+            key: 'del',
+            icon: <MinusOutlined rev={undefined} />,
+        },
+    ];
     return (
         <PageHeader
             className="schedule-page-header"
@@ -42,7 +40,7 @@ export const PageHeaderScheduleDeliveryForm: React.FC<
             title="ПОСТАВКА"
             subTitle={[
                 ['conditions', 'applications'].includes(props.activeTab) ? (
-                    <Dropdown key="dropdown" overlay={menu} trigger={['click']}>
+                    <Dropdown key="dropdown"  menu={{ items, onClick }} trigger={['click']}>
                         <Button
                             // onClick={(e) => {
                             //     props.handleClickAddConditions(e)

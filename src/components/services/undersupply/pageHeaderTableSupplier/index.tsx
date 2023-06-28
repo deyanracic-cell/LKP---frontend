@@ -1,7 +1,7 @@
 import { NavLink } from 'react-router-dom'
 import React from 'react'
 import './style.css'
-import { Button, Tooltip, Menu, Dropdown, Upload } from 'antd'
+import { Button, Tooltip, Dropdown, Upload } from 'antd'
 import { PageHeader } from '@ant-design/pro-layout'
 import { ReactComponent as FilterIcon } from 'icons/filter.svg'
 import { ReactComponent as RefreshIcon } from 'icons/refresh.svg'
@@ -10,39 +10,38 @@ import { ReactComponent as ManualIcon } from 'icons/manual.svg'
 import { authorizedServices, Services } from 'base/router'
 import { PageHeaderTableSupplierFormPropsType } from 'types'
 import { DownloadOutlined, UploadOutlined } from '@ant-design/icons'
+import type { MenuProps } from "antd";
 
 export const PageHeaderTableSupplierForm: React.FC<
     PageHeaderTableSupplierFormPropsType
 > = (props) => {
-    const menu = (
-        <Menu
-            onClick={(e) => {
-                props.handleClickExcel(e)
-            }}
-            items={[
-                {
-                    label: 'Выгрузить',
-                    key: 'excelDownload',
-                    icon: <DownloadOutlined rev={undefined} />,
-                },
-                {
-                    label: (
-                        <Upload
-                            accept={props.excelMimeTypes.toString()}
-                            customRequest={props.uploadExcel}
-                            beforeUpload={props.beforeUpload}
-                            onChange={props.onChangeUpload}
-                            showUploadList={false}
-                        >
-                            Загрузить
-                        </Upload>
-                    ),
-                    key: 'excelUpload',
-                    icon: <UploadOutlined rev={undefined} />,
-                },
-            ]}
-        />
-    )
+    const onClick: MenuProps["onClick"] = (e: any) => {
+        props.handleClickExcel(e)
+    };
+  
+    const items: MenuProps["items"] = [
+        {
+            label: 'Выгрузить',
+            key: 'excelDownload',
+            icon: <DownloadOutlined rev={undefined} />,
+        },
+        {
+            label: (
+                <Upload
+                    accept={props.excelMimeTypes.toString()}
+                    customRequest={props.uploadExcel}
+                    beforeUpload={props.beforeUpload}
+                    onChange={props.onChangeUpload}
+                    showUploadList={false}
+                >
+                    Загрузить
+                </Upload>
+            ),
+            key: 'excelUpload',
+            icon: <UploadOutlined rev={undefined} />,
+        },
+    ]
+
     let authServices = authorizedServices(props.user.roles)
 
     return (
@@ -63,7 +62,7 @@ export const PageHeaderTableSupplierForm: React.FC<
                     />
                 </Tooltip>,
                 <Tooltip title="Excel" key="excel">
-                    <Dropdown overlay={menu} trigger={['click']}>
+                    <Dropdown menu={{ items, onClick }} trigger={['click']}>
                         <Button
                             className="button-excel"
                             icon={<ExcelIcon />}

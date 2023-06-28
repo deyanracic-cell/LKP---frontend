@@ -109,11 +109,12 @@ export const PhoneForm: React.FC<PhoneFormProps> = (props) => {
                         },
                     ]}
                 >
+                    <>
                     <br />
                     <Spin size="large" spinning={props.loading}>
                         {!props.loading ? (
                             <ReactCodeInput
-                                name="codeReact"
+                                name="reactCode"
                                 inputMode="numeric"
                                 fields={4}
                                 onChange={(e) => props.setCode(e)}
@@ -140,6 +141,7 @@ export const PhoneForm: React.FC<PhoneFormProps> = (props) => {
                             </Button>{' '}
                         </span>
                     )}
+                    </>
                 </Form.Item>
             ) : (
                 ''

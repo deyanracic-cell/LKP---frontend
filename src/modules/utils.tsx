@@ -139,7 +139,7 @@ export const getColumnSearchProps = (
                   .toLowerCase()
                   .includes(value.toLowerCase())
             : '',
-    onFilterDropdownVisibleChange: (visible: boolean) => {
+            onFilterDropdownOpenChange: (visible: boolean) => {
         if (visible) {
             setTimeout(() => searchInput.select(), 100)
         }
