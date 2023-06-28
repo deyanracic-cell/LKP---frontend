@@ -123,6 +123,9 @@ export interface ITransferContainerProps {
     checkAllRow: () => void
 }
 
+export interface ITransferContainerProps {
+    checkAllRow: () => void
+}
 export interface IInvoiceProps {
     // invoice: IInvoicesResponse | null
     // loading: boolean
@@ -130,6 +133,7 @@ export interface IInvoiceProps {
     visible: boolean
     divId: string
     closeInvoiceData: () => void
+    // excelInvoice: () => void
     scroll: number
     excelInvoice: (invoiceId: string, title: string) => void
 }

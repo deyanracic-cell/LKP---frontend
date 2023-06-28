@@ -27,13 +27,55 @@
     padding: 16px 0 !important;
 }
 .table-row-light {
-    background-color: #ffffff;
-    font-size: 8pt;
+    background-color: #ffffff !important;
+    font-size: 8pt !important;
 }
 
 .table-row-dark {
-    background-color: #f8f8f8;
-    font-size: 8pt;
+    background-color: #f8f8f8 !important;
+    font-size: 8pt !important;
+}
+
+
+.input-search {
+    width: 188px !important;
+    margin-bottom: 8px !important;
+    display: block !important;
+}
+
+.button-search {
+    width: 90px !important;
+}
+
+.search-outlined {
+    color: #1890ff !important;
+}
+
+.div-search {
+    padding: 8px !important;
+}
+.react-draggable{
+    height: 100%;
+    width: 100%;
+}
+
+
+.input-search {
+    width: 188px !important;
+    margin-bottom: 8px !important;
+    display: block !important;
+}
+
+.button-search {
+    width: 90px !important;
+}
+
+.search-outlined {
+    color: #1890ff !important;
+}
+
+.div-search {
+    padding: 8px !important;    
 }
 .react-draggable{
     height: 100%;

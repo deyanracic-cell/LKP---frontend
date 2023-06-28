@@ -43,6 +43,16 @@ export const InvoicesContainer: React.FC = () => {
   const [scroll, setScroll] = useState(10);
   const [currentPage, setCurrentPage] = useState(1);
   const [sortInfo, setSortInfo] = useState(null as null | any);
+  const [limit, setLimit] = useState(1);
+  const [offset, setOffset] = useState(1);
+  const [params, setParams] = useState(
+    false as
+      | {
+          filters: IInvoicesTableFilters | null;
+          order: { field: string; dir: string } | null;
+        }
+      | false
+  );
 
   const [defaultPageSize, setDefaultPageSize] = useState(1);
 
