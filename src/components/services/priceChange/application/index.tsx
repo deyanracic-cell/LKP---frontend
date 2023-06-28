@@ -302,7 +302,8 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
             rowKey="id"
             bordered
             size={"small"}
-            pagination={false}
+            // pagination={false}
+            // pagination={false}
             sticky={true}
             scroll={{ x: "max-content", y: "calc(30vh)" }}
             rowClassName={() => "editable-row"}
