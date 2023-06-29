@@ -1,5 +1,5 @@
 import React from 'react'
-import { Button, Col, DatePicker, Row, Space, Table, Typography } from 'antd'
+import { Button, DatePicker, Space, Table, Typography } from 'antd'
 import { getColumnSearchProps, noWrapTitle } from 'modules/utils'
 import { IApplicationsProps } from 'types'
 import locale from 'antd/es/date-picker/locale/ru_RU'
