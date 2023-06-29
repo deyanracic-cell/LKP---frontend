@@ -1,6 +1,5 @@
 import { FormInstance } from "antd";
 import { DateType, ISupplier, IUser, IValue } from "types";
-import moment, { Moment } from "moment";
 import { IAvailableStores, ICommon } from "./common";
 import {
   IApplicationPreviewRequest,
@@ -16,6 +15,7 @@ import {
   TableCurrentDataSource,
   TablePaginationConfig,
 } from "antd/lib/table/interface";
+import dayjs, { Dayjs } from "dayjs";
 
 export interface IPeriodSchedule {
   startDate: DateType;
@@ -183,32 +183,32 @@ export const mapPeriodsSchedule = () => {
   var arr = new Map();
   arr.set(PeriodsSchedule.week, {
     startDate: {
-      moment: moment(),
-      dateString: moment().format("DD-MM-YYYY"),
+      dayjs: dayjs(),
+      dateString: dayjs().format("DD-MM-YYYY"),
     } as DateType,
     endDate: {
-      moment: moment().add(7, "days"),
-      dateString: moment().add(7, "days").format("DD-MM-YYYY"),
+      dayjs: dayjs().add(7, "days"),
+      dateString: dayjs().add(7, "days").format("DD-MM-YYYY"),
     } as DateType,
   } as IPeriodSchedule);
   arr.set(PeriodsSchedule.twoweek, {
     startDate: {
-      moment: moment(),
-      dateString: moment().format("DD-MM-YYYY"),
+      dayjs: dayjs(),
+      dateString: dayjs().format("DD-MM-YYYY"),
     } as DateType,
     endDate: {
-      moment: moment().add(14, "days"),
-      dateString: moment().add(14, "days").format("DD-MM-YYYY"),
+      dayjs: dayjs().add(14, "days"),
+      dateString: dayjs().add(14, "days").format("DD-MM-YYYY"),
     } as DateType,
   } as IPeriodSchedule);
   arr.set(PeriodsSchedule.month, {
     startDate: {
-      moment: moment(),
-      dateString: moment().format("DD-MM-YYYY"),
+      dayjs: dayjs(),
+      dateString: dayjs().format("DD-MM-YYYY"),
     } as DateType,
     endDate: {
-      moment: moment().add(1, "month"),
-      dateString: moment().add(1, "month").format("DD-MM-YYYY"),
+      dayjs: dayjs().add(1, "month"),
+      dateString: dayjs().add(1, "month").format("DD-MM-YYYY"),
     } as DateType,
   } as IPeriodSchedule);
   return arr;
@@ -308,7 +308,7 @@ export interface IScheduleInitialModalContent {
   periodicity: number;
   sending: string;
   weekendsOrder: string[];
-  timeOrder: Moment | null;
+  timeOrder: Dayjs | null;
   dayDelivery: string[];
   itemsOrderDays: {};
   deliveryDays: IScheduleDeliveryDays[];

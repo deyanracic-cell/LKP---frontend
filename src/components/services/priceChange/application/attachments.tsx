@@ -4,7 +4,7 @@ import { IAttachmentsProps } from 'types'
 import { DeleteOutlined, PlusCircleOutlined } from '@ant-design/icons'
 import { onChangeUpload } from 'containers/main/excel'
 import { priceChangeApi } from 'api/priceChange/api'
-import moment from 'moment'
+import dayjs from 'dayjs'
 
 export const AttachmentsComponent: React.FC<IAttachmentsProps> = (
     props: IAttachmentsProps
@@ -28,7 +28,7 @@ export const AttachmentsComponent: React.FC<IAttachmentsProps> = (
                 align: 'left',
                 className: 'min-width',
                 render: (date: string) => {
-                    return moment(date, moment.ISO_8601).format(
+                    return dayjs(date, 'YYYY-MM-DDTHH:mm:ssZ').format(
                         'DD.MM.YYYY HH:mm'
                     )
                 },

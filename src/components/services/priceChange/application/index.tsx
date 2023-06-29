@@ -27,7 +27,7 @@ import {
 import { ReactComponent as ExcelIcon } from 'icons/excel.svg'
 import { ReactComponent as ButtonDeleteIcon } from 'icons/delete.svg'
 import locale from 'antd/es/date-picker/locale/ru_RU'
-import moment, { Moment } from 'moment'
+import dayjs, { Dayjs } from 'dayjs'
 import {
     SendOutlined,
     InfoCircleOutlined,
@@ -257,7 +257,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                                     ({ getFieldValue }) => ({
                                         validator(_, value) {
                                             if (
-                                                moment().isSameOrAfter(
+                                                dayjs().isSameOrAfter(
                                                     value,
                                                     'day'
                                                 )
@@ -277,12 +277,12 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                                     format="DD.MM.YYYY"
                                     size="small"
                                     locale={locale}
-                                    // disabledDate={(currentDate: Moment) => {
-                                    //     return moment().isSameOrAfter(
-                                    //         currentDate,
-                                    //         'day'
-                                    //     )
-                                    // }}
+                                    disabledDate={(currentDate: Dayjs) => {
+                                        return dayjs().isSameOrAfter(
+                                            currentDate,
+                                            'day'
+                                        )
+                                    }}
                                 />
                             </Form.Item>
                         </Col>

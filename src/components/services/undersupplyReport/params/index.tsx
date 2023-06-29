@@ -44,8 +44,8 @@ export const ParamsUndersupplyReportForm: React.FC<
         hideRequiredMark
         initialValues={{
           // period: [
-          //     props.startDate.moment,
-          //     props.endDate.moment,
+          //     props.startDate.dayjs,
+          //     props.endDate.dayjs,
           // ],
           formats: props.formatsParamsValue
             ? props.formatsParamsValue

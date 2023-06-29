@@ -9,23 +9,24 @@ import {
   PenaltyRegistryResponse,
   UndersupplyReportResponse,
 } from "api/undersupply/types";
+import { Dayjs } from "dayjs";
 
 export interface IUndersupply {
   status: StatusType;
-  period: PeriodType;
+  period: PeriodTypeUndersupply;
   // tableContent: IUndersupplyTableContent
   // reasons: ReasonsType
   loading: boolean;
 }
 
-export type DateType = {
-  moment: any;
+export type DateTypeUndersupply = {
+  dayjs: Dayjs | undefined;
   dateString: string;
 };
 
-export type PeriodType = {
-  startDate: DateType;
-  endDate: DateType;
+export type PeriodTypeUndersupply = {
+  startDate: DateTypeUndersupply;
+  endDate: DateTypeUndersupply;
 };
 
 export type UndersupplyTableContentParametersType = {
@@ -121,7 +122,7 @@ export type SetStatusActionType = {
 
 export type SetPeriodActionType = {
   type: string;
-  payload: PeriodType;
+  payload: PeriodTypeUndersupply;
 };
 
 export type TableSupplierFormPropsType = {
@@ -190,14 +191,14 @@ export type ParametersTableSupplierContainerPropsType = {
   parametersVisible: boolean;
   setParametersVisible: (visible: boolean) => void;
   status: StatusType;
-  period: PeriodType;
+  period: PeriodTypeUndersupply;
 };
 
 export type ParametersPenaltyRegistryContainerPropsType = {
   parametersVisible: boolean;
   setParametersVisible: (visible: boolean) => void;
-  period: PeriodType;
-  setPeriod: (period: PeriodType) => void;
+  period: PeriodTypeUndersupply;
+  setPeriod: (period: PeriodTypeUndersupply) => void;
 };
 
 export type PageHeaderTableSupplierContainerPropsType = {
@@ -205,7 +206,7 @@ export type PageHeaderTableSupplierContainerPropsType = {
   refreshTableContent: () => void;
   currentSupplier: ISupplier;
   status: StatusType;
-  period: PeriodType;
+  period: PeriodTypeUndersupply;
   user: IUser;
   instruction: string | null;
 };
@@ -234,8 +235,8 @@ export type PageHeaderReportSupplierFormPropsType = {
   refreshTableContent: () => void;
   datePickerOnChangeHandler: (date: any, dateString: string[]) => void;
   setParametersVisible: (visible: boolean) => void;
-  startDate: DateType;
-  endDate: DateType;
+  startDate: DateTypeUndersupply;
+  endDate: DateTypeUndersupply;
   instruction: string | null;
 };
 
@@ -255,13 +256,13 @@ export type ParametersTableSupplierFormPropsType = {
   statusList: IValue[];
   setNewStatus: Dispatch<SetStateAction<IValue>>;
   setDefaultParameters: () => void;
-  period: PeriodType;
+  period: PeriodTypeUndersupply;
   datePickerOnChangeHandler: (date: any, dateString: string[]) => void;
 };
 
 export type MenuPenaltyRegistryContainerPropsType = {
-  period: PeriodType;
-  setPeriod: Dispatch<SetStateAction<PeriodType>>;
+  period: PeriodTypeUndersupply;
+  setPeriod: Dispatch<SetStateAction<PeriodTypeUndersupply>>;
 };
 
 export type PenaltyRegistryFormPropsType = {
@@ -285,8 +286,8 @@ export type PenaltyRegistryFormPropsType = {
   supplierSolutionOnClear: (record: PenaltyRegistryResponse) => void;
   penaltyRegistryVisible: boolean;
   onCloseHandler: () => void;
-  period: PeriodType;
-  setPeriod: Dispatch<SetStateAction<PeriodType>>;
+  period: PeriodTypeUndersupply;
+  setPeriod: Dispatch<SetStateAction<PeriodTypeUndersupply>>;
   loading: boolean;
   pageSize: number;
   setPageSize: (pageSize: number) => void;
@@ -302,7 +303,7 @@ export type ParametersPenaltyRegistryFormPropsType = {
   setParametersVisible: (visible: boolean) => void;
   applyParameters: () => void;
   setDefaultParameters: () => void;
-  period: PeriodType;
+  period: PeriodTypeUndersupply;
   datePickerOnChangeHandler: (date: any, dateString: string[]) => void;
 };
 

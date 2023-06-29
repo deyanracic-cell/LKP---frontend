@@ -14,7 +14,7 @@ import {
   IApprovalApi,
   IApplicationsResponse,
 } from "./types";
-import moment from "moment";
+import dayjs from "dayjs";
 import { IValue } from "types";
 import { priceChangeApi } from "./api";
 import _ from "lodash";
@@ -27,7 +27,7 @@ export const getTableContent = (data: IApplicationsApi[]) => {
         key: c.id,
         name: c.name,
         number: c.number,
-        date: moment(c.date, moment.ISO_8601).format("DD.MM.YYYY"),
+        date: dayjs(c.date, 'YYYY-MM-DDTHH:mm:ssZ').format("DD.MM.YYYY"),
         applicationId: c.id,
         focus: c.focus,
         error: c.error,
@@ -61,7 +61,7 @@ export const getWaresGroupsTable = (data: IWaresGroupsApi[]) => {
     tableContent.push({
       key: element.id,
       id: element.id,
-      date: moment(element.date, moment.ISO_8601).format("DD.MM.YYYY"),
+      date: dayjs(element.date, 'YYYY-MM-DDTHH:mm:ssZ').format("DD.MM.YYYY"),
       name: element.name,
       active: element.active,
     } as IWaresGroupsResponse);

@@ -4,7 +4,6 @@
     "private": true,
     "dependencies": {
         "@ant-design/compatible": "5.1.0",
-        "@ant-design/moment-webpack-plugin": "^0.0.3",
         "@ant-design/pro-layout": "^7.15.2",
         "@reduxjs/toolkit": "^1.8.5",
         "ag-grid-community": "^26.2.1",
@@ -14,8 +13,8 @@
         "antd-mask-input": "^2.0.7",
         "async-mutex": "^0.4.0",
         "connected-react-router": "^6.9.3",
+        "dayjs": "^1.11.8",
         "lodash": "^4.17.21",
-        "moment": "^2.29.4",
         "react": "^18.2.0",
         "react-code-input": "^3.10.1",
         "react-dom": "^18.2.0",

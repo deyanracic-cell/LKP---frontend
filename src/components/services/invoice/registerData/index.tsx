@@ -2,7 +2,7 @@ import React from 'react'
 import './styles.css'
 import { IRegisterDataComponent } from 'types/invoice'
 import { Button, Col, Popconfirm, Row, Space, Table } from 'antd'
-import moment from 'moment'
+import dayjs from 'dayjs'
 import { ReactComponent as PrintIcon } from 'icons/print.svg'
 import { ReactComponent as DeleteIcon } from 'icons/delete.svg'
 import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button_ok_white.svg'
@@ -90,7 +90,7 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
                         dataIndex: 'invoiceDate',
                         align: 'left',
                         render: (invoiceDate: string) => {
-                            return moment(invoiceDate, moment.ISO_8601).format(
+                            return dayjs(invoiceDate, 'YYYY-MM-DDTHH:mm:ssZ').format(
                                 'DD.MM.YYYY'
                             )
                         },

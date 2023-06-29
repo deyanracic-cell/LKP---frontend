@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback, Fragment } from 'react'
 import { useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
 import { openNotification } from 'modules/common'
-import moment, { Moment } from 'moment'
+import dayjs, { Dayjs } from 'dayjs'
 import { ApplicationComponent } from 'components/services/priceChange/application'
 import {
     actionStatus,
@@ -115,7 +115,7 @@ export const ApplicationContainer: React.FC = () => {
     const [effectReloadApplication, setEffectReloadApplication] =
         useState(false)
     const checkWaresRules = useCallback(
-        (record: IWaresLists, date?: Moment) => {
+        (record: IWaresLists, date?: Dayjs) => {
             if (
                 !responseWaresRules?.data.inflation &&
                 !responseWaresRules?.data.day
@@ -148,7 +148,7 @@ export const ApplicationContainer: React.FC = () => {
                     !warningDay &&
                     date &&
                     date.diff(
-                        moment(region.lastDate, moment.ISO_8601),
+                        dayjs(region.lastDate, 'YYYY-MM-DDTHH:mm:ssZ'),
                         'days'
                     ) < responseWaresRules?.data.day
                 ) {
@@ -213,7 +213,7 @@ export const ApplicationContainer: React.FC = () => {
         form.setFieldsValue({
             direction: responseApplication.data.direction.id,
             dateFrom: responseApplication.data.dateFrom
-                ? moment(responseApplication.data.dateFrom, moment.ISO_8601)
+                ? dayjs(responseApplication.data.dateFrom, 'YYYY-MM-DDTHH:mm:ssZ')
                 : '',
             // status: result.status.value,
             comment: responseApplication.data.comment,
@@ -462,9 +462,9 @@ export const ApplicationContainer: React.FC = () => {
                                         r.id
                                     )
                                     return price?.lastDate
-                                        ? moment(
+                                        ? dayjs(
                                               price.lastDate,
-                                              moment.ISO_8601
+                                              'YYYY-MM-DDTHH:mm:ssZ'
                                           ).format('DD.MM.YYYY')
                                         : ''
                                 },

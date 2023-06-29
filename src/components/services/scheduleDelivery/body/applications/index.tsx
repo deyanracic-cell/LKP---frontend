@@ -85,8 +85,8 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (
                             allowClear={false}
                             onChange={props.datePickerOnChangeHandler}
                             defaultValue={[
-                                props.newStartDate.moment,
-                                props.newEndDate.moment,
+                                props.newStartDate.dayjs,
+                                props.newEndDate.dayjs,
                             ]}
                             suffixIcon={
                                 <Spin

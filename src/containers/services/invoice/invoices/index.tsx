@@ -49,27 +49,27 @@ export const InvoicesContainer: React.FC = () => {
   const { data: invoicesFilters, isFetching: loadingInvoicesFilters } =
     invoiceApi.endpoints.getInvoicesFilters.useQuery({
       supplierId: currentSupplier.id,
-      dateFrom: stateInvoices.period.startDate.moment.format("YYYY-MM-DD"),
-      dateTo: stateInvoices.period.endDate.moment.format("YYYY-MM-DD"),
+      dateFrom: stateInvoices.period.startDate.dayjs.format("YYYY-MM-DD"),
+      dateTo: stateInvoices.period.endDate.dayjs.format("YYYY-MM-DD"),
       error: stateInvoices.errorsChk,
-      paymentDateFrom: stateInvoices.paymentPeriod.startDate.moment
-        ? stateInvoices.paymentPeriod.startDate.moment.format("YYYY-MM-DD")
+      paymentDateFrom: stateInvoices.paymentPeriod.startDate.dayjs
+        ? stateInvoices.paymentPeriod.startDate.dayjs.format("YYYY-MM-DD")
         : emptyDate.dateString2,
-      paymentDateTo: stateInvoices.paymentPeriod.endDate.moment
-        ? stateInvoices.paymentPeriod.endDate.moment.format("YYYY-MM-DD")
+      paymentDateTo: stateInvoices.paymentPeriod.endDate.dayjs
+        ? stateInvoices.paymentPeriod.endDate.dayjs.format("YYYY-MM-DD")
         : emptyDate.dateString2,
     });
 
   const { data: invoices, isFetching: loadingInvoices } =
     invoiceApi.endpoints.getInvoices.useQuery({
       supplierId: currentSupplier.id,
-      dateFrom: stateInvoices.period.startDate.moment.format("YYYY-MM-DD"),
-      dateTo: stateInvoices.period.endDate.moment.format("YYYY-MM-DD"),
-      paymentDateFrom: stateInvoices.paymentPeriod.startDate.moment
-        ? stateInvoices.paymentPeriod.startDate.moment.format("YYYY-MM-DD")
+      dateFrom: stateInvoices.period.startDate.dayjs.format("YYYY-MM-DD"),
+      dateTo: stateInvoices.period.endDate.dayjs.format("YYYY-MM-DD"),
+      paymentDateFrom: stateInvoices.paymentPeriod.startDate.dayjs
+        ? stateInvoices.paymentPeriod.startDate.dayjs.format("YYYY-MM-DD")
         : emptyDate.dateString2,
-      paymentDateTo: stateInvoices.paymentPeriod.endDate.moment
-        ? stateInvoices.paymentPeriod.endDate.moment.format("YYYY-MM-DD")
+      paymentDateTo: stateInvoices.paymentPeriod.endDate.dayjs
+        ? stateInvoices.paymentPeriod.endDate.dayjs.format("YYYY-MM-DD")
         : emptyDate.dateString2,
       error: stateInvoices.errorsChk,
       offset: paramsPagination.offset,

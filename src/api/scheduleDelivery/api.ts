@@ -1,6 +1,6 @@
 import { apiSlice } from "api/apiSlice";
 import { ICommonResponse, IExcelResponse, IValueResponse } from "api/types";
-import moment from "moment";
+import dayjs from "dayjs";
 import scrollIntoView from "scroll-into-view";
 import { DateType, IPeriod } from "types";
 import {
@@ -318,20 +318,20 @@ export const scheduleDeliveryApi = apiSlice.injectEndpoints({
       }) => {
         let object: IPeriod | undefined = undefined;
         if (response.data?.dateFrom) {
-          const momentDateFrom = moment(
+          const dayjsDateFrom = dayjs(
             response.data.dateFrom,
-            moment.ISO_8601
+            'YYYY-MM-DDTHH:mm:ssZ'
           );
-          const momentDateTo = moment(response.data.dateTo, moment.ISO_8601);
-          if (momentDateTo > moment().startOf("day")) {
+          const dayjsDateTo = dayjs(response.data.dateTo, 'YYYY-MM-DDTHH:mm:ssZ');
+          if (dayjsDateTo > dayjs().startOf("day")) {
             object = {
               startDate: {
-                moment: momentDateFrom,
-                dateString: momentDateFrom.format("DD-MM-YYYY"),
+                dayjs: dayjsDateFrom,
+                dateString: dayjsDateFrom.format("DD-MM-YYYY"),
               } as DateType,
               endDate: {
-                moment: momentDateTo,
-                dateString: momentDateTo.format("DD-MM-YYYY"),
+                dayjs: dayjsDateTo,
+                dateString: dayjsDateTo.format("DD-MM-YYYY"),
               } as DateType,
             };
           }
@@ -346,20 +346,20 @@ export const scheduleDeliveryApi = apiSlice.injectEndpoints({
       }) => {
         let object: IPeriod | undefined = undefined;
         if (response.data?.dateFrom) {
-          const momentDateFrom = moment(
+          const dayjsDateFrom = dayjs(
             response.data.dateFrom,
-            moment.ISO_8601
+            'YYYY-MM-DDTHH:mm:ssZ'
           );
-          const momentDateTo = moment(response.data.dateTo, moment.ISO_8601);
-          if (momentDateTo > moment().startOf("day")) {
+          const dayjsDateTo = dayjs(response.data.dateTo, 'YYYY-MM-DDTHH:mm:ssZ');
+          if (dayjsDateTo > dayjs().startOf("day")) {
             object = {
               startDate: {
-                moment: momentDateFrom,
-                dateString: momentDateFrom.format("DD-MM-YYYY"),
+                dayjs: dayjsDateFrom,
+                dateString: dayjsDateFrom.format("DD-MM-YYYY"),
               } as DateType,
               endDate: {
-                moment: momentDateTo,
-                dateString: momentDateTo.format("DD-MM-YYYY"),
+                dayjs: dayjsDateTo,
+                dateString: dayjsDateTo.format("DD-MM-YYYY"),
               } as DateType,
             };
           }

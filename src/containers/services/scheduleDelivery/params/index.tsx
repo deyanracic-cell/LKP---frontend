@@ -77,14 +77,14 @@ export const ParamsScheduleDeliveryContainer: React.FC<
       setNewStartDate(period.startDate);
       setNewEndDate(period.endDate);
     } else {
-      setNewStartDate({ moment: date[0], dateString: dateString[0] });
-      setNewEndDate({ moment: date[1], dateString: dateString[1] });
+      setNewStartDate({ dayjs: date[0], dateString: dateString[0] });
+      setNewEndDate({ dayjs: date[1], dateString: dateString[1] });
     }
   };
 
   const setDefaultParameters = () => {
     form.setFieldsValue({
-      period: [period.startDate.moment, period.endDate.moment],
+      period: [period.startDate.dayjs, period.endDate.dayjs],
       formats: stateCommon.availableFormats.map((param) => param.id),
       cities: stateCommon.availableCities.map((param) => param.id),
       stores: stateCommon.availableStores.map((param) => param.id),

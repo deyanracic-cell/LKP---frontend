@@ -1,5 +1,5 @@
 import { IStateInvoices, DateType } from "types";
-import moment from "moment";
+import dayjs from "dayjs";
 import { InvoicesActionsType, INVOICES_ACTIONS } from "redux/actions/invoices";
 import { emptyPeriod } from "modules/undersupply";
 import { IInvoicesResponse, IRegisterItemsData } from "api/invoice/types";
@@ -8,23 +8,23 @@ const initialState: IStateInvoices = {
   loadingCommon: false,
   period: {
     startDate: {
-      moment: moment().add(-1, "month"),
-      dateString: moment().add(-1, "month").format("DD-MM-YYYY"),
+      dayjs: dayjs().add(-1, "month"),
+      dateString: dayjs().add(-1, "month").format("DD-MM-YYYY"),
     } as DateType,
     endDate: {
-      moment: moment(),
-      dateString: moment().format("DD-MM-YYYY"),
+      dayjs: dayjs(),
+      dateString: dayjs().format("DD-MM-YYYY"),
     } as DateType,
   },
   paymentPeriod: emptyPeriod,
   periodRegisters: {
     startDate: {
-      moment: moment().add(-3, "month"),
-      dateString: moment().add(-3, "month").format("DD-MM-YYYY"),
+      dayjs: dayjs().add(-3, "month"),
+      dateString: dayjs().add(-3, "month").format("DD-MM-YYYY"),
     } as DateType,
     endDate: {
-      moment: moment(),
-      dateString: moment().format("DD-MM-YYYY"),
+      dayjs: dayjs(),
+      dateString: dayjs().format("DD-MM-YYYY"),
     } as DateType,
   },
   invoices: [] as IInvoicesResponse[],

@@ -83,8 +83,8 @@ export const HeaderContainer: React.FC = () => {
         setNewStartDate(stateInvoices.period.startDate);
         setNewEndDate(stateInvoices.period.endDate);
       } else {
-        setNewStartDate({ moment: date[0], dateString: dateString[0] });
-        setNewEndDate({ moment: date[1], dateString: dateString[1] });
+        setNewStartDate({ dayjs: date[0], dateString: dateString[0] });
+        setNewEndDate({ dayjs: date[1], dateString: dateString[1] });
       }
     },
     [stateInvoices.period.endDate, stateInvoices.period.startDate]
@@ -97,11 +97,11 @@ export const HeaderContainer: React.FC = () => {
         setNewPaymentEndDate(emptyDate);
       } else {
         setNewPaymentStartDate({
-          moment: date[0],
+          dayjs: date[0],
           dateString: dateString[0],
         });
         setNewPaymentEndDate({
-          moment: date[1],
+          dayjs: date[1],
           dateString: dateString[1],
         });
       }
@@ -112,21 +112,21 @@ export const HeaderContainer: React.FC = () => {
   const setDefaultParameters = useCallback(() => {
     form.setFieldsValue({
       period: [
-        stateInvoices.period.startDate.moment,
-        stateInvoices.period.endDate.moment,
+        stateInvoices.period.startDate.dayjs,
+        stateInvoices.period.endDate.dayjs,
       ],
       paymentPeriod: [
-        stateInvoices.paymentPeriod.startDate.moment,
-        stateInvoices.paymentPeriod.endDate.moment,
+        stateInvoices.paymentPeriod.startDate.dayjs,
+        stateInvoices.paymentPeriod.endDate.dayjs,
       ],
       error: true,
     });
   }, [
     form,
-    stateInvoices.period.endDate.moment,
-    stateInvoices.period.startDate.moment,
-    stateInvoices.paymentPeriod.endDate.moment,
-    stateInvoices.paymentPeriod.startDate.moment,
+    stateInvoices.period.endDate.dayjs,
+    stateInvoices.period.startDate.dayjs,
+    stateInvoices.paymentPeriod.endDate.dayjs,
+    stateInvoices.paymentPeriod.startDate.dayjs,
   ]);
 
   const handleClickExcel = useCallback(async () => {
@@ -134,8 +134,8 @@ export const HeaderContainer: React.FC = () => {
       dispatch(invoicesActions.loadingCommon(true));
       const query: IExcelInvoicesRequest = {
         supplierId: user.currentSupplier.id,
-        dateFrom: stateInvoices.period.startDate.moment.format("YYYY-MM-DD"),
-        dateTo: stateInvoices.period.endDate.moment.format("YYYY-MM-DD"),
+        dateFrom: stateInvoices.period.startDate.dayjs.format("YYYY-MM-DD"),
+        dateTo: stateInvoices.period.endDate.dayjs.format("YYYY-MM-DD"),
         error: stateInvoices.errorsChk,
         firms:
           stateInvoices.invoicesFiltersValue &&
@@ -173,11 +173,11 @@ export const HeaderContainer: React.FC = () => {
             ? stateInvoices.invoicesFiltersValue.status.join(",")
             : "",
 
-        paymentDateFrom: stateInvoices.paymentPeriod.startDate.moment
-          ? stateInvoices.paymentPeriod.startDate.moment.format("YYYY-MM-DD")
+        paymentDateFrom: stateInvoices.paymentPeriod.startDate.dayjs
+          ? stateInvoices.paymentPeriod.startDate.dayjs.format("YYYY-MM-DD")
           : emptyDate.dateString2,
-        paymentDateTo: stateInvoices.paymentPeriod.endDate.moment
-          ? stateInvoices.paymentPeriod.endDate.moment.format("YYYY-MM-DD")
+        paymentDateTo: stateInvoices.paymentPeriod.endDate.dayjs
+          ? stateInvoices.paymentPeriod.endDate.dayjs.format("YYYY-MM-DD")
           : emptyDate.dateString2,
       } as IExcelInvoicesRequest;
       const response = await excelInvoicesDownloadPerformFetch(query).unwrap();
@@ -194,10 +194,10 @@ export const HeaderContainer: React.FC = () => {
     excelInvoicesDownloadPerformFetch,
     stateInvoices.errorsChk,
     stateInvoices.invoicesFiltersValue,
-    stateInvoices.paymentPeriod.endDate.moment,
-    stateInvoices.paymentPeriod.startDate.moment,
-    stateInvoices.period.endDate.moment,
-    stateInvoices.period.startDate.moment,
+    stateInvoices.paymentPeriod.endDate.dayjs,
+    stateInvoices.paymentPeriod.startDate.dayjs,
+    stateInvoices.period.endDate.dayjs,
+    stateInvoices.period.startDate.dayjs,
     user.currentSupplier.id,
     user.currentSupplier.value,
   ]);

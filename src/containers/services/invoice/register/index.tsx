@@ -24,8 +24,8 @@ export const RegisterContainer: React.FC = () => {
   } = invoiceApi.endpoints.getRegisters.useQuery({
     supplierId: currentSupplier.id,
     dateFrom:
-      stateInvoices.periodRegisters.startDate.moment.format("YYYY-MM-DD"),
-    dateTo: stateInvoices.periodRegisters.endDate.moment.format("YYYY-MM-DD"),
+      stateInvoices.periodRegisters.startDate.dayjs.format("YYYY-MM-DD"),
+    dateTo: stateInvoices.periodRegisters.endDate.dayjs.format("YYYY-MM-DD"),
   });
 
   useEffect(() => {

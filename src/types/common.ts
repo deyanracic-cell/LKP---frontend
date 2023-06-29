@@ -1,4 +1,4 @@
-import { DateType } from 'types'
+import { Dayjs } from 'dayjs'
 
 export interface IAvailableStores extends IValue {
     city: IValue
@@ -41,6 +41,16 @@ export type ResponseSegmentsType = {
     message: string[]
     data: IValue[]
 }
+
+export type DateType = {
+  dayjs: Dayjs;
+  dateString: string;
+};
+
+export type PeriodType = {
+  startDate: DateType;
+  endDate: DateType;
+};
 
 export interface IPeriod {
     startDate: DateType

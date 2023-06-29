@@ -22,7 +22,7 @@ import {
     getWeekNumber,
 } from 'modules/weeksday'
 import { Fragment } from 'react'
-import moment, { Moment } from 'moment'
+import dayjs, { Dayjs } from 'dayjs'
 import { scheduleDeliveryApi } from 'api/scheduleDelivery/api'
 import _ from 'lodash'
 import { openNotification } from 'modules/common'
@@ -48,7 +48,7 @@ export const ModalChangeApplicationForm: React.FC<
     const { data: prohibitionRegularPeriod } =
         scheduleDeliveryApi.endpoints.getProhibitionRegularPeriod.useQuery()
 
-    const disabledDate = (currentDate: Moment, getFieldValue: any) => {
+    const disabledDate = (currentDate: Dayjs, getFieldValue: any) => {
         // let ruCurrentDate = currentDate.locale('ru')
         const dayDelivery = getFieldValue('dayDelivery')?.map((i: string) =>
             getWeekNumber(i)
@@ -59,10 +59,10 @@ export const ModalChangeApplicationForm: React.FC<
             : true
         if (getFieldValue('temporarySchedule')) {
             return (
-                currentDate < moment().startOf('day') ||
+                currentDate < dayjs().startOf('day') ||
                 !currentDate.isBetween(
-                    temporaryPeriod?.startDate.moment,
-                    temporaryPeriod?.endDate.moment,
+                    temporaryPeriod?.startDate.dayjs,
+                    temporaryPeriod?.endDate.dayjs,
                     'days',
                     '[]'
                 ) ||
@@ -70,19 +70,19 @@ export const ModalChangeApplicationForm: React.FC<
             )
         } else if (prohibitionRegularPeriod) {
             return (
-                currentDate < moment().startOf('day') ||
+                currentDate < dayjs().startOf('day') ||
                 currentDate.isBetween(
-                    prohibitionRegularPeriod?.startDate.moment,
-                    prohibitionRegularPeriod?.endDate.moment,
+                    prohibitionRegularPeriod?.startDate.dayjs,
+                    prohibitionRegularPeriod?.endDate.dayjs,
                     'days',
                     '[]'
                 ) ||
                 disabledWeekDay
             )
         }
-        return currentDate < moment().startOf('day') || disabledWeekDay
+        return currentDate < dayjs().startOf('day') || disabledWeekDay
     }
-    const validatorDate = (value: Moment, getFieldValue: any) => {
+    const validatorDate = (value: Dayjs, getFieldValue: any) => {
         const dayDelivery = getFieldValue('dayDelivery')?.map((i: string) =>
             getWeekNumber(i)
         )
@@ -94,8 +94,8 @@ export const ModalChangeApplicationForm: React.FC<
             if (getFieldValue('temporarySchedule')) {
                 if (
                     value.isBetween(
-                        temporaryPeriod?.startDate.moment,
-                        temporaryPeriod?.endDate.moment,
+                        temporaryPeriod?.startDate.dayjs,
+                        temporaryPeriod?.endDate.dayjs,
                         'days',
                         '[]'
                     )
@@ -105,8 +105,8 @@ export const ModalChangeApplicationForm: React.FC<
             } else if (prohibitionRegularPeriod) {
                 if (
                     !value.isBetween(
-                        prohibitionRegularPeriod?.startDate.moment,
-                        prohibitionRegularPeriod?.endDate.moment,
+                        prohibitionRegularPeriod?.startDate.dayjs,
+                        prohibitionRegularPeriod?.endDate.dayjs,
                         'days',
                         '[]'
                     )
@@ -592,8 +592,7 @@ export const ModalChangeApplicationForm: React.FC<
                                                                         let fridayZero =
                                                                             false
                                                                         //{День заказа: [День поставки]}
-                                                                        const orderDaySeliveryDays: any =
-                                                                            new Object()
+                                                                    const orderDaySeliveryDays: any = {}
                                                                         for (let d in daysDelivery) {
                                                                             const i =
                                                                                 daysDelivery[
@@ -945,11 +944,11 @@ export const ModalChangeApplicationForm: React.FC<
                                     !getFieldValue('temporarySchedule') &&
                                     prohibitionRegularPeriod
                                         ? 'Установлен запрет на изменение графиков в период: ' +
-                                          prohibitionRegularPeriod?.startDate.moment.format(
+                                          prohibitionRegularPeriod?.startDate.dayjs.format(
                                               'DD.MM.YYYY'
                                           ) +
                                           ' - ' +
-                                          prohibitionRegularPeriod?.endDate.moment.format(
+                                          prohibitionRegularPeriod?.endDate.dayjs.format(
                                               'DD.MM.YYYY'
                                           )
                                         : ''
@@ -971,9 +970,9 @@ export const ModalChangeApplicationForm: React.FC<
                                     size="small"
                                     style={{ width: '100%' }}
                                     locale={locale}
-                                    // disabledDate={(currentDate: Moment) => {
-                                    //   return disabledDate(currentDate, getFieldValue);
-                                    // }}
+                                    disabledDate={(currentDate: Dayjs) => {
+                                      return disabledDate(currentDate, getFieldValue);
+                                    }}
                                 />
                             </Form.Item>
                         )}
@@ -994,11 +993,11 @@ export const ModalChangeApplicationForm: React.FC<
                                     help={
                                         getFieldValue('temporarySchedule')
                                             ? 'Доступный период для временного графика: ' +
-                                              temporaryPeriod?.startDate.moment.format(
+                                              temporaryPeriod?.startDate.dayjs.format(
                                                   'DD.MM.YYYY'
                                               ) +
                                               ' - ' +
-                                              temporaryPeriod?.endDate.moment.format(
+                                              temporaryPeriod?.endDate.dayjs.format(
                                                   'DD.MM.YYYY'
                                               )
                                             : ''
@@ -1029,10 +1028,10 @@ export const ModalChangeApplicationForm: React.FC<
                                                                   )
                                                                 : temporaryPeriod
                                                                       ?.startDate
-                                                                      .moment,
+                                                                      .dayjs,
                                                             temporaryPeriod
                                                                 ?.endDate
-                                                                .moment,
+                                                                .dayjs,
                                                             'days',
                                                             '[]'
                                                         )
@@ -1053,43 +1052,43 @@ export const ModalChangeApplicationForm: React.FC<
                                             !getFieldValue('temporarySchedule')
                                         }
                                         defaultPickerValue={
-                                            temporaryPeriod?.startDate.moment
+                                            temporaryPeriod?.startDate.dayjs
                                         }
                                         style={{ width: '100%' }}
                                         size="small"
                                         locale={locale}
-                                        // disabledDate={(currentDate: Moment) => {
-                                        //     // return disabledDate(currentDate, getFieldValue);
+                                        disabledDate={(currentDate: Dayjs) => {
+                                            // return disabledDate(currentDate, getFieldValue);
 
-                                        //     if (
-                                        //         getFieldValue(
-                                        //             'temporarySchedule'
-                                        //         )
-                                        //     ) {
-                                        //         return (
-                                        //             currentDate <
-                                        //                 moment().startOf(
-                                        //                     'day'
-                                        //                 ) ||
-                                        //             !currentDate.isBetween(
-                                        //                 getFieldValue(
-                                        //                     'dateFrom'
-                                        //                 )
-                                        //                     ? getFieldValue(
-                                        //                           'dateFrom'
-                                        //                       )
-                                        //                     : temporaryPeriod
-                                        //                           ?.startDate
-                                        //                           .moment,
-                                        //                 temporaryPeriod?.endDate
-                                        //                     .moment,
-                                        //                 'days',
-                                        //                 '[]'
-                                        //             )
-                                        //         )
-                                        //     }
-                                        //     return false
-                                        // }}
+                                            if (
+                                                getFieldValue(
+                                                    'temporarySchedule'
+                                                )
+                                            ) {
+                                                return (
+                                                    currentDate <
+                                                        dayjs().startOf(
+                                                            'day'
+                                                        ) ||
+                                                    !currentDate.isBetween(
+                                                        getFieldValue(
+                                                            'dateFrom'
+                                                        )
+                                                            ? getFieldValue(
+                                                                  'dateFrom'
+                                                              )
+                                                            : temporaryPeriod
+                                                                  ?.startDate
+                                                                  .dayjs,
+                                                        temporaryPeriod?.endDate
+                                                            .dayjs,
+                                                        'days',
+                                                        '[]'
+                                                    )
+                                                )
+                                            }
+                                            return false
+                                        }}
                                     />
                                 </Form.Item>
                             )}

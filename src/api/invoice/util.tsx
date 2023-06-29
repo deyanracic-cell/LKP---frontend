@@ -1,4 +1,4 @@
-import moment from "moment";
+import dayjs from "dayjs";
 import { IInvoiceApi, IInvoicesApi, IInvoicesResponse, IRegisterDataApi, IRegistersTable, IRegisterResponse, IRegisterHeaderApi } from "./types";
 
 const getRowData = (element: IInvoiceApi) => {
@@ -6,14 +6,14 @@ const getRowData = (element: IInvoiceApi) => {
     key: element.id,
     id: element.id,
     number: element.number,
-    date: moment(element.date, moment.ISO_8601).format("DD.MM.YYYY"),
+    date: dayjs(element.date, 'YYYY-MM-DDTHH:mm:ssZ').format("DD.MM.YYYY"),
     fullDate: element.date,
     sum: element.sum,
     vatAmount: element.vatAmount,
     supplierInvoiceNumber: element.supplierInvoiceNumber,
-    supplierInvoiceDate: moment(
+    supplierInvoiceDate: dayjs(
       element.supplierInvoiceDate,
-      moment.ISO_8601
+      'YYYY-MM-DDTHH:mm:ssZ'
     ).format("DD.MM.YYYY"),
     supplierInvoiceSum: element.supplierInvoiceSum,
     supplierInvoiceVatAmount: element.supplierInvoiceVatAmount,
@@ -30,7 +30,7 @@ const getRowData = (element: IInvoiceApi) => {
     items: element.items,
     orderNumber: element.orderNumber,
     orderDate: element.orderDate
-      ? moment(element.orderDate, moment.ISO_8601).format("DD.MM.YYYY")
+      ? dayjs(element.orderDate, 'YYYY-MM-DDTHH:mm:ssZ').format("DD.MM.YYYY")
       : "",
   };
   return data;
@@ -55,13 +55,13 @@ export const getTableRegisterContent = (element: IRegisterDataApi) => {
       key: element.id,
       id: element.id,
       number: element.number,
-      date: moment(element.date, moment.ISO_8601).format("DD.MM.YYYY"),
+      date: dayjs(element.date, 'YYYY-MM-DDTHH:mm:ssZ').format("DD.MM.YYYY"),
       status: element.status,
       completed: element.completed,
       numberDocuments: element.numberDocuments,
       errors: element.errors,
       dateStart: element.dateStart
-        ? moment(element.dateStart, moment.ISO_8601).format("DD.MM.YYYY")
+        ? dayjs(element.dateStart, 'YYYY-MM-DDTHH:mm:ssZ').format("DD.MM.YYYY")
         : "",
       percentReady:
         Math.round((element.completed / element.numberDocuments) * 100) + "%",
@@ -75,13 +75,13 @@ export const getTableRegistersHeaderContent = (element: IRegisterDataApi) => {
       key: element.id,
       id: element.id,
       number: element.number,
-      date: moment(element.date, moment.ISO_8601).format("DD.MM.YYYY"),
+      date: dayjs(element.date, 'YYYY-MM-DDTHH:mm:ssZ').format("DD.MM.YYYY"),
       status: element.status,
       completed: element.completed,
       numberDocuments: element.numberDocuments,
       errors: element.errors,
       dateStart: element.dateStart
-        ? moment(element.dateStart, moment.ISO_8601).format("DD.MM.YYYY")
+        ? dayjs(element.dateStart, 'YYYY-MM-DDTHH:mm:ssZ').format("DD.MM.YYYY")
         : "",
       percentReady:
         Math.round((element.completed / element.numberDocuments) * 100) + "%",
@@ -97,13 +97,13 @@ export const getTableRegistersHeaderContent = (element: IRegisterDataApi) => {
       key: element.id,
       id: element.id,
       number: element.number,
-      date: moment(element.date, moment.ISO_8601).format("DD.MM.YYYY"),
+      date: dayjs(element.date, 'YYYY-MM-DDTHH:mm:ssZ').format("DD.MM.YYYY"),
       status: element.status,
       completed: element.completed,
       numberDocuments: element.numberDocuments,
       errors: element.errors,
       dateStart: element.dateStart
-        ? moment(element.dateStart, moment.ISO_8601).format("DD.MM.YYYY")
+        ? dayjs(element.dateStart, 'YYYY-MM-DDTHH:mm:ssZ').format("DD.MM.YYYY")
         : "",
       percentReady:
         Math.round((element.completed / element.numberDocuments) * 100) + "%",

@@ -134,11 +134,11 @@ export const RegisterDataContainer: React.FC = () => {
           {
             supplierId: currentSupplier.id,
             dateFrom:
-              stateInvoices.periodRegisters.startDate.moment.format(
+              stateInvoices.periodRegisters.startDate.dayjs.format(
                 "YYYY-MM-DD"
               ),
             dateTo:
-              stateInvoices.periodRegisters.endDate.moment.format("YYYY-MM-DD"),
+              stateInvoices.periodRegisters.endDate.dayjs.format("YYYY-MM-DD"),
           },
           (draft) => {
             // The `draft` is Immer-wrapped and can be "mutated" like in createSlice
@@ -186,11 +186,11 @@ export const RegisterDataContainer: React.FC = () => {
           {
             supplierId: currentSupplier.id,
             dateFrom:
-              stateInvoices.periodRegisters.startDate.moment.format(
+              stateInvoices.periodRegisters.startDate.dayjs.format(
                 "YYYY-MM-DD"
               ),
             dateTo:
-              stateInvoices.periodRegisters.endDate.moment.format("YYYY-MM-DD"),
+              stateInvoices.periodRegisters.endDate.dayjs.format("YYYY-MM-DD"),
           },
           (draft) => {
             // The `draft` is Immer-wrapped and can be "mutated" like in createSlice
