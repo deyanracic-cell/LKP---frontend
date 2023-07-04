@@ -36,8 +36,8 @@ export const TableScheduleFormContainer: React.FC = () => {
     isFetching: loadingComm,
   } = scheduleDeliveryApi.endpoints.getSheduleCommon.useQuery({
     supplierCode: currentSupplier.id,
-    dateFrom: stateSchedule.period.startDate,
-    dateTo: stateSchedule.period.endDate,
+    dateFrom: dayjs(stateSchedule.period.startDate, DateFormat.toStringDD).format('DD.MM.YYYY'),
+    dateTo: dayjs(stateSchedule.period.endDate, DateFormat.toStringDD).format('DD.MM.YYYY'),
     stores:
       stateCommon.checkStores.length !== stateCommon.availableStores.length
         ? stateCommon.checkStores.map((param) => param.id).join(",")
@@ -175,7 +175,7 @@ export const TableScheduleFormContainer: React.FC = () => {
         ],
         // responsive: ['xs'],
       });
-      day1.add(1, "day");
+      day1 = day1.add(1, "day");
     }
     const header = [
       {
