@@ -28,7 +28,7 @@ export const AttachmentsComponent: React.FC<IAttachmentsProps> = (
                 align: 'left',
                 className: 'min-width',
                 render: (date: string) => {
-                    return dayjs(date, 'YYYY-MM-DDTHH:mm:ssZ').format(
+                    return dayjs(date, 'YYYY-MM-DDTHH:mm:ss').format(
                         'DD.MM.YYYY HH:mm'
                     )
                 },

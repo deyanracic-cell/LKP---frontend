@@ -1,5 +1,9 @@
 import { Dayjs } from 'dayjs'
 
+export enum DateFormat {
+    toStringDD= "DD-MM-YYYY",
+    toStringYYY= "YYYY-MM-DD"
+}
 export interface IAvailableStores extends IValue {
     city: IValue
     format: IValue
@@ -55,6 +59,11 @@ export type PeriodType = {
 export interface IPeriod {
     startDate: DateType
     endDate: DateType
+}
+
+export interface IPeriodString {
+  startDate: string;
+  endDate: string;
 }
 
 export interface IInstructionApi {

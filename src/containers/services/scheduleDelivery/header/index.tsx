@@ -31,8 +31,8 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<
         try {
           const response = await excelScheduleDownloadPerformFetch({
             supplierCode: stateUser.currentSupplier.id,
-            dateFrom: period.startDate.dayjs.format("DD.MM.YYYY"),
-            dateTo: period.endDate.dayjs.format("DD.MM.YYYY"),
+            dateFrom: period.startDate,
+            dateTo: period.endDate,
             stores:
               stateCommon.checkStores.length !==
               stateCommon.availableStores.length

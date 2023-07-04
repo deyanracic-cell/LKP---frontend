@@ -5,6 +5,7 @@ import { AppContainer } from "containers/app";
 import { BrowserRouter } from "react-router-dom";
 import GoogleFontLoader from "react-google-font-loader";
 import "./App.css";
+import 'antd/dist/reset.css';
 import supportedBrowsers from "supportedBrowsers";
 import { Result } from "antd";
 

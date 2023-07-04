@@ -390,7 +390,7 @@ export const priceChangeApi = apiSlice.injectEndpoints({
         return response.data.map((i: IHistoryWaresResponse) => ({
           id: i.id,
           period: i.period
-            ? dayjs(i.period, 'YYYY-MM-DDTHH:mm:ssZ').format("DD.MM.YYYY")
+            ? dayjs(i.period, 'YYYY-MM-DDTHH:mm:ss').format("DD.MM.YYYY")
             : "",
           waresgroupName: i.waresgroupName,
           wares: i.wares,

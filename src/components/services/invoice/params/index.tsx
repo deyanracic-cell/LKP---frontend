@@ -1,8 +1,9 @@
 import { Modal, Button, Tooltip, Form, DatePicker, Checkbox } from "antd";
 import { ReactComponent as ButtonOkIcon } from "icons/button_ok.svg";
 import "./style.css";
-import { IParamsInvoiceFormProps } from "types";
+import { DateFormat, IParamsInvoiceFormProps } from "types";
 import locale from "antd/es/date-picker/locale/ru_RU";
+import dayjs from "dayjs";
 
 export const ParamsInvoiceForm: React.FC<IParamsInvoiceFormProps> = (
   props: IParamsInvoiceFormProps
@@ -42,7 +43,7 @@ export const ParamsInvoiceForm: React.FC<IParamsInvoiceFormProps> = (
         size="small"
         hideRequiredMark
         initialValues={{
-          period: [props.period.startDate.dayjs, props.period.endDate.dayjs],
+          period: [dayjs(props.period.startDate, DateFormat.toStringDD), dayjs(props.period.endDate, DateFormat.toStringDD)],
           error: true,
         }}
       >

@@ -1,6 +1,6 @@
 import { FormInstance } from "antd";
 import { DateType, ISupplier, IUser, IValue } from "types";
-import { IAvailableStores, ICommon } from "./common";
+import { DateFormat, IAvailableStores, ICommon, IPeriodString } from "./common";
 import {
   IApplicationPreviewRequest,
   IApplicationsResponse,
@@ -23,7 +23,7 @@ export interface IPeriodSchedule {
 }
 
 export interface IScheduleDelivery {
-  period: IPeriodSchedule;
+  period: IPeriodString;
   loading: boolean;
   loadingUpsertApplication: boolean;
   initialModalValue: null | IScheduleInitialModalContent;
@@ -86,7 +86,7 @@ export interface IParamsScheduleDeliveryFormProps {
   setParametersVisible: (visible: boolean) => void;
   applyParameters: () => void;
   setDefaultParameters: () => void;
-  period: IPeriodSchedule;
+  period: IPeriodString;
   datePickerOnChangeHandler: (date: any, dateString: string[]) => void;
   stateCommon: ICommon;
   formatsParamsValue: any;
@@ -182,35 +182,17 @@ export enum PeriodsSchedule {
 export const mapPeriodsSchedule = () => {
   var arr = new Map();
   arr.set(PeriodsSchedule.week, {
-    startDate: {
-      dayjs: dayjs(),
-      dateString: dayjs().format("DD-MM-YYYY"),
-    } as DateType,
-    endDate: {
-      dayjs: dayjs().add(7, "days"),
-      dateString: dayjs().add(7, "days").format("DD-MM-YYYY"),
-    } as DateType,
-  } as IPeriodSchedule);
+    startDate: dayjs().format(DateFormat.toStringDD),
+    endDate: dayjs().add(7, "days").format(DateFormat.toStringDD)
+  } as IPeriodString);
   arr.set(PeriodsSchedule.twoweek, {
-    startDate: {
-      dayjs: dayjs(),
-      dateString: dayjs().format("DD-MM-YYYY"),
-    } as DateType,
-    endDate: {
-      dayjs: dayjs().add(14, "days"),
-      dateString: dayjs().add(14, "days").format("DD-MM-YYYY"),
-    } as DateType,
-  } as IPeriodSchedule);
+    startDate: dayjs().format(DateFormat.toStringDD),
+    endDate: dayjs().add(14, "days").format(DateFormat.toStringDD),
+  } as IPeriodString);
   arr.set(PeriodsSchedule.month, {
-    startDate: {
-      dayjs: dayjs(),
-      dateString: dayjs().format("DD-MM-YYYY"),
-    } as DateType,
-    endDate: {
-      dayjs: dayjs().add(1, "month"),
-      dateString: dayjs().add(1, "month").format("DD-MM-YYYY"),
-    } as DateType,
-  } as IPeriodSchedule);
+    startDate: dayjs().format(DateFormat.toStringDD),
+    endDate: dayjs().add(1, "month").format(DateFormat.toStringDD),
+  } as IPeriodString);
   return arr;
 };
 

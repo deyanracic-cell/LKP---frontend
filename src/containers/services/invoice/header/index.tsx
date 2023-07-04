@@ -9,8 +9,9 @@ import { emptyDate } from "modules/undersupply";
 import { downloadExcel } from "containers/main/excel";
 import { invoiceApi } from "api/invoice/api";
 import { IExcelInvoicesRequest } from "api/invoice/types";
-import { IPeriod } from "types";
+import { DateFormat, IPeriod, IPeriodString } from "types";
 import { useAppDispatch } from "redux/store";
+import dayjs from "dayjs";
 
 export const HeaderContainer: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -50,7 +51,7 @@ export const HeaderContainer: React.FC = () => {
       invoicesActions.setPeriod({
         startDate: newStartDate,
         endDate: newEndDate,
-      } as IPeriod)
+      } as IPeriodString)
     );
     dispatch(
       invoicesActions.setPaymentPeriod({
@@ -83,8 +84,8 @@ export const HeaderContainer: React.FC = () => {
         setNewStartDate(stateInvoices.period.startDate);
         setNewEndDate(stateInvoices.period.endDate);
       } else {
-        setNewStartDate({ dayjs: date[0], dateString: dateString[0] });
-        setNewEndDate({ dayjs: date[1], dateString: dateString[1] });
+        setNewStartDate(dateString[0] );
+        setNewEndDate(dateString[1] );
       }
     },
     [stateInvoices.period.endDate, stateInvoices.period.startDate]
@@ -112,8 +113,8 @@ export const HeaderContainer: React.FC = () => {
   const setDefaultParameters = useCallback(() => {
     form.setFieldsValue({
       period: [
-        stateInvoices.period.startDate.dayjs,
-        stateInvoices.period.endDate.dayjs,
+        dayjs(stateInvoices.period.startDate, DateFormat.toStringDD),
+        dayjs(stateInvoices.period.endDate, DateFormat.toStringDD),
       ],
       paymentPeriod: [
         stateInvoices.paymentPeriod.startDate.dayjs,
@@ -121,21 +122,15 @@ export const HeaderContainer: React.FC = () => {
       ],
       error: true,
     });
-  }, [
-    form,
-    stateInvoices.period.endDate.dayjs,
-    stateInvoices.period.startDate.dayjs,
-    stateInvoices.paymentPeriod.endDate.dayjs,
-    stateInvoices.paymentPeriod.startDate.dayjs,
-  ]);
+  }, [form, stateInvoices.period.startDate, stateInvoices.period.endDate, stateInvoices.paymentPeriod.startDate.dayjs, stateInvoices.paymentPeriod.endDate.dayjs]);
 
   const handleClickExcel = useCallback(async () => {
     try {
       dispatch(invoicesActions.loadingCommon(true));
       const query: IExcelInvoicesRequest = {
         supplierId: user.currentSupplier.id,
-        dateFrom: stateInvoices.period.startDate.dayjs.format("YYYY-MM-DD"),
-        dateTo: stateInvoices.period.endDate.dayjs.format("YYYY-MM-DD"),
+        dateFrom: dayjs(stateInvoices.period.startDate, DateFormat.toStringDD).format(DateFormat.toStringYYY),
+        dateTo: dayjs(stateInvoices.period.endDate, DateFormat.toStringDD).format(DateFormat.toStringYYY),
         error: stateInvoices.errorsChk,
         firms:
           stateInvoices.invoicesFiltersValue &&
@@ -189,18 +184,7 @@ export const HeaderContainer: React.FC = () => {
     } finally {
       dispatch(invoicesActions.loadingCommon(false));
     }
-  }, [
-    dispatch,
-    excelInvoicesDownloadPerformFetch,
-    stateInvoices.errorsChk,
-    stateInvoices.invoicesFiltersValue,
-    stateInvoices.paymentPeriod.endDate.dayjs,
-    stateInvoices.paymentPeriod.startDate.dayjs,
-    stateInvoices.period.endDate.dayjs,
-    stateInvoices.period.startDate.dayjs,
-    user.currentSupplier.id,
-    user.currentSupplier.value,
-  ]);
+  }, [dispatch, excelInvoicesDownloadPerformFetch, stateInvoices.errorsChk, stateInvoices.invoicesFiltersValue, stateInvoices.paymentPeriod.endDate.dayjs, stateInvoices.paymentPeriod.startDate.dayjs, stateInvoices.period.endDate, stateInvoices.period.startDate, user.currentSupplier.id, user.currentSupplier.value]);
 
   return (
     <Fragment>

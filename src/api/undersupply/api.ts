@@ -68,7 +68,7 @@ export const undersupplyApi = apiSlice.injectEndpoints({
             ttnNumber: element.numberTtn,
             receiptDatePlan: dayjs(
               element.receiptDate,
-              'YYYY-MM-DDTHH:mm:ssZ'
+              'YYYY-MM-DDTHH:mm:ss'
             ).format("DD.MM.YYYY"),
             receiptDateFact: element.documentDate,
             name: element.nomenclature.value,
@@ -240,10 +240,10 @@ export const undersupplyApi = apiSlice.injectEndpoints({
               producer: i.producer,
               orderNumber: i.orderNumber,
               orderDate: i.orderDate
-                ? dayjs(i.orderDate, 'YYYY-MM-DDTHH:mm:ssZ').format("DD.MM.YYYY")
+                ? dayjs(i.orderDate, 'YYYY-MM-DDTHH:mm:ss').format("DD.MM.YYYY")
                 : "",
               receiptDate: i.receiptDate
-                ? dayjs(i.receiptDate, 'YYYY-MM-DDTHH:mm:ssZ').format("DD.MM.YYYY")
+                ? dayjs(i.receiptDate, 'YYYY-MM-DDTHH:mm:ss').format("DD.MM.YYYY")
                 : "",
               documentDate: i.documentDate,
               numberTtn: i.numberTtn,
@@ -251,20 +251,20 @@ export const undersupplyApi = apiSlice.injectEndpoints({
               format: i.format,
               promoType: i.promoType,
               promoPeriodPurchase: i.promoType
-                ? dayjs(i.promoStartDatePurchase, 'YYYY-MM-DDTHH:mm:ssZ').format(
+                ? dayjs(i.promoStartDatePurchase, 'YYYY-MM-DDTHH:mm:ss').format(
                     "DD.MM.YYYY"
                   ) +
                   "-" +
-                  dayjs(i.promoEndDatePurchase, 'YYYY-MM-DDTHH:mm:ssZ').format(
+                  dayjs(i.promoEndDatePurchase, 'YYYY-MM-DDTHH:mm:ss').format(
                     "DD.MM.YYYY"
                   )
                 : "",
               promoPeriod: i.promoType
-                ? dayjs(i.promoStartDate, 'YYYY-MM-DDTHH:mm:ssZ').format(
+                ? dayjs(i.promoStartDate, 'YYYY-MM-DDTHH:mm:ss').format(
                     "DD.MM.YYYY"
                   ) +
                   "-" +
-                  dayjs(i.promoEndDate, 'YYYY-MM-DDTHH:mm:ssZ').format("DD.MM.YYYY")
+                  dayjs(i.promoEndDate, 'YYYY-MM-DDTHH:mm:ss').format("DD.MM.YYYY")
                 : "",
               providerUnderdeliveryQuantity: i.providerUnderdeliveryQuantity,
               providerUnderdeliverySum: i.providerUnderdeliverySum,

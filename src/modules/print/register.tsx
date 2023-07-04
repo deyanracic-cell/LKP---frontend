@@ -20,7 +20,7 @@ export function printRegisterData(items: IRegisterItemsData[] | undefined, regis
                         return <tr>
                                 <td>{index+1}</td>     
                                 <td>{i.invoiceNumber}</td>     
-                                <td>{dayjs(i.invoiceDate, 'YYYY-MM-DDTHH:mm:ssZ').format('DD.MM.YYYY')}</td>     
+                                <td>{dayjs(i.invoiceDate, 'YYYY-MM-DDTHH:mm:ss').format('DD.MM.YYYY')}</td>     
                                 <td>{i.supplierInvoiceNumber}</td>     
                             </tr>
                         } )}

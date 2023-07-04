@@ -1,6 +1,6 @@
 import { InferActionsTypes } from "redux/store";
 import {
-  IPeriodSchedule,
+  IPeriodString,
   IScheduleInitialModalContent,
 } from "types";
 
@@ -19,7 +19,7 @@ export enum SCHEDULE_DELIVERY_ACTIONS {
 }
 
 export const scheduleDeliveryActions = {
-  setPeriod: (payload: IPeriodSchedule) =>
+  setPeriod: (payload: IPeriodString) =>
     ({
       type: SCHEDULE_DELIVERY_ACTIONS.SET_PERIOD,
       payload,

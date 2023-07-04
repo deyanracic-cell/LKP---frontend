@@ -148,7 +148,7 @@ export const ApplicationContainer: React.FC = () => {
                     !warningDay &&
                     date &&
                     date.diff(
-                        dayjs(region.lastDate, 'YYYY-MM-DDTHH:mm:ssZ'),
+                        dayjs(region.lastDate, 'YYYY-MM-DDTHH:mm:ss'),
                         'days'
                     ) < responseWaresRules?.data.day
                 ) {
@@ -213,7 +213,7 @@ export const ApplicationContainer: React.FC = () => {
         form.setFieldsValue({
             direction: responseApplication.data.direction.id,
             dateFrom: responseApplication.data.dateFrom
-                ? dayjs(responseApplication.data.dateFrom, 'YYYY-MM-DDTHH:mm:ssZ')
+                ? dayjs(responseApplication.data.dateFrom, 'YYYY-MM-DDTHH:mm:ss')
                 : '',
             // status: result.status.value,
             comment: responseApplication.data.comment,
@@ -464,7 +464,7 @@ export const ApplicationContainer: React.FC = () => {
                                     return price?.lastDate
                                         ? dayjs(
                                               price.lastDate,
-                                              'YYYY-MM-DDTHH:mm:ssZ'
+                                              'YYYY-MM-DDTHH:mm:ss'
                                           ).format('DD.MM.YYYY')
                                         : ''
                                 },

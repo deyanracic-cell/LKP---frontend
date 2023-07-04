@@ -90,7 +90,7 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
                         dataIndex: 'invoiceDate',
                         align: 'left',
                         render: (invoiceDate: string) => {
-                            return dayjs(invoiceDate, 'YYYY-MM-DDTHH:mm:ssZ').format(
+                            return dayjs(invoiceDate, 'YYYY-MM-DDTHH:mm:ss').format(
                                 'DD.MM.YYYY'
                             )
                         },

@@ -2,6 +2,7 @@ import { Fragment, useEffect, useState } from "react";
 import { Col, Popover, Radio, Row, Space } from "antd";
 import { TableScheduleForm } from "components/services/scheduleDelivery/body/common";
 import {
+  DateFormat,
   IValue,
   mapPeriodsSchedule,
   PeriodsSchedule,
@@ -35,8 +36,8 @@ export const TableScheduleFormContainer: React.FC = () => {
     isFetching: loadingComm,
   } = scheduleDeliveryApi.endpoints.getSheduleCommon.useQuery({
     supplierCode: currentSupplier.id,
-    dateFrom: stateSchedule.period.startDate.dayjs.format("DD.MM.YYYY"),
-    dateTo: stateSchedule.period.endDate.dayjs.format("DD.MM.YYYY"),
+    dateFrom: stateSchedule.period.startDate,
+    dateTo: stateSchedule.period.endDate,
     stores:
       stateCommon.checkStores.length !== stateCommon.availableStores.length
         ? stateCommon.checkStores.map((param) => param.id).join(",")
@@ -116,8 +117,8 @@ export const TableScheduleFormContainer: React.FC = () => {
 
   const getColumnsAdd = () => {
     const columns: any = [];
-    let day1 = stateSchedule.period.startDate.dayjs.clone();
-    let day2 = stateSchedule.period.endDate.dayjs.clone();
+    let day1 = dayjs(stateSchedule.period.startDate, DateFormat.toStringDD).clone();
+    let day2 = dayjs(stateSchedule.period.endDate, DateFormat.toStringDD).clone();
 
     const options: any = [];
     mapPeriodsSchedule().forEach((value, key) => {

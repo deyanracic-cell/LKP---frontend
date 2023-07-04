@@ -108,7 +108,7 @@ export const ApplicationsContainer: React.FC = () => {
       const filterDataApi = applications?.dataApi.filter((a) => {
         const fDate = filterParams.date
           ? filterParams.date?.isSame(a.date, "day")
-          : // ? dayjs(a.date, 'YYYY-MM-DDTHH:mm:ssZ').isBetween(
+          : // ? dayjs(a.date, 'YYYY-MM-DDTHH:mm:ss').isBetween(
             //     filterParams.date[0],
             //     filterParams.date[1],
             //     "days",
