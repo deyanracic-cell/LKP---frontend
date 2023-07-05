@@ -23,6 +23,7 @@ import {
   IAttachmentDeleteRequest,
   IOutsourcingPretensionInfoApi,
   IOutsourcingPretensionInfoResponse,
+  IOutsourcingInfoResponse,
 } from "./types";
 import {
   getPretensionInfoContent,
@@ -38,6 +39,9 @@ import { IAttachmentsResponse, ICommonResponse, IIdResponse } from "api/types";
 
 export const outsourcingApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
+    getOutsourcingInfo: builder.query<IOutsourcingInfoResponse, string>({
+      query: (supplierCode) => `/outsourcing/statistic/${supplierCode}`,
+    }),
     getOtsourcingApplications: builder.query<
       IOutsourcingApplicationsResponse,
       IOutsourcingApplicationsRequest

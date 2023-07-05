@@ -1,4 +1,4 @@
-import { DateType, UploadCustomRequestType } from "types";
+import { DateType, IUser, UploadCustomRequestType } from "types";
 import { ICommon, IValue } from "./common";
 import { IOutsourcingApplicationsTableRow, IOutsourcingEmployeesTableRow, IOutsourcingPretensionEmployeeTableRow, IOutsourcingPretensionInfoResponse, IOutsourcingPretensionsTableRow, IOutsourcingSelectionEmployeesResponse } from "api/outsourcing/types";
 import { FormInstance } from "antd";
@@ -123,4 +123,9 @@ export interface IOutsourcingPretensionAddComponentProps {
   editPretensionId: string;
   title: string;
   pretensionData: IOutsourcingPretensionInfoResponse | undefined
+}
+
+
+export type IOutsourcingInfoFormProps = {
+  user: IUser
 }

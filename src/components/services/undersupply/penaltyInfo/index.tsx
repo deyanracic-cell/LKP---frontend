@@ -17,10 +17,10 @@ export const PenaltyInfoForm: React.FC<PenaltyInfoFormPropsType> = (props) => {
       size="small"
       type="inner"
       loading={isFetching}
-      className="undersupply-penalty-info"
+      className="vidget-statistic-info undersupply-penalty-info"
     >
       <div className="div-heading">
-        <div className="div-heading-name">{`РЕЕСТР ШТРАФОВ`}</div>
+        <div className="div-heading-name">{authServices.get(Services.penaltyregistry).title.toUpperCase()}</div>
         <p>
           {penaltyInformationResponse?.data.reportingDate
             ? penaltyInformationResponse?.data.reportingDate

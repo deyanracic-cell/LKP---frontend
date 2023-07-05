@@ -2,6 +2,13 @@ import { ICommonResponse } from "api/types";
 import { Moment } from "moment";
 import { IValue } from "types";
 
+
+export interface IOutsourcingInfoResponse extends ICommonResponse {
+  data: {
+    creating: number;
+    toBeAgreed: number;
+  };
+}
 export interface IOutsourcingApplicationsTableRow {
   key: number;
   shop: string;
