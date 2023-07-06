@@ -10,7 +10,7 @@ export interface IOutsourcingInfoResponse extends ICommonResponse {
   };
 }
 export interface IOutsourcingApplicationsTableRow {
-  key: number;
+  key: string;
   shop: string;
   shopId: string;
   direction: string;
@@ -34,6 +34,14 @@ export interface IOutsourcingApplicationsRequest {
   dateTo: string;
   stores: string;
 }
+
+export interface IOutsourcingApplicationAddRowRequest extends IOutsourcingApplicationsRequest {
+  typeWork: string;
+  direction: string;
+  store: string;
+  data: {employee: string, dateFrom: string, dateTo: string}[]
+}
+
 
 export interface IOutsourcingApplicationsApi {
   date: string;

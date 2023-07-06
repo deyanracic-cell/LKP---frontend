@@ -24,6 +24,7 @@ import {
   IOutsourcingPretensionInfoApi,
   IOutsourcingPretensionInfoResponse,
   IOutsourcingInfoResponse,
+  IOutsourcingApplicationAddRowRequest,
 } from "./types";
 import {
   getPretensionInfoContent,
@@ -31,6 +32,7 @@ import {
   getTableEmployeesContent,
   getTablePretensionsContent,
   getTableSelectionEmployeesContent,
+  updateApplications,
   updateEmployees,
   updatePretensions,
 } from "./util";
@@ -52,6 +54,41 @@ export const outsourcingApi = apiSlice.injectEndpoints({
         data: IOutsourcingApplicationsTableContentApi[];
       }) => {
         return getTableApplicationsContent(response);
+      },
+    }),
+    addOtsourcingApplicationRow: builder.mutation<
+    IOutsourcingApplicationsResponse,
+      IOutsourcingApplicationAddRowRequest
+    >({
+      query: (body) => {
+        return {
+          url: `/outsourcing/applications/${body.supplierCode}/${body.dateFrom}/${body.dateTo}`,
+          method: "POST",
+          body: {
+            employees: body.data,
+            direction: body.direction,
+            typeWork: body.typeWork,
+            store: body.store,
+          },
+        };
+      },
+      transformResponse: (response: {
+        data: IOutsourcingApplicationsTableContentApi[];
+      }) => {
+        return getTableApplicationsContent(response);
+      },
+      async onQueryStarted(params, { dispatch, queryFulfilled }) {
+        try {
+          const response = await queryFulfilled;
+          updateApplications(
+            params.supplierCode,
+            params.stores,
+            params.dateFrom,
+            params.dateTo,
+            response.data,
+            dispatch
+          );
+        } catch {}
       },
     }),
     getOtsourcingEmployees: builder.query<

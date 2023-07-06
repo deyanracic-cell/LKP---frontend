@@ -38,7 +38,7 @@ export const getTableApplicationsContent = (response: {
       shop.push(element.shop.value);
     }
     let obj = {
-      key: i,
+      key: `${element.shop.id}_${element.typeWork.id}_${element.direction.id}`,//составной уникальный ключ, для дальнейшего обновления данных 
       shop: element.shop.value,
       shopId: element.shop.id,
       typeWork: element.typeWork.value,
@@ -159,7 +159,7 @@ export const updatePretensions = async (
       },
       (draft) => {
         if (data.tableContent.length) {
-          draft.tableContent = draft.tableContent.concat(data.tableContent);
+          // draft.tableContent = draft.tableContent.concat(data.tableContent);
           draft.shop = [...new Set([...draft.shop, ...data.shop])];
           draft.status = [...new Set([...draft.status, ...data.status])];
           draft.responsible = [
@@ -253,4 +253,55 @@ export const getPretensionInfoContent = (response: {
     canSendToApprove: element.canSendToApprove,
   };
   return data;
+};
+
+export const updateApplications = async (
+  supplierCode: string,
+  stores: string,
+  dateFrom: string,
+  dateTo: string,
+  data: IOutsourcingApplicationsResponse,
+  dispatch: (arg0: any) => void
+) => {
+  dispatch(
+    outsourcingApi.util.updateQueryData(
+      "getOtsourcingApplications",
+      {
+        supplierCode: supplierCode,
+        stores: stores,
+        dateFrom: dateFrom,
+        dateTo: dateTo,
+      },
+      (draft) => {
+        if (data.tableContent.length) {
+          draft.shop = [...new Set([...draft.shop, ...data.shop])];
+          draft.typeWork = [...new Set([...draft.typeWork, ...data.typeWork])];
+          draft.direction = [...new Set([...draft.direction, ...data.direction])];
+          const index = draft.tableContent.findIndex(
+            (s) => s.key === data.tableContent[0].key
+          );
+          let scrollElement, top;
+          if (index > -1) {
+            draft.tableContent[index] = data.tableContent[0];
+            scrollElement = document
+              .getElementById("pretensions-table")
+              ?.querySelectorAll(
+                "[data-row-key='" + data.tableContent[0].key + "']"
+              )[0];
+            top = 0.5;
+          } else {
+            draft.tableContent = draft.tableContent.concat(data.tableContent);
+            scrollElement = document.getElementById("outsourcing-table");
+            top = 1;
+          }
+          // @ts-ignore
+          scrollIntoView(scrollElement, {
+            align: {
+              top: top,
+            },
+          });
+        }
+      }
+    )
+  );
 };

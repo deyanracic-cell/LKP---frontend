@@ -1,5 +1,5 @@
 import "./styles.css";
-import { Table } from "antd";
+import { Button, Table } from "antd";
 import { IOutsourcingApplicationsComponentProps } from "types";
 import { filterList, filterSearch } from "modules/utils";
 import { IOutsourcingApplicationsTableRow } from "api/outsourcing/types";
@@ -50,6 +50,30 @@ export const OutsourcingApplicationsComponent: React.FC<
         filterSearch: (input: any, record: any) => filterSearch(input, record),
         onFilter: (value: string, record: IOutsourcingApplicationsTableRow) =>
           record.typeWork === value,
+        render: (
+          typeWork: string,
+          record: IOutsourcingApplicationsTableRow,
+          rowIndex: Number
+        ) => {
+          return (
+            <Button
+              type="link"
+              size="small"
+              style={{
+                padding: 0,
+                whiteSpace: "break-spaces",
+                // width: "80%",
+                textAlign: "left",
+              }}
+              onClick={(event) => {
+                event.stopPropagation();
+                props.clickApplicationAddRow(record);
+              }}
+            >
+              {typeWork}
+            </Button>
+          );
+        },
       },
       ...props.columnsAdd,
     ];

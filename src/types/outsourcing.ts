@@ -72,6 +72,7 @@ export interface IOutsourcingApplicationsComponentProps {
   filterListTypeWork: string[]
   filterListDirection: string[]
   filterListShop: string[]
+  clickApplicationAddRow: (record: IOutsourcingApplicationsTableRow) => void
 }
 
 
@@ -128,4 +129,21 @@ export interface IOutsourcingPretensionAddComponentProps {
 
 export type IOutsourcingInfoFormProps = {
   user: IUser
+}
+export interface IOutsourcingApplicationRowAddContainerProps {
+  visible: boolean
+  setVisible: (visible: boolean) => void
+  addRowRecord: IOutsourcingApplicationsTableRow
+
+}
+
+
+export interface IOutsourcingApplicationRowAddComponentProps {
+  visible: boolean;
+  loading: boolean;
+  close: () => void;
+  applyParameters: () => void;
+  form: FormInstance<any>;
+  listEmployees: IOutsourcingEmployeesTableRow[]
+  addRowRecord: IOutsourcingApplicationsTableRow
 }

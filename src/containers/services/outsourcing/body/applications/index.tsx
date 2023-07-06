@@ -6,10 +6,11 @@ import { IRootState } from "redux/reducers/state";
 import { useAppDispatch } from "redux/store";
 import { outsourcingApi } from "api/outsourcing/api";
 import { getWeekDay } from "modules/weeksday";
-import { IOutsourcingApplications } from "api/outsourcing/types";
+import { IOutsourcingApplications, IOutsourcingApplicationsTableRow } from "api/outsourcing/types";
 import { OutsourcingApplicationsComponent } from "components/services/outsourcing/body/applications";
 import { outsourcingActions } from "redux/actions";
 import moment from "moment";
+import { OutsourcingApplicationRowAddContainer } from "./add/row";
 
 export const OutsourcingApplicationsContainer: React.FC<
   IOutsourcingApplicationsContainerProps
@@ -23,6 +24,8 @@ export const OutsourcingApplicationsContainer: React.FC<
     (state: IRootState) => state.user.currentSupplier
   );
   const [columnsAdd, setColumnsAdd] = useState([]);
+  const [addRowRecord, setAddRowRecord] = useState({} as IOutsourcingApplicationsTableRow);
+  const [visibleAddRow, setVisibleAddRow] = useState(false);
 
   const {
     data: dataApi,
@@ -85,7 +88,7 @@ export const OutsourcingApplicationsContainer: React.FC<
           },
         ],
       });
-      day1.add(1, "day");
+      day1 = day1.add(1, "day");
     }
     //@ts-ignore
     setColumnsAdd(columns);
@@ -96,7 +99,12 @@ export const OutsourcingApplicationsContainer: React.FC<
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dataApi]);
 
-  return (
+  const clickApplicationAddRow = (record: IOutsourcingApplicationsTableRow)=>{
+    setAddRowRecord(record)
+    setVisibleAddRow(true)
+
+  }
+  return (<>
     <OutsourcingApplicationsComponent
       tableContent={dataApi ? dataApi.tableContent : []}
       columnsAdd={columnsAdd}
@@ -104,6 +112,13 @@ export const OutsourcingApplicationsContainer: React.FC<
       filterListDirection={dataApi ? dataApi.direction : []}
       filterListTypeWork={dataApi ? dataApi.typeWork : []}
       filterListShop={dataApi ? dataApi.shop : []}
+      clickApplicationAddRow={clickApplicationAddRow}
     />
+    <OutsourcingApplicationRowAddContainer
+      visible={visibleAddRow}
+      setVisible={setVisibleAddRow}
+      addRowRecord={addRowRecord}
+    />
+    </>
   );
 };
