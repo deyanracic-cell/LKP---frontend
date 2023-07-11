@@ -11,6 +11,7 @@ import { OutsourcingApplicationsComponent } from "components/services/outsourcin
 import { outsourcingActions } from "redux/actions";
 import moment from "moment";
 import { OutsourcingApplicationRowAddContainer } from "./add/row";
+import { OutsourcingApplicationDayAddContainer } from "./add/day";
 
 export const OutsourcingApplicationsContainer: React.FC<
   IOutsourcingApplicationsContainerProps
@@ -26,6 +27,8 @@ export const OutsourcingApplicationsContainer: React.FC<
   const [columnsAdd, setColumnsAdd] = useState([]);
   const [addRowRecord, setAddRowRecord] = useState({} as IOutsourcingApplicationsTableRow);
   const [visibleAddRow, setVisibleAddRow] = useState(false);
+  const [visibleAddDay, setVisibleAddDay] = useState(false);
+  const [addDayRecord, setAddDayRecord] = useState({} as {record: IOutsourcingApplicationsTableRow, data: IOutsourcingApplications});
 
   const {
     data: dataApi,
@@ -66,10 +69,11 @@ export const OutsourcingApplicationsContainer: React.FC<
             align: "center",
             className: "outsourcing-datetd",
             width: 55,
-            render: (row: IOutsourcingApplications) => {
+            render: (row: IOutsourcingApplications, record: IOutsourcingApplicationsTableRow) => {
               if (row) {
                 return (
                   <Row
+                  onClick={(e)=> clickApplicationAddDay(record, row)}
                     gutter={[0, 0]}
                     justify={"center"}
                     className="outsourcing-td"
@@ -102,8 +106,13 @@ export const OutsourcingApplicationsContainer: React.FC<
   const clickApplicationAddRow = (record: IOutsourcingApplicationsTableRow)=>{
     setAddRowRecord(record)
     setVisibleAddRow(true)
-
   }
+
+  const clickApplicationAddDay = (record: IOutsourcingApplicationsTableRow, data: IOutsourcingApplications)=>{
+    setAddDayRecord({record: record, data: data})
+    setVisibleAddDay(true)
+  }
+
   return (<>
     <OutsourcingApplicationsComponent
       tableContent={dataApi ? dataApi.tableContent : []}
@@ -118,6 +127,11 @@ export const OutsourcingApplicationsContainer: React.FC<
       visible={visibleAddRow}
       setVisible={setVisibleAddRow}
       addRowRecord={addRowRecord}
+    />
+    <OutsourcingApplicationDayAddContainer
+      visible={visibleAddDay}
+      setVisible={setVisibleAddDay}
+      addDayRecord={addDayRecord}
     />
     </>
   );

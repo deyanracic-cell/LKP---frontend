@@ -17,7 +17,7 @@ export interface IOutsourcingApplicationsTableRow {
   directionId: string;
   typeWork: string;
   typeWorkId: string;
-  //ля конструкции Дата: outsourcingApplication
+  //ля конструкции Дата: outsourcingApplication IOutsourcingApplications
   [key: string]: any;
 }
 
@@ -40,6 +40,14 @@ export interface IOutsourcingApplicationAddRowRequest extends IOutsourcingApplic
   direction: string;
   store: string;
   data: {employee: string, dateFrom: string, dateTo: string}[]
+}
+
+export interface IOutsourcingApplicationAddDayRequest extends IOutsourcingApplicationsRequest {
+  typeWork: string;
+  direction: string;
+  store: string;
+  date: string
+  employees: IOutsourcingAddDayEmployeeTableRow[]
 }
 
 
@@ -232,4 +240,30 @@ export interface IOutsourcingPretensionInfoResponse extends IOutsourcingPretensi
   comment: string;
   canEdit: boolean;
   canSendToApprove: boolean;
+}
+
+export interface IOutsourcingAddDayEmployeeTableRow {
+  key: number;
+  // employee?: string;
+  employeeGuid?: string;
+  timeStart: string
+  timeEnd: string
+}
+
+export interface IOutsourcingApplicationDayEmployeesApi {
+  employee: IValue;
+  timeStart: string
+  timeEnd: string
+}
+
+export interface IOutsourcingApplicationDayEmployeesRequest {
+  supplierCode: string;
+  store: string;
+  direction: string;
+  typeWork: string;
+  date: string;
+}
+
+export interface IOutsourcingApplicationDayEmployeesResponse {
+  data: IOutsourcingAddDayEmployeeTableRow[];
 }

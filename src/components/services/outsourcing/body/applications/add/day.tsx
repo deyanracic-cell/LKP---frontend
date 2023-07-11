@@ -1,0 +1,250 @@
+import {
+  Modal,
+  Button,
+  Select,
+  Form,
+  DatePicker,
+  Spin,
+  Space,
+  Input,
+  TimePicker,
+  Table,
+} from "antd";
+import {
+  IOutsourcingApplicationDayAddComponentProps,
+  IOutsourcingApplicationRowAddComponentProps,
+} from "types";
+import locale from "antd/es/date-picker/locale/ru_RU";
+import { ReactComponent as ButtonOkWhiteIcon } from "icons/button_ok_white.svg";
+import { ReactComponent as ButtonCancelWhiteIcon } from "icons/button_cancel_white.svg";
+import moment, { Moment } from "moment";
+import { MinusCircleOutlined, PlusOutlined } from "@ant-design/icons";
+import dayjs, { Dayjs } from "dayjs";
+import { IOutsourcingAddDayEmployeeTableRow } from "api/outsourcing/types";
+
+const { Option } = Select;
+
+export const OutsourcingApplicationDayAddComponent: React.FC<
+  IOutsourcingApplicationDayAddComponentProps
+> = (props) => {
+  function getColumns() {
+    const commonColumns = [
+      {
+        title: "Сотрудник",
+        dataIndex: "employeeGuid",
+        align: "left",
+        render: (
+          employeeGuid: string,
+          record: IOutsourcingAddDayEmployeeTableRow,
+          index: number
+        ) => {
+          return (
+            <Form.Item
+              noStyle
+              name={["employee", index]}
+              initialValue={employeeGuid}
+              rules={[{ required: true, message: "" }]}
+            >
+              <Select
+                showSearch
+                placeholder="Выберите сотрудника"
+                optionFilterProp="children"
+                allowClear={false}
+                // value={employeeGuid}
+                onChange={(employeeGuid: string) =>
+                  props.changeTableEmployee(
+                    index,
+                    employeeGuid,
+                    record.timeStart,
+                    record.timeEnd
+                  )
+                }
+                filterOption={(input, option) =>
+                  (option?.label ?? "")
+                    .toLowerCase()
+                    .includes(input.toLowerCase())
+                }
+                options={props.listEmployees.map((e) => ({
+                  value: e.employeeGuid,
+                  label: e.employee,
+                }))}
+              />
+            </Form.Item>
+          );
+        },
+      },
+      {
+        title: "Период",
+        dataIndex: "startTime",
+        align: "center",
+        width: 100,
+        render: (
+          startTime: string,
+          record: IOutsourcingAddDayEmployeeTableRow,
+          index: number
+        ) => {
+          return (
+            <TimePicker.RangePicker
+              style={{ width: 150 }}
+              onChange={(values: any, formatString: [string, string]) =>
+                props.changeTableEmployee(
+                  index,
+                  record.employeeGuid,
+                  formatString[0],
+                  formatString[1]
+                )
+              }
+              format={"HH:mm"}
+              allowClear={false}
+              minuteStep={30}
+              disabledTime={(_, type: string) => {
+                const hStart = moment(
+                  props.addDayRecord.data.timeStart,
+                  "HH:mm:ss"
+                ).hour();
+                const hEnd = moment(
+                  props.addDayRecord.data.timeEnd,
+                  "HH:mm:ss"
+                ).hour();
+                // if (type === "start") {
+                //   return { disabledHours: () => [...Array(hStart).keys()] };
+                // } else {
+                return {
+                  disabledHours: () => [
+                    ...Array(hStart).keys(),
+                    ...Array.from(
+                      { length: 24 - hEnd + 1 },
+                      (n, i) => i + hEnd
+                    ),
+                  ],
+                };
+                // }
+              }}
+              value={[
+                moment(record.timeStart, "HH:mm:ss"),
+                moment(record.timeEnd, "HH:mm:ss"),
+              ]}
+            />
+          );
+        },
+      },
+    ];
+
+    return commonColumns;
+  }
+
+  const columns = getColumns();
+
+  return (
+    <Modal
+      className="modal application-add-day-employee"
+      width="50%"
+      // height='50%'
+      // bodyStyle={{ overflowY: "auto" }}
+      centered
+      keyboard={false}
+      maskClosable={false}
+      getContainer={false}
+      forceRender
+      title={"Планирование дня"}
+      open={props.visible}
+      onCancel={props.close}
+      footer={
+        <Space direction="horizontal" size={2}>
+          <Button className="red" key={"close"} onClick={props.close}>
+            <Space>
+              <ButtonCancelWhiteIcon />
+              Отмена
+            </Space>
+          </Button>
+          <Button
+            className="primary"
+            disabled={props.loading}
+            key={"save"}
+            onClick={() => props.applyParameters()}
+          >
+            <Space>
+              <ButtonOkWhiteIcon />
+              Сохранить
+            </Space>
+          </Button>
+        </Space>
+      }
+    >
+      <Form
+        labelCol={{ span: 5 }}
+        // wrapperCol={{ span: 24 }}
+        form={props.form}
+        layout="horizontal"
+        size="small"
+      >
+        <Spin spinning={props.loading} delay={300}>
+          <Form.Item label="Период">
+            <Input.Group compact>
+              <Form.Item name={["period", "date"]} noStyle>
+                <DatePicker disabled format="DD.MM.YYYY" />
+              </Form.Item>
+              <Form.Item name={["period", "time"]} noStyle>
+                {/* <Input style={{ width: '50%' }} placeholder="Input street" /> */}
+                <TimePicker.RangePicker
+                  style={{ width: 150 }}
+                  format={"HH:mm"}
+                  disabled
+                />
+              </Form.Item>
+            </Input.Group>
+          </Form.Item>
+          <Form.Item name="store" label="Магазин">
+            <Input readOnly />
+          </Form.Item>
+          <Form.Item name="direction" label="Направление">
+            <Input readOnly />
+          </Form.Item>
+          <Form.Item name="typeWork" label="Вид работ">
+            <Input readOnly />
+          </Form.Item>
+          <Form.Item label="  " colon={false}>
+            <Button
+              className="primary"
+              key={"breakTimePeriod"}
+              onClick={() => props.breakTimePeriodClick()}
+            >
+              Разбить временной отрезок
+            </Button>
+          </Form.Item>
+          <Form.Item label="Сотрудники">
+            <Table
+              className="add-day-employees-table"
+              id="add-day-employees-table"
+              loading={props.loading}
+              //@ts-ignore
+              columns={columns}
+              dataSource={props.tableEmployees}
+              bordered
+              pagination={false}
+              size={"small"}
+              // rowKey={"id"}
+              sticky={true}
+              scroll={{ y: 300, x: "max-content" }}
+            />
+          </Form.Item>
+          <Form.Item
+            label="Заказано/Запланировано(ч)"
+          >
+          <Input.Group compact>
+            <Form.Item name="hoursPlan" noStyle><Input style={{ width: 50 }} readOnly  /></Form.Item>
+            <Form.Item name="hoursFact" noStyle><Input style={{ width: 50 }} readOnly /></Form.Item>
+          </Input.Group>
+          </Form.Item>
+          <Form.Item
+            name="comment"
+            label="Комментарий заказчика"
+            // rules={[{ required: true, message: "" }]}
+          >
+            <Input readOnly />
+          </Form.Item>
+        </Spin>
+      </Form>
+    </Modal>
+  );
+};

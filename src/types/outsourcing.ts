@@ -1,6 +1,6 @@
 import { DateType, IUser, UploadCustomRequestType } from "types";
 import { ICommon, IValue } from "./common";
-import { IOutsourcingApplicationsTableRow, IOutsourcingEmployeesTableRow, IOutsourcingPretensionEmployeeTableRow, IOutsourcingPretensionInfoResponse, IOutsourcingPretensionsTableRow, IOutsourcingSelectionEmployeesResponse } from "api/outsourcing/types";
+import { IOutsourcingAddDayEmployeeTableRow, IOutsourcingApplications, IOutsourcingApplicationsTableRow, IOutsourcingEmployeesTableRow, IOutsourcingPretensionEmployeeTableRow, IOutsourcingPretensionInfoResponse, IOutsourcingPretensionsTableRow, IOutsourcingSelectionEmployeesResponse } from "api/outsourcing/types";
 import { FormInstance } from "antd";
 
 export enum StatusPretension {
@@ -147,3 +147,34 @@ export interface IOutsourcingApplicationRowAddComponentProps {
   listEmployees: IOutsourcingEmployeesTableRow[]
   addRowRecord: IOutsourcingApplicationsTableRow
 }
+export interface IOutsourcingApplicationDayAddContainerProps {
+  visible: boolean
+  setVisible: (visible: boolean) => void
+  addDayRecord: {record: IOutsourcingApplicationsTableRow, data: IOutsourcingApplications}
+
+}
+
+
+export interface IOutsourcingApplicationDayAddComponentProps {
+  visible: boolean;
+  loading: boolean;
+  close: () => void;
+  applyParameters: () => void;
+  form: FormInstance<any>;
+  listEmployees: IOutsourcingEmployeesTableRow[]
+  addDayRecord: {record: IOutsourcingApplicationsTableRow, data: IOutsourcingApplications}
+  tableEmployees: IOutsourcingAddDayEmployeeTableRow[]
+  changeTableEmployee: (index: number, employeeGuid:string | undefined, startTime: string, endTime: string) => void
+  breakTimePeriodClick: () => void
+}
+
+
+export interface IOutsourcingBreakTimePeriodComponentProps {
+  visible: boolean;
+  loading: boolean;
+  close: () => void;
+  applyParameters: () => void;
+  form: FormInstance<any>;
+  addDayRecord: {record: IOutsourcingApplicationsTableRow, data: IOutsourcingApplications}
+}
+

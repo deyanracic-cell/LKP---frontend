@@ -25,6 +25,11 @@ import {
   IOutsourcingPretensionInfoResponse,
   IOutsourcingInfoResponse,
   IOutsourcingApplicationAddRowRequest,
+  IOutsourcingApplicationDayEmployeesRequest,
+  IOutsourcingApplicationDayEmployeesResponse,
+  IOutsourcingApplicationDayEmployeesApi,
+  IOutsourcingAddDayEmployeeTableRow,
+  IOutsourcingApplicationAddDayRequest,
 } from "./types";
 import {
   getPretensionInfoContent,
@@ -57,7 +62,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
       },
     }),
     addOtsourcingApplicationRow: builder.mutation<
-    IOutsourcingApplicationsResponse,
+      IOutsourcingApplicationsResponse,
       IOutsourcingApplicationAddRowRequest
     >({
       query: (body) => {
@@ -89,6 +94,52 @@ export const outsourcingApi = apiSlice.injectEndpoints({
             dispatch
           );
         } catch {}
+      },
+    }),
+    addOtsourcingApplicationDay: builder.mutation<
+      IOutsourcingApplicationsResponse,
+      IOutsourcingApplicationAddDayRequest
+    >({
+      query: (body) => {
+        return {
+          url: `/outsourcing/applications/day/${body.supplierCode}/${body.dateFrom}/${body.dateTo}`,
+          method: "POST",
+          body: {
+            employees: body.employees,
+            direction: body.direction,
+            typeWork: body.typeWork,
+            store: body.store,
+            date: body.date,
+          },
+        };
+      },
+      transformResponse: (response: {
+        data: IOutsourcingApplicationsTableContentApi[];
+      }) => {
+        return getTableApplicationsContent(response);
+      },
+      async onQueryStarted(params, { dispatch, queryFulfilled }) {
+        try {
+          const response = await queryFulfilled;
+          updateApplications(
+            params.supplierCode,
+            params.stores,
+            params.dateFrom,
+            params.dateTo,
+            response.data,
+            dispatch
+          );
+        } catch {}
+      },
+    }),
+    getOtsourcingApplicationDayEmployees: builder.query<
+      IOutsourcingApplicationDayEmployeesResponse,
+      IOutsourcingApplicationDayEmployeesRequest
+    >({
+      query: (params) =>
+        `/outsourcing/application/employees/${params.supplierCode}/${params.date}/${params.store}/${params.direction}/${params.typeWork}`,
+      transformResponse: (response: {data: IOutsourcingApplicationDayEmployeesApi[]}) => {
+        return {data: response.data.map((d, i)=> ({key: i, employeeGuid: d.employee.id, timeStart: d.timeStart, timeEnd: d.timeEnd} as IOutsourcingAddDayEmployeeTableRow))};
       },
     }),
     getOtsourcingEmployees: builder.query<
@@ -200,11 +251,10 @@ export const outsourcingApi = apiSlice.injectEndpoints({
       },
     }),
     getOtsourcingPretensionInfo: builder.query<
-    IOutsourcingPretensionInfoResponse,
+      IOutsourcingPretensionInfoResponse,
       string
     >({
-      query: (pretensionId) =>
-        `/outsourcing/pretension/${pretensionId}`,
+      query: (pretensionId) => `/outsourcing/pretension/${pretensionId}`,
       transformResponse: (response: {
         data: IOutsourcingPretensionInfoApi;
       }) => {
@@ -260,7 +310,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
     delAttachment: builder.mutation<IIdResponse, IAttachmentDeleteRequest>({
       query: (params) => {
         return {
-          url: `/outsourcing/pretension/${params.applicationId}/attachments/${params.fileId }`,
+          url: `/outsourcing/pretension/${params.applicationId}/attachments/${params.fileId}`,
           method: "DELETE",
           // body: { id: params.fileId },
         };
