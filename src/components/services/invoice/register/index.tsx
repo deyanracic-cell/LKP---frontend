@@ -103,7 +103,7 @@ export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
                                 shape="circle"
                                 icon={
                                     <PlusCircleOutlined
-                                        style={{ fontSize: 19 }}
+                                        style={{ fontSize: 19, justifyContent: 'center', display: 'flex' }}
                                         rev={undefined}
                                     />
                                 }
