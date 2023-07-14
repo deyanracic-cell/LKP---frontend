@@ -51,7 +51,7 @@ export const HeaderLogin: React.FC<ILoginProps> = (props) => {
           <Col span={16} className="user">
             {props.user.login ? (
               <div>
-                <span>{!props.menuFold ? props.user.name : ""}</span>
+                <span className={props.menuFold ?'wrapper' : 'wrapper open'}>{!props.menuFold ? props.user.name : ""}</span>
                 <NavLink
                   className="link-logout"
                   title="Выйти"
@@ -61,16 +61,15 @@ export const HeaderLogin: React.FC<ILoginProps> = (props) => {
                   {React.createElement(ExportOutlined)}
                 </NavLink>
                 <br />
+                <span className={props.menuFold ?'wrapper' : 'wrapper open'}>
                 <Dropdown menu={{ items, onClick }}>
-                  {/* <a onClick={(e) => e.preventDefault()}> */}
                     <div className="subtitle">
                       <span>
                         {props.user.currentSupplier.value}{" "}
                         <CaretDownOutlined rev={undefined} />
                       </span>
                     </div>
-                  {/* </a> */}
-                </Dropdown>
+                </Dropdown></span>
               </div>
             ) : (
               <div className="header-login">
