@@ -8,8 +8,8 @@ import {
 import api from 'modules/api'
 import { mutex } from 'api/apiSlice'
 
-export const BASE_URL = 'https://rn-lkp-fe01-test.samberi.com'
-// export const BASE_URL = "";
+// export const BASE_URL = 'https://rn-lkp-fe01-test.samberi.com'
+export const BASE_URL = "";
 // export const BASE_URL = "http://127.0.0.1:8000";
 
 function objToQueryString(obj: any) {
