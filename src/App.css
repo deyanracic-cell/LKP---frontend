@@ -1,6 +1,5 @@
 @import 'const/styles.css';
 
-@import '~antd/dist/reset.css';
 
 .site-layout-content {
     background: var(--LAYOUT_COLOR);

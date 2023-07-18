@@ -4,9 +4,9 @@ import store from "redux/store";
 import { AppContainer } from "containers/app";
 import { BrowserRouter } from "react-router-dom";
 import GoogleFontLoader from "react-google-font-loader";
+// import 'antd/dist/reset.css';
 import "./App.css";
 import './index.css';
-// import 'antd/dist/reset.css';
 import supportedBrowsers from "supportedBrowsers";
 import { Result } from "antd";
 

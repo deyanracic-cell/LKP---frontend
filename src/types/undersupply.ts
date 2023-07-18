@@ -1,6 +1,6 @@
 import React, { Dispatch, SetStateAction } from "react";
 import { FormInstance } from "antd";
-import { Breakpoint } from "antd/lib/_util/responsiveObserve";
+// import { Breakpoint } from "antd/lib/_util/responsiveObserve";
 import { ISupplier, IUser, IValue } from "types";
 import { ICommon, IOptions } from "./common";
 import {
@@ -10,6 +10,7 @@ import {
   UndersupplyReportResponse,
 } from "api/undersupply/types";
 import { Dayjs } from "dayjs";
+import { Breakpoint } from "antd/lib/_util/responsiveObserver";
 
 export interface IUndersupply {
   status: StatusType;

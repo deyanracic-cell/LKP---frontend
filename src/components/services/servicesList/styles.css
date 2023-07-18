@@ -1,6 +1,6 @@
 @import 'const/styles.css';
 
-.services-list {
+.services-list  {
     /*font-family: "Roboto Medium";*/
     height: 300px;
     min-width: 354px;
@@ -8,6 +8,10 @@
     font-size: 9pt;
     font-weight: 700;
     box-shadow: var(--BORDER_SHADOW);
+}
+
+.services-list .ant-col  {
+    font-size: 9pt;
 }
 .services-list .anticon {
     font-size: 25pt;

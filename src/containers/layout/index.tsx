@@ -12,15 +12,9 @@ import 'components/main/banners/styles.css'
 import isSameOrAfter from 'dayjs/plugin/isSameOrAfter';
 import isBetween from 'dayjs/plugin/isBetween';
 import isoWeek from 'dayjs/plugin/isoWeek';
-// import dayjs from 'dayjs'
-// import 'dayjs/locale/ru'
-// import ruRU from "antd/lib/locale-provider/ru_RU";
 import 'dayjs/locale/ru';
 import locale from 'antd/locale/ru_RU';
 import dayjs from 'dayjs'
-// var isSameOrAfter = require('dayjs/plugin/isSameOrAfter')
-// var isBetween = require('dayjs/plugin/isBetween')
-// var isoWeek = require('dayjs/plugin/isoWeek')
 dayjs.extend(isSameOrAfter)
 dayjs.extend(isBetween)
 dayjs.extend(isoWeek)
