@@ -12,7 +12,7 @@ import { IOutsourcingEmployeeAddComponentProps } from "types";
 import locale from "antd/es/date-picker/locale/ru_RU";
 import { ReactComponent as ButtonOkWhiteIcon } from "icons/button_ok_white.svg";
 import { ReactComponent as ButtonCancelWhiteIcon } from "icons/button_cancel_white.svg";
-import moment, { Moment } from "moment";
+import dayjs, { Dayjs } from "dayjs";
 
 const { Option } = Select;
 
@@ -101,8 +101,8 @@ export const OutsourcingEmployeeAddComponent: React.FC<
               size="small"
               style={{ width: "100%" }}
               locale={locale}
-              disabledDate={(currentDate: Moment) => {
-                return moment().isAfter(currentDate, "day");
+              disabledDate={(currentDate: Dayjs) => {
+                return dayjs().isAfter(currentDate, "day");
               }}
             />
           </Form.Item>

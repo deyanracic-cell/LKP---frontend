@@ -12,7 +12,7 @@ import { IOutsourcingApplicationRowAddComponentProps } from "types";
 import locale from "antd/es/date-picker/locale/ru_RU";
 import { ReactComponent as ButtonOkWhiteIcon } from "icons/button_ok_white.svg";
 import { ReactComponent as ButtonCancelWhiteIcon } from "icons/button_cancel_white.svg";
-import moment, { Moment } from "moment";
+import dayjs, { Dayjs } from "dayjs";
 import { MinusCircleOutlined, PlusOutlined } from "@ant-design/icons";
 
 const { Option } = Select;
@@ -110,8 +110,8 @@ export const OutsourcingApplicationRowAddComponent: React.FC<
                         style={{ width: "100%" }}
                         // @ts-ignore
                         getPopupContainer={(trigger) => trigger.parentElement}
-                        disabledDate={(currentDate: Moment) => {
-                          return moment().isAfter(currentDate, "day");
+                        disabledDate={(currentDate: Dayjs) => {
+                          return dayjs().isAfter(currentDate, "day");
                         }}
                       />
                     </Form.Item>

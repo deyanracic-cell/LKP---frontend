@@ -1,3 +1,5 @@
+import { PeriodTypeUndersupply } from "types"
+
 export const uuidv4 = () => {
     // @ts-ignore
     return ([1e7] + -1e3 + -4e3 + -8e3 + -1e11).replace(/[018]/g, (c) =>
@@ -9,18 +11,18 @@ export const uuidv4 = () => {
 }
 
 export const emptyDate = {
-    moment: undefined,
+    dayjs: undefined,
     dateString: '01.01.0001',
     dateString2: '0001-01-01'
 }
 
-export const emptyPeriod = {
+export const emptyPeriod: PeriodTypeUndersupply = {
     startDate: {
-        moment: undefined,
+        dayjs: undefined,
         dateString: '01.01.0001',
     },
     endDate: {
-        moment: undefined,
+        dayjs: undefined,
         dateString: '01.01.0001',
     },
 }

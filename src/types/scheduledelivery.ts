@@ -1,7 +1,6 @@
 import { FormInstance } from "antd";
 import { DateType, ISupplier, IUser, IValue } from "types";
-import moment, { Moment } from "moment";
-import { IAvailableStores, ICommon } from "./common";
+import { DateFormat, IAvailableStores, ICommon, IPeriodString } from "./common";
 import {
   IApplicationPreviewRequest,
   IApplicationsResponse,
@@ -16,6 +15,7 @@ import {
   TableCurrentDataSource,
   TablePaginationConfig,
 } from "antd/lib/table/interface";
+import dayjs, { Dayjs } from "dayjs";
 
 export interface IPeriodSchedule {
   startDate: DateType;
@@ -23,7 +23,7 @@ export interface IPeriodSchedule {
 }
 
 export interface IScheduleDelivery {
-  period: IPeriodSchedule;
+  period: IPeriodString;
   loading: boolean;
   loadingUpsertApplication: boolean;
   initialModalValue: null | IScheduleInitialModalContent;
@@ -182,35 +182,17 @@ export enum PeriodsSchedule {
 export const mapPeriodsSchedule = () => {
   var arr = new Map();
   arr.set(PeriodsSchedule.week, {
-    startDate: {
-      moment: moment(),
-      dateString: moment().format("DD-MM-YYYY"),
-    } as DateType,
-    endDate: {
-      moment: moment().add(7, "days"),
-      dateString: moment().add(7, "days").format("DD-MM-YYYY"),
-    } as DateType,
-  } as IPeriodSchedule);
+    startDate: dayjs().format(DateFormat.toStringDD),
+    endDate: dayjs().add(7, "days").format(DateFormat.toStringDD)
+  } as IPeriodString);
   arr.set(PeriodsSchedule.twoweek, {
-    startDate: {
-      moment: moment(),
-      dateString: moment().format("DD-MM-YYYY"),
-    } as DateType,
-    endDate: {
-      moment: moment().add(14, "days"),
-      dateString: moment().add(14, "days").format("DD-MM-YYYY"),
-    } as DateType,
-  } as IPeriodSchedule);
+    startDate: dayjs().format(DateFormat.toStringDD),
+    endDate: dayjs().add(14, "days").format(DateFormat.toStringDD),
+  } as IPeriodString);
   arr.set(PeriodsSchedule.month, {
-    startDate: {
-      moment: moment(),
-      dateString: moment().format("DD-MM-YYYY"),
-    } as DateType,
-    endDate: {
-      moment: moment().add(1, "month"),
-      dateString: moment().add(1, "month").format("DD-MM-YYYY"),
-    } as DateType,
-  } as IPeriodSchedule);
+    startDate: dayjs().format(DateFormat.toStringDD),
+    endDate: dayjs().add(1, "month").format(DateFormat.toStringDD),
+  } as IPeriodString);
   return arr;
 };
 
@@ -308,7 +290,7 @@ export interface IScheduleInitialModalContent {
   periodicity: number;
   sending: string;
   weekendsOrder: string[];
-  timeOrder: Moment | null;
+  timeOrder: Dayjs | null;
   dayDelivery: string[];
   itemsOrderDays: {};
   deliveryDays: IScheduleDeliveryDays[];

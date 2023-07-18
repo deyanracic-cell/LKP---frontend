@@ -20,15 +20,15 @@ export const ParametersPenaltyRegistryContainer: React.FC<
       setNewPeriod(props.period);
     } else {
       setNewPeriod({
-        startDate: { dateString: dateString[0], moment: date[0] },
-        endDate: { dateString: dateString[1], moment: date[1] },
+        startDate: { dateString: dateString[0], dayjs: date[0] },
+        endDate: { dateString: dateString[1], dayjs: date[1] },
       });
     }
   };
 
   const setDefaultParameters = () => {
     form.setFieldsValue({
-      period: [props.period.startDate.moment, props.period.endDate.moment],
+      period: [props.period.startDate.dayjs, props.period.endDate.dayjs],
     });
   };
 

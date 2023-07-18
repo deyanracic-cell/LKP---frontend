@@ -2,7 +2,7 @@ import React, { Fragment } from "react";
 import { Button, Table, Upload, Popconfirm, Row, Col } from "antd";
 import { DeleteOutlined, PlusCircleOutlined } from "@ant-design/icons";
 import { beforeUploadFile, onChangeUpload } from "containers/main/excel";
-import moment from "moment";
+import dayjs from "dayjs";
 import { IAttachmentsResponse } from "api/types";
 
 
@@ -33,7 +33,7 @@ export const AttachmentsComponent: React.FC<IAttachmentsProps> = (
         dataIndex: "date",
         align: "left",
         className: "min-width",
-        render: (date: string) => {return moment(date, moment.ISO_8601).format("DD.MM.YYYY HH:mm")}
+        render: (date: string) => {return dayjs(date, dayjs.ISO_8601).format("DD.MM.YYYY HH:mm")}
       },
       {
         title: "Изменил",

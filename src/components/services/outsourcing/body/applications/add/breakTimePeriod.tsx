@@ -18,7 +18,7 @@ import {
 import locale from "antd/es/date-picker/locale/ru_RU";
 import { ReactComponent as ButtonOkWhiteIcon } from "icons/button_ok_white.svg";
 import { ReactComponent as ButtonCancelWhiteIcon } from "icons/button_cancel_white.svg";
-import moment, { Moment } from "moment";
+import dayjs, { Dayjs } from "dayjs";
 import { MinusCircleOutlined, PlusOutlined } from "@ant-design/icons";
 import dayjs, { Dayjs } from "dayjs";
 import { IOutsourcingAddDayEmployeeTableRow } from "api/outsourcing/types";
@@ -28,8 +28,8 @@ const { Option } = Select;
 export const OutsourcingBreakTimePeriodComponent: React.FC<
   IOutsourcingBreakTimePeriodComponentProps
 > = (props) => {
-  const hours = moment(props.addDayRecord.data?.timeEnd, "HH:mm").diff(
-    moment(props.addDayRecord.data?.timeStart, "HH:mm"),
+  const hours = dayjs(props.addDayRecord.data?.timeEnd, "HH:mm").diff(
+    dayjs(props.addDayRecord.data?.timeStart, "HH:mm"),
     "hours"
   );
   return (

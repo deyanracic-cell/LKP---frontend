@@ -135,8 +135,8 @@ export const OutsourcingPretensionsAddContainer: React.FC = () => {
         const requestData: IOutsourcingPretensionAddRequest = {
           supplierCode: currentSupplier.id,
           dateFrom:
-            stateOutsourcing.period.startDate.moment.format("DD.MM.YYYY"),
-          dateTo: stateOutsourcing.period.endDate.moment.format("DD.MM.YYYY"),
+            stateOutsourcing.period.startDate.dayjs.format("DD.MM.YYYY"),
+          dateTo: stateOutsourcing.period.endDate.dayjs.format("DD.MM.YYYY"),
           stores:
             stateCommon.checkStores.length !==
             stateCommon.availableStores.length
@@ -176,8 +176,8 @@ export const OutsourcingPretensionsAddContainer: React.FC = () => {
       form,
       dataEmployees?.tableContent,
       currentSupplier.id,
-      stateOutsourcing.period.startDate.moment,
-      stateOutsourcing.period.endDate.moment,
+      stateOutsourcing.period.startDate.dayjs,
+      stateOutsourcing.period.endDate.dayjs,
       stateOutsourcing.editPretensionId,
       stateCommon.checkStores,
       stateCommon.availableStores.length,

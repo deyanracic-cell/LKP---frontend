@@ -1,9 +1,10 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { Button, Space, Table } from "antd";
 import { IGroupCopyProps } from "types";
 import { CloseOutlined, CheckCircleOutlined } from "@ant-design/icons";
 import "./styles.css";
 import { ModalDraggable } from "containers/main/draggableModal";
+import { VList } from "virtuallist-antd";
 
 export const GroupCopyComponent: React.FC<IGroupCopyProps> = (
   props: IGroupCopyProps
@@ -14,6 +15,7 @@ export const GroupCopyComponent: React.FC<IGroupCopyProps> = (
         title: "Номенклатура",
         dataIndex: "name",
         align: "left",
+        width: 500
       },
     ];
 
@@ -21,6 +23,13 @@ export const GroupCopyComponent: React.FC<IGroupCopyProps> = (
   }
 
   const columns = getColumns();
+
+  const vc1 = useMemo(() => {
+    return VList({
+      height: "calc(50vh)",
+      vid: "virtual-group-copy-table"
+    });
+  }, []);
 
   return (
     <ModalDraggable
@@ -45,14 +54,14 @@ export const GroupCopyComponent: React.FC<IGroupCopyProps> = (
             className="red"
             onClick={props.closeModal}
             key="cancel"
-            icon={<CloseOutlined />}
+            icon={<CloseOutlined  rev={undefined} />}
           >
             Отмена
           </Button>
 
           <Button
             className="green"
-            icon={<CheckCircleOutlined />}
+            icon={<CheckCircleOutlined  rev={undefined} />}
             key="save"
             onClick={() => props.applyParameters()}
           >
@@ -72,6 +81,7 @@ export const GroupCopyComponent: React.FC<IGroupCopyProps> = (
         size={"small"}
         pagination={false}
         scroll={{ x: "max-content", y:"calc(50vh)" }}
+        components={vc1}
         rowSelection={{
           type: "checkbox",
           selectedRowKeys: props.selectedRowKeys,

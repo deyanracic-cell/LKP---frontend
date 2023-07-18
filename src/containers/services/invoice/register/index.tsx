@@ -8,6 +8,8 @@ import { getScrollPaginationTable } from "modules/utils";
 import { IRegistersTable } from "api/invoice/types";
 import { invoiceApi } from "api/invoice/api";
 import { useAppDispatch } from "redux/store";
+import dayjs from "dayjs";
+import { DateFormat } from "types";
 
 export const RegisterContainer: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -24,8 +26,9 @@ export const RegisterContainer: React.FC = () => {
   } = invoiceApi.endpoints.getRegisters.useQuery({
     supplierId: currentSupplier.id,
     dateFrom:
-      stateInvoices.periodRegisters.startDate.moment.format("YYYY-MM-DD"),
-    dateTo: stateInvoices.periodRegisters.endDate.moment.format("YYYY-MM-DD"),
+    dayjs(stateInvoices.periodRegisters.startDate, DateFormat.toStringDD).format(DateFormat.toStringYYY),
+    dateTo: 
+    dayjs(stateInvoices.periodRegisters.endDate, DateFormat.toStringDD).format(DateFormat.toStringYYY),
   });
 
   useEffect(() => {

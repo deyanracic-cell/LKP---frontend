@@ -41,7 +41,7 @@ export const ParametersPenaltyRegistryForm: React.FC<
         size="small"
         hideRequiredMark
         initialValues={{
-          period: [props.period.startDate.moment, props.period.endDate.moment],
+          period: [props.period.startDate.dayjs, props.period.endDate.dayjs],
         }}
       >
         <Form.Item name="period" label="Период">

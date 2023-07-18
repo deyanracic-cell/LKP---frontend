@@ -1,6 +1,6 @@
-import "../styles.css";
-import "./stylesConditions.css";
-import { Button, Space, Spin, Table, Tag } from "antd";
+import '../styles.css'
+import './stylesConditions.css'
+import { Button, Space, Spin, Table, Tag } from 'antd'
 import {
   IValue,
   ITableScheduleConditionsFormProps,
@@ -11,7 +11,7 @@ import { RightOutlined, LeftOutlined } from "@ant-design/icons";
 import { IScheduleTableConditionsContent } from "api/scheduleDelivery/types";
 
 export const TableScheduleConditions: React.FC<
-  ITableScheduleConditionsFormProps
+    ITableScheduleConditionsFormProps
 > = (props) => {
   function getColumns() {
     const commonColumns = [];
@@ -108,7 +108,7 @@ export const TableScheduleConditions: React.FC<
                 onClick={props.collapsedClick}
                 title={props.collapsed ? "Развернуть" : "Свернуть"}
               >
-                {props.collapsed ? <RightOutlined /> : <LeftOutlined />}
+                {props.collapsed ? <RightOutlined  rev={undefined}/> : <LeftOutlined  rev={undefined}/>}
               </Button>
             </Space>
           ),
@@ -262,35 +262,36 @@ export const TableScheduleConditions: React.FC<
         width: 120,
       },
 
-      ...props.columnsAdd
-    );
+            ...props.columnsAdd
+        )
 
-    return commonColumns;
-  }
+        return commonColumns
+    }
 
-  const columns = getColumns();
+    const columns = getColumns()
 
-  return (
-    <Table
-      id={props.id}
-      loading={props.loading}
-      //@ts-ignore
-      columns={columns.filter((i: any) => !i.hidden)}
-      dataSource={props.tableContent}
-      bordered
-      size={"small"}
-      pagination={{
-        position: ["bottomRight"],
-        responsive: true,
-        hideOnSinglePage: true,
-        defaultPageSize: 10,
-      }}
-      scroll={{ x: "max-content", y: props.scroll }}
-      rowClassName={(record, index) =>
-        record.rowClass + (record.isTemporarySchedule ? " temporarySchedule" : "" )+
-        (index % 2 === 0 ? " table-row-light" : " table-row-dark")
-      }
-      onChange={props.onTableChange}
-    />
-  );
-};
+    return (
+        <Table
+            id={props.id}
+            loading={props.loading}
+            //@ts-ignore
+            columns={columns.filter((i: any) => !i.hidden)}
+            dataSource={props.tableContent}
+            bordered
+            size={'small'}
+            pagination={{
+                position: ['bottomRight'],
+                responsive: true,
+                hideOnSinglePage: true,
+                defaultPageSize: 10,
+            }}
+            scroll={{ x: 'max-content', y: props.scroll }}
+            rowClassName={(record, index) =>
+                record.rowClass +
+                (record.isTemporarySchedule ? ' temporarySchedule' : '') +
+                (index % 2 === 0 ? ' table-row-light' : ' table-row-dark')
+            }
+            onChange={props.onTableChange}
+        />
+    )
+}

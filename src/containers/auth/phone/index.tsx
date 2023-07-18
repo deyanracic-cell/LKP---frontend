@@ -23,7 +23,6 @@ export default function PhoneContainer() {
   const {
     data,
     isFetching: loading,
-    refetch: reFetchSmsResult,
   } = authApi.endpoints.getSmsResult.useQuery(
     {
       login: userState.unauth.login,
@@ -42,6 +41,7 @@ export default function PhoneContainer() {
       dispatch(userActions.setNotUsePhone(true))
 
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data]);
 
   const submit = useCallback(

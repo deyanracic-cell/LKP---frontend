@@ -14,6 +14,8 @@ import { invoiceApi } from "api/invoice/api";
 import { Col } from "antd";
 import { TransferContainer } from "../transfer";
 import { useAppDispatch } from "redux/store";
+import dayjs from "dayjs";
+import { DateFormat } from "types";
 
 export const InvoicesContainer: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -43,33 +45,43 @@ export const InvoicesContainer: React.FC = () => {
   const [scroll, setScroll] = useState(10);
   const [currentPage, setCurrentPage] = useState(1);
   const [sortInfo, setSortInfo] = useState(null as null | any);
+  const [limit, setLimit] = useState(1);
+  const [offset, setOffset] = useState(1);
+  const [params, setParams] = useState(
+    false as
+      | {
+          filters: IInvoicesTableFilters | null;
+          order: { field: string; dir: string } | null;
+        }
+      | false
+  );
 
   const [defaultPageSize, setDefaultPageSize] = useState(1);
 
   const { data: invoicesFilters, isFetching: loadingInvoicesFilters } =
     invoiceApi.endpoints.getInvoicesFilters.useQuery({
       supplierId: currentSupplier.id,
-      dateFrom: stateInvoices.period.startDate.moment.format("YYYY-MM-DD"),
-      dateTo: stateInvoices.period.endDate.moment.format("YYYY-MM-DD"),
+      dateFrom: dayjs(stateInvoices.period.startDate, DateFormat.toStringDD).format(DateFormat.toStringYYY),
+      dateTo: dayjs(stateInvoices.period.endDate, DateFormat.toStringDD).format(DateFormat.toStringYYY),
       error: stateInvoices.errorsChk,
-      paymentDateFrom: stateInvoices.paymentPeriod.startDate.moment
-        ? stateInvoices.paymentPeriod.startDate.moment.format("YYYY-MM-DD")
+      paymentDateFrom: stateInvoices.paymentPeriod.startDate.dayjs
+        ? stateInvoices.paymentPeriod.startDate.dayjs.format("YYYY-MM-DD")
         : emptyDate.dateString2,
-      paymentDateTo: stateInvoices.paymentPeriod.endDate.moment
-        ? stateInvoices.paymentPeriod.endDate.moment.format("YYYY-MM-DD")
+      paymentDateTo: stateInvoices.paymentPeriod.endDate.dayjs
+        ? stateInvoices.paymentPeriod.endDate.dayjs.format("YYYY-MM-DD")
         : emptyDate.dateString2,
     });
 
   const { data: invoices, isFetching: loadingInvoices } =
     invoiceApi.endpoints.getInvoices.useQuery({
       supplierId: currentSupplier.id,
-      dateFrom: stateInvoices.period.startDate.moment.format("YYYY-MM-DD"),
-      dateTo: stateInvoices.period.endDate.moment.format("YYYY-MM-DD"),
-      paymentDateFrom: stateInvoices.paymentPeriod.startDate.moment
-        ? stateInvoices.paymentPeriod.startDate.moment.format("YYYY-MM-DD")
+      dateFrom: dayjs(stateInvoices.period.startDate, DateFormat.toStringDD).format(DateFormat.toStringYYY),
+      dateTo: dayjs(stateInvoices.period.endDate, DateFormat.toStringDD).format(DateFormat.toStringYYY),
+      paymentDateFrom: stateInvoices.paymentPeriod.startDate.dayjs
+        ? stateInvoices.paymentPeriod.startDate.dayjs.format("YYYY-MM-DD")
         : emptyDate.dateString2,
-      paymentDateTo: stateInvoices.paymentPeriod.endDate.moment
-        ? stateInvoices.paymentPeriod.endDate.moment.format("YYYY-MM-DD")
+      paymentDateTo: stateInvoices.paymentPeriod.endDate.dayjs
+        ? stateInvoices.paymentPeriod.endDate.dayjs.format("YYYY-MM-DD")
         : emptyDate.dateString2,
       error: stateInvoices.errorsChk,
       offset: paramsPagination.offset,

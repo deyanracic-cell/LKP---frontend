@@ -3,12 +3,12 @@ import { useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
 import { PageHeaderReportSupplierForm } from "components/services/undersupplyReport/pageHeader";
 import { UndersupplyInfoForm } from "components/services/undersupplyReport/reportInfo";
-import { DateType } from "types";
+import { DateTypeUndersupply } from "types";
 import { emptyDate } from "modules/undersupply";
 import { openNotification } from "modules/common";
 import { ParamsUndersupplyReportForm } from "components/services/undersupplyReport/params";
 import { Form } from "antd";
-import moment from "moment";
+import dayjs from "dayjs";
 import { commonActions } from "redux/actions";
 import { undersupplyApi } from "api/undersupply/api";
 import { useAppDispatch } from "redux/store";
@@ -31,13 +31,13 @@ export const UndersupplyReportContainer: React.FC = () => {
     undersupplyApi.endpoints.getUndersupplyReport.useLazyQuery();
 
   const defaultStartDate = {
-    moment: moment().startOf("month"),
-    dateString: moment().startOf("month").format("DD-MM-YYYY"),
-  } as DateType;
+    dayjs: dayjs().startOf("month"),
+    dateString: dayjs().startOf("month").format("DD-MM-YYYY"),
+  } as DateTypeUndersupply;
   const defaultEndDate = {
-    moment: moment(),
-    dateString: moment().format("DD-MM-YYYY"),
-  } as DateType;
+    dayjs: dayjs(),
+    dateString: dayjs().format("DD-MM-YYYY"),
+  } as DateTypeUndersupply;
   const [newStartDate, setNewStartDate] = useState(defaultStartDate);
   const [newEndDate, setNewEndDate] = useState(defaultEndDate);
   const gridRef = useRef();
@@ -78,8 +78,8 @@ export const UndersupplyReportContainer: React.FC = () => {
       try {
         await undersupplyInformationPerformFetch({
           supplierCode: currentSupplier.id,
-          dateFrom: newStartDate.moment.format("DD.MM.YYYY"),
-          dateTo: newEndDate.moment.format("DD.MM.YYYY"),
+          dateFrom: newStartDate.dayjs ? newStartDate.dayjs.format("DD.MM.YYYY") : '',
+          dateTo: newEndDate.dayjs ? newEndDate.dayjs.format("DD.MM.YYYY") : '',
           stores: formValues.stores,
           producers: formValues.producers,
           segments: formValues.segments,
@@ -92,7 +92,7 @@ export const UndersupplyReportContainer: React.FC = () => {
   }, [
     currentSupplier.id,
     form,
-    newEndDate.moment,
+    newEndDate.dayjs,
     newStartDate,
     undersupplyInformationPerformFetch,
   ]);
@@ -102,8 +102,8 @@ export const UndersupplyReportContainer: React.FC = () => {
       setNewStartDate(emptyDate);
       setNewEndDate(emptyDate);
     } else {
-      setNewStartDate({ moment: date[0], dateString: dateString[0] });
-      setNewEndDate({ moment: date[1], dateString: dateString[1] });
+      setNewStartDate({ dayjs: date[0], dateString: dateString[0] });
+      setNewEndDate({ dayjs: date[1], dateString: dateString[1] });
     }
   };
 

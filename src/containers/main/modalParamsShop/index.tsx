@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { useSelector } from "react-redux";
-import { IAvailableStores, IPeriod } from "types";
+import { IAvailableStores, IPeriod, IPeriodString } from "types";
 import { commonActions } from "redux/actions";
 import { openNotification } from "modules/common";
 import { Form } from "antd";
@@ -15,7 +15,7 @@ interface Props {
   setFormatsParamsValue: (value: any) => void;
   citiesParamsValue: any;
   setCitiesParamsValue: (value: any) => void;
-  period: IPeriod;
+  period: IPeriodString;
   applyParameters: (period: IPeriod) => void;
   periodVisible: boolean;
 }
@@ -88,14 +88,14 @@ export const ModalParamsShopsContainer: React.FC<Props> = (props) => {
       setNewStartDate(props.period.startDate);
       setNewEndDate(props.period.endDate);
     } else {
-      setNewStartDate({ moment: date[0], dateString: dateString[0] });
-      setNewEndDate({ moment: date[1], dateString: dateString[1] });
+      setNewStartDate({ dayjs: date[0], dateString: dateString[0] });
+      setNewEndDate({ dayjs: date[1], dateString: dateString[1] });
     }
   };
 
   const setDefaultParameters = () => {
     form.setFieldsValue({
-      period: [props.period.startDate.moment, props.period.endDate.moment],
+      period: [props.period.startDate.dayjs, props.period.endDate.dayjs],
       formats: stateCommon.availableFormats.map((param) => param.id),
       cities: stateCommon.availableCities.map((param) => param.id),
       stores: stateCommon.availableStores.map((param) => param.id),

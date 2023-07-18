@@ -8,7 +8,7 @@ import { priceChangeApi } from "api/priceChange/api";
 import { IApplications } from "api/priceChange/types";
 import { useAppDispatch } from "redux/store";
 import { getTableContent } from "api/priceChange/util";
-import moment, { Moment } from "moment";
+import { Dayjs } from "dayjs";
 
 export const ApplicationsContainer: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -33,7 +33,7 @@ export const ApplicationsContainer: React.FC = () => {
   );
 
   const [filterParams, setFilterParams] = useState(
-    {} as { name: string; number: string; date: Moment | null }
+    {} as { name: string; number: string; date: Dayjs | null }
   );
 
   useEffect(() => {
@@ -92,7 +92,7 @@ export const ApplicationsContainer: React.FC = () => {
   );
 
   const datePickerOnChangeHandler = useCallback(
-    (date: Moment | null) => {
+    (date: Dayjs | null) => {
       setFilterParams(Object.assign({}, filterParams, { date: date }));
     },
     [filterParams]
@@ -108,7 +108,7 @@ export const ApplicationsContainer: React.FC = () => {
       const filterDataApi = applications?.dataApi.filter((a) => {
         const fDate = filterParams.date
           ? filterParams.date?.isSame(a.date, "day")
-          : // ? moment(a.date, moment.ISO_8601).isBetween(
+          : // ? dayjs(a.date, 'YYYY-MM-DDTHH:mm:ss').isBetween(
             //     filterParams.date[0],
             //     filterParams.date[1],
             //     "days",

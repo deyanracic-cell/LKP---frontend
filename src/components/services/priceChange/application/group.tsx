@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useMemo } from "react";
 import {
   Button,
   Col,
@@ -20,6 +20,7 @@ import {
 import "./styles.css";
 import { ModalDraggable } from "containers/main/draggableModal";
 import { COLOR_GREEN_BUTTON } from "const/constants";
+import { VList } from "virtuallist-antd";
 
 const { Option } = Select;
 export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
@@ -29,6 +30,7 @@ export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
         title: "Номенклатура",
         dataIndex: "name",
         align: "left",
+        width: 500
       },
     ];
     if (props.fieldValue.includes("price")) {
@@ -60,7 +62,7 @@ export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
                 type="link"
                 size="small"
                 onClick={() => props.copyPriceClick(record.id)}
-                icon={<CopyOutlined />}
+                icon={<CopyOutlined  rev={undefined} />}
               />
             </Space>
           );
@@ -73,6 +75,7 @@ export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
         dataIndex: "comment",
         className: "comment min-width",
         align: "right",
+        width: 120,
         render: (comment: string, record: IGroupData, index: number) => {
           return (
             <Space size={1}>
@@ -82,10 +85,10 @@ export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
                 type="link"
                 size="small"
                 onClick={() => props.copyCommentClick(record.id, comment)}
-                icon={<CopyOutlined />}
+                icon={<CopyOutlined  rev={undefined} />}
               />
               <Button
-                icon={<EditOutlined />}
+                icon={<EditOutlined  rev={undefined} />}
                 style={{
                   color: COLOR_GREEN_BUTTON,
                 }}
@@ -107,6 +110,13 @@ export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
 
   const columns = getColumns();
 
+  const vc1 = useMemo(() => {
+    return VList({
+      height: "calc(50vh)",
+      vid: "virtual-group-table"
+    });
+  }, []);
+
   return (
     <ModalDraggable
       className="modal"
@@ -124,7 +134,7 @@ export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
             className="red"
             onClick={props.closeModal}
             key="cancel"
-            icon={<CloseOutlined />}
+            icon={<CloseOutlined  rev={undefined} />}
           >
             Отмена
           </Button>
@@ -132,7 +142,7 @@ export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
           <Button
             className="green"
             key="save"
-            icon={<CheckCircleOutlined />}
+            icon={<CheckCircleOutlined  rev={undefined} />}
             onClick={() => props.applyParameters()}
           >
             Заполнить
@@ -227,6 +237,7 @@ export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
             size={"small"}
             pagination={false}
             scroll={{ x: "max-content", y: "calc(50vh)" }}
+            components={vc1}
             rowSelection={{
               type: "checkbox",
               selectedRowKeys: props.selectedRowKeys,

@@ -1,4 +1,4 @@
-import moment from "moment";
+import dayjs from "dayjs";
 import {
   IOutsourcingApplicationsTableContentApi,
   IOutsourcingApplicationsTableRow,
@@ -69,7 +69,7 @@ export const getTableEmployeesContent = (response: {
     if (!city.includes(element.city)) {
       city.push(element.city);
     }
-    element.date = moment(element.date, moment.ISO_8601).format("DD.MM.YYYY");
+    element.date = dayjs(element.date, dayjs.ISO_8601).format("DD.MM.YYYY");
   });
   const data: IOutsourcingEmployeesResponse = {
     tableContent: response.data,
@@ -123,7 +123,7 @@ export const getTablePretensionsContent = (response: {
     }
     tableContent.push({
       shop: element.shop.value,
-      date: moment(element.date, moment.ISO_8601).format("DD.MM.YYYY"),
+      date: dayjs(element.date, dayjs.ISO_8601).format("DD.MM.YYYY"),
       guid: element.guid,
       name: element.name,
       number: element.number,
@@ -219,7 +219,7 @@ export const getTableSelectionEmployeesContent = (response: {
       directionGuid: element.direction.id,
       typeWork: element.typeWork.value,
       typeWorkGuid: element.typeWork.id,
-      date: moment(element.date, moment.ISO_8601).format("DD.MM.YYYY"),
+      date: dayjs(element.date, dayjs.ISO_8601).format("DD.MM.YYYY"),
       countFact: element.countFact,
       countPretension: element.countPretension,
     });
@@ -239,15 +239,15 @@ export const getPretensionInfoContent = (response: {
   const element = response.data;
   const data: IOutsourcingPretensionInfoResponse = {
     shop: element.shop.id,
-    date: moment(element.date, moment.ISO_8601).format("DD.MM.YYYY"),
+    date: dayjs(element.date, dayjs.ISO_8601).format("DD.MM.YYYY"),
     guid: element.guid,
     name: element.name,
     number: element.number,
     status: element.status,
     responsible: element.responsible,
     employees: getTableSelectionEmployeesContent({ data: element.employees }),
-    dateFrom: moment(element.dateFrom, moment.ISO_8601),
-    dateTo: moment(element.dateTo, moment.ISO_8601),
+    dateFrom: dayjs(element.dateFrom, dayjs.ISO_8601),
+    dateTo: dayjs(element.dateTo, dayjs.ISO_8601),
     comment: element.comment,
     canEdit: element.canEdit,
     canSendToApprove: element.canSendToApprove,

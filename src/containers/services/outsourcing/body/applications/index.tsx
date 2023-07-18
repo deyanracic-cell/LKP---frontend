@@ -9,7 +9,7 @@ import { getWeekDay } from "modules/weeksday";
 import { IOutsourcingApplications, IOutsourcingApplicationsTableRow } from "api/outsourcing/types";
 import { OutsourcingApplicationsComponent } from "components/services/outsourcing/body/applications";
 import { outsourcingActions } from "redux/actions";
-import moment from "moment";
+import dayjs from "dayjs";
 import { OutsourcingApplicationRowAddContainer } from "./add/row";
 import { OutsourcingApplicationDayAddContainer } from "./add/day";
 
@@ -36,8 +36,8 @@ export const OutsourcingApplicationsContainer: React.FC<
     isFetching: loadingApplications,
   } = outsourcingApi.endpoints.getOtsourcingApplications.useQuery({
     supplierCode: currentSupplier.id,
-    dateFrom: stateOutsourcing.period.startDate.moment.format("DD.MM.YYYY"),
-    dateTo: stateOutsourcing.period.endDate.moment.format("DD.MM.YYYY"),
+    dateFrom: stateOutsourcing.period.startDate.dayjs.format("DD.MM.YYYY"),
+    dateTo: stateOutsourcing.period.endDate.dayjs.format("DD.MM.YYYY"),
     stores:
       stateCommon.checkStores.length !== stateCommon.availableStores.length
         ? stateCommon.checkStores.map((param) => param.id).join(",")
@@ -54,8 +54,8 @@ export const OutsourcingApplicationsContainer: React.FC<
 
   const getColumnsAdd = () => {
     const columns: any = [];
-    let day1 = stateOutsourcing.period.startDate.moment.clone();
-    let day2 = stateOutsourcing.period.endDate.moment.clone();
+    let day1 = stateOutsourcing.period.startDate.dayjs.clone();
+    let day2 = stateOutsourcing.period.endDate.dayjs.clone();
 
     while (day1 <= day2) {
       columns.push({
@@ -82,8 +82,8 @@ export const OutsourcingApplicationsContainer: React.FC<
                       {row.countFact}/{row.countPlan}
                     </Col>
                     <Col span={24}>
-                      {moment(row.timeStart, "HH:mm:ss").format("HH")}-
-                      {moment(row.timeEnd, "HH:mm:ss").format("HH")}
+                      {dayjs(row.timeStart, "HH:mm:ss").format("HH")}-
+                      {dayjs(row.timeEnd, "HH:mm:ss").format("HH")}
                     </Col>
                   </Row>
                 );

@@ -18,8 +18,8 @@ import {
   IOutsourcingApplicationRowAddContainerProps,
 } from "types";
 import { OutsourcingApplicationRowAddComponent } from "components/services/outsourcing/body/applications/add/row";
-import { Moment } from "moment";
-import moment from "moment";
+import { Dayjs } from "dayjs";
+import dayjs from "dayjs";
 import { OutsourcingApplicationDayAddComponent } from "components/services/outsourcing/body/applications/add/day";
 import { OutsourcingBreakTimePeriodComponent } from "components/services/outsourcing/body/applications/add/breakTimePeriod";
 
@@ -90,10 +90,10 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
         hoursPlan: props.addDayRecord.data.countPlan,
         hoursFact: props.addDayRecord.data.countFact,
         period: {
-          date: moment(props.addDayRecord.data.date),
+          date: dayjs(props.addDayRecord.data.date),
           time: [
-            moment(props.addDayRecord.data.timeStart, "HH:mm:ss"),
-            moment(props.addDayRecord.data.timeEnd, "HH:mm:ss"),
+            dayjs(props.addDayRecord.data.timeStart, "HH:mm:ss"),
+            dayjs(props.addDayRecord.data.timeEnd, "HH:mm:ss"),
           ],
         },
       });
@@ -142,8 +142,8 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
       const newHours = newData.reduce(
         (count, v) =>
           (v.employeeGuid && v.timeEnd && v.timeStart
-            ? moment(v.timeEnd, "HH:mm").diff(
-                moment(v.timeStart, "HH:mm"),
+            ? dayjs(v.timeEnd, "HH:mm").diff(
+                dayjs(v.timeStart, "HH:mm"),
                 "hours"
               )
             : 0) + count,
@@ -163,8 +163,8 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
     form.validateFields().then(async (formValues) => {
       const requestData: IOutsourcingApplicationAddDayRequest = {
         supplierCode: currentSupplier.id,
-        dateFrom: stateOutsourcing.period.startDate.moment.format("DD.MM.YYYY"),
-        dateTo: stateOutsourcing.period.endDate.moment.format("DD.MM.YYYY"),
+        dateFrom: stateOutsourcing.period.startDate.dayjs.format("DD.MM.YYYY"),
+        dateTo: stateOutsourcing.period.endDate.dayjs.format("DD.MM.YYYY"),
         stores:
           stateCommon.checkStores.length !== stateCommon.availableStores.length
             ? stateCommon.checkStores.map((param) => param.id).join(",")
@@ -191,8 +191,8 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
     props.addDayRecord.record?.typeWorkId,
     stateCommon.availableStores.length,
     stateCommon.checkStores,
-    stateOutsourcing.period.endDate.moment,
-    stateOutsourcing.period.startDate.moment,
+    stateOutsourcing.period.endDate.dayjs,
+    stateOutsourcing.period.startDate.dayjs,
     tableEmployees,
   ]);
 
@@ -204,8 +204,8 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
   const applyParametersBreakTimePeriod = useCallback(async () => {
     formBreakTimePeriod.validateFields().then(async (formValues) => {
       setLoadingBreakTimePeriod(true);
-      const momentStart = moment(props.addDayRecord.data?.timeStart, "HH:mm");
-      let momentEnd = moment(props.addDayRecord.data?.timeEnd, "HH:mm");
+      const momentStart = dayjs(props.addDayRecord.data?.timeStart, "HH:mm");
+      let momentEnd = dayjs(props.addDayRecord.data?.timeEnd, "HH:mm");
       const hours = Math.floor(
         momentEnd.diff(momentStart, "hours") / formValues.rows
       );

@@ -13,7 +13,7 @@ import { OutsourcingEmployeeAddComponent } from "components/services/outsourcing
 import { openNotification } from "modules/common";
 import { IOutsourcingApplicationRowAddContainerProps } from "types";
 import { OutsourcingApplicationRowAddComponent } from "components/services/outsourcing/body/applications/add/row";
-import { Moment } from "moment";
+import { Dayjs } from "dayjs";
 
 export const OutsourcingApplicationRowAddContainer: React.FC<
   IOutsourcingApplicationRowAddContainerProps
@@ -54,8 +54,8 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
     form.validateFields().then(async (formValues) => {
       const requestData: IOutsourcingApplicationAddRowRequest = {
         supplierCode: currentSupplier.id,
-        dateFrom: stateOutsourcing.period.startDate.moment.format("DD.MM.YYYY"),
-        dateTo: stateOutsourcing.period.endDate.moment.format("DD.MM.YYYY"),
+        dateFrom: stateOutsourcing.period.startDate.dayjs.format("DD.MM.YYYY"),
+        dateTo: stateOutsourcing.period.endDate.dayjs.format("DD.MM.YYYY"),
         stores:
           stateCommon.checkStores.length !== stateCommon.availableStores.length
             ? stateCommon.checkStores.map((param) => param.id).join(",")
@@ -64,7 +64,7 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
         direction: props.addRowRecord.directionId,
         typeWork: props.addRowRecord.typeWorkId,
         data: formValues.employees.map(
-          (f: { employee: string; date: [Moment, Moment] }) => ({
+          (f: { employee: string; date: [Dayjs, Dayjs] }) => ({
             employee: f.employee,
             dateFrom: f.date[0].format("YYYY-MM-DD"),
             dateTo: f.date[1].format("YYYY-MM-DD"),
@@ -86,8 +86,8 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
     props.addRowRecord.typeWorkId,
     stateCommon.availableStores.length,
     stateCommon.checkStores,
-    stateOutsourcing.period.endDate.moment,
-    stateOutsourcing.period.startDate.moment,
+    stateOutsourcing.period.endDate.dayjs,
+    stateOutsourcing.period.startDate.dayjs,
   ]);
 
   return (

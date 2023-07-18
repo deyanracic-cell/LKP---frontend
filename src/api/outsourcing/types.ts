@@ -1,5 +1,5 @@
 import { ICommonResponse } from "api/types";
-import { Moment } from "moment";
+import { Dayjs } from "dayjs";
 import { IValue } from "types";
 
 
@@ -235,8 +235,8 @@ export interface IOutsourcingPretensionInfoApi extends IOutsourcingPretensionsTa
 
 export interface IOutsourcingPretensionInfoResponse extends IOutsourcingPretensionsTableRow {
   employees: IOutsourcingSelectionEmployeesResponse
-  dateFrom: Moment;
-  dateTo: Moment;
+  dateFrom: Dayjs;
+  dateTo: Dayjs;
   comment: string;
   canEdit: boolean;
   canSendToApprove: boolean;

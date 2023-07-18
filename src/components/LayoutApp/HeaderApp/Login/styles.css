@@ -9,6 +9,20 @@
     height: 150px;
 }
 
+.wrapper {
+    visibility: hidden;
+    opacity: 0;
+  
+    transition: visibility 0s linear 0.4s, opacity 0.4s linear;
+}
+
+.wrapper.open {
+    visibility: visible;
+    opacity: 1;
+    
+    transition-delay: 0.1s;
+}
+
 .login {
     position: relative;
     padding-left: 16px;
