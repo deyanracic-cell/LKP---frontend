@@ -9,9 +9,10 @@ import {
 } from "antd";
 import { ReactComponent as ButtonOkIcon } from "icons/button_ok.svg";
 import "./style.css";
-import { ICommon, IPeriod } from "types";
+import { DateFormat, ICommon, IPeriod, IPeriodString } from "types";
 import { inputContainOption } from "modules/antd/utils";
 import locale from "antd/es/date-picker/locale/ru_RU";
+import dayjs from "dayjs";
 
 const { Option } = Select;
 
@@ -22,7 +23,7 @@ interface Props {
   setParametersVisible: (visible: boolean) => void;
   applyParameters: () => void;
   setDefaultParameters: () => void;
-  period: IPeriod;
+  period: IPeriodString;
   datePickerOnChangeHandler: (date: any, dateString: string[]) => void;
   stateCommon: ICommon;
   formatsParamsValue: any;
@@ -67,8 +68,8 @@ export const ModalParamsShopsComponent: React.FC<Props> = (props) => {
         layout="horizontal"
         size="small"
         hideRequiredMark
-        initialValues={{
-          period: [props.period.startDate.dayjs, props.period.endDate.dayjs],
+        initialValues={{          
+          period: [dayjs(props.period.startDate, DateFormat.toStringDD), dayjs(props.period.endDate, DateFormat.toStringDD)],
           formats: props.formatsParamsValue
             ? props.formatsParamsValue
             : props.stateCommon.availableFormats.map((param) => param.id),

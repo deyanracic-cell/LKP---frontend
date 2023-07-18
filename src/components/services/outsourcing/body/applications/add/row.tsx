@@ -6,7 +6,6 @@ import {
   DatePicker,
   Spin,
   Space,
-  Input,
 } from "antd";
 import { IOutsourcingApplicationRowAddComponentProps } from "types";
 import locale from "antd/es/date-picker/locale/ru_RU";
@@ -15,7 +14,6 @@ import { ReactComponent as ButtonCancelWhiteIcon } from "icons/button_cancel_whi
 import dayjs, { Dayjs } from "dayjs";
 import { MinusCircleOutlined, PlusOutlined } from "@ant-design/icons";
 
-const { Option } = Select;
 
 export const OutsourcingApplicationRowAddComponent: React.FC<
   IOutsourcingApplicationRowAddComponentProps
@@ -116,7 +114,7 @@ export const OutsourcingApplicationRowAddComponent: React.FC<
                       />
                     </Form.Item>
                     {fields.length > 1 ? (
-                      <MinusCircleOutlined onClick={() => remove(field.name)} />
+                      <MinusCircleOutlined onClick={() => remove(field.name)}  rev={undefined}  />
                     ) : null}
                   </Space>
                 ))}
@@ -126,7 +124,7 @@ export const OutsourcingApplicationRowAddComponent: React.FC<
                     type="dashed"
                     onClick={() => add()}
                     block
-                    icon={<PlusOutlined />}
+                    icon={<PlusOutlined  rev={undefined} />}
                   >
                     Добавить сотрудника
                   </Button>

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Col, Row } from "antd";
-import { IOutsourcingApplicationsContainerProps } from "types";
+import { DateFormat, IOutsourcingApplicationsContainerProps } from "types";
 import { useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
 import { useAppDispatch } from "redux/store";
@@ -36,8 +36,8 @@ export const OutsourcingApplicationsContainer: React.FC<
     isFetching: loadingApplications,
   } = outsourcingApi.endpoints.getOtsourcingApplications.useQuery({
     supplierCode: currentSupplier.id,
-    dateFrom: stateOutsourcing.period.startDate.dayjs.format("DD.MM.YYYY"),
-    dateTo: stateOutsourcing.period.endDate.dayjs.format("DD.MM.YYYY"),
+    dateFrom: stateOutsourcing.period.startDate,
+    dateTo: stateOutsourcing.period.endDate,
     stores:
       stateCommon.checkStores.length !== stateCommon.availableStores.length
         ? stateCommon.checkStores.map((param) => param.id).join(",")
@@ -54,8 +54,8 @@ export const OutsourcingApplicationsContainer: React.FC<
 
   const getColumnsAdd = () => {
     const columns: any = [];
-    let day1 = stateOutsourcing.period.startDate.dayjs.clone();
-    let day2 = stateOutsourcing.period.endDate.dayjs.clone();
+    let day1 = dayjs(stateOutsourcing.period.startDate, DateFormat.toStringDDDot).clone();
+    let day2 = dayjs(stateOutsourcing.period.endDate, DateFormat.toStringDDDot).clone();
 
     while (day1 <= day2) {
       columns.push({
@@ -73,7 +73,7 @@ export const OutsourcingApplicationsContainer: React.FC<
               if (row) {
                 return (
                   <Row
-                  onClick={(e)=> clickApplicationAddDay(record, row)}
+                  onClick={()=> clickApplicationAddDay(record, row)}
                     gutter={[0, 0]}
                     justify={"center"}
                     className="outsourcing-td"

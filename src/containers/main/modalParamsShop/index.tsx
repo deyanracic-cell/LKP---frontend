@@ -17,7 +17,7 @@ interface Props {
   citiesParamsValue: any;
   setCitiesParamsValue: (value: any) => void;
   period: IPeriodString;
-  applyParameters: (period: IPeriod) => void;
+  applyParameters: (period: IPeriodString) => void;
   periodVisible: boolean;
 }
 export const ModalParamsShopsContainer: React.FC<Props> = (props) => {
@@ -72,8 +72,8 @@ export const ModalParamsShopsContainer: React.FC<Props> = (props) => {
     dispatch(commonActions.loadCheckStores(tableContent));
     props.setParametersVisible(false);
     props.applyParameters({
-      startDate: {dayjs: dayjs(newStartDate, DateFormat.toStringDD) , dateString: newStartDate},
-      endDate: {dayjs: dayjs(newEndDate, DateFormat.toStringDD) , dateString: newEndDate},
+      startDate: newStartDate,
+      endDate: newEndDate,
     });
   }, [
     dispatch,

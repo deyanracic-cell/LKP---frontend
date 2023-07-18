@@ -7,7 +7,7 @@ import { useAppDispatch } from "redux/store";
 import PageHeaderOutsourcingContainer from "./header";
 import { TabsOutsourcingContainer } from "./body";
 import { ModalParamsShopsContainer } from "containers/main/modalParamsShop";
-import { IPeriod } from "types";
+import { IPeriod, IPeriodString } from "types";
 
 export const OutsourcingContainer: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -40,7 +40,7 @@ export const OutsourcingContainer: React.FC = () => {
   //   // eslint-disable-next-line react-hooks/exhaustive-deps
   // }, [formatsParamsValue, citiesParamsValue, dispatch]);
 
-  const applyParameters = (period: IPeriod) => {
+  const applyParameters = (period: IPeriodString) => {
     dispatch(outsourcingActions.setPeriod(period));
     dispatch(outsourcingActions.setReloadAllTables(true));
   };

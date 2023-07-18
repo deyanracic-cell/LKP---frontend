@@ -12,26 +12,14 @@ import {
   Tabs,
 } from "antd";
 import {
-  SendOutlined,
-  InfoCircleOutlined,
-  ReloadOutlined,
-  CloseOutlined,
-  CheckCircleOutlined,
-  CopyOutlined,
-  CheckOutlined,
   ExclamationCircleOutlined,
-  WarningTwoTone,
-  SearchOutlined,
 } from "@ant-design/icons";
 import {
   IOutsourcingPretensionAddComponentProps,
-  StatusPretension,
 } from "types";
 import locale from "antd/es/date-picker/locale/ru_RU";
 import { ReactComponent as ButtonOkWhiteIcon } from "icons/button_ok_white.svg";
 import { ReactComponent as ButtonCancelWhiteIcon } from "icons/button_cancel_white.svg";
-import dayjs, { Dayjs } from "dayjs";
-import TextArea from "antd/lib/input/TextArea";
 import { IOutsourcingPretensionEmployeeTableRow } from "api/outsourcing/types";
 import { filterList, filterSearch } from "modules/utils";
 import { OutsourcingAttachmentsContainer } from "containers/services/outsourcing/body/pretensions/attachments";
@@ -334,7 +322,7 @@ export const OutsourcingPretensionAddComponent: React.FC<
                 title:
                   "Перед добавлением вложений необходимо сохранить претензию. Сохранить?",
                 centered: true,
-                icon: <ExclamationCircleOutlined />,
+                icon: <ExclamationCircleOutlined  rev={undefined} />,
                 onOk() {
                   props.applyParameters(false, () =>
                     props.setActiveKey(key)

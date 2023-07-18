@@ -9,7 +9,7 @@ import { Spin } from "antd";
 import { SettingsScheduleDeliveryContainer } from "./settings";
 import { useAppDispatch } from "redux/store";
 import { ModalParamsShopsContainer } from "containers/main/modalParamsShop";
-import { IPeriod } from "types";
+import { IPeriod, IPeriodString } from "types";
 
 export const ScheduleDeliveryContainer: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -60,7 +60,7 @@ export const ScheduleDeliveryContainer: React.FC = () => {
     }
   };
 
-  const applyParameters = (period: IPeriod) => {
+  const applyParameters = (period: IPeriodString) => {
     dispatch(scheduleDeliveryActions.setPeriod(period));
     dispatch(scheduleDeliveryActions.setReloadAllTables(true));
   };

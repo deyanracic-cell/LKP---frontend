@@ -1,5 +1,5 @@
 import { InferActionsTypes } from "redux/store";
-import { IPeriodOutsourcing } from "types";
+import { IPeriodString } from "types";
 
 export enum OUTSOURCING_ACTIONS {
   SET_PERIOD = "LKP/SCHEDULE_DELIVERY/SET_PERIOD",
@@ -15,7 +15,7 @@ export enum OUTSOURCING_ACTIONS {
 }
 
 export const outsourcingActions = {
-  setPeriod: (payload: IPeriodOutsourcing) =>
+  setPeriod: (payload: IPeriodString) =>
     ({
       type: OUTSOURCING_ACTIONS.SET_PERIOD,
       payload,

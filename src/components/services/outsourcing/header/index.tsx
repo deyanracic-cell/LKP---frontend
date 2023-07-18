@@ -1,4 +1,4 @@
-import { Button, PageHeader, Space, Tooltip, Upload } from "antd";
+import { Button, Space, Tooltip, Upload } from "antd";
 import "./style.css";
 import { ReactComponent as FilterIcon } from "icons/filter.svg";
 import { ReactComponent as RefreshIcon } from "icons/refresh.svg";
@@ -11,6 +11,7 @@ import {
   beforeUploadExcel,
   onChangeUpload,
 } from "containers/main/excel";
+import { PageHeader } from "@ant-design/pro-layout";
 
 export const PageHeaderOutsourcingForm: React.FC<
   IPageHeaderOutsourcingComponentProps
@@ -34,8 +35,7 @@ export const PageHeaderOutsourcingForm: React.FC<
                       color: "var(--COLOR_GREEN_BUTTON)",
                       fontSize: 15,
                       verticalAlign: "middle",
-                    }}
-                  />
+                    }} rev={undefined}                  />
                 }
               >
                 СОЗДАТЬ
@@ -66,7 +66,7 @@ export const PageHeaderOutsourcingForm: React.FC<
                   props.handleClickAddPretension(e);
                 }}
                 icon={
-                  <PlusCircleOutlined
+                  <PlusCircleOutlined  rev={undefined} 
                     style={{
                       color: "var(--COLOR_GREEN_BUTTON)",
                       fontSize: 15,

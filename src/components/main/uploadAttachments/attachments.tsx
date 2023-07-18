@@ -4,6 +4,7 @@ import { DeleteOutlined, PlusCircleOutlined } from "@ant-design/icons";
 import { beforeUploadFile, onChangeUpload } from "containers/main/excel";
 import dayjs from "dayjs";
 import { IAttachmentsResponse } from "api/types";
+import { DateFormat } from "types";
 
 
 interface IAttachmentsProps {
@@ -33,7 +34,7 @@ export const AttachmentsComponent: React.FC<IAttachmentsProps> = (
         dataIndex: "date",
         align: "left",
         className: "min-width",
-        render: (date: string) => {return dayjs(date, dayjs.ISO_8601).format("DD.MM.YYYY HH:mm")}
+        render: (date: string) => {return dayjs(date, DateFormat.toStringYYY).format("DD.MM.YYYY HH:mm")}
       },
       {
         title: "Изменил",
@@ -58,7 +59,7 @@ export const AttachmentsComponent: React.FC<IAttachmentsProps> = (
             >
               <Button
                 className="red"
-                icon={<DeleteOutlined />}
+                icon={<DeleteOutlined  rev={undefined}  />}
                 shape="circle"
               />
             </Popconfirm>
@@ -87,7 +88,7 @@ export const AttachmentsComponent: React.FC<IAttachmentsProps> = (
               key="uploadFile"
               title="Загрузить"
               icon={
-                <PlusCircleOutlined
+                <PlusCircleOutlined  rev={undefined} 
                   style={{ color: "var(--COLOR_GREEN_BUTTON)" }}
                 />
               }

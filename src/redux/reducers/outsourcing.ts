@@ -1,19 +1,13 @@
-import { DateType, IOutsourcingState, IPeriodOutsourcing } from "types";
+import { DateFormat, IOutsourcingState, IPeriodString } from "types";
 
 import { OUTSOURCING_ACTIONS, OutsourcingActionsType } from "redux/actions";
 import dayjs from "dayjs";
 
 const initialState: IOutsourcingState = {
   period: {
-    startDate: {
-      dayjs: dayjs().startOf("month"),
-      dateString: dayjs().startOf("month").format("DD-MM-YYYY"),
-    } as DateType,
-    endDate: {
-      dayjs: dayjs().endOf("month"),
-      dateString: dayjs().endOf("month").format("DD-MM-YYYY"),
-    } as DateType,
-  } as IPeriodOutsourcing,
+    startDate: dayjs().startOf("month").format(DateFormat.toStringDDDot),
+    endDate: dayjs().endOf("month").format(DateFormat.toStringDDDot) 
+  } as IPeriodString,
   loading: false,
   reloadApplications: false,
   reloadEmployees: false,

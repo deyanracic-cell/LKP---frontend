@@ -1,5 +1,5 @@
-import { DateType, IUser, UploadCustomRequestType } from "types";
-import { ICommon, IValue } from "./common";
+import { IUser } from "types";
+import { ICommon, IPeriodString, IValue } from "./common";
 import { IOutsourcingAddDayEmployeeTableRow, IOutsourcingApplications, IOutsourcingApplicationsTableRow, IOutsourcingEmployeesTableRow, IOutsourcingPretensionEmployeeTableRow, IOutsourcingPretensionInfoResponse, IOutsourcingPretensionsTableRow, IOutsourcingSelectionEmployeesResponse } from "api/outsourcing/types";
 import { FormInstance } from "antd";
 
@@ -9,13 +9,13 @@ export enum StatusPretension {
   approve = "Согласована",
 }
 
-export interface IPeriodOutsourcing {
-  startDate: DateType;
-  endDate: DateType;
-}
+// export interface IPeriodOutsourcing {
+//   startDate: DateType;
+//   endDate: DateType;
+// }
 
 export interface IOutsourcingState {
-  period: IPeriodOutsourcing;
+  period: IPeriodString;
   loading: boolean;
   loadingPretension: boolean;
   // reloadConditions: boolean;

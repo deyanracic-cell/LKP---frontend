@@ -163,8 +163,8 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
     form.validateFields().then(async (formValues) => {
       const requestData: IOutsourcingApplicationAddDayRequest = {
         supplierCode: currentSupplier.id,
-        dateFrom: stateOutsourcing.period.startDate.dayjs.format("DD.MM.YYYY"),
-        dateTo: stateOutsourcing.period.endDate.dayjs.format("DD.MM.YYYY"),
+        dateFrom: stateOutsourcing.period.startDate,
+        dateTo: stateOutsourcing.period.endDate,
         stores:
           stateCommon.checkStores.length !== stateCommon.availableStores.length
             ? stateCommon.checkStores.map((param) => param.id).join(",")
@@ -191,8 +191,8 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
     props.addDayRecord.record?.typeWorkId,
     stateCommon.availableStores.length,
     stateCommon.checkStores,
-    stateOutsourcing.period.endDate.dayjs,
-    stateOutsourcing.period.startDate.dayjs,
+    stateOutsourcing.period.endDate,
+    stateOutsourcing.period.startDate,
     tableEmployees,
   ]);
 

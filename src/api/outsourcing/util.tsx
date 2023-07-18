@@ -16,6 +16,7 @@ import {
 } from "./types";
 import { outsourcingApi } from "./api";
 import scrollIntoView from "scroll-into-view";
+import { DateFormat } from "types";
 
 export const getTableApplicationsContent = (response: {
   data: IOutsourcingApplicationsTableContentApi[];
@@ -69,7 +70,7 @@ export const getTableEmployeesContent = (response: {
     if (!city.includes(element.city)) {
       city.push(element.city);
     }
-    element.date = dayjs(element.date, dayjs.ISO_8601).format("DD.MM.YYYY");
+    element.date = dayjs(element.date, DateFormat.toStringYYY).format("DD.MM.YYYY");
   });
   const data: IOutsourcingEmployeesResponse = {
     tableContent: response.data,
@@ -123,7 +124,7 @@ export const getTablePretensionsContent = (response: {
     }
     tableContent.push({
       shop: element.shop.value,
-      date: dayjs(element.date, dayjs.ISO_8601).format("DD.MM.YYYY"),
+      date: dayjs(element.date, DateFormat.toStringYYY).format("DD.MM.YYYY"),
       guid: element.guid,
       name: element.name,
       number: element.number,
@@ -219,7 +220,7 @@ export const getTableSelectionEmployeesContent = (response: {
       directionGuid: element.direction.id,
       typeWork: element.typeWork.value,
       typeWorkGuid: element.typeWork.id,
-      date: dayjs(element.date, dayjs.ISO_8601).format("DD.MM.YYYY"),
+      date: dayjs(element.date, DateFormat.toStringYYY).format("DD.MM.YYYY"),
       countFact: element.countFact,
       countPretension: element.countPretension,
     });
@@ -239,15 +240,15 @@ export const getPretensionInfoContent = (response: {
   const element = response.data;
   const data: IOutsourcingPretensionInfoResponse = {
     shop: element.shop.id,
-    date: dayjs(element.date, dayjs.ISO_8601).format("DD.MM.YYYY"),
+    date: dayjs(element.date, DateFormat.toStringYYY).format("DD.MM.YYYY"),
     guid: element.guid,
     name: element.name,
     number: element.number,
     status: element.status,
     responsible: element.responsible,
     employees: getTableSelectionEmployeesContent({ data: element.employees }),
-    dateFrom: dayjs(element.dateFrom, dayjs.ISO_8601),
-    dateTo: dayjs(element.dateTo, dayjs.ISO_8601),
+    dateFrom: dayjs(element.dateFrom, DateFormat.toStringYYY),
+    dateTo: dayjs(element.dateTo, DateFormat.toStringYYY),
     comment: element.comment,
     canEdit: element.canEdit,
     canSendToApprove: element.canSendToApprove,
