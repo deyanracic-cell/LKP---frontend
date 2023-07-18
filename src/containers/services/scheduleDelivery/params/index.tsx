@@ -3,14 +3,16 @@ import { ParamsScheduleDeliveryForm } from "components/services/scheduleDelivery
 import { useSelector } from "react-redux";
 import {
   IParamsScheduleDeliveryContainerProps,
-  IPeriodSchedule,
   IAvailableStores,
+  DateFormat,
+  IPeriodString,
 } from "types";
 import { commonActions, scheduleDeliveryActions } from "redux/actions";
 import { openNotification } from "modules/common";
 import { Form } from "antd";
 import { IRootState } from "redux/reducers/state";
 import { useAppDispatch } from "redux/store";
+import dayjs from "dayjs";
 
 export const ParamsScheduleDeliveryContainer: React.FC<
   IParamsScheduleDeliveryContainerProps
@@ -59,7 +61,7 @@ export const ParamsScheduleDeliveryContainer: React.FC<
       scheduleDeliveryActions.setPeriod({
         startDate: newStartDate,
         endDate: newEndDate,
-      } as IPeriodSchedule)
+      } as IPeriodString)
     );
     props.setParametersVisible(false);
     dispatch(scheduleDeliveryActions.setReloadAllTables(true));
@@ -77,14 +79,14 @@ export const ParamsScheduleDeliveryContainer: React.FC<
       setNewStartDate(period.startDate);
       setNewEndDate(period.endDate);
     } else {
-      setNewStartDate({ moment: date[0], dateString: dateString[0] });
-      setNewEndDate({ moment: date[1], dateString: dateString[1] });
+      setNewStartDate(dateString[0]);
+      setNewEndDate(dateString[1]);
     }
   };
 
   const setDefaultParameters = () => {
     form.setFieldsValue({
-      period: [period.startDate.moment, period.endDate.moment],
+      period: [dayjs(period.startDate, DateFormat.toStringDD), dayjs(period.endDate, DateFormat.toStringDD)],
       formats: stateCommon.availableFormats.map((param) => param.id),
       cities: stateCommon.availableCities.map((param) => param.id),
       stores: stateCommon.availableStores.map((param) => param.id),

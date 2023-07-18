@@ -22,7 +22,7 @@ import {
   IPossibleOptions,
 } from "api/scheduleDelivery/types";
 import { scheduleDeliveryApi } from "api/scheduleDelivery/api";
-import moment from "moment";
+import dayjs from "dayjs";
 import { useAppDispatch } from "redux/store";
 
 export const ModalChangeApplicationContainer: React.FC<
@@ -160,12 +160,12 @@ export const ModalChangeApplicationContainer: React.FC<
       if (values.temporarySchedule) {
         if (values.dateFrom) {
           form.setFieldsValue({
-            dateFrom: moment(values.dateFrom, "DD.MM.YYYY"),
+            dateFrom: dayjs(values.dateFrom, "DD.MM.YYYY"),
           });
         }
         if (values.dateTo) {
           form.setFieldsValue({
-            dateTo: moment(values.dateTo, "DD.MM.YYYY"),
+            dateTo: dayjs(values.dateTo, "DD.MM.YYYY"),
           });
         }
       } else {
@@ -311,12 +311,12 @@ export const ModalChangeApplicationContainer: React.FC<
           ? scheduleState.initialModalValue.deliveryDays
           : [];
         oldDataObj.dateFrom = scheduleState.initialModalValue.dateFrom
-          ? moment(scheduleState.initialModalValue.dateFrom).format(
+          ? dayjs(scheduleState.initialModalValue.dateFrom).format(
               "YYYY-MM-DD"
             )
           : "";
         oldDataObj.dateTo = scheduleState.initialModalValue.dateTo
-          ? moment(scheduleState.initialModalValue.dateTo).format("YYYY-MM-DD")
+          ? dayjs(scheduleState.initialModalValue.dateTo).format("YYYY-MM-DD")
           : "";
       }
 

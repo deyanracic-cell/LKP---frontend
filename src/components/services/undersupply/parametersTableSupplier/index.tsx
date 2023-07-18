@@ -46,7 +46,7 @@ export const ParametersTableSupplierForm: React.FC<
         hideRequiredMark
         initialValues={{
           status: props.status.id,
-          period: [props.period.startDate.moment, props.period.endDate.moment],
+          period: [props.period.startDate.dayjs, props.period.endDate.dayjs],
         }}
       >
         <Form.Item

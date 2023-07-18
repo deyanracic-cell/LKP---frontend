@@ -62,7 +62,7 @@ export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
                 type="link"
                 size="small"
                 onClick={() => props.copyPriceClick(record.id)}
-                icon={<CopyOutlined />}
+                icon={<CopyOutlined  rev={undefined} />}
               />
             </Space>
           );
@@ -85,10 +85,10 @@ export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
                 type="link"
                 size="small"
                 onClick={() => props.copyCommentClick(record.id, comment)}
-                icon={<CopyOutlined />}
+                icon={<CopyOutlined  rev={undefined} />}
               />
               <Button
-                icon={<EditOutlined />}
+                icon={<EditOutlined  rev={undefined} />}
                 style={{
                   color: COLOR_GREEN_BUTTON,
                 }}
@@ -134,7 +134,7 @@ export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
             className="red"
             onClick={props.closeModal}
             key="cancel"
-            icon={<CloseOutlined />}
+            icon={<CloseOutlined  rev={undefined} />}
           >
             Отмена
           </Button>
@@ -142,7 +142,7 @@ export const GroupComponent: React.FC<IGroupProps> = (props: IGroupProps) => {
           <Button
             className="green"
             key="save"
-            icon={<CheckCircleOutlined />}
+            icon={<CheckCircleOutlined  rev={undefined} />}
             onClick={() => props.applyParameters()}
           >
             Заполнить

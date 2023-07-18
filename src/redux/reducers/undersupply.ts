@@ -1,7 +1,7 @@
 import {
     IUndersupply,
     StatusType,
-    DateType,
+    DateTypeUndersupply,
 } from 'types'
 
 import { UndersupplyActionsType, UNDERSUPPLY_ACTIONS } from 'redux/actions'
@@ -12,13 +12,13 @@ const initialState: IUndersupply = {
         value: "Недопоставка"} as StatusType,
     period: {
         startDate: {
-            moment: undefined,
+            dayjs: undefined,
             dateString: '01.01.0001',
-        } as DateType,
+        } as DateTypeUndersupply,
         endDate: {
-            moment: undefined,
+            dayjs: undefined,
             dateString: '01.01.0001',
-        } as DateType,
+        } as DateTypeUndersupply,
     },
     loading: false,
 }

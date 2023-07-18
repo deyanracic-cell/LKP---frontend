@@ -1,5 +1,5 @@
 import { IRegisterItemsData } from "api/invoice/types"
-import moment from "moment"
+import dayjs from "dayjs"
 import { printPage } from "./utils"
 
     
@@ -20,7 +20,7 @@ export function printRegisterData(items: IRegisterItemsData[] | undefined, regis
                         return <tr>
                                 <td>{index+1}</td>     
                                 <td>{i.invoiceNumber}</td>     
-                                <td>{moment(i.invoiceDate, moment.ISO_8601).format('DD.MM.YYYY')}</td>     
+                                <td>{dayjs(i.invoiceDate, 'YYYY-MM-DDTHH:mm:ss').format('DD.MM.YYYY')}</td>     
                                 <td>{i.supplierInvoiceNumber}</td>     
                             </tr>
                         } )}
