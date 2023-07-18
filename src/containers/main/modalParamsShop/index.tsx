@@ -1,12 +1,13 @@
 import { useState, useEffect, useCallback } from "react";
 import { useSelector } from "react-redux";
-import { IAvailableStores, IPeriod, IPeriodString } from "types";
+import { DateFormat, IAvailableStores, IPeriod, IPeriodString } from "types";
 import { commonActions } from "redux/actions";
 import { openNotification } from "modules/common";
 import { Form } from "antd";
 import { IRootState } from "redux/reducers/state";
 import { useAppDispatch } from "redux/store";
 import { ModalParamsShopsComponent } from "components/main/modalParamsShop";
+import dayjs from "dayjs";
 
 interface Props {
   parametersVisible: boolean;
@@ -71,8 +72,8 @@ export const ModalParamsShopsContainer: React.FC<Props> = (props) => {
     dispatch(commonActions.loadCheckStores(tableContent));
     props.setParametersVisible(false);
     props.applyParameters({
-      startDate: newStartDate,
-      endDate: newEndDate,
+      startDate: {dayjs: dayjs(newStartDate, DateFormat.toStringDD) , dateString: newStartDate},
+      endDate: {dayjs: dayjs(newEndDate, DateFormat.toStringDD) , dateString: newEndDate},
     });
   }, [
     dispatch,
@@ -88,14 +89,14 @@ export const ModalParamsShopsContainer: React.FC<Props> = (props) => {
       setNewStartDate(props.period.startDate);
       setNewEndDate(props.period.endDate);
     } else {
-      setNewStartDate({ dayjs: date[0], dateString: dateString[0] });
-      setNewEndDate({ dayjs: date[1], dateString: dateString[1] });
+      setNewStartDate(dateString[0]);
+      setNewEndDate(dateString[1]);
     }
   };
 
   const setDefaultParameters = () => {
     form.setFieldsValue({
-      period: [props.period.startDate.dayjs, props.period.endDate.dayjs],
+      period: [dayjs(props.period.startDate, DateFormat.toStringDD), dayjs(props.period.endDate, DateFormat.toStringDD)],
       formats: stateCommon.availableFormats.map((param) => param.id),
       cities: stateCommon.availableCities.map((param) => param.id),
       stores: stateCommon.availableStores.map((param) => param.id),
