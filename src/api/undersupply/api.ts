@@ -3,7 +3,7 @@ import { ICommonResponse } from "api/types";
 import { downloadBlobFile } from "containers/main/excel";
 import { uuidv4 } from "modules/undersupply";
 import dayjs from "dayjs";
-import { PenaltyRegistrySupplierTableContentApiType } from "types";
+import { DateFormat, PenaltyRegistrySupplierTableContentApiType } from "types";
 import {
   ExcelDownloadRequest,
   ExcelUploadRequest,
@@ -69,7 +69,7 @@ export const undersupplyApi = apiSlice.injectEndpoints({
             receiptDatePlan: dayjs(
               element.receiptDate,
               'YYYY-MM-DDTHH:mm:ss'
-            ).format("DD.MM.YYYY"),
+            ).format(DateFormat.toStringDDDot),
             receiptDateFact: element.documentDate,
             name: element.nomenclature.value,
             code: element.nomenclature.id,
@@ -240,10 +240,10 @@ export const undersupplyApi = apiSlice.injectEndpoints({
               producer: i.producer,
               orderNumber: i.orderNumber,
               orderDate: i.orderDate
-                ? dayjs(i.orderDate, 'YYYY-MM-DDTHH:mm:ss').format("DD.MM.YYYY")
+                ? dayjs(i.orderDate, 'YYYY-MM-DDTHH:mm:ss').format(DateFormat.toStringDDDot)
                 : "",
               receiptDate: i.receiptDate
-                ? dayjs(i.receiptDate, 'YYYY-MM-DDTHH:mm:ss').format("DD.MM.YYYY")
+                ? dayjs(i.receiptDate, 'YYYY-MM-DDTHH:mm:ss').format(DateFormat.toStringDDDot)
                 : "",
               documentDate: i.documentDate,
               numberTtn: i.numberTtn,
@@ -252,19 +252,19 @@ export const undersupplyApi = apiSlice.injectEndpoints({
               promoType: i.promoType,
               promoPeriodPurchase: i.promoType
                 ? dayjs(i.promoStartDatePurchase, 'YYYY-MM-DDTHH:mm:ss').format(
-                    "DD.MM.YYYY"
+                    DateFormat.toStringDDDot
                   ) +
                   "-" +
                   dayjs(i.promoEndDatePurchase, 'YYYY-MM-DDTHH:mm:ss').format(
-                    "DD.MM.YYYY"
+                    DateFormat.toStringDDDot
                   )
                 : "",
               promoPeriod: i.promoType
                 ? dayjs(i.promoStartDate, 'YYYY-MM-DDTHH:mm:ss').format(
-                    "DD.MM.YYYY"
+                    DateFormat.toStringDDDot
                   ) +
                   "-" +
-                  dayjs(i.promoEndDate, 'YYYY-MM-DDTHH:mm:ss').format("DD.MM.YYYY")
+                  dayjs(i.promoEndDate, 'YYYY-MM-DDTHH:mm:ss').format(DateFormat.toStringDDDot)
                 : "",
               providerUnderdeliveryQuantity: i.providerUnderdeliveryQuantity,
               providerUnderdeliverySum: i.providerUnderdeliverySum,

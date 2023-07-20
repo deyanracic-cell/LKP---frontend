@@ -57,7 +57,7 @@ export const ParamsScheduleDeliveryForm: React.FC<
         {/* <Form.Item name="period" label="Период">
                     <DatePicker.RangePicker
                         className="range-picker"
-                        format="DD.MM.YYYY"
+                        format=DateFormat.toStringDDDot
                         locale={locale}
                         // @ts-ignore
                         getPopupContainer={(trigger) => trigger.parentElement}

@@ -50,7 +50,7 @@ export const ParamsInvoiceForm: React.FC<IParamsInvoiceFormProps> = (
         <Form.Item name="period" label="Период поступления">
           <DatePicker.RangePicker
             className="range-picker"
-            format="DD.MM.YYYY"
+            format={DateFormat.toStringDDDot}
             locale={locale}
             // @ts-ignore
             getPopupContainer={(trigger) => trigger.parentElement}
@@ -60,7 +60,7 @@ export const ParamsInvoiceForm: React.FC<IParamsInvoiceFormProps> = (
         <Form.Item name="paymentPeriod" label="Период оплаты">
           <DatePicker.RangePicker
             className="range-picker"
-            format="DD.MM.YYYY"
+            format={DateFormat.toStringDDDot}
             locale={locale}
             // @ts-ignore
             getPopupContainer={(trigger) => trigger.parentElement}

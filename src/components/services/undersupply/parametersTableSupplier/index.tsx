@@ -3,7 +3,7 @@ import { Modal, Button, Tooltip, Select, DatePicker, Form } from "antd";
 import { ReactComponent as ButtonOkIcon } from "icons/button_ok.svg";
 import "./style.css";
 import locale from "antd/es/date-picker/locale/ru_RU";
-import { ParametersTableSupplierFormPropsType } from "types";
+import { DateFormat, ParametersTableSupplierFormPropsType } from "types";
 
 const { Option } = Select;
 
@@ -89,7 +89,7 @@ export const ParametersTableSupplierForm: React.FC<
         <Form.Item name="period" label="Период">
           <DatePicker.RangePicker
             className="range-picker"
-            format="DD.MM.YYYY"
+            format={DateFormat.toStringDDDot}
             locale={locale}
             // @ts-ignore
             getPopupContainer={(trigger) => trigger.parentElement}

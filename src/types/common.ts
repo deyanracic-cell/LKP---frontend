@@ -2,7 +2,8 @@ import { Dayjs } from 'dayjs'
 
 export enum DateFormat {
     toStringDD= "DD-MM-YYYY",
-    toStringYYY= "YYYY-MM-DD"
+    toStringYYY= "YYYY-MM-DD",
+    toStringDDDot= "DD.MM.YYYY",
 }
 export interface IAvailableStores extends IValue {
     city: IValue

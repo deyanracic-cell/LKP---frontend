@@ -20,6 +20,7 @@ import {
 import { getColumnSearchProps, noWrapTitle } from 'modules/utils'
 import {
     actionStatus,
+    DateFormat,
     IApplicationProps,
     IWaresLists,
     StatusApplication,
@@ -274,7 +275,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                                 ]}
                             >
                                 <DatePicker
-                                    format="DD.MM.YYYY"
+                                    format={DateFormat.toStringDDDot}
                                     size="small"
                                     locale={locale}
                                     disabledDate={(currentDate: Dayjs) => {
@@ -506,7 +507,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                                 onClick={() =>
                                     props.applyParameters(
                                         StatusApplication.formed,
-                                        () => {
+                                        (applicationId: string) => {
                                             Modal.confirm({
                                                 title: 'Отправить заявку на согласование?',
                                                 centered: true,
@@ -516,7 +517,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                                                     />
                                                 ),
                                                 onOk() {
-                                                    props.sendToApproveClick()
+                                                    props.sendToApproveClick(applicationId)
                                                 },
                                             })
                                         }

@@ -6,6 +6,7 @@ import dayjs, { Dayjs } from 'dayjs'
 import { ApplicationComponent } from 'components/services/priceChange/application'
 import {
     actionStatus,
+    DateFormat,
     IChangeData,
     IChangePriceData,
     IValue,
@@ -755,7 +756,7 @@ export const ApplicationContainer: React.FC = () => {
     const applyParameters = useCallback(
         async (
             requestData: IPostApplicationRequest,
-            funcAfter?: () => void
+            funcAfter?: (applicationId:string) => void
         ) => {
             try {
                 let statusId = ''
@@ -787,7 +788,7 @@ export const ApplicationContainer: React.FC = () => {
                             )
                         )
                     }
-                    funcAfter()
+                    funcAfter(applicationId)
                 } else {
                     closeModal()
                 }
@@ -817,7 +818,7 @@ export const ApplicationContainer: React.FC = () => {
     )
 
     const validateContent = useCallback(
-        (status: string, funcAfter?: () => void) => {
+        (status: string, funcAfter?: (applicationId: string) => void) => {
             try {
                 dispatch(priceChangeActions.loadingApplicationModal(true))
                 form.validateFields()
@@ -877,7 +878,7 @@ export const ApplicationContainer: React.FC = () => {
                             direction: values.direction,
                             comment: values.comment,
                             priceGroup: editWaresGroup,
-                            dateFrom: values.dateFrom.format('YYYY-MM-DD'),
+                            dateFrom: values.dateFrom.format(DateFormat.toStringYYY),
                             changeWares: changeWaresPrice,
                             supplierCode: currentSupplier.id,
                             status: status,
@@ -1098,7 +1099,7 @@ export const ApplicationContainer: React.FC = () => {
         user.uuid,
     ])
 
-    const sendToApproveClick = useCallback(() => {
+    const sendToApproveClick = useCallback((applicationId?: string) => {
         dispatch(priceChangeActions.loadingApplicationModal(true))
         form.validateFields()
             .then(async (values) => {
@@ -1130,7 +1131,7 @@ export const ApplicationContainer: React.FC = () => {
                     direction: values.direction,
                     comment: values.comment,
                     priceGroup: editWaresGroup,
-                    dateFrom: values.dateFrom.format('YYYY-MM-DD'),
+                    dateFrom: values.dateFrom.format(DateFormat.toStringYYY),
                     changeWares: changeWaresPrice,
                     supplierCode: currentSupplier.id,
                     status: StatusApplication.reApprove,
@@ -1138,7 +1139,7 @@ export const ApplicationContainer: React.FC = () => {
                 }
                 try {
                     const response = await sendToApprovePerformFetch({
-                        priceChangeAppId: priceChangeState.editApplicationId,
+                        priceChangeAppId: applicationId ? applicationId : priceChangeState.editApplicationId,
                         userUuid: user.uuid,
                         data: requestData,
                         supplierId: currentSupplier.id,

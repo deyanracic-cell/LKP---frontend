@@ -8,6 +8,7 @@ import {
   IScheduleDeliveryDays,
   IValue,
   IOptions,
+  DateFormat,
 } from "types";
 import { ModalChangeApplicationForm } from "components/services/scheduleDelivery/body/upsertApplication";
 import { openNotification } from "modules/common";
@@ -58,7 +59,7 @@ export const ModalChangeApplicationContainer: React.FC<
 
   const { data: possibleOptions, isFetching: loadingPossibleOptions } =
     scheduleDeliveryApi.endpoints.getPossibleOptions.useQuery(
-      currentUser.currentSupplier.id,
+      currentUser.currentSupplier.id
       // { skip: !props.visible }
     );
 
@@ -160,12 +161,12 @@ export const ModalChangeApplicationContainer: React.FC<
       if (values.temporarySchedule) {
         if (values.dateFrom) {
           form.setFieldsValue({
-            dateFrom: dayjs(values.dateFrom, "DD.MM.YYYY"),
+            dateFrom: dayjs(values.dateFrom, DateFormat.toStringDDDot),
           });
         }
         if (values.dateTo) {
           form.setFieldsValue({
-            dateTo: dayjs(values.dateTo, "DD.MM.YYYY"),
+            dateTo: dayjs(values.dateTo, DateFormat.toStringDDDot),
           });
         }
       } else {
@@ -186,13 +187,13 @@ export const ModalChangeApplicationContainer: React.FC<
           needValidate: true,
         });
       }
-      if('tempMode' in values){
+      if ("tempMode" in values) {
         changeTempModeForm(values.tempMode);
       }
-      if('producers' in values){
+      if ("producers" in values) {
         changeProducersForm(values.producers);
       }
-      if('waresGroups' in values){
+      if ("waresGroups" in values) {
         changeWaresGroupsForm(values.waresGroups);
       }
     } else {
@@ -273,9 +274,9 @@ export const ModalChangeApplicationContainer: React.FC<
       newDataObj.timeOrder = values.timeOrder.format("HH:mm");
       newDataObj.sending = values.sending;
       newDataObj.comment = values.comment ? values.comment : "";
-      newDataObj.dateFrom = values.dateFrom.format("YYYY-MM-DD");
+      newDataObj.dateFrom = values.dateFrom.format(DateFormat.toStringYYY);
       newDataObj.dateTo = values.temporarySchedule
-        ? values.dateTo.format("YYYY-MM-DD")
+        ? values.dateTo.format(DateFormat.toStringYYY)
         : "";
       const deliveryDays: IScheduleDeliveryDays[] = [];
       values.dayDelivery.map((i: string) =>
@@ -311,12 +312,10 @@ export const ModalChangeApplicationContainer: React.FC<
           ? scheduleState.initialModalValue.deliveryDays
           : [];
         oldDataObj.dateFrom = scheduleState.initialModalValue.dateFrom
-          ? dayjs(scheduleState.initialModalValue.dateFrom).format(
-              "YYYY-MM-DD"
-            )
+          ? dayjs(scheduleState.initialModalValue.dateFrom).format(DateFormat.toStringYYY)
           : "";
         oldDataObj.dateTo = scheduleState.initialModalValue.dateTo
-          ? dayjs(scheduleState.initialModalValue.dateTo).format("YYYY-MM-DD")
+          ? dayjs(scheduleState.initialModalValue.dateTo).format(DateFormat.toStringYYY)
           : "";
       }
 
@@ -430,7 +429,9 @@ export const ModalChangeApplicationContainer: React.FC<
               )
             );
           })
-          .catch((error) => {});
+          .catch((error) => {
+            openNotification("error", "Ошибка", error.message);
+          });
       } finally {
       }
     },
@@ -698,7 +699,11 @@ export const ModalChangeApplicationContainer: React.FC<
       citiesParamsValue={citiesParamsValue}
       setCitiesParamsValue={setCitiesParamsValue}
       filterStores={filterStores}
-      upsertLoad={upsertLoad || stateSchedule.loadingUpsertApplication || loadingPossibleOptions}
+      upsertLoad={
+        upsertLoad ||
+        stateSchedule.loadingUpsertApplication ||
+        loadingPossibleOptions
+      }
       formChange={formChange}
       setFormChange={setFormChange}
       title={props.title}

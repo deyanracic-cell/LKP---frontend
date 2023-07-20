@@ -118,7 +118,7 @@ export interface IApplicationProps {
   loading: boolean;
   visible: boolean;
   closeModal: () => void;
-  applyParameters: (status: string, funcAfter?: ()=> void) => void;
+  applyParameters: (status: string, funcAfter?: (applicationId: string)=> void) => void;
   data: IWaresLists[];
   waresGroup?: string;
   activeWares: boolean;
@@ -134,7 +134,7 @@ export interface IApplicationProps {
   approvalPositions: string[];
   handleClickDownloadExcel: () => void;
   reApproveClick: () => void;
-  sendToApproveClick: () => void;
+  sendToApproveClick: (applicationId?: string) => void;
   cancelFormationClick: () => void;
   statusApplication: IValue;
   groupClick: () => void;

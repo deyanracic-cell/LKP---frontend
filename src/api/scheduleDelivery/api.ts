@@ -2,7 +2,7 @@ import { apiSlice } from "api/apiSlice";
 import { ICommonResponse, IExcelResponse, IValueResponse } from "api/types";
 import dayjs from "dayjs";
 import scrollIntoView from "scroll-into-view";
-import { DateType, IPeriod } from "types";
+import { DateFormat, DateType, IPeriod } from "types";
 import {
   IApplicationPreviewRequest,
   IApplicationsInfoResponse,
@@ -327,11 +327,11 @@ export const scheduleDeliveryApi = apiSlice.injectEndpoints({
             object = {
               startDate: {
                 dayjs: dayjsDateFrom,
-                dateString: dayjsDateFrom.format("DD-MM-YYYY"),
+                dateString: dayjsDateFrom.format(DateFormat.toStringDD),
               } as DateType,
               endDate: {
                 dayjs: dayjsDateTo,
-                dateString: dayjsDateTo.format("DD-MM-YYYY"),
+                dateString: dayjsDateTo.format(DateFormat.toStringDD),
               } as DateType,
             };
           }
@@ -355,11 +355,11 @@ export const scheduleDeliveryApi = apiSlice.injectEndpoints({
             object = {
               startDate: {
                 dayjs: dayjsDateFrom,
-                dateString: dayjsDateFrom.format("DD-MM-YYYY"),
+                dateString: dayjsDateFrom.format(DateFormat.toStringDD),
               } as DateType,
               endDate: {
                 dayjs: dayjsDateTo,
-                dateString: dayjsDateTo.format("DD-MM-YYYY"),
+                dateString: dayjsDateTo.format(DateFormat.toStringDD),
               } as DateType,
             };
           }

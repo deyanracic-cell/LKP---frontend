@@ -10,7 +10,7 @@ import {
 } from 'antd'
 import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button_ok_white.svg'
 import { ReactComponent as ButtonCancelWhiteIcon } from 'icons/button_cancel_white.svg'
-import { ICancelScheduleProps, IOptions, IValue } from 'types'
+import { DateFormat, ICancelScheduleProps, IOptions, IValue } from 'types'
 import locale from 'antd/es/date-picker/locale/ru_RU'
 import dayjs, { Dayjs } from 'dayjs'
 import { Fragment } from 'react'
@@ -362,15 +362,15 @@ export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (
                         // help={
                         //   prohibitionRegularPeriod
                         //     ? "Установлен запрет на изменение графиков в период: " +
-                        //     prohibitionRegularPeriod?.startDate.dayjs.format("DD.MM.YYYY") +
+                        //     prohibitionRegularPeriod?.startDate.dayjs.format(DateFormat.toStringDDDot) +
                         //       " - " +
-                        //       prohibitionRegularPeriod?.endDate.dayjs.format("DD.MM.YYYY")
+                        //       prohibitionRegularPeriod?.endDate.dayjs.format(DateFormat.toStringDDDot)
                         //     : ""
                         // }
                         rules={[{ required: true, message: '' }]}
                     >
                         <DatePicker
-                            format="DD.MM.YYYY"
+                            format={DateFormat.toStringDDDot}
                             size="small"
                             style={{ width: '100%' }}
                             locale={locale}

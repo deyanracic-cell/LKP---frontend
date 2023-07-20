@@ -1,12 +1,13 @@
 import { PageHeaderScheduleDeliveryForm } from "components/services/scheduleDelivery/header";
 import { openNotification } from "modules/common";
-import { IPageHeaderScheduleDeliveryContainerProps } from "types";
+import { DateFormat, IPageHeaderScheduleDeliveryContainerProps } from "types";
 import { downloadExcel } from "containers/main/excel";
 import { useSelector } from "react-redux";
 import { scheduleDeliveryActions } from "redux/actions";
 import { IRootState } from "redux/reducers/state";
 import { scheduleDeliveryApi } from "api/scheduleDelivery/api";
 import { useAppDispatch } from "redux/store";
+import dayjs from "dayjs";
 
 export const PageHeaderScheduleDeliveryContainer: React.FC<
   IPageHeaderScheduleDeliveryContainerProps
@@ -31,8 +32,8 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<
         try {
           const response = await excelScheduleDownloadPerformFetch({
             supplierCode: stateUser.currentSupplier.id,
-            dateFrom: period.startDate,
-            dateTo: period.endDate,
+            dateFrom: dayjs(period.startDate, DateFormat.toStringDD).format(DateFormat.toStringDDDot),
+            dateTo: dayjs(period.endDate, DateFormat.toStringDD).format(DateFormat.toStringDDDot),
             stores:
               stateCommon.checkStores.length !==
               stateCommon.availableStores.length

@@ -73,7 +73,7 @@ export const TableScheduleFormContainer: React.FC = () => {
         {arr.map(function (el: IScheduleDeliveryPropsData, index: number) {
           const dayjsDate =
             el.dateOrder !== ""
-              ? dayjs(el.dateOrder, "YYYY-MM-DD").format("DD.MM")
+              ? dayjs(el.dateOrder, DateFormat.toStringYYY).format("DD.MM")
               : "";
           const time =
             el.timeOrder === "" ? (
@@ -132,7 +132,7 @@ export const TableScheduleFormContainer: React.FC = () => {
         children: [
           {
             title: getWeekDay(day1.isoWeekday())?.toUpperCase(),
-            dataIndex: day1.format("YYYY-MM-DD"),
+            dataIndex: day1.format(DateFormat.toStringYYY),
             align: "center",
             className: "schedule-datetd",
             width: 80,

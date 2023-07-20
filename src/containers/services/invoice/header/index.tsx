@@ -169,10 +169,10 @@ export const HeaderContainer: React.FC = () => {
             : "",
 
         paymentDateFrom: stateInvoices.paymentPeriod.startDate.dayjs
-          ? stateInvoices.paymentPeriod.startDate.dayjs.format("YYYY-MM-DD")
+          ? stateInvoices.paymentPeriod.startDate.dayjs.format(DateFormat.toStringYYY)
           : emptyDate.dateString2,
         paymentDateTo: stateInvoices.paymentPeriod.endDate.dayjs
-          ? stateInvoices.paymentPeriod.endDate.dayjs.format("YYYY-MM-DD")
+          ? stateInvoices.paymentPeriod.endDate.dayjs.format(DateFormat.toStringYYY)
           : emptyDate.dateString2,
       } as IExcelInvoicesRequest;
       const response = await excelInvoicesDownloadPerformFetch(query).unwrap();

@@ -1,5 +1,5 @@
 import { IExcelResponse, IIdResponse } from "api/types";
-import { IValue, StatusApplication } from "types";
+import { DateFormat, IValue, StatusApplication } from "types";
 import {
   IApplicationsApi,
   IExcelPriceChangeRequest,
@@ -390,7 +390,7 @@ export const priceChangeApi = apiSlice.injectEndpoints({
         return response.data.map((i: IHistoryWaresResponse) => ({
           id: i.id,
           period: i.period
-            ? dayjs(i.period, 'YYYY-MM-DDTHH:mm:ss').format("DD.MM.YYYY")
+            ? dayjs(i.period, 'YYYY-MM-DDTHH:mm:ss').format(DateFormat.toStringDDDot)
             : "",
           waresgroupName: i.waresgroupName,
           wares: i.wares,
