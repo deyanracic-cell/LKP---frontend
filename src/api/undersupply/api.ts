@@ -273,6 +273,7 @@ export const undersupplyApi = apiSlice.injectEndpoints({
               reasonUnderdelivery: i.reasonUnderdelivery,
               serviceLevelQuantity: i.serviceLevelQuantity,
               serviceLevelSum: i.serviceLevelSum,
+              managerComment: i.managerComment
             } as UndersupplyReportResponse)
         );
         return data;
