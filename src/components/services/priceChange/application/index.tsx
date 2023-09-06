@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useMemo } from "react";
 import {
   Button,
   Form,
@@ -50,6 +50,7 @@ import { ModalDraggable } from "containers/main/draggableModal";
 import { AttachmentsContainer } from "containers/services/priceChange/application/attachments";
 import { priceChangeApi } from "api/priceChange/api";
 import { COLOR_SELECTED_ITEMS } from "const/constants";
+import { VList } from "virtuallist-antd";
 // const { confirm } = Modal;
 
 export const ApplicationComponent: React.FC<IApplicationProps> = (
@@ -197,6 +198,14 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
   }
 
   const columns = getColumns();
+
+  const vc1 = useMemo(() => {
+    return VList({
+      height: "calc(30vh)",
+      vid: "virtual-application-table",
+      resetTopWhenDataChange: true
+    });
+  }, []);
   const items = [
     {
       label: "Основное",
@@ -302,10 +311,11 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
             rowKey="id"
             bordered
             size={"small"}
+            pagination={false}
             // pagination={false}
-            // pagination={false}
-            sticky={true}
+            // sticky={true}
             scroll={{ x: "max-content", y: "calc(30vh)" }}
+            components={vc1}
             rowClassName={() => "editable-row"}
             onRow={(record, rowIndex) => {
               return {
