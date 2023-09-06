@@ -103,6 +103,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
             key: "code",
             align: "left",
             width: 100,
+            ...getColumnSearchProps("code", "по коду"),
           },
           {
             title: noWrapTitle("Наименование"),
@@ -110,10 +111,11 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
             key: "name",
             align: "center",
             width: 120,
+            ...getColumnSearchProps("name", "по наименованию"),
             render: (name: string, record: IWaresLists) => {
               return (
                 <Row align="middle" wrap={false}>
-                  <Col >
+                  <Col>
                     {record.warning ? (
                       <Button
                         type="link"
@@ -203,7 +205,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
     return VList({
       height: "calc(30vh)",
       vid: "virtual-application-table",
-      resetTopWhenDataChange: true
+      resetTopWhenDataChange: true,
     });
   }, []);
   const items = [
@@ -470,8 +472,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                 onClick={() =>
                   props.applyParameters(StatusApplication.formed, () => {
                     Modal.confirm({
-                      title:
-                        "Отправить заявку на согласование?",
+                      title: "Отправить заявку на согласование?",
                       centered: true,
                       icon: <ExclamationCircleOutlined />,
                       onOk() {
