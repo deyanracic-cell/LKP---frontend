@@ -61,7 +61,7 @@ export const ApplicationContainer: React.FC = () => {
   const [editPriceRows, setEditPriceRows] = useState([] as string[]);
   const [visibleComment, setVisibleComment] = useState(false);
   const [commentParams, setCommentParams] = useState(
-    {} as { rowIndex: number; regId: string }
+    {} as { rowIndex: number; regId: string; recordId: string }
   );
   const [visibleHistory, setVisibleHistory] = useState(false);
   const [historyParams, setHistoryParams] = useState(
@@ -324,20 +324,20 @@ export const ApplicationContainer: React.FC = () => {
     (key: string, records: IChangeData[], tableContent: IWaresLists[]) => {
       const newData = _.cloneDeep(tableContent);
       records.forEach((record) => {
-        newData[record.index].regionsPrice.map((i: IRegionPriceWaresApi) => {
-          if (i.id === record.regionId) {
-            //@ts-ignore
-            i[key] = record.value;
+        const t = newData.find((r) => r.id === record.recordId);
+        if (t) {
+          t.regionsPrice.map((i: IRegionPriceWaresApi) => {
+            if (i.id === record.regionId) {
+              //@ts-ignore
+              i[key] = record.value;
+            }
+            return i;
+          });
+          if (key === "newPrice") {
+            const warning = checkWaresRules(t, form.getFieldValue("dateFrom"));
+            t.warning = warning.warning;
+            t.warningDescription = warning.desc;
           }
-          return i;
-        });
-        if (key === "newPrice") {
-          const warning = checkWaresRules(
-            newData[record.index],
-            form.getFieldValue("dateFrom")
-          );
-          newData[record.index].warning = warning.warning;
-          newData[record.index].warningDescription = warning.desc;
         }
       });
       return newData;
@@ -373,9 +373,10 @@ export const ApplicationContainer: React.FC = () => {
       const newData = onInputChange(
         "newPrice",
         records.map((record) => ({
-          index: record.index,
+          //   index: record.index,
           value: record.value,
           regionId: record.regionId,
+          recordId: record.recordId,
         })),
         dontNeedSetTableContent
       );
@@ -398,9 +399,18 @@ export const ApplicationContainer: React.FC = () => {
   );
 
   const openCommentModal = useCallback(
-    (rowIndex: number, regId: string, text: string | null | undefined) => {
+    (
+      rowIndex: number,
+      regId: string,
+      text: string | null | undefined,
+      recordId: string
+    ) => {
       formComment.setFieldsValue({ comment: text ? text : "" });
-      setCommentParams({ rowIndex: rowIndex, regId: regId });
+      setCommentParams({
+        rowIndex: rowIndex,
+        regId: regId,
+        recordId: recordId,
+      });
       setVisibleComment(true);
     },
     [formComment]
@@ -518,7 +528,12 @@ export const ApplicationContainer: React.FC = () => {
                       ghost={true}
                       shape="circle"
                       onClick={() => {
-                        openCommentModal(index, r.id, price?.comment);
+                        openCommentModal(
+                          index,
+                          r.id,
+                          price?.comment,
+                          record.id
+                        );
                       }}
                     />
                   ) : (
@@ -806,7 +821,7 @@ export const ApplicationContainer: React.FC = () => {
                 content: <Space>{warningText.map((w) => w)}</Space>,
                 centered: true,
                 icon: <ExclamationCircleOutlined />,
-                okText:"Подтвердить",
+                okText: "Подтвердить",
                 onOk() {
                   applyParameters(requestData, funcAfter);
                 },
@@ -833,7 +848,9 @@ export const ApplicationContainer: React.FC = () => {
 
   const closeModalComment = useCallback(() => {
     setVisibleComment(false);
-    setCommentParams({} as { rowIndex: number; regId: string });
+    setCommentParams(
+      {} as { rowIndex: number; regId: string; recordId: string }
+    );
     formComment.resetFields();
   }, [formComment]);
 
@@ -843,9 +860,10 @@ export const ApplicationContainer: React.FC = () => {
       .then((values) => {
         onInputChange("comment", [
           {
-            index: commentParams.rowIndex,
+            // index: commentParams.rowIndex,
             value: values.comment,
             regionId: commentParams.regId,
+            recordId: commentParams.recordId,
           },
         ]);
         closeModalComment();
@@ -854,7 +872,7 @@ export const ApplicationContainer: React.FC = () => {
   }, [
     closeModalComment,
     commentParams.regId,
-    commentParams.rowIndex,
+    commentParams.recordId,
     formComment,
     onInputChange,
   ]);

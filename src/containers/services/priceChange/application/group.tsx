@@ -113,9 +113,10 @@ export const GroupContainer: React.FC<IGroupContainersProps> = (
             if (values.field?.includes("comment")) {
               values.region.forEach((regId: string) => {
                 changeComment.push({
-                  index: rowIndex,
+                  // index: rowIndex,
                   value: record.comment,
                   regionId: regId,
+                  recordId: record.id
                 });
               });
             }

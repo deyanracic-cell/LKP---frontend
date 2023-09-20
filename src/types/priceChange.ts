@@ -127,7 +127,7 @@ export interface IApplicationProps {
 
   getColumnsAdd: (regions: IValue[], approvalPosition: string[]) => any;
   regions: IValue[];
-  openCommentModal: (rowIndex: number, regId: string, text: string) => void;
+  openCommentModal: (rowIndex: number, regId: string, text: string, recordId: string) => void;
   historyClick: (record: IWaresLists) => any;
   titleApplication: string;
   uploadExcel: any;
@@ -206,9 +206,10 @@ export interface IGroupContainersProps {
 }
 
 export interface IChangeData {
-  index: number;
+  // index: number;
   value: string | number;
   regionId: string;
+  recordId: string
 }
 export interface IChangePriceData {
   index: number;
