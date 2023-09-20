@@ -338,7 +338,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                   const regId = td
                     .querySelector("[data-region]")
                     .getAttribute("data-region");
-                  props.openCommentModal(rowIndex, regId, td.innerText);
+                  props.openCommentModal(rowIndex, regId, td.innerText, record.id);
                 },
               };
             }}
