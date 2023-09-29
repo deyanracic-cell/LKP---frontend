@@ -927,10 +927,10 @@ export const ApplicationContainer: React.FC = () => {
           dispatch(priceChangeActions.loadingApplicationModal(false));
         }
       })
-      .catch((e) => {
-        dispatch(priceChangeActions.loadingApplicationModal(false));
-        openNotification("error", "Ошибка", e);
-      });
+      // .catch((e) => {
+      //   dispatch(priceChangeActions.loadingApplicationModal(false));
+      //   openNotification("error", "Ошибка", e);
+      // });
   };
 
   const handleClickDownloadExcel = useCallback(async () => {
