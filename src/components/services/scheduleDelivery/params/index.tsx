@@ -1,8 +1,9 @@
 import { Modal, Button, Tooltip, Select, Form } from "antd";
 import { ReactComponent as ButtonOkIcon } from "icons/button_ok.svg";
 import "./style.css";
-import { IParamsScheduleDeliveryFormProps } from "types";
+import { DateFormat, IParamsScheduleDeliveryFormProps } from "types";
 import { inputContainOption } from "modules/antd/utils";
+import dayjs from "dayjs";
 
 const { Option } = Select;
 
@@ -44,7 +45,7 @@ export const ParamsScheduleDeliveryForm: React.FC<
         size="small"
         hideRequiredMark
         initialValues={{
-          period: [props.period.startDate.moment, props.period.endDate.moment],
+          period: [dayjs(props.period.startDate, DateFormat.toStringDD), dayjs(props.period.endDate, DateFormat.toStringDD)],
           formats: props.formatsParamsValue
             ? props.formatsParamsValue
             : props.stateCommon.availableFormats.map((param) => param.id),
@@ -56,7 +57,7 @@ export const ParamsScheduleDeliveryForm: React.FC<
         {/* <Form.Item name="period" label="Период">
                     <DatePicker.RangePicker
                         className="range-picker"
-                        format="DD.MM.YYYY"
+                        format=DateFormat.toStringDDDot
                         locale={locale}
                         // @ts-ignore
                         getPopupContainer={(trigger) => trigger.parentElement}

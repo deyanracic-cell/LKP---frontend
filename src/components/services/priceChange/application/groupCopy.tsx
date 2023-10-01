@@ -54,14 +54,14 @@ export const GroupCopyComponent: React.FC<IGroupCopyProps> = (
             className="red"
             onClick={props.closeModal}
             key="cancel"
-            icon={<CloseOutlined />}
+            icon={<CloseOutlined  rev={undefined} />}
           >
             Отмена
           </Button>
 
           <Button
             className="green"
-            icon={<CheckCircleOutlined />}
+            icon={<CheckCircleOutlined  rev={undefined} />}
             key="save"
             onClick={() => props.applyParameters()}
           >

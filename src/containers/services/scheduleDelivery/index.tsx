@@ -41,8 +41,8 @@ export const ScheduleDeliveryContainer: React.FC = () => {
   const [needSetDefaultParams, setNeedSetDefaultParams] = useState(false);
   const [visibleModalChg, setVisibleModalChg] = useState(false);
 
-  const handleClickAddConditions = (event: any) => {
-    switch (event.key) {
+  const handleClickAddConditions = (key: string) => {
+    switch (key) {
       case "add":
         setNeedSetDefaultParams(true);
         setVisibleModalChg(true);

@@ -2,12 +2,13 @@ import { Fragment, useEffect, useState } from "react";
 import { Col, Popover, Radio, Row, Space } from "antd";
 import { TableScheduleForm } from "components/services/scheduleDelivery/body/common";
 import {
+  DateFormat,
   IValue,
   mapPeriodsSchedule,
   PeriodsSchedule,
   // ITableScheduleFormContainerProps,
 } from "types";
-import moment from "moment";
+import dayjs from "dayjs";
 import { useSelector } from "react-redux";
 import { scheduleDeliveryActions } from "redux/actions";
 import { getWeekDay } from "modules/weeksday";
@@ -35,8 +36,8 @@ export const TableScheduleFormContainer: React.FC = () => {
     isFetching: loadingComm,
   } = scheduleDeliveryApi.endpoints.getSheduleCommon.useQuery({
     supplierCode: currentSupplier.id,
-    dateFrom: stateSchedule.period.startDate.moment.format("DD.MM.YYYY"),
-    dateTo: stateSchedule.period.endDate.moment.format("DD.MM.YYYY"),
+    dateFrom: dayjs(stateSchedule.period.startDate, DateFormat.toStringDD).format('DD.MM.YYYY'),
+    dateTo: dayjs(stateSchedule.period.endDate, DateFormat.toStringDD).format('DD.MM.YYYY'),
     stores:
       stateCommon.checkStores.length !== stateCommon.availableStores.length
         ? stateCommon.checkStores.map((param) => param.id).join(",")
@@ -70,22 +71,22 @@ export const TableScheduleFormContainer: React.FC = () => {
     return (
       <div style={{ maxHeight: 500, overflowY: "auto" }}>
         {arr.map(function (el: IScheduleDeliveryPropsData, index: number) {
-          const momentDate =
+          const dayjsDate =
             el.dateOrder !== ""
-              ? moment(el.dateOrder, "YYYY-MM-DD").format("DD.MM")
+              ? dayjs(el.dateOrder, DateFormat.toStringYYY).format("DD.MM")
               : "";
           const time =
             el.timeOrder === "" ? (
               <span></span>
             ) : (
-              <span>до {moment(el.timeOrder, "HH:mm:ss").format("HH:mm")}</span>
+              <span>до {dayjs(el.timeOrder, "HH:mm:ss").format("HH:mm")}</span>
             );
 
           return (
             <Fragment key={index}>
               <Space size={2} direction="vertical">
                 <b>
-                  Заказ {momentDate} {time}{" "}
+                  Заказ {dayjsDate} {time}{" "}
                 </b>
                 <Fragment>
                   <u>Способ отправки:</u> {el.sending.value}
@@ -116,8 +117,8 @@ export const TableScheduleFormContainer: React.FC = () => {
 
   const getColumnsAdd = () => {
     const columns: any = [];
-    let day1 = stateSchedule.period.startDate.moment.clone();
-    let day2 = stateSchedule.period.endDate.moment.clone();
+    let day1 = dayjs(stateSchedule.period.startDate, DateFormat.toStringDD).clone();
+    let day2 = dayjs(stateSchedule.period.endDate, DateFormat.toStringDD).clone();
 
     const options: any = [];
     mapPeriodsSchedule().forEach((value, key) => {
@@ -131,7 +132,7 @@ export const TableScheduleFormContainer: React.FC = () => {
         children: [
           {
             title: getWeekDay(day1.isoWeekday())?.toUpperCase(),
-            dataIndex: day1.format("YYYY-MM-DD"),
+            dataIndex: day1.format(DateFormat.toStringYYY),
             align: "center",
             className: "schedule-datetd",
             width: 80,
@@ -174,7 +175,7 @@ export const TableScheduleFormContainer: React.FC = () => {
         ],
         // responsive: ['xs'],
       });
-      day1.add(1, "day");
+      day1 = day1.add(1, "day");
     }
     const header = [
       {

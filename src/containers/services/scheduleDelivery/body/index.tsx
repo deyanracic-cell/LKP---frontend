@@ -9,7 +9,7 @@ import { TableScheduleFormContainer } from "containers/services/scheduleDelivery
 import { TableScheduleConditionsContainer } from "containers/services/scheduleDelivery/body/conditions";
 import { ScheduleApplicationContainer } from "containers/services/scheduleDelivery/body/applications";
 import { ModalChangeApplicationContainer } from "containers/services/scheduleDelivery/body/upsertApplication";
-import moment from "moment";
+import dayjs from "dayjs";
 import { openNotification } from "modules/common";
 import { useSelector } from "react-redux";
 import { scheduleDeliveryActions } from "redux/actions";
@@ -100,7 +100,7 @@ export const TabsScheduleDeliveryContainer: React.FC<
         sending: row.sending.id,
         weekendsOrder:
           row.weekendsOrder !== "" ? row.weekendsOrder.split(", ") : [],
-        timeOrder: row.timeOrder !== "" ? moment(row.timeOrder, "HH:mm") : null,
+        timeOrder: row.timeOrder !== "" ? dayjs(row.timeOrder, "HH:mm") : null,
         itemsOrderDays: orderDays,
         dayDelivery: row.deliveryDays.map((p: IScheduleDeliveryDays) => p.day),
         deliveryDays: row.deliveryDays,

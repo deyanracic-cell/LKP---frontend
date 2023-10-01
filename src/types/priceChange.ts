@@ -6,7 +6,7 @@ import {
   IWaresPriceHistoryRequest,
 } from "api/priceChange/types";
 import { IValue } from "./common";
-import { Moment } from "moment";
+import { Dayjs } from "dayjs";
 
 export enum StatusApplication {
   formation = "Формирование",
@@ -103,7 +103,7 @@ export interface IApplicationsProps {
   onExpand: (expanded: boolean, key: string) => void;
   editApplicationId: string;
   confirmSearch: (value: string, field: string) => void
-  datePickerOnChangeHandler: (date: Moment | null) => void
+  datePickerOnChangeHandler: (date: Dayjs | null) => void
   filterParams: { name: string; number: string; date: any }
 }
 
@@ -118,7 +118,7 @@ export interface IApplicationProps {
   loading: boolean;
   visible: boolean;
   closeModal: () => void;
-  applyParameters: (status: string, funcAfter?: ()=> void) => void;
+  applyParameters: (status: string, funcAfter?: (applicationId: string)=> void) => void;
   data: IWaresLists[];
   waresGroup?: string;
   activeWares: boolean;
@@ -134,7 +134,7 @@ export interface IApplicationProps {
   approvalPositions: string[];
   handleClickDownloadExcel: () => void;
   reApproveClick: () => void;
-  sendToApproveClick: () => void;
+  sendToApproveClick: (applicationId?: string) => void;
   cancelFormationClick: () => void;
   statusApplication: IValue;
   groupClick: () => void;
@@ -209,7 +209,7 @@ export interface IChangeData {
   // index: number;
   value: string | number;
   regionId: string;
-  recordId: string
+  recordId: string;
 }
 export interface IChangePriceData {
   index: number;

@@ -9,6 +9,8 @@ import scrollIntoView from "scroll-into-view";
 import { invoiceApi } from "api/invoice/api";
 import { IRegisterItemsData } from "api/invoice/types";
 import { useAppDispatch } from "redux/store";
+import { DateFormat } from "types";
+import dayjs from "dayjs";
 
 export const RegisterDataContainer: React.FC = () => {
   const stateInvoices = useSelector((state: IRootState) => state.invoices);
@@ -134,11 +136,9 @@ export const RegisterDataContainer: React.FC = () => {
           {
             supplierId: currentSupplier.id,
             dateFrom:
-              stateInvoices.periodRegisters.startDate.moment.format(
-                "YYYY-MM-DD"
-              ),
+            dayjs(stateInvoices.periodRegisters.startDate, DateFormat.toStringDD).format(DateFormat.toStringYYY),
             dateTo:
-              stateInvoices.periodRegisters.endDate.moment.format("YYYY-MM-DD"),
+              dayjs(stateInvoices.periodRegisters.endDate, DateFormat.toStringDD).format(DateFormat.toStringYYY),
           },
           (draft) => {
             // The `draft` is Immer-wrapped and can be "mutated" like in createSlice
@@ -186,11 +186,9 @@ export const RegisterDataContainer: React.FC = () => {
           {
             supplierId: currentSupplier.id,
             dateFrom:
-              stateInvoices.periodRegisters.startDate.moment.format(
-                "YYYY-MM-DD"
-              ),
+              dayjs(stateInvoices.periodRegisters.startDate, DateFormat.toStringDD).format(DateFormat.toStringYYY),
             dateTo:
-              stateInvoices.periodRegisters.endDate.moment.format("YYYY-MM-DD"),
+              dayjs(stateInvoices.periodRegisters.endDate, DateFormat.toStringDD).format(DateFormat.toStringYYY),
           },
           (draft) => {
             // The `draft` is Immer-wrapped and can be "mutated" like in createSlice

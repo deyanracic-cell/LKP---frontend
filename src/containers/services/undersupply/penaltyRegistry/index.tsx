@@ -2,10 +2,10 @@ import React, { useState, useEffect, useCallback } from "react";
 import { useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
 import { PenaltyRegistryForm } from "components/services/undersupply/penaltyRegistry";
-import { IValue } from "types";
+import { DateFormat, IValue, PeriodTypeUndersupply } from "types";
 import { Form, Spin } from "antd";
 import { commonActions, servicesActions } from "redux/actions";
-import moment from "moment";
+import dayjs from "dayjs";
 import { PageHeaderPenaltyRegistryContainer } from "../pageHeaderPenaltyRegistry";
 import { ParametersPenaltyRegistryContainer } from "../parametersPenaltyRegistry";
 import { getScrollPaginationTable } from "modules/utils";
@@ -19,19 +19,19 @@ import { useAppDispatch } from "redux/store";
 import { openNotification } from "modules/common";
 
 const defaultPeriod = () => {
-  const startYear = moment().startOf("year");
-  const endYear = moment().endOf("year");
+  const startYear = dayjs().startOf("year");
+  const endYear = dayjs().endOf("year");
 
   return {
     startDate: {
-      moment: startYear,
-      dateString: startYear.format("DD.MM.YYYY"),
+      dayjs: startYear,
+      dateString: startYear.format(DateFormat.toStringDDDot),
     },
     endDate: {
-      moment: endYear,
-      dateString: endYear.format("DD.MM.YYYY"),
+      dayjs: endYear,
+      dateString: endYear.format(DateFormat.toStringDDDot),
     },
-  };
+  } as PeriodTypeUndersupply;
 };
 
 const getSupplierSolutions = () => {

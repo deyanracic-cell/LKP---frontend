@@ -3,7 +3,7 @@ import { scheduleDeliveryApi } from "api/scheduleDelivery/api";
 import { ICancelScheduleRequest } from "api/scheduleDelivery/types";
 import { ModalCancelScheduleDelivery } from "components/services/scheduleDelivery/body/cancelSchedule";
 import _ from "lodash";
-import moment from "moment";
+import dayjs from "dayjs";
 import { useCallback, useEffect, useState } from "react";
 import { shallowEqual, useSelector } from "react-redux";
 import { scheduleDeliveryActions } from "redux/actions";
@@ -11,6 +11,7 @@ import { IRootState } from "redux/reducers/state";
 import { useAppDispatch } from "redux/store";
 import { selectUserState } from "selectors";
 import {
+  DateFormat,
   IAvailableStores,
   ICancelScheduleCondContainerProps,
   IValue,
@@ -109,7 +110,7 @@ export const ModalCancelScheduleDeliveryContainer: React.FC<
             requestData = {
               supplierCode: userState.currentSupplier.id,
               userUuid: userState.uuid,
-              dateFrom: values.dateFrom.format("DD.MM.YYYY"),
+              dateFrom: values.dateFrom.format(DateFormat.toStringDDDot),
               comment: values.comment,
               storeList: values.stores.join(","),
               waresGroups: values.waresGroup as string,
@@ -122,7 +123,7 @@ export const ModalCancelScheduleDeliveryContainer: React.FC<
             requestData = {
               supplierCode: userState.currentSupplier.id,
               userUuid: userState.uuid,
-              dateFrom: values.dateFrom.format("DD.MM.YYYY"),
+              dateFrom: values.dateFrom.format(DateFormat.toStringDDDot),
               comment: values.comment,
               storeList: props.rowDelete.storeList.map((s) => s.id).join(","),
               waresGroups: props.rowDelete.waresGroups
@@ -131,7 +132,7 @@ export const ModalCancelScheduleDeliveryContainer: React.FC<
               producers: props.rowDelete.producers.map((s) => s.id).join(","),
               tempMode: props.rowDelete.tempMode.map((s) => s.id).join(","),
               isTemporarySchedule: props.rowDelete.isTemporarySchedule,
-              originalDateFrom:  moment(props.rowDelete.dateFrom, "DD.MM.YYYY").format("DD.MM.YYYY"),
+              originalDateFrom:  dayjs(props.rowDelete.dateFrom, DateFormat.toStringDDDot).format(DateFormat.toStringDDDot),
             };
           }
 

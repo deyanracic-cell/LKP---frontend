@@ -3,6 +3,7 @@ import { InferActionsTypes } from 'redux/store'
 import {
     IPeriod,
     IInvoicesTableFilters,
+    IPeriodString,
 } from 'types'
 
 export enum INVOICES_ACTIONS {
@@ -37,7 +38,7 @@ export enum INVOICES_ACTIONS {
 }
 
 export const invoicesActions = {
-    setPeriod: (payload: IPeriod) =>
+    setPeriod: (payload: IPeriodString) =>
         ({
             type: INVOICES_ACTIONS.SET_PERIOD,
             payload,

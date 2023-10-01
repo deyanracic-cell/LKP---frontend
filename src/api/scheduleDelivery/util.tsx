@@ -1,5 +1,5 @@
 import { Space, Tag } from "antd";
-import moment from "moment";
+import dayjs from "dayjs";
 import { Fragment } from "react";
 import { IAvailableStores, IScheduleDeliveryDays, IValue } from "types";
 import {
@@ -156,11 +156,11 @@ export const getContentInfoModal = (data: IScheduleApplicationInfoApi) => {
   let oldDataNotEmpty = false;
   const newTimeOrder =
     data.newData.timeOrder !== ""
-      ? moment(data.newData.timeOrder, "HH:mm:ss").format("HH:mm")
+      ? dayjs(data.newData.timeOrder, "HH:mm:ss").format("HH:mm")
       : "";
   const oldTimeOrder =
     data.oldData.timeOrder !== ""
-      ? moment(data.oldData.timeOrder, "HH:mm:ss").format("HH:mm")
+      ? dayjs(data.oldData.timeOrder, "HH:mm:ss").format("HH:mm")
       : "";
   if (Object.keys(data.oldData).length) {
     oldDataNotEmpty = true;
@@ -316,7 +316,7 @@ export const getTableApplicationsContent = (
     const obj: IApplicationsResponse = {
       key: element.id,
       number: element.number,
-      date: moment(element.date, moment.ISO_8601).format("DD.MM.YY"),
+      date: dayjs(element.date, 'YYYY-MM-DDTHH:mm:ss').format("DD.MM.YY"),
       status: {
         value: element.status.value,
         class: statusClass(element.status.id),
@@ -417,7 +417,7 @@ export const getConditionsTable = (
       weekendsOrder: element.weekendsOrder,
       timeOrder:
         element.timeOrder !== ""
-          ? moment(element.timeOrder, "HH:mm:ss").format("HH:mm")
+          ? dayjs(element.timeOrder, "HH:mm:ss").format("HH:mm")
           : "",
       sending: element.sending,
       sendingValue: element.sending.value,

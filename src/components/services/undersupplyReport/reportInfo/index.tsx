@@ -260,6 +260,13 @@ export const UndersupplyInfoForm: React.FC<UndersupplyInfoFormPropsType> = (
           enableValue: true,
           tooltipField: "reasonUnderdelivery",
         },
+        {
+          field: "managerComment",
+          headerName: "Комментарий менеджера",
+          enableRowGroup: true,
+          enableValue: true,
+          tooltipField: "managerComment",
+        },
       ],
     },
     {

@@ -7,10 +7,11 @@ import {
   IScheduleInitialModalContent,
   IScheduleDeliveryDays,
   IModalInfoParams,
+  DateFormat,
 } from "types";
 import { TableScheduleApplication } from "components/services/scheduleDelivery/body/applications";
 import { openNotification } from "modules/common";
-import moment from "moment";
+import dayjs from "dayjs";
 import { scheduleDeliveryActions } from "redux/actions";
 import { useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
@@ -31,12 +32,12 @@ export const ScheduleApplicationContainer: React.FC<
   const [fromParamsValue, setFromParamsValue] = useState("None");
   const initialDate = {
     start: {
-      moment: moment().add(-1, "month"),
-      dateString: moment().add(-1, "month").format("DD-MM-YYYY"),
+      dayjs: dayjs().add(-1, "month"),
+      dateString: dayjs().add(-1, "month").format(DateFormat.toStringDD),
     } as DateType,
     end: {
-      moment: moment(),
-      dateString: moment().format("DD-MM-YYYY"),
+      dayjs: dayjs(),
+      dateString: dayjs().format(DateFormat.toStringDD),
     } as DateType,
   };
 
@@ -125,8 +126,8 @@ export const ScheduleApplicationContainer: React.FC<
         queryApplications: {
           supplierCode: user.currentSupplier.id,
           userUuid: user.uuid,
-          dateFrom: newStartDate.moment.format("DD.MM.YYYY"),
-          dateTo: newEndDate.moment.format("DD.MM.YYYY"),
+          dateFrom: newStartDate.dayjs.format(DateFormat.toStringDDDot),
+          dateTo: newEndDate.dayjs.format(DateFormat.toStringDDDot),
           stores:
             stateCommon.checkStores.length !==
             stateCommon.availableStores.length
@@ -218,7 +219,7 @@ export const ScheduleApplicationContainer: React.FC<
       sending: row.sending.id,
       weekendsOrder:
         row.weekendsOrder !== "" ? row.weekendsOrder.split(", ") : [],
-      timeOrder: row.timeOrder !== "" ? moment(row.timeOrder, "HH:mm") : null,
+      timeOrder: row.timeOrder !== "" ? dayjs(row.timeOrder, "HH:mm") : null,
       itemsOrderDays: orderDays,
       dayDelivery: row.deliveryDays.map((p: IScheduleDeliveryDays) => p.day),
       comment: comment,
@@ -238,8 +239,8 @@ export const ScheduleApplicationContainer: React.FC<
       scheduleApplicationsPerformFetch({
         supplierCode: user.currentSupplier.id,
         userUuid: user.uuid,
-        dateFrom: newStartDate.moment.format("DD.MM.YYYY"),
-        dateTo: newEndDate.moment.format("DD.MM.YYYY"),
+        dateFrom: newStartDate.dayjs.format(DateFormat.toStringDDDot),
+        dateTo: newEndDate.dayjs.format(DateFormat.toStringDDDot),
         stores:
           stateCommon.checkStores.length !== stateCommon.availableStores.length
             ? stateCommon.checkStores.map((param: IValue) => param.id).join(",")
@@ -250,8 +251,8 @@ export const ScheduleApplicationContainer: React.FC<
     }
   }, [
     fromParamsValue,
-    newEndDate.moment,
-    newStartDate.moment,
+    newEndDate.dayjs,
+    newStartDate.dayjs,
     scheduleApplicationsPerformFetch,
     stateCommon.availableStores.length,
     stateCommon.checkStores,
@@ -265,8 +266,8 @@ export const ScheduleApplicationContainer: React.FC<
       setNewStartDate(initialDate.start);
       setNewEndDate(initialDate.end);
     } else {
-      setNewStartDate({ moment: date[0], dateString: dateString[0] });
-      setNewEndDate({ moment: date[1], dateString: dateString[1] });
+      setNewStartDate({ dayjs: date[0], dateString: dateString[0] });
+      setNewEndDate({ dayjs: date[1], dateString: dateString[1] });
     }
     setSpinDate(true);
   };
@@ -289,8 +290,8 @@ export const ScheduleApplicationContainer: React.FC<
         queryApplications: {
           supplierCode: user.currentSupplier.id,
           userUuid: user.uuid,
-          dateFrom: newStartDate.moment.format("DD.MM.YYYY"),
-          dateTo: newEndDate.moment.format("DD.MM.YYYY"),
+          dateFrom: newStartDate.dayjs.format(DateFormat.toStringDDDot),
+          dateTo: newEndDate.dayjs.format(DateFormat.toStringDDDot),
           stores:
             stateCommon.checkStores.length !==
             stateCommon.availableStores.length

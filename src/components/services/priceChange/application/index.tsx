@@ -20,6 +20,7 @@ import {
 import { getColumnSearchProps, noWrapTitle } from "modules/utils";
 import {
   actionStatus,
+  DateFormat,
   IApplicationProps,
   IWaresLists,
   StatusApplication,
@@ -27,7 +28,7 @@ import {
 import { ReactComponent as ExcelIcon } from "icons/excel.svg";
 import { ReactComponent as ButtonDeleteIcon } from "icons/delete.svg";
 import locale from "antd/es/date-picker/locale/ru_RU";
-import moment, { Moment } from "moment";
+import dayjs, { Dayjs } from "dayjs";
 import {
   SendOutlined,
   InfoCircleOutlined,
@@ -91,7 +92,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
             width: 120,
             render: (activity: boolean) => {
               return activity ? (
-                <CheckOutlined style={{ color: "green" }} />
+                <CheckOutlined style={{ color: "green" }} rev={undefined} />
               ) : (
                 <ButtonDeleteIcon />
               );
@@ -123,7 +124,10 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                         title="Подробнее об ошибке"
                         style={{ padding: 0 }}
                         icon={
-                          <WarningTwoTone twoToneColor={COLOR_SELECTED_ITEMS} />
+                          <WarningTwoTone
+                            twoToneColor={COLOR_SELECTED_ITEMS}
+                            rev={undefined}
+                          />
                         }
                         onClick={(event) => {
                           Modal.warning({
@@ -145,7 +149,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                       size="small"
                       title="История изменения цены"
                       style={{ padding: 0 }}
-                      icon={<InfoCircleOutlined />}
+                      icon={<InfoCircleOutlined rev={undefined} />}
                       onClick={(event) => {
                         // If you don't want click extra trigger collapse, you can prevent this:
                         event.stopPropagation();
@@ -188,7 +192,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
           props.confirmSearch,
           undefined,
           <Button type="dashed">
-            <SearchOutlined style={{ fontSize: "18px" }} />
+            <SearchOutlined style={{ fontSize: "18px" }} rev={undefined} />
           </Button>
         ),
       },
@@ -243,7 +247,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                   { required: true, message: "" },
                   ({ getFieldValue }) => ({
                     validator(_, value) {
-                      if (moment().isSameOrAfter(value, "day")) {
+                      if (dayjs().isSameOrAfter(value, "day")) {
                         return Promise.reject(
                           new Error("Выберите дату применения больше текущей")
                         );
@@ -254,11 +258,11 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                 ]}
               >
                 <DatePicker
-                  format="DD.MM.YYYY"
+                  format={DateFormat.toStringDDDot}
                   size="small"
                   locale={locale}
-                  disabledDate={(currentDate: Moment) => {
-                    return moment().isSameOrAfter(currentDate, "day");
+                  disabledDate={(currentDate: Dayjs) => {
+                    return dayjs().isSameOrAfter(currentDate, "day");
                   }}
                 />
               </Form.Item>
@@ -280,7 +284,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                 <Button
                   // className="green"
                   key="group"
-                  icon={<CopyOutlined />}
+                  icon={<CopyOutlined rev={undefined} />}
                   onClick={() => props.groupClick()}
                 >
                   Групповое заполнение
@@ -436,7 +440,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
               className="red"
               onClick={props.closeModal}
               key="cancel"
-              icon={<CloseOutlined />}
+              icon={<CloseOutlined rev={undefined} />}
             >
               Отмена{" "}
             </Button>
@@ -449,7 +453,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                 disabled={props.loading}
                 className="green"
                 key="save"
-                icon={<CheckCircleOutlined />}
+                icon={<CheckCircleOutlined rev={undefined} />}
                 onClick={() =>
                   props.applyParameters(StatusApplication.formation)
                 }
@@ -468,18 +472,21 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                 disabled={props.loading}
                 className="primary"
                 key="formation"
-                icon={<CheckCircleOutlined />}
+                icon={<CheckCircleOutlined rev={undefined} />}
                 onClick={() =>
-                  props.applyParameters(StatusApplication.formed, () => {
-                    Modal.confirm({
-                      title: "Отправить заявку на согласование?",
-                      centered: true,
-                      icon: <ExclamationCircleOutlined />,
-                      onOk() {
-                        props.sendToApproveClick();
-                      },
-                    });
-                  })
+                  props.applyParameters(
+                    StatusApplication.formed,
+                    (applicationId: string) => {
+                      Modal.confirm({
+                        title: "Отправить заявку на согласование?",
+                        centered: true,
+                        icon: <ExclamationCircleOutlined rev={undefined} />,
+                        onOk() {
+                          props.sendToApproveClick(applicationId);
+                        },
+                      });
+                    }
+                  )
                 }
               >
                 Сформировать заявку
@@ -496,7 +503,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                 disabled={props.loading}
                 className="primary"
                 key="saveReApprove"
-                icon={<CheckCircleOutlined />}
+                icon={<CheckCircleOutlined rev={undefined} />}
                 onClick={() =>
                   props.applyParameters(StatusApplication.reApprove)
                 }
@@ -515,7 +522,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                 disabled={props.loading}
                 key="cancelFormation"
                 className="primary"
-                icon={<CloseOutlined />}
+                icon={<CloseOutlined rev={undefined} />}
                 onClick={(e) => {
                   props.cancelFormationClick();
                 }}
@@ -539,7 +546,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                   disabled={props.loading}
                   key="sendToApprove"
                   className="primary"
-                  icon={<SendOutlined />}
+                  icon={<SendOutlined rev={undefined} />}
                 >
                   Отправить на согласование
                 </Button>
@@ -561,7 +568,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                   disabled={props.loading}
                   key="reApprove"
                   className="primary"
-                  icon={<ReloadOutlined />}
+                  icon={<ReloadOutlined rev={undefined} />}
                 >
                   Пересогласовать
                 </Button>
@@ -583,7 +590,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                 title:
                   "Перед добавлением вложений необходимо записать заявку. Записать?",
                 centered: true,
-                icon: <ExclamationCircleOutlined />,
+                icon: <ExclamationCircleOutlined rev={undefined} />,
                 onOk() {
                   props.applyParameters(StatusApplication.formation, () =>
                     props.setActiveKey(key)

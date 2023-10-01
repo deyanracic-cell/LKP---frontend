@@ -1,7 +1,8 @@
 import { FormInstance } from 'antd'
 import { IInvoicesResponse, IRegistersTable, IRegisterItemsData, IInvoicesFilters } from 'api/invoice/types'
-import { IPeriod } from './common'
+import { IPeriodString } from './common'
 import { IUser } from './user'
+import { PeriodTypeUndersupply } from './undersupply'
 
 // export interface IInvoiceItem {
 //     line: number
@@ -190,8 +191,8 @@ export interface IParamsInvoiceFormProps {
     setParametersVisible: (visible: boolean) => void
     applyParameters: () => void
     setDefaultParameters: () => void
-    period: IPeriod
-    paymentPeriod: IPeriod
+    period: IPeriodString
+    paymentPeriod: PeriodTypeUndersupply
     datePickerOnChangeHandler: (date: any, dateString: string[]) => void
     datePaymentPickerOnChangeHandler: (date: any, dateString: string[]) => void
 }
@@ -237,9 +238,9 @@ export interface IInvoicesTableTextSearchFilters {
 
 export interface IStateInvoices {
     loadingCommon: boolean
-    period: IPeriod
-    periodRegisters: IPeriod
-    paymentPeriod: IPeriod
+    period: IPeriodString 
+    periodRegisters: IPeriodString
+    paymentPeriod: PeriodTypeUndersupply
     loadingInvoices: boolean
     // loadingInvoice: boolean
     invoices: IInvoicesResponse[]

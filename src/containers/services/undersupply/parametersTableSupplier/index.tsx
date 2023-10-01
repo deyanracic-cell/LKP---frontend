@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { ParametersTableSupplierForm } from "components/services/undersupply/parametersTableSupplier";
 import {
-  DateType,
+  DateTypeUndersupply,
   ParametersTableSupplierContainerPropsType,
   StatusType,
 } from "types";
@@ -19,8 +19,8 @@ export const ParametersTableSupplierContainer: React.FC<
     id: "",
     value: "",
   } as StatusType);
-  const [newStartDate, setNewStartDate] = useState(emptyDate as DateType);
-  const [newEndDate, setNewEndDate] = useState(emptyDate as DateType);
+  const [newStartDate, setNewStartDate] = useState(emptyDate as DateTypeUndersupply);
+  const [newEndDate, setNewEndDate] = useState(emptyDate as DateTypeUndersupply);
 
   const [form] = Form.useForm();
 
@@ -35,8 +35,8 @@ export const ParametersTableSupplierContainer: React.FC<
       dispatch(undersupplyActions.setStatus(newStatus));
     }
     if (
-      newStartDate.moment !== props.period.startDate.moment ||
-      newEndDate.moment !== props.period.endDate.moment
+      newStartDate.dayjs !== props.period.startDate.dayjs ||
+      newEndDate.dayjs !== props.period.endDate.dayjs
     ) {
       dispatch(
         undersupplyActions.setPeriod({
@@ -52,15 +52,15 @@ export const ParametersTableSupplierContainer: React.FC<
       setNewStartDate(emptyDate);
       setNewEndDate(emptyDate);
     } else {
-      setNewStartDate({ moment: date[0], dateString: dateString[0] });
-      setNewEndDate({ moment: date[1], dateString: dateString[1] });
+      setNewStartDate({ dayjs: date[0], dateString: dateString[0] });
+      setNewEndDate({ dayjs: date[1], dateString: dateString[1] });
     }
   };
 
   const setDefaultParameters = () => {
     form.setFieldsValue({
       status: props.status.id,
-      period: [props.period.startDate.moment, props.period.endDate.moment],
+      period: [props.period.startDate.dayjs, props.period.endDate.dayjs],
     });
   };
 

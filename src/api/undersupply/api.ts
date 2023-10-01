@@ -2,8 +2,8 @@ import { apiSlice } from "api/apiSlice";
 import { ICommonResponse } from "api/types";
 import { downloadBlobFile } from "containers/main/excel";
 import { uuidv4 } from "modules/undersupply";
-import moment from "moment";
-import { PenaltyRegistrySupplierTableContentApiType } from "types";
+import dayjs from "dayjs";
+import { DateFormat, PenaltyRegistrySupplierTableContentApiType } from "types";
 import {
   ExcelDownloadRequest,
   ExcelUploadRequest,
@@ -66,10 +66,10 @@ export const undersupplyApi = apiSlice.injectEndpoints({
             orderNumber: element.supplierOrder.id,
             store: element.store.value,
             ttnNumber: element.numberTtn,
-            receiptDatePlan: moment(
+            receiptDatePlan: dayjs(
               element.receiptDate,
-              moment.ISO_8601
-            ).format("DD.MM.YYYY"),
+              'YYYY-MM-DDTHH:mm:ss'
+            ).format(DateFormat.toStringDDDot),
             receiptDateFact: element.documentDate,
             name: element.nomenclature.value,
             code: element.nomenclature.id,
@@ -240,10 +240,10 @@ export const undersupplyApi = apiSlice.injectEndpoints({
               producer: i.producer,
               orderNumber: i.orderNumber,
               orderDate: i.orderDate
-                ? moment(i.orderDate, moment.ISO_8601).format("DD.MM.YYYY")
+                ? dayjs(i.orderDate, 'YYYY-MM-DDTHH:mm:ss').format(DateFormat.toStringDDDot)
                 : "",
               receiptDate: i.receiptDate
-                ? moment(i.receiptDate, moment.ISO_8601).format("DD.MM.YYYY")
+                ? dayjs(i.receiptDate, 'YYYY-MM-DDTHH:mm:ss').format(DateFormat.toStringDDDot)
                 : "",
               documentDate: i.documentDate,
               numberTtn: i.numberTtn,
@@ -251,20 +251,20 @@ export const undersupplyApi = apiSlice.injectEndpoints({
               format: i.format,
               promoType: i.promoType,
               promoPeriodPurchase: i.promoType
-                ? moment(i.promoStartDatePurchase, moment.ISO_8601).format(
-                    "DD.MM.YYYY"
+                ? dayjs(i.promoStartDatePurchase, 'YYYY-MM-DDTHH:mm:ss').format(
+                    DateFormat.toStringDDDot
                   ) +
                   "-" +
-                  moment(i.promoEndDatePurchase, moment.ISO_8601).format(
-                    "DD.MM.YYYY"
+                  dayjs(i.promoEndDatePurchase, 'YYYY-MM-DDTHH:mm:ss').format(
+                    DateFormat.toStringDDDot
                   )
                 : "",
               promoPeriod: i.promoType
-                ? moment(i.promoStartDate, moment.ISO_8601).format(
-                    "DD.MM.YYYY"
+                ? dayjs(i.promoStartDate, 'YYYY-MM-DDTHH:mm:ss').format(
+                    DateFormat.toStringDDDot
                   ) +
                   "-" +
-                  moment(i.promoEndDate, moment.ISO_8601).format("DD.MM.YYYY")
+                  dayjs(i.promoEndDate, 'YYYY-MM-DDTHH:mm:ss').format(DateFormat.toStringDDDot)
                 : "",
               providerUnderdeliveryQuantity: i.providerUnderdeliveryQuantity,
               providerUnderdeliverySum: i.providerUnderdeliverySum,
@@ -273,6 +273,7 @@ export const undersupplyApi = apiSlice.injectEndpoints({
               reasonUnderdelivery: i.reasonUnderdelivery,
               serviceLevelQuantity: i.serviceLevelQuantity,
               serviceLevelSum: i.serviceLevelSum,
+              managerComment: i.managerComment
             } as UndersupplyReportResponse)
         );
         return data;

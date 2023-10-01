@@ -1,7 +1,7 @@
 import { InferActionsTypes } from 'redux/store'
 import {
     StatusType,
-    PeriodType,
+    PeriodTypeUndersupply,
 } from 'types'
 
 export enum UNDERSUPPLY_ACTIONS {
@@ -18,7 +18,7 @@ export const undersupplyActions = {
             type: UNDERSUPPLY_ACTIONS.SET_STATUS,
             payload,
         } as const),
-    setPeriod: (payload: PeriodType) =>
+    setPeriod: (payload: PeriodTypeUndersupply) =>
         ({
             type: UNDERSUPPLY_ACTIONS.SET_PERIOD,
             payload,
