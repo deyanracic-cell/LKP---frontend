@@ -320,9 +320,9 @@ export const scheduleDeliveryApi = apiSlice.injectEndpoints({
         if (response.data?.dateFrom) {
           const dayjsDateFrom = dayjs(
             response.data.dateFrom,
-            'YYYY-MM-DDTHH:mm:ss'
+            DateFormat.toStringYYY
           );
-          const dayjsDateTo = dayjs(response.data.dateTo, 'YYYY-MM-DDTHH:mm:ss');
+          const dayjsDateTo = dayjs(response.data.dateTo, DateFormat.toStringYYY);
           if (dayjsDateTo > dayjs().startOf("day")) {
             object = {
               startDate: {
@@ -348,9 +348,9 @@ export const scheduleDeliveryApi = apiSlice.injectEndpoints({
         if (response.data?.dateFrom) {
           const dayjsDateFrom = dayjs(
             response.data.dateFrom,
-            'YYYY-MM-DDTHH:mm:ss'
+            DateFormat.toStringYYY
           );
-          const dayjsDateTo = dayjs(response.data.dateTo, 'YYYY-MM-DDTHH:mm:ss');
+          const dayjsDateTo = dayjs(response.data.dateTo, DateFormat.toStringYYY);
           if (dayjsDateTo > dayjs().startOf("day")) {
             object = {
               startDate: {
