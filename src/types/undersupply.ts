@@ -368,6 +368,7 @@ export type UndersupplyInfoFormPropsType = {
   data: UndersupplyReportResponse[];
   gridRef: any;
   onFirstDataRendered: () => void;
+  loading: boolean
 };
 
 export interface IUndersupplyTableFilters {

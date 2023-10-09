@@ -27,7 +27,7 @@ export const UndersupplyReportContainer: React.FC = () => {
   const [citiesParamsValue, setCitiesParamsValue] = useState(false);
   const [form] = Form.useForm();
 
-  const [undersupplyInformationPerformFetch, { data: undersupplyInfo }] =
+  const [undersupplyInformationPerformFetch, { data: undersupplyInfo, isFetching: loading }] =
     undersupplyApi.endpoints.getUndersupplyReport.useLazyQuery();
 
   const defaultStartDate = {
@@ -69,7 +69,7 @@ export const UndersupplyReportContainer: React.FC = () => {
       return;
     } else {
       //@ts-ignore
-      gridRef.current.api.showLoadingOverlay();
+      // gridRef.current.api.showLoadingOverlay();
       const formValues = form.getFieldsValue([
         "stores",
         "producers",
@@ -86,7 +86,7 @@ export const UndersupplyReportContainer: React.FC = () => {
         }).unwrap();
       } finally {
         //@ts-ignore
-        gridRef.current.api.hideOverlay();
+        // gridRef.current.api.hideOverlay();
       }
     }
   }, [
@@ -160,6 +160,7 @@ export const UndersupplyReportContainer: React.FC = () => {
           data={undersupplyInfo ? undersupplyInfo : []}
           gridRef={gridRef}
           onFirstDataRendered={onFirstDataRendered}
+          loading={loading}
         />
       )}
     </div>
