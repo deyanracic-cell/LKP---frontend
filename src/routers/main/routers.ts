@@ -5,6 +5,7 @@ import React from "react";
 import { IRoute } from "types/route";
 
 const LoginPage = React.lazy(() => import("pages/auth/login"));
+const SignUpPage = React.lazy(() => import("pages/auth/signUp"));
 const MainPage = React.lazy(() => import("pages/main"));
 const ConfidentialityPage = React.lazy(() => import("pages/confidentiality"));
 const CommercialSecretyPage = React.lazy(
@@ -18,6 +19,7 @@ export const unauthorizedZone = (): IRoute[] => {
   return [
     { key: 0, exact: true, path: "/", Component: MainPage },
     { key: 1, exact: true, path: "/login", Component: LoginPage },
+    { key: 5, exact: true, path: "/signUp", Component: SignUpPage },
     {
       key: 2,
       exact: true,

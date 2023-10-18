@@ -4,6 +4,7 @@
     "private": true,
     "dependencies": {
         "@ant-design/compatible": "5.1.0",
+        "@ant-design/pro-components": "^2.6.30",
         "@ant-design/pro-layout": "^7.15.2",
         "@reduxjs/toolkit": "^1.8.5",
         "ag-grid-community": "^26.2.1",

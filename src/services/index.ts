@@ -16,7 +16,7 @@ import {
 } from "modules/local_storage/token";
 import { IToken } from "types";
 
-const baseQueryWithoutAuth = fetchBaseQuery({
+export const baseQueryWithoutAuth = fetchBaseQuery({
   baseUrl: `${BASE_URL}`,
 });
 
