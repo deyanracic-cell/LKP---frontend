@@ -10,6 +10,14 @@
     box-shadow: var(--BORDER_SHADOW);
 }
 
+
+.report-list .ant-col  {
+    font-size: 9pt;
+}
+.report-list .anticon {
+    font-size: 25pt;
+}
+
 .div-heading {
     text-align: center;
 }
@@ -34,4 +42,14 @@
 
 .nav-link {
     color: black;
+}
+
+.iconAnt {
+    color: #6B6B6B;
+    stroke-width: 20;
+    stroke: white ;
+    font-size: 43px !important;
+}
+.services-list svg{
+    color: #6B6B6B !important;
 }

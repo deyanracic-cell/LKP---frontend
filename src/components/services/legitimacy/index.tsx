@@ -1,9 +1,9 @@
 // import React, {createRef, useRef } from 'react'
-import { Modal, Button, Checkbox, Spin } from "antd";
+import { Modal, Button, Checkbox, Spin, Row, Col } from "antd";
 import { IUser } from "types";
 import "./styles.css";
 import Reaptcha from "reaptcha";
-import environment from "config"
+import environment from "config";
 
 const CheckboxGroup = Checkbox.Group;
 
@@ -17,7 +17,7 @@ interface LegatimacyModalProps {
   indeterminate: boolean;
   checkAll: boolean;
   setCheckAll: any;
-  plainOptions: any;
+  plainOptions: { value: never; label: JSX.Element }[];
   reCapthca: boolean;
   setReCapthca: any;
   // logout(): void,
@@ -31,7 +31,7 @@ interface LegatimacyModalProps {
 export const LegitimacyComponent: React.FC<LegatimacyModalProps> = (props) => {
   return (
     <Modal
-    open={props.visibleModal}
+      open={props.visibleModal}
       title="Юридическая легитимность"
       width={"80%"}
       closable={false}
@@ -69,11 +69,25 @@ export const LegitimacyComponent: React.FC<LegatimacyModalProps> = (props) => {
       ]}
     >
       <Spin spinning={props.loading}>
-        <CheckboxGroup
+        {/* <CheckboxGroup
           options={props.plainOptions}
           value={props.checkedList}
           onChange={props.onChange}
-        ></CheckboxGroup>
+        ></CheckboxGroup> */}
+
+        <Checkbox.Group
+          style={{ width: "100%" }}
+          onChange={props.onChange}
+          value={props.checkedList}
+        >
+          <Row gutter={[16, 24]}>
+            {props.plainOptions.map((o) => (
+              <Col key={o.value} span={12}>
+                <Checkbox value={o.value}>{o.label}</Checkbox>
+              </Col>
+            ))}
+          </Row>
+        </Checkbox.Group>
         <div className="captcha">
           <br />
           <Reaptcha

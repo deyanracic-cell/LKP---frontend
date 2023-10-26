@@ -16,7 +16,7 @@ export const ServicesList: React.FC<Props> = (props) => {
       <div className="service-heading-name">
         <p>СЕРВИСЫ</p>
       </div>
-      <Row align="middle" gutter={[0, 16]}>
+      <Row align="middle" gutter={[16, 16]}>
         {authServices.has(Services.supplierUndersupply) ? (
           <Col span={9}>
             <Row align="middle" gutter={8} wrap={false}>
