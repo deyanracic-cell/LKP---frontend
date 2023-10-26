@@ -1,12 +1,26 @@
 import { ICommonResponse } from "api/types";
 
-export interface IPartnerTypesResponse {
-  value: string;
-  label: string;
-}
 export interface IPartnerInfoByInnResponse extends ICommonResponse {
   data: {
-    name: string;
+    shortName: string;
     address: string;
   };
+}
+
+export interface IRegisterPartnerRequest {
+  type: string
+  contract: string
+  inn: string
+  name: string
+  address: string
+  job: string
+  lastname: string
+  firstname: string
+  surname: string
+  phone: string,
+  email: string
+  password: string
+  waresGroup:string[]
+  services: string[]
+
 }

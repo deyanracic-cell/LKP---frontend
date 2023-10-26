@@ -1,41 +1,21 @@
 import { shallowEqual, useSelector } from "react-redux";
 import { selectUserState } from "selectors/layout";
-import { ILogin, ICheckLogin } from "types/auth";
-import { authActions } from "redux/actions";
-import { useCallback, useEffect, useRef } from "react";
-import { useNavigate } from "react-router-dom";
-import { useAppDispatch } from "redux/store";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { SignUpForm } from "components/auth/signUp";
 import { ProFormInstance } from "@ant-design/pro-components";
 import { registrationApi } from "api/registrartion/api";
+import { IRegisterPartnerRequest } from "api/registrartion/types";
+import { openNotification } from "modules/common";
+import Reaptcha from "reaptcha";
+import { useNavigate } from "react-router-dom";
 
 export default function SignUpContainer() {
   const userState = useSelector(selectUserState, shallowEqual);
+  const [loading, setLoading] = useState(false);
+  const [reCapthca, setReCapthca] = useState(false);
+  const captchaRef =useRef<Reaptcha>(null);
+  
   const navigate = useNavigate();
-  const dispatch = useAppDispatch();
-  const checkLogin = useCallback(
-    (payload: ICheckLogin) => {
-      dispatch(
-        authActions.checkLogin({
-          login: payload.login,
-          navigate: navigate,
-        } as ICheckLogin)
-      );
-    },
-    [dispatch, navigate]
-  );
-  const signIn = useCallback(
-    (payload: ILogin) => {
-      dispatch(
-        authActions.signIn({
-          login: payload.login,
-          password: payload.password,
-          navigate: navigate,
-        } as ILogin)
-      );
-    },
-    [dispatch, navigate]
-  );
 
   const formMapRef = useRef<
     React.MutableRefObject<ProFormInstance<any> | undefined>[]
@@ -45,23 +25,70 @@ export default function SignUpContainer() {
     infoByInnPerformFetch,
     { data: infoByInn, isFetching: loadingInfoByInn },
   ] = registrationApi.endpoints.getPartnerInfoByInn.useLazyQuery();
-//   console.log(formMapRef?.current[0]?.current?.getFieldValue("inn"))
-//   useEffect(() => {
-//     if (formMapRef?.current[0]?.current?.getFieldValue("inn")) {
-//       infoByInnPerformFetch(formMapRef.current[0].current.getFieldValue("inn"));
-//     }
-//   }, [formMapRef]);
+
+  const [registerPartnerFetch] =
+    registrationApi.endpoints.registerPartner.useMutation();
+
+  const submitRegistration = useCallback(async (values: any) => {
+    if (!reCapthca){
+        openNotification('error', 'Ошибка', 'Подтвердите, что вы не робот!')
+        setLoading(false)
+        return
+    }
+    const data = {
+      type: values.type,
+      contract: values.contract,
+      inn: values.inn,
+      name: values.name,
+      address: values.address,
+      job: values.job,
+      lastname: values.lastname,
+      firstname: values.firstname,
+      surname: values.surname,
+      phone: values.phone,
+      email: values.email,
+      password: values.password,
+      waresGroup: values.waresGroup,
+      services: values.services,
+    } as IRegisterPartnerRequest;
+
+    setLoading(true);
+    try {
+      await registerPartnerFetch(data).unwrap();
+      openNotification(
+        "success",
+        "Выполнено",
+        "Запрос на регистрацию отправлен, о результатах сообщим на email! Вы можете авторизоваться и заполнить анкету поставщика"
+      );
+      navigate("/login", { replace: true })
+      return Promise.resolve(true);
+    } finally {
+      setLoading(false);
+    }
+  }, [navigate, reCapthca, registerPartnerFetch]);
+
+  useEffect(() => {
+    if (infoByInn?.data && formMapRef?.current[0]?.current) {
+      formMapRef.current[0].current.setFieldsValue({
+        name: infoByInn.data.shortName,
+        address: infoByInn.data.address,
+      });
+    }
+  }, [infoByInn]);
 
   return (
     <div className="sign-up-form-container">
       <SignUpForm
-        checkLogin={checkLogin}
-        signIn={signIn}
+        // checkLogin={checkLogin}
+        // signIn={signIn}
         formMapRef={formMapRef}
         user={userState}
         searchInfoByInn={infoByInnPerformFetch}
-        loading={loadingInfoByInn}
+        loading={loadingInfoByInn || loading} setLoading={setLoading}
         infoByInn={infoByInn}
+        submitRegistration={submitRegistration}
+        setReCapthca={setReCapthca} reCapthca={reCapthca}
+        captchaRef={captchaRef} 
       />
     </div>
   );
