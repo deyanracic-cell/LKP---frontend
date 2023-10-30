@@ -15,6 +15,7 @@ const UndersupplyReport = React.lazy(() => import('pages/undersupplyReport'))
 const ScheduleDelivery = React.lazy(() => import('pages/scheduleDelivery'))
 const Invoice = React.lazy(() => import('pages/invoice'))
 const PriceChange = React.lazy(() => import('pages/priceChange'))
+const FormPage = React.lazy(() => import('pages/formSupplier'))
 
 export enum Services {
     supplierUndersupply = 'undersupply',
@@ -23,10 +24,19 @@ export enum Services {
     scheduleDelivery = 'scheduleDelivery',
     invoice = 'invoice',
     priceChange = 'priceChange',
+    form = 'form'
 }
 
 export const authorizedServices = (roles: string[]) => {
     var arr = new Map()
+    arr.set(Services.form, {
+        exact: true,
+        path: '/services/form',
+        component: FormPage,
+        title: 'Анкета',
+        icon: UndersupplyIcon,
+        icon_mini: UndersupplyIconMini,
+    })
     if (roles.indexOf('supplier-undersupply') > -1) {
         arr.set(Services.supplierUndersupply, {
             exact: true,

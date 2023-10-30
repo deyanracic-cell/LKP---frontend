@@ -24,9 +24,3 @@ export interface IConfirmSms {
     code: string
     navigate: any
 }
-
-
-export interface IValueLabel {
-    value: string;
-    label: string;
-  }

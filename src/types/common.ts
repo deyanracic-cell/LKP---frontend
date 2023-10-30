@@ -80,3 +80,9 @@ export interface IInstruction {
     undersupplyReport: string | null
     priceChange: string | null
 }
+
+
+export interface IValueLabel {
+    value: string | number;
+    label: string | JSX.Element;
+  }

@@ -1,0 +1,48 @@
+.form-supplier-content{
+    padding: var(--PADDING_MAIN);
+    height: var(--LAYOUT_HEIGHT);
+    overflow: auto;
+}
+
+.form-supplier-page-header{
+    padding:  0 !important;
+    height: var(--PAGE_HEAD_HEIGHT);
+    /* font-family: 'Roboto'; */
+}
+/* 
+
+.sign-up-form-container{
+    
+  display: grid;
+  place-items: center;
+  align-content: center;
+}
+.sign-up-form {
+    min-width: 450px;
+    max-width: 800px;
+    padding: 1em;
+    -webkit-box-shadow: 17px 13px 80px 2px rgb(195, 195, 197);
+    -moz-box-shadow: 17px 13px 80px 2px rgb(194, 194, 196);
+    box-shadow: 17px 13px 80px 2px rgb(96, 96, 117);
+}
+.sign-up-form-button {
+    width: 100%;
+}
+.main-label {
+    text-align: center;
+}
+.sign-up-form .ant-pro-steps-form-container{
+    padding-left: 14px;
+}
+#step3_agreement .ant-checkbox-group-item{
+    width: 90%;
+}
+
+.sign-up-form .ant-pro-steps-form-step{
+overflow-y: auto;
+max-height: calc( var(--LAYOUT_HEIGHT) - 250px);
+
+}
+.sign-up-form .ant-pro-steps-form-step:has(#step3){
+    height: calc( var(--LAYOUT_HEIGHT) - 250px);
+} */
