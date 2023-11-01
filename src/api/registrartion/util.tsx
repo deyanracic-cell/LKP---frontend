@@ -1,5 +1,10 @@
+import { Button, Tooltip } from "antd";
 import { IWaresGroupsComm } from "./types";
 import { DataNode } from "antd/lib/tree";
+
+import {
+  InfoCircleOutlined,
+} from "@ant-design/icons";
 
 export const getTreeData = (data: IWaresGroupsComm[]) => {
   let result = data.reduce(
@@ -32,4 +37,24 @@ export const getTreeData = (data: IWaresGroupsComm[]) => {
   ).table;
 
   return result;
+};
+
+export const getServiceData = (
+  data: { code: string; title: string; description: string }[]
+) => {
+  return data.map((i) => ({
+    value: i.code,
+    label: (
+      <>
+        {i.title}
+        <Tooltip title={i.description} key="ok">
+          <Button
+          type="link"
+            className="button-ok"
+            icon={<InfoCircleOutlined rev={undefined} />}
+          />
+        </Tooltip>
+      </>
+    ),
+  }));
 };

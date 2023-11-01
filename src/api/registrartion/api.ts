@@ -2,7 +2,7 @@ import { apiSlice } from "api/apiSlice";
 import { IPartnerInfoByInnResponse, IRegisterPartnerRequest, IWaresGroupsComm, IWaresGroupsCommResponse } from "./types";
 import { IValueLabel } from "types";
 import { ICommonResponse } from "api/types";
-import { getTreeData } from "./util";
+import { getServiceData, getTreeData } from "./util";
 
 export const registrationApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
@@ -20,8 +20,8 @@ export const registrationApi = apiSlice.injectEndpoints({
     }),
     getServices: builder.query<IValueLabel[], void>({
       query: () => `/registration/services`,
-      transformResponse: (response: { data: {code: string, name: string}[] }) => {
-        return response.data.map((i)=> ({value: i.code, label: i.name}));
+      transformResponse: (response: { data: {code: string, title: string, description: string}[] }) => {
+        return getServiceData(response.data);
       },
     }),
     getPartnerInfoByInn: builder.query<IPartnerInfoByInnResponse, string>({
