@@ -1,9 +1,8 @@
-import { Checkbox, Col, Flex, Form, Input, Row, Spin } from "antd";
+import { Checkbox, Col, Form, Input, Row, Spin, Tree } from "antd";
 import "./styles.css";
 
 import {
   ProForm,
-  ProFormCheckbox,
   ProFormDependency,
   ProFormDigit,
   ProFormSelect,
@@ -81,11 +80,11 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
           }}
           submitter={{
             render: (_, dom) => {
-                // return <Flex style={{width: '100%'}} justify={'flex-end'}>{React.Children.map(dom, (child, i) =>
-                //   React.cloneElement(child, {
-                //     children: renameButton(child.key, child.props.children),
-                //   })
-                // )}</Flex>
+              // return <Flex style={{width: '100%'}} justify={'flex-end'}>{React.Children.map(dom, (child, i) =>
+              //   React.cloneElement(child, {
+              //     children: renameButton(child.key, child.props.children),
+              //   })
+              // )}</Flex>
               return React.Children.map(dom, (child, i) =>
                 React.cloneElement(child, {
                   children: renameButton(child.key, child.props.children),
@@ -276,6 +275,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
             <ProForm.Item
               name="waresGroup"
               label="Группы товаров поставщика"
+              valuePropName="checkedKeys" trigger="onCheck"
               rules={[
                 {
                   required: true,
@@ -283,37 +283,16 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                 },
               ]}
             >
-              <Checkbox.Group style={{ width: "100%" }}>
-                <Row>
-                  {waresGroup?.map((o) => (
-                    <Col key={o.value} span={12}>
-                      <Checkbox value={o.value}>{o.label}</Checkbox>
-                    </Col>
-                  ))}
-                </Row>
-              </Checkbox.Group>
+              {waresGroup?.options ? (
+                <Tree
+                  checkable
+                  defaultExpandAll={true}
+                  treeData={waresGroup?.options}
+                />
+              ) : (
+                <></>
+              )}
             </ProForm.Item>
-
-            {/* <ProFormCheckbox.Group
-              name="waresGroup"
-              label="Группы товаров поставщика"
-              rules={[{ required: true }]}
-              options={waresGroup}
-            /> 
-             <ProFormCheckbox.Group
-              name="services"
-              label="Планирую работать в следующих сервисах ЛКП"
-              rules={[{ required: true }]}
-              options={services}
-            />
-            <ProFormCheckbox.Group
-              name="agreement"
-              label=""
-              options={[
-                'При размещении (вводе) своих персональных данных на Интернет-сайте lkp-new.samberi.com и нажатии на кнопку "Регистрация" я даю своё СОГЛАСИЕ на обработку своих персональных данных, указанных в настоящей Анкете, и подтверждаю, что даю такое согласие, действуя в своей воле и своем интересе',
-              ]}
-              rules={[{ required: true }]}
-            /> */}
             <ProForm.Item
               name="services"
               label="Планирую работать в следующих сервисах ЛКП"

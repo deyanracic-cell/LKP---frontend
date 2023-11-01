@@ -1,5 +1,5 @@
 import { apiSlice } from "api/apiSlice";
-import { ISupplierDataByName, IValueLabel } from "types";
+import { ISupplierDataByName, } from "types";
 import { getSupplierByNameAutocompleteData } from "./util";
 import { ISupplierDataByNameResponse } from "./types";
 
