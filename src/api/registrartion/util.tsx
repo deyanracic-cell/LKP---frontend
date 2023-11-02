@@ -1,10 +1,10 @@
 import { Button, Tooltip } from "antd";
-import { IWaresGroupsComm } from "./types";
 import { DataNode } from "antd/lib/tree";
 
 import {
   InfoCircleOutlined,
 } from "@ant-design/icons";
+import { IWaresGroupsComm } from "api/common/types";
 
 export const getTreeData = (data: IWaresGroupsComm[]) => {
   let result = data.reduce(

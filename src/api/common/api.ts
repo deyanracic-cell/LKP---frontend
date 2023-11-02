@@ -1,6 +1,7 @@
 import { apiSlice } from "api/apiSlice";
 import { IValueResponse } from "api/types";
-import { IBannerResponse, IDocumentResponse } from "./types";
+import { IBannerResponse, IDocumentResponse, IWaresGroupsComm, IWaresGroupsCommResponse } from "./types";
+import { getWaresGroupData } from "./util";
 
 export const commonApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
@@ -11,7 +12,13 @@ export const commonApi = apiSlice.injectEndpoints({
       query: (codeDocument) => `/documents/${codeDocument}`,
     }),
     getSegments: builder.query<IValueResponse, void>({
-      query: () => `comm/core/segments`,
+      query: () => `/comm/core/segments`,
+    }),
+    getWaresGroups: builder.query<IWaresGroupsCommResponse, void>({
+      query: () => `/comm/core/wares_groups`,
+      transformResponse: (response: {data: IWaresGroupsComm[]}) => {
+        return getWaresGroupData(response.data)
+      },
     }),
   }),
 });

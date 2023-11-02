@@ -83,6 +83,6 @@ export interface IInstruction {
 
 
 export interface IValueLabel {
-    value: string | number;
-    label: string | JSX.Element;
+    value: any;
+    label: any;
   }

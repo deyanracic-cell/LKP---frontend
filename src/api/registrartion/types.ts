@@ -1,4 +1,5 @@
 import { DataNode } from "antd/lib/tree";
+import { IWaresGroupsComm } from "api/common/types";
 import { ICommonResponse } from "api/types";
 
 export interface IPartnerInfoByInnResponse extends ICommonResponse {
@@ -25,18 +26,8 @@ export interface IRegisterPartnerRequest {
   services: string[]
 
 }
-export interface IWaresGroupsComm {
-  groupId: string
-  groupName: string
-  groupCode: string
-  waresType: string
-  groupTypeId: number
-  groupTypeName: string
-  mercury: boolean
-  segments: number[]
-}
 
-export interface IWaresGroupsCommResponse  {
+export interface IWaresGroupsRegistrationResponse  {
   result: IWaresGroupsComm[];
   options: DataNode[]
 }

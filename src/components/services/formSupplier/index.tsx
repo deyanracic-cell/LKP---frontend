@@ -24,6 +24,8 @@ import {
   ProFormDateRangePicker,
   ProFormDependency,
   ProFormDigit,
+  ProFormGroup,
+  ProFormList,
   ProFormSelect,
   ProFormText,
   StepsForm,
@@ -42,12 +44,16 @@ import { formSupplierApi } from "api/formSupplier/api";
 import { AnyObject } from "antd/es/_util/type";
 import { ColumnGroupType, ColumnType } from "antd/es/table";
 import invoice from "pages/invoice";
+import { commonApi } from "api/common/api";
+import { getWaresGroupUniqueData } from "api/common/util";
 
 const { Text } = Typography;
 
 export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
   props
 ) => {
+  const { data: waresGroupsResponse, isFetching: loadingWaresGroup } =
+    commonApi.endpoints.getWaresGroups.useQuery();
   const YesNoValues = [
     {
       value: 1,
@@ -56,6 +62,16 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
     {
       value: 0,
       label: "Нет",
+    },
+  ];
+  const statusData = [
+    {
+      value: "Производитель",
+      label: "Производитель",
+    },
+    {
+      value: "Дистрибьютор",
+      label: "Дистрибьютор",
     },
   ];
   const contactList: ContragentContactTableData[] = [
@@ -234,8 +250,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
           <StepsForm.StepForm
             name="step1"
             title=" ОБЩИЕ СВЕДЕНИЯ ПО КОММЕРЧЕСКОМУ ПРЕДЛОЖЕНИЮ"
-            
-            initialValues={{ alcoTable:  [{}]}}
+            initialValues={{ alcoTable: [{}], waresGroups: [{}] }}
+            // size="small"
           >
             <ProForm.Item
               name="fullName"
@@ -524,61 +540,145 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       подразделения, указанные в лицензии на продажу алкогольной
                       продукции)
                     </Text>
-                    
-
-                    <Form.List name="alcoTable">
-                      {(fields, { add, remove }) => (
-                        <>
-                          {fields.map(({ key, name, ...restField }) => (
-                            <Space
-                              key={key}
-                              style={{ display: "flex", marginBottom: 8 }}
-                              align="baseline"
-                            >
-                              <Form.Item
-                                {...restField}
-                                name={[name, "first"]}
-                                rules={[
-                                  {
-                                    required: true,
-                                    message: "Missing first name",
-                                  },
-                                ]}
-                              >
-                                <Input placeholder="First Name" />
-                              </Form.Item>
-                              <Form.Item
-                                {...restField}
-                                name={[name, "last"]}
-                                rules={[
-                                  {
-                                    required: true,
-                                    message: "Missing last name",
-                                  },
-                                ]}
-                              >
-                                <Input placeholder="Last Name" />
-                              </Form.Item>
-                              <MinusCircleOutlined
-                                onClick={() => remove(name)}
-                                rev={undefined}
-                              />
-                            </Space>
-                          ))}
-                          <Form.Item>
-                            <Button
-                              type="dashed"
-                              onClick={() => add()}
-                              block
-                              icon={<PlusOutlined rev={undefined} />}
-                            >
-                              Добавить строку
-                            </Button>
-                          </Form.Item>
-                        </>
-                      )}
-                    </Form.List>
+                    <ProFormList
+                      name={"alcoTable"}
+                      min={1}
+                      creatorButtonProps={{
+                        creatorButtonText: "Добавить строку",
+                      }}
+                      deleteIconProps={{ tooltipText: "Удалить строку" }}
+                      // copyIconProps={false}
+                    >
+                      <ProForm.Group>
+                        <ProFormText
+                          label={"Адрес"}
+                          placeholder={
+                            "Индекс, город, улица, дом, корпус или строение, номер офиса или квартиры"
+                          }
+                          name={"adr"}
+                          rules={[{ required: true }]}
+                        />
+                        <ProFormText
+                          label={"КПП ОП"}
+                          placeholder={"_ _ _ _ _ _ _ _ _ (9 цифр)"}
+                          name={"kpp"}
+                          rules={[{ required: true, max: 9 }]}
+                        />
+                        <ProFormText
+                          label={"Площадь"}
+                          placeholder={"Например, 10,1 кв.м."}
+                          name={"square"}
+                          rules={[{ required: true }]}
+                        />
+                      </ProForm.Group>
+                    </ProFormList>
                   </>
+                ) : (
+                  <></>
+                );
+              }}
+            </ProFormDependency>
+
+            <ProCard title="Группы товаров" bordered headerBordered>
+              <ProFormList
+                name={"waresGroups"}
+                min={1}
+                creatorButtonProps={{
+                  creatorButtonText: "Добавить строку",
+                }}
+                deleteIconProps={{ tooltipText: "Удалить строку" }}
+                // copyIconProps={false}
+              >
+                <ProFormGroup key="group" size={"small"}>
+                  <ProFormSelect
+                    label="Направление"
+                    name={"waresFood"}
+                    rules={[{ required: true }]}
+                    options={waresGroupsResponse?.waresType}
+                    params={undefined}
+                    debounceTime={undefined}
+                    request={undefined}
+                    valueEnum={undefined}
+                  />
+                  <ProFormDependency name={["waresFood"]}>
+                    {(depValues) => (
+                      <ProFormSelect
+                        label="Группа"
+                        name={"groupType"}
+                        rules={[{ required: true }]}
+                        options={getWaresGroupUniqueData(
+                          waresGroupsResponse?.data.filter(
+                            (d) => d.waresType === depValues.waresFood
+                          ),
+                          "groupTypeId",
+                          "groupTypeName"
+                        )}
+                        params={undefined}
+                        debounceTime={undefined}
+                        request={undefined}
+                        valueEnum={undefined}
+                      />
+                    )}
+                  </ProFormDependency>
+                  <ProFormDependency name={["waresFood", "groupType"]}>
+                    {(depValues) => (
+                      <ProFormSelect
+                        label="Сегменты"
+                        name={"segmentType"}
+                        options={waresGroupsResponse?.data
+                          .filter(
+                            (d) =>
+                              d.waresType === depValues.waresFood &&
+                              d.groupTypeId === depValues.groupType
+                          )
+                          .map((d) => ({
+                            value: d.groupId,
+                            label: d.groupName,
+                          }))}
+                        rules={[{ required: true }]}
+                        params={undefined}
+                        debounceTime={undefined}
+                        request={undefined}
+                        valueEnum={undefined}
+                      />
+                    )}
+                  </ProFormDependency>
+
+                  <ProFormText label="Торговые марки" name={"brands"} />
+                  <ProFormSelect
+                    label="Статус в отношении категории или ТМ"
+                    name={"status"}
+                    rules={[{ required: true }]}
+                    options={statusData}
+                    params={undefined}
+                    debounceTime={undefined}
+                    request={undefined}
+                    valueEnum={undefined}
+                  />
+                </ProFormGroup>
+              </ProFormList>
+            </ProCard>
+            <br />
+
+            <ProFormDependency name={["waresGroups"]}>
+              {({ waresGroups }) => {
+                let mercury;
+                if (waresGroups.length) {
+                  for (const w of waresGroups) {
+                    if (w.segmentType) {
+                      mercury = waresGroupsResponse?.data.find(
+                        (d) => d.groupId === w.segmentType
+                      )?.mercury;
+                      if (mercury) break
+                    }
+                  }
+                }
+                return mercury ? (
+                  <ProFormText
+                    label="GUID (хозяйствующего субъекта, а не площадки)) контрагента в базе Меркурий (обязателен для некоторых групп товаров) Цербер"
+                    name={"mercuryguid"}
+                    rules={[{ required: true }]}
+                  />
                 ) : (
                   <></>
                 );
