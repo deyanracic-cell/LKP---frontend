@@ -1,18 +1,4 @@
-import {
-  AutoComplete,
-  Button,
-  Checkbox,
-  Col,
-  Flex,
-  Form,
-  Input,
-  Row,
-  Space,
-  Spin,
-  Table,
-  Typography,
-} from "antd";
-import { MinusCircleOutlined, PlusOutlined } from "@ant-design/icons";
+import { AutoComplete, Space, Spin, Table, Typography } from "antd";
 import "./styles.css";
 
 import {
@@ -23,37 +9,36 @@ import {
   ProFormDatePicker,
   ProFormDateRangePicker,
   ProFormDependency,
-  ProFormDigit,
   ProFormGroup,
+  ProFormItem,
   ProFormList,
   ProFormSelect,
   ProFormText,
+  ProFormTextArea,
+  ProFormTimePicker,
   StepsForm,
 } from "@ant-design/pro-components";
-import {
-  ContragentContactTableData,
-  FromSupplierComponentProps,
-  IUser,
-} from "types";
-import { registrationApi } from "api/registrartion/api";
-import { IPartnerInfoByInnResponse } from "api/registrartion/types";
-import Reaptcha from "reaptcha";
-import environment from "config";
+import { ContragentContactTableData, FromSupplierComponentProps } from "types";
 import React, { Key } from "react";
 import { formSupplierApi } from "api/formSupplier/api";
-import { AnyObject } from "antd/es/_util/type";
 import { ColumnGroupType, ColumnType } from "antd/es/table";
-import invoice from "pages/invoice";
 import { commonApi } from "api/common/api";
 import { getWaresGroupUniqueData } from "api/common/util";
+import { MaskedInput } from "antd-mask-input";
 
-const { Text } = Typography;
+const { Text, Link } = Typography;
 
 export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
   props
 ) => {
   const { data: waresGroupsResponse, isFetching: loadingWaresGroup } =
     commonApi.endpoints.getWaresGroups.useQuery();
+
+  const [
+    infoByNamePerformFetch,
+    { data: infoByName, isFetching: loadingInfoByName },
+  ] = formSupplierApi.endpoints.getSupplierInfoByName.useLazyQuery();
+
   const YesNoValues = [
     {
       value: 1,
@@ -74,6 +59,124 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
       label: "Дистрибьютор",
     },
   ];
+  const AreaData = [
+    {
+      value: "Армения",
+      label: "Армения",
+    },
+    {
+      value: "Артем",
+      label: "Артем",
+    },
+  ];
+  const kompredTypeData = [
+    {
+      value: "Разовые / эпизодические поставки",
+      label: "Разовые / эпизодические поставки",
+    },
+    {
+      value: "Долгосрочные отношения",
+      label: "Долгосрочные отношения",
+    },
+  ];
+  const citiesData = [
+    {
+      value: "До РЦ Хабаровск",
+      label: "До РЦ Хабаровск",
+    },
+    {
+      value: "г. Хабаровск",
+      label: "г. Хабаровск",
+    },
+  ];
+  const schemeWayData = [
+    {
+      value: "Самовывозом Покупателя",
+      label: "Самовывозом Покупателя",
+    },
+    {
+      value: "Через транспортную компанию",
+      label: "Через транспортную компанию",
+    },
+    {
+      value: "Сам своим автотранспортом",
+      label: "Сам своим автотранспортом",
+    },
+    {
+      value: "Используя РЦ",
+      label: "Используя РЦ",
+    },
+  ];
+  const schemeConditionData = [
+    {
+      value: "Силами и за счет Поставщика",
+      label: "Силами и за счет Поставщика",
+    },
+    {
+      value: "Силами Поставщика, но за счет Покупателя",
+      label: "Силами Поставщика, но за счет Покупателя",
+    },
+    {
+      value: "Силами Покупателя, но за счет Поставщика",
+      label: "Силами Покупателя, но за счет Поставщика",
+    },
+    {
+      value: "Силами и за счет Покупателя",
+      label: "Силами и за счет Покупателя",
+    },
+  ];
+
+  const freeDeliveryResponse = [
+    {
+      value: 1,
+      label: "До транспортной компании, выбранной Покупателем",
+      needCity: true,
+    },
+    {
+      value: 2,
+      label: "До пункта назначения, выбранного Покупателем",
+      needCity: false,
+    },
+    {
+      value: 3,
+      label: "До склада Покупателя",
+      needCity: false,
+    },
+    {
+      value: 4,
+      label: "Самовывоз",
+      needCity: false,
+    },
+  ];
+
+  const tempertureResponse = [
+    {
+      value: 1,
+      label: "Товар нережимный",
+      needDetail: false,
+    },
+    {
+      value: 2,
+      label: "-18C",
+      needDetail: false,
+    },
+    {
+      value: 3,
+      label: "+2C - +5C",
+      needDetail: false,
+    },
+    {
+      value: 4,
+      label: "+12C - +18C",
+      needDetail: false,
+    },
+    {
+      value: 5,
+      label: "Другой режим..",
+      needDetail: true,
+    },
+  ];
+
   const contactList: ContragentContactTableData[] = [
     {
       post: "Руководитель",
@@ -204,11 +307,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
   // const { data: services, isFetching: loadingServices } =
   //   registrationApi.endpoints.getServices.useQuery();
 
-  const [
-    infoByNamePerformFetch,
-    { data: infoByName, isFetching: loadingInfoByName },
-  ] = formSupplierApi.endpoints.getSupplierInfoByName.useLazyQuery();
-
   const renameButton = (key: Key | null, name: string) => {
     switch (key) {
       case "next":
@@ -250,7 +348,16 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
           <StepsForm.StepForm
             name="step1"
             title=" ОБЩИЕ СВЕДЕНИЯ ПО КОММЕРЧЕСКОМУ ПРЕДЛОЖЕНИЮ"
-            initialValues={{ alcoTable: [{}], waresGroups: [{}] }}
+            initialValues={{
+              alcoTable: [{}],
+              waresGroups: [{}],
+              avtoTable: [{}],
+              skladTable: [{}],
+              networkTable: [{}],
+              schemeTable: [{}],
+              contactOfProviderTable: [{}],
+              filialTable: [{}],
+            }}
             // size="small"
           >
             <ProForm.Item
@@ -547,6 +654,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                         creatorButtonText: "Добавить строку",
                       }}
                       deleteIconProps={{ tooltipText: "Удалить строку" }}
+                      copyIconProps={{ tooltipText: "Копировать строку" }}
                       // copyIconProps={false}
                     >
                       <ProForm.Group>
@@ -587,6 +695,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                   creatorButtonText: "Добавить строку",
                 }}
                 deleteIconProps={{ tooltipText: "Удалить строку" }}
+                copyIconProps={{ tooltipText: "Копировать строку" }}
                 // copyIconProps={false}
               >
                 <ProFormGroup key="group" size={"small"}>
@@ -669,13 +778,25 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       mercury = waresGroupsResponse?.data.find(
                         (d) => d.groupId === w.segmentType
                       )?.mercury;
-                      if (mercury) break
+                      if (mercury) break;
                     }
                   }
                 }
                 return mercury ? (
                   <ProFormText
-                    label="GUID (хозяйствующего субъекта, а не площадки)) контрагента в базе Меркурий (обязателен для некоторых групп товаров) Цербер"
+                    label={
+                      <Space>
+                        GUID (хозяйствующего субъекта, а не площадки)
+                        контрагента в базе Меркурий (обязателен для некоторых
+                        групп товаров)
+                        <Link
+                          href={"https://cerberus.vetrf.ru/cerberus/hs/"}
+                          target="_blank"
+                        >
+                          Цербер
+                        </Link>
+                      </Space>
+                    }
                     name={"mercuryguid"}
                     rules={[{ required: true }]}
                   />
@@ -684,6 +805,528 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                 );
               }}
             </ProFormDependency>
+
+            <ProFormSelect
+              label="Возможность производства товаров под Собственной торговой маркой (СТМ)"
+              name={"stm"}
+              rules={[{ required: true }]}
+              options={YesNoValues}
+              params={undefined}
+              debounceTime={undefined}
+              request={undefined}
+              valueEnum={undefined}
+            />
+
+            <ProFormSelect
+              label="Вид коммерческого предложения * (Статус договора)"
+              name={"kompred_type"}
+              rules={[{ required: true }]}
+              options={kompredTypeData}
+              params={undefined}
+              debounceTime={undefined}
+              request={undefined}
+              valueEnum={undefined}
+            />
+            <ProFormTextArea
+              name="production_text"
+              label="Производство (виды оборудования, производит.мощность)"
+            />
+
+            <ProFormSelect
+              label="Наличие автопарка для отгрузки товара"
+              name="avtopark"
+              rules={[{ required: true }]}
+              options={YesNoValues}
+              params={undefined}
+              debounceTime={undefined}
+              request={undefined}
+              valueEnum={undefined}
+            />
+            <ProFormDependency name={["avtopark"]}>
+              {({ avtopark }) => {
+                return avtopark ? (
+                  <>
+                    <Text italic type="secondary">
+                      Если есть авто, указать кол-во и вид: (будка, термос,
+                      рефка и т.д.)
+                    </Text>
+                    <ProFormList
+                      name={"avtoTable"}
+                      min={1}
+                      creatorButtonProps={{
+                        creatorButtonText: "Добавить строку",
+                      }}
+                      deleteIconProps={{ tooltipText: "Удалить строку" }}
+                      copyIconProps={{ tooltipText: "Копировать строку" }}
+                      // copyIconProps={false}
+                    >
+                      <ProForm.Group>
+                        <ProFormText
+                          label={"Вид автомобиля"}
+                          name={"type"}
+                          rules={[{ required: true }]}
+                        />
+                        <ProFormText
+                          label={"Количество"}
+                          name={"count"}
+                          rules={[{ required: true }]}
+                        />
+                      </ProForm.Group>
+                    </ProFormList>
+                  </>
+                ) : (
+                  <></>
+                );
+              }}
+            </ProFormDependency>
+
+            <ProFormSelect
+              label="Наличие складских помещений"
+              name="sklad"
+              rules={[{ required: true }]}
+              options={YesNoValues}
+              params={undefined}
+              debounceTime={undefined}
+              request={undefined}
+              valueEnum={undefined}
+            />
+            <ProFormDependency name={["sklad"]}>
+              {({ sklad }) => {
+                return sklad ? (
+                  <>
+                    <ProFormList
+                      name={"skladTable"}
+                      min={1}
+                      creatorButtonProps={{
+                        creatorButtonText: "Добавить строку",
+                      }}
+                      deleteIconProps={{ tooltipText: "Удалить строку" }}
+                      copyIconProps={{ tooltipText: "Копировать строку" }}
+                      // copyIconProps={false}
+                    >
+                      <ProForm.Group>
+                        <ProFormText
+                          label={"Адрес"}
+                          name={"adr"}
+                          rules={[{ required: true }]}
+                        />
+
+                        <ProFormSelect
+                          label="Охват"
+                          name="area"
+                          rules={[{ required: true }]}
+                          options={AreaData}
+                          params={undefined}
+                          debounceTime={undefined}
+                          request={undefined}
+                          valueEnum={undefined}
+                        />
+                        <ProFormText
+                          label={"Кв.м."}
+                          name={"meter"}
+                          rules={[{ required: true }]}
+                        />
+                        <ProFormText
+                          label={
+                            "Тел./контактное лицо нач.склада/рук.отдела логистики"
+                          }
+                          name={"contact"}
+                          rules={[{ required: true }]}
+                        />
+                      </ProForm.Group>
+                    </ProFormList>
+                  </>
+                ) : (
+                  <></>
+                );
+              }}
+            </ProFormDependency>
+
+            <ProFormSelect
+              label="Наличие собственной розничной (оптовой) сети"
+              name="network"
+              rules={[{ required: true }]}
+              options={YesNoValues}
+              params={undefined}
+              debounceTime={undefined}
+              request={undefined}
+              valueEnum={undefined}
+            />
+            <ProFormDependency name={["network"]}>
+              {({ network }) => {
+                return network ? (
+                  <>
+                    <ProFormList
+                      name={"networkTable"}
+                      min={1}
+                      creatorButtonProps={{
+                        creatorButtonText: "Добавить строку",
+                      }}
+                      deleteIconProps={{ tooltipText: "Удалить строку" }}
+                      copyIconProps={{ tooltipText: "Копировать строку" }}
+                      // copyIconProps={false}
+                    >
+                      <ProForm.Group>
+                        <ProFormText
+                          label={"Адрес"}
+                          name={"adr"}
+                          rules={[{ required: true }]}
+                        />
+
+                        <ProFormSelect
+                          label="Охват"
+                          name="area"
+                          rules={[{ required: true }]}
+                          options={AreaData}
+                          params={undefined}
+                          debounceTime={undefined}
+                          request={undefined}
+                          valueEnum={undefined}
+                        />
+                      </ProForm.Group>
+                    </ProFormList>
+                  </>
+                ) : (
+                  <></>
+                );
+              }}
+            </ProFormDependency>
+
+            <ProFormSelect
+              label="Возможность электронного обмена документами в системе EDI"
+              name="edi"
+              rules={[{ required: true }]}
+              options={YesNoValues}
+              params={undefined}
+              debounceTime={undefined}
+              request={undefined}
+              valueEnum={undefined}
+            />
+
+            <ProFormSelect
+              label="Наличие возможности печати маркировочных ярлыков с указанием штрих-кодов"
+              name="barcode_possibility"
+              rules={[{ required: true }]}
+              options={YesNoValues}
+              params={undefined}
+              debounceTime={undefined}
+              request={undefined}
+              valueEnum={undefined}
+            />
+
+            <ProCard
+              title="Предлагаемая транспортная схема поставок в города присутствия магазинов сети"
+              bordered
+              headerBordered
+              // collapsible
+              style={{
+                paddingBlockEnd: 0,
+                // minWidth: 800,
+                width: "100%",
+              }}
+            >
+              <ProFormList
+                name={"schemeTable"}
+                min={1}
+                creatorButtonProps={{
+                  creatorButtonText: "Добавить строку",
+                }}
+                deleteIconProps={{ tooltipText: "Удалить строку" }}
+                copyIconProps={{ tooltipText: "Копировать строку" }}
+                // copyIconProps={false}
+              >
+                <ProForm.Group size={"small"}>
+                  <ProFormSelect
+                    label="Куда"
+                    name="where"
+                    rules={[{ required: true }]}
+                    options={citiesData}
+                    params={undefined}
+                    debounceTime={undefined}
+                    request={undefined}
+                    valueEnum={undefined}
+                  />
+
+                  <ProFormSelect
+                    label="Способ отправки грузов"
+                    name="way"
+                    rules={[{ required: true }]}
+                    options={schemeWayData}
+                    params={undefined}
+                    debounceTime={undefined}
+                    request={undefined}
+                    valueEnum={undefined}
+                  />
+
+                  <ProFormSelect
+                    label="Условия отправки грузов"
+                    name="cond"
+                    rules={[{ required: true }]}
+                    options={schemeConditionData}
+                    params={undefined}
+                    debounceTime={undefined}
+                    request={undefined}
+                    valueEnum={undefined}
+                  />
+                  <ProFormText
+                    label={"Мин. партия отгрузки: в руб./или в транс.ед."}
+                    name={"min"}
+                    placeholder={"Напр. 1 коробка и т.д."}
+                    // rules={[{ required: true }]}
+                  />
+                  <ProFormText
+                    label={"% трансп. затрат от суммы отгрузки"}
+                    name={"percent"}
+                    placeholder={
+                      "если доставка за свой счет указать % собств.затрат)"
+                    }
+                    // rules={[{ required: true }]}
+                  />
+                  <ProFormText
+                    label={"Срок транспортировки груза, дней"}
+                    name={"days"}
+                    rules={[{ required: true }]}
+                  />
+                </ProForm.Group>
+              </ProFormList>
+            </ProCard>
+            <br />
+
+            <ProCard
+              title="Контактные данные Поставщика для размещения заказов"
+              bordered
+              headerBordered
+              // collapsible
+              style={{
+                paddingBlockEnd: 0,
+                // minWidth: 800,
+                width: "100%",
+              }}
+            >
+              <ProFormList
+                name={"contactOfProviderTable"}
+                min={1}
+                creatorButtonProps={{
+                  creatorButtonText: "Добавить строку",
+                }}
+                deleteIconProps={{ tooltipText: "Удалить строку" }}
+                copyIconProps={{ tooltipText: "Копировать строку" }}
+                // copyIconProps={false}
+              >
+                <ProForm.Group size={"small"}>
+                  <ProFormText
+                    label={"Производитель"}
+                    name={"producer"}
+                    rules={[{ required: true }]}
+                  />
+                  <ProFormSelect
+                    label="Сегменты"
+                    name="segment"
+                    rules={[{ required: true }]}
+                    options={waresGroupsResponse?.data.map((w) => ({
+                      value: w.groupId,
+                      label: w.groupName,
+                    }))}
+                    params={undefined}
+                    debounceTime={undefined}
+                    request={undefined}
+                    valueEnum={undefined}
+                  />
+
+                  <ProFormSelect
+                    label="Города"
+                    name="city"
+                    rules={[{ required: true }]}
+                    options={citiesData}
+                    params={undefined}
+                    debounceTime={undefined}
+                    request={undefined}
+                    valueEnum={undefined}
+                  />
+                  <ProFormText
+                    label={"ФИО, должность"}
+                    name={"fio"}
+                    rules={[{ required: true }]}
+                  />
+                  <ProFormText
+                    label="Эл.адрес"
+                    name={"email"}
+                    rules={[
+                      { required: true },
+                      {
+                        type: "email",
+                      },
+                    ]}
+                  />
+                  <ProFormItem
+                    name="phone"
+                    label={"Телефон"}
+                    rules={[
+                      {
+                        required: true,
+                        pattern: new RegExp(
+                          "^\\+7 \\d{3} \\d{3} \\d{2} \\d{2}$"
+                        ),
+                      },
+                    ]}
+                  >
+                    <MaskedInput mask={"+7 000 000 00 00"} />
+                  </ProFormItem>
+                  <ProFormTimePicker.RangePicker
+                    name="timeRange"
+                    label="Время работы"
+                    fieldProps={{
+                      format: "HH:mm",
+                    }}
+                  />
+                </ProForm.Group>
+              </ProFormList>
+            </ProCard>
+            <br />
+
+            <ProForm.Group size={"small"}>
+              <ProFormSelect
+                label="Бесплатная доставка Поставщика до"
+                name="freedelivery"
+                rules={[{ required: true }]}
+                options={freeDeliveryResponse.map((d) => ({
+                  value: d.value,
+                  label: d.label,
+                }))}
+                params={undefined}
+                debounceTime={undefined}
+                request={undefined}
+                valueEnum={undefined}
+              />
+              <ProFormDependency name={["freedelivery"]}>
+                {({ freedelivery }) => {
+                  const needCity = freeDeliveryResponse.find(
+                    (d) => d.value === freedelivery
+                  )?.needCity;
+                  return needCity ? (
+                    <ProFormSelect
+                      label="Указать в каком городе"
+                      name="deliveryCity"
+                      rules={[{ required: true }]}
+                      options={AreaData}
+                      params={undefined}
+                      debounceTime={undefined}
+                      request={undefined}
+                      valueEnum={undefined}
+                    />
+                  ) : (
+                    <></>
+                  );
+                }}
+              </ProFormDependency>
+            </ProForm.Group>
+
+            <ProForm.Group size={"small"}>
+              <ProFormSelect
+                label="Осуществляется ли Поставщиком доставка товара на поддонах? "
+                name="poddon"
+                rules={[{ required: true }]}
+                options={YesNoValues}
+                params={undefined}
+                debounceTime={undefined}
+                request={undefined}
+                valueEnum={undefined}
+              />
+              <ProFormDependency name={["poddon"]}>
+                {({ poddon }) => {
+                  return poddon ? (
+                    <ProFormSelect
+                      label="Являются ли поддоны возвратной тарой"
+                      name="poddonVozvrat"
+                      rules={[{ required: true }]}
+                      options={YesNoValues}
+                      params={undefined}
+                      debounceTime={undefined}
+                      request={undefined}
+                      valueEnum={undefined}
+                    />
+                  ) : (
+                    <></>
+                  );
+                }}
+              </ProFormDependency>
+            </ProForm.Group>
+
+            <ProForm.Group size={"small"}>
+              <ProFormSelect
+                label="Рекомендуемый температурный режим для грузов"
+                name="temperature"
+                rules={[{ required: true }]}
+                options={tempertureResponse.map((d) => ({
+                  value: d.value,
+                  label: d.label,
+                }))}
+                params={undefined}
+                debounceTime={undefined}
+                request={undefined}
+                valueEnum={undefined}
+              />
+              <ProFormDependency name={["temperature"]}>
+                {({ temperature }) => {
+                  const needDetail = tempertureResponse.find(
+                    (d) => d.value === temperature
+                  )?.needDetail;
+                  return needDetail ? (
+                    <ProFormText
+                      rules={[{ required: true }]}
+                      label={"Укажите режим хранения и для каких видов товаров"}
+                      name={"temperatureDetail"}
+                    />
+                  ) : (
+                    <></>
+                  );
+                }}
+              </ProFormDependency>
+            </ProForm.Group>
+            <ProFormText
+              label={"Основные конкуренты поставщика в ДВФО"}
+              name={"concurents"}
+            />
+            <ProFormText
+              label={
+                "Основные клиенты (какие компании, тип компаний - супермаркеты, открытые рынки и т.д.)"
+              }
+              name={"clients"}
+            />
+
+            <ProCard
+              title="Наличие филиальной структуры"
+              bordered
+              headerBordered
+              style={{
+                paddingBlockEnd: 0,
+                width: "100%",
+              }}
+            >
+              <ProFormList
+                name={"filialTable"}
+                min={1}
+                creatorButtonProps={{
+                  creatorButtonText: "Добавить строку",
+                }}
+                deleteIconProps={{ tooltipText: "Удалить строку" }}
+                copyIconProps={{ tooltipText: "Копировать строку" }}
+                // copyIconProps={false}
+              >
+                <ProForm.Group size={"small"}>
+                  <ProFormText label={"Наименование"} name={"name"} />
+                  <ProFormText label={"Адрес"} name={"addr"} />
+                </ProForm.Group>
+              </ProFormList>
+            </ProCard>
+            <br />
+            <ProFormCheckbox name="personalAgree" rules={[{ required: true }]}>
+              Настоящим при размещении (вводе) своих персональных данных на
+              Интернет-сайте lkp-new.samberi.com я даю свое СОГЛАСИЕ на
+              обработку своих персональных данных, указанных в настоящей Анкете,
+              и подтверждаю, что даю такое согласие, действуя в своей воле и в
+              своем интересе.
+            </ProFormCheckbox>
           </StepsForm.StepForm>
 
           <StepsForm.StepForm

@@ -3,6 +3,7 @@ import "./styles.css";
 
 import {
   ProForm,
+  ProFormCheckbox,
   ProFormDependency,
   ProFormDigit,
   ProFormSelect,
@@ -30,6 +31,12 @@ interface SignUpFormProps {
 }
 
 export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
+  const { data: typeValues, isFetching: loadingTypeValues } =
+    registrationApi.endpoints.getPartnerTypes.useQuery();
+  const { data: waresGroup, isFetching: loadingWaresGroup } =
+    registrationApi.endpoints.getWaresGroups.useQuery();
+  const { data: services, isFetching: loadingServices } =
+    registrationApi.endpoints.getServices.useQuery();
   const contractValues = [
     {
       value: 0,
@@ -40,12 +47,6 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
       label: "Заключен договор с Самбери/Раз-Два",
     },
   ];
-  const { data: typeValues, isFetching: loadingTypeValues } =
-    registrationApi.endpoints.getPartnerTypes.useQuery();
-  const { data: waresGroup, isFetching: loadingWaresGroup } =
-    registrationApi.endpoints.getWaresGroups.useQuery();
-  const { data: services, isFetching: loadingServices } =
-    registrationApi.endpoints.getServices.useQuery();
 
   const renameButton = (key: Key | null, name: string) => {
     switch (key) {
@@ -275,7 +276,8 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
             <ProForm.Item
               name="waresGroup"
               label="Группы товаров поставщика"
-              valuePropName="checkedKeys" trigger="onCheck"
+              valuePropName="checkedKeys"
+              trigger="onCheck"
               rules={[
                 {
                   required: true,
@@ -310,7 +312,23 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                 </Row>
               </Checkbox.Group>
             </ProForm.Item>
-            <ProForm.Item
+            <ProFormCheckbox
+              name="agreement"
+              rules={[
+                {
+                  required: true,
+                  message:
+                    "Пожалуйста, примите соглашение о обработке персональных данных",
+                },
+              ]}
+            >
+              При размещении (вводе) своих персональных данных на Интернет-сайте
+              lkp-new.samberi.com и нажатии на кнопку "Регистрация" я даю своё
+              СОГЛАСИЕ на обработку своих персональных данных, указанных в
+              настоящей Анкете, и подтверждаю, что даю такое согласие, действуя
+              в своей воле и своем интересе
+            </ProFormCheckbox>
+            {/* <ProForm.Item
               name="agreement"
               label=""
               rules={[
@@ -329,7 +347,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                 подтверждаю, что даю такое согласие, действуя в своей воле и
                 своем интересе
               </Checkbox>
-            </ProForm.Item>
+            </ProForm.Item> */}
 
             <div className="captcha">
               <Reaptcha
