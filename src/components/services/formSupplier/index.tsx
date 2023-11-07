@@ -177,6 +177,35 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
     },
   ];
 
+  const taxSystemResponse = [
+    {
+      value: "ОСН",
+      label: "ОСН — общая система налогообложения",
+      payNds: 1,
+    },
+    {
+      value: "УСН",
+      label: "УСН — упрощенная система налогообложения",
+      payNds: 0,
+    },
+    {
+      value: "ПАТЕНТ",
+      label: "ПАТЕНТ — патентная система налогообложения",
+      payNds: 0,
+    },
+    {
+      value: "ЕНВД",
+      label:
+        "ЕНВД — вмененная система налогообложения или единый налог на вмененный доход",
+      payNds: 0,
+    },
+    {
+      value: "ЕСХН",
+      label: "ЕСХН — единый сельскохозяйственный налог",
+      payNds: 1,
+    },
+  ];
+
   const contactList: ContragentContactTableData[] = [
     {
       post: "Руководитель",
@@ -348,6 +377,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
           <StepsForm.StepForm
             name="step1"
             title=" ОБЩИЕ СВЕДЕНИЯ ПО КОММЕРЧЕСКОМУ ПРЕДЛОЖЕНИЮ"
+            grid={true}
             initialValues={{
               alcoTable: [{}],
               waresGroups: [{}],
@@ -360,9 +390,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
             }}
             // size="small"
           >
-            <ProForm.Item
+            <ProFormItem
               name="fullName"
               label="Полное наименование Контрагента"
+              style={{ width: "100%" }}
               rules={[
                 {
                   required: true,
@@ -370,6 +401,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
               ]}
             >
               <AutoComplete
+                placeholder="Организационно-правовая форма, Название"
                 options={infoByName?.options}
                 onSelect={(value, option) => {
                   const data = infoByName?.result[value].data;
@@ -390,9 +422,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                 }}
                 onSearch={(text) => infoByNamePerformFetch(text)}
               />
-            </ProForm.Item>
+            </ProFormItem>
             <ProFormText
               label="Сокращенное наименование Контрагента"
+              placeholder={"Название, организационно-правовая форма"}
               name={"shortName"}
               rules={[{ required: true }]}
             />
@@ -418,21 +451,25 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
             />
             <ProFormText
               label="ИНН"
+              colProps={{ md: 18, xl: 12 }}
               name={"inn"}
               rules={[{ required: true }]}
             />
             <ProFormText
               label="КПП"
+              colProps={{ md: 18, xl: 12 }}
               name={"kpp"}
               rules={[{ required: true, max: 9 }]}
             />
             <ProFormText
               label="ОГРН"
+              colProps={{ md: 18, xl: 12 }}
               name={"ogrn"}
               rules={[{ required: true, max: 15 }]}
             />
             <ProFormText
               label="ОКПО"
+              colProps={{ md: 18, xl: 12 }}
               name={"okpo"}
               rules={[{ required: true, max: 10 }]}
             />
@@ -440,28 +477,36 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
               label="Плательщик НДС"
               name={"nds"}
               rules={[{ required: true }]}
+              colProps={{ md: 12, xl: 6 }}
               options={YesNoValues}
               params={undefined}
               debounceTime={undefined}
               request={undefined}
               valueEnum={undefined}
             />
+            <ProFormDependency name={["nds"]}>
+              {({ nds }) => {
+                return (
+                  <ProFormSelect
+                    label="Система налогообложения"
+                    name={"taxway"}
+                    colProps={{ md: 12, xl: 8 }}
+                    rules={[{ required: true }]}
+                    options={taxSystemResponse.filter((t) => t.payNds === nds)}
+                    params={undefined}
+                    debounceTime={undefined}
+                    request={undefined}
+                    valueEnum={undefined}
+                  />
+                );
+              }}
+            </ProFormDependency>
             <ProFormDatePicker
               name="companyCreatedDate"
               fieldProps={{
                 format: "DD.MM.YY",
               }}
               label="Дата создания компании (холдинга)"
-            />
-            <ProFormSelect
-              label="Система налогообложения"
-              name={"taxway"}
-              rules={[{ required: true }]}
-              options={YesNoValues}
-              params={undefined}
-              debounceTime={undefined}
-              request={undefined}
-              valueEnum={undefined}
             />
             <ProFormText
               label="Юр. адрес (адрес регистрации)"
@@ -497,52 +542,56 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
               title="Банковские реквизиты"
               bordered
               headerBordered
-              // collapsible
               style={{
-                paddingBlockEnd: 0,
-                // minWidth: 800,
-                width: "100%",
+                marginBlockEnd: 24,
               }}
             >
-              <ProForm.Group key="mainBank">
+              <ProFormGroup>
                 <ProFormText
                   label="Основной расчетный счет"
                   name={"bankReq1"}
+                  colProps={{ md: 12, xl: 6 }}
                   rules={[{ required: true, max: 20 }]}
                 />
                 <ProFormText
                   label="В"
                   name={"bankReq2"}
+                  colProps={{ md: 12, xl: 6 }}
                   rules={[{ required: true }]}
                 />
-              </ProForm.Group>
-              <ProFormText
-                label="Корреспондентский счет"
-                name={"bankReq3"}
-                rules={[{ required: true, max: 20 }]}
-              />
-              <ProFormText
-                label="БИК"
-                name={"bankReq4"}
-                rules={[{ required: true, max: 9 }]}
-              />
-              <ProForm.Group key="dopBank">
+                <ProFormText
+                  label="Корреспондентский счет"
+                  name={"bankReq3"}
+                  colProps={{ md: 12, xl: 6 }}
+                  rules={[{ required: true, max: 20 }]}
+                />
+                <ProFormText
+                  label="БИК"
+                  name={"bankReq4"}
+                  colProps={{ md: 12, xl: 6 }}
+                  rules={[{ required: true, max: 9 }]}
+                />
+              </ProFormGroup>
+              <ProFormGroup>
                 <ProFormText
                   label="Дополнительный расчетный счет"
+                  colProps={{ md: 12, xl: 8 }}
                   name={"bankReq5"}
                   rules={[{ required: true, max: 20 }]}
                 />
                 <ProFormText
                   label="В"
+                  colProps={{ md: 12, xl: 8 }}
                   name={"bankReq6"}
                   rules={[{ required: true }]}
                 />
-              </ProForm.Group>
-              <ProFormText
-                label="Дополнительный БИК"
-                name={"bankReq7"}
-                rules={[{ required: true, max: 9 }]}
-              />
+                <ProFormText
+                  label="Дополнительный БИК"
+                  colProps={{ md: 12, xl: 8 }}
+                  name={"bankReq7"}
+                  rules={[{ required: true, max: 9 }]}
+                />
+              </ProFormGroup>
 
               <ProFormText
                 label="Сайт"
@@ -550,24 +599,35 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                 rules={[{ required: true }]}
               />
             </ProCard>
-            <br />
 
-            <ProCard title="РУКОВОДИТЕЛЬ Контрагента" bordered headerBordered>
-              <ProFormText
-                label="Должность"
-                name={"boss1"}
-                rules={[{ required: true }]}
-              />
-              <ProFormText
-                label="ФИО (полностью)"
-                name={"boss2"}
-                rules={[{ required: true }]}
-              />
-              <ProFormText
-                label="Действует на основании"
-                name={"boss3"}
-                rules={[{ required: true }]}
-              />
+            <ProCard
+              title="РУКОВОДИТЕЛЬ Контрагента"
+              bordered
+              headerBordered
+              style={{
+                marginBlockEnd: 24,
+              }}
+            >
+              <ProFormGroup>
+                <ProFormText
+                  label="Должность"
+                  colProps={{ md: 10, xl: 6 }}
+                  name={"boss1"}
+                  rules={[{ required: true }]}
+                />
+                <ProFormText
+                  label="ФИО (полностью)"
+                  colProps={{ md: 13, xl: 9 }}
+                  name={"boss2"}
+                  rules={[{ required: true }]}
+                />
+                <ProFormText
+                  label="Действует на основании"
+                  colProps={{ md: 13, xl: 9 }}
+                  name={"boss3"}
+                  rules={[{ required: true }]}
+                />
+              </ProFormGroup>
               <ProFormText
                 label="ФИО Главного бухгалтера (полностью)"
                 name={"boss4"}
@@ -578,18 +638,31 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                 случае если подписывать Договор будет не Руководитель
                 организации):
               </Text>
-              <ProFormText label="Должность" name={"boss5"} />
-              <ProFormText label="ФИО (полностью)" name={"boss6"} />
-              <ProForm.Group key="dover">
-                <ProFormText label="Действует на основании" name={"boss7"} />
+              <ProFormGroup>
+                <ProFormText
+                  label="Должность"
+                  colProps={{ md: 9, xl: 6 }}
+                  name={"boss5"}
+                />
+                <ProFormText
+                  label="ФИО (полностью)"
+                  colProps={{ md: 11, xl: 8 }}
+                  name={"boss6"}
+                />
+                <ProFormText
+                  label="Действует на основании"
+                  colProps={{ md: 9, xl: 6 }}
+                  name={"boss7"}
+                />
                 <ProFormDatePicker
                   name="dateBeginDover"
+                  colProps={{ md: 7, xl: 4 }}
                   fieldProps={{
                     format: "DD.MM.YY",
                   }}
                   label="от"
                 />
-              </ProForm.Group>
+              </ProFormGroup>
 
               <Table
                 columns={columns}
@@ -597,97 +670,122 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                 bordered
                 size={"small"}
                 pagination={false}
-                // scroll={{ y: props.scroll }}
-                // rowKey={'line'}
               />
             </ProCard>
-            <br />
 
-            <ProFormSelect
-              label="Наличие алкогольной лицензии"
-              name="alcoIs"
-              rules={[{ required: true }]}
-              options={YesNoValues}
-              params={undefined}
-              debounceTime={undefined}
-              request={undefined}
-              valueEnum={undefined}
-            />
-            <ProFormDependency name={["alcoIs"]}>
-              {({ alcoIs }) => {
-                return alcoIs ? (
-                  <>
-                    <ProFormText
-                      label="Серия"
-                      name={"alco1"}
-                      rules={[{ required: true, max: 8 }]}
-                    />
-
-                    <ProFormText
-                      label="Номер"
-                      name={"alco2"}
-                      rules={[{ required: true, max: 12 }]}
-                    />
-
-                    <ProFormText
-                      label="Лицензионный орган"
-                      name={"alco3"}
-                      rules={[{ required: true }]}
-                    />
-                    <ProFormDateRangePicker
-                      fieldProps={{
-                        format: "DD.MM.YY",
-                      }}
-                      name="alcoDateRange"
-                      label="Период действия"
-                      rules={[{ required: true }]}
-                    />
-                    <Text italic type="secondary">
-                      Обособленные подразделения (Перечислить обособленные
-                      подразделения, указанные в лицензии на продажу алкогольной
-                      продукции)
-                    </Text>
-                    <ProFormList
-                      name={"alcoTable"}
-                      min={1}
-                      creatorButtonProps={{
-                        creatorButtonText: "Добавить строку",
-                      }}
-                      deleteIconProps={{ tooltipText: "Удалить строку" }}
-                      copyIconProps={{ tooltipText: "Копировать строку" }}
-                      // copyIconProps={false}
-                    >
-                      <ProForm.Group>
-                        <ProFormText
-                          label={"Адрес"}
-                          placeholder={
-                            "Индекс, город, улица, дом, корпус или строение, номер офиса или квартиры"
-                          }
-                          name={"adr"}
-                          rules={[{ required: true }]}
-                        />
-                        <ProFormText
-                          label={"КПП ОП"}
-                          placeholder={"_ _ _ _ _ _ _ _ _ (9 цифр)"}
-                          name={"kpp"}
-                          rules={[{ required: true, max: 9 }]}
-                        />
-                        <ProFormText
-                          label={"Площадь"}
-                          placeholder={"Например, 10,1 кв.м."}
-                          name={"square"}
-                          rules={[{ required: true }]}
-                        />
-                      </ProForm.Group>
-                    </ProFormList>
-                  </>
-                ) : (
-                  <></>
-                );
+            <ProCard
+              title="Алкогольная лицензия"
+              bordered
+              headerBordered
+              style={{
+                marginBlockEnd: 24,
               }}
-            </ProFormDependency>
+            >
+              <ProFormSelect
+                label="Наличие алкогольной лицензии"
+                name="alcoIs"
+                rules={[{ required: true }]}
+                colProps={{ md: 12, xl: 8 }}
+                options={YesNoValues}
+                params={undefined}
+                debounceTime={undefined}
+                request={undefined}
+                valueEnum={undefined}
+              />
+              <ProFormDependency name={["alcoIs"]}>
+                {({ alcoIs }) => {
+                  return alcoIs ? (
+                    <>
+                      <ProFormGroup>
+                        <ProFormText
+                          label="Серия"
+                          name={"alco1"}
+                          colProps={{ md: 12, xl: 8 }}
+                          rules={[{ required: true, max: 8 }]}
+                        />
 
-            <ProCard title="Группы товаров" bordered headerBordered>
+                        <ProFormText
+                          label="Номер"
+                          name={"alco2"}
+                          colProps={{ md: 12, xl: 8 }}
+                          rules={[{ required: true, max: 12 }]}
+                        />
+                      </ProFormGroup>
+
+                      <ProFormGroup>
+                        <ProFormText
+                          label="Лицензионный орган"
+                          name={"alco3"}
+                          colProps={{ md: 18, xl: 12 }}
+                          rules={[{ required: true }]}
+                        />
+                        <ProFormDateRangePicker
+                          fieldProps={{
+                            format: "DD.MM.YY",
+                          }}
+                          name="alcoDateRange"
+                          label="Период действия"
+                          colProps={{ md: 18, xl: 12 }}
+                          rules={[{ required: true }]}
+                        />
+                      </ProFormGroup>
+                      <Text italic type="secondary">
+                        Обособленные подразделения (Перечислить обособленные
+                        подразделения, указанные в лицензии на продажу
+                        алкогольной продукции)
+                      </Text>
+                      <ProFormList
+                        name={"alcoTable"}
+                        min={1}
+                        creatorButtonProps={{
+                          creatorButtonText: "Добавить строку",
+                        }}
+                        deleteIconProps={{ tooltipText: "Удалить строку" }}
+                        copyIconProps={{ tooltipText: "Копировать строку" }}
+                        // copyIconProps={false}
+                      >
+                        <ProFormGroup>
+                          <ProFormText
+                            label={"Адрес"}
+                            colProps={{ md: 16, xl: 12 }}
+                            placeholder={
+                              "Индекс, город, улица, дом, корпус или строение, номер офиса или квартиры"
+                            }
+                            name={"adr"}
+                            rules={[{ required: true }]}
+                          />
+                          <ProFormText
+                            label={"КПП ОП"}
+                            colProps={{ md: 10, xl: 6 }}
+                            placeholder={"_ _ _ _ _ _ _ _ _ (9 цифр)"}
+                            name={"kpp"}
+                            rules={[{ required: true, max: 9 }]}
+                          />
+                          <ProFormText
+                            label={"Площадь"}
+                            colProps={{ md: 10, xl: 6 }}
+                            placeholder={"Например, 10,1 кв.м."}
+                            name={"square"}
+                            rules={[{ required: true }]}
+                          />
+                        </ProFormGroup>
+                      </ProFormList>
+                    </>
+                  ) : (
+                    <></>
+                  );
+                }}
+              </ProFormDependency>
+            </ProCard>
+
+            <ProCard
+              title="Группы товаров"
+              bordered
+              headerBordered
+              style={{
+                marginBlockEnd: 24,
+              }}
+            >
               <ProFormList
                 name={"waresGroups"}
                 min={1}
@@ -698,9 +796,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                 copyIconProps={{ tooltipText: "Копировать строку" }}
                 // copyIconProps={false}
               >
-                <ProFormGroup key="group" size={"small"}>
+                <ProFormGroup size={"small"}>
                   <ProFormSelect
                     label="Направление"
+                    colProps={{ flex: 'auto' }}
                     name={"waresFood"}
                     rules={[{ required: true }]}
                     options={waresGroupsResponse?.waresType}
@@ -713,6 +812,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     {(depValues) => (
                       <ProFormSelect
                         label="Группа"
+                        colProps={{ flex: 'auto' }}
                         name={"groupType"}
                         rules={[{ required: true }]}
                         options={getWaresGroupUniqueData(
@@ -733,6 +833,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     {(depValues) => (
                       <ProFormSelect
                         label="Сегменты"
+                        colProps={{ flex: 'auto' }}
                         name={"segmentType"}
                         options={waresGroupsResponse?.data
                           .filter(
@@ -753,9 +854,14 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     )}
                   </ProFormDependency>
 
-                  <ProFormText label="Торговые марки" name={"brands"} />
+                  <ProFormText
+                    label="Торговые марки"
+                    colProps={{ flex: 'auto' }}
+                    name={"brands"}
+                  />
                   <ProFormSelect
                     label="Статус в отношении категории или ТМ"
+                    colProps={{ flex: 'auto' }}
                     name={"status"}
                     rules={[{ required: true }]}
                     options={statusData}
@@ -767,7 +873,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                 </ProFormGroup>
               </ProFormList>
             </ProCard>
-            <br />
 
             <ProFormDependency name={["waresGroups"]}>
               {({ waresGroups }) => {
@@ -808,7 +913,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
 
             <ProFormSelect
               label="Возможность производства товаров под Собственной торговой маркой (СТМ)"
-              name={"stm"}
+              colProps={{ md: 18, xl: 12 }}
               rules={[{ required: true }]}
               options={YesNoValues}
               params={undefined}
@@ -819,6 +924,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
 
             <ProFormSelect
               label="Вид коммерческого предложения * (Статус договора)"
+              colProps={{ md: 18, xl: 12 }}
               name={"kompred_type"}
               rules={[{ required: true }]}
               options={kompredTypeData}
@@ -832,165 +938,200 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
               label="Производство (виды оборудования, производит.мощность)"
             />
 
-            <ProFormSelect
-              label="Наличие автопарка для отгрузки товара"
-              name="avtopark"
-              rules={[{ required: true }]}
-              options={YesNoValues}
-              params={undefined}
-              debounceTime={undefined}
-              request={undefined}
-              valueEnum={undefined}
-            />
-            <ProFormDependency name={["avtopark"]}>
-              {({ avtopark }) => {
-                return avtopark ? (
-                  <>
-                    <Text italic type="secondary">
-                      Если есть авто, указать кол-во и вид: (будка, термос,
-                      рефка и т.д.)
-                    </Text>
-                    <ProFormList
-                      name={"avtoTable"}
-                      min={1}
-                      creatorButtonProps={{
-                        creatorButtonText: "Добавить строку",
-                      }}
-                      deleteIconProps={{ tooltipText: "Удалить строку" }}
-                      copyIconProps={{ tooltipText: "Копировать строку" }}
-                      // copyIconProps={false}
-                    >
-                      <ProForm.Group>
-                        <ProFormText
-                          label={"Вид автомобиля"}
-                          name={"type"}
-                          rules={[{ required: true }]}
-                        />
-                        <ProFormText
-                          label={"Количество"}
-                          name={"count"}
-                          rules={[{ required: true }]}
-                        />
-                      </ProForm.Group>
-                    </ProFormList>
-                  </>
-                ) : (
-                  <></>
-                );
+            <ProCard
+              title="Автопарк"
+              bordered
+              headerBordered
+              style={{
+                marginBlockEnd: 24,
               }}
-            </ProFormDependency>
+            >
+              <ProFormSelect
+                label="Наличие автопарка для отгрузки товара"
+                name="avtopark"
+                rules={[{ required: true }]}
+                options={YesNoValues}
+                params={undefined}
+                debounceTime={undefined}
+                request={undefined}
+                valueEnum={undefined}
+              />
+              <ProFormDependency name={["avtopark"]}>
+                {({ avtopark }) => {
+                  return avtopark ? (
+                    <>
+                      <Text italic type="secondary">
+                        Если есть авто, указать кол-во и вид: (будка, термос,
+                        рефка и т.д.)
+                      </Text>
+                      <ProFormList
+                        name={"avtoTable"}
+                        min={1}
+                        creatorButtonProps={{
+                          creatorButtonText: "Добавить строку",
+                        }}
+                        deleteIconProps={{ tooltipText: "Удалить строку" }}
+                        copyIconProps={{ tooltipText: "Копировать строку" }}
+                        // copyIconProps={false}
+                      >
+                        <ProFormGroup>
+                          <ProFormText
+                            label={"Вид автомобиля"}
+                            colProps={{ md: 12, xl: 8 }}
+                            name={"type"}
+                            rules={[{ required: true }]}
+                          />
+                          <ProFormText
+                            label={"Количество"}
+                            colProps={{ md: 12, xl: 8 }}
+                            name={"count"}
+                            rules={[{ required: true }]}
+                          />
+                        </ProFormGroup>
+                      </ProFormList>
+                    </>
+                  ) : (
+                    <></>
+                  );
+                }}
+              </ProFormDependency>
+            </ProCard>
 
-            <ProFormSelect
-              label="Наличие складских помещений"
-              name="sklad"
-              rules={[{ required: true }]}
-              options={YesNoValues}
-              params={undefined}
-              debounceTime={undefined}
-              request={undefined}
-              valueEnum={undefined}
-            />
-            <ProFormDependency name={["sklad"]}>
-              {({ sklad }) => {
-                return sklad ? (
-                  <>
-                    <ProFormList
-                      name={"skladTable"}
-                      min={1}
-                      creatorButtonProps={{
-                        creatorButtonText: "Добавить строку",
-                      }}
-                      deleteIconProps={{ tooltipText: "Удалить строку" }}
-                      copyIconProps={{ tooltipText: "Копировать строку" }}
-                      // copyIconProps={false}
-                    >
-                      <ProForm.Group>
-                        <ProFormText
-                          label={"Адрес"}
-                          name={"adr"}
-                          rules={[{ required: true }]}
-                        />
-
-                        <ProFormSelect
-                          label="Охват"
-                          name="area"
-                          rules={[{ required: true }]}
-                          options={AreaData}
-                          params={undefined}
-                          debounceTime={undefined}
-                          request={undefined}
-                          valueEnum={undefined}
-                        />
-                        <ProFormText
-                          label={"Кв.м."}
-                          name={"meter"}
-                          rules={[{ required: true }]}
-                        />
-                        <ProFormText
-                          label={
-                            "Тел./контактное лицо нач.склада/рук.отдела логистики"
-                          }
-                          name={"contact"}
-                          rules={[{ required: true }]}
-                        />
-                      </ProForm.Group>
-                    </ProFormList>
-                  </>
-                ) : (
-                  <></>
-                );
+            <ProCard
+              title="Складские помещения"
+              bordered
+              headerBordered
+              style={{
+                marginBlockEnd: 24,
               }}
-            </ProFormDependency>
+            >
+              <ProFormSelect
+                label="Наличие складских помещений"
+                name="sklad"
+                rules={[{ required: true }]}
+                options={YesNoValues}
+                params={undefined}
+                debounceTime={undefined}
+                request={undefined}
+                valueEnum={undefined}
+              />
+              <ProFormDependency name={["sklad"]}>
+                {({ sklad }) => {
+                  return sklad ? (
+                    <>
+                      <ProFormList
+                        name={"skladTable"}
+                        min={1}
+                        creatorButtonProps={{
+                          creatorButtonText: "Добавить строку",
+                        }}
+                        deleteIconProps={{ tooltipText: "Удалить строку" }}
+                        copyIconProps={{ tooltipText: "Копировать строку" }}
+                        // copyIconProps={false}
+                      >
+                        <ProFormGroup>
+                          <ProFormText
+                            label={"Адрес"}
+                            colProps={{ flex: 'auto' }}
+                            name={"adr"}
+                            rules={[{ required: true }]}
+                          />
 
-            <ProFormSelect
-              label="Наличие собственной розничной (оптовой) сети"
-              name="network"
-              rules={[{ required: true }]}
-              options={YesNoValues}
-              params={undefined}
-              debounceTime={undefined}
-              request={undefined}
-              valueEnum={undefined}
-            />
-            <ProFormDependency name={["network"]}>
-              {({ network }) => {
-                return network ? (
-                  <>
-                    <ProFormList
-                      name={"networkTable"}
-                      min={1}
-                      creatorButtonProps={{
-                        creatorButtonText: "Добавить строку",
-                      }}
-                      deleteIconProps={{ tooltipText: "Удалить строку" }}
-                      copyIconProps={{ tooltipText: "Копировать строку" }}
-                      // copyIconProps={false}
-                    >
-                      <ProForm.Group>
-                        <ProFormText
-                          label={"Адрес"}
-                          name={"adr"}
-                          rules={[{ required: true }]}
-                        />
+                          <ProFormSelect
+                            label="Охват"
+                            colProps={{ flex: 'auto' }}
+                            name="area"
+                            rules={[{ required: true }]}
+                            options={AreaData}
+                            params={undefined}
+                            debounceTime={undefined}
+                            request={undefined}
+                            valueEnum={undefined}
+                          />
+                          <ProFormText
+                            label={"Кв.м."}
+                            colProps={{ flex: 'auto' }}
+                            name={"meter"}
+                            rules={[{ required: true }]}
+                          />
+                          <ProFormText
+                            label={
+                              "Тел./контактное лицо нач.склада/рук.отдела логистики"
+                            }
+                            colProps={{ flex: 'auto' }}
+                            name={"contact"}
+                            rules={[{ required: true }]}
+                          />
+                        </ProFormGroup>
+                      </ProFormList>
+                    </>
+                  ) : (
+                    <></>
+                  );
+                }}
+              </ProFormDependency>
+            </ProCard>
 
-                        <ProFormSelect
-                          label="Охват"
-                          name="area"
-                          rules={[{ required: true }]}
-                          options={AreaData}
-                          params={undefined}
-                          debounceTime={undefined}
-                          request={undefined}
-                          valueEnum={undefined}
-                        />
-                      </ProForm.Group>
-                    </ProFormList>
-                  </>
-                ) : (
-                  <></>
-                );
+            <ProCard
+              title="Собственная розничная (оптовая) сеть"
+              bordered
+              headerBordered
+              style={{
+                marginBlockEnd: 24,
               }}
-            </ProFormDependency>
+            >
+              <ProFormSelect
+                label="Наличие собственной розничной (оптовой) сети"
+                name="network"
+                rules={[{ required: true }]}
+                options={YesNoValues}
+                params={undefined}
+                debounceTime={undefined}
+                request={undefined}
+                valueEnum={undefined}
+              />
+              <ProFormDependency name={["network"]}>
+                {({ network }) => {
+                  return network ? (
+                    <>
+                      <ProFormList
+                        name={"networkTable"}
+                        min={1}
+                        creatorButtonProps={{
+                          creatorButtonText: "Добавить строку",
+                        }}
+                        deleteIconProps={{ tooltipText: "Удалить строку" }}
+                        copyIconProps={{ tooltipText: "Копировать строку" }}
+                        // copyIconProps={false}
+                      >
+                        <ProFormGroup>
+                          <ProFormText
+                            label={"Адрес"}
+                            colProps={{ md: 18, xl: 12 }}
+                            name={"adr"}
+                            rules={[{ required: true }]}
+                          />
+
+                          <ProFormSelect
+                            label="Охват"
+                            colProps={{ md: 18, xl: 12 }}
+                            name="area"
+                            rules={[{ required: true }]}
+                            options={AreaData}
+                            params={undefined}
+                            debounceTime={undefined}
+                            request={undefined}
+                            valueEnum={undefined}
+                          />
+                        </ProFormGroup>
+                      </ProFormList>
+                    </>
+                  ) : (
+                    <></>
+                  );
+                }}
+              </ProFormDependency>
+            </ProCard>
 
             <ProFormSelect
               label="Возможность электронного обмена документами в системе EDI"
@@ -1018,11 +1159,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
               title="Предлагаемая транспортная схема поставок в города присутствия магазинов сети"
               bordered
               headerBordered
-              // collapsible
               style={{
-                paddingBlockEnd: 0,
-                // minWidth: 800,
-                width: "100%",
+                marginBlockEnd: 24,
               }}
             >
               <ProFormList
@@ -1035,9 +1173,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                 copyIconProps={{ tooltipText: "Копировать строку" }}
                 // copyIconProps={false}
               >
-                <ProForm.Group size={"small"}>
+                <ProFormGroup size={"small"}>
                   <ProFormSelect
                     label="Куда"
+                    colProps={{ flex: "auto" }}
                     name="where"
                     rules={[{ required: true }]}
                     options={citiesData}
@@ -1049,6 +1188,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
 
                   <ProFormSelect
                     label="Способ отправки грузов"
+                    colProps={{ flex: "auto" }}
                     name="way"
                     rules={[{ required: true }]}
                     options={schemeWayData}
@@ -1060,6 +1200,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
 
                   <ProFormSelect
                     label="Условия отправки грузов"
+                    colProps={{ flex: "auto" }}
                     name="cond"
                     rules={[{ required: true }]}
                     options={schemeConditionData}
@@ -1070,12 +1211,14 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                   />
                   <ProFormText
                     label={"Мин. партия отгрузки: в руб./или в транс.ед."}
+                    colProps={{ flex: "auto" }}
                     name={"min"}
                     placeholder={"Напр. 1 коробка и т.д."}
                     // rules={[{ required: true }]}
                   />
                   <ProFormText
                     label={"% трансп. затрат от суммы отгрузки"}
+                    colProps={{ flex: "auto" }}
                     name={"percent"}
                     placeholder={
                       "если доставка за свой счет указать % собств.затрат)"
@@ -1084,23 +1227,20 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                   />
                   <ProFormText
                     label={"Срок транспортировки груза, дней"}
+                    colProps={{ flex: "auto" }}
                     name={"days"}
                     rules={[{ required: true }]}
                   />
-                </ProForm.Group>
+                </ProFormGroup>
               </ProFormList>
             </ProCard>
-            <br />
 
             <ProCard
               title="Контактные данные Поставщика для размещения заказов"
               bordered
               headerBordered
-              // collapsible
               style={{
-                paddingBlockEnd: 0,
-                // minWidth: 800,
-                width: "100%",
+                marginBlockEnd: 24,
               }}
             >
               <ProFormList
@@ -1113,14 +1253,16 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                 copyIconProps={{ tooltipText: "Копировать строку" }}
                 // copyIconProps={false}
               >
-                <ProForm.Group size={"small"}>
+                <ProFormGroup size={"small"}>
                   <ProFormText
                     label={"Производитель"}
+                    colProps={{ flex: "auto" }}
                     name={"producer"}
                     rules={[{ required: true }]}
                   />
                   <ProFormSelect
                     label="Сегменты"
+                    colProps={{ flex: "auto" }}
                     name="segment"
                     rules={[{ required: true }]}
                     options={waresGroupsResponse?.data.map((w) => ({
@@ -1135,6 +1277,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
 
                   <ProFormSelect
                     label="Города"
+                    colProps={{ flex: "auto" }}
                     name="city"
                     rules={[{ required: true }]}
                     options={citiesData}
@@ -1145,11 +1288,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                   />
                   <ProFormText
                     label={"ФИО, должность"}
+                    colProps={{ flex: "auto" }}
                     name={"fio"}
                     rules={[{ required: true }]}
                   />
                   <ProFormText
                     label="Эл.адрес"
+                    colProps={{ flex: "auto" }}
                     name={"email"}
                     rules={[
                       { required: true },
@@ -1174,19 +1319,20 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                   </ProFormItem>
                   <ProFormTimePicker.RangePicker
                     name="timeRange"
+                    colProps={{ flex: "auto" }}
                     label="Время работы"
                     fieldProps={{
                       format: "HH:mm",
                     }}
                   />
-                </ProForm.Group>
+                </ProFormGroup>
               </ProFormList>
             </ProCard>
-            <br />
 
-            <ProForm.Group size={"small"}>
+            <ProFormGroup size={"small"}>
               <ProFormSelect
                 label="Бесплатная доставка Поставщика до"
+                colProps={{ md: 12, xl: 8 }}
                 name="freedelivery"
                 rules={[{ required: true }]}
                 options={freeDeliveryResponse.map((d) => ({
@@ -1206,6 +1352,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                   return needCity ? (
                     <ProFormSelect
                       label="Указать в каком городе"
+                      colProps={{ flex: "auto" }}
                       name="deliveryCity"
                       rules={[{ required: true }]}
                       options={AreaData}
@@ -1219,12 +1366,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                   );
                 }}
               </ProFormDependency>
-            </ProForm.Group>
+            </ProFormGroup>
 
-            <ProForm.Group size={"small"}>
+            <ProFormGroup size={"small"}>
               <ProFormSelect
                 label="Осуществляется ли Поставщиком доставка товара на поддонах? "
                 name="poddon"
+                colProps={{ md: 12, xl: 8 }}
                 rules={[{ required: true }]}
                 options={YesNoValues}
                 params={undefined}
@@ -1238,6 +1386,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     <ProFormSelect
                       label="Являются ли поддоны возвратной тарой"
                       name="poddonVozvrat"
+                      colProps={{ md: 12, xl: 8 }}
                       rules={[{ required: true }]}
                       options={YesNoValues}
                       params={undefined}
@@ -1250,11 +1399,12 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                   );
                 }}
               </ProFormDependency>
-            </ProForm.Group>
+            </ProFormGroup>
 
-            <ProForm.Group size={"small"}>
+            <ProFormGroup size={"small"}>
               <ProFormSelect
                 label="Рекомендуемый температурный режим для грузов"
+                colProps={{ md: 12, xl: 8 }}
                 name="temperature"
                 rules={[{ required: true }]}
                 options={tempertureResponse.map((d) => ({
@@ -1274,6 +1424,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                   return needDetail ? (
                     <ProFormText
                       rules={[{ required: true }]}
+                      colProps={{ flex: "auto" }}
                       label={"Укажите режим хранения и для каких видов товаров"}
                       name={"temperatureDetail"}
                     />
@@ -1282,7 +1433,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                   );
                 }}
               </ProFormDependency>
-            </ProForm.Group>
+            </ProFormGroup>
+
             <ProFormText
               label={"Основные конкуренты поставщика в ДВФО"}
               name={"concurents"}
@@ -1299,8 +1451,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
               bordered
               headerBordered
               style={{
-                paddingBlockEnd: 0,
-                width: "100%",
+                marginBlockEnd: 24,
               }}
             >
               <ProFormList
@@ -1313,13 +1464,20 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                 copyIconProps={{ tooltipText: "Копировать строку" }}
                 // copyIconProps={false}
               >
-                <ProForm.Group size={"small"}>
-                  <ProFormText label={"Наименование"} name={"name"} />
-                  <ProFormText label={"Адрес"} name={"addr"} />
-                </ProForm.Group>
+                <ProFormGroup size={"small"}>
+                  <ProFormText
+                    label={"Наименование"}
+                    colProps={{ flex: "auto" }}
+                    name={"name"}
+                  />
+                  <ProFormText
+                    label={"Адрес"}
+                    colProps={{ flex: "auto" }}
+                    name={"addr"}
+                  />
+                </ProFormGroup>
               </ProFormList>
             </ProCard>
-            <br />
             <ProFormCheckbox name="personalAgree" rules={[{ required: true }]}>
               Настоящим при размещении (вводе) своих персональных данных на
               Интернет-сайте lkp-new.samberi.com я даю свое СОГЛАСИЕ на
