@@ -34,6 +34,44 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
   const { data: waresGroupsResponse, isFetching: loadingWaresGroup } =
     commonApi.endpoints.getWaresGroups.useQuery();
 
+  const {
+    data: OrganizationTypesResponse,
+    isFetching: loadingOrganizationTypes,
+  } = formSupplierApi.endpoints.getOrganizationTypes.useQuery();
+
+  const {
+    data: organizationStatusTMResponse,
+    isFetching: loadingOrganizationStatusTM,
+  } = formSupplierApi.endpoints.getOrganizationStatusTrademark.useQuery();
+
+  const {
+    data: commercialOfferTypesResponse,
+    isFetching: loadingCommercialOfferTypes,
+  } = formSupplierApi.endpoints.getCommercialOfferTypes.useQuery();
+
+  const { data: methodSendingResponse, isFetching: loadingMethodSending } =
+    formSupplierApi.endpoints.getMethodOfSendingGoods.useQuery();
+
+  const {
+    data: conditionsSendingResponse,
+    isFetching: loadingConditionsSending,
+  } = formSupplierApi.endpoints.getConditionsOfSendingGoods.useQuery();
+
+  const { data: freeDeliveryResponse, isFetching: loadingFreeDelivery } =
+    formSupplierApi.endpoints.getFreeDeliveryTypes.useQuery();
+
+  const { data: tempModesResponse, isFetching: loadingTempModes } =
+    formSupplierApi.endpoints.getTempModes.useQuery();
+
+  const { data: citiesResponse, isFetching: loadingCities } =
+    formSupplierApi.endpoints.getCities.useQuery();
+
+  const { data: areasResponse, isFetching: loadingAreas } =
+    formSupplierApi.endpoints.getAreas.useQuery();
+
+  const { data: taxSystemsResponse, isFetching: loadingTaxSystems } =
+    formSupplierApi.endpoints.getTaxSystems.useQuery();
+
   const [
     infoByNamePerformFetch,
     { data: infoByName, isFetching: loadingInfoByName },
@@ -47,162 +85,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
     {
       value: 0,
       label: "Нет",
-    },
-  ];
-  const statusData = [
-    {
-      value: "Производитель",
-      label: "Производитель",
-    },
-    {
-      value: "Дистрибьютор",
-      label: "Дистрибьютор",
-    },
-  ];
-  const AreaData = [
-    {
-      value: "Армения",
-      label: "Армения",
-    },
-    {
-      value: "Артем",
-      label: "Артем",
-    },
-  ];
-  const kompredTypeData = [
-    {
-      value: "Разовые / эпизодические поставки",
-      label: "Разовые / эпизодические поставки",
-    },
-    {
-      value: "Долгосрочные отношения",
-      label: "Долгосрочные отношения",
-    },
-  ];
-  const citiesData = [
-    {
-      value: "До РЦ Хабаровск",
-      label: "До РЦ Хабаровск",
-    },
-    {
-      value: "г. Хабаровск",
-      label: "г. Хабаровск",
-    },
-  ];
-  const schemeWayData = [
-    {
-      value: "Самовывозом Покупателя",
-      label: "Самовывозом Покупателя",
-    },
-    {
-      value: "Через транспортную компанию",
-      label: "Через транспортную компанию",
-    },
-    {
-      value: "Сам своим автотранспортом",
-      label: "Сам своим автотранспортом",
-    },
-    {
-      value: "Используя РЦ",
-      label: "Используя РЦ",
-    },
-  ];
-  const schemeConditionData = [
-    {
-      value: "Силами и за счет Поставщика",
-      label: "Силами и за счет Поставщика",
-    },
-    {
-      value: "Силами Поставщика, но за счет Покупателя",
-      label: "Силами Поставщика, но за счет Покупателя",
-    },
-    {
-      value: "Силами Покупателя, но за счет Поставщика",
-      label: "Силами Покупателя, но за счет Поставщика",
-    },
-    {
-      value: "Силами и за счет Покупателя",
-      label: "Силами и за счет Покупателя",
-    },
-  ];
-
-  const freeDeliveryResponse = [
-    {
-      value: 1,
-      label: "До транспортной компании, выбранной Покупателем",
-      needCity: true,
-    },
-    {
-      value: 2,
-      label: "До пункта назначения, выбранного Покупателем",
-      needCity: false,
-    },
-    {
-      value: 3,
-      label: "До склада Покупателя",
-      needCity: false,
-    },
-    {
-      value: 4,
-      label: "Самовывоз",
-      needCity: false,
-    },
-  ];
-
-  const tempertureResponse = [
-    {
-      value: 1,
-      label: "Товар нережимный",
-      needDetail: false,
-    },
-    {
-      value: 2,
-      label: "-18C",
-      needDetail: false,
-    },
-    {
-      value: 3,
-      label: "+2C - +5C",
-      needDetail: false,
-    },
-    {
-      value: 4,
-      label: "+12C - +18C",
-      needDetail: false,
-    },
-    {
-      value: 5,
-      label: "Другой режим..",
-      needDetail: true,
-    },
-  ];
-
-  const taxSystemResponse = [
-    {
-      value: "ОСН",
-      label: "ОСН — общая система налогообложения",
-      payNds: 1,
-    },
-    {
-      value: "УСН",
-      label: "УСН — упрощенная система налогообложения",
-      payNds: 0,
-    },
-    {
-      value: "ПАТЕНТ",
-      label: "ПАТЕНТ — патентная система налогообложения",
-      payNds: 0,
-    },
-    {
-      value: "ЕНВД",
-      label:
-        "ЕНВД — вмененная система налогообложения или единый налог на вмененный доход",
-      payNds: 0,
-    },
-    {
-      value: "ЕСХН",
-      label: "ЕСХН — единый сельскохозяйственный налог",
-      payNds: 1,
     },
   ];
 
@@ -329,12 +211,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
       },
     },
   ];
-  // const { data: typeValues, isFetching: loadingTypeValues } =
-  //   registrationApi.endpoints.getPartnerTypes.useQuery();
-  // const { data: waresGroup, isFetching: loadingWaresGroup } =
-  //   registrationApi.endpoints.getWaresGroups.useQuery();
-  // const { data: services, isFetching: loadingServices } =
-  //   registrationApi.endpoints.getServices.useQuery();
 
   const renameButton = (key: Key | null, name: string) => {
     switch (key) {
@@ -357,7 +233,24 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
         title="РЕГИСТРАЦИОННАЯ АНКЕТА ПОСТАВЩИКА"
       />
 
-      <Spin spinning={props.loading}>
+      <Spin
+        spinning={
+          props.loading ||
+          loadingWaresGroup ||
+          loadingOrganizationTypes ||
+          loadingInfoByName ||
+          loadingOrganizationStatusTM ||
+          loadingCommercialOfferTypes ||
+          loadingMethodSending ||
+          loadingConditionsSending ||
+          loadingFreeDelivery ||
+          loadingTempModes ||
+          loadingTaxSystems || 
+          loadingCities ||
+          loadingAreas
+
+        }
+      >
         <StepsForm
           formMapRef={props.formMapRef}
           onFinish={(values) => {
@@ -408,6 +301,9 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                   props.formMapRef.current[0].current.setFieldsValue({
                     shortName: data?.name.short_with_opf,
                     fullName: data?.name.full_with_opf,
+                    type: OrganizationTypesResponse?.data.find(
+                      (t) => t.code === data?.type
+                    )?.value,
                     inn: data?.inn,
                     kpp: data?.kpp,
                     ogrn: data?.ogrn,
@@ -433,7 +329,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
               label="Вид Контрагента"
               name={"type"}
               rules={[{ required: true }]}
-              // options={typeValues}
+              options={
+                OrganizationTypesResponse?.data
+                  ? OrganizationTypesResponse.data
+                  : []
+              }
               params={undefined}
               debounceTime={undefined}
               request={undefined}
@@ -492,7 +392,9 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     name={"taxway"}
                     colProps={{ md: 12, xl: 8 }}
                     rules={[{ required: true }]}
-                    options={taxSystemResponse.filter((t) => t.payNds === nds)}
+                    options={taxSystemsResponse?.data.filter(
+                      (t) => Number(t.payerVAT) === nds
+                    )}
                     params={undefined}
                     debounceTime={undefined}
                     request={undefined}
@@ -799,7 +701,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                 <ProFormGroup size={"small"}>
                   <ProFormSelect
                     label="Направление"
-                    colProps={{ flex: 'auto' }}
+                    colProps={{ flex: "auto" }}
                     name={"waresFood"}
                     rules={[{ required: true }]}
                     options={waresGroupsResponse?.waresType}
@@ -812,7 +714,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     {(depValues) => (
                       <ProFormSelect
                         label="Группа"
-                        colProps={{ flex: 'auto' }}
+                        colProps={{ flex: "auto" }}
                         name={"groupType"}
                         rules={[{ required: true }]}
                         options={getWaresGroupUniqueData(
@@ -833,7 +735,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     {(depValues) => (
                       <ProFormSelect
                         label="Сегменты"
-                        colProps={{ flex: 'auto' }}
+                        colProps={{ flex: "auto" }}
                         name={"segmentType"}
                         options={waresGroupsResponse?.data
                           .filter(
@@ -856,15 +758,19 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
 
                   <ProFormText
                     label="Торговые марки"
-                    colProps={{ flex: 'auto' }}
+                    colProps={{ flex: "auto" }}
                     name={"brands"}
                   />
                   <ProFormSelect
                     label="Статус в отношении категории или ТМ"
-                    colProps={{ flex: 'auto' }}
+                    colProps={{ flex: "auto" }}
                     name={"status"}
                     rules={[{ required: true }]}
-                    options={statusData}
+                    options={
+                      organizationStatusTMResponse?.data
+                        ? organizationStatusTMResponse?.data
+                        : []
+                    }
                     params={undefined}
                     debounceTime={undefined}
                     request={undefined}
@@ -927,7 +833,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
               colProps={{ md: 18, xl: 12 }}
               name={"kompred_type"}
               rules={[{ required: true }]}
-              options={kompredTypeData}
+              options={
+                commercialOfferTypesResponse?.data
+                  ? commercialOfferTypesResponse?.data
+                  : []
+              }
               params={undefined}
               debounceTime={undefined}
               request={undefined}
@@ -1032,17 +942,17 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                         <ProFormGroup>
                           <ProFormText
                             label={"Адрес"}
-                            colProps={{ flex: 'auto' }}
+                            colProps={{ flex: "auto" }}
                             name={"adr"}
                             rules={[{ required: true }]}
                           />
 
                           <ProFormSelect
                             label="Охват"
-                            colProps={{ flex: 'auto' }}
+                            colProps={{ flex: "auto" }}
                             name="area"
                             rules={[{ required: true }]}
-                            options={AreaData}
+                            options={areasResponse?.data ? areasResponse?.data : []}
                             params={undefined}
                             debounceTime={undefined}
                             request={undefined}
@@ -1050,7 +960,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                           />
                           <ProFormText
                             label={"Кв.м."}
-                            colProps={{ flex: 'auto' }}
+                            colProps={{ flex: "auto" }}
                             name={"meter"}
                             rules={[{ required: true }]}
                           />
@@ -1058,7 +968,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                             label={
                               "Тел./контактное лицо нач.склада/рук.отдела логистики"
                             }
-                            colProps={{ flex: 'auto' }}
+                            colProps={{ flex: "auto" }}
                             name={"contact"}
                             rules={[{ required: true }]}
                           />
@@ -1117,7 +1027,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                             colProps={{ md: 18, xl: 12 }}
                             name="area"
                             rules={[{ required: true }]}
-                            options={AreaData}
+                            options={areasResponse?.data ? areasResponse?.data : []}
                             params={undefined}
                             debounceTime={undefined}
                             request={undefined}
@@ -1179,7 +1089,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     colProps={{ flex: "auto" }}
                     name="where"
                     rules={[{ required: true }]}
-                    options={citiesData}
+                    options={citiesResponse?.data ? citiesResponse?.data : []}
                     params={undefined}
                     debounceTime={undefined}
                     request={undefined}
@@ -1191,7 +1101,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     colProps={{ flex: "auto" }}
                     name="way"
                     rules={[{ required: true }]}
-                    options={schemeWayData}
+                    options={
+                      methodSendingResponse?.data
+                        ? methodSendingResponse?.data
+                        : []
+                    }
                     params={undefined}
                     debounceTime={undefined}
                     request={undefined}
@@ -1203,7 +1117,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     colProps={{ flex: "auto" }}
                     name="cond"
                     rules={[{ required: true }]}
-                    options={schemeConditionData}
+                    options={
+                      conditionsSendingResponse?.data
+                        ? conditionsSendingResponse?.data
+                        : []
+                    }
                     params={undefined}
                     debounceTime={undefined}
                     request={undefined}
@@ -1280,7 +1198,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     colProps={{ flex: "auto" }}
                     name="city"
                     rules={[{ required: true }]}
-                    options={citiesData}
+                    options={citiesResponse?.data ? citiesResponse?.data : []}
                     params={undefined}
                     debounceTime={undefined}
                     request={undefined}
@@ -1335,10 +1253,9 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                 colProps={{ md: 12, xl: 8 }}
                 name="freedelivery"
                 rules={[{ required: true }]}
-                options={freeDeliveryResponse.map((d) => ({
-                  value: d.value,
-                  label: d.label,
-                }))}
+                options={
+                  freeDeliveryResponse?.data ? freeDeliveryResponse?.data : []
+                }
                 params={undefined}
                 debounceTime={undefined}
                 request={undefined}
@@ -1346,7 +1263,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
               />
               <ProFormDependency name={["freedelivery"]}>
                 {({ freedelivery }) => {
-                  const needCity = freeDeliveryResponse.find(
+                  const needCity = freeDeliveryResponse?.data.find(
                     (d) => d.value === freedelivery
                   )?.needCity;
                   return needCity ? (
@@ -1355,7 +1272,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       colProps={{ flex: "auto" }}
                       name="deliveryCity"
                       rules={[{ required: true }]}
-                      options={AreaData}
+                      options={areasResponse?.data ? areasResponse?.data : []}
                       params={undefined}
                       debounceTime={undefined}
                       request={undefined}
@@ -1407,10 +1324,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                 colProps={{ md: 12, xl: 8 }}
                 name="temperature"
                 rules={[{ required: true }]}
-                options={tempertureResponse.map((d) => ({
-                  value: d.value,
-                  label: d.label,
-                }))}
+                options={tempModesResponse?.data ? tempModesResponse?.data : []}
                 params={undefined}
                 debounceTime={undefined}
                 request={undefined}
@@ -1418,7 +1332,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
               />
               <ProFormDependency name={["temperature"]}>
                 {({ temperature }) => {
-                  const needDetail = tempertureResponse.find(
+                  const needDetail = tempModesResponse?.data.find(
                     (d) => d.value === temperature
                   )?.needDetail;
                   return needDetail ? (
