@@ -14,7 +14,7 @@ export const commonApi = apiSlice.injectEndpoints({
     getSegments: builder.query<IValueResponse, void>({
       query: () => `/comm/core/segments`,
     }),
-    getWaresGroups: builder.query<IWaresGroupsCommResponse, void>({
+    getWaresGroupsComm: builder.query<IWaresGroupsCommResponse, void>({
       query: () => `/comm/core/wares_groups`,
       transformResponse: (response: {data: IWaresGroupsComm[]}) => {
         return getWaresGroupData(response.data)

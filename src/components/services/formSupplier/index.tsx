@@ -32,7 +32,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
   props
 ) => {
   const { data: waresGroupsResponse, isFetching: loadingWaresGroup } =
-    commonApi.endpoints.getWaresGroups.useQuery();
+    commonApi.endpoints.getWaresGroupsComm.useQuery();
 
   const {
     data: OrganizationTypesResponse,
@@ -145,7 +145,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
     {
       title: "Роль",
       dataIndex: "post",
-      // width: 40,
       align: "left",
     },
     {
@@ -266,9 +265,14 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
             },
           }}
         >
+
+        <StepsForm.StepForm
+          name="step2"
+          title={"Прикрепление файлов"}
+        ></StepsForm.StepForm>
           <StepsForm.StepForm
             name="step1"
-            title=" ОБЩИЕ СВЕДЕНИЯ ПО КОММЕРЧЕСКОМУ ПРЕДЛОЖЕНИЮ"
+            title="ОБЩИЕ СВЕДЕНИЯ ПО КОММЕРЧЕСКОМУ ПРЕДЛОЖЕНИЮ"
             grid={true}
             initialValues={{
               alcoTable: [{}],
@@ -983,10 +987,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     colProps={{ flex: "auto" }}
                     name="segment"
                     rules={[{ required: true }]}
-                    options={waresGroupsResponse?.data.map((w) => ({
+                    options={waresGroupsResponse?.data ? waresGroupsResponse?.data.map((w) => ({
                       value: w.groupId,
                       label: w.groupName,
-                    }))}
+                    })) : []}
                     params={undefined}
                     debounceTime={undefined}
                     request={undefined}
@@ -1157,11 +1161,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
               своем интересе.
             </ProFormCheckbox>
           </StepsForm.StepForm>
-
-          <StepsForm.StepForm
-            name="step2"
-            title={"Данные о пользователе"}
-          ></StepsForm.StepForm>
         </StepsForm>
       </Spin>
     </div>
