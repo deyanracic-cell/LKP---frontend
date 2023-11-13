@@ -3,6 +3,12 @@ import { useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
 import { FormSupplierComponent } from "components/services/formSupplier";
 import { ProFormInstance } from "@ant-design/pro-components";
+import { commonApi } from "api/common/api";
+import { fileToBase64 } from "containers/main/excel";
+import { openNotification } from "modules/common";
+import { formSupplierApi } from "api/formSupplier/api";
+import { UploadCustomRequestType } from "types";
+import { UploadFile } from "antd/lib";
 
 export const FromSupplierContainer: React.FC = () => {
   // const user = useSelector(
@@ -10,6 +16,7 @@ export const FromSupplierContainer: React.FC = () => {
   // )
   // const userState = useSelector(selectUserState, shallowEqual);
   const [loading, setLoading] = useState(false);
+  const userUuid = useSelector((state: IRootState) => state.user.uuid);
 
   // const navigate = useNavigate();
 
@@ -17,13 +24,52 @@ export const FromSupplierContainer: React.FC = () => {
     React.MutableRefObject<ProFormInstance<any> | undefined>[]
   >([]);
 
-  // const [
-  //   infoByInnPerformFetch,
-  //   { data: infoByInn, isFetching: loadingInfoByInn },
-  // ] = registrationApi.endpoints.getPartnerInfoByInn.useLazyQuery();
+  const [filePostPerformFetch] =
+    formSupplierApi.endpoints.postFile.useMutation();
 
-  // const [registerPartnerFetch] =
-  //   registrationApi.endpoints.registerPartner.useMutation();
+  const [fileDelPerformFetch] = formSupplierApi.endpoints.delFile.useMutation();
+
+  const uploadFile = async (options: any) => {
+    const { file, onSuccess, onError } = options;
+    var formData = new FormData();
+    formData.append("file", file);
+    if (userUuid) formData.append("userUuid", userUuid);
+    setLoading(true);
+    try {
+      const response = await filePostPerformFetch({
+        formData: formData,
+      }).unwrap();
+      openNotification("success", "Готово", "Файл загружен");
+      const data = {
+        path: response.data.path,
+        status: "done",
+        name: file.name,
+      };
+      onSuccess(data, file);
+    } catch {
+      onError();
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const deleteFile = async (file: UploadFile<File>) => {
+    var formData = new FormData();
+    if (file.originFileObj) formData.append("file", file.originFileObj);
+    if (userUuid) formData.append("userUuid", userUuid);
+    setLoading(true);
+    try {
+      await fileDelPerformFetch({
+        formData: formData,
+      }).unwrap();
+      openNotification("success", "Готово", "Файл удален");
+      return Promise.resolve(true);
+    } catch {
+      return Promise.reject(false);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const submitRegistration = useCallback(async (values: any) => {
     //   if (!reCapthca){
@@ -71,6 +117,8 @@ export const FromSupplierContainer: React.FC = () => {
       setLoading={setLoading}
       // infoByInn={infoByInn}
       submitRegistration={submitRegistration}
+      uploadFile={uploadFile}
+      deleteFile={deleteFile}
     />
   );
 };

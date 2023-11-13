@@ -308,18 +308,6 @@ export type ParametersPenaltyRegistryFormPropsType = {
   datePickerOnChangeHandler: (date: any, dateString: string[]) => void;
 };
 
-export type UploadCustomRequestType = {
-  onProgress: (event: { percent: number }) => void;
-  onError: (event: Error, body?: Object) => void;
-  onSuccess: (body: Object) => void;
-  data: object;
-  filename: string;
-  file: any;
-  withCredentials: boolean;
-  action: string;
-  headers: object;
-};
-
 export interface IEditableCellProps extends React.HTMLAttributes<HTMLElement> {
   editing: boolean;
   dataIndex: string;

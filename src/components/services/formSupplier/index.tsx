@@ -1,4 +1,4 @@
-import { AutoComplete, Space, Spin, Table, Typography } from "antd";
+import { AutoComplete, Button, Space, Spin, Table, Typography } from "antd";
 import "./styles.css";
 
 import {
@@ -16,6 +16,7 @@ import {
   ProFormText,
   ProFormTextArea,
   ProFormTimePicker,
+  ProFormUploadButton,
   StepsForm,
 } from "@ant-design/pro-components";
 import { ContragentContactTableData, FromSupplierComponentProps } from "types";
@@ -71,6 +72,9 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
 
   const { data: taxSystemsResponse, isFetching: loadingTaxSystems } =
     formSupplierApi.endpoints.getTaxSystems.useQuery();
+
+  const { data: filesResponse, isFetching: loadingFiles } =
+    formSupplierApi.endpoints.getFiles.useQuery();
 
   const [
     infoByNamePerformFetch,
@@ -246,7 +250,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
           loadingTempModes ||
           loadingTaxSystems ||
           loadingCities ||
-          loadingAreas
+          loadingAreas ||
+          loadingFiles
         }
       >
         <StepsForm
@@ -265,11 +270,22 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
             },
           }}
         >
-
-        <StepsForm.StepForm
-          name="step2"
-          title={"Прикрепление файлов"}
-        ></StepsForm.StepForm>
+          <StepsForm.StepForm name="step2" title={"Прикрепление файлов"}>
+            <Text>Добавить файлы:</Text>
+            {filesResponse?.data.map((f) => (
+              <ProFormUploadButton
+                key={f.code}
+                title="Загрузить"
+                label={f.title}
+                name={f.code}
+                max={1}
+                fieldProps={{customRequest: props.uploadFile, onRemove:props.deleteFile} }
+                
+                // action={'upload.do'}
+                rules={[{ required: f.required }]}
+              />
+            ))}
+          </StepsForm.StepForm>
           <StepsForm.StepForm
             name="step1"
             title="ОБЩИЕ СВЕДЕНИЯ ПО КОММЕРЧЕСКОМУ ПРЕДЛОЖЕНИЮ"
@@ -987,10 +1003,14 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     colProps={{ flex: "auto" }}
                     name="segment"
                     rules={[{ required: true }]}
-                    options={waresGroupsResponse?.data ? waresGroupsResponse?.data.map((w) => ({
-                      value: w.groupId,
-                      label: w.groupName,
-                    })) : []}
+                    options={
+                      waresGroupsResponse?.data
+                        ? waresGroupsResponse?.data.map((w) => ({
+                            value: w.groupId,
+                            label: w.groupName,
+                          }))
+                        : []
+                    }
                     params={undefined}
                     debounceTime={undefined}
                     request={undefined}

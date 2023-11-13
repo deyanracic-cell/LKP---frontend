@@ -86,3 +86,15 @@ export interface IValueLabel {
     value: any;
     label: any;
   }
+
+  export type UploadCustomRequestType = {
+    onProgress: (event: { percent: number }) => void;
+    onError: (event: Error, body?: Object) => void;
+    onSuccess: (body: Object) => void;
+    data: object;
+    filename: string;
+    file: any;
+    withCredentials: boolean;
+    action: string;
+    headers: object;
+  };

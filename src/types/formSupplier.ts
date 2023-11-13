@@ -1,4 +1,7 @@
-import { IUser } from "types";
+import { IUser, UploadCustomRequestType } from "types";
+import type {  UploadRequestOption} from 'rc-upload/lib/interface';
+import { UploadFile } from "antd/lib";
+
 
 export interface FromSupplierComponentProps {
   submitRegistration(values: any): Promise<boolean | void>;
@@ -6,6 +9,8 @@ export interface FromSupplierComponentProps {
   formMapRef: React.MutableRefObject<React.MutableRefObject<any>[]>;
   loading: boolean;
   setLoading(loading: boolean): any;
+  uploadFile(options:UploadRequestOption<any>): void
+  deleteFile(file: UploadFile<File>): Promise<boolean | void>
 }
 
 

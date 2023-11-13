@@ -43,3 +43,26 @@ export interface ITaxSystemData extends IValueLabel {
 export interface ITaxSystemsResponse extends ICommonResponse {
   data: ITaxSystemData[];
 }
+
+export interface IFileData {
+  code: string
+  title: string
+  titleTemplate: string
+  linkTemplate: string
+  required: boolean
+}
+
+export interface IFilesSystemsResponse extends ICommonResponse {
+  data: IFileData[];
+}
+export interface IFilePostRequest {
+  formData: FormData
+}
+
+export interface IFilePostData {
+  path: string
+}
+
+export interface IFilePostResponse extends ICommonResponse {
+  data: IFilePostData
+}

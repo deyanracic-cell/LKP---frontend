@@ -22,11 +22,15 @@ export const baseQueryWithoutAuth = fetchBaseQuery({
 
 export const baseQuery = fetchBaseQuery({
   baseUrl: `${BASE_URL}${API_VERSION}`,
-  prepareHeaders: (headers, { getState }) => {
-    // const t = (getState() as IRootState)
-    // const token = (getState() as IRootState).auth.accessToken;
+  prepareHeaders: (headers, { getState, endpoint  }) => {
     const token = lsAccessToken();
-    headers.set("Content-Type", "application/json");
+
+    const UPLOAD_ENDPOINTS = ['postFile', 'delFile'];
+
+    if (!UPLOAD_ENDPOINTS.includes(endpoint)) {
+      headers.set('content-type', 'application/json');
+    }
+    // headers.set("Content-Type", "application/json");
     headers.set("Allowed-Origins", "*");
     if (token) {
       headers.set("authorization", `JWT ${token}`);
