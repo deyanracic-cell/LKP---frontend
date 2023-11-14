@@ -9,7 +9,7 @@ export interface FromSupplierComponentProps {
   formMapRef: React.MutableRefObject<React.MutableRefObject<any>[]>;
   loading: boolean;
   setLoading(loading: boolean): any;
-  uploadFile(options:UploadRequestOption<any>): void
+  uploadFile(options:UploadRequestOption<any>, codeFile: string): void
   deleteFile(file: UploadFile<File>): Promise<boolean | void>
 }
 

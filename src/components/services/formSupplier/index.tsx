@@ -26,6 +26,7 @@ import { ColumnGroupType, ColumnType } from "antd/es/table";
 import { commonApi } from "api/common/api";
 import { getWaresGroupUniqueData } from "api/common/util";
 import { MaskedInput } from "antd-mask-input";
+import type { UploadRequestOption } from "rc-upload/lib/interface";
 
 const { Text, Link } = Typography;
 
@@ -277,11 +278,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                 key={f.code}
                 title="Загрузить"
                 label={f.title}
-                name={f.code}
+                name={["file", f.code]}
                 max={1}
-                fieldProps={{customRequest: props.uploadFile, onRemove:props.deleteFile} }
-                
-                // action={'upload.do'}
+                fieldProps={{
+                  customRequest: (options: UploadRequestOption<any>) =>
+                    props.uploadFile(options, f.code),
+                  onRemove: props.deleteFile,
+                }}
                 rules={[{ required: f.required }]}
               />
             ))}

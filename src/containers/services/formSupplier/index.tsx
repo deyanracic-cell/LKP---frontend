@@ -11,14 +11,8 @@ import { UploadCustomRequestType } from "types";
 import { UploadFile } from "antd/lib";
 
 export const FromSupplierContainer: React.FC = () => {
-  // const user = useSelector(
-  //     (state: IRootState) => state.user
-  // )
-  // const userState = useSelector(selectUserState, shallowEqual);
   const [loading, setLoading] = useState(false);
-  const userUuid = useSelector((state: IRootState) => state.user.uuid);
-
-  // const navigate = useNavigate();
+  const userState = useSelector((state: IRootState) => state.user);
 
   const formMapRef = useRef<
     React.MutableRefObject<ProFormInstance<any> | undefined>[]
@@ -29,11 +23,14 @@ export const FromSupplierContainer: React.FC = () => {
 
   const [fileDelPerformFetch] = formSupplierApi.endpoints.delFile.useMutation();
 
-  const uploadFile = async (options: any) => {
+  const uploadFile = async (options: any, codeFile: string) => {
     const { file, onSuccess, onError } = options;
     var formData = new FormData();
     formData.append("file", file);
-    if (userUuid) formData.append("userUuid", userUuid);
+    formData.append("codeFile", codeFile);
+    formData.append("formId", 'Идентификатор анкеты');
+    formData.append("supplierId", userState.currentSupplier.id);
+    if (userState.login) formData.append("userId", userState.login);
     setLoading(true);
     try {
       const response = await filePostPerformFetch({
@@ -41,9 +38,10 @@ export const FromSupplierContainer: React.FC = () => {
       }).unwrap();
       openNotification("success", "Готово", "Файл загружен");
       const data = {
-        path: response.data.path,
+        path: response.data.pathAbs,
         status: "done",
         name: file.name,
+        modelId: response.data.id
       };
       onSuccess(data, file);
     } catch {
@@ -54,14 +52,11 @@ export const FromSupplierContainer: React.FC = () => {
   };
 
   const deleteFile = async (file: UploadFile<File>) => {
-    var formData = new FormData();
-    if (file.originFileObj) formData.append("file", file.originFileObj);
-    if (userUuid) formData.append("userUuid", userUuid);
     setLoading(true);
     try {
-      await fileDelPerformFetch({
-        formData: formData,
-      }).unwrap();
+      //@ts-ignore
+      var id = file.response.modelId
+      await fileDelPerformFetch(id).unwrap();
       openNotification("success", "Готово", "Файл удален");
       return Promise.resolve(true);
     } catch {

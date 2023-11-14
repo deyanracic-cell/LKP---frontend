@@ -25,7 +25,7 @@ export const baseQuery = fetchBaseQuery({
   prepareHeaders: (headers, { getState, endpoint  }) => {
     const token = lsAccessToken();
 
-    const UPLOAD_ENDPOINTS = ['postFile', 'delFile'];
+    const UPLOAD_ENDPOINTS = ['postFile'];
 
     if (!UPLOAD_ENDPOINTS.includes(endpoint)) {
       headers.set('content-type', 'application/json');

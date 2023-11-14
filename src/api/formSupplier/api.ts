@@ -68,12 +68,12 @@ export const formSupplierApi = apiSlice.injectEndpoints({
         };
       },
     }),
-    delFile: builder.mutation<ICommonResponse, IFilePostRequest>({
-      query: (params) => {
+    delFile: builder.mutation<ICommonResponse, string>({
+      query: (id) => {
         return {
-          url: `/form_supplier/files`,
+          url: `/form_supplier/files/${id}`,
           method: "DELETE",
-          body: params.formData,
+          // body: params.formData,
         };
       },
     }),

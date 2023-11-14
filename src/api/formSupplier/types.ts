@@ -60,7 +60,10 @@ export interface IFilePostRequest {
 }
 
 export interface IFilePostData {
-  path: string
+  id: string
+  pathAbs: string
+  pathReal: string
+  pathUser: string
 }
 
 export interface IFilePostResponse extends ICommonResponse {
