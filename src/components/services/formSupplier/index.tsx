@@ -1,10 +1,9 @@
-import { AutoComplete, Button, Space, Spin, Table, Typography } from "antd";
+import { AutoComplete, Space, Spin, Typography } from "antd";
 import "./styles.css";
 
 import {
   PageHeader,
   ProCard,
-  ProForm,
   ProFormCheckbox,
   ProFormDatePicker,
   ProFormDateRangePicker,
@@ -14,19 +13,18 @@ import {
   ProFormList,
   ProFormSelect,
   ProFormText,
-  ProFormTextArea,
   ProFormTimePicker,
-  ProFormUploadButton,
   StepsForm,
 } from "@ant-design/pro-components";
-import { ContragentContactTableData, FromSupplierComponentProps } from "types";
+import {
+  DateFormat,
+  FromSupplierComponentProps,
+} from "types";
 import React, { Key } from "react";
 import { formSupplierApi } from "api/formSupplier/api";
-import { ColumnGroupType, ColumnType } from "antd/es/table";
 import { commonApi } from "api/common/api";
 import { getWaresGroupUniqueData } from "api/common/util";
 import { MaskedInput } from "antd-mask-input";
-import type { UploadRequestOption } from "rc-upload/lib/interface";
 
 const { Text, Link } = Typography;
 
@@ -77,6 +75,9 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
   const { data: filesResponse, isFetching: loadingFiles } =
     formSupplierApi.endpoints.getFiles.useQuery();
 
+    const { data: contactListResponse, isFetching: loadingContactList } =
+      formSupplierApi.endpoints.getContacts.useQuery();
+
   const [
     infoByNamePerformFetch,
     { data: infoByName, isFetching: loadingInfoByName },
@@ -84,137 +85,15 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
 
   const YesNoValues = [
     {
-      value: 1,
+      value: true,
       label: "Да",
     },
     {
-      value: 0,
+      value: false,
       label: "Нет",
     },
   ];
-
-  const contactList: ContragentContactTableData[] = [
-    {
-      post: "Руководитель",
-      required: true,
-      inputNameJob: "contactinfo11",
-      inputNameFio: "contactinfo12",
-      inputNamePhone: "contactinfo13",
-      inputNameEmail: "contactinfo14",
-    },
-    {
-      post: "Главный бухгалтер",
-      required: true,
-      inputNameJob: "contactinfo21",
-      inputNameFio: "contactinfo22",
-      inputNamePhone: "contactinfo23",
-      inputNameEmail: "contactinfo24",
-    },
-    {
-      post: "Начальник отдела продаж",
-      required: false,
-      inputNameJob: "contactinfo31",
-      inputNameFio: "contactinfo32",
-      inputNamePhone: "contactinfo33",
-      inputNameEmail: "contactinfo34",
-    },
-    {
-      post: "Коммерческий директор",
-      required: false,
-      inputNameJob: "contactinfo41",
-      inputNameFio: "contactinfo42",
-      inputNamePhone: "contactinfo43",
-      inputNameEmail: "contactinfo44",
-    },
-    {
-      post: "Бухгалтер по сверкам",
-      required: false,
-      inputNameJob: "contactinfo51",
-      inputNameFio: "contactinfo52",
-      inputNamePhone: "contactinfo53",
-      inputNameEmail: "contactinfo54",
-    },
-    {
-      post: "Менеджер по развитию ключевых клиентов",
-      required: false,
-      inputNameJob: "contactinfo61",
-      inputNameFio: "contactinfo62",
-      inputNamePhone: "contactinfo63",
-      inputNameEmail: "contactinfo64",
-    },
-  ];
-  const columns: (
-    | ColumnGroupType<ContragentContactTableData>
-    | ColumnType<ContragentContactTableData>
-  )[] = [
-    {
-      title: "Роль",
-      dataIndex: "post",
-      align: "left",
-    },
-    {
-      title: "Должность",
-      dataIndex: "inputNameJob",
-      align: "left",
-      render: (name: string, record: ContragentContactTableData) => {
-        return (
-          <ProFormText
-            name={name}
-            noStyle
-            rules={[{ required: record.required }]}
-          />
-        );
-      },
-    },
-    {
-      title: "ФИО",
-      dataIndex: "inputNameFio",
-      align: "left",
-      render: (name: string, record: ContragentContactTableData) => {
-        return (
-          <ProFormText
-            name={name}
-            noStyle
-            rules={[{ required: record.required }]}
-          />
-        );
-      },
-    },
-    {
-      title: "Телефон",
-      dataIndex: "inputNamePhone",
-      align: "left",
-      render: (name: string, record: ContragentContactTableData) => {
-        return (
-          <ProFormText
-            name={name}
-            noStyle
-            rules={[{ required: record.required }]}
-          />
-        );
-      },
-    },
-    {
-      title: "Эл.адрес",
-      dataIndex: "inputNameEmail",
-      align: "left",
-      render: (name: string, record: ContragentContactTableData) => {
-        return (
-          <ProFormText
-            name={name}
-            noStyle
-            rules={[
-              { required: record.required },
-              {
-                type: "email",
-                message: "Пожалуйста, ведите корректный E-mail!",
-              },
-            ]}
-          />
-        );
-      },
-    },
-  ];
+  const requiredUser = true;
 
   const renameButton = (key: Key | null, name: string) => {
     switch (key) {
@@ -227,6 +106,16 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
       default:
         return name;
     }
+  };
+  
+
+  const validatorEmployee = (getFieldValue: (name: any) => any, index: number, value: any) => {
+    const code = getFieldValue(["employees",index,"code"]);
+    const required = contactListResponse?.data.find((u)=>u.id===code)?.required
+    if (!value && required) {
+      return Promise.reject();
+    }
+      return Promise.resolve();
   };
 
   return (
@@ -252,7 +141,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
           loadingTaxSystems ||
           loadingCities ||
           loadingAreas ||
-          loadingFiles
+          loadingFiles ||
+          loadingContactList
         }
       >
         <StepsForm
@@ -271,24 +161,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
             },
           }}
         >
-          <StepsForm.StepForm name="step2" title={"Прикрепление файлов"}>
-            <Text>Добавить файлы:</Text>
-            {filesResponse?.data.map((f) => (
-              <ProFormUploadButton
-                key={f.code}
-                title="Загрузить"
-                label={f.title}
-                name={["file", f.code]}
-                max={1}
-                fieldProps={{
-                  customRequest: (options: UploadRequestOption<any>) =>
-                    props.uploadFile(options, f.code),
-                  onRemove: props.deleteFile,
-                }}
-                rules={[{ required: f.required }]}
-              />
-            ))}
-          </StepsForm.StepForm>
           <StepsForm.StepForm
             name="step1"
             title="ОБЩИЕ СВЕДЕНИЯ ПО КОММЕРЧЕСКОМУ ПРЕДЛОЖЕНИЮ"
@@ -302,16 +174,17 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
               schemeTable: [{}],
               contactOfProviderTable: [{}],
               filialTable: [{}],
+              // employees: contactListResponse?.data.map((u) => ({ post: u.value, code: u.id })),
             }}
             // size="small"
           >
             <ProFormItem
               name="fullName"
-              label="Полное наименование Контрагента"
+              label="Полное наименование"
               style={{ width: "100%" }}
               rules={[
                 {
-                  required: true,
+                  required: requiredUser,
                 },
               ]}
             >
@@ -336,21 +209,20 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     contactinfo11: data?.management.post,
                     boss1: data?.management.post,
                   });
-                  console.log();
                 }}
                 onSearch={(text) => infoByNamePerformFetch(text)}
               />
             </ProFormItem>
             <ProFormText
-              label="Сокращенное наименование Контрагента"
+              label="Сокращенное наименование"
               placeholder={"Название, организационно-правовая форма"}
               name={"shortName"}
-              rules={[{ required: true }]}
+              rules={[{ required: requiredUser }]}
             />
             <ProFormSelect
-              label="Вид Контрагента"
+              label="Вид поставщика"
               name={"type"}
-              rules={[{ required: true }]}
+              rules={[{ required: requiredUser }]}
               options={
                 OrganizationTypesResponse?.data
                   ? OrganizationTypesResponse.data
@@ -362,43 +234,43 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
               valueEnum={undefined}
             />
             <ProFormText
-              label="Наименование холдинга (если Контрагент входит в холдинг)"
+              label="Наименование холдинга (если поставщик входит в холдинг)"
               name={"holdingName"}
-              rules={[{ required: true }]}
+              rules={[{ required: requiredUser }]}
             />
             <ProFormText
               label="Предыдущее название поставщика (в случае смены юридического лица поставщика)"
-              name={"kontragentPreviousName"}
-              rules={[{ required: true }]}
+              name={"previousName"}
+              rules={[{ required: requiredUser }]}
             />
             <ProFormText
               label="ИНН"
               colProps={{ md: 18, xl: 12 }}
               name={"inn"}
-              rules={[{ required: true }]}
+              rules={[{ required: requiredUser }]}
             />
             <ProFormText
               label="КПП"
               colProps={{ md: 18, xl: 12 }}
               name={"kpp"}
-              rules={[{ required: true, max: 9 }]}
+              rules={[{ required: requiredUser, max: 9 }]}
             />
             <ProFormText
               label="ОГРН"
               colProps={{ md: 18, xl: 12 }}
               name={"ogrn"}
-              rules={[{ required: true, max: 15 }]}
+              rules={[{ required: requiredUser, max: 15 }]}
             />
             <ProFormText
               label="ОКПО"
               colProps={{ md: 18, xl: 12 }}
               name={"okpo"}
-              rules={[{ required: true, max: 10 }]}
+              rules={[{ required: requiredUser, max: 10 }]}
             />
             <ProFormSelect
               label="Плательщик НДС"
               name={"nds"}
-              rules={[{ required: true }]}
+              rules={[{ required: requiredUser }]}
               colProps={{ md: 12, xl: 6 }}
               options={YesNoValues}
               params={undefined}
@@ -411,11 +283,12 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                 return (
                   <ProFormSelect
                     label="Система налогообложения"
-                    name={"taxway"}
+                    name={"taxWay"}
                     colProps={{ md: 12, xl: 8 }}
-                    rules={[{ required: true }]}
+                    rules={[{ required: requiredUser }]}
                     options={taxSystemsResponse?.data.filter(
-                      (t) => Number(t.payerVAT) === nds
+                      (t) => t.payerVAT === nds
+                      // (t) => Number(t.payerVAT) === nds
                     )}
                     params={undefined}
                     debounceTime={undefined}
@@ -428,7 +301,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
             <ProFormDatePicker
               name="companyCreatedDate"
               fieldProps={{
-                format: "DD.MM.YY",
+                format: DateFormat.toStringDDDot,
               }}
               label="Дата создания компании (холдинга)"
             />
@@ -438,7 +311,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
               placeholder={
                 "Индекс, город, улица, дом, корпус или строение, номер офиса или квартиры"
               }
-              rules={[{ required: true }]}
+              rules={[{ required: requiredUser }]}
             />
             <ProFormText
               label="Фактическое местонахождение офиса"
@@ -446,7 +319,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
               placeholder={
                 "Индекс, город, улица, дом, корпус или строение, номер офиса или квартиры"
               }
-              rules={[{ required: true }]}
+              rules={[{ required: requiredUser }]}
             />
             <ProFormText
               label="Почтовый адрес"
@@ -454,12 +327,12 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
               placeholder={
                 "Индекс, город, улица, дом, корпус или строение, номер офиса или квартиры"
               }
-              rules={[{ required: true }]}
+              rules={[{ required: requiredUser }]}
             />
             <ProFormText
               label="Сайт компании"
               name={"site"}
-              rules={[{ required: true }]}
+              rules={[{ required: requiredUser }]}
             />
 
             <ProCard
@@ -473,59 +346,53 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
               <ProFormGroup>
                 <ProFormText
                   label="Основной расчетный счет"
-                  name={"bankReq1"}
+                  name={"mainCurrentAccount"}
                   colProps={{ md: 12, xl: 6 }}
-                  rules={[{ required: true, max: 20 }]}
+                  rules={[{ required: requiredUser, max: 20 }]}
                 />
                 <ProFormText
                   label="В"
-                  name={"bankReq2"}
+                  name={"bank"}
                   colProps={{ md: 12, xl: 6 }}
-                  rules={[{ required: true }]}
+                  rules={[{ required: requiredUser }]}
                 />
                 <ProFormText
                   label="Корреспондентский счет"
-                  name={"bankReq3"}
+                  name={"correspondentAccount"}
                   colProps={{ md: 12, xl: 6 }}
-                  rules={[{ required: true, max: 20 }]}
+                  rules={[{ required: requiredUser, max: 20 }]}
                 />
                 <ProFormText
                   label="БИК"
-                  name={"bankReq4"}
+                  name={"bik"}
                   colProps={{ md: 12, xl: 6 }}
-                  rules={[{ required: true, max: 9 }]}
+                  rules={[{ required: requiredUser, max: 9 }]}
                 />
               </ProFormGroup>
               <ProFormGroup>
                 <ProFormText
                   label="Дополнительный расчетный счет"
                   colProps={{ md: 12, xl: 8 }}
-                  name={"bankReq5"}
-                  rules={[{ required: true, max: 20 }]}
+                  name={"additionalCurrentAccount"}
+                  rules={[{ required: requiredUser, max: 20 }]}
                 />
                 <ProFormText
                   label="В"
                   colProps={{ md: 12, xl: 8 }}
-                  name={"bankReq6"}
-                  rules={[{ required: true }]}
+                  name={"additionalBank"}
+                  rules={[{ required: requiredUser }]}
                 />
                 <ProFormText
                   label="Дополнительный БИК"
                   colProps={{ md: 12, xl: 8 }}
-                  name={"bankReq7"}
-                  rules={[{ required: true, max: 9 }]}
+                  name={"additionalBik"}
+                  rules={[{ required: requiredUser, max: 9 }]}
                 />
               </ProFormGroup>
-
-              <ProFormText
-                label="Сайт"
-                name={"site"}
-                rules={[{ required: true }]}
-              />
             </ProCard>
 
             <ProCard
-              title="РУКОВОДИТЕЛЬ Контрагента"
+              title="Руководители организации"
               bordered
               headerBordered
               style={{
@@ -536,26 +403,26 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                 <ProFormText
                   label="Должность"
                   colProps={{ md: 10, xl: 6 }}
-                  name={"boss1"}
-                  rules={[{ required: true }]}
+                  name={"positionManager"}
+                  rules={[{ required: requiredUser }]}
                 />
                 <ProFormText
                   label="ФИО (полностью)"
                   colProps={{ md: 13, xl: 9 }}
-                  name={"boss2"}
-                  rules={[{ required: true }]}
+                  name={"fioManager"}
+                  rules={[{ required: requiredUser }]}
                 />
                 <ProFormText
                   label="Действует на основании"
                   colProps={{ md: 13, xl: 9 }}
-                  name={"boss3"}
-                  rules={[{ required: true }]}
+                  name={"documentManager"}
+                  rules={[{ required: requiredUser }]}
                 />
               </ProFormGroup>
               <ProFormText
                 label="ФИО Главного бухгалтера (полностью)"
-                name={"boss4"}
-                rules={[{ required: true }]}
+                name={"fioChiefAccountant"}
+                rules={[{ required: requiredUser }]}
               />
               <Text italic type="secondary">
                 Лицо уполномоченное на подписание договоров (заполняется в
@@ -566,35 +433,99 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                 <ProFormText
                   label="Должность"
                   colProps={{ md: 9, xl: 6 }}
-                  name={"boss5"}
+                  name={"positionViceManager"}
                 />
                 <ProFormText
                   label="ФИО (полностью)"
                   colProps={{ md: 11, xl: 8 }}
-                  name={"boss6"}
+                  name={"fioViceManager"}
                 />
                 <ProFormText
                   label="Действует на основании"
                   colProps={{ md: 9, xl: 6 }}
-                  name={"boss7"}
+                  name={"documentViceManager"}
                 />
                 <ProFormDatePicker
                   name="dateBeginDover"
                   colProps={{ md: 7, xl: 4 }}
                   fieldProps={{
-                    format: "DD.MM.YY",
+                    format: DateFormat.toStringDDDot,
                   }}
                   label="от"
                 />
               </ProFormGroup>
-
-              <Table
-                columns={columns}
-                dataSource={contactList}
-                bordered
-                size={"small"}
-                pagination={false}
-              />
+              <ProFormList
+                name={"employees"}
+                creatorButtonProps={false}
+                deleteIconProps={false}
+                copyIconProps={false}
+              >
+                {(f, index) => {
+                  return (
+                    <ProFormGroup size={"small"}>
+                      <ProFormText name={"code"} hidden />
+                      <ProFormText
+                        label="Роль"
+                        colProps={{ md: 3 }}
+                        name={"post"}
+                        readonly
+                      />
+                      <ProFormText
+                        label="Должность"
+                        colProps={{ flex: "auto" }}
+                        name={"job"}
+                        rules={[
+                          ({ getFieldValue }) => ({
+                            validator(_, value) {
+                              return validatorEmployee(getFieldValue,index, value)
+                            },
+                          }),
+                        ]}
+                      />
+                      <ProFormText
+                        label="ФИО"
+                        colProps={{ flex: "auto" }}
+                        name={"fio"}
+                        rules={[
+                          ({ getFieldValue }) => ({
+                            validator(_, value) {
+                              return validatorEmployee(getFieldValue,index, value)
+                            },
+                          }),
+                        ]}
+                      />
+                      <ProFormText
+                        label="Телефон"
+                        colProps={{ flex: "auto" }}
+                        name={"phone"}
+                        rules={[
+                          ({ getFieldValue }) => ({
+                            validator(_, value) {
+                              return validatorEmployee(getFieldValue,index, value)
+                            },
+                          }),
+                        ]}
+                      />
+                      <ProFormText
+                        label="Эл.адрес"
+                        colProps={{ flex: "auto" }}
+                        name={"email"}
+                        rules={[
+                          ({ getFieldValue }) => ({
+                            validator(_, value) {
+                              return validatorEmployee(getFieldValue,index, value)
+                            },
+                          }),
+                          {
+                            type: "email",
+                            message: "Пожалуйста, ведите корректный E-mail!",
+                          },
+                        ]}
+                      />
+                    </ProFormGroup>
+                  );
+                }}
+              </ProFormList>
             </ProCard>
 
             <ProCard
@@ -608,7 +539,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
               <ProFormSelect
                 label="Наличие алкогольной лицензии"
                 name="alcoIs"
-                rules={[{ required: true }]}
+                rules={[{ required: requiredUser }]}
                 colProps={{ md: 12, xl: 8 }}
                 options={YesNoValues}
                 params={undefined}
@@ -623,34 +554,34 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       <ProFormGroup>
                         <ProFormText
                           label="Серия"
-                          name={"alco1"}
+                          name={"alcoLicensingSeries"}
                           colProps={{ md: 12, xl: 8 }}
-                          rules={[{ required: true, max: 8 }]}
+                          rules={[{ required: requiredUser, max: 8 }]}
                         />
 
                         <ProFormText
                           label="Номер"
-                          name={"alco2"}
+                          name={"alcoLicensingNumber"}
                           colProps={{ md: 12, xl: 8 }}
-                          rules={[{ required: true, max: 12 }]}
+                          rules={[{ required: requiredUser, max: 12 }]}
                         />
                       </ProFormGroup>
 
                       <ProFormGroup>
                         <ProFormText
                           label="Лицензионный орган"
-                          name={"alco3"}
+                          name={"alcoLicensingAuth"}
                           colProps={{ md: 18, xl: 12 }}
-                          rules={[{ required: true }]}
+                          rules={[{ required: requiredUser }]}
                         />
                         <ProFormDateRangePicker
                           fieldProps={{
-                            format: "DD.MM.YY",
+                            format: DateFormat.toStringDDDot,
                           }}
                           name="alcoDateRange"
                           label="Период действия"
                           colProps={{ md: 18, xl: 12 }}
-                          rules={[{ required: true }]}
+                          rules={[{ required: requiredUser }]}
                         />
                       </ProFormGroup>
                       <Text italic type="secondary">
@@ -676,21 +607,21 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                               "Индекс, город, улица, дом, корпус или строение, номер офиса или квартиры"
                             }
                             name={"adr"}
-                            rules={[{ required: true }]}
+                            rules={[{ required: requiredUser }]}
                           />
                           <ProFormText
                             label={"КПП ОП"}
                             colProps={{ md: 10, xl: 6 }}
                             placeholder={"_ _ _ _ _ _ _ _ _ (9 цифр)"}
                             name={"kpp"}
-                            rules={[{ required: true, max: 9 }]}
+                            rules={[{ required: requiredUser, max: 9 }]}
                           />
                           <ProFormText
                             label={"Площадь"}
                             colProps={{ md: 10, xl: 6 }}
                             placeholder={"Например, 10,1 кв.м."}
                             name={"square"}
-                            rules={[{ required: true }]}
+                            rules={[{ required: requiredUser }]}
                           />
                         </ProFormGroup>
                       </ProFormList>
@@ -725,7 +656,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     label="Направление"
                     colProps={{ flex: "auto" }}
                     name={"waresFood"}
-                    rules={[{ required: true }]}
+                    rules={[{ required: requiredUser }]}
                     options={waresGroupsResponse?.waresType}
                     params={undefined}
                     debounceTime={undefined}
@@ -738,7 +669,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                         label="Группа"
                         colProps={{ flex: "auto" }}
                         name={"groupType"}
-                        rules={[{ required: true }]}
+                        rules={[{ required: requiredUser }]}
                         options={getWaresGroupUniqueData(
                           waresGroupsResponse?.data.filter(
                             (d) => d.waresType === depValues.waresFood
@@ -769,7 +700,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                             value: d.groupId,
                             label: d.groupName,
                           }))}
-                        rules={[{ required: true }]}
+                        rules={[{ required: requiredUser }]}
                         params={undefined}
                         debounceTime={undefined}
                         request={undefined}
@@ -787,7 +718,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     label="Статус в отношении категории или ТМ"
                     colProps={{ flex: "auto" }}
                     name={"status"}
-                    rules={[{ required: true }]}
+                    rules={[{ required: requiredUser }]}
                     options={
                       organizationStatusTMResponse?.data
                         ? organizationStatusTMResponse?.data
@@ -819,9 +750,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                   <ProFormText
                     label={
                       <Space>
-                        GUID (хозяйствующего субъекта, а не площадки)
-                        контрагента в базе Меркурий (обязателен для некоторых
-                        групп товаров)
+                        GUID (хозяйствующего субъекта, а не площадки) поставщика
+                        в базе Меркурий (обязателен для некоторых групп товаров)
                         <Link
                           href={"https://cerberus.vetrf.ru/cerberus/hs/"}
                           target="_blank"
@@ -830,8 +760,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                         </Link>
                       </Space>
                     }
-                    name={"mercuryguid"}
-                    rules={[{ required: true }]}
+                    name={"mercuryGuid"}
+                    rules={[{ required: requiredUser }]}
                   />
                 ) : (
                   <></>
@@ -842,7 +772,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
             <ProFormSelect
               label="Возможность производства товаров под Собственной торговой маркой (СТМ)"
               colProps={{ md: 18, xl: 12 }}
-              rules={[{ required: true }]}
+              name={"stm"}
+              rules={[{ required: requiredUser }]}
               options={YesNoValues}
               params={undefined}
               debounceTime={undefined}
@@ -853,8 +784,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
             <ProFormSelect
               label="Вид коммерческого предложения * (Статус договора)"
               colProps={{ md: 18, xl: 12 }}
-              name={"kompred_type"}
-              rules={[{ required: true }]}
+              name={"commercialOffer"}
+              rules={[{ required: requiredUser }]}
               options={
                 commercialOfferTypesResponse?.data
                   ? commercialOfferTypesResponse?.data
@@ -869,7 +800,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
             <ProFormSelect
               label="Возможность электронного обмена документами в системе EDI"
               name="edi"
-              rules={[{ required: true }]}
+              rules={[{ required: requiredUser }]}
               options={YesNoValues}
               params={undefined}
               debounceTime={undefined}
@@ -879,8 +810,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
 
             <ProFormSelect
               label="Наличие возможности печати маркировочных ярлыков с указанием штрих-кодов"
-              name="barcode_possibility"
-              rules={[{ required: true }]}
+              name="barcodePossibility"
+              rules={[{ required: requiredUser }]}
               options={YesNoValues}
               params={undefined}
               debounceTime={undefined}
@@ -911,8 +842,14 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     label="Куда"
                     colProps={{ flex: "auto" }}
                     name="where"
-                    rules={[{ required: true }]}
-                    options={citiesResponse?.data ? citiesResponse?.data : []}
+                    rules={[{ required: requiredUser }]}
+                    options={
+                      citiesResponse?.data
+                        ? citiesResponse?.data
+                            .map((c) => ({ value: c.id, label: c.value }))
+                            .sort((a, b) => a.label.localeCompare(b.label))
+                        : []
+                    }
                     params={undefined}
                     debounceTime={undefined}
                     request={undefined}
@@ -923,7 +860,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     label="Способ отправки грузов"
                     colProps={{ flex: "auto" }}
                     name="way"
-                    rules={[{ required: true }]}
+                    rules={[{ required: requiredUser }]}
                     options={
                       methodSendingResponse?.data
                         ? methodSendingResponse?.data
@@ -939,7 +876,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     label="Условия отправки грузов"
                     colProps={{ flex: "auto" }}
                     name="cond"
-                    rules={[{ required: true }]}
+                    rules={[{ required: requiredUser }]}
                     options={
                       conditionsSendingResponse?.data
                         ? conditionsSendingResponse?.data
@@ -955,7 +892,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     colProps={{ flex: "auto" }}
                     name={"min"}
                     placeholder={"Напр. 1 коробка и т.д."}
-                    // rules={[{ required: true }]}
+                    // rules={[{ required: requiredUser }]}
                   />
                   <ProFormText
                     label={"% трансп. затрат от суммы отгрузки"}
@@ -964,20 +901,20 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     placeholder={
                       "если доставка за свой счет указать % собств.затрат)"
                     }
-                    // rules={[{ required: true }]}
+                    // rules={[{ required: requiredUser }]}
                   />
                   <ProFormText
                     label={"Срок транспортировки груза, дней"}
                     colProps={{ flex: "auto" }}
                     name={"days"}
-                    rules={[{ required: true }]}
+                    rules={[{ required: requiredUser }]}
                   />
                 </ProFormGroup>
               </ProFormList>
             </ProCard>
 
             <ProCard
-              title="Контактные данные Поставщика для размещения заказов"
+              title="Контактные данные для размещения заказов"
               bordered
               headerBordered
               style={{
@@ -999,13 +936,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     label={"Производитель"}
                     colProps={{ flex: "auto" }}
                     name={"producer"}
-                    rules={[{ required: true }]}
+                    rules={[{ required: requiredUser }]}
                   />
                   <ProFormSelect
                     label="Сегменты"
                     colProps={{ flex: "auto" }}
                     name="segment"
-                    rules={[{ required: true }]}
+                    rules={[{ required: requiredUser }]}
                     options={
                       waresGroupsResponse?.data
                         ? waresGroupsResponse?.data.map((w) => ({
@@ -1024,8 +961,14 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     label="Города"
                     colProps={{ flex: "auto" }}
                     name="city"
-                    rules={[{ required: true }]}
-                    options={citiesResponse?.data ? citiesResponse?.data : []}
+                    rules={[{ required: requiredUser }]}
+                    options={
+                      citiesResponse?.data
+                        ? citiesResponse?.data
+                            .map((c) => ({ value: c.id, label: c.value }))
+                            .sort((a, b) => a.label.localeCompare(b.label))
+                        : []
+                    }
                     params={undefined}
                     debounceTime={undefined}
                     request={undefined}
@@ -1035,14 +978,14 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     label={"ФИО, должность"}
                     colProps={{ flex: "auto" }}
                     name={"fio"}
-                    rules={[{ required: true }]}
+                    rules={[{ required: requiredUser }]}
                   />
                   <ProFormText
                     label="Эл.адрес"
                     colProps={{ flex: "auto" }}
                     name={"email"}
                     rules={[
-                      { required: true },
+                      { required: requiredUser },
                       {
                         type: "email",
                       },
@@ -1053,7 +996,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     label={"Телефон"}
                     rules={[
                       {
-                        required: true,
+                        required: requiredUser,
                         pattern: new RegExp(
                           "^\\+7 \\d{3} \\d{3} \\d{2} \\d{2}$"
                         ),
@@ -1076,10 +1019,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
 
             <ProFormGroup size={"small"}>
               <ProFormSelect
-                label="Бесплатная доставка Поставщика до"
+                label="Бесплатная доставка поставщика до"
                 colProps={{ md: 12, xl: 8 }}
-                name="freedelivery"
-                rules={[{ required: true }]}
+                name="freeDelivery"
+                rules={[{ required: requiredUser }]}
                 options={
                   freeDeliveryResponse?.data ? freeDeliveryResponse?.data : []
                 }
@@ -1088,17 +1031,17 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                 request={undefined}
                 valueEnum={undefined}
               />
-              <ProFormDependency name={["freedelivery"]}>
-                {({ freedelivery }) => {
+              <ProFormDependency name={["freeDelivery"]}>
+                {({ freeDelivery }) => {
                   const needCity = freeDeliveryResponse?.data.find(
-                    (d) => d.value === freedelivery
+                    (d) => d.value === freeDelivery
                   )?.needCity;
                   return needCity ? (
                     <ProFormSelect
                       label="Указать в каком городе"
                       colProps={{ flex: "auto" }}
                       name="deliveryCity"
-                      rules={[{ required: true }]}
+                      rules={[{ required: requiredUser }]}
                       options={areasResponse?.data ? areasResponse?.data : []}
                       params={undefined}
                       debounceTime={undefined}
@@ -1114,24 +1057,24 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
 
             <ProFormGroup size={"small"}>
               <ProFormSelect
-                label="Осуществляется ли Поставщиком доставка товара на поддонах? "
-                name="poddon"
+                label="Осуществляется ли поставщиком доставка товара на поддонах? "
+                name="pallet"
                 colProps={{ md: 12, xl: 8 }}
-                rules={[{ required: true }]}
+                rules={[{ required: requiredUser }]}
                 options={YesNoValues}
                 params={undefined}
                 debounceTime={undefined}
                 request={undefined}
                 valueEnum={undefined}
               />
-              <ProFormDependency name={["poddon"]}>
-                {({ poddon }) => {
-                  return poddon ? (
+              <ProFormDependency name={["pallet"]}>
+                {({ pallet }) => {
+                  return pallet ? (
                     <ProFormSelect
                       label="Являются ли поддоны возвратной тарой"
-                      name="poddonVozvrat"
+                      name="palletsReturn"
                       colProps={{ md: 12, xl: 8 }}
-                      rules={[{ required: true }]}
+                      rules={[{ required: requiredUser }]}
                       options={YesNoValues}
                       params={undefined}
                       debounceTime={undefined}
@@ -1150,7 +1093,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                 label="Рекомендуемый температурный режим для грузов"
                 colProps={{ md: 12, xl: 8 }}
                 name="temperature"
-                rules={[{ required: true }]}
+                rules={[{ required: requiredUser }]}
                 options={tempModesResponse?.data ? tempModesResponse?.data : []}
                 params={undefined}
                 debounceTime={undefined}
@@ -1164,7 +1107,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                   )?.needDetail;
                   return needDetail ? (
                     <ProFormText
-                      rules={[{ required: true }]}
+                      rules={[{ required: requiredUser }]}
                       colProps={{ flex: "auto" }}
                       label={"Укажите режим хранения и для каких видов товаров"}
                       name={"temperatureDetail"}
@@ -1176,7 +1119,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
               </ProFormDependency>
             </ProFormGroup>
 
-            <ProFormCheckbox name="personalAgree" rules={[{ required: true }]}>
+            <ProFormCheckbox
+              name="personalAgree"
+              rules={[{ required: requiredUser }]}
+            >
               Настоящим при размещении (вводе) своих персональных данных на
               Интернет-сайте lkp-new.samberi.com я даю свое СОГЛАСИЕ на
               обработку своих персональных данных, указанных в настоящей Анкете,
@@ -1184,6 +1130,24 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
               своем интересе.
             </ProFormCheckbox>
           </StepsForm.StepForm>
+          {/* <StepsForm.StepForm name="step2" title={"Прикрепление файлов"}>
+            <Text>Добавить файлы:</Text>
+            {filesResponse?.data.map((f) => (
+              <ProFormUploadButton
+                key={f.code}
+                title="Загрузить"
+                label={f.title}
+                name={["file", f.code]}
+                max={1}
+                fieldProps={{
+                  customRequest: (options: UploadRequestOption<any>) =>
+                    props.uploadFile(options, f.code),
+                  onRemove: props.deleteFile,
+                }}
+                rules={[{ required: f.required }]}
+              />
+            ))}
+          </StepsForm.StepForm> */}
         </StepsForm>
       </Spin>
     </div>

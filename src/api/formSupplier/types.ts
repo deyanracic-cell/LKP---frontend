@@ -1,5 +1,5 @@
 import { ICommonResponse } from "api/types";
-import { ISupplierDataByName, IValueLabel } from "types";
+import { DateFormat, ISupplierDataByName, IValue, IValueLabel } from "types";
 
 export interface ISupplierInfoResponse extends ICommonResponse {
   data: {
@@ -8,20 +8,28 @@ export interface ISupplierInfoResponse extends ICommonResponse {
 }
 
 export interface ISupplierDataByNameResponse {
-  options:  IValueLabel[]
-  result: { data: ISupplierDataByName }[]
+  options: IValueLabel[];
+  result: { data: ISupplierDataByName }[];
 }
 
 export interface IOrganizationTypesData extends IValueLabel {
-  code: string
+  code: string;
 }
 
 export interface IOrganizationTypesResponse extends ICommonResponse {
   data: IOrganizationTypesData[];
 }
 
+
+export interface IContactData extends IValue {
+  required: boolean;
+}
+
+export interface IContactsResponse extends ICommonResponse {
+  data: IContactData[];
+}
 export interface IFreeDeliveryData extends IValueLabel {
-  needCity: boolean
+  needCity: boolean;
 }
 
 export interface IFreeDeliveryResponse extends ICommonResponse {
@@ -29,7 +37,7 @@ export interface IFreeDeliveryResponse extends ICommonResponse {
 }
 
 export interface ITempModeData extends IValueLabel {
-  needDetail: boolean
+  needDetail: boolean;
 }
 
 export interface ITempModesResponse extends ICommonResponse {
@@ -37,35 +45,195 @@ export interface ITempModesResponse extends ICommonResponse {
 }
 
 export interface ITaxSystemData extends IValueLabel {
-  payerVAT: boolean
+  payerVAT: boolean;
 }
 
 export interface ITaxSystemsResponse extends ICommonResponse {
   data: ITaxSystemData[];
 }
 
+export interface ICityData extends IValue {
+  region: IValue;
+}
+
+export interface ICitiesResponse extends ICommonResponse {
+  data: ICityData[];
+}
+
+
 export interface IFileData {
-  code: string
-  title: string
-  titleTemplate: string
-  linkTemplate: string
-  required: boolean
+  code: string;
+  title: string;
+  titleTemplate: string;
+  linkTemplate: string;
+  required: boolean;
 }
 
 export interface IFilesSystemsResponse extends ICommonResponse {
   data: IFileData[];
 }
 export interface IFilePostRequest {
-  formData: FormData
+  formData: FormData;
 }
 
 export interface IFilePostData {
-  id: string
-  pathAbs: string
-  pathReal: string
-  pathUser: string
+  id: string;
+  pathAbs: string;
+  pathReal: string;
+  pathUser: string;
 }
 
 export interface IFilePostResponse extends ICommonResponse {
-  data: IFilePostData
+  data: IFilePostData;
+}
+export class SaveFormPost implements ISaveFormPostRequest {
+  fullName = "";
+  shortName = "";
+  type = "";
+  holdingName = "";
+  previousName = "";
+  inn = "";
+  kpp = "";
+  ogrn = "";
+  okpo = "";
+  nds = false;
+  taxWay = "";
+  companyCreatedDate = "";
+  jurAddr = "";
+  officeAddr = "";
+  postAddr = "";
+  site = "";
+  mainCurrentAccount = "";
+  bank = "";
+  correspondentAccount = "";
+  bik = "";
+  additionalCurrentAccount = "";
+  additionalBank = "";
+  additionalBik = "";
+  positionManager = "";
+  fioManager = "";
+  documentManager = "";
+  fioChiefAccountant = "";
+  positionViceManager = "";
+  fioViceManager = "";
+  documentViceManager = "";
+  dateBeginDover = "";
+  employees = [];
+  alcoIs = false;
+  alcoLicensingSeries = "";
+  alcoLicensingNumber = "";
+  alcoLicensingAuth = "";
+  alcoDateRange = [];
+  alcoTable = [];
+  waresGroups = [];
+  mercuryGuid = "";
+  stm =false;
+  commercialOffer = "";
+  edi = false;
+  barcodePossibility = false;
+  schemeTable = [];
+  contactOfProviderTable = [];
+  freeDelivery = "";
+  deliveryCity = "";
+  pallet = false;
+  palletsReturn = false;
+  temperature = "";
+  temperatureDetail = "";
+  personalAgree = false;
+}
+export interface ISaveFormPostRequest {
+  fullName: string;
+  shortName: string;
+  type: string;
+  holdingName: string;
+  previousName: string;
+  inn: string;
+  kpp: string;
+  ogrn: string;
+  okpo: string;
+  nds: boolean;
+  taxWay: string;
+  companyCreatedDate: string
+  jurAddr: string;
+  officeAddr: string;
+  postAddr: string;
+  site: string;
+  mainCurrentAccount: string;
+  bank: string;
+  correspondentAccount: string;
+  bik: string;
+  additionalCurrentAccount: string;
+  additionalBank: string;
+  additionalBik: string;
+  positionManager: string;
+  fioManager: string;
+  documentManager: string;
+  fioChiefAccountant: string;
+  positionViceManager: string;
+  fioViceManager: string;
+  documentViceManager: string;
+  dateBeginDover: string
+  employees: IEmployee[];
+  alcoIs: boolean;
+  alcoLicensingSeries: string;
+  alcoLicensingNumber: string;
+  alcoLicensingAuth: string;
+  alcoDateRange: DateFormat.toStringDDDot[];
+  alcoTable: IAlcoTable[];
+  waresGroups: IWaresGroupForm[];
+  mercuryGuid: string;
+  stm: boolean;
+  commercialOffer: string;
+  edi: boolean;
+  barcodePossibility: boolean;
+  schemeTable: ISchemeTable[];
+  contactOfProviderTable: IContactOfProviderTable[];
+  freeDelivery: string;
+  deliveryCity: string;
+  pallet: boolean;
+  palletsReturn: boolean;
+  temperature: string;
+  temperatureDetail: string;
+  personalAgree: boolean;
+}
+
+interface IAlcoTable {
+  adr: string;
+  kpp: string;
+  square: string;
+}
+
+interface IWaresGroupForm {
+  waresFood: string;
+  groupType: string;
+  segmentType: string;
+  brands: string;
+  status: string;
+}
+
+interface ISchemeTable {
+  where: string;
+  way: string;
+  min: string;
+  percent: string;
+  days: string;
+}
+
+interface IContactOfProviderTable {
+  producer: string;
+  segment: string;
+  city: string;
+  fio: string;
+  email: string;
+  phone: string;
+  timeRange: string[];
+}
+
+interface IEmployee {
+  code: string;
+  post: string;
+  job: string;
+  fio: string;
+  phone: string;
+  email: string;
 }

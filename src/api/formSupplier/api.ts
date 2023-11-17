@@ -2,11 +2,14 @@ import { apiSlice } from "api/apiSlice";
 import { ISupplierDataByName } from "types";
 import { getSupplierByNameAutocompleteData } from "./util";
 import {
+  ICitiesResponse,
+  IContactsResponse,
   IFilePostRequest,
   IFilePostResponse,
   IFilesSystemsResponse,
   IFreeDeliveryResponse,
   IOrganizationTypesResponse,
+  ISaveFormPostRequest,
   ISupplierDataByNameResponse,
   ITaxSystemsResponse,
   ITempModesResponse,
@@ -50,7 +53,10 @@ export const formSupplierApi = apiSlice.injectEndpoints({
     getTaxSystems: builder.query<ITaxSystemsResponse, void>({
       query: () => `/form_supplier/tax_systems`,
     }),
-    getCities: builder.query<IValueLabelResponse, void>({
+    getContacts: builder.query<IContactsResponse, void>({
+      query: () => `/form_supplier/contacts`,
+    }),
+    getCities: builder.query<ICitiesResponse, void>({
       query: () => `/form_supplier/cities`,
     }),
     getAreas: builder.query<IValueLabelResponse, void>({
@@ -74,6 +80,15 @@ export const formSupplierApi = apiSlice.injectEndpoints({
           url: `/form_supplier/files/${id}`,
           method: "DELETE",
           // body: params.formData,
+        };
+      },
+    }),
+    saveForm: builder.mutation<IFilePostResponse, ISaveFormPostRequest>({
+      query: (body) => {
+        return {
+          url: `/form_supplier`,
+          method: "POST",
+          body: body,
         };
       },
     }),
