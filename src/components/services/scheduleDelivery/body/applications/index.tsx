@@ -10,7 +10,7 @@ import {
     Tag,
     Tooltip,
 } from 'antd'
-import { ITableScheduleAppProps } from 'types'
+import { DateFormat, ITableScheduleAppProps } from 'types'
 import locale from 'antd/es/date-picker/locale/ru_RU'
 import { Fragment } from 'react'
 import {
@@ -78,7 +78,7 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (
                     <Fragment>
                         <DatePicker.RangePicker
                             className="range-picker"
-                            format="DD.MM.YYYY"
+                            format={DateFormat.toStringDDDot}
                             size="small"
                             style={{ width: '89%' }}
                             locale={locale}

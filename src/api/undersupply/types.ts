@@ -252,6 +252,7 @@ export interface IUndersupplyReportInfoApi {
   reasonUnderdelivery: string
   serviceLevelQuantity: number
   serviceLevelSum: number
+  managerComment: string
 }
 export type UndersupplyReportResponse = {
   store: string
@@ -285,5 +286,6 @@ export type UndersupplyReportResponse = {
   reasonUnderdelivery: string
   serviceLevelQuantity: number
   serviceLevelSum: number
+  managerComment: string
 
 }

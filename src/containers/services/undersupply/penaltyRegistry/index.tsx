@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import { useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
 import { PenaltyRegistryForm } from "components/services/undersupply/penaltyRegistry";
-import { IValue, PeriodTypeUndersupply } from "types";
+import { DateFormat, IValue, PeriodTypeUndersupply } from "types";
 import { Form, Spin } from "antd";
 import { commonActions, servicesActions } from "redux/actions";
 import dayjs from "dayjs";
@@ -25,11 +25,11 @@ const defaultPeriod = () => {
   return {
     startDate: {
       dayjs: startYear,
-      dateString: startYear.format("DD.MM.YYYY"),
+      dateString: startYear.format(DateFormat.toStringDDDot),
     },
     endDate: {
       dayjs: endYear,
-      dateString: endYear.format("DD.MM.YYYY"),
+      dateString: endYear.format(DateFormat.toStringDDDot),
     },
   } as PeriodTypeUndersupply;
 };

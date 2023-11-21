@@ -65,10 +65,10 @@ export const InvoicesContainer: React.FC = () => {
       dateTo: dayjs(stateInvoices.period.endDate, DateFormat.toStringDD).format(DateFormat.toStringYYY),
       error: stateInvoices.errorsChk,
       paymentDateFrom: stateInvoices.paymentPeriod.startDate.dayjs
-        ? stateInvoices.paymentPeriod.startDate.dayjs.format("YYYY-MM-DD")
+        ? stateInvoices.paymentPeriod.startDate.dayjs.format(DateFormat.toStringYYY)
         : emptyDate.dateString2,
       paymentDateTo: stateInvoices.paymentPeriod.endDate.dayjs
-        ? stateInvoices.paymentPeriod.endDate.dayjs.format("YYYY-MM-DD")
+        ? stateInvoices.paymentPeriod.endDate.dayjs.format(DateFormat.toStringYYY)
         : emptyDate.dateString2,
     });
 
@@ -78,10 +78,10 @@ export const InvoicesContainer: React.FC = () => {
       dateFrom: dayjs(stateInvoices.period.startDate, DateFormat.toStringDD).format(DateFormat.toStringYYY),
       dateTo: dayjs(stateInvoices.period.endDate, DateFormat.toStringDD).format(DateFormat.toStringYYY),
       paymentDateFrom: stateInvoices.paymentPeriod.startDate.dayjs
-        ? stateInvoices.paymentPeriod.startDate.dayjs.format("YYYY-MM-DD")
+        ? stateInvoices.paymentPeriod.startDate.dayjs.format(DateFormat.toStringYYY)
         : emptyDate.dateString2,
       paymentDateTo: stateInvoices.paymentPeriod.endDate.dayjs
-        ? stateInvoices.paymentPeriod.endDate.dayjs.format("YYYY-MM-DD")
+        ? stateInvoices.paymentPeriod.endDate.dayjs.format(DateFormat.toStringYYY)
         : emptyDate.dateString2,
       error: stateInvoices.errorsChk,
       offset: paramsPagination.offset,

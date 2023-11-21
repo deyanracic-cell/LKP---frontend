@@ -13,10 +13,10 @@ export const openNotification = (
   message: string,
   description: string
 ) => {
-  // @ts-ignore
-  notification[type]({
+  notification.open({
     message: message,
     description: description,
+    type: type
   });
 };
 

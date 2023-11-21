@@ -1,7 +1,7 @@
 import "./style.css";
 import { Button, Tooltip, DatePicker, Space } from "antd";
 import { PageHeader } from "@ant-design/pro-layout";
-import { PageHeaderReportSupplierFormPropsType } from "types";
+import { DateFormat, PageHeaderReportSupplierFormPropsType } from "types";
 import { SearchOutlined } from "@ant-design/icons";
 import "dayjs/locale/ru";
 import { ReactComponent as FilterIcon } from "icons/filter.svg";
@@ -46,7 +46,7 @@ export const PageHeaderReportSupplierForm: React.FC<
               {...(props.startDate.dayjs && props.endDate.dayjs
                 ? { defaultValue: [props.startDate.dayjs, props.endDate.dayjs] }
                 : {})}
-              format={"DD.MM.YYYY"}
+              format={DateFormat.toStringDDDot}
               onChange={props.datePickerOnChangeHandler}
             />
           </Tooltip>

@@ -1,7 +1,7 @@
 import React from 'react'
 import { Button, DatePicker, Space, Table, Typography } from 'antd'
 import { getColumnSearchProps, noWrapTitle } from 'modules/utils'
-import { IApplicationsProps } from 'types'
+import { DateFormat, IApplicationsProps } from 'types'
 import locale from 'antd/es/date-picker/locale/ru_RU'
 import './style.css'
 import { IApplications } from 'api/priceChange/types'
@@ -77,12 +77,12 @@ export const ApplicationsComponent: React.FC<IApplicationsProps> = (
                     <Space>
                         {noWrapTitle('Дата применения цены')}
                         <DatePicker
-                            className="range-picker"
-                            format="DD.MM.YYYY"
+                            // className="range-picker"
+                            format={DateFormat.toStringDDDot}
                             size="small"
                             locale={locale}
                             allowClear={true}
-                            // onChange={props.datePickerOnChangeHandler}
+                            onChange={props.datePickerOnChangeHandler}
                         />
                     </Space>
                 ),

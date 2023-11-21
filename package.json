@@ -32,7 +32,7 @@
         "scroll-into-view": "^1.16.2",
         "start": "^5.1.0",
         "use-http": "^1.0.27",
-        "virtuallist-antd": "^0.8.0-beta.1",
+        "virtuallist-antd": "0.7.4",
         "web-vitals": "^2.1.4"
     },
     "overrides": {

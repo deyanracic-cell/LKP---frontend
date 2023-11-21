@@ -7,6 +7,7 @@ import "ag-grid-community/dist/styles/ag-grid.css";
 import "ag-grid-community/dist/styles/ag-theme-balham.css";
 // import MyLoadingOverlay from './customLoadingCellRenderer.jsx';
 import { AG_GRID_LOCALE_RU } from "assets/locale/localeAG";
+import { Spin } from "antd";
 
 export const UndersupplyInfoForm: React.FC<UndersupplyInfoFormPropsType> = (
   props
@@ -260,6 +261,13 @@ export const UndersupplyInfoForm: React.FC<UndersupplyInfoFormPropsType> = (
           enableValue: true,
           tooltipField: "reasonUnderdelivery",
         },
+        {
+          field: "managerComment",
+          headerName: "Комментарий менеджера",
+          enableRowGroup: true,
+          enableValue: true,
+          tooltipField: "managerComment",
+        },
       ],
     },
     {
@@ -321,10 +329,11 @@ export const UndersupplyInfoForm: React.FC<UndersupplyInfoFormPropsType> = (
   };
 
   return (
+    <Spin size="large" spinning={props.loading}>
     <div
       id="myGrid"
       style={{
-        height: "calc(100% - var(--PAGE_HEAD_HEIGHT))",
+        height: "calc(var(--CONTENT_WITHOUT_HEAD_HEIGHT))",
         width: "100%",
       }}
       className="ag-theme-balham"
@@ -360,5 +369,6 @@ export const UndersupplyInfoForm: React.FC<UndersupplyInfoFormPropsType> = (
         ></AgGridReact>
       </div>
     </div>
+    </Spin>
   );
 };

@@ -118,7 +118,7 @@ export interface IApplicationProps {
   loading: boolean;
   visible: boolean;
   closeModal: () => void;
-  applyParameters: (status: string, funcAfter?: ()=> void) => void;
+  applyParameters: (status: string, funcAfter?: (applicationId: string)=> void) => void;
   data: IWaresLists[];
   waresGroup?: string;
   activeWares: boolean;
@@ -127,14 +127,14 @@ export interface IApplicationProps {
 
   getColumnsAdd: (regions: IValue[], approvalPosition: string[]) => any;
   regions: IValue[];
-  openCommentModal: (rowIndex: number, regId: string, text: string) => void;
+  openCommentModal: (rowIndex: number, regId: string, text: string, recordId: string) => void;
   historyClick: (record: IWaresLists) => any;
   titleApplication: string;
   uploadExcel: any;
   approvalPositions: string[];
   handleClickDownloadExcel: () => void;
   reApproveClick: () => void;
-  sendToApproveClick: () => void;
+  sendToApproveClick: (applicationId?: string) => void;
   cancelFormationClick: () => void;
   statusApplication: IValue;
   groupClick: () => void;
@@ -206,9 +206,10 @@ export interface IGroupContainersProps {
 }
 
 export interface IChangeData {
-  index: number;
+  // index: number;
   value: string | number;
   regionId: string;
+  recordId: string;
 }
 export interface IChangePriceData {
   index: number;

@@ -7,6 +7,7 @@ import {
   IScheduleInitialModalContent,
   IScheduleDeliveryDays,
   IModalInfoParams,
+  DateFormat,
 } from "types";
 import { TableScheduleApplication } from "components/services/scheduleDelivery/body/applications";
 import { openNotification } from "modules/common";
@@ -32,11 +33,11 @@ export const ScheduleApplicationContainer: React.FC<
   const initialDate = {
     start: {
       dayjs: dayjs().add(-1, "month"),
-      dateString: dayjs().add(-1, "month").format("DD-MM-YYYY"),
+      dateString: dayjs().add(-1, "month").format(DateFormat.toStringDD),
     } as DateType,
     end: {
       dayjs: dayjs(),
-      dateString: dayjs().format("DD-MM-YYYY"),
+      dateString: dayjs().format(DateFormat.toStringDD),
     } as DateType,
   };
 
@@ -125,8 +126,8 @@ export const ScheduleApplicationContainer: React.FC<
         queryApplications: {
           supplierCode: user.currentSupplier.id,
           userUuid: user.uuid,
-          dateFrom: newStartDate.dayjs.format("DD.MM.YYYY"),
-          dateTo: newEndDate.dayjs.format("DD.MM.YYYY"),
+          dateFrom: newStartDate.dayjs.format(DateFormat.toStringDDDot),
+          dateTo: newEndDate.dayjs.format(DateFormat.toStringDDDot),
           stores:
             stateCommon.checkStores.length !==
             stateCommon.availableStores.length
@@ -238,8 +239,8 @@ export const ScheduleApplicationContainer: React.FC<
       scheduleApplicationsPerformFetch({
         supplierCode: user.currentSupplier.id,
         userUuid: user.uuid,
-        dateFrom: newStartDate.dayjs.format("DD.MM.YYYY"),
-        dateTo: newEndDate.dayjs.format("DD.MM.YYYY"),
+        dateFrom: newStartDate.dayjs.format(DateFormat.toStringDDDot),
+        dateTo: newEndDate.dayjs.format(DateFormat.toStringDDDot),
         stores:
           stateCommon.checkStores.length !== stateCommon.availableStores.length
             ? stateCommon.checkStores.map((param: IValue) => param.id).join(",")
@@ -289,8 +290,8 @@ export const ScheduleApplicationContainer: React.FC<
         queryApplications: {
           supplierCode: user.currentSupplier.id,
           userUuid: user.uuid,
-          dateFrom: newStartDate.dayjs.format("DD.MM.YYYY"),
-          dateTo: newEndDate.dayjs.format("DD.MM.YYYY"),
+          dateFrom: newStartDate.dayjs.format(DateFormat.toStringDDDot),
+          dateTo: newEndDate.dayjs.format(DateFormat.toStringDDDot),
           stores:
             stateCommon.checkStores.length !==
             stateCommon.availableStores.length

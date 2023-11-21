@@ -11,7 +11,7 @@ import {
     Switch,
     TimePicker,
 } from 'antd'
-import { IModalChangeApplicationFormProps, IOptions } from 'types'
+import { DateFormat, IModalChangeApplicationFormProps, IOptions } from 'types'
 import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button_ok_white.svg'
 import { ReactComponent as ButtonCancelWhiteIcon } from 'icons/button_cancel_white.svg'
 import locale from 'antd/es/date-picker/locale/ru_RU'
@@ -966,7 +966,7 @@ export const ModalChangeApplicationForm: React.FC<
                                 ]}
                             >
                                 <DatePicker
-                                    format="DD.MM.YYYY"
+                                    format={DateFormat.toStringDDDot}
                                     size="small"
                                     style={{ width: '100%' }}
                                     locale={locale}
@@ -1047,7 +1047,7 @@ export const ModalChangeApplicationForm: React.FC<
                                     ]}
                                 >
                                     <DatePicker
-                                        format="DD.MM.YYYY"
+                                        format={DateFormat.toStringDDDot}
                                         disabled={
                                             !getFieldValue('temporarySchedule')
                                         }
