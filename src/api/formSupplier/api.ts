@@ -7,6 +7,8 @@ import {
   IFilePostRequest,
   IFilePostResponse,
   IFilesSystemsResponse,
+  IFormSupplierActiveRequest,
+  IFormSupplierActiveResponse,
   IFreeDeliveryResponse,
   IOrganizationTypesResponse,
   ISaveFormPostRequest,
@@ -18,6 +20,9 @@ import { ICommonResponse, IValueLabelResponse } from "api/types";
 
 export const formSupplierApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
+    getFormSupplierActive: builder.query<IFormSupplierActiveResponse, IFormSupplierActiveRequest>({
+      query: (params) => `/form_supplier/active/${params.userLogin}/${params.currentSupplier}`,
+    }),
     getSupplierInfoByName: builder.query<ISupplierDataByNameResponse, string>({
       query: (text) => `/form_supplier/supplier/info/${text}`,
       transformResponse: (response: {

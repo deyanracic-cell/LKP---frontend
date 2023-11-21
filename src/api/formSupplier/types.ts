@@ -1,6 +1,15 @@
 import { ICommonResponse } from "api/types";
 import { DateFormat, ISupplierDataByName, IValue, IValueLabel } from "types";
 
+
+export interface IFormSupplierActiveRequest {
+  userLogin: string | null;
+  currentSupplier: string;
+}
+export interface IFormSupplierActiveResponse extends ICommonResponse {
+  data: ISaveFormPostRequest
+}
+
 export interface ISupplierInfoResponse extends ICommonResponse {
   data: {
     name: string;
@@ -87,6 +96,9 @@ export interface IFilePostResponse extends ICommonResponse {
   data: IFilePostData;
 }
 export class SaveFormPost implements ISaveFormPostRequest {
+  currentSupplier=""
+  userLogin=""
+  status=''
   fullName = "";
   shortName = "";
   type = "";
@@ -142,6 +154,9 @@ export class SaveFormPost implements ISaveFormPostRequest {
   personalAgree = false;
 }
 export interface ISaveFormPostRequest {
+  currentSupplier: string
+  userLogin: string
+  status: string
   fullName: string;
   shortName: string;
   type: string;

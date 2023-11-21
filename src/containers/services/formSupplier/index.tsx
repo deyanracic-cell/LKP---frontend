@@ -13,9 +13,10 @@ import { commonApi } from "api/common/api";
 import { fileToBase64 } from "containers/main/excel";
 import { openNotification } from "modules/common";
 import { formSupplierApi } from "api/formSupplier/api";
-import { UploadCustomRequestType } from "types";
+import { DateFormat, UploadCustomRequestType } from "types";
 import { UploadFile } from "antd/lib";
 import { ISaveFormPostRequest, SaveFormPost } from "api/formSupplier/types";
+import dayjs from "dayjs";
 
 export const FromSupplierContainer: React.FC = () => {
   const [loading, setLoading] = useState(false);
@@ -34,6 +35,33 @@ export const FromSupplierContainer: React.FC = () => {
 
   const { data: contactListResponse } =
     formSupplierApi.endpoints.getContacts.useQuery();
+
+  const { data: formActiveResponse, isFetching: loadingFormActive } =
+    formSupplierApi.endpoints.getFormSupplierActive.useQuery(
+      {
+        userLogin: userState.login,
+        currentSupplier: userState.currentSupplier.id,
+      },
+      {
+        skip: !userState.login,
+      }
+    );
+
+  useEffect(() => {
+    if (formActiveResponse?.data) {
+      console.log("");
+      const t = dayjs(formActiveResponse.data.companyCreatedDate, DateFormat.toStringDDDot)
+      formMapRef.current[0].current?.setFieldsValue(
+        Object.assign({},formActiveResponse.data, {
+          companyCreatedDate: dayjs(formActiveResponse.data.companyCreatedDate, DateFormat.toStringDDDot),
+          dateBeginDover: dayjs(formActiveResponse.data.dateBeginDover, DateFormat.toStringDDDot),
+          alcoDateRange: formActiveResponse.data.alcoDateRange.map((d) =>
+            dayjs(d, DateFormat.toStringDDDot)
+          ),
+        })
+      );
+    }
+  }, [formActiveResponse]);
 
   useEffect(() => {
     if (contactListResponse?.data) {
@@ -94,6 +122,11 @@ export const FromSupplierContainer: React.FC = () => {
       const data: ISaveFormPostRequest = Object.assign(
         {},
         new SaveFormPost(),
+        {
+          currentSupplier: userState.currentSupplier.id,
+          userLogin: userState.login,
+          status: "1",
+        },
         values as ISaveFormPostRequest
       );
       setLoading(true);
@@ -105,7 +138,7 @@ export const FromSupplierContainer: React.FC = () => {
         setLoading(false);
       }
     },
-    [formSavePerformFetch]
+    [formSavePerformFetch, userState.currentSupplier.id, userState.login]
   );
 
   return (

@@ -1,5 +1,7 @@
 import { AutoComplete, Space, Spin, Typography } from "antd";
 import "./styles.css";
+import type { UploadRequestOption } from 'rc-upload/lib/interface';
+
 
 import {
   PageHeader,
@@ -14,6 +16,7 @@ import {
   ProFormSelect,
   ProFormText,
   ProFormTimePicker,
+  ProFormUploadButton,
   StepsForm,
 } from "@ant-design/pro-components";
 import {
@@ -1130,7 +1133,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
               своем интересе.
             </ProFormCheckbox>
           </StepsForm.StepForm>
-          {/* <StepsForm.StepForm name="step2" title={"Прикрепление файлов"}>
+          <StepsForm.StepForm name="step2" title={"Прикрепление файлов"}>
             <Text>Добавить файлы:</Text>
             {filesResponse?.data.map((f) => (
               <ProFormUploadButton
@@ -1147,7 +1150,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                 rules={[{ required: f.required }]}
               />
             ))}
-          </StepsForm.StepForm> */}
+          </StepsForm.StepForm>
         </StepsForm>
       </Spin>
     </div>
