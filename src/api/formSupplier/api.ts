@@ -4,6 +4,7 @@ import { getSupplierByNameAutocompleteData } from "./util";
 import {
   ICitiesResponse,
   IContactsResponse,
+  IFileDelRequest,
   IFilePostRequest,
   IFilePostResponse,
   IFilesSystemsResponse,
@@ -79,16 +80,16 @@ export const formSupplierApi = apiSlice.injectEndpoints({
         };
       },
     }),
-    delFile: builder.mutation<ICommonResponse, string>({
-      query: (id) => {
+    delFile: builder.mutation<ICommonResponse, IFileDelRequest>({
+      query: (params) => {
         return {
-          url: `/form_supplier/files/${id}`,
+          url: `/form_supplier/files/${params.formId}/${params.id}`,
           method: "DELETE",
           // body: params.formData,
         };
       },
     }),
-    saveForm: builder.mutation<IFilePostResponse, ISaveFormPostRequest>({
+    saveForm: builder.mutation<IFormSupplierActiveResponse, ISaveFormPostRequest>({
       query: (body) => {
         return {
           url: `/form_supplier`,

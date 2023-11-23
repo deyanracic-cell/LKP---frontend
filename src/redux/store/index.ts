@@ -27,7 +27,13 @@ export const rtkQueryErrorLogger: Middleware =
         "Ошибка",
         checkFetchErrorMessage(action.payload)
       );
-    } else if (isFulfilled(action) && ( "payload" in action && typeof action.payload === "object" && "resultCode" in action.payload && action.payload.resultCode === 1)) {
+    } else if (
+      isFulfilled(action) &&
+      "payload" in action &&
+      typeof action.payload === "object" &&
+      "resultCode" in action.payload &&
+      action.payload.resultCode === 1
+    ) {
       openNotification(
         "error",
         "Ошибка",
@@ -43,11 +49,7 @@ const store = configureStore({
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
       serializableCheck: false,
-    }).concat([
-      sagaMiddleware,
-      apiSlice.middleware,
-      rtkQueryErrorLogger,
-    ]),
+    }).concat([sagaMiddleware, apiSlice.middleware, rtkQueryErrorLogger]),
 });
 
 sagaMiddleware.run(rootSaga);

@@ -4,8 +4,8 @@ import { UploadFile } from "antd/lib";
 
 
 export interface FromSupplierComponentProps {
-  submitRegistration(values: any): Promise<boolean | void>;
-  // user: IUser;
+  submitFirstStepRegistration(values: any): Promise<boolean | void>;
+  formId: string;
   formMapRef: React.MutableRefObject<React.MutableRefObject<any>[]>;
   loading: boolean;
   setLoading(loading: boolean): any;

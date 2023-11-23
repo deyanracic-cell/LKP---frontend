@@ -1,26 +1,22 @@
-import React, {
-  Fragment,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
 import { FormSupplierComponent } from "components/services/formSupplier";
 import { ProFormInstance } from "@ant-design/pro-components";
-import { commonApi } from "api/common/api";
-import { fileToBase64 } from "containers/main/excel";
 import { openNotification } from "modules/common";
 import { formSupplierApi } from "api/formSupplier/api";
-import { DateFormat, UploadCustomRequestType } from "types";
+import { DateFormat } from "types";
 import { UploadFile } from "antd/lib";
 import { ISaveFormPostRequest, SaveFormPost } from "api/formSupplier/types";
 import dayjs from "dayjs";
+import { Modal } from "antd";
+import { ExclamationCircleOutlined } from "@ant-design/icons";
 
 export const FromSupplierContainer: React.FC = () => {
-  const [loading, setLoading] = useState(false);
+  const [modal, contextHolder] = Modal.useModal();
   const userState = useSelector((state: IRootState) => state.user);
+  const [loading, setLoading] = useState(false);
+  const [formId, setFormId] = useState("");
 
   const formMapRef = useRef<
     React.MutableRefObject<ProFormInstance<any> | undefined>[]
@@ -48,18 +44,45 @@ export const FromSupplierContainer: React.FC = () => {
     );
 
   useEffect(() => {
+    setFormId("");
     if (formActiveResponse?.data) {
-      console.log("");
-      const t = dayjs(formActiveResponse.data.companyCreatedDate, DateFormat.toStringDDDot)
-      formMapRef.current[0].current?.setFieldsValue(
-        Object.assign({},formActiveResponse.data, {
-          companyCreatedDate: dayjs(formActiveResponse.data.companyCreatedDate, DateFormat.toStringDDDot),
-          dateBeginDover: dayjs(formActiveResponse.data.dateBeginDover, DateFormat.toStringDDDot),
-          alcoDateRange: formActiveResponse.data.alcoDateRange.map((d) =>
-            dayjs(d, DateFormat.toStringDDDot)
-          ),
-        })
-      );
+      modal.confirm({
+        title: "Продолжить редактирование ранее созданной анкеты?",
+        centered: true,
+        icon: <ExclamationCircleOutlined rev={undefined} />,
+        okText: "Подтвердить",
+        cancelText: "Начать заново",
+        onOk() {
+          setFormId(formActiveResponse.data.formId);
+          const firstStepValues =formActiveResponse.data.firstStep
+          formMapRef.current[0].current?.setFieldsValue(
+            Object.assign({}, firstStepValues, {
+              companyCreatedDate: firstStepValues.companyCreatedDate
+                ? dayjs(
+                  firstStepValues.companyCreatedDate,
+                    DateFormat.toStringDDDot
+                  )
+                : undefined,
+              dateBeginDover: firstStepValues.dateBeginDover
+                ? dayjs(
+                  firstStepValues.dateBeginDover,
+                    DateFormat.toStringDDDot
+                  )
+                : undefined,
+              alcoDateRange: firstStepValues.alcoDateRange?.map((d) =>
+                dayjs(d, DateFormat.toStringDDDot)
+              ),
+              contactOfProviderTable:
+              firstStepValues.contactOfProviderTable.map((c) => {
+                  var data = Object.assign({}, c, {
+                    timeRange: c.timeRange?.map((t) => dayjs(t, "HH:mm")),
+                  });
+                  return data;
+                }),
+            })
+          );
+        },
+      });
     }
   }, [formActiveResponse]);
 
@@ -79,7 +102,7 @@ export const FromSupplierContainer: React.FC = () => {
     var formData = new FormData();
     formData.append("file", file);
     formData.append("codeFile", codeFile);
-    formData.append("formId", "Идентификатор анкеты");
+    formData.append("formId", formId);
     formData.append("supplierId", userState.currentSupplier.id);
     if (userState.login) formData.append("userId", userState.login);
     setLoading(true);
@@ -87,14 +110,18 @@ export const FromSupplierContainer: React.FC = () => {
       const response = await filePostPerformFetch({
         formData: formData,
       }).unwrap();
-      openNotification("success", "Готово", "Файл загружен");
-      const data = {
-        path: response.data.pathAbs,
-        status: "done",
-        name: file.name,
-        modelId: response.data.id,
-      };
-      onSuccess(data, file);
+      if (response.data.id) {
+        openNotification("success", "Готово", "Файл загружен");
+        const data = {
+          path: response.data.pathAbs,
+          status: "done",
+          name: file.name,
+          modelId: response.data.id,
+        };
+        onSuccess(data, file);
+      } else {
+        onError();
+      }
     } catch {
       onError();
     } finally {
@@ -107,7 +134,7 @@ export const FromSupplierContainer: React.FC = () => {
     try {
       //@ts-ignore
       var id = file.response.modelId;
-      await fileDelPerformFetch(id).unwrap();
+      await fileDelPerformFetch({id: id, formId: formId}).unwrap();
       openNotification("success", "Готово", "Файл удален");
       return Promise.resolve(true);
     } catch {
@@ -117,7 +144,7 @@ export const FromSupplierContainer: React.FC = () => {
     }
   };
 
-  const submitRegistration = useCallback(
+  const submitFirstStepRegistration = useCallback(
     async (values: any) => {
       const data: ISaveFormPostRequest = Object.assign(
         {},
@@ -126,32 +153,45 @@ export const FromSupplierContainer: React.FC = () => {
           currentSupplier: userState.currentSupplier.id,
           userLogin: userState.login,
           status: "1",
+          formId: formId,
         },
-        values as ISaveFormPostRequest
+        {firstStep: values}
       );
       setLoading(true);
       try {
-        await formSavePerformFetch(data).unwrap();
-        openNotification("success", "Выполнено", "Анкета сохранена");
-        // return Promise.resolve(true);
+        const response = await formSavePerformFetch(data).unwrap();
+        if (response.data.formId) {
+          setFormId(response.data.formId);
+          openNotification("success", "Выполнено", "Анкета сохранена");
+          return true;
+        }
+        return false;
+      } catch (error) {
+        return false;
       } finally {
         setLoading(false);
       }
     },
-    [formSavePerformFetch, userState.currentSupplier.id, userState.login]
+    [
+      formId,
+      formSavePerformFetch,
+      userState.currentSupplier.id,
+      userState.login,
+    ]
   );
 
   return (
-    <FormSupplierComponent
-      formMapRef={formMapRef}
-      // user={userState}
-      // searchInfoByInn={infoByInnPerformFetch}
-      loading={loading}
-      setLoading={setLoading}
-      // infoByInn={infoByInn}
-      submitRegistration={submitRegistration}
-      uploadFile={uploadFile}
-      deleteFile={deleteFile}
-    />
+    <>
+      <FormSupplierComponent
+        formMapRef={formMapRef}
+        formId={formId}
+        loading={loading || loadingFormActive}
+        setLoading={setLoading}
+        submitFirstStepRegistration={submitFirstStepRegistration}
+        uploadFile={uploadFile}
+        deleteFile={deleteFile}
+      />
+      {contextHolder}
+    </>
   );
 };

@@ -1,13 +1,12 @@
 import { ICommonResponse } from "api/types";
 import { DateFormat, ISupplierDataByName, IValue, IValueLabel } from "types";
 
-
 export interface IFormSupplierActiveRequest {
   userLogin: string | null;
   currentSupplier: string;
 }
 export interface IFormSupplierActiveResponse extends ICommonResponse {
-  data: ISaveFormPostRequest
+  data: ISaveFormPostRequest;
 }
 
 export interface ISupplierInfoResponse extends ICommonResponse {
@@ -28,7 +27,6 @@ export interface IOrganizationTypesData extends IValueLabel {
 export interface IOrganizationTypesResponse extends ICommonResponse {
   data: IOrganizationTypesData[];
 }
-
 
 export interface IContactData extends IValue {
   required: boolean;
@@ -69,7 +67,6 @@ export interface ICitiesResponse extends ICommonResponse {
   data: ICityData[];
 }
 
-
 export interface IFileData {
   code: string;
   title: string;
@@ -84,6 +81,10 @@ export interface IFilesSystemsResponse extends ICommonResponse {
 export interface IFilePostRequest {
   formData: FormData;
 }
+export interface IFileDelRequest {
+  id: string;
+  formId: string;
+}
 
 export interface IFilePostData {
   id: string;
@@ -96,67 +97,70 @@ export interface IFilePostResponse extends ICommonResponse {
   data: IFilePostData;
 }
 export class SaveFormPost implements ISaveFormPostRequest {
-  currentSupplier=""
-  userLogin=""
-  status=''
-  fullName = "";
-  shortName = "";
-  type = "";
-  holdingName = "";
-  previousName = "";
-  inn = "";
-  kpp = "";
-  ogrn = "";
-  okpo = "";
-  nds = false;
-  taxWay = "";
-  companyCreatedDate = "";
-  jurAddr = "";
-  officeAddr = "";
-  postAddr = "";
-  site = "";
-  mainCurrentAccount = "";
-  bank = "";
-  correspondentAccount = "";
-  bik = "";
-  additionalCurrentAccount = "";
-  additionalBank = "";
-  additionalBik = "";
-  positionManager = "";
-  fioManager = "";
-  documentManager = "";
-  fioChiefAccountant = "";
-  positionViceManager = "";
-  fioViceManager = "";
-  documentViceManager = "";
-  dateBeginDover = "";
-  employees = [];
-  alcoIs = false;
-  alcoLicensingSeries = "";
-  alcoLicensingNumber = "";
-  alcoLicensingAuth = "";
-  alcoDateRange = [];
-  alcoTable = [];
-  waresGroups = [];
-  mercuryGuid = "";
-  stm =false;
-  commercialOffer = "";
-  edi = false;
-  barcodePossibility = false;
-  schemeTable = [];
-  contactOfProviderTable = [];
-  freeDelivery = "";
-  deliveryCity = "";
-  pallet = false;
-  palletsReturn = false;
-  temperature = "";
-  temperatureDetail = "";
-  personalAgree = false;
+  formId = "";
+  currentSupplier = "";
+  userLogin = "";
+  status = "";
+  firstStep = {
+    fullName: "",
+    shortName: "",
+    type: "",
+    holdingName: "",
+    previousName: "",
+    inn: "",
+    kpp: "",
+    ogrn: "",
+    okpo: "",
+    nds: false,
+    taxWay: "",
+    companyCreatedDate: "",
+    jurAddr: "",
+    officeAddr: "",
+    postAddr: "",
+    site: "",
+    mainCurrentAccount: "",
+    bank: "",
+    correspondentAccount: "",
+    bik: "",
+    additionalCurrentAccount: "",
+    additionalBank: "",
+    additionalBik: "",
+    positionManager: "",
+    fioManager: "",
+    documentManager: "",
+    fioChiefAccountant: "",
+    positionViceManager: "",
+    fioViceManager: "",
+    documentViceManager: "",
+    dateBeginDover: "",
+    employees: [],
+    alcoIs: false,
+    alcoLicensingSeries: "",
+    alcoLicensingNumber: "",
+    alcoLicensingAuth: "",
+    alcoDateRange: [],
+    alcoTable: [],
+    waresGroups: [],
+    mercuryGuid: "",
+    stm: false,
+    commercialOffer: "",
+    edi: false,
+    barcodePossibility: false,
+    schemeTable: [],
+    contactOfProviderTable: [],
+    freeDelivery: "",
+    deliveryCity: "",
+    pallet: false,
+    palletsReturn: false,
+    temperature: "",
+    temperatureDetail: "",
+    personalAgree: false,
+  };
+  secondStep ={
+    // fileList: []
+  }
 }
-export interface ISaveFormPostRequest {
-  currentSupplier: string
-  userLogin: string
-  status: string
+export interface ISaveFormPostFirstStep {
   fullName: string;
   shortName: string;
   type: string;
@@ -168,7 +172,7 @@ export interface ISaveFormPostRequest {
   okpo: string;
   nds: boolean;
   taxWay: string;
-  companyCreatedDate: string
+  companyCreatedDate: string;
   jurAddr: string;
   officeAddr: string;
   postAddr: string;
@@ -187,7 +191,7 @@ export interface ISaveFormPostRequest {
   positionViceManager: string;
   fioViceManager: string;
   documentViceManager: string;
-  dateBeginDover: string
+  dateBeginDover: string;
   employees: IEmployee[];
   alcoIs: boolean;
   alcoLicensingSeries: string;
@@ -210,6 +214,18 @@ export interface ISaveFormPostRequest {
   temperature: string;
   temperatureDetail: string;
   personalAgree: boolean;
+}
+export interface ISaveFormPostSecondStep {
+  fileList?: IFilePostData[]
+
+}
+export interface ISaveFormPostRequest {
+  formId: string;
+  currentSupplier: string;
+  userLogin: string;
+  status: string;
+  firstStep: ISaveFormPostFirstStep;
+  secondStep: ISaveFormPostSecondStep
 }
 
 interface IAlcoTable {

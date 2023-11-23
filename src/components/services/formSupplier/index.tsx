@@ -1,4 +1,4 @@
-import { AutoComplete, Space, Spin, Typography } from "antd";
+import { App, AutoComplete, Modal, Space, Spin, Typography } from "antd";
 import "./styles.css";
 import type { UploadRequestOption } from 'rc-upload/lib/interface';
 
@@ -28,12 +28,14 @@ import { formSupplierApi } from "api/formSupplier/api";
 import { commonApi } from "api/common/api";
 import { getWaresGroupUniqueData } from "api/common/util";
 import { MaskedInput } from "antd-mask-input";
+import { ExclamationCircleOutlined } from "@ant-design/icons";
 
 const { Text, Link } = Typography;
 
 export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
   props
 ) => {
+  const [modal, contextHolder] = Modal.useModal();
   const { data: waresGroupsResponse, isFetching: loadingWaresGroup } =
     commonApi.endpoints.getWaresGroupsComm.useQuery();
 
@@ -151,8 +153,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
         <StepsForm
           formMapRef={props.formMapRef}
           onFinish={(values) => {
-            return props.submitRegistration(values);
-            // return Promise.resolve(true);
+            // return props.submitRegistration(values);
+            return Promise.resolve(true);
           }}
           submitter={{
             render: (_, dom) => {
@@ -167,7 +169,44 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
           <StepsForm.StepForm
             name="step1"
             title="ОБЩИЕ СВЕДЕНИЯ ПО КОММЕРЧЕСКОМУ ПРЕДЛОЖЕНИЮ"
-            grid={true}
+            grid={true} 
+            onFinish={async (values) => {
+              const confirmed = await modal.confirm({
+                title: "Завершить заполнение анкеты?",
+                centered: true,
+                icon: <ExclamationCircleOutlined rev={undefined} />,
+                okText: "Подтвердить",
+                async onOk() {
+                  return await props.submitFirstStepRegistration(values);
+                  
+                },
+                onCancel(){
+                  return false
+                }
+              });
+              return confirmed
+              // return confirmed
+              // if(props.formId){
+              // return true;
+              // }
+              // else{
+              //   Modal.confirm({
+              //     title: "Завершить заполнение анкеты?",
+              //     centered: true,
+              //     icon: <ExclamationCircleOutlined rev={undefined} />,
+              //     okText: "Подтвердить",
+              //     onOk() {
+              //       return props.submitFirstStepRegistration(values);
+                    
+              //     },
+              //     onCancel(){
+              //       return false
+              //     }
+              //   });
+                
+              // }
+              
+            }}
             initialValues={{
               alcoTable: [{}],
               waresGroups: [{}],
@@ -1153,6 +1192,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
           </StepsForm.StepForm>
         </StepsForm>
       </Spin>
+          
+          {contextHolder}
     </div>
   );
 };
