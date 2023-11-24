@@ -1,7 +1,6 @@
 import { App, AutoComplete, Modal, Space, Spin, Typography } from "antd";
 import "./styles.css";
-import type { UploadRequestOption } from 'rc-upload/lib/interface';
-
+import type { UploadRequestOption } from "rc-upload/lib/interface";
 
 import {
   PageHeader,
@@ -19,10 +18,7 @@ import {
   ProFormUploadButton,
   StepsForm,
 } from "@ant-design/pro-components";
-import {
-  DateFormat,
-  FromSupplierComponentProps,
-} from "types";
+import { DateFormat, FromSupplierComponentProps } from "types";
 import React, { Key } from "react";
 import { formSupplierApi } from "api/formSupplier/api";
 import { commonApi } from "api/common/api";
@@ -30,6 +26,7 @@ import { getWaresGroupUniqueData } from "api/common/util";
 import { MaskedInput } from "antd-mask-input";
 import { ExclamationCircleOutlined } from "@ant-design/icons";
 import { UploadFileStatus } from "antd/lib/upload/interface";
+import { Button } from "antd/lib";
 
 const { Text, Link } = Typography;
 
@@ -81,8 +78,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
   const { data: filesResponse, isFetching: loadingFiles } =
     formSupplierApi.endpoints.getFiles.useQuery();
 
-    const { data: contactListResponse, isFetching: loadingContactList } =
-      formSupplierApi.endpoints.getContacts.useQuery();
+  const { data: contactListResponse, isFetching: loadingContactList } =
+    formSupplierApi.endpoints.getContacts.useQuery();
 
   const [
     infoByNamePerformFetch,
@@ -113,15 +110,20 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
         return name;
     }
   };
-  
 
-  const validatorEmployee = (getFieldValue: (name: any) => any, index: number, value: any) => {
-    const code = getFieldValue(["employees",index,"code"]);
-    const required = contactListResponse?.data.find((u)=>u.id===code)?.required
+  const validatorEmployee = (
+    getFieldValue: (name: any) => any,
+    index: number,
+    value: any
+  ) => {
+    const code = getFieldValue(["employees", index, "code"]);
+    const required = contactListResponse?.data.find(
+      (u) => u.id === code
+    )?.required;
     if (!value && required) {
       return Promise.reject();
     }
-      return Promise.resolve();
+    return Promise.resolve();
   };
 
   return (
@@ -159,55 +161,45 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
           }}
           submitter={{
             render: (_, dom) => {
-              return React.Children.map(dom, (child, i) =>
-                React.cloneElement(child, {
-                  children: renameButton(child.key, child.props.children),
-                })
+              const buttons = _.step === 0 ? <Button onClick={props.validateAndsubmitFirstStepRegistration}>Временно сохранить</Button> : <></>;
+              return (
+                <>
+                  {React.Children.map(dom, (child, i) =>
+                    React.cloneElement(child, {
+                      children: renameButton(child.key, child.props.children),
+                    })
+                  )}
+                  {buttons}
+                </>
               );
             },
           }}
         >
-          <StepsForm.StepForm
+          <StepsForm.StepForm 
+          dateFormatter={"string"}
             name="step1"
             title="ОБЩИЕ СВЕДЕНИЯ ПО КОММЕРЧЕСКОМУ ПРЕДЛОЖЕНИЮ"
-            grid={true} 
+            grid={true}
             onFinish={async (values) => {
-
-              const confirmed = await modal.confirm({
-                title: "Завершить заполнение анкеты?",
-                centered: true,
-                icon: <ExclamationCircleOutlined rev={undefined} />,
-                okText: "Подтвердить",
-                async onOk() {
-                  return await props.submitFirstStepRegistration(values);
-                  
-                },
-                onCancel(){
-                  return false
-                }
-              });
-              return confirmed
-              // return confirmed
-              // if(props.formId){
-              // return true;
-              // }
-              // else{
-              //   Modal.confirm({
-              //     title: "Завершить заполнение анкеты?",
-              //     centered: true,
-              //     icon: <ExclamationCircleOutlined rev={undefined} />,
-              //     okText: "Подтвердить",
-              //     onOk() {
-              //       return props.submitFirstStepRegistration(values);
-                    
-              //     },
-              //     onCancel(){
-              //       return false
-              //     }
-              //   });
-                
-              // }
-              
+              if (props.formId) {
+                return true;
+                // await props.submitFirstStepRegistration(values);
+              } else {
+                const confirmed = await modal.confirm({
+                  title:
+                    "Для следующего шага необходимо сохранить анкету. Сохранить?",
+                  centered: true,
+                  icon: <ExclamationCircleOutlined rev={undefined} />,
+                  okText: "Подтвердить",
+                  async onOk() {
+                    return await props.submitFirstStepRegistration(values);
+                  },
+                  onCancel() {
+                    return false;
+                  },
+                });
+                return confirmed;
+              }
             }}
             initialValues={{
               alcoTable: [{}],
@@ -345,7 +337,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
             <ProFormDatePicker
               name="companyCreatedDate"
               fieldProps={{
-                format: DateFormat.toStringDDDot,
+                format: DateFormat.toStringDDDot
               }}
               label="Дата создания компании (холдинга)"
             />
@@ -521,7 +513,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                         rules={[
                           ({ getFieldValue }) => ({
                             validator(_, value) {
-                              return validatorEmployee(getFieldValue,index, value)
+                              return validatorEmployee(
+                                getFieldValue,
+                                index,
+                                value
+                              );
                             },
                           }),
                         ]}
@@ -533,7 +529,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                         rules={[
                           ({ getFieldValue }) => ({
                             validator(_, value) {
-                              return validatorEmployee(getFieldValue,index, value)
+                              return validatorEmployee(
+                                getFieldValue,
+                                index,
+                                value
+                              );
                             },
                           }),
                         ]}
@@ -545,7 +545,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                         rules={[
                           ({ getFieldValue }) => ({
                             validator(_, value) {
-                              return validatorEmployee(getFieldValue,index, value)
+                              return validatorEmployee(
+                                getFieldValue,
+                                index,
+                                value
+                              );
                             },
                           }),
                         ]}
@@ -557,7 +561,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                         rules={[
                           ({ getFieldValue }) => ({
                             validator(_, value) {
-                              return validatorEmployee(getFieldValue,index, value)
+                              return validatorEmployee(
+                                getFieldValue,
+                                index,
+                                value
+                              );
                             },
                           }),
                           {
@@ -889,7 +897,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     rules={[{ required: requiredUser }]}
                     options={
                       citiesResponse?.data
-                        ? citiesResponse?.data?.map((c) => ({ value: c.id, label: c.value }))
+                        ? citiesResponse?.data
+                            ?.map((c) => ({ value: c.id, label: c.value }))
                             .sort((a, b) => a.label.localeCompare(b.label))
                         : []
                     }
@@ -1007,7 +1016,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     rules={[{ required: requiredUser }]}
                     options={
                       citiesResponse?.data
-                        ? citiesResponse?.data?.map((c) => ({ value: c.id, label: c.value }))
+                        ? citiesResponse?.data
+                            ?.map((c) => ({ value: c.id, label: c.value }))
                             .sort((a, b) => a.label.localeCompare(b.label))
                         : []
                     }
@@ -1172,66 +1182,31 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
               своем интересе.
             </ProFormCheckbox>
           </StepsForm.StepForm>
-          <StepsForm.StepForm name="step2" title={"Прикрепление файлов"}
-            onFinish={async (values) => {
-              
-              // const confirmed = await modal.confirm({
-              //   title: "Завершить заполнение анкеты?",
-              //   centered: true,
-              //   icon: <ExclamationCircleOutlined rev={undefined} />,
-              //   okText: "Подтвердить",
-              //   async onOk() {
-              //     return await props.submitFirstStepRegistration(values);
-                  
-              //   },
-              //   onCancel(){
-              //     return false
-              //   }
-              // });
-              return true
-              // return confirmed
-              // if(props.formId){
-              // return true;
-              // }
-              // else{
-              //   Modal.confirm({
-              //     title: "Завершить заполнение анкеты?",
-              //     centered: true,
-              //     icon: <ExclamationCircleOutlined rev={undefined} />,
-              //     okText: "Подтвердить",
-              //     onOk() {
-              //       return props.submitFirstStepRegistration(values);
-                    
-              //     },
-              //     onCancel(){
-              //       return false
-              //     }
-              //   });
-                
-              // }
-              
-            }}>
+          <StepsForm.StepForm name="step2" title={"Прикрепление файлов"}>
             <Text>Добавить файлы:</Text>
             {filesResponse?.data.map((f) => {
-              return <ProFormUploadButton
-                key={f.code}
-                title="Загрузить"
-                label={f.title}
-                name={["file", f.code]}
-                max={1} fileList={props.returnFileList(f.code)}
-                fieldProps={{
-                  customRequest: (options: UploadRequestOption<any>) =>
-                    props.uploadFile(options, f.code),
-                  onRemove: props.deleteFile,
-                }}
-                rules={[{ required: f.required }]}
-              />
-              })}
+              return (
+                <ProFormUploadButton
+                  key={f.code}
+                  title="Загрузить"
+                  label={f.title}
+                  name={["file", f.code]}
+                  max={1}
+                  fileList={props.returnFileList(f.code)}
+                  fieldProps={{
+                    customRequest: (options: UploadRequestOption<any>) =>
+                      props.uploadFile(options, f.code),
+                    onRemove: props.deleteFile,
+                  }}
+                  rules={[{ required: f.required }]}
+                />
+              );
+            })}
           </StepsForm.StepForm>
         </StepsForm>
       </Spin>
-          
-          {contextHolder}
+
+      {contextHolder}
     </div>
   );
 };

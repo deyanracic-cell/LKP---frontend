@@ -14,6 +14,7 @@ export interface FromSupplierComponentProps {
   deleteFile(file: UploadFile<File>): Promise<boolean | void>
   fileUploadList: IFilePostData[]
   returnFileList(codeFile: string): UploadFile<any>[];
+  validateAndsubmitFirstStepRegistration(): void
 }
 
 

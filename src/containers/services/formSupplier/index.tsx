@@ -214,6 +214,20 @@ export const FromSupplierContainer: React.FC = () => {
     ]
   );
 
+  const validateAndsubmitFirstStepRegistration = useCallback(async () => {
+    try {
+      formMapRef.current[0].current
+        ?.validateFieldsReturnFormatValue?.()
+        .then(async (values) => {
+          await submitFirstStepRegistration(values);
+        })
+        .catch((error) => {
+          // openNotification("error", "Ошибка", error.message);
+        });
+    } finally {
+    }
+  }, [submitFirstStepRegistration]);
+
   return (
     <>
       <FormSupplierComponent
@@ -226,6 +240,9 @@ export const FromSupplierContainer: React.FC = () => {
         deleteFile={deleteFile}
         fileUploadList={fileUploadList}
         returnFileList={returnFileList}
+        validateAndsubmitFirstStepRegistration={
+          validateAndsubmitFirstStepRegistration
+        }
       />
       {contextHolder}
     </>
