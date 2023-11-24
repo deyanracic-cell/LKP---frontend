@@ -88,9 +88,11 @@ export interface IFileDelRequest {
 
 export interface IFilePostData {
   id: string;
+  codeFile: string;
   pathAbs: string;
   pathReal: string;
   pathUser: string;
+  fileUserName: string;
 }
 
 export interface IFilePostResponse extends ICommonResponse {

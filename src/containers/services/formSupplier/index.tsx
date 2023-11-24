@@ -7,16 +7,22 @@ import { openNotification } from "modules/common";
 import { formSupplierApi } from "api/formSupplier/api";
 import { DateFormat } from "types";
 import { UploadFile } from "antd/lib";
-import { ISaveFormPostRequest, SaveFormPost } from "api/formSupplier/types";
+import {
+  IFilePostData,
+  ISaveFormPostRequest,
+  SaveFormPost,
+} from "api/formSupplier/types";
 import dayjs from "dayjs";
 import { Modal } from "antd";
 import { ExclamationCircleOutlined } from "@ant-design/icons";
+import { UploadFileStatus } from "antd/lib/upload/interface";
 
 export const FromSupplierContainer: React.FC = () => {
   const [modal, contextHolder] = Modal.useModal();
   const userState = useSelector((state: IRootState) => state.user);
   const [loading, setLoading] = useState(false);
   const [formId, setFormId] = useState("");
+  const [fileUploadList, setFileUploadList] = useState([] as IFilePostData[]);
 
   const formMapRef = useRef<
     React.MutableRefObject<ProFormInstance<any> | undefined>[]
@@ -45,6 +51,7 @@ export const FromSupplierContainer: React.FC = () => {
 
   useEffect(() => {
     setFormId("");
+    setFileUploadList([]);
     if (formActiveResponse?.data) {
       modal.confirm({
         title: "Продолжить редактирование ранее созданной анкеты?",
@@ -54,18 +61,18 @@ export const FromSupplierContainer: React.FC = () => {
         cancelText: "Начать заново",
         onOk() {
           setFormId(formActiveResponse.data.formId);
-          const firstStepValues =formActiveResponse.data.firstStep
+          const firstStepValues = formActiveResponse.data.firstStep;
           formMapRef.current[0].current?.setFieldsValue(
             Object.assign({}, firstStepValues, {
               companyCreatedDate: firstStepValues.companyCreatedDate
                 ? dayjs(
-                  firstStepValues.companyCreatedDate,
+                    firstStepValues.companyCreatedDate,
                     DateFormat.toStringDDDot
                   )
                 : undefined,
               dateBeginDover: firstStepValues.dateBeginDover
                 ? dayjs(
-                  firstStepValues.dateBeginDover,
+                    firstStepValues.dateBeginDover,
                     DateFormat.toStringDDDot
                   )
                 : undefined,
@@ -73,13 +80,18 @@ export const FromSupplierContainer: React.FC = () => {
                 dayjs(d, DateFormat.toStringDDDot)
               ),
               contactOfProviderTable:
-              firstStepValues.contactOfProviderTable.map((c) => {
+                firstStepValues.contactOfProviderTable.map((c) => {
                   var data = Object.assign({}, c, {
                     timeRange: c.timeRange?.map((t) => dayjs(t, "HH:mm")),
                   });
                   return data;
                 }),
             })
+          );
+          setFileUploadList(
+            formActiveResponse.data.secondStep.fileList
+              ? formActiveResponse.data.secondStep.fileList
+              : []
           );
         },
       });
@@ -96,6 +108,21 @@ export const FromSupplierContainer: React.FC = () => {
       });
     }
   }, [contactListResponse]);
+  const returnFileList = (codeFile: string) => {
+    const userFile = fileUploadList.find((uf) => uf.codeFile === codeFile);
+    const file = userFile
+      ? [
+          {
+            uid: userFile.id,
+            response: { modelId: userFile.id },
+            name: userFile.fileUserName,
+            status: "done" as UploadFileStatus,
+            url: userFile.pathAbs,
+          },
+        ]
+      : [];
+    return file;
+  };
 
   const uploadFile = async (options: any, codeFile: string) => {
     const { file, onSuccess, onError } = options;
@@ -118,6 +145,9 @@ export const FromSupplierContainer: React.FC = () => {
           name: file.name,
           modelId: response.data.id,
         };
+        const newFileList = [...fileUploadList];
+        newFileList.push(response.data);
+        setFileUploadList(newFileList);
         onSuccess(data, file);
       } else {
         onError();
@@ -134,7 +164,11 @@ export const FromSupplierContainer: React.FC = () => {
     try {
       //@ts-ignore
       var id = file.response.modelId;
-      await fileDelPerformFetch({id: id, formId: formId}).unwrap();
+      await fileDelPerformFetch({ id: id, formId: formId }).unwrap();
+
+      var newFileList = [...fileUploadList];
+      newFileList = newFileList.filter((f) => f.id !== id);
+      setFileUploadList(newFileList);
       openNotification("success", "Готово", "Файл удален");
       return Promise.resolve(true);
     } catch {
@@ -155,7 +189,7 @@ export const FromSupplierContainer: React.FC = () => {
           status: "1",
           formId: formId,
         },
-        {firstStep: values}
+        { firstStep: values }
       );
       setLoading(true);
       try {
@@ -190,6 +224,8 @@ export const FromSupplierContainer: React.FC = () => {
         submitFirstStepRegistration={submitFirstStepRegistration}
         uploadFile={uploadFile}
         deleteFile={deleteFile}
+        fileUploadList={fileUploadList}
+        returnFileList={returnFileList}
       />
       {contextHolder}
     </>

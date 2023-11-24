@@ -1,6 +1,7 @@
 import { IUser, UploadCustomRequestType } from "types";
 import type {  UploadRequestOption} from 'rc-upload/lib/interface';
 import { UploadFile } from "antd/lib";
+import { IFilePostData } from "api/formSupplier/types";
 
 
 export interface FromSupplierComponentProps {
@@ -11,6 +12,8 @@ export interface FromSupplierComponentProps {
   setLoading(loading: boolean): any;
   uploadFile(options:UploadRequestOption<any>, codeFile: string): void
   deleteFile(file: UploadFile<File>): Promise<boolean | void>
+  fileUploadList: IFilePostData[]
+  returnFileList(codeFile: string): UploadFile<any>[];
 }
 
 

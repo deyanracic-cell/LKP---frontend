@@ -29,6 +29,7 @@ import { commonApi } from "api/common/api";
 import { getWaresGroupUniqueData } from "api/common/util";
 import { MaskedInput } from "antd-mask-input";
 import { ExclamationCircleOutlined } from "@ant-design/icons";
+import { UploadFileStatus } from "antd/lib/upload/interface";
 
 const { Text, Link } = Typography;
 
@@ -171,6 +172,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
             title="ОБЩИЕ СВЕДЕНИЯ ПО КОММЕРЧЕСКОМУ ПРЕДЛОЖЕНИЮ"
             grid={true} 
             onFinish={async (values) => {
+
               const confirmed = await modal.confirm({
                 title: "Завершить заполнение анкеты?",
                 centered: true,
@@ -887,8 +889,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     rules={[{ required: requiredUser }]}
                     options={
                       citiesResponse?.data
-                        ? citiesResponse?.data
-                            .map((c) => ({ value: c.id, label: c.value }))
+                        ? citiesResponse?.data?.map((c) => ({ value: c.id, label: c.value }))
                             .sort((a, b) => a.label.localeCompare(b.label))
                         : []
                     }
@@ -1006,8 +1007,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     rules={[{ required: requiredUser }]}
                     options={
                       citiesResponse?.data
-                        ? citiesResponse?.data
-                            .map((c) => ({ value: c.id, label: c.value }))
+                        ? citiesResponse?.data?.map((c) => ({ value: c.id, label: c.value }))
                             .sort((a, b) => a.label.localeCompare(b.label))
                         : []
                     }
@@ -1172,15 +1172,53 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
               своем интересе.
             </ProFormCheckbox>
           </StepsForm.StepForm>
-          <StepsForm.StepForm name="step2" title={"Прикрепление файлов"}>
+          <StepsForm.StepForm name="step2" title={"Прикрепление файлов"}
+            onFinish={async (values) => {
+              
+              // const confirmed = await modal.confirm({
+              //   title: "Завершить заполнение анкеты?",
+              //   centered: true,
+              //   icon: <ExclamationCircleOutlined rev={undefined} />,
+              //   okText: "Подтвердить",
+              //   async onOk() {
+              //     return await props.submitFirstStepRegistration(values);
+                  
+              //   },
+              //   onCancel(){
+              //     return false
+              //   }
+              // });
+              return true
+              // return confirmed
+              // if(props.formId){
+              // return true;
+              // }
+              // else{
+              //   Modal.confirm({
+              //     title: "Завершить заполнение анкеты?",
+              //     centered: true,
+              //     icon: <ExclamationCircleOutlined rev={undefined} />,
+              //     okText: "Подтвердить",
+              //     onOk() {
+              //       return props.submitFirstStepRegistration(values);
+                    
+              //     },
+              //     onCancel(){
+              //       return false
+              //     }
+              //   });
+                
+              // }
+              
+            }}>
             <Text>Добавить файлы:</Text>
-            {filesResponse?.data.map((f) => (
-              <ProFormUploadButton
+            {filesResponse?.data.map((f) => {
+              return <ProFormUploadButton
                 key={f.code}
                 title="Загрузить"
                 label={f.title}
                 name={["file", f.code]}
-                max={1}
+                max={1} fileList={props.returnFileList(f.code)}
                 fieldProps={{
                   customRequest: (options: UploadRequestOption<any>) =>
                     props.uploadFile(options, f.code),
@@ -1188,7 +1226,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                 }}
                 rules={[{ required: f.required }]}
               />
-            ))}
+              })}
           </StepsForm.StepForm>
         </StepsForm>
       </Spin>
