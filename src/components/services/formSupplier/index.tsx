@@ -9,6 +9,7 @@ import {
   ProFormDatePicker,
   ProFormDateRangePicker,
   ProFormDependency,
+  ProFormFieldSet,
   ProFormGroup,
   ProFormItem,
   ProFormList,
@@ -274,10 +275,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                   ? OrganizationTypesResponse.data
                   : []
               }
-              params={undefined}
-              debounceTime={undefined}
-              request={undefined}
-              valueEnum={undefined}
             />
             <ProFormText
               label="Наименование холдинга (если поставщик входит в холдинг)"
@@ -319,10 +316,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
               rules={[{ required: requiredUser }]}
               colProps={{ md: 12, xl: 6 }}
               options={YesNoValues}
-              params={undefined}
-              debounceTime={undefined}
-              request={undefined}
-              valueEnum={undefined}
             />
             <ProFormDependency name={["nds"]}>
               {({ nds }) => {
@@ -336,10 +329,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       (t) => t.payerVAT === nds
                       // (t) => Number(t.payerVAT) === nds
                     )}
-                    params={undefined}
-                    debounceTime={undefined}
-                    request={undefined}
-                    valueEnum={undefined}
                   />
                 );
               }}
@@ -604,10 +593,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                 rules={[{ required: requiredUser }]}
                 colProps={{ md: 12, xl: 8 }}
                 options={YesNoValues}
-                params={undefined}
-                debounceTime={undefined}
-                request={undefined}
-                valueEnum={undefined}
               />
               <ProFormDependency name={["alcoIs"]}>
                 {({ alcoIs }) => {
@@ -720,10 +705,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     name={"waresFood"}
                     rules={[{ required: requiredUser }]}
                     options={waresGroupsResponse?.waresType}
-                    params={undefined}
-                    debounceTime={undefined}
-                    request={undefined}
-                    valueEnum={undefined}
                   />
                   <ProFormDependency name={["waresFood"]}>
                     {(depValues) => (
@@ -739,10 +720,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                           "groupTypeId",
                           "groupTypeName"
                         )}
-                        params={undefined}
-                        debounceTime={undefined}
-                        request={undefined}
-                        valueEnum={undefined}
                       />
                     )}
                   </ProFormDependency>
@@ -763,10 +740,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                             label: d.groupName,
                           }))}
                         rules={[{ required: requiredUser }]}
-                        params={undefined}
-                        debounceTime={undefined}
-                        request={undefined}
-                        valueEnum={undefined}
                       />
                     )}
                   </ProFormDependency>
@@ -786,10 +759,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                         ? organizationStatusTMResponse?.data
                         : []
                     }
-                    params={undefined}
-                    debounceTime={undefined}
-                    request={undefined}
-                    valueEnum={undefined}
                   />
                 </ProFormGroup>
               </ProFormList>
@@ -837,10 +806,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
               name={"stm"}
               rules={[{ required: requiredUser }]}
               options={YesNoValues}
-              params={undefined}
-              debounceTime={undefined}
-              request={undefined}
-              valueEnum={undefined}
             />
 
             <ProFormSelect
@@ -853,10 +818,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                   ? commercialOfferTypesResponse?.data
                   : []
               }
-              params={undefined}
-              debounceTime={undefined}
-              request={undefined}
-              valueEnum={undefined}
             />
 
             <ProFormSelect
@@ -864,10 +825,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
               name="edi"
               rules={[{ required: requiredUser }]}
               options={YesNoValues}
-              params={undefined}
-              debounceTime={undefined}
-              request={undefined}
-              valueEnum={undefined}
             />
 
             <ProFormSelect
@@ -875,10 +832,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
               name="barcodePossibility"
               rules={[{ required: requiredUser }]}
               options={YesNoValues}
-              params={undefined}
-              debounceTime={undefined}
-              request={undefined}
-              valueEnum={undefined}
             />
 
             <ProCard
@@ -912,10 +865,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                             .sort((a, b) => a.label.localeCompare(b.label))
                         : []
                     }
-                    params={undefined}
-                    debounceTime={undefined}
-                    request={undefined}
-                    valueEnum={undefined}
                   />
 
                   <ProFormSelect
@@ -928,10 +877,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                         ? methodSendingResponse?.data
                         : []
                     }
-                    params={undefined}
-                    debounceTime={undefined}
-                    request={undefined}
-                    valueEnum={undefined}
                   />
 
                   <ProFormSelect
@@ -944,10 +889,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                         ? conditionsSendingResponse?.data
                         : []
                     }
-                    params={undefined}
-                    debounceTime={undefined}
-                    request={undefined}
-                    valueEnum={undefined}
                   />
                   <ProFormText
                     label={"Мин. партия отгрузки: в руб./или в транс.ед."}
@@ -1013,10 +954,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                           }))
                         : []
                     }
-                    params={undefined}
-                    debounceTime={undefined}
-                    request={undefined}
-                    valueEnum={undefined}
                   />
 
                   <ProFormSelect
@@ -1031,10 +968,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                             .sort((a, b) => a.label.localeCompare(b.label))
                         : []
                     }
-                    params={undefined}
-                    debounceTime={undefined}
-                    request={undefined}
-                    valueEnum={undefined}
                   />
                   <ProFormText
                     label={"ФИО, должность"}
@@ -1059,9 +992,9 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     rules={[
                       {
                         required: requiredUser,
-                        pattern: new RegExp(
-                          "^\\+7 \\d{3} \\d{3} \\d{2} \\d{2}$"
-                        ),
+                        // pattern: new RegExp(
+                        //   "^\\+7 \\d{3} \\d{3} \\d{2} \\d{2}$"
+                        // ),
                       },
                     ]}
                   >
@@ -1088,10 +1021,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                 options={
                   freeDeliveryResponse?.data ? freeDeliveryResponse?.data : []
                 }
-                params={undefined}
-                debounceTime={undefined}
-                request={undefined}
-                valueEnum={undefined}
               />
               <ProFormDependency name={["freeDelivery"]}>
                 {({ freeDelivery }) => {
@@ -1105,10 +1034,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       name="deliveryCity"
                       rules={[{ required: requiredUser }]}
                       options={areasResponse?.data ? areasResponse?.data : []}
-                      params={undefined}
-                      debounceTime={undefined}
-                      request={undefined}
-                      valueEnum={undefined}
                     />
                   ) : (
                     <></>
@@ -1124,10 +1049,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                 colProps={{ md: 12, xl: 8 }}
                 rules={[{ required: requiredUser }]}
                 options={YesNoValues}
-                params={undefined}
-                debounceTime={undefined}
-                request={undefined}
-                valueEnum={undefined}
               />
               <ProFormDependency name={["pallet"]}>
                 {({ pallet }) => {
@@ -1138,10 +1059,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       colProps={{ md: 12, xl: 8 }}
                       rules={[{ required: requiredUser }]}
                       options={YesNoValues}
-                      params={undefined}
-                      debounceTime={undefined}
-                      request={undefined}
-                      valueEnum={undefined}
                     />
                   ) : (
                     <></>
@@ -1157,10 +1074,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                 name="temperature"
                 rules={[{ required: requiredUser }]}
                 options={tempModesResponse?.data ? tempModesResponse?.data : []}
-                params={undefined}
-                debounceTime={undefined}
-                request={undefined}
-                valueEnum={undefined}
               />
               <ProFormDependency name={["temperature"]}>
                 {({ temperature }) => {
@@ -1193,25 +1106,33 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
             </ProFormCheckbox>
           </StepsForm.StepForm>
           <StepsForm.StepForm name="step2" title={"Прикрепление файлов"}>
-            <Text>Добавить файлы:</Text>
-            {filesResponse?.data.map((f) => {
-              return (
-                <ProFormUploadButton
-                  key={f.code}
-                  title="Загрузить"
-                  label={f.title}
-                  name={["file", f.code]}
-                  max={1}
-                  fileList={props.returnFileList(f.code)}
-                  fieldProps={{
-                    customRequest: (options: UploadRequestOption<any>) =>
-                      props.uploadFile(options, f.code),
-                    onRemove: props.deleteFile,
-                  }}
-                  rules={[{ required: f.required }]}
-                />
-              );
-            })}
+            <ProCard
+              title="Добавить файлы"
+              bordered
+              headerBordered
+              style={{
+                marginBlockEnd: 24,
+              }}
+            >
+              {filesResponse?.data.map((f) => {
+                return (
+                  <ProFormUploadButton
+                    key={f.code}
+                    title="Загрузить"
+                    label={f.title}
+                    name={["files", f.code]}
+                    max={1}
+                    fileList={props.returnFileList(f.code)}
+                    fieldProps={{
+                      customRequest: (options: UploadRequestOption<any>) =>
+                        props.uploadFile(options, f.code),
+                      onRemove: props.deleteFile,
+                    }}
+                    rules={[{ required: f.required }]}
+                  />
+                );
+              })}
+            </ProCard>
           </StepsForm.StepForm>
         </StepsForm>
       </Spin>

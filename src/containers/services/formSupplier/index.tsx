@@ -92,6 +92,17 @@ export const FromSupplierContainer: React.FC = () => {
             })
           );
 
+          formMapRef.current[1].current?.setFieldsValue({
+            files: formActiveResponse.data.secondStep.fileList?.reduce(
+              (obj, cur) => ({ ...obj, [cur.codeFile]: returnFileObj(cur) }),
+              {}
+            ),
+          });
+
+          // formMapRef.current[1].current?.setFieldsValue({
+          //   files: formActiveResponse.data.secondStep.fileList?.map((f)=>({[f.codeFile]: returnFileObj(f)})),
+          // });
+
           setFileUploadList(
             formActiveResponse.data.secondStep.fileList
               ? formActiveResponse.data.secondStep.fileList
@@ -112,19 +123,20 @@ export const FromSupplierContainer: React.FC = () => {
       });
     }
   }, [contactListResponse]);
+
+  const returnFileObj = (data: IFilePostData) => {
+    return {
+      uid: data.id,
+      response: { modelId: data.id },
+      name: data.fileUserName,
+      status: "done" as UploadFileStatus,
+      url: data.pathAbs,
+    };
+  };
+
   const returnFileList = (codeFile: string) => {
     const userFile = fileUploadList.find((uf) => uf.codeFile === codeFile);
-    const file = userFile
-      ? [
-          {
-            uid: userFile.id,
-            response: { modelId: userFile.id },
-            name: userFile.fileUserName,
-            status: "done" as UploadFileStatus,
-            url: userFile.pathAbs,
-          },
-        ]
-      : [];
+    const file = userFile ? [returnFileObj(userFile)] : [];
     return file;
   };
 
