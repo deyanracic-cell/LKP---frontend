@@ -23,10 +23,10 @@ export interface IWaresGroupsComm {
   groupName: string
   groupCode: string
   waresType: string
-  groupTypeId: number
+  groupTypeId: string
   groupTypeName: string
   mercury: boolean
-  segments: number[]
+  segments: string[]
 }
 export interface IWaresGroupsCommResponse {
   waresType: IValueLabel[] 
