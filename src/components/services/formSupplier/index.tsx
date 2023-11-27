@@ -156,6 +156,12 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
       >
         <StepsForm
           formMapRef={props.formMapRef}
+          containerStyle={{ width: "100%" }}
+          onCurrentChange={(current: number) => {
+            document
+              .getElementsByClassName("ant-page-header-heading-title")[0]
+              .scrollIntoView();
+          }}
           onFinish={async (values) => {
             return await props.submitForm(values);
             // return Promise.resolve(true);
@@ -1105,7 +1111,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
               своем интересе.
             </ProFormCheckbox>
           </StepsForm.StepForm>
-          <StepsForm.StepForm name="step2" title={"Прикрепление файлов"}>
+          <StepsForm.StepForm
+            name="step2"
+            title={"Прикрепление файлов"}
+            scrollToFirstError={true}
+          >
             <ProCard
               title="Добавить файлы"
               bordered
