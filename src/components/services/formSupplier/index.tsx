@@ -155,13 +155,22 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
       >
         <StepsForm
           formMapRef={props.formMapRef}
-          onFinish={(values) => {
-            // return props.submitRegistration(values);
-            return Promise.resolve(true);
+          onFinish={async (values) => {
+            return await props.submitForm(values);
+            // return Promise.resolve(true);
           }}
           submitter={{
             render: (_, dom) => {
-              const buttons = _.step === 0 ? <Button onClick={props.validateAndsubmitFirstStepRegistration}>Временно сохранить</Button> : <></>;
+              const buttons =
+                _.step === 0 ? (
+                  <Button
+                    onClick={props.validateAndsubmitFirstStepRegistration}
+                  >
+                    Временно сохранить
+                  </Button>
+                ) : (
+                  <></>
+                );
               return (
                 <>
                   {React.Children.map(dom, (child, i) =>
@@ -175,9 +184,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
             },
           }}
         >
-          <StepsForm.StepForm 
-          dateFormatter={"string"}
+          <StepsForm.StepForm
+            dateFormatter={"string"}
             name="step1"
+            scrollToFirstError={true}
             title="ОБЩИЕ СВЕДЕНИЯ ПО КОММЕРЧЕСКОМУ ПРЕДЛОЖЕНИЮ"
             grid={true}
             onFinish={async (values) => {
@@ -337,7 +347,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
             <ProFormDatePicker
               name="companyCreatedDate"
               fieldProps={{
-                format: DateFormat.toStringDDDot
+                format: DateFormat.toStringDDDot,
               }}
               label="Дата создания компании (холдинга)"
             />

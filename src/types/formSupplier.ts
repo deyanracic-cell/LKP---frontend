@@ -15,6 +15,7 @@ export interface FromSupplierComponentProps {
   fileUploadList: IFilePostData[]
   returnFileList(codeFile: string): UploadFile<any>[];
   validateAndsubmitFirstStepRegistration(): void
+  submitForm(values: any): Promise<boolean | void>
 }
 
 

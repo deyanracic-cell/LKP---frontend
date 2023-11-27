@@ -89,6 +89,15 @@ export const formSupplierApi = apiSlice.injectEndpoints({
         };
       },
     }),
+    saveFormFirstStep: builder.mutation<IFormSupplierActiveResponse, ISaveFormPostRequest>({
+      query: (body) => {
+        return {
+          url: `/form_supplier/first_step`,
+          method: "POST",
+          body: body,
+        };
+      },
+    }),
     saveForm: builder.mutation<IFormSupplierActiveResponse, ISaveFormPostRequest>({
       query: (body) => {
         return {

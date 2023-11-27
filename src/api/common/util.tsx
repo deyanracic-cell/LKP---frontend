@@ -2,11 +2,17 @@ import { IValueLabel } from "types";
 import { IWaresGroupsComm } from "./types";
 
 export const getWaresGroupData = (result: IWaresGroupsComm[]) => {
-
-  return { waresType: getWaresGroupUniqueData(result, 'waresType', 'waresType'), data: result };
+  return {
+    waresType: getWaresGroupUniqueData(result, "waresType", "waresType"),
+    data: result,
+  };
 };
 
-export const getWaresGroupUniqueData = (data: IWaresGroupsComm[] | undefined, valueIndex: (keyof IWaresGroupsComm), labelIndex: (keyof IWaresGroupsComm)) => {
+export const getWaresGroupUniqueData = (
+  data: IWaresGroupsComm[] | undefined,
+  valueIndex: keyof IWaresGroupsComm,
+  labelIndex: keyof IWaresGroupsComm
+) => {
   let dataReduce = data?.reduce(
     (
       acc: {
@@ -31,5 +37,5 @@ export const getWaresGroupUniqueData = (data: IWaresGroupsComm[] | undefined, va
       uniqueData: [], // здесь конечный массив
     }
   );
-  return dataReduce?.uniqueData ? dataReduce?.uniqueData : []
-}
+  return dataReduce?.uniqueData ? dataReduce?.uniqueData : [];
+};

@@ -9,6 +9,7 @@ import { DateFormat } from "types";
 import { UploadFile } from "antd/lib";
 import {
   IFilePostData,
+  ISaveFormPostFirstStep,
   ISaveFormPostRequest,
   SaveFormPost,
 } from "api/formSupplier/types";
@@ -32,6 +33,8 @@ export const FromSupplierContainer: React.FC = () => {
     formSupplierApi.endpoints.postFile.useMutation();
 
   const [fileDelPerformFetch] = formSupplierApi.endpoints.delFile.useMutation();
+  const [formSaveFirstStepPerformFetch] =
+    formSupplierApi.endpoints.saveFormFirstStep.useMutation();
   const [formSavePerformFetch] =
     formSupplierApi.endpoints.saveForm.useMutation();
 
@@ -88,6 +91,7 @@ export const FromSupplierContainer: React.FC = () => {
                 }),
             })
           );
+
           setFileUploadList(
             formActiveResponse.data.secondStep.fileList
               ? formActiveResponse.data.secondStep.fileList
@@ -178,22 +182,35 @@ export const FromSupplierContainer: React.FC = () => {
     }
   };
 
-  const submitFirstStepRegistration = useCallback(
-    async (values: any) => {
+  const getValuesForm = useCallback(
+    (values: any, status: string) => {
       const data: ISaveFormPostRequest = Object.assign(
         {},
         new SaveFormPost(),
         {
           currentSupplier: userState.currentSupplier.id,
           userLogin: userState.login,
-          status: "1",
+          status: status,
           formId: formId,
         },
-        { firstStep: values }
+        { firstStep: values as ISaveFormPostFirstStep },
+        {
+          secondStep: {
+            fileList: fileUploadList,
+          },
+        }
       );
+      return data;
+    },
+    [fileUploadList, formId, userState.currentSupplier.id, userState.login]
+  );
+
+  const submitFirstStepRegistration = useCallback(
+    async (values: any) => {
+      const data: ISaveFormPostRequest = getValuesForm(values, "1");
       setLoading(true);
       try {
-        const response = await formSavePerformFetch(data).unwrap();
+        const response = await formSaveFirstStepPerformFetch(data).unwrap();
         if (response.data.formId) {
           setFormId(response.data.formId);
           openNotification("success", "Выполнено", "Анкета сохранена");
@@ -206,12 +223,7 @@ export const FromSupplierContainer: React.FC = () => {
         setLoading(false);
       }
     },
-    [
-      formId,
-      formSavePerformFetch,
-      userState.currentSupplier.id,
-      userState.login,
-    ]
+    [formSaveFirstStepPerformFetch, getValuesForm]
   );
 
   const validateAndsubmitFirstStepRegistration = useCallback(async () => {
@@ -222,11 +234,35 @@ export const FromSupplierContainer: React.FC = () => {
           await submitFirstStepRegistration(values);
         })
         .catch((error) => {
+          formMapRef.current[0].current?.scrollToField(
+            error.errorFields[0].name[0]
+          );
           // openNotification("error", "Ошибка", error.message);
         });
     } finally {
     }
   }, [submitFirstStepRegistration]);
+
+  const submitForm = useCallback(
+    async (values: any) => {
+      setLoading(true);
+      try {
+        const data: ISaveFormPostRequest = getValuesForm(values, "2");
+        const response = await formSavePerformFetch(data).unwrap();
+        if (response.data.formId) {
+          setFormId("");
+          openNotification("success", "Выполнено", "Анкета зарегистрирована");
+          return Promise.resolve(true);
+        }
+        return Promise.reject(false);
+      } catch {
+        return Promise.reject(false);
+      } finally {
+        setLoading(false);
+      }
+    },
+    [formSavePerformFetch, getValuesForm]
+  );
 
   return (
     <>
@@ -243,6 +279,7 @@ export const FromSupplierContainer: React.FC = () => {
         validateAndsubmitFirstStepRegistration={
           validateAndsubmitFirstStepRegistration
         }
+        submitForm={submitForm}
       />
       {contextHolder}
     </>

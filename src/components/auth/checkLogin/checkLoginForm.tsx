@@ -111,7 +111,7 @@ export const CheckLoginForm: React.FC<CheckLoginFormProps> = (props) => {
         </Button>
         <Space>
           или
-          <NavLink to={"/signUp"}>Регистрация</NavLink>
+          <NavLink to={"/signUp"}>Зарегистрироваться</NavLink>
         </Space>
       </Form.Item>
     </Form>
