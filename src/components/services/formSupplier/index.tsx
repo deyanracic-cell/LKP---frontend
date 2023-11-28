@@ -70,9 +70,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
   const { data: citiesResponse, isFetching: loadingCities } =
     formSupplierApi.endpoints.getCities.useQuery();
 
-  const { data: areasResponse, isFetching: loadingAreas } =
-    formSupplierApi.endpoints.getAreas.useQuery();
-
   const { data: taxSystemsResponse, isFetching: loadingTaxSystems } =
     formSupplierApi.endpoints.getTaxSystems.useQuery();
 
@@ -149,7 +146,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
           loadingTempModes ||
           loadingTaxSystems ||
           loadingCities ||
-          loadingAreas ||
           loadingFiles ||
           loadingContactList
         }
@@ -867,8 +863,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     options={
                       citiesResponse?.data
                         ? citiesResponse?.data
-                            ?.map((c) => ({ value: c.id, label: c.value }))
-                            .sort((a, b) => a.label.localeCompare(b.label))
+                            ?.filter((c) => c.presence)
+                            .map((c) => ({ value: c.id, label: c.value }))
                         : []
                     }
                   />
@@ -970,8 +966,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     options={
                       citiesResponse?.data
                         ? citiesResponse?.data
-                            ?.map((c) => ({ value: c.id, label: c.value }))
-                            .sort((a, b) => a.label.localeCompare(b.label))
+                            ?.filter((c) => c.presence)
+                            .map((c) => ({ value: c.id, label: c.value }))
                         : []
                     }
                   />
@@ -1039,7 +1035,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       colProps={{ flex: "auto" }}
                       name="deliveryCity"
                       rules={[{ required: requiredUser }]}
-                      options={areasResponse?.data ? areasResponse?.data : []}
+                      options={
+                        citiesResponse?.data
+                          ? citiesResponse?.data?.map((c) => ({
+                              value: c.id,
+                              label: c.value,
+                            }))
+                          : []}
                     />
                   ) : (
                     <></>

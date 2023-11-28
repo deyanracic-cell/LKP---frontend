@@ -65,9 +65,9 @@ export const formSupplierApi = apiSlice.injectEndpoints({
     getCities: builder.query<ICitiesResponse, void>({
       query: () => `/form_supplier/cities`,
     }),
-    getAreas: builder.query<IValueLabelResponse, void>({
-      query: () => `/form_supplier/areas`,
-    }),
+    // getAreas: builder.query<IValueLabelResponse, void>({
+    //   query: () => `/form_supplier/areas`,
+    // }),
     getFiles: builder.query<IFilesSystemsResponse, void>({
       query: () => `/form_supplier/files`,
     }),

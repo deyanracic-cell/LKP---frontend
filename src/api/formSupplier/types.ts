@@ -61,6 +61,7 @@ export interface ITaxSystemsResponse extends ICommonResponse {
 
 export interface ICityData extends IValue {
   region: IValue;
+  presence: boolean
 }
 
 export interface ICitiesResponse extends ICommonResponse {
