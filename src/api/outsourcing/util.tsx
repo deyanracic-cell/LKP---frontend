@@ -46,6 +46,8 @@ export const getTableApplicationsContent = (response: {
       typeWorkId: element.typeWork.id,
       direction: element.direction.value,
       directionId: element.direction.id,
+      guidStringTask: element.guidStringTask,
+      guidTask: element.guidTask,
     };
     element.outsourcingApplication.forEach((d) => {
       //@ts-ignore

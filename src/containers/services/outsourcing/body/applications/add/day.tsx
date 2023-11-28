@@ -57,6 +57,8 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
       direction: props.addDayRecord.record?.directionId,
       typeWork: props.addDayRecord.record?.typeWorkId,
       date: props.addDayRecord.data?.date,
+      guidTask: props.addDayRecord.record?.guidTask,
+      
     },
     { skip: !props.visible && !props.addDayRecord.data }
   );
@@ -172,6 +174,7 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
         store: props.addDayRecord.record.shopId,
         direction: props.addDayRecord.record.directionId,
         typeWork: props.addDayRecord.record.typeWorkId,
+        guidStringTask: props.addDayRecord.record.guidStringTask,
         date: props.addDayRecord.data.date,
         employees: tableEmployees,
       };

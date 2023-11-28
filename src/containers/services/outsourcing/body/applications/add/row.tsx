@@ -63,11 +63,13 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
         store: props.addRowRecord.shopId,
         direction: props.addRowRecord.directionId,
         typeWork: props.addRowRecord.typeWorkId,
+        guidStringTask: props.addRowRecord.guidStringTask,
         data: formValues.employees.map(
           (f: { employee: string; date: [Dayjs, Dayjs] }) => ({
             employee: f.employee,
             dateFrom: f.date[0].format("YYYY-MM-DD"),
             dateTo: f.date[1].format("YYYY-MM-DD"),
+            // guidStringTask: f.
           })
         ),
       };

@@ -2,7 +2,6 @@ import { ICommonResponse } from "api/types";
 import { Dayjs } from "dayjs";
 import { IValue } from "types";
 
-
 export interface IOutsourcingInfoResponse extends ICommonResponse {
   data: {
     creating: number;
@@ -17,8 +16,10 @@ export interface IOutsourcingApplicationsTableRow {
   directionId: string;
   typeWork: string;
   typeWorkId: string;
+  guidStringTask: string;
+  guidTask: string;
   //ля конструкции Дата: outsourcingApplication IOutsourcingApplications
-  [key: string]: any;
+  [key: string]: IOutsourcingApplications | any;
 }
 
 export interface IOutsourcingApplicationsResponse {
@@ -35,21 +36,24 @@ export interface IOutsourcingApplicationsRequest {
   stores: string;
 }
 
-export interface IOutsourcingApplicationAddRowRequest extends IOutsourcingApplicationsRequest {
+export interface IOutsourcingApplicationAddRowRequest
+  extends IOutsourcingApplicationsRequest {
   typeWork: string;
   direction: string;
   store: string;
-  data: {employee: string, dateFrom: string, dateTo: string}[]
+  guidStringTask: string;
+  data: { employee: string; dateFrom: string; dateTo: string }[];
 }
 
-export interface IOutsourcingApplicationAddDayRequest extends IOutsourcingApplicationsRequest {
+export interface IOutsourcingApplicationAddDayRequest
+  extends IOutsourcingApplicationsRequest {
   typeWork: string;
   direction: string;
   store: string;
-  date: string
-  employees: IOutsourcingAddDayEmployeeTableRow[]
+  date: string;
+  guidStringTask: string;
+  employees: IOutsourcingAddDayEmployeeTableRow[];
 }
-
 
 export interface IOutsourcingApplicationsApi {
   date: string;
@@ -76,6 +80,8 @@ export interface IOutsourcingApplicationsTableContentApi {
   shop: IValue;
   direction: IValue;
   typeWork: IValue;
+  guidStringTask: string;
+  guidTask: string;
   outsourcingApplication: IOutsourcingApplications[];
 }
 
@@ -166,9 +172,9 @@ export interface IOutsourcingPretensionAddBody {
   dateTo: string;
   store: string;
   comment: string;
-  employees: IOutsourcingPretensionAddEmployeeBody[]
-  needSendToApprove: boolean
-  pretensionId: string
+  employees: IOutsourcingPretensionAddEmployeeBody[];
+  needSendToApprove: boolean;
+  pretensionId: string;
 }
 
 export interface IOutsourcingPretensionAddRequest
@@ -197,10 +203,10 @@ export interface IOutsourcingSelectionEmployeesRequest {
 }
 
 export interface IOutsourcingSelectionEmployeesResponse {
-    tableContent: IOutsourcingPretensionEmployeeTableRow[];
-    employee: string[];
-    direction: string[];
-    typeWork: string[];
+  tableContent: IOutsourcingPretensionEmployeeTableRow[];
+  employee: string[];
+  direction: string[];
+  typeWork: string[];
 }
 
 export interface IOutsourcingSelectionEmployeesApi {
@@ -224,8 +230,9 @@ export interface IAttachmentPostRequest {
   userUuid: string | null;
 }
 
-export interface IOutsourcingPretensionInfoApi extends IOutsourcingPretensionsTableApi {
-  employees: IOutsourcingSelectionEmployeesApi[]
+export interface IOutsourcingPretensionInfoApi
+  extends IOutsourcingPretensionsTableApi {
+  employees: IOutsourcingSelectionEmployeesApi[];
   dateFrom: string;
   dateTo: string;
   comment: string;
@@ -233,8 +240,9 @@ export interface IOutsourcingPretensionInfoApi extends IOutsourcingPretensionsTa
   canSendToApprove: boolean;
 }
 
-export interface IOutsourcingPretensionInfoResponse extends IOutsourcingPretensionsTableRow {
-  employees: IOutsourcingSelectionEmployeesResponse
+export interface IOutsourcingPretensionInfoResponse
+  extends IOutsourcingPretensionsTableRow {
+  employees: IOutsourcingSelectionEmployeesResponse;
   dateFrom: Dayjs;
   dateTo: Dayjs;
   comment: string;
@@ -246,14 +254,14 @@ export interface IOutsourcingAddDayEmployeeTableRow {
   key: number;
   // employee?: string;
   employeeGuid?: string;
-  timeStart: string
-  timeEnd: string
+  timeStart: string;
+  timeEnd: string;
 }
 
 export interface IOutsourcingApplicationDayEmployeesApi {
   employee: IValue;
-  timeStart: string
-  timeEnd: string
+  timeStart: string;
+  timeEnd: string;
 }
 
 export interface IOutsourcingApplicationDayEmployeesRequest {
@@ -262,6 +270,7 @@ export interface IOutsourcingApplicationDayEmployeesRequest {
   direction: string;
   typeWork: string;
   date: string;
+  guidTask: string;
 }
 
 export interface IOutsourcingApplicationDayEmployeesResponse {
