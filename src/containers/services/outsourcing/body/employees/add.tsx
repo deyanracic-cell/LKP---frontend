@@ -8,6 +8,7 @@ import { IOutsourcingEmployeeAddRequest } from "api/outsourcing/types";
 import { outsourcingActions } from "redux/actions";
 import { OutsourcingEmployeeAddComponent } from "components/services/outsourcing/body/employees/add";
 import { openNotification } from "modules/common";
+import { DateFormat } from "types";
 
 export const OutsourcingEmployeeAddContainer: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -39,7 +40,7 @@ export const OutsourcingEmployeeAddContainer: React.FC = () => {
             : "None",
         cityGuid: formValues.city,
         name: formValues.name,
-        date: formValues.date.format("YYYY-MM-DD"),
+        date: formValues.date.format(DateFormat.toStringYYY),
       };
 
       await employeeAddPerformFetch(requestData).unwrap();

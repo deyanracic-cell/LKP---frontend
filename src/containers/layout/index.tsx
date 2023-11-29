@@ -15,9 +15,11 @@ import isoWeek from 'dayjs/plugin/isoWeek';
 import 'dayjs/locale/ru';
 import locale from 'antd/locale/ru_RU';
 import dayjs from 'dayjs'
+import customParseFormat from "dayjs/plugin/customParseFormat";
 dayjs.extend(isSameOrAfter)
 dayjs.extend(isBetween)
 dayjs.extend(isoWeek)
+dayjs.extend(customParseFormat);
 
 const { Content } = Layout
 // dayjs.locale('ru')

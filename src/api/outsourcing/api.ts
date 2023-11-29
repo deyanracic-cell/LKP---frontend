@@ -41,8 +41,9 @@ import {
   updateEmployees,
   updatePretensions,
 } from "./util";
-import { current } from "@reduxjs/toolkit";
 import { IAttachmentsResponse, ICommonResponse, IIdResponse } from "api/types";
+import { DateFormat } from "types";
+import dayjs from "dayjs";
 
 export const outsourcingApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
@@ -53,8 +54,14 @@ export const outsourcingApi = apiSlice.injectEndpoints({
       IOutsourcingApplicationsResponse,
       IOutsourcingApplicationsRequest
     >({
-      query: (params) =>
-        `/outsourcing/applications/${params.supplierCode}/${params.dateFrom}/${params.dateTo}/${params.stores}`,
+      query: (params) => {
+        //@ts-ignore
+        // const dateUTC = dayjs.utc(params.dateFrom,DateFormat.toStringDDDot).toISOString();
+        var dateFrom = dayjs(params.dateFrom,DateFormat.toStringDDDot).format();
+        var dateTo = dayjs(params.dateTo,DateFormat.toStringDDDot).format();
+
+        return `/outsourcing/applications/${params.supplierCode}/${dateFrom}/${dateTo}/${params.stores}`;
+      },
       transformResponse: (response: {
         data: IOutsourcingApplicationsTableContentApi[];
       }) => {
@@ -138,8 +145,20 @@ export const outsourcingApi = apiSlice.injectEndpoints({
     >({
       query: (params) =>
         `/outsourcing/application/employees/${params.supplierCode}/${params.date}/${params.store}/${params.direction}/${params.typeWork}/${params.guidTask}`,
-      transformResponse: (response: {data: IOutsourcingApplicationDayEmployeesApi[]}) => {
-        return {data: response.data.map((d, i)=> ({key: i, employeeGuid: d.employee.id, timeStart: d.timeStart, timeEnd: d.timeEnd} as IOutsourcingAddDayEmployeeTableRow))};
+      transformResponse: (response: {
+        data: IOutsourcingApplicationDayEmployeesApi[];
+      }) => {
+        return {
+          data: response.data.map(
+            (d, i) =>
+              ({
+                key: i,
+                employeeGuid: d.employee.id,
+                timeStart: d.timeStart,
+                timeEnd: d.timeEnd,
+              } as IOutsourcingAddDayEmployeeTableRow)
+          ),
+        };
       },
     }),
     getOtsourcingEmployees: builder.query<
