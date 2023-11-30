@@ -6,7 +6,7 @@
 
 .ant-layout-header.header {
     padding: 0 50px 0 0;
-    background: var(--SERVICE_LAYOUT_COLOR);
+    /* background: var(--SERVICE_LAYOUT_COLOR); */
     height: var(--HEAD_HEIGHT)
 }
 
