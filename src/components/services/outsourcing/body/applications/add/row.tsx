@@ -63,7 +63,6 @@ export const OutsourcingApplicationRowAddComponent: React.FC<
         size="small"
       >
         <Spin spinning={props.loading} delay={300}>
-          <Header></Header>
           <Form.List
             name="employees"
             initialValue={
