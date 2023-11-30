@@ -23,7 +23,8 @@ export const OutsourcingEmployeeAddComponent: React.FC<
     <Modal
       className="modal add-employee"
       width="700px"
-      bodyStyle={{ overflowY: "auto" }}
+      styles={{body: { overflowY: "auto" }}}
+      // bodyStyle={{ overflowY: "auto" }}
       centered
       keyboard={false}
       maskClosable={false}

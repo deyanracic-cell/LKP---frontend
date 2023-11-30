@@ -25,7 +25,7 @@ export const getTableApplicationsContent = (response: {
   let direction: string[] = [];
   let typeWork: string[] = [];
   let shop: string[] = [];
-  response.data.forEach((element, i) => {
+  response?.data?.forEach((element, i) => {
     if (!direction.includes(element.direction.value)) {
       direction.push(element.direction.value);
     }
@@ -39,7 +39,8 @@ export const getTableApplicationsContent = (response: {
       shop.push(element.shop.value);
     }
     let obj = {
-      key: `${element.shop.id}_${element.typeWork.id}_${element.direction.id}`,//составной уникальный ключ, для дальнейшего обновления данных 
+      key: element.guidStringTask,//составной уникальный ключ, для дальнейшего обновления данных 
+      // key: `${element.shop.id}_${element.typeWork.id}_${element.direction.id}`,//составной уникальный ключ, для дальнейшего обновления данных 
       shop: element.shop.value,
       shopId: element.shop.id,
       typeWork: element.typeWork.value,
@@ -47,7 +48,6 @@ export const getTableApplicationsContent = (response: {
       direction: element.direction.value,
       directionId: element.direction.id,
       guidStringTask: element.guidStringTask,
-      guidTask: element.guidTask,
     };
     element.outsourcingApplication.forEach((d) => {
       //@ts-ignore
@@ -68,7 +68,7 @@ export const getTableEmployeesContent = (response: {
   data: IOutsourcingEmployeesTableRow[];
 }) => {
   let city: string[] = [];
-  response.data.forEach((element, i) => {
+  response?.data?.forEach((element, i) => {
     if (!city.includes(element.city)) {
       city.push(element.city);
     }
@@ -114,7 +114,7 @@ export const getTablePretensionsContent = (response: {
   let status: string[] = [];
   let responsible: string[] = [];
   let tableContent: IOutsourcingPretensionsTableRow[] = [];
-  response.data.forEach((element, i) => {
+  response?.data?.forEach((element, i) => {
     if (!shop.includes(element.shop.value)) {
       shop.push(element.shop.value);
     }
@@ -204,7 +204,7 @@ export const getTableSelectionEmployeesContent = (response: {
   let direction: string[] = [];
   let typeWork: string[] = [];
   let tableContent: IOutsourcingPretensionEmployeeTableRow[] = [];
-  response.data.forEach((element, i) => {
+  response?.data?.forEach((element, i) => {
     if (!typeWork.includes(element.typeWork.value)) {
       typeWork.push(element.typeWork.value);
     }

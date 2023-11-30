@@ -175,7 +175,7 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
       >
         <Spin spinning={props.loading} delay={300}>
           <Form.Item label="Период">
-            <Input.Group compact>
+            <Space.Compact>
               <Form.Item name={["period", "date"]} noStyle>
                 <DatePicker disabled format="DD.MM.YYYY" />
               </Form.Item>
@@ -187,7 +187,7 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                   disabled
                 />
               </Form.Item>
-            </Input.Group>
+            </Space.Compact>
           </Form.Item>
           <Form.Item name="store" label="Магазин">
             <Input readOnly />
@@ -226,10 +226,10 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
           <Form.Item
             label="Заказано/Запланировано(ч)"
           >
-          <Input.Group compact>
+          <Space.Compact>
             <Form.Item name="hoursPlan" noStyle><Input style={{ width: 50 }} readOnly  /></Form.Item>
             <Form.Item name="hoursFact" noStyle><Input style={{ width: 50 }} readOnly /></Form.Item>
-          </Input.Group>
+          </Space.Compact>
           </Form.Item>
           <Form.Item
             name="comment"

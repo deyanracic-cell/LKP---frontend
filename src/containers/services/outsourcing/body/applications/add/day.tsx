@@ -2,23 +2,15 @@ import { useCallback, useEffect, useState } from "react";
 import { Form } from "antd";
 import { useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
-import { useAppDispatch } from "redux/store";
 import { outsourcingApi } from "api/outsourcing/api";
 import {
   IOutsourcingAddDayEmployeeTableRow,
   IOutsourcingApplicationAddDayRequest,
-  IOutsourcingApplicationAddRowRequest,
-  IOutsourcingEmployeeAddRequest,
 } from "api/outsourcing/types";
-import { outsourcingActions } from "redux/actions";
-import { OutsourcingEmployeeAddComponent } from "components/services/outsourcing/body/employees/add";
 import { openNotification } from "modules/common";
 import {
   IOutsourcingApplicationDayAddContainerProps,
-  IOutsourcingApplicationRowAddContainerProps,
 } from "types";
-import { OutsourcingApplicationRowAddComponent } from "components/services/outsourcing/body/applications/add/row";
-import { Dayjs } from "dayjs";
 import dayjs from "dayjs";
 import { OutsourcingApplicationDayAddComponent } from "components/services/outsourcing/body/applications/add/day";
 import { OutsourcingBreakTimePeriodComponent } from "components/services/outsourcing/body/applications/add/breakTimePeriod";
@@ -26,7 +18,6 @@ import { OutsourcingBreakTimePeriodComponent } from "components/services/outsour
 export const OutsourcingApplicationDayAddContainer: React.FC<
   IOutsourcingApplicationDayAddContainerProps
 > = (props) => {
-  const dispatch = useAppDispatch();
   const stateOutsourcing = useSelector(
     (state: IRootState) => state.outsourcing
   );
@@ -57,7 +48,7 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
       direction: props.addDayRecord.record?.directionId,
       typeWork: props.addDayRecord.record?.typeWorkId,
       date: props.addDayRecord.data?.date,
-      guidTask: props.addDayRecord.record?.guidTask,
+      guidTask: props.addDayRecord.data?.guidTask,
       
     },
     { skip: !props.visible && !props.addDayRecord.data }
@@ -188,6 +179,7 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
     close,
     currentSupplier.id,
     form,
+    props.addDayRecord.record?.guidStringTask,
     props.addDayRecord.data?.date,
     props.addDayRecord.record?.directionId,
     props.addDayRecord.record?.shopId,

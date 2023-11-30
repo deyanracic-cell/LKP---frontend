@@ -2,14 +2,10 @@ import { useCallback } from "react";
 import { Form } from "antd";
 import { useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
-import { useAppDispatch } from "redux/store";
 import { outsourcingApi } from "api/outsourcing/api";
 import {
   IOutsourcingApplicationAddRowRequest,
-  IOutsourcingEmployeeAddRequest,
 } from "api/outsourcing/types";
-import { outsourcingActions } from "redux/actions";
-import { OutsourcingEmployeeAddComponent } from "components/services/outsourcing/body/employees/add";
 import { openNotification } from "modules/common";
 import { IOutsourcingApplicationRowAddContainerProps } from "types";
 import { OutsourcingApplicationRowAddComponent } from "components/services/outsourcing/body/applications/add/row";
@@ -18,7 +14,6 @@ import { Dayjs } from "dayjs";
 export const OutsourcingApplicationRowAddContainer: React.FC<
   IOutsourcingApplicationRowAddContainerProps
 > = (props) => {
-  const dispatch = useAppDispatch();
   const stateOutsourcing = useSelector(
     (state: IRootState) => state.outsourcing
   );
@@ -78,19 +73,7 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
       openNotification("success", "Готово", "Заявка добавлена");
       close();
     });
-  }, [
-    applicationRowAddPerformFetch,
-    close,
-    currentSupplier.id,
-    form,
-    props.addRowRecord.directionId,
-    props.addRowRecord.shopId,
-    props.addRowRecord.typeWorkId,
-    stateCommon.availableStores.length,
-    stateCommon.checkStores,
-    stateOutsourcing.period.endDate,
-    stateOutsourcing.period.startDate,
-  ]);
+  }, [applicationRowAddPerformFetch, close, currentSupplier.id, form, props.addRowRecord.directionId, props.addRowRecord.guidStringTask, props.addRowRecord.shopId, props.addRowRecord.typeWorkId, stateCommon.availableStores.length, stateCommon.checkStores, stateOutsourcing.period.endDate, stateOutsourcing.period.startDate]);
 
   return (
     <OutsourcingApplicationRowAddComponent

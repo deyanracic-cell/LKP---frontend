@@ -262,7 +262,8 @@ export const OutsourcingPretensionAddComponent: React.FC<
     <Modal
       className="modal add-pretension"
       width={"60%"}
-      bodyStyle={{ overflowY: "auto" }}
+      // bodyStyle={{ overflowY: "auto" }}
+      styles={{body: { overflowY: "auto" }}}
       centered
       keyboard={false}
       maskClosable={false}

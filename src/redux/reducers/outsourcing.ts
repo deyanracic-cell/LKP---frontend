@@ -5,8 +5,8 @@ import dayjs from "dayjs";
 
 const initialState: IOutsourcingState = {
   period: {
-    startDate: dayjs().startOf("month").format(DateFormat.toStringDDDot),
-    endDate: dayjs().endOf("month").format(DateFormat.toStringDDDot) 
+    startDate: dayjs().add(1,'month').startOf("month").format(DateFormat.toStringDDDot),
+    endDate: dayjs().add(1,'month').endOf("month").format(DateFormat.toStringDDDot) 
   } as IPeriodString,
   loading: false,
   reloadApplications: false,

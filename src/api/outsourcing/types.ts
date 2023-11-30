@@ -17,7 +17,6 @@ export interface IOutsourcingApplicationsTableRow {
   typeWork: string;
   typeWorkId: string;
   guidStringTask: string;
-  guidTask: string;
   //ля конструкции Дата: outsourcingApplication IOutsourcingApplications
   [key: string]: IOutsourcingApplications | any;
 }
@@ -74,6 +73,7 @@ export interface IOutsourcingApplications {
   comment: string;
   countFact: number;
   countPlan: number;
+  guidTask: string;
 }
 
 export interface IOutsourcingApplicationsTableContentApi {
@@ -81,7 +81,6 @@ export interface IOutsourcingApplicationsTableContentApi {
   direction: IValue;
   typeWork: IValue;
   guidStringTask: string;
-  guidTask: string;
   outsourcingApplication: IOutsourcingApplications[];
 }
 

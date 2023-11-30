@@ -13,6 +13,7 @@ import { ReactComponent as ButtonOkWhiteIcon } from "icons/button_ok_white.svg";
 import { ReactComponent as ButtonCancelWhiteIcon } from "icons/button_cancel_white.svg";
 import dayjs, { Dayjs } from "dayjs";
 import { MinusCircleOutlined, PlusOutlined } from "@ant-design/icons";
+import { Header } from "antd/lib/layout/layout";
 
 
 export const OutsourcingApplicationRowAddComponent: React.FC<
@@ -62,6 +63,7 @@ export const OutsourcingApplicationRowAddComponent: React.FC<
         size="small"
       >
         <Spin spinning={props.loading} delay={300}>
+          <Header></Header>
           <Form.List
             name="employees"
             initialValue={
@@ -76,9 +78,9 @@ export const OutsourcingApplicationRowAddComponent: React.FC<
             {(fields, { add, remove }) => (
               <>
                 {fields.map((field) => (
-                  <Space key={field.key} align="baseline" style={{width: '100%', justifyContent: 'center'}}>
+                  <Space key={field.key +'dvs'} align="baseline" style={{width: '100%', justifyContent: 'center'}}>
                     <Form.Item
-                      {...field}
+                      // {...field}
                       label="Сотрудник"
                       name={[field.name, "employee"]}
                       rules={[{ required: true, message: '' }]}
@@ -95,7 +97,7 @@ export const OutsourcingApplicationRowAddComponent: React.FC<
                       />
                     </Form.Item>
                     <Form.Item
-                      {...field}
+                      // {...field}
                       label="Период работ"
                       name={[field.name, "date"]}
                       rules={[{ required: true, message: '' }]}

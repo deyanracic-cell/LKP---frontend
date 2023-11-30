@@ -27,7 +27,8 @@ export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (
         <Modal
             className="modal"
             width="600px"
-            bodyStyle={{ overflowY: 'auto' }}
+            // bodyStyle={{ overflowY: 'auto' }}
+            styles={{body: { overflowY: "auto" }}}
             centered
             keyboard={false}
             maskClosable={false}
