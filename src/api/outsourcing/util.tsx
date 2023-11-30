@@ -72,7 +72,7 @@ export const getTableEmployeesContent = (response: {
     if (!city.includes(element.city)) {
       city.push(element.city);
     }
-    element.date = dayjs(element.date, DateFormat.toStringYYY).format("DD.MM.YYYY");
+    element.date = element.date ? dayjs(element.date, DateFormat.toStringYYY).format("DD.MM.YYYY") : '';
   });
   const data: IOutsourcingEmployeesResponse = {
     tableContent: response.data,

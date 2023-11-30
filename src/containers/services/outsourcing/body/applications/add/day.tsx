@@ -9,6 +9,7 @@ import {
 } from "api/outsourcing/types";
 import { openNotification } from "modules/common";
 import {
+  DateFormat,
   IOutsourcingApplicationDayAddContainerProps,
 } from "types";
 import dayjs from "dayjs";
@@ -166,7 +167,7 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
         direction: props.addDayRecord.record.directionId,
         typeWork: props.addDayRecord.record.typeWorkId,
         guidStringTask: props.addDayRecord.record.guidStringTask,
-        date: props.addDayRecord.data.date,
+        date: dayjs(props.addDayRecord.data.date,DateFormat.toStringDDDot).format(),
         employees: tableEmployees,
       };
 

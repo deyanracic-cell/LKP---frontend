@@ -40,7 +40,7 @@ export const OutsourcingEmployeeAddContainer: React.FC = () => {
             : "None",
         cityGuid: formValues.city,
         name: formValues.name,
-        date: formValues.date.format(DateFormat.toStringYYY),
+        date: formValues.date.format(),
       };
 
       await employeeAddPerformFetch(requestData).unwrap();

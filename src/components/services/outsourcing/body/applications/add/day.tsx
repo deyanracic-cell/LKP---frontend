@@ -116,8 +116,8 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                 // }
               }}
               value={[
-                dayjs(record.timeStart, "HH:mm:ss"),
-                dayjs(record.timeEnd, "HH:mm:ss"),
+                dayjs(record.timeStart, "HH:mm"),
+                dayjs(record.timeEnd, "HH:mm"),
               ]}
             />
           );

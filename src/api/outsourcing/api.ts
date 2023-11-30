@@ -80,6 +80,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
             employees: body.data,
             direction: body.direction,
             typeWork: body.typeWork,
+            guidStringTask: body.guidStringTask,
             store: body.store,
           },
         };
@@ -116,6 +117,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
             direction: body.direction,
             typeWork: body.typeWork,
             store: body.store,
+            guidStringTask: body.guidStringTask,
             date: body.date,
           },
         };

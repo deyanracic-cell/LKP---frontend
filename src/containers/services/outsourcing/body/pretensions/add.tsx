@@ -102,8 +102,8 @@ export const OutsourcingPretensionsAddContainer: React.FC = () => {
     // }
     setParamsSelectionEmployee({
       supplierCode: currentSupplier.id,
-      dateFrom: formValues.period[0].format("DD.MM.YYYY"),
-      dateTo: formValues.period[1].format("DD.MM.YYYY"),
+      dateFrom: formValues.period[0].format(),
+      dateTo: formValues.period[1].format(),
       store: formValues.store,
     });
     setViewSelectionEmployee(true);
