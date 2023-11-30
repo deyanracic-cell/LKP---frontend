@@ -11,7 +11,7 @@ const { Sider } = Layout
 export const MenuContainer: React.FC = () => {
     const location = useLocation()
     const menuState = useSelector(menuSelector(location.pathname), shallowEqual)
-     return <Sider theme="light"  trigger={null}  collapsed={menuState.menuFold}  collapsible 
+     return <Sider trigger={null}  collapsed={menuState.menuFold}  collapsible 
             width={LEFT_MENU_WIDTH} collapsedWidth={LEFT_MENU_COLLAPSED_WIDTH} style={{boxShadow: BORDER_SHADOW_MENU}}>             
                 <LoginContainer />
                 <ServicesMenu {...menuState}/>
