@@ -1,63 +1,77 @@
-import React from 'react'
-import MainRouter from 'routers/main'
-import { HeaderApp } from 'components/LayoutApp/HeaderApp'
-import { selectUserState, selectMenuFoldState } from 'selectors/layout'
-import { shallowEqual, useSelector } from 'react-redux'
-import { MenuContainer } from 'containers/services/menu'
-import { ModalLegitimacy } from 'containers/services/legitimacy'
-import { ConfigProvider, Layout } from 'antd'
-import FooterApp from 'components/LayoutApp/footer'
-import './styles.css'
-import 'components/main/banners/styles.css'
-import isSameOrAfter from 'dayjs/plugin/isSameOrAfter';
-import isBetween from 'dayjs/plugin/isBetween';
-import isoWeek from 'dayjs/plugin/isoWeek';
-import 'dayjs/locale/ru';
-import locale from 'antd/locale/ru_RU';
-import dayjs from 'dayjs'
+import React from "react";
+import MainRouter from "routers/main";
+import { HeaderApp } from "components/LayoutApp/HeaderApp";
+import { selectUserState, selectMenuFoldState } from "selectors/layout";
+import { shallowEqual, useSelector } from "react-redux";
+import { MenuContainer } from "containers/services/menu";
+import { ModalLegitimacy } from "containers/services/legitimacy";
+import { ConfigProvider, Layout } from "antd";
+import FooterApp from "components/LayoutApp/footer";
+import "./styles.css";
+import "components/main/banners/styles.css";
+import isSameOrAfter from "dayjs/plugin/isSameOrAfter";
+import isBetween from "dayjs/plugin/isBetween";
+import isoWeek from "dayjs/plugin/isoWeek";
+import "dayjs/locale/ru";
+import locale from "antd/locale/ru_RU";
+import dayjs from "dayjs";
 import customParseFormat from "dayjs/plugin/customParseFormat";
-dayjs.extend(isSameOrAfter)
-dayjs.extend(isBetween)
-dayjs.extend(isoWeek)
+import { LAYOUT_COLOR, SERVICE_LAYOUT_COLOR } from "const/constants";
+dayjs.extend(isSameOrAfter);
+dayjs.extend(isBetween);
+dayjs.extend(isoWeek);
 dayjs.extend(customParseFormat);
 
-const { Content } = Layout
+const { Content } = Layout;
 // dayjs.locale('ru')
 
 const LayoutContainer: React.FC = () => {
-    const userState = useSelector(selectUserState, shallowEqual)
-    const menuFoldState = useSelector(selectMenuFoldState, shallowEqual)
+  const userState = useSelector(selectUserState, shallowEqual);
+  const menuFoldState = useSelector(selectMenuFoldState, shallowEqual);
 
-    return (
+  return (
+    <ConfigProvider
+      locale={locale}
+      theme={{
+        components: {
+          Layout: {
+            colorBgHeader: SERVICE_LAYOUT_COLOR,
+            siderBg: LAYOUT_COLOR,
+            bodyBg: LAYOUT_COLOR,
+          },
+          Menu: {
+            colorBgContainer: LAYOUT_COLOR,
+            itemSelectedBg: LAYOUT_COLOR,
+          },
+        },
+      }}
+    >
+      <Layout>
+        <MenuContainer />
         <Layout>
-            <ConfigProvider locale={locale}>
-            {/* <ConfigProvider> */}
-                <MenuContainer />
-                <Layout>
-                    <HeaderApp
-                        name={userState.currentSupplier.value}
-                        menuFold={menuFoldState}
-                    />
-                    <Content className="site-layout-content">
-                        <div className="a-content">
-                            {userState &&
-                            userState.needChkLegitimacy === true ? (
-                                <div>
-                                    <ModalLegitimacy />
-                                </div>
-                            ) : (
-                                ''
-                            )}
-                            <div>
-                                <MainRouter />
-                            </div>
-                        </div>
-                    </Content>
-                    <FooterApp />
-                </Layout>
-            </ConfigProvider>
+          <HeaderApp
+            name={userState.currentSupplier.value}
+            menuFold={menuFoldState}
+          />
+          <Content className="site-layout-content">
+            <div className="a-content">
+              {userState && userState.needChkLegitimacy === true ? (
+                <div>
+                  <ModalLegitimacy />
+                </div>
+              ) : (
+                ""
+              )}
+              <div>
+                <MainRouter />
+              </div>
+            </div>
+          </Content>
+          <FooterApp />
         </Layout>
-    )
-}
+      </Layout>
+    </ConfigProvider>
+  );
+};
 
-export default LayoutContainer
+export default LayoutContainer;
