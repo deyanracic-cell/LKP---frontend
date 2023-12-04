@@ -1,5 +1,5 @@
 import { Form, Input, Button, Checkbox, Space } from "antd";
-import './styles.css'
+import "./styles.css";
 import {
   UserOutlined,
   LockOutlined,
@@ -66,31 +66,39 @@ export const CheckLoginForm: React.FC<CheckLoginFormProps> = (props) => {
       {props.user &&
       props.user.unauth.login &&
       props.user.unauth.showPassword ? (
-        <Form.Item
-          name="password"
-          rules={[
-            {
-              required: true,
-              message: "Пожалуйста, введите пароль!",
-            },
-          ]}
-        >
-          <Input.Password
-            prefix={
-              <LockOutlined className="site-form-item-icon" rev={undefined} />
-            }
-            autoComplete="current-password"
-            // type="password"
-            placeholder="Пароль"
-            iconRender={(visible) =>
-              visible ? (
-                <EyeTwoTone rev={undefined} />
-              ) : (
-                <EyeInvisibleOutlined rev={undefined} />
-              )
-            }
-          />
-        </Form.Item>
+        <>
+          <Form.Item hidden name="username">
+            <Input
+              autoComplete="username"
+              value={props.user.unauth.login}
+            />
+          </Form.Item>
+          <Form.Item
+            name="password"
+            rules={[
+              {
+                required: true,
+                message: "Пожалуйста, введите пароль!",
+              },
+            ]}
+          >
+            <Input.Password
+              prefix={
+                <LockOutlined className="site-form-item-icon" rev={undefined} />
+              }
+              autoComplete="current-password"
+              // type="password"
+              placeholder="Пароль"
+              iconRender={(visible) =>
+                visible ? (
+                  <EyeTwoTone rev={undefined} />
+                ) : (
+                  <EyeInvisibleOutlined rev={undefined} />
+                )
+              }
+            />
+          </Form.Item>
+        </>
       ) : (
         ""
       )}
