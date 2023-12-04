@@ -48,7 +48,7 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
       store: props.addDayRecord.record?.shopId,
       direction: props.addDayRecord.record?.directionId,
       typeWork: props.addDayRecord.record?.typeWorkId,
-      date: props.addDayRecord.data?.date,
+      date: props.addDayRecord.data?.date ? dayjs(props.addDayRecord.data?.date).format() : '',
       guidTask: props.addDayRecord.data?.guidTask,
       
     },
@@ -167,7 +167,8 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
         direction: props.addDayRecord.record.directionId,
         typeWork: props.addDayRecord.record.typeWorkId,
         guidStringTask: props.addDayRecord.record.guidStringTask,
-        date: dayjs(props.addDayRecord.data.date,DateFormat.toStringDDDot).format(),
+        date: formValues.period.date.format(),
+        // date: dayjs(props.addDayRecord.data.date,DateFormat.toStringDDDot).format(),
         employees: tableEmployees,
       };
 
@@ -181,7 +182,6 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
     currentSupplier.id,
     form,
     props.addDayRecord.record?.guidStringTask,
-    props.addDayRecord.data?.date,
     props.addDayRecord.record?.directionId,
     props.addDayRecord.record?.shopId,
     props.addDayRecord.record?.typeWorkId,

@@ -21,30 +21,33 @@ export const TabsOutsourcingContainer: React.FC<
           {
             label: "ЗАЯВКИ",
             key: "applications",
+            className: "height-without-tab-div",
             children: (
-              <div className="height-without-tab-div">
-                <OutsourcingApplicationsContainer />
-              </div>
+              // <div className="height-without-tab-div">
+              <OutsourcingApplicationsContainer />
+              // </div>
             ),
           },
           {
             label: "СОТРУДНИКИ",
             key: "employees",
+            className: "height-without-tab-div",
             children: (
-              <div className="height-without-tab-div">
+              <>
                 <OutsourcingEmployeesContainer />
                 <OutsourcingEmployeeAddContainer />
-              </div>
+              </>
             ),
           },
           {
             label: "ПРЕТЕНЗИИ",
             key: "pretensions",
+            className: "height-without-tab-div",
             children: (
-              <div className="height-without-tab-div">
+              <>
                 <OutsourcingPretensionsContainer />
                 <OutsourcingPretensionsAddContainer />
-              </div>
+              </>
             ),
           },
         ]}
