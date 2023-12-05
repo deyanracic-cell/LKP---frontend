@@ -76,9 +76,9 @@ export const OutsourcingEmployeesContainer: React.FC = () => {
 
   return (
     <OutsourcingEmployeesComponent
-      tableContent={dataApi ? dataApi.tableContent : []}
+      tableContent={dataApi ? dataApi.data.tableContent : []}
       loading={loadingEmployees}
-      filterListCity={dataApi ? dataApi.city : []}
+      filterListCity={dataApi ? dataApi.data.city : []}
       deleteEmployee={deleteEmployee}
     />
   );

@@ -21,11 +21,17 @@ export interface IOutsourcingApplicationsTableRow {
   [key: string]: IOutsourcingApplications | any;
 }
 
-export interface IOutsourcingApplicationsResponse {
-  tableContent: IOutsourcingApplicationsTableRow[];
-  typeWork: string[];
-  direction: string[];
-  shop: string[];
+export interface IOutsourcingApplicationsApiResponse extends ICommonResponse {
+  data?: IOutsourcingApplicationsTableContentApi[];
+}
+
+export interface IOutsourcingApplicationsResponse extends ICommonResponse {
+  data: {
+    tableContent: IOutsourcingApplicationsTableRow[];
+    typeWork: string[];
+    direction: string[];
+    shop: string[];
+  };
 }
 
 export interface IOutsourcingApplicationsRequest {
@@ -51,6 +57,7 @@ export interface IOutsourcingApplicationAddDayRequest
   store: string;
   date: string;
   guidStringTask: string;
+  guidTask: string;
   employees: IOutsourcingAddDayEmployeeTableRow[];
 }
 
@@ -92,9 +99,9 @@ export interface IOutsourcingEmployeesTableRow {
   date: string;
 }
 
-export interface IOutsourcingEmployeesResponse {
-  tableContent: IOutsourcingEmployeesTableRow[];
-  city: string[];
+export interface IOutsourcingEmployeesResponse extends ICommonResponse  {
+  data: {tableContent: IOutsourcingEmployeesTableRow[];
+  city: string[];}
 }
 
 export interface IOutsourcingEmployeesApiResponse extends ICommonResponse {
@@ -141,8 +148,11 @@ export interface IOutsourcingPretensionsTableRow {
   responsible: string;
 }
 
-export interface IOutsourcingPretensionsTableApi {
-  shop: IValue;
+export interface IOutsourcingPretensionsTableApi extends ICommonResponse {
+ data: IOutsourcingPretensionsTableApiData[]
+}
+
+export interface IOutsourcingPretensionsTableApiData { shop: IValue;
   date: string;
   guid: string;
   name: string;
@@ -151,11 +161,12 @@ export interface IOutsourcingPretensionsTableApi {
   responsible: string;
 }
 
-export interface IOutsourcingPretensionsResponse {
-  tableContent: IOutsourcingPretensionsTableRow[];
+
+export interface IOutsourcingPretensionsResponse extends ICommonResponse  {
+  data: {tableContent: IOutsourcingPretensionsTableRow[];
   shop: string[];
   status: string[];
-  responsible: string[];
+  responsible: string[];}
 }
 
 export interface IOutsourcingPretensionAddEmployeeBody {
@@ -201,20 +212,24 @@ export interface IOutsourcingSelectionEmployeesRequest {
   store: string;
 }
 
-export interface IOutsourcingSelectionEmployeesResponse {
-  tableContent: IOutsourcingPretensionEmployeeTableRow[];
+export interface IOutsourcingSelectionEmployeesResponse extends ICommonResponse  {
+  data:{tableContent: IOutsourcingPretensionEmployeeTableRow[];
   employee: string[];
   direction: string[];
-  typeWork: string[];
+  typeWork: string[];}
 }
 
-export interface IOutsourcingSelectionEmployeesApi {
+export interface IOutsourcingSelectionEmployeesApiData {
   employee: IValue;
   direction: IValue;
   typeWork: IValue;
   date: string;
   countFact: number;
   countPretension: number;
+}
+
+export interface IOutsourcingSelectionEmployeesApi extends ICommonResponse {
+  data: IOutsourcingSelectionEmployeesApiData[]
 }
 
 export interface IAttachmentDeleteRequest {
@@ -229,9 +244,13 @@ export interface IAttachmentPostRequest {
   userUuid: string | null;
 }
 
-export interface IOutsourcingPretensionInfoApi
-  extends IOutsourcingPretensionsTableApi {
-  employees: IOutsourcingSelectionEmployeesApi[];
+export interface IOutsourcingPretensionInfoApi  extends ICommonResponse {
+  data: IOutsourcingPretensionInfoApiData
+}
+
+export interface IOutsourcingPretensionInfoApiData
+  extends IOutsourcingPretensionsTableApiData {
+  employees: IOutsourcingSelectionEmployeesApiData[];
   dateFrom: string;
   dateTo: string;
   comment: string;
@@ -239,7 +258,11 @@ export interface IOutsourcingPretensionInfoApi
   canSendToApprove: boolean;
 }
 
-export interface IOutsourcingPretensionInfoResponse
+export interface IOutsourcingPretensionInfoResponse  extends ICommonResponse {
+  data?: IOutsourcingPretensionInfoDataResponse
+}
+
+export interface IOutsourcingPretensionInfoDataResponse
   extends IOutsourcingPretensionsTableRow {
   employees: IOutsourcingSelectionEmployeesResponse;
   dateFrom: Dayjs;
@@ -257,10 +280,10 @@ export interface IOutsourcingAddDayEmployeeTableRow {
   timeEnd: string;
 }
 
-export interface IOutsourcingApplicationDayEmployeesApi {
-  employee: IValue;
+export interface IOutsourcingApplicationDayEmployeesApi  extends ICommonResponse {
+  data: {employee: IValue;
   timeStart: string;
-  timeEnd: string;
+  timeEnd: string;}[]
 }
 
 export interface IOutsourcingApplicationDayEmployeesRequest {
@@ -272,6 +295,6 @@ export interface IOutsourcingApplicationDayEmployeesRequest {
   guidTask: string;
 }
 
-export interface IOutsourcingApplicationDayEmployeesResponse {
+export interface IOutsourcingApplicationDayEmployeesResponse extends ICommonResponse  {
   data: IOutsourcingAddDayEmployeeTableRow[];
 }

@@ -3,13 +3,11 @@ import { Form } from "antd";
 import { useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
 import { outsourcingApi } from "api/outsourcing/api";
-import {
-  IOutsourcingApplicationAddRowRequest,
-} from "api/outsourcing/types";
+import { IOutsourcingApplicationAddRowRequest } from "api/outsourcing/types";
 import { openNotification } from "modules/common";
-import { IOutsourcingApplicationRowAddContainerProps } from "types";
+import { DateFormat, IOutsourcingApplicationRowAddContainerProps } from "types";
 import { OutsourcingApplicationRowAddComponent } from "components/services/outsourcing/body/applications/add/row";
-import { Dayjs } from "dayjs";
+import dayjs, { Dayjs } from "dayjs";
 
 export const OutsourcingApplicationRowAddContainer: React.FC<
   IOutsourcingApplicationRowAddContainerProps
@@ -49,8 +47,14 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
     form.validateFields().then(async (formValues) => {
       const requestData: IOutsourcingApplicationAddRowRequest = {
         supplierCode: currentSupplier.id,
-        dateFrom: stateOutsourcing.period.startDate,
-        dateTo: stateOutsourcing.period.endDate,
+        dateFrom: dayjs(
+          stateOutsourcing.period.startDate,
+          DateFormat.toStringDDDot
+        ).format(),
+        dateTo: dayjs(
+          stateOutsourcing.period.endDate,
+          DateFormat.toStringDDDot
+        ).format(),
         stores:
           stateCommon.checkStores.length !== stateCommon.availableStores.length
             ? stateCommon.checkStores.map((param) => param.id).join(",")
@@ -68,12 +72,26 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
           })
         ),
       };
-
+      try{
       await applicationRowAddPerformFetch(requestData).unwrap();
       openNotification("success", "Готово", "Заявка добавлена");
       close();
+    } catch {}
     });
-  }, [applicationRowAddPerformFetch, close, currentSupplier.id, form, props.addRowRecord.directionId, props.addRowRecord.guidStringTask, props.addRowRecord.shopId, props.addRowRecord.typeWorkId, stateCommon.availableStores.length, stateCommon.checkStores, stateOutsourcing.period.endDate, stateOutsourcing.period.startDate]);
+  }, [
+    applicationRowAddPerformFetch,
+    close,
+    currentSupplier.id,
+    form,
+    props.addRowRecord.directionId,
+    props.addRowRecord.guidStringTask,
+    props.addRowRecord.shopId,
+    props.addRowRecord.typeWorkId,
+    stateCommon.availableStores.length,
+    stateCommon.checkStores,
+    stateOutsourcing.period.endDate,
+    stateOutsourcing.period.startDate,
+  ]);
 
   return (
     <OutsourcingApplicationRowAddComponent
@@ -82,8 +100,9 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
       applyParameters={applyParameters}
       close={close}
       form={form}
-      listEmployees={dataEmployees ? dataEmployees.tableContent : []}
+      listEmployees={dataEmployees ? dataEmployees.data.tableContent : []}
       addRowRecord={props.addRowRecord}
+      stateOutsourcing={stateOutsourcing}
     />
   );
 };

@@ -7,7 +7,7 @@ import {
   Spin,
   Space,
 } from "antd";
-import { IOutsourcingApplicationRowAddComponentProps } from "types";
+import { DateFormat, IOutsourcingApplicationRowAddComponentProps } from "types";
 import locale from "antd/es/date-picker/locale/ru_RU";
 import { ReactComponent as ButtonOkWhiteIcon } from "icons/button_ok_white.svg";
 import { ReactComponent as ButtonCancelWhiteIcon } from "icons/button_cancel_white.svg";
@@ -110,7 +110,13 @@ export const OutsourcingApplicationRowAddComponent: React.FC<
                         // @ts-ignore
                         getPopupContainer={(trigger) => trigger.parentElement}
                         disabledDate={(currentDate: Dayjs) => {
-                          return dayjs().isAfter(currentDate, "day");
+                          // return dayjs().isAfter(currentDate, "day");
+                          return !currentDate.isBetween(
+                            dayjs(props.stateOutsourcing.period.startDate, DateFormat.toStringDDDot),
+                            dayjs(props.stateOutsourcing.period.endDate, DateFormat.toStringDDDot),
+                            "days",
+                            "[]"
+                          );
                         }}
                       />
                     </Form.Item>

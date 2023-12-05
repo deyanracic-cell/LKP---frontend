@@ -42,10 +42,11 @@ export const OutsourcingEmployeeAddContainer: React.FC = () => {
         name: formValues.name,
         date: formValues.date.format(),
       };
-
+try{
       await employeeAddPerformFetch(requestData).unwrap();
       openNotification("success", "Готово", "Сотрудник добавлен");
       close();
+    } catch {}
     });
 
     // try {

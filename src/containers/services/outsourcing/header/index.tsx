@@ -42,7 +42,7 @@ export const PageHeaderOutsourcingContainer: React.FC<
 
         dispatch(outsourcingActions.loading(true));
         try {
-          const data = await postFileEmployeesPerformFetch({
+          const response = await postFileEmployeesPerformFetch({
             supplierCode: currentSupplier.id,
             data: fileBase64.slice(i + k.length),
             stores:
@@ -54,7 +54,7 @@ export const PageHeaderOutsourcingContainer: React.FC<
           openNotification(
             "success",
             "Готово",
-            `Файл загружен. Добавлено ${data.tableContent.length} сотрудников`
+            `Файл загружен. Добавлено ${response.data.tableContent.length} сотрудников`
           );
         } finally {
           dispatch(outsourcingActions.loading(false));

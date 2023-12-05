@@ -10,6 +10,11 @@ import {
   IOutsourcingEmployeesTableRow,
   IOutsourcingSelectionEmployeesResponse,
   IOutsourcingPretensionEmployeeTableRow,
+  IOutsourcingSelectionEmployeesApiData,
+  IOutsourcingPretensionInfoApiData,
+  IOutsourcingPretensionInfoDataResponse,
+  IOutsourcingApplicationsApiResponse,
+  IOutsourcingEmployeesApiResponse,
   IOutsourcingSelectionEmployeesApi,
   IOutsourcingPretensionInfoApi,
   IOutsourcingPretensionInfoResponse,
@@ -18,9 +23,9 @@ import { outsourcingApi } from "./api";
 import scrollIntoView from "scroll-into-view";
 import { DateFormat } from "types";
 
-export const getTableApplicationsContent = (response: {
-  data: IOutsourcingApplicationsTableContentApi[];
-}) => {
+export const getTableApplicationsContent = (
+  response: IOutsourcingApplicationsApiResponse
+) => {
   const tableContent: IOutsourcingApplicationsTableRow[] = [];
   let direction: string[] = [];
   let typeWork: string[] = [];
@@ -39,8 +44,8 @@ export const getTableApplicationsContent = (response: {
       shop.push(element.shop.value);
     }
     let obj = {
-      key: element.guidStringTask,//составной уникальный ключ, для дальнейшего обновления данных 
-      // key: `${element.shop.id}_${element.typeWork.id}_${element.direction.id}`,//составной уникальный ключ, для дальнейшего обновления данных 
+      key: element.guidStringTask, //составной уникальный ключ, для дальнейшего обновления данных
+      // key: `${element.shop.id}_${element.typeWork.id}_${element.direction.id}`,//составной уникальный ключ, для дальнейшего обновления данных
       shop: element.shop.value,
       shopId: element.shop.id,
       typeWork: element.typeWork.value,
@@ -56,27 +61,34 @@ export const getTableApplicationsContent = (response: {
     tableContent.push(obj);
   });
   const data: IOutsourcingApplicationsResponse = {
-    tableContent: tableContent,
-    typeWork: typeWork,
-    direction: direction,
-    shop: shop,
+    messages: response.messages,
+    resultCode: response.resultCode,
+    data: {
+      tableContent: tableContent,
+      typeWork: typeWork,
+      direction: direction,
+      shop: shop,
+    },
   };
   return data;
 };
 
-export const getTableEmployeesContent = (response: {
-  data: IOutsourcingEmployeesTableRow[];
-}) => {
+export const getTableEmployeesContent = (
+  response: IOutsourcingEmployeesApiResponse
+) => {
   let city: string[] = [];
   response?.data?.forEach((element, i) => {
     if (!city.includes(element.city)) {
       city.push(element.city);
     }
-    element.date = element.date ? dayjs(element.date, DateFormat.toStringYYY).format("DD.MM.YYYY") : '';
+    element.date = element.date
+      ? dayjs(element.date, DateFormat.toStringYYY).format("DD.MM.YYYY")
+      : "";
   });
   const data: IOutsourcingEmployeesResponse = {
-    tableContent: response.data,
-    city: city,
+    resultCode: response.resultCode,
+    messages: response.messages,
+    data: { tableContent: response.data, city: city },
   };
   return data;
 };
@@ -84,17 +96,18 @@ export const getTableEmployeesContent = (response: {
 export const updateEmployees = async (
   supplierCode: string,
   stores: string,
-  data: IOutsourcingEmployeesResponse,
+  response: IOutsourcingEmployeesResponse,
   dispatch: (arg0: any) => void
 ) => {
+  // if(response.resultCode ===0){
   dispatch(
     outsourcingApi.util.updateQueryData(
       "getOtsourcingEmployees",
       { supplierCode: supplierCode, stores: stores },
       (draft) => {
-        if (data.tableContent.length) {
-          draft.tableContent = draft.tableContent.concat(data.tableContent);
-          draft.city = [...new Set([...draft.city, ...data.city])];
+        if (response.data.tableContent.length) {
+          draft.data.tableContent = draft.data.tableContent.concat(response.data.tableContent);
+          draft.data.city = [...new Set([...draft.data.city, ...response.data.city])];
           // @ts-ignore
           scrollIntoView(document.getElementById("employees-table"), {
             align: {
@@ -105,11 +118,11 @@ export const updateEmployees = async (
       }
     )
   );
+
+  // }
 };
 
-export const getTablePretensionsContent = (response: {
-  data: IOutsourcingPretensionsTableApi[];
-}) => {
+export const getTablePretensionsContent = (response: IOutsourcingPretensionsTableApi) => {
   let shop: string[] = [];
   let status: string[] = [];
   let responsible: string[] = [];
@@ -135,10 +148,13 @@ export const getTablePretensionsContent = (response: {
     });
   });
   const data: IOutsourcingPretensionsResponse = {
-    tableContent: tableContent,
+    resultCode: response.resultCode,
+    messages: response.messages,
+
+    data:{tableContent: tableContent,
     shop: shop,
     status: status,
-    responsible: responsible,
+    responsible: responsible,}
   };
   return data;
 };
@@ -148,9 +164,11 @@ export const updatePretensions = async (
   stores: string,
   dateFrom: string,
   dateTo: string,
-  data: IOutsourcingPretensionsResponse,
+  response: IOutsourcingPretensionsResponse,
   dispatch: (arg0: any) => void
 ) => {
+  
+  // if(response.resultCode ===0){
   dispatch(
     outsourcingApi.util.updateQueryData(
       "getOtsourcingPretensions",
@@ -161,27 +179,27 @@ export const updatePretensions = async (
         dateTo: dateTo,
       },
       (draft) => {
-        if (data.tableContent.length) {
+        if (response.data.tableContent.length) {
           // draft.tableContent = draft.tableContent.concat(data.tableContent);
-          draft.shop = [...new Set([...draft.shop, ...data.shop])];
-          draft.status = [...new Set([...draft.status, ...data.status])];
-          draft.responsible = [
-            ...new Set([...draft.responsible, ...data.responsible]),
+          draft.data.shop = [...new Set([...draft.data.shop, ...response.data.shop])];
+          draft.data.status = [...new Set([...draft.data.status, ...response.data.status])];
+          draft.data.responsible = [
+            ...new Set([...draft.data.responsible, ...response.data.responsible]),
           ];
-          const index = draft.tableContent.findIndex(
-            (s) => s.guid === data.tableContent[0].guid
+          const index = draft.data.tableContent.findIndex(
+            (s) => s.guid === response.data.tableContent[0].guid
           );
           let scrollElement, top;
           if (index > -1) {
-            draft.tableContent[index] = data.tableContent[0];
+            draft.data.tableContent[index] = response.data.tableContent[0];
             scrollElement = document
               .getElementById("pretensions-table")
               ?.querySelectorAll(
-                "[data-row-key='" + data.tableContent[0].guid + "']"
+                "[data-row-key='" + response.data.tableContent[0].guid + "']"
               )[0];
             top = 0.5;
           } else {
-            draft.tableContent = draft.tableContent.concat(data.tableContent);
+            draft.data.tableContent = draft.data.tableContent.concat(response.data.tableContent);
             scrollElement = document.getElementById("pretensions-table");
             top = 1;
           }
@@ -195,11 +213,11 @@ export const updatePretensions = async (
       }
     )
   );
+
+  // }
 };
 
-export const getTableSelectionEmployeesContent = (response: {
-  data: IOutsourcingSelectionEmployeesApi[];
-}) => {
+export const getTableSelectionEmployeesContent = (response: IOutsourcingSelectionEmployeesApi) => {
   let employee: string[] = [];
   let direction: string[] = [];
   let typeWork: string[] = [];
@@ -228,34 +246,41 @@ export const getTableSelectionEmployeesContent = (response: {
     });
   });
   const data: IOutsourcingSelectionEmployeesResponse = {
-    tableContent: tableContent,
+    resultCode: response.resultCode,
+    messages: response.messages,
+    data: {tableContent: tableContent,
     employee: employee,
     direction: direction,
-    typeWork: typeWork,
+    typeWork: typeWork,}
   };
   return data;
 };
 
-export const getPretensionInfoContent = (response: {
-  data: IOutsourcingPretensionInfoApi;
-}) => {
+export const getPretensionInfoContent = (response: IOutsourcingPretensionInfoApi) => {
   const element = response.data;
-  const data: IOutsourcingPretensionInfoResponse = {
-    shop: element.shop.id,
-    date: dayjs(element.date, DateFormat.toStringYYY).format("DD.MM.YYYY"),
-    guid: element.guid,
-    name: element.name,
-    number: element.number,
-    status: element.status,
-    responsible: element.responsible,
-    employees: getTableSelectionEmployeesContent({ data: element.employees }),
-    dateFrom: dayjs(element.dateFrom, DateFormat.toStringYYY),
-    dateTo: dayjs(element.dateTo, DateFormat.toStringYYY),
-    comment: element.comment,
-    canEdit: element.canEdit,
-    canSendToApprove: element.canSendToApprove,
-  };
-  return data;
+  const res: IOutsourcingPretensionInfoResponse={
+    resultCode: response.resultCode,
+    messages: response.messages
+
+  }
+  if (element){
+    res.data= {
+      shop: element.shop.id,
+      date: dayjs(element.date, DateFormat.toStringYYY).format("DD.MM.YYYY"),
+      guid: element.guid,
+      name: element.name,
+      number: element.number,
+      status: element.status,
+      responsible: element.responsible,
+      employees: getTableSelectionEmployeesContent({resultCode: response.resultCode, messages: response.messages, data: element.employees }),
+      dateFrom: dayjs(element.dateFrom, DateFormat.toStringYYY),
+      dateTo: dayjs(element.dateTo, DateFormat.toStringYYY),
+      comment: element.comment,
+      canEdit: element.canEdit,
+      canSendToApprove: element.canSendToApprove,
+    }
+  }
+  return res;
 };
 
 export const updateApplications = async (
@@ -263,9 +288,10 @@ export const updateApplications = async (
   stores: string,
   dateFrom: string,
   dateTo: string,
-  data: IOutsourcingApplicationsResponse,
+  response: IOutsourcingApplicationsResponse,
   dispatch: (arg0: any) => void
 ) => {
+  // if(response.resultCode ===0){
   dispatch(
     outsourcingApi.util.updateQueryData(
       "getOtsourcingApplications",
@@ -276,24 +302,32 @@ export const updateApplications = async (
         dateTo: dateTo,
       },
       (draft) => {
-        if (data.tableContent.length) {
-          draft.shop = [...new Set([...draft.shop, ...data.shop])];
-          draft.typeWork = [...new Set([...draft.typeWork, ...data.typeWork])];
-          draft.direction = [...new Set([...draft.direction, ...data.direction])];
-          const index = draft.tableContent.findIndex(
-            (s) => s.key === data.tableContent[0].key
+        if (response.data.tableContent.length) {
+          draft.data.shop = [
+            ...new Set([...draft.data.shop, ...response.data.shop]),
+          ];
+          draft.data.typeWork = [
+            ...new Set([...draft.data.typeWork, ...response.data.typeWork]),
+          ];
+          draft.data.direction = [
+            ...new Set([...draft.data.direction, ...response.data.direction]),
+          ];
+          const index = draft.data.tableContent.findIndex(
+            (s) => s.key === response.data.tableContent[0].key
           );
           let scrollElement, top;
           if (index > -1) {
-            draft.tableContent[index] = data.tableContent[0];
+            draft.data.tableContent[index] = response.data.tableContent[0];
             scrollElement = document
               .getElementById("pretensions-table")
               ?.querySelectorAll(
-                "[data-row-key='" + data.tableContent[0].key + "']"
+                "[data-row-key='" + response.data.tableContent[0].key + "']"
               )[0];
             top = 0.5;
           } else {
-            draft.tableContent = draft.tableContent.concat(data.tableContent);
+            draft.data.tableContent = draft.data.tableContent.concat(
+              response.data.tableContent
+            );
             scrollElement = document.getElementById("outsourcing-table");
             top = 1;
           }
@@ -307,4 +341,6 @@ export const updateApplications = async (
       }
     )
   );
+
+  // }
 };

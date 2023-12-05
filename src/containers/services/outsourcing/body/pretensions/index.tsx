@@ -50,11 +50,11 @@ export const OutsourcingPretensionsContainer: React.FC = () => {
 
   return (
     <OutsourcingPretensionsComponent
-      tableContent={dataApi ? dataApi.tableContent : []}
+      tableContent={dataApi ? dataApi.data.tableContent : []}
       loading={loadingPretensions}
-      filterListShop={dataApi ? dataApi.shop : []}
-      filterListStatus={dataApi ? dataApi.status : []}
-      filterListResponsible={dataApi ? dataApi.responsible : []}
+      filterListShop={dataApi ? dataApi.data.shop : []}
+      filterListStatus={dataApi ? dataApi.data.status : []}
+      filterListResponsible={dataApi ? dataApi.data.responsible : []}
       pretensionInfo={pretensionInfo}
     />
   );

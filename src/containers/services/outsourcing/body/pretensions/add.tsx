@@ -57,15 +57,15 @@ export const OutsourcingPretensionsAddContainer: React.FC = () => {
     );
 
   useEffect(() => {
-    if (pretensionData) {
-      setDataEmployees(pretensionData?.employees);
+    if (pretensionData && pretensionData.data) {
+      setDataEmployees(pretensionData.data.employees);
       setTitle(
-        `${pretensionData.name} № ${pretensionData.number} от ${pretensionData.date}`
+        `${pretensionData.data.name} № ${pretensionData.data.number} от ${pretensionData.data.date}`
       );
       form.setFieldsValue({
-        comment: pretensionData.comment,
-        store: pretensionData.shop,
-        period: [pretensionData.dateFrom, pretensionData.dateFrom],
+        comment: pretensionData.data.comment,
+        store: pretensionData.data.shop,
+        period: [pretensionData.data.dateFrom, pretensionData.data.dateFrom],
       });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -113,7 +113,7 @@ export const OutsourcingPretensionsAddContainer: React.FC = () => {
     async (needSendToApprove?: boolean, funcAfter?: () => void) => {
       form.validateFields().then(async (formValues) => {
         let employees: IOutsourcingPretensionAddEmployeeBody[] = [];
-        dataEmployees?.tableContent.forEach((r) => {
+        dataEmployees?.data.tableContent.forEach((r) => {
           if (r.countPretension && r.countPretension !== r.countFact) {
             employees.push({
               employee: r.employeeGuid,
@@ -152,17 +152,17 @@ export const OutsourcingPretensionsAddContainer: React.FC = () => {
             dateTo: formValues.period[1].format("YYYY-MM-DD"),
           },
         };
-
+try{
         const response = await pretensionAddPerformFetch(requestData).unwrap();
         openNotification("success", "Готово", "Претензия сохранена");
 
         if (funcAfter) {
           if (
-            response.tableContent[0].guid !== stateOutsourcing.editPretensionId
+            response.data.tableContent[0].guid !== stateOutsourcing.editPretensionId
           ) {
             dispatch(
               outsourcingActions.setEditPretensionId(
-                response.tableContent[0].guid
+                response.data.tableContent[0].guid
               )
             );
           }
@@ -170,21 +170,10 @@ export const OutsourcingPretensionsAddContainer: React.FC = () => {
         } else {
           close();
         }
+      } catch {}
       });
     },
-    [
-      form,
-      dataEmployees?.tableContent,
-      currentSupplier.id,
-      stateOutsourcing.period.startDate,
-      stateOutsourcing.period.endDate,
-      stateOutsourcing.editPretensionId,
-      stateCommon.checkStores,
-      stateCommon.availableStores.length,
-      pretensionAddPerformFetch,
-      dispatch,
-      close,
-    ]
+    [form, dataEmployees?.data.tableContent, currentSupplier.id, stateOutsourcing.period.startDate, stateOutsourcing.period.endDate, stateOutsourcing.editPretensionId, stateCommon.checkStores, stateCommon.availableStores.length, pretensionAddPerformFetch, dispatch, close]
   );
 
   const onInputChangeHours = useCallback(
@@ -199,7 +188,7 @@ export const OutsourcingPretensionsAddContainer: React.FC = () => {
         pretension = value;
       }
       cloneObject &&
-        (cloneObject.tableContent[index].countPretension = pretension);
+        (cloneObject.data.tableContent[index].countPretension = pretension);
       setDataEmployees(cloneObject);
     },
     [dataEmployees]
@@ -224,7 +213,7 @@ export const OutsourcingPretensionsAddContainer: React.FC = () => {
       setActiveKey={setActiveKey}
       editPretensionId={stateOutsourcing.editPretensionId}
       title={title}
-      pretensionData={pretensionData}
+      pretensionData={pretensionData?.data}
     />
   );
 };

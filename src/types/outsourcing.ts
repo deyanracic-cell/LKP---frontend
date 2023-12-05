@@ -1,6 +1,6 @@
 import { IUser } from "types";
 import { ICommon, IPeriodString, IValue } from "./common";
-import { IOutsourcingAddDayEmployeeTableRow, IOutsourcingApplications, IOutsourcingApplicationsTableRow, IOutsourcingEmployeesTableRow, IOutsourcingPretensionEmployeeTableRow, IOutsourcingPretensionInfoResponse, IOutsourcingPretensionsTableRow, IOutsourcingSelectionEmployeesResponse } from "api/outsourcing/types";
+import { IOutsourcingAddDayEmployeeTableRow, IOutsourcingApplications, IOutsourcingApplicationsTableRow, IOutsourcingEmployeesTableRow, IOutsourcingPretensionEmployeeTableRow, IOutsourcingPretensionInfoDataResponse, IOutsourcingPretensionsTableRow, IOutsourcingSelectionEmployeesResponse } from "api/outsourcing/types";
 import { FormInstance } from "antd";
 
 export enum StatusPretension {
@@ -123,7 +123,7 @@ export interface IOutsourcingPretensionAddComponentProps {
   setActiveKey: (activeKey: string) => void;
   editPretensionId: string;
   title: string;
-  pretensionData: IOutsourcingPretensionInfoResponse | undefined
+  pretensionData: IOutsourcingPretensionInfoDataResponse | undefined
 }
 
 
@@ -146,6 +146,7 @@ export interface IOutsourcingApplicationRowAddComponentProps {
   form: FormInstance<any>;
   listEmployees: IOutsourcingEmployeesTableRow[]
   addRowRecord: IOutsourcingApplicationsTableRow
+  stateOutsourcing: IOutsourcingState
 }
 export interface IOutsourcingApplicationDayAddContainerProps {
   visible: boolean

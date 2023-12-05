@@ -18,11 +18,11 @@ import {
   IOutsourcingPretensionAddRequest,
   IOutsourcingSelectionEmployeesRequest,
   IOutsourcingSelectionEmployeesResponse,
-  IOutsourcingSelectionEmployeesApi,
+  IOutsourcingSelectionEmployeesApiData,
   IAttachmentPostRequest,
   IAttachmentDeleteRequest,
-  IOutsourcingPretensionInfoApi,
-  IOutsourcingPretensionInfoResponse,
+  IOutsourcingPretensionInfoApiData,
+  IOutsourcingPretensionInfoDataResponse,
   IOutsourcingInfoResponse,
   IOutsourcingApplicationAddRowRequest,
   IOutsourcingApplicationDayEmployeesRequest,
@@ -30,6 +30,10 @@ import {
   IOutsourcingApplicationDayEmployeesApi,
   IOutsourcingAddDayEmployeeTableRow,
   IOutsourcingApplicationAddDayRequest,
+  IOutsourcingApplicationsApiResponse,
+  IOutsourcingSelectionEmployeesApi,
+  IOutsourcingPretensionInfoApi,
+  IOutsourcingPretensionInfoResponse,
 } from "./types";
 import {
   getPretensionInfoContent,
@@ -57,14 +61,15 @@ export const outsourcingApi = apiSlice.injectEndpoints({
       query: (params) => {
         //@ts-ignore
         // const dateUTC = dayjs.utc(params.dateFrom,DateFormat.toStringDDDot).toISOString();
-        var dateFrom = dayjs(params.dateFrom,DateFormat.toStringDDDot).format();
-        var dateTo = dayjs(params.dateTo,DateFormat.toStringDDDot).format();
+        // var dateFrom = dayjs(
+        //   params.dateFrom,
+        //   DateFormat.toStringDDDot
+        // ).format();
+        // var dateTo = dayjs(params.dateTo, DateFormat.toStringDDDot).format();
 
-        return `/outsourcing/applications/${params.supplierCode}/${dateFrom}/${dateTo}/${params.stores}`;
+        return `/outsourcing/applications/${params.supplierCode}/${params.dateFrom}/${params.dateTo}/${params.stores}`;
       },
-      transformResponse: (response: {
-        data: IOutsourcingApplicationsTableContentApi[];
-      }) => {
+      transformResponse: (response: IOutsourcingApplicationsApiResponse) => {
         return getTableApplicationsContent(response);
       },
     }),
@@ -85,9 +90,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
           },
         };
       },
-      transformResponse: (response: {
-        data: IOutsourcingApplicationsTableContentApi[];
-      }) => {
+      transformResponse: (response: IOutsourcingApplicationsApiResponse) => {
         return getTableApplicationsContent(response);
       },
       async onQueryStarted(params, { dispatch, queryFulfilled }) {
@@ -122,9 +125,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
           },
         };
       },
-      transformResponse: (response: {
-        data: IOutsourcingApplicationsTableContentApi[];
-      }) => {
+      transformResponse: (response: IOutsourcingApplicationsApiResponse) => {
         return getTableApplicationsContent(response);
       },
       async onQueryStarted(params, { dispatch, queryFulfilled }) {
@@ -147,10 +148,10 @@ export const outsourcingApi = apiSlice.injectEndpoints({
     >({
       query: (params) =>
         `/outsourcing/application/employees/${params.supplierCode}/${params.date}/${params.store}/${params.direction}/${params.typeWork}/${params.guidTask}`,
-      transformResponse: (response: {
-        data: IOutsourcingApplicationDayEmployeesApi[];
-      }) => {
+      transformResponse: (response: IOutsourcingApplicationDayEmployeesApi) => {
         return {
+          resultCode: response.resultCode,
+          messages: response.messages,
           data: response.data.map(
             (d, i) =>
               ({
@@ -245,17 +246,19 @@ export const outsourcingApi = apiSlice.injectEndpoints({
       async onQueryStarted(params, { dispatch, queryFulfilled }) {
         try {
           const response = await queryFulfilled;
-          dispatch(
-            outsourcingApi.util.updateQueryData(
-              "getOtsourcingEmployees",
-              { supplierCode: params.supplierCode, stores: params.stores },
-              (draft) => {
-                draft.tableContent = draft.tableContent.filter(
-                  (i) => i.employeeGuid !== params.employeeGuid
-                );
-              }
-            )
-          );
+          if (response.data.resultCode === 0) {
+            dispatch(
+              outsourcingApi.util.updateQueryData(
+                "getOtsourcingEmployees",
+                { supplierCode: params.supplierCode, stores: params.stores },
+                (draft) => {
+                  draft.data.tableContent = draft.data.tableContent.filter(
+                    (i) => i.employeeGuid !== params.employeeGuid
+                  );
+                }
+              )
+            );
+          }
         } catch {}
       },
     }),
@@ -265,9 +268,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
     >({
       query: (params) =>
         `/outsourcing/pretensions/${params.supplierCode}/${params.dateFrom}/${params.dateTo}/${params.stores}`,
-      transformResponse: (response: {
-        data: IOutsourcingPretensionsTableApi[];
-      }) => {
+      transformResponse: (response: IOutsourcingPretensionsTableApi) => {
         return getTablePretensionsContent(response);
       },
     }),
@@ -276,9 +277,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
       string
     >({
       query: (pretensionId) => `/outsourcing/pretension/${pretensionId}`,
-      transformResponse: (response: {
-        data: IOutsourcingPretensionInfoApi;
-      }) => {
+      transformResponse: (response: IOutsourcingPretensionInfoApi) => {
         return getPretensionInfoContent(response);
       },
     }),
@@ -293,9 +292,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
           body: body.data,
         };
       },
-      transformResponse: (response: {
-        data: IOutsourcingPretensionsTableApi[];
-      }) => {
+      transformResponse: (response: IOutsourcingPretensionsTableApi) => {
         return getTablePretensionsContent(response);
       },
       async onQueryStarted(params, { dispatch, queryFulfilled }) {
@@ -318,9 +315,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
     >({
       query: (params) =>
         `/outsourcing/employees/work_time/${params.supplierCode}/${params.dateFrom}/${params.dateTo}/${params.store}`,
-      transformResponse: (response: {
-        data: IOutsourcingSelectionEmployeesApi[];
-      }) => {
+      transformResponse: (response: IOutsourcingSelectionEmployeesApi) => {
         return getTableSelectionEmployeesContent(response);
       },
     }),
@@ -340,17 +335,20 @@ export const outsourcingApi = apiSlice.injectEndpoints({
         // `updateQueryData` requires the endpoint name and cache key arguments,
         // so it knows which piece of cache state to update
         try {
-          await queryFulfilled;
-          dispatch(
-            outsourcingApi.util.updateQueryData(
-              "getAttachments",
-              params.applicationId,
-              (draft) => {
-                // The `draft` is Immer-wrapped and can be "mutated" like in createSlice
-                draft.data = draft.data.filter((i) => i.id !== params.fileId);
-              }
-            )
-          );
+          const response = await queryFulfilled;
+
+          if (response.data.resultCode === 0) {
+            dispatch(
+              outsourcingApi.util.updateQueryData(
+                "getAttachments",
+                params.applicationId,
+                (draft) => {
+                  // The `draft` is Immer-wrapped and can be "mutated" like in createSlice
+                  draft.data = draft.data.filter((i) => i.id !== params.fileId);
+                }
+              )
+            );
+          }
         } catch {}
       },
     }),
@@ -375,16 +373,19 @@ export const outsourcingApi = apiSlice.injectEndpoints({
         // so it knows which piece of cache state to update
         try {
           const response = await queryFulfilled;
-          dispatch(
-            outsourcingApi.util.updateQueryData(
-              "getAttachments",
-              params.applicationId,
-              (draft) => {
-                // The `draft` is Immer-wrapped and can be "mutated" like in createSlice
-                draft.data = draft.data.concat(response.data.data[0]);
-              }
-            )
-          );
+
+          if (response.data.resultCode === 0) {
+            dispatch(
+              outsourcingApi.util.updateQueryData(
+                "getAttachments",
+                params.applicationId,
+                (draft) => {
+                  // The `draft` is Immer-wrapped and can be "mutated" like in createSlice
+                  draft.data = draft.data.concat(response.data.data[0]);
+                }
+              )
+            );
+          }
         } catch {}
       },
     }),

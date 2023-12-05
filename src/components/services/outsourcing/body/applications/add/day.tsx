@@ -36,7 +36,7 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
           return (
             <Form.Item
               noStyle
-              name={["employee", index]}
+              name={["employee", record.key]}
               initialValue={employeeGuid}
               rules={[{ required: true, message: "" }]}
             >

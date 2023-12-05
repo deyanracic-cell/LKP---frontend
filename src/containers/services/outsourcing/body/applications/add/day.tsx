@@ -8,10 +8,7 @@ import {
   IOutsourcingApplicationAddDayRequest,
 } from "api/outsourcing/types";
 import { openNotification } from "modules/common";
-import {
-  DateFormat,
-  IOutsourcingApplicationDayAddContainerProps,
-} from "types";
+import { DateFormat, IOutsourcingApplicationDayAddContainerProps } from "types";
 import dayjs from "dayjs";
 import { OutsourcingApplicationDayAddComponent } from "components/services/outsourcing/body/applications/add/day";
 import { OutsourcingBreakTimePeriodComponent } from "components/services/outsourcing/body/applications/add/breakTimePeriod";
@@ -48,11 +45,12 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
       store: props.addDayRecord.record?.shopId,
       direction: props.addDayRecord.record?.directionId,
       typeWork: props.addDayRecord.record?.typeWorkId,
-      date: props.addDayRecord.data?.date ? dayjs(props.addDayRecord.data?.date).format() : '',
+      date: props.addDayRecord.data?.date
+        ? dayjs(props.addDayRecord.data?.date).format()
+        : "",
       guidTask: props.addDayRecord.data?.guidTask,
-      
     },
-    { skip: !props.visible && !props.addDayRecord.data }
+    { skip: !props.visible && !props.addDayRecord.data, refetchOnMountOrArgChange:true }
   );
 
   const [tableEmployees, setTableEmployees] = useState(
@@ -69,13 +67,6 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
 
   useEffect(() => {
     if (props.visible && props.addDayRecord?.record) {
-      // setTableEmployees([
-      //   {
-      //     key: 0,
-      //     startTime: props.addDayRecord.data.timeStart,
-      //     endTime: props.addDayRecord.data.timeEnd,
-      //   },
-      // ]);
       form.setFieldsValue({
         direction: props.addDayRecord.record.direction,
         store: props.addDayRecord.record.shop,
@@ -99,6 +90,11 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
     if (!loadingApplicationEmployees && dataApplicationEmployees) {
       if (dataApplicationEmployees.data.length) {
         setTableEmployees(dataApplicationEmployees.data);
+        form.setFieldsValue({
+          employee: dataApplicationEmployees.data.map((e) => {
+            return e.employeeGuid;
+          }),
+        });
       } else {
         setTableEmployees([
           {
@@ -157,8 +153,14 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
     form.validateFields().then(async (formValues) => {
       const requestData: IOutsourcingApplicationAddDayRequest = {
         supplierCode: currentSupplier.id,
-        dateFrom: stateOutsourcing.period.startDate,
-        dateTo: stateOutsourcing.period.endDate,
+        dateFrom: dayjs(
+          stateOutsourcing.period.startDate,
+          DateFormat.toStringDDDot
+        ).format(),
+        dateTo: dayjs(
+          stateOutsourcing.period.endDate,
+          DateFormat.toStringDDDot
+        ).format(),
         stores:
           stateCommon.checkStores.length !== stateCommon.availableStores.length
             ? stateCommon.checkStores.map((param) => param.id).join(",")
@@ -167,14 +169,16 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
         direction: props.addDayRecord.record.directionId,
         typeWork: props.addDayRecord.record.typeWorkId,
         guidStringTask: props.addDayRecord.record.guidStringTask,
+        guidTask: props.addDayRecord.data.guidTask,
         date: formValues.period.date.format(),
         // date: dayjs(props.addDayRecord.data.date,DateFormat.toStringDDDot).format(),
         employees: tableEmployees,
       };
-
-      await applicationDayAddPerformFetch(requestData).unwrap();
-      openNotification("success", "Готово", "Заявка добавлена");
-      close();
+      try {
+        await applicationDayAddPerformFetch(requestData).unwrap();
+        openNotification("success", "Готово", "Заявка добавлена");
+        close();
+      } catch {}
     });
   }, [
     applicationDayAddPerformFetch,
@@ -185,6 +189,7 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
     props.addDayRecord.record?.directionId,
     props.addDayRecord.record?.shopId,
     props.addDayRecord.record?.typeWorkId,
+    props.addDayRecord.data?.guidTask,
     stateCommon.availableStores.length,
     stateCommon.checkStores,
     stateOutsourcing.period.endDate,
@@ -252,7 +257,7 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
         close={close}
         form={form}
         listEmployees={
-          listSelectEmployees ? listSelectEmployees.tableContent : []
+          listSelectEmployees ? listSelectEmployees.data.tableContent : []
         }
         addDayRecord={props.addDayRecord}
         tableEmployees={tableEmployees}

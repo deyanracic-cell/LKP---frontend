@@ -54,7 +54,7 @@ export const OutsourcingPretensionAddComponent: React.FC<
           b: IOutsourcingPretensionEmployeeTableRow
         ) => a.employee.localeCompare(b.employee),
         filters: filterList(
-          props.dataEmployees ? props.dataEmployees.employee : null
+          props.dataEmployees ? props.dataEmployees.data.employee : null
         ),
         filterSearch: (input: any, record: any) => filterSearch(input, record),
         onFilter: (
@@ -72,7 +72,7 @@ export const OutsourcingPretensionAddComponent: React.FC<
           b: IOutsourcingPretensionEmployeeTableRow
         ) => a.direction.localeCompare(b.direction),
         filters: filterList(
-          props.dataEmployees ? props.dataEmployees.direction : null
+          props.dataEmployees ? props.dataEmployees.data.direction : null
         ),
         filterSearch: (input: any, record: any) => filterSearch(input, record),
         onFilter: (
@@ -90,7 +90,7 @@ export const OutsourcingPretensionAddComponent: React.FC<
           b: IOutsourcingPretensionEmployeeTableRow
         ) => a.typeWork.localeCompare(b.typeWork),
         filters: filterList(
-          props.dataEmployees ? props.dataEmployees.typeWork : null
+          props.dataEmployees ? props.dataEmployees.data.typeWork : null
         ),
         filterSearch: (input: any, record: any) => filterSearch(input, record),
         onFilter: (
@@ -227,7 +227,7 @@ export const OutsourcingPretensionAddComponent: React.FC<
                 //@ts-ignore
                 columns={columns}
                 dataSource={
-                  props.dataEmployees ? props.dataEmployees.tableContent : []
+                  props.dataEmployees ? props.dataEmployees.data.tableContent : []
                 }
                 bordered
                 pagination={false}

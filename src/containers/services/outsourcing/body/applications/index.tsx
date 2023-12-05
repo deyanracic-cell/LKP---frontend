@@ -36,8 +36,14 @@ export const OutsourcingApplicationsContainer: React.FC<
     isFetching: loadingApplications,
   } = outsourcingApi.endpoints.getOtsourcingApplications.useQuery({
     supplierCode: currentSupplier.id,
-    dateFrom: stateOutsourcing.period.startDate,
-    dateTo: stateOutsourcing.period.endDate,
+    dateFrom: dayjs(
+      stateOutsourcing.period.startDate,
+      DateFormat.toStringDDDot
+    ).format(),
+    dateTo: dayjs(
+      stateOutsourcing.period.endDate,
+      DateFormat.toStringDDDot
+    ).format(),
     stores:
       stateCommon.checkStores.length !== stateCommon.availableStores.length
         ? stateCommon.checkStores.map((param) => param.id).join(",")
@@ -115,12 +121,12 @@ export const OutsourcingApplicationsContainer: React.FC<
 
   return (<>
     <OutsourcingApplicationsComponent
-      tableContent={dataApi ? dataApi.tableContent : []}
+      tableContent={dataApi ? dataApi.data.tableContent : []}
       columnsAdd={columnsAdd}
       loading={loadingApplications}
-      filterListDirection={dataApi ? dataApi.direction : []}
-      filterListTypeWork={dataApi ? dataApi.typeWork : []}
-      filterListShop={dataApi ? dataApi.shop : []}
+      filterListDirection={dataApi ? dataApi.data.direction : []}
+      filterListTypeWork={dataApi ? dataApi.data.typeWork : []}
+      filterListShop={dataApi ? dataApi.data.shop : []}
       clickApplicationAddRow={clickApplicationAddRow}
     />
     <OutsourcingApplicationRowAddContainer
