@@ -78,5 +78,12 @@ export const baseQueryWithReauth: BaseQueryFn<
       result = await baseQuery(args, api, extraOptions);
     }
   }
+  //@ts-ignore
+  else if(result.data && 'resultCode' in  result.data &&  result.data['resultCode'] ===1){
+    //чтобы запросы, которые с ошибкой нашей, отваливались в ошибку
+    //@ts-ignore
+    result.error={status: 'FETCH_ERROR', data: result.data}
+  }
+
   return result;
 };
