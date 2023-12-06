@@ -92,7 +92,7 @@ export const authorizedServices = (roles: string[]) => {
         })
     }
 
-    if (roles.indexOf('supplier-pricelist') > -1) {
+    if (roles.indexOf('supplier-outsourcing') > -1) {
         arr.set(Services.outsourcing, {
             exact: true,
             path: '/services/outsourcing',
