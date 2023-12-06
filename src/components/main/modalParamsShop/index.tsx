@@ -13,6 +13,7 @@ import { DateFormat, ICommon, IPeriod, IPeriodString } from "types";
 import { inputContainOption } from "modules/antd/utils";
 import locale from "antd/es/date-picker/locale/ru_RU";
 import dayjs from "dayjs";
+import { Spin } from "antd/lib";
 
 const { Option } = Select;
 
@@ -68,118 +69,123 @@ export const ModalParamsShopsComponent: React.FC<Props> = (props) => {
         layout="horizontal"
         size="small"
         hideRequiredMark
-        initialValues={{          
-          period: [dayjs(props.period.startDate, DateFormat.toStringDD), dayjs(props.period.endDate, DateFormat.toStringDD)],
-          formats: props.formatsParamsValue
-            ? props.formatsParamsValue
-            : props.stateCommon.availableFormats.map((param) => param.id),
-          cities: props.citiesParamsValue
-            ? props.citiesParamsValue
-            : props.stateCommon.availableCities.map((param) => param.id),
-        }}
+        // initialValues={{
+        //   period: [dayjs(props.period.startDate, DateFormat.toStringDD), dayjs(props.period.endDate, DateFormat.toStringDD)],
+        //   formats: props.formatsParamsValue
+        //     ? props.formatsParamsValue
+        //     : props.stateCommon.availableFormats.map((param) => param.id),
+        //   cities: props.citiesParamsValue
+        //     ? props.citiesParamsValue
+        //     : props.stateCommon.availableCities.map((param) => param.id),
+        // }}
       >
-        {props.periodVisible ? (
-          <Form.Item name="period" label="Период">
-            <DatePicker.RangePicker
-              className="range-picker"
-              format="DD.MM.YYYY"
-              locale={locale}
-              // @ts-ignore
-              getPopupContainer={(trigger) => trigger.parentElement}
-              onChange={props.datePickerOnChangeHandler}
-            />
-          </Form.Item>
-        ) : (
-          ""
-        )}
-        <Form.Item
-          name="formats"
-          label="Форматы"
-          rules={[{ required: true, message: "" }]}
+        <Spin
+          size={"small"}
+          spinning={props.stateCommon.loadingAvailableStores}
         >
-          <Select
-            mode="multiple"
-            maxTagCount="responsive"
-            placeholder="Укажите форматы"
-            optionFilterProp="children"
-            filterOption={(input: string, option: any) =>
-              inputContainOption(input, option)
-            }
-            onChange={(value: any) => {
-              props.setFormatsParamsValue(value);
-            }}
-            allowClear={true}
+          {props.periodVisible ? (
+            <Form.Item name="period" label="Период">
+              <DatePicker.RangePicker
+                className="range-picker"
+                format="DD.MM.YYYY"
+                locale={locale}
+                // @ts-ignore
+                getPopupContainer={(trigger) => trigger.parentElement}
+                onChange={props.datePickerOnChangeHandler}
+              />
+            </Form.Item>
+          ) : (
+            ""
+          )}
+          <Form.Item
+            name="formats"
+            label="Форматы"
+            rules={[{ required: true, message: "" }]}
           >
-            {props.stateCommon.availableFormats.map((param) => (
-              <Option key={param.id} value={param.id}>
-                {param.id ? param.value : "Формат не настроен"}
-              </Option>
-            ))}
-          </Select>
-        </Form.Item>
-        <Form.Item
-          name="cities"
-          label="Города"
-          rules={[{ required: true, message: "" }]}
-        >
-          <Select
-            mode="multiple"
-            maxTagCount="responsive"
-            placeholder="Укажите города"
-            optionFilterProp="children"
-            filterOption={(input: string, option: any) =>
-              inputContainOption(input, option)
-            }
-            onChange={(value: any) => {
-              props.setCitiesParamsValue(value);
-            }}
-            allowClear={true}
-          >
-            {props.stateCommon.availableCities.map((param) => (
-              <Option key={param.id} value={param.id}>
-                {param.id ? param.value : "Город неопределен"}
-              </Option>
-            ))}
-          </Select>
-        </Form.Item>
-        <Form.Item
-          name="stores"
-          label="Магазины"
-          rules={[{ required: true, message: "" }]}
-        >
-          <Select
-            mode="multiple"
-            maxTagCount="responsive"
-            placeholder="Укажите магазины"
-            optionFilterProp="children"
-            allowClear={true}
-            filterOption={(input: string, option: any) =>
-              inputContainOption(input, option)
-            }
-            onChange={(value: string | string[]) => {
-              if (value.includes("all")) {
-                let fr = props.stateCommon.filterStores.map(
-                  (param) => param.id
-                );
-                props.setCheckStoresValue(fr);
-                props.form.setFieldsValue({
-                  stores: fr,
-                });
-              } else {
-                props.setCheckStoresValue(value);
+            <Select
+              mode="multiple"
+              maxTagCount="responsive"
+              placeholder="Укажите форматы"
+              optionFilterProp="children"
+              filterOption={(input: string, option: any) =>
+                inputContainOption(input, option)
               }
-            }}
+              onChange={(value: any) => {
+                props.setFormatsParamsValue(value);
+              }}
+              allowClear={true}
+            >
+              {props.stateCommon.availableFormats.map((param) => (
+                <Option key={param.id} value={param.id}>
+                  {param.id ? param.value : "Формат не настроен"}
+                </Option>
+              ))}
+            </Select>
+          </Form.Item>
+          <Form.Item
+            name="cities"
+            label="Города"
+            rules={[{ required: true, message: "" }]}
           >
-            <Option key="all" value="all">
-              Выбрать все
-            </Option>
-            {props.stateCommon.filterStores.map((param) => (
-              <Option key={param.id} value={param.id}>
-                {param.value}
+            <Select
+              mode="multiple"
+              maxTagCount="responsive"
+              placeholder="Укажите города"
+              optionFilterProp="children"
+              filterOption={(input: string, option: any) =>
+                inputContainOption(input, option)
+              }
+              onChange={(value: any) => {
+                props.setCitiesParamsValue(value);
+              }}
+              allowClear={true}
+            >
+              {props.stateCommon.availableCities.map((param) => (
+                <Option key={param.id} value={param.id}>
+                  {param.id ? param.value : "Город неопределен"}
+                </Option>
+              ))}
+            </Select>
+          </Form.Item>
+          <Form.Item
+            name="stores"
+            label="Магазины"
+            rules={[{ required: true, message: "" }]}
+          >
+            <Select
+              mode="multiple"
+              maxTagCount="responsive"
+              placeholder="Укажите магазины"
+              optionFilterProp="children"
+              allowClear={true}
+              filterOption={(input: string, option: any) =>
+                inputContainOption(input, option)
+              }
+              onChange={(value: string | string[]) => {
+                if (value.includes("all")) {
+                  let fr = props.stateCommon.filterStores.map(
+                    (param) => param.id
+                  );
+                  props.setCheckStoresValue(fr);
+                  props.form.setFieldsValue({
+                    stores: fr,
+                  });
+                } else {
+                  props.setCheckStoresValue(value);
+                }
+              }}
+            >
+              <Option key="all" value="all">
+                Выбрать все
               </Option>
-            ))}
-          </Select>
-        </Form.Item>
+              {props.stateCommon.filterStores.map((param) => (
+                <Option key={param.id} value={param.id}>
+                  {param.value}
+                </Option>
+              ))}
+            </Select>
+          </Form.Item>
+        </Spin>
       </Form>
     </Modal>
   );

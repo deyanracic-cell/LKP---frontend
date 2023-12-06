@@ -22,6 +22,7 @@ export interface ICommon {
     availableWaresGroups: IOptions[]
     availableTempModes: IOptions[]
     instruction: IInstruction
+    loadingAvailableStores: boolean
 }
 
 export interface IOptions {

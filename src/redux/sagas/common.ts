@@ -139,6 +139,7 @@ function* GetFilterStores(action: CommonActionsType) {
 
 function* GetAvailableStores(action: CommonActionsType) {
     try {
+        yield put(commonActions.loadingAvailableStores(true))
         const { resultCode, messages, data } = yield call(
             getAvailableStores as any,
             action.payload
@@ -149,6 +150,7 @@ function* GetAvailableStores(action: CommonActionsType) {
                 'Ошибка при загрузке доступных магазинов',
                 messages[0]
             )
+            yield put(commonActions.loadingAvailableStores(false))
             return
         }
         yield put(commonActions.loadAvailableStores(data))
@@ -160,6 +162,7 @@ function* GetAvailableStores(action: CommonActionsType) {
         )
         yield put(commonActions.loadFilterStores(data))
         yield put(commonActions.loadCheckStores(data))
+        yield put(commonActions.loadingAvailableStores(false))
     } catch (error) {
         openNotification('error', 'Ошибка', `${error}`)
     }

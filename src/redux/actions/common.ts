@@ -24,6 +24,7 @@ export enum COMMON_ACTIONS {
 
     GET_INSTRUCTIONS = 'LKP/COMMON/GET_INSTRUCTIONS',
     LOAD_INSTRUCTIONS = 'LKP/COMMON/LOAD_INSTRUCTIONS',
+    LOADING_AVAILABLE_STORES = 'LKP/COMMON/LOADING_AVAILABLE_STORES',
 }
 
 export const commonActions = {
@@ -50,6 +51,11 @@ export const commonActions = {
     getAvailableStores: (payload: ISupplier) =>
         ({
             type: COMMON_ACTIONS.AVAILABLE_STORES,
+            payload,
+        } as const),
+    loadingAvailableStores: (payload: boolean) =>
+        ({
+            type: COMMON_ACTIONS.LOADING_AVAILABLE_STORES,
             payload,
         } as const),
     loadAvailableStores: (payload: IAvailableStores[]) =>

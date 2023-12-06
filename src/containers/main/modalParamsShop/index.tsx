@@ -55,6 +55,30 @@ export const ModalParamsShopsContainer: React.FC<Props> = (props) => {
   }, [form, needReload, stateCommon.filterStores]);
 
   useEffect(() => {
+    form.setFieldsValue({
+      formats: stateCommon.availableFormats.map((param) => param.id),
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stateCommon.availableFormats]);
+
+  useEffect(() => {
+    form.setFieldsValue({
+      cities: stateCommon.availableCities.map((param) => param.id),
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stateCommon.availableCities]);
+
+  useEffect(() => {
+    form.setFieldsValue({
+      stores: stateCommon.availableStores.map((param) => param.id),
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stateCommon.availableStores]);
+
+  useEffect(() => {
+    form.setFieldsValue({
+      period: [dayjs(props.period.startDate, DateFormat.toStringDD), dayjs(props.period.endDate, DateFormat.toStringDD)],
+    });
     setNewStartDate(props.period.startDate);
     setNewEndDate(props.period.endDate);
     // eslint-disable-next-line react-hooks/exhaustive-deps
