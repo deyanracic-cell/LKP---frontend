@@ -39,17 +39,18 @@ export const TabsOutsourcingContainer: React.FC<
               </>
             ),
           },
-          {
-            label: "ПРЕТЕНЗИИ",
-            key: "pretensions",
-            className: "height-without-tab-div",
-            children: (
-              <>
-                <OutsourcingPretensionsContainer />
-                <OutsourcingPretensionsAddContainer />
-              </>
-            ),
-          },
+          // В 1с не готовы методы
+          // {
+          //   label: "ПРЕТЕНЗИИ",
+          //   key: "pretensions",
+          //   className: "height-without-tab-div",
+          //   children: (
+          //     <>
+          //       <OutsourcingPretensionsContainer />
+          //       <OutsourcingPretensionsAddContainer />
+          //     </>
+          //   ),
+          // },
         ]}
       />
     </Fragment>

@@ -40,7 +40,8 @@ export const PageHeaderOutsourcingForm: React.FC<
               >
                 СОЗДАТЬ
               </Button>
-              <Upload
+              {/*  В 1с не готов метод */}
+              {/* <Upload
                 accept={excelMimeTypes.toString()}
                 customRequest={props.uploadFileEmployees}
                 beforeUpload={beforeUploadExcel}
@@ -54,7 +55,7 @@ export const PageHeaderOutsourcingForm: React.FC<
                   shape="circle"
                   icon={<ExcelIcon />}
                 />
-              </Upload>
+              </Upload> */}
             </>
           ) : (
             ""
