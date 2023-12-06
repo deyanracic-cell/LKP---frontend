@@ -195,7 +195,7 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
           <Form.Item name="typeWork" label="Вид работ">
             <Input readOnly />
           </Form.Item>
-          <Form.Item label="  " colon={false}>
+          {/* <Form.Item label="  " colon={false}>
             <Button
               className="primary"
               key={"breakTimePeriod"}
@@ -203,7 +203,7 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
             >
               Разбить временной отрезок
             </Button>
-          </Form.Item>
+          </Form.Item> */}
           <Form.Item label="Сотрудники">
             <Table
               className="add-day-employees-table"
