@@ -22,7 +22,11 @@
     padding: 0 !important;
 }
 
+.outsourcing-table .min-width{    
+    min-width: 130px;
+}
+
 .outsourcing-table .ant-table-empty table {
     /* решение, чтобы в пустых таблицах столбцы не собирались в кучу, работает с фиксированными заголовками только */
-    width: max-content;
+    /* width: max-content; */
 }

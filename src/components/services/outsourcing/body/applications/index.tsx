@@ -9,11 +9,15 @@ export const OutsourcingApplicationsComponent: React.FC<
 > = (props) => {
   function getColumns() {
     const commonColumns = [
+      //т.к. у ячеек с датой строго задана ширина, то для фиксированных столбцов тоже нужно задать, иначе при изменении столбцов, будет каша
       {
         title: "Магазины",
         dataIndex: "shop",
         align: "left",
+        ellipsis: true,
+        className: "min-width",
         fixed: "left",
+        width: 200,
         sorter: (
           a: IOutsourcingApplicationsTableRow,
           b: IOutsourcingApplicationsTableRow
@@ -27,6 +31,9 @@ export const OutsourcingApplicationsComponent: React.FC<
         title: "Направление",
         dataIndex: "direction",
         align: "left",
+        ellipsis: true,
+        className: "min-width",
+        width: 200,
         fixed: "left",
         sorter: (
           a: IOutsourcingApplicationsTableRow,
@@ -41,6 +48,9 @@ export const OutsourcingApplicationsComponent: React.FC<
         title: "Вид работы",
         dataIndex: "typeWork",
         align: "left",
+        ellipsis: true,
+        className: "min-width",
+        width: 300,
         fixed: "left",
         sorter: (
           a: IOutsourcingApplicationsTableRow,
