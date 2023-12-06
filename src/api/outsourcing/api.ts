@@ -1,13 +1,9 @@
 import { apiSlice } from "api/apiSlice";
 import {
   IOutsourcingApplicationsRequest,
-  IOutsourcingApplicationsTableRow,
-  IOutsourcingApplicationsApi,
-  IOutsourcingApplicationsTableContentApi,
   IOutsourcingApplicationsResponse,
   IOutsourcingEmployeesRequest,
   IOutsourcingEmployeesResponse,
-  IOutsourcingEmployeesTableRow,
   IOutsourcingEmployeeAddRequest,
   IOutsourcingEmployeesApiResponse,
   IExcelUploadOutsourcingEmployeesRequest,
@@ -18,11 +14,8 @@ import {
   IOutsourcingPretensionAddRequest,
   IOutsourcingSelectionEmployeesRequest,
   IOutsourcingSelectionEmployeesResponse,
-  IOutsourcingSelectionEmployeesApiData,
   IAttachmentPostRequest,
   IAttachmentDeleteRequest,
-  IOutsourcingPretensionInfoApiData,
-  IOutsourcingPretensionInfoDataResponse,
   IOutsourcingInfoResponse,
   IOutsourcingApplicationAddRowRequest,
   IOutsourcingApplicationDayEmployeesRequest,
@@ -46,8 +39,6 @@ import {
   updatePretensions,
 } from "./util";
 import { IAttachmentsResponse, ICommonResponse, IIdResponse } from "api/types";
-import { DateFormat } from "types";
-import dayjs from "dayjs";
 
 export const outsourcingApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({

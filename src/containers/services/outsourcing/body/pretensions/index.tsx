@@ -42,11 +42,13 @@ export const OutsourcingPretensionsContainer: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stateOutsourcing.reloadPretensions]);
 
-  const pretensionInfo = useCallback((record: IOutsourcingPretensionsTableRow, index: number) => {
-    dispatch(outsourcingActions.setEditPretensionId(record.guid));
-    dispatch(outsourcingActions.setViewAddPretension(true));
-  }, [dispatch,]);
-
+  const pretensionInfo = useCallback(
+    (record: IOutsourcingPretensionsTableRow, index: number) => {
+      dispatch(outsourcingActions.setEditPretensionId(record.guid));
+      dispatch(outsourcingActions.setViewAddPretension(true));
+    },
+    [dispatch]
+  );
 
   return (
     <OutsourcingPretensionsComponent

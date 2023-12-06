@@ -65,7 +65,7 @@ export const OutsourcingEmployeesComponent: React.FC<
               <Button
                 // size="small"
                 className="red"
-                icon={<DeleteOutlined  rev={undefined} />}
+                icon={<DeleteOutlined rev={undefined} />}
                 shape="circle"
               />
             </Popconfirm>

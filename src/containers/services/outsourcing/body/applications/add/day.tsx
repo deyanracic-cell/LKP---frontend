@@ -50,7 +50,10 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
         : "",
       guidTask: props.addDayRecord.data?.guidTask,
     },
-    { skip: !props.visible && !props.addDayRecord.data, refetchOnMountOrArgChange:true }
+    {
+      skip: !props.visible && !props.addDayRecord.data,
+      refetchOnMountOrArgChange: true,
+    }
   );
 
   const [tableEmployees, setTableEmployees] = useState(

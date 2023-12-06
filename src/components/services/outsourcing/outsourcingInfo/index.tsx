@@ -11,14 +11,20 @@ export const OutsourcingInfoForm: React.FC<IOutsourcingInfoFormProps> = (
 ) => {
   const authServices = authorizedServices(props.user.roles);
   const { data: outsourcingInfo, isFetching: loading } =
-  outsourcingApi.endpoints.getOutsourcingInfo.useQuery(
+    outsourcingApi.endpoints.getOutsourcingInfo.useQuery(
       props.user.currentSupplier.id
     );
   return (
-    <Card size="small" type="inner" loading={loading} className="vidget-statistic-info">
-      
+    <Card
+      size="small"
+      type="inner"
+      loading={loading}
+      className="vidget-statistic-info"
+    >
       <div className="div-heading">
-        <div className="div-heading-name">{authServices.get(Services.outsourcing).title.toUpperCase()}</div>
+        <div className="div-heading-name">
+          {authServices.get(Services.outsourcing).title.toUpperCase()}
+        </div>
         <p>{`Заявки`}</p>
       </div>
       <table cellPadding={5} width={"100%"}>

@@ -10,14 +10,11 @@ import {
   TimePicker,
   Table,
 } from "antd";
-import {
-  IOutsourcingApplicationDayAddComponentProps,
-} from "types";
+import { IOutsourcingApplicationDayAddComponentProps } from "types";
 import { ReactComponent as ButtonOkWhiteIcon } from "icons/button_ok_white.svg";
 import { ReactComponent as ButtonCancelWhiteIcon } from "icons/button_cancel_white.svg";
-import dayjs, { Dayjs } from "dayjs";
+import dayjs from "dayjs";
 import { IOutsourcingAddDayEmployeeTableRow } from "api/outsourcing/types";
-
 
 export const OutsourcingApplicationDayAddComponent: React.FC<
   IOutsourcingApplicationDayAddComponentProps
@@ -223,13 +220,15 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
               scroll={{ y: 300, x: "max-content" }}
             />
           </Form.Item>
-          <Form.Item
-            label="Заказано/Запланировано(ч)"
-          >
-          <Space.Compact>
-            <Form.Item name="hoursPlan" noStyle><Input style={{ width: 50 }} readOnly  /></Form.Item>
-            <Form.Item name="hoursFact" noStyle><Input style={{ width: 50 }} readOnly /></Form.Item>
-          </Space.Compact>
+          <Form.Item label="Заказано/Запланировано(ч)">
+            <Space.Compact>
+              <Form.Item name="hoursPlan" noStyle>
+                <Input style={{ width: 50 }} readOnly />
+              </Form.Item>
+              <Form.Item name="hoursFact" noStyle>
+                <Input style={{ width: 50 }} readOnly />
+              </Form.Item>
+            </Space.Compact>
           </Form.Item>
           <Form.Item
             name="comment"

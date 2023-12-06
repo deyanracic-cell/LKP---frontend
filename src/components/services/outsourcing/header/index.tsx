@@ -35,7 +35,9 @@ export const PageHeaderOutsourcingForm: React.FC<
                       color: "var(--COLOR_GREEN_BUTTON)",
                       fontSize: 15,
                       verticalAlign: "middle",
-                    }} rev={undefined}                  />
+                    }}
+                    rev={undefined}
+                  />
                 }
               >
                 СОЗДАТЬ
@@ -67,7 +69,8 @@ export const PageHeaderOutsourcingForm: React.FC<
                   props.handleClickAddPretension(e);
                 }}
                 icon={
-                  <PlusCircleOutlined  rev={undefined} 
+                  <PlusCircleOutlined
+                    rev={undefined}
                     style={{
                       color: "var(--COLOR_GREEN_BUTTON)",
                       fontSize: 15,

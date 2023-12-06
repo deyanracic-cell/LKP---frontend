@@ -8,7 +8,6 @@ import { IOutsourcingEmployeeAddRequest } from "api/outsourcing/types";
 import { outsourcingActions } from "redux/actions";
 import { OutsourcingEmployeeAddComponent } from "components/services/outsourcing/body/employees/add";
 import { openNotification } from "modules/common";
-import { DateFormat } from "types";
 
 export const OutsourcingEmployeeAddContainer: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -42,32 +41,12 @@ export const OutsourcingEmployeeAddContainer: React.FC = () => {
         name: formValues.name,
         date: formValues.date.format(),
       };
-try{
-      await employeeAddPerformFetch(requestData).unwrap();
-      openNotification("success", "Готово", "Сотрудник добавлен");
-      close();
-    } catch {}
+      try {
+        await employeeAddPerformFetch(requestData).unwrap();
+        openNotification("success", "Готово", "Сотрудник добавлен");
+        close();
+      } catch {}
     });
-
-    // try {
-    //   const formValues = form.getFieldsValue(["name", "city", "date"]);
-
-    //   const requestData: IOutsourcingEmployeeAddRequest = {
-    //     supplierCode: currentSupplier.id,
-    //     stores:
-    //       stateCommon.checkStores.length !== stateCommon.availableStores.length
-    //         ? stateCommon.checkStores.map((param) => param.id).join(",")
-    //         : "None",
-    //     cityGuid: formValues.city,
-    //     name: formValues.name,
-    //     date: formValues.date.format("YYYY-MM-DD"),
-    //   };
-
-    //   await employeeAddPerformFetch(requestData).unwrap();
-    //   openNotification("success", "Готово", "Сотрудник добавлен");
-    //   close();
-    // } finally {
-    // }
   }, [
     close,
     currentSupplier.id,

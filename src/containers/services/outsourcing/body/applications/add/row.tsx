@@ -72,11 +72,11 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
           })
         ),
       };
-      try{
-      await applicationRowAddPerformFetch(requestData).unwrap();
-      openNotification("success", "Готово", "Заявка добавлена");
-      close();
-    } catch {}
+      try {
+        await applicationRowAddPerformFetch(requestData).unwrap();
+        openNotification("success", "Готово", "Заявка добавлена");
+        close();
+      } catch {}
     });
   }, [
     applicationRowAddPerformFetch,

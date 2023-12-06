@@ -1,20 +1,10 @@
-import {
-  Modal,
-  Button,
-  Select,
-  Form,
-  DatePicker,
-  Spin,
-  Space,
-} from "antd";
+import { Modal, Button, Select, Form, DatePicker, Spin, Space } from "antd";
 import { DateFormat, IOutsourcingApplicationRowAddComponentProps } from "types";
 import locale from "antd/es/date-picker/locale/ru_RU";
 import { ReactComponent as ButtonOkWhiteIcon } from "icons/button_ok_white.svg";
 import { ReactComponent as ButtonCancelWhiteIcon } from "icons/button_cancel_white.svg";
 import dayjs, { Dayjs } from "dayjs";
 import { MinusCircleOutlined, PlusOutlined } from "@ant-design/icons";
-import { Header } from "antd/lib/layout/layout";
-
 
 export const OutsourcingApplicationRowAddComponent: React.FC<
   IOutsourcingApplicationRowAddComponentProps
@@ -77,12 +67,16 @@ export const OutsourcingApplicationRowAddComponent: React.FC<
             {(fields, { add, remove }) => (
               <>
                 {fields.map((field) => (
-                  <Space key={field.key +'dvs'} align="baseline" style={{width: '100%', justifyContent: 'center'}}>
+                  <Space
+                    key={field.key + "dvs"}
+                    align="baseline"
+                    style={{ width: "100%", justifyContent: "center" }}
+                  >
                     <Form.Item
                       // {...field}
                       label="Сотрудник"
                       name={[field.name, "employee"]}
-                      rules={[{ required: true, message: '' }]}
+                      rules={[{ required: true, message: "" }]}
                     >
                       <Select
                         showSearch
@@ -90,16 +84,21 @@ export const OutsourcingApplicationRowAddComponent: React.FC<
                         optionFilterProp="children"
                         allowClear={true}
                         filterOption={(input, option) =>
-                          (option?.label ?? '').toLowerCase().includes(input.toLowerCase())
+                          (option?.label ?? "")
+                            .toLowerCase()
+                            .includes(input.toLowerCase())
                         }
-                        options={props.listEmployees.map((e)=> ({value: e.employeeGuid, label: e.employee}))}
+                        options={props.listEmployees.map((e) => ({
+                          value: e.employeeGuid,
+                          label: e.employee,
+                        }))}
                       />
                     </Form.Item>
                     <Form.Item
                       // {...field}
                       label="Период работ"
                       name={[field.name, "date"]}
-                      rules={[{ required: true, message: '' }]}
+                      rules={[{ required: true, message: "" }]}
                     >
                       <DatePicker.RangePicker
                         className="range-picker"
@@ -112,8 +111,14 @@ export const OutsourcingApplicationRowAddComponent: React.FC<
                         disabledDate={(currentDate: Dayjs) => {
                           // return dayjs().isAfter(currentDate, "day");
                           return !currentDate.isBetween(
-                            dayjs(props.stateOutsourcing.period.startDate, DateFormat.toStringDDDot),
-                            dayjs(props.stateOutsourcing.period.endDate, DateFormat.toStringDDDot),
+                            dayjs(
+                              props.stateOutsourcing.period.startDate,
+                              DateFormat.toStringDDDot
+                            ),
+                            dayjs(
+                              props.stateOutsourcing.period.endDate,
+                              DateFormat.toStringDDDot
+                            ),
                             "days",
                             "[]"
                           );
@@ -121,7 +126,10 @@ export const OutsourcingApplicationRowAddComponent: React.FC<
                       />
                     </Form.Item>
                     {fields.length > 1 ? (
-                      <MinusCircleOutlined onClick={() => remove(field.name)}  rev={undefined}  />
+                      <MinusCircleOutlined
+                        onClick={() => remove(field.name)}
+                        rev={undefined}
+                      />
                     ) : null}
                   </Space>
                 ))}
@@ -131,7 +139,7 @@ export const OutsourcingApplicationRowAddComponent: React.FC<
                     type="dashed"
                     onClick={() => add()}
                     block
-                    icon={<PlusOutlined  rev={undefined} />}
+                    icon={<PlusOutlined rev={undefined} />}
                   >
                     Добавить сотрудника
                   </Button>

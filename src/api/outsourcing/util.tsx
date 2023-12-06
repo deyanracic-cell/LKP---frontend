@@ -1,18 +1,13 @@
 import dayjs from "dayjs";
 import {
-  IOutsourcingApplicationsTableContentApi,
   IOutsourcingApplicationsTableRow,
   IOutsourcingApplicationsResponse,
   IOutsourcingEmployeesResponse,
   IOutsourcingPretensionsResponse,
   IOutsourcingPretensionsTableApi,
   IOutsourcingPretensionsTableRow,
-  IOutsourcingEmployeesTableRow,
   IOutsourcingSelectionEmployeesResponse,
   IOutsourcingPretensionEmployeeTableRow,
-  IOutsourcingSelectionEmployeesApiData,
-  IOutsourcingPretensionInfoApiData,
-  IOutsourcingPretensionInfoDataResponse,
   IOutsourcingApplicationsApiResponse,
   IOutsourcingEmployeesApiResponse,
   IOutsourcingSelectionEmployeesApi,
@@ -106,8 +101,12 @@ export const updateEmployees = async (
       { supplierCode: supplierCode, stores: stores },
       (draft) => {
         if (response.data.tableContent.length) {
-          draft.data.tableContent = draft.data.tableContent.concat(response.data.tableContent);
-          draft.data.city = [...new Set([...draft.data.city, ...response.data.city])];
+          draft.data.tableContent = draft.data.tableContent.concat(
+            response.data.tableContent
+          );
+          draft.data.city = [
+            ...new Set([...draft.data.city, ...response.data.city]),
+          ];
           // @ts-ignore
           scrollIntoView(document.getElementById("employees-table"), {
             align: {
@@ -122,7 +121,9 @@ export const updateEmployees = async (
   // }
 };
 
-export const getTablePretensionsContent = (response: IOutsourcingPretensionsTableApi) => {
+export const getTablePretensionsContent = (
+  response: IOutsourcingPretensionsTableApi
+) => {
   let shop: string[] = [];
   let status: string[] = [];
   let responsible: string[] = [];
@@ -151,10 +152,12 @@ export const getTablePretensionsContent = (response: IOutsourcingPretensionsTabl
     resultCode: response.resultCode,
     messages: response.messages,
 
-    data:{tableContent: tableContent,
-    shop: shop,
-    status: status,
-    responsible: responsible,}
+    data: {
+      tableContent: tableContent,
+      shop: shop,
+      status: status,
+      responsible: responsible,
+    },
   };
   return data;
 };
@@ -167,7 +170,6 @@ export const updatePretensions = async (
   response: IOutsourcingPretensionsResponse,
   dispatch: (arg0: any) => void
 ) => {
-  
   // if(response.resultCode ===0){
   dispatch(
     outsourcingApi.util.updateQueryData(
@@ -181,10 +183,17 @@ export const updatePretensions = async (
       (draft) => {
         if (response.data.tableContent.length) {
           // draft.tableContent = draft.tableContent.concat(data.tableContent);
-          draft.data.shop = [...new Set([...draft.data.shop, ...response.data.shop])];
-          draft.data.status = [...new Set([...draft.data.status, ...response.data.status])];
+          draft.data.shop = [
+            ...new Set([...draft.data.shop, ...response.data.shop]),
+          ];
+          draft.data.status = [
+            ...new Set([...draft.data.status, ...response.data.status]),
+          ];
           draft.data.responsible = [
-            ...new Set([...draft.data.responsible, ...response.data.responsible]),
+            ...new Set([
+              ...draft.data.responsible,
+              ...response.data.responsible,
+            ]),
           ];
           const index = draft.data.tableContent.findIndex(
             (s) => s.guid === response.data.tableContent[0].guid
@@ -199,7 +208,9 @@ export const updatePretensions = async (
               )[0];
             top = 0.5;
           } else {
-            draft.data.tableContent = draft.data.tableContent.concat(response.data.tableContent);
+            draft.data.tableContent = draft.data.tableContent.concat(
+              response.data.tableContent
+            );
             scrollElement = document.getElementById("pretensions-table");
             top = 1;
           }
@@ -217,7 +228,9 @@ export const updatePretensions = async (
   // }
 };
 
-export const getTableSelectionEmployeesContent = (response: IOutsourcingSelectionEmployeesApi) => {
+export const getTableSelectionEmployeesContent = (
+  response: IOutsourcingSelectionEmployeesApi
+) => {
   let employee: string[] = [];
   let direction: string[] = [];
   let typeWork: string[] = [];
@@ -248,23 +261,26 @@ export const getTableSelectionEmployeesContent = (response: IOutsourcingSelectio
   const data: IOutsourcingSelectionEmployeesResponse = {
     resultCode: response.resultCode,
     messages: response.messages,
-    data: {tableContent: tableContent,
-    employee: employee,
-    direction: direction,
-    typeWork: typeWork,}
+    data: {
+      tableContent: tableContent,
+      employee: employee,
+      direction: direction,
+      typeWork: typeWork,
+    },
   };
   return data;
 };
 
-export const getPretensionInfoContent = (response: IOutsourcingPretensionInfoApi) => {
+export const getPretensionInfoContent = (
+  response: IOutsourcingPretensionInfoApi
+) => {
   const element = response.data;
-  const res: IOutsourcingPretensionInfoResponse={
+  const res: IOutsourcingPretensionInfoResponse = {
     resultCode: response.resultCode,
-    messages: response.messages
-
-  }
-  if (element){
-    res.data= {
+    messages: response.messages,
+  };
+  if (element) {
+    res.data = {
       shop: element.shop.id,
       date: dayjs(element.date, DateFormat.toStringYYY).format("DD.MM.YYYY"),
       guid: element.guid,
@@ -272,13 +288,17 @@ export const getPretensionInfoContent = (response: IOutsourcingPretensionInfoApi
       number: element.number,
       status: element.status,
       responsible: element.responsible,
-      employees: getTableSelectionEmployeesContent({resultCode: response.resultCode, messages: response.messages, data: element.employees }),
+      employees: getTableSelectionEmployeesContent({
+        resultCode: response.resultCode,
+        messages: response.messages,
+        data: element.employees,
+      }),
       dateFrom: dayjs(element.dateFrom, DateFormat.toStringYYY),
       dateTo: dayjs(element.dateTo, DateFormat.toStringYYY),
       comment: element.comment,
       canEdit: element.canEdit,
       canSendToApprove: element.canSendToApprove,
-    }
+    };
   }
   return res;
 };

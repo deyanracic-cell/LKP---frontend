@@ -134,8 +134,7 @@ export const OutsourcingPretensionsAddContainer: React.FC = () => {
         }
         const requestData: IOutsourcingPretensionAddRequest = {
           supplierCode: currentSupplier.id,
-          dateFrom:
-            stateOutsourcing.period.startDate,
+          dateFrom: stateOutsourcing.period.startDate,
           dateTo: stateOutsourcing.period.endDate,
           stores:
             stateCommon.checkStores.length !==
@@ -152,28 +151,43 @@ export const OutsourcingPretensionsAddContainer: React.FC = () => {
             dateTo: formValues.period[1].format("YYYY-MM-DD"),
           },
         };
-try{
-        const response = await pretensionAddPerformFetch(requestData).unwrap();
-        openNotification("success", "Готово", "Претензия сохранена");
+        try {
+          const response = await pretensionAddPerformFetch(
+            requestData
+          ).unwrap();
+          openNotification("success", "Готово", "Претензия сохранена");
 
-        if (funcAfter) {
-          if (
-            response.data.tableContent[0].guid !== stateOutsourcing.editPretensionId
-          ) {
-            dispatch(
-              outsourcingActions.setEditPretensionId(
-                response.data.tableContent[0].guid
-              )
-            );
+          if (funcAfter) {
+            if (
+              response.data.tableContent[0].guid !==
+              stateOutsourcing.editPretensionId
+            ) {
+              dispatch(
+                outsourcingActions.setEditPretensionId(
+                  response.data.tableContent[0].guid
+                )
+              );
+            }
+            funcAfter();
+          } else {
+            close();
           }
-          funcAfter();
-        } else {
-          close();
-        }
-      } catch {}
+        } catch {}
       });
     },
-    [form, dataEmployees?.data.tableContent, currentSupplier.id, stateOutsourcing.period.startDate, stateOutsourcing.period.endDate, stateOutsourcing.editPretensionId, stateCommon.checkStores, stateCommon.availableStores.length, pretensionAddPerformFetch, dispatch, close]
+    [
+      form,
+      dataEmployees?.data.tableContent,
+      currentSupplier.id,
+      stateOutsourcing.period.startDate,
+      stateOutsourcing.period.endDate,
+      stateOutsourcing.editPretensionId,
+      stateCommon.checkStores,
+      stateCommon.availableStores.length,
+      pretensionAddPerformFetch,
+      dispatch,
+      close,
+    ]
   );
 
   const onInputChangeHours = useCallback(

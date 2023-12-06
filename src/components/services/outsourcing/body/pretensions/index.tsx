@@ -18,7 +18,11 @@ export const OutsourcingPretensionsComponent: React.FC<
           a: IOutsourcingPretensionsTableRow,
           b: IOutsourcingPretensionsTableRow
         ) => a.name.localeCompare(b.name),
-        render: (name: string, record: IOutsourcingPretensionsTableRow, rowIndex: Number) => {
+        render: (
+          name: string,
+          record: IOutsourcingPretensionsTableRow,
+          rowIndex: Number
+        ) => {
           return (
             <Button
               type="link"
@@ -123,7 +127,7 @@ export const OutsourcingPretensionsComponent: React.FC<
       size={"small"}
       rowKey={"guid"}
       sticky={true}
-      scroll={{x: 'max-content'}}
+      scroll={{ x: "max-content" }}
     />
   );
 };

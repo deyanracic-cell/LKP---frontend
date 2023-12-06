@@ -1,20 +1,8 @@
-import {
-  Modal,
-  Button,
-  Select,
-  Form,
-  Spin,
-  Space,
-  InputNumber,
-} from "antd";
-import {
-  IOutsourcingBreakTimePeriodComponentProps,
-} from "types";
+import { Modal, Button, Form, Spin, Space, InputNumber } from "antd";
+import { IOutsourcingBreakTimePeriodComponentProps } from "types";
 import { ReactComponent as ButtonOkWhiteIcon } from "icons/button_ok_white.svg";
 import { ReactComponent as ButtonCancelWhiteIcon } from "icons/button_cancel_white.svg";
-import dayjs, { Dayjs } from "dayjs";
-
-const { Option } = Select;
+import dayjs from "dayjs";
 
 export const OutsourcingBreakTimePeriodComponent: React.FC<
   IOutsourcingBreakTimePeriodComponentProps

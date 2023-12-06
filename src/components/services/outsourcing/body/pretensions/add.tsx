@@ -11,12 +11,8 @@ import {
   InputNumber,
   Tabs,
 } from "antd";
-import {
-  ExclamationCircleOutlined,
-} from "@ant-design/icons";
-import {
-  IOutsourcingPretensionAddComponentProps,
-} from "types";
+import { ExclamationCircleOutlined } from "@ant-design/icons";
+import { IOutsourcingPretensionAddComponentProps } from "types";
 import locale from "antd/es/date-picker/locale/ru_RU";
 import { ReactComponent as ButtonOkWhiteIcon } from "icons/button_ok_white.svg";
 import { ReactComponent as ButtonCancelWhiteIcon } from "icons/button_cancel_white.svg";
@@ -227,7 +223,9 @@ export const OutsourcingPretensionAddComponent: React.FC<
                 //@ts-ignore
                 columns={columns}
                 dataSource={
-                  props.dataEmployees ? props.dataEmployees.data.tableContent : []
+                  props.dataEmployees
+                    ? props.dataEmployees.data.tableContent
+                    : []
                 }
                 bordered
                 pagination={false}
@@ -263,7 +261,7 @@ export const OutsourcingPretensionAddComponent: React.FC<
       className="modal add-pretension"
       width={"60%"}
       // bodyStyle={{ overflowY: "auto" }}
-      styles={{body: { overflowY: "auto" }}}
+      styles={{ body: { overflowY: "auto" } }}
       centered
       keyboard={false}
       maskClosable={false}
@@ -323,11 +321,9 @@ export const OutsourcingPretensionAddComponent: React.FC<
                 title:
                   "Перед добавлением вложений необходимо сохранить претензию. Сохранить?",
                 centered: true,
-                icon: <ExclamationCircleOutlined  rev={undefined} />,
+                icon: <ExclamationCircleOutlined rev={undefined} />,
                 onOk() {
-                  props.applyParameters(false, () =>
-                    props.setActiveKey(key)
-                  );
+                  props.applyParameters(false, () => props.setActiveKey(key));
                 },
               });
             } else {
