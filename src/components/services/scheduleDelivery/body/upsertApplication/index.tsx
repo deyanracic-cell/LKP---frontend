@@ -124,7 +124,8 @@ export const ModalChangeApplicationForm: React.FC<
         <Modal
             className="modal chg-application"
             width="700px"
-            bodyStyle={{ overflowY: 'auto' }}
+            // bodyStyle={{ overflowY: 'auto' }}
+            styles={{body: { overflowY: "auto" }}}
             centered
             keyboard={false}
             maskClosable={false}

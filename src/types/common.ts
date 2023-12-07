@@ -2,8 +2,8 @@ import { Dayjs } from 'dayjs'
 
 export enum DateFormat {
     toStringDD= "DD-MM-YYYY",
-    toStringYYY= "YYYY-MM-DD",
     toStringDDDot= "DD.MM.YYYY",
+    toStringYYY= "YYYY-MM-DD"
 }
 export interface IAvailableStores extends IValue {
     city: IValue
@@ -22,6 +22,7 @@ export interface ICommon {
     availableWaresGroups: IOptions[]
     availableTempModes: IOptions[]
     instruction: IInstruction
+    loadingAvailableStores: boolean
 }
 
 export interface IOptions {
@@ -79,6 +80,7 @@ export interface IInstruction {
     penaltyregistry: string | null
     undersupplyReport: string | null
     priceChange: string | null
+    outsourcing: string | null
 }
 
 

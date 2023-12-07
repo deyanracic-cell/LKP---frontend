@@ -3,12 +3,12 @@ import { UploadCustomRequestType } from "types";
 import { openNotification } from "modules/common";
 import { useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
-import { AttachmentsComponent } from "components/services/priceChange/application/attachments";
 import { priceChangeActions } from "redux/actions";
 import { fileToBase64 } from "containers/main/excel";
 import { priceChangeApi } from "api/priceChange/api";
 import { useAppDispatch } from "redux/store";
 import { isString } from "lodash";
+import { AttachmentsComponent } from "components/main/uploadAttachments/attachments";
 
 export const AttachmentsContainer: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -16,6 +16,12 @@ export const AttachmentsContainer: React.FC = () => {
   const priceChangeState = useSelector(
     (state: IRootState) => state.priceChange
   );
+
+  const { data: response, isFetching: loading } =
+    priceChangeApi.endpoints.getAttachments.useQuery(
+      priceChangeState.editApplicationId,
+      { skip: !priceChangeState.viewApplicationAdd }
+    );
 
   const [attachmentsDelPerformFetch] =
     priceChangeApi.endpoints.delAttachment.useMutation();
@@ -78,6 +84,8 @@ export const AttachmentsContainer: React.FC = () => {
       visible={priceChangeState.viewApplicationAdd}
       uploadFile={uploadFile}
       deleteFile={deleteFile}
+      response={response}
+      loading={loading}
     />
   );
 };

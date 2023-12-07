@@ -35,7 +35,8 @@ export const TableScheduleConditionsPreview: React.FC<
     <Modal
       className="modal preview-application"
       width="80%"
-      bodyStyle={{ overflowY: "auto" }}
+      // bodyStyle={{ overflowY: "auto" }}
+      styles={{body: { overflowY: "auto" }}}
       centered
       keyboard={false}
       maskClosable={false}

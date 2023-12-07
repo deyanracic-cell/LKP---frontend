@@ -1,32 +1,45 @@
 import { useState, useEffect, useCallback } from "react";
-import { ParamsScheduleDeliveryForm } from "components/services/scheduleDelivery/params";
 import { useSelector } from "react-redux";
-import {
-  IParamsScheduleDeliveryContainerProps,
-  IAvailableStores,
-  DateFormat,
-  IPeriodString,
-} from "types";
-import { commonActions, scheduleDeliveryActions } from "redux/actions";
+import { DateFormat, IAvailableStores, IPeriod, IPeriodString } from "types";
+import { commonActions } from "redux/actions";
 import { openNotification } from "modules/common";
 import { Form } from "antd";
 import { IRootState } from "redux/reducers/state";
 import { useAppDispatch } from "redux/store";
+import { ModalParamsShopsComponent } from "components/main/modalParamsShop";
 import dayjs from "dayjs";
 
-export const ParamsScheduleDeliveryContainer: React.FC<
-  IParamsScheduleDeliveryContainerProps
-> = (props) => {
+interface Props {
+  parametersVisible: boolean;
+  setParametersVisible: (visible: boolean) => void;
+  formatsParamsValue: any;
+  setFormatsParamsValue: (value: any) => void;
+  citiesParamsValue: any;
+  setCitiesParamsValue: (value: any) => void;
+  period: IPeriodString;
+  applyParameters: (period: IPeriodString) => void;
+  periodVisible: boolean;
+}
+export const ModalParamsShopsContainer: React.FC<Props> = (props) => {
   const dispatch = useAppDispatch();
   const stateCommon = useSelector((state: IRootState) => state.common);
-  const period = useSelector((state: IRootState) => state.schedule.period);
 
-  const [newStartDate, setNewStartDate] = useState(period.startDate);
-  const [newEndDate, setNewEndDate] = useState(period.endDate);
+  const [newStartDate, setNewStartDate] = useState(props.period.startDate);
+  const [newEndDate, setNewEndDate] = useState(props.period.endDate);
   const [newChkStores, setCheckStoresValue] = useState([""]);
   const [needReload, setNeedReload] = useState(false);
 
   const [form] = Form.useForm();
+
+  useEffect(() => {
+    dispatch(
+      commonActions.getFilterStores({
+        formats: props.formatsParamsValue,
+        cities: props.citiesParamsValue,
+      })
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [props.formatsParamsValue, props.citiesParamsValue, dispatch]);
 
   useEffect(() => {
     const stores = stateCommon.filterStores.map((param) => param.id);
@@ -42,10 +55,34 @@ export const ParamsScheduleDeliveryContainer: React.FC<
   }, [form, needReload, stateCommon.filterStores]);
 
   useEffect(() => {
-    setNewStartDate(period.startDate);
-    setNewEndDate(period.endDate);
+    form.setFieldsValue({
+      formats: stateCommon.availableFormats.map((param) => param.id),
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [period]);
+  }, [stateCommon.availableFormats]);
+
+  useEffect(() => {
+    form.setFieldsValue({
+      cities: stateCommon.availableCities.map((param) => param.id),
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stateCommon.availableCities]);
+
+  useEffect(() => {
+    form.setFieldsValue({
+      stores: stateCommon.availableStores.map((param) => param.id),
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stateCommon.availableStores]);
+
+  useEffect(() => {
+    form.setFieldsValue({
+      period: [dayjs(props.period.startDate, DateFormat.toStringDD), dayjs(props.period.endDate, DateFormat.toStringDD)],
+    });
+    setNewStartDate(props.period.startDate);
+    setNewEndDate(props.period.endDate);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [props.period]);
 
   const applyParameters = useCallback(() => {
     const tableContent: IAvailableStores[] = [];
@@ -57,14 +94,11 @@ export const ParamsScheduleDeliveryContainer: React.FC<
       return;
     }
     dispatch(commonActions.loadCheckStores(tableContent));
-    dispatch(
-      scheduleDeliveryActions.setPeriod({
-        startDate: newStartDate,
-        endDate: newEndDate,
-      } as IPeriodString)
-    );
     props.setParametersVisible(false);
-    dispatch(scheduleDeliveryActions.setReloadAllTables(true));
+    props.applyParameters({
+      startDate: newStartDate,
+      endDate: newEndDate,
+    });
   }, [
     dispatch,
     newChkStores,
@@ -76,8 +110,8 @@ export const ParamsScheduleDeliveryContainer: React.FC<
 
   const datePickerOnChangeHandler = (date: any, dateString: string[]) => {
     if (date === null) {
-      setNewStartDate(period.startDate);
-      setNewEndDate(period.endDate);
+      setNewStartDate(props.period.startDate);
+      setNewEndDate(props.period.endDate);
     } else {
       setNewStartDate(dateString[0]);
       setNewEndDate(dateString[1]);
@@ -86,7 +120,7 @@ export const ParamsScheduleDeliveryContainer: React.FC<
 
   const setDefaultParameters = () => {
     form.setFieldsValue({
-      period: [dayjs(period.startDate, DateFormat.toStringDD), dayjs(period.endDate, DateFormat.toStringDD)],
+      period: [dayjs(props.period.startDate, DateFormat.toStringDD), dayjs(props.period.endDate, DateFormat.toStringDD)],
       formats: stateCommon.availableFormats.map((param) => param.id),
       cities: stateCommon.availableCities.map((param) => param.id),
       stores: stateCommon.availableStores.map((param) => param.id),
@@ -96,11 +130,11 @@ export const ParamsScheduleDeliveryContainer: React.FC<
     setNeedReload(true);
   };
   return (
-    <ParamsScheduleDeliveryForm
+    <ModalParamsShopsComponent
       form={form}
       parametersVisible={props.parametersVisible}
       setParametersVisible={props.setParametersVisible}
-      period={period}
+      period={props.period}
       stateCommon={stateCommon}
       applyParameters={applyParameters}
       datePickerOnChangeHandler={datePickerOnChangeHandler}
@@ -110,8 +144,7 @@ export const ParamsScheduleDeliveryContainer: React.FC<
       citiesParamsValue={props.citiesParamsValue}
       setCitiesParamsValue={props.setCitiesParamsValue}
       setCheckStoresValue={setCheckStoresValue}
+      periodVisible={props.periodVisible}
     />
   );
 };
-
-export default ParamsScheduleDeliveryContainer;

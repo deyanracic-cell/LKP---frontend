@@ -13,6 +13,7 @@ const initialState: ICommon = {
     availableWaresGroups: [] as IOptions[],
     availableTempModes: [] as IOptions[],
     instruction: {} as IInstruction,
+    loadingAvailableStores: false
 }
 
 export type InitialStateType = typeof initialState
@@ -31,6 +32,11 @@ export const commonReducer = (
             return {
                 ...state,
                 segments: action.payload,
+            }
+        case COMMON_ACTIONS.LOADING_AVAILABLE_STORES:
+            return {
+                ...state,
+                loadingAvailableStores: action.payload,
             }
         case COMMON_ACTIONS.LOAD_AVAILABLE_STORES:
             return {

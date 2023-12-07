@@ -1,0 +1,366 @@
+import dayjs from "dayjs";
+import {
+  IOutsourcingApplicationsTableRow,
+  IOutsourcingApplicationsResponse,
+  IOutsourcingEmployeesResponse,
+  IOutsourcingPretensionsResponse,
+  IOutsourcingPretensionsTableApi,
+  IOutsourcingPretensionsTableRow,
+  IOutsourcingSelectionEmployeesResponse,
+  IOutsourcingPretensionEmployeeTableRow,
+  IOutsourcingApplicationsApiResponse,
+  IOutsourcingEmployeesApiResponse,
+  IOutsourcingSelectionEmployeesApi,
+  IOutsourcingPretensionInfoApi,
+  IOutsourcingPretensionInfoResponse,
+} from "./types";
+import { outsourcingApi } from "./api";
+import scrollIntoView from "scroll-into-view";
+import { DateFormat } from "types";
+
+export const getTableApplicationsContent = (
+  response: IOutsourcingApplicationsApiResponse
+) => {
+  const tableContent: IOutsourcingApplicationsTableRow[] = [];
+  let direction: string[] = [];
+  let typeWork: string[] = [];
+  let shop: string[] = [];
+  response?.data?.forEach((element, i) => {
+    if (!direction.includes(element.direction.value)) {
+      direction.push(element.direction.value);
+    }
+    if (!typeWork.includes(element.typeWork.value)) {
+      typeWork.push(element.typeWork.value);
+    }
+    if (!shop.includes(element.shop.value)) {
+      shop.push(element.shop.value);
+    }
+    if (!shop.includes(element.shop.value)) {
+      shop.push(element.shop.value);
+    }
+    let obj = {
+      key: element.guidStringTask, //составной уникальный ключ, для дальнейшего обновления данных
+      // key: `${element.shop.id}_${element.typeWork.id}_${element.direction.id}`,//составной уникальный ключ, для дальнейшего обновления данных
+      shop: element.shop.value,
+      shopId: element.shop.id,
+      typeWork: element.typeWork.value,
+      typeWorkId: element.typeWork.id,
+      direction: element.direction.value,
+      directionId: element.direction.id,
+      guidStringTask: element.guidStringTask,
+    };
+    element.outsourcingApplication.forEach((d) => {
+      //@ts-ignore
+      obj[d.date] = d;
+    });
+    tableContent.push(obj);
+  });
+  const data: IOutsourcingApplicationsResponse = {
+    messages: response.messages,
+    resultCode: response.resultCode,
+    data: {
+      tableContent: tableContent,
+      typeWork: typeWork,
+      direction: direction,
+      shop: shop,
+    },
+  };
+  return data;
+};
+
+export const getTableEmployeesContent = (
+  response: IOutsourcingEmployeesApiResponse
+) => {
+  let city: string[] = [];
+  response?.data?.forEach((element, i) => {
+    if (!city.includes(element.city)) {
+      city.push(element.city);
+    }
+    element.date = element.date
+      ? dayjs(element.date, DateFormat.toStringYYY).format("DD.MM.YYYY")
+      : "";
+  });
+  const data: IOutsourcingEmployeesResponse = {
+    resultCode: response.resultCode,
+    messages: response.messages,
+    data: { tableContent: response.data, city: city },
+  };
+  return data;
+};
+
+export const updateEmployees = async (
+  supplierCode: string,
+  stores: string,
+  response: IOutsourcingEmployeesResponse,
+  dispatch: (arg0: any) => void
+) => {
+  // if(response.resultCode ===0){
+  dispatch(
+    outsourcingApi.util.updateQueryData(
+      "getOtsourcingEmployees",
+      { supplierCode: supplierCode, stores: stores },
+      (draft) => {
+        if (response.data.tableContent.length) {
+          draft.data.tableContent = draft.data.tableContent.concat(
+            response.data.tableContent
+          );
+          draft.data.city = [
+            ...new Set([...draft.data.city, ...response.data.city]),
+          ];
+          // @ts-ignore
+          scrollIntoView(document.getElementById("employees-table"), {
+            align: {
+              top: 1,
+            },
+          });
+        }
+      }
+    )
+  );
+
+  // }
+};
+
+export const getTablePretensionsContent = (
+  response: IOutsourcingPretensionsTableApi
+) => {
+  let shop: string[] = [];
+  let status: string[] = [];
+  let responsible: string[] = [];
+  let tableContent: IOutsourcingPretensionsTableRow[] = [];
+  response?.data?.forEach((element, i) => {
+    if (!shop.includes(element.shop.value)) {
+      shop.push(element.shop.value);
+    }
+    if (!status.includes(element.status)) {
+      status.push(element.status);
+    }
+    if (!responsible.includes(element.responsible)) {
+      responsible.push(element.responsible);
+    }
+    tableContent.push({
+      shop: element.shop.value,
+      date: dayjs(element.date, DateFormat.toStringYYY).format("DD.MM.YYYY"),
+      guid: element.guid,
+      name: element.name,
+      number: element.number,
+      status: element.status,
+      responsible: element.responsible,
+    });
+  });
+  const data: IOutsourcingPretensionsResponse = {
+    resultCode: response.resultCode,
+    messages: response.messages,
+
+    data: {
+      tableContent: tableContent,
+      shop: shop,
+      status: status,
+      responsible: responsible,
+    },
+  };
+  return data;
+};
+
+export const updatePretensions = async (
+  supplierCode: string,
+  stores: string,
+  dateFrom: string,
+  dateTo: string,
+  response: IOutsourcingPretensionsResponse,
+  dispatch: (arg0: any) => void
+) => {
+  // if(response.resultCode ===0){
+  dispatch(
+    outsourcingApi.util.updateQueryData(
+      "getOtsourcingPretensions",
+      {
+        supplierCode: supplierCode,
+        stores: stores,
+        dateFrom: dateFrom,
+        dateTo: dateTo,
+      },
+      (draft) => {
+        if (response.data.tableContent.length) {
+          // draft.tableContent = draft.tableContent.concat(data.tableContent);
+          draft.data.shop = [
+            ...new Set([...draft.data.shop, ...response.data.shop]),
+          ];
+          draft.data.status = [
+            ...new Set([...draft.data.status, ...response.data.status]),
+          ];
+          draft.data.responsible = [
+            ...new Set([
+              ...draft.data.responsible,
+              ...response.data.responsible,
+            ]),
+          ];
+          const index = draft.data.tableContent.findIndex(
+            (s) => s.guid === response.data.tableContent[0].guid
+          );
+          let scrollElement, top;
+          if (index > -1) {
+            draft.data.tableContent[index] = response.data.tableContent[0];
+            scrollElement = document
+              .getElementById("pretensions-table")
+              ?.querySelectorAll(
+                "[data-row-key='" + response.data.tableContent[0].guid + "']"
+              )[0];
+            top = 0.5;
+          } else {
+            draft.data.tableContent = draft.data.tableContent.concat(
+              response.data.tableContent
+            );
+            scrollElement = document.getElementById("pretensions-table");
+            top = 1;
+          }
+          // @ts-ignore
+          scrollIntoView(scrollElement, {
+            align: {
+              top: top,
+            },
+          });
+        }
+      }
+    )
+  );
+
+  // }
+};
+
+export const getTableSelectionEmployeesContent = (
+  response: IOutsourcingSelectionEmployeesApi
+) => {
+  let employee: string[] = [];
+  let direction: string[] = [];
+  let typeWork: string[] = [];
+  let tableContent: IOutsourcingPretensionEmployeeTableRow[] = [];
+  response?.data?.forEach((element, i) => {
+    if (!typeWork.includes(element.typeWork.value)) {
+      typeWork.push(element.typeWork.value);
+    }
+    if (!direction.includes(element.direction.value)) {
+      direction.push(element.direction.value);
+    }
+    if (!employee.includes(element.employee.value)) {
+      employee.push(element.employee.value);
+    }
+    tableContent.push({
+      id: (i + 1).toString(),
+      employee: element.employee.value,
+      employeeGuid: element.employee.id,
+      direction: element.direction.value,
+      directionGuid: element.direction.id,
+      typeWork: element.typeWork.value,
+      typeWorkGuid: element.typeWork.id,
+      date: dayjs(element.date, DateFormat.toStringYYY).format("DD.MM.YYYY"),
+      countFact: element.countFact,
+      countPretension: element.countPretension,
+    });
+  });
+  const data: IOutsourcingSelectionEmployeesResponse = {
+    resultCode: response.resultCode,
+    messages: response.messages,
+    data: {
+      tableContent: tableContent,
+      employee: employee,
+      direction: direction,
+      typeWork: typeWork,
+    },
+  };
+  return data;
+};
+
+export const getPretensionInfoContent = (
+  response: IOutsourcingPretensionInfoApi
+) => {
+  const element = response.data;
+  const res: IOutsourcingPretensionInfoResponse = {
+    resultCode: response.resultCode,
+    messages: response.messages,
+  };
+  if (element) {
+    res.data = {
+      shop: element.shop.id,
+      date: dayjs(element.date, DateFormat.toStringYYY).format("DD.MM.YYYY"),
+      guid: element.guid,
+      name: element.name,
+      number: element.number,
+      status: element.status,
+      responsible: element.responsible,
+      employees: getTableSelectionEmployeesContent({
+        resultCode: response.resultCode,
+        messages: response.messages,
+        data: element.employees,
+      }),
+      dateFrom: dayjs(element.dateFrom, DateFormat.toStringYYY),
+      dateTo: dayjs(element.dateTo, DateFormat.toStringYYY),
+      comment: element.comment,
+      canEdit: element.canEdit,
+      canSendToApprove: element.canSendToApprove,
+    };
+  }
+  return res;
+};
+
+export const updateApplications = async (
+  supplierCode: string,
+  stores: string,
+  dateFrom: string,
+  dateTo: string,
+  response: IOutsourcingApplicationsResponse,
+  dispatch: (arg0: any) => void
+) => {
+  // if(response.resultCode ===0){
+  dispatch(
+    outsourcingApi.util.updateQueryData(
+      "getOtsourcingApplications",
+      {
+        supplierCode: supplierCode,
+        stores: stores,
+        dateFrom: dateFrom,
+        dateTo: dateTo,
+      },
+      (draft) => {
+        if (response.data.tableContent.length) {
+          draft.data.shop = [
+            ...new Set([...draft.data.shop, ...response.data.shop]),
+          ];
+          draft.data.typeWork = [
+            ...new Set([...draft.data.typeWork, ...response.data.typeWork]),
+          ];
+          draft.data.direction = [
+            ...new Set([...draft.data.direction, ...response.data.direction]),
+          ];
+          const index = draft.data.tableContent.findIndex(
+            (s) => s.key === response.data.tableContent[0].key
+          );
+          let scrollElement, top;
+          if (index > -1) {
+            draft.data.tableContent[index] = response.data.tableContent[0];
+            scrollElement = document
+              .getElementById("pretensions-table")
+              ?.querySelectorAll(
+                "[data-row-key='" + response.data.tableContent[0].key + "']"
+              )[0];
+            top = 0.5;
+          } else {
+            draft.data.tableContent = draft.data.tableContent.concat(
+              response.data.tableContent
+            );
+            scrollElement = document.getElementById("outsourcing-table");
+            top = 1;
+          }
+          // @ts-ignore
+          scrollIntoView(scrollElement, {
+            align: {
+              top: top,
+            },
+          });
+        }
+      }
+    )
+  );
+
+  // }
+};

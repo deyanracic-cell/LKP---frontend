@@ -7,7 +7,7 @@ import { ReactComponent as DocumentManager } from 'icons/document_manager.svg'
 import { ReactComponent as DocumentManagerMini } from 'icons/document_manager_mini.svg'
 import { ReactComponent as PriceChangeIcon } from 'icons/price_change.svg'
 import { ReactComponent as PriceChangeIconMini } from 'icons/price_change_mini.svg'
-import { ScheduleOutlined } from '@ant-design/icons'
+import { ScheduleOutlined, TeamOutlined } from '@ant-design/icons'
 
 const UndersupplyPage = React.lazy(() => import('pages/undersupply'))
 const PenaltyRegistry = React.lazy(() => import('pages/penaltyRegistry'))
@@ -16,6 +16,7 @@ const ScheduleDelivery = React.lazy(() => import('pages/scheduleDelivery'))
 const Invoice = React.lazy(() => import('pages/invoice'))
 const PriceChange = React.lazy(() => import('pages/priceChange'))
 const FormPage = React.lazy(() => import('pages/formSupplier'))
+const Outsourcing = React.lazy(() => import('pages/outsourcing'))
 
 export enum Services {
     supplierUndersupply = 'undersupply',
@@ -24,7 +25,8 @@ export enum Services {
     scheduleDelivery = 'scheduleDelivery',
     invoice = 'invoice',
     priceChange = 'priceChange',
-    form = 'form'
+    form = 'form',
+    outsourcing = 'outsourcing'
 }
 
 export const authorizedServices = (roles: string[]) => {
@@ -36,6 +38,7 @@ export const authorizedServices = (roles: string[]) => {
         title: 'Анкета',
         icon: UndersupplyIcon,
         icon_mini: UndersupplyIconMini,
+        itAntIcon: false
     })
     if (roles.indexOf('supplier-undersupply') > -1) {
         arr.set(Services.supplierUndersupply, {
@@ -45,12 +48,14 @@ export const authorizedServices = (roles: string[]) => {
             title: 'Недопоставки',
             icon: UndersupplyIcon,
             icon_mini: UndersupplyIconMini,
+            itAntIcon: false
         })
         arr.set(Services.penaltyregistry, {
             exact: true,
             path: '/services/undersupply/penaltyregistry',
             component: PenaltyRegistry,
             title: 'Реестр штрафов',
+            itAntIcon: false
         })
         arr.set(Services.undersupplyReport, {
             exact: true,
@@ -58,6 +63,7 @@ export const authorizedServices = (roles: string[]) => {
             component: UndersupplyReport,
             icon: UndersupplyIcon,
             title: 'Уровень сервиса',
+            itAntIcon: false
         })
     }
 
@@ -69,6 +75,7 @@ export const authorizedServices = (roles: string[]) => {
             title: 'График поставки',
             icon: ScheduleDeliveryIcon,
             icon_mini: ScheduleOutlined,
+            itAntIcon: true
         })
     }
 
@@ -80,6 +87,7 @@ export const authorizedServices = (roles: string[]) => {
             title: 'Диспетчер документов',
             icon: DocumentManager,
             icon_mini: DocumentManagerMini,
+            itAntIcon: false
         })
     }
 
@@ -91,6 +99,19 @@ export const authorizedServices = (roles: string[]) => {
             title: 'Переоценка',
             icon: PriceChangeIconMini,
             icon_mini: PriceChangeIcon,
+            itAntIcon: false
+        })
+    }
+
+    if (roles.indexOf('supplier-outsourcing') > -1) {
+        arr.set(Services.outsourcing, {
+            exact: true,
+            path: '/services/outsourcing',
+            component: Outsourcing,
+            title: 'Аутсорс',
+            icon: TeamOutlined,
+            icon_mini: TeamOutlined,
+            itAntIcon: true
         })
     }
     return arr

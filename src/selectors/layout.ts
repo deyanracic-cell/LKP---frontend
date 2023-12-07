@@ -15,6 +15,7 @@ export const menuItems = (roles: string[]): IMenuItem[] => {
     link: "/",
     title: "ГЛАВНАЯ",
     icon: HomeOutlined,
+    itAntIcon: true,
   });
   if (authServices.has(Services.form))
     menu.push({
@@ -22,6 +23,7 @@ export const menuItems = (roles: string[]): IMenuItem[] => {
       link: authServices.get(Services.form).path,
       title: authServices.get(Services.form).title.toUpperCase(),
       icon: authServices.get(Services.form).icon_mini,
+      itAntIcon: authServices.get(Services.form).itAntIcon,
     });
   if (authServices.has(Services.supplierUndersupply))
     menu.push({
@@ -29,6 +31,7 @@ export const menuItems = (roles: string[]): IMenuItem[] => {
       link: authServices.get(Services.supplierUndersupply).path,
       title: authServices.get(Services.supplierUndersupply).title.toUpperCase(),
       icon: authServices.get(Services.supplierUndersupply).icon_mini,
+      itAntIcon: authServices.get(Services.supplierUndersupply).itAntIcon,
     });
   if (authServices.has(Services.scheduleDelivery))
     menu.push({
@@ -36,6 +39,7 @@ export const menuItems = (roles: string[]): IMenuItem[] => {
       link: authServices.get(Services.scheduleDelivery).path,
       title: authServices.get(Services.scheduleDelivery).title.toUpperCase(),
       icon: authServices.get(Services.scheduleDelivery).icon_mini,
+      itAntIcon: authServices.get(Services.scheduleDelivery).itAntIcon,
     });
   if (authServices.has(Services.invoice))
     menu.push({
@@ -43,6 +47,7 @@ export const menuItems = (roles: string[]): IMenuItem[] => {
       link: authServices.get(Services.invoice).path,
       title: authServices.get(Services.invoice).title.toUpperCase(),
       icon: authServices.get(Services.invoice).icon_mini,
+      itAntIcon: authServices.get(Services.invoice).itAntIcon,
     });
   if (authServices.has(Services.priceChange))
     menu.push({
@@ -50,6 +55,15 @@ export const menuItems = (roles: string[]): IMenuItem[] => {
       link: authServices.get(Services.priceChange).path,
       title: authServices.get(Services.priceChange).title.toUpperCase(),
       icon: authServices.get(Services.priceChange).icon_mini,
+      itAntIcon: authServices.get(Services.priceChange).itAntIcon,
+    });
+  if (authServices.has(Services.outsourcing))
+    menu.push({
+      key: MenuKeys.Outsourcing,
+      link: authServices.get(Services.outsourcing).path,
+      title: authServices.get(Services.outsourcing).title.toUpperCase(),
+      icon: authServices.get(Services.outsourcing).icon_mini,
+      itAntIcon: authServices.get(Services.outsourcing).itAntIcon,
     });
 
   return menu;
