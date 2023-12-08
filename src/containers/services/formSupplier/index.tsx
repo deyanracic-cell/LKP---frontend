@@ -14,7 +14,7 @@ import {
   SaveFormPost,
 } from "api/formSupplier/types";
 import dayjs from "dayjs";
-import { Modal } from "antd";
+import { Modal, Space } from "antd";
 import { ExclamationCircleOutlined } from "@ant-design/icons";
 import { UploadFileStatus } from "antd/lib/upload/interface";
 
@@ -22,6 +22,7 @@ export const FromSupplierContainer: React.FC = () => {
   const [modal, contextHolder] = Modal.useModal();
   const userState = useSelector((state: IRootState) => state.user);
   const [loading, setLoading] = useState(false);
+  const [disabledForm, setDisabledForm] = useState(false);
   const [formId, setFormId] = useState("");
   const [fileUploadList, setFileUploadList] = useState([] as IFilePostData[]);
 
@@ -45,71 +46,79 @@ export const FromSupplierContainer: React.FC = () => {
     formSupplierApi.endpoints.getFormSupplierActive.useQuery(
       {
         userLogin: userState.login,
-        currentSupplier: userState.currentSupplier.id,
+        // currentSupplier: userState.currentSupplier.id,
       },
       {
         skip: !userState.login,
       }
     );
 
+  const setFormValues = useCallback((formData: ISaveFormPostRequest) => {
+    setFormId(formData.formId);
+    const firstStepValues = formData.firstStep;
+    formMapRef.current[0].current?.setFieldsValue(
+      Object.assign({}, firstStepValues, {
+        companyCreatedDate: firstStepValues.companyCreatedDate
+          ? dayjs(firstStepValues.companyCreatedDate, DateFormat.toStringDDDot)
+          : undefined,
+        dateBeginDover: firstStepValues.dateBeginDover
+          ? dayjs(firstStepValues.dateBeginDover, DateFormat.toStringDDDot)
+          : undefined,
+        alcoDateRange: firstStepValues.alcoDateRange?.map((d) =>
+          dayjs(d, DateFormat.toStringDDDot)
+        ),
+        contactOfProviderTable: firstStepValues.contactOfProviderTable.map(
+          (c) => {
+            var data = Object.assign({}, c, {
+              timeRange: c.timeRange?.map((t) => dayjs(t, "HH:mm")),
+            });
+            return data;
+          }
+        ),
+      })
+    );
+
+    formMapRef.current[1].current?.setFieldsValue({
+      files: formData.secondStep.fileList?.reduce(
+        (obj, cur) => ({ ...obj, [cur.codeFile]: returnFileObj(cur) }),
+        {}
+      ),
+    });
+
+    setFileUploadList(
+      formData.secondStep.fileList ? formData.secondStep.fileList : []
+    );
+  }, []);
+
   useEffect(() => {
     setFormId("");
     setFileUploadList([]);
+    setDisabledForm(false)
     if (formActiveResponse?.data) {
-      modal.confirm({
-        title: "Продолжить редактирование ранее созданной анкеты?",
-        centered: true,
-        icon: <ExclamationCircleOutlined rev={undefined} />,
-        okText: "Подтвердить",
-        cancelText: "Начать заново",
-        onOk() {
-          setFormId(formActiveResponse.data.formId);
-          const firstStepValues = formActiveResponse.data.firstStep;
-          formMapRef.current[0].current?.setFieldsValue(
-            Object.assign({}, firstStepValues, {
-              companyCreatedDate: firstStepValues.companyCreatedDate
-                ? dayjs(
-                    firstStepValues.companyCreatedDate,
-                    DateFormat.toStringDDDot
-                  )
-                : undefined,
-              dateBeginDover: firstStepValues.dateBeginDover
-                ? dayjs(
-                    firstStepValues.dateBeginDover,
-                    DateFormat.toStringDDDot
-                  )
-                : undefined,
-              alcoDateRange: firstStepValues.alcoDateRange?.map((d) =>
-                dayjs(d, DateFormat.toStringDDDot)
-              ),
-              contactOfProviderTable:
-                firstStepValues.contactOfProviderTable.map((c) => {
-                  var data = Object.assign({}, c, {
-                    timeRange: c.timeRange?.map((t) => dayjs(t, "HH:mm")),
-                  });
-                  return data;
-                }),
-            })
-          );
-
-          formMapRef.current[1].current?.setFieldsValue({
-            files: formActiveResponse.data.secondStep.fileList?.reduce(
-              (obj, cur) => ({ ...obj, [cur.codeFile]: returnFileObj(cur) }),
-              {}
-            ),
-          });
-
-          // formMapRef.current[1].current?.setFieldsValue({
-          //   files: formActiveResponse.data.secondStep.fileList?.map((f)=>({[f.codeFile]: returnFileObj(f)})),
-          // });
-
-          setFileUploadList(
-            formActiveResponse.data.secondStep.fileList
-              ? formActiveResponse.data.secondStep.fileList
-              : []
-          );
-        },
-      });
+      const corportalData = formActiveResponse?.data.corportalData;
+      const formData = formActiveResponse?.data.formData;
+      if (corportalData) {
+        modal.info({
+          title: corportalData.status,
+          content: corportalData.errorDetails ? <Space direction="vertical">{corportalData.errorDetails}</Space> : "",
+          centered: true,
+        });
+        setDisabledForm(!corportalData.editable)
+        if (formData) {
+          setFormValues(formData);
+        }
+      } else if (formData) {
+        modal.confirm({
+          title: "Продолжить редактирование ранее созданной анкеты?",
+          centered: true,
+          icon: <ExclamationCircleOutlined rev={undefined} />,
+          okText: "Подтвердить",
+          cancelText: "Начать заново",
+          onOk() {
+            setFormValues(formData);
+          },
+        });
+      }
     }
   }, [formActiveResponse]);
 
@@ -292,6 +301,7 @@ export const FromSupplierContainer: React.FC = () => {
           validateAndsubmitFirstStepRegistration
         }
         submitForm={submitForm}
+        disabledForm={disabledForm}
       />
       {contextHolder}
     </>

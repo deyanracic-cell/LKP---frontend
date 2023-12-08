@@ -10,6 +10,7 @@ import {
   IFilesSystemsResponse,
   IFormSupplierActiveRequest,
   IFormSupplierActiveResponse,
+  IFormSupplierResponse,
   IFreeDeliveryResponse,
   IOrganizationTypesResponse,
   ISaveFormPostRequest,
@@ -22,7 +23,7 @@ import { ICommonResponse, IValueLabelResponse } from "api/types";
 export const formSupplierApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getFormSupplierActive: builder.query<IFormSupplierActiveResponse, IFormSupplierActiveRequest>({
-      query: (params) => `/form_supplier/active/${params.userLogin}/${params.currentSupplier}`,
+      query: (params) => `/form_supplier/active/${params.userLogin}`,
     }),
     getSupplierInfoByName: builder.query<ISupplierDataByNameResponse, string>({
       query: (text) => `/form_supplier/supplier/info/${text}`,
@@ -89,7 +90,7 @@ export const formSupplierApi = apiSlice.injectEndpoints({
         };
       },
     }),
-    saveFormFirstStep: builder.mutation<IFormSupplierActiveResponse, ISaveFormPostRequest>({
+    saveFormFirstStep: builder.mutation<IFormSupplierResponse, ISaveFormPostRequest>({
       query: (body) => {
         return {
           url: `/form_supplier/first_step`,
@@ -98,7 +99,7 @@ export const formSupplierApi = apiSlice.injectEndpoints({
         };
       },
     }),
-    saveForm: builder.mutation<IFormSupplierActiveResponse, ISaveFormPostRequest>({
+    saveForm: builder.mutation<IFormSupplierResponse, ISaveFormPostRequest>({
       query: (body) => {
         return {
           url: `/form_supplier`,

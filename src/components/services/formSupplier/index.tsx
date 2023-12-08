@@ -1,4 +1,4 @@
-import { App, AutoComplete, Modal, Space, Spin, Typography } from "antd";
+import { AutoComplete, Modal, Space, Spin, Typography } from "antd";
 import "./styles.css";
 import type { UploadRequestOption } from "rc-upload/lib/interface";
 
@@ -9,7 +9,6 @@ import {
   ProFormDatePicker,
   ProFormDateRangePicker,
   ProFormDependency,
-  ProFormFieldSet,
   ProFormGroup,
   ProFormItem,
   ProFormList,
@@ -26,7 +25,6 @@ import { commonApi } from "api/common/api";
 import { getWaresGroupUniqueData } from "api/common/util";
 import { MaskedInput } from "antd-mask-input";
 import { ExclamationCircleOutlined } from "@ant-design/icons";
-import { UploadFileStatus } from "antd/lib/upload/interface";
 import { Button } from "antd/lib";
 
 const { Text, Link } = Typography;
@@ -166,7 +164,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
             render: (_, dom) => {
               const buttons =
                 _.step === 0 ? (
-                  <Button
+                  <Button disabled={props.disabledForm}
                     onClick={props.validateAndsubmitFirstStepRegistration}
                   >
                     Временно сохранить
@@ -179,6 +177,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                   {React.Children.map(dom, (child, i) =>
                     React.cloneElement(child, {
                       children: renameButton(child.key, child.props.children),
+                      disabled: child.key === 'submit' ? props.disabledForm : false
                     })
                   )}
                   {buttons}
@@ -189,6 +188,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
         >
           <StepsForm.StepForm
             dateFormatter={"string"}
+            disabled={props.disabledForm}
             name="step1"
             scrollToFirstError={true}
             title="ОБЩИЕ СВЕДЕНИЯ ПО КОММЕРЧЕСКОМУ ПРЕДЛОЖЕНИЮ"
@@ -988,7 +988,20 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       },
                     ]}
                   />
-                  <ProFormItem
+                  <ProFormText
+                    name="phone"
+                    label={"Телефон"}
+                    colProps={{ flex: "auto" }}
+                    rules={[
+                      {
+                        required: requiredUser,
+                        // pattern: new RegExp(
+                        //   "^\\+7 \\d{3} \\d{3} \\d{2} \\d{2}$"
+                        // ),
+                      },
+                    ]}
+/>
+                  {/* <ProFormItem
                     name="phone"
                     label={"Телефон"}
                     rules={[
@@ -1000,8 +1013,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       },
                     ]}
                   >
-                    <MaskedInput mask={"+7 000 000 00 00"} />
-                  </ProFormItem>
+                    <MaskedInput mask={"+7 000 000 00 00"} disabled={true} />
+                  </ProFormItem> */}
                   <ProFormTimePicker.RangePicker
                     name="timeRange"
                     colProps={{ flex: "auto" }}
@@ -1116,6 +1129,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
           <StepsForm.StepForm
             name="step2"
             title={"Прикрепление файлов"}
+            disabled={props.disabledForm}
             scrollToFirstError={true}
           >
             <ProCard

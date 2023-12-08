@@ -3,9 +3,23 @@ import { DateFormat, ISupplierDataByName, IValue, IValueLabel } from "types";
 
 export interface IFormSupplierActiveRequest {
   userLogin: string | null;
-  currentSupplier: string;
+  // currentSupplier: string;
+}
+export interface ICorportalFormStatusData{
+  statusCode: string;
+  status: string;
+  errorDetails: string[];
+  editable: boolean;
+}
+export interface IFormSupplierActiveData{
+  corportalData: ICorportalFormStatusData;
+  formData: ISaveFormPostRequest;
 }
 export interface IFormSupplierActiveResponse extends ICommonResponse {
+  data: IFormSupplierActiveData;
+}
+
+export interface IFormSupplierResponse extends ICommonResponse {
   data: ISaveFormPostRequest;
 }
 
