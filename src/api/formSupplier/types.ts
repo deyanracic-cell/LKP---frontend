@@ -285,3 +285,13 @@ interface IEmployee {
   phone: string;
   email: string;
 }
+
+interface IValueLabelTypical extends IValueLabel {
+  typicalCondition: boolean;
+}
+
+
+export interface IValueLabelTypicalResponse extends ICommonResponse {
+  data: IValueLabelTypical[];
+}
+

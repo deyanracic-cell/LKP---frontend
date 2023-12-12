@@ -17,8 +17,9 @@ import {
   ISupplierDataByNameResponse,
   ITaxSystemsResponse,
   ITempModesResponse,
+  IValueLabelTypicalResponse,
 } from "./types";
-import { ICommonResponse, IValueLabelResponse } from "api/types";
+import { ICommonResponse } from "api/types";
 
 export const formSupplierApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
@@ -39,16 +40,19 @@ export const formSupplierApi = apiSlice.injectEndpoints({
     getOrganizationTypes: builder.query<IOrganizationTypesResponse, void>({
       query: () => `/form_supplier/organization_types`,
     }),
-    getOrganizationStatusTrademark: builder.query<IValueLabelResponse, void>({
+    getOrganizationStatusTrademark: builder.query<IValueLabelTypicalResponse, void>({
       query: () => `/form_supplier/organization_status/trademark`,
     }),
-    getCommercialOfferTypes: builder.query<IValueLabelResponse, void>({
+    getCommercialOfferTypes: builder.query<IValueLabelTypicalResponse, void>({
       query: () => `/form_supplier/commercial_offer/types`,
     }),
-    getMethodOfSendingGoods: builder.query<IValueLabelResponse, void>({
+    getMethodOfSendingGoods: builder.query<IValueLabelTypicalResponse, void>({
       query: () => `/form_supplier/method_sending`,
     }),
-    getConditionsOfSendingGoods: builder.query<IValueLabelResponse, void>({
+    getTransferOfOwnership: builder.query<IValueLabelTypicalResponse, void>({
+      query: () => `/form_supplier/transfer_of_ownership`,
+    }),
+    getConditionsOfSendingGoods: builder.query<IValueLabelTypicalResponse, void>({
       query: () => `/form_supplier/conditions_sending`,
     }),
     getFreeDeliveryTypes: builder.query<IFreeDeliveryResponse, void>({

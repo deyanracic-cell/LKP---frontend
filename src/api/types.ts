@@ -25,9 +25,3 @@ export interface IAttachmentsData {
 export interface IAttachmentsResponse extends ICommonResponse {
   data: IAttachmentsData[];
 }
-
-
-export interface IValueLabelResponse extends ICommonResponse {
-  data: IValueLabel[];
-}
-

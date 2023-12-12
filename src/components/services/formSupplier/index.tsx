@@ -19,7 +19,7 @@ import {
   StepsForm,
 } from "@ant-design/pro-components";
 import { DateFormat, FromSupplierComponentProps } from "types";
-import React, { Key } from "react";
+import React, { Key, useState } from "react";
 import { formSupplierApi } from "api/formSupplier/api";
 import { commonApi } from "api/common/api";
 import { getWaresGroupUniqueData } from "api/common/util";
@@ -27,7 +27,7 @@ import { MaskedInput } from "antd-mask-input";
 import { ExclamationCircleOutlined } from "@ant-design/icons";
 import { Button } from "antd/lib";
 
-const { Text, Link } = Typography;
+const { Text, Link, Title } = Typography;
 
 export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
   props
@@ -54,6 +54,9 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
   const { data: methodSendingResponse, isFetching: loadingMethodSending } =
     formSupplierApi.endpoints.getMethodOfSendingGoods.useQuery();
 
+  const { data: transferOfOwnershipResponse, isFetching: loadingTransferOfOwnership } =
+    formSupplierApi.endpoints.getTransferOfOwnership.useQuery();
+
   const {
     data: conditionsSendingResponse,
     isFetching: loadingConditionsSending,
@@ -76,6 +79,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
 
   const { data: contactListResponse, isFetching: loadingContactList } =
     formSupplierApi.endpoints.getContacts.useQuery();
+
+  const [typicalConditions, setTypicalConditions] = useState(false as any);
 
   const [
     infoByNamePerformFetch,
@@ -122,6 +127,53 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
     return Promise.resolve();
   };
 
+  const YesNoValuesTypical=(typicalConditionYes: boolean) => [
+    {
+      value: true,
+      label: "Да",
+      typicalCondition: typicalConditionYes
+    },
+    {
+      value: false,
+      label: "Нет",
+      typicalCondition: !typicalConditionYes
+    },
+  ];
+
+  const onChangeTypicalConditions = (key: string, options: any, value: any) => {
+    
+    let newObj = { ...typicalConditions };
+    if (value === undefined) {
+      delete newObj[key];
+    } else {
+      const method = options.find(
+        (m: any) => m.value === value
+      );
+      newObj = Object.assign(newObj, {
+        [key]: method?.typicalCondition,
+      });
+    }
+    setTypicalConditions(newObj);
+  };
+
+  const propsTypicalConditions = (key: string) => {
+    return {...(typicalConditions && key in typicalConditions && {
+      // hasFeedback: true, //<--- you can set this only to true if result is success
+      className: "typical-condiitions",
+      help: typicalConditions[key] ? (
+        <span className="typical-condiitions">
+          Выбрано типовое условие
+        </span>
+      ) : (
+        "Выбрано нетиповое условие"
+      ),
+      validateStatus: typicalConditions[key]
+        ? "success"
+        : "warning",
+    })
+  }
+  };
+
   return (
     <div className="form-supplier-content">
       <PageHeader
@@ -145,7 +197,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
           loadingTaxSystems ||
           loadingCities ||
           loadingFiles ||
-          loadingContactList
+          loadingContactList ||
+          loadingTransferOfOwnership
         }
       >
         <StepsForm
@@ -164,7 +217,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
             render: (_, dom) => {
               const buttons =
                 _.step === 0 ? (
-                  <Button disabled={props.disabledForm}
+                  <Button
+                    disabled={props.disabledForm}
                     onClick={props.validateAndsubmitFirstStepRegistration}
                   >
                     Временно сохранить
@@ -177,7 +231,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                   {React.Children.map(dom, (child, i) =>
                     React.cloneElement(child, {
                       children: renameButton(child.key, child.props.children),
-                      disabled: child.key === 'submit' ? props.disabledForm : false
+                      disabled:
+                        child.key === "submit" ? props.disabledForm : false,
                     })
                   )}
                   {buttons}
@@ -191,39 +246,32 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
             disabled={props.disabledForm}
             name="step1"
             scrollToFirstError={true}
-            title="ОБЩИЕ СВЕДЕНИЯ ПО КОММЕРЧЕСКОМУ ПРЕДЛОЖЕНИЮ"
+            title="Общие сведения"
             grid={true}
-            onFinish={async (values) => {
-              if (props.formId) {
-                return true;
-                // await props.submitFirstStepRegistration(values);
-              } else {
-                const confirmed = await modal.confirm({
-                  title:
-                    "Для следующего шага необходимо сохранить анкету. Сохранить?",
-                  centered: true,
-                  icon: <ExclamationCircleOutlined rev={undefined} />,
-                  okText: "Подтвердить",
-                  async onOk() {
-                    return await props.submitFirstStepRegistration(values);
-                  },
-                  onCancel() {
-                    return false;
-                  },
-                });
-                return confirmed;
-              }
-            }}
+            // onFinish={async (values) => {
+            //   if (props.formId) {
+            //     return true;
+            //     // await props.submitFirstStepRegistration(values);
+            //   } else {
+            //     const confirmed = await modal.confirm({
+            //       title:
+            //         "Для следующего шага необходимо сохранить анкету. Сохранить?",
+            //       centered: true,
+            //       icon: <ExclamationCircleOutlined rev={undefined} />,
+            //       okText: "Подтвердить",
+            //       async onOk() {
+            //         return await props.submitFirstStepRegistration(values);
+            //       },
+            //       onCancel() {
+            //         return false;
+            //       },
+            //     });
+            //     return confirmed;
+            //   }
+            // }}
             initialValues={{
               alcoTable: [{}],
               waresGroups: [{}],
-              avtoTable: [{}],
-              skladTable: [{}],
-              networkTable: [{}],
-              schemeTable: [{}],
-              contactOfProviderTable: [{}],
-              filialTable: [{}],
-              // employees: contactListResponse?.data.map((u) => ({ post: u.value, code: u.id })),
             }}
             // size="small"
           >
@@ -836,12 +884,68 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
               options={YesNoValues}
             />
 
+            <ProFormCheckbox
+              name="personalAgree"
+              rules={[{ required: requiredUser }]}
+            >
+              Настоящим при размещении (вводе) своих персональных данных на
+              Интернет-сайте lkp-new.samberi.com я даю свое СОГЛАСИЕ на
+              обработку своих персональных данных, указанных в настоящей Анкете,
+              и подтверждаю, что даю такое согласие, действуя в своей воле и в
+              своем интересе.
+            </ProFormCheckbox>
+          </StepsForm.StepForm>
+
+          <StepsForm.StepForm
+            name="step2"
+            title={"Технические условия сотрудничества"}
+            disabled={props.disabledForm}
+            scrollToFirstError={true}
+            dateFormatter={"string"}
+            grid={true}
+            onFinish={async (values) => {
+              if (props.formId) {
+                return true;
+                // await props.submitFirstStepRegistration(values);
+              } else {
+                const confirmed = await modal.confirm({
+                  title:
+                    "Для следующего шага необходимо сохранить анкету. Сохранить?",
+                  centered: true,
+                  icon: <ExclamationCircleOutlined rev={undefined} />,
+                  okText: "Подтвердить",
+                  async onOk() {
+                    return await props.submitFirstStepRegistration(values);
+                  },
+                  onCancel() {
+                    return false;
+                  },
+                });
+                return confirmed;
+              }
+            }}
+            initialValues={{
+              schemeTable: [{}],
+              contactOfProviderTable: [{}],
+            }}
+          >
+            <Text strong italic style={{ fontSize: 18 }}>
+              {/* <Title level={4}> */}
+              Если ниже будут выбраны типовые условия сотрудничества, вам будет
+              предложено заключить типовой договор поставки с возможностью его
+              подписания в ЭДО в течение 3 рабочих дней. Если условия будут
+              выбраны нетиповые или вы выберите возможность составления листа
+              разногласий к договору поставки, то срок согласования может
+              составить не менее 10 рабочих дней
+              {/* </Title> */}
+            </Text>
             <ProCard
               title="Предлагаемая транспортная схема поставок в города присутствия магазинов сети"
               bordered
               headerBordered
               style={{
                 marginBlockEnd: 24,
+                marginBlockStart: 24,
               }}
             >
               <ProFormList
@@ -874,6 +978,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     colProps={{ flex: "auto" }}
                     name="way"
                     rules={[{ required: requiredUser }]}
+                    onChange={(v) => onChangeTypicalConditions('way',methodSendingResponse?.data, v)}
+                    {...propsTypicalConditions('way')}
                     options={
                       methodSendingResponse?.data
                         ? methodSendingResponse?.data
@@ -886,6 +992,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     colProps={{ flex: "auto" }}
                     name="cond"
                     rules={[{ required: requiredUser }]}
+                    onChange={(v) => onChangeTypicalConditions('cond',conditionsSendingResponse?.data, v)}
+                    {...propsTypicalConditions('cond')}
                     options={
                       conditionsSendingResponse?.data
                         ? conditionsSendingResponse?.data
@@ -1000,7 +1108,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                         // ),
                       },
                     ]}
-/>
+                  />
                   {/* <ProFormItem
                     name="phone"
                     label={"Телефон"}
@@ -1033,6 +1141,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                 colProps={{ md: 12, xl: 8 }}
                 name="freeDelivery"
                 rules={[{ required: requiredUser }]}
+                onChange={(v) => onChangeTypicalConditions('freeDelivery',freeDeliveryResponse?.data, v)}
+                {...propsTypicalConditions('freeDelivery')}
                 options={
                   freeDeliveryResponse?.data ? freeDeliveryResponse?.data : []
                 }
@@ -1054,7 +1164,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                               value: c.id,
                               label: c.value,
                             }))
-                          : []}
+                          : []
+                      }
                     />
                   ) : (
                     <></>
@@ -1069,7 +1180,9 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                 name="pallet"
                 colProps={{ md: 12, xl: 8 }}
                 rules={[{ required: requiredUser }]}
-                options={YesNoValues}
+                onChange={(v) => onChangeTypicalConditions('pallet',YesNoValuesTypical(true), v)}
+                {...propsTypicalConditions('pallet')}
+                options={YesNoValuesTypical(true)}
               />
               <ProFormDependency name={["pallet"]}>
                 {({ pallet }) => {
@@ -1079,7 +1192,9 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       name="palletsReturn"
                       colProps={{ md: 12, xl: 8 }}
                       rules={[{ required: requiredUser }]}
-                      options={YesNoValues}
+                      onChange={(v) => onChangeTypicalConditions('palletsReturn',YesNoValuesTypical(false), v)}
+                      {...propsTypicalConditions('palletsReturn')}
+                      options={YesNoValuesTypical(false)}
                     />
                   ) : (
                     <></>
@@ -1094,6 +1209,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                 colProps={{ md: 12, xl: 8 }}
                 name="temperature"
                 rules={[{ required: requiredUser }]}
+                onChange={(v) => onChangeTypicalConditions('temperature',tempModesResponse?.data, v)}
+                {...propsTypicalConditions('temperature')}
                 options={tempModesResponse?.data ? tempModesResponse?.data : []}
               />
               <ProFormDependency name={["temperature"]}>
@@ -1114,21 +1231,18 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                 }}
               </ProFormDependency>
             </ProFormGroup>
-
-            <ProFormCheckbox
-              name="personalAgree"
-              rules={[{ required: requiredUser }]}
-            >
-              Настоящим при размещении (вводе) своих персональных данных на
-              Интернет-сайте lkp-new.samberi.com я даю свое СОГЛАСИЕ на
-              обработку своих персональных данных, указанных в настоящей Анкете,
-              и подтверждаю, что даю такое согласие, действуя в своей воле и в
-              своем интересе.
-            </ProFormCheckbox>
           </StepsForm.StepForm>
+
           <StepsForm.StepForm
-            name="step2"
-            title={"Прикрепление файлов"}
+            name="step3"
+            title={"Коммерческие условия"}
+            disabled={props.disabledForm}
+            scrollToFirstError={true}
+          ></StepsForm.StepForm>
+
+          <StepsForm.StepForm
+            name="step4"
+            title={"Дополнительные документы"}
             disabled={props.disabledForm}
             scrollToFirstError={true}
           >
