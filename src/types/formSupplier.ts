@@ -5,7 +5,7 @@ import { IFilePostData } from "api/formSupplier/types";
 
 
 export interface FromSupplierComponentProps {
-  submitFirstStepRegistration(values: any): Promise<boolean | void>;
+  submitStepRegistration(steps: number): Promise<boolean | void>;
   formId: string;
   formMapRef: React.MutableRefObject<React.MutableRefObject<any>[]>;
   loading: boolean;
@@ -14,7 +14,7 @@ export interface FromSupplierComponentProps {
   deleteFile(file: UploadFile<File>): Promise<boolean | void>
   fileUploadList: IFilePostData[]
   returnFileList(codeFile: string): UploadFile<any>[];
-  validateAndsubmitFirstStepRegistration(): void
+  validateAndsubmitFirstStepRegistration(step: number): void
   submitForm(values: any): Promise<boolean | void>
   disabledForm: boolean
 }

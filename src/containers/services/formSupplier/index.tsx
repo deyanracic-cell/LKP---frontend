@@ -10,7 +10,10 @@ import { UploadFile } from "antd/lib";
 import {
   IFilePostData,
   ISaveFormPostFirstStep,
+  ISaveFormPostFourthStep,
   ISaveFormPostRequest,
+  ISaveFormPostSecondStep,
+  ISaveFormPostThirdStep,
   SaveFormPost,
 } from "api/formSupplier/types";
 import dayjs from "dayjs";
@@ -34,8 +37,8 @@ export const FromSupplierContainer: React.FC = () => {
     formSupplierApi.endpoints.postFile.useMutation();
 
   const [fileDelPerformFetch] = formSupplierApi.endpoints.delFile.useMutation();
-  const [formSaveFirstStepPerformFetch] =
-    formSupplierApi.endpoints.saveFormFirstStep.useMutation();
+  const [formSaveStepPerformFetch] =
+    formSupplierApi.endpoints.saveFormSteps.useMutation();
   const [formSavePerformFetch] =
     formSupplierApi.endpoints.saveForm.useMutation();
 
@@ -67,43 +70,58 @@ export const FromSupplierContainer: React.FC = () => {
         alcoDateRange: firstStepValues.alcoDateRange?.map((d) =>
           dayjs(d, DateFormat.toStringDDDot)
         ),
-        contactOfProviderTable: firstStepValues.contactOfProviderTable.map(
-          (c) => {
-            var data = Object.assign({}, c, {
-              timeRange: c.timeRange?.map((t) => dayjs(t, "HH:mm")),
-            });
-            return data;
-          }
-        ),
       })
     );
+    const secondStepValues = formData.secondStep;
+    if (secondStepValues) {
+      formMapRef.current[1].current?.setFieldsValue(
+        Object.assign({}, secondStepValues, {
+          contactOfProviderTable: secondStepValues.contactOfProviderTable.map(
+            (c) => {
+              var data = Object.assign({}, c, {
+                timeRange: c.timeRange?.map((t) => dayjs(t, "HH:mm")),
+              });
+              return data;
+            }
+          ),
+        })
+      );
+    }
+    const thirdStepValues = formData.thirdStep;
+    if (thirdStepValues) {
+      formMapRef.current[2].current?.setFieldsValue(thirdStepValues);
+    }
 
-    formMapRef.current[1].current?.setFieldsValue({
-      files: formData.secondStep.fileList?.reduce(
+    formMapRef.current[3].current?.setFieldsValue({
+      files: formData.fourthStep?.fileList?.reduce(
         (obj, cur) => ({ ...obj, [cur.codeFile]: returnFileObj(cur) }),
         {}
       ),
     });
 
     setFileUploadList(
-      formData.secondStep.fileList ? formData.secondStep.fileList : []
+      formData.fourthStep?.fileList ? formData.fourthStep.fileList : []
     );
   }, []);
 
   useEffect(() => {
     setFormId("");
     setFileUploadList([]);
-    setDisabledForm(false)
+    setDisabledForm(false);
     if (formActiveResponse?.data) {
       const corportalData = formActiveResponse?.data.corportalData;
       const formData = formActiveResponse?.data.formData;
       if (corportalData) {
         modal.info({
           title: corportalData.status,
-          content: corportalData.errorDetails ? <Space direction="vertical">{corportalData.errorDetails}</Space> : "",
+          content: corportalData.errorDetails ? (
+            <Space direction="vertical">{corportalData.errorDetails}</Space>
+          ) : (
+            ""
+          ),
           centered: true,
         });
-        setDisabledForm(!corportalData.editable)
+        setDisabledForm(!corportalData.editable);
         if (formData) {
           setFormValues(formData);
         }
@@ -203,8 +221,46 @@ export const FromSupplierContainer: React.FC = () => {
     }
   };
 
+  const returnStepValues = useCallback(
+    (steps: number) => {
+      function switcherData(step: number) {
+        switch (step) {
+          case 0:
+            return {
+              firstStep: formMapRef.current[0].current?.getFieldsFormatValue?.(
+                true
+              ) as ISaveFormPostFirstStep,
+            };
+          case 1:
+            return {
+              secondStep: formMapRef.current[1].current?.getFieldsFormatValue?.(
+                true
+              ) as ISaveFormPostSecondStep,
+            };
+          case 2:
+            return {
+              thirdStep: formMapRef.current[2].current?.getFieldsFormatValue?.(
+                true
+              ) as ISaveFormPostThirdStep,
+            };
+          case 3:
+            return {
+              fourthStep: {
+                fileList: fileUploadList,
+              } as ISaveFormPostFourthStep,
+            };
+        }
+      }
+      return [...Array(steps + 1).keys()].reduce(
+        (prev, curr) => ({ ...prev, ...switcherData(curr) }),
+        {}
+      );
+    },
+    [fileUploadList]
+  );
+
   const getValuesForm = useCallback(
-    (values: any, status: string) => {
+    (status: string, steps: number) => {
       const data: ISaveFormPostRequest = Object.assign(
         {},
         new SaveFormPost(),
@@ -214,24 +270,19 @@ export const FromSupplierContainer: React.FC = () => {
           status: status,
           formId: formId,
         },
-        { firstStep: values as ISaveFormPostFirstStep },
-        {
-          secondStep: {
-            fileList: fileUploadList,
-          },
-        }
+        { ...returnStepValues(steps)}
       );
       return data;
     },
-    [fileUploadList, formId, userState.currentSupplier.id, userState.login]
+    [formId, returnStepValues, userState.currentSupplier.id, userState.login]
   );
 
-  const submitFirstStepRegistration = useCallback(
-    async (values: any) => {
-      const data: ISaveFormPostRequest = getValuesForm(values, "1");
+  const submitStepRegistration = useCallback(
+    async (steps: number) => {
+      const data: ISaveFormPostRequest = getValuesForm("1", steps);
       setLoading(true);
       try {
-        const response = await formSaveFirstStepPerformFetch(data).unwrap();
+        const response = await formSaveStepPerformFetch(data).unwrap();
         if (response.data.formId) {
           setFormId(response.data.formId);
           openNotification("success", "Выполнено", "Анкета сохранена");
@@ -244,31 +295,35 @@ export const FromSupplierContainer: React.FC = () => {
         setLoading(false);
       }
     },
-    [formSaveFirstStepPerformFetch, getValuesForm]
+    [formSaveStepPerformFetch, getValuesForm]
   );
 
-  const validateAndsubmitFirstStepRegistration = useCallback(async () => {
-    try {
-      formMapRef.current[0].current
-        ?.validateFieldsReturnFormatValue?.()
-        .then(async (values) => {
-          await submitFirstStepRegistration(values);
-        })
-        .catch((error) => {
-          formMapRef.current[0].current?.scrollToField(
-            error.errorFields[0].name[0]
-          );
-          // openNotification("error", "Ошибка", error.message);
-        });
-    } finally {
-    }
-  }, [submitFirstStepRegistration]);
+  const validateAndsubmitFirstStepRegistration = useCallback(
+    async (step: number) => {
+      try {
+        //считаем, если перешагнули на другой шаг, то предыдущие данные провалидированы
+        formMapRef.current[step].current
+          ?.validateFieldsReturnFormatValue?.()
+          .then(async (values) => {
+            await submitStepRegistration(step);
+          })
+          .catch((error) => {
+            formMapRef.current[0].current?.scrollToField(
+              error.errorFields[0].name[0]
+            );
+            // openNotification("error", "Ошибка", error.message);
+          });
+      } finally {
+      }
+    },
+    [submitStepRegistration]
+  );
 
   const submitForm = useCallback(
     async (values: any) => {
       setLoading(true);
       try {
-        const data: ISaveFormPostRequest = getValuesForm(values, "2");
+        const data: ISaveFormPostRequest = getValuesForm("2", formMapRef.current.length-1);
         const response = await formSavePerformFetch(data).unwrap();
         if (response.data.formId) {
           setFormId("");
@@ -292,7 +347,7 @@ export const FromSupplierContainer: React.FC = () => {
         formId={formId}
         loading={loading || loadingFormActive}
         setLoading={setLoading}
-        submitFirstStepRegistration={submitFirstStepRegistration}
+        submitStepRegistration={submitStepRegistration}
         uploadFile={uploadFile}
         deleteFile={deleteFile}
         fileUploadList={fileUploadList}

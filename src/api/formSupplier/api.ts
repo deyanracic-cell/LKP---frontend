@@ -3,6 +3,7 @@ import { ISupplierDataByName } from "types";
 import { getSupplierByNameAutocompleteData } from "./util";
 import {
   ICitiesResponse,
+  ICommercialRulesResponse,
   IContactsResponse,
   IFileDelRequest,
   IFilePostRequest,
@@ -13,13 +14,14 @@ import {
   IFormSupplierResponse,
   IFreeDeliveryResponse,
   IOrganizationTypesResponse,
+  IProviderEdoResponse,
   ISaveFormPostRequest,
   ISupplierDataByNameResponse,
   ITaxSystemsResponse,
   ITempModesResponse,
   IValueLabelTypicalResponse,
 } from "./types";
-import { ICommonResponse } from "api/types";
+import { ICommonResponse, IValueResponse } from "api/types";
 
 export const formSupplierApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
@@ -70,9 +72,15 @@ export const formSupplierApi = apiSlice.injectEndpoints({
     getCities: builder.query<ICitiesResponse, void>({
       query: () => `/form_supplier/cities`,
     }),
-    // getAreas: builder.query<IValueLabelResponse, void>({
-    //   query: () => `/form_supplier/areas`,
-    // }),
+    getFormats: builder.query<IValueResponse, void>({
+      query: () => `/form_supplier/formats`,
+    }),
+    getCommercialTermsRules: builder.query<ICommercialRulesResponse, void>({
+      query: () => `/form_supplier/commercial_terms_rule`,
+    }),
+    getProvidersEdo: builder.query<IProviderEdoResponse, void>({
+      query: () => `/form_supplier/providers_edo`,
+    }),
     getFiles: builder.query<IFilesSystemsResponse, void>({
       query: () => `/form_supplier/files`,
     }),
@@ -94,10 +102,10 @@ export const formSupplierApi = apiSlice.injectEndpoints({
         };
       },
     }),
-    saveFormFirstStep: builder.mutation<IFormSupplierResponse, ISaveFormPostRequest>({
+    saveFormSteps: builder.mutation<IFormSupplierResponse, ISaveFormPostRequest>({
       query: (body) => {
         return {
-          url: `/form_supplier/first_step`,
+          url: `/form_supplier/steps`,
           method: "POST",
           body: body,
         };

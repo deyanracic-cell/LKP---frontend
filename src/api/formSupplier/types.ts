@@ -5,13 +5,13 @@ export interface IFormSupplierActiveRequest {
   userLogin: string | null;
   // currentSupplier: string;
 }
-export interface ICorportalFormStatusData{
+export interface ICorportalFormStatusData {
   statusCode: string;
   status: string;
   errorDetails: string[];
   editable: boolean;
 }
-export interface IFormSupplierActiveData{
+export interface IFormSupplierActiveData {
   corportalData: ICorportalFormStatusData;
   formData: ISaveFormPostRequest;
 }
@@ -75,7 +75,7 @@ export interface ITaxSystemsResponse extends ICommonResponse {
 
 export interface ICityData extends IValue {
   region: IValue;
-  presence: boolean
+  presence: boolean;
 }
 
 export interface ICitiesResponse extends ICommonResponse {
@@ -163,19 +163,18 @@ export class SaveFormPost implements ISaveFormPostRequest {
     commercialOffer: "",
     edi: false,
     barcodePossibility: false,
-    schemeTable: [],
-    contactOfProviderTable: [],
-    freeDelivery: "",
-    deliveryCity: "",
-    pallet: false,
-    palletsReturn: false,
-    temperature: "",
-    temperatureDetail: "",
+    // schemeTable: [],
+    // contactOfProviderTable: [],
+    // freeDelivery: "",
+    // deliveryCity: "",
+    // pallet: false,
+    // palletsReturn: false,
+    // temperature: "",
+    // temperatureDetail: "",
     personalAgree: false,
+    edo: "",
+    format: [],
   };
-  secondStep ={
-    // fileList: []
-  }
 }
 export interface ISaveFormPostFirstStep {
   fullName: string;
@@ -222,6 +221,24 @@ export interface ISaveFormPostFirstStep {
   commercialOffer: string;
   edi: boolean;
   barcodePossibility: boolean;
+  // schemeTable: ISchemeTable[];
+  // contactOfProviderTable: IContactOfProviderTable[];
+  // freeDelivery: string;
+  // deliveryCity: string;
+  // pallet: boolean;
+  // palletsReturn: boolean;
+  // temperature: string;
+  // temperatureDetail: string;
+  personalAgree: boolean;
+  edo: string;
+  format: string[];
+  providerEdo?: string;
+  idEdo?: string;
+}
+export interface ISaveFormPostFourthStep {
+  fileList?: IFilePostData[];
+}
+export interface ISaveFormPostSecondStep {
   schemeTable: ISchemeTable[];
   contactOfProviderTable: IContactOfProviderTable[];
   freeDelivery: string;
@@ -230,11 +247,25 @@ export interface ISaveFormPostFirstStep {
   palletsReturn: boolean;
   temperature: string;
   temperatureDetail: string;
-  personalAgree: boolean;
 }
-export interface ISaveFormPostSecondStep {
-  fileList?: IFilePostData[]
-
+export interface ISaveFormPostThirdStep {
+  defermentOfPayment: number;
+  transferOfOwnership: number;
+  underSupplyGoods: number;
+  underSupplyPromo: number;
+  serviceForOrders: number;
+  penaltyPaymentPremiums: number;
+  penaltyPaymentGoods: number;
+  penaltyShipmentAlco: number;
+  penaltyAlcoWarehouse: number;
+  penaltyLoadedPallet: number;
+  penaltyWrongDataSupplier: number;
+  penaltyWrongDataGoods: number;
+  penaltyForgeryGoods: number;
+  priceFixingPeriod: number;
+  periodChangesGoods: number;
+  periodTerminationContract: number;
+  signingStandardForm: boolean
 }
 export interface ISaveFormPostRequest {
   formId: string;
@@ -242,7 +273,14 @@ export interface ISaveFormPostRequest {
   userLogin: string;
   status: string;
   firstStep: ISaveFormPostFirstStep;
-  secondStep: ISaveFormPostSecondStep
+  secondStep?: ISaveFormPostSecondStep;
+  thirdStep?: ISaveFormPostThirdStep;
+  fourthStep?: ISaveFormPostFourthStep;
+  // edo: string
+  // format: string
+  // providerEdo: string
+  // idEdo: string
+  // priority: boolean
 }
 
 interface IAlcoTable {
@@ -257,6 +295,7 @@ interface IWaresGroupForm {
   segmentType: string;
   brands: string;
   status: string;
+  segments: string[];
 }
 
 interface ISchemeTable {
@@ -290,8 +329,29 @@ interface IValueLabelTypical extends IValueLabel {
   typicalCondition: boolean;
 }
 
-
 export interface IValueLabelTypicalResponse extends ICommonResponse {
   data: IValueLabelTypical[];
 }
 
+export interface ICommercialRulesData {
+  name: string;
+  title: string;
+  min: number;
+  max: number;
+  initialValue?: number;
+  typicalConditionMin: number;
+  typicalConditionMax: number;
+}
+
+export interface ICommercialRulesResponse extends ICommonResponse {
+  data: ICommercialRulesData[];
+}
+
+export interface IProviderEdoData {
+  name: string;
+  code: string;
+}
+
+export interface IProviderEdoResponse extends ICommonResponse {
+  data: IProviderEdoData[];
+}

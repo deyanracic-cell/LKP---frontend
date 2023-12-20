@@ -21,6 +21,7 @@ export interface IDocumentResponse extends ICommonResponse {
 export interface IWaresGroupsComm {
   groupId: string
   groupName: string
+  paymentDeferment: number
   groupCode: string
   waresType: string
   groupTypeId: string
