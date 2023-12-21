@@ -355,3 +355,14 @@ export interface IProviderEdoData {
 export interface IProviderEdoResponse extends ICommonResponse {
   data: IProviderEdoData[];
 }
+
+
+export interface IStandardFormData {
+  title: string;
+  link: string;
+  segments: string[];
+}
+
+export interface IStandardFormsSystemsResponse extends ICommonResponse {
+  data: IStandardFormData[];
+}

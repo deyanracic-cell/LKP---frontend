@@ -1,4 +1,12 @@
-import { AutoComplete, Input, Modal, Space, Spin, Typography } from "antd";
+import {
+  AutoComplete,
+  Input,
+  Modal,
+  Space,
+  Spin,
+  Typography,
+  UploadFile, Form
+} from "antd";
 import "./styles.css";
 import type { UploadRequestOption } from "rc-upload/lib/interface";
 
@@ -94,8 +102,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
   const { data: formatsResponse, isFetching: loadingFormats } =
     formSupplierApi.endpoints.getFormats.useQuery();
 
+  const { data: standardFormsResponse, isFetching: loadingStandardForms } =
+    formSupplierApi.endpoints.getStandardForms.useQuery();
+
   const [typicalConditions, setTypicalConditions] = useState(false as any);
   const [prioritySegment, setPrioritySegment] = useState("");
+
+  const [standardFileList, setStandardFileList] = useState<UploadFile[]>();
 
   const [
     infoByNamePerformFetch,
@@ -119,6 +132,30 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
     segmentValue: string
   ) => {
     setPrioritySegment(e.target.checked ? segmentValue : "");
+    if (e.target.checked) {
+      var listSegments = waresGroupsResponse?.data.find(
+        (w) => w.groupId === segmentValue
+      )?.segments[0];
+      if (listSegments) {
+        var stadardForm = standardFormsResponse?.data.find((f) =>
+          //@ts-ignore
+          f.segments.includes(listSegments)
+        );
+      }
+      if (!stadardForm) {
+        stadardForm = standardFormsResponse?.data.find(
+          (f) => !f.segments.length
+        );
+      }
+      setStandardFileList([
+        {
+          uid: "-1",
+          name: stadardForm?.title ? stadardForm?.title : "",
+          status: "done",
+          url: stadardForm?.link,
+        },
+      ]);
+    }
   };
 
   const renameButton = (key: Key | null, name: string) => {
@@ -259,7 +296,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
           loadingTransferOfOwnership ||
           loadingCommercialRules ||
           loadingProvidersEdo ||
-          loadingFormats
+          loadingFormats ||
+          loadingStandardForms
         }
       >
         <StepsForm
@@ -1636,14 +1674,35 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                   {...propsRulesCommercialTerms("periodTerminationContract")}
                   {...propsTypicalConditions("periodTerminationContract")}
                 />
-
-                <ProFormSelect
-                  label="Подтвердить согласие на подписание типовой формы договора поставки Покупателя"
-                  colProps={{ md: 18, xl: 12 }}
-                  name={"signingStandardForm"}
-                  rules={[{ required: requiredUser }]}
-                  options={YesNoValues}
-                />
+            
+                <ProFormGroup size={"small"}>
+                  <ProFormSelect
+                    label="Подтвердить согласие на подписание типовой формы договора поставки Покупателя"
+                    colProps={{ md: 18, xl: 12 }}
+                    name={"signingStandardForm"}
+                    rules={[{ required: requiredUser }]}
+                    options={[
+                      {
+                        value: true,
+                        label: "Подтверждаю",
+                      },
+                      {
+                        value: false,
+                        label: "Отказаться",
+                      },
+                    ]}
+                  />
+                  {standardFileList ? (
+                    <ProFormUploadButton
+                      max={1}
+                      fileList={standardFileList}
+                      colProps={{ flex: "auto" }}
+                      fieldProps={{showUploadList: {showRemoveIcon: false}}}
+                    />
+                  ) : (
+                    ""
+                  )}
+                </ProFormGroup>
               </>
             ) : (
               <></>

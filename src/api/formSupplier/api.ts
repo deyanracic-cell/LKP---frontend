@@ -16,6 +16,7 @@ import {
   IOrganizationTypesResponse,
   IProviderEdoResponse,
   ISaveFormPostRequest,
+  IStandardFormsSystemsResponse,
   ISupplierDataByNameResponse,
   ITaxSystemsResponse,
   ITempModesResponse,
@@ -83,6 +84,9 @@ export const formSupplierApi = apiSlice.injectEndpoints({
     }),
     getFiles: builder.query<IFilesSystemsResponse, void>({
       query: () => `/form_supplier/files`,
+    }),
+    getStandardForms: builder.query<IStandardFormsSystemsResponse, void>({
+      query: () => `/form_supplier/standard_forms`,
     }),
     postFile: builder.mutation<IFilePostResponse, IFilePostRequest>({
       query: (params) => {
