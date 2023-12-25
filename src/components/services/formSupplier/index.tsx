@@ -108,11 +108,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
   const { data: standardFormsResponse, isFetching: loadingStandardForms } =
     formSupplierApi.endpoints.getStandardForms.useQuery();
 
-  // const [typicalConditions, setTypicalConditions] = useState(false as any);
-  // const [prioritySegment, setPrioritySegment] = useState("");
-
-  // const [standardFileList, setStandardFileList] = useState<UploadFile[]>();
-
   const [
     infoByNamePerformFetch,
     { data: infoByName, isFetching: loadingInfoByName },
@@ -129,37 +124,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
     },
   ];
   const requiredUser = true;
-
-  // const changePrioritySegment = (
-  //   e: CheckboxChangeEvent,
-  //   segmentValue: string
-  // ) => {
-  //   setPrioritySegment(e.target.checked ? segmentValue : "");
-  //   if (e.target.checked) {
-  //     var listSegments = waresGroupsResponse?.data.find(
-  //       (w) => w.groupId === segmentValue
-  //     )?.segments[0];
-  //     if (listSegments) {
-  //       var stadardForm = standardFormsResponse?.data.find((f) =>
-  //         //@ts-ignore
-  //         f.segments.includes(listSegments)
-  //       );
-  //     }
-  //     if (!stadardForm) {
-  //       stadardForm = standardFormsResponse?.data.find(
-  //         (f) => !f.segments.length
-  //       );
-  //     }
-  //     setStandardFileList([
-  //       {
-  //         uid: "-1",
-  //         name: stadardForm?.title ? stadardForm?.title : "",
-  //         status: "done",
-  //         url: stadardForm?.link,
-  //       },
-  //     ]);
-  //   }
-  // };
 
   const returnStandardFileList = () => {
     const waresGroups = props.formMapRef.current.length
@@ -236,66 +200,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
     },
   ];
 
-  // const onChangeTypicalConditions = (key: string, options: any, value: any) => {
-  //   let newObj = { ...typicalConditions };
-  //   if (value === undefined) {
-  //     delete newObj[key];
-  //   } else {
-  //     const method = options.find((m: any) => m.value === value);
-  //     newObj = Object.assign(newObj, {
-  //       [key]: method?.typicalCondition,
-  //     });
-  //   }
-  //   setTypicalConditions(newObj);
-  // };
-
-  // const onChangeRulesTypicalConditions = (key: string, value: any) => {
-  //   let newObj = { ...typicalConditions };
-  //   if (value === undefined) {
-  //     delete newObj[key];
-  //   } else {
-  //     const rule = commercialRulesResponse?.data.find((r) => r.name === key);
-  //     let bool = false;
-  //     if (!rule) {
-  //       bool = true;
-  //     } else if (
-  //       value >= rule.typicalConditionMin &&
-  //       value <= rule.typicalConditionMax
-  //     ) {
-  //       bool = true;
-  //     }
-  //     newObj = Object.assign(newObj, {
-  //       [key]: bool,
-  //     });
-  //   }
-  //   setTypicalConditions(newObj);
-  // };
-
-  // const propsTypicalConditions = (key: string) => {
-  //   return {
-  //     ...(typicalConditions &&
-  //       key in typicalConditions && {
-  //         // hasFeedback: true, //<--- you can set this only to true if result is success
-  //         className: "typical-conditions",
-  //         help: typicalConditions[key] ? (
-  //           <span className="typical-conditions">Выбрано типовое условие</span>
-  //         ) : (
-  //           "Выбрано нетиповое условие"
-  //         ),
-  //         validateStatus: typicalConditions[key] ? "success" : "warning",
-  //       }),
-  //   };
-  // };
-
   const isTypicalConditions = (value: any, options: any) => {
     if (value === undefined) {
       return false;
     } else {
-      // const options = returnTypicalConditionsOptions(key)
       const method = options?.find((m: any) => m.value === value);
       return method?.typicalCondition;
     }
-    // setTypicalConditions(newObj);
   };
 
   const returnPropsTypicalConditions = (
@@ -348,43 +259,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
 
   const propsTypicalConditions = (value: any, options: any) => {
     const isTypical = isTypicalConditions(value, options);
-    // const signingStandardForm = true;
     return {
       ...returnPropsTypicalConditions(isTypical, value),
-      // ...{
-      //   rules: [
-      //     {
-      //       required: requiredUser,
-      //     },
-
-      //     {
-      //       validator: (_: any, value: string) => {
-      //         if (value === undefined || isTypical || !signingStandardForm) {
-      //           return Promise.resolve();
-      //         }
-      //         return Promise.reject(
-      //           new Error(
-      //             "Поскольку вы подтвердили согласие заключить типовой договор поставки, мы не можем сохранить Анкету с выбранным нетиповым значением, пожалуйста, выберите типовое значение или отмените согласие на типовой договор"
-      //           )
-      //         );
-      //       },
-      //     },
-      //   ],
-      // },
       ...(value !== undefined && {
         className: "typical-conditions",
-        // help: isTypical ? (
-        //   <span className="typical-conditions">Выбрано типовое условие</span>
-        // ) : signingStandardForm ? (
-        //   "Поскольку вы подтвердили согласие заключить типовой договор поставки, мы не можем сохранить Анкету с выбранным нетиповым значением, пожалуйста, выберите типовое значение или отмените согласие на типовой договор"
-        // ) : (
-        //   "Выбрано нетиповое условие"
-        // ),
-        // validateStatus: isTypical
-        //   ? "success"
-        //   : signingStandardForm
-        //   ? "error"
-        //   : ("warning" as ValidateStatus),
       }),
     };
   };
@@ -460,12 +338,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
         // hasFeedback: true, //<--- you can set this only to true if result is success
 
         fieldProps: { className: "typical-conditions", addonAfter: addonAfter },
-        // help: isTypical ? (
-        //   <span className="typical-conditions">Выбрано типовое условие</span>
-        // ) : (
-        //   "Выбрано нетиповое условие"
-        // ),
-        // validateStatus: isTypical ? "success" : ("warning" as ValidateStatus),
       }),
     };
   };
@@ -530,12 +402,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
           }}
           onFinish={async (values) => {
             return await props.submitForm(values);
-            // return Promise.resolve(true);
           }}
           submitter={{
             render: (_, dom) => {
               const buttons = (
-                // _.step === 0 ? (
                 <Button
                   disabled={props.disabledForm}
                   onClick={() =>
@@ -545,9 +415,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                   Временно сохранить
                 </Button>
               );
-              // ) : (
-              //   <></>
-              // );
               return (
                 <>
                   {React.Children.map(dom, (child, i) =>
@@ -678,7 +545,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     rules={[{ required: requiredUser }]}
                     options={taxSystemsResponse?.data.filter(
                       (t) => t.payerVAT === nds
-                      // (t) => Number(t.payerVAT) === nds
                     )}
                   />
                 );
@@ -1105,48 +971,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                         "Приоритетная группа в коммерческом предложении. По ней будет определяться основной согласователь КП"
                       }
                     />
-                    {/* 
-                    <Form.Item hidden name={[index,"username"]}>
-                      <Input
-                        autoComplete="username"
-                        value={"props.user.unauth.login"}
-                      />
-                    </Form.Item> */}
-
-                    {/* <ProFormDependency name={["segmentType"]}>
-                    {(depValues) => (
-                      <>
-                        <ProFormCheckbox
-                          name="priority"
-                          colProps={{ flex: "auto" }}
-                          // style={{ textAlign: "center" }}
-                          label="Приоритетный"
-                          rules={[{ required: prioritySegment ? false : true }]}
-                          disabled={
-                            depValues.segmentType &&
-                            (!prioritySegment ||
-                              prioritySegment === depValues.segmentType)
-                              ? false
-                              : true
-                          }
-                          fieldProps={{
-                            onChange: (e) =>
-                              changePrioritySegment(e, depValues.segmentType),
-                          }}
-                        />
-                        <ProFormSelect
-                          mode="multiple"
-                          name="segments"
-                          fieldProps={{
-                            value: waresGroupsResponse?.data.find(
-                              (w) => w.groupId === depValues.segmentType
-                            )?.segments,
-                          }}
-                        />
-                      </>
-                    )}
-                  </ProFormDependency> */}
-
                     <ProFormText
                       label="Торговые марки"
                       colProps={{ flex: "auto" }}
@@ -1423,7 +1247,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                           label="Способ отправки грузов"
                           colProps={{ flex: "auto" }}
                           name="way"
-                          // rules={[{ required: requiredUser }]}
                           // избавляемся от onChange, потому что при проставлении ранее сохраненнлй формы, событие не вызывается (политика ant)
                           // onChange={(v) => props.onChangeTypicalConditions("way", v)}
                           {...propsTypicalConditions(
@@ -1453,8 +1276,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                           label="Условия отправки грузов"
                           colProps={{ flex: "auto" }}
                           name="cond"
-                          // rules={[{ required: requiredUser }]}
-                          // onChange={(v) => props.onChangeTypicalConditions("way", v)}
                           {...propsTypicalConditions(
                             getFieldValue(["schemeTable", index, "cond"]),
                             conditionsSendingResponse?.data
@@ -1473,7 +1294,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       colProps={{ flex: "auto" }}
                       name={"min"}
                       placeholder={"Напр. 1 коробка и т.д."}
-                      // rules={[{ required: requiredUser }]}
                     />
                     <ProFormText
                       label={"% трансп. затрат от суммы отгрузки"}
@@ -1482,7 +1302,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       placeholder={
                         "если доставка за свой счет указать % собств.затрат)"
                       }
-                      // rules={[{ required: requiredUser }]}
                     />
                     <ProFormText
                       label={"Срок транспортировки груза, дней"}
@@ -1572,26 +1391,9 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     rules={[
                       {
                         required: requiredUser,
-                        // pattern: new RegExp(
-                        //   "^\\+7 \\d{3} \\d{3} \\d{2} \\d{2}$"
-                        // ),
                       },
                     ]}
                   />
-                  {/* <ProFormItem
-                    name="phone"
-                    label={"Телефон"}
-                    rules={[
-                      {
-                        required: requiredUser,
-                        // pattern: new RegExp(
-                        //   "^\\+7 \\d{3} \\d{3} \\d{2} \\d{2}$"
-                        // ),
-                      },
-                    ]}
-                  >
-                    <MaskedInput mask={"+7 000 000 00 00"} disabled={true} />
-                  </ProFormItem> */}
                   <ProFormTimePicker.RangePicker
                     name="timeRange"
                     colProps={{ flex: "auto" }}
@@ -1618,7 +1420,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     label="Бесплатная доставка поставщика до"
                     colProps={{ md: 12, xl: 8 }}
                     name="freeDelivery"
-                    // rules={[{ required: requiredUser }]}
                     {...propsTypicalConditions(
                       getFieldValue("freeDelivery"),
                       freeDeliveryResponse?.data
@@ -1672,7 +1473,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     label="Осуществляется ли поставщиком доставка товара на поддонах? "
                     name="pallet"
                     colProps={{ md: 12, xl: 8 }}
-                    // rules={[{ required: requiredUser }]}
                     {...propsTypicalConditions(
                       getFieldValue("pallet"),
                       YesNoValuesTypical(true)
@@ -1698,7 +1498,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                           label="Являются ли поддоны возвратной тарой"
                           name="palletsReturn"
                           colProps={{ md: 12, xl: 8 }}
-                          // rules={[{ required: requiredUser }]}
                           {...propsTypicalConditions(
                             getFieldValue("palletsReturn"),
                             YesNoValuesTypical(false)
@@ -1728,7 +1527,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     label="Рекомендуемый температурный режим для грузов"
                     colProps={{ md: 12, xl: 8 }}
                     name="temperature"
-                    // rules={[{ required: requiredUser }]}
                     {...propsTypicalConditions(
                       getFieldValue("temperature"),
                       tempModesResponse?.data
@@ -1801,11 +1599,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     <ProFormDigit
                       label="Планируемая стартовая отсрочка платежа"
                       name="defermentOfPayment"
-                      // fieldProps={{
-                      //   addonAfter: "дней",
-                      // }}
                       colProps={{ md: 18, xl: 12 }}
-                      // rules={[{ required: requiredUser }]}
                       {...propsRulesCommercialTerms("defermentOfPayment")}
                       {...propsRulesTypicalConditions(
                         getFieldValue("defermentOfPayment"),
@@ -1825,9 +1619,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                   {({ getFieldValue }) => (
                     <ProFormSelect
                       label="Переход права собственности"
-                      // colProps={{ flex: "auto" }}
                       name="transferOfOwnership"
-                      // rules={[{ required: requiredUser }]}
                       {...propsTypicalConditions(
                         getFieldValue("transferOfOwnership"),
                         transferOfOwnershipResponse?.data
@@ -1851,12 +1643,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     <ProFormDigit
                       label="Штраф за недопоставку, % от суммы недопоставленного товара"
                       name="underSupplyGoods"
-                      // initialValue={22.22}
-                      // fieldProps={{
-                      //   addonAfter: "%",
-                      // }}
                       colProps={{ md: 18, xl: 12 }}
-                      // rules={[{ required: requiredUser }]}
                       {...propsRulesCommercialTerms("underSupplyGoods")}
                       {...propsRulesTypicalConditions(
                         getFieldValue("underSupplyGoods"),
@@ -1877,11 +1664,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     <ProFormDigit
                       label="Штраф за недопоставку на промо"
                       name="underSupplyPromo"
-                      // fieldProps={{
-                      //   addonAfter: "%",
-                      // }}
                       colProps={{ md: 18, xl: 12 }}
-                      // rules={[{ required: requiredUser }]}
                       {...propsRulesCommercialTerms("underSupplyPromo")}
                       {...propsRulesTypicalConditions(
                         getFieldValue("underSupplyPromo"),
@@ -1902,11 +1685,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     <ProFormDigit
                       label="Согласованный уровень сервиса по заказам"
                       name="serviceForOrders"
-                      // fieldProps={{
-                      //   addonAfter: "%",
-                      // }}
                       colProps={{ md: 18, xl: 12 }}
-                      // rules={[{ required: requiredUser }]}
                       {...propsRulesCommercialTerms("serviceForOrders")}
                       {...propsRulesTypicalConditions(
                         getFieldValue("serviceForOrders"),
@@ -1927,11 +1706,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     <ProFormDigit
                       label="Штраф за нарушение поставщиком сроков выплаты согласованных Сторонами премий и услуг"
                       name="penaltyPaymentPremiums"
-                      // fieldProps={{
-                      //   addonAfter: "%",
-                      // }}
                       colProps={{ md: 18, xl: 12 }}
-                      // rules={[{ required: requiredUser }]}
                       {...propsRulesCommercialTerms("penaltyPaymentPremiums")}
                       {...propsRulesTypicalConditions(
                         getFieldValue("penaltyPaymentPremiums"),
@@ -1952,11 +1727,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     <ProFormDigit
                       label="Штраф за нарушение Покупателем сроков оплаты за товар"
                       name="penaltyPaymentGoods"
-                      // fieldProps={{
-                      //   addonAfter: "%",
-                      // }}
                       colProps={{ md: 18, xl: 12 }}
-                      // rules={[{ required: requiredUser }]}
                       {...propsRulesCommercialTerms("penaltyPaymentGoods")}
                       {...propsRulesTypicalConditions(
                         getFieldValue("penaltyPaymentGoods"),
@@ -1977,11 +1748,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     <ProFormDigit
                       label="Штраф за не уведомление Покупателя об отгрузке алкогольной продукции"
                       name="penaltyShipmentAlco"
-                      // fieldProps={{
-                      //   addonAfter: "%",
-                      // }}
                       colProps={{ md: 18, xl: 12 }}
-                      // rules={[{ required: requiredUser }]}
                       {...propsRulesCommercialTerms("penaltyShipmentAlco")}
                       {...propsRulesTypicalConditions(
                         getFieldValue("penaltyShipmentAlco"),
@@ -2002,11 +1769,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     <ProFormDigit
                       label="Штраф за не уведомление или просрочку уведомления о складе алкогольной продукции"
                       name="penaltyAlcoWarehouse"
-                      // fieldProps={{
-                      //   addonAfter: "%",
-                      // }}
                       colProps={{ md: 18, xl: 12 }}
-                      // rules={[{ required: requiredUser }]}
                       {...propsRulesCommercialTerms("penaltyAlcoWarehouse")}
                       {...propsRulesTypicalConditions(
                         getFieldValue("penaltyAlcoWarehouse"),
@@ -2027,11 +1790,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     <ProFormDigit
                       label="Штраф в случае нарушения условий поставлять товары, загруженными на поддон"
                       name="penaltyLoadedPallet"
-                      // fieldProps={{
-                      //   addonAfter: "руб",
-                      // }}
                       colProps={{ md: 18, xl: 12 }}
-                      // rules={[{ required: requiredUser }]}
                       {...propsRulesCommercialTerms("penaltyLoadedPallet")}
                       {...propsRulesTypicalConditions(
                         getFieldValue("penaltyLoadedPallet"),
@@ -2052,11 +1811,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     <ProFormDigit
                       label="Штраф за недостоверные данные в карточке Поставщика"
                       name="penaltyWrongDataSupplier"
-                      // fieldProps={{
-                      //   addonAfter: "руб",
-                      // }}
                       colProps={{ md: 18, xl: 12 }}
-                      // rules={[{ required: requiredUser }]}
                       {...propsRulesCommercialTerms("penaltyWrongDataSupplier")}
                       {...propsRulesTypicalConditions(
                         getFieldValue("penaltyWrongDataSupplier"),
@@ -2078,11 +1833,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     <ProFormDigit
                       label="Штраф за недостоверные данные в карточке товара"
                       name="penaltyWrongDataGoods"
-                      // fieldProps={{
-                      //   addonAfter: "руб",
-                      // }}
                       colProps={{ md: 18, xl: 12 }}
-                      // rules={[{ required: requiredUser }]}
                       {...propsRulesCommercialTerms("penaltyWrongDataGoods")}
                       {...propsRulesTypicalConditions(
                         getFieldValue("penaltyWrongDataGoods"),
@@ -2103,11 +1854,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     <ProFormDigit
                       label="Штраф за подлог товара"
                       name="penaltyForgeryGoods"
-                      // fieldProps={{
-                      //   addonAfter: "руб",
-                      // }}
                       colProps={{ md: 18, xl: 12 }}
-                      // rules={[{ required: requiredUser }]}
                       {...propsRulesCommercialTerms("penaltyForgeryGoods")}
                       {...propsRulesTypicalConditions(
                         getFieldValue("penaltyForgeryGoods"),
@@ -2128,11 +1875,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     <ProFormDigit
                       label="Сроки по договору поставки. Период фиксирования цен"
                       name="priceFixingPeriod"
-                      // fieldProps={{
-                      //   addonAfter: "дней",
-                      // }}
                       colProps={{ md: 18, xl: 12 }}
-                      // rules={[{ required: requiredUser }]}
                       {...propsRulesCommercialTerms("priceFixingPeriod")}
                       {...propsRulesTypicalConditions(
                         getFieldValue("priceFixingPeriod"),
@@ -2154,7 +1897,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       label="Период уведомления об изменении ассортимента поставляемой продукции"
                       name="periodChangesGoods"
                       colProps={{ md: 18, xl: 12 }}
-                      // rules={[{ required: requiredUser }]}
                       {...propsRulesCommercialTerms("periodChangesGoods")}
                       {...propsRulesTypicalConditions(
                         getFieldValue("periodChangesGoods"),
@@ -2175,11 +1917,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     <ProFormDigit
                       label="Период уведомления о расторжении договора Поставщиком"
                       name="periodTerminationContract"
-                      // fieldProps={{
-                      //   addonAfter: "дней",
-                      // }}
                       colProps={{ md: 18, xl: 12 }}
-                      // rules={[{ required: requiredUser }]}
                       {...propsRulesCommercialTerms(
                         "periodTerminationContract"
                       )}
@@ -2191,48 +1929,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     />
                   )}
                 </ProForm.Item>
-
-                {/* <ProFormGroup size={"small"}>
-                  <ProFormSelect
-                    label="Подтвердить согласие на подписание типовой формы договора поставки Покупателя"
-                    colProps={{ md: 18, xl: 12 }}
-                    name={"signingStandardForm"}
-                    rules={[{ required: requiredUser }]}
-                    options={[
-                      {
-                        value: true,
-                        label: "Подтверждаю",
-                      },
-                      {
-                        value: false,
-                        label: "Отказаться",
-                      },
-                    ]}
-                  />
-                  <ProForm.Item
-                    noStyle
-                    shouldUpdate={(prevValues, currentValues) =>
-                      prevValues.waresGroups !== currentValues.waresGroups
-                    }
-                  >
-                    {() => {
-                      //решение неочень, обновляется при любом событии формы, надо подумать
-                      const file = returnStandardFileList();
-                      return file ? (
-                        <ProFormUploadButton
-                          max={1}
-                          fileList={file}
-                          colProps={{ flex: "auto" }}
-                          fieldProps={{
-                            showUploadList: { showRemoveIcon: false },
-                          }}
-                        />
-                      ) : (
-                        ""
-                      );
-                    }}
-                  </ProForm.Item>
-                </ProFormGroup> */}
               </>
             ) : (
               <></>
