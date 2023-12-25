@@ -51,6 +51,7 @@ export interface IContactsResponse extends ICommonResponse {
 }
 export interface IFreeDeliveryData extends IValueLabel {
   needCity: boolean;
+  typicalCondition: boolean;
 }
 
 export interface IFreeDeliveryResponse extends ICommonResponse {
@@ -59,6 +60,7 @@ export interface IFreeDeliveryResponse extends ICommonResponse {
 
 export interface ITempModeData extends IValueLabel {
   needDetail: boolean;
+  typicalCondition: boolean;
 }
 
 export interface ITempModesResponse extends ICommonResponse {
@@ -247,6 +249,7 @@ export interface ISaveFormPostSecondStep {
   palletsReturn: boolean;
   temperature: string;
   temperatureDetail: string;
+  signingStandardForm: boolean
 }
 export interface ISaveFormPostThirdStep {
   defermentOfPayment: number;
@@ -265,7 +268,6 @@ export interface ISaveFormPostThirdStep {
   priceFixingPeriod: number;
   periodChangesGoods: number;
   periodTerminationContract: number;
-  signingStandardForm: boolean
 }
 export interface ISaveFormPostRequest {
   formId: string;
@@ -292,6 +294,7 @@ interface IAlcoTable {
 interface IWaresGroupForm {
   waresFood: string;
   groupType: string;
+  priority: boolean
   segmentType: string;
   brands: string;
   status: string;

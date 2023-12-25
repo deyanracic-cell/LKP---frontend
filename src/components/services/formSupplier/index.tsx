@@ -5,7 +5,8 @@ import {
   Space,
   Spin,
   Typography,
-  UploadFile, Form
+  UploadFile,
+  Form,
 } from "antd";
 import "./styles.css";
 import type { UploadRequestOption } from "rc-upload/lib/interface";
@@ -37,6 +38,8 @@ import { MaskedInput } from "antd-mask-input";
 import { ExclamationCircleOutlined } from "@ant-design/icons";
 import { Button } from "antd/lib";
 import { CheckboxChangeEvent } from "antd/lib/checkbox";
+import { ValidateStatus } from "antd/lib/form/FormItem";
+import { UploadFileStatus } from "antd/lib/upload/interface";
 
 const { Text, Link, Title } = Typography;
 
@@ -105,10 +108,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
   const { data: standardFormsResponse, isFetching: loadingStandardForms } =
     formSupplierApi.endpoints.getStandardForms.useQuery();
 
-  const [typicalConditions, setTypicalConditions] = useState(false as any);
-  const [prioritySegment, setPrioritySegment] = useState("");
+  // const [typicalConditions, setTypicalConditions] = useState(false as any);
+  // const [prioritySegment, setPrioritySegment] = useState("");
 
-  const [standardFileList, setStandardFileList] = useState<UploadFile[]>();
+  // const [standardFileList, setStandardFileList] = useState<UploadFile[]>();
 
   const [
     infoByNamePerformFetch,
@@ -127,35 +130,69 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
   ];
   const requiredUser = true;
 
-  const changePrioritySegment = (
-    e: CheckboxChangeEvent,
-    segmentValue: string
-  ) => {
-    setPrioritySegment(e.target.checked ? segmentValue : "");
-    if (e.target.checked) {
-      var listSegments = waresGroupsResponse?.data.find(
-        (w) => w.groupId === segmentValue
-      )?.segments[0];
-      if (listSegments) {
-        var stadardForm = standardFormsResponse?.data.find((f) =>
-          //@ts-ignore
-          f.segments.includes(listSegments)
-        );
-      }
-      if (!stadardForm) {
-        stadardForm = standardFormsResponse?.data.find(
-          (f) => !f.segments.length
-        );
-      }
-      setStandardFileList([
-        {
-          uid: "-1",
-          name: stadardForm?.title ? stadardForm?.title : "",
-          status: "done",
-          url: stadardForm?.link,
-        },
-      ]);
+  // const changePrioritySegment = (
+  //   e: CheckboxChangeEvent,
+  //   segmentValue: string
+  // ) => {
+  //   setPrioritySegment(e.target.checked ? segmentValue : "");
+  //   if (e.target.checked) {
+  //     var listSegments = waresGroupsResponse?.data.find(
+  //       (w) => w.groupId === segmentValue
+  //     )?.segments[0];
+  //     if (listSegments) {
+  //       var stadardForm = standardFormsResponse?.data.find((f) =>
+  //         //@ts-ignore
+  //         f.segments.includes(listSegments)
+  //       );
+  //     }
+  //     if (!stadardForm) {
+  //       stadardForm = standardFormsResponse?.data.find(
+  //         (f) => !f.segments.length
+  //       );
+  //     }
+  //     setStandardFileList([
+  //       {
+  //         uid: "-1",
+  //         name: stadardForm?.title ? stadardForm?.title : "",
+  //         status: "done",
+  //         url: stadardForm?.link,
+  //       },
+  //     ]);
+  //   }
+  // };
+
+  const returnStandardFileList = () => {
+    const waresGroups = props.formMapRef.current.length
+      ? props.formMapRef.current[0].current?.getFieldValue("waresGroups")
+      : undefined;
+    if (
+      !waresGroups ||
+      waresGroups.length === 0 ||
+      Object.keys(waresGroups[0]).length === 0
+    ) {
+      return false;
     }
+    const segmentValue = waresGroups[0].segmentType;
+    var listSegments = waresGroupsResponse?.data.find(
+      (w) => w.groupId === segmentValue
+    )?.segments[0];
+    if (listSegments) {
+      var stadardForm = standardFormsResponse?.data.find((f) =>
+        //@ts-ignore
+        f.segments.includes(listSegments)
+      );
+    }
+    if (!stadardForm) {
+      stadardForm = standardFormsResponse?.data.find((f) => !f.segments.length);
+    }
+    return [
+      {
+        uid: "-1",
+        name: stadardForm?.title ? stadardForm?.title : "",
+        status: "done" as UploadFileStatus,
+        url: stadardForm?.link,
+      },
+    ];
   };
 
   const renameButton = (key: Key | null, name: string) => {
@@ -199,23 +236,162 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
     },
   ];
 
-  const onChangeTypicalConditions = (key: string, options: any, value: any) => {
-    let newObj = { ...typicalConditions };
+  // const onChangeTypicalConditions = (key: string, options: any, value: any) => {
+  //   let newObj = { ...typicalConditions };
+  //   if (value === undefined) {
+  //     delete newObj[key];
+  //   } else {
+  //     const method = options.find((m: any) => m.value === value);
+  //     newObj = Object.assign(newObj, {
+  //       [key]: method?.typicalCondition,
+  //     });
+  //   }
+  //   setTypicalConditions(newObj);
+  // };
+
+  // const onChangeRulesTypicalConditions = (key: string, value: any) => {
+  //   let newObj = { ...typicalConditions };
+  //   if (value === undefined) {
+  //     delete newObj[key];
+  //   } else {
+  //     const rule = commercialRulesResponse?.data.find((r) => r.name === key);
+  //     let bool = false;
+  //     if (!rule) {
+  //       bool = true;
+  //     } else if (
+  //       value >= rule.typicalConditionMin &&
+  //       value <= rule.typicalConditionMax
+  //     ) {
+  //       bool = true;
+  //     }
+  //     newObj = Object.assign(newObj, {
+  //       [key]: bool,
+  //     });
+  //   }
+  //   setTypicalConditions(newObj);
+  // };
+
+  // const propsTypicalConditions = (key: string) => {
+  //   return {
+  //     ...(typicalConditions &&
+  //       key in typicalConditions && {
+  //         // hasFeedback: true, //<--- you can set this only to true if result is success
+  //         className: "typical-conditions",
+  //         help: typicalConditions[key] ? (
+  //           <span className="typical-conditions">Выбрано типовое условие</span>
+  //         ) : (
+  //           "Выбрано нетиповое условие"
+  //         ),
+  //         validateStatus: typicalConditions[key] ? "success" : "warning",
+  //       }),
+  //   };
+  // };
+
+  const isTypicalConditions = (value: any, options: any) => {
     if (value === undefined) {
-      delete newObj[key];
+      return false;
     } else {
-      const method = options.find((m: any) => m.value === value);
-      newObj = Object.assign(newObj, {
-        [key]: method?.typicalCondition,
-      });
+      // const options = returnTypicalConditionsOptions(key)
+      const method = options?.find((m: any) => m.value === value);
+      return method?.typicalCondition;
     }
-    setTypicalConditions(newObj);
+    // setTypicalConditions(newObj);
   };
 
-  const onChangeRulesTypicalConditions = (key: string, value: any) => {
-    let newObj = { ...typicalConditions };
+  const returnPropsTypicalConditions = (
+    isTypical: boolean | undefined,
+    value: any
+  ) => {
+    const signingStandardForm = props.formMapRef.current.length
+      ? props.formMapRef.current[1].current?.getFieldValue(
+          "signingStandardForm"
+        )
+      : undefined;
+    return {
+      ...{
+        rules: [
+          {
+            required: requiredUser,
+          },
+
+          {
+            validator: (_: any, value: string) => {
+              if (value === undefined || isTypical || !signingStandardForm) {
+                return Promise.resolve();
+              }
+              return Promise.reject(
+                new Error(
+                  "Поскольку вы подтвердили согласие заключить типовой договор поставки, мы не можем сохранить Анкету с выбранным нетиповым значением, пожалуйста, выберите типовое значение или отмените согласие на типовой договор"
+                )
+              );
+            },
+          },
+        ],
+      },
+      ...(value !== undefined && {
+        // className: "typical-conditions",
+        help: isTypical ? (
+          <span className="typical-conditions">Выбрано типовое условие</span>
+        ) : signingStandardForm ? (
+          "Поскольку вы подтвердили согласие заключить типовой договор поставки, мы не можем сохранить Анкету с выбранным нетиповым значением, пожалуйста, выберите типовое значение или отмените согласие на типовой договор"
+        ) : (
+          "Выбрано нетиповое условие"
+        ),
+        validateStatus: isTypical
+          ? "success"
+          : signingStandardForm
+          ? "error"
+          : ("warning" as ValidateStatus),
+      }),
+    };
+  };
+
+  const propsTypicalConditions = (value: any, options: any) => {
+    const isTypical = isTypicalConditions(value, options);
+    // const signingStandardForm = true;
+    return {
+      ...returnPropsTypicalConditions(isTypical, value),
+      // ...{
+      //   rules: [
+      //     {
+      //       required: requiredUser,
+      //     },
+
+      //     {
+      //       validator: (_: any, value: string) => {
+      //         if (value === undefined || isTypical || !signingStandardForm) {
+      //           return Promise.resolve();
+      //         }
+      //         return Promise.reject(
+      //           new Error(
+      //             "Поскольку вы подтвердили согласие заключить типовой договор поставки, мы не можем сохранить Анкету с выбранным нетиповым значением, пожалуйста, выберите типовое значение или отмените согласие на типовой договор"
+      //           )
+      //         );
+      //       },
+      //     },
+      //   ],
+      // },
+      ...(value !== undefined && {
+        className: "typical-conditions",
+        // help: isTypical ? (
+        //   <span className="typical-conditions">Выбрано типовое условие</span>
+        // ) : signingStandardForm ? (
+        //   "Поскольку вы подтвердили согласие заключить типовой договор поставки, мы не можем сохранить Анкету с выбранным нетиповым значением, пожалуйста, выберите типовое значение или отмените согласие на типовой договор"
+        // ) : (
+        //   "Выбрано нетиповое условие"
+        // ),
+        // validateStatus: isTypical
+        //   ? "success"
+        //   : signingStandardForm
+        //   ? "error"
+        //   : ("warning" as ValidateStatus),
+      }),
+    };
+  };
+
+  const isRulesCommonTypicalConditions = (key: string, value: any) => {
     if (value === undefined) {
-      delete newObj[key];
+      return false;
     } else {
       const rule = commercialRulesResponse?.data.find((r) => r.name === key);
       let bool = false;
@@ -227,26 +403,70 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
       ) {
         bool = true;
       }
-      newObj = Object.assign(newObj, {
-        [key]: bool,
-      });
+      return bool;
     }
-    setTypicalConditions(newObj);
   };
 
-  const propsTypicalConditions = (key: string) => {
+  const isRulesTypicalConditions = (key: string, value: any) => {
+    if (["defermentOfPayment", "periodChangesGoods"].includes(key)) {
+      const waresGroups =
+        props.formMapRef.current[0].current?.getFieldValue("waresGroups");
+      if (
+        !waresGroups ||
+        waresGroups.length === 0 ||
+        Object.keys(waresGroups[0]).length === 0
+      ) {
+        return true;
+      }
+      const segmentValue = waresGroups[0].segmentType;
+      var waresGroupResponse = waresGroupsResponse?.data.find(
+        (w) => w.groupId === segmentValue
+      );
+      if (key === "defermentOfPayment") {
+        if (
+          waresGroupResponse?.paymentDeferment &&
+          waresGroupResponse?.paymentDeferment > value
+        ) {
+          return false;
+        } else {
+          return true;
+        }
+      } else if (key === "periodChangesGoods") {
+        const code =
+          waresGroupResponse?.waresType === "FOOD"
+            ? "periodChangesGoodsFood"
+            : "periodChangesGoodsNonFood";
+        return isRulesCommonTypicalConditions(code, value);
+      }
+    } else {
+      return isRulesCommonTypicalConditions(key, value);
+    }
+  };
+
+  const propsRulesTypicalConditions = (
+    value: any,
+    key: string,
+    addonAfter: string
+  ) => {
+    const isTypical = isRulesTypicalConditions(key, value);
     return {
-      ...(typicalConditions &&
-        key in typicalConditions && {
-          // hasFeedback: true, //<--- you can set this only to true if result is success
-          className: "typical-condiitions",
-          help: typicalConditions[key] ? (
-            <span className="typical-condiitions">Выбрано типовое условие</span>
-          ) : (
-            "Выбрано нетиповое условие"
-          ),
-          validateStatus: typicalConditions[key] ? "success" : "warning",
-        }),
+      ...returnPropsTypicalConditions(isTypical, value),
+      ...{
+        fieldProps: {
+          addonAfter: addonAfter,
+        },
+      },
+      ...(value !== undefined && {
+        // hasFeedback: true, //<--- you can set this only to true if result is success
+
+        fieldProps: { className: "typical-conditions", addonAfter: addonAfter },
+        // help: isTypical ? (
+        //   <span className="typical-conditions">Выбрано типовое условие</span>
+        // ) : (
+        //   "Выбрано нетиповое условие"
+        // ),
+        // validateStatus: isTypical ? "success" : ("warning" as ValidateStatus),
+      }),
     };
   };
 
@@ -829,54 +1049,71 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                 copyIconProps={{ tooltipText: "Копировать строку" }}
                 // copyIconProps={false}
               >
-                <ProFormGroup size={"small"}>
-                  <ProFormSelect
-                    label="Направление"
-                    colProps={{ flex: "auto" }}
-                    name={"waresFood"}
-                    rules={[{ required: requiredUser }]}
-                    options={waresGroupsResponse?.waresType}
-                  />
-                  <ProFormDependency name={["waresFood"]}>
-                    {(depValues) => (
-                      <ProFormSelect
-                        label="Группа"
-                        colProps={{ flex: "auto" }}
-                        name={"groupType"}
-                        rules={[{ required: requiredUser }]}
-                        options={getWaresGroupUniqueData(
-                          waresGroupsResponse?.data.filter(
-                            (d) => d.waresType === depValues.waresFood
-                          ),
-                          "groupTypeId",
-                          "groupTypeName"
-                        )}
+                {(f, index) => (
+                  <ProFormGroup size={"small"}>
+                    <ProFormSelect
+                      label="Направление"
+                      colProps={{ flex: "auto" }}
+                      name={"waresFood"}
+                      rules={[{ required: requiredUser }]}
+                      options={waresGroupsResponse?.waresType}
+                    />
+                    <ProFormDependency name={["waresFood"]}>
+                      {(depValues) => (
+                        <ProFormSelect
+                          label="Группа"
+                          colProps={{ flex: "auto" }}
+                          name={"groupType"}
+                          rules={[{ required: requiredUser }]}
+                          options={getWaresGroupUniqueData(
+                            waresGroupsResponse?.data.filter(
+                              (d) => d.waresType === depValues.waresFood
+                            ),
+                            "groupTypeId",
+                            "groupTypeName"
+                          )}
+                        />
+                      )}
+                    </ProFormDependency>
+                    <ProFormDependency name={["waresFood", "groupType"]}>
+                      {(depValues) => (
+                        <ProFormSelect
+                          label="Сегменты"
+                          colProps={{ flex: "auto" }}
+                          name={"segmentType"}
+                          options={waresGroupsResponse?.data
+                            .filter(
+                              (d) =>
+                                d.waresType === depValues.waresFood &&
+                                d.groupTypeId === depValues.groupType
+                            )
+                            .map((d) => ({
+                              value: d.groupId,
+                              label: d.groupName,
+                            }))}
+                          rules={[{ required: requiredUser }]}
+                        />
+                      )}
+                    </ProFormDependency>
+                    <ProFormCheckbox
+                      name="priority"
+                      colProps={{ flex: "auto" }}
+                      label="Приоритетный"
+                      disabled={true}
+                      fieldProps={{ value: index === 0 ? true : false }}
+                      tooltip={
+                        "Приоритетная группа в коммерческом предложении. По ней будет определяться основной согласователь КП"
+                      }
+                    />
+                    {/* 
+                    <Form.Item hidden name={[index,"username"]}>
+                      <Input
+                        autoComplete="username"
+                        value={"props.user.unauth.login"}
                       />
-                    )}
-                  </ProFormDependency>
-                  <ProFormDependency name={["waresFood", "groupType"]}>
-                    {(depValues) => (
-                      <ProFormSelect
-                        label="Сегменты"
-                        colProps={{ flex: "auto" }}
-                        name={"segmentType"}
-                        // onChange={()}
-                        options={waresGroupsResponse?.data
-                          .filter(
-                            (d) =>
-                              d.waresType === depValues.waresFood &&
-                              d.groupTypeId === depValues.groupType
-                          )
-                          .map((d) => ({
-                            value: d.groupId,
-                            label: d.groupName,
-                          }))}
-                        rules={[{ required: requiredUser }]}
-                      />
-                    )}
-                  </ProFormDependency>
+                    </Form.Item> */}
 
-                  <ProFormDependency name={["segmentType"]}>
+                    {/* <ProFormDependency name={["segmentType"]}>
                     {(depValues) => (
                       <>
                         <ProFormCheckbox
@@ -897,7 +1134,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                               changePrioritySegment(e, depValues.segmentType),
                           }}
                         />
-                        {/* не знаю почему не работает */}
                         <ProFormSelect
                           mode="multiple"
                           name="segments"
@@ -909,25 +1145,26 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                         />
                       </>
                     )}
-                  </ProFormDependency>
+                  </ProFormDependency> */}
 
-                  <ProFormText
-                    label="Торговые марки"
-                    colProps={{ flex: "auto" }}
-                    name={"brands"}
-                  />
-                  <ProFormSelect
-                    label="Статус в отношении категории или ТМ"
-                    colProps={{ flex: "auto" }}
-                    name={"status"}
-                    rules={[{ required: requiredUser }]}
-                    options={
-                      organizationStatusTMResponse?.data
-                        ? organizationStatusTMResponse?.data
-                        : []
-                    }
-                  />
-                </ProFormGroup>
+                    <ProFormText
+                      label="Торговые марки"
+                      colProps={{ flex: "auto" }}
+                      name={"brands"}
+                    />
+                    <ProFormSelect
+                      label="Статус в отношении категории или ТМ"
+                      colProps={{ flex: "auto" }}
+                      name={"status"}
+                      rules={[{ required: requiredUser }]}
+                      options={
+                        organizationStatusTMResponse?.data
+                          ? organizationStatusTMResponse?.data
+                          : []
+                      }
+                    />
+                  </ProFormGroup>
+                )}
               </ProFormList>
             </ProCard>
 
@@ -1087,6 +1324,57 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
               {/* </Title> */}
             </Text>
             <ProCard
+              title="Типовая форма договора поставки Покупателя"
+              bordered
+              headerBordered
+              style={{
+                marginBlockEnd: 24,
+                marginBlockStart: 24,
+              }}
+            >
+              <ProFormGroup size={"small"}>
+                <ProFormSelect
+                  label="Подтвердить согласие на подписание типовой формы договора поставки Покупателя"
+                  colProps={{ md: 18, xl: 12 }}
+                  name={"signingStandardForm"}
+                  rules={[{ required: requiredUser }]}
+                  options={[
+                    {
+                      value: true,
+                      label: "Подтверждаю",
+                    },
+                    {
+                      value: false,
+                      label: "Отказаться",
+                    },
+                  ]}
+                />
+                <ProForm.Item
+                  noStyle
+                  shouldUpdate={(prevValues, currentValues) =>
+                    prevValues.waresGroups !== currentValues.waresGroups
+                  }
+                >
+                  {() => {
+                    //решение неочень, обновляется при любом событии формы, надо подумать
+                    const file = returnStandardFileList();
+                    return file ? (
+                      <ProFormUploadButton
+                        max={1}
+                        fileList={file}
+                        colProps={{ flex: "auto" }}
+                        fieldProps={{
+                          showUploadList: { showRemoveIcon: false },
+                        }}
+                      />
+                    ) : (
+                      ""
+                    );
+                  }}
+                </ProForm.Item>
+              </ProFormGroup>
+            </ProCard>
+            <ProCard
               title="Предлагаемая транспортная схема поставок в города присутствия магазинов сети"
               bordered
               headerBordered
@@ -1105,83 +1393,105 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                 copyIconProps={{ tooltipText: "Копировать строку" }}
                 // copyIconProps={false}
               >
-                <ProFormGroup size={"small"}>
-                  <ProFormSelect
-                    label="Куда"
-                    colProps={{ flex: "auto" }}
-                    name="where"
-                    rules={[{ required: requiredUser }]}
-                    options={
-                      citiesResponse?.data
-                        ? citiesResponse?.data
-                            ?.filter((c) => c.presence)
-                            .map((c) => ({ value: c.id, label: c.value }))
-                        : []
-                    }
-                  />
+                {(f, index) => (
+                  <ProFormGroup size={"small"}>
+                    <ProFormSelect
+                      label="Куда"
+                      colProps={{ flex: "auto" }}
+                      name="where"
+                      rules={[{ required: requiredUser }]}
+                      options={
+                        citiesResponse?.data
+                          ? citiesResponse?.data
+                              ?.filter((c) => c.presence)
+                              .map((c) => ({ value: c.id, label: c.value }))
+                          : []
+                      }
+                    />
 
-                  <ProFormSelect
-                    label="Способ отправки грузов"
-                    colProps={{ flex: "auto" }}
-                    name="way"
-                    rules={[{ required: requiredUser }]}
-                    onChange={(v) =>
-                      onChangeTypicalConditions(
-                        "way",
-                        methodSendingResponse?.data,
-                        v
-                      )
-                    }
-                    {...propsTypicalConditions("way")}
-                    options={
-                      methodSendingResponse?.data
-                        ? methodSendingResponse?.data
-                        : []
-                    }
-                  />
+                    <ProForm.Item
+                      noStyle
+                      shouldUpdate={(prevValues, currentValues) =>
+                        prevValues.schemeTable[index].way !==
+                          currentValues.schemeTable[index].way ||
+                        prevValues.signingStandardForm !==
+                          currentValues.signingStandardForm
+                      }
+                    >
+                      {({ getFieldValue }) => (
+                        <ProFormSelect
+                          label="Способ отправки грузов"
+                          colProps={{ flex: "auto" }}
+                          name="way"
+                          // rules={[{ required: requiredUser }]}
+                          // избавляемся от onChange, потому что при проставлении ранее сохраненнлй формы, событие не вызывается (политика ant)
+                          // onChange={(v) => props.onChangeTypicalConditions("way", v)}
+                          {...propsTypicalConditions(
+                            getFieldValue(["schemeTable", index, "way"]),
+                            methodSendingResponse?.data
+                          )}
+                          options={
+                            methodSendingResponse?.data
+                              ? methodSendingResponse?.data
+                              : []
+                          }
+                        />
+                      )}
+                    </ProForm.Item>
 
-                  <ProFormSelect
-                    label="Условия отправки грузов"
-                    colProps={{ flex: "auto" }}
-                    name="cond"
-                    rules={[{ required: requiredUser }]}
-                    onChange={(v) =>
-                      onChangeTypicalConditions(
-                        "cond",
-                        conditionsSendingResponse?.data,
-                        v
-                      )
-                    }
-                    {...propsTypicalConditions("cond")}
-                    options={
-                      conditionsSendingResponse?.data
-                        ? conditionsSendingResponse?.data
-                        : []
-                    }
-                  />
-                  <ProFormText
-                    label={"Мин. партия отгрузки: в руб./или в транс.ед."}
-                    colProps={{ flex: "auto" }}
-                    name={"min"}
-                    placeholder={"Напр. 1 коробка и т.д."}
-                    // rules={[{ required: requiredUser }]}
-                  />
-                  <ProFormText
-                    label={"% трансп. затрат от суммы отгрузки"}
-                    colProps={{ flex: "auto" }}
-                    name={"percent"}
-                    placeholder={
-                      "если доставка за свой счет указать % собств.затрат)"
-                    }
-                    // rules={[{ required: requiredUser }]}
-                  />
-                  <ProFormText
-                    label={"Срок транспортировки груза, дней"}
-                    colProps={{ flex: "auto" }}
-                    name={"days"}
-                    rules={[{ required: requiredUser }]}
-                  />
-                </ProFormGroup>
+                    <ProForm.Item
+                      noStyle
+                      shouldUpdate={(prevValues, currentValues) =>
+                        prevValues.schemeTable[index].cond !==
+                          currentValues.schemeTable[index].cond ||
+                        prevValues.signingStandardForm !==
+                          currentValues.signingStandardForm
+                      }
+                    >
+                      {({ getFieldValue }) => (
+                        <ProFormSelect
+                          label="Условия отправки грузов"
+                          colProps={{ flex: "auto" }}
+                          name="cond"
+                          // rules={[{ required: requiredUser }]}
+                          // onChange={(v) => props.onChangeTypicalConditions("way", v)}
+                          {...propsTypicalConditions(
+                            getFieldValue(["schemeTable", index, "cond"]),
+                            conditionsSendingResponse?.data
+                          )}
+                          options={
+                            conditionsSendingResponse?.data
+                              ? conditionsSendingResponse?.data
+                              : []
+                          }
+                        />
+                      )}
+                    </ProForm.Item>
+
+                    <ProFormText
+                      label={"Мин. партия отгрузки: в руб./или в транс.ед."}
+                      colProps={{ flex: "auto" }}
+                      name={"min"}
+                      placeholder={"Напр. 1 коробка и т.д."}
+                      // rules={[{ required: requiredUser }]}
+                    />
+                    <ProFormText
+                      label={"% трансп. затрат от суммы отгрузки"}
+                      colProps={{ flex: "auto" }}
+                      name={"percent"}
+                      placeholder={
+                        "если доставка за свой счет указать % собств.затрат)"
+                      }
+                      // rules={[{ required: requiredUser }]}
+                    />
+                    <ProFormText
+                      label={"Срок транспортировки груза, дней"}
+                      colProps={{ flex: "auto" }}
+                      name={"days"}
+                      rules={[{ required: requiredUser }]}
+                    />
+                  </ProFormGroup>
+                )}
               </ProFormList>
             </ProCard>
 
@@ -1295,23 +1605,32 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
             </ProCard>
 
             <ProFormGroup size={"small"}>
-              <ProFormSelect
-                label="Бесплатная доставка поставщика до"
-                colProps={{ md: 12, xl: 8 }}
-                name="freeDelivery"
-                rules={[{ required: requiredUser }]}
-                onChange={(v) =>
-                  onChangeTypicalConditions(
-                    "freeDelivery",
-                    freeDeliveryResponse?.data,
-                    v
-                  )
+              <ProForm.Item
+                noStyle
+                shouldUpdate={(prevValues, currentValues) =>
+                  prevValues.freeDelivery !== currentValues.freeDelivery ||
+                  prevValues.signingStandardForm !==
+                    currentValues.signingStandardForm
                 }
-                {...propsTypicalConditions("freeDelivery")}
-                options={
-                  freeDeliveryResponse?.data ? freeDeliveryResponse?.data : []
-                }
-              />
+              >
+                {({ getFieldValue }) => (
+                  <ProFormSelect
+                    label="Бесплатная доставка поставщика до"
+                    colProps={{ md: 12, xl: 8 }}
+                    name="freeDelivery"
+                    // rules={[{ required: requiredUser }]}
+                    {...propsTypicalConditions(
+                      getFieldValue("freeDelivery"),
+                      freeDeliveryResponse?.data
+                    )}
+                    options={
+                      freeDeliveryResponse?.data
+                        ? freeDeliveryResponse?.data
+                        : []
+                    }
+                  />
+                )}
+              </ProForm.Item>
               <ProFormDependency name={["freeDelivery"]}>
                 {({ freeDelivery }) => {
                   const needCity = freeDeliveryResponse?.data.find(
@@ -1340,39 +1659,54 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
             </ProFormGroup>
 
             <ProFormGroup size={"small"}>
-              <ProFormSelect
-                label="Осуществляется ли поставщиком доставка товара на поддонах? "
-                name="pallet"
-                colProps={{ md: 12, xl: 8 }}
-                rules={[{ required: requiredUser }]}
-                onChange={(v) =>
-                  onChangeTypicalConditions(
-                    "pallet",
-                    YesNoValuesTypical(true),
-                    v
-                  )
+              <ProForm.Item
+                noStyle
+                shouldUpdate={(prevValues, currentValues) =>
+                  prevValues.pallet !== currentValues.pallet ||
+                  prevValues.signingStandardForm !==
+                    currentValues.signingStandardForm
                 }
-                {...propsTypicalConditions("pallet")}
-                options={YesNoValuesTypical(true)}
-              />
+              >
+                {({ getFieldValue }) => (
+                  <ProFormSelect
+                    label="Осуществляется ли поставщиком доставка товара на поддонах? "
+                    name="pallet"
+                    colProps={{ md: 12, xl: 8 }}
+                    // rules={[{ required: requiredUser }]}
+                    {...propsTypicalConditions(
+                      getFieldValue("pallet"),
+                      YesNoValuesTypical(true)
+                    )}
+                    options={YesNoValuesTypical(true)}
+                  />
+                )}
+              </ProForm.Item>
               <ProFormDependency name={["pallet"]}>
                 {({ pallet }) => {
                   return pallet ? (
-                    <ProFormSelect
-                      label="Являются ли поддоны возвратной тарой"
-                      name="palletsReturn"
-                      colProps={{ md: 12, xl: 8 }}
-                      rules={[{ required: requiredUser }]}
-                      onChange={(v) =>
-                        onChangeTypicalConditions(
-                          "palletsReturn",
-                          YesNoValuesTypical(false),
-                          v
-                        )
+                    <ProForm.Item
+                      noStyle
+                      shouldUpdate={(prevValues, currentValues) =>
+                        prevValues.palletsReturn !==
+                          currentValues.palletsReturn ||
+                        prevValues.signingStandardForm !==
+                          currentValues.signingStandardForm
                       }
-                      {...propsTypicalConditions("palletsReturn")}
-                      options={YesNoValuesTypical(false)}
-                    />
+                    >
+                      {({ getFieldValue }) => (
+                        <ProFormSelect
+                          label="Являются ли поддоны возвратной тарой"
+                          name="palletsReturn"
+                          colProps={{ md: 12, xl: 8 }}
+                          // rules={[{ required: requiredUser }]}
+                          {...propsTypicalConditions(
+                            getFieldValue("palletsReturn"),
+                            YesNoValuesTypical(false)
+                          )}
+                          options={YesNoValuesTypical(false)}
+                        />
+                      )}
+                    </ProForm.Item>
                   ) : (
                     <></>
                   );
@@ -1381,21 +1715,30 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
             </ProFormGroup>
 
             <ProFormGroup size={"small"}>
-              <ProFormSelect
-                label="Рекомендуемый температурный режим для грузов"
-                colProps={{ md: 12, xl: 8 }}
-                name="temperature"
-                rules={[{ required: requiredUser }]}
-                onChange={(v) =>
-                  onChangeTypicalConditions(
-                    "temperature",
-                    tempModesResponse?.data,
-                    v
-                  )
+              <ProForm.Item
+                noStyle
+                shouldUpdate={(prevValues, currentValues) =>
+                  prevValues.temperature !== currentValues.temperature ||
+                  prevValues.signingStandardForm !==
+                    currentValues.signingStandardForm
                 }
-                {...propsTypicalConditions("temperature")}
-                options={tempModesResponse?.data ? tempModesResponse?.data : []}
-              />
+              >
+                {({ getFieldValue }) => (
+                  <ProFormSelect
+                    label="Рекомендуемый температурный режим для грузов"
+                    colProps={{ md: 12, xl: 8 }}
+                    name="temperature"
+                    // rules={[{ required: requiredUser }]}
+                    {...propsTypicalConditions(
+                      getFieldValue("temperature"),
+                      tempModesResponse?.data
+                    )}
+                    options={
+                      tempModesResponse?.data ? tempModesResponse?.data : []
+                    }
+                  />
+                )}
+              </ProForm.Item>
               <ProFormDependency name={["temperature"]}>
                 {({ temperature }) => {
                   const needDetail = tempModesResponse?.data.find(
@@ -1447,235 +1790,409 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
             {/* это чтобы прогрузились initialValue */}
             {commercialRulesResponse?.data ? (
               <>
-                <ProFormDigit
-                  label="Планируемая стартовая отсрочка платежа"
-                  name="defermentOfPayment"
-                  fieldProps={{
-                    addonAfter: "дней",
-                    onChange: (v) =>
-                      onChangeRulesTypicalConditions("defermentOfPayment", v),
-                  }}
-                  colProps={{ md: 18, xl: 12 }}
-                  rules={[{ required: requiredUser }]}
-                  {...propsRulesCommercialTerms("defermentOfPayment")}
-                  {...propsTypicalConditions("defermentOfPayment")}
-                />
-                <ProFormSelect
-                  label="Переход права собственности"
-                  // colProps={{ flex: "auto" }}
-                  name="transferOfOwnership"
-                  rules={[{ required: requiredUser }]}
-                  onChange={(v) =>
-                    onChangeTypicalConditions(
-                      "transferOfOwnership",
-                      transferOfOwnershipResponse?.data,
-                      v
-                    )
+                <ProForm.Item
+                  noStyle
+                  shouldUpdate={(prevValues, currentValues) =>
+                    prevValues.defermentOfPayment !==
+                    currentValues.defermentOfPayment
                   }
-                  {...propsTypicalConditions("transferOfOwnership")}
-                  options={
-                    transferOfOwnershipResponse?.data
-                      ? transferOfOwnershipResponse?.data
-                      : []
+                >
+                  {({ getFieldValue }) => (
+                    <ProFormDigit
+                      label="Планируемая стартовая отсрочка платежа"
+                      name="defermentOfPayment"
+                      // fieldProps={{
+                      //   addonAfter: "дней",
+                      // }}
+                      colProps={{ md: 18, xl: 12 }}
+                      // rules={[{ required: requiredUser }]}
+                      {...propsRulesCommercialTerms("defermentOfPayment")}
+                      {...propsRulesTypicalConditions(
+                        getFieldValue("defermentOfPayment"),
+                        "defermentOfPayment",
+                        "дней"
+                      )}
+                    />
+                  )}
+                </ProForm.Item>
+                <ProForm.Item
+                  noStyle
+                  shouldUpdate={(prevValues, currentValues) =>
+                    prevValues.transferOfOwnership !==
+                    currentValues.transferOfOwnership
                   }
-                />
-                <ProFormDigit
-                  label="Штраф за недопоставку, % от суммы недопоставленного товара"
-                  name="underSupplyGoods"
-                  // initialValue={22.22}
-                  fieldProps={{
-                    addonAfter: "%",
-                    onChange: (v) =>
-                      onChangeRulesTypicalConditions("underSupplyGoods", v),
-                  }}
-                  colProps={{ md: 18, xl: 12 }}
-                  rules={[{ required: requiredUser }]}
-                  {...propsRulesCommercialTerms("underSupplyGoods")}
-                  {...propsTypicalConditions("underSupplyGoods")}
-                />
-                <ProFormDigit
-                  label="Штраф за недопоставку на промо"
-                  name="underSupplyPromo"
-                  fieldProps={{
-                    addonAfter: "%",
-                    onChange: (v) =>
-                      onChangeRulesTypicalConditions("underSupplyPromo", v),
-                  }}
-                  colProps={{ md: 18, xl: 12 }}
-                  rules={[{ required: requiredUser }]}
-                  {...propsRulesCommercialTerms("underSupplyPromo")}
-                  {...propsTypicalConditions("underSupplyPromo")}
-                />
-                <ProFormDigit
-                  label="Согласованный уровень сервиса по заказам"
-                  name="serviceForOrders"
-                  fieldProps={{
-                    addonAfter: "%",
-                    onChange: (v) =>
-                      onChangeRulesTypicalConditions("serviceForOrders", v),
-                  }}
-                  colProps={{ md: 18, xl: 12 }}
-                  rules={[{ required: requiredUser }]}
-                  {...propsRulesCommercialTerms("serviceForOrders")}
-                  {...propsTypicalConditions("serviceForOrders")}
-                />
-                <ProFormDigit
-                  label="Штраф за нарушение поставщиком сроков выплаты согласованных Сторонами премий и услуг"
-                  name="penaltyPaymentPremiums"
-                  fieldProps={{
-                    addonAfter: "%",
-                    onChange: (v) =>
-                      onChangeRulesTypicalConditions(
+                >
+                  {({ getFieldValue }) => (
+                    <ProFormSelect
+                      label="Переход права собственности"
+                      // colProps={{ flex: "auto" }}
+                      name="transferOfOwnership"
+                      // rules={[{ required: requiredUser }]}
+                      {...propsTypicalConditions(
+                        getFieldValue("transferOfOwnership"),
+                        transferOfOwnershipResponse?.data
+                      )}
+                      options={
+                        transferOfOwnershipResponse?.data
+                          ? transferOfOwnershipResponse?.data
+                          : []
+                      }
+                    />
+                  )}
+                </ProForm.Item>
+                <ProForm.Item
+                  noStyle
+                  shouldUpdate={(prevValues, currentValues) =>
+                    prevValues.underSupplyGoods !==
+                    currentValues.underSupplyGoods
+                  }
+                >
+                  {({ getFieldValue }) => (
+                    <ProFormDigit
+                      label="Штраф за недопоставку, % от суммы недопоставленного товара"
+                      name="underSupplyGoods"
+                      // initialValue={22.22}
+                      // fieldProps={{
+                      //   addonAfter: "%",
+                      // }}
+                      colProps={{ md: 18, xl: 12 }}
+                      // rules={[{ required: requiredUser }]}
+                      {...propsRulesCommercialTerms("underSupplyGoods")}
+                      {...propsRulesTypicalConditions(
+                        getFieldValue("underSupplyGoods"),
+                        "underSupplyGoods",
+                        "%"
+                      )}
+                    />
+                  )}
+                </ProForm.Item>
+                <ProForm.Item
+                  noStyle
+                  shouldUpdate={(prevValues, currentValues) =>
+                    prevValues.underSupplyPromo !==
+                    currentValues.underSupplyPromo
+                  }
+                >
+                  {({ getFieldValue }) => (
+                    <ProFormDigit
+                      label="Штраф за недопоставку на промо"
+                      name="underSupplyPromo"
+                      // fieldProps={{
+                      //   addonAfter: "%",
+                      // }}
+                      colProps={{ md: 18, xl: 12 }}
+                      // rules={[{ required: requiredUser }]}
+                      {...propsRulesCommercialTerms("underSupplyPromo")}
+                      {...propsRulesTypicalConditions(
+                        getFieldValue("underSupplyPromo"),
+                        "underSupplyPromo",
+                        "%"
+                      )}
+                    />
+                  )}
+                </ProForm.Item>
+                <ProForm.Item
+                  noStyle
+                  shouldUpdate={(prevValues, currentValues) =>
+                    prevValues.serviceForOrders !==
+                    currentValues.serviceForOrders
+                  }
+                >
+                  {({ getFieldValue }) => (
+                    <ProFormDigit
+                      label="Согласованный уровень сервиса по заказам"
+                      name="serviceForOrders"
+                      // fieldProps={{
+                      //   addonAfter: "%",
+                      // }}
+                      colProps={{ md: 18, xl: 12 }}
+                      // rules={[{ required: requiredUser }]}
+                      {...propsRulesCommercialTerms("serviceForOrders")}
+                      {...propsRulesTypicalConditions(
+                        getFieldValue("serviceForOrders"),
+                        "serviceForOrders",
+                        "%"
+                      )}
+                    />
+                  )}
+                </ProForm.Item>
+                <ProForm.Item
+                  noStyle
+                  shouldUpdate={(prevValues, currentValues) =>
+                    prevValues.penaltyPaymentPremiums !==
+                    currentValues.penaltyPaymentPremiums
+                  }
+                >
+                  {({ getFieldValue }) => (
+                    <ProFormDigit
+                      label="Штраф за нарушение поставщиком сроков выплаты согласованных Сторонами премий и услуг"
+                      name="penaltyPaymentPremiums"
+                      // fieldProps={{
+                      //   addonAfter: "%",
+                      // }}
+                      colProps={{ md: 18, xl: 12 }}
+                      // rules={[{ required: requiredUser }]}
+                      {...propsRulesCommercialTerms("penaltyPaymentPremiums")}
+                      {...propsRulesTypicalConditions(
+                        getFieldValue("penaltyPaymentPremiums"),
                         "penaltyPaymentPremiums",
-                        v
-                      ),
-                  }}
-                  colProps={{ md: 18, xl: 12 }}
-                  rules={[{ required: requiredUser }]}
-                  {...propsRulesCommercialTerms("penaltyPaymentPremiums")}
-                  {...propsTypicalConditions("penaltyPaymentPremiums")}
-                />
-                <ProFormDigit
-                  label="Штраф за нарушение Покупателем сроков оплаты за товар"
-                  name="penaltyPaymentGoods"
-                  fieldProps={{
-                    addonAfter: "%",
-                    onChange: (v) =>
-                      onChangeRulesTypicalConditions("penaltyPaymentGoods", v),
-                  }}
-                  colProps={{ md: 18, xl: 12 }}
-                  rules={[{ required: requiredUser }]}
-                  {...propsRulesCommercialTerms("penaltyPaymentGoods")}
-                  {...propsTypicalConditions("penaltyPaymentGoods")}
-                />
-                <ProFormDigit
-                  label="Штраф за не уведомление Покупателя об отгрузке алкогольной продукции"
-                  name="penaltyShipmentAlco"
-                  fieldProps={{
-                    addonAfter: "%",
-                    onChange: (v) =>
-                      onChangeRulesTypicalConditions("penaltyShipmentAlco", v),
-                  }}
-                  colProps={{ md: 18, xl: 12 }}
-                  rules={[{ required: requiredUser }]}
-                  {...propsRulesCommercialTerms("penaltyShipmentAlco")}
-                  {...propsTypicalConditions("penaltyShipmentAlco")}
-                />
-                <ProFormDigit
-                  label="Штраф за не уведомление или просрочку уведомления о складе алкогольной продукции"
-                  name="penaltyAlcoWarehouse"
-                  fieldProps={{
-                    addonAfter: "%",
-                    onChange: (v) =>
-                      onChangeRulesTypicalConditions("penaltyAlcoWarehouse", v),
-                  }}
-                  colProps={{ md: 18, xl: 12 }}
-                  rules={[{ required: requiredUser }]}
-                  {...propsRulesCommercialTerms("penaltyAlcoWarehouse")}
-                  {...propsTypicalConditions("penaltyAlcoWarehouse")}
-                />
-                <ProFormDigit
-                  label="Штраф в случае нарушения условий поставлять товары, загруженными на поддон"
-                  name="penaltyLoadedPallet"
-                  fieldProps={{
-                    addonAfter: "руб",
-                    onChange: (v) =>
-                      onChangeRulesTypicalConditions("penaltyLoadedPallet", v),
-                  }}
-                  colProps={{ md: 18, xl: 12 }}
-                  rules={[{ required: requiredUser }]}
-                  {...propsRulesCommercialTerms("penaltyLoadedPallet")}
-                  {...propsTypicalConditions("penaltyLoadedPallet")}
-                />
-                <ProFormDigit
-                  label="Штраф за недостоверные данные в карточке Поставщика"
-                  name="penaltyWrongDataSupplier"
-                  fieldProps={{
-                    addonAfter: "руб",
-                    onChange: (v) =>
-                      onChangeRulesTypicalConditions(
+                        "%"
+                      )}
+                    />
+                  )}
+                </ProForm.Item>
+                <ProForm.Item
+                  noStyle
+                  shouldUpdate={(prevValues, currentValues) =>
+                    prevValues.penaltyPaymentGoods !==
+                    currentValues.penaltyPaymentGoods
+                  }
+                >
+                  {({ getFieldValue }) => (
+                    <ProFormDigit
+                      label="Штраф за нарушение Покупателем сроков оплаты за товар"
+                      name="penaltyPaymentGoods"
+                      // fieldProps={{
+                      //   addonAfter: "%",
+                      // }}
+                      colProps={{ md: 18, xl: 12 }}
+                      // rules={[{ required: requiredUser }]}
+                      {...propsRulesCommercialTerms("penaltyPaymentGoods")}
+                      {...propsRulesTypicalConditions(
+                        getFieldValue("penaltyPaymentGoods"),
+                        "penaltyPaymentGoods",
+                        "%"
+                      )}
+                    />
+                  )}
+                </ProForm.Item>
+                <ProForm.Item
+                  noStyle
+                  shouldUpdate={(prevValues, currentValues) =>
+                    prevValues.penaltyShipmentAlco !==
+                    currentValues.penaltyShipmentAlco
+                  }
+                >
+                  {({ getFieldValue }) => (
+                    <ProFormDigit
+                      label="Штраф за не уведомление Покупателя об отгрузке алкогольной продукции"
+                      name="penaltyShipmentAlco"
+                      // fieldProps={{
+                      //   addonAfter: "%",
+                      // }}
+                      colProps={{ md: 18, xl: 12 }}
+                      // rules={[{ required: requiredUser }]}
+                      {...propsRulesCommercialTerms("penaltyShipmentAlco")}
+                      {...propsRulesTypicalConditions(
+                        getFieldValue("penaltyShipmentAlco"),
+                        "penaltyShipmentAlco",
+                        "%"
+                      )}
+                    />
+                  )}
+                </ProForm.Item>
+                <ProForm.Item
+                  noStyle
+                  shouldUpdate={(prevValues, currentValues) =>
+                    prevValues.penaltyAlcoWarehouse !==
+                    currentValues.penaltyAlcoWarehouse
+                  }
+                >
+                  {({ getFieldValue }) => (
+                    <ProFormDigit
+                      label="Штраф за не уведомление или просрочку уведомления о складе алкогольной продукции"
+                      name="penaltyAlcoWarehouse"
+                      // fieldProps={{
+                      //   addonAfter: "%",
+                      // }}
+                      colProps={{ md: 18, xl: 12 }}
+                      // rules={[{ required: requiredUser }]}
+                      {...propsRulesCommercialTerms("penaltyAlcoWarehouse")}
+                      {...propsRulesTypicalConditions(
+                        getFieldValue("penaltyAlcoWarehouse"),
+                        "penaltyAlcoWarehouse",
+                        "%"
+                      )}
+                    />
+                  )}
+                </ProForm.Item>
+                <ProForm.Item
+                  noStyle
+                  shouldUpdate={(prevValues, currentValues) =>
+                    prevValues.penaltyLoadedPallet !==
+                    currentValues.penaltyLoadedPallet
+                  }
+                >
+                  {({ getFieldValue }) => (
+                    <ProFormDigit
+                      label="Штраф в случае нарушения условий поставлять товары, загруженными на поддон"
+                      name="penaltyLoadedPallet"
+                      // fieldProps={{
+                      //   addonAfter: "руб",
+                      // }}
+                      colProps={{ md: 18, xl: 12 }}
+                      // rules={[{ required: requiredUser }]}
+                      {...propsRulesCommercialTerms("penaltyLoadedPallet")}
+                      {...propsRulesTypicalConditions(
+                        getFieldValue("penaltyLoadedPallet"),
+                        "penaltyLoadedPallet",
+                        "руб"
+                      )}
+                    />
+                  )}
+                </ProForm.Item>
+                <ProForm.Item
+                  noStyle
+                  shouldUpdate={(prevValues, currentValues) =>
+                    prevValues.penaltyWrongDataSupplier !==
+                    currentValues.penaltyWrongDataSupplier
+                  }
+                >
+                  {({ getFieldValue }) => (
+                    <ProFormDigit
+                      label="Штраф за недостоверные данные в карточке Поставщика"
+                      name="penaltyWrongDataSupplier"
+                      // fieldProps={{
+                      //   addonAfter: "руб",
+                      // }}
+                      colProps={{ md: 18, xl: 12 }}
+                      // rules={[{ required: requiredUser }]}
+                      {...propsRulesCommercialTerms("penaltyWrongDataSupplier")}
+                      {...propsRulesTypicalConditions(
+                        getFieldValue("penaltyWrongDataSupplier"),
                         "penaltyWrongDataSupplier",
-                        v
-                      ),
-                  }}
-                  colProps={{ md: 18, xl: 12 }}
-                  rules={[{ required: requiredUser }]}
-                  {...propsRulesCommercialTerms("penaltyWrongDataSupplier")}
-                  {...propsTypicalConditions("penaltyWrongDataSupplier")}
-                />
-                <ProFormDigit
-                  label="Штраф за недостоверные данные в карточке товара"
-                  name="penaltyWrongDataGoods"
-                  fieldProps={{
-                    addonAfter: "руб",
-                    onChange: (v) =>
-                      onChangeRulesTypicalConditions(
+                        "руб"
+                      )}
+                    />
+                  )}
+                </ProForm.Item>
+
+                <ProForm.Item
+                  noStyle
+                  shouldUpdate={(prevValues, currentValues) =>
+                    prevValues.penaltyWrongDataGoods !==
+                    currentValues.penaltyWrongDataGoods
+                  }
+                >
+                  {({ getFieldValue }) => (
+                    <ProFormDigit
+                      label="Штраф за недостоверные данные в карточке товара"
+                      name="penaltyWrongDataGoods"
+                      // fieldProps={{
+                      //   addonAfter: "руб",
+                      // }}
+                      colProps={{ md: 18, xl: 12 }}
+                      // rules={[{ required: requiredUser }]}
+                      {...propsRulesCommercialTerms("penaltyWrongDataGoods")}
+                      {...propsRulesTypicalConditions(
+                        getFieldValue("penaltyWrongDataGoods"),
                         "penaltyWrongDataGoods",
-                        v
-                      ),
-                  }}
-                  colProps={{ md: 18, xl: 12 }}
-                  rules={[{ required: requiredUser }]}
-                  {...propsRulesCommercialTerms("penaltyWrongDataGoods")}
-                  {...propsTypicalConditions("penaltyWrongDataGoods")}
-                />
-                <ProFormDigit
-                  label="Штраф за подлог товара"
-                  name="penaltyForgeryGoods"
-                  fieldProps={{
-                    addonAfter: "руб",
-                    onChange: (v) =>
-                      onChangeRulesTypicalConditions("penaltyForgeryGoods", v),
-                  }}
-                  colProps={{ md: 18, xl: 12 }}
-                  rules={[{ required: requiredUser }]}
-                  {...propsRulesCommercialTerms("penaltyForgeryGoods")}
-                  {...propsTypicalConditions("penaltyForgeryGoods")}
-                />
-                <ProFormDigit
-                  label="Сроки по договору поставки. Период фиксирования цен"
-                  name="priceFixingPeriod"
-                  fieldProps={{
-                    addonAfter: "дней",
-                    onChange: (v) =>
-                      onChangeRulesTypicalConditions("priceFixingPeriod", v),
-                  }}
-                  colProps={{ md: 18, xl: 12 }}
-                  rules={[{ required: requiredUser }]}
-                  {...propsRulesCommercialTerms("priceFixingPeriod")}
-                  {...propsTypicalConditions("priceFixingPeriod")}
-                />
-                <ProFormDigit
-                  label="Период уведомления об изменении ассортимента поставляемой продукции"
-                  name="periodChangesGoods"
-                  fieldProps={{
-                    addonAfter: "дней",
-                    // onChange: (v) =>
-                    //   onChangeRulesTypicalConditions("periodChangesGoods", v),
-                  }}
-                  colProps={{ md: 18, xl: 12 }}
-                  rules={[{ required: requiredUser }]}
-                  // {...propsRulesCommercialTerms("periodChangesGoods")}
-                  // {...propsTypicalConditions("periodChangesGoods")}
-                />
-                <ProFormDigit
-                  label="Период уведомления о расторжении договора Поставщиком"
-                  name="periodTerminationContract"
-                  fieldProps={{
-                    addonAfter: "дней",
-                    onChange: (v) =>
-                      onChangeRulesTypicalConditions(
+                        "руб"
+                      )}
+                    />
+                  )}
+                </ProForm.Item>
+                <ProForm.Item
+                  noStyle
+                  shouldUpdate={(prevValues, currentValues) =>
+                    prevValues.penaltyForgeryGoods !==
+                    currentValues.penaltyForgeryGoods
+                  }
+                >
+                  {({ getFieldValue }) => (
+                    <ProFormDigit
+                      label="Штраф за подлог товара"
+                      name="penaltyForgeryGoods"
+                      // fieldProps={{
+                      //   addonAfter: "руб",
+                      // }}
+                      colProps={{ md: 18, xl: 12 }}
+                      // rules={[{ required: requiredUser }]}
+                      {...propsRulesCommercialTerms("penaltyForgeryGoods")}
+                      {...propsRulesTypicalConditions(
+                        getFieldValue("penaltyForgeryGoods"),
+                        "penaltyForgeryGoods",
+                        "руб"
+                      )}
+                    />
+                  )}
+                </ProForm.Item>
+                <ProForm.Item
+                  noStyle
+                  shouldUpdate={(prevValues, currentValues) =>
+                    prevValues.priceFixingPeriod !==
+                    currentValues.priceFixingPeriod
+                  }
+                >
+                  {({ getFieldValue }) => (
+                    <ProFormDigit
+                      label="Сроки по договору поставки. Период фиксирования цен"
+                      name="priceFixingPeriod"
+                      // fieldProps={{
+                      //   addonAfter: "дней",
+                      // }}
+                      colProps={{ md: 18, xl: 12 }}
+                      // rules={[{ required: requiredUser }]}
+                      {...propsRulesCommercialTerms("priceFixingPeriod")}
+                      {...propsRulesTypicalConditions(
+                        getFieldValue("priceFixingPeriod"),
+                        "priceFixingPeriod",
+                        "дней"
+                      )}
+                    />
+                  )}
+                </ProForm.Item>
+                <ProForm.Item
+                  noStyle
+                  shouldUpdate={(prevValues, currentValues) =>
+                    prevValues.periodChangesGoods !==
+                    currentValues.periodChangesGoods
+                  }
+                >
+                  {({ getFieldValue }) => (
+                    <ProFormDigit
+                      label="Период уведомления об изменении ассортимента поставляемой продукции"
+                      name="periodChangesGoods"
+                      colProps={{ md: 18, xl: 12 }}
+                      // rules={[{ required: requiredUser }]}
+                      {...propsRulesCommercialTerms("periodChangesGoods")}
+                      {...propsRulesTypicalConditions(
+                        getFieldValue("periodChangesGoods"),
+                        "periodChangesGoods",
+                        "дней"
+                      )}
+                    />
+                  )}
+                </ProForm.Item>
+                <ProForm.Item
+                  noStyle
+                  shouldUpdate={(prevValues, currentValues) =>
+                    prevValues.periodTerminationContract !==
+                    currentValues.periodTerminationContract
+                  }
+                >
+                  {({ getFieldValue }) => (
+                    <ProFormDigit
+                      label="Период уведомления о расторжении договора Поставщиком"
+                      name="periodTerminationContract"
+                      // fieldProps={{
+                      //   addonAfter: "дней",
+                      // }}
+                      colProps={{ md: 18, xl: 12 }}
+                      // rules={[{ required: requiredUser }]}
+                      {...propsRulesCommercialTerms(
+                        "periodTerminationContract"
+                      )}
+                      {...propsRulesTypicalConditions(
+                        getFieldValue("periodTerminationContract"),
                         "periodTerminationContract",
-                        v
-                      ),
-                  }}
-                  colProps={{ md: 18, xl: 12 }}
-                  rules={[{ required: requiredUser }]}
-                  {...propsRulesCommercialTerms("periodTerminationContract")}
-                  {...propsTypicalConditions("periodTerminationContract")}
-                />
-            
-                <ProFormGroup size={"small"}>
+                        "дней"
+                      )}
+                    />
+                  )}
+                </ProForm.Item>
+
+                {/* <ProFormGroup size={"small"}>
                   <ProFormSelect
                     label="Подтвердить согласие на подписание типовой формы договора поставки Покупателя"
                     colProps={{ md: 18, xl: 12 }}
@@ -1692,17 +2209,30 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       },
                     ]}
                   />
-                  {standardFileList ? (
-                    <ProFormUploadButton
-                      max={1}
-                      fileList={standardFileList}
-                      colProps={{ flex: "auto" }}
-                      fieldProps={{showUploadList: {showRemoveIcon: false}}}
-                    />
-                  ) : (
-                    ""
-                  )}
-                </ProFormGroup>
+                  <ProForm.Item
+                    noStyle
+                    shouldUpdate={(prevValues, currentValues) =>
+                      prevValues.waresGroups !== currentValues.waresGroups
+                    }
+                  >
+                    {() => {
+                      //решение неочень, обновляется при любом событии формы, надо подумать
+                      const file = returnStandardFileList();
+                      return file ? (
+                        <ProFormUploadButton
+                          max={1}
+                          fileList={file}
+                          colProps={{ flex: "auto" }}
+                          fieldProps={{
+                            showUploadList: { showRemoveIcon: false },
+                          }}
+                        />
+                      ) : (
+                        ""
+                      );
+                    }}
+                  </ProForm.Item>
+                </ProFormGroup> */}
               </>
             ) : (
               <></>

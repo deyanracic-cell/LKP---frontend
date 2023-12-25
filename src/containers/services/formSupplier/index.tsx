@@ -311,7 +311,7 @@ export const FromSupplierContainer: React.FC = () => {
             formMapRef.current[0].current?.scrollToField(
               error.errorFields[0].name[0]
             );
-            // openNotification("error", "Ошибка", error.message);
+            openNotification("error", "Ошибка", 'Невозможно сохранить анкету, устраните ошибки');
           });
       } finally {
       }
