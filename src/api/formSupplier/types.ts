@@ -328,7 +328,7 @@ interface IEmployee {
   email: string;
 }
 
-interface IValueLabelTypical extends IValueLabel {
+export interface IValueLabelTypical extends IValueLabel {
   typicalCondition: boolean;
 }
 

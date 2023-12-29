@@ -29,7 +29,7 @@ import {
   ProFormUploadButton,
   StepsForm,
 } from "@ant-design/pro-components";
-import { DateFormat, FromSupplierComponentProps } from "types";
+import { DateFormat, FromSupplierComponentProps, IValueLabel } from "types";
 import React, { Key, useState } from "react";
 import { formSupplierApi } from "api/formSupplier/api";
 import { commonApi } from "api/common/api";
@@ -40,6 +40,7 @@ import { Button } from "antd/lib";
 import { CheckboxChangeEvent } from "antd/lib/checkbox";
 import { ValidateStatus } from "antd/lib/form/FormItem";
 import { UploadFileStatus } from "antd/lib/upload/interface";
+import { IValueLabelTypical } from "api/formSupplier/types";
 
 const { Text, Link, Title } = Typography;
 
@@ -265,6 +266,20 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
         className: "typical-conditions",
       }),
     };
+  };
+  const optionsDisabled = (options: IValueLabelTypical[] | undefined) => {
+    const signingStandardForm = props.formMapRef.current.length
+      ? props.formMapRef.current[1].current?.getFieldValue(
+          "signingStandardForm"
+        )
+      : undefined;
+    return options
+      ? options.map((o) => ({
+        label: o.label,
+          value: o.value,
+          disabled: signingStandardForm ? !o.typicalCondition : false  ,
+        }))
+      : [];
   };
 
   const isRulesCommonTypicalConditions = (key: string, value: any) => {
@@ -1254,9 +1269,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                             methodSendingResponse?.data
                           )}
                           options={
-                            methodSendingResponse?.data
-                              ? methodSendingResponse?.data
-                              : []
+                            optionsDisabled(methodSendingResponse?.data)
                           }
                         />
                       )}
@@ -1281,10 +1294,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                             conditionsSendingResponse?.data
                           )}
                           options={
-                            conditionsSendingResponse?.data
-                              ? conditionsSendingResponse?.data
-                              : []
+                            optionsDisabled(conditionsSendingResponse?.data)
                           }
+                          // options={
+                          //   conditionsSendingResponse?.data
+                          //     ? conditionsSendingResponse?.data
+                          //     : []
+                          // }
                         />
                       )}
                     </ProForm.Item>
@@ -1425,10 +1441,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       freeDeliveryResponse?.data
                     )}
                     options={
-                      freeDeliveryResponse?.data
-                        ? freeDeliveryResponse?.data
-                        : []
+                      optionsDisabled(freeDeliveryResponse?.data)
                     }
+                    // options={
+                    //   freeDeliveryResponse?.data
+                    //     ? freeDeliveryResponse?.data
+                    //     : []
+                    // }
                   />
                 )}
               </ProForm.Item>
@@ -1477,7 +1496,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       getFieldValue("pallet"),
                       YesNoValuesTypical(true)
                     )}
-                    options={YesNoValuesTypical(true)}
+                    // options={YesNoValuesTypical(true)}
+                    options={
+                      optionsDisabled(YesNoValuesTypical(true))
+                    }
                   />
                 )}
               </ProForm.Item>
@@ -1502,7 +1524,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                             getFieldValue("palletsReturn"),
                             YesNoValuesTypical(false)
                           )}
-                          options={YesNoValuesTypical(false)}
+                          // options={YesNoValuesTypical(false)}
+                          options={
+                            optionsDisabled(YesNoValuesTypical(false))
+                          }
                         />
                       )}
                     </ProForm.Item>
@@ -1532,8 +1557,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       tempModesResponse?.data
                     )}
                     options={
-                      tempModesResponse?.data ? tempModesResponse?.data : []
+                      optionsDisabled(tempModesResponse?.data)
                     }
+                    // options={
+                    //   tempModesResponse?.data ? tempModesResponse?.data : []
+                    // }
                   />
                 )}
               </ProForm.Item>
