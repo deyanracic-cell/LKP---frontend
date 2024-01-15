@@ -427,7 +427,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     props.validateAndsubmitFirstStepRegistration(_.step)
                   }
                 >
-                  Временно сохранить
+                  Сохранить
                 </Button>
               );
               return (

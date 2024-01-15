@@ -115,7 +115,7 @@ export const FromSupplierContainer: React.FC = () => {
         modal.info({
           title: corportalData.status,
           content: corportalData.errorDetails ? (
-            <Space direction="vertical">{corportalData.errorDetails}</Space>
+            <Space direction="vertical">{Object.values(corportalData.errorDetails)}</Space>
           ) : (
             ""
           ),

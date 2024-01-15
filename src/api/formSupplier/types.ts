@@ -8,7 +8,7 @@ export interface IFormSupplierActiveRequest {
 export interface ICorportalFormStatusData {
   statusCode: string;
   status: string;
-  errorDetails: string[];
+  errorDetails: {};
   editable: boolean;
 }
 export interface IFormSupplierActiveData {
