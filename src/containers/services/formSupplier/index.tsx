@@ -21,7 +21,7 @@ import { Modal, Space } from "antd";
 import { ExclamationCircleOutlined } from "@ant-design/icons";
 import { UploadFileStatus } from "antd/lib/upload/interface";
 
-export const FromSupplierContainer: React.FC = () => {
+export const FormSupplierContainer: React.FC = () => {
   const [modal, contextHolder] = Modal.useModal();
   const userState = useSelector((state: IRootState) => state.user);
   const [loading, setLoading] = useState(false);
@@ -175,7 +175,7 @@ export const FromSupplierContainer: React.FC = () => {
     formData.append("file", file);
     formData.append("codeFile", codeFile);
     formData.append("formId", formId);
-    formData.append("supplierId", userState.currentSupplier.id);
+    formData.append("supplierId", userState.currentSupplier?.id);
     if (userState.login) formData.append("userId", userState.login);
     setLoading(true);
     try {
@@ -267,7 +267,7 @@ export const FromSupplierContainer: React.FC = () => {
         {},
         new SaveFormPost(),
         {
-          currentSupplier: userState.currentSupplier.id,
+          currentSupplier: userState.currentSupplier?.id,
           userLogin: userState.login,
           status: status,
           formId: formId,
@@ -276,7 +276,7 @@ export const FromSupplierContainer: React.FC = () => {
       );
       return data;
     },
-    [formId, returnStepValues, userState.currentSupplier.id, userState.login]
+    [formId, returnStepValues, userState.currentSupplier?.id, userState.login]
   );
 
   const submitStepRegistration = useCallback(

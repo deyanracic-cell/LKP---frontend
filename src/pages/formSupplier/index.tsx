@@ -1,8 +1,8 @@
-import { FromSupplierContainer } from 'containers/services/formSupplier'
+import { FormSupplierContainer } from 'containers/services/formSupplier'
 import React from 'react'
 
 function FormSupplierPage() {
-    return <FromSupplierContainer />
+    return <FormSupplierContainer />
 }
 
 export default FormSupplierPage

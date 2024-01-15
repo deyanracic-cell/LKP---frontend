@@ -7,5 +7,5 @@ export const ReportsListContainer: React.FC = () => {
     const user = useSelector(
         (state: IRootState) => state.user
     )
-    return <Fragment>{user.currentSupplier.value && <ReportsListForm user={user}/>}</Fragment>
+    return <Fragment>{user.currentSupplier?.value && <ReportsListForm user={user}/>}</Fragment>
 }

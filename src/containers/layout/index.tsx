@@ -17,6 +17,7 @@ import locale from "antd/locale/ru_RU";
 import dayjs from "dayjs";
 import customParseFormat from "dayjs/plugin/customParseFormat";
 import { LAYOUT_COLOR, SERVICE_LAYOUT_COLOR } from "const/constants";
+import { ModalUserNoUuid } from "components/main/modalUserNoUuid";
 dayjs.extend(isSameOrAfter);
 dayjs.extend(isBetween);
 dayjs.extend(isoWeek);
@@ -50,14 +51,21 @@ const LayoutContainer: React.FC = () => {
         <MenuContainer />
         <Layout>
           <HeaderApp
-            name={userState.currentSupplier.value}
+            name={userState.currentSupplier?.value}
             menuFold={menuFoldState}
           />
           <Content className="site-layout-content">
             <div className="a-content">
-              {userState && userState.needChkLegitimacy === true ? (
+              {userState && userState.currentSupplier && userState.needChkLegitimacy === true ? (
                 <div>
                   <ModalLegitimacy />
+                </div>
+              ) : (
+                ""
+              )}
+              {userState && !userState.uuid && !userState.currentSupplier ? (
+                <div>
+                  <ModalUserNoUuid />
                 </div>
               ) : (
                 ""
