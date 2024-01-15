@@ -1,12 +1,9 @@
 import {
   AutoComplete,
-  Input,
   Modal,
   Space,
   Spin,
   Typography,
-  UploadFile,
-  Form,
 } from "antd";
 import "./styles.css";
 import type { UploadRequestOption } from "rc-upload/lib/interface";
@@ -29,20 +26,16 @@ import {
   ProFormUploadButton,
   StepsForm,
 } from "@ant-design/pro-components";
-import { DateFormat, FromSupplierComponentProps, IValueLabel } from "types";
-import React, { Key, useState } from "react";
+import { DateFormat, FromSupplierComponentProps } from "types";
+import React, { Key } from "react";
 import { formSupplierApi } from "api/formSupplier/api";
 import { commonApi } from "api/common/api";
 import { getWaresGroupUniqueData } from "api/common/util";
-import { MaskedInput } from "antd-mask-input";
-import { ExclamationCircleOutlined } from "@ant-design/icons";
 import { Button } from "antd/lib";
-import { CheckboxChangeEvent } from "antd/lib/checkbox";
 import { ValidateStatus } from "antd/lib/form/FormItem";
-import { UploadFileStatus } from "antd/lib/upload/interface";
 import { IValueLabelTypical } from "api/formSupplier/types";
 
-const { Text, Link, Title } = Typography;
+const { Text, Link } = Typography;
 
 export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
   props
@@ -135,7 +128,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
       waresGroups.length === 0 ||
       Object.keys(waresGroups[0]).length === 0
     ) {
-      return false;
+      return "";
     }
     const segmentValue = waresGroups[0].segmentType;
     var listSegments = waresGroupsResponse?.data.find(
@@ -150,14 +143,15 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
     if (!stadardForm) {
       stadardForm = standardFormsResponse?.data.find((f) => !f.segments.length);
     }
-    return [
-      {
-        uid: "-1",
-        name: stadardForm?.title ? stadardForm?.title : "",
-        status: "done" as UploadFileStatus,
-        url: stadardForm?.link,
-      },
-    ];
+    // return [
+    //   {
+    //     uid: "-1",
+    //     name: stadardForm?.title ? stadardForm?.title : "",
+    //     status: "done" as UploadFileStatus,
+    //     url: stadardForm?.link,
+    //   },
+    // ];
+    return stadardForm?.link ? stadardForm?.link : "";
   };
 
   const renameButton = (key: Key | null, name: string) => {
@@ -275,9 +269,9 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
       : undefined;
     return options
       ? options.map((o) => ({
-        label: o.label,
+          label: o.label,
           value: o.value,
-          disabled: signingStandardForm ? !o.typicalCondition : false  ,
+          disabled: signingStandardForm ? !o.typicalCondition : false,
         }))
       : [];
   };
@@ -455,6 +449,9 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
             initialValues={{
               alcoTable: [{}],
               waresGroups: [{}],
+            }}
+            onFinish={async (values) => {
+              return await props.submitStepRegistration(0, false);
             }}
             // size="small"
           >
@@ -1151,6 +1148,9 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
               schemeTable: [{}],
               contactOfProviderTable: [{}],
             }}
+            onFinish={async (values) => {
+              return await props.submitStepRegistration(1, false);
+            }}
           >
             <Text strong italic style={{ fontSize: 18 }}>
               {/* <Title level={4}> */}
@@ -1173,7 +1173,14 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
             >
               <ProFormGroup size={"small"}>
                 <ProFormSelect
-                  label="Подтвердить согласие на подписание типовой формы договора поставки Покупателя"
+                  label={
+                    <Space>
+                      Подтвердить согласие на подписание
+                      <Link href={returnStandardFileList()} target="_blank">
+                        типовой формы договора поставки Покупателя
+                      </Link>
+                    </Space>
+                  }
                   colProps={{ md: 18, xl: 12 }}
                   name={"signingStandardForm"}
                   rules={[{ required: requiredUser }]}
@@ -1188,7 +1195,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     },
                   ]}
                 />
-                <ProForm.Item
+                {/* <ProForm.Item
                   noStyle
                   shouldUpdate={(prevValues, currentValues) =>
                     prevValues.waresGroups !== currentValues.waresGroups
@@ -1210,7 +1217,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       ""
                     );
                   }}
-                </ProForm.Item>
+                </ProForm.Item> */}
               </ProFormGroup>
             </ProCard>
             <ProCard
@@ -1268,9 +1275,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                             getFieldValue(["schemeTable", index, "way"]),
                             methodSendingResponse?.data
                           )}
-                          options={
-                            optionsDisabled(methodSendingResponse?.data)
-                          }
+                          options={optionsDisabled(methodSendingResponse?.data)}
                         />
                       )}
                     </ProForm.Item>
@@ -1293,9 +1298,9 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                             getFieldValue(["schemeTable", index, "cond"]),
                             conditionsSendingResponse?.data
                           )}
-                          options={
-                            optionsDisabled(conditionsSendingResponse?.data)
-                          }
+                          options={optionsDisabled(
+                            conditionsSendingResponse?.data
+                          )}
                           // options={
                           //   conditionsSendingResponse?.data
                           //     ? conditionsSendingResponse?.data
@@ -1440,9 +1445,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       getFieldValue("freeDelivery"),
                       freeDeliveryResponse?.data
                     )}
-                    options={
-                      optionsDisabled(freeDeliveryResponse?.data)
-                    }
+                    options={optionsDisabled(freeDeliveryResponse?.data)}
                     // options={
                     //   freeDeliveryResponse?.data
                     //     ? freeDeliveryResponse?.data
@@ -1497,9 +1500,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       YesNoValuesTypical(true)
                     )}
                     // options={YesNoValuesTypical(true)}
-                    options={
-                      optionsDisabled(YesNoValuesTypical(true))
-                    }
+                    options={optionsDisabled(YesNoValuesTypical(true))}
                   />
                 )}
               </ProForm.Item>
@@ -1525,9 +1526,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                             YesNoValuesTypical(false)
                           )}
                           // options={YesNoValuesTypical(false)}
-                          options={
-                            optionsDisabled(YesNoValuesTypical(false))
-                          }
+                          options={optionsDisabled(YesNoValuesTypical(false))}
                         />
                       )}
                     </ProForm.Item>
@@ -1556,9 +1555,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       getFieldValue("temperature"),
                       tempModesResponse?.data
                     )}
-                    options={
-                      optionsDisabled(tempModesResponse?.data)
-                    }
+                    options={optionsDisabled(tempModesResponse?.data)}
                     // options={
                     //   tempModesResponse?.data ? tempModesResponse?.data : []
                     // }
@@ -1592,25 +1589,26 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
             scrollToFirstError={true}
             grid={true}
             onFinish={async (values) => {
-              if (props.formId) {
-                return true;
-                // await props.submitFirstStepRegistration(values);
-              } else {
-                const confirmed = await modal.confirm({
-                  title:
-                    "Для следующего шага необходимо сохранить анкету. Сохранить?",
-                  centered: true,
-                  icon: <ExclamationCircleOutlined rev={undefined} />,
-                  okText: "Подтвердить",
-                  async onOk() {
-                    return await props.submitStepRegistration(2);
-                  },
-                  onCancel() {
-                    return false;
-                  },
-                });
-                return confirmed;
-              }
+              return await props.submitStepRegistration(2, false);
+              // if (props.formId) {
+              //   return true;
+              //   // await props.submitFirstStepRegistration(values);
+              // } else {
+              //   const confirmed = await modal.confirm({
+              //     title:
+              //       "Для следующего шага необходимо сохранить анкету. Сохранить?",
+              //     centered: true,
+              //     icon: <ExclamationCircleOutlined rev={undefined} />,
+              //     okText: "Подтвердить",
+              //     async onOk() {
+              //       return await props.submitStepRegistration(2);
+              //     },
+              //     onCancel() {
+              //       return false;
+              //     },
+              //   });
+              //   return confirmed;
+              // }
             }}
           >
             {/* это чтобы прогрузились initialValue */}

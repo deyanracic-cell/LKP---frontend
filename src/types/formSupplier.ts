@@ -1,11 +1,10 @@
-import { IUser, UploadCustomRequestType } from "types";
 import type {  UploadRequestOption} from 'rc-upload/lib/interface';
 import { UploadFile } from "antd/lib";
 import { IFilePostData } from "api/formSupplier/types";
 
 
 export interface FromSupplierComponentProps {
-  submitStepRegistration(steps: number): Promise<boolean | void>;
+  submitStepRegistration(steps: number, needSuccessMess: boolean): Promise<boolean | void>;
   formId: string;
   formMapRef: React.MutableRefObject<React.MutableRefObject<any>[]>;
   loading: boolean;

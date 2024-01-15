@@ -115,7 +115,9 @@ export const FromSupplierContainer: React.FC = () => {
         modal.info({
           title: corportalData.status,
           content: corportalData.errorDetails ? (
-            <Space direction="vertical">{Object.values(corportalData.errorDetails)}</Space>
+            <Space direction="vertical">
+              {Object.values(corportalData.errorDetails)}
+            </Space>
           ) : (
             ""
           ),
@@ -270,7 +272,7 @@ export const FromSupplierContainer: React.FC = () => {
           status: status,
           formId: formId,
         },
-        { ...returnStepValues(steps)}
+        { ...returnStepValues(steps) }
       );
       return data;
     },
@@ -278,14 +280,16 @@ export const FromSupplierContainer: React.FC = () => {
   );
 
   const submitStepRegistration = useCallback(
-    async (steps: number) => {
+    async (steps: number, needSuccessMess: boolean = true) => {
       const data: ISaveFormPostRequest = getValuesForm("1", steps);
       setLoading(true);
       try {
         const response = await formSaveStepPerformFetch(data).unwrap();
         if (response.data.formId) {
           setFormId(response.data.formId);
-          openNotification("success", "Выполнено", "Анкета сохранена");
+          if (needSuccessMess) {
+            openNotification("success", "Выполнено", "Анкета сохранена");
+          }
           return true;
         }
         return false;
@@ -311,7 +315,11 @@ export const FromSupplierContainer: React.FC = () => {
             formMapRef.current[0].current?.scrollToField(
               error.errorFields[0].name[0]
             );
-            openNotification("error", "Ошибка", 'Невозможно сохранить анкету, устраните ошибки');
+            openNotification(
+              "error",
+              "Ошибка",
+              "Невозможно сохранить анкету, устраните ошибки"
+            );
           });
       } finally {
       }
@@ -323,7 +331,10 @@ export const FromSupplierContainer: React.FC = () => {
     async (values: any) => {
       setLoading(true);
       try {
-        const data: ISaveFormPostRequest = getValuesForm("2", formMapRef.current.length-1);
+        const data: ISaveFormPostRequest = getValuesForm(
+          "2",
+          formMapRef.current.length - 1
+        );
         const response = await formSavePerformFetch(data).unwrap();
         if (response.data.formId) {
           setFormId("");
