@@ -16,6 +16,12 @@ import { ReactComponent as ButtonCancelWhiteIcon } from "icons/button_cancel_whi
 import dayjs from "dayjs";
 import { IOutsourcingAddDayEmployeeTableRow } from "api/outsourcing/types";
 
+function formEditingAvailable(props: IOutsourcingApplicationDayAddComponentProps): boolean {
+  if (!props.addDayRecord.data) return true
+  
+  return new Date(props.addDayRecord.data.date) > new Date()
+}
+
 export const OutsourcingApplicationDayAddComponent: React.FC<
   IOutsourcingApplicationDayAddComponentProps
 > = (props) => {
@@ -89,7 +95,7 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
               format={"HH:mm"}
               allowClear={false}
               minuteStep={30}
-              disabledTime={(_, type: string) => {
+              disabledTime={(_, type?: "start" | "end") => {
                 const hStart = dayjs(
                   props.addDayRecord.data.timeStart,
                   "HH:mm:ss"
@@ -126,6 +132,7 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
   }
 
   const columns = getColumns();
+  const editingAllowed = formEditingAvailable(props);
 
   return (
     <Modal
@@ -151,7 +158,7 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
           </Button>
           <Button
             className="primary"
-            disabled={props.loading}
+            disabled={props.loading || !editingAllowed}
             key={"save"}
             onClick={() => props.applyParameters()}
           >
@@ -169,6 +176,7 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
         form={props.form}
         layout="horizontal"
         size="small"
+        disabled={!editingAllowed}
       >
         <Spin spinning={props.loading} delay={300}>
           <Form.Item label="Период">
