@@ -84,6 +84,7 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
           return (
             <TimePicker.RangePicker
               style={{ width: 150 }}
+              disabled={true}
               onChange={(values: any, formatString: [string, string]) =>
                 props.changeTableEmployee(
                   index,
@@ -94,7 +95,7 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
               }
               format={"HH:mm"}
               allowClear={false}
-              minuteStep={30}
+              minuteStep={15}
               disabledTime={(_, type?: "start" | "end") => {
                 const hStart = dayjs(
                   props.addDayRecord.data.timeStart,
