@@ -24,6 +24,18 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
     (state: IRootState) => state.user.currentSupplier
   );
 
+  const getHoursPlan = (tableEmployees: IOutsourcingAddDayEmployeeTableRow[]) => {
+    return tableEmployees.reduce(
+    (count: number, v) =>
+      (v.timeEnd && v.timeStart
+        ? dayjs(v.timeEnd, "HH:mm").diff(
+            dayjs(v.timeStart, "HH:mm"),
+            "hours"
+          )
+        : 0) + count,
+    0
+  )}
+
   const {
     data: listSelectEmployees,
     // refetch: refreshTableEmployees,
@@ -75,7 +87,7 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
         store: props.addDayRecord.record.shop,
         typeWork: props.addDayRecord.record.typeWork,
         comment: props.addDayRecord.data.comment,
-        hoursPlan: props.addDayRecord.data.countPlan,
+        // hoursPlan: props.addDayRecord.data.countPlan,
         hoursFact: props.addDayRecord.data.countFact,
         period: {
           date: dayjs(props.addDayRecord.data.date),
@@ -91,6 +103,9 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
 
   useEffect(() => {
     if (!loadingApplicationEmployees && dataApplicationEmployees) {
+      
+      form.setFieldValue("hoursPlan", getHoursPlan(dataApplicationEmployees.data));
+      
       if (dataApplicationEmployees.data.length) {
         setTableEmployees(dataApplicationEmployees.data);
         form.setFieldsValue({
