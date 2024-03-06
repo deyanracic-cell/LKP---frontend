@@ -1,6 +1,6 @@
 .footer {
     height: var(--FOOTER_HEIGHT);
-    background: #7e9952 !important
+    background: var(--FOOTER_LAYOUT_COLOR) !important
 }
 
 .footer .logo img {

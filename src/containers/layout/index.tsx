@@ -16,7 +16,15 @@ import "dayjs/locale/ru";
 import locale from "antd/locale/ru_RU";
 import dayjs from "dayjs";
 import customParseFormat from "dayjs/plugin/customParseFormat";
-import { LAYOUT_COLOR, SERVICE_LAYOUT_COLOR } from "const/constants";
+import {
+  LAYOUT_COLOR,
+  HEADER_LAYOUT_COLOR,
+  TABLE_HEADER_COLOR,
+  TABLE_ROW2_COLOR,
+  TABLE_ROW_HOWER_COLOR,
+  FOOTER_LAYOUT_COLOR,
+  MENU_LAYOUT_COLOR,
+} from 'const/constants'
 import { ModalUserNoUuid } from "components/main/modalUserNoUuid";
 dayjs.extend(isSameOrAfter);
 dayjs.extend(isBetween);
@@ -32,21 +40,26 @@ const LayoutContainer: React.FC = () => {
 
   return (
     <ConfigProvider
-      locale={locale}
-      theme={{
-        components: {
-          Layout: {
-            headerBg: SERVICE_LAYOUT_COLOR,
-            siderBg: LAYOUT_COLOR,
-            bodyBg: LAYOUT_COLOR,
-          },
-          Menu: {
-            colorBgContainer: LAYOUT_COLOR,
-            itemSelectedBg: LAYOUT_COLOR,
-          },
-        },
-      }}
-    >
+            locale={locale}
+            theme={{
+                components: {
+                    Layout: {
+                      headerBg: HEADER_LAYOUT_COLOR,
+                      siderBg: LAYOUT_COLOR,
+                      bodyBg: LAYOUT_COLOR,
+          
+                    },
+                    Menu: {
+                        colorBgContainer: LAYOUT_COLOR,
+                        itemSelectedBg: LAYOUT_COLOR,
+                    },
+                    Table: {
+                        headerBg: TABLE_HEADER_COLOR,
+                        rowHoverBg: TABLE_ROW_HOWER_COLOR,
+                    },
+                },
+            }}
+        >
       <Layout>
         <MenuContainer />
         <Layout>

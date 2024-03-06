@@ -8,6 +8,6 @@ function* SetReloadAllTables(action: ScheduleDeliveryActionsType) {
     yield put(scheduleDeliveryActions.setReloadCommon(bool))
 }
 
-export default function* watchCommon() {
+export default function* watchScheduleDelivery() {
     yield takeLatest(SCHEDULE_DELIVERY_ACTIONS.SET_RELOAD_ALL_TABLES, SetReloadAllTables)
 }
