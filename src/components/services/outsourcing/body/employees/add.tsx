@@ -7,6 +7,8 @@ import {
   Spin,
   Space,
   Input,
+  Row,
+  Col,
 } from "antd";
 import { IOutsourcingEmployeeAddComponentProps } from "types";
 import locale from "antd/es/date-picker/locale/ru_RU";
@@ -62,13 +64,86 @@ export const OutsourcingEmployeeAddComponent: React.FC<
         size="small"
       >
         <Spin spinning={props.loading} delay={300}>
-          <Form.Item
+          {/* <Form.Item
             name="name"
             label="Сотрудник"
             rules={[{ required: true, message: "" }]}
           >
             <Input />
+          </Form.Item> */}
+          <Form.Item
+            name="firstname"
+            label="Имя"
+            rules={[{ required: true, message: "" }]}
+          >
+            <Input />
           </Form.Item>
+
+          <Form.Item
+            name="surname"
+            label="Фамилия"
+            rules={[{ required: true, message: "" }]}
+          >
+            <Input />
+          </Form.Item>
+
+          <Form.Item
+            name="patronymic"
+            label="Отчество"
+            rules={[{ required: true, message: "" }]}
+          >
+            <Input />
+          </Form.Item>
+
+          <Form.Item name="birthdate" label="Дата рождения">
+            <DatePicker
+              format="DD.MM.YYYY"
+              size="small"
+              style={{ width: "100%" }}
+              locale={locale}
+              disabledDate={(currentDate: Dayjs) => {
+                return dayjs().isAfter(currentDate, "day");
+              }}
+            />
+          </Form.Item>
+
+          <Row style={{ width: "100%" }} justify={"space-evenly"}>
+            <Col >
+              <Form.Item
+                name="passportSeries"
+                label="Паспорт"
+                rules={[{ required: true, message: "" }]}
+              >
+                <Input placeholder='серия'/>
+              </Form.Item>
+            </Col>
+
+            <Col>
+              <Form.Item
+                name="passportNumber"
+                rules={[{ required: true, message: "" }]}
+              >
+                <Input placeholder='номер'/>
+              </Form.Item>
+            </Col>
+          </Row>
+
+          <Form.Item
+            name="address"
+            label="Адрес"
+            rules={[{ required: true, message: "" }]}
+          >
+            <Input />
+          </Form.Item>
+
+          <Form.Item
+            name="fileData"
+            label="Фото"
+            rules={[{ required: true, message: "" }]}
+          >
+            <Input />
+          </Form.Item>
+
           <Form.Item
             name="city"
             label="Город"

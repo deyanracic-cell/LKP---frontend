@@ -37,8 +37,16 @@ export const OutsourcingEmployeeAddContainer: React.FC = () => {
           stateCommon.checkStores.length !== stateCommon.availableStores.length
             ? stateCommon.checkStores.map((param) => param.id).join(",")
             : "None",
+        name: `${formValues.firstname} ${formValues.surname} ${formValues.patronymic}`,
+        firstname: formValues.firstname,
+        surname: formValues.surname,
+        patronymic: formValues.patronymic,
+        passportSeries: formValues.passportSeries,
+        passportNumber: formValues.passportNumber,
+        address: formValues.address,
+        fileData: formValues.fileData,      
+        birthdate: formValues.birthdate,
         cityGuid: formValues.city,
-        name: formValues.name,
         date: formValues.date.format(),
       };
       try {

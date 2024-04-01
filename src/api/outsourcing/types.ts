@@ -94,6 +94,14 @@ export interface IOutsourcingApplicationsTableContentApi {
 export interface IOutsourcingEmployeesTableRow {
   employee: string;
   employeeGuid: string;
+  firstname: string;
+  surname: string;
+  patronymic: string;
+  passportSeries: string;
+  passportNumber: string;
+  address: string;
+  fileData: string;      
+  birthdate: string;
   city: string;
   cityGuid: string;
   date: string;
@@ -115,6 +123,14 @@ export interface IOutsourcingEmployeesRequest {
 export interface IOutsourcingEmployeeAddRequest
   extends IOutsourcingEmployeesRequest {
   name: string;
+  firstname: string;
+  surname: string;
+  patronymic: string;
+  passportSeries: string;
+  passportNumber: string;
+  address: string;
+  fileData: string;      
+  birthdate: string;
   date: string;
   cityGuid: string;
 }

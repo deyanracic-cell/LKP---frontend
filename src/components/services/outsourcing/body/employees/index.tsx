@@ -35,7 +35,17 @@ export const OutsourcingEmployeesComponent: React.FC<
           record.city === value,
       },
       {
-        title: "Дата",
+        title: "Дата рождения",
+        dataIndex: "birthdate",
+        align: "left",
+        fixed: "left",
+        sorter: (
+          a: IOutsourcingEmployeesTableRow,
+          b: IOutsourcingEmployeesTableRow
+        ) => a.date.localeCompare(b.date),
+      },
+      {
+        title: "Работает с",
         dataIndex: "date",
         align: "left",
         fixed: "left",

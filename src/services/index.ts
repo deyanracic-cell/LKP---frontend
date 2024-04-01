@@ -32,6 +32,7 @@ export const baseQuery = fetchBaseQuery({
     }
     // headers.set("Content-Type", "application/json");
     headers.set("Allowed-Origins", "*");
+    headers.set("Access-Control-Allow-Origin", "*");
     if (token) {
       headers.set("authorization", `JWT ${token}`);
     }
