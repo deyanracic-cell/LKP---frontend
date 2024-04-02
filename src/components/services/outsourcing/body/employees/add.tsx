@@ -17,6 +17,7 @@ import { ReactComponent as ButtonCancelWhiteIcon } from "icons/button_cancel_whi
 import dayjs, { Dayjs } from "dayjs";
 
 const { Option } = Select;
+const minAgeDate = dayjs().add(-14, 'year')
 
 export const OutsourcingEmployeeAddComponent: React.FC<
   IOutsourcingEmployeeAddComponentProps
@@ -102,7 +103,7 @@ export const OutsourcingEmployeeAddComponent: React.FC<
               style={{ width: "100%" }}
               locale={locale}
               disabledDate={(currentDate: Dayjs) => {
-                return dayjs().isAfter(currentDate, "day");
+                return minAgeDate.isBefore(currentDate, "day");
               }}
             />
           </Form.Item>
@@ -110,9 +111,14 @@ export const OutsourcingEmployeeAddComponent: React.FC<
           <Row style={{ width: "100%" }} justify={"space-evenly"}>
             <Col >
               <Form.Item
+                hasFeedback
                 name="passportSeries"
                 label="Паспорт"
-                rules={[{ required: true, message: "" }]}
+                validateDebounce={1000}
+                rules={[
+                  { required: true, message: "Пожалуйста, введите серию паспорта" },
+                  { pattern: new RegExp("^\\d{4}$"), message: "Серия должна состоять из 4 цифр" }
+                ]}
               >
                 <Input placeholder='серия'/>
               </Form.Item>
@@ -120,8 +126,14 @@ export const OutsourcingEmployeeAddComponent: React.FC<
 
             <Col>
               <Form.Item
+                hasFeedback
                 name="passportNumber"
-                rules={[{ required: true, message: "" }]}
+                validateDebounce={1000}
+                rules={[
+                  { required: true, message: "Пожалуйста, введите номер паспорта" },
+                  { pattern: new RegExp("^\\d{6}$"), 
+                  message: "Номер должен состоять из 6 цифр" }
+                ]}
               >
                 <Input placeholder='номер'/>
               </Form.Item>

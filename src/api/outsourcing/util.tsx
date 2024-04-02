@@ -79,6 +79,10 @@ export const getTableEmployeesContent = (
     element.date = element.date
       ? dayjs(element.date, DateFormat.toStringYYY).format("DD.MM.YYYY")
       : "";
+    element.birthdate = element.birthdate
+      ? dayjs(element.birthdate, DateFormat.toStringYYY).format("DD.MM.YYYY")
+      : "";
+    element.passport = element.passportSeries + ' ' + element.passportNumber;
   });
   const data: IOutsourcingEmployeesResponse = {
     resultCode: response.resultCode,

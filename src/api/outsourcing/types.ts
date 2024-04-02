@@ -99,6 +99,7 @@ export interface IOutsourcingEmployeesTableRow {
   patronymic: string;
   passportSeries: string;
   passportNumber: string;
+  passport: string;
   address: string;
   fileData: string;      
   birthdate: string;

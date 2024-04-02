@@ -45,6 +45,17 @@ export const OutsourcingEmployeesComponent: React.FC<
         ) => a.date.localeCompare(b.date),
       },
       {
+        title: "Паспорт",
+        dataIndex: "passport",
+        align: "left",
+        fixed: "left",
+        sorter: (
+          a: IOutsourcingEmployeesTableRow,
+          b: IOutsourcingEmployeesTableRow
+        ) => a.passport.localeCompare(b.passport),
+        ...getColumnSearchProps("passport", "по паспорту"),
+      },
+      {
         title: "Работает с",
         dataIndex: "date",
         align: "left",
