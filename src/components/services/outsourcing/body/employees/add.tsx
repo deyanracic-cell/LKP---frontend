@@ -138,14 +138,6 @@ export const OutsourcingEmployeeAddComponent: React.FC<
           </Form.Item>
 
           <Form.Item
-            name="fileData"
-            label="Фото"
-            rules={[{ required: true, message: "" }]}
-          >
-            <Input />
-          </Form.Item>
-
-          <Form.Item
             name="city"
             label="Город"
             rules={[{ required: true, message: "" }]}
