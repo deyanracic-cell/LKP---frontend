@@ -27,8 +27,9 @@ export const OutsourcingEmployeeAddContainer: React.FC = () => {
   const close = useCallback(() => {
     form.resetFields();
     dispatch(outsourcingActions.setViewAddEmployee(false));
+    dispatch(outsourcingActions.setEmployeePhoto(''));
   }, [dispatch, form]);
-
+  
   const applyParameters = useCallback(async () => {
     form.validateFields().then(async (formValues) => {
       const requestData: IOutsourcingEmployeeAddRequest = {
@@ -44,14 +45,14 @@ export const OutsourcingEmployeeAddContainer: React.FC = () => {
         passportSeries: formValues.passportSeries,
         passportNumber: formValues.passportNumber,
         address: formValues.address,
-        fileData: formValues.fileData,      
+        fileData: stateOutsourcing.employeePhoto,      
         birthdate: formValues.birthdate,
         cityGuid: formValues.city,
-        date: formValues.date.format(),
+        date: formValues.date?.format(),
       };
       try {
         await employeeAddPerformFetch(requestData).unwrap();
-        openNotification("success", "Готово", "Сотрудник добавлен");
+        openNotification("success", "Готово", "Сотрудник добавлен и отправлен на проверку в СБ");
         close();
       } catch {}
     });
@@ -62,6 +63,7 @@ export const OutsourcingEmployeeAddContainer: React.FC = () => {
     form,
     stateCommon.availableStores.length,
     stateCommon.checkStores,
+    stateOutsourcing
   ]);
 
   return (

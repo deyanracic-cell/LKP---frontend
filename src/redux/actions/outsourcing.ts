@@ -12,6 +12,7 @@ export enum OUTSOURCING_ACTIONS {
   SET_VIEW_ADD_PRETENSION = "LKP/SCHEDULE_DELIVERY/SET_VIEW_ADD_PRETENSION",
   SET_EDIT_PRETENSION_ID = "LKP/SCHEDULE_DELIVERY/SET_EDIT_PRETENSION_ID",
   SET_LOADING_PRETENSION = "LKP/SCHEDULE_DELIVERY/SET_LOADING_PRETENSION",
+  SET_EMPLOYEE_PHOTO = "LKP/OUTSOUTCING/SET_EMPLOYEE_PHOTO",
 }
 
 export const outsourcingActions = {
@@ -63,6 +64,11 @@ export const outsourcingActions = {
   setLoadingPretension: (payload: boolean) =>
     ({
       type: OUTSOURCING_ACTIONS.SET_LOADING_PRETENSION,
+      payload,
+    } as const),
+  setEmployeePhoto: (payload: string) =>
+    ({
+      type: OUTSOURCING_ACTIONS.SET_EMPLOYEE_PHOTO,
       payload,
     } as const),
 };

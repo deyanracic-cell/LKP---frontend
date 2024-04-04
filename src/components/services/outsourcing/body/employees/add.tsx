@@ -8,16 +8,18 @@ import {
   Space,
   Input,
   Row,
-  Col,
+  Col
 } from "antd";
 import { IOutsourcingEmployeeAddComponentProps } from "types";
 import locale from "antd/es/date-picker/locale/ru_RU";
 import { ReactComponent as ButtonOkWhiteIcon } from "icons/button_ok_white.svg";
 import { ReactComponent as ButtonCancelWhiteIcon } from "icons/button_cancel_white.svg";
 import dayjs, { Dayjs } from "dayjs";
+import { UploadPhoto } from './photo'
 
 const { Option } = Select;
 const minAgeDate = dayjs().add(-14, 'year')
+
 
 export const OutsourcingEmployeeAddComponent: React.FC<
   IOutsourcingEmployeeAddComponentProps
@@ -36,42 +38,24 @@ export const OutsourcingEmployeeAddComponent: React.FC<
       title={"Добавление сотрудника"}
       open={props.visible}
       onCancel={props.close}
-      footer={
-        <Space direction="horizontal" size={2}>
-          <Button className="red" key={"close"} onClick={props.close}>
-            <Space>
-              <ButtonCancelWhiteIcon />
-              Отмена
-            </Space>
-          </Button>
-          <Button
-            className="primary"
-            disabled={props.loading}
-            key={"save"}
-            onClick={() => props.applyParameters()}
-          >
-            <Space>
-              <ButtonOkWhiteIcon />
-              Сохранить
-            </Space>
-          </Button>
-        </Space>
-      }
+      footer={null}
     >
       <Form
         labelCol={{ span: 7 }}
         form={props.form}
         layout="horizontal"
         size="small"
+        onFinish={async (values) => {
+          return await props.applyParameters();
+        }}
+        
       >
         <Spin spinning={props.loading} delay={300}>
-          {/* <Form.Item
-            name="name"
-            label="Сотрудник"
-            rules={[{ required: true, message: "" }]}
-          >
-            <Input />
-          </Form.Item> */}
+
+          <Form.Item >
+            <UploadPhoto />
+          </Form.Item>
+
           <Form.Item
             name="firstname"
             label="Имя"
@@ -96,7 +80,9 @@ export const OutsourcingEmployeeAddComponent: React.FC<
             <Input />
           </Form.Item>
 
-          <Form.Item name="birthdate" label="Дата рождения">
+          <Form.Item name="birthdate" label="Дата рождения"
+          rules={[{ required: true, message: "" }]}
+          >
             <DatePicker
               format="DD.MM.YYYY"
               size="small"
@@ -145,7 +131,10 @@ export const OutsourcingEmployeeAddComponent: React.FC<
             label="Адрес"
             rules={[{ required: true, message: "" }]}
           >
-            <Input />
+            <Input 
+              placeholder={
+                "Индекс, город, улица, дом, корпус или строение, номер квартиры"
+              }/>
           </Form.Item>
 
           <Form.Item
@@ -194,6 +183,33 @@ export const OutsourcingEmployeeAddComponent: React.FC<
               }}
             />
           </Form.Item>
+
+          <Row justify={"end"}>
+            <Button 
+              className="red"
+              key={"close"}
+              size='middle'
+              onClick={props.close}>
+                <Space>
+                  <ButtonCancelWhiteIcon />
+                  Отмена
+                </Space>
+              </Button>
+
+              <Button
+                className="primary"
+                disabled={props.loading}
+                key={"save"}
+                size='middle'
+                htmlType="submit"
+                style={{marginLeft: '3px'}}
+              >
+                <Space>
+                  <ButtonOkWhiteIcon />
+                  Сохранить
+                </Space>
+              </Button>
+          </Row>
         </Spin>
       </Form>
     </Modal>

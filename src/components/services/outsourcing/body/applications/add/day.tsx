@@ -9,6 +9,7 @@ import {
   Input,
   TimePicker,
   Table,
+  Row,
 } from "antd";
 import { IOutsourcingApplicationDayAddComponentProps } from "types";
 import { ReactComponent as ButtonOkWhiteIcon } from "icons/button_ok_white.svg";
@@ -149,35 +150,17 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
       title={"Планирование дня"}
       open={props.visible}
       onCancel={props.close}
-      footer={
-        <Space direction="horizontal" size={2}>
-          <Button className="red" key={"close"} onClick={props.close}>
-            <Space>
-              <ButtonCancelWhiteIcon />
-              Отмена
-            </Space>
-          </Button>
-          <Button
-            className="primary"
-            disabled={props.loading || !editingAllowed}
-            key={"save"}
-            onClick={() => props.applyParameters()}
-          >
-            <Space>
-              <ButtonOkWhiteIcon />
-              Сохранить
-            </Space>
-          </Button>
-        </Space>
-      }
+      footer={null}
     >
       <Form
         labelCol={{ span: 5 }}
-        // wrapperCol={{ span: 24 }}
         form={props.form}
         layout="horizontal"
         size="small"
         disabled={!editingAllowed}
+        onFinish={async (values) => {
+          return await props.applyParameters();
+        }}
       >
         <Spin spinning={props.loading} delay={300}>
           <Form.Item label="Период">
@@ -246,6 +229,33 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
           >
             <Input readOnly />
           </Form.Item>
+
+          <Row justify={"end"}>
+            <Button 
+              className="red"
+              key={"close"}
+              size='middle'
+              onClick={props.close}>
+                <Space>
+                  <ButtonCancelWhiteIcon />
+                  Отмена
+                </Space>
+              </Button>
+
+              <Button
+                className="primary"
+                disabled={props.loading}
+                key={"save"}
+                size='middle'
+                htmlType="submit"
+                style={{marginLeft: '3px'}}
+              >
+                <Space>
+                  <ButtonOkWhiteIcon />
+                  Сохранить
+                </Space>
+              </Button>
+          </Row>
         </Spin>
       </Form>
     </Modal>

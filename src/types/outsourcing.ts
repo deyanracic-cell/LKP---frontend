@@ -25,7 +25,8 @@ export interface IOutsourcingState {
   reloadPretensions: boolean;
   viewAddEmployee: boolean;
   viewAddPretension: boolean;
-  editPretensionId: string
+  editPretensionId: string;
+  employeePhoto: string;
 }
 
 export interface IPageHeaderOutsourcingComponentProps {
@@ -92,7 +93,6 @@ export interface IOutsourcingEmployeeAddComponentProps {
   form: FormInstance<any>;
   listCities: IValue[]
 }
-
 
 export interface IOutsourcingPretensionsComponentProps {
   tableContent: IOutsourcingPretensionsTableRow[];
