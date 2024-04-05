@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { PlusOutlined } from '@ant-design/icons'
 import { Image, Upload } from 'antd'
 import type { GetProp, UploadFile, UploadProps } from 'antd'
@@ -28,7 +28,7 @@ export const UploadPhoto: React.FC = () => {
   const state = useSelector((state: IRootState) => state.outsourcing);
   const [previewOpen, setPreviewOpen] = useState(false);
   const [previewImage, setPreviewImage] = useState(state.employeePhoto);
-  const [fileList, setFileList] = useState<UploadFile[]>(
+    const [fileList, setFileList] = useState<UploadFile[]>(
     state.employeePhoto ? [
     {
       uid: '-1',
@@ -38,6 +38,11 @@ export const UploadPhoto: React.FC = () => {
     }
   ]: []
   );
+
+  useEffect(() => {
+    if (!state.employeePhoto) setFileList([])
+  },
+  [state])
 
   const handlePreview = async (file: UploadFile) => {
     if (!file.url && !file.preview && file.originFileObj) {
@@ -83,9 +88,9 @@ export const UploadPhoto: React.FC = () => {
         onChange={handleChange}
         maxCount={1}
         multiple={false}
-        accept='.png,.jpg,.jpeg;'
+        accept='.png,.jpg,.jpeg'
       >
-        {fileList.length >0 ? null : uploadButton}
+        {fileList.length > 0 ? null : uploadButton}
       </Upload>
 
       <Image

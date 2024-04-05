@@ -86,7 +86,7 @@ export const OutsourcingAttachmentsContainer: React.FC = () => {
       deleteFile={deleteFile}
       response={response}
       loading={loading}
-      accept={['.jpg', '.jpeg']}
+      accept={['.png', '.jpg', '.jpeg']}
     />
   );
 };

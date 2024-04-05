@@ -64,6 +64,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
         return getTableApplicationsContent(response);
       },
     }),
+
     addOtsourcingApplicationRow: builder.mutation<
       IOutsourcingApplicationsResponse,
       IOutsourcingApplicationAddRowRequest
@@ -81,6 +82,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
           },
         };
       },
+
       transformResponse: (response: IOutsourcingApplicationsApiResponse) => {
         return getTableApplicationsContent(response);
       },
@@ -98,6 +100,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
         } catch {}
       },
     }),
+
     addOtsourcingApplicationDay: builder.mutation<
       IOutsourcingApplicationsResponse,
       IOutsourcingApplicationAddDayRequest
@@ -116,6 +119,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
           },
         };
       },
+
       transformResponse: (response: IOutsourcingApplicationsApiResponse) => {
         return getTableApplicationsContent(response);
       },
@@ -133,6 +137,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
         } catch {}
       },
     }),
+    
     getOtsourcingApplicationDayEmployees: builder.query<
       IOutsourcingApplicationDayEmployeesResponse,
       IOutsourcingApplicationDayEmployeesRequest
@@ -155,6 +160,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
         };
       },
     }),
+
     getOtsourcingEmployees: builder.query<
       IOutsourcingEmployeesResponse,
       IOutsourcingEmployeesRequest
@@ -165,6 +171,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
         return getTableEmployeesContent(response);
       },
     }),
+
     addOtsourcingEmployee: builder.mutation<
       IOutsourcingEmployeesResponse,
       IOutsourcingEmployeeAddRequest
@@ -188,6 +195,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
           },
         };
       },
+
       transformResponse: (response: IOutsourcingEmployeesApiResponse) => {
         return getTableEmployeesContent(response);
       },
@@ -203,6 +211,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
         } catch {}
       },
     }),
+
     postFileEmployees: builder.mutation<
       IOutsourcingEmployeesResponse,
       IExcelUploadOutsourcingEmployeesRequest
@@ -229,6 +238,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
         } catch {}
       },
     }),
+    
     deleteOtsourcingEmployee: builder.mutation<
       ICommonResponse,
       IOutsourcingEmployeeDeleteRequest
@@ -261,6 +271,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
         } catch {}
       },
     }),
+
     getOtsourcingPretensions: builder.query<
       IOutsourcingPretensionsResponse,
       IOutsourcingPretensionsRequest
@@ -280,6 +291,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
         return getPretensionInfoContent(response);
       },
     }),
+
     addOtsourcingPretension: builder.mutation<
       IOutsourcingPretensionsResponse,
       IOutsourcingPretensionAddRequest
@@ -291,6 +303,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
           body: body.data,
         };
       },
+
       transformResponse: (response: IOutsourcingPretensionsTableApi) => {
         return getTablePretensionsContent(response);
       },
@@ -308,6 +321,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
         } catch {}
       },
     }),
+
     getSelectionEmployees: builder.query<
       IOutsourcingSelectionEmployeesResponse,
       IOutsourcingSelectionEmployeesRequest
@@ -318,10 +332,12 @@ export const outsourcingApi = apiSlice.injectEndpoints({
         return getTableSelectionEmployeesContent(response);
       },
     }),
+
     getAttachments: builder.query<IAttachmentsResponse, string>({
       query: (applicationId) =>
         `/outsourcing/pretension/${applicationId}/attachments`,
     }),
+
     delAttachment: builder.mutation<IIdResponse, IAttachmentDeleteRequest>({
       query: (params) => {
         return {
@@ -351,6 +367,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
         } catch {}
       },
     }),
+
     postAttachment: builder.mutation<
       IAttachmentsResponse,
       IAttachmentPostRequest
@@ -367,6 +384,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
           },
         };
       },
+
       async onQueryStarted(params, { dispatch, queryFulfilled }) {
         // `updateQueryData` requires the endpoint name and cache key arguments,
         // so it knows which piece of cache state to update

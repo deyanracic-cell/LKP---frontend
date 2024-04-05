@@ -106,6 +106,7 @@ export interface IOutsourcingEmployeesTableRow {
   city: string;
   cityGuid: string;
   date: string;
+  status: IValue
 }
 
 export interface IOutsourcingEmployeesResponse extends ICommonResponse {
