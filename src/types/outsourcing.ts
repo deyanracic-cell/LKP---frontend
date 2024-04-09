@@ -165,7 +165,12 @@ export interface IOutsourcingApplicationDayAddComponentProps {
   listEmployees: IOutsourcingEmployeesTableRow[]
   addDayRecord: {record: IOutsourcingApplicationsTableRow, data: IOutsourcingApplications}
   tableEmployees: IOutsourcingAddDayEmployeeTableRow[]
-  changeTableEmployee: (index: number, employeeGuid:string | undefined, startTime: string, endTime: string) => void
+  changeTableEmployee: (
+    index: number,
+     employeeGuid:string | undefined,
+     startTime: string,
+     endTime: string,
+     guidStringTask: string) => void
   breakTimePeriodClick: () => void
 }
 

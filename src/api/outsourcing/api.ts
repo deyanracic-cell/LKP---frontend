@@ -155,6 +155,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                 employeeGuid: d.employee.id,
                 timeStart: d.timeStart,
                 timeEnd: d.timeEnd,
+                guidStringTask: d.guidStringTask
               } as IOutsourcingAddDayEmployeeTableRow)
           ),
         };

@@ -119,6 +119,7 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
             key: 0,
             timeStart: props.addDayRecord.data.timeStart,
             timeEnd: props.addDayRecord.data.timeEnd,
+            guidStringTask: props.addDayRecord.data.guidStringTask,
           },
         ]);
       }
@@ -137,7 +138,8 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
       index: number,
       employeeGuid: string | undefined,
       startTime: string,
-      endTime: string
+      endTime: string,
+      guidStringTask: string
     ) => {
       const newData = [...tableEmployees];
       newData[index] = {
@@ -145,6 +147,7 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
         employeeGuid: employeeGuid,
         timeStart: startTime,
         timeEnd: endTime,
+        guidStringTask: guidStringTask
       };
 
       const newHours = newData.reduce(
@@ -242,6 +245,7 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
             employeeGuid: oldData ? oldData.employeeGuid : "",
             timeStart: momentStart.format("HH:mm"),
             timeEnd: newTimeEnd.format("HH:mm"),
+            guidStringTask: oldData ? oldData.guidStringTask: "",
           });
         } else {
           newData.unshift({
@@ -250,6 +254,7 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
             employeeGuid: oldData ? oldData.employeeGuid : "",
             timeStart: newTimeStart.format("HH:mm"),
             timeEnd: newTimeEnd.format("HH:mm"),
+            guidStringTask: oldData ? oldData.guidStringTask: "",
           });
         }
         momentEnd = newTimeStart; //для dayjs

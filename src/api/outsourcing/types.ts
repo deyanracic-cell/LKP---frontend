@@ -81,6 +81,7 @@ export interface IOutsourcingApplications {
   countFact: number;
   countPlan: number;
   guidTask: string;
+  guidStringTask: string;
 }
 
 export interface IOutsourcingApplicationsTableContentApi {
@@ -300,11 +301,17 @@ export interface IOutsourcingAddDayEmployeeTableRow {
   employeeGuid?: string;
   timeStart: string;
   timeEnd: string;
+  guidStringTask: string;
 }
 
 export interface IOutsourcingApplicationDayEmployeesApi
   extends ICommonResponse {
-  data: { employee: IValue; timeStart: string; timeEnd: string }[];
+  data: {
+     employee: IValue;
+     timeStart: string;
+     timeEnd: string;
+     guidStringTask: string
+    }[];
 }
 
 export interface IOutsourcingApplicationDayEmployeesRequest {

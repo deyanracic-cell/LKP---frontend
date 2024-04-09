@@ -55,7 +55,8 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                     index,
                     employeeGuid,
                     record.timeStart,
-                    record.timeEnd
+                    record.timeEnd,
+                    record.guidStringTask
                   )
                 }
                 filterOption={(input, option) =>
@@ -91,7 +92,8 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                   index,
                   record.employeeGuid,
                   formatString[0],
-                  formatString[1]
+                  formatString[1],
+                  record.guidStringTask
                 )
               }
               format={"HH:mm"}
@@ -234,6 +236,7 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
             <Button 
               className="red"
               key={"close"}
+              disabled={props.loading}
               size='middle'
               onClick={props.close}>
                 <Space>
@@ -244,7 +247,6 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
 
               <Button
                 className="primary"
-                disabled={props.loading}
                 key={"save"}
                 size='middle'
                 htmlType="submit"
