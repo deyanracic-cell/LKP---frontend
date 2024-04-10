@@ -36,6 +36,18 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
     0
   )}
 
+  const getHoursFact = (tableEmployees: IOutsourcingAddDayEmployeeTableRow[]) => {
+  return tableEmployees.reduce(
+    (count, v) =>
+      (v.employeeGuid && v.timeEnd && v.timeStart
+        ? dayjs(v.timeEnd, "HH:mm").diff(
+            dayjs(v.timeStart, "HH:mm"),
+            "hours"
+          )
+        : 0) + count,
+    0
+  )}
+
   const {
     data: listSelectEmployees,
     // refetch: refreshTableEmployees,
@@ -57,20 +69,21 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
       store: props.addDayRecord.record?.shopId,
       direction: props.addDayRecord.record?.directionId,
       typeWork: props.addDayRecord.record?.typeWorkId,
-      date: props.addDayRecord.data?.date
+        date: props.addDayRecord.data?.date
         ? dayjs(props.addDayRecord.data?.date).format()
         : "",
       guidTask: props.addDayRecord.data?.guidTask,
     },
     {
       skip: !props.visible && !props.addDayRecord.data,
-      refetchOnMountOrArgChange: true,
+      refetchOnMountOrArgChange: true
     }
   );
 
   const [tableEmployees, setTableEmployees] = useState(
     [] as IOutsourcingAddDayEmployeeTableRow[]
   );
+
   const [visibleBreakTimePeriod, setVisibleBreakTimePeriod] = useState(false);
   const [loadingBreakTimePeriod, setLoadingBreakTimePeriod] = useState(false);
 
@@ -88,7 +101,8 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
         typeWork: props.addDayRecord.record.typeWork,
         comment: props.addDayRecord.data.comment,
         // hoursPlan: props.addDayRecord.data.countPlan,
-        hoursFact: props.addDayRecord.data.countFact,
+        // hoursPlan: getHoursPlan(props.addDayRecord.data),
+        // hoursFact: props.addDayRecord.data.countFact,
         period: {
           date: dayjs(props.addDayRecord.data.date),
           time: [
@@ -105,7 +119,8 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
     if (!loadingApplicationEmployees && dataApplicationEmployees) {
       
       form.setFieldValue("hoursPlan", getHoursPlan(dataApplicationEmployees.data));
-      
+      form.setFieldValue("hoursFact", getHoursFact(dataApplicationEmployees.data));
+
       if (dataApplicationEmployees.data.length) {
         setTableEmployees(dataApplicationEmployees.data);
         form.setFieldsValue({
@@ -125,7 +140,7 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dataApplicationEmployees]);
+  }, [dataApplicationEmployees, props.visible]);
 
   const close = useCallback(() => {
     form.resetFields();
@@ -149,19 +164,8 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
         timeEnd: endTime,
         guidStringTask: guidStringTask
       };
-
-      const newHours = newData.reduce(
-        (count, v) =>
-          (v.employeeGuid && v.timeEnd && v.timeStart
-            ? dayjs(v.timeEnd, "HH:mm").diff(
-                dayjs(v.timeStart, "HH:mm"),
-                "hours"
-              )
-            : 0) + count,
-        0
-      );
       setTableEmployees(newData);
-      form.setFieldValue("hoursFact", newHours);
+      form.setFieldValue("hoursFact", getHoursFact(newData));
     },
     [form, tableEmployees]
   );
@@ -196,8 +200,8 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
         employees: tableEmployees,
       };
       try {
-        await applicationDayAddPerformFetch(requestData).unwrap();
-        openNotification("success", "Готово", "Заявка добавлена");
+        const res = await applicationDayAddPerformFetch(requestData).unwrap();
+        openNotification("success", "Готово", "Сотрудники успешно добавлены в заявку");
         close();
       } catch {}
     });

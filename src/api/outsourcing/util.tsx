@@ -336,22 +336,32 @@ export const updateApplications = async (
           draft.data.direction = [
             ...new Set([...draft.data.direction, ...response.data.direction]),
           ];
-          const index = draft.data.tableContent.findIndex(
-            (s) => s.key === response.data.tableContent[0].key
-          );
-          let scrollElement, top;
-          if (index > -1) {
-            draft.data.tableContent[index] = response.data.tableContent[0];
+
+          let scrollElement, top, elementKey;
+
+          response.data.tableContent.forEach((element: IOutsourcingApplicationsTableRow) => {
+            const index = draft.data.tableContent.findIndex(
+              (s) => s.key === element.key
+            );
+            
+            if (index > -1) {
+              draft.data.tableContent[index] = element;
+              elementKey = element.key
+            } else {
+              draft.data.tableContent = draft.data.tableContent.concat(
+                response.data.tableContent
+              );
+            }
+          });
+          
+          if (elementKey) {
             scrollElement = document
               .getElementById("pretensions-table")
               ?.querySelectorAll(
-                "[data-row-key='" + response.data.tableContent[0].key + "']"
+                "[data-row-key='" + elementKey + "']"
               )[0];
             top = 0.5;
           } else {
-            draft.data.tableContent = draft.data.tableContent.concat(
-              response.data.tableContent
-            );
             scrollElement = document.getElementById("outsourcing-table");
             top = 1;
           }
