@@ -36,10 +36,10 @@
 
 .ant-layout-header.header .call-centre-phone {
     width: 200px;
-    font-family: var(--BASE_FONT);
     font-style: normal;
     font-weight: bold;
     font-size: 16px;
     line-height: 20px;
     text-align: right;
+    color: var(--BASE_FONT);
 }
