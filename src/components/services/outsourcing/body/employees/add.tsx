@@ -57,16 +57,16 @@ export const OutsourcingEmployeeAddComponent: React.FC<
           </Form.Item>
 
           <Form.Item
-            name="firstname"
-            label="Имя"
+            name="surname"
+            label="Фамилия"
             rules={[{ required: true, message: "" }]}
           >
             <Input />
           </Form.Item>
 
           <Form.Item
-            name="surname"
-            label="Фамилия"
+            name="firstname"
+            label="Имя"
             rules={[{ required: true, message: "" }]}
           >
             <Input />
