@@ -109,11 +109,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
 
   const YesNoValues = [
     {
-      value: true,
+      value: 1,
       label: "Да",
     },
     {
-      value: false,
+      value: 0,
       label: "Нет",
     },
   ];
@@ -548,7 +548,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
               options={YesNoValues}
             />
             <ProFormDependency name={["nds"]}>
-              {({ nds }) => {
+              {( {nds} ) => {
+                console.log('!!!!!!!!!!!!!!!', nds, Boolean(nds))
                 return (
                   <ProFormSelect
                     label="Система налогообложения"
@@ -556,7 +557,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     colProps={{ md: 12, xl: 8 }}
                     rules={[{ required: requiredUser }]}
                     options={taxSystemsResponse?.data.filter(
-                      (t) => t.payerVAT === nds
+                      (t) => t.payerVAT === Boolean(nds)
                     )}
                   />
                 );
@@ -1186,11 +1187,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                   rules={[{ required: requiredUser }]}
                   options={[
                     {
-                      value: true,
+                      value: 1,
                       label: "Подтверждаю",
                     },
                     {
-                      value: false,
+                      value: 0,
                       label: "Отказаться",
                     },
                   ]}
