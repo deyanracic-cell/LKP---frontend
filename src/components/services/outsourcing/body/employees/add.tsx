@@ -103,7 +103,7 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                 validateDebounce={1000}
                 rules={[
                   { required: true, message: "Пожалуйста, введите серию паспорта" },
-                  { pattern: new RegExp("^\\d{4}$"), message: "Серия должна состоять из 4 цифр" }
+                  // { pattern: new RegExp("^\\d{4}$"), message: "Серия должна состоять из 4 цифр" }
                 ]}
               >
                 <Input placeholder='серия'/>
@@ -117,8 +117,8 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                 validateDebounce={1000}
                 rules={[
                   { required: true, message: "Пожалуйста, введите номер паспорта" },
-                  { pattern: new RegExp("^\\d{6}$"), 
-                  message: "Номер должен состоять из 6 цифр" }
+                  // { pattern: new RegExp("^\\d{6}$"), 
+                  // message: "Номер должен состоять из 6 цифр" }
                 ]}
               >
                 <Input placeholder='номер'/>
