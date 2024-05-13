@@ -833,14 +833,14 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                           label="Серия"
                           name={"alcoLicensingSeries"}
                           colProps={{ md: 12, xl: 8 }}
-                          rules={[{ required: requiredUser, max: 8 }]}
+                          // rules={[{ required: requiredUser, max: 8 }]}
                         />
 
                         <ProFormText
                           label="Номер"
                           name={"alcoLicensingNumber"}
                           colProps={{ md: 12, xl: 8 }}
-                          rules={[{ required: requiredUser, max: 12 }]}
+                          // rules={[{ required: requiredUser, max: 12 }]}
                         />
                       </ProFormGroup>
 
