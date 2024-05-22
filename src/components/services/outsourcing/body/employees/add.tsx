@@ -128,7 +128,7 @@ export const OutsourcingEmployeeAddComponent: React.FC<
 
           <Form.Item
             name="address"
-            label="Адрес"
+            label="Адрес регистрации"
             rules={[{ required: true, message: "" }]}
           >
             <Input 
@@ -139,7 +139,7 @@ export const OutsourcingEmployeeAddComponent: React.FC<
 
           <Form.Item
             name="city"
-            label="Город"
+            label="Город работы"
             rules={[{ required: true, message: "" }]}
           >
             <Select

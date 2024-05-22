@@ -6,7 +6,6 @@ import { Layout, Row, Col } from 'antd'
 import { MARGIN_MAIN } from 'const/constants'
 import Link from 'antd/es/typography/Link'
 import './styles.css'
-import Link from 'antd/es/typography/Link'
 
 const { Header } = Layout
 
