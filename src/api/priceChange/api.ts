@@ -1,4 +1,4 @@
-import { IExcelResponse, IIdResponse } from "api/types";
+import { IAttachmentsResponse, IExcelResponse, IIdResponse } from "api/types";
 import { DateFormat, IValue, StatusApplication } from "types";
 import {
   IApplicationsApi,
@@ -7,7 +7,6 @@ import {
   IWaresGroupsRequest,
   IWaresGroupsApi,
   IWaresGroupsResponse,
-  IAttachmentsResponse,
   IApplicationsDeleteRequest,
   IApplicationsPostRequest,
   IDirectionsResponse,

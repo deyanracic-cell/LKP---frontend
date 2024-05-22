@@ -28,7 +28,7 @@ function* ShowRegisterData(action: InvoicesActionsType) {
   }
 }
 
-export default function* watchScheduleDelivery() {
+export default function* watchInvoices() {
   yield takeLatest(USER_ACTIONS.SET_CURRENT_SUPPLIER, SetReload);
   yield takeLatest(INVOICES_ACTIONS.SHOW_REGISTER_DATA, ShowRegisterData);
 }

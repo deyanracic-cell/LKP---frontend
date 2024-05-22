@@ -1,4 +1,4 @@
-import { IValue } from "types";
+import { IValue, IValueLabel } from "types";
 
 export interface ICommonResponse {
   resultCode: number;
@@ -15,4 +15,13 @@ export interface IExcelResponse extends ICommonResponse {
 export interface IIdResponse extends ICommonResponse {
   data: {id:string};
 }
+export interface IAttachmentsData {
+  id: string;
+  name: string;
+  date: string;
+  author: string;
+}
 
+export interface IAttachmentsResponse extends ICommonResponse {
+  data: IAttachmentsData[];
+}

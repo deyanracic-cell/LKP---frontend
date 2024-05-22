@@ -10,6 +10,7 @@ import { ScheduleApplicationsInfoContainer } from 'containers/services/scheduleD
 import { RegisterInfoContainer } from 'containers/services/invoice/registerInfo'
 import { Services } from 'base/router'
 import { ContainerHasAccess } from 'containers/main/hasAccess'
+import { OutsourcingInfoContainer } from 'containers/services/outsourcing/outsourcingInfo'
 
 const MainPage=()=> {
     return (
@@ -48,6 +49,12 @@ const MainPage=()=> {
                     <ContainerHasAccess
                         service={Services.invoice}
                         component={RegisterInfoContainer}
+                    />
+                </Col>
+                <Col flex={'auto'}>
+                    <ContainerHasAccess
+                        service={Services.outsourcing}
+                        component={OutsourcingInfoContainer}
                     />
                 </Col>
                 <Col flex={19}></Col>

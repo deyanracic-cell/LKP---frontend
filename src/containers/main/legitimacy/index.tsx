@@ -11,12 +11,15 @@ export const LegitimacyContainer: React.FC = () => {
     const needChkLegitimacy = useSelector(
         (state: IRootState) => state.user.needChkLegitimacy
     )   
+    const currentSupplier = useSelector(
+        (state: IRootState) => state.user.currentSupplier
+    )   
 
     const setVisibleModal = useCallback((e: boolean) => {
         dispatch(appActions.modalLegitimacy(e))
     }, [dispatch])
     return (<Fragment>    
-                {needChkLegitimacy && (
+                {needChkLegitimacy && currentSupplier && (
                     <BannerLegitimacy setVisibleModal={setVisibleModal} />
                 )}
         </Fragment>

@@ -3,7 +3,9 @@
 .a-content {
     min-height: var(--LAYOUT_HEIGHT);
 }
-
+.ant-modal .ant-modal-header{
+    margin-bottom: 24px;
+}
 .llll {
     background: rgba(253, 253, 253, 0.685);
     border: 2px;

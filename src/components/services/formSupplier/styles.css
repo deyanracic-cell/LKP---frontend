@@ -1,0 +1,23 @@
+.form-supplier-content{
+    padding: var(--PADDING_MAIN);
+    height: var(--LAYOUT_HEIGHT);
+    overflow: auto;
+}
+
+.form-supplier-page-header{
+    padding:  0 !important;
+    height: var(--PAGE_HEAD_HEIGHT);
+    /* font-family: 'Roboto'; */
+}
+.form-supplier-content .ant-pro-steps-form-steps-container{
+    max-width: 100% !important;
+}
+
+.typical-conditions.ant-select-status-success:not(.ant-select-disabled):not(.ant-select-customize-input):not(.ant-pagination-size-changer)
+ .ant-select-selector, 
+ .typical-conditions .ant-input-number-status-success:not(.ant-input-number-disabled):not(.ant-input-number-borderless).ant-input-number{
+border-color: #52c41a;
+}
+.ant-form-item .ant-form-item-explain-success .typical-conditions{
+color: #52c41a;
+}

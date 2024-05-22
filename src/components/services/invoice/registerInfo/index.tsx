@@ -1,6 +1,5 @@
 import React from "react";
 import { Button, Card } from "antd";
-import "./styles.css";
 
 import { NavLink } from "react-router-dom";
 import { IRegisterInfoFormProps } from "types";
@@ -16,9 +15,9 @@ export const RegisterInfoForm: React.FC<IRegisterInfoFormProps> = (
       props.user.currentSupplier.id
     );
   return (
-    <Card size="small" type="inner" loading={loading} className="register-info">
+    <Card size="small" type="inner" loading={loading} className="vidget-statistic-info">
       <div className="div-heading">
-        <div className="div-heading-name">{`ДИСПЕТЧЕР ДОКУМЕНТОВ`}</div>
+        <div className="div-heading-name">{authServices.get(Services.invoice).title.toUpperCase()}</div>
         <p>Реестры СФ</p>
       </div>
       <table cellPadding={5} width={"100%"}>

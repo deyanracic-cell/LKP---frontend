@@ -16,7 +16,7 @@ export const ServicesList: React.FC<Props> = (props) => {
       <div className="service-heading-name">
         <p>СЕРВИСЫ</p>
       </div>
-      <Row align="middle" gutter={[0, 16]}>
+      <Row align="middle" gutter={[16, 16]}>
         {authServices.has(Services.supplierUndersupply) ? (
           <Col span={9}>
             <Row align="middle" gutter={8} wrap={false}>
@@ -102,6 +102,27 @@ export const ServicesList: React.FC<Props> = (props) => {
                   to={authServices.get(Services.priceChange).path}
                 >
                   {authServices.get(Services.priceChange).title}
+                </NavLink>
+              </Col>
+            </Row>
+          </Col>
+        ) : (
+          ""
+        )}
+        {authServices.has(Services.outsourcing) ? (
+          <Col span={7}>
+            <Row align="middle" gutter={8} wrap={false}>
+              <Col>
+                <NavLink to={authServices.get(Services.outsourcing).path}>
+                  {React.createElement(authServices.get(Services.outsourcing).icon)}
+                </NavLink>
+              </Col>
+              <Col>
+                <NavLink
+                  className="nav-link"
+                  to={authServices.get(Services.outsourcing).path}
+                >
+                  {authServices.get(Services.outsourcing).title}
                 </NavLink>
               </Col>
             </Row>

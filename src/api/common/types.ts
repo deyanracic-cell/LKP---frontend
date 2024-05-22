@@ -1,4 +1,5 @@
 import { ICommonResponse } from "api/types";
+import { IValueLabel } from "types";
 
 export interface IBanner {
   background: string
@@ -16,4 +17,21 @@ export interface IDocument {
 
 export interface IDocumentResponse extends ICommonResponse {
   data: IDocument;
+}
+export interface IWaresGroupsComm {
+  groupId: string
+  groupName: string
+  paymentDeferment: number
+  groupCode: string
+  waresType: string
+  groupTypeId: string
+  groupTypeName: string
+  mercury: boolean
+  segments: string[]
+}
+export interface IWaresGroupsCommResponse {
+  waresType: IValueLabel[] 
+  data: IWaresGroupsComm[]
+  // group: IValueLabel[] 
+
 }

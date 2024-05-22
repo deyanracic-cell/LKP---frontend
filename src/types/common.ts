@@ -2,8 +2,8 @@ import { Dayjs } from 'dayjs'
 
 export enum DateFormat {
     toStringDD= "DD-MM-YYYY",
-    toStringYYY= "YYYY-MM-DD",
     toStringDDDot= "DD.MM.YYYY",
+    toStringYYY= "YYYY-MM-DD"
 }
 export interface IAvailableStores extends IValue {
     city: IValue
@@ -22,6 +22,7 @@ export interface ICommon {
     availableWaresGroups: IOptions[]
     availableTempModes: IOptions[]
     instruction: IInstruction
+    loadingAvailableStores: boolean
 }
 
 export interface IOptions {
@@ -79,4 +80,23 @@ export interface IInstruction {
     penaltyregistry: string | null
     undersupplyReport: string | null
     priceChange: string | null
+    outsourcing: string | null
 }
+
+
+export interface IValueLabel {
+    value: any;
+    label: any;
+  }
+
+  export type UploadCustomRequestType = {
+    onProgress: (event: { percent: number }) => void;
+    onError: (event: Error, body?: Object) => void;
+    onSuccess: (body: Object) => void;
+    data: object;
+    filename: string;
+    file: any;
+    withCredentials: boolean;
+    action: string;
+    headers: object;
+  };

@@ -16,18 +16,23 @@ import {
 } from "modules/local_storage/token";
 import { IToken } from "types";
 
-const baseQueryWithoutAuth = fetchBaseQuery({
+export const baseQueryWithoutAuth = fetchBaseQuery({
   baseUrl: `${BASE_URL}`,
 });
 
 export const baseQuery = fetchBaseQuery({
   baseUrl: `${BASE_URL}${API_VERSION}`,
-  prepareHeaders: (headers, { getState }) => {
-    // const t = (getState() as IRootState)
-    // const token = (getState() as IRootState).auth.accessToken;
+  prepareHeaders: (headers, { getState, endpoint  }) => {
     const token = lsAccessToken();
-    headers.set("Content-Type", "application/json");
+
+    const UPLOAD_ENDPOINTS = ['postFile'];
+
+    if (!UPLOAD_ENDPOINTS.includes(endpoint)) {
+      headers.set('content-type', 'application/json');
+    }
+    // headers.set("Content-Type", "application/json");
     headers.set("Allowed-Origins", "*");
+    headers.set("Access-Control-Allow-Origin", "*");
     if (token) {
       headers.set("authorization", `JWT ${token}`);
     }
@@ -74,5 +79,12 @@ export const baseQueryWithReauth: BaseQueryFn<
       result = await baseQuery(args, api, extraOptions);
     }
   }
+  //@ts-ignore
+  else if(result.data && 'resultCode' in  result.data &&  result.data['resultCode'] ===1){
+    //чтобы запросы, которые с ошибкой нашей, отваливались в ошибку
+    //@ts-ignore
+    result.error={status: 'FETCH_ERROR', data: result.data}
+  }
+
   return result;
 };

@@ -116,7 +116,8 @@ export const ModalInfoApplicationComponent: React.FC<
       width="calc(90vw)"
       centered
       keyboard={false}
-      bodyStyle={{ overflowY: "auto" }}
+      // bodyStyle={{ overflowY: "auto" }}
+      styles={{body: { overflowY: "auto" }}}
       maskClosable={false}
       getContainer={false}
       title={

@@ -6,6 +6,8 @@ export const AVAILABLE_STORES = `${API_VERSION}/comm/available_stores`
 export const AVAILABLE_WARES_GROUPS = `${API_VERSION}/comm/available_wares_groups`
 export const AVAILABLE_PRODUCERS = `${API_VERSION}/comm/available_producers`
 export const AVAILABLE_TEMP_MODES = `${API_VERSION}/comm/available_temp_modes`
+export const SET_CURRENT_SUPPLIER = `${API_VERSION}/comm/user/set_current_supplier`
+
 
 export const COMMON_ENDPOINTS = {
     [COMMON_STORES]: {
@@ -37,5 +39,10 @@ export const COMMON_ENDPOINTS = {
         uri: AVAILABLE_TEMP_MODES,
         method: 'GET',
         parameters: ['supplierCode'],
+    },
+    [SET_CURRENT_SUPPLIER]: {
+        uri: SET_CURRENT_SUPPLIER,
+        method: 'POST',
+        parameters: [],
     },
 }

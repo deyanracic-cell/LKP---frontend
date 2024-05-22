@@ -8,5 +8,5 @@ export const ServicesListContainer: React.FC = () => {
     const user = useSelector(
         (state: IRootState) => state.user
     )
-    return <Fragment>{user.currentSupplier.value && <ServicesList user = {user} />}</Fragment>
+    return <Fragment>{user.currentSupplier?.value && <ServicesList user = {user} />}</Fragment>
 }

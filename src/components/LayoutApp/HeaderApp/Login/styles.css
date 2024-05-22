@@ -1,7 +1,7 @@
 
 
 .siderHeader{
-    background: white;
+    /* background: white; */
     height: var(--HEAD_HEIGHT);
 }
 
@@ -106,7 +106,7 @@
 
 .ant-btn.collapsed-btn {
     transform: scale(1, 1);
-    background-color: var(--LAYOUT_COLOR);
+    /* background-color: var(--LAYOUT_COLOR); */
     right: 3px;
     border: 0;
     box-shadow: none;

@@ -46,17 +46,17 @@ export const downloadFile = (
   const blob = base64ToBlob(data, contentType);
   const blobUrl = URL.createObjectURL(blob);
   // const link: any = document.getElementById(hrefDownload);
-  const link: any = document.createElement('a');
+  const link: any = document.createElement("a");
   if (link === null) return;
   link.href = blobUrl;
   link.download = linkDownload;
-  document.body.appendChild(link)
+  document.body.appendChild(link);
   link.click();
   URL.revokeObjectURL(blobUrl);
   if (funcAfter) {
     funcAfter();
   }
-  link.parentNode.removeChild(link)
+  link.parentNode.removeChild(link);
 };
 
 export const downloadBlobFile = (
@@ -66,17 +66,17 @@ export const downloadBlobFile = (
   funcAfter?: () => void
 ) => {
   const blobUrl = URL.createObjectURL(blob);
-  const link: any = document.createElement('a');
+  const link: any = document.createElement("a");
   if (link === null) return;
   link.href = blobUrl;
   link.download = linkDownload;
-  document.body.appendChild(link)
+  document.body.appendChild(link);
   link.click();
   URL.revokeObjectURL(blobUrl);
   if (funcAfter) {
     funcAfter();
   }
-  link.parentNode.removeChild(link)
+  link.parentNode.removeChild(link);
 };
 
 export const downloadExcel = (
@@ -84,25 +84,32 @@ export const downloadExcel = (
   linkDownload: string,
   funcAfter?: () => void
 ) => {
-  if(!data){
-    openNotification('error', 'Ошибка', 'По установленным фильтрам данных для сохранения не обнаружено');
+  if (!data) {
+    openNotification(
+      "error",
+      "Ошибка",
+      "По установленным фильтрам данных для сохранения не обнаружено"
+    );
     if (funcAfter) {
       funcAfter();
     }
-    return
+    return;
   }
   downloadFile(data, excelMimeTypes[1], linkDownload, funcAfter);
 };
 
 export const beforeUploadExcel = (file: any) => {
-  const isExcel = excelMimeTypes.find((item: string) => item === file.type);
-  if (isExcel === undefined) {
+  beforeUploadFile(file, excelMimeTypes);
+};
+
+export const beforeUploadFile = (file: any, types: string[] | undefined) => {
+  const isRightType = types ? types.find((item: string) => item === file.type) : true;
+  if (isRightType === undefined) {
     openNotification("error", "Ошибка", "Указан некорректный формат файла.");
   }
-  return isExcel;
+  return isRightType;
 };
 
 export const onChangeUpload = (info: any) => {
   info.fileList.length = 0;
 };
-

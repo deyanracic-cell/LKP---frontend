@@ -1,6 +1,5 @@
 import React from "react";
 import { Button, Card } from "antd";
-import "./styles.css";
 import { IApplicationsInfoFormProps } from "types";
 import { NavLink } from "react-router-dom";
 import { authorizedServices, Services } from "base/router";
@@ -19,10 +18,10 @@ export const ApplicationsInfoForm: React.FC<IApplicationsInfoFormProps> = (
       size="small"
       type="inner"
       loading={loading}
-      className="schedule-applications-info"
+      className="vidget-statistic-info"
     >
       <div className="div-heading">
-        <div className="div-heading-name">{`ГРАФИК ПОСТАВКИ`}</div>
+        <div className="div-heading-name">{authServices.get(Services.scheduleDelivery).title.toUpperCase()}</div>
         <p>{`Заявки на изменение условий`}</p>
       </div>
       <table cellPadding={5} width={"100%"}>

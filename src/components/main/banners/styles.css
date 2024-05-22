@@ -4,7 +4,7 @@
     height: 300px;
     min-width: 700px;
     /* max-width: 760px; */
-    background: var(--LAYOUT_COLOR);
+    /* background: var(--LAYOUT_COLOR); */
     box-shadow: var(--BORDER_SHADOW);
     margin-right: 25px;
 }
