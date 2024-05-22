@@ -31,17 +31,17 @@ export enum Services {
 
 export const authorizedServices = (roles: string[]) => {
   var arr = new Map();
-  if (roles.length) {
-    arr.set(Services.form, {
-      exact: true,
-      path: "/services/form",
-      component: FormPage,
-      title: "Анкета",
-      icon: UndersupplyIcon,
-      icon_mini: UndersupplyIconMini,
-      itAntIcon: false,
-    });
-  }
+  // if (roles.length) {
+  //   arr.set(Services.form, {
+  //     exact: true,
+  //     path: "/services/form",
+  //     component: FormPage,
+  //     title: "Анкета",
+  //     icon: UndersupplyIcon,
+  //     icon_mini: UndersupplyIconMini,
+  //     itAntIcon: false,
+  //   });
+  // }
   if (roles.indexOf("supplier-undersupply") > -1) {
     arr.set(Services.supplierUndersupply, {
       exact: true,
