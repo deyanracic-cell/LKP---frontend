@@ -104,6 +104,7 @@ export interface IOutsourcingEmployeesTableRow {
   address: string;
   fileData: string;      
   birthdate: string;
+  phone: string;
   city: string;
   cityGuid: string;
   date: string;
@@ -132,6 +133,7 @@ export interface IOutsourcingEmployeeAddRequest
   passportSeries: string;
   passportNumber: string;
   address: string;
+  phone: string;
   fileData: string;      
   birthdate: string;
   date: string;

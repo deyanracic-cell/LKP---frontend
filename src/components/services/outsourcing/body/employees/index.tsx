@@ -56,6 +56,13 @@ export const OutsourcingEmployeesComponent: React.FC<
         ...getColumnSearchProps("passport", "по паспорту"),
       },
       {
+        title: "Телефон",
+        dataIndex: "phone",
+        align: "left",
+        fixed: "left",
+        ...getColumnSearchProps("phone", "по телефону"),
+      },
+      {
         title: "Работает с",
         dataIndex: "date",
         align: "left",

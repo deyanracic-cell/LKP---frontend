@@ -14,8 +14,10 @@ import { IOutsourcingEmployeeAddComponentProps } from "types";
 import locale from "antd/es/date-picker/locale/ru_RU";
 import { ReactComponent as ButtonOkWhiteIcon } from "icons/button_ok_white.svg";
 import { ReactComponent as ButtonCancelWhiteIcon } from "icons/button_cancel_white.svg";
+import { PhoneOutlined } from '@ant-design/icons'
 import dayjs, { Dayjs } from "dayjs";
 import { UploadPhoto } from './photo'
+import { MaskedInput } from 'antd-mask-input'
 
 const { Option } = Select;
 const minAgeDate = dayjs().add(-14, 'year')
@@ -52,8 +54,10 @@ export const OutsourcingEmployeeAddComponent: React.FC<
       >
         <Spin spinning={props.loading} delay={300}>
 
-          <Form.Item >
+          <Form.Item 
+          >
             <UploadPhoto />
+            
           </Form.Item>
 
           <Form.Item
@@ -125,6 +129,25 @@ export const OutsourcingEmployeeAddComponent: React.FC<
               </Form.Item>
             </Col>
           </Row>
+
+          <Form.Item
+              name="phone"
+              label="Номер телефона"
+              rules={[
+                  {
+                      required: true,
+                      message: 'Пожалуйста, введите телефон!',
+                      pattern: new RegExp(
+                          '^\\+7 \\d{3} \\d{3} \\d{2} \\d{2}$'
+                      ),
+                  },
+              ]}
+          >
+              <MaskedInput
+                  mask={'+7 000 000 00 00'}
+                  prefix={<PhoneOutlined rev={undefined} />}
+              />
+          </Form.Item>
 
           <Form.Item
             name="address"

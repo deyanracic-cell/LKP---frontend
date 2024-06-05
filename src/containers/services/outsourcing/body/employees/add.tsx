@@ -32,6 +32,11 @@ export const OutsourcingEmployeeAddContainer: React.FC = () => {
   
   const applyParameters = useCallback(async () => {
     form.validateFields().then(async (formValues) => {
+      if (!stateOutsourcing.employeePhoto) {
+        openNotification("warning", "Добавление сотрудника", "Укажите, пожалуйста, фото");
+        return
+      }
+
       const requestData: IOutsourcingEmployeeAddRequest = {
         supplierCode: currentSupplier.id,
         stores:
@@ -45,6 +50,7 @@ export const OutsourcingEmployeeAddContainer: React.FC = () => {
         passportSeries: formValues.passportSeries,
         passportNumber: formValues.passportNumber,
         address: formValues.address,
+        phone: formValues.phone.replace(/[^\d]/g, ''),
         fileData: stateOutsourcing.employeePhoto,      
         birthdate: formValues.birthdate,
         cityGuid: formValues.city,

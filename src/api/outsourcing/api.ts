@@ -191,6 +191,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
             address: body.address,
             fileData: body.fileData,            
             birthdate: body.birthdate,
+            phone: body.phone,
             city: body.cityGuid,
             date: body.date,
           },

@@ -6,6 +6,7 @@ import { useAppDispatch } from 'redux/store'
 import { outsourcingActions } from 'redux/actions'
 import { useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
+import { BASE_URL } from 'modules/api'
 
 type FileType = Parameters<GetProp<UploadProps, 'beforeUpload'>>[0];
 
@@ -81,7 +82,7 @@ export const UploadPhoto: React.FC = () => {
   return (
     <>
       <Upload
-        action={'https://rn-lkp-fe01-test.samberi.com/api/v1.0/outsourcing/employee/upload'} //Немного липкого
+        action={`${BASE_URL}/api/v1.0/outsourcing/employee/upload`} //Немного липкого
         listType="picture-card"
         fileList={fileList}
         onPreview={handlePreview}
