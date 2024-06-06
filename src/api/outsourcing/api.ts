@@ -220,7 +220,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
     >({
       query: (body) => {
         return {
-          url: `/outsourcing/employees/excel/${body.supplierCode}`,
+          url: `/outsourcing/employees/excel/upload/${body.supplierCode}`,
           method: "POST",
           body: { data: body.data },
         };

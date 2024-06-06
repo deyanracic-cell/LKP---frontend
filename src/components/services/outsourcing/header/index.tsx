@@ -1,11 +1,11 @@
-import { Button, Space, Tooltip, Upload } from "antd";
+import { Button, Dropdown, MenuProps, Space, Tooltip, Upload } from "antd";
 import "./style.css";
 import { ReactComponent as FilterIcon } from "icons/filter.svg";
 import { ReactComponent as RefreshIcon } from "icons/refresh.svg";
 import { IPageHeaderOutsourcingComponentProps } from "types";
 import { ReactComponent as ExcelIcon } from "icons/excel.svg";
 import { ReactComponent as ManualIcon } from "icons/manual.svg";
-import { PlusCircleOutlined } from "@ant-design/icons";
+import { PlusCircleOutlined, DownloadOutlined, UploadOutlined } from "@ant-design/icons";
 import {
   excelMimeTypes,
   beforeUploadExcel,
@@ -16,6 +16,30 @@ import { PageHeader } from "@ant-design/pro-layout";
 export const PageHeaderOutsourcingForm: React.FC<
   IPageHeaderOutsourcingComponentProps
 > = (props) => {
+
+  const excelMenuItems: MenuProps["items"] = [
+    {
+      label: "Сохранить шаблон",
+      key: "excelDownload",
+      icon: <DownloadOutlined rev={undefined} />,
+    },
+    {
+      label: (
+        <Upload
+          accept={excelMimeTypes.toString()}
+          customRequest={props.uploadFileEmployees}
+          beforeUpload={beforeUploadExcel}
+          onChange={onChangeUpload}
+          showUploadList={false}
+        >
+          Загрузить сотрудников
+        </Upload>
+      ),
+      key: "excelUpload",
+      icon: <UploadOutlined rev={undefined} />,
+    },
+  ];
+
   return (
     <PageHeader
       className="outsourcing-page-header"
@@ -42,7 +66,6 @@ export const PageHeaderOutsourcingForm: React.FC<
               >
                 СОЗДАТЬ
               </Button>
-              {/*  В 1с не готов метод */}
               {/* <Upload
                 accept={excelMimeTypes.toString()}
                 customRequest={props.uploadFileEmployees}
@@ -58,6 +81,17 @@ export const PageHeaderOutsourcingForm: React.FC<
                   icon={<ExcelIcon />}
                 />
               </Upload> */}
+
+              <Tooltip title="Загрузка сотрудников из файла" key="excel">
+                <Dropdown menu={{ items: excelMenuItems }} trigger={["click"]}>
+                  <Button
+                    className="button-excel"
+                    icon={<ExcelIcon />}
+                    ghost={true}
+                    shape="circle"
+                  ></Button>
+                </Dropdown>
+              </Tooltip> 
             </>
           ) : (
             ""
