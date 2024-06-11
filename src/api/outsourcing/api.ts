@@ -166,8 +166,17 @@ export const outsourcingApi = apiSlice.injectEndpoints({
       IOutsourcingEmployeesResponse,
       IOutsourcingEmployeesRequest
     >({
-      query: (params) =>
-        `/outsourcing/employees/${params.supplierCode}/${params.stores}`,
+      query: (params) => {
+        console.log(params.stores)
+        return {
+          url: '/outsourcing/employees',
+          method: "GET",
+          params: {
+            supplierId: params.supplierCode,
+            ...(params.stores && params.stores !== 'None' && { stores: params.stores })
+          },
+        };
+      },
       transformResponse: (response: IOutsourcingEmployeesApiResponse) => {
         return getTableEmployeesContent(response);
       },
@@ -179,8 +188,11 @@ export const outsourcingApi = apiSlice.injectEndpoints({
     >({
       query: (body) => {
         return {
-          url: `/outsourcing/employees/${body.supplierCode}`,
+          url: '/outsourcing/employees',
           method: "POST",
+          params: {
+            'supplierId': body.supplierCode
+          },
           body: {
             name: `${body.surname} ${body.firstname} ${body.patronymic}`,
             firstname: body.firstname,
@@ -247,8 +259,11 @@ export const outsourcingApi = apiSlice.injectEndpoints({
     >({
       query: (body) => {
         return {
-          url: `/outsourcing/employees/${body.supplierCode}/${body.employeeGuid}`,
+          url: `/outsourcing/employees/${body.employeeGuid}`,
           method: "DELETE",
+          params: {
+            'supplierId': body.supplierCode
+          }
         };
       },
       // transformResponse: (response: IOutsourcingEmployeesApiResponse) => {

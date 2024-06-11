@@ -105,9 +105,20 @@ export const updateEmployees = async (
       { supplierCode: supplierCode, stores: stores },
       (draft) => {
         if (response.data.tableContent.length) {
-          draft.data.tableContent = draft.data.tableContent.concat(
-            response.data.tableContent
-          );
+          // draft.data.tableContent = draft.data.tableContent.concat(
+          //   response.data.tableContent
+          // );
+          response.data.tableContent.forEach((element) => {
+            const index = draft.data.tableContent.findIndex(
+              (s) => s.employeeGuid === element.employeeGuid
+            );
+            
+            if (index > -1) {
+              draft.data.tableContent[index] = element;
+            } else {
+              draft.data.tableContent.push(element);
+            }
+          });
           draft.data.city = [
             ...new Set([...draft.data.city, ...response.data.city]),
           ];
