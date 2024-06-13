@@ -66,22 +66,6 @@ export const PageHeaderOutsourcingForm: React.FC<
               >
                 СОЗДАТЬ
               </Button>
-              {/* <Upload
-                accept={excelMimeTypes.toString()}
-                customRequest={props.uploadFileEmployees}
-                beforeUpload={beforeUploadExcel}
-                onChange={onChangeUpload}
-                showUploadList={false}
-              >
-                <Button
-                  key="upload"
-                  title="Загрузить сотрудников из файла"
-                  ghost={true}
-                  shape="circle"
-                  icon={<ExcelIcon />}
-                />
-              </Upload> */}
-
               <Tooltip title="Загрузка сотрудников из файла" key="excel">
                 <Dropdown menu={{ items: excelMenuItems }} trigger={["click"]}>
                   <Button
