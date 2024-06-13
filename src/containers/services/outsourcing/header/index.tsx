@@ -11,10 +11,12 @@ import { openNotification } from 'modules/common'
 import { outsourcingApi } from 'api/outsourcing/api'
 import { fileToBase64 } from 'containers/main/excel'
 import { useCallback } from 'react'
+import { SERVER } from 'modules/api'
 
 export const PageHeaderOutsourcingContainer: React.FC<
     IPageHeaderOutsourcingContainerProps
 > = (props) => {
+    const employeesTemplateLink = `${SERVER}/docs/Сотрудники.xlsx` //немного треша)
     const dispatch = useAppDispatch()
     const instruction = useSelector(
         (state: IRootState) => state.common.instruction.outsourcing
@@ -99,6 +101,7 @@ export const PageHeaderOutsourcingContainer: React.FC<
             downloadFileEmployees={downloadFileEmployees}
             uploadFileEmployees={uploadFileEmployees}
             handleClickAddPretension={handleClickAddPretension}
+            employeesTemplateLink={employeesTemplateLink}
         />
     )
 }

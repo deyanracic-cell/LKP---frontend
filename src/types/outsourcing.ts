@@ -50,6 +50,7 @@ export interface IPageHeaderOutsourcingComponentProps {
     uploadFileEmployees: (options: any) => void
     downloadFileEmployees: (options: any) => void
     handleClickAddPretension: (e: any) => void
+    employeesTemplateLink: string
 }
 
 export interface IPageHeaderOutsourcingContainerProps {

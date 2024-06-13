@@ -19,7 +19,17 @@ export const PageHeaderOutsourcingForm: React.FC<
 
   const excelMenuItems: MenuProps["items"] = [
     {
-      label: "Сохранить шаблон",
+      label: (
+        <a
+          key="excelDownload"
+          download
+          target="_blank"
+          rel="noreferrer"
+          href={props.employeesTemplateLink}
+        >
+          Скачать шаблон
+        </a>  
+      ),
       key: "excelDownload",
       icon: <DownloadOutlined rev={undefined} />,
     },
