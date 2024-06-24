@@ -20,7 +20,7 @@ import { IOutsourcingAddDayEmployeeTableRow } from "api/outsourcing/types";
 function formEditingAvailable(props: IOutsourcingApplicationDayAddComponentProps): boolean {
   if (!props.addDayRecord.data) return true
   
-  return new Date(props.addDayRecord.data.date) > new Date()
+  return new Date(props.addDayRecord.data.date) > new Date(Date.now()-86400000)
 }
 
 export const OutsourcingApplicationDayAddComponent: React.FC<
