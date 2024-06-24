@@ -1,304 +1,331 @@
-import { useCallback, useEffect, useState } from "react";
-import { Form } from "antd";
-import { useSelector } from "react-redux";
-import { IRootState } from "redux/reducers/state";
-import { outsourcingApi } from "api/outsourcing/api";
+import { useCallback, useEffect, useState } from 'react'
+import { Form } from 'antd'
+import { useSelector } from 'react-redux'
+import { IRootState } from 'redux/reducers/state'
+import { outsourcingApi } from 'api/outsourcing/api'
 import {
-  IOutsourcingAddDayEmployeeTableRow,
-  IOutsourcingApplicationAddDayRequest,
-} from "api/outsourcing/types";
-import { openNotification } from "modules/common";
-import { DateFormat, IOutsourcingApplicationDayAddContainerProps } from "types";
-import dayjs from "dayjs";
-import { OutsourcingApplicationDayAddComponent } from "components/services/outsourcing/body/applications/add/day";
-import { OutsourcingBreakTimePeriodComponent } from "components/services/outsourcing/body/applications/add/breakTimePeriod";
+    IOutsourcingAddDayEmployeeTableRow,
+    IOutsourcingApplicationAddDayRequest,
+} from 'api/outsourcing/types'
+import { openNotification } from 'modules/common'
+import { DateFormat, IOutsourcingApplicationDayAddContainerProps } from 'types'
+import dayjs from 'dayjs'
+import { OutsourcingApplicationDayAddComponent } from 'components/services/outsourcing/body/applications/add/day'
+import { OutsourcingBreakTimePeriodComponent } from 'components/services/outsourcing/body/applications/add/breakTimePeriod'
 
 export const OutsourcingApplicationDayAddContainer: React.FC<
-  IOutsourcingApplicationDayAddContainerProps
+    IOutsourcingApplicationDayAddContainerProps
 > = (props) => {
-  const stateOutsourcing = useSelector(
-    (state: IRootState) => state.outsourcing
-  );
-  const stateCommon = useSelector((state: IRootState) => state.common);
-  const currentSupplier = useSelector(
-    (state: IRootState) => state.user.currentSupplier
-  );
+    const stateOutsourcing = useSelector(
+        (state: IRootState) => state.outsourcing
+    )
+    const stateCommon = useSelector((state: IRootState) => state.common)
+    const currentSupplier = useSelector(
+        (state: IRootState) => state.user.currentSupplier
+    )
 
-  const getHoursPlan = (tableEmployees: IOutsourcingAddDayEmployeeTableRow[]) => {
-    return tableEmployees.reduce(
-    (count: number, v) =>
-      (v.timeEnd && v.timeStart
-        ? dayjs(v.timeEnd, "HH:mm").diff(
-            dayjs(v.timeStart, "HH:mm"),
-            "hours"
-          )
-        : 0) + count,
-    0
-  )}
-
-  const getHoursFact = (tableEmployees: IOutsourcingAddDayEmployeeTableRow[]) => {
-  return tableEmployees.reduce(
-    (count, v) =>
-      (v.employeeGuid && v.timeEnd && v.timeStart
-        ? dayjs(v.timeEnd, "HH:mm").diff(
-            dayjs(v.timeStart, "HH:mm"),
-            "hours"
-          )
-        : 0) + count,
-    0
-  )}
-
-  const {
-    data: listSelectEmployees,
-    // refetch: refreshTableEmployees,
-    isFetching: loadingListSelectEmployees,
-  } = outsourcingApi.endpoints.getOtsourcingEmployees.useQuery(
-    {
-      supplierCode: currentSupplier.id,
-      stores: props.addDayRecord.record?.shopId,
-    },
-    { skip: !props.visible && !props.addDayRecord.record }
-  );
-
-  const {
-    data: dataApplicationEmployees,
-    isFetching: loadingApplicationEmployees,
-  } = outsourcingApi.endpoints.getOtsourcingApplicationDayEmployees.useQuery(
-    {
-      supplierCode: currentSupplier.id,
-      store: props.addDayRecord.record?.shopId,
-      direction: props.addDayRecord.record?.directionId,
-      typeWork: props.addDayRecord.record?.typeWorkId,
-        date: props.addDayRecord.data?.date
-        ? dayjs(props.addDayRecord.data?.date).format()
-        : "",
-      guidTask: props.addDayRecord.data?.guidTask,
-    },
-    {
-      skip: !props.visible && !props.addDayRecord.data,
-      refetchOnMountOrArgChange: true
-    }
-  );
-
-  const [tableEmployees, setTableEmployees] = useState(
-    [] as IOutsourcingAddDayEmployeeTableRow[]
-  );
-
-  const [visibleBreakTimePeriod, setVisibleBreakTimePeriod] = useState(false);
-  const [loadingBreakTimePeriod, setLoadingBreakTimePeriod] = useState(false);
-
-  const [applicationDayAddPerformFetch, { isLoading: loading }] =
-    outsourcingApi.endpoints.addOtsourcingApplicationDay.useMutation();
-
-  const [form] = Form.useForm();
-  const [formBreakTimePeriod] = Form.useForm();
-
-  useEffect(() => {
-    if (props.visible && props.addDayRecord?.record) {
-      form.setFieldsValue({
-        direction: props.addDayRecord.record.direction,
-        store: props.addDayRecord.record.shop,
-        typeWork: props.addDayRecord.record.typeWork,
-        comment: props.addDayRecord.data.comment,
-        // hoursPlan: props.addDayRecord.data.countPlan,
-        // hoursPlan: getHoursPlan(props.addDayRecord.data),
-        // hoursFact: props.addDayRecord.data.countFact,
-        period: {
-          date: dayjs(props.addDayRecord.data.date),
-          time: [
-            dayjs(props.addDayRecord.data.timeStart, "HH:mm:ss"),
-            dayjs(props.addDayRecord.data.timeEnd, "HH:mm:ss"),
-          ],
-        },
-      });
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [props.visible, props.addDayRecord.record]);
-
-  useEffect(() => {
-    if (!loadingApplicationEmployees && dataApplicationEmployees) {
-      
-      form.setFieldValue("hoursPlan", getHoursPlan(dataApplicationEmployees.data));
-      form.setFieldValue("hoursFact", getHoursFact(dataApplicationEmployees.data));
-
-      if (dataApplicationEmployees.data.length) {
-        setTableEmployees(dataApplicationEmployees.data);
-        form.setFieldsValue({
-          employee: dataApplicationEmployees.data.map((e) => {
-            return e.employeeGuid;
-          }),
-        });
-      } else {
-        setTableEmployees([
-          {
-            key: 0,
-            timeStart: props.addDayRecord.data.timeStart,
-            timeEnd: props.addDayRecord.data.timeEnd,
-            guidStringTask: props.addDayRecord.data.guidStringTask,
-          },
-        ]);
-      }
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dataApplicationEmployees, props.visible]);
-
-  const close = useCallback(() => {
-    form.resetFields();
-    props.setVisible(false);
-    // dispatch(outsourcingActions.setViewAddEmployee(false));
-  }, [form, props]);
-
-  const changeTableEmployee = useCallback(
-    (
-      index: number,
-      employeeGuid: string | undefined,
-      startTime: string,
-      endTime: string,
-      guidStringTask: string
+    const getHoursPlan = (
+        tableEmployees: IOutsourcingAddDayEmployeeTableRow[]
     ) => {
-      const newData = [...tableEmployees];
-      newData[index] = {
-        key: newData[index].key,
-        employeeGuid: employeeGuid,
-        timeStart: startTime,
-        timeEnd: endTime,
-        guidStringTask: guidStringTask
-      };
-      setTableEmployees(newData);
-      form.setFieldValue("hoursFact", getHoursFact(newData));
-    },
-    [form, tableEmployees]
-  );
+        const h = tableEmployees.reduce(
+            (count: number, v) =>
+                (v.timeEnd && v.timeStart
+                    ? dayjs(v.timeEnd, 'HH:mm').diff(
+                          dayjs(v.timeStart, 'HH:mm'),
+                          'hours'
+                      )
+                    : 0) + count,
+            0
+        )
+        return h > 0 ? h : 24 + h
+    }
 
-  const breakTimePeriodClick = useCallback(() => {
-    setVisibleBreakTimePeriod(true);
-  }, []);
+    const getHoursFact = (
+        tableEmployees: IOutsourcingAddDayEmployeeTableRow[]
+    ) => {
+        const h = tableEmployees.reduce(
+            (count, v) =>
+                (v.employeeGuid && v.timeEnd && v.timeStart
+                    ? dayjs(v.timeEnd, 'HH:mm').diff(
+                          dayjs(v.timeStart, 'HH:mm'),
+                          'hours'
+                      )
+                    : 0) + count,
+            0
+        )
+        return h > 0 ? h : 24 + h
+    }
 
-  const applyParameters = useCallback(async () => {
-    form.validateFields().then(async (formValues) => {
-      const requestData: IOutsourcingApplicationAddDayRequest = {
-        supplierCode: currentSupplier.id,
-        dateFrom: dayjs(
-          stateOutsourcing.period.startDate,
-          DateFormat.toStringDDDot
-        ).format(),
-        dateTo: dayjs(
-          stateOutsourcing.period.endDate,
-          DateFormat.toStringDDDot
-        ).format(),
-        stores:
-          stateCommon.checkStores.length !== stateCommon.availableStores.length
-            ? stateCommon.checkStores.map((param) => param.id).join(",")
-            : "None",
-        store: props.addDayRecord.record.shopId,
-        direction: props.addDayRecord.record.directionId,
-        typeWork: props.addDayRecord.record.typeWorkId,
-        guidStringTask: props.addDayRecord.record.guidStringTask,
-        guidTask: props.addDayRecord.data.guidTask,
-        date: formValues.period.date.format(),
-        // date: dayjs(props.addDayRecord.data.date,DateFormat.toStringDDDot).format(),
-        employees: tableEmployees,
-      };
-      try {
-        const res = await applicationDayAddPerformFetch(requestData).unwrap();
-        openNotification("success", "Готово", "Сотрудники успешно добавлены в заявку");
-        close();
-      } catch {}
-    });
-  }, [
-    applicationDayAddPerformFetch,
-    close,
-    currentSupplier.id,
-    form,
-    props.addDayRecord.record?.guidStringTask,
-    props.addDayRecord.record?.directionId,
-    props.addDayRecord.record?.shopId,
-    props.addDayRecord.record?.typeWorkId,
-    props.addDayRecord.data?.guidTask,
-    stateCommon.availableStores.length,
-    stateCommon.checkStores,
-    stateOutsourcing.period.endDate,
-    stateOutsourcing.period.startDate,
-    tableEmployees,
-  ]);
+    const {
+        data: listSelectEmployees,
+        // refetch: refreshTableEmployees,
+        isFetching: loadingListSelectEmployees,
+    } = outsourcingApi.endpoints.getOtsourcingEmployees.useQuery(
+        {
+            supplierCode: currentSupplier.id,
+            stores: props.addDayRecord.record?.shopId,
+        },
+        { skip: !props.visible && !props.addDayRecord.record }
+    )
 
-  const closeBreakTimePeriod = useCallback(() => {
-    formBreakTimePeriod.resetFields();
-    setVisibleBreakTimePeriod(false);
-  }, [formBreakTimePeriod]);
-
-  const applyParametersBreakTimePeriod = useCallback(async () => {
-    formBreakTimePeriod.validateFields().then(async (formValues) => {
-      setLoadingBreakTimePeriod(true);
-      const momentStart = dayjs(props.addDayRecord.data?.timeStart, "HH:mm");
-      let momentEnd = dayjs(props.addDayRecord.data?.timeEnd, "HH:mm");
-      const hours = Math.floor(
-        momentEnd.diff(momentStart, "hours") / formValues.rows
-      );
-      const newData: IOutsourcingAddDayEmployeeTableRow[] = [];
-      for (let i = 1; i <= formValues.rows; i++) {
-        const oldData = tableEmployees[formValues.rows - i]
-          ? tableEmployees[formValues.rows - i]
-          : null;
-        const newTimeEnd = momentEnd.clone();
-        const newTimeStart = momentEnd.clone().subtract(hours, "hour");
-        if (i === formValues.rows) {
-          newData.unshift({
-            key: formValues.rows - i,
-            // employee: oldData ? oldData.employee : "",
-            employeeGuid: oldData ? oldData.employeeGuid : "",
-            timeStart: momentStart.format("HH:mm"),
-            timeEnd: newTimeEnd.format("HH:mm"),
-            guidStringTask: oldData ? oldData.guidStringTask: "",
-          });
-        } else {
-          newData.unshift({
-            key: formValues.rows - i,
-            // employee: oldData ? oldData.employee : "",
-            employeeGuid: oldData ? oldData.employeeGuid : "",
-            timeStart: newTimeStart.format("HH:mm"),
-            timeEnd: newTimeEnd.format("HH:mm"),
-            guidStringTask: oldData ? oldData.guidStringTask: "",
-          });
+    const {
+        data: dataApplicationEmployees,
+        isFetching: loadingApplicationEmployees,
+    } = outsourcingApi.endpoints.getOtsourcingApplicationDayEmployees.useQuery(
+        {
+            supplierCode: currentSupplier.id,
+            store: props.addDayRecord.record?.shopId,
+            direction: props.addDayRecord.record?.directionId,
+            typeWork: props.addDayRecord.record?.typeWorkId,
+            date: props.addDayRecord.data?.date
+                ? dayjs(props.addDayRecord.data?.date).format()
+                : '',
+            guidTask: props.addDayRecord.data?.guidTask,
+        },
+        {
+            skip: !props.visible && !props.addDayRecord.data,
+            refetchOnMountOrArgChange: true,
         }
-        momentEnd = newTimeStart; //для dayjs
-      }
-      setTableEmployees(newData);
-      closeBreakTimePeriod();
-      setLoadingBreakTimePeriod(false);
-    });
-  }, [
-    closeBreakTimePeriod,
-    formBreakTimePeriod,
-    props.addDayRecord.data?.timeEnd,
-    props.addDayRecord.data?.timeStart,
-    tableEmployees,
-  ]);
+    )
 
-  return (
-    <>
-      <OutsourcingApplicationDayAddComponent
-        visible={props.visible}
-        loading={loadingListSelectEmployees || loading}
-        applyParameters={applyParameters}
-        close={close}
-        form={form}
-        listEmployees={
-          listSelectEmployees ? listSelectEmployees.data.tableContent : []
+    const [tableEmployees, setTableEmployees] = useState(
+        [] as IOutsourcingAddDayEmployeeTableRow[]
+    )
+
+    const [visibleBreakTimePeriod, setVisibleBreakTimePeriod] = useState(false)
+    const [loadingBreakTimePeriod, setLoadingBreakTimePeriod] = useState(false)
+
+    const [applicationDayAddPerformFetch, { isLoading: loading }] =
+        outsourcingApi.endpoints.addOtsourcingApplicationDay.useMutation()
+
+    const [form] = Form.useForm()
+    const [formBreakTimePeriod] = Form.useForm()
+
+    useEffect(() => {
+        if (props.visible && props.addDayRecord?.record) {
+            form.setFieldsValue({
+                direction: props.addDayRecord.record.direction,
+                store: props.addDayRecord.record.shop,
+                typeWork: props.addDayRecord.record.typeWork,
+                comment: props.addDayRecord.data.comment,
+                // hoursPlan: props.addDayRecord.data.countPlan,
+                // hoursPlan: getHoursPlan(props.addDayRecord.data),
+                // hoursFact: props.addDayRecord.data.countFact,
+                period: {
+                    date: dayjs(props.addDayRecord.data.date),
+                    time: [
+                        dayjs(props.addDayRecord.data.timeStart, 'HH:mm:ss'),
+                        dayjs(props.addDayRecord.data.timeEnd, 'HH:mm:ss'),
+                    ],
+                },
+            })
         }
-        addDayRecord={props.addDayRecord}
-        tableEmployees={tableEmployees}
-        changeTableEmployee={changeTableEmployee}
-        breakTimePeriodClick={breakTimePeriodClick}
-      />
-      <OutsourcingBreakTimePeriodComponent
-        visible={visibleBreakTimePeriod}
-        loading={loadingBreakTimePeriod}
-        applyParameters={applyParametersBreakTimePeriod}
-        close={closeBreakTimePeriod}
-        form={formBreakTimePeriod}
-        addDayRecord={props.addDayRecord}
-      />
-    </>
-  );
-};
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [props.visible, props.addDayRecord.record])
+
+    useEffect(() => {
+        if (!loadingApplicationEmployees && dataApplicationEmployees) {
+            form.setFieldValue(
+                'hoursPlan',
+                getHoursPlan(dataApplicationEmployees.data)
+            )
+            form.setFieldValue(
+                'hoursFact',
+                getHoursFact(dataApplicationEmployees.data)
+            )
+
+            if (dataApplicationEmployees.data.length) {
+                setTableEmployees(dataApplicationEmployees.data)
+                form.setFieldsValue({
+                    employee: dataApplicationEmployees.data.map((e) => {
+                        return e.employeeGuid
+                    }),
+                })
+            } else {
+                setTableEmployees([
+                    {
+                        key: 0,
+                        timeStart: props.addDayRecord.data.timeStart,
+                        timeEnd: props.addDayRecord.data.timeEnd,
+                        guidStringTask: props.addDayRecord.data.guidStringTask,
+                    },
+                ])
+            }
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [dataApplicationEmployees, props.visible])
+
+    const close = useCallback(() => {
+        form.resetFields()
+        props.setVisible(false)
+        // dispatch(outsourcingActions.setViewAddEmployee(false));
+    }, [form, props])
+
+    const changeTableEmployee = useCallback(
+        (
+            index: number,
+            employeeGuid: string | undefined,
+            startTime: string,
+            endTime: string,
+            guidStringTask: string
+        ) => {
+            const newData = [...tableEmployees]
+            newData[index] = {
+                key: newData[index].key,
+                employeeGuid: employeeGuid,
+                timeStart: startTime,
+                timeEnd: endTime,
+                guidStringTask: guidStringTask,
+            }
+            setTableEmployees(newData)
+            form.setFieldValue('hoursFact', getHoursFact(newData))
+        },
+        [form, tableEmployees]
+    )
+
+    const breakTimePeriodClick = useCallback(() => {
+        setVisibleBreakTimePeriod(true)
+    }, [])
+
+    const applyParameters = useCallback(async () => {
+        form.validateFields().then(async (formValues) => {
+            const requestData: IOutsourcingApplicationAddDayRequest = {
+                supplierCode: currentSupplier.id,
+                dateFrom: dayjs(
+                    stateOutsourcing.period.startDate,
+                    DateFormat.toStringDDDot
+                ).format(),
+                dateTo: dayjs(
+                    stateOutsourcing.period.endDate,
+                    DateFormat.toStringDDDot
+                ).format(),
+                stores:
+                    stateCommon.checkStores.length !==
+                    stateCommon.availableStores.length
+                        ? stateCommon.checkStores
+                              .map((param) => param.id)
+                              .join(',')
+                        : 'None',
+                store: props.addDayRecord.record.shopId,
+                direction: props.addDayRecord.record.directionId,
+                typeWork: props.addDayRecord.record.typeWorkId,
+                guidStringTask: props.addDayRecord.record.guidStringTask,
+                guidTask: props.addDayRecord.data.guidTask,
+                date: formValues.period.date.format(),
+                // date: dayjs(props.addDayRecord.data.date,DateFormat.toStringDDDot).format(),
+                employees: tableEmployees,
+            }
+            try {
+                const res = await applicationDayAddPerformFetch(
+                    requestData
+                ).unwrap()
+                openNotification(
+                    'success',
+                    'Готово',
+                    'Сотрудники успешно добавлены в заявку'
+                )
+                close()
+            } catch {}
+        })
+    }, [
+        applicationDayAddPerformFetch,
+        close,
+        currentSupplier.id,
+        form,
+        props.addDayRecord.record?.guidStringTask,
+        props.addDayRecord.record?.directionId,
+        props.addDayRecord.record?.shopId,
+        props.addDayRecord.record?.typeWorkId,
+        props.addDayRecord.data?.guidTask,
+        stateCommon.availableStores.length,
+        stateCommon.checkStores,
+        stateOutsourcing.period.endDate,
+        stateOutsourcing.period.startDate,
+        tableEmployees,
+    ])
+
+    const closeBreakTimePeriod = useCallback(() => {
+        formBreakTimePeriod.resetFields()
+        setVisibleBreakTimePeriod(false)
+    }, [formBreakTimePeriod])
+
+    const applyParametersBreakTimePeriod = useCallback(async () => {
+        formBreakTimePeriod.validateFields().then(async (formValues) => {
+            setLoadingBreakTimePeriod(true)
+            const momentStart = dayjs(
+                props.addDayRecord.data?.timeStart,
+                'HH:mm'
+            )
+            let momentEnd = dayjs(props.addDayRecord.data?.timeEnd, 'HH:mm')
+            const hours = Math.floor(
+                momentEnd.diff(momentStart, 'hours') / formValues.rows
+            )
+            const newData: IOutsourcingAddDayEmployeeTableRow[] = []
+            for (let i = 1; i <= formValues.rows; i++) {
+                const oldData = tableEmployees[formValues.rows - i]
+                    ? tableEmployees[formValues.rows - i]
+                    : null
+                const newTimeEnd = momentEnd.clone()
+                const newTimeStart = momentEnd.clone().subtract(hours, 'hour')
+                if (i === formValues.rows) {
+                    newData.unshift({
+                        key: formValues.rows - i,
+                        // employee: oldData ? oldData.employee : "",
+                        employeeGuid: oldData ? oldData.employeeGuid : '',
+                        timeStart: momentStart.format('HH:mm'),
+                        timeEnd: newTimeEnd.format('HH:mm'),
+                        guidStringTask: oldData ? oldData.guidStringTask : '',
+                    })
+                } else {
+                    newData.unshift({
+                        key: formValues.rows - i,
+                        // employee: oldData ? oldData.employee : "",
+                        employeeGuid: oldData ? oldData.employeeGuid : '',
+                        timeStart: newTimeStart.format('HH:mm'),
+                        timeEnd: newTimeEnd.format('HH:mm'),
+                        guidStringTask: oldData ? oldData.guidStringTask : '',
+                    })
+                }
+                momentEnd = newTimeStart //для dayjs
+            }
+            setTableEmployees(newData)
+            closeBreakTimePeriod()
+            setLoadingBreakTimePeriod(false)
+        })
+    }, [
+        closeBreakTimePeriod,
+        formBreakTimePeriod,
+        props.addDayRecord.data?.timeEnd,
+        props.addDayRecord.data?.timeStart,
+        tableEmployees,
+    ])
+
+    return (
+        <>
+            <OutsourcingApplicationDayAddComponent
+                visible={props.visible}
+                loading={loadingListSelectEmployees || loading}
+                applyParameters={applyParameters}
+                close={close}
+                form={form}
+                listEmployees={
+                    listSelectEmployees
+                        ? listSelectEmployees.data.tableContent
+                        : []
+                }
+                addDayRecord={props.addDayRecord}
+                tableEmployees={tableEmployees}
+                changeTableEmployee={changeTableEmployee}
+                breakTimePeriodClick={breakTimePeriodClick}
+            />
+            <OutsourcingBreakTimePeriodComponent
+                visible={visibleBreakTimePeriod}
+                loading={loadingBreakTimePeriod}
+                applyParameters={applyParametersBreakTimePeriod}
+                close={closeBreakTimePeriod}
+                form={formBreakTimePeriod}
+                addDayRecord={props.addDayRecord}
+            />
+        </>
+    )
+}
