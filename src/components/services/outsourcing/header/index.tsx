@@ -5,13 +5,14 @@ import { ReactComponent as RefreshIcon } from "icons/refresh.svg";
 import { IPageHeaderOutsourcingComponentProps } from "types";
 import { ReactComponent as ExcelIcon } from "icons/excel.svg";
 import { ReactComponent as ManualIcon } from "icons/manual.svg";
-import { PlusCircleOutlined, DownloadOutlined, UploadOutlined } from "@ant-design/icons";
+import { PlusCircleOutlined, DownloadOutlined, UploadOutlined, SnippetsOutlined } from "@ant-design/icons";
 import {
   excelMimeTypes,
   beforeUploadExcel,
   onChangeUpload,
 } from "containers/main/excel";
 import { PageHeader } from "@ant-design/pro-layout";
+import { NavLink } from 'react-router-dom'
 
 export const PageHeaderOutsourcingForm: React.FC<
   IPageHeaderOutsourcingComponentProps
@@ -47,6 +48,19 @@ export const PageHeaderOutsourcingForm: React.FC<
       ),
       key: "excelUpload",
       icon: <UploadOutlined rev={undefined} />,
+    },
+  ];
+
+  const reportMenuItems: MenuProps["items"] = [
+    {
+      label: (
+        <NavLink
+            to='/services/outsourcing/reports/sheetcompleted'
+          >
+            Лист учета оказанных услуг
+          </NavLink>
+      ),
+      key: "sheetCompletedReport",
     },
   ];
 
@@ -140,6 +154,15 @@ export const PageHeaderOutsourcingForm: React.FC<
               }}
             />
           </Tooltip>
+          <Tooltip title="Отчеты" key="reports">
+            <Dropdown menu={{ items: reportMenuItems }} trigger={["click"]}>
+              <Button
+                icon={<SnippetsOutlined />}
+                ghost={true}
+                shape="circle"
+              ></Button>
+            </Dropdown>
+          </Tooltip> 
           {props.instruction ? (
             <Tooltip title="Инструкция" key="manual">
               <a

@@ -11,6 +11,7 @@ import {
     IOutsourcingSelectionEmployeesResponse,
 } from 'api/outsourcing/types'
 import { FormInstance } from 'antd'
+import exp from 'constants'
 
 export enum StatusPretension {
     formed = 'Сформирована',
@@ -199,4 +200,26 @@ export interface IOutsourcingBreakTimePeriodComponentProps {
         record: IOutsourcingApplicationsTableRow
         data: IOutsourcingApplications
     }
+}
+
+
+interface IOutsourcingStore {
+    store: string
+}
+
+interface IOutsourcingTypeWorks {
+    typeWork: string
+}
+
+interface IOutsourcingEmployees {
+    employee: string
+}
+
+export interface IOutsourcingSheetCompletedReportProps {
+    separate: number
+    dateFrom: Date
+    dateTo: Date
+    stores: IOutsourcingStore[]
+    typeWorks: IOutsourcingTypeWorks[]
+    employees: IOutsourcingEmployees[]
 }

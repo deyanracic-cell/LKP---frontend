@@ -10,8 +10,8 @@ import { mutex } from 'api/apiSlice'
 
 export const SERVER = 'https://rn-lkp-fe01-test.samberi.com'
 // export const BASE_URL = 'https://rn-lkp-fe01-test.samberi.com'
-export const BASE_URL = '' //тест!
-// export const BASE_URL = "http://127.0.0.1:8080";
+// export const BASE_URL = '' //тест!
+export const BASE_URL = "http://127.0.0.1:8080";
 
 function objToQueryString(obj: any) {
     const keyValuePairs = []
