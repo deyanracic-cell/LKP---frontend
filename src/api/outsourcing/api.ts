@@ -27,6 +27,8 @@ import {
     IOutsourcingSelectionEmployeesApi,
     IOutsourcingPretensionInfoApi,
     IOutsourcingPretensionInfoResponse,
+    IOutsourcingSheetCompletedRequest,
+    IOutsourcingSheetCompletedResponse,
 } from './types'
 import {
     getPretensionInfoContent,
@@ -462,5 +464,49 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                 } catch {}
             },
         }),
+        
+        getOtsourcingSheetCompletedReport: builder.query<
+            IOutsourcingSheetCompletedResponse,
+            IOutsourcingSheetCompletedRequest
+        >({
+            query: (params) => {
+                return {
+                    url: `/outsourcing/report/sheet_completed`,
+                    method: 'POST',
+                    body: {
+                        supplierId: params.supplierCode,
+                        separate: params.separate,
+                        dateFrom: params.dateFrom,
+                        dateTo: params.dateTo,
+                        stores: params.stores,
+                        typeWorks: params.typeWorks,
+                        employees: params.employees,
+                    },
+                }
+            },
+
+            async onQueryStarted(params, { dispatch, queryFulfilled }) {
+
+                try {
+                    const response = await queryFulfilled
+
+                    if (response.data.resultCode === 0) {
+                        dispatch(
+                            outsourcingApi.util.updateQueryData(
+                                'getOtsourcingSheetCompletedReport',
+                                params.applicationId,
+                                (draft) => {
+                                    // The `draft` is Immer-wrapped and can be "mutated" like in createSlice
+                                    draft.data = draft.data.concat(
+                                        response.data.data
+                                    )
+                                }
+                            )
+                        )
+                    }
+                } catch {}
+            },
+        }),
+
     }),
 })

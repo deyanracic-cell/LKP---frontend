@@ -329,3 +329,33 @@ export interface IOutsourcingApplicationDayEmployeesResponse
   extends ICommonResponse {
   data: IOutsourcingAddDayEmployeeTableRow[];
 }
+
+interface IOutsourcingStore {
+  store: string
+}
+
+interface IOutsourcingTypeWorks {
+  typeWork: string
+}
+
+interface IOutsourcingEmployees {
+  employee: string
+}
+
+export interface IOutsourcingSheetCompletedRequest {
+  separate: number
+  dateFrom: Date
+  dateTo: Date
+  stores: IOutsourcingStore[]
+  typeWorks: IOutsourcingTypeWorks[]
+  employees: IOutsourcingEmployees[]
+}
+
+export interface IOutsourcingSheetCompletedResponse {
+  separate: number
+  dateFrom: Date
+  dateTo: Date
+  stores: IOutsourcingStore[]
+  typeWorks: IOutsourcingTypeWorks[]
+  employees: IOutsourcingEmployees[]
+}
