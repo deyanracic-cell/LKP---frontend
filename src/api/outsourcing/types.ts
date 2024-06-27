@@ -1,70 +1,70 @@
-import { ICommonResponse } from "api/types";
-import { Dayjs } from "dayjs";
-import { IValue } from "types";
+import { ICommonResponse } from 'api/types'
+import { Dayjs } from 'dayjs'
+import { IValue } from 'types'
 
 export interface IOutsourcingInfoResponse extends ICommonResponse {
-  data: {
-    creating: number;
-    toBeAgreed: number;
-  };
+    data: {
+        creating: number
+        toBeAgreed: number
+    }
 }
 export interface IOutsourcingApplicationsTableRow {
-  key: string;
-  shop: string;
-  shopId: string;
-  direction: string;
-  directionId: string;
-  typeWork: string;
-  typeWorkId: string;
-  guidStringTask: string;
-  //ля конструкции Дата: outsourcingApplication IOutsourcingApplications
-  [key: string]: IOutsourcingApplications | any;
+    key: string
+    shop: string
+    shopId: string
+    direction: string
+    directionId: string
+    typeWork: string
+    typeWorkId: string
+    guidStringTask: string
+    //ля конструкции Дата: outsourcingApplication IOutsourcingApplications
+    [key: string]: IOutsourcingApplications | any
 }
 
 export interface IOutsourcingApplicationsApiResponse extends ICommonResponse {
-  data?: IOutsourcingApplicationsTableContentApi[];
+    data?: IOutsourcingApplicationsTableContentApi[]
 }
 
 export interface IOutsourcingApplicationsResponse extends ICommonResponse {
-  data: {
-    tableContent: IOutsourcingApplicationsTableRow[];
-    typeWork: string[];
-    direction: string[];
-    shop: string[];
-  };
+    data: {
+        tableContent: IOutsourcingApplicationsTableRow[]
+        typeWork: string[]
+        direction: string[]
+        shop: string[]
+    }
 }
 
 export interface IOutsourcingApplicationsRequest {
-  supplierCode: string;
-  dateFrom: string;
-  dateTo: string;
-  stores: string;
+    supplierCode: string
+    dateFrom: string
+    dateTo: string
+    stores: string
 }
 
 export interface IOutsourcingApplicationAddRowRequest
-  extends IOutsourcingApplicationsRequest {
-  typeWork: string;
-  direction: string;
-  store: string;
-  guidStringTask: string;
-  data: { employee: string; dateFrom: string; dateTo: string }[];
+    extends IOutsourcingApplicationsRequest {
+    typeWork: string
+    direction: string
+    store: string
+    guidStringTask: string
+    data: { employee: string; dateFrom: string; dateTo: string }[]
 }
 
 export interface IOutsourcingApplicationAddDayRequest
-  extends IOutsourcingApplicationsRequest {
-  typeWork: string;
-  direction: string;
-  store: string;
-  date: string;
-  guidStringTask: string;
-  guidTask: string;
-  employees: IOutsourcingAddDayEmployeeTableRow[];
+    extends IOutsourcingApplicationsRequest {
+    typeWork: string
+    direction: string
+    store: string
+    date: string
+    guidStringTask: string
+    guidTask: string
+    employees: IOutsourcingAddDayEmployeeTableRow[]
 }
 
 export interface IOutsourcingApplicationsApi {
-  date: string;
-  // scheduleData: IScheduleDeliveryPropsData[];
-  // temporaryScheduleData: IScheduleDeliveryPropsData[];
+    date: string
+    // scheduleData: IScheduleDeliveryPropsData[];
+    // temporaryScheduleData: IScheduleDeliveryPropsData[];
 }
 // export interface IScheduleDeliveryComm {
 //   date: string;
@@ -74,288 +74,291 @@ export interface IOutsourcingApplicationsApi {
 // }
 
 export interface IOutsourcingApplications {
-  date: string;
-  timeStart: string;
-  timeEnd: string;
-  comment: string;
-  countFact: number;
-  countPlan: number;
-  guidTask: string;
-  guidStringTask: string;
+    date: string
+    timeStart: string
+    timeEnd: string
+    comment: string
+    countFact: number
+    countPlan: number
+    guidTask: string
+    guidStringTask: string
 }
 
 export interface IOutsourcingApplicationsTableContentApi {
-  shop: IValue;
-  direction: IValue;
-  typeWork: IValue;
-  guidStringTask: string;
-  outsourcingApplication: IOutsourcingApplications[];
+    shop: IValue
+    direction: IValue
+    typeWork: IValue
+    guidStringTask: string
+    outsourcingApplication: IOutsourcingApplications[]
 }
 
 export interface IOutsourcingEmployeesTableRow {
-  employee: string;
-  employeeGuid: string;
-  firstname: string;
-  surname: string;
-  patronymic: string;
-  passportSeries: string;
-  passportNumber: string;
-  passport: string;
-  address: string;
-  fileData: string;      
-  birthdate: string;
-  phone: string;
-  city: string;
-  cityGuid: string;
-  date: string;
-  status: IValue
+    employee: string
+    employeeGuid: string
+    firstname: string
+    surname: string
+    patronymic: string
+    passportSeries: string
+    passportNumber: string
+    passport: string
+    address: string
+    fileData: string
+    birthdate: string
+    phone: string
+    city: string
+    cityGuid: string
+    date: string
+    status: IValue
 }
 
 export interface IOutsourcingEmployeesResponse extends ICommonResponse {
-  data: { tableContent: IOutsourcingEmployeesTableRow[]; city: string[] };
+    data: { tableContent: IOutsourcingEmployeesTableRow[]; city: string[] }
 }
 
 export interface IOutsourcingEmployeesApiResponse extends ICommonResponse {
-  data: IOutsourcingEmployeesTableRow[];
+    data: IOutsourcingEmployeesTableRow[]
 }
 
 export interface IOutsourcingEmployeesRequest {
-  supplierCode: string;
-  stores: string;
+    supplierCode: string
+    stores: string
 }
 
 export interface IOutsourcingEmployeeAddRequest
-  extends IOutsourcingEmployeesRequest {
-  name: string;
-  firstname: string;
-  surname: string;
-  patronymic: string;
-  passportSeries: string;
-  passportNumber: string;
-  address: string;
-  phone: string;
-  fileData: string;      
-  birthdate: string;
-  date: string;
-  cityGuid: string;
+    extends IOutsourcingEmployeesRequest {
+    name: string
+    firstname: string
+    surname: string
+    patronymic: string
+    passportSeries: string
+    passportNumber: string
+    address: string
+    phone: string
+    fileData: string
+    birthdate: string
+    date: string
+    cityGuid: string
 }
 
 export interface IExcelUploadOutsourcingEmployeesRequest
-  extends IOutsourcingEmployeesRequest {
-  data: string;
-  // extension: string
+    extends IOutsourcingEmployeesRequest {
+    data: string
+    // extension: string
 }
 
 export interface IOutsourcingEmployeeDeleteRequest
-  extends IOutsourcingEmployeesRequest {
-  employeeGuid: string;
+    extends IOutsourcingEmployeesRequest {
+    employeeGuid: string
 }
 
 export interface IOutsourcingPretensionsRequest {
-  supplierCode: string;
-  dateFrom: string;
-  dateTo: string;
-  stores: string;
+    supplierCode: string
+    dateFrom: string
+    dateTo: string
+    stores: string
 }
 
 export interface IOutsourcingPretensionsTableRow {
-  shop: string;
-  date: string;
-  guid: string;
-  name: string;
-  number: string;
-  status: string;
-  responsible: string;
+    shop: string
+    date: string
+    guid: string
+    name: string
+    number: string
+    status: string
+    responsible: string
 }
 
 export interface IOutsourcingPretensionsTableApi extends ICommonResponse {
-  data: IOutsourcingPretensionsTableApiData[];
+    data: IOutsourcingPretensionsTableApiData[]
 }
 
 export interface IOutsourcingPretensionsTableApiData {
-  shop: IValue;
-  date: string;
-  guid: string;
-  name: string;
-  number: string;
-  status: string;
-  responsible: string;
+    shop: IValue
+    date: string
+    guid: string
+    name: string
+    number: string
+    status: string
+    responsible: string
 }
 
 export interface IOutsourcingPretensionsResponse extends ICommonResponse {
-  data: {
-    tableContent: IOutsourcingPretensionsTableRow[];
-    shop: string[];
-    status: string[];
-    responsible: string[];
-  };
+    data: {
+        tableContent: IOutsourcingPretensionsTableRow[]
+        shop: string[]
+        status: string[]
+        responsible: string[]
+    }
 }
 
 export interface IOutsourcingPretensionAddEmployeeBody {
-  employee: string;
-  direction: string;
-  typeWork: string;
-  date: string;
-  hours: number;
+    employee: string
+    direction: string
+    typeWork: string
+    date: string
+    hours: number
 }
 
 export interface IOutsourcingPretensionAddBody {
-  dateFrom: string;
-  dateTo: string;
-  store: string;
-  comment: string;
-  employees: IOutsourcingPretensionAddEmployeeBody[];
-  needSendToApprove: boolean;
-  pretensionId: string;
+    dateFrom: string
+    dateTo: string
+    store: string
+    comment: string
+    employees: IOutsourcingPretensionAddEmployeeBody[]
+    needSendToApprove: boolean
+    pretensionId: string
 }
 
 export interface IOutsourcingPretensionAddRequest
-  extends IOutsourcingPretensionsRequest {
-  data: IOutsourcingPretensionAddBody;
+    extends IOutsourcingPretensionsRequest {
+    data: IOutsourcingPretensionAddBody
 }
 
 export interface IOutsourcingPretensionEmployeeTableRow {
-  id: string;
-  employee: string;
-  employeeGuid: string;
-  direction: string;
-  directionGuid: string;
-  typeWork: string;
-  typeWorkGuid: string;
-  date: string;
-  countFact: number;
-  countPretension: number;
+    id: string
+    employee: string
+    employeeGuid: string
+    direction: string
+    directionGuid: string
+    typeWork: string
+    typeWorkGuid: string
+    date: string
+    countFact: number
+    countPretension: number
 }
 
 export interface IOutsourcingSelectionEmployeesRequest {
-  supplierCode: string;
-  dateFrom: string;
-  dateTo: string;
-  store: string;
+    supplierCode: string
+    dateFrom: string
+    dateTo: string
+    store: string
 }
 
 export interface IOutsourcingSelectionEmployeesResponse
-  extends ICommonResponse {
-  data: {
-    tableContent: IOutsourcingPretensionEmployeeTableRow[];
-    employee: string[];
-    direction: string[];
-    typeWork: string[];
-  };
+    extends ICommonResponse {
+    data: {
+        tableContent: IOutsourcingPretensionEmployeeTableRow[]
+        employee: string[]
+        direction: string[]
+        typeWork: string[]
+    }
 }
 
 export interface IOutsourcingSelectionEmployeesApiData {
-  employee: IValue;
-  direction: IValue;
-  typeWork: IValue;
-  date: string;
-  countFact: number;
-  countPretension: number;
+    employee: IValue
+    direction: IValue
+    typeWork: IValue
+    date: string
+    countFact: number
+    countPretension: number
 }
 
 export interface IOutsourcingSelectionEmployeesApi extends ICommonResponse {
-  data: IOutsourcingSelectionEmployeesApiData[];
+    data: IOutsourcingSelectionEmployeesApiData[]
 }
 
 export interface IAttachmentDeleteRequest {
-  applicationId: string;
-  fileId: string;
+    applicationId: string
+    fileId: string
 }
 export interface IAttachmentPostRequest {
-  applicationId: string;
-  name: string;
-  extension: string;
-  data: string;
-  userUuid: string | null;
+    applicationId: string
+    name: string
+    extension: string
+    data: string
+    userUuid: string | null
 }
 
 export interface IOutsourcingPretensionInfoApi extends ICommonResponse {
-  data: IOutsourcingPretensionInfoApiData;
+    data: IOutsourcingPretensionInfoApiData
 }
 
 export interface IOutsourcingPretensionInfoApiData
-  extends IOutsourcingPretensionsTableApiData {
-  employees: IOutsourcingSelectionEmployeesApiData[];
-  dateFrom: string;
-  dateTo: string;
-  comment: string;
-  canEdit: boolean;
-  canSendToApprove: boolean;
+    extends IOutsourcingPretensionsTableApiData {
+    employees: IOutsourcingSelectionEmployeesApiData[]
+    dateFrom: string
+    dateTo: string
+    comment: string
+    canEdit: boolean
+    canSendToApprove: boolean
 }
 
 export interface IOutsourcingPretensionInfoResponse extends ICommonResponse {
-  data?: IOutsourcingPretensionInfoDataResponse;
+    data?: IOutsourcingPretensionInfoDataResponse
 }
 
 export interface IOutsourcingPretensionInfoDataResponse
-  extends IOutsourcingPretensionsTableRow {
-  employees: IOutsourcingSelectionEmployeesResponse;
-  dateFrom: Dayjs;
-  dateTo: Dayjs;
-  comment: string;
-  canEdit: boolean;
-  canSendToApprove: boolean;
+    extends IOutsourcingPretensionsTableRow {
+    employees: IOutsourcingSelectionEmployeesResponse
+    dateFrom: Dayjs
+    dateTo: Dayjs
+    comment: string
+    canEdit: boolean
+    canSendToApprove: boolean
 }
 
 export interface IOutsourcingAddDayEmployeeTableRow {
-  key: number;
-  // employee?: string;
-  employeeGuid?: string;
-  timeStart: string;
-  timeEnd: string;
-  guidStringTask: string;
+    key: number
+    // employee?: string;
+    employeeGuid?: string
+    timeStart: string
+    timeEnd: string
+    guidStringTask: string
 }
 
 export interface IOutsourcingApplicationDayEmployeesApi
-  extends ICommonResponse {
-  data: {
-     employee: IValue;
-     timeStart: string;
-     timeEnd: string;
-     guidStringTask: string
-    }[];
+    extends ICommonResponse {
+    data: {
+        employee: IValue
+        timeStart: string
+        timeEnd: string
+        guidStringTask: string
+    }[]
 }
 
 export interface IOutsourcingApplicationDayEmployeesRequest {
-  supplierCode: string;
-  store: string;
-  direction: string;
-  typeWork: string;
-  date: string;
-  guidTask: string;
+    supplierCode: string
+    store: string
+    direction: string
+    typeWork: string
+    date: string
+    guidTask: string
 }
 
 export interface IOutsourcingApplicationDayEmployeesResponse
-  extends ICommonResponse {
-  data: IOutsourcingAddDayEmployeeTableRow[];
+    extends ICommonResponse {
+    data: IOutsourcingAddDayEmployeeTableRow[]
 }
 
 interface IOutsourcingStore {
-  store: string
+    store: string
 }
 
 interface IOutsourcingTypeWorks {
-  typeWork: string
+    typeWork: string
 }
 
 interface IOutsourcingEmployees {
-  employee: string
+    employee: string
 }
 
 export interface IOutsourcingSheetCompletedRequest {
-  separate: number
-  dateFrom: Date
-  dateTo: Date
-  stores: IOutsourcingStore[]
-  typeWorks: IOutsourcingTypeWorks[]
-  employees: IOutsourcingEmployees[]
+    supplierCode: string
+    separate: number
+    dateFrom: Date
+    dateTo: Date
+    stores: IOutsourcingStore[]
+    typeWorks: IOutsourcingTypeWorks[]
+    employees: IOutsourcingEmployees[]
 }
 
-export interface IOutsourcingSheetCompletedResponse {
-  separate: number
-  dateFrom: Date
-  dateTo: Date
-  stores: IOutsourcingStore[]
-  typeWorks: IOutsourcingTypeWorks[]
-  employees: IOutsourcingEmployees[]
+export interface IOutsourcingSheetCompletedResponse extends ICommonResponse {
+    data: {
+        separate: number
+        dateFrom: Date
+        dateTo: Date
+        stores: IOutsourcingStore[]
+        typeWorks: IOutsourcingTypeWorks[]
+        employees: IOutsourcingEmployees[]
+    }
 }

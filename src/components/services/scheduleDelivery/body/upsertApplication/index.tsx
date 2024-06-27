@@ -21,7 +21,6 @@ import {
     getWeekDay,
     getWeekNumber,
 } from 'modules/weeksday'
-import { Fragment } from 'react'
 import dayjs, { Dayjs } from 'dayjs'
 import { scheduleDeliveryApi } from 'api/scheduleDelivery/api'
 import _ from 'lodash'
@@ -181,7 +180,7 @@ export const ModalChangeApplicationForm: React.FC<
                 size="small"
             >
                 <Spin spinning={props.upsertLoad} delay={300}>
-                    <Fragment>
+                    <>
                         <Form.Item
                             name="formats"
                             label="Форматы"
@@ -450,7 +449,7 @@ export const ModalChangeApplicationForm: React.FC<
                                 )}
                             </Select>
                         </Form.Item>
-                    </Fragment>
+                    </>
 
                     <Form.Item
                         name="sending"

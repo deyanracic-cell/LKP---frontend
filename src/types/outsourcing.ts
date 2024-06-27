@@ -202,7 +202,6 @@ export interface IOutsourcingBreakTimePeriodComponentProps {
     }
 }
 
-
 interface IOutsourcingStore {
     store: string
 }

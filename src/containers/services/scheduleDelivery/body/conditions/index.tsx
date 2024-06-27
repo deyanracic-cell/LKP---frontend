@@ -1,4 +1,4 @@
-import { Fragment, useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { IValue, ITableScheduleCondContainerProps } from 'types'
 import { TableScheduleConditions } from 'components/services/scheduleDelivery/body/conditions'
 import { getScrollPaginationTable } from 'modules/utils'
@@ -57,7 +57,7 @@ export const TableScheduleConditionsContainer: React.FC<
             // width: 90,
             render: (text: string, record: IScheduleTableConditionsContent) => {
                 return (
-                    <Fragment>
+                    <>
                         <Space>
                             {!record.isTemporarySchedule ? (
                                 <Tooltip
@@ -100,7 +100,7 @@ export const TableScheduleConditionsContainer: React.FC<
                                 />
                             </Tooltip>
                         </Space>
-                    </Fragment>
+                    </>
                 )
             },
         },
