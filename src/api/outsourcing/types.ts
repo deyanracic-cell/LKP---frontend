@@ -360,5 +360,5 @@ export interface IOutsourcingSheetCompletedResponse extends ICommonResponse {
         stores: IOutsourcingStore[]
         typeWorks: IOutsourcingTypeWorks[]
         employees: IOutsourcingEmployees[]
-    }
+    }[]
 }

@@ -465,7 +465,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
             },
         }),
         
-        getOtsourcingSheetCompletedReport: builder.query<
+        getOtsourcingSheetCompletedReport: builder.mutation<
             IOutsourcingSheetCompletedResponse,
             IOutsourcingSheetCompletedRequest
         >({
@@ -483,28 +483,6 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                         employees: params.employees,
                     },
                 }
-            },
-
-            async onQueryStarted(params, { dispatch, queryFulfilled }) {
-
-                try {
-                    const response = await queryFulfilled
-
-                    if (response.data.resultCode === 0) {
-                        dispatch(
-                            outsourcingApi.util.updateQueryData(
-                                'getOtsourcingSheetCompletedReport',
-                                params.applicationId,
-                                (draft) => {
-                                    // The `draft` is Immer-wrapped and can be "mutated" like in createSlice
-                                    draft.data = draft.data.concat(
-                                        response.data.data
-                                    )
-                                }
-                            )
-                        )
-                    }
-                } catch {}
             },
         }),
 
