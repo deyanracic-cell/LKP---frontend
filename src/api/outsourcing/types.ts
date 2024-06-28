@@ -345,8 +345,8 @@ interface IOutsourcingEmployees {
 export interface IOutsourcingSheetCompletedRequest {
     supplierCode: string
     separate: number
-    dateFrom: Date
-    dateTo: Date
+    dateFrom: string
+    dateTo: string
     stores: IOutsourcingStore[]
     typeWorks: IOutsourcingTypeWorks[]
     employees: IOutsourcingEmployees[]

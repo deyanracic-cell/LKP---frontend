@@ -215,10 +215,17 @@ interface IOutsourcingEmployees {
 }
 
 export interface IOutsourcingSheetCompletedReportProps {
-    separate: number
-    dateFrom: Date
-    dateTo: Date
-    stores: IOutsourcingStore[]
-    typeWorks: IOutsourcingTypeWorks[]
-    employees: IOutsourcingEmployees[]
+    form: FormInstance<any>
+    generateReport: () => void
+    loading: boolean
+    stateCommon: ICommon;
+    formatsParamsValue: any;
+    setFormatsParamsValue: (value: any) => void;
+    setCheckStoresValue: (value: any) => void;
+    // separate: number
+    // dateFrom: Date
+    // dateTo: Date
+    // stores: IOutsourcingStore[]
+    // typeWorks: IOutsourcingTypeWorks[]
+    // employees: IOutsourcingEmployees[]
 }
