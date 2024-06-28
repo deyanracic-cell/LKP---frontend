@@ -157,7 +157,7 @@ export const PageHeaderOutsourcingForm: React.FC<
           <Tooltip title="Отчеты" key="reports">
             <Dropdown menu={{ items: reportMenuItems }} trigger={["click"]}>
               <Button
-                icon={<SnippetsOutlined />}
+                icon={<SnippetsOutlined style={{ color: 'hotpink', fontSize: '24px' }}/>}
                 ghost={true}
                 shape="circle"
               ></Button>

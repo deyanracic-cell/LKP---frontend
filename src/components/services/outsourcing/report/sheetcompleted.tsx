@@ -1,7 +1,9 @@
-import { Button, Form, Select, Space, Spin } from 'antd'
+import { Button, Checkbox, DatePicker, Form, Select, Space, Spin } from 'antd'
 import { IOutsourcingSheetCompletedReportProps } from 'types'
 import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button_ok_white.svg'
 import { inputContainOption } from 'modules/antd/utils'
+import locale from "antd/es/date-picker/locale/ru_RU";
+import "./styles.css";
 
 const { Option } = Select
 
@@ -9,7 +11,8 @@ export const OutsourcingSheetCompletedReportForm: React.FC<
     IOutsourcingSheetCompletedReportProps
 > = (props: IOutsourcingSheetCompletedReportProps) => {
     return (
-        <>
+        <div className="report-page">
+        
             <Spin size="large" spinning={props.loading}>
                 <h3>Лист учета оказанных услуг</h3>
                 <Form form={props.form} layout="horizontal" size="small">
@@ -27,10 +30,20 @@ export const OutsourcingSheetCompletedReportForm: React.FC<
                         </Button>
                     </Form.Item>
 
+                    <Form.Item name="period" label="Период">
+                        <DatePicker.RangePicker
+                            className="range-picker"
+                            format="DD.MM.YYYY"
+                            locale={locale}
+                            // @ts-ignore
+                            getPopupContainer={(trigger) => trigger.parentElement}
+                        />
+                    </Form.Item>
+
                     <Form.Item
                         name="formats"
                         label="Форматы"
-                        rules={[{ required: true, message: '' }]}
+                        // rules={[{e required: true, message: '' }]}
                     >
                         <Select
                             mode="multiple"
@@ -55,9 +68,8 @@ export const OutsourcingSheetCompletedReportForm: React.FC<
                         </Select>
                     </Form.Item>
                     <Form.Item
-                        name="stores"
+                        name="checkStores"
                         label="Магазины"
-                        rules={[{ required: true, message: '' }]}
                     >
                         <Select
                             mode="multiple"
@@ -73,12 +85,13 @@ export const OutsourcingSheetCompletedReportForm: React.FC<
                                     let fr = props.stateCommon.filterStores.map(
                                         (param) => param.id
                                     )
-                                    props.setCheckStoresValue(fr)
                                     props.form.setFieldsValue({
                                         stores: fr,
                                     })
                                 } else {
-                                    props.setCheckStoresValue(value)
+                                    props.form.setFieldsValue({
+                                        stores: value,
+                                    })
                                 }
                             }}
                         >
@@ -92,8 +105,17 @@ export const OutsourcingSheetCompletedReportForm: React.FC<
                             ))}
                         </Select>
                     </Form.Item>
+                    <Form.Item
+                        name="separate"
+                        label="Разделять"
+                        valuePropName="checked"
+                    >
+                        <Checkbox onChange={(value ) => {
+                                props.form.setFieldsValue(value)
+                            }}></Checkbox>
+                    </Form.Item>
                 </Form>
             </Spin>
-        </>
+            </div>
     )
 }

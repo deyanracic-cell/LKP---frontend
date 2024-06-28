@@ -221,7 +221,7 @@ export interface IOutsourcingSheetCompletedReportProps {
     stateCommon: ICommon;
     formatsParamsValue: any;
     setFormatsParamsValue: (value: any) => void;
-    setCheckStoresValue: (value: any) => void;
+    // setCheckStoresValue: (value: any) => void;
     // separate: number
     // dateFrom: Date
     // dateTo: Date
