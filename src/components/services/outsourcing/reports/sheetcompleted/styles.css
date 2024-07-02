@@ -1,0 +1,46 @@
+.button-active {
+    border-color: var(--COLOR_GREEN_BUTTON) !important;
+}
+#sheet-completed-content .outsourcing-page-header{
+    padding:  0 !important;
+}
+#sheet-completed-content .div-table {
+    height: 100%;
+} 
+#sheet-completed-content .ant-tabs-nav{
+    margin-bottom: 0 ;
+    padding-bottom: 16px;
+}
+#sheet-completed-content .ant-table-small td{
+    padding-top: 2px;
+    padding-bottom: 2px;
+}
+.height-without-tab-div{
+    max-height: var(--CONTENT_WITHOUT_HEAD_AND_TABS_HEIGHT);
+    height: var(--CONTENT_WITHOUT_HEAD_AND_TABS_HEIGHT);
+    overflow-y: auto;
+
+}
+
+.print-tamplate[data-size=A4] {
+    background: white;
+    width: 21cm;
+    display: block;
+    margin: 0 auto;
+    margin-bottom: 0.5cm;
+    padding: 0.5cm
+}
+@media print {
+    body, div[data-size=A4] {
+    margin: 0;
+    box-shadow: 0;
+    padding: 0;
+    }
+}
+.print-title {
+    font-weight: bold;
+}
+
+.print-tamplate table {font-size:16px;border-width:0px;width:100%;border-collapse: collapse}
+.print-tamplate td {border: 1px solid black;font-size:14x;}
+.print-tamplate th {border: 1px solid black;}

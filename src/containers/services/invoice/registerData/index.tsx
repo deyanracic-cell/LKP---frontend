@@ -29,7 +29,7 @@ export const RegisterDataContainer: React.FC = () => {
     } = invoiceApi.endpoints.getRegister.useQuery(
         stateInvoices.selectedRowRegistersKey,
         {
-            skip: !stateInvoices.showRegisterData,
+            skip: !stateInvoices.showRegisterData || stateInvoices.createRegister,
         }
     )
 

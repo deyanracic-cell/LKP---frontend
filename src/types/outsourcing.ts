@@ -9,6 +9,8 @@ import {
     IOutsourcingPretensionInfoDataResponse,
     IOutsourcingPretensionsTableRow,
     IOutsourcingSelectionEmployeesResponse,
+    IOutsourcingSheetCompletedData,
+    IOutsourcingSheetCompletedReport,
 } from 'api/outsourcing/types'
 import { FormInstance } from 'antd'
 import exp from 'constants'
@@ -206,8 +208,9 @@ interface IOutsourcingStore {
     store: string
 }
 
-interface IOutsourcingTypeWorks {
-    typeWork: string
+export interface IOutsourcingTypeWorks {
+    guid: string
+    name: string
 }
 
 interface IOutsourcingEmployees {
@@ -218,14 +221,13 @@ export interface IOutsourcingSheetCompletedReportProps {
     form: FormInstance<any>
     generateReport: () => void
     loading: boolean
-    stateCommon: ICommon;
-    formatsParamsValue: any;
-    setFormatsParamsValue: (value: any) => void;
-    // setCheckStoresValue: (value: any) => void;
-    // separate: number
-    // dateFrom: Date
-    // dateTo: Date
-    // stores: IOutsourcingStore[]
-    // typeWorks: IOutsourcingTypeWorks[]
-    // employees: IOutsourcingEmployees[]
+    stateCommon: ICommon
+    workTypes?: IOutsourcingTypeWorks[]
+    reportResult?: IOutsourcingSheetCompletedData
+}
+
+export interface IOutsourcingSheetCompletedTemplProps {
+    dateFrom: Date
+    dateTo: Date
+    data: IOutsourcingSheetCompletedReport
 }

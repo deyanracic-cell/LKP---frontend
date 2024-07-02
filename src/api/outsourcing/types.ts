@@ -8,6 +8,13 @@ export interface IOutsourcingInfoResponse extends ICommonResponse {
         toBeAgreed: number
     }
 }
+export interface IOutsourcingWorkTypesResponse extends ICommonResponse {
+    data: [{
+        id: string
+        guid: string
+        value: string
+    }]
+}
 export interface IOutsourcingApplicationsTableRow {
     key: string
     shop: string
@@ -352,13 +359,39 @@ export interface IOutsourcingSheetCompletedRequest {
     employees: IOutsourcingEmployees[]
 }
 
+export interface OutsourcingSheetCompletedReportDay {
+    dayNum: Number
+    day: Number
+    night: Number
+}
+
+export interface IOutsourcingSheetCompletedReportRow {
+    division: string
+    direction: string
+    employees: string
+    typeWork: string
+    unit: string
+    totalDay: number
+    totalNight: number
+    days: OutsourcingSheetCompletedReportDay[]
+}
+
+export interface IOutsourcingSheetCompletedReport {
+    // dateFrom: Date
+    // dateTo: Date
+    reportHeader: {
+        hourDay: Number
+        hourNight: Number
+    }
+    rows: IOutsourcingSheetCompletedReportRow[]
+}
+
+export interface IOutsourcingSheetCompletedData {
+    dateFrom: Date
+    dateTo: Date
+    reports: IOutsourcingSheetCompletedReport[]
+}
+
 export interface IOutsourcingSheetCompletedResponse extends ICommonResponse {
-    data: {
-        separate: number
-        dateFrom: Date
-        dateTo: Date
-        stores: IOutsourcingStore[]
-        typeWorks: IOutsourcingTypeWorks[]
-        employees: IOutsourcingEmployees[]
-    }[]
+    data: IOutsourcingSheetCompletedData
 }

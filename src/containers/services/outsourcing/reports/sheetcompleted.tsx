@@ -1,31 +1,38 @@
 import { Form } from 'antd'
 import { outsourcingApi } from 'api/outsourcing/api'
-import { IOutsourcingSheetCompletedRequest } from 'api/outsourcing/types'
-import { OutsourcingSheetCompletedReportForm } from 'components/services/outsourcing/report/sheetcompleted'
+import {
+    IOutsourcingSheetCompletedData,
+    IOutsourcingSheetCompletedReport,
+    IOutsourcingSheetCompletedRequest,
+} from 'api/outsourcing/types'
+import { OutsourcingSheetCompletedReportForm } from 'components/services/outsourcing/reports/sheetcompleted'
 import dayjs from 'dayjs'
 import { openNotification } from 'modules/common'
 import { useCallback, useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
-import { DateFormat, IAvailableStores } from 'types'
+import { DateFormat } from 'types'
 
 const OutsourcingSheetCompletedReportContainer: React.FC = () => {
     const user = useSelector((state: IRootState) => state.user)
+    const { data: workTypesResponse, isFetching: loadingWorkTypes } =
+        outsourcingApi.endpoints.getWorkTypes.useQuery()
+
     const [sheetCompletedReportPerformFetch, { isLoading: loading }] =
-        outsourcingApi.endpoints.getOtsourcingSheetCompletedReport.useMutation()
+        outsourcingApi.endpoints.getSheetCompletedReport.useMutation()
     const currentSupplier = useSelector(
         (state: IRootState) => state.user.currentSupplier
     )
     const stateCommon = useSelector((state: IRootState) => state.common)
-    const [formatsParamsValue, setFormatsParamsValue] = useState(
-        stateCommon.availableFormats.map((param) => param.id)
-    )
     const stateOutsourcingPeriod = useSelector(
         (state: IRootState) => state.outsourcing.period
     )
-    const [newChkStores, setCheckStoresValue] = useState([''])
-    const [newStartDate, setNewStartDate] = useState('')
-    const [newEndDate, setNewEndDate] = useState('')
+    const [reportResult, setReportResult] = useState(
+        {
+            dateFrom: new Date(),
+            dateTo: new Date(),
+            reports: [] as IOutsourcingSheetCompletedReport[]
+        })
     const [form] = Form.useForm()
 
     useEffect(() => {
@@ -53,15 +60,13 @@ const OutsourcingSheetCompletedReportContainer: React.FC = () => {
                     formValues.checkStores &&
                     formValues.checkStores.length !==
                         stateCommon.availableStores.length
-                        ? formValues.checkStores.map(
-                              (param: string) => ({
-                                  store: param,
-                              })
-                          )
+                        ? formValues.checkStores.map((param: string) => ({
+                              store: param,
+                          }))
                         : [],
-                typeWorks: formValues.formats
-                    ? formValues.formats.map((f: { typeWorkId: string }) => ({
-                          typeWork: f.typeWorkId,
+                typeWorks: formValues.workTypes
+                    ? formValues.workTypes.map((guid: string) => ({
+                          typeWork: guid,
                       }))
                     : [],
                 employees: formValues.employees
@@ -72,7 +77,10 @@ const OutsourcingSheetCompletedReportContainer: React.FC = () => {
                 separate: formValues.separate ? formValues.separate : false,
             }
             try {
-                await sheetCompletedReportPerformFetch(requestData).unwrap()
+                const res = await sheetCompletedReportPerformFetch(
+                    requestData
+                ).unwrap()
+                setReportResult(res.data)
                 openNotification('success', 'Готово', 'Отчёт сформирован')
             } catch {}
         })
@@ -88,13 +96,11 @@ const OutsourcingSheetCompletedReportContainer: React.FC = () => {
             {user.currentSupplier.value && (
                 <OutsourcingSheetCompletedReportForm
                     form={form}
+                    workTypes={workTypesResponse}
                     generateReport={generateReport}
-                    loading={loading}
+                    loading={loading || loadingWorkTypes}
                     stateCommon={stateCommon}
-                    formatsParamsValue={formatsParamsValue}
-                    setFormatsParamsValue={setFormatsParamsValue}
-                    // setCheckStoresValue={setCheckStoresValue}
-                    // datePickerOnChangeHandler={datePickerOnChangeHandler}
+                    reportResult={reportResult}
                 />
             )}
         </>
