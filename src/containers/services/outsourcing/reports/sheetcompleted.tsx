@@ -101,6 +101,7 @@ const OutsourcingSheetCompletedReportContainer: React.FC = () => {
                     loading={loading || loadingWorkTypes}
                     stateCommon={stateCommon}
                     reportResult={reportResult}
+                    supplier={currentSupplier.value}
                 />
             )}
         </>

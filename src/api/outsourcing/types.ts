@@ -368,8 +368,10 @@ export interface OutsourcingSheetCompletedReportDay {
 export interface IOutsourcingSheetCompletedReportRow {
     division: string
     direction: string
-    employees: string
+    employee: string
+    employeeName: string
     typeWork: string
+    typeWorkName: string
     unit: string
     totalDay: number
     totalNight: number
@@ -377,8 +379,6 @@ export interface IOutsourcingSheetCompletedReportRow {
 }
 
 export interface IOutsourcingSheetCompletedReport {
-    // dateFrom: Date
-    // dateTo: Date
     reportHeader: {
         hourDay: Number
         hourNight: Number

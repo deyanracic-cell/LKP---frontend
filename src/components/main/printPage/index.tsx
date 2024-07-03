@@ -15,13 +15,17 @@ const css = `
     }
     @media print {
         body, div[data-size=A4] {
-        margin: 0;
-        box-shadow: 0;
-        padding: 0;
+            margin: 0;
+            box-shadow: 0;
+            padding: 0;
         }
+        @media print {
+        a[href]:after { content: none; }
+        @page { margin: 0; }
+  }
     }
-    table {font-size:16px;border-width:0px;width:100%;border-collapse: collapse}
-    td {border: 1px solid black;font-size:14x;}
+    table {font-size:14px;border-width:0px;width:100%;border-collapse: collapse}
+    td {border: 1px solid black;font-size:12x;}
     th {border: 1px solid black;}
 `
 const PrintPage = (title: string, body: JSX.Element) => (

@@ -204,17 +204,9 @@ export interface IOutsourcingBreakTimePeriodComponentProps {
     }
 }
 
-interface IOutsourcingStore {
-    store: string
-}
-
 export interface IOutsourcingTypeWorks {
     guid: string
     name: string
-}
-
-interface IOutsourcingEmployees {
-    employee: string
 }
 
 export interface IOutsourcingSheetCompletedReportProps {
@@ -224,10 +216,12 @@ export interface IOutsourcingSheetCompletedReportProps {
     stateCommon: ICommon
     workTypes?: IOutsourcingTypeWorks[]
     reportResult?: IOutsourcingSheetCompletedData
+    supplier: string
 }
 
 export interface IOutsourcingSheetCompletedTemplProps {
     dateFrom: Date
     dateTo: Date
+    supplier: string
     data: IOutsourcingSheetCompletedReport
 }

@@ -22,25 +22,49 @@
 
 }
 
+.print-border {
+    border-width:1px;
+    border: 1px solid black;
+}
+
 .print-tamplate[data-size=A4] {
     background: white;
     width: 21cm;
     display: block;
     margin: 0 auto;
     margin-bottom: 0.5cm;
-    padding: 0.5cm
+    padding: 0.5cm;
 }
 @media print {
     body, div[data-size=A4] {
-    margin: 0;
-    box-shadow: 0;
-    padding: 0;
+        margin: 0;
+        box-shadow: 0;
+        padding: 0;
     }
+    a[href]:after { content: none; }
+    @page { margin: 0; }
 }
 .print-title {
     font-weight: bold;
 }
 
-.print-tamplate table {font-size:16px;border-width:0px;width:100%;border-collapse: collapse}
-.print-tamplate td {border: 1px solid black;font-size:14x;}
-.print-tamplate th {border: 1px solid black;}
+.print-tamplate table {
+    font-size:14px;
+    border-width:0px;
+    width:100%;
+    border-collapse: collapse;
+}
+.print-tamplate td {
+    border: 1px solid black;
+    font-size:12x;
+}
+.print-tamplate th {
+    border: 1px solid black;
+}
+.td_center {
+    text-align: center;
+}
+.print-right {
+    max-width: 9em;
+    margin-left: auto;
+  }
