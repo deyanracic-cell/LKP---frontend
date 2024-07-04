@@ -20,7 +20,7 @@ const css = `
         body, div[data-size=A4] {
             box-shadow: 0;
             padding: 0.7cm;
-            max-height: 100vh; max-width: 100vw;td { page-break-before: always; }
+            max-height: 100vh; max-width: 100vw; br { page-break-before: always; }
         }
         a[href]:after { content: none; }
         @page { margin: 0; padding: 1cm;}
@@ -35,7 +35,7 @@ const css = `
     }
 
     table {font-size:14px;border-width:0px;width:100%;border-collapse: collapse}
-    td {min-width: 25px; border: 1px solid black;font-size:12x;page-break-before: always;}
+    td {min-width: 25px; border: 1px solid black;font-size:12x;}
     th {min-width: 25px; border: 1px solid black;}
     .td_center {
         text-align: center;
