@@ -4,8 +4,6 @@ import dayjs from 'dayjs'
 import { useMemo } from 'react'
 import { DateFormat, IOutsourcingSheetCompletedTemplProps } from 'types'
 
-
-
 export const SheetCompletesTemplate: React.FC<
     IOutsourcingSheetCompletedTemplProps
 > = (props: IOutsourcingSheetCompletedTemplProps) => {
@@ -26,39 +24,38 @@ export const SheetCompletesTemplate: React.FC<
     return (
         <div className="print-tamplate ">
             <h2>Лист учёта оказанных услуг</h2>
-            <Row>
-                <Col className="print-title">Часы:</Col>
-                <Col>
-                    <div style={{ marginLeft: '5px' }}>
-                        {props.data.reportHeader.hourDay.toString()} /{' '}
-                        {props.data.reportHeader.hourNight.toString()}
-                    </div>
-                </Col>
-            </Row>
-            <Row>
-                <Col className="print-title">Отчётный период: </Col>
-                <Col>
-                    <div style={{ marginLeft: '5px' }}>
-                        c{' '}
-                        {dayjs(props.dateFrom, DateFormat.toStringYYY).format(
-                            'DD.MM.YYYY'
-                        )}
-                        {'    '}
-                        по{' '}
-                        {dayjs(props.dateTo, DateFormat.toStringYYY).format(
-                            'DD.MM.YYYY'
-                        )}
-                    </div>
-                </Col>
-            </Row>
-            <Row>
-                <Col className="print-title">Контрагент:</Col>
-                <Col>
-                    <div style={{ marginLeft: '5px' }}>{props.supplier}</div>
-                </Col>
-            </Row>
-            <br />
-            <table>
+            <div>
+                <span>
+                    <span className="print-title">Часы:</span>
+                    &nbsp;
+                    {props.data.reportHeader.hourDay.toString()} /{' '}
+                    {props.data.reportHeader.hourNight.toString()}
+                </span>
+            </div>
+            <div>
+                <span>
+                    <span className="print-title">Отчётный период:</span>
+                    &nbsp; c{' '}
+                    {dayjs(props.dateFrom, DateFormat.toStringYYY).format(
+                        'DD.MM.YYYY'
+                    )}
+                    по{' '}
+                    {dayjs(props.dateTo, DateFormat.toStringYYY).format(
+                        'DD.MM.YYYY'
+                    )}
+                </span>
+            </div>
+
+            <div>
+                <span>
+                    <span className="print-title">Контрагент:</span>
+                    &nbsp;
+                    {props.supplier}
+                </span>
+            </div>
+
+            <p style={{ marginBottom: '25px' }} />
+            <table className='pagebreak'>
                 <thead>
                     <tr>
                         <th>Подразделение</th>
@@ -103,40 +100,93 @@ export const SheetCompletesTemplate: React.FC<
                             )
                         }
                     )}
+                    {props.data.rows?.map(
+                        (r: IOutsourcingSheetCompletedReportRow, index) => {
+                            return (
+                                <tr>
+                                    <td>{r.division}</td>
+                                    <td>{r.direction}</td>
+                                    <td>{r.employeeName}</td>
+                                    <td>{r.typeWorkName}</td>
+                                    <td className="td_center">{r.unit}</td>
+                                    {columns.map((day, i) => {
+                                        const d = r.days.find(
+                                            (v) => v.day === i + 1
+                                        )
+                                        return d ? (
+                                            <td className="td_center">
+                                                {d?.day.toString()}/
+                                                {d?.night.toString()}
+                                            </td>
+                                        ) : (
+                                            <td></td>
+                                        )
+                                    })}
+                                    <td className="td_center">
+                                        {r.totalDay}/{r.totalNight}
+                                    </td>
+                                </tr>
+                            )
+                        }
+                    )}
+                    {props.data.rows?.map(
+                        (r: IOutsourcingSheetCompletedReportRow, index) => {
+                            return (
+                                <tr>
+                                    <td>{r.division}</td>
+                                    <td>{r.direction}</td>
+                                    <td>{r.employeeName}</td>
+                                    <td>{r.typeWorkName}</td>
+                                    <td className="td_center">{r.unit}</td>
+                                    {columns.map((day, i) => {
+                                        const d = r.days.find(
+                                            (v) => v.day === i + 1
+                                        )
+                                        console.log(index, d)
+                                        return d ? (
+                                            <td className="td_center">
+                                                {d?.day.toString()}/
+                                                {d?.night.toString()}
+                                            </td>
+                                        ) : (
+                                            <td></td>
+                                        )
+                                    })}
+                                    <td className="td_center">
+                                        {r.totalDay}/{r.totalNight}
+                                    </td>
+                                </tr>
+                            )
+                        }
+                    )}
                 </tbody>
             </table>
             <div className="print-title print-right">
-                <Row>
-                    <Col>ИТОГО:</Col>
-                    <Col>
-                        {' '}
-                        <div style={{ marginLeft: '5px' }}>
-                            {props.data.reportHeader.hourDay.toString()} /{' '}
-                            {props.data.reportHeader.hourNight.toString()}
-                        </div>
-                    </Col>
-                </Row>
+                <span>
+                    ИТОГО: {props.data.reportHeader.hourDay.toString()} /{' '}
+                    {props.data.reportHeader.hourNight.toString()}
+                </span>
             </div>
-            <br />
-            <Row justify={'space-around'}>
-                <Col>
-                    <div className="print-title">утверждаю Исполнитель:</div>
-                </Col>
-                <Col>
-                    <div className="print-title"> утверждаю Заказчик:</div>
-                </Col>
-            </Row>
-            <br />
-            <Row justify={'space-around'}>
-                <Col>
-                    <div style={{width: '170px', borderBottom:'1px solid black'}}>
-                    </div>
-                </Col>
-                <Col>
-                <div style={{width: '170px', borderBottom:'1px solid black'}}>
-                </div>
-                </Col>
-            </Row>
+            <p style={{ marginBottom: '25px' }} />
+            <span className="print-title wrapper space-around">
+                <span>утверждаю Исполнитель:</span>
+                <span>утверждаю Заказчик:</span>
+            </span>
+            <p style={{ marginBottom: '25px' }} />
+            <span className="wrapper space-around">
+                <span
+                    style={{
+                        width: '165px',
+                        borderBottom: '1px solid black',
+                    }}
+                ></span>
+                <span
+                    style={{
+                        width: '165px',
+                        borderBottom: '1px solid black',
+                    }}
+                ></span>
+            </span>
         </div>
     )
 }

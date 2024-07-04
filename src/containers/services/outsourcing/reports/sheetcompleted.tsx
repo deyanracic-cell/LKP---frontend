@@ -8,14 +8,15 @@ import {
 import { OutsourcingSheetCompletedReportForm } from 'components/services/outsourcing/reports/sheetcompleted'
 import dayjs from 'dayjs'
 import { openNotification } from 'modules/common'
+import { printPage } from 'modules/print/utils'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
 import { DateFormat } from 'types'
 // import { compile } from "@fileforge/react-print";
 // import { printPage } from 'modules/print/utils'
-import { jsPDF } from "jspdf";
-import html2canvas from 'html2canvas'
+// import { jsPDF } from "jspdf";
+// import html2canvas from 'html2canvas'
 
 const OutsourcingSheetCompletedReportContainer: React.FC = () => {
     const user = useSelector((state: IRootState) => state.user)
@@ -31,12 +32,11 @@ const OutsourcingSheetCompletedReportContainer: React.FC = () => {
     const stateOutsourcingPeriod = useSelector(
         (state: IRootState) => state.outsourcing.period
     )
-    const [reportResult, setReportResult] = useState(
-        {
-            dateFrom: new Date(),
-            dateTo: new Date(),
-            reports: [] as IOutsourcingSheetCompletedReport[]
-        })
+    const [reportResult, setReportResult] = useState({
+        dateFrom: new Date(),
+        dateTo: new Date(),
+        reports: [] as IOutsourcingSheetCompletedReport[],
+    })
     const [form] = Form.useForm()
 
     useEffect(() => {
@@ -50,7 +50,6 @@ const OutsourcingSheetCompletedReportContainer: React.FC = () => {
 
     const reportTemplateRef = useRef(null)
     const input = reportTemplateRef.current
-    
 
     const generateReport = useCallback(async () => {
         form.validateFields().then(async (formValues) => {
@@ -90,30 +89,30 @@ const OutsourcingSheetCompletedReportContainer: React.FC = () => {
                 ).unwrap()
                 setReportResult(res.data)
                 //@ts-ignore
-                const canvas = await html2canvas(input)
-                const imgData = canvas.toDataURL('image/png')
-                const pdf = new jsPDF({
-                    orientation: 'landscape',
-                    format: 'a4'
-                })
-                const wight = pdf.internal.pageSize.getWidth()
-                const height = canvas.height * wight / canvas.width
-                pdf.addImage(imgData, 'PNG', 0, 0, wight, height)
-                pdf.save('dociument.pdf')
+                // const canvas = await html2canvas(input)
+                // const imgData = canvas.toDataURL('image/png')
+                // const pdf = new jsPDF({
+                //     orientation: 'landscape',
+                //     format: 'a4'
+                // })
+                // const wight = pdf.internal.pageSize.getWidth()
+                // const height = canvas.height * wight / canvas.width
+                // pdf.addImage(imgData, 'PNG', 0, 0, wight, height)
+                // pdf.save('dociument.pdf')
 
-            // const html = await compile(<OutsourcingSheetCompletedReportForm
-            //     form={form}
-            //     workTypes={workTypesResponse}
-            //     generateReport={generateReport}
-            //     loading={loading || loadingWorkTypes}
-            //     stateCommon={stateCommon}
-            //     reportResult={reportResult}
-            //     supplier={currentSupplier.value}
-            // />);
+                // const html = await compile(<OutsourcingSheetCompletedReportForm
+                //     form={form}
+                //     workTypes={workTypesResponse}
+                //     generateReport={generateReport}
+                //     loading={loading || loadingWorkTypes}
+                //     stateCommon={stateCommon}
+                //     reportResult={reportResult}
+                //     supplier={currentSupplier.value}
+                // />);
 
-            // console.log('!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!',html)
-            // printPage('',html)
-            
+                // console.log('!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!',html)
+                // printPage('',html)
+
                 openNotification('success', 'Готово', 'Отчёт сформирован')
             } catch {}
         })
@@ -123,6 +122,10 @@ const OutsourcingSheetCompletedReportContainer: React.FC = () => {
         form,
         stateCommon.availableStores.length,
     ])
+
+    const printTemplate = useCallback(async (template: JSX.Element) => {
+        printPage('Лист', template)
+    }, [])
 
     return (
         <>
@@ -135,19 +138,9 @@ const OutsourcingSheetCompletedReportContainer: React.FC = () => {
                     stateCommon={stateCommon}
                     reportResult={reportResult}
                     supplier={currentSupplier.value}
+                    printTemplate={printTemplate}
                 />
             )}
-            <div ref={reportTemplateRef}>
-            <OutsourcingSheetCompletedReportForm
-                    form={form}
-                    workTypes={workTypesResponse}
-                    generateReport={generateReport}
-                    loading={loading || loadingWorkTypes}
-                    stateCommon={stateCommon}
-                    reportResult={reportResult}
-                    supplier={currentSupplier.value}
-                />
-            </div>
         </>
     )
 }

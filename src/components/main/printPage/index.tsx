@@ -7,29 +7,75 @@ const css = `
     }
     div[data-size=A4] {
         background: white;
-        width: 29.5cm;
         display: block;
-        margin: 0 auto;
-        margin-bottom: 0.5cm;
-        padding: 0.5cm
+        padding: 1cm
     }
+
+    @page WideMarginPage {
+        size: A4;
+        padding: 1cm
+    }
+
     @media print {
         body, div[data-size=A4] {
-            margin: 10px;
             box-shadow: 0;
-            padding: 0;
-            max-height: 100vh; max-width: 100vw;
+            padding: 0.7cm;
+            max-height: 100vh; max-width: 100vw;td { page-break-before: always; }
         }
-        @media print {
         a[href]:after { content: none; }
-        @page { margin: 0; }
-  }
+        @page { margin: 0; padding: 1cm;}
+
+        .wide-section {
+            page: WideMarginPage;
+        }   
+            
+        .pagebreak {
+            page-break-after: always;
+        } 
     }
+
     table {font-size:14px;border-width:0px;width:100%;border-collapse: collapse}
-    td {min-width: 25px; border: 1px solid black;font-size:12x;}
+    td {min-width: 25px; border: 1px solid black;font-size:12x;page-break-before: always;}
     th {min-width: 25px; border: 1px solid black;}
+    .td_center {
+        text-align: center;
+    }
+    .print-right {
+        max-width: 9em;
+        margin-left: auto;
+    }
+    print-tamplate td {
+        border: 1px solid black;
+        font-size:12x;
+    }
+    .print-tamplate th {
+        border: 1px solid black;
+    }
+    .print-title {
+        font-weight: bold;
+    }
+    .wrapper {
+        display: flex;
+        flex-direction: row;
+        
+    }
+    .arround-left {
+        float: left;
+        margin: 0 1.5%;
+        width: 50%;
+        
+    }
+    .arround-right {
+        float: right;
+        margin: 0 1.5%;
+        width: 50%;
+        
+    }
+    .space-around {
+        justify-content: space-around;
+    }
 `
-const PrintPage = (title: string, body: string) => (
+const PrintPage = (title: string, body: JSX.Element) => (
     <html>
         <head>
             <title>{title}</title>

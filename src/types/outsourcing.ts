@@ -217,6 +217,7 @@ export interface IOutsourcingSheetCompletedReportProps {
     workTypes?: IOutsourcingTypeWorks[]
     reportResult?: IOutsourcingSheetCompletedData
     supplier: string
+    printTemplate: (temlate: JSX.Element) => void
 }
 
 export interface IOutsourcingSheetCompletedTemplProps {

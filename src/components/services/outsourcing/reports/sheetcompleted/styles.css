@@ -29,7 +29,7 @@
 
 .print-tamplate[data-size=A4] {
     background: white;
-    width: 21cm;
+    width: 29.7cm;
     display: block;
     margin: 0 auto;
     margin-bottom: 0.5cm;
@@ -67,4 +67,32 @@
 .print-right {
     max-width: 9em;
     margin-left: auto;
-  }
+}
+.arround-left {
+    float: left;
+    margin: 0 1.5%;
+    
+}
+.arround-right {
+    float: right;
+    margin: 0 1.5%;
+}
+.wrapper {
+    display: flex;
+    flex-direction: row;
+    
+}
+.arround-left {
+    float: left;
+    margin: 0 1.5%;
+    width: 50%;  
+}
+.arround-right {
+    float: right;
+    margin: 0 1.5%;
+    width: 50%;
+    
+}
+.space-around {
+    justify-content: space-around;
+}
