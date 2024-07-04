@@ -10,7 +10,7 @@
         synchronize:
             mode: push
             src: ./
-            dest: /home/dev/projects/lkp_front
+            dest: /home/dev/www/lkp_front
             delete: yes
             recursive: yes
             rsync_opts:
@@ -26,17 +26,17 @@
       #   args:
       #       chdir: '/home/dev/projects/lkp_front'
 
-      - name: Build project
-        command: yarn run build
-        args:
-            chdir: '/home/dev/projects/lkp_front'
+      - name: StartDockerBuild
+        become: True
+        shell:
+          cmd: "docker compose -f /home/dev/www/lkp_front/docker-compose.yml build"
 
-      - name: Delete build old prod directory
-        file:
-            state: absent
-            path: /var/www/build
+      - name: Down current docker image
+        become: True
+        shell:
+          cmd: "docker compose -f /home/dev/www/lkp_front/docker-compose.yml down"
 
-      - name: Copy build to live directory
-        command: cp -Rv build /var/www/
-        args:
-            chdir: '/home/dev/projects/lkp_front'
+      - name: Up new image
+        become: True
+        shell:
+          cmd: 'docker compose -f /home/dev/www/lkp_front/docker-compose.yml up -d'
