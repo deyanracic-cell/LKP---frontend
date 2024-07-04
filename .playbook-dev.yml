@@ -17,9 +17,9 @@
                 - '--exclude=.*'
                 - '--exclude-from=.gitignore'
 
-      - name: Install packages based on package.json
-        yarn:
-            path: /home/dev/projects/lkp_front
+#      - name: Install packages based on package.json
+#        yarn:
+#            path: /home/dev/projects/lkp_front
 
       # - name: Generate supported browsers
       #   command: yarn supportedBrowsers
