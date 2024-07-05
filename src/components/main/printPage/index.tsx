@@ -31,7 +31,10 @@ const css = `
             
         .pagebreak {
             page-break-after: always;
-        } 
+        }
+        .print-friendly td { 
+            margin: 1cm;
+        }
     }
 
     table {font-size:14px;border-width:0px;width:100%;border-collapse: collapse}
