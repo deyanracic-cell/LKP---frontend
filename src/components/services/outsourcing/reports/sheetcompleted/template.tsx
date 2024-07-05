@@ -100,65 +100,6 @@ export const SheetCompletesTemplate: React.FC<
                             )
                         }
                     )}
-                    {props.data.rows?.map(
-                        (r: IOutsourcingSheetCompletedReportRow, index) => {
-                            return (
-                                <tr>
-                                    <td>{r.division}</td>
-                                    <td>{r.direction}</td>
-                                    <td>{r.employeeName}</td>
-                                    <td>{r.typeWorkName}</td>
-                                    <td className="td_center">{r.unit}</td>
-                                    {columns.map((day, i) => {
-                                        const d = r.days.find(
-                                            (v) => v.day === i + 1
-                                        )
-                                        return d ? (
-                                            <td className="td_center">
-                                                {d?.day.toString()}/
-                                                {d?.night.toString()}
-                                            </td>
-                                        ) : (
-                                            <td></td>
-                                        )
-                                    })}
-                                    <td className="td_center">
-                                        {r.totalDay}/{r.totalNight}
-                                    </td>
-                                </tr>
-                            )
-                        }
-                    )}
-                    {props.data.rows?.map(
-                        (r: IOutsourcingSheetCompletedReportRow, index) => {
-                            return (
-                                <tr>
-                                    <td>{r.division}</td>
-                                    <td>{r.direction}</td>
-                                    <td>{r.employeeName}</td>
-                                    <td>{r.typeWorkName}</td>
-                                    <td className="td_center">{r.unit}</td>
-                                    {columns.map((day, i) => {
-                                        const d = r.days.find(
-                                            (v) => v.day === i + 1
-                                        )
-                                        console.log(index, d)
-                                        return d ? (
-                                            <td className="td_center">
-                                                {d?.day.toString()}/
-                                                {d?.night.toString()}
-                                            </td>
-                                        ) : (
-                                            <td></td>
-                                        )
-                                    })}
-                                    <td className="td_center">
-                                        {r.totalDay}/{r.totalNight}
-                                    </td>
-                                </tr>
-                            )
-                        }
-                    )}
                 </tbody>
             </table>
             <div className="print-title print-right">
