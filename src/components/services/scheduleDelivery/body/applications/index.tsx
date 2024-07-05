@@ -12,7 +12,6 @@ import {
 } from 'antd'
 import { DateFormat, ITableScheduleAppProps } from 'types'
 import locale from 'antd/es/date-picker/locale/ru_RU'
-import { Fragment } from 'react'
 import {
     LoadingOutlined,
     EditOutlined,
@@ -31,6 +30,7 @@ import {
     IApplicationsResponse,
     IScheduleTableStatus,
 } from 'api/scheduleDelivery/types'
+import { Fragment } from 'react'
 
 export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (
     props
@@ -75,7 +75,7 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (
             },
             {
                 title: (
-                    <Fragment>
+                    <>
                         <DatePicker.RangePicker
                             className="range-picker"
                             format={DateFormat.toStringDDDot}
@@ -96,7 +96,7 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (
                                 />
                             }
                         />
-                    </Fragment>
+                    </>
                 ),
                 dataIndex: 'date',
                 align: 'left',

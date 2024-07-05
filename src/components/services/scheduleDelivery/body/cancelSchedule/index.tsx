@@ -13,7 +13,6 @@ import { ReactComponent as ButtonCancelWhiteIcon } from 'icons/button_cancel_whi
 import { DateFormat, ICancelScheduleProps, IOptions, IValue } from 'types'
 import locale from 'antd/es/date-picker/locale/ru_RU'
 import dayjs, { Dayjs } from 'dayjs'
-import { Fragment } from 'react'
 import _ from 'lodash'
 const { Option } = Select
 const { TextArea } = Input
@@ -28,7 +27,7 @@ export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (
             className="modal"
             width="600px"
             // bodyStyle={{ overflowY: 'auto' }}
-            styles={{body: { overflowY: "auto" }}}
+            styles={{ body: { overflowY: 'auto' } }}
             centered
             keyboard={false}
             maskClosable={false}
@@ -76,7 +75,7 @@ export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (
                     }}
                 >
                     {_.isEmpty(props.rowDelete) ? (
-                        <Fragment>
+                        <>
                             <Form.Item
                                 name="formats"
                                 label="Форматы"
@@ -353,7 +352,7 @@ export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (
                                     )}
                                 </Select>
                             </Form.Item>
-                        </Fragment>
+                        </>
                     ) : (
                         ''
                     )}
@@ -376,13 +375,13 @@ export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (
                             style={{ width: '100%' }}
                             locale={locale}
                             disabledDate={(currentDate: Dayjs) => {
-                              return currentDate < dayjs().startOf("day")
-                              // || currentDate.isBetween(
-                              //   prohibitionRegularPeriod?.startDate.dayjs,
-                              //   prohibitionRegularPeriod?.endDate.dayjs,
-                              //   "days",
-                              //   "[]"
-                              // );
+                                return currentDate < dayjs().startOf('day')
+                                // || currentDate.isBetween(
+                                //   prohibitionRegularPeriod?.startDate.dayjs,
+                                //   prohibitionRegularPeriod?.endDate.dayjs,
+                                //   "days",
+                                //   "[]"
+                                // );
                             }}
                         />
                     </Form.Item>

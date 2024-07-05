@@ -4,7 +4,7 @@ import { printPage } from "./utils"
 
     
 export function printRegisterData(items: IRegisterItemsData[] | undefined, registerNumber: string, registerDate: string){
-        let body =<div>
+        const body =<div>
             <h1>Реестр приходных накладных № {registerNumber} от {registerDate}</h1>
             <table>
                 <thead>

@@ -68,7 +68,7 @@ export const ModalParamsShopsComponent: React.FC<Props> = (props) => {
         form={props.form}
         layout="horizontal"
         size="small"
-        hideRequiredMark
+        requiredMark
         // initialValues={{
         //   period: [dayjs(props.period.startDate, DateFormat.toStringDD), dayjs(props.period.endDate, DateFormat.toStringDD)],
         //   formats: props.formatsParamsValue

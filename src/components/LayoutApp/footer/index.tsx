@@ -2,9 +2,9 @@ import React from 'react'
 import logo from 'icons/logo.png'
 import { Layout, Col, Row, Typography } from 'antd'
 import './styles.css'
+import { NavLink } from 'react-router-dom'
 
 const { Footer } = Layout
-const { Link } = Typography
 
 const FooterApp: React.FC = () => {
     return (
@@ -23,21 +23,26 @@ const FooterApp: React.FC = () => {
                     </Row>
                 </Col>
                 <Col flex={8}>
-                    <Link className="footer-link" href="/confidentiality">
+                    <NavLink className="footer-link" to="/confidentiality">
                         Соглашение о конфиденциальности
-                    </Link>
+                    </NavLink>
                 </Col>
                 <Col flex={8}>
-                    <Link className="footer-link" href="/commercialSecret">
+                    <NavLink
+                        className="footer-link"
+                        title="Коммерческая тайна"
+                        to={'/commercialSecret'}
+                    >
                         Коммерческая тайна
-                    </Link>
+                    </NavLink>
                 </Col>
 
                 <Col flex={8}>
-                    <Link className="footer-link" href="/documentsSupplier">
+                    <NavLink className="footer-link" to="/documentsSupplier">
                         Документы для контрагента
-                    </Link>
+                    </NavLink>
                 </Col>
+
                 <Col flex={'none'} className="logo">
                     <img src={logo} alt="logo" />
                 </Col>

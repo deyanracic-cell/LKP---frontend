@@ -7,22 +7,76 @@ const css = `
     }
     div[data-size=A4] {
         background: white;
-        width: 21cm;
         display: block;
-        margin: 0 auto;
-        margin-bottom: 0.5cm;
-        padding: 0.5cm
+        padding: 1cm
     }
+
+    @page WideMarginPage {
+        size: A4;
+        padding: 1cm
+    }
+    @page { 
+		margin: 0 !important;
+		padding: 0 !important;
+		position: relative;
+		page-break-inside: avoid;
+		size: 29.7cm 21cm;
+		zoom: 1.0;
+	}
     @media print {
         body, div[data-size=A4] {
-        margin: 0;
-        box-shadow: 0;
-        padding: 0;
+            box-shadow: 0;
+            padding: 0.3cm;
+            max-height: 100vh; max-width: 100vw; br { page-break-before: always; }
+        }
+        a[href]:after { content: none; }
+        @page { margin: 0; padding: 1cm;}
+
+        .wide-section {
+            page: WideMarginPage;
         }
     }
-    table {font-size:16px;border-width:0px;width:100%;border-collapse: collapse}
-    td {border: 1px solid black;font-size:14x;}
-    th {border: 1px solid black;}
+
+    table {font-size:14px;border-width:0px;width:100%;border-collapse: collapse}
+    td {min-width: 25px; border: 1px solid black;font-size:12x;}
+    th {min-width: 25px; border: 1px solid black;}
+    .td_center {
+        text-align: center;
+    }
+    .print-right {
+        max-width: 9em;
+        margin-left: auto;
+    }
+    print-tamplate td {
+        border: 1px solid black;
+        font-size:12x;
+    }
+    .print-tamplate th {
+        border: 1px solid black;
+    }
+    .print-title {
+        font-weight: bold;
+    }
+    .wrapper {
+        display: flex;
+        flex-direction: row;
+        
+    }
+    .arround-left {
+        float: left;
+        margin: 0 1.5%;
+        width: 50%;
+        
+    }
+    .arround-right {
+        float: right;
+        margin: 0 1.5%;
+        width: 50%;
+        
+    }
+    .space-around {
+        justify-content: space-around;
+    }
 `
 const PrintPage = (title: string, body: JSX.Element) => (
     <html>

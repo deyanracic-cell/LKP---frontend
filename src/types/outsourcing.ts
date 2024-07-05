@@ -9,8 +9,11 @@ import {
     IOutsourcingPretensionInfoDataResponse,
     IOutsourcingPretensionsTableRow,
     IOutsourcingSelectionEmployeesResponse,
+    IOutsourcingSheetCompletedData,
+    IOutsourcingSheetCompletedReport,
 } from 'api/outsourcing/types'
 import { FormInstance } from 'antd'
+import exp from 'constants'
 
 export enum StatusPretension {
     formed = 'Сформирована',
@@ -199,4 +202,27 @@ export interface IOutsourcingBreakTimePeriodComponentProps {
         record: IOutsourcingApplicationsTableRow
         data: IOutsourcingApplications
     }
+}
+
+export interface IOutsourcingTypeWorks {
+    guid: string
+    name: string
+}
+
+export interface IOutsourcingSheetCompletedReportProps {
+    form: FormInstance<any>
+    generateReport: () => void
+    loading: boolean
+    stateCommon: ICommon
+    workTypes?: IOutsourcingTypeWorks[]
+    reportResult?: IOutsourcingSheetCompletedData
+    supplier: string
+    printTemplate: (temlate: JSX.Element) => void
+}
+
+export interface IOutsourcingSheetCompletedTemplProps {
+    dateFrom: Date
+    dateTo: Date
+    supplier: string
+    data: IOutsourcingSheetCompletedReport
 }

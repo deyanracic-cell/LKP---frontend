@@ -1,4 +1,3 @@
-import React, { Fragment } from "react";
 import { Button, Table, Upload, Popconfirm, Row, Col } from "antd";
 import { DeleteOutlined, PlusCircleOutlined } from "@ant-design/icons";
 import { beforeUploadFile, onChangeUpload } from "containers/main/excel";
@@ -73,7 +72,7 @@ export const AttachmentsComponent: React.FC<IAttachmentsProps> = (
 
   const columns = getColumns();
   return (
-    <Fragment>
+    <>
       <Row style={{ width: "100%", paddingBottom: 20 }}>
         <Col>
           <Upload
@@ -110,6 +109,6 @@ export const AttachmentsComponent: React.FC<IAttachmentsProps> = (
         pagination={false}
         scroll={{ x: "max-content", y: 300 }}
       />
-    </Fragment>
+    </>
   );
 };
