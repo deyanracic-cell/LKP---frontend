@@ -34,11 +34,7 @@ const css = `
 
         .wide-section {
             page: WideMarginPage;
-        }   
-            
-        // .pagebreak {
-        //     page-break-after: always;
-        // }
+        }
     }
 
     table {font-size:14px;border-width:0px;width:100%;border-collapse: collapse}
