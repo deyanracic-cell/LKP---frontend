@@ -15,11 +15,18 @@ const css = `
         size: A4;
         padding: 1cm
     }
-
+    @page { 
+		margin: 0 !important;
+		padding: 0 !important;
+		position: relative;
+		page-break-inside: avoid;
+		size: 29.7cm 21cm;
+		zoom: 1.0;
+	}
     @media print {
         body, div[data-size=A4] {
             box-shadow: 0;
-            padding: 0.7cm;
+            padding: 0.3cm;
             max-height: 100vh; max-width: 100vw; br { page-break-before: always; }
         }
         a[href]:after { content: none; }
@@ -29,12 +36,9 @@ const css = `
             page: WideMarginPage;
         }   
             
-        .pagebreak {
-            page-break-after: always;
-        }
-        .print-friendly td { 
-            margin: 1cm;
-        }
+        // .pagebreak {
+        //     page-break-after: always;
+        // }
     }
 
     table {font-size:14px;border-width:0px;width:100%;border-collapse: collapse}
