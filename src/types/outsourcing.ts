@@ -13,7 +13,6 @@ import {
     IOutsourcingSheetCompletedReport,
 } from 'api/outsourcing/types'
 import { FormInstance } from 'antd'
-import exp from 'constants'
 
 export enum StatusPretension {
     formed = 'Сформирована',
@@ -21,17 +20,10 @@ export enum StatusPretension {
     approve = 'Согласована',
 }
 
-// export interface IPeriodOutsourcing {
-//   startDate: DateType;
-//   endDate: DateType;
-// }
-
 export interface IOutsourcingState {
     period: IPeriodString
     loading: boolean
     loadingPretension: boolean
-    // reloadConditions: boolean;
-    // reloadCommon: boolean;
     reloadApplications: boolean
     reloadEmployees: boolean
     reloadPretensions: boolean
@@ -43,10 +35,8 @@ export interface IOutsourcingState {
 
 export interface IPageHeaderOutsourcingComponentProps {
     setParametersVisible: (visible: boolean) => void
-    // setSettingsVisible: (visible: boolean) => void;
     refreshTbls: () => void
     stateCommon: ICommon
-    // handleClickExcel: (e: any) => void;
     activeTab: string
     instruction: string | null
     handleClickAddEmployee: (e: any) => void
@@ -58,22 +48,12 @@ export interface IPageHeaderOutsourcingComponentProps {
 
 export interface IPageHeaderOutsourcingContainerProps {
     setParametersVisible: (visible: boolean) => void
-    // setSettingsVisible: (visible: boolean) => void;
     refreshTbls: () => void
     activeTab: string
-    // handleClickAddConditions: (event: any) => void;
 }
 export interface ITabsOutsourcingContainerProps {
     activeTab: string
     setActiveTab: (activeTab: string) => void
-    // title: string;
-    // setTitle: (title: string) => void;
-    // needSetDefaultParams: boolean;
-    // setNeedSetDefaultParams: (i: boolean) => void;
-    // visibleModalChg: boolean;
-    // setVisibleModalChg: (i: boolean) => void;
-    // visibleModalCancel: boolean;
-    // setVisibleModalCancel: (i: boolean) => void;
 }
 export interface IOutsourcingApplicationsContainerProps {}
 
@@ -126,9 +106,6 @@ export interface IOutsourcingPretensionAddComponentProps {
     selectionEmployeeClick: () => void
     form: FormInstance<any>
     listStores: IValue[]
-    // filterListEmployee: string[]
-    // filterListDirection: string[]
-    // filterListTypeWork: string[]
     dataEmployees: IOutsourcingSelectionEmployeesResponse | undefined
     onInputChangeHours: (
         record: IOutsourcingPretensionEmployeeTableRow,
