@@ -8,7 +8,7 @@ import {
 import api from 'modules/api'
 import { mutex } from 'api/apiSlice'
 
-export const SERVER = 'http://rn-webdev01.samberi.com/:8050'
+export const SERVER = 'http://rn-webdev01.samberi.com:8050'
 export const BASE_URL = 'http://rn-webdev01.samberi.com:8050'
 // export const BASE_URL = '' //тест!
 // export const BASE_URL = "http://127.0.0.1:8080";
