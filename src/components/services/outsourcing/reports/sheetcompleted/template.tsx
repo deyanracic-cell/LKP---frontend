@@ -35,7 +35,7 @@ export const SheetCompletesTemplate: React.FC<
             <div>
                 <span>
                     <span className="print-title">Отчётный период:</span>
-                    &nbsp; c{' '}
+                    &nbsp; c &nbsp;
                     {dayjs(props.dateFrom, DateFormat.toStringYYY).format(
                         'DD.MM.YYYY'
                     )}
@@ -55,7 +55,7 @@ export const SheetCompletesTemplate: React.FC<
             </div>
 
             <p style={{ marginBottom: '25px' }} />
-            <table className='pagebreak'>
+            <table className="pagebreak">
                 <thead>
                     <tr>
                         <th>Подразделение</th>
