@@ -1,5 +1,5 @@
 import { IOutsourcingSheetCompletedReportProps } from 'types'
-import { SheetCompletesTemplate } from './template'
+import { SheetCompletedTemplate } from './template'
 import { Button, Space } from 'antd'
 import { ReactComponent as PrintIcon } from 'icons/print.svg'
 
@@ -13,7 +13,7 @@ export const OutsourcingSheetCompletedReportBody: React.FC<
             {props.reportResult && props.reportResult.reports.length !== 0 ? (
                 props.reportResult.reports.map((report) => {
                     key++
-                    const template = <SheetCompletesTemplate
+                    const template = <SheetCompletedTemplate
                             key={key}
                             dateFrom={
                                 props.reportResult

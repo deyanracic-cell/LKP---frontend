@@ -395,3 +395,32 @@ export interface IOutsourcingSheetCompletedData {
 export interface IOutsourcingSheetCompletedResponse extends ICommonResponse {
     data: IOutsourcingSheetCompletedData
 }
+
+export interface OutsourcingPlanFactReportDay {
+    date: Date
+    hoursPlane: Number
+    hoursFact: Number
+    employeePlan: Number
+    employeeFact: Number
+}
+
+export interface IOutsourcingPlanFactReportRow {
+    store: string
+    storeHoursPlan: Number
+    storeHoursFact: Number
+    storeEmpPlan: Number
+    storeEmpFact: Number
+    days: OutsourcingSheetCompletedReportDay[]
+}
+
+export interface IOutsourcingPlanFactData {
+    reportHeader: {
+        hourTotalPlan: Number
+        hourTotalFact: Number
+    }
+    rows: IOutsourcingPlanFactReportRow[]
+}
+
+export interface IOutsourcingPlanFactResponse extends ICommonResponse {
+    data: IOutsourcingPlanFactData
+}

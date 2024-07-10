@@ -1,12 +1,9 @@
-import { Col, Row, Space } from 'antd'
 import { IOutsourcingSheetCompletedReportRow } from 'api/outsourcing/types'
 import dayjs from 'dayjs'
 import { useMemo } from 'react'
 import { DateFormat, IOutsourcingSheetCompletedTemplProps } from 'types'
 
-export const SheetCompletesTemplate: React.FC<
-    IOutsourcingSheetCompletedTemplProps
-> = (props: IOutsourcingSheetCompletedTemplProps) => {
+export function SheetCompletedTemplate(props: IOutsourcingSheetCompletedTemplProps) {
     const columns = useMemo(() => {
         const columns = []
 

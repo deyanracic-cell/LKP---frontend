@@ -493,6 +493,26 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                 }
             },
         }),
+        getPlanFactReport: builder.mutation<
+            IOutsourcingPlanFactResponse,
+            IOutsourcingPlanFactRequest
+        >({
+            query: (params) => {
+                return {
+                    url: `/outsourcing/report/plan_fact_divergence`,
+                    method: 'POST',
+                    body: {
+                        supplierId: params.supplierCode,
+                        dateFrom: params.dateFrom,
+                        dateTo: params.dateTo,
+                        stores: params.stores,
+                        typeWorks: params.typeWorks,
+                        cities: params.cities,
+                        directions: params.directions,
+                    },
+                }
+            },
+        }),
 
     }),
 })
