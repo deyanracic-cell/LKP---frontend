@@ -7,9 +7,10 @@ import {
 } from './local_storage/token'
 import api from 'modules/api'
 import { mutex } from 'api/apiSlice'
+import CONFIGS from 'config/env/environment'
 
-export const SERVER = 'http://rn-webdev01.samberi.com:8050'
-export const BASE_URL = 'http://rn-webdev01.samberi.com:8050'
+export const SERVER = CONFIGS.BASE_URL
+export const BASE_URL = CONFIGS.BASE_URL
 // export const BASE_URL = '' //тест!
 // export const BASE_URL = "http://127.0.0.1:8080";
 
