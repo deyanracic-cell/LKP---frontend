@@ -26,6 +26,12 @@
       #   args:
       #       chdir: '/home/dev/projects/lkp_front'
 
+      - name: Copy env-dev
+        copy:
+          src: /home/dev/www/loyality_api/src/config/env/development.ts
+          dest: /home/dev/www/loyality_api/src/config/env/environment.ts
+
+
       - name: StartDockerBuild
         become: True
         shell:
