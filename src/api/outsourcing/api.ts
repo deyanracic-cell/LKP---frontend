@@ -30,6 +30,8 @@ import {
     IOutsourcingSheetCompletedRequest,
     IOutsourcingSheetCompletedResponse,
     IOutsourcingWorkTypesResponse,
+    IOutsourcingPlanFactResponse,
+    IOutsourcingPlanFactRequest,
 } from './types'
 import {
     getPretensionInfoContent,

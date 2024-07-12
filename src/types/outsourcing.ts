@@ -5,6 +5,7 @@ import {
     IOutsourcingApplications,
     IOutsourcingApplicationsTableRow,
     IOutsourcingEmployeesTableRow,
+    IOutsourcingPlanFactData,
     IOutsourcingPretensionEmployeeTableRow,
     IOutsourcingPretensionInfoDataResponse,
     IOutsourcingPretensionsTableRow,
@@ -186,15 +187,18 @@ export interface IOutsourcingTypeWorks {
     name: string
 }
 
-export interface IOutsourcingSheetCompletedReportProps {
+export interface IOutsourcingBaseReportProps {
     form: FormInstance<any>
     generateReport: () => void
     loading: boolean
     stateCommon: ICommon
     workTypes?: IOutsourcingTypeWorks[]
-    reportResult?: IOutsourcingSheetCompletedData
     supplier: string
-    printTemplate: (temlate: JSX.Element) => void
+    printTemplate: (template: JSX.Element) => void
+}
+
+export interface IOutsourcingSheetCompletedReportProps extends IOutsourcingBaseReportProps{
+    reportResult?: IOutsourcingSheetCompletedData
 }
 
 export interface IOutsourcingSheetCompletedTemplProps {
@@ -202,4 +206,15 @@ export interface IOutsourcingSheetCompletedTemplProps {
     dateTo: Date
     supplier: string
     data: IOutsourcingSheetCompletedReport
+}
+
+export interface IOutsourcingPlanFactReportProps extends IOutsourcingBaseReportProps{
+    reportResult?: IOutsourcingPlanFactData
+}
+
+export interface IOutsourcingPlanFactTemplProps {
+    dateFrom: Date
+    dateTo: Date
+    supplier: string
+    data: IOutsourcingPlanFactData
 }

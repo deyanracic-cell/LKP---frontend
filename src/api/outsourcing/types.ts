@@ -349,6 +349,15 @@ interface IOutsourcingEmployees {
     employee: string
 }
 
+interface IOutsourcingCity {
+    city: string
+}
+
+interface IOutsourcingDirection {
+    direction: string
+}
+
+
 export interface IOutsourcingSheetCompletedRequest {
     supplierCode: string
     separate: number
@@ -396,6 +405,16 @@ export interface IOutsourcingSheetCompletedResponse extends ICommonResponse {
     data: IOutsourcingSheetCompletedData
 }
 
+export interface IOutsourcingPlanFactRequest {
+    supplierCode: string
+    dateFrom: string
+    dateTo: string
+    stores: IOutsourcingStore[]
+    typeWorks: IOutsourcingTypeWorks[]
+    cities: IOutsourcingCity[]
+    directions: IOutsourcingDirection[]
+}
+
 export interface OutsourcingPlanFactReportDay {
     date: Date
     hoursPlane: Number
@@ -415,6 +434,8 @@ export interface IOutsourcingPlanFactReportRow {
 
 export interface IOutsourcingPlanFactData {
     reportHeader: {
+        dateFrom: Date
+        dateTo: Date
         hourTotalPlan: Number
         hourTotalFact: Number
     }
@@ -424,3 +445,4 @@ export interface IOutsourcingPlanFactData {
 export interface IOutsourcingPlanFactResponse extends ICommonResponse {
     data: IOutsourcingPlanFactData
 }
+
