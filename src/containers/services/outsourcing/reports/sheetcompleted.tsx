@@ -8,7 +8,7 @@ import { OutsourcingSheetCompletedReportForm } from 'components/services/outsour
 import dayjs from 'dayjs'
 import { openNotification } from 'modules/common'
 import { printPage } from 'modules/print/utils'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
 import { DateFormat } from 'types'

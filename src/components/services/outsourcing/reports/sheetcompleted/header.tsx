@@ -126,9 +126,6 @@ export const OutsourcingSheetCompletedReportHeader: React.FC<
                                 }
                             }}
                         >
-                            <Option key="all" value="all">
-                                Выбрать все
-                            </Option>
                             {props.stateCommon.filterStores.map((param) => (
                                 <Option key={param.id} value={param.id}>
                                     {param.value}

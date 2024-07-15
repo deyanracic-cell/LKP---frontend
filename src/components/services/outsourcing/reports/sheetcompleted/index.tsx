@@ -1,6 +1,6 @@
 import { Form, Spin } from 'antd'
 import { IOutsourcingSheetCompletedReportProps } from 'types'
-import './styles.css'
+import '../styles.css'
 import { OutsourcingSheetCompletedReportHeader } from './header'
 import { LAYOUT_HEIGHT, PADDING_MAIN } from 'const/constants'
 import { OutsourcingSheetCompletedReportBody } from './body'

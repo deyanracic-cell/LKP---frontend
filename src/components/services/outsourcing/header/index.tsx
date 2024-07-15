@@ -62,6 +62,16 @@ export const PageHeaderOutsourcingForm: React.FC<
       ),
       key: "sheetCompletedReport",
     },
+    {
+      label: (
+        <NavLink
+            to='/services/outsourcing/reports/pf'
+          >
+            План-факт (расхождения)
+          </NavLink>
+      ),
+      key: "sheetCompletedReport",
+    },
   ];
 
   return (

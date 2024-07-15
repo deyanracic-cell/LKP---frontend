@@ -61,6 +61,9 @@
 .print-tamplate th {
     border: 1px solid black;
 }
+.print-tamplate1 td {
+    border: 3px solid black;
+}
 .td_center {
     text-align: center;
 }
@@ -96,3 +99,6 @@
 .space-around {
     justify-content: space-around;
 }
+
+
+

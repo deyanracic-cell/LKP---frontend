@@ -38,7 +38,7 @@ export const SheetCompletedTemplate: React.FC<
                     {dayjs(props.dateFrom, DateFormat.toStringYYY).format(
                         'DD.MM.YYYY'
                     )}
-                    по{' '}
+                    &nbsp; по &nbsp;
                     {dayjs(props.dateTo, DateFormat.toStringYYY).format(
                         'DD.MM.YYYY'
                     )}
@@ -82,7 +82,6 @@ export const SheetCompletedTemplate: React.FC<
                                         const d = r.days.find(
                                             (v) => v.day === i + 1
                                         )
-                                        console.log(index, d)
                                         return d ? (
                                             <td className="td_center">
                                                 {d?.day.toString()}/
