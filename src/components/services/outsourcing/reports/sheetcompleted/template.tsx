@@ -3,7 +3,9 @@ import dayjs from 'dayjs'
 import { useMemo } from 'react'
 import { DateFormat, IOutsourcingSheetCompletedTemplProps } from 'types'
 
-export function SheetCompletedTemplate(props: IOutsourcingSheetCompletedTemplProps) {
+export const SheetCompletedTemplate: React.FC<
+    IOutsourcingSheetCompletedTemplProps
+> = (props: IOutsourcingSheetCompletedTemplProps) => {
     const columns = useMemo(() => {
         const columns = []
 
