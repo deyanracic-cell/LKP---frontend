@@ -417,7 +417,7 @@ export interface IOutsourcingPlanFactRequest {
 
 export interface OutsourcingPlanFactReportDay {
     date: Date
-    hoursPlane: Number
+    hoursPlan: Number
     hoursFact: Number
     employeePlan: Number
     employeeFact: Number
@@ -429,15 +429,16 @@ export interface IOutsourcingPlanFactReportRow {
     storeHoursFact: Number
     storeEmpPlan: Number
     storeEmpFact: Number
-    days: OutsourcingSheetCompletedReportDay[]
+    days: OutsourcingPlanFactReportDay[]
 }
 
 export interface IOutsourcingPlanFactData {
     reportHeader: {
         dateFrom: Date
         dateTo: Date
-        hourTotalPlan: Number
-        hourTotalFact: Number
+        hoursTotalPlan: Number
+        hoursTotalFact: Number
+        totalDays: OutsourcingPlanFactReportDay[]
     }
     rows: IOutsourcingPlanFactReportRow[]
 }

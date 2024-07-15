@@ -36,7 +36,7 @@ export function SheetCompletedTemplate(props: IOutsourcingSheetCompletedTemplPro
                     {dayjs(props.dateFrom, DateFormat.toStringYYY).format(
                         'DD.MM.YYYY'
                     )}
-                    по{' '}
+                    &nbsp; по &nbsp;
                     {dayjs(props.dateTo, DateFormat.toStringYYY).format(
                         'DD.MM.YYYY'
                     )}
@@ -80,7 +80,6 @@ export function SheetCompletedTemplate(props: IOutsourcingSheetCompletedTemplPro
                                         const d = r.days.find(
                                             (v) => v.day === i + 1
                                         )
-                                        console.log(index, d)
                                         return d ? (
                                             <td className="td_center">
                                                 {d?.day.toString()}/

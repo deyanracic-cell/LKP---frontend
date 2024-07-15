@@ -9,7 +9,6 @@ export function printPage(title: string, body: JSX.Element){
     }
     const html = PrintPage(title, body)
     mywindow.document.write(ReactDOMServer.renderToString(html));
-    console.log(ReactDOMServer.renderToString(html))
     mywindow.document.close();
     return;
 }

@@ -218,3 +218,4 @@ export interface IOutsourcingPlanFactTemplProps {
     supplier: string
     data: IOutsourcingPlanFactData
 }
+

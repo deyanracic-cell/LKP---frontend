@@ -1,6 +1,5 @@
 import {
     Button,
-    Checkbox,
     Col,
     DatePicker,
     Form,
@@ -24,7 +23,7 @@ export const OutsourcingPlanFactReportHeader: React.FC<
             <PageHeader
                 className="outsourcing-page-header"
                 backIcon={false}
-                title="ЛИСТ УЧЕТА ОКАЗАННЫХ УСЛУГ"
+                title="ПЛАН-ФАКТ"
                 subTitle={[
                     <Space key="outsourcing-header-subtitle">
                         <>
@@ -57,19 +56,6 @@ export const OutsourcingPlanFactReportHeader: React.FC<
                         />
                     </Form.Item>
                 </Col>
-                <Col style={{ marginLeft: '10px' }}>
-                    <Form.Item
-                        name="separate"
-                        label="Разделять по подразделениям"
-                        valuePropName="checked"
-                    >
-                        <Checkbox
-                            onChange={(value) => {
-                                props.form.setFieldsValue(value)
-                            }}
-                        ></Checkbox>
-                    </Form.Item>
-                </Col>
             </Row>
 
             <Row style={{ width: '100%', marginTop: '-10px' }}>
@@ -99,7 +85,7 @@ export const OutsourcingPlanFactReportHeader: React.FC<
                         </Select>
                     </Form.Item>
                 </Col>
-                <Col span={11} style={{ marginLeft: '10px' }}>
+                {/* <Col span={11} style={{ marginLeft: '10px' }}>
                     <Form.Item name="checkStores" label="Магазины">
                         <Select
                             mode="multiple"
@@ -133,7 +119,7 @@ export const OutsourcingPlanFactReportHeader: React.FC<
                             ))}
                         </Select>
                     </Form.Item>
-                </Col>
+                </Col> */}
             </Row>
         </>
     )

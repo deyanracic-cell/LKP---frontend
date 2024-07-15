@@ -549,7 +549,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
             />
             <ProFormDependency name={["nds"]}>
               {( {nds} ) => {
-                console.log('!!!!!!!!!!!!!!!', nds, Boolean(nds))
                 return (
                   <ProFormSelect
                     label="Система налогообложения"

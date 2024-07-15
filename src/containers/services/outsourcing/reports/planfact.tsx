@@ -46,11 +46,11 @@ const OutsourcingPlanFactReportContainer: React.FC = () => {
                 dateFrom: dayjs(
                     formValues.period[0],
                     DateFormat.toStringDDDot
-                ).format(),
+                ).format('YYYY-MM-DDTHH:mm:ss'),
                 dateTo: dayjs(
                     formValues.period[1],
                     DateFormat.toStringDDDot
-                ).format(),
+                ).format('YYYY-MM-DDTHH:mm:ss'),
                 stores:
                     formValues.checkStores &&
                     formValues.checkStores.length !==
@@ -64,14 +64,14 @@ const OutsourcingPlanFactReportContainer: React.FC = () => {
                           typeWork: guid,
                       }))
                     : [],
-                cities: formValues.workTypes
+                cities: formValues.cities
                     ? formValues.cities.map((guid: string) => ({
-                          typeWork: guid,
+                          city: guid,
                       }))
                     : [],
-                directions: formValues.workTypes
+                directions: formValues.directions
                     ? formValues.directions.map((guid: string) => ({
-                          typeWork: guid,
+                        direction: guid,
                       }))
                     : [],
             }

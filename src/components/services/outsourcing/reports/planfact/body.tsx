@@ -8,13 +8,12 @@ export const OutsourcingPlanFactReportBody: React.FC<
     IOutsourcingPlanFactReportProps
 > = (props: IOutsourcingPlanFactReportProps) => {
     const templateProps = {
-        key: 'outsourcing_pf_report',
         dateFrom: props.reportResult && props.reportResult.reportHeader
-            ? props.reportResult.reportHeader.dateFrom
+            ? new Date(props.reportResult.reportHeader.dateFrom)
             : new Date(),
 
         dateTo: props.reportResult && props.reportResult.reportHeader
-            ? props.reportResult.reportHeader.dateTo
+            ? new Date(props.reportResult.reportHeader.dateTo)
             : new Date(),
 
         supplier: props.supplier,
@@ -23,13 +22,13 @@ export const OutsourcingPlanFactReportBody: React.FC<
 
     return (
         <>
-            {props.reportResult ? (
+            {props.reportResult && props.reportResult?.rows?.length > 0 ? (
                 <>
                     <Button
                         className="primary"
                         onClick={() => {
                             props.printTemplate(
-                                <PlanFactTemplate {...templateProps} />
+                                <PlanFactTemplate {...templateProps} key={'pf_1'}/>
                             )
                         }}
                     >
@@ -37,7 +36,7 @@ export const OutsourcingPlanFactReportBody: React.FC<
                             <PrintIcon /> Печатать
                         </Space>
                     </Button>
-                    <PlanFactTemplate {...templateProps} />
+                    <PlanFactTemplate {...templateProps} key={'pf_2'}/>
                 </>
             ) : (
                 <div>Нет данных</div>
