@@ -25,6 +25,11 @@
       args:
         chdir: "/home/dev/projects/lkp_front"
 
+    - name: Copy env-prod
+      become: True
+      shell:
+        cmd: "cp /home/dev/projects/lkp_front/src/config/env/production.ts /home/dev/projects/lkp_front/src/config/env/environment.ts"
+
     - name: Install packages based on package.json
       yarn:
         path: /home/dev/projects/lkp_front
