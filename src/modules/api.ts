@@ -7,10 +7,11 @@ import {
 } from './local_storage/token'
 import api from 'modules/api'
 import { mutex } from 'api/apiSlice'
+import CONFIGS from 'config/env/environment'
 
-export const SERVER = 'https://rn-lkp-fe01-test.samberi.com'
-// export const BASE_URL = 'https://rn-lkp-fe01-test.samberi.com'
-export const BASE_URL = '' //тест!
+export const SERVER = CONFIGS.BASE_URL
+export const BASE_URL = CONFIGS.BASE_URL
+// export const BASE_URL = '' //тест!
 // export const BASE_URL = "http://127.0.0.1:8080";
 
 function objToQueryString(obj: any) {

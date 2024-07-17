@@ -7,7 +7,7 @@ export function printPage(title: string, body: JSX.Element){
     if (!mywindow) {
         return;
     }
-    let html = PrintPage(title, body)
+    const html = PrintPage(title, body)
     mywindow.document.write(ReactDOMServer.renderToString(html));
     mywindow.document.close();
     return;

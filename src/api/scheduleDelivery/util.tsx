@@ -1,6 +1,5 @@
 import { Space, Tag } from "antd";
 import dayjs from "dayjs";
-import { Fragment } from "react";
 import { IAvailableStores, IScheduleDeliveryDays, IValue } from "types";
 import {
   IApplicationInfoResponse,
@@ -81,7 +80,7 @@ const differentData = (
     );
   } else {
     tag = (
-      <Fragment>
+      <>
         {newData !== oldData ? (
           <Tag color={newData ? "green" : "red"}>
             {newData ? newData : oldData}
@@ -89,7 +88,7 @@ const differentData = (
         ) : (
           newData
         )}
-      </Fragment>
+      </>
     );
   }
   return tag;
@@ -193,14 +192,14 @@ export const getContentInfoModal = (data: IScheduleApplicationInfoApi) => {
           {data.oldData.producers.map((params) => params.value)}
         </Space>
       ),
-      periodicity: <Fragment>{data.oldData.periodicity.name}</Fragment>,
+      periodicity: <>{data.oldData.periodicity.name}</>,
       weekendsOrder: (
         <Space direction="vertical">
           {data.oldData.weekendsOrder.split(", ").map((i) => i)}
         </Space>
       ),
-      timeOrder: <Fragment>{oldTimeOrder}</Fragment>,
-      sending: <Fragment>{data.oldData.sending.value}</Fragment>,
+      timeOrder: <>{oldTimeOrder}</>,
+      sending: <>{data.oldData.sending.value}</>,
       tempMode: (
         <Space direction="vertical">
           {data.oldData.tempMode.map((params) => params.value)}

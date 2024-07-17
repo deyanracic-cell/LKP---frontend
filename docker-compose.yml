@@ -1,0 +1,15 @@
+version: "3"
+
+services:
+  lkp_front:
+    build: .
+    ports:
+      - "3000:3000"
+    networks:
+      - front-local-net
+    hostname: lkp_fa-docker-front
+
+networks:
+  front-local-net:
+    external:
+      name: local-net

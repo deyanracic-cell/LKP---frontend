@@ -37,7 +37,7 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
                     : 0) + count,
             0
         )
-        return h > 0 ? h : 24 + h
+        return h >= 0 ? h : 24 + h
     }
 
     const getHoursFact = (
@@ -53,7 +53,7 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
                     : 0) + count,
             0
         )
-        return h > 0 ? h : 24 + h
+        return h >= 0 ? h : 24 + h
     }
 
     const {

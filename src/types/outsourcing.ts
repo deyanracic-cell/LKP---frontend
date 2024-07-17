@@ -5,10 +5,13 @@ import {
     IOutsourcingApplications,
     IOutsourcingApplicationsTableRow,
     IOutsourcingEmployeesTableRow,
+    IOutsourcingPlanFactData,
     IOutsourcingPretensionEmployeeTableRow,
     IOutsourcingPretensionInfoDataResponse,
     IOutsourcingPretensionsTableRow,
     IOutsourcingSelectionEmployeesResponse,
+    IOutsourcingSheetCompletedData,
+    IOutsourcingSheetCompletedReport,
 } from 'api/outsourcing/types'
 import { FormInstance } from 'antd'
 
@@ -18,17 +21,10 @@ export enum StatusPretension {
     approve = 'Согласована',
 }
 
-// export interface IPeriodOutsourcing {
-//   startDate: DateType;
-//   endDate: DateType;
-// }
-
 export interface IOutsourcingState {
     period: IPeriodString
     loading: boolean
     loadingPretension: boolean
-    // reloadConditions: boolean;
-    // reloadCommon: boolean;
     reloadApplications: boolean
     reloadEmployees: boolean
     reloadPretensions: boolean
@@ -40,10 +36,8 @@ export interface IOutsourcingState {
 
 export interface IPageHeaderOutsourcingComponentProps {
     setParametersVisible: (visible: boolean) => void
-    // setSettingsVisible: (visible: boolean) => void;
     refreshTbls: () => void
     stateCommon: ICommon
-    // handleClickExcel: (e: any) => void;
     activeTab: string
     instruction: string | null
     handleClickAddEmployee: (e: any) => void
@@ -55,22 +49,12 @@ export interface IPageHeaderOutsourcingComponentProps {
 
 export interface IPageHeaderOutsourcingContainerProps {
     setParametersVisible: (visible: boolean) => void
-    // setSettingsVisible: (visible: boolean) => void;
     refreshTbls: () => void
     activeTab: string
-    // handleClickAddConditions: (event: any) => void;
 }
 export interface ITabsOutsourcingContainerProps {
     activeTab: string
     setActiveTab: (activeTab: string) => void
-    // title: string;
-    // setTitle: (title: string) => void;
-    // needSetDefaultParams: boolean;
-    // setNeedSetDefaultParams: (i: boolean) => void;
-    // visibleModalChg: boolean;
-    // setVisibleModalChg: (i: boolean) => void;
-    // visibleModalCancel: boolean;
-    // setVisibleModalCancel: (i: boolean) => void;
 }
 export interface IOutsourcingApplicationsContainerProps {}
 
@@ -123,9 +107,6 @@ export interface IOutsourcingPretensionAddComponentProps {
     selectionEmployeeClick: () => void
     form: FormInstance<any>
     listStores: IValue[]
-    // filterListEmployee: string[]
-    // filterListDirection: string[]
-    // filterListTypeWork: string[]
     dataEmployees: IOutsourcingSelectionEmployeesResponse | undefined
     onInputChangeHours: (
         record: IOutsourcingPretensionEmployeeTableRow,
@@ -200,3 +181,41 @@ export interface IOutsourcingBreakTimePeriodComponentProps {
         data: IOutsourcingApplications
     }
 }
+
+export interface IOutsourcingTypeWorks {
+    guid: string
+    name: string
+}
+
+export interface IOutsourcingBaseReportProps {
+    form: FormInstance<any>
+    generateReport: () => void
+    loading: boolean
+    stateCommon: ICommon
+    workTypes?: IOutsourcingTypeWorks[]
+    supplier: string
+    printTemplate: (template: JSX.Element) => void
+}
+
+export interface IOutsourcingSheetCompletedReportProps extends IOutsourcingBaseReportProps{
+    reportResult?: IOutsourcingSheetCompletedData
+}
+
+export interface IOutsourcingSheetCompletedTemplProps {
+    dateFrom: Date
+    dateTo: Date
+    supplier: string
+    data: IOutsourcingSheetCompletedReport
+}
+
+export interface IOutsourcingPlanFactReportProps extends IOutsourcingBaseReportProps{
+    reportResult?: IOutsourcingPlanFactData
+}
+
+export interface IOutsourcingPlanFactTemplProps {
+    dateFrom: Date
+    dateTo: Date
+    supplier: string
+    data: IOutsourcingPlanFactData
+}
+

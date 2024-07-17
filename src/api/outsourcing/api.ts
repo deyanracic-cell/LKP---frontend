@@ -27,6 +27,11 @@ import {
     IOutsourcingSelectionEmployeesApi,
     IOutsourcingPretensionInfoApi,
     IOutsourcingPretensionInfoResponse,
+    IOutsourcingSheetCompletedRequest,
+    IOutsourcingSheetCompletedResponse,
+    IOutsourcingWorkTypesResponse,
+    IOutsourcingPlanFactResponse,
+    IOutsourcingPlanFactRequest,
 } from './types'
 import {
     getPretensionInfoContent,
@@ -34,17 +39,25 @@ import {
     getTableEmployeesContent,
     getTablePretensionsContent,
     getTableSelectionEmployeesContent,
+    getWorkTypes,
     updateApplications,
     updateEmployees,
     updatePretensions,
 } from './util'
 import { IAttachmentsResponse, ICommonResponse, IIdResponse } from 'api/types'
 import { downloadBlobFile } from 'containers/main/excel'
+import { IOutsourcingTypeWorks } from 'types'
 
 export const outsourcingApi = apiSlice.injectEndpoints({
     endpoints: (builder) => ({
         getOutsourcingInfo: builder.query<IOutsourcingInfoResponse, string>({
             query: (supplierCode) => `/outsourcing/statistic/${supplierCode}`,
+        }),
+        getWorkTypes: builder.query<IOutsourcingTypeWorks[], void>({
+            query: () => `/outsourcing/work_type`,
+            transformResponse: (response: IOutsourcingWorkTypesResponse) => {
+                return getWorkTypes(response)
+            },
         }),
         getOtsourcingApplications: builder.query<
             IOutsourcingApplicationsResponse,
@@ -176,7 +189,6 @@ export const outsourcingApi = apiSlice.injectEndpoints({
             IOutsourcingEmployeesRequest
         >({
             query: (params) => {
-                console.log(params.stores)
                 return {
                     url: '/outsourcing/employees',
                     method: 'GET',
@@ -462,5 +474,47 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                 } catch {}
             },
         }),
+        
+        getSheetCompletedReport: builder.mutation<
+            IOutsourcingSheetCompletedResponse,
+            IOutsourcingSheetCompletedRequest
+        >({
+            query: (params) => {
+                return {
+                    url: `/outsourcing/report/sheet_completed`,
+                    method: 'POST',
+                    body: {
+                        supplierId: params.supplierCode,
+                        separate: params.separate,
+                        dateFrom: params.dateFrom,
+                        dateTo: params.dateTo,
+                        stores: params.stores,
+                        typeWorks: params.typeWorks,
+                        employees: params.employees,
+                    },
+                }
+            },
+        }),
+        getPlanFactReport: builder.mutation<
+            IOutsourcingPlanFactResponse,
+            IOutsourcingPlanFactRequest
+        >({
+            query: (params) => {
+                return {
+                    url: `/outsourcing/report/plan_fact_divergence`,
+                    method: 'POST',
+                    body: {
+                        supplierId: params.supplierCode,
+                        dateFrom: params.dateFrom,
+                        dateTo: params.dateTo,
+                        stores: params.stores,
+                        typeWorks: params.typeWorks,
+                        cities: params.cities,
+                        directions: params.directions,
+                    },
+                }
+            },
+        }),
+
     }),
 })

@@ -13,12 +13,9 @@ const handleSearch = (
     if (confirmUser) {
         confirmUser(selectedKeys[0], dataIndex)
         close()
-        // document.querySelector('.ant-dropdown')?.classList.add('ant-dropdown-hidden');
     } else {
         confirm()
     }
-    // setSearchText(selectedKeys[0])
-    // setSearchedColumn(dataIndex)
 }
 
 const handleReset = (
@@ -32,11 +29,9 @@ const handleReset = (
     if (confirmUser) {
         confirmUser('', dataIndex)
         close()
-        // document.querySelector('.ant-dropdown')?.classList.add('ant-dropdown-hidden');
     } else {
         confirm()
     }
-    // setSearchText('')
 }
 
 export const getColumnSearchProps = (
@@ -47,7 +42,6 @@ export const getColumnSearchProps = (
     componentIcon?: JSX.Element,
     filteredUser?: boolean
 ) => ({
-    // filterDropdownOpen: false,
     // @ts-ignore
     filterDropdown: ({
         // @ts-ignore
@@ -139,7 +133,7 @@ export const getColumnSearchProps = (
                   .toLowerCase()
                   .includes(value.toLowerCase())
             : '',
-            onFilterDropdownOpenChange: (visible: boolean) => {
+    onFilterDropdownOpenChange: (visible: boolean) => {
         if (visible) {
             setTimeout(() => searchInput.select(), 100)
         }
@@ -209,4 +203,11 @@ export function getScrollPaginationTable(
 
 export function noWrapTitle(title: string) {
     return <span style={{ whiteSpace: 'nowrap' }}>{title}</span>
+}
+
+export const dateToISO = (date: Date): string => {
+    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(
+        2,
+        '0'
+    )}-${String(date.getDate()).padStart(2, '0')}T00:00:00`
 }

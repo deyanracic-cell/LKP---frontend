@@ -1,6 +1,5 @@
-import { Carousel,  Typography } from 'antd'
+import { Carousel, Typography } from 'antd'
 import { commonApi } from 'api/common/api'
-import React, { Fragment } from 'react'
 import { dotPositions } from 'types/banner'
 import './styles.css'
 
@@ -16,36 +15,40 @@ export const Banner: React.FC = () => {
         dotPosition: dotPositions.bottom,
         autoplaySpeed: 10000,
     }
-    const { data:response } = commonApi.endpoints.getBanners.useQuery();
+    const { data: response } = commonApi.endpoints.getBanners.useQuery()
 
-    if (!response || !response.data || response.data.length === 0)
-        return <Fragment />
+    if (!response || !response.data || response.data.length === 0) return <></>
 
     return (
         <div className="banner">
-                {/* <Spin spinning={loading} delay={300}> */}
+            {/* <Spin spinning={loading} delay={300}> */}
             <Carousel {...settings}>
-                    
-                {response?.data.map(({ title, background, innerHTML }, index: number) => (
-                    <div key={index}>
-                        <img src={background} alt="" />
-                        <Title
-                            type="secondary"
-                            level={4}
-                            className="banner-title"
-                            style={{ color: 'black' }}
-                        >
-                            {title}
-                        </Title>
-                        <div className="banner-container">
-                            <Fragment>
-                                <div dangerouslySetInnerHTML={{ __html:innerHTML}}></div>
-                            </Fragment>                            
+                {response?.data.map(
+                    ({ title, background, innerHTML }, index: number) => (
+                        <div key={index}>
+                            <img src={background} alt="" />
+                            <Title
+                                type="secondary"
+                                level={4}
+                                className="banner-title"
+                                style={{ color: 'black' }}
+                            >
+                                {title}
+                            </Title>
+                            <div className="banner-container">
+                                <>
+                                    <div
+                                        dangerouslySetInnerHTML={{
+                                            __html: innerHTML,
+                                        }}
+                                    ></div>
+                                </>
+                            </div>
                         </div>
-                    </div>
-                ))}
+                    )
+                )}
             </Carousel>
-                {/* </Spin> */}
+            {/* </Spin> */}
         </div>
     )
 }
