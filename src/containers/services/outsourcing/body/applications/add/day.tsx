@@ -24,36 +24,37 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
         (state: IRootState) => state.user.currentSupplier
     )
 
-    const getHoursPlan = (
-        tableEmployees: IOutsourcingAddDayEmployeeTableRow[]
+    const getHours = (
+        tableEmployees: IOutsourcingAddDayEmployeeTableRow[],
+        fact: boolean
     ) => {
-        const h = tableEmployees.reduce(
-            (count: number, v) =>
-                (v.timeEnd && v.timeStart
-                    ? dayjs(v.timeEnd, 'HH:mm').diff(
-                          dayjs(v.timeStart, 'HH:mm'),
-                          'hours'
-                      )
+        return tableEmployees.reduce(
+            (count, v) =>
+                ((v.employeeGuid || !fact) && v.timeEnd && v.timeStart
+                    ? dayjs(v.timeEnd, 'HH:mm') > dayjs(v.timeStart, 'HH:mm')
+                        ? dayjs(v.timeEnd, 'HH:mm').diff(
+                              dayjs(v.timeStart, 'HH:mm'),
+                              'hours'
+                          )
+                        : dayjs('24:00:00', 'HH:mm').diff(
+                              dayjs(v.timeStart, 'HH:mm'),
+                              'hours'
+                          ) + dayjs(v.timeEnd, 'HH:mm').hour()
                     : 0) + count,
             0
         )
-        return h >= 0 ? h : 24 + h
+    }
+
+    const getHoursPlan = (
+        tableEmployees: IOutsourcingAddDayEmployeeTableRow[]
+    ) => {
+        return getHours(tableEmployees, false)
     }
 
     const getHoursFact = (
         tableEmployees: IOutsourcingAddDayEmployeeTableRow[]
     ) => {
-        const h = tableEmployees.reduce(
-            (count, v) =>
-                (v.employeeGuid && v.timeEnd && v.timeStart
-                    ? dayjs(v.timeEnd, 'HH:mm').diff(
-                          dayjs(v.timeStart, 'HH:mm'),
-                          'hours'
-                      )
-                    : 0) + count,
-            0
-        )
-        return h >= 0 ? h : 24 + h
+        return getHours(tableEmployees, true)
     }
 
     const {
