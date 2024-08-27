@@ -164,7 +164,7 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                 form={props.form}
                 layout="horizontal"
                 size="small"
-                // disabled={!editingAllowed}
+                disabled={!editingAllowed}
                 onFinish={async (values) => {
                     return await props.applyParameters()
                 }}
