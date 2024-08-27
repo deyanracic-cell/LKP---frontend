@@ -149,8 +149,6 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
         <Modal
             className="modal application-add-day-employee"
             width="50%"
-            // height='50%'
-            // bodyStyle={{ overflowY: "auto" }}
             centered
             keyboard={false}
             maskClosable={false}
@@ -196,15 +194,6 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                     <Form.Item name="typeWork" label="Вид работ">
                         <Input readOnly />
                     </Form.Item>
-                    {/* <Form.Item label="  " colon={false}>
-            <Button
-              className="primary"
-              key={"breakTimePeriod"}
-              onClick={() => props.breakTimePeriodClick()}
-            >
-              Разбить временной отрезок
-            </Button>
-          </Form.Item> */}
                     <Form.Item label="Сотрудники">
                         <Table
                             className="add-day-employees-table"
@@ -216,7 +205,6 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                             bordered
                             pagination={false}
                             size={'small'}
-                            // rowKey={"id"}
                             sticky={true}
                             scroll={{ y: 300, x: 'max-content' }}
                         />
@@ -231,11 +219,7 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                             </Form.Item>
                         </Space.Compact>
                     </Form.Item>
-                    <Form.Item
-                        name="comment"
-                        label="Комментарий заказчика"
-                        // rules={[{ required: true, message: "" }]}
-                    >
+                    <Form.Item name="comment" label="Комментарий заказчика">
                         <Input readOnly />
                     </Form.Item>
 
