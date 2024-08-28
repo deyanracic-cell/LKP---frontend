@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'react'
-import { Col, Row } from 'antd'
-import { DateFormat, IOutsourcingApplicationsContainerProps } from 'types'
+import { Col, Popover, Row } from 'antd'
+import {
+    applicationEmpoyeeInfo,
+    DateFormat,
+    IOutsourcingApplicationsContainerProps,
+} from 'types'
 import { useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
 import { useAppDispatch } from 'redux/store'
@@ -40,6 +44,30 @@ export const OutsourcingApplicationsContainer: React.FC<
         }
     )
 
+    const getApplicationEmployees = (
+        data?: IOutsourcingApplicationsTableRow[]
+    ) => {
+        const res: applicationEmpoyeeInfo[] = []
+        if (!data) {
+            return res
+        }
+        data.forEach((row, i) => {
+            row.outsourcingApplication.forEach((app_row, ii) => {
+                res.push({
+                    employee: app_row.employee,
+                    guidEmployee: app_row.guidEmployee,
+                    guidStringTask: app_row.guidStringTask,
+                    date: app_row.date,
+                })
+            })
+        })
+        return res
+    }
+
+    useEffect(() => {
+        getColumnsAdd()
+    }, [stateOutsourcing])
+
     const {
         data: dataApi,
         refetch: refreshTableApplications,
@@ -68,6 +96,18 @@ export const OutsourcingApplicationsContainer: React.FC<
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [stateOutsourcing.reloadApplications])
+
+    const getPopover = (
+        row: IOutsourcingApplications,
+        record: IOutsourcingApplicationsTableRow
+    ) => {
+        const filterData = stateOutsourcing.applicationEmpoyees?.filter(
+            (r) => row.countFact > 0 && r.date === row.date
+        )
+        return filterData.map((rec) => {
+            return rec.employee ? <div>{rec.employee}</div> : <></>
+        })
+    }
 
     const getColumnsAdd = () => {
         const columns: any = []
@@ -110,20 +150,25 @@ export const OutsourcingApplicationsContainer: React.FC<
                                                 : 'outsourcing-td outsourcing-not-satisfied'
                                         }
                                     >
-                                        <Col span={24}>
-                                            {row.countFact}/{row.countPlan}
-                                        </Col>
-                                        <Col span={24}>
-                                            {dayjs(
-                                                row.timeStart,
-                                                'HH:mm:ss'
-                                            ).format('HH')}
-                                            -
-                                            {dayjs(
-                                                row.timeEnd,
-                                                'HH:mm:ss'
-                                            ).format('HH')}
-                                        </Col>
+                                        <Popover
+                                            content={getPopover(row, record)}
+                                            title={'Назначен сотрудник:'}
+                                        >
+                                            <Col span={24}>
+                                                {row.countFact}/{row.countPlan}
+                                            </Col>
+                                            <Col span={24}>
+                                                {dayjs(
+                                                    row.timeStart,
+                                                    'HH:mm:ss'
+                                                ).format('HH')}
+                                                -
+                                                {dayjs(
+                                                    row.timeEnd,
+                                                    'HH:mm:ss'
+                                                ).format('HH')}
+                                            </Col>
+                                        </Popover>
                                     </Row>
                                 )
                             }
@@ -138,7 +183,12 @@ export const OutsourcingApplicationsContainer: React.FC<
     }
 
     useEffect(() => {
-        getColumnsAdd()
+        dispatch(
+            outsourcingActions.setApplicationEmployees(
+                getApplicationEmployees(dataApi?.data.tableContent)
+            )
+        )
+        // getColumnsAdd()
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [dataApi])
 

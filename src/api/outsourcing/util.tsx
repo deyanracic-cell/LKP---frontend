@@ -60,11 +60,13 @@ export const getTableApplicationsContent = (
             direction: element.direction.value,
             directionId: element.direction.id,
             guidStringTask: element.guidStringTask,
+            outsourcingApplication: element.outsourcingApplication
         }
         element.outsourcingApplication.forEach((d) => {
             //@ts-ignore
             obj[d.date] = d
         })
+        //@ts-ignore
         tableContent.push(obj)
     })
     const data: IOutsourcingApplicationsResponse = {

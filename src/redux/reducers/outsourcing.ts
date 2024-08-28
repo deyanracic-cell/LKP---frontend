@@ -16,7 +16,8 @@ const initialState: IOutsourcingState = {
   viewAddPretension: false,
   editPretensionId: "",
   loadingPretension: false,
-  employeePhoto: ''
+  employeePhoto: '',
+  applicationEmpoyees: []
 };
 
 export type InitialStateType = typeof initialState;
@@ -82,6 +83,11 @@ export const outsourcingReducer = (
       return {
         ...state,
         employeePhoto: action.payload,
+      };
+    case OUTSOURCING_ACTIONS.SET_APPLICATION_EMPLOYEE:
+      return {
+        ...state,
+        applicationEmpoyees: action.payload,
       };
     default:
       return state;
