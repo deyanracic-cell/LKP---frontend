@@ -19,6 +19,7 @@ import { outsourcingActions } from 'redux/actions'
 import dayjs from 'dayjs'
 import { OutsourcingApplicationRowAddContainer } from './add/row'
 import { OutsourcingApplicationDayAddContainer } from './add/day'
+import { cpSync } from 'fs'
 
 export const OutsourcingApplicationsContainer: React.FC<
     IOutsourcingApplicationsContainerProps
@@ -99,13 +100,15 @@ export const OutsourcingApplicationsContainer: React.FC<
 
     const getPopover = (
         row: IOutsourcingApplications,
-        record: IOutsourcingApplicationsTableRow
     ) => {
         const filterData = stateOutsourcing.applicationEmpoyees?.filter(
             (r) => row.countFact > 0 && r.date === row.date
         )
-        return filterData.map((rec) => {
-            return rec.employee ? <div>{rec.employee}</div> : <></>
+        const res  = [...new Set(filterData.map(r => r.employee))]
+
+        
+        return res.map((employee) => {
+            return employee ? <div>{employee}</div> : <></>
         })
     }
 
@@ -151,7 +154,7 @@ export const OutsourcingApplicationsContainer: React.FC<
                                         }
                                     >
                                         <Popover
-                                            content={getPopover(row, record)}
+                                            content={getPopover(row)}
                                             title={'Назначен сотрудник:'}
                                         >
                                             <Col span={24}>
