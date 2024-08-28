@@ -9,11 +9,13 @@ export interface IOutsourcingInfoResponse extends ICommonResponse {
     }
 }
 export interface IOutsourcingWorkTypesResponse extends ICommonResponse {
-    data: [{
-        id: string
-        guid: string
-        value: string
-    }]
+    data: [
+        {
+            id: string
+            guid: string
+            value: string
+        }
+    ]
 }
 export interface IOutsourcingApplicationsTableRow {
     key: string
@@ -24,8 +26,9 @@ export interface IOutsourcingApplicationsTableRow {
     typeWork: string
     typeWorkId: string
     guidStringTask: string
-    //ля конструкции Дата: outsourcingApplication IOutsourcingApplications
+    //Для конструкции Дата: outsourcingApplication IOutsourcingApplications
     [key: string]: IOutsourcingApplications | any
+    outsourcingApplication: IOutsourcingApplications[]
 }
 
 export interface IOutsourcingApplicationsApiResponse extends ICommonResponse {
@@ -89,6 +92,8 @@ export interface IOutsourcingApplications {
     countPlan: number
     guidTask: string
     guidStringTask: string
+    guidEmployee: string
+    employee: string
 }
 
 export interface IOutsourcingApplicationsTableContentApi {
@@ -357,7 +362,6 @@ interface IOutsourcingDirection {
     direction: string
 }
 
-
 export interface IOutsourcingSheetCompletedRequest {
     supplierCode: string
     separate: number
@@ -446,4 +450,3 @@ export interface IOutsourcingPlanFactData {
 export interface IOutsourcingPlanFactResponse extends ICommonResponse {
     data: IOutsourcingPlanFactData
 }
-

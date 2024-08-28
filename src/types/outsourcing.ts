@@ -21,6 +21,13 @@ export enum StatusPretension {
     approve = 'Согласована',
 }
 
+export interface applicationEmpoyeeInfo {
+    employee: string
+    guidEmployee: string
+    guidStringTask: string
+    date: string
+}
+
 export interface IOutsourcingState {
     period: IPeriodString
     loading: boolean
@@ -32,6 +39,7 @@ export interface IOutsourcingState {
     viewAddPretension: boolean
     editPretensionId: string
     employeePhoto: string
+    applicationEmpoyees: applicationEmpoyeeInfo[]
 }
 
 export interface IPageHeaderOutsourcingComponentProps {
