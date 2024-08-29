@@ -17,7 +17,7 @@ export const OutsourcingApplicationsComponent: React.FC<
         ellipsis: true,
         className: "min-width",
         fixed: "left",
-        width: 200,
+        width: 150,
         sorter: (
           a: IOutsourcingApplicationsTableRow,
           b: IOutsourcingApplicationsTableRow
@@ -50,7 +50,7 @@ export const OutsourcingApplicationsComponent: React.FC<
         align: "left",
         ellipsis: true,
         className: "min-width",
-        width: 300,
+        width: 280,
         fixed: "left",
         sorter: (
           a: IOutsourcingApplicationsTableRow,
