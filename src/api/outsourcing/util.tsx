@@ -60,6 +60,8 @@ export const getTableApplicationsContent = (
             direction: element.direction.value,
             directionId: element.direction.id,
             guidStringTask: element.guidStringTask,
+            gender: element.gender,
+            comment: element.comment,
             outsourcingApplication: element.outsourcingApplication
         }
         element.outsourcingApplication.forEach((d) => {

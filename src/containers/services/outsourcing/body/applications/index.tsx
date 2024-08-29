@@ -19,7 +19,6 @@ import { outsourcingActions } from 'redux/actions'
 import dayjs from 'dayjs'
 import { OutsourcingApplicationRowAddContainer } from './add/row'
 import { OutsourcingApplicationDayAddContainer } from './add/day'
-import { cpSync } from 'fs'
 
 export const OutsourcingApplicationsContainer: React.FC<
     IOutsourcingApplicationsContainerProps

@@ -474,7 +474,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                 } catch {}
             },
         }),
-        
+
         getSheetCompletedReport: builder.mutation<
             IOutsourcingSheetCompletedResponse,
             IOutsourcingSheetCompletedRequest
@@ -515,6 +515,5 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                 }
             },
         }),
-
     }),
 })

@@ -85,6 +85,26 @@ export const OutsourcingApplicationsComponent: React.FC<
           );
         },
       },
+      {
+        title: "Пол (м/ж)",
+        dataIndex: "gender",
+        align: "left",
+        ellipsis: true,
+        fixed: "left",
+  
+        filters: filterList(props.filterListDirection),
+        filterSearch: (input: any, record: any) => filterSearch(input, record),
+        onFilter: (value: string, record: IOutsourcingApplicationsTableRow) =>
+          record.gender === value,
+      },
+      {
+        title: "Примечание",
+        dataIndex: "comment",
+        align: "left",
+        ellipsis: true,
+        className: "min-width",
+        fixed: "left",
+      },
       ...props.columnsAdd,
     ];
 
