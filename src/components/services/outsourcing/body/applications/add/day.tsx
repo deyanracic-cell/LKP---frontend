@@ -33,51 +33,6 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
     function getColumns() {
         const commonColumns = [
             {
-                title: 'Сотрудник',
-                dataIndex: 'employeeGuid',
-                align: 'left',
-                render: (
-                    employeeGuid: string,
-                    record: IOutsourcingAddDayEmployeeTableRow,
-                    index: number
-                ) => {
-                    return (
-                        <Form.Item
-                            noStyle
-                            name={['employee', record.key]}
-                            initialValue={employeeGuid}
-                            rules={[{ required: true, message: '' }]}
-                        >
-                            <Select
-                                showSearch
-                                placeholder="Выберите сотрудника"
-                                optionFilterProp="children"
-                                allowClear={false}
-                                // value={employeeGuid}
-                                onChange={(employeeGuid: string) =>
-                                    props.changeTableEmployee(
-                                        index,
-                                        employeeGuid,
-                                        record.timeStart,
-                                        record.timeEnd,
-                                        record.guidStringTask
-                                    )
-                                }
-                                filterOption={(input, option) =>
-                                    (option?.label ?? '')
-                                        .toLowerCase()
-                                        .includes(input.toLowerCase())
-                                }
-                                options={props.listEmployees.map((e) => ({
-                                    value: e.employeeGuid,
-                                    label: e.employee,
-                                }))}
-                            />
-                        </Form.Item>
-                    )
-                },
-            },
-            {
                 title: 'Период',
                 dataIndex: 'startTime',
                 align: 'center',
@@ -134,6 +89,78 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                                 dayjs(record.timeEnd, 'HH:mm'),
                             ]}
                         />
+                    )
+                },
+            },
+            {
+                title: 'Пол',
+                dataIndex: 'gender',
+                align: 'center',
+                with: 25,
+                render: (
+                    index: number
+                ) => {
+                    return (
+                        <span>{props.addDayRecord.data.gender}</span>
+                    )
+                },
+            },
+            {
+                title: 'Примечание',
+                dataIndex: 'comment',
+                align: 'left',
+                with: 100,
+                render: (
+                    index: number
+                ) => {
+                    return (
+                        <span style={{width: '150px'}}>{props.addDayRecord.data.comment}</span>
+                    )
+                },
+            },
+            {
+                title: 'Сотрудник',
+                dataIndex: 'employeeGuid',
+                align: 'left',
+                with: 150,
+                render: (
+                    employeeGuid: string,
+                    record: IOutsourcingAddDayEmployeeTableRow,
+                    index: number
+                ) => {
+                    return (
+                        <Form.Item
+                            noStyle
+                            name={['employee', record.key]}
+                            initialValue={employeeGuid}
+                            rules={[{ required: true, message: '' }]}
+                        >
+                            <Select
+                                showSearch
+                                placeholder="Выберите сотрудника"
+                                optionFilterProp="children"
+                                allowClear={false}
+                                // value={employeeGuid}
+                                onChange={(employeeGuid: string) =>
+                                    props.changeTableEmployee(
+                                        index,
+                                        employeeGuid,
+                                        record.timeStart,
+                                        record.timeEnd,
+                                        record.guidStringTask
+                                    )
+                                }
+                                filterOption={(input, option) =>
+                                    (option?.label ?? '')
+                                        .toLowerCase()
+                                        .includes(input.toLowerCase())
+                                }
+                                options={props.listEmployees.map((e) => ({
+                                    value: e.employeeGuid,
+                                    label: e.employee,
+                                }))}
+                            />
+                        </Form.Item>
                     )
                 },
             },

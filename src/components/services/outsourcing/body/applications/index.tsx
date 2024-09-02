@@ -97,14 +97,6 @@ export const OutsourcingApplicationsComponent: React.FC<
         onFilter: (value: string, record: IOutsourcingApplicationsTableRow) =>
           record.gender === value,
       },
-      {
-        title: "Примечание",
-        dataIndex: "comment",
-        align: "left",
-        ellipsis: true,
-        className: "min-width",
-        fixed: "left",
-      },
       ...props.columnsAdd,
     ];
 
