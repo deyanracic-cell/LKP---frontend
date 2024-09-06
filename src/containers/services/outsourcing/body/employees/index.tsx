@@ -73,12 +73,30 @@ export const OutsourcingEmployeesContainer: React.FC = () => {
     ]
   );
 
+  const editEmployee = useCallback(
+    async (record: IOutsourcingEmployeesTableRow) => {
+      try {
+        dispatch(outsourcingActions.loading(true));
+        dispatch(outsourcingActions.setViewEditEmployee(true))
+        
+      } finally {
+        dispatch(outsourcingActions.loading(false));
+      }
+    },
+    [
+      currentSupplier.id,
+      dispatch,
+      employeeDeletePerformFetch,
+    ]
+  );
+
   return (
     <OutsourcingEmployeesComponent
       tableContent={dataApi ? dataApi.data.tableContent : []}
       loading={loadingEmployees}
       filterListCity={dataApi ? dataApi.data.city : []}
       deleteEmployee={deleteEmployee}
+      editEmployee={editEmployee}
     />
   );
 };

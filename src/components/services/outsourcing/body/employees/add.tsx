@@ -53,7 +53,7 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                 <Spin spinning={props.loading} delay={300}>
                     <Form.Item>
                         <UploadPhoto />
-                    </Form.Item>
+                    </Form.Item> 
 
                     <Form.Item
                         name="surname"
@@ -134,6 +134,14 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                             </Form.Item>
                         </Col>
                     </Row>
+
+                    <Form.Item
+                        name="inn"
+                        label="ИНН"
+                        rules={[{ required: true, message: '' }]}
+                    >
+                        <Input />
+                    </Form.Item>
 
                     <Form.Item
                         name="phone"

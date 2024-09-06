@@ -111,6 +111,7 @@ export interface IOutsourcingApplicationsTableContentApi {
 
 export interface IOutsourcingEmployeesTableRow {
     employee: string
+    inn: string
     employeeGuid: string
     firstname: string
     surname: string
@@ -126,6 +127,8 @@ export interface IOutsourcingEmployeesTableRow {
     cityGuid: string
     date: string
     status: IValue
+    statusName: string
+    reasonForRevision: string
 }
 
 export interface IOutsourcingEmployeesResponse extends ICommonResponse {
@@ -143,6 +146,7 @@ export interface IOutsourcingEmployeesRequest {
 
 export interface IOutsourcingEmployeeAddRequest
     extends IOutsourcingEmployeesRequest {
+    inn: string
     name: string
     firstname: string
     surname: string

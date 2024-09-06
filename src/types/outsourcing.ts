@@ -81,6 +81,7 @@ export interface IOutsourcingEmployeesComponentProps {
     loading: boolean
     filterListCity: string[]
     deleteEmployee: (record: IOutsourcingEmployeesTableRow) => void
+    editEmployee: (record: IOutsourcingEmployeesTableRow) => void
 }
 
 export interface IOutsourcingEmployeeAddComponentProps {

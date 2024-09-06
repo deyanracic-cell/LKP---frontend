@@ -64,6 +64,11 @@ export const outsourcingReducer = (
         ...state,
         viewAddEmployee: action.payload,
       };
+    case OUTSOURCING_ACTIONS.SET_VIEW_EDIT_EMPLOYEE:
+      return {
+        ...state,
+        viewAddEmployee: action.payload,
+      };
     case OUTSOURCING_ACTIONS.SET_VIEW_ADD_PRETENSION:
       return {
         ...state,

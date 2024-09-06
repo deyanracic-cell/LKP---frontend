@@ -36,7 +36,7 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                 title: 'Период',
                 dataIndex: 'startTime',
                 align: 'center',
-                width: 100,
+                width: 80,
                 render: (
                     startTime: string,
                     record: IOutsourcingAddDayEmployeeTableRow,
@@ -96,7 +96,7 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                 title: 'Пол',
                 dataIndex: 'gender',
                 align: 'center',
-                with: 25,
+                width: 45,
                 render: (
                     index: number
                 ) => {
@@ -109,7 +109,7 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                 title: 'Примечание',
                 dataIndex: 'comment',
                 align: 'left',
-                with: 100,
+                width: 250,
                 render: (
                     index: number
                 ) => {
@@ -122,7 +122,7 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                 title: 'Сотрудник',
                 dataIndex: 'employeeGuid',
                 align: 'left',
-                with: 150,
+                width: 150,
                 render: (
                     employeeGuid: string,
                     record: IOutsourcingAddDayEmployeeTableRow,
