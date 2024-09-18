@@ -32,6 +32,7 @@ import {
     IOutsourcingWorkTypesResponse,
     IOutsourcingPlanFactResponse,
     IOutsourcingPlanFactRequest,
+    IOutsourcingEmployeeUpdateRequest,
 } from './types'
 import {
     getPretensionInfoContent,
@@ -81,6 +82,52 @@ export const outsourcingApi = apiSlice.injectEndpoints({
             },
         }),
 
+        // Новый endpoint для обновления сотрудника
+        updateOtsourcingEmployee: builder.mutation<
+            IOutsourcingEmployeesResponse,
+            IOutsourcingEmployeeUpdateRequest
+        >({
+            query: (body) => {
+                return {
+                    url: `/outsourcing/employees/${body.employeeGuid}`, // уточнить endpoint
+                    method: 'PATCH', // уточнит метод
+                    params: {
+                        supplierId: body.supplierCode,
+                    },
+                    body: {
+                        inn: body.inn,
+                        name: `${body.surname} ${body.firstname} ${body.patronymic}`,
+                        firstname: body.firstname,
+                        surname: body.surname,
+                        patronymic: body.patronymic,
+                        passportSeries: body.passportSeries,
+                        passportNumber: body.passportNumber,
+                        address: body.address,
+                        fileData: body.fileData,
+                        birthdate: body.birthdate,
+                        phone: body.phone,
+                        city: body.cityGuid,
+                        //date: body.date, // нужно подумать
+                    },
+                }
+            },
+
+            transformResponse: (response: IOutsourcingEmployeesApiResponse) => {
+                return getTableEmployeesContent(response)
+            },
+            async onQueryStarted(params, { dispatch, queryFulfilled }) {
+                try {
+                    const response = await queryFulfilled
+                    updateEmployees(
+                        params.supplierCode,
+                        params.stores,
+                        response.data,
+                        dispatch
+                    )
+                } catch {}
+            },
+        }),
+        
         addOtsourcingApplicationRow: builder.mutation<
             IOutsourcingApplicationsResponse,
             IOutsourcingApplicationAddRowRequest

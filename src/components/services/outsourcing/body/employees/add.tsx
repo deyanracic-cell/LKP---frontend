@@ -53,7 +53,7 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                 <Spin spinning={props.loading} delay={300}>
                     <Form.Item>
                         <UploadPhoto />
-                    </Form.Item> 
+                    </Form.Item>
 
                     <Form.Item
                         name="surname"
@@ -111,7 +111,10 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                                     // { pattern: new RegExp("^\\d{4}$"), message: "Серия должна состоять из 4 цифр" }
                                 ]}
                             >
-                                <Input placeholder="серия" style={{marginLeft: '10px'}}/>
+                                <Input
+                                    placeholder="серия"
+                                    style={{ marginLeft: '10px' }}
+                                />
                             </Form.Item>
                         </Col>
 

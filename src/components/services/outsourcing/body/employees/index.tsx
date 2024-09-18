@@ -1,12 +1,37 @@
 import { Button, Popconfirm, Row, Space, Table } from 'antd'
 import { IOutsourcingEmployeesComponentProps } from 'types'
 import { filterList, filterSearch, getColumnSearchProps } from 'modules/utils'
-import { IOutsourcingEmployeesTableRow } from 'api/outsourcing/types'
+import { IOutsourcingEmployeeUpdateRequest, IOutsourcingEmployeesTableRow } from 'api/outsourcing/types'
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons'
+import { OutsourcingEmployeeEditContainer } from 'containers/services/outsourcing/body/employees/edit'
+import { useCallback, useState } from 'react'
+import './styles.css'
 
 export const OutsourcingEmployeesComponent: React.FC<
     IOutsourcingEmployeesComponentProps
 > = (props) => {
+
+    const [visible, setVisible] = useState(false)
+    const [selectedEmployee, setSelectedEmployee] =
+        useState({
+            address:"",
+            birthdate:"",
+            city:"",
+            cityGuid:"",
+            date:"",
+            employee:"", 
+
+        employeeGuid: "",
+            phone:"",
+            passportNumber:"",
+            passportSeries: "",
+            patronymic: "",
+            surname: "",
+            fileData: "",
+            reasonForRevision: "",
+            status: "",
+            statusName: ""
+        })
     function getColumns() {
         const commonColumns = [
             {
@@ -82,6 +107,17 @@ export const OutsourcingEmployeesComponent: React.FC<
                     b: IOutsourcingEmployeesTableRow
                 ) => a.date.localeCompare(b.date),
             },
+            // {
+            //     title: 'Статус СБ',
+            //     dataIndex: 'status',
+            //     align: 'left',
+            //     fixed: 'left',
+            //     sorter: (
+            //         a: IOutsourcingEmployeesTableRow,
+            //         b: IOutsourcingEmployeesTableRow
+            //     ) => a.employee.localeCompare(b.status.value),
+            //     ...getColumnSearchProps('status', 'статуса СБ'),
+            // },
             {
                 title: 'Статус СБ',
                 dataIndex: 'status',
@@ -90,7 +126,7 @@ export const OutsourcingEmployeesComponent: React.FC<
                 sorter: (
                     a: IOutsourcingEmployeesTableRow,
                     b: IOutsourcingEmployeesTableRow
-                ) => a.employee.localeCompare(b.status.value),
+                ) => a.employee.localeCompare(b.status),
                 ...getColumnSearchProps('status', 'статуса СБ'),
             },
             {
@@ -129,15 +165,15 @@ export const OutsourcingEmployeesComponent: React.FC<
                                 title={`Деактивировать сотрудника ${record.employee}?`}
                                 okText="Да"
                                 cancelText="Отмена"
-                                onConfirm={() => {
-                                    props.deleteEmployee(record)
-                                }}
+                                onConfirm={() => props.deleteEmployee(record)}
+                                onPopupClick={(event) => event.stopPropagation()}
                             >
                                 <Button
                                     // size="small"
                                     className="red"
                                     icon={<DeleteOutlined rev={undefined} />}
                                     shape="circle"
+                                    onClick={(event) => event.stopPropagation()}
                                 />
                             </Popconfirm>
                         </Space>
@@ -151,19 +187,46 @@ export const OutsourcingEmployeesComponent: React.FC<
 
     const columns = getColumns()
 
+    const showModal = useCallback((record: any) => {
+        setSelectedEmployee(record)
+        setVisible(true)
+    }, [])
+
+    const handleCancel = () => {
+        setVisible(false);
+    }
+
     return (
-        <Table
-            className="employees-table"
-            id="employees-table"
-            loading={props.loading}
-            //@ts-ignore
-            columns={columns}
-            dataSource={props.tableContent}
-            bordered
-            pagination={false}
-            size={'small'}
-            rowKey={'employeeGuid'}
-            sticky={true}
-        />
+        <>
+            <Table
+                className="employees-table"
+                id="employees-table"
+                loading={props.loading}
+                //@ts-ignore
+                columns={columns}
+                dataSource={props.tableContent}
+                bordered
+                pagination={false}
+                size={'small'}
+                rowKey={'employeeGuid'}
+                sticky={true}
+                rowClassName={(record) => {
+                    return record.status === 'Отправлено на доработку' ? 'employess__row_pointer' : ''
+                }}
+                //реализовать открытие модалки
+                onRow={(record) => ({
+                    onClick: () => {
+                        if(record.status === 'Отправлено на доработку') {
+                            showModal(record)
+                        }
+                    },
+                })}
+            />
+            <OutsourcingEmployeeEditContainer
+                visible={visible}
+                onClose={handleCancel}
+                employeeData={selectedEmployee}
+            />
+        </>
     )
 }
