@@ -45,6 +45,12 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
 
   const applyParameters = useCallback(async () => {
     form.validateFields().then(async (formValues) => {
+      var outsourcingApplicationSlice = props.addRowRecord.outsourcingApplication?.map(
+          (outsourcingApplication) => ({
+            date: outsourcingApplication.date,
+            guidStringTask: outsourcingApplication.guidStringTask,
+          }));
+
       const requestData: IOutsourcingApplicationAddRowRequest = {
         supplierCode: currentSupplier.id,
         dateFrom: dayjs(
@@ -64,13 +70,20 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
         typeWork: props.addRowRecord.typeWorkId,
         guidStringTask: props.addRowRecord.guidStringTask,
         data: formValues.employees.map(
-          (f: { employee: string; date: [Dayjs, Dayjs] }) => ({
-            employee: f.employee,
-            dateFrom: f.date[0].format(),
-            dateTo: f.date[1].format(),
-            // guidStringTask: f.
-          })
-        ),
+          (f: { employee: string; date: [Dayjs, Dayjs] }) => {
+            const item = outsourcingApplicationSlice.find(item => item.date === f.date[0].format('YYYY-MM-DD'))
+            if (item) {
+              const guidStringTask = item.guidStringTask;
+              outsourcingApplicationSlice.splice(outsourcingApplicationSlice.indexOf(item), 1)
+              return {
+                employee: f.employee,
+                dateFrom: f.date[0].format(),
+                dateTo: f.date[1].format(),
+                guidStringTask: guidStringTask,
+              }
+            }
+          }
+        ).filter((item: { employee: string; dateFrom: string; dateTo: string; guidStringTask: string} | undefined) => item != undefined)
       };
       try {
         await applicationRowAddPerformFetch(requestData).unwrap();

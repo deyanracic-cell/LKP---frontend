@@ -59,7 +59,7 @@ export interface IOutsourcingApplicationAddRowRequest
     direction: string
     store: string
     guidStringTask: string
-    data: { employee: string; dateFrom: string; dateTo: string }[]
+    data: { employee: string; dateFrom: string; dateTo: string; guidStringTask: string}[]
 }
 
 export interface IOutsourcingApplicationAddDayRequest
