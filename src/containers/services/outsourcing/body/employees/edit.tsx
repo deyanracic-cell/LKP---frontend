@@ -9,7 +9,6 @@ import { outsourcingActions } from "redux/actions";
 import { OutsourcingEmployeeAddComponent } from "components/services/outsourcing/body/employees/add";
 import { openNotification } from "modules/common";
 import dayjs from "dayjs";
-import { OutsourcingEmployeeEditComponent } from "components/services/outsourcing/body/applications/edit/OutsourcingEmployeeEditComponent";
 
 export const OutsourcingEmployeeEditContainer: React.FC<{ visible: boolean; onClose: () => void; employeeData:any }> = ({ visible, onClose, employeeData }) => {
     console.log(employeeData)
@@ -17,9 +16,9 @@ export const OutsourcingEmployeeEditContainer: React.FC<{ visible: boolean; onCl
     const stateOutsourcing = useSelector(
         (state: IRootState) => state.outsourcing
     )
-      const currentSupplier = useSelector(
-          (state: IRootState) => state.user.currentSupplier
-      )
+    const currentSupplier = useSelector(
+        (state: IRootState) => state.user.currentSupplier
+    )
   const stateCommon = useSelector((state: IRootState) => state.common);
   
   const [employeeUpdatePerformFetch, { isLoading: loading }] = outsourcingApi.endpoints.updateOtsourcingEmployee.useMutation();
@@ -41,7 +40,6 @@ export const OutsourcingEmployeeEditContainer: React.FC<{ visible: boolean; onCl
           birthdate: employeeData.birthdate,
           city: employeeData.city,
           //date: employeeData.date,
-          //date: employeeData.date,
       })
     }
   }, [employeeData, form]);
@@ -60,70 +58,64 @@ export const OutsourcingEmployeeEditContainer: React.FC<{ visible: boolean; onCl
       onClose()
   }, [dispatch, form])
 
-const applyParameters = useCallback(async () => {
-    form.validateFields().then(async (formValues) => {
-        if (!stateOutsourcing.employeePhoto) {
-            openNotification(
-                'warning',
-                'Редактирование сотрудника',
-                'Укажите, пожалуйста, фото, если необходимо'
-            )
-            return
-        }
+    // const applyParameters = useCallback(async () => {
+    //     form.validateFields().then(async (formValues) => {
+    //         if (!stateOutsourcing.employeePhoto) {
+    //             openNotification(
+    //                 'warning',
+    //                 'Редактирование сотрудника',
+    //                 'Укажите, пожалуйста, фото, если необходимо'
+    //             )
+    //             return
+    //         }
 
-        const requestData: IOutsourcingEmployeeUpdateRequest = {
-            employeeGuid: employeeData.employeeGuid, // уникальный идентификатор сотрудника
-            supplierCode: currentSupplier.id,
-            stores:
-                stateCommon.checkStores.length !==
-                stateCommon.availableStores.length
-                    ? stateCommon.checkStores.map((param) => param.id).join(',')
-                    : 'None',
-            inn: formValues.inn,
-            name: `${formValues.surname} ${formValues.firstname} ${formValues.patronymic}`,
-            firstname: formValues.firstname,
-            surname: formValues.surname,
-            patronymic: formValues.patronymic,
-            passportSeries: formValues.passportSeries,
-            passportNumber: formValues.passportNumber,
-            address: formValues.address,
-            phone: formValues.phone.replace(/[^\d]/g, ''),
-            fileData: stateOutsourcing.employeePhoto,
-            birthdate: formValues.birthdate,
-            cityGuid: formValues.city,
-            //date: dayjs(employeeData.date),
-        }
-        try {
-            await employeeUpdatePerformFetch(requestData).unwrap() // выполнение обновления
-            openNotification(
-                'success',
-                'Готово',
-                'Информация о сотруднике обновлена'
-            )
-            close() // закрытие модального окна или формы
-        } catch (error) {
-            console.error(error)
-        }
-    })
-}, [
-    close,
-    currentSupplier.id,
-    employeeUpdatePerformFetch,
-    form,
-    stateCommon.availableStores.length,
-    stateCommon.checkStores,
-    stateOutsourcing,
-    employeeData.employeeGuid,
-])
+    //         const requestData: IOutsourcingEmployeeUpdateRequest = {
+    //             employeeGuid: 'dsadasdad', // уникальный идентификатор сотрудника
+    //             supplierCode: currentSupplier.id,
+    //             stores:
+    //                 stateCommon.checkStores.length !==
+    //                 stateCommon.availableStores.length
+    //                     ? stateCommon.checkStores.map((param) => param.id).join(',')
+    //                     : 'None',
+    //             inn: formValues.inn,
+    //             name: `${formValues.surname} ${formValues.firstname} ${formValues.patronymic}`,
+    //             firstname: formValues.firstname,
+    //             surname: formValues.surname,
+    //             patronymic: formValues.patronymic,
+    //             passportSeries: formValues.passportSeries,
+    //             passportNumber: formValues.passportNumber,
+    //             address: formValues.address,
+    //             phone: formValues.phone.replace(/[^\d]/g, ''),
+    //             fileData: stateOutsourcing.employeePhoto,
+    //             birthdate: formValues.birthdate,
+    //             cityGuid: formValues.city,
+    //             //date: dayjs(employeeData.date),
+    //         }
+    //         try {
+    //             await employeeUpdatePerformFetch(requestData).unwrap() // выполнение обновления
+    //             openNotification(
+    //                 'success',
+    //                 'Готово',
+    //                 'Информация о сотруднике обновлена'
+    //             )
+    //             close() // закрытие модального окна или формы
+    //         } catch (error) {
+    //             console.error(error)
+    //         }
+    //     })
+    // }, [
+    //     close,
+    //     currentSupplier.id,
+    //     employeeUpdatePerformFetch,
+    //     form,
+    //     stateCommon.availableStores.length,
+    //     stateCommon.checkStores,
+    //     stateOutsourcing,
+    //     employeeData.employeeGuid,
+    // ])
 
   return (
-      <OutsourcingEmployeeEditComponent
-          visible={visible}
-          loading={loading}
-          applyParameters={applyParameters}
-          close={close}
-          form={form}
-          listCities={stateCommon.availableCities}
-      />
+    <></>
+
   )
 };

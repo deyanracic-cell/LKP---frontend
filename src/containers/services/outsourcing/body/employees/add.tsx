@@ -58,6 +58,7 @@ export const OutsourcingEmployeeAddContainer: React.FC = () => {
         date: formValues.date?.format(),
       };
       try {
+        console.log('добавление сотрудника', requestData);
         await employeeAddPerformFetch(requestData).unwrap();
         openNotification("success", "Готово", "Сотрудник добавлен и отправлен на проверку в СБ");
         close();
@@ -81,6 +82,7 @@ export const OutsourcingEmployeeAddContainer: React.FC = () => {
       close={close}
       form={form}
       listCities={stateCommon.availableCities}
+      title="Добавление сотрудника"
     />
   );
 };

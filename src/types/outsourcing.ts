@@ -36,6 +36,7 @@ export interface IOutsourcingState {
     reloadEmployees: boolean
     reloadPretensions: boolean
     viewAddEmployee: boolean
+    viewEditEmployee: boolean
     viewAddPretension: boolean
     editPretensionId: string
     employeePhoto: string
@@ -81,7 +82,7 @@ export interface IOutsourcingEmployeesComponentProps {
     loading: boolean
     filterListCity: string[]
     deleteEmployee: (record: IOutsourcingEmployeesTableRow) => void
-    editEmployee: (record: IOutsourcingEmployeesTableRow) => void
+    //editEmployee: (record: IOutsourcingEmployeesTableRow) => void
 }
 
 export interface IOutsourcingEmployeeAddComponentProps {
@@ -91,6 +92,7 @@ export interface IOutsourcingEmployeeAddComponentProps {
     applyParameters: () => void
     form: FormInstance<any>
     listCities: IValue[]
+    title: string
 }
 
 export interface IOutsourcingPretensionsComponentProps {

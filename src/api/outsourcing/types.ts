@@ -163,7 +163,7 @@ export interface IOutsourcingEmployeeAddRequest
 }
 
 export interface IOutsourcingEmployeeUpdateRequest
-    extends Omit<IOutsourcingEmployeeAddRequest, 'date'> {
+    extends IOutsourcingEmployeeAddRequest {
     employeeGuid: string
 }
 

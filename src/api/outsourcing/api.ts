@@ -82,21 +82,15 @@ export const outsourcingApi = apiSlice.injectEndpoints({
             },
         }),
 
-        // Новый endpoint для обновления сотрудника
+        // endpoint для обновления сотрудника
         updateOtsourcingEmployee: builder.mutation<
             IOutsourcingEmployeesResponse,
             IOutsourcingEmployeeUpdateRequest
         >({
             query: (body) => {
-                return {
-                    url: `/outsourcing/employees/${body.employeeGuid}`, // уточнить endpoint
-                    method: 'PATCH', // уточнит метод
-                    params: {
-                        supplierId: body.supplierCode,
-                    },
-                    body: {
+                console.log('updateOtsourcingEmployee', {
                         inn: body.inn,
-                        name: `${body.surname} ${body.firstname} ${body.patronymic}`,
+                        name: body.name,
                         firstname: body.firstname,
                         surname: body.surname,
                         patronymic: body.patronymic,
@@ -107,7 +101,25 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                         birthdate: body.birthdate,
                         phone: body.phone,
                         city: body.cityGuid,
-                        //date: body.date, // нужно подумать
+                        date: body.date,
+                    })
+                return {
+                    url: `/outsourcing/employees/${body.employeeGuid}`, // уточнить endpoint
+                    method: 'PATCH', // уточнит метод
+                    body: {
+                        inn: body.inn,
+                        name: body.name,
+                        firstname: body.firstname,
+                        surname: body.surname,
+                        patronymic: body.patronymic,
+                        passportSeries: body.passportSeries,
+                        passportNumber: body.passportNumber,
+                        address: body.address,
+                        fileData: body.fileData,
+                        birthdate: body.birthdate,
+                        phone: body.phone,
+                        city: body.cityGuid,
+                        date: body.date,
                     },
                 }
             },

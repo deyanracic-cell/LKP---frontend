@@ -13,6 +13,7 @@ const initialState: IOutsourcingState = {
   reloadEmployees: false,
   reloadPretensions: false,
   viewAddEmployee: false,
+  viewEditEmployee: false,
   viewAddPretension: false,
   editPretensionId: "",
   loadingPretension: false,
@@ -67,7 +68,7 @@ export const outsourcingReducer = (
     case OUTSOURCING_ACTIONS.SET_VIEW_EDIT_EMPLOYEE:
       return {
         ...state,
-        viewAddEmployee: action.payload,
+        viewEditEmployee: action.payload,
       };
     case OUTSOURCING_ACTIONS.SET_VIEW_ADD_PRETENSION:
       return {

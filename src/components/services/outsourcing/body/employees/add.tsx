@@ -19,12 +19,15 @@ import dayjs, { Dayjs } from 'dayjs'
 import { UploadPhoto } from './photo'
 import { MaskedInput } from 'antd-mask-input'
 
+
 const { Option } = Select
 const minAgeDate = dayjs().add(-14, 'year')
 
 export const OutsourcingEmployeeAddComponent: React.FC<
     IOutsourcingEmployeeAddComponentProps
 > = (props) => {
+
+    console.log(props.form.getFieldsValue())
     return (
         <Modal
             className="modal add-employee"
@@ -36,7 +39,7 @@ export const OutsourcingEmployeeAddComponent: React.FC<
             maskClosable={false}
             getContainer={false}
             forceRender
-            title={'Добавление сотрудника'}
+            title={props.title}
             open={props.visible}
             onCancel={props.close}
             footer={null}
@@ -146,24 +149,45 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                         <Input />
                     </Form.Item>
 
-                    <Form.Item
-                        name="phone"
-                        label="Номер телефона"
-                        rules={[
-                            {
-                                required: true,
-                                message: 'Пожалуйста, введите телефон!',
-                                pattern: new RegExp(
-                                    '^\\+7 \\d{3} \\d{3} \\d{2} \\d{2}$'
-                                ),
-                            },
-                        ]}
-                    >
-                        <MaskedInput
-                            mask={'+7 000 000 00 00'}
-                            prefix={<PhoneOutlined rev={undefined} />}
-                        />
+
+                    {props.title === 'Редактирование сотрудника' ? 
+                        <Form.Item
+                            name="phone"
+                            label="Номер телефона"
+                            rules={[
+                                {
+                                    required: true,
+                                    message: 'Пожалуйста, введите телефон!',
+                                },
+                                {
+                                    pattern: new RegExp('^\\d{1}\\d{3}\\d{3}\\d{2}\\d{2}$'),
+                                    message: 'Некорректный формат телефона',
+                                },
+                            ]}
+                        >
+                            <Input maxLength={11} addonBefore={<PhoneOutlined rev={undefined} />} />
+                        </Form.Item>
+                        :
+                        <Form.Item
+                            name="phone"
+                            label="Номер телефона"
+                            rules={[
+                                {
+                                    required: true,
+                                    message: 'Пожалуйста, введите телефон!',
+                                    pattern: new RegExp(
+                                        '^\\+7 \\d{3} \\d{3} \\d{2} \\d{2}$'
+                                    ),
+                                },
+                            ]}
+                        >
+                            <MaskedInput
+                                mask={'+7 000 000 00 00'}
+                                prefix={<PhoneOutlined rev={undefined} />}
+                                
+                            />
                     </Form.Item>
+                }
 
                     <Form.Item
                         name="address"
