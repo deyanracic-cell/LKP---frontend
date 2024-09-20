@@ -26,8 +26,6 @@ const minAgeDate = dayjs().add(-14, 'year')
 export const OutsourcingEmployeeAddComponent: React.FC<
     IOutsourcingEmployeeAddComponentProps
 > = (props) => {
-
-    console.log(props.form.getFieldsValue())
     return (
         <Modal
             className="modal add-employee"
@@ -148,8 +146,6 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                     >
                         <Input />
                     </Form.Item>
-
-
                     {props.title === 'Редактирование сотрудника' ? 
                         <Form.Item
                             name="phone"
@@ -186,8 +182,8 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                                 prefix={<PhoneOutlined rev={undefined} />}
                                 
                             />
-                    </Form.Item>
-                }
+                        </Form.Item>
+                    }
 
                     <Form.Item
                         name="address"

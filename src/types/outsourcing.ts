@@ -41,6 +41,7 @@ export interface IOutsourcingState {
     editPretensionId: string
     employeePhoto: string
     applicationEmpoyees: applicationEmpoyeeInfo[]
+    currentEmployeeUpdate: IOutsourcingEmployeesTableRow
 }
 
 export interface IPageHeaderOutsourcingComponentProps {
@@ -82,7 +83,7 @@ export interface IOutsourcingEmployeesComponentProps {
     loading: boolean
     filterListCity: string[]
     deleteEmployee: (record: IOutsourcingEmployeesTableRow) => void
-    //editEmployee: (record: IOutsourcingEmployeesTableRow) => void
+    editEmployee: (record: IOutsourcingEmployeesTableRow) => void
 }
 
 export interface IOutsourcingEmployeeAddComponentProps {

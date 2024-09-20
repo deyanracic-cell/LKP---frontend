@@ -88,7 +88,8 @@ export const outsourcingApi = apiSlice.injectEndpoints({
             IOutsourcingEmployeeUpdateRequest
         >({
             query: (body) => {
-                console.log('updateOtsourcingEmployee', {
+                console.log('updateOtsourcingEmployee API', {
+                        employeeGuid: body.employeeGuid,
                         inn: body.inn,
                         name: body.name,
                         firstname: body.firstname,
@@ -104,8 +105,8 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                         date: body.date,
                     })
                 return {
-                    url: `/outsourcing/employees/${body.employeeGuid}`, // уточнить endpoint
-                    method: 'PATCH', // уточнит метод
+                    url: `/outsourcing/employees/${body.employeeGuid}`,
+                    method: 'PATCH',
                     body: {
                         inn: body.inn,
                         name: body.name,

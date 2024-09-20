@@ -73,24 +73,27 @@ export const OutsourcingEmployeesContainer: React.FC = () => {
     ]
   );
 
-  // const editEmployee = useCallback(
-  //   async (record: IOutsourcingEmployeesTableRow) => {
-  //     try {
-  //       dispatch(outsourcingActions.loading(true));
-  //       dispatch(outsourcingActions.setViewEditEmployee(true))
-        
-  //     } finally {
-  //       dispatch(outsourcingActions.loading(false));
-  //     }
-  //   },
-  //   [
-  //     currentSupplier.id,
-  //     dispatch,
-  //     employeeDeletePerformFetch,
-  //   ]
-  // );
 
-  console.log(dataApi?.data.tableContent)
+  const editEmployee = useCallback(
+    async (record: IOutsourcingEmployeesTableRow) => {
+      // console.log('editEmployee', record)
+      try {
+        dispatch(outsourcingActions.setCurrentEmployeeUpdate(record)) // сохраняем в state для отрисовке данных в форме редактирования (с бека приходит пустое поле fileData)
+        dispatch(outsourcingActions.loading(true));
+        dispatch(outsourcingActions.setViewEditEmployee(true))
+        
+      } finally {
+        dispatch(outsourcingActions.loading(false));
+      }
+    },
+    [
+      currentSupplier.id,
+      dispatch,
+      employeeDeletePerformFetch,
+    ]
+  );
+
+  // console.log(dataApi?.data.tableContent)
 
   return (
     <OutsourcingEmployeesComponent
@@ -98,7 +101,7 @@ export const OutsourcingEmployeesContainer: React.FC = () => {
       loading={loadingEmployees}
       filterListCity={dataApi ? dataApi.data.city : []}
       deleteEmployee={deleteEmployee}
-      // editEmployee={editEmployee}
+      editEmployee={editEmployee}
     />
   );
 };
