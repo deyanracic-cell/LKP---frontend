@@ -63,6 +63,13 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                     >
                         <Input />
                     </Form.Item>
+                    <Form.Item name="oldSurname" label="Старая фамилия">
+                        <Input
+                            placeholder={
+                                'Если фамилия менялась'
+                            }
+                        />
+                    </Form.Item>
 
                     <Form.Item
                         name="firstname"
@@ -138,6 +145,18 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                             </Form.Item>
                         </Col>
                     </Row>
+                    <Form.Item
+                        name="passwordDate"
+                        label="Дата выдачи паспорта"
+                        rules={[{ required: true, message: '' }]}
+                    >
+                        <DatePicker
+                            format="DD.MM.YYYY"
+                            size="small"
+                            style={{ width: '100%' }}
+                            locale={locale}
+                        />
+                    </Form.Item>
 
                     <Form.Item
                         name="inn"
@@ -146,7 +165,7 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                     >
                         <Input />
                     </Form.Item>
-                    {props.title === 'Редактирование сотрудника' ? 
+                    {props.title === 'Редактирование сотрудника' ? (
                         <Form.Item
                             name="phone"
                             label="Номер телефона"
@@ -156,14 +175,19 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                                     message: 'Пожалуйста, введите телефон!',
                                 },
                                 {
-                                    pattern: new RegExp('^\\d{1}\\d{3}\\d{3}\\d{2}\\d{2}$'),
+                                    pattern: new RegExp(
+                                        '^\\d{1}\\d{3}\\d{3}\\d{2}\\d{2}$'
+                                    ),
                                     message: 'Некорректный формат телефона',
                                 },
                             ]}
                         >
-                            <Input maxLength={11} addonBefore={<PhoneOutlined rev={undefined} />} />
+                            <Input
+                                maxLength={11}
+                                addonBefore={<PhoneOutlined rev={undefined} />}
+                            />
                         </Form.Item>
-                        :
+                    ) : (
                         <Form.Item
                             name="phone"
                             label="Номер телефона"
@@ -180,10 +204,9 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                             <MaskedInput
                                 mask={'+7 000 000 00 00'}
                                 prefix={<PhoneOutlined rev={undefined} />}
-                                
                             />
                         </Form.Item>
-                    }
+                    )}
 
                     <Form.Item
                         name="address"
