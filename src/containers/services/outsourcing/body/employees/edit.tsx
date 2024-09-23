@@ -33,9 +33,9 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
         address: currentEmployeeUpdate.address,
         phone: currentEmployeeUpdate.phone,
         birthdate: dayjs(currentEmployeeUpdate.birthdate, 'DD.MM.YYYY'),
-        city: currentEmployeeUpdate.cityGuid,
+        city: currentEmployeeUpdate.city,
         date: dayjs(currentEmployeeUpdate.date, 'DD.MM.YYYY'),
-    });
+    })
     
       const close = useCallback(() => {
         form.resetFields();
@@ -54,13 +54,19 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
                 return
             }
 
+            const matchingCity = stateCommon.availableCities.find(city => city.value === formValues.city)
+            const cityValues = matchingCity ? matchingCity.id : formValues.city
+            dispatch(outsourcingActions.setCurrentEmployeeUpdate(formValues))
+
             const requestData: IOutsourcingEmployeeUpdateRequest = {
                 employeeGuid: currentEmployeeUpdate.employeeGuid,
                 supplierCode: currentSupplier.id,
                 stores:
                     stateCommon.checkStores.length !==
                     stateCommon.availableStores.length
-                        ? stateCommon.checkStores.map((param) => param.id).join(',')
+                        ? stateCommon.checkStores
+                              .map((param) => param.id)
+                              .join(',')
                         : 'None',
                 inn: formValues.inn,
                 name: `${formValues.surname} ${formValues.firstname} ${formValues.patronymic}`,
@@ -73,7 +79,7 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
                 phone: formValues.phone.replace(/[^\d]/g, ''),
                 fileData: employeePhoto,
                 birthdate: formValues.birthdate,
-                cityGuid: formValues.city,
+                cityGuid: cityValues,
                 date: formValues.date,
             }
             try {

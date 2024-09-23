@@ -76,7 +76,6 @@ export const OutsourcingEmployeesContainer: React.FC = () => {
 
   const editEmployee = useCallback(
     async (record: IOutsourcingEmployeesTableRow) => {
-      // console.log('editEmployee', record)
       try {
         dispatch(outsourcingActions.setCurrentEmployeeUpdate(record)) // сохраняем в state для отрисовке данных в форме редактирования (с бека приходит пустое поле fileData)
         dispatch(outsourcingActions.loading(true));
@@ -92,8 +91,6 @@ export const OutsourcingEmployeesContainer: React.FC = () => {
       employeeDeletePerformFetch,
     ]
   );
-
-  // console.log(dataApi?.data.tableContent)
 
   return (
     <OutsourcingEmployeesComponent
