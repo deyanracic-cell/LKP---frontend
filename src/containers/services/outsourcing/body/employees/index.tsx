@@ -73,9 +73,11 @@ export const OutsourcingEmployeesContainer: React.FC = () => {
     ]
   );
 
+
   const editEmployee = useCallback(
     async (record: IOutsourcingEmployeesTableRow) => {
       try {
+        dispatch(outsourcingActions.setCurrentEmployeeUpdate(record)) // сохраняем в state для отрисовке данных в форме редактирования (с бека приходит пустое поле fileData)
         dispatch(outsourcingActions.loading(true));
         dispatch(outsourcingActions.setViewEditEmployee(true))
         

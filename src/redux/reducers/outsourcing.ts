@@ -13,11 +13,33 @@ const initialState: IOutsourcingState = {
   reloadEmployees: false,
   reloadPretensions: false,
   viewAddEmployee: false,
+  viewEditEmployee: false,
   viewAddPretension: false,
   editPretensionId: "",
   loadingPretension: false,
   employeePhoto: '',
-  applicationEmpoyees: []
+  applicationEmpoyees: [],
+  currentEmployeeUpdate: {
+    address: "",
+    birthdate: "",
+    city: "",
+    cityGuid: "",
+    date: "",
+    employee: "",
+    employeeGuid: "",
+    fileData: "",
+    firstname: "",
+    inn: "",
+    passport: "",
+    passportNumber: "",
+    passportSeries: "",
+    patronymic: "",
+    phone: "",
+    reasonForRevision: "",
+    status: "",
+    statusName: "",
+    surname: ""
+  }
 };
 
 export type InitialStateType = typeof initialState;
@@ -67,7 +89,7 @@ export const outsourcingReducer = (
     case OUTSOURCING_ACTIONS.SET_VIEW_EDIT_EMPLOYEE:
       return {
         ...state,
-        viewAddEmployee: action.payload,
+        viewEditEmployee: action.payload,
       };
     case OUTSOURCING_ACTIONS.SET_VIEW_ADD_PRETENSION:
       return {
@@ -93,6 +115,13 @@ export const outsourcingReducer = (
       return {
         ...state,
         applicationEmpoyees: action.payload,
+      };
+    case OUTSOURCING_ACTIONS.SET_CURRENT_EMPLOYEE_UPDATE:
+      return {
+       ...state,
+        currentEmployeeUpdate: {
+          ...action.payload
+        },
       };
     default:
       return state;

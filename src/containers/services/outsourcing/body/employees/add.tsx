@@ -81,6 +81,7 @@ export const OutsourcingEmployeeAddContainer: React.FC = () => {
       close={close}
       form={form}
       listCities={stateCommon.availableCities}
+      title="Добавление сотрудника"
     />
   );
 };

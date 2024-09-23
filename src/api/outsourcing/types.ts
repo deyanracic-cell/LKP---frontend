@@ -126,7 +126,8 @@ export interface IOutsourcingEmployeesTableRow {
     city: string
     cityGuid: string
     date: string
-    status: IValue
+    //status: IValue
+    status: string
     statusName: string
     reasonForRevision: string
 }
@@ -159,6 +160,11 @@ export interface IOutsourcingEmployeeAddRequest
     birthdate: string
     date: string
     cityGuid: string
+}
+
+export interface IOutsourcingEmployeeUpdateRequest
+    extends IOutsourcingEmployeeAddRequest {
+    employeeGuid: string
 }
 
 export interface IExcelUploadOutsourcingEmployeesRequest

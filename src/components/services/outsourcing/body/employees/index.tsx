@@ -1,8 +1,9 @@
-import { Button, Popconfirm, Row, Space, Table } from 'antd'
+import { Button, Popconfirm, Space, Table } from 'antd'
 import { IOutsourcingEmployeesComponentProps } from 'types'
 import { filterList, filterSearch, getColumnSearchProps } from 'modules/utils'
 import { IOutsourcingEmployeesTableRow } from 'api/outsourcing/types'
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons'
+import { OutsourcingEmployeeEditContainer } from 'containers/services/outsourcing/body/employees/edit'
 
 export const OutsourcingEmployeesComponent: React.FC<
     IOutsourcingEmployeesComponentProps
@@ -82,6 +83,17 @@ export const OutsourcingEmployeesComponent: React.FC<
                     b: IOutsourcingEmployeesTableRow
                 ) => a.date.localeCompare(b.date),
             },
+            // {
+            //     title: 'Статус СБ',
+            //     dataIndex: 'status',
+            //     align: 'left',
+            //     fixed: 'left',
+            //     sorter: (
+            //         a: IOutsourcingEmployeesTableRow,
+            //         b: IOutsourcingEmployeesTableRow
+            //     ) => a.employee.localeCompare(b.status.value),
+            //     ...getColumnSearchProps('status', 'статуса СБ'),
+            // },
             {
                 title: 'Статус СБ',
                 dataIndex: 'status',
@@ -90,7 +102,7 @@ export const OutsourcingEmployeesComponent: React.FC<
                 sorter: (
                     a: IOutsourcingEmployeesTableRow,
                     b: IOutsourcingEmployeesTableRow
-                ) => a.employee.localeCompare(b.status.value),
+                ) => a.employee.localeCompare(b.status),
                 ...getColumnSearchProps('status', 'статуса СБ'),
             },
             {
@@ -111,7 +123,7 @@ export const OutsourcingEmployeesComponent: React.FC<
                     return (
                         <Space size={'small'}>
                             
-                            {/* <Button
+                            <Button
                                 className={
                                     record.statusName === 'REVISION'
                                         ? 'green'
@@ -121,23 +133,23 @@ export const OutsourcingEmployeesComponent: React.FC<
                                 shape="circle"
                                 disabled={record.statusName !== 'REVISION'}
                                 onClick={() => {
-                                  props.editEmployee(record);
+                                    props.editEmployee(record);
                                 }}
-                            /> */}
+                            />
 
                             <Popconfirm
                                 title={`Деактивировать сотрудника ${record.employee}?`}
                                 okText="Да"
                                 cancelText="Отмена"
-                                onConfirm={() => {
-                                    props.deleteEmployee(record)
-                                }}
+                                onConfirm={() => props.deleteEmployee(record)}
+                                onPopupClick={(event) => event.stopPropagation()}
                             >
                                 <Button
                                     // size="small"
                                     className="red"
                                     icon={<DeleteOutlined rev={undefined} />}
                                     shape="circle"
+                                    onClick={(event) => event.stopPropagation()}
                                 />
                             </Popconfirm>
                         </Space>
@@ -148,22 +160,24 @@ export const OutsourcingEmployeesComponent: React.FC<
 
         return commonColumns
     }
-
     const columns = getColumns()
 
     return (
-        <Table
-            className="employees-table"
-            id="employees-table"
-            loading={props.loading}
-            //@ts-ignore
-            columns={columns}
-            dataSource={props.tableContent}
-            bordered
-            pagination={false}
-            size={'small'}
-            rowKey={'employeeGuid'}
-            sticky={true}
-        />
+        <>
+            <Table
+                className="employees-table"
+                id="employees-table"
+                loading={props.loading}
+                //@ts-ignore
+                columns={columns}
+                dataSource={props.tableContent}
+                bordered
+                pagination={false}
+                size={'small'}
+                rowKey={'employeeGuid'}
+                sticky={true}
+            />
+            <OutsourcingEmployeeEditContainer />
+        </>
     )
 }
