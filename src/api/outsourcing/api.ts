@@ -110,7 +110,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                         date: body.date,
                         guidUnreliable: body.guidUnreliable,
                         oldSurname: body.oldSurname,
-                        passwordDate: body.passwordDate,
+                        passportIssueDate: body.passportIssueDate,
                     },
                 }
             },
@@ -283,7 +283,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                         date: body.date,
                         guidUnreliable: body.guidUnreliable,
                         oldSurname: body.oldSurname,
-                        passwordDate: body.passwordDate,
+                        passportIssueDate: body.passportIssueDate,
                     },
                 }
             },

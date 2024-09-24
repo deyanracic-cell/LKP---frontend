@@ -64,11 +64,7 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                         <Input />
                     </Form.Item>
                     <Form.Item name="oldSurname" label="Старая фамилия">
-                        <Input
-                            placeholder={
-                                'Если фамилия менялась'
-                            }
-                        />
+                        <Input placeholder={'Если фамилия менялась'} />
                     </Form.Item>
 
                     <Form.Item
@@ -146,7 +142,7 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                         </Col>
                     </Row>
                     <Form.Item
-                        name="passwordDate"
+                        name="passportIssueDate"
                         label="Дата выдачи паспорта"
                         rules={[{ required: true, message: '' }]}
                     >

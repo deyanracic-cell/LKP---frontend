@@ -60,7 +60,7 @@ export const OutsourcingEmployeeAddContainer: React.FC = () => {
           date: formValues.date?.format(),
           guidUnreliable: uuidv4(),
           oldSurname: formValues.oldSurname,
-          passwordDate: formValues.passwordDate
+          passportIssueDate: formValues.passportIssueDate,
       }
       try {
         await employeeAddPerformFetch(requestData).unwrap();
