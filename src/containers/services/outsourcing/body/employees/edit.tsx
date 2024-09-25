@@ -38,7 +38,7 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
         oldSurname: currentEmployeeUpdate.oldSurname,
         passportIssueDate: dayjs(
             currentEmployeeUpdate.passportIssueDate,
-            'DD.MM.YYYY'
+            'YYYY.MM.DD'
         ),
     })
     
