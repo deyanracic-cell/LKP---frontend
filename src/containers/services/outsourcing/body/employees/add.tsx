@@ -8,7 +8,7 @@ import { IOutsourcingEmployeeAddRequest } from "api/outsourcing/types";
 import { outsourcingActions } from "redux/actions";
 import { OutsourcingEmployeeAddComponent } from "components/services/outsourcing/body/employees/add";
 import { openNotification } from "modules/common";
-import { uuidv4 } from "modules/undersupply";
+// import { uuidv4 } from "modules/undersupply";
 
 export const OutsourcingEmployeeAddContainer: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -58,7 +58,8 @@ export const OutsourcingEmployeeAddContainer: React.FC = () => {
           birthdate: formValues.birthdate,
           cityGuid: formValues.city,
           date: formValues.date?.format(),
-          guidUnreliable: uuidv4(),
+          // guidUnreliable: uuidv4(),
+          guidUnreliable: "",
       }
       try {
         await employeeAddPerformFetch(requestData).unwrap();
