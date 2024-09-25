@@ -4,43 +4,44 @@ import { OUTSOURCING_ACTIONS, OutsourcingActionsType } from "redux/actions";
 import dayjs from "dayjs";
 
 const initialState: IOutsourcingState = {
-  period: {
-    startDate: dayjs().startOf("month").format(DateFormat.toStringDDDot),
-    endDate: dayjs().endOf("month").format(DateFormat.toStringDDDot) 
-  } as IPeriodString,
-  loading: false,
-  reloadApplications: false,
-  reloadEmployees: false,
-  reloadPretensions: false,
-  viewAddEmployee: false,
-  viewEditEmployee: false,
-  viewAddPretension: false,
-  editPretensionId: "",
-  loadingPretension: false,
-  employeePhoto: '',
-  applicationEmpoyees: [],
-  currentEmployeeUpdate: {
-    address: "",
-    birthdate: "",
-    city: "",
-    cityGuid: "",
-    date: "",
-    employee: "",
-    employeeGuid: "",
-    fileData: "",
-    firstname: "",
-    inn: "",
-    passport: "",
-    passportNumber: "",
-    passportSeries: "",
-    patronymic: "",
-    phone: "",
-    reasonForRevision: "",
-    status: "",
-    statusName: "",
-    surname: ""
-  }
-};
+    period: {
+        startDate: dayjs().startOf('month').format(DateFormat.toStringDDDot),
+        endDate: dayjs().endOf('month').format(DateFormat.toStringDDDot),
+    } as IPeriodString,
+    loading: false,
+    reloadApplications: false,
+    reloadEmployees: false,
+    reloadPretensions: false,
+    viewAddEmployee: false,
+    viewEditEmployee: false,
+    viewAddPretension: false,
+    editPretensionId: '',
+    loadingPretension: false,
+    employeePhoto: '',
+    applicationEmpoyees: [],
+    currentEmployeeUpdate: {
+        address: '',
+        birthdate: '',
+        city: '',
+        cityGuid: '',
+        date: '',
+        employee: '',
+        employeeGuid: '',
+        fileData: '',
+        firstname: '',
+        inn: '',
+        passport: '',
+        passportNumber: '',
+        passportSeries: '',
+        patronymic: '',
+        phone: '',
+        reasonForRevision: '',
+        status: '',
+        statusName: '',
+        surname: '',
+        guidUnreliable: '',
+    },
+}
 
 export type InitialStateType = typeof initialState;
 

@@ -81,6 +81,7 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
                 birthdate: formValues.birthdate,
                 cityGuid: cityValues,
                 date: formValues.date,
+                guidUnreliable: currentEmployeeUpdate.guidUnreliable
             }
             try {
                 await employeeUpdatePerformFetch(requestData).unwrap() // запрос к api для обновления сотрудника

@@ -92,6 +92,8 @@ export const OutsourcingEmployeesContainer: React.FC = () => {
     ]
   );
 
+  console.log(dataApi?.data.tableContent)
+
   return (
     <OutsourcingEmployeesComponent
       tableContent={dataApi ? dataApi.data.tableContent : []}

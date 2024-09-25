@@ -130,6 +130,7 @@ export interface IOutsourcingEmployeesTableRow {
     status: string
     statusName: string
     reasonForRevision: string
+    guidUnreliable: string
 }
 
 export interface IOutsourcingEmployeesResponse extends ICommonResponse {
@@ -145,8 +146,7 @@ export interface IOutsourcingEmployeesRequest {
     stores: string
 }
 
-export interface IOutsourcingEmployeeAddRequest
-    extends IOutsourcingEmployeesRequest {
+export interface IOutsourcingEmployeeAddRequest extends IOutsourcingEmployeesRequest {
     inn: string
     name: string
     firstname: string
@@ -160,6 +160,7 @@ export interface IOutsourcingEmployeeAddRequest
     birthdate: string
     date: string
     cityGuid: string
+    guidUnreliable: string
 }
 
 export interface IOutsourcingEmployeeUpdateRequest
