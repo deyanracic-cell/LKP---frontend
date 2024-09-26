@@ -35,6 +35,11 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
         birthdate: dayjs(currentEmployeeUpdate.birthdate, 'DD.MM.YYYY'),
         city: currentEmployeeUpdate.city,
         date: dayjs(currentEmployeeUpdate.date, 'DD.MM.YYYY'),
+        oldSurname: currentEmployeeUpdate.oldSurname,
+        passportIssueDate: dayjs(
+            currentEmployeeUpdate.passportIssueDate,
+            'YYYY.MM.DD'
+        ),
     })
     
       const close = useCallback(() => {
@@ -81,7 +86,9 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
                 birthdate: formValues.birthdate,
                 cityGuid: cityValues,
                 date: formValues.date,
-                guidUnreliable: currentEmployeeUpdate.guidUnreliable
+                guidUnreliable: currentEmployeeUpdate.guidUnreliable,
+                oldSurname: formValues.oldSurname,
+                passportIssueDate: formValues.passportIssueDate,
             }
             try {
                 await employeeUpdatePerformFetch(requestData).unwrap() // запрос к api для обновления сотрудника
