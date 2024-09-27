@@ -133,6 +133,7 @@ export interface IOutsourcingEmployeesTableRow {
     guidUnreliable: string
     oldSurname: string
     passportIssueDate: string
+    checkID: string
 }
 
 export interface IOutsourcingEmployeesResponse extends ICommonResponse {
@@ -170,6 +171,7 @@ export interface IOutsourcingEmployeeAddRequest extends IOutsourcingEmployeesReq
 export interface IOutsourcingEmployeeUpdateRequest
     extends IOutsourcingEmployeeAddRequest {
     employeeGuid: string
+    checkID: string
 }
 
 export interface IExcelUploadOutsourcingEmployeesRequest

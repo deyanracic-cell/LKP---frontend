@@ -89,6 +89,7 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
                 guidUnreliable: currentEmployeeUpdate.guidUnreliable,
                 oldSurname: formValues.oldSurname,
                 passportIssueDate: formValues.passportIssueDate,
+                checkID: currentEmployeeUpdate.checkID,
             }
             try {
                 await employeeUpdatePerformFetch(requestData).unwrap() // запрос к api для обновления сотрудника

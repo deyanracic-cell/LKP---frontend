@@ -42,6 +42,7 @@ const initialState: IOutsourcingState = {
         guidUnreliable: '',
         oldSurname: '',
         passportIssueDate: '',
+        checkID: ''
     },
 }
 
