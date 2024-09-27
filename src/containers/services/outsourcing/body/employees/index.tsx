@@ -91,7 +91,6 @@ export const OutsourcingEmployeesContainer: React.FC = () => {
       employeeDeletePerformFetch,
     ]
   );
-
   return (
     <OutsourcingEmployeesComponent
       tableContent={dataApi ? dataApi.data.tableContent : []}
