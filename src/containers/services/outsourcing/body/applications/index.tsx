@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Col, Popover, Row } from 'antd'
+import { Col, Popover, Row, Spin } from 'antd'
 import {
     applicationEmpoyeeInfo,
     DateFormat,
@@ -19,6 +19,7 @@ import { outsourcingActions } from 'redux/actions'
 import dayjs from 'dayjs'
 import { OutsourcingApplicationRowAddContainer } from './add/row'
 import { OutsourcingApplicationDayAddContainer } from './add/day'
+import { EmployeeEmploymentCell } from './cell/employeeCount'
 
 export const OutsourcingApplicationsContainer: React.FC<
     IOutsourcingApplicationsContainerProps
@@ -97,15 +98,12 @@ export const OutsourcingApplicationsContainer: React.FC<
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [stateOutsourcing.reloadApplications])
 
-    const getPopover = (
-        row: IOutsourcingApplications,
-    ) => {
+    const getPopover = (row: IOutsourcingApplications) => {
         const filterData = stateOutsourcing.applicationEmpoyees?.filter(
             (r) => row.countFact > 0 && r.date === row.date
         )
-        const res  = [...new Set(filterData.map(r => r.employee))]
+        const res = [...new Set(filterData.map((r) => r.employee))]
 
-        
         return res.map((employee) => {
             return employee ? <div>{employee}</div> : <></>
         })
@@ -113,7 +111,9 @@ export const OutsourcingApplicationsContainer: React.FC<
 
     const getColumnsAdd = () => {
         const columns: any = []
-        const daillyTotals: { [key: string] : {countFact: number, countPlan: number}} = {}
+        const daillyTotals: {
+            [key: string]: { countFact: number; countPlan: number }
+        } = {}
 
         let day1 = dayjs(
             stateOutsourcing.period.startDate,
@@ -125,20 +125,23 @@ export const OutsourcingApplicationsContainer: React.FC<
         ).clone()
 
         stateOutsourcing.applicationEmpoyees.forEach((application) => {
-            if(!daillyTotals[application.date]) {
+            if (!daillyTotals[application.date]) {
                 daillyTotals[application.date] = { countFact: 0, countPlan: 0 }
             }
-            if(application.employee.length > 0) {
-                daillyTotals[application.date].countFact ++;
-                daillyTotals[application.date].countPlan ++;
+            if (application.employee.length > 0) {
+                daillyTotals[application.date].countFact++
+                daillyTotals[application.date].countPlan++
             }
-            daillyTotals[application.date].countPlan++;
+            daillyTotals[application.date].countPlan++
         })
 
         while (day1 <= day2) {
-            const dateKey = day1.format('YYYY-MM-DD');
-            const dayTotals = daillyTotals[dateKey] || {countFact: 0, countPlan: 0}
-            
+            const dateKey = day1.format('YYYY-MM-DD')
+            const dayTotals = daillyTotals[dateKey] || {
+                countFact: 0,
+                countPlan: 0,
+            }
+
             columns.push({
                 title: day1.format('DD.MM'),
                 className: 'head-dt',
@@ -159,46 +162,17 @@ export const OutsourcingApplicationsContainer: React.FC<
                                     row: IOutsourcingApplications,
                                     record: IOutsourcingApplicationsTableRow
                                 ) => {
-                                    if (row) {
+                                    if (row) {                                                               
                                         return (
-                                            <Row
-                                                onClick={() =>
-                                                    clickApplicationAddDay(
-                                                        record,
-                                                        row
-                                                    )
+                                            <EmployeeEmploymentCell
+                                                record={record}
+                                                row={row}
+                                                getPopover={getPopover}
+                                                visibleAddDay={visibleAddDay}
+                                                clickApplicationAddDay={
+                                                    clickApplicationAddDay
                                                 }
-                                                gutter={[0, 0]}
-                                                justify={'center'}
-                                                className={
-                                                    row.countFact > 0
-                                                        ? 'outsourcing-td outsourcing-satisfied'
-                                                        : 'outsourcing-td outsourcing-not-satisfied'
-                                                }
-                                            >
-                                                <Popover
-                                                    content={getPopover(row)}
-                                                    title={
-                                                        'Назначен сотрудник:'
-                                                    }
-                                                >
-                                                    <Col span={24}>
-                                                        {row.countFact}/
-                                                        {row.countPlan}
-                                                    </Col>
-                                                    <Col span={24}>
-                                                        {dayjs(
-                                                            row.timeStart,
-                                                            'HH:mm:ss'
-                                                        ).format('HH')}
-                                                        -
-                                                        {dayjs(
-                                                            row.timeEnd,
-                                                            'HH:mm:ss'
-                                                        ).format('HH')}
-                                                    </Col>
-                                                </Popover>
-                                            </Row>
+                                            />
                                         )
                                     }
                                 },
@@ -238,7 +212,7 @@ export const OutsourcingApplicationsContainer: React.FC<
         setAddDayRecord({ record: record, data: data })
         setVisibleAddDay(true)
     }
-    
+
     return (
         <>
             <OutsourcingApplicationsComponent

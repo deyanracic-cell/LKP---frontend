@@ -88,7 +88,7 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
             refetchOnMountOrArgChange: true,
         }
     )
-
+    
     const [tableEmployees, setTableEmployees] = useState(
         [] as IOutsourcingAddDayEmployeeTableRow[]
     )
