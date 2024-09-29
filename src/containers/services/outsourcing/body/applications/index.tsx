@@ -131,9 +131,12 @@ export const OutsourcingApplicationsContainer: React.FC<
             if (application.employee.length > 0) {
                 daillyTotals[application.date].countFact++
                 daillyTotals[application.date].countPlan++
+            } else {
+                daillyTotals[application.date].countPlan++
             }
-            daillyTotals[application.date].countPlan++
+            
         })
+        console.log('daillyTotals', daillyTotals)
 
         while (day1 <= day2) {
             const dateKey = day1.format('YYYY-MM-DD')
