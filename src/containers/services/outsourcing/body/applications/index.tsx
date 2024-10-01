@@ -214,7 +214,6 @@ export const OutsourcingApplicationsContainer: React.FC<
         setAddDayRecord({ record: record, data: data })
         setVisibleAddDay(true)
     }
-
     return (
         <>
             <OutsourcingApplicationsComponent
