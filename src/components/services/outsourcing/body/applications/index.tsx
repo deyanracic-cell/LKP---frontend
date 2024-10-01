@@ -11,23 +11,24 @@ export const OutsourcingApplicationsComponent: React.FC<
   IOutsourcingApplicationsComponentProps
 > = (props) => {
     const stateCommon = useSelector((state: IRootState) => state.common)
-    // захоркоженный поиск адреса магазина, работает только с таким форматом "Самбери 01 (ул.Шкотова, 15А, г. Хабаровск)", иначе не будет работать
+    // захоркоженный поиск адреса магазина, работает с таким форматом "Самбери 01 (ул.Шкотова, 15А, г. Хабаровск)"
     const getAddressShop = useCallback(
         (stateCommon: ICommon, shop: string) => {
             let addressName = ''
+            const regex = /\(([^)]+)\)$/ // ищем последнюю группу в круглых скобках
             stateCommon.availableStores.forEach((store) => {
-                if (store.value.includes(shop)) {
-                    let tempArr = store.value.split('(')
-                    addressName = tempArr[1]
-                        .slice(0, tempArr[1].length - 1)
-                        .trim()
+                if (store.value.trim().startsWith(shop.trim())) {
+                    const match = store.value.match(regex)
+                    if (match && match[1]) {
+                        addressName = match[1].trim()
+                    }
                 }
             })
             return addressName
         },
         [props.filterListShop, stateCommon]
     )
-
+    
     function getColumns() {
         const commonColumns = [
             //т.к. у ячеек с датой строго задана ширина, то для фиксированных столбцов тоже нужно задать, иначе при изменении столбцов, будет каша
