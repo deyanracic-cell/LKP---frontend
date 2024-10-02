@@ -27,18 +27,20 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
     const getHours = (
         tableEmployees: IOutsourcingAddDayEmployeeTableRow[],
         fact: boolean
-    ) => {
+    ): any => {
         return tableEmployees.reduce(
             (count, v) =>
                 ((v.employeeGuid || !fact) && v.timeEnd && v.timeStart
                     ? dayjs(v.timeEnd, 'HH:mm') > dayjs(v.timeStart, 'HH:mm')
                         ? dayjs(v.timeEnd, 'HH:mm').diff(
                               dayjs(v.timeStart, 'HH:mm'),
-                              'hours'
+                              'hours',
+                              true
                           )
                         : dayjs('24:00:00', 'HH:mm').diff(
                               dayjs(v.timeStart, 'HH:mm'),
-                              'hours'
+                              'hours',
+                              true
                           ) + dayjs(v.timeEnd, 'HH:mm').hour()
                     : 0) + count,
             0

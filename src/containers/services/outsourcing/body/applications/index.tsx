@@ -136,7 +136,6 @@ export const OutsourcingApplicationsContainer: React.FC<
             }
             
         })
-        console.log('daillyTotals', daillyTotals)
 
         while (day1 <= day2) {
             const dateKey = day1.format('YYYY-MM-DD')
