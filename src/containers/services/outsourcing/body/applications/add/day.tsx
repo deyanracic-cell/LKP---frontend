@@ -27,36 +27,53 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
     const getHours = (
         tableEmployees: IOutsourcingAddDayEmployeeTableRow[],
         fact: boolean
-    ): any => {
-        return tableEmployees.reduce(
-            (count, v) =>
-                ((v.employeeGuid || !fact) && v.timeEnd && v.timeStart
-                    ? dayjs(v.timeEnd, 'HH:mm') > dayjs(v.timeStart, 'HH:mm')
-                        ? dayjs(v.timeEnd, 'HH:mm').diff(
-                              dayjs(v.timeStart, 'HH:mm'),
-                              'hours',
-                              true
-                          )
-                        : dayjs('24:00:00', 'HH:mm').diff(
-                              dayjs(v.timeStart, 'HH:mm'),
-                              'hours',
-                              true
-                          ) + dayjs(v.timeEnd, 'HH:mm').hour()
-                    : 0) + count,
-            0
-        )
+    ): number => {
+        return tableEmployees.reduce((totalMinutes, employee) => {
+            if (
+                (employee.employeeGuid || !fact) &&
+                employee.timeEnd &&
+                employee.timeStart
+            ) {
+                const startTime = dayjs(employee.timeStart, 'HH:mm')
+                const endTime = dayjs(employee.timeEnd, 'HH:mm')
+
+                let diffMinutes
+                if (endTime.isAfter(startTime)) {
+                    diffMinutes = endTime.diff(startTime, 'minutes')
+                } else {
+                    const midnight = dayjs('24:00', 'HH:mm')
+                    diffMinutes =
+                        midnight.diff(startTime, 'minutes') +
+                        endTime.diff(dayjs('00:00', 'HH:mm'), 'minutes')
+                }
+                totalMinutes += diffMinutes
+            }
+            return totalMinutes
+        }, 0)
+    }
+
+    const formatHoursAndMinutes = (totalMinutes: number): string => {
+        let hours = Math.floor(totalMinutes / 60) 
+        let minutes = totalMinutes % 60
+
+        while(minutes >= 60) {
+            hours += 1
+            minutes = minutes - 60;
+        }
+
+        return `${hours} ч. ${minutes < 10 ? '0' : ''}${minutes} мин.`
     }
 
     const getHoursPlan = (
         tableEmployees: IOutsourcingAddDayEmployeeTableRow[]
     ) => {
-        return getHours(tableEmployees, false)
+        return formatHoursAndMinutes(getHours(tableEmployees, false))
     }
 
     const getHoursFact = (
         tableEmployees: IOutsourcingAddDayEmployeeTableRow[]
     ) => {
-        return getHours(tableEmployees, true)
+        return formatHoursAndMinutes(getHours(tableEmployees, true))
     }
 
     const {
@@ -90,7 +107,7 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
             refetchOnMountOrArgChange: true,
         }
     )
-    
+
     const [tableEmployees, setTableEmployees] = useState(
         [] as IOutsourcingAddDayEmployeeTableRow[]
     )
