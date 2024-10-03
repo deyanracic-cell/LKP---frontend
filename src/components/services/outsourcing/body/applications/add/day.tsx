@@ -239,10 +239,10 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                     <Form.Item label="Заказано/Запланировано(ч)">
                         <Space.Compact>
                             <Form.Item name="hoursPlan" noStyle>
-                                <Input style={{ width: 50 }} readOnly />
+                                <Input style={{ width: 120 }} readOnly />
                             </Form.Item>
                             <Form.Item name="hoursFact" noStyle>
-                                <Input style={{ width: 50 }} readOnly />
+                                <Input style={{ width: 120 }} readOnly />
                             </Form.Item>
                         </Space.Compact>
                     </Form.Item>
