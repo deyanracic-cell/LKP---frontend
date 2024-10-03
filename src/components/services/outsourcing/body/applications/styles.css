@@ -31,9 +31,19 @@
 }
 
 .outsourcing-table .min-width{    
+    position: relative;
     min-width: 130px;
 }
-
+.outsourcing-table .shop-table__position{
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+.outsourcing-table .shop-table__text{
+    padding: 0 8px;
+}
 .outsourcing-table .ant-table-empty table {
     /* решение, чтобы в пустых таблицах столбцы не собирались в кучу, работает с фиксированными заголовками только */
     /* width: max-content; */

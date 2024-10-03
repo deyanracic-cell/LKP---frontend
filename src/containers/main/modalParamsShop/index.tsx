@@ -23,7 +23,6 @@ interface Props {
 export const ModalParamsShopsContainer: React.FC<Props> = (props) => {
   const dispatch = useAppDispatch();
   const stateCommon = useSelector((state: IRootState) => state.common);
-
   const [newStartDate, setNewStartDate] = useState(props.period.startDate);
   const [newEndDate, setNewEndDate] = useState(props.period.endDate);
   const [newChkStores, setCheckStoresValue] = useState([""]);
