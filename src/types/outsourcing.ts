@@ -76,6 +76,7 @@ export interface IOutsourcingApplicationsComponentProps {
     filterListDirection: string[]
     filterListShop: string[]
     clickApplicationAddRow: (record: IOutsourcingApplicationsTableRow) => void
+    getAddressShop: (shop: string) => string;
 }
 
 export interface IOutsourcingEmployeesComponentProps {
