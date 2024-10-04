@@ -65,7 +65,8 @@ export const SheetCompletedTemplate: React.FC<
                         {columns.map((elem: JSX.Element) => {
                             return elem
                         })}
-                        <th>Итого</th>
+                        <th>Итого за день</th>
+                        <th>Итого за ночь</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -77,35 +78,55 @@ export const SheetCompletedTemplate: React.FC<
                                     <td>{r.direction}</td>
                                     <td>{r.employeeName}</td>
                                     <td>{r.typeWorkName}</td>
-                                    <td className="td_center">{r.unit}</td>
+                                    <td className="td_center">
+                                        {r.unit}
+                                    </td>
                                     {columns.map((day, i) => {
                                         const d = r.days.find(
                                             (v) => v.day === i + 1
                                         )
                                         return d ? (
-                                            <td className="td_center">
+                                            <td className="td_center  td_minwidth">
                                                 {d?.day.toString()}/
                                                 {d?.night.toString()}
                                             </td>
                                         ) : (
-                                            <td></td>
+                                            <td className="td_minwidth"></td>
                                         )
                                     })}
+                                    <td className="td_center">{r.totalDay}</td>
                                     <td className="td_center">
-                                        {r.totalDay}/{r.totalNight}
+                                        {r.totalNight}
                                     </td>
                                 </tr>
                             )
                         }
                     )}
+                    <tr>
+                        <td className="td_center" colSpan={columns.length + 5}>
+                            Итого
+                        </td>
+                        <td className="td_center">
+                            {props.data.rows.reduce(
+                                (
+                                    sum: number,
+                                    row: IOutsourcingSheetCompletedReportRow
+                                ) => sum + row.totalDay,
+                                0
+                            )}
+                        </td>
+                        <td className="td_center">
+                            {props.data.rows.reduce(
+                                (
+                                    sum: number,
+                                    row: IOutsourcingSheetCompletedReportRow
+                                ) => sum + row.totalNight,
+                                0
+                            )}
+                        </td>
+                    </tr>
                 </tbody>
             </table>
-            <div className="print-title print-right">
-                <span>
-                    ИТОГО: {props.data.reportHeader.hourDay.toString()} /{' '}
-                    {props.data.reportHeader.hourNight.toString()}
-                </span>
-            </div>
             <p style={{ marginBottom: '25px' }} />
             <span className="print-title wrapper space-around">
                 <span>утверждаю Исполнитель:</span>
