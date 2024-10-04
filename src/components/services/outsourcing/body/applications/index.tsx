@@ -1,34 +1,13 @@
 import "./styles.css";
 import { Button, Table, Tooltip } from "antd";
-import { ICommon, IOutsourcingApplicationsComponentProps } from "types";
+import { IOutsourcingApplicationsComponentProps } from "types";
 import { filterList, filterSearch } from "modules/utils";
 import { IOutsourcingApplicationsTableRow } from "api/outsourcing/types";
-import { useSelector } from "react-redux";
-import { IRootState } from "redux/reducers/state";
-import { useCallback } from "react";
 
 export const OutsourcingApplicationsComponent: React.FC<
   IOutsourcingApplicationsComponentProps
 > = (props) => {
-    const stateCommon = useSelector((state: IRootState) => state.common)
-    // захоркоженный поиск адреса магазина, работает с таким форматом "Самбери 01 (ул.Шкотова, 15А, г. Хабаровск)"
-    const getAddressShop = useCallback(
-        (stateCommon: ICommon, shop: string) => {
-            let addressName = ''
-            const regex = /\(([^)]+)\)$/ // ищем последнюю группу в круглых скобках
-            stateCommon.availableStores.forEach((store) => {
-                if (store.value.trim().startsWith(shop.trim())) {
-                    const match = store.value.match(regex)
-                    if (match && match[1]) {
-                        addressName = match[1].trim()
-                    }
-                }
-            })
-            return addressName
-        },
-        [props.filterListShop, stateCommon]
-    )
-    
+
     function getColumns() {
         const commonColumns = [
             //т.к. у ячеек с датой строго задана ширина, то для фиксированных столбцов тоже нужно задать, иначе при изменении столбцов, будет каша
@@ -55,11 +34,11 @@ export const OutsourcingApplicationsComponent: React.FC<
                     shop: string,
                     record: IOutsourcingApplicationsTableRow
                 ) => {
-                    const addressName = getAddressShop(stateCommon, shop)
+                    const addressName = props.getAddressShop(shop)
                     return (
                         <div
                             className="shop-table__position"
-                            title={addressName}
+                            title={addressName || ''}
                         >
                             <p className="shop-table__text">{shop}</p>
                         </div>
