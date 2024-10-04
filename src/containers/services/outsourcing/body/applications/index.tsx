@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Col, Popover, Row, Spin } from 'antd'
 import {
     applicationEmpoyeeInfo,
@@ -214,6 +214,24 @@ export const OutsourcingApplicationsContainer: React.FC<
         setAddDayRecord({ record: record, data: data })
         setVisibleAddDay(true)
     }
+
+    // захоркоженный поиск адреса магазина, работает с таким форматом "Самбери 01 (ул.Шкотова, 15А, г. Хабаровск)"
+    const getAddressShop = useCallback(
+        (shop: string) => {
+            let addressName = ''
+            const regex = /\(([^)]+)\)$/ // ищем последнюю группу в круглых скобках
+            stateCommon.availableStores.forEach((store) => {
+                if (store.value.trim().startsWith(shop.trim())) {
+                    const match = store.value.match(regex)
+                    if (match && match[1]) {
+                        addressName = match[1].trim()
+                    }
+                }
+            })
+            return addressName
+        },
+        [dataApi?.data.shop, stateCommon]
+    )
     return (
         <>
             <OutsourcingApplicationsComponent
@@ -224,6 +242,7 @@ export const OutsourcingApplicationsContainer: React.FC<
                 filterListTypeWork={dataApi ? dataApi.data.typeWork : []}
                 filterListShop={dataApi ? dataApi.data.shop : []}
                 clickApplicationAddRow={clickApplicationAddRow}
+                getAddressShop={getAddressShop}
             />
             <OutsourcingApplicationRowAddContainer
                 visible={visibleAddRow}
