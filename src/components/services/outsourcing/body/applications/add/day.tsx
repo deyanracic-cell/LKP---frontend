@@ -132,24 +132,23 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                         <Form.Item
                             noStyle
                             name={['employee', record.key]}
-                            initialValue={employeeGuid}
-                            rules={[{ required: true, message: '' }]}
+                            // rules={[{ required: true, message: '' }]}
                         >
                             <Select
                                 showSearch
                                 placeholder="Выберите сотрудника"
                                 optionFilterProp="children"
-                                allowClear={false}
-                                // value={employeeGuid}
-                                onChange={(employeeGuid: string) =>
+                                allowClear={true}
+                                onChange={(employeeGuid: string) => {
+                                    const emp = employeeGuid ? employeeGuid : ''
                                     props.changeTableEmployee(
                                         index,
-                                        employeeGuid,
+                                        emp,
                                         record.timeStart,
                                         record.timeEnd,
                                         record.guidStringTask
                                     )
-                                }
+                                }}
                                 filterOption={(input, option) =>
                                     (option?.label ?? '')
                                         .toLowerCase()
