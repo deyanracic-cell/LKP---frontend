@@ -88,6 +88,11 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
         { skip: !props.visible && !props.addDayRecord.record }
     )
 
+    const filteredListEmployees =
+        listSelectEmployees?.data?.tableContent.filter(
+            (employee) => employee.statusName === 'VERIFICATION_PASSED'
+        ) || []
+
     const {
         data: dataApplicationEmployees,
         isFetching: loadingApplicationEmployees,
@@ -328,11 +333,12 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
                 applyParameters={applyParameters}
                 close={close}
                 form={form}
-                listEmployees={
-                    listSelectEmployees
-                        ? listSelectEmployees.data.tableContent
-                        : []
-                }
+                // listEmployees={
+                //     listSelectEmployees
+                //         ? listSelectEmployees.data.tableContent
+                //         : []
+                // }
+                listEmployees={listSelectEmployees ? filteredListEmployees : []}
                 addDayRecord={props.addDayRecord}
                 tableEmployees={tableEmployees}
                 changeTableEmployee={changeTableEmployee}

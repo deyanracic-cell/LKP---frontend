@@ -32,6 +32,11 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
     { skip: !props.visible && !props.addRowRecord }
   );
 
+    const filteredListEmployees =
+        dataEmployees?.data?.tableContent.filter(
+            (employee) => employee.statusName === 'VERIFICATION_PASSED'
+        ) || []
+
   const [applicationRowAddPerformFetch, { isLoading: loading }] =
     outsourcingApi.endpoints.addOtsourcingApplicationRow.useMutation();
 
@@ -107,15 +112,16 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
   ]);
 
   return (
-    <OutsourcingApplicationRowAddComponent
-      visible={props.visible}
-      loading={loadingEmployees || loading}
-      applyParameters={applyParameters}
-      close={close}
-      form={form}
-      listEmployees={dataEmployees ? dataEmployees.data.tableContent : []}
-      addRowRecord={props.addRowRecord}
-      stateOutsourcing={stateOutsourcing}
-    />
-  );
+      <OutsourcingApplicationRowAddComponent
+          visible={props.visible}
+          loading={loadingEmployees || loading}
+          applyParameters={applyParameters}
+          close={close}
+          form={form}
+          //   listEmployees={dataEmployees ? dataEmployees.data.tableContent : []}
+          listEmployees={dataEmployees ? filteredListEmployees : []}
+          addRowRecord={props.addRowRecord}
+          stateOutsourcing={stateOutsourcing}
+      />
+  )
 };
