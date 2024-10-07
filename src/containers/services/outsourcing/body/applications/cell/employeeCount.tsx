@@ -23,6 +23,7 @@ export const EmployeeEmploymentCell = ({
     getPopover,
     clickApplicationAddDay,
 }: EmployeeEmploymentCellProps) => {
+    // console.log(data)
     const currentSupplier = useSelector(
         (state: IRootState) => state.user.currentSupplier
     )
@@ -55,11 +56,15 @@ export const EmployeeEmploymentCell = ({
                 onClick={() => clickApplicationAddDay(record, data)}
                 gutter={[0, 0]}
                 justify={'center'}
-                className={
+                className={`outsourcing-td ${
                     countPlan === countFact
-                        ? 'outsourcing-td outsourcing-satisfied'
-                        : 'outsourcing-td outsourcing-not-satisfied'
-                }
+                        ? 'outsourcing-satisfied'
+                        : 'outsourcing-not-satisfied'
+                } ${
+                    countFact > 0 && data.changePlan
+                        ? 'outsourcing-change-plan'
+                        : ''
+                }`}
             >
                 <Popover
                     content={getPopover(data)}
@@ -77,4 +82,3 @@ export const EmployeeEmploymentCell = ({
         </Spin>
     )
 }
-

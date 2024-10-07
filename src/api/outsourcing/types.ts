@@ -97,6 +97,7 @@ export interface IOutsourcingApplications {
     guidEmployee: string
     employee: string
     gender: string
+    changePlan: boolean
 }
 
 export interface IOutsourcingApplicationsTableContentApi {
