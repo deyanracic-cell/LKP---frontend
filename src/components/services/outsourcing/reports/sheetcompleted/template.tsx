@@ -20,6 +20,18 @@ export const SheetCompletedTemplate: React.FC<
         return columns
     }, [props.dateFrom, props.dateTo])
 
+    const totalDays = props.data.rows.reduce(
+        (sum: number, row: IOutsourcingSheetCompletedReportRow) =>
+            sum + row.totalDay,
+        0
+    )
+
+    const totalNights = props.data.rows.reduce(
+        (sum: number, row: IOutsourcingSheetCompletedReportRow) =>
+            sum + row.totalNight,
+        0
+    )
+
     return (
         <div className="print-tamplate ">
             <h2>Лист учёта оказанных услуг</h2>
@@ -78,9 +90,7 @@ export const SheetCompletedTemplate: React.FC<
                                     <td>{r.direction}</td>
                                     <td>{r.employeeName}</td>
                                     <td>{r.typeWorkName}</td>
-                                    <td className="td_center">
-                                        {r.unit}
-                                    </td>
+                                    <td className="td_center">{r.unit}</td>
                                     {columns.map((day, i) => {
                                         const d = r.days.find(
                                             (v) => v.day === i + 1
@@ -103,27 +113,15 @@ export const SheetCompletedTemplate: React.FC<
                         }
                     )}
                     <tr>
-                        <td className="td_center" colSpan={columns.length + 5}>
+                        <td className="td_center" colSpan={columns.length}>
                             Итого
                         </td>
-                        <td className="td_center">
-                            {props.data.rows.reduce(
-                                (
-                                    sum: number,
-                                    row: IOutsourcingSheetCompletedReportRow
-                                ) => sum + row.totalDay,
-                                0
-                            )}
+                        <td className="td_center" colSpan={5}>
+                            Общее:
+                            {totalDays + totalNights}
                         </td>
-                        <td className="td_center">
-                            {props.data.rows.reduce(
-                                (
-                                    sum: number,
-                                    row: IOutsourcingSheetCompletedReportRow
-                                ) => sum + row.totalNight,
-                                0
-                            )}
-                        </td>
+                        <td className="td_center">{totalDays}</td>
+                        <td className="td_center">{totalNights}</td>
                     </tr>
                 </tbody>
             </table>
