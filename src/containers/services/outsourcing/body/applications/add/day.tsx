@@ -238,7 +238,7 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
                 guidTask: props.addDayRecord.data.guidTask,
                 date: formValues.period.date.format(),
                 // date: dayjs(props.addDayRecord.data.date,DateFormat.toStringDDDot).format(),
-                employees: tableEmployees,
+                employees: tableEmployees.filter(employee => employee.employeeGuid !== ''),
             }
             try {
                 const res = await applicationDayAddPerformFetch(
