@@ -1,13 +1,14 @@
-import "./styles.css";
-import { Button, Table, Tooltip } from "antd";
-import { IOutsourcingApplicationsComponentProps } from "types";
-import { filterList, filterSearch } from "modules/utils";
-import { IOutsourcingApplicationsTableRow } from "api/outsourcing/types";
+import './styles.css'
+import { Button, Table } from 'antd'
+import { IOutsourcingApplicationsComponentProps } from 'types'
+import { filterList, filterSearch } from 'modules/utils'
+import { IOutsourcingApplicationsTableRow } from 'api/outsourcing/types'
+import { useEffect, useState } from 'react'
 
 export const OutsourcingApplicationsComponent: React.FC<
-  IOutsourcingApplicationsComponentProps
+    IOutsourcingApplicationsComponentProps
 > = (props) => {
-
+    const [dataSource, setDataSource] = useState<any[]>([])
     function getColumns() {
         const commonColumns = [
             //т.к. у ячеек с датой строго задана ширина, то для фиксированных столбцов тоже нужно задать, иначе при изменении столбцов, будет каша
@@ -126,18 +127,18 @@ export const OutsourcingApplicationsComponent: React.FC<
             },
             ...props.columnsAdd,
         ]
-
         return commonColumns
     }
-
-    const columns = getColumns()
-
+    // const columns = getColumns()
+    useEffect(() => {
+        setDataSource(getColumns())
+    }, [props.tableContent])
     return (
         <Table
             className="outsourcing-table"
             id="outsourcing-table"
             loading={props.loading}
-            columns={columns}
+            columns={dataSource}
             dataSource={props.tableContent}
             bordered
             pagination={false}
@@ -150,4 +151,4 @@ export const OutsourcingApplicationsComponent: React.FC<
             sticky={true}
         />
     )
-};
+}
