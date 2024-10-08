@@ -162,9 +162,26 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
             if (dataApplicationEmployees.data.length) {
                 setTableEmployees(dataApplicationEmployees.data)
                 form.setFieldsValue({
-                    employee: dataApplicationEmployees.data.map((e) => {
-                        return e.employeeGuid !== '' ? e.employeeGuid : undefined 
-                    }),
+                    // если ранее был назначен неблагонадежный сотрудник, вычисляем его и рисуем его имя
+                    employee: dataApplicationEmployees.data.map(
+                        (employeeData) => {
+                            const isEmployeePresent =
+                                filteredListEmployees.some(
+                                    (emp) =>
+                                        emp.employeeGuid ===
+                                        employeeData.employeeGuid
+                                )
+                            if (isEmployeePresent) {
+                                return employeeData.employeeGuid || undefined
+                            } else {
+                                return listSelectEmployees?.data.tableContent.find(
+                                    (emp) =>
+                                        emp.employeeGuid ===
+                                        employeeData.employeeGuid
+                                )?.employee
+                            }
+                        }
+                    ),
                 })
             } else {
                 setTableEmployees([
@@ -178,7 +195,7 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
             }
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [dataApplicationEmployees, props.visible])
+    }, [dataApplicationEmployees, props.visible, listSelectEmployees])
 
     const close = useCallback(() => {
         form.resetFields()
