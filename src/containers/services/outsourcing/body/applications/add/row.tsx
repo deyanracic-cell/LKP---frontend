@@ -1,9 +1,9 @@
-import { useCallback } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Form } from "antd";
 import { useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
 import { outsourcingApi } from "api/outsourcing/api";
-import { IOutsourcingApplicationAddRowRequest } from "api/outsourcing/types";
+import { IOutsourcingApplicationAddRowRequest, IOutsourcingEmployeesTableRow } from "api/outsourcing/types";
 import { openNotification } from "modules/common";
 import { DateFormat, IOutsourcingApplicationRowAddContainerProps } from "types";
 import { OutsourcingApplicationRowAddComponent } from "components/services/outsourcing/body/applications/add/row";
@@ -19,6 +19,7 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
   const currentSupplier = useSelector(
     (state: IRootState) => state.user.currentSupplier
   );
+  const [filteredListEmployees, setFilteredListEmployees] = useState<IOutsourcingEmployeesTableRow[]>([])
 
   const {
     data: dataEmployees,
@@ -32,10 +33,17 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
     { skip: !props.visible && !props.addRowRecord }
   );
 
-    const filteredListEmployees =
-        dataEmployees?.data?.tableContent.filter(
-            (employee) => employee.statusName === 'VERIFICATION_PASSED'
-        ) || []
+  const filteredEmployees = useMemo(() => {
+      return (
+          dataEmployees?.data?.tableContent.filter(
+              (employee) => employee.statusName === 'VERIFICATION_PASSED'
+          ) || []
+      )
+  }, [dataEmployees])
+
+  useEffect(() => {
+      setFilteredListEmployees(filteredEmployees)
+  }, [filteredEmployees])
 
   const [applicationRowAddPerformFetch, { isLoading: loading }] =
     outsourcingApi.endpoints.addOtsourcingApplicationRow.useMutation();
