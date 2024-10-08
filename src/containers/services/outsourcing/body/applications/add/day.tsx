@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Form } from 'antd'
 import { useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
@@ -6,6 +6,7 @@ import { outsourcingApi } from 'api/outsourcing/api'
 import {
     IOutsourcingAddDayEmployeeTableRow,
     IOutsourcingApplicationAddDayRequest,
+    IOutsourcingEmployeesTableRow,
 } from 'api/outsourcing/types'
 import { openNotification } from 'modules/common'
 import { DateFormat, IOutsourcingApplicationDayAddContainerProps } from 'types'
@@ -23,7 +24,7 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
     const currentSupplier = useSelector(
         (state: IRootState) => state.user.currentSupplier
     )
-
+    const [filteredListEmployees, setFilteredListEmployees] = useState<IOutsourcingEmployeesTableRow[]>([])
     const getHours = (
         tableEmployees: IOutsourcingAddDayEmployeeTableRow[],
         fact: boolean
@@ -88,10 +89,17 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
         { skip: !props.visible && !props.addDayRecord.record }
     )
 
-    const filteredListEmployees =
-        listSelectEmployees?.data?.tableContent.filter(
-            (employee) => employee.statusName === 'VERIFICATION_PASSED'
-        ) || []
+ const filteredEmployees = useMemo(() => {
+     return (
+         listSelectEmployees?.data?.tableContent.filter(
+             (employee) => employee.statusName === 'VERIFICATION_PASSED'
+         ) || []
+     )
+ }, [listSelectEmployees])
+
+ useEffect(() => {
+     setFilteredListEmployees(filteredEmployees)
+ }, [filteredEmployees])
 
     const {
         data: dataApplicationEmployees,
