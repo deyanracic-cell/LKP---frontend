@@ -163,7 +163,7 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
                 setTableEmployees(dataApplicationEmployees.data)
                 form.setFieldsValue({
                     employee: dataApplicationEmployees.data.map((e) => {
-                        return e.employeeGuid
+                        return e.employeeGuid !== '' ? e.employeeGuid : undefined 
                     }),
                 })
             } else {
