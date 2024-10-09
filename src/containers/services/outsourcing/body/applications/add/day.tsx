@@ -240,7 +240,7 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
                 date: formValues.period.date.format(),
                 // date: dayjs(props.addDayRecord.data.date,DateFormat.toStringDDDot).format(),
                 employees: tableEmployees.map((employee) => {
-                    if(employee.employeeGuid !== '') {
+                    if(employee.employeeGuid === '') {
                         return {...employee, employeeGuid: EMPLOYEE_DELETION_ID}
                     }
                     return employee
