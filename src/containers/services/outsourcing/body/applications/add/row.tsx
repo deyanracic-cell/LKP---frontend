@@ -23,7 +23,7 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
 
   const {
     data: dataEmployees,
-    // refetch: refreshTableEmployees,
+    refetch: refreshTableEmployees,
     isFetching: loadingEmployees,
   } = outsourcingApi.endpoints.getOtsourcingEmployees.useQuery(
     {
@@ -44,6 +44,12 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
   useEffect(() => {
       setFilteredListEmployees(filteredEmployees)
   }, [filteredEmployees])
+
+  useEffect(() => {
+      if (props.visible) {
+          refreshTableEmployees()
+      }
+  }, [props.visible, refreshTableEmployees])
 
   const [applicationRowAddPerformFetch, { isLoading: loading }] =
     outsourcingApi.endpoints.addOtsourcingApplicationRow.useMutation();

@@ -80,14 +80,14 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
 
     const {
         data: listSelectEmployees,
-        // refetch: refreshTableEmployees,
+        refetch: refreshTableEmployees,
         isFetching: loadingListSelectEmployees,
     } = outsourcingApi.endpoints.getOtsourcingEmployees.useQuery(
         {
             supplierCode: currentSupplier.id,
             stores: props.addDayRecord.record?.shopId,
         },
-        { skip: !props.visible && !props.addDayRecord.record }
+        // { skip: !props.visible && !props.addDayRecord.record }
     )
 
  const filteredEmployees = useMemo(() => {
@@ -156,7 +156,11 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [props.visible, props.addDayRecord.record])
-
+    useEffect(() => {
+        if (props.visible){
+            refreshTableEmployees();
+        }
+    }, [props.visible, refreshTableEmployees])
     useEffect(() => {
         if (!loadingApplicationEmployees && dataApplicationEmployees) {
             form.setFieldValue(
