@@ -39,3 +39,4 @@ export const TABLE_ROW1_COLOR = '#f8f8f8'
 export const TABLE_ROW2_COLOR = '#f0efef'
 export const TABLE_ROW_HOWER_COLOR = '#e6e7e9'
 export const BORDER_RADIUS = '5px';
+export const EMPLOYEE_DELETION_ID= '00000000-0000-0000-0000-000000000000'
