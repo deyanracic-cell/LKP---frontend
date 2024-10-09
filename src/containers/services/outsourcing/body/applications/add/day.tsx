@@ -12,6 +12,7 @@ import { DateFormat, IOutsourcingApplicationDayAddContainerProps } from 'types'
 import dayjs from 'dayjs'
 import { OutsourcingApplicationDayAddComponent } from 'components/services/outsourcing/body/applications/add/day'
 import { OutsourcingBreakTimePeriodComponent } from 'components/services/outsourcing/body/applications/add/breakTimePeriod'
+import { EMPLOYEE_DELETION_ID } from 'const/constants'
 
 export const OutsourcingApplicationDayAddContainer: React.FC<
     IOutsourcingApplicationDayAddContainerProps
@@ -238,7 +239,12 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
                 guidTask: props.addDayRecord.data.guidTask,
                 date: formValues.period.date.format(),
                 // date: dayjs(props.addDayRecord.data.date,DateFormat.toStringDDDot).format(),
-                employees: tableEmployees.filter(employee => employee.employeeGuid !== ''),
+                employees: tableEmployees.map((employee) => {
+                    if(employee.employeeGuid !== '') {
+                        return {...employee, employeeGuid: EMPLOYEE_DELETION_ID}
+                    }
+                    return employee
+                }),
             }
             try {
                 const res = await applicationDayAddPerformFetch(
