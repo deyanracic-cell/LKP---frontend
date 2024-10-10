@@ -99,6 +99,10 @@ export interface IOutsourcingApplications {
     gender: string
     changePlan: boolean
 }
+export interface IOutsourcingApplicationsByDate extends IOutsourcingApplications {
+    directionId: string
+    typeWorkId: string
+}
 
 export interface IOutsourcingApplicationsTableContentApi {
     shop: IValue
