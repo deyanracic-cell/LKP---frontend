@@ -1,4 +1,4 @@
-import { IOutsourcingEmployeesTableRow } from 'api/outsourcing/types'
+import { IOutsourcingApplicationsByDate, IOutsourcingEmployeesTableRow } from 'api/outsourcing/types'
 import { InferActionsTypes } from 'redux/store'
 import { applicationEmpoyeeInfo, IPeriodString } from 'types'
 
@@ -16,7 +16,8 @@ export enum OUTSOURCING_ACTIONS {
     SET_LOADING_PRETENSION = 'LKP/SCHEDULE_DELIVERY/SET_LOADING_PRETENSION',
     SET_EMPLOYEE_PHOTO = 'LKP/OUTSOUTCING/SET_EMPLOYEE_PHOTO',
     SET_APPLICATION_EMPLOYEE = 'LKP/OUTSOUTCING/SET_APPLICATION_EMPLOYEE',
-    SET_CURRENT_EMPLOYEE_UPDATE = 'LKP/OUTSOUTCING/SET_CURRENT_EMPLOYEE_UPDATE'
+    SET_APPLICATION_EMPLOYEE_BY_DATE = 'LKP/OUTSOUTCING/SET_APPLICATION_EMPLOYEE_BY_DATE',
+    SET_CURRENT_EMPLOYEE_UPDATE = 'LKP/OUTSOUTCING/SET_CURRENT_EMPLOYEE_UPDATE',
 }
 
 export const outsourcingActions = {
@@ -85,10 +86,18 @@ export const outsourcingActions = {
             type: OUTSOURCING_ACTIONS.SET_APPLICATION_EMPLOYEE,
             payload,
         } as const),
-    setCurrentEmployeeUpdate: (payload: IOutsourcingEmployeesTableRow) => ({
-        type: OUTSOURCING_ACTIONS.SET_CURRENT_EMPLOYEE_UPDATE,
-        payload,
-        } as const)
+    setApplicationEmployeesByDate: (payload: {
+        [key: string]: IOutsourcingApplicationsByDate[]
+    }) =>
+        ({
+            type: OUTSOURCING_ACTIONS.SET_APPLICATION_EMPLOYEE_BY_DATE,
+            payload,
+        } as const),
+    setCurrentEmployeeUpdate: (payload: IOutsourcingEmployeesTableRow) =>
+        ({
+            type: OUTSOURCING_ACTIONS.SET_CURRENT_EMPLOYEE_UPDATE,
+            payload,
+        } as const),
 }
 
 export type OutsourcingActionsType = InferActionsTypes<

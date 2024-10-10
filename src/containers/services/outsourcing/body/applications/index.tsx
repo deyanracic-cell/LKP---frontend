@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Col, Popover, Row, Spin } from 'antd'
+import { Spin } from 'antd'
 import {
     applicationEmpoyeeInfo,
     DateFormat,
@@ -12,6 +12,8 @@ import { outsourcingApi } from 'api/outsourcing/api'
 import { getWeekDay } from 'modules/weeksday'
 import {
     IOutsourcingApplications,
+    IOutsourcingApplicationsByDate,
+    IOutsourcingApplicationsResponse,
     IOutsourcingApplicationsTableRow,
 } from 'api/outsourcing/types'
 import { OutsourcingApplicationsComponent } from 'components/services/outsourcing/body/applications'
@@ -65,12 +67,9 @@ export const OutsourcingApplicationsContainer: React.FC<
         return res
     }
 
-    useEffect(() => {
-        getColumnsAdd()
-    }, [stateOutsourcing])
-
     const {
         data: dataApi,
+        isLoading,
         refetch: refreshTableApplications,
         isFetching: loadingApplications,
     } = outsourcingApi.endpoints.getOtsourcingApplications.useQuery({
@@ -91,6 +90,58 @@ export const OutsourcingApplicationsContainer: React.FC<
     })
 
     useEffect(() => {
+        if (dataApi) {
+            dispatch(
+                outsourcingActions.setApplicationEmployees(
+                    getApplicationEmployees(dataApi.data.tableContent)
+                )
+            )
+            dispatch(
+                outsourcingActions.setApplicationEmployeesByDate(
+                    getGroupEmployeesByDateAndTask(dataApi)
+                )
+            )
+            // getColumnsAdd()
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [dataApi, dispatch])
+
+    const getGroupEmployeesByDateAndTask = (
+        dataApi: IOutsourcingApplicationsResponse | undefined
+    ) => {
+        const employeesWithTaskInfo: IOutsourcingApplicationsByDate[] = []
+        dataApi?.data.tableContent.forEach((row) => {
+            const taskInfo = {
+                directionId: row.directionId,
+                typeWorkId: row.typeWorkId,
+            }
+            row.outsourcingApplication.forEach((e) => {
+                employeesWithTaskInfo.push({ ...e, ...taskInfo })
+            })
+        })
+
+        
+        const employeesGroupedByDate: {
+            [key: string]: IOutsourcingApplicationsByDate[]
+        } = {}
+        employeesWithTaskInfo.forEach((row) => {
+            if (!employeesGroupedByDate[row.date]) {
+                employeesGroupedByDate[row.date] = [{ ...row }]
+            } else {
+                employeesGroupedByDate[row.date] = [
+                    ...employeesGroupedByDate[row.date],
+                    { ...row },
+                ]
+            }
+        })
+        return employeesGroupedByDate
+    }
+
+    useEffect(() => {
+        getColumnsAdd()
+    }, [stateOutsourcing.applicationEmpoyees])
+
+    useEffect(() => {
         if (stateOutsourcing.reloadApplications) {
             refreshTableApplications()
             dispatch(outsourcingActions.setReloadApplications(false))
@@ -98,16 +149,6 @@ export const OutsourcingApplicationsContainer: React.FC<
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [stateOutsourcing.reloadApplications])
 
-    const getPopover = (row: IOutsourcingApplications) => {
-        const filterData = stateOutsourcing.applicationEmpoyees?.filter(
-            (r) => row.countFact > 0 && r.date === row.date
-        )
-        const res = [...new Set(filterData.map((r) => r.employee))]
-
-        return res.map((employee) => {
-            return employee ? <div>{employee}</div> : <></>
-        })
-    }
 
     const getColumnsAdd = () => {
         const columns: any = []
@@ -169,8 +210,6 @@ export const OutsourcingApplicationsContainer: React.FC<
                                             <EmployeeEmploymentCell
                                                 record={record}
                                                 row={row}
-                                                getPopover={getPopover}
-                                                visibleAddDay={visibleAddDay}
                                                 clickApplicationAddDay={
                                                     clickApplicationAddDay
                                                 }
@@ -189,16 +228,6 @@ export const OutsourcingApplicationsContainer: React.FC<
         //@ts-ignore
         setColumnsAdd(columns)
     }
-
-    useEffect(() => {
-        dispatch(
-            outsourcingActions.setApplicationEmployees(
-                getApplicationEmployees(dataApi?.data.tableContent)
-            )
-        )
-        // getColumnsAdd()
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [dataApi])
 
     const clickApplicationAddRow = (
         record: IOutsourcingApplicationsTableRow
@@ -233,7 +262,10 @@ export const OutsourcingApplicationsContainer: React.FC<
         [dataApi?.data.shop, stateCommon]
     )
     return (
-        <>
+        <Spin
+            spinning={isLoading || stateOutsourcing.applicationEmpoyees.length === 0}
+            delay={300}
+        >
             <OutsourcingApplicationsComponent
                 tableContent={dataApi ? dataApi.data.tableContent : []}
                 columnsAdd={columnsAdd}
@@ -254,6 +286,6 @@ export const OutsourcingApplicationsContainer: React.FC<
                 setVisible={setVisibleAddDay}
                 addDayRecord={addDayRecord}
             />
-        </>
+        </Spin>
     )
 }

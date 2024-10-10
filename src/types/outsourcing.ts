@@ -3,6 +3,7 @@ import { ICommon, IPeriodString, IValue } from './common'
 import {
     IOutsourcingAddDayEmployeeTableRow,
     IOutsourcingApplications,
+    IOutsourcingApplicationsByDate,
     IOutsourcingApplicationsTableRow,
     IOutsourcingEmployeesTableRow,
     IOutsourcingPlanFactData,
@@ -42,6 +43,9 @@ export interface IOutsourcingState {
     employeePhoto: string
     applicationEmpoyees: applicationEmpoyeeInfo[]
     currentEmployeeUpdate: IOutsourcingEmployeesTableRow
+    applicationEmpoyeesByDate: {
+        [key: string]: IOutsourcingApplicationsByDate[]
+    }
 }
 
 export interface IPageHeaderOutsourcingComponentProps {
