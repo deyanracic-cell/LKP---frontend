@@ -3,11 +3,11 @@ import { Form } from "antd";
 import { useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
 import { outsourcingApi } from "api/outsourcing/api";
-import { IOutsourcingApplicationAddRowRequest, IOutsourcingEmployeesTableRow } from "api/outsourcing/types";
+import { IOutsourcingAddDayEmployeeTableRow, IOutsourcingApplicationAddRowRequest, IOutsourcingEmployeesTableRow } from "api/outsourcing/types";
 import { openNotification } from "modules/common";
 import { DateFormat, IOutsourcingApplicationRowAddContainerProps } from "types";
 import { OutsourcingApplicationRowAddComponent } from "components/services/outsourcing/body/applications/add/row";
-import dayjs, { Dayjs } from "dayjs";
+import dayjs from "dayjs";
 
 export const OutsourcingApplicationRowAddContainer: React.FC<
   IOutsourcingApplicationRowAddContainerProps
@@ -32,6 +32,10 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
     },
     { skip: !props.visible && !props.addRowRecord }
   );
+
+  const [tableEmployees, setTableEmployees] = useState(
+      [] as IOutsourcingAddDayEmployeeTableRow[]
+  )
 
   const filteredEmployees = useMemo(() => {
       return (
@@ -62,48 +66,87 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
     // dispatch(outsourcingActions.setViewAddEmployee(false));
   }, [form, props]);
 
+  const changeTableEmployee = 
+      (
+          index: number,
+          employeeGuid: string | undefined,
+          startTime: string,
+          endTime: string,
+          guidStringTask: string
+      ) => {
+          const newData = [...tableEmployees]
+          console.log(newData);
+          newData[index] = {
+              key: index,
+              employeeGuid,
+              timeStart: startTime,
+              timeEnd: endTime,
+              guidStringTask,
+          }
+          setTableEmployees(newData)
+      }
+
   const applyParameters = useCallback(async () => {
     form.validateFields().then(async (formValues) => {
-      var outsourcingApplicationSlice = props.addRowRecord.outsourcingApplication?.map(
-          (outsourcingApplication) => ({
-            date: outsourcingApplication.date,
-            guidStringTask: outsourcingApplication.guidStringTask,
-          }));
-
+      // var outsourcingApplicationSlice = props.addRowRecord.outsourcingApplication?.map(
+      //     (outsourcingApplication) => ({
+      //       date: outsourcingApplication.date,
+      //       guidStringTask: outsourcingApplication.guidStringTask,
+      //     }));
+      console.log(tableEmployees)
       const requestData: IOutsourcingApplicationAddRowRequest = {
-        supplierCode: currentSupplier.id,
-        dateFrom: dayjs(
-          stateOutsourcing.period.startDate,
-          DateFormat.toStringDDDot
-        ).format(),
-        dateTo: dayjs(
-          stateOutsourcing.period.endDate,
-          DateFormat.toStringDDDot
-        ).format(),
-        stores:
-          stateCommon.checkStores.length !== stateCommon.availableStores.length
-            ? stateCommon.checkStores.map((param) => param.id).join(",")
-            : "None",
-        store: props.addRowRecord.shopId,
-        direction: props.addRowRecord.directionId,
-        typeWork: props.addRowRecord.typeWorkId,
-        guidStringTask: props.addRowRecord.guidStringTask,
-        data: formValues.employees.map(
-          (f: { employee: string; date: [Dayjs, Dayjs] }) => {
-            const item = outsourcingApplicationSlice.find(item => item.date === f.date[0].format('YYYY-MM-DD'))
-            if (item) {
-              const guidStringTask = item.guidStringTask;
-              outsourcingApplicationSlice.splice(outsourcingApplicationSlice.indexOf(item), 1)
-              return {
-                employee: f.employee,
-                dateFrom: f.date[0].format(),
-                dateTo: f.date[1].format(),
-                guidStringTask: guidStringTask,
-              }
-            }
-          }
-        ).filter((item: { employee: string; dateFrom: string; dateTo: string; guidStringTask: string} | undefined) => item != undefined)
-      };
+          supplierCode: currentSupplier.id,
+          dateFrom: dayjs(
+              stateOutsourcing.period.startDate,
+              DateFormat.toStringDDDot
+          ).format(),
+          dateTo: dayjs(
+              stateOutsourcing.period.endDate,
+              DateFormat.toStringDDDot
+          ).format(),
+          stores:
+              stateCommon.checkStores.length !==
+              stateCommon.availableStores.length
+                  ? stateCommon.checkStores.map((param) => param.id).join(',')
+                  : 'None',
+          store: props.addRowRecord.shopId,
+          direction: props.addRowRecord.directionId,
+          typeWork: props.addRowRecord.typeWorkId,
+          guidStringTask: props.addRowRecord.guidStringTask,
+          data: tableEmployees
+              .filter(
+                  (employee) =>
+                      employee.employeeGuid !== undefined &&
+                      employee.guidStringTask !== undefined &&
+                      employee.timeEnd !== undefined &&
+                      employee.timeStart !== undefined
+              )
+              .map((entry) => ({
+                  employee: entry.employeeGuid || '',
+                  dateFrom: dayjs(entry.timeStart, 'DD.MM.YYYY').format(
+                      'YYYY-MM-DDTHH:mm:ssZ'
+                  ),
+                  dateTo: dayjs(entry.timeEnd, 'DD.MM.YYYY').format(
+                      'YYYY-MM-DDTHH:mm:ssZ'
+                  ),
+                  guidStringTask: entry.guidStringTask,
+              })),
+          // data: formValues.employees.map(
+          //   (f: { employee: string; date: [Dayjs, Dayjs] }) => {
+          //     const item = outsourcingApplicationSlice.find(item => item.date === f.date[0].format('YYYY-MM-DD'))
+          //     if (item) {
+          //       const guidStringTask = item.guidStringTask;
+          //       outsourcingApplicationSlice.splice(outsourcingApplicationSlice.indexOf(item), 1)
+          //       return {
+          //         employee: f.employee,
+          //         dateFrom: f.date[0].format(),
+          //         dateTo: f.date[1].format(),
+          //         guidStringTask: guidStringTask,
+          //       }
+          //     }
+          //   }
+          // ).filter((item: { employee: string; dateFrom: string; dateTo: string; guidStringTask: string} | undefined) => item != undefined)
+      }
       try {
         await applicationRowAddPerformFetch(requestData).unwrap();
         openNotification("success", "Готово", "Заявка добавлена");
@@ -111,6 +154,7 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
       } catch {}
     });
   }, [
+    tableEmployees,
     applicationRowAddPerformFetch,
     close,
     currentSupplier.id,
@@ -132,7 +176,8 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
           applyParameters={applyParameters}
           close={close}
           form={form}
-          //   listEmployees={dataEmployees ? dataEmployees.data.tableContent : []}
+          changeTableEmployee={changeTableEmployee}
+            // listEmployees={dataEmployees ? dataEmployees.data.tableContent : []}
           listEmployees={dataEmployees ? filteredListEmployees : []}
           addRowRecord={props.addRowRecord}
           stateOutsourcing={stateOutsourcing}
