@@ -31,9 +31,9 @@ export const OutsourcingApplicationRowAddComponent: React.FC<
                     </Button>
                     <Button
                         className="primary"
-                        disabled={props.loading}
+                        disabled={props.loading || props.isDisabledBtnSendEmployees}
                         key={'save'}
-                        onClick={() => props.applyParameters()}
+                        onClick={() => {props.applyParameters()}}
                     >
                         <Space>
                             <ButtonOkWhiteIcon />
@@ -185,9 +185,12 @@ export const OutsourcingApplicationRowAddComponent: React.FC<
                                         </Form.Item>
                                         {fields.length > 1 ? (
                                             <MinusCircleOutlined
-                                                onClick={() =>
+                                                onClick={() => {
+                                                    props.deleteEmployeeByIndex(
+                                                        field.name
+                                                    )
                                                     remove(field.name)
-                                                }
+                                                }}
                                                 rev={undefined}
                                             />
                                         ) : null}

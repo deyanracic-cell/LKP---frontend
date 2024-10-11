@@ -14,6 +14,7 @@ import dayjs from 'dayjs'
 import { OutsourcingApplicationDayAddComponent } from 'components/services/outsourcing/body/applications/add/day'
 import { OutsourcingBreakTimePeriodComponent } from 'components/services/outsourcing/body/applications/add/breakTimePeriod'
 import { EMPLOYEE_DELETION_ID } from 'const/constants'
+import { checkTimeCrossing } from 'modules/utils'
 
 export const OutsourcingApplicationDayAddContainer: React.FC<
     IOutsourcingApplicationDayAddContainerProps
@@ -222,21 +223,93 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
             employeeGuid: string | undefined,
             startTime: string,
             endTime: string,
-            guidStringTask: string
+            guidStringTask: string,
+            employeeName: string | undefined
         ) => {
-            const newData = [...tableEmployees]
-            newData[index] = {
-                key: newData[index].key,
-                employeeGuid: employeeGuid,
-                timeStart: startTime,
-                timeEnd: endTime,
-                guidStringTask: guidStringTask,
+            const updateEmployeeGuid = (guid: string) => {
+                setTableEmployees((employees) =>
+                    employees.map((employee) =>
+                        employee.guidStringTask === guidStringTask
+                            ? { ...employee, employeeGuid: guid }
+                            : employee
+                    )
+                )
             }
-            setTableEmployees(newData)
-            form.setFieldValue('hoursFact', getHoursFact(newData))
+
+            if (!employeeGuid) {
+                updateEmployeeGuid('')
+                return
+            }
+
+            if (employeeGuid !== '') {
+                const isAvailable = checkEmployeeAvailability(
+                    employeeGuid,
+                    startTime,
+                    endTime,
+                    employeeName
+                )
+
+                if (isAvailable) {
+                    const newData = [...tableEmployees]
+                    newData[index] = {
+                        ...newData[index],
+                        employeeGuid,
+                        timeStart: startTime,
+                        timeEnd: endTime,
+                        guidStringTask,
+                    }
+                    setTableEmployees(newData)
+                    form.setFieldValue('hoursFact', getHoursFact(newData))
+                } else {
+                    updateEmployeeGuid('')
+                    form.setFieldsValue({ employee: { [index]: null } })
+                }
+            }
         },
         [form, tableEmployees]
     )
+    const checkEmployeeAvailability = (
+        employeeGuid: string | undefined,
+        startTime: string,
+        endTime: string,
+        employeeName: string | undefined
+    ) => {
+        const foundEmployees = tableEmployees.filter(
+            (employee) => employee.employeeGuid === employeeGuid
+        )
+
+        if (foundEmployees.length === 0) {
+            return true // сотрудник доступен, если не найден
+        }
+
+        let isAvailable = true
+
+        foundEmployees.forEach((employee) => {
+            const isOverlapping = checkTimeCrossing(
+                employee.timeStart,
+                employee.timeEnd,
+                startTime,
+                endTime
+            )
+
+            if (isOverlapping) {
+                openNotification(
+                    'info',
+                    employeeName || '',
+                    `Сотрудник уже выбран в форме на время с ${dayjs(
+                        employee.timeStart,
+                        'HH:mm:ss'
+                    ).format('HH:mm:ss')} до ${dayjs(
+                        employee.timeEnd,
+                        'HH:mm:ss'
+                    ).format('HH:mm:ss')}`
+                )
+                isAvailable = false
+            }
+        })
+
+        return isAvailable
+    }
 
     const breakTimePeriodClick = useCallback(() => {
         setVisibleBreakTimePeriod(true)

@@ -162,6 +162,8 @@ export interface IOutsourcingApplicationRowAddComponentProps {
         endTime: string,
         guidStringTask: string
     ) => void
+    deleteEmployeeByIndex: (index: number) => void
+    isDisabledBtnSendEmployees: boolean
 }
 export interface IOutsourcingApplicationDayAddContainerProps {
     visible: boolean
@@ -189,7 +191,8 @@ export interface IOutsourcingApplicationDayAddComponentProps {
         employeeGuid: string | undefined,
         startTime: string,
         endTime: string,
-        guidStringTask: string
+        guidStringTask: string,
+        employeeName: string | undefined
     ) => void
     breakTimePeriodClick: () => void
 }

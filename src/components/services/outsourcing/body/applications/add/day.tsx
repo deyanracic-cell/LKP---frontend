@@ -55,7 +55,8 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                                     record.employeeGuid,
                                     formatString[0],
                                     formatString[1],
-                                    record.guidStringTask
+                                    record.guidStringTask,
+                                    ''
                                 )
                             }
                             format={'HH:mm'}
@@ -140,13 +141,22 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                                 optionFilterProp="children"
                                 allowClear={true}
                                 onChange={(employeeGuid: string) => {
-                                    const emp = employeeGuid ? employeeGuid : ''
+                                    const employee =
+                                        props.listEmployees.find(
+                                            (
+                                                employee
+                                            ) =>
+                                                employee.employeeGuid ===
+                                                employeeGuid
+                                        )
+                                    const emp = employeeGuid ? employeeGuid : undefined
                                     props.changeTableEmployee(
                                         index,
                                         emp,
                                         record.timeStart,
                                         record.timeEnd,
-                                        record.guidStringTask
+                                        record.guidStringTask,
+                                        employee?.employee
                                     )
                                 }}
                                 filterOption={(input, option) =>
