@@ -36,6 +36,7 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
   const [tableEmployees, setTableEmployees] = useState(
       [] as IOutsourcingAddDayEmployeeTableRow[]
   )
+  const [isDisabledBtnSendEmployees, setIsDisabledBtnSendEmployees] = useState(true);
 
   const filteredEmployees = useMemo(() => {
       return (
@@ -66,7 +67,40 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
     // dispatch(outsourcingActions.setViewAddEmployee(false));
   }, [form, props]);
 
-  const changeTableEmployee = 
+
+  const deleteEmployeeByIndex = useCallback(
+      (id: number) => {
+          const newData = tableEmployees.filter((e) => e.key !== id)
+          // setTableEmployees((prev) => prev.filter((e) => e.key !== id))
+          setTableEmployees(newData)
+          checkDisabledBtnSendEmployees(newData)
+      },
+      [tableEmployees, form]
+  )
+  const checkDisabledBtnSendEmployees = (
+      newData: IOutsourcingAddDayEmployeeTableRow[]
+  ) => {
+      setIsDisabledBtnSendEmployees(() => {
+          if (newData.length === 0) {
+              return true
+          } else if (
+              newData.some(
+                  (e) =>
+                      e.employeeGuid === undefined ||
+                      e.guidStringTask === undefined ||
+                      e.key === undefined ||
+                      e.timeEnd === undefined ||
+                      e.timeStart === undefined ||
+                      e.timeEnd === undefined
+              )
+          ) {
+              return true
+          } else {
+              return false
+          }
+      })
+  }
+  const changeTableEmployee = useCallback(
       (
           index: number,
           employeeGuid: string | undefined,
@@ -74,17 +108,50 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
           endTime: string,
           guidStringTask: string
       ) => {
+
           const newData = [...tableEmployees]
-          console.log(newData);
-          newData[index] = {
-              key: index,
-              employeeGuid,
-              timeStart: startTime,
-              timeEnd: endTime,
-              guidStringTask,
+
+          const isConflict = newData.some(
+              (entry) =>
+                  entry.employeeGuid === employeeGuid &&
+                  ((entry.timeStart >= startTime &&
+                      entry.timeStart <= endTime) ||
+                      (entry.timeEnd > startTime &&
+                          entry.timeEnd <= endTime))
+          )
+
+          if (isConflict) {
+              const employeeName = filteredListEmployees?.find(
+                  (e) => e.employeeGuid === employeeGuid
+              )?.employee
+              openNotification(
+                  'info',
+                  `${employeeName}`,
+                  'У сотрудника в форме пересекаются занятые дни'
+              )
+
+              const employees = form.getFieldsValue().employees || []
+              form.setFieldsValue({
+                  employees: employees.map((employee: any, idx: number) =>
+                      idx === index
+                          ? { ...employee, employee: null }
+                          : employee
+                  ),
+              })
+          } else {
+              newData[index] = {
+                  key: index,
+                  employeeGuid,
+                  timeStart: startTime,
+                  timeEnd: endTime,
+                  guidStringTask,
+              }
+              setTableEmployees(newData)
+              checkDisabledBtnSendEmployees(newData)
           }
-          setTableEmployees(newData)
-      }
+      },
+      [tableEmployees, form]
+  )
 
   const applyParameters = useCallback(async () => {
     form.validateFields().then(async (formValues) => {
@@ -93,7 +160,6 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
       //       date: outsourcingApplication.date,
       //       guidStringTask: outsourcingApplication.guidStringTask,
       //     }));
-      console.log(tableEmployees)
       const requestData: IOutsourcingApplicationAddRowRequest = {
           supplierCode: currentSupplier.id,
           dateFrom: dayjs(
@@ -177,10 +243,12 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
           close={close}
           form={form}
           changeTableEmployee={changeTableEmployee}
-            // listEmployees={dataEmployees ? dataEmployees.data.tableContent : []}
+          // listEmployees={dataEmployees ? dataEmployees.data.tableContent : []}
           listEmployees={dataEmployees ? filteredListEmployees : []}
           addRowRecord={props.addRowRecord}
           stateOutsourcing={stateOutsourcing}
+          deleteEmployeeByIndex={deleteEmployeeByIndex}
+          isDisabledBtnSendEmployees={isDisabledBtnSendEmployees}
       />
   )
 };

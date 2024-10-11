@@ -1,3 +1,4 @@
+import dayjs from 'dayjs'
 import { Button, Input, Space, Spin } from 'antd'
 import { SearchOutlined } from '@ant-design/icons'
 
@@ -210,4 +211,28 @@ export const dateToISO = (date: Date): string => {
         2,
         '0'
     )}-${String(date.getDate()).padStart(2, '0')}T00:00:00`
+}
+
+export const checkTimeCrossing = (
+    busyStartTime: string,
+    busyEndTime: string,
+    newStartTime: string,
+    newEndTime: string
+): boolean => {
+    let newStart = dayjs(newStartTime, 'HH:mm:ss')
+    let newEnd = dayjs(newEndTime, 'HH:mm:ss')
+    let busyStart = dayjs(busyStartTime, 'HH:mm:ss')
+    let busyEnd = dayjs(busyEndTime, 'HH:mm:ss')
+
+    // учитываем случаи когда конец времени меньше начала что указывает на пересечение полуночи
+    if (newEnd.isBefore(newStart)) {
+        newEnd = newEnd.add(1, 'day')
+    }
+    if (busyEnd.isBefore(busyStart)) {
+        busyEnd = busyEnd.add(1, 'day')
+    }
+
+    // проверка на пересечение
+    const overlap = newStart.isBefore(busyEnd) && busyStart.isBefore(newEnd)
+    return overlap
 }
