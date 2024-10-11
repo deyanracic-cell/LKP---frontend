@@ -155,6 +155,13 @@ export interface IOutsourcingApplicationRowAddComponentProps {
     listEmployees: IOutsourcingEmployeesTableRow[]
     addRowRecord: IOutsourcingApplicationsTableRow
     stateOutsourcing: IOutsourcingState
+    changeTableEmployee: (
+        index: number,
+        employeeGuid: string | undefined,
+        startTime: string,
+        endTime: string,
+        guidStringTask: string
+    ) => void
 }
 export interface IOutsourcingApplicationDayAddContainerProps {
     visible: boolean

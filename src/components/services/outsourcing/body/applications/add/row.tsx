@@ -76,6 +76,28 @@ export const OutsourcingApplicationRowAddComponent: React.FC<
                                             ]}
                                         >
                                             <Select
+                                                onChange={(value) => {
+                                                    const [dateStart, dateEnd] =
+                                                        props.form.getFieldValue(
+                                                            [
+                                                                'employees',
+                                                                field.name,
+                                                                'date',
+                                                            ]
+                                                        ) || [null, null]
+                                                    props.changeTableEmployee(
+                                                        field.name,
+                                                        value,
+                                                        dateStart?.format(
+                                                            'DD.MM.YYYY'
+                                                        ),
+                                                        dateEnd?.format(
+                                                            'DD.MM.YYYY'
+                                                        ),
+                                                        props.addRowRecord
+                                                            .guidStringTask
+                                                    )
+                                                }}
                                                 showSearch
                                                 placeholder="Выберите сотрудника"
                                                 optionFilterProp="children"
@@ -104,6 +126,24 @@ export const OutsourcingApplicationRowAddComponent: React.FC<
                                             ]}
                                         >
                                             <DatePicker.RangePicker
+                                                onChange={(_, dateStrings) => {
+                                                    const employeeGuid =
+                                                        props.form.getFieldValue(
+                                                            [
+                                                                'employees',
+                                                                field.name,
+                                                                'employee',
+                                                            ]
+                                                        )
+                                                    props.changeTableEmployee(
+                                                        field.name,
+                                                        employeeGuid,
+                                                        dateStrings[0],
+                                                        dateStrings[1],
+                                                        props.addRowRecord
+                                                            .guidStringTask
+                                                    )
+                                                }}
                                                 className="range-picker"
                                                 format="DD.MM.YYYY"
                                                 size="small"
