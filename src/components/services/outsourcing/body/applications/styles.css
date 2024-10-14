@@ -1,9 +1,18 @@
 
 .outsourcing-td {
+    /* height: 100%; */
+    width: 100%;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.outsourcing-td-h100 {
     height: 100%;
     width: 100%;
     color: #ffffff;
+    cursor: pointer;
 }
+
 
 .outsourcing-satisfied {
     background-color: #75914b;

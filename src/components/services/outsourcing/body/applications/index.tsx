@@ -128,6 +128,7 @@ export const OutsourcingApplicationsComponent: React.FC<
             },
             ...props.columnsAdd,
         ]
+
         return commonColumns
     }
     // const columns = getColumns()
@@ -139,6 +140,7 @@ export const OutsourcingApplicationsComponent: React.FC<
             <Spin size="large" /> 
         )
     }
+
     return (
         
         <Table

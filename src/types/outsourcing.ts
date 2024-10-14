@@ -144,6 +144,7 @@ export interface IOutsourcingApplicationRowAddContainerProps {
     visible: boolean
     setVisible: (visible: boolean) => void
     addRowRecord: IOutsourcingApplicationsTableRow
+    refreshTableApplications: () => void
 }
 
 export interface IOutsourcingApplicationRowAddComponentProps {
@@ -172,6 +173,7 @@ export interface IOutsourcingApplicationDayAddContainerProps {
         record: IOutsourcingApplicationsTableRow
         data: IOutsourcingApplications
     }
+    refreshTableApplications: () => void
 }
 
 export interface IOutsourcingApplicationDayAddComponentProps {
