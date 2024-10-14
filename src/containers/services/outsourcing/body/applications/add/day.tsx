@@ -358,6 +358,7 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
                     'Сотрудники успешно добавлены в заявку'
                 )
                 close()
+                props.refreshTableApplications()
             } catch {}
         })
     }, [

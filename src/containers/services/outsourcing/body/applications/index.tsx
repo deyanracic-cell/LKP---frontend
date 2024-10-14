@@ -106,6 +106,7 @@ export const OutsourcingApplicationsContainer: React.FC<
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [dataApi, dispatch])
 
+
     const getGroupEmployeesByDateAndTask = (
         dataApi: IOutsourcingApplicationsResponse | undefined
     ) => {
@@ -139,7 +140,9 @@ export const OutsourcingApplicationsContainer: React.FC<
 
     useEffect(() => {
         getColumnsAdd()
-    }, [stateOutsourcing.applicationEmpoyees])
+    }, [
+        stateOutsourcing.applicationEmpoyees,
+    ])
 
     useEffect(() => {
         if (stateOutsourcing.reloadApplications) {
@@ -148,8 +151,7 @@ export const OutsourcingApplicationsContainer: React.FC<
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [stateOutsourcing.reloadApplications])
-
-
+        
     const getColumnsAdd = () => {
         const columns: any = []
         const daillyTotals: {
@@ -205,7 +207,7 @@ export const OutsourcingApplicationsContainer: React.FC<
                                     row: IOutsourcingApplications,
                                     record: IOutsourcingApplicationsTableRow
                                 ) => {
-                                    if (row) {                                                               
+                                    if (row) {                                             
                                         return (
                                             <EmployeeEmploymentCell
                                                 record={record}
@@ -263,7 +265,9 @@ export const OutsourcingApplicationsContainer: React.FC<
     )
     return (
         <Spin
-            spinning={isLoading || stateOutsourcing.applicationEmpoyees.length === 0}
+            spinning={
+                isLoading || stateOutsourcing.applicationEmpoyees.length === 0
+            }
             delay={300}
         >
             <OutsourcingApplicationsComponent
@@ -280,11 +284,13 @@ export const OutsourcingApplicationsContainer: React.FC<
                 visible={visibleAddRow}
                 setVisible={setVisibleAddRow}
                 addRowRecord={addRowRecord}
+                refreshTableApplications={refreshTableApplications}
             />
             <OutsourcingApplicationDayAddContainer
                 visible={visibleAddDay}
                 setVisible={setVisibleAddDay}
                 addDayRecord={addDayRecord}
+                refreshTableApplications={refreshTableApplications}
             />
         </Spin>
     )
