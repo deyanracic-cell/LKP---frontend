@@ -201,13 +201,14 @@ export const OutsourcingApplicationsContainer: React.FC<
                                 title: `${dayTotals.countPlan}/${dayTotals.countFact}`,
                                 dataIndex: day1.format('YYYY-MM-DD'),
                                 align: 'center',
-                                className: 'outsourcing-datetd',
+                                className:
+                                    'outsourcing-datetd outsourcing-datetd_top',
                                 width: 55,
                                 render: (
                                     row: IOutsourcingApplications,
                                     record: IOutsourcingApplicationsTableRow
                                 ) => {
-                                    if (row) {                                             
+                                    if (row) {
                                         return (
                                             <EmployeeEmploymentCell
                                                 record={record}

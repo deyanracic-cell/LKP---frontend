@@ -6,14 +6,6 @@
     cursor: pointer;
 }
 
-.outsourcing-td-h100 {
-    height: 100%;
-    width: 100%;
-    color: #ffffff;
-    cursor: pointer;
-}
-
-
 .outsourcing-satisfied {
     background-color: #75914b;
 }
@@ -43,6 +35,13 @@
 
 .outsourcing-table thead th.head-dt, .outsourcing-table thead th.outsourcing-datetd{    
     padding: 0 !important;
+}
+
+.outsourcing-datetd_top div{
+    display: flex;
+    height: 100%;
+    justify-content: center;
+    align-items: flex-start;
 }
 
 .outsourcing-table .min-width{    
