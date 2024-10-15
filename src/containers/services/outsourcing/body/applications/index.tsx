@@ -140,17 +140,21 @@ export const OutsourcingApplicationsContainer: React.FC<
 
     useEffect(() => {
         getColumnsAdd()
-    }, [
-        stateOutsourcing.applicationEmpoyees,
-    ])
+    }, [stateOutsourcing.applicationEmpoyees, dataApi])
 
     useEffect(() => {
         if (stateOutsourcing.reloadApplications) {
             refreshTableApplications()
             dispatch(outsourcingActions.setReloadApplications(false))
+            getColumnsAdd()
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [stateOutsourcing.reloadApplications])
+    }, [
+        stateOutsourcing.reloadApplications,
+        dispatch,
+        refreshTableApplications,
+        dataApi,
+    ])
         
     const getColumnsAdd = () => {
         const columns: any = []

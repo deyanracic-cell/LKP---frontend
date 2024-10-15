@@ -1,5 +1,5 @@
 import './styles.css'
-import { Button, Spin, Table } from 'antd'
+import { Button, Table } from 'antd'
 import { IOutsourcingApplicationsComponentProps } from 'types'
 import { filterList, filterSearch } from 'modules/utils'
 import { IOutsourcingApplicationsTableRow } from 'api/outsourcing/types'
@@ -9,7 +9,6 @@ export const OutsourcingApplicationsComponent: React.FC<
     IOutsourcingApplicationsComponentProps
 > = (props) => {
     const [dataSource, setDataSource] = useState<any[]>([])
-
     function getColumns() {
         const commonColumns = [
             //т.к. у ячеек с датой строго задана ширина, то для фиксированных столбцов тоже нужно задать, иначе при изменении столбцов, будет каша
@@ -128,21 +127,13 @@ export const OutsourcingApplicationsComponent: React.FC<
             },
             ...props.columnsAdd,
         ]
-
         return commonColumns
     }
     // const columns = getColumns()
     useEffect(() => {
         setDataSource(getColumns())
     }, [props.tableContent, props.columnsAdd])
-    if(props.columnsAdd.length === 0) {
-        return (
-            <Spin size="large" /> 
-        )
-    }
-
     return (
-        
         <Table
             className="outsourcing-table"
             id="outsourcing-table"
