@@ -162,7 +162,7 @@ EmployeeEmploymentCellProps) => {
             className={'outsourcing-td-v100'}
         >
             <Popover
-                className={`outsourcing-td-h100 ${
+                className={`outsourcing-td ${
                     totalPlannedCount === totalFactCount
                         ? 'outsourcing-satisfied'
                         : 'outsourcing-not-satisfied'
@@ -182,7 +182,7 @@ EmployeeEmploymentCellProps) => {
             </Popover>
             {data.changePlan && (
                 <Popover
-                    className={'outsourcing-td-h100 outsourcing-change-plan'}
+                    className={'outsourcing-td outsourcing-change-plan'}
                     content={assignedEmployees.map((e) => (
                         <div>{e}</div>
                     ))}
