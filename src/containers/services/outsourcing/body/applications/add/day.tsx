@@ -109,7 +109,7 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
     const formattedTimeStart = () => {
         const date = dayjs(props.addDayRecord.data?.date).format()
         const timeStart =
-            date.substring(0, 11) + props.addDayRecord.data?.timeStart + date.substring(-6)
+            date.substring(0, 11) + props.addDayRecord.data?.timeStart + date.substring(19)
          return timeStart;   
     }
         
@@ -118,25 +118,25 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
         const timeEnd =
             date.substring(0, 11) +
             props.addDayRecord.data?.timeEnd +
-            date.substring(-6)
+            date.substring(19)
         return timeEnd 
     }
 
-    // console.log({
-    //     supplierCode: currentSupplier.id,
-    //     store: props.addDayRecord.record?.shopId,
-    //     direction: props.addDayRecord.record?.directionId,
-    //     typeWork: props.addDayRecord.record?.typeWorkId,
-    //     timeStart: formattedTimeStart(),
-    //     timeEnd: formattedTimeEnd(),
-    //     gender:
-    //         props.addDayRecord.data?.gender === 'М'
-    //             ? 'MALE'
-    //             : props.addDayRecord.data?.gender === 'Ж'
-    //             ? 'FEMALE'
-    //             : 'ANY',
-    //     guidTask: props.addDayRecord.data?.guidTask,
-    // })
+    console.log({
+        supplierCode: currentSupplier.id,
+        store: props.addDayRecord.record?.shopId,
+        direction: props.addDayRecord.record?.directionId,
+        typeWork: props.addDayRecord.record?.typeWorkId,
+        timeStart: formattedTimeStart(),
+        timeEnd: formattedTimeEnd(),
+        gender:
+            props.addDayRecord.data?.gender === 'М'
+                ? 'MALE'
+                : props.addDayRecord.data?.gender === 'Ж'
+                ? 'FEMALE'
+                : 'ANY',
+        guidTask: props.addDayRecord.data?.guidTask,
+    })
     const {
         data: dataApplicationEmployees,
         isFetching: loadingApplicationEmployees,
