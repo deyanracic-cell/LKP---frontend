@@ -26,7 +26,9 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
     const currentSupplier = useSelector(
         (state: IRootState) => state.user.currentSupplier
     )
-    const [filteredListEmployees, setFilteredListEmployees] = useState<IOutsourcingEmployeesTableRow[]>([])
+    const [filteredListEmployees, setFilteredListEmployees] = useState<
+        IOutsourcingEmployeesTableRow[]
+    >([])
     const getHours = (
         tableEmployees: IOutsourcingAddDayEmployeeTableRow[],
         fact: boolean
@@ -56,12 +58,12 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
     }
 
     const formatHoursAndMinutes = (totalMinutes: number): string => {
-        let hours = Math.floor(totalMinutes / 60) 
+        let hours = Math.floor(totalMinutes / 60)
         let minutes = totalMinutes % 60
 
-        while(minutes >= 60) {
+        while (minutes >= 60) {
             hours += 1
-            minutes = minutes - 60;
+            minutes = minutes - 60
         }
 
         return `${hours} ч. ${minutes < 10 ? '0' : ''}${minutes} мин.`
@@ -87,21 +89,42 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
         {
             supplierCode: currentSupplier.id,
             stores: props.addDayRecord.record?.shopId,
-        },
+        }
         // { skip: !props.visible && !props.addDayRecord.record }
     )
 
- const filteredEmployees = useMemo(() => {
-     return (
-         listSelectEmployees?.data?.tableContent.filter(
-             (employee) => employee.statusName === 'VERIFICATION_PASSED'
-         ) || []
-     )
- }, [listSelectEmployees])
+    const filteredEmployees = useMemo(() => {
+        return (
+            listSelectEmployees?.data?.tableContent.filter(
+                (employee) => employee.statusName === 'VERIFICATION_PASSED'
+            ) || []
+        )
+    }, [listSelectEmployees])
 
- useEffect(() => {
-     setFilteredListEmployees(filteredEmployees)
- }, [filteredEmployees])
+    useEffect(() => {
+        setFilteredListEmployees(filteredEmployees)
+    }, [filteredEmployees])
+
+    const getFormattedTimeStart = (date: string, timeStart: string) => {
+        const currentDate = dayjs(date).format('YYYY-MM-DD')
+        const currentTimeStart = timeStart || '00:00:00'
+        return dayjs(`${currentDate}${currentTimeStart}`).format()
+    }
+        
+    const getFormattedTimeEnd = (date: string, timeEnd: string) => {
+        const currentDate = dayjs(date).format('YYYY-MM-DD')
+        const currentTimeEnd = timeEnd || '00:00:00'
+        return dayjs(`${currentDate}${currentTimeEnd}`).format()
+    }
+
+    const getGender = (gender: string) => {
+        if(gender === 'М') {
+            return 'MALE'
+        } else if(gender === 'Ж') {
+            return 'FEMALE'
+        }
+        return 'ANY'
+    }
 
     const {
         data: dataApplicationEmployees,
@@ -112,9 +135,15 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
             store: props.addDayRecord.record?.shopId,
             direction: props.addDayRecord.record?.directionId,
             typeWork: props.addDayRecord.record?.typeWorkId,
-            date: props.addDayRecord.data?.date
-                ? dayjs(props.addDayRecord.data?.date).format()
-                : '',
+            timeStart: getFormattedTimeStart(
+                props.addDayRecord.data?.date,
+                props.addDayRecord.data?.timeStart
+            ),
+            timeEnd: getFormattedTimeEnd(
+                props.addDayRecord.data?.date,
+                props.addDayRecord.data?.timeEnd
+            ),
+            gender: getGender(props.addDayRecord.data?.gender),
             guidTask: props.addDayRecord.data?.guidTask,
         },
         {
@@ -158,8 +187,8 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [props.visible, props.addDayRecord.record])
     useEffect(() => {
-        if (props.visible){
-            refreshTableEmployees();
+        if (props.visible) {
+            refreshTableEmployees()
         }
     }, [props.visible, refreshTableEmployees])
     useEffect(() => {
@@ -342,8 +371,11 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
                 date: formValues.period.date.format(),
                 // date: dayjs(props.addDayRecord.data.date,DateFormat.toStringDDDot).format(),
                 employees: tableEmployees.map((employee) => {
-                    if(employee.employeeGuid === '') {
-                        return {...employee, employeeGuid: EMPLOYEE_DELETION_ID}
+                    if (employee.employeeGuid === '') {
+                        return {
+                            ...employee,
+                            employeeGuid: EMPLOYEE_DELETION_ID,
+                        }
                     }
                     return employee
                 }),
