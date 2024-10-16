@@ -19,7 +19,6 @@ import { checkTimeCrossing } from 'modules/utils'
 export const OutsourcingApplicationDayAddContainer: React.FC<
     IOutsourcingApplicationDayAddContainerProps
 > = (props) => {
-    console.log(props.addDayRecord)
     const stateOutsourcing = useSelector(
         (state: IRootState) => state.outsourcing
     )
@@ -106,64 +105,45 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
         setFilteredListEmployees(filteredEmployees)
     }, [filteredEmployees])
 
-    const formattedTimeStart = () => {
-        const date = dayjs(props.addDayRecord.data?.date).format()
-        const timeStart =
-            date.substring(0, 11) + props.addDayRecord.data?.timeStart + date.substring(19)
-         return timeStart;   
+    const getFormattedTimeStart = (date: string, timeStart: string) => {
+        const currentDate = dayjs(date).format('YYYY-MM-DD')
+        const currentTimeStart = timeStart || '00:00:00'
+        return dayjs(`${currentDate}${currentTimeStart}`).format()
     }
         
-    const formattedTimeEnd = () => {
-        const date = dayjs(props.addDayRecord.data?.date).format()
-        const timeEnd =
-            date.substring(0, 11) +
-            props.addDayRecord.data?.timeEnd +
-            date.substring(19)
-        return timeEnd 
+    const getFormattedTimeEnd = (date: string, timeEnd: string) => {
+        const currentDate = dayjs(date).format('YYYY-MM-DD')
+        const currentTimeEnd = timeEnd || '00:00:00'
+        return dayjs(`${currentDate}${currentTimeEnd}`).format()
     }
 
-    console.log({
-        supplierCode: currentSupplier.id,
-        store: props.addDayRecord.record?.shopId,
-        direction: props.addDayRecord.record?.directionId,
-        typeWork: props.addDayRecord.record?.typeWorkId,
-        timeStart: formattedTimeStart(),
-        timeEnd: formattedTimeEnd(),
-        gender:
-            props.addDayRecord.data?.gender === 'М'
-                ? 'MALE'
-                : props.addDayRecord.data?.gender === 'Ж'
-                ? 'FEMALE'
-                : 'ANY',
-        guidTask: props.addDayRecord.data?.guidTask,
-    })
+    const getGender = (gender: string) => {
+        if(gender === 'М') {
+            return 'MALE'
+        } else if(gender === 'Ж') {
+            return 'FEMALE'
+        }
+        return 'ANY'
+    }
+
     const {
         data: dataApplicationEmployees,
         isFetching: loadingApplicationEmployees,
     } = outsourcingApi.endpoints.getOtsourcingApplicationDayEmployees.useQuery(
-        // {
-        //     supplierCode: currentSupplier.id,
-        //     store: props.addDayRecord.record?.shopId,
-        //     direction: props.addDayRecord.record?.directionId,
-        //     typeWork: props.addDayRecord.record?.typeWorkId,
-        //     // date: props.addDayRecord.data?.date
-        //     //     ? dayjs(props.addDayRecord.data?.date).format()
-        //     //     : '',
-        //     guidTask: props.addDayRecord.data?.guidTask,
-        // },
         {
             supplierCode: currentSupplier.id,
             store: props.addDayRecord.record?.shopId,
             direction: props.addDayRecord.record?.directionId,
             typeWork: props.addDayRecord.record?.typeWorkId,
-            timeStart: formattedTimeStart(),
-            timeEnd: formattedTimeEnd(),
-            gender:
-                props.addDayRecord.data?.gender === 'М'
-                    ? 'MALE'
-                    : props.addDayRecord.data?.gender === 'Ж'
-                    ? 'FEMALE'
-                    : 'ANY',
+            timeStart: getFormattedTimeStart(
+                props.addDayRecord.data?.date,
+                props.addDayRecord.data?.timeStart
+            ),
+            timeEnd: getFormattedTimeEnd(
+                props.addDayRecord.data?.date,
+                props.addDayRecord.data?.timeEnd
+            ),
+            gender: getGender(props.addDayRecord.data?.gender),
             guidTask: props.addDayRecord.data?.guidTask,
         },
         {
@@ -257,7 +237,6 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
                 ])
             }
         }
-        console.log('dataApplicationEmployees', dataApplicationEmployees)
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [dataApplicationEmployees, props.visible, listSelectEmployees])
 
