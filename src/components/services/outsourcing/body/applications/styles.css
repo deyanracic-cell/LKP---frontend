@@ -62,3 +62,17 @@
     /* решение, чтобы в пустых таблицах столбцы не собирались в кучу, работает с фиксированными заголовками только */
     /* width: max-content; */
 }
+
+.outsorsing-table__shop{
+    width: 200px;
+}
+
+.outsorsing-table__direction{
+    width: 350px;
+}
+.outsorsing-table__typeWork{
+    width: 280px;
+}
+.outsorsing-table__gender{
+    width: 120px;
+}
