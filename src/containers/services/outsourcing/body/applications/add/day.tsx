@@ -19,6 +19,7 @@ import { checkTimeCrossing } from 'modules/utils'
 export const OutsourcingApplicationDayAddContainer: React.FC<
     IOutsourcingApplicationDayAddContainerProps
 > = (props) => {
+    console.log(props.addDayRecord)
     const stateOutsourcing = useSelector(
         (state: IRootState) => state.outsourcing
     )
@@ -26,7 +27,9 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
     const currentSupplier = useSelector(
         (state: IRootState) => state.user.currentSupplier
     )
-    const [filteredListEmployees, setFilteredListEmployees] = useState<IOutsourcingEmployeesTableRow[]>([])
+    const [filteredListEmployees, setFilteredListEmployees] = useState<
+        IOutsourcingEmployeesTableRow[]
+    >([])
     const getHours = (
         tableEmployees: IOutsourcingAddDayEmployeeTableRow[],
         fact: boolean
@@ -56,12 +59,12 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
     }
 
     const formatHoursAndMinutes = (totalMinutes: number): string => {
-        let hours = Math.floor(totalMinutes / 60) 
+        let hours = Math.floor(totalMinutes / 60)
         let minutes = totalMinutes % 60
 
-        while(minutes >= 60) {
+        while (minutes >= 60) {
             hours += 1
-            minutes = minutes - 60;
+            minutes = minutes - 60
         }
 
         return `${hours} ч. ${minutes < 10 ? '0' : ''}${minutes} мин.`
@@ -87,34 +90,80 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
         {
             supplierCode: currentSupplier.id,
             stores: props.addDayRecord.record?.shopId,
-        },
+        }
         // { skip: !props.visible && !props.addDayRecord.record }
     )
 
- const filteredEmployees = useMemo(() => {
-     return (
-         listSelectEmployees?.data?.tableContent.filter(
-             (employee) => employee.statusName === 'VERIFICATION_PASSED'
-         ) || []
-     )
- }, [listSelectEmployees])
+    const filteredEmployees = useMemo(() => {
+        return (
+            listSelectEmployees?.data?.tableContent.filter(
+                (employee) => employee.statusName === 'VERIFICATION_PASSED'
+            ) || []
+        )
+    }, [listSelectEmployees])
 
- useEffect(() => {
-     setFilteredListEmployees(filteredEmployees)
- }, [filteredEmployees])
+    useEffect(() => {
+        setFilteredListEmployees(filteredEmployees)
+    }, [filteredEmployees])
 
+    const formattedTimeStart = () => {
+        const date = dayjs(props.addDayRecord.data?.date).format()
+        const timeStart =
+            date.substring(0, 11) + props.addDayRecord.data?.timeStart + date.substring(-6)
+         return timeStart;   
+    }
+        
+    const formattedTimeEnd = () => {
+        const date = dayjs(props.addDayRecord.data?.date).format()
+        const timeEnd =
+            date.substring(0, 11) +
+            props.addDayRecord.data?.timeEnd +
+            date.substring(-6)
+        return timeEnd 
+    }
+
+    // console.log({
+    //     supplierCode: currentSupplier.id,
+    //     store: props.addDayRecord.record?.shopId,
+    //     direction: props.addDayRecord.record?.directionId,
+    //     typeWork: props.addDayRecord.record?.typeWorkId,
+    //     timeStart: formattedTimeStart(),
+    //     timeEnd: formattedTimeEnd(),
+    //     gender:
+    //         props.addDayRecord.data?.gender === 'М'
+    //             ? 'MALE'
+    //             : props.addDayRecord.data?.gender === 'Ж'
+    //             ? 'FEMALE'
+    //             : 'ANY',
+    //     guidTask: props.addDayRecord.data?.guidTask,
+    // })
     const {
         data: dataApplicationEmployees,
         isFetching: loadingApplicationEmployees,
     } = outsourcingApi.endpoints.getOtsourcingApplicationDayEmployees.useQuery(
+        // {
+        //     supplierCode: currentSupplier.id,
+        //     store: props.addDayRecord.record?.shopId,
+        //     direction: props.addDayRecord.record?.directionId,
+        //     typeWork: props.addDayRecord.record?.typeWorkId,
+        //     // date: props.addDayRecord.data?.date
+        //     //     ? dayjs(props.addDayRecord.data?.date).format()
+        //     //     : '',
+        //     guidTask: props.addDayRecord.data?.guidTask,
+        // },
         {
             supplierCode: currentSupplier.id,
             store: props.addDayRecord.record?.shopId,
             direction: props.addDayRecord.record?.directionId,
             typeWork: props.addDayRecord.record?.typeWorkId,
-            date: props.addDayRecord.data?.date
-                ? dayjs(props.addDayRecord.data?.date).format()
-                : '',
+            timeStart: formattedTimeStart(),
+            timeEnd: formattedTimeEnd(),
+            gender:
+                props.addDayRecord.data?.gender === 'М'
+                    ? 'MALE'
+                    : props.addDayRecord.data?.gender === 'Ж'
+                    ? 'FEMALE'
+                    : 'ANY',
             guidTask: props.addDayRecord.data?.guidTask,
         },
         {
@@ -158,8 +207,8 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [props.visible, props.addDayRecord.record])
     useEffect(() => {
-        if (props.visible){
-            refreshTableEmployees();
+        if (props.visible) {
+            refreshTableEmployees()
         }
     }, [props.visible, refreshTableEmployees])
     useEffect(() => {
@@ -208,6 +257,7 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
                 ])
             }
         }
+        console.log('dataApplicationEmployees', dataApplicationEmployees)
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [dataApplicationEmployees, props.visible, listSelectEmployees])
 
@@ -342,8 +392,11 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
                 date: formValues.period.date.format(),
                 // date: dayjs(props.addDayRecord.data.date,DateFormat.toStringDDDot).format(),
                 employees: tableEmployees.map((employee) => {
-                    if(employee.employeeGuid === '') {
-                        return {...employee, employeeGuid: EMPLOYEE_DELETION_ID}
+                    if (employee.employeeGuid === '') {
+                        return {
+                            ...employee,
+                            employeeGuid: EMPLOYEE_DELETION_ID,
+                        }
                     }
                     return employee
                 }),

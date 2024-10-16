@@ -111,7 +111,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                         guidUnreliable: body.guidUnreliable,
                         oldSurname: body.oldSurname,
                         passportIssueDate: body.passportIssueDate,
-                        checkID: body.checkID
+                        checkID: body.checkID,
                     },
                 }
             },
@@ -131,7 +131,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                 } catch {}
             },
         }),
-        
+
         addOtsourcingApplicationRow: builder.mutation<
             IOutsourcingApplicationsResponse,
             IOutsourcingApplicationAddRowRequest
@@ -214,7 +214,9 @@ export const outsourcingApi = apiSlice.injectEndpoints({
             IOutsourcingApplicationDayEmployeesRequest
         >({
             query: (params) =>
-                `/outsourcing/application/employees/${params.supplierCode}/${params.date}/${params.store}/${params.direction}/${params.typeWork}/${params.guidTask}`,
+                // `/outsourcing/application/employees/${params.supplierCode}/${params.date}/${params.store}/${params.direction}/${params.typeWork}/${params.guidTask}`,
+                `/outsourcing/application/employees/${params.supplierCode}/${params.timeStart}/${params.timeEnd}/${params.store}/${params.direction}/${params.typeWork}/${params.guidTask}/${params.gender}`,
+
             transformResponse: (
                 response: IOutsourcingApplicationDayEmployeesApi
             ) => {

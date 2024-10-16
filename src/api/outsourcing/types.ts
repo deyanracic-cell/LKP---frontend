@@ -360,7 +360,10 @@ export interface IOutsourcingApplicationDayEmployeesRequest {
     store: string
     direction: string
     typeWork: string
-    date: string
+    // date: string
+    timeStart: string
+    timeEnd: string
+    gender: string
     guidTask: string
 }
 
