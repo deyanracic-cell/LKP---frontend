@@ -1,3 +1,4 @@
+import './styles.css';
 import { useCallback, useEffect, useState } from 'react'
 import { Spin } from 'antd'
 import {
@@ -25,7 +26,7 @@ import { EmployeeEmploymentCell } from './cell/employeeCount'
 
 export const OutsourcingApplicationsContainer: React.FC<
     IOutsourcingApplicationsContainerProps
-> = (props) => {
+> = () => {
     const dispatch = useAppDispatch()
     const stateOutsourcing = useSelector(
         (state: IRootState) => state.outsourcing
@@ -193,8 +194,9 @@ export const OutsourcingApplicationsContainer: React.FC<
 
             columns.push({
                 title: day1.format('DD.MM'),
-                className: 'head-dt',
+                className: 'head-dt outsorsing-table__cell',
                 align: 'center',
+                width: 55,
                 children: [
                     {
                         title: getWeekDay(day1.isoWeekday())?.toUpperCase(),
@@ -206,8 +208,7 @@ export const OutsourcingApplicationsContainer: React.FC<
                                 dataIndex: day1.format('YYYY-MM-DD'),
                                 align: 'center',
                                 className:
-                                    'outsourcing-datetd outsourcing-datetd_top',
-                                width: 55,
+                                    'outsourcing-datetd outsourcing-datetd_top outsorsing-table__cell',
                                 render: (
                                     row: IOutsourcingApplications,
                                     record: IOutsourcingApplicationsTableRow
