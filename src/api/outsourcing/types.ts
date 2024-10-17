@@ -102,6 +102,11 @@ export interface IOutsourcingApplications {
 export interface IOutsourcingApplicationsByDate extends IOutsourcingApplications {
     directionId: string
     typeWorkId: string
+    shop: string
+    shopId: string
+    key: string
+    direction: string
+    typeWork: string
 }
 
 export interface IOutsourcingApplicationsTableContentApi {
@@ -112,6 +117,21 @@ export interface IOutsourcingApplicationsTableContentApi {
     gender: string
     comment: string
     outsourcingApplication: IOutsourcingApplications[]
+}
+
+export interface IOutsourcingAddDayInfo {
+    shopId: string
+    directionId: string
+    typeWorkId: string
+    timeStart: string
+    timeEnd: string
+    gender: string
+    guidTask: string
+    date: string
+    guidStringTask: string
+    direction: string
+    typeWork: string
+    shop: string
 }
 
 export interface IOutsourcingEmployeesTableRow {
@@ -343,6 +363,7 @@ export interface IOutsourcingAddDayEmployeeTableRow {
     timeStart: string
     timeEnd: string
     guidStringTask: string
+    comment?: string
 }
 
 export interface IOutsourcingApplicationDayEmployeesApi
@@ -352,6 +373,7 @@ export interface IOutsourcingApplicationDayEmployeesApi
         timeStart: string
         timeEnd: string
         guidStringTask: string
+        comment?: string
     }[]
 }
 

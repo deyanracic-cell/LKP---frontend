@@ -1,5 +1,6 @@
 import { Col, Popover, Row } from 'antd'
 import {
+    IOutsourcingAddDayInfo,
     IOutsourcingApplications,
     IOutsourcingApplicationsByDate,
     IOutsourcingApplicationsTableRow,
@@ -13,10 +14,11 @@ import { IRootState } from 'redux/reducers/state'
 interface EmployeeEmploymentCellProps {
     record: IOutsourcingApplicationsTableRow
     row: IOutsourcingApplications
-    clickApplicationAddDay: (
-        record: IOutsourcingApplicationsTableRow,
-        row: IOutsourcingApplications
-    ) => void
+    // clickApplicationAddDay: (
+    //     record: IOutsourcingApplicationsTableRow,
+    //     row: IOutsourcingApplications
+    // ) => void
+    clickApplicationAddDay: (data: IOutsourcingAddDayInfo) => void
 }
 
 export const EmployeeEmploymentCell = ({
@@ -28,10 +30,13 @@ EmployeeEmploymentCellProps) => {
     const stateOutsourcing = useSelector(
         (state: IRootState) => state.outsourcing
     )
+
     const [totalPlannedCount, setTotalPlannedCount] = useState(0)
     const [totalFactCount, setTotalFactCount] = useState(0)
     const [assignedEmployees, setAssignedEmployees] = useState<string[]>([])
-
+    const [dataAddDay, setDataAddDay] = useState<IOutsourcingAddDayInfo>(
+        {} as IOutsourcingAddDayInfo
+    )
     const filterApplicationsByDateAndTask = useMemo(
         () =>
             (
@@ -39,44 +44,93 @@ EmployeeEmploymentCellProps) => {
                 data: IOutsourcingApplications
             ): IOutsourcingApplicationsByDate[] => {
                 let filteredApplications: IOutsourcingApplicationsByDate[] = []
-
-                if (stateOutsourcing.applicationEmpoyeesByDate[data.date]) {
-                    filteredApplications =
+                    if (
                         stateOutsourcing.applicationEmpoyeesByDate[
                             data.date
-                        ].filter((r) => {
-                            if (
-                                r.directionId == record.directionId &&
-                                r.typeWorkId === record.typeWorkId &&
-                                r.date === data.date &&
-                                r.guidTask === data.guidTask
-                            ) {
-                                return r
-                            }
-                        })
-                }
+                        ]
+                    ) {
+                        filteredApplications =
+                            stateOutsourcing.applicationEmpoyeesByDate[
+                                data.date
+                            ].filter((r) => {
+                                if (
+                                    r.directionId ==
+                                        record.directionId &&
+                                    r.typeWorkId ===
+                                        record.typeWorkId &&
+                                    r.date === data.date &&
+                                    r.guidTask === data.guidTask &&
+                                    r.timeStart === data.timeStart &&
+                                    r.timeEnd === data.timeEnd &&
+                                    r.gender === data.gender &&
+                                    r.shopId === record.shopId
+                                ) {
+                                    return r
+                                }
+                            })
+                    }
                 return filteredApplications
             },
         [stateOutsourcing.applicationEmpoyeesByDate, record, data]
     )
+
     useEffect(() => {
         if (stateOutsourcing.applicationEmpoyeesByDate) {
             const filteredEmployees = filterApplicationsByDateAndTask(
                 record,
                 data
             )
-            setTotalPlannedCount(() =>
-                filteredEmployees.reduce((acc, curr) => acc + curr.countPlan, 0)
-            )
-            setTotalFactCount(
-                () => filteredEmployees.filter((e) => e.countFact > 0).length
-            )
-            setAssignedEmployees(() =>
-                filteredEmployees
-                    .filter((e) => e.employee !== '')
-                    .map((e) => e.employee)
-                    .sort()
-            )
+            if(filteredEmployees.length > 0) {
+                
+                const {
+                    shopId,
+                    directionId,
+                    typeWorkId,
+                    timeStart,
+                    timeEnd,
+                    gender,
+                    guidTask,
+                    date,
+                    guidStringTask,
+                    direction,
+                    typeWork,
+                    shop
+                } = filteredEmployees[0]
+                setDataAddDay({
+                    shopId,
+                    directionId,
+                    typeWorkId,
+                    timeStart,
+                    timeEnd,
+                    gender,
+                    guidTask,
+                    date,
+                    guidStringTask,
+                    direction,
+                    typeWork,
+                    shop
+                }) 
+
+                setTotalPlannedCount(() =>
+                    filteredEmployees.reduce(
+                        (acc, curr) => acc + curr.countPlan,
+                        0
+                    )
+                )
+                setTotalFactCount(
+                    () =>
+                        filteredEmployees.filter(
+                            (e) => e.countFact > 0
+                        ).length
+                )
+                setAssignedEmployees(() =>
+                    filteredEmployees
+                        .filter((e) => e.employee !== '')
+                        .map((e) => e.employee)
+                        .sort()
+                )
+                console.log('filteredEmployees', filteredEmployees)
+            }
         }
     }, [filterApplicationsByDateAndTask])
 
@@ -86,7 +140,8 @@ EmployeeEmploymentCellProps) => {
                 gutter={[0, 0]}
                 justify={'center'}
                 align={'middle'}
-                onClick={() => clickApplicationAddDay(record, data)}
+                // onClick={() => clickApplicationAddDay(record, data)}
+                onClick={() => clickApplicationAddDay(dataAddDay)}
             >
                 <Popover
                     // className={`outsourcing-td ${
@@ -155,7 +210,8 @@ EmployeeEmploymentCellProps) => {
 
     return (
         <Row
-            onClick={() => clickApplicationAddDay(record, data)}
+            // onClick={() => clickApplicationAddDay(record, data)}
+            onClick={() => clickApplicationAddDay(dataAddDay)}
             gutter={[0, 0]}
             justify={'center'}
             align={'middle'}

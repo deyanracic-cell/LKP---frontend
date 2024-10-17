@@ -2,6 +2,7 @@ import { IUser } from 'types'
 import { ICommon, IPeriodString, IValue } from './common'
 import {
     IOutsourcingAddDayEmployeeTableRow,
+    IOutsourcingAddDayInfo,
     IOutsourcingApplications,
     IOutsourcingApplicationsByDate,
     IOutsourcingApplicationsTableRow,
@@ -169,10 +170,11 @@ export interface IOutsourcingApplicationRowAddComponentProps {
 export interface IOutsourcingApplicationDayAddContainerProps {
     visible: boolean
     setVisible: (visible: boolean) => void
-    addDayRecord: {
-        record: IOutsourcingApplicationsTableRow
-        data: IOutsourcingApplications
-    }
+    // addDayRecord: {
+    //     record: IOutsourcingApplicationsTableRow
+    //     data: IOutsourcingApplications
+    // }
+    addDayRecord: IOutsourcingAddDayInfo
     refreshTableApplications: () => void
 }
 
@@ -183,10 +185,11 @@ export interface IOutsourcingApplicationDayAddComponentProps {
     applyParameters: () => void
     form: FormInstance<any>
     listEmployees: IOutsourcingEmployeesTableRow[]
-    addDayRecord: {
-        record: IOutsourcingApplicationsTableRow
-        data: IOutsourcingApplications
-    }
+    // addDayRecord: {
+    //     record: IOutsourcingApplicationsTableRow
+    //     data: IOutsourcingApplications
+    // }
+    addDayRecord: IOutsourcingAddDayInfo
     tableEmployees: IOutsourcingAddDayEmployeeTableRow[]
     changeTableEmployee: (
         index: number,
@@ -205,10 +208,11 @@ export interface IOutsourcingBreakTimePeriodComponentProps {
     close: () => void
     applyParameters: () => void
     form: FormInstance<any>
-    addDayRecord: {
-        record: IOutsourcingApplicationsTableRow
-        data: IOutsourcingApplications
-    }
+    // addDayRecord: {
+    //     record: IOutsourcingApplicationsTableRow
+    //     data: IOutsourcingApplications
+    // }
+    addDayRecord: IOutsourcingAddDayInfo
 }
 
 export interface IOutsourcingTypeWorks {

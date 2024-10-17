@@ -15,10 +15,12 @@ import { OutsourcingApplicationDayAddComponent } from 'components/services/outso
 import { OutsourcingBreakTimePeriodComponent } from 'components/services/outsourcing/body/applications/add/breakTimePeriod'
 import { EMPLOYEE_DELETION_ID } from 'const/constants'
 import { checkTimeCrossing } from 'modules/utils'
+import utc from 'dayjs/plugin/utc'
 
 export const OutsourcingApplicationDayAddContainer: React.FC<
     IOutsourcingApplicationDayAddContainerProps
 > = (props) => {
+    dayjs.extend(utc)
     const stateOutsourcing = useSelector(
         (state: IRootState) => state.outsourcing
     )
@@ -88,7 +90,7 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
     } = outsourcingApi.endpoints.getOtsourcingEmployees.useQuery(
         {
             supplierCode: currentSupplier.id,
-            stores: props.addDayRecord.record?.shopId,
+            stores: props.addDayRecord?.shopId,
         }
         // { skip: !props.visible && !props.addDayRecord.record }
     )
@@ -108,12 +110,14 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
     const getFormattedTimeStart = (date: string, timeStart: string) => {
         const currentDate = dayjs(date).format('YYYY-MM-DD')
         const currentTimeStart = timeStart || '00:00:00'
+        // return `${currentDate}T${currentTimeStart}+00:00`
         return dayjs(`${currentDate}${currentTimeStart}`).format()
     }
         
     const getFormattedTimeEnd = (date: string, timeEnd: string) => {
         const currentDate = dayjs(date).format('YYYY-MM-DD')
         const currentTimeEnd = timeEnd || '00:00:00'
+        // return `${currentDate}T${currentTimeEnd}+00:00`
         return dayjs(`${currentDate}${currentTimeEnd}`).format()
     }
 
@@ -126,28 +130,45 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
         return 'ANY'
     }
 
+    console.log({
+        supplierCode: currentSupplier.id,
+        store: props.addDayRecord?.shopId,
+        direction: props.addDayRecord?.directionId,
+        typeWork: props.addDayRecord?.typeWorkId,
+        timeStart: getFormattedTimeStart(
+            props.addDayRecord?.date,
+            props.addDayRecord?.timeStart
+        ),
+        timeEnd: getFormattedTimeEnd(
+            props.addDayRecord?.date,
+            props.addDayRecord?.timeEnd
+        ),
+        gender: getGender(props.addDayRecord?.gender),
+        guidTask: props.addDayRecord?.guidTask,
+    })
+
     const {
         data: dataApplicationEmployees,
         isFetching: loadingApplicationEmployees,
     } = outsourcingApi.endpoints.getOtsourcingApplicationDayEmployees.useQuery(
         {
             supplierCode: currentSupplier.id,
-            store: props.addDayRecord.record?.shopId,
-            direction: props.addDayRecord.record?.directionId,
-            typeWork: props.addDayRecord.record?.typeWorkId,
+            store: props.addDayRecord?.shopId,
+            direction: props.addDayRecord?.directionId,
+            typeWork: props.addDayRecord?.typeWorkId,
             timeStart: getFormattedTimeStart(
-                props.addDayRecord.data?.date,
-                props.addDayRecord.data?.timeStart
+                props.addDayRecord?.date,
+                props.addDayRecord?.timeStart
             ),
             timeEnd: getFormattedTimeEnd(
-                props.addDayRecord.data?.date,
-                props.addDayRecord.data?.timeEnd
+                props.addDayRecord?.date,
+                props.addDayRecord?.timeEnd
             ),
-            gender: getGender(props.addDayRecord.data?.gender),
-            guidTask: props.addDayRecord.data?.guidTask,
+            gender: getGender(props.addDayRecord?.gender),
+            guidTask: props.addDayRecord?.guidTask,
         },
         {
-            skip: !props.visible && !props.addDayRecord.data,
+            skip: !props.visible && !props.addDayRecord?.date,
             refetchOnMountOrArgChange: true,
         }
     )
@@ -166,33 +187,36 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
     const [formBreakTimePeriod] = Form.useForm()
 
     useEffect(() => {
-        if (props.visible && props.addDayRecord?.record) {
+        if (props.visible && props.addDayRecord) {
             form.setFieldsValue({
-                direction: props.addDayRecord.record.direction,
-                store: props.addDayRecord.record.shop,
-                typeWork: props.addDayRecord.record.typeWork,
-                comment: props.addDayRecord.data.comment,
+                direction: props.addDayRecord.direction,
+                store: props.addDayRecord.shop,
+                typeWork: props.addDayRecord.typeWork,
+                // comment: props.addDayRecord.data.comment, //
                 // hoursPlan: props.addDayRecord.data.countPlan,
                 // hoursPlan: getHoursPlan(props.addDayRecord.data),
                 // hoursFact: props.addDayRecord.data.countFact,
                 period: {
-                    date: dayjs(props.addDayRecord.data.date),
+                    date: dayjs(props.addDayRecord.date),
                     time: [
-                        dayjs(props.addDayRecord.data.timeStart, 'HH:mm:ss'),
-                        dayjs(props.addDayRecord.data.timeEnd, 'HH:mm:ss'),
+                        dayjs(props.addDayRecord.timeStart, 'HH:mm:ss'),
+                        dayjs(props.addDayRecord.timeEnd, 'HH:mm:ss'),
                     ],
                 },
             })
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [props.visible, props.addDayRecord.record])
+    }, [props.visible, props.addDayRecord])
     useEffect(() => {
         if (props.visible) {
             refreshTableEmployees()
         }
     }, [props.visible, refreshTableEmployees])
+
+    
     useEffect(() => {
         if (!loadingApplicationEmployees && dataApplicationEmployees) {
+            console.log('dataApplicationEmployees', dataApplicationEmployees)
             form.setFieldValue(
                 'hoursPlan',
                 getHoursPlan(dataApplicationEmployees.data)
@@ -225,14 +249,15 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
                             }
                         }
                     ),
+                    comment: dataApplicationEmployees.data.map((employeeData) => employeeData.comment)
                 })
             } else {
                 setTableEmployees([
                     {
                         key: 0,
-                        timeStart: props.addDayRecord.data.timeStart,
-                        timeEnd: props.addDayRecord.data.timeEnd,
-                        guidStringTask: props.addDayRecord.data.guidStringTask,
+                        timeStart: props.addDayRecord.timeStart,
+                        timeEnd: props.addDayRecord.timeEnd,
+                        guidStringTask: props.addDayRecord.guidStringTask,
                     },
                 ])
             }
@@ -363,11 +388,11 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
                               .map((param) => param.id)
                               .join(',')
                         : 'None',
-                store: props.addDayRecord.record.shopId,
-                direction: props.addDayRecord.record.directionId,
-                typeWork: props.addDayRecord.record.typeWorkId,
-                guidStringTask: props.addDayRecord.record.guidStringTask,
-                guidTask: props.addDayRecord.data.guidTask,
+                store: props.addDayRecord.shopId,
+                direction: props.addDayRecord.directionId,
+                typeWork: props.addDayRecord.typeWorkId,
+                guidStringTask: props.addDayRecord.guidStringTask,
+                guidTask: props.addDayRecord.guidTask,
                 date: formValues.period.date.format(),
                 // date: dayjs(props.addDayRecord.data.date,DateFormat.toStringDDDot).format(),
                 employees: tableEmployees.map((employee) => {
@@ -398,11 +423,11 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
         close,
         currentSupplier.id,
         form,
-        props.addDayRecord.record?.guidStringTask,
-        props.addDayRecord.record?.directionId,
-        props.addDayRecord.record?.shopId,
-        props.addDayRecord.record?.typeWorkId,
-        props.addDayRecord.data?.guidTask,
+        props.addDayRecord?.guidStringTask,
+        props.addDayRecord?.directionId,
+        props.addDayRecord?.shopId,
+        props.addDayRecord?.typeWorkId,
+        props.addDayRecord?.guidTask,
         stateCommon.availableStores.length,
         stateCommon.checkStores,
         stateOutsourcing.period.endDate,
@@ -419,10 +444,10 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
         formBreakTimePeriod.validateFields().then(async (formValues) => {
             setLoadingBreakTimePeriod(true)
             const momentStart = dayjs(
-                props.addDayRecord.data?.timeStart,
+                props.addDayRecord?.timeStart,
                 'HH:mm'
             )
-            let momentEnd = dayjs(props.addDayRecord.data?.timeEnd, 'HH:mm')
+            let momentEnd = dayjs(props.addDayRecord?.timeEnd, 'HH:mm')
             const hours = Math.floor(
                 momentEnd.diff(momentStart, 'hours') / formValues.rows
             )
@@ -461,8 +486,8 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
     }, [
         closeBreakTimePeriod,
         formBreakTimePeriod,
-        props.addDayRecord.data?.timeEnd,
-        props.addDayRecord.data?.timeStart,
+        props.addDayRecord?.timeEnd,
+        props.addDayRecord?.timeStart,
         tableEmployees,
     ])
 
@@ -496,3 +521,4 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
         </>
     )
 }
+

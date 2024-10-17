@@ -20,10 +20,10 @@ import { IOutsourcingAddDayEmployeeTableRow } from 'api/outsourcing/types'
 function formEditingAvailable(
     props: IOutsourcingApplicationDayAddComponentProps
 ): boolean {
-    if (!props.addDayRecord.data) return true
+    if (!props.addDayRecord) return true
 
     return (
-        new Date(props.addDayRecord.data.date) > new Date(Date.now() - 86400000)
+        new Date(props.addDayRecord.date) > new Date(Date.now() - 86400000)
     )
 }
 
@@ -64,11 +64,11 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                             minuteStep={15}
                             disabledTime={(_, type?: 'start' | 'end') => {
                                 const hStart = dayjs(
-                                    props.addDayRecord.data.timeStart,
+                                    props.addDayRecord.timeStart,
                                     'HH:mm:ss'
                                 ).hour()
                                 const hEnd = dayjs(
-                                    props.addDayRecord.data.timeEnd,
+                                    props.addDayRecord.timeEnd,
                                     'HH:mm:ss'
                                 ).hour()
                                 // if (type === "start") {
@@ -102,7 +102,7 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                     index: number
                 ) => {
                     return (
-                        <span>{props.addDayRecord.data.gender}</span>
+                        <span>{props.addDayRecord.gender}</span>
                     )
                 },
             },
@@ -112,10 +112,15 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                 align: 'left',
                 width: 250,
                 render: (
+                    text: string,
+                    record: any,
                     index: number
                 ) => {
                     return (
-                        <span style={{width: '150px'}}>{props.addDayRecord.data.comment}</span>
+                        <span style={{ width: '150px' }}>
+                            {/* {props.addDayRecord.data.comment} */}
+                            {record.comment}
+                        </span>
                     )
                 },
             },

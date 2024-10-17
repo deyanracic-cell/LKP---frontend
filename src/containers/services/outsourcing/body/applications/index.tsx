@@ -12,6 +12,7 @@ import { useAppDispatch } from 'redux/store'
 import { outsourcingApi } from 'api/outsourcing/api'
 import { getWeekDay } from 'modules/weeksday'
 import {
+    IOutsourcingAddDayInfo,
     IOutsourcingApplications,
     IOutsourcingApplicationsByDate,
     IOutsourcingApplicationsResponse,
@@ -41,12 +42,16 @@ export const OutsourcingApplicationsContainer: React.FC<
     )
     const [visibleAddRow, setVisibleAddRow] = useState(false)
     const [visibleAddDay, setVisibleAddDay] = useState(false)
-    const [addDayRecord, setAddDayRecord] = useState(
-        {} as {
-            record: IOutsourcingApplicationsTableRow
-            data: IOutsourcingApplications
-        }
+    // const [addDayRecord, setAddDayRecord] = useState(
+    //     {} as {
+    //         record: IOutsourcingApplicationsTableRow
+    //         data: IOutsourcingApplications
+    //     }
+    // )
+    const [addDayRecord, setAddDayRecord] = useState<IOutsourcingAddDayInfo>(
+        {} as IOutsourcingAddDayInfo
     )
+    
 
     const getApplicationEmployees = (
         data?: IOutsourcingApplicationsTableRow[]
@@ -116,6 +121,11 @@ export const OutsourcingApplicationsContainer: React.FC<
             const taskInfo = {
                 directionId: row.directionId,
                 typeWorkId: row.typeWorkId,
+                shop: row.shop,
+                shopId: row.shopId,
+                key: row.key,
+                direction: row.direction,
+                typeWork: row.typeWork
             }
             row.outsourcingApplication.forEach((e) => {
                 employeesWithTaskInfo.push({ ...e, ...taskInfo })
@@ -245,10 +255,12 @@ export const OutsourcingApplicationsContainer: React.FC<
     }
 
     const clickApplicationAddDay = (
-        record: IOutsourcingApplicationsTableRow,
-        data: IOutsourcingApplications
+        // record: IOutsourcingApplicationsTableRow,
+        // data: IOutsourcingApplications
+        data: IOutsourcingAddDayInfo
     ) => {
-        setAddDayRecord({ record: record, data: data })
+        // setAddDayRecord({ record: record, data: data })
+        setAddDayRecord(data)
         setVisibleAddDay(true)
     }
 
