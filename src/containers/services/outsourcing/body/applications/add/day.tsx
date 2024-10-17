@@ -110,15 +110,15 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
     const getFormattedTimeStart = (date: string, timeStart: string) => {
         const currentDate = dayjs(date).format('YYYY-MM-DD')
         const currentTimeStart = timeStart || '00:00:00'
-        // return `${currentDate}T${currentTimeStart}+00:00`
-        return dayjs(`${currentDate}${currentTimeStart}`).format()
+        return `${currentDate}T${currentTimeStart}`
+        // return dayjs(`${currentDate}${currentTimeStart}`).format()
     }
         
     const getFormattedTimeEnd = (date: string, timeEnd: string) => {
         const currentDate = dayjs(date).format('YYYY-MM-DD')
         const currentTimeEnd = timeEnd || '00:00:00'
-        // return `${currentDate}T${currentTimeEnd}+00:00`
-        return dayjs(`${currentDate}${currentTimeEnd}`).format()
+        return `${currentDate}T${currentTimeEnd}`
+        // return dayjs(`${currentDate}${currentTimeEnd}`).format()
     }
 
     const getGender = (gender: string) => {
