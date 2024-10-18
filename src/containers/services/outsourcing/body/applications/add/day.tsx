@@ -130,23 +130,6 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
         return 'ANY'
     }
 
-    console.log({
-        supplierCode: currentSupplier.id,
-        store: props.addDayRecord?.shopId,
-        direction: props.addDayRecord?.directionId,
-        typeWork: props.addDayRecord?.typeWorkId,
-        timeStart: getFormattedTimeStart(
-            props.addDayRecord?.date,
-            props.addDayRecord?.timeStart
-        ),
-        timeEnd: getFormattedTimeEnd(
-            props.addDayRecord?.date,
-            props.addDayRecord?.timeEnd
-        ),
-        gender: getGender(props.addDayRecord?.gender),
-        guidTask: props.addDayRecord?.guidTask,
-    })
-
     const {
         data: dataApplicationEmployees,
         isFetching: loadingApplicationEmployees,
@@ -216,7 +199,6 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
     
     useEffect(() => {
         if (!loadingApplicationEmployees && dataApplicationEmployees) {
-            console.log('dataApplicationEmployees', dataApplicationEmployees)
             form.setFieldValue(
                 'hoursPlan',
                 getHoursPlan(dataApplicationEmployees.data)

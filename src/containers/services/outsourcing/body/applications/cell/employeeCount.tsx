@@ -129,7 +129,6 @@ EmployeeEmploymentCellProps) => {
                         .map((e) => e.employee)
                         .sort()
                 )
-                console.log('filteredEmployees', filteredEmployees)
             }
         }
     }, [filterApplicationsByDateAndTask])
