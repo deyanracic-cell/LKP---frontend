@@ -9,7 +9,9 @@
 } 
 #outsourcing-content .ant-tabs-nav{
     margin-bottom: 0 ;
-    padding-bottom: 16px;
+    /* padding-bottom: 16px; */
+    padding-bottom: 0;
+
 }
 #outsourcing-content .ant-table-small td{
     padding-top: 2px;

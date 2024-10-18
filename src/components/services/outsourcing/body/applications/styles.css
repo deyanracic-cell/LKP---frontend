@@ -7,16 +7,16 @@
 }
 
 .outsourcing-satisfied {
-    background-color: #75914b;
+    background-color: var(--COLOR-APPLICATIONS-TABLE-APPOINTED);
 }
 
 .outsourcing-not-satisfied {
-    background-color: rgb(248, 104, 104);
+    background-color: var(--COLOR-APPLICATIONS-TABLE-REQUESTED);
 }
 
 .outsourcing-change-plan {
-    background-color: #eaf60e;
-        color: black;
+    background-color: var(--COLOR-APPLICATIONS-TABLE-MODIFIELD);
+    color: black;
 
 }
 
@@ -64,15 +64,15 @@
 }
 
 .outsorsing-table__shop{
-    width: 200px;
+    width: 170px;
 }
 
 .outsorsing-table__direction{
-    width: 350px;
+    width: 300px;
 }
 .outsorsing-table__typeWork{
     width: 280px;
 }
 .outsorsing-table__gender{
-    width: 120px;
+    width: 105px;
 }
