@@ -250,8 +250,9 @@ export const OutsourcingApplicationsContainer: React.FC<
     const clickApplicationAddRow = (
         record: IOutsourcingApplicationsTableRow
     ) => {
-        setAddRowRecord(record)
-        setVisibleAddRow(true)
+        // временная заглушка
+        // setAddRowRecord(record)
+        // setVisibleAddRow(true)
     }
 
     const clickApplicationAddDay = (
