@@ -3,10 +3,11 @@ import { useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
 import { useAppDispatch } from "redux/store";
 import { outsourcingApi } from "api/outsourcing/api";
-import { IOutsourcingEmployeesTableRow } from "api/outsourcing/types";
+import { IOutsourcingApplicationsByDate, IOutsourcingEmployeesTableRow } from "api/outsourcing/types";
 import { outsourcingActions } from "redux/actions";
 import { OutsourcingEmployeesComponent } from "components/services/outsourcing/body/employees";
 import { openNotification } from "modules/common";
+import dayjs from "dayjs";
 
 export const OutsourcingEmployeesContainer: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -43,25 +44,37 @@ export const OutsourcingEmployeesContainer: React.FC = () => {
 
   const deleteEmployee = useCallback(
     async (record: IOutsourcingEmployeesTableRow) => {
-      try {
-        dispatch(outsourcingActions.loading(true));
+      const isApponted = checkEmployeeAppointed(record) // проверяем назначен ли сотрудник с текущей даты
+      
+      if (!isApponted) {
+        try {
+            dispatch(outsourcingActions.loading(true))
 
-        await employeeDeletePerformFetch({
-          supplierCode: currentSupplier.id,
-          stores:
-            stateCommon.checkStores.length !==
-            stateCommon.availableStores.length
-              ? stateCommon.checkStores.map((param) => param.id).join(",")
-              : "None",
-          employeeGuid: record.employeeGuid,
-        }).unwrap();
-        openNotification(
-          "success",
-          "Готово",
-          `Сотрудник ${record.employee} деактивирован`
-        );
-      } finally {
-        dispatch(outsourcingActions.loading(false));
+            await employeeDeletePerformFetch({
+                supplierCode: currentSupplier.id,
+                stores:
+                    stateCommon.checkStores.length !==
+                    stateCommon.availableStores.length
+                        ? stateCommon.checkStores
+                              .map((param) => param.id)
+                              .join(',')
+                        : 'None',
+                employeeGuid: record.employeeGuid,
+            }).unwrap()
+            openNotification(
+                'success',
+                'Готово',
+                `Сотрудник ${record.employee} деактивирован`
+            )
+        } finally {
+            dispatch(outsourcingActions.loading(false))
+        }
+      } else {
+          openNotification(
+              'info',
+              'Нельзя удалить',
+              `Сотрудник ${record.employee} назначен на заявку`
+          )
       }
     },
     [
@@ -72,7 +85,35 @@ export const OutsourcingEmployeesContainer: React.FC = () => {
       stateCommon.checkStores,
     ]
   );
+    const checkEmployeeAppointed = useCallback(
+        (record: IOutsourcingEmployeesTableRow): boolean => {
+            let isApponted = false
+            const currentDate = dayjs().format('YYYY-MM-DD')
+            const filteredData: {
+                [key: string]: IOutsourcingApplicationsByDate[]
+            } = {}
 
+            Object.keys(stateOutsourcing.applicationEmpoyeesByDate).forEach(
+                (dateKey) => {
+                    if (dayjs(dateKey).isSameOrAfter(currentDate)) {
+                        filteredData[dateKey] =
+                            stateOutsourcing.applicationEmpoyeesByDate[dateKey]
+                    }
+                }
+            )
+
+            Object.keys(filteredData).forEach((dateKey) => {
+                filteredData[dateKey].forEach((application) => {
+                    if (application.guidEmployee === record.employeeGuid) {
+                        isApponted = true
+                    }
+                })
+            })
+
+            return isApponted
+        },
+        [deleteEmployee, stateOutsourcing.applicationEmpoyeesByDate]
+    )
 
   const editEmployee = useCallback(
     async (record: IOutsourcingEmployeesTableRow) => {
