@@ -8,6 +8,7 @@ import { IOutsourcingEmployeeAddRequest } from "api/outsourcing/types";
 import { outsourcingActions } from "redux/actions";
 import { OutsourcingEmployeeAddComponent } from "components/services/outsourcing/body/employees/add";
 import { openNotification } from "modules/common";
+// // import { uuidv4 } from "modules/undersupply";
 
 export const OutsourcingEmployeeAddContainer: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -38,24 +39,30 @@ export const OutsourcingEmployeeAddContainer: React.FC = () => {
       }
 
       const requestData: IOutsourcingEmployeeAddRequest = {
-        supplierCode: currentSupplier.id,
-        stores:
-          stateCommon.checkStores.length !== stateCommon.availableStores.length
-            ? stateCommon.checkStores.map((param) => param.id).join(",")
-            : "None",
-        name: `${formValues.surname} ${formValues.firstname} ${formValues.patronymic}`,
-        firstname: formValues.firstname,
-        surname: formValues.surname,
-        patronymic: formValues.patronymic,
-        passportSeries: formValues.passportSeries,
-        passportNumber: formValues.passportNumber,
-        address: formValues.address,
-        phone: formValues.phone.replace(/[^\d]/g, ''),
-        fileData: stateOutsourcing.employeePhoto,      
-        birthdate: formValues.birthdate,
-        cityGuid: formValues.city,
-        date: formValues.date?.format(),
-      };
+          supplierCode: currentSupplier.id,
+          stores:
+              stateCommon.checkStores.length !==
+              stateCommon.availableStores.length
+                  ? stateCommon.checkStores.map((param) => param.id).join(',')
+                  : 'None',
+          inn: formValues.inn,
+          name: `${formValues.surname} ${formValues.firstname} ${formValues.patronymic}`,
+          firstname: formValues.firstname,
+          surname: formValues.surname,
+          patronymic: formValues.patronymic,
+          passportSeries: formValues.passportSeries,
+          passportNumber: formValues.passportNumber,
+          address: formValues.address,
+          phone: formValues.phone.replace(/[^\d]/g, ''),
+          fileData: stateOutsourcing.employeePhoto,
+          birthdate: formValues.birthdate,
+          cityGuid: formValues.city,
+          date: formValues.date?.format(),
+          // guidUnreliable: uuidv4(),
+          guidUnreliable: '',
+          oldSurname: formValues.oldSurname,
+          passportIssueDate: formValues.passportIssueDate,
+      }
       try {
         await employeeAddPerformFetch(requestData).unwrap();
         openNotification("success", "Готово", "Сотрудник добавлен и отправлен на проверку в СБ");
@@ -80,6 +87,7 @@ export const OutsourcingEmployeeAddContainer: React.FC = () => {
       close={close}
       form={form}
       listCities={stateCommon.availableCities}
+      title="Добавление сотрудника"
     />
   );
 };

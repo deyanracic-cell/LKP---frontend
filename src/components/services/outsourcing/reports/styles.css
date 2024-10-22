@@ -35,6 +35,17 @@
     margin-bottom: 0.5cm;
     padding: 0.5cm;
 }
+
+.td_center {
+    text-align: center;
+}
+.td_right {
+    text-align: right;
+}
+.td_minwidth {
+    min-width: 20px;
+}
+
 @media print {
     body, div[data-size=A4] {
         margin: 0;
@@ -44,12 +55,13 @@
     a[href]:after { content: none; }
     @page { margin: 0; }
 }
+
 .print-title {
     font-weight: bold;
 }
 
 .print-tamplate table {
-    font-size:14px;
+    font-size:12px;
     border-width:0px;
     width:100%;
     border-collapse: collapse;
@@ -64,9 +76,8 @@
 .print-tamplate1 td {
     border: 3px solid black;
 }
-.td_center {
-    text-align: center;
-}
+
+
 .print-right {
     max-width: 9em;
     margin-left: auto;

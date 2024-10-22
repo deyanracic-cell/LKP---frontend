@@ -2,7 +2,9 @@ import { IUser } from 'types'
 import { ICommon, IPeriodString, IValue } from './common'
 import {
     IOutsourcingAddDayEmployeeTableRow,
+    IOutsourcingAddDayInfo,
     IOutsourcingApplications,
+    IOutsourcingApplicationsByDate,
     IOutsourcingApplicationsTableRow,
     IOutsourcingEmployeesTableRow,
     IOutsourcingPlanFactData,
@@ -21,6 +23,13 @@ export enum StatusPretension {
     approve = 'Согласована',
 }
 
+export interface applicationEmpoyeeInfo {
+    employee: string
+    guidEmployee: string
+    guidStringTask: string
+    date: string
+}
+
 export interface IOutsourcingState {
     period: IPeriodString
     loading: boolean
@@ -29,9 +38,15 @@ export interface IOutsourcingState {
     reloadEmployees: boolean
     reloadPretensions: boolean
     viewAddEmployee: boolean
+    viewEditEmployee: boolean
     viewAddPretension: boolean
     editPretensionId: string
     employeePhoto: string
+    applicationEmpoyees: applicationEmpoyeeInfo[]
+    currentEmployeeUpdate: IOutsourcingEmployeesTableRow
+    applicationEmpoyeesByDate: {
+        [key: string]: IOutsourcingApplicationsByDate[]
+    }
 }
 
 export interface IPageHeaderOutsourcingComponentProps {
@@ -66,6 +81,7 @@ export interface IOutsourcingApplicationsComponentProps {
     filterListDirection: string[]
     filterListShop: string[]
     clickApplicationAddRow: (record: IOutsourcingApplicationsTableRow) => void
+    getAddressShop: (shop: string) => string;
 }
 
 export interface IOutsourcingEmployeesComponentProps {
@@ -73,6 +89,7 @@ export interface IOutsourcingEmployeesComponentProps {
     loading: boolean
     filterListCity: string[]
     deleteEmployee: (record: IOutsourcingEmployeesTableRow) => void
+    editEmployee: (record: IOutsourcingEmployeesTableRow) => void
 }
 
 export interface IOutsourcingEmployeeAddComponentProps {
@@ -82,6 +99,7 @@ export interface IOutsourcingEmployeeAddComponentProps {
     applyParameters: () => void
     form: FormInstance<any>
     listCities: IValue[]
+    title: string
 }
 
 export interface IOutsourcingPretensionsComponentProps {
@@ -127,6 +145,7 @@ export interface IOutsourcingApplicationRowAddContainerProps {
     visible: boolean
     setVisible: (visible: boolean) => void
     addRowRecord: IOutsourcingApplicationsTableRow
+    refreshTableApplications: () => void
 }
 
 export interface IOutsourcingApplicationRowAddComponentProps {
@@ -138,14 +157,25 @@ export interface IOutsourcingApplicationRowAddComponentProps {
     listEmployees: IOutsourcingEmployeesTableRow[]
     addRowRecord: IOutsourcingApplicationsTableRow
     stateOutsourcing: IOutsourcingState
+    changeTableEmployee: (
+        index: number,
+        employeeGuid: string | undefined,
+        startTime: string,
+        endTime: string,
+        guidStringTask: string
+    ) => void
+    deleteEmployeeByIndex: (index: number) => void
+    isDisabledBtnSendEmployees: boolean
 }
 export interface IOutsourcingApplicationDayAddContainerProps {
     visible: boolean
     setVisible: (visible: boolean) => void
-    addDayRecord: {
-        record: IOutsourcingApplicationsTableRow
-        data: IOutsourcingApplications
-    }
+    // addDayRecord: {
+    //     record: IOutsourcingApplicationsTableRow
+    //     data: IOutsourcingApplications
+    // }
+    addDayRecord: IOutsourcingAddDayInfo
+    refreshTableApplications: () => void
 }
 
 export interface IOutsourcingApplicationDayAddComponentProps {
@@ -155,17 +185,19 @@ export interface IOutsourcingApplicationDayAddComponentProps {
     applyParameters: () => void
     form: FormInstance<any>
     listEmployees: IOutsourcingEmployeesTableRow[]
-    addDayRecord: {
-        record: IOutsourcingApplicationsTableRow
-        data: IOutsourcingApplications
-    }
+    // addDayRecord: {
+    //     record: IOutsourcingApplicationsTableRow
+    //     data: IOutsourcingApplications
+    // }
+    addDayRecord: IOutsourcingAddDayInfo
     tableEmployees: IOutsourcingAddDayEmployeeTableRow[]
     changeTableEmployee: (
         index: number,
         employeeGuid: string | undefined,
         startTime: string,
         endTime: string,
-        guidStringTask: string
+        guidStringTask: string,
+        employeeName: string | undefined
     ) => void
     breakTimePeriodClick: () => void
 }
@@ -176,10 +208,11 @@ export interface IOutsourcingBreakTimePeriodComponentProps {
     close: () => void
     applyParameters: () => void
     form: FormInstance<any>
-    addDayRecord: {
-        record: IOutsourcingApplicationsTableRow
-        data: IOutsourcingApplications
-    }
+    // addDayRecord: {
+    //     record: IOutsourcingApplicationsTableRow
+    //     data: IOutsourcingApplications
+    // }
+    addDayRecord: IOutsourcingAddDayInfo
 }
 
 export interface IOutsourcingTypeWorks {

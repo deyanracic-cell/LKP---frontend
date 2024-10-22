@@ -1,0 +1,16 @@
+.legend__item-color{
+    height: 20px;
+    width: 20px;
+}
+
+.legend__item-color_red{
+    background-color: var(--COLOR-APPLICATIONS-TABLE-REQUESTED);
+}
+
+.legend__item-color_green{
+    background-color: var(--COLOR-APPLICATIONS-TABLE-APPOINTED);
+}
+
+.legend__item-color_modifield{
+    background-color: var(--COLOR-APPLICATIONS-TABLE-MODIFIELD);
+}

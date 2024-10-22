@@ -1,13 +1,21 @@
-import { useEffect, useState } from 'react'
-import { Col, Row } from 'antd'
-import { DateFormat, IOutsourcingApplicationsContainerProps } from 'types'
+import './styles.css';
+import { useCallback, useEffect, useState } from 'react'
+import { Spin } from 'antd'
+import {
+    applicationEmpoyeeInfo,
+    DateFormat,
+    IOutsourcingApplicationsContainerProps,
+} from 'types'
 import { useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
 import { useAppDispatch } from 'redux/store'
 import { outsourcingApi } from 'api/outsourcing/api'
 import { getWeekDay } from 'modules/weeksday'
 import {
+    IOutsourcingAddDayInfo,
     IOutsourcingApplications,
+    IOutsourcingApplicationsByDate,
+    IOutsourcingApplicationsResponse,
     IOutsourcingApplicationsTableRow,
 } from 'api/outsourcing/types'
 import { OutsourcingApplicationsComponent } from 'components/services/outsourcing/body/applications'
@@ -15,10 +23,11 @@ import { outsourcingActions } from 'redux/actions'
 import dayjs from 'dayjs'
 import { OutsourcingApplicationRowAddContainer } from './add/row'
 import { OutsourcingApplicationDayAddContainer } from './add/day'
+import { EmployeeEmploymentCell } from './cell/employeeCount'
 
 export const OutsourcingApplicationsContainer: React.FC<
     IOutsourcingApplicationsContainerProps
-> = (props) => {
+> = () => {
     const dispatch = useAppDispatch()
     const stateOutsourcing = useSelector(
         (state: IRootState) => state.outsourcing
@@ -33,15 +42,40 @@ export const OutsourcingApplicationsContainer: React.FC<
     )
     const [visibleAddRow, setVisibleAddRow] = useState(false)
     const [visibleAddDay, setVisibleAddDay] = useState(false)
-    const [addDayRecord, setAddDayRecord] = useState(
-        {} as {
-            record: IOutsourcingApplicationsTableRow
-            data: IOutsourcingApplications
-        }
+    // const [addDayRecord, setAddDayRecord] = useState(
+    //     {} as {
+    //         record: IOutsourcingApplicationsTableRow
+    //         data: IOutsourcingApplications
+    //     }
+    // )
+    const [addDayRecord, setAddDayRecord] = useState<IOutsourcingAddDayInfo>(
+        {} as IOutsourcingAddDayInfo
     )
+    
+
+    const getApplicationEmployees = (
+        data?: IOutsourcingApplicationsTableRow[]
+    ) => {
+        const res: applicationEmpoyeeInfo[] = []
+        if (!data) {
+            return res
+        }
+        data.forEach((row, i) => {
+            row.outsourcingApplication.forEach((app_row, ii) => {
+                res.push({
+                    employee: app_row.employee,
+                    guidEmployee: app_row.guidEmployee,
+                    guidStringTask: app_row.guidStringTask,
+                    date: app_row.date,
+                })
+            })
+        })
+        return res
+    }
 
     const {
         data: dataApi,
+        isLoading,
         refetch: refreshTableApplications,
         isFetching: loadingApplications,
     } = outsourcingApi.endpoints.getOtsourcingApplications.useQuery({
@@ -62,15 +96,83 @@ export const OutsourcingApplicationsContainer: React.FC<
     })
 
     useEffect(() => {
+        if (dataApi) {
+            dispatch(
+                outsourcingActions.setApplicationEmployees(
+                    getApplicationEmployees(dataApi.data.tableContent)
+                )
+            )
+            dispatch(
+                outsourcingActions.setApplicationEmployeesByDate(
+                    getGroupEmployeesByDateAndTask(dataApi)
+                )
+            )
+            // getColumnsAdd()
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [dataApi, dispatch])
+
+
+    const getGroupEmployeesByDateAndTask = (
+        dataApi: IOutsourcingApplicationsResponse | undefined
+    ) => {
+        const employeesWithTaskInfo: IOutsourcingApplicationsByDate[] = []
+        dataApi?.data.tableContent.forEach((row) => {
+            const taskInfo = {
+                directionId: row.directionId,
+                typeWorkId: row.typeWorkId,
+                shop: row.shop,
+                shopId: row.shopId,
+                key: row.key,
+                direction: row.direction,
+                typeWork: row.typeWork
+            }
+            row.outsourcingApplication.forEach((e) => {
+                employeesWithTaskInfo.push({ ...e, ...taskInfo })
+            })
+        })
+
+        
+        const employeesGroupedByDate: {
+            [key: string]: IOutsourcingApplicationsByDate[]
+        } = {}
+        employeesWithTaskInfo.forEach((row) => {
+            if (!employeesGroupedByDate[row.date]) {
+                employeesGroupedByDate[row.date] = [{ ...row }]
+            } else {
+                employeesGroupedByDate[row.date] = [
+                    ...employeesGroupedByDate[row.date],
+                    { ...row },
+                ]
+            }
+        })
+        return employeesGroupedByDate
+    }
+
+    useEffect(() => {
+        getColumnsAdd()
+    }, [stateOutsourcing.applicationEmpoyees, dataApi])
+
+    useEffect(() => {
         if (stateOutsourcing.reloadApplications) {
             refreshTableApplications()
             dispatch(outsourcingActions.setReloadApplications(false))
+            getColumnsAdd()
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [stateOutsourcing.reloadApplications])
-
+    }, [
+        stateOutsourcing.reloadApplications,
+        dispatch,
+        refreshTableApplications,
+        dataApi,
+    ])
+        
     const getColumnsAdd = () => {
         const columns: any = []
+        const daillyTotals: {
+            [key: string]: { countFact: number; countPlan: number }
+        } = {}
+
         let day1 = dayjs(
             stateOutsourcing.period.startDate,
             DateFormat.toStringDDDot
@@ -80,85 +182,113 @@ export const OutsourcingApplicationsContainer: React.FC<
             DateFormat.toStringDDDot
         ).clone()
 
+        stateOutsourcing.applicationEmpoyees.forEach((application) => {
+            if (!daillyTotals[application.date]) {
+                daillyTotals[application.date] = { countFact: 0, countPlan: 0 }
+            }
+            if (application.employee.length > 0) {
+                daillyTotals[application.date].countFact++
+                daillyTotals[application.date].countPlan++
+            } else {
+                daillyTotals[application.date].countPlan++
+            }
+            
+        })
+
         while (day1 <= day2) {
+            const dateKey = day1.format('YYYY-MM-DD')
+            const dayTotals = daillyTotals[dateKey] || {
+                countFact: 0,
+                countPlan: 0,
+            }
+
             columns.push({
                 title: day1.format('DD.MM'),
-                className: 'head-dt',
+                className: 'head-dt outsorsing-table__cell',
                 align: 'center',
+                width: 55,
                 children: [
                     {
                         title: getWeekDay(day1.isoWeekday())?.toUpperCase(),
-                        dataIndex: day1.format('YYYY-MM-DD'),
                         align: 'center',
                         className: 'outsourcing-datetd',
-                        width: 55,
-                        render: (
-                            row: IOutsourcingApplications,
-                            record: IOutsourcingApplicationsTableRow
-                        ) => {
-                            if (row) {
-                                return (
-                                    <Row
-                                        onClick={() =>
-                                            clickApplicationAddDay(record, row)
-                                        }
-                                        gutter={[0, 0]}
-                                        justify={'center'}
-                                        className={
-                                            row.countFact > 0
-                                                ? 'outsourcing-td outsourcing-satisfied'
-                                                : 'outsourcing-td outsourcing-not-satisfied'
-                                        }
-                                    >
-                                        <Col span={24}>
-                                            {row.countFact}/{row.countPlan}
-                                        </Col>
-                                        <Col span={24}>
-                                            {dayjs(
-                                                row.timeStart,
-                                                'HH:mm:ss'
-                                            ).format('HH')}
-                                            -
-                                            {dayjs(
-                                                row.timeEnd,
-                                                'HH:mm:ss'
-                                            ).format('HH')}
-                                        </Col>
-                                    </Row>
-                                )
-                            }
-                        },
+                        children: [
+                            {
+                                title: `${dayTotals.countPlan}/${dayTotals.countFact}`,
+                                dataIndex: day1.format('YYYY-MM-DD'),
+                                align: 'center',
+                                className:
+                                    'outsourcing-datetd outsourcing-datetd_top outsorsing-table__cell',
+                                render: (
+                                    row: IOutsourcingApplications,
+                                    record: IOutsourcingApplicationsTableRow
+                                ) => {
+                                    if (row) {
+                                        return (
+                                            <EmployeeEmploymentCell
+                                                record={record}
+                                                row={row}
+                                                clickApplicationAddDay={
+                                                    clickApplicationAddDay
+                                                }
+                                            />
+                                        )
+                                    }
+                                },
+                            },
+                        ],
                     },
                 ],
             })
             day1 = day1.add(1, 'day')
         }
+
         //@ts-ignore
         setColumnsAdd(columns)
     }
 
-    useEffect(() => {
-        getColumnsAdd()
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [dataApi])
-
     const clickApplicationAddRow = (
         record: IOutsourcingApplicationsTableRow
     ) => {
-        setAddRowRecord(record)
-        setVisibleAddRow(true)
+        // временная заглушка
+        // setAddRowRecord(record)
+        // setVisibleAddRow(true)
     }
 
     const clickApplicationAddDay = (
-        record: IOutsourcingApplicationsTableRow,
-        data: IOutsourcingApplications
+        // record: IOutsourcingApplicationsTableRow,
+        // data: IOutsourcingApplications
+        data: IOutsourcingAddDayInfo
     ) => {
-        setAddDayRecord({ record: record, data: data })
+        // setAddDayRecord({ record: record, data: data })
+        setAddDayRecord(data)
         setVisibleAddDay(true)
     }
 
+    // захоркоженный поиск адреса магазина, работает с таким форматом "Самбери 01 (ул.Шкотова, 15А, г. Хабаровск)"
+    const getAddressShop = useCallback(
+        (shop: string) => {
+            let addressName = ''
+            const regex = /\(([^)]+)\)$/ // ищем последнюю группу в круглых скобках
+            stateCommon.availableStores.forEach((store) => {
+                if (store.value.trim().startsWith(shop.trim())) {
+                    const match = store.value.match(regex)
+                    if (match && match[1]) {
+                        addressName = match[1].trim()
+                    }
+                }
+            })
+            return addressName
+        },
+        [dataApi?.data.shop, stateCommon]
+    )
     return (
-        <>
+        <Spin
+            spinning={
+                isLoading || stateOutsourcing.applicationEmpoyees.length === 0
+            }
+            delay={300}
+        >
             <OutsourcingApplicationsComponent
                 tableContent={dataApi ? dataApi.data.tableContent : []}
                 columnsAdd={columnsAdd}
@@ -167,17 +297,20 @@ export const OutsourcingApplicationsContainer: React.FC<
                 filterListTypeWork={dataApi ? dataApi.data.typeWork : []}
                 filterListShop={dataApi ? dataApi.data.shop : []}
                 clickApplicationAddRow={clickApplicationAddRow}
+                getAddressShop={getAddressShop}
             />
             <OutsourcingApplicationRowAddContainer
                 visible={visibleAddRow}
                 setVisible={setVisibleAddRow}
                 addRowRecord={addRowRecord}
+                refreshTableApplications={refreshTableApplications}
             />
             <OutsourcingApplicationDayAddContainer
                 visible={visibleAddDay}
                 setVisible={setVisibleAddDay}
                 addDayRecord={addDayRecord}
+                refreshTableApplications={refreshTableApplications}
             />
-        </>
+        </Spin>
     )
 }
