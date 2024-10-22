@@ -9,11 +9,13 @@ export interface IOutsourcingInfoResponse extends ICommonResponse {
     }
 }
 export interface IOutsourcingWorkTypesResponse extends ICommonResponse {
-    data: [{
-        id: string
-        guid: string
-        value: string
-    }]
+    data: [
+        {
+            id: string
+            guid: string
+            value: string
+        }
+    ]
 }
 export interface IOutsourcingApplicationsTableRow {
     key: string
@@ -24,8 +26,11 @@ export interface IOutsourcingApplicationsTableRow {
     typeWork: string
     typeWorkId: string
     guidStringTask: string
-    //ля конструкции Дата: outsourcingApplication IOutsourcingApplications
+    gender: string
+    comment: string
+    //Для конструкции Дата: outsourcingApplication IOutsourcingApplications
     [key: string]: IOutsourcingApplications | any
+    outsourcingApplication: IOutsourcingApplications[]
 }
 
 export interface IOutsourcingApplicationsApiResponse extends ICommonResponse {
@@ -54,7 +59,7 @@ export interface IOutsourcingApplicationAddRowRequest
     direction: string
     store: string
     guidStringTask: string
-    data: { employee: string; dateFrom: string; dateTo: string }[]
+    data: { employee: string; dateFrom: string; dateTo: string; guidStringTask: string}[]
 }
 
 export interface IOutsourcingApplicationAddDayRequest
@@ -89,6 +94,19 @@ export interface IOutsourcingApplications {
     countPlan: number
     guidTask: string
     guidStringTask: string
+    guidEmployee: string
+    employee: string
+    gender: string
+    changePlan: boolean
+}
+export interface IOutsourcingApplicationsByDate extends IOutsourcingApplications {
+    directionId: string
+    typeWorkId: string
+    shop: string
+    shopId: string
+    key: string
+    direction: string
+    typeWork: string
 }
 
 export interface IOutsourcingApplicationsTableContentApi {
@@ -96,11 +114,29 @@ export interface IOutsourcingApplicationsTableContentApi {
     direction: IValue
     typeWork: IValue
     guidStringTask: string
+    gender: string
+    comment: string
     outsourcingApplication: IOutsourcingApplications[]
+}
+
+export interface IOutsourcingAddDayInfo {
+    shopId: string
+    directionId: string
+    typeWorkId: string
+    timeStart: string
+    timeEnd: string
+    gender: string
+    guidTask: string
+    date: string
+    guidStringTask: string
+    direction: string
+    typeWork: string
+    shop: string
 }
 
 export interface IOutsourcingEmployeesTableRow {
     employee: string
+    inn: string
     employeeGuid: string
     firstname: string
     surname: string
@@ -115,7 +151,14 @@ export interface IOutsourcingEmployeesTableRow {
     city: string
     cityGuid: string
     date: string
-    status: IValue
+    //status: IValue
+    status: string
+    statusName: string
+    reasonForRevision: string
+    guidUnreliable: string
+    oldSurname: string
+    passportIssueDate: string
+    checkID: string
 }
 
 export interface IOutsourcingEmployeesResponse extends ICommonResponse {
@@ -131,8 +174,8 @@ export interface IOutsourcingEmployeesRequest {
     stores: string
 }
 
-export interface IOutsourcingEmployeeAddRequest
-    extends IOutsourcingEmployeesRequest {
+export interface IOutsourcingEmployeeAddRequest extends IOutsourcingEmployeesRequest {
+    inn: string
     name: string
     firstname: string
     surname: string
@@ -145,6 +188,15 @@ export interface IOutsourcingEmployeeAddRequest
     birthdate: string
     date: string
     cityGuid: string
+    guidUnreliable: string
+    oldSurname: string
+    passportIssueDate: string
+}
+
+export interface IOutsourcingEmployeeUpdateRequest
+    extends IOutsourcingEmployeeAddRequest {
+    employeeGuid: string
+    checkID: string
 }
 
 export interface IExcelUploadOutsourcingEmployeesRequest
@@ -311,6 +363,7 @@ export interface IOutsourcingAddDayEmployeeTableRow {
     timeStart: string
     timeEnd: string
     guidStringTask: string
+    comment?: string
 }
 
 export interface IOutsourcingApplicationDayEmployeesApi
@@ -320,6 +373,7 @@ export interface IOutsourcingApplicationDayEmployeesApi
         timeStart: string
         timeEnd: string
         guidStringTask: string
+        comment?: string
     }[]
 }
 
@@ -328,7 +382,10 @@ export interface IOutsourcingApplicationDayEmployeesRequest {
     store: string
     direction: string
     typeWork: string
-    date: string
+    // date: string
+    timeStart: string
+    timeEnd: string
+    gender: string
     guidTask: string
 }
 
@@ -356,7 +413,6 @@ interface IOutsourcingCity {
 interface IOutsourcingDirection {
     direction: string
 }
-
 
 export interface IOutsourcingSheetCompletedRequest {
     supplierCode: string
@@ -446,4 +502,3 @@ export interface IOutsourcingPlanFactData {
 export interface IOutsourcingPlanFactResponse extends ICommonResponse {
     data: IOutsourcingPlanFactData
 }
-

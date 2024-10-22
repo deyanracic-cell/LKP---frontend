@@ -32,6 +32,7 @@ import {
     IOutsourcingWorkTypesResponse,
     IOutsourcingPlanFactResponse,
     IOutsourcingPlanFactRequest,
+    IOutsourcingEmployeeUpdateRequest,
 } from './types'
 import {
     getPretensionInfoContent,
@@ -78,6 +79,56 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                 response: IOutsourcingApplicationsApiResponse
             ) => {
                 return getTableApplicationsContent(response)
+            },
+        }),
+
+        // endpoint для обновления сотрудника
+        updateOtsourcingEmployee: builder.mutation<
+            IOutsourcingEmployeesResponse,
+            IOutsourcingEmployeeUpdateRequest
+        >({
+            query: (body) => {
+                return {
+                    url: `/outsourcing/employees/${body.employeeGuid}`,
+                    method: 'PATCH',
+                    params: {
+                        supplierId: body.supplierCode,
+                    },
+                    body: {
+                        inn: body.inn,
+                        name: body.name,
+                        firstname: body.firstname,
+                        surname: body.surname,
+                        patronymic: body.patronymic,
+                        passportSeries: body.passportSeries,
+                        passportNumber: body.passportNumber,
+                        address: body.address,
+                        fileData: body.fileData,
+                        birthdate: body.birthdate,
+                        phone: body.phone,
+                        city: body.cityGuid,
+                        date: body.date,
+                        guidUnreliable: body.guidUnreliable,
+                        oldSurname: body.oldSurname,
+                        passportIssueDate: body.passportIssueDate,
+                        checkID: body.checkID,
+                    },
+                }
+            },
+
+            transformResponse: (response: IOutsourcingEmployeesApiResponse) => {
+                return getTableEmployeesContent(response)
+            },
+            async onQueryStarted(params, { dispatch, queryFulfilled }) {
+                try {
+                    const response = await queryFulfilled
+                    updateEmployees(
+                        params.supplierCode,
+                        params.stores,
+                        response.data,
+                        dispatch
+                    )
+                } catch {}
             },
         }),
 
@@ -163,7 +214,9 @@ export const outsourcingApi = apiSlice.injectEndpoints({
             IOutsourcingApplicationDayEmployeesRequest
         >({
             query: (params) =>
-                `/outsourcing/application/employees/${params.supplierCode}/${params.date}/${params.store}/${params.direction}/${params.typeWork}/${params.guidTask}`,
+                // `/outsourcing/application/employees/${params.supplierCode}/${params.date}/${params.store}/${params.direction}/${params.typeWork}/${params.guidTask}`,
+                `/outsourcing/application/employees/${params.supplierCode}/${params.timeStart}/${params.timeEnd}/${params.store}/${params.direction}/${params.typeWork}/${params.guidTask}/${params.gender}`,
+
             transformResponse: (
                 response: IOutsourcingApplicationDayEmployeesApi
             ) => {
@@ -178,6 +231,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                                 timeStart: d.timeStart,
                                 timeEnd: d.timeEnd,
                                 guidStringTask: d.guidStringTask,
+                                comment: d.comment || ''
                             } as IOutsourcingAddDayEmployeeTableRow)
                     ),
                 }
@@ -218,6 +272,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                         supplierId: body.supplierCode,
                     },
                     body: {
+                        inn: body.inn,
                         name: `${body.surname} ${body.firstname} ${body.patronymic}`,
                         firstname: body.firstname,
                         surname: body.surname,
@@ -230,6 +285,10 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                         phone: body.phone,
                         city: body.cityGuid,
                         date: body.date,
+                        guidUnreliable: body.guidUnreliable,
+                        oldSurname: body.oldSurname,
+                        passportIssueDate: body.passportIssueDate,
+                        checkID: '',
                     },
                 }
             },
@@ -474,7 +533,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                 } catch {}
             },
         }),
-        
+
         getSheetCompletedReport: builder.mutation<
             IOutsourcingSheetCompletedResponse,
             IOutsourcingSheetCompletedRequest
@@ -515,6 +574,5 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                 }
             },
         }),
-
     }),
 })

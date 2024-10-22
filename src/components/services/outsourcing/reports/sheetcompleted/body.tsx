@@ -7,7 +7,6 @@ export const OutsourcingSheetCompletedReportBody: React.FC<
     IOutsourcingSheetCompletedReportProps
 > = (props: IOutsourcingSheetCompletedReportProps) => {
     let key = 0
-
     return (
         <>
             {props.reportResult && props.reportResult.reports.length !== 0 ? (

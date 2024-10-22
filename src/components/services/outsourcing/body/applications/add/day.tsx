@@ -20,10 +20,10 @@ import { IOutsourcingAddDayEmployeeTableRow } from 'api/outsourcing/types'
 function formEditingAvailable(
     props: IOutsourcingApplicationDayAddComponentProps
 ): boolean {
-    if (!props.addDayRecord.data) return true
+    if (!props.addDayRecord) return true
 
     return (
-        new Date(props.addDayRecord.data.date) > new Date(Date.now() - 86400000)
+        new Date(props.addDayRecord.date) > new Date(Date.now() - 86400000)
     )
 }
 
@@ -33,55 +33,10 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
     function getColumns() {
         const commonColumns = [
             {
-                title: 'Сотрудник',
-                dataIndex: 'employeeGuid',
-                align: 'left',
-                render: (
-                    employeeGuid: string,
-                    record: IOutsourcingAddDayEmployeeTableRow,
-                    index: number
-                ) => {
-                    return (
-                        <Form.Item
-                            noStyle
-                            name={['employee', record.key]}
-                            initialValue={employeeGuid}
-                            rules={[{ required: true, message: '' }]}
-                        >
-                            <Select
-                                showSearch
-                                placeholder="Выберите сотрудника"
-                                optionFilterProp="children"
-                                allowClear={false}
-                                // value={employeeGuid}
-                                onChange={(employeeGuid: string) =>
-                                    props.changeTableEmployee(
-                                        index,
-                                        employeeGuid,
-                                        record.timeStart,
-                                        record.timeEnd,
-                                        record.guidStringTask
-                                    )
-                                }
-                                filterOption={(input, option) =>
-                                    (option?.label ?? '')
-                                        .toLowerCase()
-                                        .includes(input.toLowerCase())
-                                }
-                                options={props.listEmployees.map((e) => ({
-                                    value: e.employeeGuid,
-                                    label: e.employee,
-                                }))}
-                            />
-                        </Form.Item>
-                    )
-                },
-            },
-            {
                 title: 'Период',
                 dataIndex: 'startTime',
                 align: 'center',
-                width: 100,
+                width: 80,
                 render: (
                     startTime: string,
                     record: IOutsourcingAddDayEmployeeTableRow,
@@ -100,7 +55,8 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                                     record.employeeGuid,
                                     formatString[0],
                                     formatString[1],
-                                    record.guidStringTask
+                                    record.guidStringTask,
+                                    ''
                                 )
                             }
                             format={'HH:mm'}
@@ -108,11 +64,11 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                             minuteStep={15}
                             disabledTime={(_, type?: 'start' | 'end') => {
                                 const hStart = dayjs(
-                                    props.addDayRecord.data.timeStart,
+                                    props.addDayRecord.timeStart,
                                     'HH:mm:ss'
                                 ).hour()
                                 const hEnd = dayjs(
-                                    props.addDayRecord.data.timeEnd,
+                                    props.addDayRecord.timeEnd,
                                     'HH:mm:ss'
                                 ).hour()
                                 // if (type === "start") {
@@ -134,6 +90,91 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                                 dayjs(record.timeEnd, 'HH:mm'),
                             ]}
                         />
+                    )
+                },
+            },
+            {
+                title: 'Пол',
+                dataIndex: 'gender',
+                align: 'center',
+                width: 45,
+                render: (
+                    index: number
+                ) => {
+                    return (
+                        <span>{props.addDayRecord.gender}</span>
+                    )
+                },
+            },
+            {
+                title: 'Примечание',
+                dataIndex: 'comment',
+                align: 'left',
+                width: 250,
+                render: (
+                    text: string,
+                    record: any,
+                    index: number
+                ) => {
+                    return (
+                        <span style={{ width: '150px' }}>
+                            {/* {props.addDayRecord.data.comment} */}
+                            {record.comment}
+                        </span>
+                    )
+                },
+            },
+            {
+                title: 'Сотрудник',
+                dataIndex: 'employeeGuid',
+                align: 'left',
+                width: 150,
+                render: (
+                    employeeGuid: string,
+                    record: IOutsourcingAddDayEmployeeTableRow,
+                    index: number
+                ) => {
+                    return (
+                        <Form.Item
+                            noStyle
+                            name={['employee', record.key]}
+                            // rules={[{ required: true, message: '' }]}
+                        >
+                            <Select
+                                showSearch
+                                placeholder="Выберите сотрудника"
+                                optionFilterProp="children"
+                                allowClear={true}
+                                onChange={(employeeGuid: string) => {
+                                    const employee =
+                                        props.listEmployees.find(
+                                            (
+                                                employee
+                                            ) =>
+                                                employee.employeeGuid ===
+                                                employeeGuid
+                                        )
+                                    const emp = employeeGuid ? employeeGuid : undefined
+                                    props.changeTableEmployee(
+                                        index,
+                                        emp,
+                                        record.timeStart,
+                                        record.timeEnd,
+                                        record.guidStringTask,
+                                        employee?.employee
+                                    )
+                                }}
+                                filterOption={(input, option) =>
+                                    (option?.label ?? '')
+                                        .toLowerCase()
+                                        .includes(input.toLowerCase())
+                                }
+                                options={props.listEmployees.map((e) => ({
+                                    value: e.employeeGuid,
+                                    label: e.employee,
+                                }))}
+                            />
+                        </Form.Item>
                     )
                 },
             },
@@ -212,10 +253,10 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                     <Form.Item label="Заказано/Запланировано(ч)">
                         <Space.Compact>
                             <Form.Item name="hoursPlan" noStyle>
-                                <Input style={{ width: 50 }} readOnly />
+                                <Input style={{ width: 120 }} readOnly />
                             </Form.Item>
                             <Form.Item name="hoursFact" noStyle>
-                                <Input style={{ width: 50 }} readOnly />
+                                <Input style={{ width: 120 }} readOnly />
                             </Form.Item>
                         </Space.Compact>
                     </Form.Item>
