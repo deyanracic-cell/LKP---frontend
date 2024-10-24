@@ -1,4 +1,4 @@
-import './styles.css';
+import './styles.css'
 import { useCallback, useEffect, useState } from 'react'
 import { Spin } from 'antd'
 import {
@@ -40,6 +40,9 @@ export const OutsourcingApplicationsContainer: React.FC<
     const [addRowRecord, setAddRowRecord] = useState(
         {} as IOutsourcingApplicationsTableRow
     )
+    const [tableContentFiltered, setTableContentFiltered] = useState<
+        IOutsourcingApplicationsTableRow[]
+    >([])
     const [visibleAddRow, setVisibleAddRow] = useState(false)
     const [visibleAddDay, setVisibleAddDay] = useState(false)
     // const [addDayRecord, setAddDayRecord] = useState(
@@ -51,7 +54,6 @@ export const OutsourcingApplicationsContainer: React.FC<
     const [addDayRecord, setAddDayRecord] = useState<IOutsourcingAddDayInfo>(
         {} as IOutsourcingAddDayInfo
     )
-    
 
     const getApplicationEmployees = (
         data?: IOutsourcingApplicationsTableRow[]
@@ -95,44 +97,99 @@ export const OutsourcingApplicationsContainer: React.FC<
                 : 'None',
     })
 
+    const getTableContentFiltered = (
+        tableContent: IOutsourcingApplicationsTableRow[]
+    ): IOutsourcingApplicationsTableRow[] => {
+        if (stateOutsourcing.checkFilterApplicationEmployees.length === 0) {
+            return tableContent
+        } else {
+            const filteredApplications: IOutsourcingApplicationsTableRow[] = []
+
+            tableContent.forEach((row) => {
+                const tempRow = {
+                    comment: row.comment,
+                    direction: row.direction,
+                    directionId: row.directionId,
+                    gender: row.gender,
+                    guidStringTask: row.guidStringTask,
+                    key: row.key,
+                    outsourcingApplication: [] as IOutsourcingApplications[],
+                    shop: row.shop,
+                    shopId: row.shopId,
+                    typeWork: row.typeWork,
+                    typeWorkId: row.typeWorkId,
+                }
+                row.outsourcingApplication.forEach((application) => {
+                    if (
+                        stateOutsourcing.checkFilterApplicationEmployees.includes(
+                            application.guidEmployee
+                        )
+                    ) {
+                        tempRow.outsourcingApplication.push(application)
+                    }
+                })
+
+                if (tempRow.outsourcingApplication.length > 0) {
+                    const uniqueApplicationsByDate: Record<
+                        string,
+                        IOutsourcingApplications
+                    > = {}
+
+                    tempRow.outsourcingApplication.forEach((app) => {
+                        if (!uniqueApplicationsByDate[app.date]) {
+                            uniqueApplicationsByDate[app.date] = { ...app }
+                        }
+                    })
+                    filteredApplications.push({
+                        ...tempRow,
+                        ...uniqueApplicationsByDate,
+                    })
+                }
+            })
+            return filteredApplications
+        }
+    }
+
     useEffect(() => {
         if (dataApi) {
+            const dataApplicationFiltered = getTableContentFiltered(
+                dataApi.data.tableContent
+            )
+            setTableContentFiltered(dataApplicationFiltered)
             dispatch(
                 outsourcingActions.setApplicationEmployees(
-                    getApplicationEmployees(dataApi.data.tableContent)
+                    getApplicationEmployees(dataApplicationFiltered)
                 )
             )
             dispatch(
                 outsourcingActions.setApplicationEmployeesByDate(
-                    getGroupEmployeesByDateAndTask(dataApi)
+                    getGroupEmployeesByDateAndTask(dataApplicationFiltered)
                 )
             )
-            // getColumnsAdd()
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [dataApi, dispatch])
-
-
+    }, [dataApi, dispatch, stateOutsourcing.checkFilterApplicationEmployees])
     const getGroupEmployeesByDateAndTask = (
-        dataApi: IOutsourcingApplicationsResponse | undefined
+        // dataApi: IOutsourcingApplicationsResponse | undefined
+        dataApplicationFiltered: IOutsourcingApplicationsTableRow[]
     ) => {
         const employeesWithTaskInfo: IOutsourcingApplicationsByDate[] = []
-        dataApi?.data.tableContent.forEach((row) => {
-            const taskInfo = {
-                directionId: row.directionId,
-                typeWorkId: row.typeWorkId,
-                shop: row.shop,
-                shopId: row.shopId,
-                key: row.key,
-                direction: row.direction,
-                typeWork: row.typeWork
-            }
-            row.outsourcingApplication.forEach((e) => {
-                employeesWithTaskInfo.push({ ...e, ...taskInfo })
+        // dataApi?.data.tableContent.forEach((row) => {
+            dataApplicationFiltered.forEach((row) => {
+                const taskInfo = {
+                    directionId: row.directionId,
+                    typeWorkId: row.typeWorkId,
+                    shop: row.shop,
+                    shopId: row.shopId,
+                    key: row.key,
+                    direction: row.direction,
+                    typeWork: row.typeWork,
+                }
+                row.outsourcingApplication.forEach((e) => {
+                    employeesWithTaskInfo.push({ ...e, ...taskInfo })
+                })
             })
-        })
 
-        
         const employeesGroupedByDate: {
             [key: string]: IOutsourcingApplicationsByDate[]
         } = {}
@@ -166,7 +223,7 @@ export const OutsourcingApplicationsContainer: React.FC<
         refreshTableApplications,
         dataApi,
     ])
-        
+
     const getColumnsAdd = () => {
         const columns: any = []
         const daillyTotals: {
@@ -192,7 +249,6 @@ export const OutsourcingApplicationsContainer: React.FC<
             } else {
                 daillyTotals[application.date].countPlan++
             }
-            
         })
 
         while (day1 <= day2) {
@@ -290,7 +346,8 @@ export const OutsourcingApplicationsContainer: React.FC<
             delay={300}
         >
             <OutsourcingApplicationsComponent
-                tableContent={dataApi ? dataApi.data.tableContent : []}
+                // tableContent={dataApi ? dataApi.data.tableContent : []}
+                tableContent={tableContentFiltered}
                 columnsAdd={columnsAdd}
                 loading={loadingApplications}
                 filterListDirection={dataApi ? dataApi.data.direction : []}

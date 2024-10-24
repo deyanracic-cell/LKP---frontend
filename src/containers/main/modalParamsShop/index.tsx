@@ -1,13 +1,15 @@
 import { useState, useEffect, useCallback } from "react";
 import { useSelector } from "react-redux";
 import { DateFormat, IAvailableStores, IPeriod, IPeriodString } from "types";
-import { commonActions } from "redux/actions";
+import { commonActions, outsourcingActions } from "redux/actions";
 import { openNotification } from "modules/common";
-import { Form } from "antd";
+import { Form, Spin } from "antd";
 import { IRootState } from "redux/reducers/state";
 import { useAppDispatch } from "redux/store";
 import { ModalParamsShopsComponent } from "components/main/modalParamsShop";
 import dayjs from "dayjs";
+import { outsourcingApi } from "api/outsourcing/api";
+import { IOutsourcingEmployeesTableRow } from "api/outsourcing/types";
 
 interface Props {
   parametersVisible: boolean;
@@ -23,13 +25,45 @@ interface Props {
 export const ModalParamsShopsContainer: React.FC<Props> = (props) => {
   const dispatch = useAppDispatch();
   const stateCommon = useSelector((state: IRootState) => state.common);
+  const stateOutsourcing = useSelector((state: IRootState) => state.outsourcing);
+
+
+  const currentSupplier = useSelector(
+      (state: IRootState) => state.user.currentSupplier
+  )
+
   const [newStartDate, setNewStartDate] = useState(props.period.startDate);
   const [newEndDate, setNewEndDate] = useState(props.period.endDate);
   const [newChkStores, setCheckStoresValue] = useState([""]);
   const [needReload, setNeedReload] = useState(false);
+  const [employeesValue, setEmployeesValues] =
+      useState<string[]>([])
 
   const [form] = Form.useForm();
+  const {
+      data: listSelectEmployees,
+      isLoading: isLoadingEmployees,
+      refetch: refreshTableEmployees,
+      isFetching: loadingListSelectEmployees,
+  } = outsourcingApi.endpoints.getOtsourcingEmployees.useQuery(
+      {
+          supplierCode: currentSupplier.id,
+          stores: 'None',
+      },
+      { skip: !props.parametersVisible }
+  )
 
+  // useEffect(() => {
+  //     if (listSelectEmployees?.data?.tableContent) {
+  //         const employeeGuids = listSelectEmployees?.data?.tableContent.map(
+  //             (employee) => employee.employeeGuid
+  //         )
+  //         form.setFieldsValue({
+  //             employees: employeeGuids.map((employeeGuid) => employeeGuid),
+  //         })
+  //         setEmployeesValues(employeeGuids)
+  //     }
+  // }, [listSelectEmployees, form])
   useEffect(() => {
     dispatch(
       commonActions.getFilterStores({
@@ -93,12 +127,16 @@ export const ModalParamsShopsContainer: React.FC<Props> = (props) => {
       return;
     }
     dispatch(commonActions.loadCheckStores(tableContent));
+    dispatch(
+        outsourcingActions.setCheckFilterApplicationEmployees(employeesValue)
+    )
     props.setParametersVisible(false);
     props.applyParameters({
       startDate: newStartDate,
       endDate: newEndDate,
     });
   }, [
+    employeesValue,
     dispatch,
     newChkStores,
     newEndDate,
@@ -129,21 +167,28 @@ export const ModalParamsShopsContainer: React.FC<Props> = (props) => {
     setNeedReload(true);
   };
   return (
-    <ModalParamsShopsComponent
-      form={form}
-      parametersVisible={props.parametersVisible}
-      setParametersVisible={props.setParametersVisible}
-      period={props.period}
-      stateCommon={stateCommon}
-      applyParameters={applyParameters}
-      datePickerOnChangeHandler={datePickerOnChangeHandler}
-      setDefaultParameters={setDefaultParameters}
-      formatsParamsValue={props.formatsParamsValue}
-      setFormatsParamsValue={props.setFormatsParamsValue}
-      citiesParamsValue={props.citiesParamsValue}
-      setCitiesParamsValue={props.setCitiesParamsValue}
-      setCheckStoresValue={setCheckStoresValue}
-      periodVisible={props.periodVisible}
-    />
-  );
+      <ModalParamsShopsComponent
+          form={form}
+          parametersVisible={props.parametersVisible}
+          listEmployees={
+              listSelectEmployees?.data?.tableContent
+                  ? listSelectEmployees?.data?.tableContent
+                  : []
+          }
+          isLoadingEmployees={isLoadingEmployees}
+          setParametersVisible={props.setParametersVisible}
+          setEmployeesValues={setEmployeesValues}
+          period={props.period}
+          stateCommon={stateCommon}
+          applyParameters={applyParameters}
+          datePickerOnChangeHandler={datePickerOnChangeHandler}
+          setDefaultParameters={setDefaultParameters}
+          formatsParamsValue={props.formatsParamsValue}
+          setFormatsParamsValue={props.setFormatsParamsValue}
+          citiesParamsValue={props.citiesParamsValue}
+          setCitiesParamsValue={props.setCitiesParamsValue}
+          setCheckStoresValue={setCheckStoresValue}
+          periodVisible={props.periodVisible}
+      />
+  )
 };

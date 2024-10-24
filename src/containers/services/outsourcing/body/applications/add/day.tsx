@@ -82,7 +82,6 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
     ) => {
         return formatHoursAndMinutes(getHours(tableEmployees, true))
     }
-
     const {
         data: listSelectEmployees,
         refetch: refreshTableEmployees,
@@ -91,7 +90,8 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
         {
             supplierCode: currentSupplier.id,
             stores: props.addDayRecord?.shopId,
-        }
+        },
+        { skip: !props.visible && !props.addDayRecord }
         // { skip: !props.visible && !props.addDayRecord.record }
     )
 

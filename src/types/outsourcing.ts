@@ -44,6 +44,7 @@ export interface IOutsourcingState {
     employeePhoto: string
     applicationEmpoyees: applicationEmpoyeeInfo[]
     currentEmployeeUpdate: IOutsourcingEmployeesTableRow
+    checkFilterApplicationEmployees: string[]
     applicationEmpoyeesByDate: {
         [key: string]: IOutsourcingApplicationsByDate[]
     }
