@@ -1,4 +1,4 @@
-import './styles.css';
+import './styles.css'
 import { useCallback, useEffect, useState } from 'react'
 import { Spin } from 'antd'
 import {
@@ -51,7 +51,6 @@ export const OutsourcingApplicationsContainer: React.FC<
     const [addDayRecord, setAddDayRecord] = useState<IOutsourcingAddDayInfo>(
         {} as IOutsourcingAddDayInfo
     )
-    
 
     const getApplicationEmployees = (
         data?: IOutsourcingApplicationsTableRow[]
@@ -112,7 +111,6 @@ export const OutsourcingApplicationsContainer: React.FC<
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [dataApi, dispatch])
 
-
     const getGroupEmployeesByDateAndTask = (
         dataApi: IOutsourcingApplicationsResponse | undefined
     ) => {
@@ -125,14 +123,13 @@ export const OutsourcingApplicationsContainer: React.FC<
                 shopId: row.shopId,
                 key: row.key,
                 direction: row.direction,
-                typeWork: row.typeWork
+                typeWork: row.typeWork,
             }
             row.outsourcingApplication.forEach((e) => {
                 employeesWithTaskInfo.push({ ...e, ...taskInfo })
             })
         })
 
-        
         const employeesGroupedByDate: {
             [key: string]: IOutsourcingApplicationsByDate[]
         } = {}
@@ -166,7 +163,7 @@ export const OutsourcingApplicationsContainer: React.FC<
         refreshTableApplications,
         dataApi,
     ])
-        
+
     const getColumnsAdd = () => {
         const columns: any = []
         const daillyTotals: {
@@ -192,7 +189,6 @@ export const OutsourcingApplicationsContainer: React.FC<
             } else {
                 daillyTotals[application.date].countPlan++
             }
-            
         })
 
         while (day1 <= day2) {

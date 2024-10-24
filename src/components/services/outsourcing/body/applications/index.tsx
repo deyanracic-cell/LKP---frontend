@@ -141,7 +141,7 @@ export const OutsourcingApplicationsComponent: React.FC<
         setKey((prev) => prev + 1)
     }, [props.tableContent, props.columnsAdd])
 
-
+    console.log(props.tableContent, 'props.tableContent')
     return (
         <Table
             rowKey={key}
