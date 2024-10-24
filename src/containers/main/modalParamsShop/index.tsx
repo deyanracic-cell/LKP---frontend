@@ -53,17 +53,17 @@ export const ModalParamsShopsContainer: React.FC<Props> = (props) => {
       { skip: !props.parametersVisible }
   )
 
-  useEffect(() => {
-      if (listSelectEmployees?.data?.tableContent) {
-          const employeeGuids = listSelectEmployees?.data?.tableContent.map(
-              (employee) => employee.employeeGuid
-          )
-          form.setFieldsValue({
-              employees: employeeGuids.map((employeeGuid) => employeeGuid),
-          })
-          setEmployeesValues(employeeGuids)
-      }
-  }, [listSelectEmployees, form])
+  // useEffect(() => {
+  //     if (listSelectEmployees?.data?.tableContent) {
+  //         const employeeGuids = listSelectEmployees?.data?.tableContent.map(
+  //             (employee) => employee.employeeGuid
+  //         )
+  //         form.setFieldsValue({
+  //             employees: employeeGuids.map((employeeGuid) => employeeGuid),
+  //         })
+  //         setEmployeesValues(employeeGuids)
+  //     }
+  // }, [listSelectEmployees, form])
   useEffect(() => {
     dispatch(
       commonActions.getFilterStores({

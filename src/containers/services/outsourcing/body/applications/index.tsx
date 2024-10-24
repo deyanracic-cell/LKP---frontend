@@ -32,6 +32,7 @@ export const OutsourcingApplicationsContainer: React.FC<
     const stateOutsourcing = useSelector(
         (state: IRootState) => state.outsourcing
     )
+    console.log('stateOutsourcing', stateOutsourcing)
     const stateCommon = useSelector((state: IRootState) => state.common)
     const currentSupplier = useSelector(
         (state: IRootState) => state.user.currentSupplier
@@ -96,6 +97,10 @@ export const OutsourcingApplicationsContainer: React.FC<
 
     useEffect(() => {
         if (dataApi) {
+                console.log(
+                    'dataApi?.data.tableContent',
+                    dataApi?.data.tableContent
+                )
             dispatch(
                 outsourcingActions.setApplicationEmployees(
                     getApplicationEmployees(dataApi.data.tableContent)
@@ -110,7 +115,6 @@ export const OutsourcingApplicationsContainer: React.FC<
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [dataApi, dispatch])
-
     const getGroupEmployeesByDateAndTask = (
         dataApi: IOutsourcingApplicationsResponse | undefined
     ) => {

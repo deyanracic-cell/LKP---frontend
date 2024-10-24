@@ -19,7 +19,7 @@ const initialState: IOutsourcingState = {
     loadingPretension: false,
     employeePhoto: '',
     applicationEmpoyees: [],
-    checkFilterApplicationEmployees: ['all'],
+    checkFilterApplicationEmployees: [],
     applicationEmpoyeesByDate: {},
     currentEmployeeUpdate: {
         address: '',

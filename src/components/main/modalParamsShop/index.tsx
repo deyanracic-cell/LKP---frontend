@@ -206,9 +206,9 @@ export const ModalParamsShopsComponent: React.FC<Props> = (props) => {
                           placeholder="Укажите сотрудников"
                           optionFilterProp="children"
                           allowClear={true}
-                          value={props.listEmployees.map(
-                              (employee) => employee.employeeGuid
-                          )}
+                        //   value={props.listEmployees.map(
+                        //       (employee) => employee.employeeGuid
+                        //   )}
                           filterOption={(input: string, option: any) =>
                               inputContainOption(input, option)
                           }
