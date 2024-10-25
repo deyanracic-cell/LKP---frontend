@@ -161,49 +161,24 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                     >
                         <Input />
                     </Form.Item>
-                    {props.title === 'Редактирование сотрудника' ? (
-                        <Form.Item
-                            name="phone"
-                            label="Номер телефона"
-                            rules={[
-                                {
-                                    required: true,
-                                    message: 'Пожалуйста, введите телефон!',
-                                },
-                                {
-                                    pattern: new RegExp(
-                                        '^\\d{1}\\d{3}\\d{3}\\d{2}\\d{2}$'
-                                    ),
-                                    message: 'Некорректный формат телефона',
-                                },
-                            ]}
-                        >
-                            <Input
-                                maxLength={11}
-                                addonBefore={<PhoneOutlined rev={undefined} />}
-                            />
-                        </Form.Item>
-                    ) : (
-                        <Form.Item
-                            name="phone"
-                            label="Номер телефона"
-                            rules={[
-                                {
-                                    required: true,
-                                    message: 'Пожалуйста, введите телефон!',
-                                    pattern: new RegExp(
-                                        '^\\+7 \\d{3} \\d{3} \\d{2} \\d{2}$'
-                                    ),
-                                },
-                            ]}
-                        >
-                            <MaskedInput
-                                mask={'+7 000 000 00 00'}
-                                prefix={<PhoneOutlined rev={undefined} />}
-                            />
-                        </Form.Item>
-                    )}
-
+                    <Form.Item
+                        name="phone"
+                        label="Номер телефона"
+                        rules={[
+                            {
+                                required: true,
+                                message: 'Пожалуйста, введите телефон!',
+                                pattern: new RegExp(
+                                    '^\\+7 \\d{3} \\d{3} \\d{2} \\d{2}$'
+                                ),
+                            },
+                        ]}
+                    >
+                        <MaskedInput
+                            mask={'+7 000 000 00 00'}
+                            prefix={<PhoneOutlined rev={undefined} />}
+                        />
+                    </Form.Item>
                     <Form.Item
                         name="address"
                         label="Адрес регистрации"
