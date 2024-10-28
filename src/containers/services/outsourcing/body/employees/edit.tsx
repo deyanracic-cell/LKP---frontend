@@ -74,14 +74,15 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
     const applyParameters = async () => {
         await form.validateFields()
 
-        if (!employeePhoto) {
-            openNotification(
-                'warning',
-                'Редактирование сотрудника',
-                'Укажите, пожалуйста, фото, если необходимо'
-            )
-            return
-        }
+        // временно отключаем пока не будет приходит фото с бека
+        // if (!employeePhoto) {
+        //     openNotification(
+        //         'warning',
+        //         'Редактирование сотрудника',
+        //         'Укажите, пожалуйста, фото, если необходимо'
+        //     )
+        //     return
+        // }
 
         const formValues = form.getFieldsValue()
         const matchingCity = stateCommon.availableCities.find(

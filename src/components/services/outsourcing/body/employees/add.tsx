@@ -9,6 +9,7 @@ import {
     Input,
     Row,
     Col,
+    Upload,
 } from 'antd'
 import { IOutsourcingEmployeeAddComponentProps } from 'types'
 import locale from 'antd/es/date-picker/locale/ru_RU'
@@ -18,6 +19,7 @@ import { PhoneOutlined } from '@ant-design/icons'
 import dayjs, { Dayjs } from 'dayjs'
 import { UploadPhoto } from './photo'
 import { MaskedInput } from 'antd-mask-input'
+import { CheckOutlined } from '@ant-design/icons';
 
 
 const { Option } = Select
@@ -53,7 +55,23 @@ export const OutsourcingEmployeeAddComponent: React.FC<
             >
                 <Spin spinning={props.loading} delay={300}>
                     <Form.Item>
-                        <UploadPhoto />
+                        {/* заглушка - временное решение, пока не пришлюс фото с бека */}
+                        {props.title === 'Редактирование сотрудника' ? (
+                            <Row justify={"center"}>
+                                <Upload
+                                    style={{ justifyContent: 'center' }}
+                                    listType="picture-card"
+                                    maxCount={1}
+                                    multiple={false}
+                                    disabled={true}
+                                    accept=".png,.jpg,.jpeg"
+                                >
+                                    <CheckOutlined />
+                                </Upload>
+                            </Row>
+                        ) : (
+                            <UploadPhoto />
+                        )}
                     </Form.Item>
 
                     <Form.Item
@@ -161,24 +179,49 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                     >
                         <Input />
                     </Form.Item>
-                    <Form.Item
-                        name="phone"
-                        label="Номер телефона"
-                        rules={[
-                            {
-                                required: true,
-                                message: 'Пожалуйста, введите телефон!',
-                                pattern: new RegExp(
-                                    '^\\+7 \\d{3} \\d{3} \\d{2} \\d{2}$'
-                                ),
-                            },
-                        ]}
-                    >
-                        <MaskedInput
-                            mask={'+7 000 000 00 00'}
-                            prefix={<PhoneOutlined rev={undefined} />}
-                        />
-                    </Form.Item>
+
+                    {props.title === 'Редактирование сотрудника' ? (
+                        <Form.Item
+                            name="phone"
+                            label="Номер телефона"
+                            rules={[
+                                {
+                                    required: true,
+                                    message: 'Пожалуйста, введите телефон!',
+                                },
+                                {
+                                    pattern: new RegExp(
+                                        '^\\d{1}\\d{3}\\d{3}\\d{2}\\d{2}$'
+                                    ),
+                                    message: 'Некорректный формат телефона',
+                                },
+                            ]}
+                        >
+                            <Input
+                                maxLength={11}
+                                addonBefore={<PhoneOutlined rev={undefined} />}
+                            />
+                        </Form.Item>
+                    ) : (
+                        <Form.Item
+                            name="phone"
+                            label="Номер телефона"
+                            rules={[
+                                {
+                                    required: true,
+                                    message: 'Пожалуйста, введите телефон!',
+                                    pattern: new RegExp(
+                                        '^\\+7 \\d{3} \\d{3} \\d{2} \\d{2}$'
+                                    ),
+                                },
+                            ]}
+                        >
+                            <MaskedInput
+                                mask={'+7 000 000 00 00'}
+                                prefix={<PhoneOutlined rev={undefined} />}
+                            />
+                        </Form.Item>
+                    )}
                     <Form.Item
                         name="address"
                         label="Адрес регистрации"

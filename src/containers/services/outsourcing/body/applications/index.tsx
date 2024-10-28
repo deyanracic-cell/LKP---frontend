@@ -341,7 +341,8 @@ export const OutsourcingApplicationsContainer: React.FC<
     return (
         <Spin
             spinning={
-                isLoading || stateOutsourcing.applicationEmpoyees.length === 0
+                // isLoading || stateOutsourcing.applicationEmpoyees.length === 0
+                isLoading
             }
             delay={300}
         >
