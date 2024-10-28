@@ -122,7 +122,6 @@ export const OutsourcingEmployeesComponent: React.FC<
                 ) => {
                     return (
                         <Space size={'small'}>
-                            
                             <Button
                                 className={
                                     record.statusName === 'REVISION'
@@ -131,7 +130,7 @@ export const OutsourcingEmployeesComponent: React.FC<
                                 }
                                 icon={<EditOutlined rev={undefined} />}
                                 shape="circle"
-                                // disabled={record.statusName !== 'REVISION'}
+                                disabled={record.statusName !== 'REVISION'}
                                 onClick={() => {
                                     props.editEmployee(record);
                                 }}
@@ -161,7 +160,6 @@ export const OutsourcingEmployeesComponent: React.FC<
         return commonColumns
     }
     const columns = getColumns()
-
     return (
         <>
             <Table

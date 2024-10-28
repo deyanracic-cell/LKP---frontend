@@ -31,6 +31,17 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
     const [filteredListEmployees, setFilteredListEmployees] = useState<
         IOutsourcingEmployeesTableRow[]
     >([])
+    const [tableEmployees, setTableEmployees] = useState(
+        [] as IOutsourcingAddDayEmployeeTableRow[]
+    )
+    const [visibleBreakTimePeriod, setVisibleBreakTimePeriod] = useState(false)
+    const [loadingBreakTimePeriod, setLoadingBreakTimePeriod] = useState(false)
+    const [applicationDayAddPerformFetch, { isLoading: loading }] =
+        outsourcingApi.endpoints.addOtsourcingApplicationDay.useMutation()
+
+    const [form] = Form.useForm()
+    const [formBreakTimePeriod] = Form.useForm()
+
     const getHours = (
         tableEmployees: IOutsourcingAddDayEmployeeTableRow[],
         fact: boolean
@@ -132,6 +143,7 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
 
     const {
         data: dataApplicationEmployees,
+        refetch: refreshDataApplicationEmployees,
         isFetching: loadingApplicationEmployees,
     } = outsourcingApi.endpoints.getOtsourcingApplicationDayEmployees.useQuery(
         {
@@ -155,19 +167,6 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
             refetchOnMountOrArgChange: true,
         }
     )
-
-    const [tableEmployees, setTableEmployees] = useState(
-        [] as IOutsourcingAddDayEmployeeTableRow[]
-    )
-
-    const [visibleBreakTimePeriod, setVisibleBreakTimePeriod] = useState(false)
-    const [loadingBreakTimePeriod, setLoadingBreakTimePeriod] = useState(false)
-
-    const [applicationDayAddPerformFetch, { isLoading: loading }] =
-        outsourcingApi.endpoints.addOtsourcingApplicationDay.useMutation()
-
-    const [form] = Form.useForm()
-    const [formBreakTimePeriod] = Form.useForm()
 
     useEffect(() => {
         if (props.visible && props.addDayRecord) {
@@ -193,8 +192,9 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
     useEffect(() => {
         if (props.visible) {
             refreshTableEmployees()
+            refreshDataApplicationEmployees()
         }
-    }, [props.visible, refreshTableEmployees])
+    }, [props.visible, refreshTableEmployees, refreshDataApplicationEmployees])
 
     
     useEffect(() => {
