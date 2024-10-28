@@ -28,7 +28,7 @@ export const OutsourcingApplicationLegendComponent = () => {
                 className="legend__item"
             >
                 <div className="legend__item-color legend__item-color_modifield" />
-                <p className="legend__item-text"> - измененая</p>
+                <p className="legend__item-text"> - измененная</p>
             </Flex>
         </Flex>
     )

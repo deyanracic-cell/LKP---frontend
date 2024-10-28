@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { PlusOutlined } from '@ant-design/icons'
-import { Image, Upload } from 'antd'
+import { Image, Row, Upload } from 'antd'
 import type { GetProp, UploadFile, UploadProps } from 'antd'
 import { useAppDispatch } from 'redux/store'
 import { outsourcingActions } from 'redux/actions'
@@ -86,7 +86,7 @@ export const UploadPhoto: React.FC = () => {
     )
 
     return (
-        <>
+        <Row justify={"center"}>
             <Upload
                 action={`${BASE_URL}/api/v1.0/outsourcing/employee/upload`} //Немного липкого
                 listType="picture-card"
@@ -110,6 +110,6 @@ export const UploadPhoto: React.FC = () => {
                 }}
                 src={previewImage}
             />
-        </>
+        </Row>
     )
 }

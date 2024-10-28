@@ -164,7 +164,7 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
         },
         {
             skip: !props.visible && !props.addDayRecord?.date,
-            refetchOnMountOrArgChange: true,
+            refetchOnMountOrArgChange: true, 
         }
     )
 
@@ -247,11 +247,11 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [dataApplicationEmployees, props.visible, listSelectEmployees])
 
-    const close = useCallback(() => {
+    const close = () => {
         form.resetFields()
         props.setVisible(false)
         // dispatch(outsourcingActions.setViewAddEmployee(false));
-    }, [form, props])
+    }
 
     const changeTableEmployee = useCallback(
         (
