@@ -25,9 +25,6 @@ interface Props {
 export const ModalParamsShopsContainer: React.FC<Props> = (props) => {
   const dispatch = useAppDispatch();
   const stateCommon = useSelector((state: IRootState) => state.common);
-  const stateOutsourcing = useSelector((state: IRootState) => state.outsourcing);
-
-
   const currentSupplier = useSelector(
       (state: IRootState) => state.user.currentSupplier
   )

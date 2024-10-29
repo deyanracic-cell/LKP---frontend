@@ -6,6 +6,7 @@ import { OutsourcingEmployeeAddContainer } from './employees/add'
 import { OutsourcingPretensionsContainer } from './pretensions'
 import { OutsourcingPretensionsAddContainer } from './pretensions/add'
 import { OutsourcingApplicationLegendComponent } from 'components/services/outsourcing/body/applications/legend/legend'
+import OutsourcingApplicationsCompletingContainer from './completingApplication'
 
 export const TabsOutsourcingContainer: React.FC<
     ITabsOutsourcingContainerProps
@@ -26,7 +27,8 @@ export const TabsOutsourcingContainer: React.FC<
                             // <div className="height-without-tab-div">
                             <>
                                 <OutsourcingApplicationLegendComponent />
-                                <OutsourcingApplicationsContainer />  
+                                <OutsourcingApplicationsCompletingContainer />
+                                <OutsourcingApplicationsContainer />
                             </>
                             // </div>
                         ),

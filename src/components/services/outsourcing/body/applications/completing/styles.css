@@ -1,0 +1,17 @@
+.completingApplication__container{
+    padding: 10px 0;
+}
+.completingApplication__item{
+    max-width: 320px;
+    width: 100%;
+    margin-bottom: 0;
+    display: flex;
+    align-items: center;
+}
+/* .completingApplication__item select{
+    width: 100%;
+} */
+.completingApplication__item .ant-form-item-row{
+    width: 100%;
+}
+
