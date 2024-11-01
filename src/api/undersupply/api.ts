@@ -154,22 +154,53 @@ export const undersupplyApi = apiSlice.injectEndpoints({
             //     `/undersupply/penalty/registry/supplier/${params.supplierCode}/${params.periodStart}/${params.periodEnd}`,
             query: (params) => {
               let url = `/undersupply/penalty/registry/supplier/${params.supplierCode}/${params.periodStart}/${params.periodEnd}`;
-              if (params.segments.length > 0) {
-                url += `/${params.segments.join(',')}`;
+              // if (params.segments.length > 0) {
+              //   url += `/${params.segments.join(',')}`;
+              // }
+              // if (params.producers.length > 0) {
+              //   url += `/${params.producers.join(',')}`;
+              // }
+              // if (params.storeFormats.length > 0) {
+              //   url += `/${params.storeFormats.join(',')}`;
+              // }
+              // if (params.isPromo!== null) {
+              //   url += `/${params.isPromo}`;
+              // }
+              // if (params.managerSolutionStatus.length > 0) {
+              //   url += `/${params.managerSolutionStatus.join(',')}`;
+              // }
+              let queryParams = new URLSearchParams()
+
+              if (params.segments && params.segments.length > 0) {
+                  queryParams.append('segments', params.segments.join(','))
               }
-              if (params.producers.length > 0) {
-                url += `/${params.producers.join(',')}`;
+
+              if (params.producers && params.producers.length > 0) {
+                  queryParams.append('producers', params.producers.join(','))
               }
-              if (params.storeFormats.length > 0) {
-                url += `/${params.storeFormats.join(',')}`;
+
+              if (params.storeFormats && params.storeFormats.length > 0) {
+                  queryParams.append(
+                      'storeFormats',
+                      params.storeFormats.join(',')
+                  )
               }
-              if (params.isPromo!== null) {
-                url += `/${params.isPromo}`;
+
+              if (params.isPromo !== null && params.isPromo !== undefined) {
+                  queryParams.append('isPromo', params.isPromo.toString())
               }
-              if (params.managerSolutionStatus.length > 0) {
-                url += `/${params.managerSolutionStatus.join(',')}`;
+
+              if (
+                  params.managerSolutionStatus &&
+                  params.managerSolutionStatus.length > 0
+              ) {
+                  queryParams.append(
+                      'managerSolutions',
+                      params.managerSolutionStatus.join(',')
+                  )
               }
-              return url;
+
+              return url += `?${queryParams.toString()}`
             },
             transformResponse: (response: {
                 data: PenaltyRegistrySupplierTableContentApiType[]
