@@ -195,12 +195,25 @@ export type ParametersTableSupplierContainerPropsType = {
   period: PeriodTypeUndersupply;
 };
 
+// export type ParamsFilterPenalty = {
+//     segments: string[]
+//     producers: string[]
+//     storeFormats: string[]
+//     isPromo: boolean
+//     managerSolutionStatus: string[]
+// }
+
 export type ParametersPenaltyRegistryContainerPropsType = {
-  parametersVisible: boolean;
-  setParametersVisible: (visible: boolean) => void;
-  period: PeriodTypeUndersupply;
-  setPeriod: (period: PeriodTypeUndersupply) => void;
-};
+    parametersVisible: boolean
+    setParametersVisible: (visible: boolean) => void
+    period: PeriodTypeUndersupply
+    setPeriod: (period: PeriodTypeUndersupply) => void
+    setSegmentsParamsValue: (value: any) => void
+    setProducersParamsValue: (value: any) => void
+    setStoreFormatsParamsValue: (value: any) => void
+    setManagerSolutionsStatusParamsValue: (value: any) => void
+    setIsPromo: (value: boolean | null) => void
+}
 
 export type PageHeaderTableSupplierContainerPropsType = {
   setParametersVisible: (visible: boolean) => void;
@@ -298,6 +311,8 @@ export type PenaltyRegistryFormPropsType = {
   paymentOptionsLoading: boolean;
 };
 
+
+
 export type ParametersPenaltyRegistryFormPropsType = {
     form: FormInstance<any>
     parametersVisible: boolean
@@ -307,7 +322,13 @@ export type ParametersPenaltyRegistryFormPropsType = {
     period: PeriodTypeUndersupply
     datePickerOnChangeHandler: (date: any, dateString: string[]) => void
     stateCommon: ICommon
-    setFormatsParamsValue: (value: any) => void
+    setSegmentsParamsValue: (value: any) => void
+    setProducersParamsValue: (value: any) => void
+    setStoreFormatsParamsValue: (value: any) => void
+    setManagerSolutionsStatusParamsValue: (value: any) => void
+    setIsPromo: (value: boolean | null) => void
+    listPromo: { key: boolean; value: string }[]
+    listManagerSolutionsStatus: { key: string; value: string }[]
 }
 
 export interface IEditableCellProps extends React.HTMLAttributes<HTMLElement> {

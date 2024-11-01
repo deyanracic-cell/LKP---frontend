@@ -70,7 +70,7 @@ export const ParametersPenaltyRegistryForm: React.FC<
                           inputContainOption(input, option)
                       }
                       onChange={(value: any) => {
-                          // props.setCitiesParamsValue(value)
+                          props.setProducersParamsValue(value)
                       }}
                       allowClear={true}
                   >
@@ -93,7 +93,7 @@ export const ParametersPenaltyRegistryForm: React.FC<
                           inputContainOption(input, option)
                       }
                       onChange={(value: any) => {
-                          // props.setCitiesParamsValue(value)
+                          props.setSegmentsParamsValue(value)
                       }}
                       allowClear={true}
                   >
@@ -107,7 +107,7 @@ export const ParametersPenaltyRegistryForm: React.FC<
               <Form.Item
                   name="formats"
                   label="Форматы"
-                  rules={[{ required: true, message: '' }]}
+                  rules={[{ required: false, message: '' }]}
               >
                   <Select
                       mode="multiple"
@@ -118,7 +118,7 @@ export const ParametersPenaltyRegistryForm: React.FC<
                           inputContainOption(input, option)
                       }
                       onChange={(value: any) => {
-                          props.setFormatsParamsValue(value)
+                          props.setStoreFormatsParamsValue(value)
                       }}
                       allowClear={true}
                   >
@@ -135,35 +135,29 @@ export const ParametersPenaltyRegistryForm: React.FC<
                   label="Промо"
                   rules={[
                       {
-                          required: true,
+                          required: false,
                           message: 'Укажите промо',
                       },
                   ]}
               >
                   <Select
+                      allowClear={true}
                       placeholder="Укажите промо"
-                      onChange={(
-                          value: string,
-                          optionData: any
-                          // {
-                          //     key: string
-                          //     value: string
-                          //     children: string
-                          // }
-                      ) => {
-                          // if ('children' in optionData) {
-                          //     props.setNewStatus({
-                          //         id: value,
-                          //         value: optionData.children,
-                          //     })
-                          // }
+                      onChange={(value: string, optionData: any) => {
+                          if (value === undefined) {
+                            props.setIsPromo(null)
+                          } else if (value) {
+                            props.setIsPromo(true)
+                          } else {
+                            props.setIsPromo(false)
+                          }
                       }}
                   >
-                      {/* {props.statusList.map((param) => (
-                          <Option key={param.id} value={param.id}>
+                      {props.listPromo.map((param) => (
+                          <Option key={param.value} value={param.key}>
                               {param.value}
                           </Option>
-                      ))} */}
+                      ))}
                   </Select>
               </Form.Item>
               <Form.Item
@@ -171,35 +165,24 @@ export const ParametersPenaltyRegistryForm: React.FC<
                   label="Статус"
                   rules={[
                       {
-                          required: true,
+                          required: false,
                           message: 'Укажите статус',
                       },
                   ]}
               >
                   <Select
+                      mode="multiple"
+                      allowClear={true}
                       placeholder="Укажите статус"
-                      onChange={(
-                          value: string,
-                          optionData: any
-                          // {
-                          //     key: string
-                          //     value: string
-                          //     children: string
-                          // }
-                      ) => {
-                          // if ('children' in optionData) {
-                          //     props.setNewStatus({
-                          //         id: value,
-                          //         value: optionData.children,
-                          //     })
-                          // }
+                      onChange={(value: string, optionData: any) => {
+                          props.setManagerSolutionsStatusParamsValue(value)
                       }}
                   >
-                      {/* {props.statusList.map((param) => (
-                          <Option key={param.id} value={param.id}>
+                      {props.listManagerSolutionsStatus.map((param) => (
+                          <Option key={param.key} value={param.key}>
                               {param.value}
                           </Option>
-                      ))} */}
+                      ))}
                   </Select>
               </Form.Item>
           </Form>
