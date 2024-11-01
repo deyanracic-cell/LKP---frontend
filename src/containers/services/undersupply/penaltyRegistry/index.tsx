@@ -53,45 +53,37 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
   );
   const segments = useSelector((state: IRootState) => state.common.segments);
   const [parametersVisible, setParametersVisible] = useState(false);
-  const [period, setPeriod] = useState(defaultPeriod);
-  const [segmentsParamsValue, setSegmentsParamsValue] = useState([])
-  const [producersParamsValue, setProducersParamsValue] = useState([])
-  const [storeFormatsParamsValue, setStoreFormatsParamsValue] = useState([])
-  const [
-      managerSolutionsStatusParamsValue,
-      setManagerSolutionsStatusParamsValue,
-  ] = useState([])
-  const [isPromo, setIsPromo] = useState<boolean | null>(null)
+  
+  const [filtersParams, setFiltersParams] =
+      useState({
+          period: defaultPeriod(),
+          segmentsParamsValue: [],
+          producersParamsValue: [],
+          storeFormatsParamsValue: [],
+          managerSolutionsStatusParamsValue: [],
+          isPromo: null,
+      })
   const [loading, setLoading] = useState(false);
   const [pageSize, setPageSize] = useState(10);
 
   const [managerSolutionsFilter, setManagerSolutionsFilter] = useState(
     [] as string[]
   );
-
-  // const [paramsFilterPenalty, setParamsFilterPenalty] =
-  //     useState<ParamsFilterPenalty>({
-  //         segments: [''],
-  //         producers: [''],
-  //         storeFormats: [''],
-  //         isPromo: false,
-  //         managerSolutionStatus: [''],
-  //     })
-
   const {
       data: tableContent,
       refetch: getPenaltyRegistry,
       isFetching: tableLoading,
   } = undersupplyApi.endpoints.getPenaltyRegistry.useQuery({
       supplierCode: user.currentSupplier.id,
-      periodStart: period.startDate.dateString,
-      periodEnd: period.endDate.dateString,
-      segments: segmentsParamsValue,
-      producers: producersParamsValue,
-      storeFormats: storeFormatsParamsValue,
-      isPromo: isPromo,
-      managerSolutionStatus: managerSolutionsStatusParamsValue,
+      periodStart: filtersParams.period.startDate.dateString,
+      periodEnd: filtersParams.period.endDate.dateString,
+      segments: filtersParams.segmentsParamsValue,
+      producers: filtersParams.producersParamsValue,
+      storeFormats: filtersParams.storeFormatsParamsValue,
+      isPromo: filtersParams.isPromo,
+      managerSolutionStatus: filtersParams.managerSolutionsStatusParamsValue,
   })
+
   const { data: paymentOptions, isFetching: paymentOptionsLoading } =
     undersupplyApi.endpoints.getPaymentsOptions.useQuery();
 
@@ -169,13 +161,13 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
                 'getPenaltyRegistry',
                 {
                     supplierCode: user.currentSupplier.id,
-                    periodStart: period.startDate.dateString,
-                    periodEnd: period.endDate.dateString,
-                    segments: segmentsParamsValue,
-                    producers: producersParamsValue,
-                    storeFormats: storeFormatsParamsValue,
-                    isPromo: isPromo,
-                    managerSolutionStatus: managerSolutionsStatusParamsValue,
+                    periodStart: filtersParams.period.startDate.dateString,
+                    periodEnd: filtersParams.period.endDate.dateString,
+                    segments: filtersParams.segmentsParamsValue,
+                    producers: filtersParams.producersParamsValue,
+                    storeFormats: filtersParams.storeFormatsParamsValue,
+                    isPromo: filtersParams.isPromo,
+                    managerSolutionStatus: filtersParams.managerSolutionsStatusParamsValue,
                 },
                 (penaltyRegistryCache) => {
                     updateData(penaltyRegistryCache[index])
@@ -186,8 +178,9 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
     },
     [
       dispatch,
-      period.endDate.dateString,
-      period.startDate.dateString,
+      filtersParams,
+      // period.endDate.dateString,
+      // period.startDate.dateString,
       tableContent,
       user.currentSupplier.id,
     ]
@@ -334,15 +327,8 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
               <ParametersPenaltyRegistryContainer
                   parametersVisible={parametersVisible}
                   setParametersVisible={setParametersVisible}
-                  period={period}
-                  setPeriod={setPeriod}
-                  setSegmentsParamsValue={setSegmentsParamsValue}
-                  setProducersParamsValue={setProducersParamsValue}
-                  setStoreFormatsParamsValue={setStoreFormatsParamsValue}
-                  setManagerSolutionsStatusParamsValue={
-                      setManagerSolutionsStatusParamsValue
-                  }
-                  setIsPromo={setIsPromo}
+                  setFiltersParams={setFiltersParams}
+                  period={filtersParams.period}
               />
               <PenaltyRegistryForm
                   tableContent={tableContent ? tableContent : []}
@@ -355,8 +341,8 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
                   penaltyRegistryVisible={penaltyRegistryVisible}
                   onCloseHandler={onCloseHandler}
                   onConfirmHandler={onConfirmHandler}
-                  period={period}
-                  setPeriod={setPeriod}
+                  period={filtersParams.period}
+                  // setPeriod={setPeriod}
                   loading={tableLoading}
                   pageSize={pageSize}
                   setPageSize={setPageSize}

@@ -154,21 +154,6 @@ export const undersupplyApi = apiSlice.injectEndpoints({
             //     `/undersupply/penalty/registry/supplier/${params.supplierCode}/${params.periodStart}/${params.periodEnd}`,
             query: (params) => {
               let url = `/undersupply/penalty/registry/supplier/${params.supplierCode}/${params.periodStart}/${params.periodEnd}`;
-              // if (params.segments.length > 0) {
-              //   url += `/${params.segments.join(',')}`;
-              // }
-              // if (params.producers.length > 0) {
-              //   url += `/${params.producers.join(',')}`;
-              // }
-              // if (params.storeFormats.length > 0) {
-              //   url += `/${params.storeFormats.join(',')}`;
-              // }
-              // if (params.isPromo!== null) {
-              //   url += `/${params.isPromo}`;
-              // }
-              // if (params.managerSolutionStatus.length > 0) {
-              //   url += `/${params.managerSolutionStatus.join(',')}`;
-              // }
               let queryParams = new URLSearchParams()
 
               if (params.segments && params.segments.length > 0) {
@@ -214,8 +199,7 @@ export const undersupplyApi = apiSlice.injectEndpoints({
                         serviceLevel: element.pureServiceLevel,
                         quantity: element.undersupplyQuantity,
                         sum: element.undersupplySum,
-                        // penaltyPercentage: element.penaltyPercentage,
-                        penaltyPercentage: 10,
+                        penaltyPercentage: element.penaltyPercentage,
                         penaltySum: element.penaltyAmount,
                         managerSolution: element.managerSolution.value,
                         amountToPay: element.amountToPay,
@@ -224,14 +208,11 @@ export const undersupplyApi = apiSlice.injectEndpoints({
                         supplierSolutionId: element.supplierSolution.id,
                         isAvailable: element.isAvailable,
                         attachments: element.attachments,
-                        // isPromo: element.isPromo,
-                        // format: element.format.value
-                        // producer: element.producer.value,
                         isPromo: element.isPromo,
                         promoValue: element.isPromo ? 'да' : 'нет',
-                        format: 'формат значение',
-                        formatId: element.format.id,
-                        producer: 'производитель значение',
+                        format: element.storeFormat.value,
+                        formatId: element.storeFormat.id,
+                        producer: element.producer.value,
                         producerId: element.producer.id,
                     })
                 )

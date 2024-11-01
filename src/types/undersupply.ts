@@ -30,6 +30,15 @@ export type PeriodTypeUndersupply = {
   endDate: DateTypeUndersupply;
 };
 
+export type PenaltyRegistryFiltersParams = {
+    period: PeriodTypeUndersupply
+    segmentsParamsValue: IValue[]
+    producersParamsValue: IValue[]
+    storeFormatsParamsValue: IValue[]
+    managerSolutionsStatusParamsValue: IValue[]
+    isPromo: boolean | null
+}
+
 export type UndersupplyTableContentParametersType = {
   supplierCode: string;
   orderStatus: string;
@@ -207,12 +216,13 @@ export type ParametersPenaltyRegistryContainerPropsType = {
     parametersVisible: boolean
     setParametersVisible: (visible: boolean) => void
     period: PeriodTypeUndersupply
-    setPeriod: (period: PeriodTypeUndersupply) => void
-    setSegmentsParamsValue: (value: any) => void
-    setProducersParamsValue: (value: any) => void
-    setStoreFormatsParamsValue: (value: any) => void
-    setManagerSolutionsStatusParamsValue: (value: any) => void
-    setIsPromo: (value: boolean | null) => void
+    setFiltersParams: (params: any) => void
+    // setPeriod: (period: PeriodTypeUndersupply) => void
+    // setSegmentsParamsValue: (value: any) => void
+    // setProducersParamsValue: (value: any) => void
+    // setStoreFormatsParamsValue: (value: any) => void
+    // setManagerSolutionsStatusParamsValue: (value: any) => void
+    // setIsPromo: (value: boolean | null) => void
 }
 
 export type PageHeaderTableSupplierContainerPropsType = {
@@ -280,36 +290,36 @@ export type MenuPenaltyRegistryContainerPropsType = {
 };
 
 export type PenaltyRegistryFormPropsType = {
-  onConfirmHandler: (
-    e: React.MouseEvent<HTMLElement> | undefined,
-    record: PenaltyRegistryResponse
-  ) => void;
-  tableContent: PenaltyRegistryResponse[];
-  // handleSearch: (
-  //     selectedKeys: string[],
-  //     confirm: () => void,
-  //     dataIndex: string
-  // ) => void
-  // handleReset: (clearFilters: () => void) => void
-  form: FormInstance<any>;
-  isEditing: (record: PenaltyRegistryResponse) => void;
-  supplierSolutionOnChangeHandler: (
-    value: string,
-    record: PenaltyRegistryResponse
-  ) => void;
-  supplierSolutionOnClear: (record: PenaltyRegistryResponse) => void;
-  penaltyRegistryVisible: boolean;
-  onCloseHandler: () => void;
-  period: PeriodTypeUndersupply;
-  setPeriod: Dispatch<SetStateAction<PeriodTypeUndersupply>>;
-  loading: boolean;
-  pageSize: number;
-  setPageSize: (pageSize: number) => void;
-  downloadFileClick: (segment: string, date: string) => void;
-  managerSolutionsFilter: string[];
-  paymentOptions: IValue[] | undefined;
-  paymentOptionsLoading: boolean;
-};
+    onConfirmHandler: (
+        e: React.MouseEvent<HTMLElement> | undefined,
+        record: PenaltyRegistryResponse
+    ) => void
+    tableContent: PenaltyRegistryResponse[]
+    // handleSearch: (
+    //     selectedKeys: string[],
+    //     confirm: () => void,
+    //     dataIndex: string
+    // ) => void
+    // handleReset: (clearFilters: () => void) => void
+    form: FormInstance<any>
+    isEditing: (record: PenaltyRegistryResponse) => void
+    supplierSolutionOnChangeHandler: (
+        value: string,
+        record: PenaltyRegistryResponse
+    ) => void
+    supplierSolutionOnClear: (record: PenaltyRegistryResponse) => void
+    penaltyRegistryVisible: boolean
+    onCloseHandler: () => void
+    period: PeriodTypeUndersupply
+    // setPeriod: Dispatch<SetStateAction<PeriodTypeUndersupply>>;
+    loading: boolean
+    pageSize: number
+    setPageSize: (pageSize: number) => void
+    downloadFileClick: (segment: string, date: string) => void
+    managerSolutionsFilter: string[]
+    paymentOptions: IValue[] | undefined
+    paymentOptionsLoading: boolean
+}
 
 
 
@@ -368,7 +378,7 @@ export type PenaltyRegistrySupplierTableContentApiType = {
     isAvailable: boolean
     attachments: boolean
     isPromo: boolean
-    format: IValue
+    storeFormat: IValue
     producer: IValue
 }
 
