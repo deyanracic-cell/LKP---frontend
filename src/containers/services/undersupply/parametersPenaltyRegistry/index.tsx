@@ -2,13 +2,17 @@ import React, { useState } from "react";
 import { ParametersPenaltyRegistryContainerPropsType } from "types";
 import { Form } from "antd";
 import { ParametersPenaltyRegistryForm } from "components/services/undersupply/parametersPenaltyRegistry";
+import { useSelector } from "react-redux";
+import { IRootState } from "redux/reducers/state";
 
 export const ParametersPenaltyRegistryContainer: React.FC<
   ParametersPenaltyRegistryContainerPropsType
 > = (props) => {
   const [form] = Form.useForm();
   const [newPeriod, setNewPeriod] = useState(props.period);
+  const [formatsParamsValue, setFormatsParamsValue] = useState(false)
 
+  const stateCommon = useSelector((state: IRootState) => state.common)
   const applyParameters = () => {
     if (newPeriod !== props.period) {
       props.setPeriod(newPeriod);
@@ -33,14 +37,16 @@ export const ParametersPenaltyRegistryContainer: React.FC<
   };
 
   return (
-    <ParametersPenaltyRegistryForm
-      form={form}
-      parametersVisible={props.parametersVisible}
-      setParametersVisible={props.setParametersVisible}
-      applyParameters={applyParameters}
-      period={props.period}
-      datePickerOnChangeHandler={datePickerOnChangeHandler}
-      setDefaultParameters={setDefaultParameters}
-    />
-  );
+      <ParametersPenaltyRegistryForm
+          form={form}
+          parametersVisible={props.parametersVisible}
+          setParametersVisible={props.setParametersVisible}
+          setFormatsParamsValue={setFormatsParamsValue}
+          applyParameters={applyParameters}
+          period={props.period}
+          datePickerOnChangeHandler={datePickerOnChangeHandler}
+          setDefaultParameters={setDefaultParameters}
+          stateCommon={stateCommon}
+      />
+  )
 };

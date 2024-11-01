@@ -70,7 +70,6 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
     periodStart: period.startDate.dateString,
     periodEnd: period.endDate.dateString,
   });
-
   const { data: paymentOptions, isFetching: paymentOptionsLoading } =
     undersupplyApi.endpoints.getPaymentsOptions.useQuery();
 
@@ -183,6 +182,9 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
             segment: segment.id,
             supplierSolution: value ? value : "",
             userUuid: user.uuid,
+            isPromo: record.isPromo,
+            producerCode: record.producerId,
+            formatId: record.formatId
           });
           await penaltyRegistrySavePerformFetch(requestData).unwrap();
           if (value !== undefined) {
@@ -228,7 +230,6 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
         (el: IValue) => el.id === record.segmentId
       );
       if (segment === undefined) return;
-
       setLoading(true);
       try {
         let requestData: any = [];
@@ -237,6 +238,9 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
           date: record.date,
           segmentCode: segment.id,
           userUuid: user.uuid,
+          isPromo: record.isPromo,
+          producerCode: record.producerId,
+          formatId: record.formatId
         });
         await penaltyRegistryConfirmPerformFetch(requestData).unwrap();
         // setChangeProps({ recordKey: record.key });

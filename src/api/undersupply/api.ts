@@ -142,25 +142,35 @@ export const undersupplyApi = apiSlice.injectEndpoints({
         data: PenaltyRegistrySupplierTableContentApiType[];
       }) => {
         const data: PenaltyRegistryResponse[] = response.data.map(
-          (element: PenaltyRegistrySupplierTableContentApiType) => ({
-            key: uuidv4(),
-            date: element.date,
-            segment: element.segment.value,
-            segmentId: element.segment.id,
-            serviceLevel: element.pureServiceLevel,
-            quantity: element.undersupplyQuantity,
-            sum: element.undersupplySum,
-            penaltyPercentage: element.penaltyPercentage,
-            penaltySum: element.penaltyAmount,
-            managerSolution: element.managerSolution.value,
-            amountToPay: element.amountToPay,
-            comment: element.comment,
-            supplierSolution: element.supplierSolution.value,
-            supplierSolutionId: element.supplierSolution.id,
-            isAvailable: element.isAvailable,
-            attachments: element.attachments,
-          })
-        );
+            (element: PenaltyRegistrySupplierTableContentApiType) => ({
+                key: uuidv4(),
+                date: element.date,
+                segment: element.segment.value,
+                segmentId: element.segment.id,
+                serviceLevel: element.pureServiceLevel,
+                quantity: element.undersupplyQuantity,
+                sum: element.undersupplySum,
+                // penaltyPercentage: element.penaltyPercentage,
+                penaltyPercentage: 10,
+                penaltySum: element.penaltyAmount,
+                managerSolution: element.managerSolution.value,
+                amountToPay: element.amountToPay,
+                comment: element.comment,
+                supplierSolution: element.supplierSolution.value,
+                supplierSolutionId: element.supplierSolution.id,
+                isAvailable: element.isAvailable,
+                attachments: element.attachments,
+                // isPromo: element.isPromo,
+                // format: element.format.value
+                // producer: element.producer.value,
+                isPromo: element.isPromo,
+                promoValue: element.isPromo ? 'да' : 'нет',
+                format: 'формат значение',
+                formatId: element.format.id,
+                producer: 'производитель значение',
+                producerId: element.producer.id,
+            })
+        )
         return data;
       },
     }),

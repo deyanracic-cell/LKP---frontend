@@ -18,3 +18,16 @@
     padding: var(--PADDING_MAIN);
     padding-top: 0 !important;
 }
+
+.penaltyRegistry__status-text span{
+    /* text-wra */
+    white-space: normal !important;
+}
+
+.penalty-table table{    
+    table-layout: auto !important;
+}
+
+.penaltyRegistry__row-promo{
+    background-color: pink !important;
+}

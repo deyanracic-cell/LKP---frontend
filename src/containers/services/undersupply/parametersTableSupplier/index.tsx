@@ -9,12 +9,13 @@ import { emptyDate } from "modules/undersupply";
 import { undersupplyActions } from "redux/actions";
 import { Form } from "antd";
 import { useAppDispatch } from "redux/store";
+import { useSelector } from "react-redux";
+import { IRootState } from "redux/reducers/state";
 
 export const ParametersTableSupplierContainer: React.FC<
   ParametersTableSupplierContainerPropsType
 > = (props) => {
   const dispatch = useAppDispatch();
-
   const [newStatus, setNewStatus] = useState({
     id: "",
     value: "",
@@ -65,17 +66,17 @@ export const ParametersTableSupplierContainer: React.FC<
   };
 
   return (
-    <ParametersTableSupplierForm
-      form={form}
-      parametersVisible={props.parametersVisible}
-      setParametersVisible={props.setParametersVisible}
-      statusList={statusList}
-      status={props.status}
-      setNewStatus={setNewStatus}
-      period={props.period}
-      applyParameters={applyParameters}
-      datePickerOnChangeHandler={datePickerOnChangeHandler}
-      setDefaultParameters={setDefaultParameters}
-    />
-  );
+      <ParametersTableSupplierForm
+          form={form}
+          parametersVisible={props.parametersVisible}
+          setParametersVisible={props.setParametersVisible}
+          statusList={statusList}
+          status={props.status}
+          setNewStatus={setNewStatus}
+          period={props.period}
+          applyParameters={applyParameters}
+          datePickerOnChangeHandler={datePickerOnChangeHandler}
+          setDefaultParameters={setDefaultParameters}
+      />
+  )
 };

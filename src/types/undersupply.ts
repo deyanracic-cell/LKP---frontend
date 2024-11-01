@@ -249,17 +249,17 @@ export type ActionsColumnsType = {
 };
 
 export type ParametersTableSupplierFormPropsType = {
-  form: FormInstance<any>;
-  parametersVisible: boolean;
-  setParametersVisible: (visible: boolean) => void;
-  applyParameters: () => void;
-  status: IValue;
-  statusList: IValue[];
-  setNewStatus: Dispatch<SetStateAction<IValue>>;
-  setDefaultParameters: () => void;
-  period: PeriodTypeUndersupply;
-  datePickerOnChangeHandler: (date: any, dateString: string[]) => void;
-};
+    form: FormInstance<any>
+    parametersVisible: boolean
+    setParametersVisible: (visible: boolean) => void
+    applyParameters: () => void
+    status: IValue
+    statusList: IValue[]
+    setNewStatus: Dispatch<SetStateAction<IValue>>
+    setDefaultParameters: () => void
+    period: PeriodTypeUndersupply
+    datePickerOnChangeHandler: (date: any, dateString: string[]) => void
+}
 
 export type MenuPenaltyRegistryContainerPropsType = {
   period: PeriodTypeUndersupply;
@@ -299,14 +299,16 @@ export type PenaltyRegistryFormPropsType = {
 };
 
 export type ParametersPenaltyRegistryFormPropsType = {
-  form: FormInstance<any>;
-  parametersVisible: boolean;
-  setParametersVisible: (visible: boolean) => void;
-  applyParameters: () => void;
-  setDefaultParameters: () => void;
-  period: PeriodTypeUndersupply;
-  datePickerOnChangeHandler: (date: any, dateString: string[]) => void;
-};
+    form: FormInstance<any>
+    parametersVisible: boolean
+    setParametersVisible: (visible: boolean) => void
+    applyParameters: () => void
+    setDefaultParameters: () => void
+    period: PeriodTypeUndersupply
+    datePickerOnChangeHandler: (date: any, dateString: string[]) => void
+    stateCommon: ICommon
+    setFormatsParamsValue: (value: any) => void
+}
 
 export interface IEditableCellProps extends React.HTMLAttributes<HTMLElement> {
   editing: boolean;
@@ -330,21 +332,24 @@ export type PenaltyInfoFormPropsType = {
 };
 
 export type PenaltyRegistrySupplierTableContentApiType = {
-  supplier: IValue;
-  date: string;
-  segment: IValue;
-  managerSolution: IValue;
-  amountToPay: number;
-  comment: string;
-  supplierSolution: IValue;
-  undersupplyQuantity: number;
-  undersupplySum: number;
-  penaltyAmount: number;
-  penaltyPercentage: number;
-  pureServiceLevel: number;
-  isAvailable: boolean;
-  attachments: boolean;
-};
+    supplier: IValue
+    date: string
+    segment: IValue
+    managerSolution: IValue
+    amountToPay: number
+    comment: string
+    supplierSolution: IValue
+    undersupplyQuantity: number
+    undersupplySum: number
+    penaltyAmount: number
+    penaltyPercentage: number
+    pureServiceLevel: number
+    isAvailable: boolean
+    attachments: boolean
+    isPromo: boolean
+    format: IValue
+    producer: IValue
+}
 
 // export type BatchParametersApiType = {
 //     quantityOfGoods: number

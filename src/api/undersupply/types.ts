@@ -154,6 +154,12 @@ export type PenaltyRegistryResponse = {
     supplierSolutionId: string
     isAvailable: boolean
     attachments: boolean
+    isPromo: boolean,
+    promoValue: string,
+    format: string,
+    formatId: string,
+    producer: string,
+    producerId: string,
 }
 
 // export interface PenaltyRegistryResponse extends CommonResponse {

@@ -59,160 +59,217 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
   };
 
   const columns = [
-    {
-      title: "ПЕРИОД",
-      dataIndex: "date",
-      align: "left",
-      width: 100,
-      responsive: ["sm"],
-      ...getColumnSearchProps("date", "по периоду"),
-    },
-    {
-      title: "СЕГМЕНТ",
-      dataIndex: "segment",
-      align: "left",
-      responsive: ["sm"],
-      width: 300,
-      ellipsis: true,
-      render: (segment: string) => (
-        <Tooltip title={segment}>{noWrapTitle(segment)}</Tooltip>
-      ),
-      ...getColumnSearchProps("segment", "по сегменту"),
-    },
-    {
-      title: noWrapTitle("УС, %"),
-      dataIndex: "serviceLevel",
-      align: "right",
-      width: 70,
-      // responsive: ["sm"],
-      sorter: (a: PenaltyRegistryResponse, b: PenaltyRegistryResponse) =>
-        a.serviceLevel - b.serviceLevel,
-    },
-    {
-      title: "НЕДОПОСТАВКА",
-      children: [
-        {
-          title: "Количество",
-          dataIndex: "quantity",
-          align: "right",
-          responsive: ["xs"],
-          sorter: (a: PenaltyRegistryResponse, b: PenaltyRegistryResponse) =>
-            a.quantity - b.quantity,
-        },
-        {
-          title: "Сумма",
-          dataIndex: "sum",
-          align: "right",
-          responsive: ["xs"],
+      {
+          title: 'ПЕРИОД',
+          dataIndex: 'date',
+          align: 'left',
           width: 100,
+          responsive: ['sm'],
+          ...getColumnSearchProps('date', 'по периоду'),
+      },
+      {
+          title: noWrapTitle('ПРОИЗВОДИТЕЛЬ'),
+          dataIndex: 'producer',
+          align: 'right',
+          width: 87,
+          // responsive: ["sm"],
+          render: (producer: string) => (
+              <Tooltip title={producer}>{noWrapTitle(producer)}</Tooltip>
+          ),
+          ...getColumnSearchProps('producer', 'по производителю'),
+      },
+      {
+          title: 'СЕГМЕНТ',
+          dataIndex: 'segment',
+          align: 'left',
+          responsive: ['sm'],
+          width: 300,
+          ellipsis: true,
+          render: (segment: string) => (
+              <Tooltip title={segment}>{noWrapTitle(segment)}</Tooltip>
+          ),
+          ...getColumnSearchProps('segment', 'по сегменту'),
+      },
+      {
+          title: noWrapTitle('УС, %'),
+          dataIndex: 'serviceLevel',
+          align: 'right',
+          width: 65,
+          // responsive: ["sm"],
           sorter: (a: PenaltyRegistryResponse, b: PenaltyRegistryResponse) =>
-            a.sum - b.sum,
-        },
-      ],
-    },
-    {
-      title: "ШТРАФ",
-      children: [
-        {
-          title: "Процент",
-          dataIndex: "penaltyPercentage",
-          align: "right",
-          responsive: ["xs"],
-          width: 100,
-          sorter: (a: PenaltyRegistryResponse, b: PenaltyRegistryResponse) =>
-            a.penaltyPercentage - b.penaltyPercentage,
-        },
-        {
-          title: "Сумма",
-          dataIndex: "penaltySum",
-          align: "right",
-          responsive: ["xs"],
-          width: 100,
-          sorter: (a: PenaltyRegistryResponse, b: PenaltyRegistryResponse) =>
-            a.penaltySum - b.penaltySum,
-        },
-      ],
-    },
-    {
-      title: noWrapTitle('РЕШЕНИЕ ООО "ДВ НЕВАДА"'),
-      children: [
-        {
-          title: "Статус",
-          dataIndex: "managerSolution",
-          // width: "auto",
-          align: "left",
-          responsive: ["sm"],
-          render: (managerSolution: string) => noWrapTitle(managerSolution),
-          filters: filterList(props.managerSolutionsFilter, props.loading),
+              a.serviceLevel - b.serviceLevel,
+      },
+      {
+          title: noWrapTitle('ФОРМАТ'),
+          dataIndex: 'format',
+          align: 'right',
+          width: 87,
+          render: (format: string) => (
+              <Tooltip title={format}>{noWrapTitle(format)}</Tooltip>
+          ),
+          ...getColumnSearchProps('format', 'по формату'),
+      },
+      {
+          title: noWrapTitle('ПРОМО'),
+          dataIndex: 'promoValue',
+          align: 'right',
+          width: 87,
+          filters: filterList(['да', 'нет']),
           filterSearch: (input: any, record: any) =>
-            filterSearch(input, record),
+              filterSearch(input, record),
           onFilter: (value: string, record: PenaltyRegistryResponse) =>
-            record.managerSolution === value,
-        },
-        {
-          title: noWrapTitle("К оплате"),
-          dataIndex: "amountToPay",
-          align: "right",
-          responsive: ["xs"],
-          width: 100,
-          render: (amountToPay: number, record: PenaltyRegistryResponse) => {
-            return record.attachments ? (
-              <Button
-                size="small"
-                type="link"
-                className=""
-                onClick={() =>
-                  props.downloadFileClick(record.segmentId, record.date)
-                }
-                title={"Соxранить основания для выставления счёта"}
-              >
-                {amountToPay}
-              </Button>
-            ) : (
-              amountToPay
-            );
-          },
-          sorter: (a: PenaltyRegistryResponse, b: PenaltyRegistryResponse) =>
-            a.amountToPay - b.amountToPay,
-        },
-        {
-          title: "Комментарий",
-          dataIndex: "comment",
-          align: "left",
-          responsive: ["xs"],
-          ...getColumnSearchProps("comment", "по комментарию"),
-        },
-      ],
-    },
-    {
-      title: noWrapTitle("РЕШЕНИЕ ПОСТАВЩИКА"),
-      children: [
-        {
-          title: "Статус",
-          dataIndex: "supplierSolution",
-          align: "left",
-          editable: true,
-          responsive: ["sm"],
-          render: (supplierSolution: string) => supplierSolution,
-          onCell: (record: PenaltyRegistryResponse) => ({
-            record,
-            inputType: "text",
-            // dataIndex: col.dataIndex,
-            // title: col.title,
-            editing: props.isEditing(record),
-          }),
-        },
-        {
-          title: "Действие",
-          dataIndex: "action",
-          align: "left",
-          //render: () => <a>Оформить</a>,
-          render: (_: any, record: PenaltyRegistryResponse) =>
-            getSupplierAction(record),
-        },
-      ],
-    },
-  ];
+              record.promoValue === value,
+      },
+      {
+          title: 'НЕДОПОСТАВКА',
+          children: [
+              {
+                  title: 'Количество',
+                  dataIndex: 'quantity',
+                  align: 'right',
+                  responsive: ['xs'],
+                  width: 90,
+                  sorter: (
+                      a: PenaltyRegistryResponse,
+                      b: PenaltyRegistryResponse
+                  ) => a.quantity - b.quantity,
+              },
+              {
+                  title: 'Сумма',
+                  dataIndex: 'sum',
+                  align: 'right',
+                  responsive: ['xs'],
+                  width: 100,
+                  sorter: (
+                      a: PenaltyRegistryResponse,
+                      b: PenaltyRegistryResponse
+                  ) => a.sum - b.sum,
+              },
+          ],
+      },
+      {
+          title: 'ШТРАФ',
+          children: [
+              {
+                  title: 'Процент',
+                  dataIndex: 'penaltyPercentage',
+                  align: 'right',
+                  responsive: ['xs'],
+                  width: 100,
+                  sorter: (
+                      a: PenaltyRegistryResponse,
+                      b: PenaltyRegistryResponse
+                  ) => a.penaltyPercentage - b.penaltyPercentage,
+              },
+              {
+                  title: 'Сумма',
+                  dataIndex: 'penaltySum',
+                  align: 'right',
+                  responsive: ['xs'],
+                  width: 100,
+                  sorter: (
+                      a: PenaltyRegistryResponse,
+                      b: PenaltyRegistryResponse
+                  ) => a.penaltySum - b.penaltySum,
+              },
+          ],
+      },
+      {
+          title: noWrapTitle('РЕШЕНИЕ ООО "ДВ НЕВАДА"'),
+          children: [
+              {
+                  title: 'Статус',
+                  dataIndex: 'managerSolution',
+                  width: 100,
+                  className: 'penaltyRegistry__status-text',
+                  align: 'left',
+                  responsive: ['sm'],
+                  render: (managerSolution: string) =>
+                      noWrapTitle(managerSolution),
+                  filters: filterList(
+                      props.managerSolutionsFilter,
+                      props.loading
+                  ),
+                  filterSearch: (input: any, record: any) =>
+                      filterSearch(input, record),
+                  onFilter: (value: string, record: PenaltyRegistryResponse) =>
+                      record.managerSolution === value,
+              },
+              {
+                  title: noWrapTitle('К оплате'),
+                  dataIndex: 'amountToPay',
+                  align: 'right',
+                  responsive: ['xs'],
+                  width: 100,
+                  render: (
+                      amountToPay: number,
+                      record: PenaltyRegistryResponse
+                  ) => {
+                      return record.attachments ? (
+                          <Button
+                              size="small"
+                              type="link"
+                              className=""
+                              onClick={() =>
+                                  props.downloadFileClick(
+                                      record.segmentId,
+                                      record.date
+                                  )
+                              }
+                              title={
+                                  'Соxранить основания для выставления счёта'
+                              }
+                          >
+                              {amountToPay}
+                          </Button>
+                      ) : (
+                          amountToPay
+                      )
+                  },
+                  sorter: (
+                      a: PenaltyRegistryResponse,
+                      b: PenaltyRegistryResponse
+                  ) => a.amountToPay - b.amountToPay,
+              },
+              {
+                  title: 'Комментарий',
+                  dataIndex: 'comment',
+                  align: 'left',
+                  responsive: ['xs'],
+                  width: 100,
+                  ...getColumnSearchProps('comment', 'по комментарию'),
+              },
+          ],
+      },
+      {
+          title: noWrapTitle('РЕШЕНИЕ ПОСТАВЩИКА'),
+          children: [
+              {
+                  title: 'Статус',
+                  dataIndex: 'supplierSolution',
+                  align: 'left',
+                  editable: true,
+                  responsive: ['sm'],
+                  render: (supplierSolution: string) => supplierSolution,
+                  onCell: (record: PenaltyRegistryResponse) => ({
+                      record,
+                      inputType: 'text',
+                      // dataIndex: col.dataIndex,
+                      // title: col.title,
+                      editing: props.isEditing(record),
+                  }),
+              },
+              {
+                  title: 'Действие',
+                  dataIndex: 'action',
+                  align: 'left',
+                  //render: () => <a>Оформить</a>,
+                  render: (_: any, record: PenaltyRegistryResponse) =>
+                      getSupplierAction(record),
+              },
+          ],
+      },
+  ]
 
   function getSupplierAction(record: PenaltyRegistryResponse) {
     if (
@@ -235,7 +292,7 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
   return (
     <Form form={props.form} component={false}>
       <Table
-        className="penalty-table"
+        className={"penalty-table"}
         id="penalty-table"
         loading={props.loading}
         components={{
@@ -257,9 +314,16 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
           pageSize: props.pageSize,
           // defaultPageSize: props.pageSize
         }}
-        rowClassName={(record, index) =>
-          index % 2 === 0 ? "table-row-light" : "table-row-dark"
+        rowClassName={(record, index) => {
+          let className = index % 2 === 0 ? "table-row-light" : "table-row-dark"
+          if (record.promoValue === 'да') {
+              className += ' penaltyRegistry__row-promo'
+          }
+          return className
         }
+          
+        }
+
       />
       <Button
         key="ref"
