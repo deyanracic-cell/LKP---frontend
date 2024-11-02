@@ -53,23 +53,36 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
   );
   const segments = useSelector((state: IRootState) => state.common.segments);
   const [parametersVisible, setParametersVisible] = useState(false);
-  const [period, setPeriod] = useState(defaultPeriod);
+  
+  const [filtersParams, setFiltersParams] =
+      useState({
+          period: defaultPeriod(),
+          segmentsParamsValue: [],
+          producersParamsValue: [],
+          storeFormatsParamsValue: [],
+          managerSolutionsStatusParamsValue: [],
+          isPromo: null,
+      })
   const [loading, setLoading] = useState(false);
   const [pageSize, setPageSize] = useState(10);
 
   const [managerSolutionsFilter, setManagerSolutionsFilter] = useState(
     [] as string[]
   );
-
   const {
-    data: tableContent,
-    refetch: getPenaltyRegistry,
-    isFetching: tableLoading,
+      data: tableContent,
+      refetch: getPenaltyRegistry,
+      isFetching: tableLoading,
   } = undersupplyApi.endpoints.getPenaltyRegistry.useQuery({
-    supplierCode: user.currentSupplier.id,
-    periodStart: period.startDate.dateString,
-    periodEnd: period.endDate.dateString,
-  });
+      supplierCode: user.currentSupplier.id,
+      periodStart: filtersParams.period.startDate.dateString,
+      periodEnd: filtersParams.period.endDate.dateString,
+      segments: filtersParams.segmentsParamsValue,
+      producers: filtersParams.producersParamsValue,
+      storeFormats: filtersParams.storeFormatsParamsValue,
+      isPromo: filtersParams.isPromo,
+      managerSolutionStatus: filtersParams.managerSolutionsStatusParamsValue,
+  })
 
   const { data: paymentOptions, isFetching: paymentOptionsLoading } =
     undersupplyApi.endpoints.getPaymentsOptions.useQuery();
@@ -144,24 +157,30 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
       const index = tableContent?.findIndex((item) => recordKey === item.key);
       if (index && index > -1) {
         dispatch(
-          undersupplyApi.util.updateQueryData(
-            "getPenaltyRegistry",
-            {
-              supplierCode: user.currentSupplier.id,
-              periodStart: period.startDate.dateString,
-              periodEnd: period.endDate.dateString,
-            },
-            (penaltyRegistryCache) => {
-              updateData(penaltyRegistryCache[index]);
-            }
-          )
-        );
+            undersupplyApi.util.updateQueryData(
+                'getPenaltyRegistry',
+                {
+                    supplierCode: user.currentSupplier.id,
+                    periodStart: filtersParams.period.startDate.dateString,
+                    periodEnd: filtersParams.period.endDate.dateString,
+                    segments: filtersParams.segmentsParamsValue,
+                    producers: filtersParams.producersParamsValue,
+                    storeFormats: filtersParams.storeFormatsParamsValue,
+                    isPromo: filtersParams.isPromo,
+                    managerSolutionStatus: filtersParams.managerSolutionsStatusParamsValue,
+                },
+                (penaltyRegistryCache) => {
+                    updateData(penaltyRegistryCache[index])
+                }
+            )
+        )
       }
     },
     [
       dispatch,
-      period.endDate.dateString,
-      period.startDate.dateString,
+      filtersParams,
+      // period.endDate.dateString,
+      // period.startDate.dateString,
       tableContent,
       user.currentSupplier.id,
     ]
@@ -183,6 +202,9 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
             segment: segment.id,
             supplierSolution: value ? value : "",
             userUuid: user.uuid,
+            isPromo: record.isPromo,
+            producerCode: record.producerId,
+            formatId: record.formatId
           });
           await penaltyRegistrySavePerformFetch(requestData).unwrap();
           if (value !== undefined) {
@@ -228,7 +250,6 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
         (el: IValue) => el.id === record.segmentId
       );
       if (segment === undefined) return;
-
       setLoading(true);
       try {
         let requestData: any = [];
@@ -237,6 +258,9 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
           date: record.date,
           segmentCode: segment.id,
           userUuid: user.uuid,
+          isPromo: record.isPromo,
+          producerCode: record.producerId,
+          formatId: record.formatId
         });
         await penaltyRegistryConfirmPerformFetch(requestData).unwrap();
         // setChangeProps({ recordKey: record.key });
@@ -292,40 +316,42 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
   );
 
   return (
-    <div className="div-table" style={{ height: "var(--LAYOUT_HEIGHT)" }}>
-      <Spin size="large" spinning={loading} delay={300}>
-        <PageHeaderPenaltyRegistryContainer
-          setParametersVisible={setParametersVisible}
-          refreshTableContent={getPenaltyRegistry}
-          user={user}
-          instruction={instruction}
-        />
-        <ParametersPenaltyRegistryContainer
-          parametersVisible={parametersVisible}
-          setParametersVisible={setParametersVisible}
-          period={period}
-          setPeriod={setPeriod}
-        />
-        <PenaltyRegistryForm
-          tableContent={tableContent ? tableContent : []}
-          form={form}
-          isEditing={isEditing}
-          supplierSolutionOnChangeHandler={supplierSolutionOnChangeHandler}
-          supplierSolutionOnClear={supplierSolutionOnClear}
-          penaltyRegistryVisible={penaltyRegistryVisible}
-          onCloseHandler={onCloseHandler}
-          onConfirmHandler={onConfirmHandler}
-          period={period}
-          setPeriod={setPeriod}
-          loading={tableLoading}
-          pageSize={pageSize}
-          setPageSize={setPageSize}
-          downloadFileClick={downloadFileClick}
-          managerSolutionsFilter={managerSolutionsFilter}
-          paymentOptions={paymentOptions?.data}
-          paymentOptionsLoading={paymentOptionsLoading}
-        />
-      </Spin>
-    </div>
-  );
+      <div className="div-table" style={{ height: 'var(--LAYOUT_HEIGHT)' }}>
+          <Spin size="large" spinning={loading} delay={300}>
+              <PageHeaderPenaltyRegistryContainer
+                  setParametersVisible={setParametersVisible}
+                  refreshTableContent={getPenaltyRegistry}
+                  user={user}
+                  instruction={instruction}
+              />
+              <ParametersPenaltyRegistryContainer
+                  parametersVisible={parametersVisible}
+                  setParametersVisible={setParametersVisible}
+                  setFiltersParams={setFiltersParams}
+                  period={filtersParams.period}
+              />
+              <PenaltyRegistryForm
+                  tableContent={tableContent ? tableContent : []}
+                  form={form}
+                  isEditing={isEditing}
+                  supplierSolutionOnChangeHandler={
+                      supplierSolutionOnChangeHandler
+                  }
+                  supplierSolutionOnClear={supplierSolutionOnClear}
+                  penaltyRegistryVisible={penaltyRegistryVisible}
+                  onCloseHandler={onCloseHandler}
+                  onConfirmHandler={onConfirmHandler}
+                  period={filtersParams.period}
+                  // setPeriod={setPeriod}
+                  loading={tableLoading}
+                  pageSize={pageSize}
+                  setPageSize={setPageSize}
+                  downloadFileClick={downloadFileClick}
+                  managerSolutionsFilter={managerSolutionsFilter}
+                  paymentOptions={paymentOptions?.data}
+                  paymentOptionsLoading={paymentOptionsLoading}
+              />
+          </Spin>
+      </div>
+  )
 };
