@@ -33,6 +33,12 @@ export interface IOutsourcingApplicationsTableRow {
     outsourcingApplication: IOutsourcingApplications[]
 }
 
+export interface IOutsourcingApplicationsTableAddTableRow
+    extends IOutsourcingApplicationsTableRow {
+    employee: string
+    employeeGuid: string
+}
+
 export interface IOutsourcingApplicationsApiResponse extends ICommonResponse {
     data?: IOutsourcingApplicationsTableContentApi[]
 }

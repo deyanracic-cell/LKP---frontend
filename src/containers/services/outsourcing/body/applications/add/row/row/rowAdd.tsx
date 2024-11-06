@@ -1,0 +1,277 @@
+import {
+    DateFormat,
+    OutsourcingApplicationRowAddProps,
+} from 'types'
+import dayjs from 'dayjs'
+import { useEffect, useMemo, useState } from 'react'
+import { getWeekDay } from 'modules/weeksday'
+import {
+    IOutsourcingApplications,
+    IOutsourcingApplicationsTableAddTableRow,
+    IOutsourcingApplicationsTableRow,
+} from 'api/outsourcing/types'
+import { useSelector } from 'react-redux'
+import { IRootState } from 'redux/reducers/state'
+import { OutsourcingApplicationRowAddComponent } from 'components/services/outsourcing/body/applications/add/row/row'
+import { OutsourcingApplicationRowEmploymentCell } from './rowEmploymentCell'
+
+export const OutsourcingApplicationRowAdd: React.FC<
+    OutsourcingApplicationRowAddProps
+> = (props) => {
+    const stateOutsourcing = useSelector(
+        (state: IRootState) => state.outsourcing
+    )
+    const [startDate, setStartDate] = useState(
+        stateOutsourcing.period.startDate
+    )
+    const [endDate, setEndDate] = useState(stateOutsourcing.period.endDate)
+    const [columnsAdd, setColumnsAdd] = useState([])
+    const [selectedEmployees, setSelectedEmployees] = useState<{employee: string, employeeGuid: string}[]>([])
+    const [newTableRows, setNewTableRows] = useState<
+        IOutsourcingApplicationsTableAddTableRow[]
+    >([])
+    console.log('newTableRows', newTableRows)
+    // const [selectedEmploymentCells, setSelectedEmploymentCells] = useState<{
+    //     employee: string
+    //     employeeGuid: string
+    //     date: string
+    //     guidStringTask: string
+    // }[]>([])
+    
+    useEffect(() => {
+        const tableList:any = []
+        if(selectedEmployees.length > 0) {
+            selectedEmployees.forEach((emp) => {
+                const table = {...props.addRowRecord, employee: emp.employee, employeeGuid: emp.employeeGuid}
+                tableList.push(table)
+            })
+        }
+        setNewTableRows(tableList)
+        getColumnsAdd()
+    }, [
+        stateOutsourcing.period,
+        props.addRowRecord,
+        selectedEmployees,
+    ])
+    // useEffect(() => {getColumnsAdd()}, [newTableRows])
+
+    const toogleEmploymentCells = (
+        row: IOutsourcingApplicationsTableRow,
+        data: IOutsourcingApplications
+    ):boolean => {
+        let res = false;
+        setNewTableRows((prevTableRows) => {
+            const isAssignedEmployee = row.outsourcingApplication
+                .filter((app) => app.date === data.date)
+                .some((app) => app.guidEmployee === row.employeeGuid)
+            if (isAssignedEmployee) {
+                const applicationsRow = row.outsourcingApplication.map(
+                    (app) => {
+                        if (
+                            app.date === data.date &&
+                            app.guidStringTask === data.guidStringTask
+                        ) {
+                            res = false
+                            if (app.guidEmployee === row.employeeGuid) {
+                                return {
+                                    ...app,
+                                    employeeGuid: '',
+                                    employee: '',
+                                    countFact:
+                                        app.countFact > 0
+                                            ? app.countFact - 1
+                                            : app.countFact,
+                                    guidEmployee: '',
+                                }
+                            }
+                            return app
+                        }
+                        return app
+                    }
+                )
+                const updatedRow = prevTableRows.map((row) => {
+                    if(row[data.date]) {
+                        const currentDate = row[data.date]
+                        return {
+                            ...row,
+                            // [data.date]: {
+                            //     ...row[data.date],
+                            //     employee: currentDate.employee,
+                            //     guidEmployee: currentDate.employeeGuid,
+                            // }, 
+                            outsourcingApplication: applicationsRow,
+                        }
+
+                    }
+                    return ({
+                    ...row,
+                    outsourcingApplication: applicationsRow,
+                    })
+                })
+                return updatedRow
+            } else {
+                let conditionMet = false;
+                const applicationsRow = row.outsourcingApplication.map(
+                    (app) => {
+                        if (app.date === data.date && app.guidStringTask === data.guidStringTask) {
+                            if (app.guidEmployee === '' && !conditionMet) {
+                                conditionMet = true;
+                                res = true;
+                                return {
+                                    ...app,
+                                    // [data.date]: {
+                                    //     ...app,
+                                    //     guidEmployee: row.employeeGuid,
+                                    //     employee: row.employee,
+                                    // },
+                                    employeeGuid: row.employeeGuid,
+                                    employee: row.employee,
+                                    guidEmployee: row.employeeGuid,
+                                    countFact:
+                                        app.countPlan > app.countFact
+                                            ? app.countFact + 1
+                                            : app.countFact,
+                                            
+                                }
+                            }
+                            return app
+                        }
+                        return app
+                    }
+                )
+
+                const updatedRow = prevTableRows.map((row) => ({
+                    ...row,
+                    outsourcingApplication: applicationsRow,
+                }))
+                return updatedRow
+            }
+        })
+        // setSelectedEmploymentCells((prev) => [
+        //     ...prev,
+        //     {
+        //         employee: data.employee,
+        //         employeeGuid: data.guidEmployee,
+        //         date: data.date,
+        //         guidStringTask: row.guidStringTask,
+        //     },
+        // ])
+        return res
+    }
+
+    useEffect(() => {
+        props.form.setFieldsValue({
+            period: [
+                dayjs(stateOutsourcing.period.startDate, DateFormat.toStringDD),
+                dayjs(stateOutsourcing.period.endDate, DateFormat.toStringDD),
+            ],
+        })
+        setStartDate(stateOutsourcing.period.startDate)
+        setEndDate(stateOutsourcing.period.endDate)
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [stateOutsourcing.period])
+    const changeTableEmployee = (
+        employees: { employee: string; employeeGuid: string }[]
+    ) => {
+        setSelectedEmployees(employees)
+    }
+
+    const getColumns = useMemo(() => {
+        return [
+            {
+                title: 'Сотрудники',
+                dataIndex: 'employee',
+                align: 'left',
+                ellipsis: true,
+                className: 'min-width outsorsing-table__shop',
+                fixed: 'left',
+                width: 150,
+            },
+            ...columnsAdd,
+        ]
+    }, [columnsAdd, selectedEmployees])
+
+    const getColumnsAdd = () => {
+        const columns: any = []
+
+        let day1 = dayjs(startDate, DateFormat.toStringDDDot).clone()
+        let day2 = dayjs(endDate, DateFormat.toStringDDDot).clone()
+
+        while (day1 <= day2) {
+            columns.push({
+                title: day1.format('DD.MM'),
+                className: 'head-dt outsorsing-table__cell',
+                align: 'center',
+                width: 55,
+                children: [
+                    {
+                        title: getWeekDay(day1.isoWeekday())?.toUpperCase(),
+                        align: 'center',
+                        className: 'outsourcing-datetd',
+                        children: [
+                            {
+                                dataIndex: day1.format('YYYY-MM-DD'),
+                                align: 'center',
+                                className:
+                                    'outsourcing-datetd outsourcing-datetd_top outsorsing-table__cell',
+                                render: (
+                                    row: IOutsourcingApplications,
+                                    record: IOutsourcingApplicationsTableAddTableRow
+                                ) => {
+                                    if (row) {
+                                        return (
+                                            <OutsourcingApplicationRowEmploymentCell
+                                                record={record}
+                                                row={row}
+                                                toogleEmploymentCells={
+                                                    toogleEmploymentCells
+                                                }
+                                                newTableRows={newTableRows}
+                                            />
+                                        )
+                                    }
+                                },
+                            },
+                        ],
+                    },
+                ],
+            })
+            day1 = day1.add(1, 'day')
+        }
+
+        //@ts-ignore
+        setColumnsAdd(columns)
+    }
+
+    const datePickerOnChangeHandler = (date: any, dateString: string[]) => {
+        if (date === null) {
+            setStartDate(stateOutsourcing.period.startDate)
+            setEndDate(stateOutsourcing.period.endDate)
+        } else {
+            setStartDate(dateString[0])
+            setEndDate(dateString[1])
+        }
+    }
+
+    const resetTableData = () => {
+        setNewTableRows([])
+    }
+    return (
+        <OutsourcingApplicationRowAddComponent
+            visible={props.visible}
+            close={props.close}
+            loading={props.loading}
+            isDisabledBtnSendEmployees={props.isDisabledBtnSendEmployees}
+            applyParameters={props.applyParameters}
+            form={props.form}
+            changeTableEmployee={changeTableEmployee}
+            listEmployees={props.listEmployees}
+            addRowRecord={props.addRowRecord}
+            newTableRows={newTableRows}
+            stateOutsourcing={stateOutsourcing}
+            deleteEmployeeByIndex={props.deleteEmployeeByIndex}
+            datePickerOnChangeHandler={datePickerOnChangeHandler}
+            columns={getColumns}
+        />
+    )
+}

@@ -21,7 +21,7 @@ import {
 import { OutsourcingApplicationsComponent } from 'components/services/outsourcing/body/applications'
 import { outsourcingActions } from 'redux/actions'
 import dayjs from 'dayjs'
-import { OutsourcingApplicationRowAddContainer } from './add/row'
+import { OutsourcingApplicationRowAddContainer } from './add/row/row'
 import { OutsourcingApplicationDayAddContainer } from './add/day'
 import { EmployeeEmploymentCell } from './cell/employeeCount'
 
@@ -306,9 +306,8 @@ export const OutsourcingApplicationsContainer: React.FC<
     const clickApplicationAddRow = (
         record: IOutsourcingApplicationsTableRow
     ) => {
-        // временная заглушка
-        // setAddRowRecord(record)
-        // setVisibleAddRow(true)
+        setAddRowRecord(record)
+        setVisibleAddRow(true)
     }
 
     const clickApplicationAddDay = (

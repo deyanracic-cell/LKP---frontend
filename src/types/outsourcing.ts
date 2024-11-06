@@ -149,7 +149,7 @@ export interface IOutsourcingApplicationRowAddContainerProps {
     refreshTableApplications: () => void
 }
 
-export interface IOutsourcingApplicationRowAddComponentProps {
+export interface OutsourcingApplicationRowAddProps {
     visible: boolean
     loading: boolean
     close: () => void
@@ -157,17 +157,48 @@ export interface IOutsourcingApplicationRowAddComponentProps {
     form: FormInstance<any>
     listEmployees: IOutsourcingEmployeesTableRow[]
     addRowRecord: IOutsourcingApplicationsTableRow
-    stateOutsourcing: IOutsourcingState
-    changeTableEmployee: (
-        index: number,
-        employeeGuid: string | undefined,
-        startTime: string,
-        endTime: string,
-        guidStringTask: string
-    ) => void
+    // stateOutsourcing: IOutsourcingState
+    // changeTableEmployee: (
+    //     index: number,
+    //     employeeGuid: string | undefined,
+    //     employee: string | undefined
+    //     // startTime: string,
+    //     // endTime: string,
+    //     // guidStringTask: string
+    // ) => void
     deleteEmployeeByIndex: (index: number) => void
     isDisabledBtnSendEmployees: boolean
+    // tableContent: any
 }
+export interface IOutsourcingApplicationRowAddComponentProps {
+    form: FormInstance<any>
+    listEmployees: IOutsourcingEmployeesTableRow[]
+    addRowRecord: IOutsourcingApplicationsTableRow
+    stateOutsourcing: IOutsourcingState
+    datePickerOnChangeHandler: (date: any, dateString: string[]) => void
+    changeTableEmployee: (
+        employees: { employee: string; employeeGuid: string }[]
+    ) => void
+    deleteEmployeeByIndex: (index: number) => void
+    columns: any[]
+    newTableRows: any[]
+    visible: boolean
+    loading: boolean
+    close: () => void
+    applyParameters: () => void
+    isDisabledBtnSendEmployees: boolean
+}
+
+export interface OutsourcingApplicationRowAddFormComponentProps {
+    form: FormInstance<any>
+    listEmployees: IOutsourcingEmployeesTableRow[]
+    stateOutsourcing: IOutsourcingState
+    datePickerOnChangeHandler: (date: any, dateString: string[]) => void
+    changeTableEmployee: (
+        employees: { employee: string; employeeGuid: string }[]
+    ) => void
+}
+
 export interface IOutsourcingApplicationDayAddContainerProps {
     visible: boolean
     setVisible: (visible: boolean) => void
