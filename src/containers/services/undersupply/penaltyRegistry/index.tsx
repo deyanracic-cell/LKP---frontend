@@ -200,12 +200,12 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
             supplier: user.currentSupplier.id,
             date: record.date,
             segment: segment.id,
-            supplierSolution: value ? value : "",
+            supplierSolution: value ? value : '',
             userUuid: user.uuid,
             isPromo: record.isPromo,
-            producerCode: record.producerId,
-            formatId: record.formatId
-          });
+            producerCode: String(record.producerId),
+            formatId: record.formatId,
+          })
           await penaltyRegistrySavePerformFetch(requestData).unwrap();
           if (value !== undefined) {
             const supplierSolutions = getSupplierSolutions();
