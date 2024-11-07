@@ -63,8 +63,22 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
 
   const [form] = Form.useForm();
 
+  useEffect(() => {
+      form.setFieldsValue({
+          period: [
+              dayjs(
+                  stateOutsourcing.period.startDate,
+                  DateFormat.toStringDD
+              ),
+              dayjs(stateOutsourcing.period.endDate, DateFormat.toStringDD),
+          ],
+      })
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stateOutsourcing.period])
+
   const close = useCallback(() => {
-    form.resetFields();
+    // form.resetFields();
+    form.resetFields(['employees'])
     props.setVisible(false);
     // dispatch(outsourcingActions.setViewAddEmployee(false));
   }, [form, props]);
@@ -168,18 +182,20 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
 
   return (
       <OutsourcingApplicationRowAdd
-          visible={props.visible}
-          loading={loadingEmployees || loading}
-          applyParameters={applyParameters}
-          close={close}
-          form={form}
-          // changeTableEmployee={changeTableEmployee}
-          listEmployees={dataEmployees ? filteredListEmployees : []}
-          addRowRecord={props.addRowRecord}
-          // stateOutsourcing={stateOutsourcing}
-          deleteEmployeeByIndex={deleteEmployeeByIndex}
-          isDisabledBtnSendEmployees={isDisabledBtnSendEmployees}
-          // tableContent={tableEmployees}
+        startDate={stateOutsourcing.period.startDate}
+        endDate={stateOutsourcing.period.endDate}
+        visible={props.visible}
+        loading={loadingEmployees || loading}
+        applyParameters={applyParameters}
+        close={close}
+        form={form}
+        // changeTableEmployee={changeTableEmployee}
+        listEmployees={dataEmployees ? filteredListEmployees : []}
+        addRowRecord={props.addRowRecord}
+        // stateOutsourcing={stateOutsourcing}
+        deleteEmployeeByIndex={deleteEmployeeByIndex}
+        isDisabledBtnSendEmployees={isDisabledBtnSendEmployees}
+        // tableContent={tableEmployees}
       />
   )
 };

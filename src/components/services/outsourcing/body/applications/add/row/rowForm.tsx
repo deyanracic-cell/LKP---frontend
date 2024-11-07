@@ -1,8 +1,8 @@
 import { Select, Form, DatePicker, Flex } from 'antd'
-import { DateFormat, OutsourcingApplicationRowAddFormComponentProps } from 'types'
+import { OutsourcingApplicationRowAddFormComponentProps } from 'types'
 import locale from 'antd/es/date-picker/locale/ru_RU'
-import dayjs, { Dayjs } from 'dayjs'
 import './styles.css'
+import { IOutsourcingEmployeesTableRow } from 'api/outsourcing/types'
 
 const { Option } = Select
 
@@ -35,23 +35,6 @@ export const OutsourcingApplicationRowAddFormComponent: React.FC<
                         // @ts-ignore
                         getPopupContainer={(trigger) => trigger.parentElement}
                         onChange={props.datePickerOnChangeHandler}
-                        disabledDate={(currentDate: Dayjs) => {
-                            return (
-                                dayjs().isAfter(currentDate, 'day') ||
-                                !currentDate.isBetween(
-                                    dayjs(
-                                        props.stateOutsourcing.period.startDate,
-                                        DateFormat.toStringDDDot
-                                    ),
-                                    dayjs(
-                                        props.stateOutsourcing.period.endDate,
-                                        DateFormat.toStringDDDot
-                                    ),
-                                    'days',
-                                    '[]'
-                                )
-                            )
-                        }}
                     />
                 </Form.Item>
                 <Form.Item
@@ -71,23 +54,44 @@ export const OutsourcingApplicationRowAddFormComponent: React.FC<
                                 .toLowerCase()
                                 .includes(input.toLowerCase())
                         }
-                        options={props.listEmployees.map((e) => ({
-                            value: e.employeeGuid,
-                            label: e.employee,
-                        }))}
                         onChange={(value: string[], options: any) => {
-                            const selectedEmployees = options.map(
-                                (option: any) => ({
-                                    employeeGuid: option.value,
-                                    employee: option.label,
+                            let selectedEmployees: {
+                                employee: string
+                                employeeGuid: string
+                            }[]
+                            if (value.includes('all')) {
+                                selectedEmployees = props.listEmployees.map(
+                                    (emp: IOutsourcingEmployeesTableRow) => ({
+                                        employeeGuid: emp.employeeGuid,
+                                        employee: emp.employee,
+                                    })
+                                )
+                                props.form.setFieldsValue({
+                                    employees: selectedEmployees.map(
+                                        (e) => e.employeeGuid
+                                    ),
                                 })
-                            )
+                            } else {
+                                selectedEmployees = options.map(
+                                    (option: any) => ({
+                                        employeeGuid: option.value,
+                                        employee: option.label,
+                                    })
+                                )
+                            }
+
                             props.changeTableEmployee(selectedEmployees)
                         }}
                     >
-                        {props.listEmployees.map((emp) => (
-                            <Option key={emp.employeeGuid} value={emp.employee}>
-                                {emp.employee}
+                        <Option label="all" value="all">
+                            Выбрать всех
+                        </Option>
+                        {props.listEmployees.map((e) => (
+                            <Option
+                                value={e.employeeGuid}
+                                label={e.employee}
+                            >
+                                {e.employee}
                             </Option>
                         ))}
                     </Select>

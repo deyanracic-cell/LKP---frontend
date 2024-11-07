@@ -3,7 +3,6 @@ import { ICommon, IPeriodString, IValue } from './common'
 import {
     IOutsourcingAddDayEmployeeTableRow,
     IOutsourcingAddDayInfo,
-    IOutsourcingApplications,
     IOutsourcingApplicationsByDate,
     IOutsourcingApplicationsTableRow,
     IOutsourcingEmployeesTableRow,
@@ -150,6 +149,8 @@ export interface IOutsourcingApplicationRowAddContainerProps {
 }
 
 export interface OutsourcingApplicationRowAddProps {
+    startDate: string
+    endDate: string
     visible: boolean
     loading: boolean
     close: () => void
@@ -174,7 +175,6 @@ export interface IOutsourcingApplicationRowAddComponentProps {
     form: FormInstance<any>
     listEmployees: IOutsourcingEmployeesTableRow[]
     addRowRecord: IOutsourcingApplicationsTableRow
-    stateOutsourcing: IOutsourcingState
     datePickerOnChangeHandler: (date: any, dateString: string[]) => void
     changeTableEmployee: (
         employees: { employee: string; employeeGuid: string }[]
@@ -187,12 +187,12 @@ export interface IOutsourcingApplicationRowAddComponentProps {
     close: () => void
     applyParameters: () => void
     isDisabledBtnSendEmployees: boolean
+    resetTableData: () => void
 }
 
 export interface OutsourcingApplicationRowAddFormComponentProps {
     form: FormInstance<any>
     listEmployees: IOutsourcingEmployeesTableRow[]
-    stateOutsourcing: IOutsourcingState
     datePickerOnChangeHandler: (date: any, dateString: string[]) => void
     changeTableEmployee: (
         employees: { employee: string; employeeGuid: string }[]
