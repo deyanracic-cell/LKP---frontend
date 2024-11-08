@@ -169,6 +169,7 @@ export const OutsourcingApplicationsContainer: React.FC<
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [dataApi, dispatch, stateOutsourcing.checkFilterApplicationEmployees])
+    
     const getGroupEmployeesByDateAndTask = (
         // dataApi: IOutsourcingApplicationsResponse | undefined
         dataApplicationFiltered: IOutsourcingApplicationsTableRow[]

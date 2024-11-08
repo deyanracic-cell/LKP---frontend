@@ -3,6 +3,7 @@ import { ICommon, IPeriodString, IValue } from './common'
 import {
     IOutsourcingAddDayEmployeeTableRow,
     IOutsourcingAddDayInfo,
+    IOutsourcingApplicationAddRowEmployeesRequest,
     IOutsourcingApplicationsByDate,
     IOutsourcingApplicationsTableRow,
     IOutsourcingEmployeesTableRow,
@@ -149,6 +150,9 @@ export interface IOutsourcingApplicationRowAddContainerProps {
 }
 
 export interface OutsourcingApplicationRowAddProps {
+    setEmployeesDataRowRequiest: React.Dispatch<
+        React.SetStateAction<IOutsourcingApplicationAddRowEmployeesRequest[]>
+    >
     startDate: string
     endDate: string
     visible: boolean
@@ -167,7 +171,6 @@ export interface OutsourcingApplicationRowAddProps {
     //     // endTime: string,
     //     // guidStringTask: string
     // ) => void
-    deleteEmployeeByIndex: (index: number) => void
     isDisabledBtnSendEmployees: boolean
     // tableContent: any
 }
@@ -179,7 +182,6 @@ export interface IOutsourcingApplicationRowAddComponentProps {
     changeTableEmployee: (
         employees: { employee: string; employeeGuid: string }[]
     ) => void
-    deleteEmployeeByIndex: (index: number) => void
     columns: any[]
     newTableRows: any[]
     visible: boolean

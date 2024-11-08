@@ -3,177 +3,274 @@ import {
     OutsourcingApplicationRowAddProps,
 } from 'types'
 import dayjs from 'dayjs'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { getWeekDay } from 'modules/weeksday'
 import {
     IOutsourcingApplications,
+    IOutsourcingApplicationsByDate,
     IOutsourcingApplicationsTableAddTableRow,
     IOutsourcingApplicationsTableRow,
 } from 'api/outsourcing/types'
 import { OutsourcingApplicationRowAddComponent } from 'components/services/outsourcing/body/applications/add/row/row'
 import { OutsourcingApplicationRowEmploymentCell } from './rowEmploymentCell'
+import { useSelector } from 'react-redux'
+import { IRootState } from 'redux/reducers/state'
+import { openNotification } from 'modules/common'
+import { checkTimeCrossing } from 'modules/utils'
 
 export const OutsourcingApplicationRowAdd: React.FC<
     OutsourcingApplicationRowAddProps
 > = (props) => {
+    const stateOutsourcing = useSelector(
+        (state: IRootState) => state.outsourcing
+    )
     const [startDate, setStartDate] = useState(props.startDate)
     const [endDate, setEndDate] = useState(props.endDate)
     const [columnsAdd, setColumnsAdd] = useState([])
-    const [selectedEmployees, setSelectedEmployees] = useState<{employee: string, employeeGuid: string}[]>([])
+    const [selectedEmployees, setSelectedEmployees] = useState<
+        { employee: string; employeeGuid: string }[]
+    >([])
     const [newTableRows, setNewTableRows] = useState<
         IOutsourcingApplicationsTableAddTableRow[]
     >([])
-    console.log('newTableRows', newTableRows)
+    const [applicationEmployeesByDate, setApplicationEmployeesByDate] =
+        useState<{
+            [key: string]: IOutsourcingApplicationsByDate[]
+        }>()
+    const applicationEmployeesByDateRef: { current: { [key: string]: IOutsourcingApplicationsByDate[] } | undefined } = useRef(applicationEmployeesByDate)
     
-    // useEffect(() => {
-    //     const tableList: any = []
-    //     if (selectedEmployees.length > 0) {
-    //         selectedEmployees.forEach((emp) => {
-    //             const table = {
-    //                 ...props.addRowRecord,
-    //                 employee: emp.employee,
-    //                 employeeGuid: emp.employeeGuid,
-    //             }
-    //             tableList.push(table)
-    //         })
-    //     }
-    //     setNewTableRows(tableList)
-    //     getColumnsAdd()
-    // }, [props.startDate, props.endDate, props.addRowRecord, selectedEmployees])
+    // console.log('newTableRows', newTableRows)
+    // console.log('applicationEmployeesByDate', applicationEmployeesByDate)
+            // console.log(
+            //     'applicationEmployeesByDate!!!!!!',
+            //     applicationEmployeesByDate
+            // )
+
+            // console.log(
+            //     'stateOutsourcing.applicationEmpoyeesByDate!!!!!!',
+            //     stateOutsourcing.applicationEmpoyeesByDate
+            // )
     useEffect(() => {
-        const tableList = selectedEmployees.map((emp => {
+        applicationEmployeesByDateRef.current = applicationEmployeesByDate
+    }, [applicationEmployeesByDate])
+    useEffect(() => {
+        const tableList = selectedEmployees.map((emp) => {
             return {
-               ...props.addRowRecord,
+                ...props.addRowRecord,
                 employee: emp.employee,
                 employeeGuid: emp.employeeGuid,
             }
-        }))
+        })
         setNewTableRows(tableList)
         // getColumnsAdd()
     }, [props.addRowRecord, selectedEmployees])
 
-    // const toogleEmploymentCells = (
-    //     row: IOutsourcingApplicationsTableRow,
-    //     data: IOutsourcingApplications
-    // ):boolean => {
-    //     let res = false;
-    //     setNewTableRows((prevTableRows) => {
-    //         const isAssignedEmployee = row.outsourcingApplication
-    //             .filter((app) => app.date === data.date)
-    //             .some((app) => app.guidEmployee === row.employeeGuid)
-    //         if (isAssignedEmployee) {
-    //             const applicationsRow = row.outsourcingApplication.map(
-    //                 (app) => {
-    //                     if (
-    //                         app.date === data.date &&
-    //                         app.guidStringTask === data.guidStringTask
-    //                     ) {
-    //                         res = false
-    //                         if (app.guidEmployee === row.employeeGuid) {
-    //                             return {
-    //                                 ...app,
-    //                                 employeeGuid: '',
-    //                                 employee: '',
-    //                                 countFact:
-    //                                     app.countFact > 0
-    //                                         ? app.countFact - 1
-    //                                         : app.countFact,
-    //                                 guidEmployee: '',
-    //                             }
-    //                         }
-    //                         return app
-    //                     }
-    //                     return app
-    //                 }
-    //             )
-    //             const updatedRow = prevTableRows.map((row) => {
-    //                 if(row[data.date]) {
-    //                     const currentDate = row[data.date]
-    //                     return {
-    //                         ...row,
-    //                         // [data.date]: {
-    //                         //     ...row[data.date],
-    //                         //     employee: currentDate.employee,
-    //                         //     guidEmployee: currentDate.employeeGuid,
-    //                         // }, 
-    //                         outsourcingApplication: applicationsRow,
-    //                     }
+    useEffect(() => {
+        setApplicationEmployeesByDate(
+            JSON.parse(
+                JSON.stringify(stateOutsourcing.applicationEmpoyeesByDate)
+            )
+        )
+    }, [
+        stateOutsourcing.applicationEmpoyeesByDate,
+        props.visible,
+    ]) 
 
-    //                 }
-    //                 return ({
-    //                 ...row,
-    //                 outsourcingApplication: applicationsRow,
-    //                 })
-    //             })
-    //             return updatedRow
-    //         } else {
-    //             let conditionMet = false;
-    //             const applicationsRow = row.outsourcingApplication.map(
-    //                 (app) => {
-    //                     if (app.date === data.date && app.guidStringTask === data.guidStringTask) {
-    //                         if (app.guidEmployee === '' && !conditionMet) {
-    //                             conditionMet = true;
-    //                             res = true;
-    //                             return {
-    //                                 ...app,
-    //                                 // [data.date]: {
-    //                                 //     ...app,
-    //                                 //     guidEmployee: row.employeeGuid,
-    //                                 //     employee: row.employee,
-    //                                 // },
-    //                                 employeeGuid: row.employeeGuid,
-    //                                 employee: row.employee,
-    //                                 guidEmployee: row.employeeGuid,
-    //                                 countFact:
-    //                                     app.countPlan > app.countFact
-    //                                         ? app.countFact + 1
-    //                                         : app.countFact,
-                                            
-    //                             }
-    //                         }
-    //                         return app
-    //                     }
-    //                     return app
-    //                 }
-    //             )
+    const checkEmployeeOtherTasks = (
+        date: string,
+        timeStart: string,
+        timeEnd: string,
+        employeeGuid: string,
+        guidStringTask: string,
+    ) => {
+        const result: {
+            isFreeEmployee: boolean
+            employee: string
+            otherTasks: {
+                shop: string
+                typeWork: string
+                direction: string
+            }[]
+        } = { isFreeEmployee: false, employee: '', otherTasks: [] }
+    
+        if (!applicationEmployeesByDateRef.current) {
+            return result
+        }
 
-    //             const updatedRow = prevTableRows.map((row) => ({
-    //                 ...row,
-    //                 outsourcingApplication: applicationsRow,
-    //             }))
-    //             return updatedRow
-    //         }
-    //     })
-    //     return res
-    // }
+        const dateMatches: IOutsourcingApplicationsByDate[] = []
+        for (let d in applicationEmployeesByDateRef.current) {
+            if (applicationEmployeesByDateRef.current[d]) {
+                const tempDateMatches = applicationEmployeesByDateRef.current[
+                    d
+                ].filter((emp) => {
+                    return emp.date === date
+                })
+                dateMatches.push(...tempDateMatches)
+            }
+        }
+        if (dateMatches.length > 0) {
+            for (let task of dateMatches){
+                if(task.guidEmployee === employeeGuid && task.guidStringTask !== guidStringTask){
+                    const timeOverlap = checkTimeCrossing(
+                        task.timeStart,
+                        task.timeEnd,
+                        timeStart,
+                        timeEnd
+                    )
+                    if(timeOverlap) {
+                        result.isFreeEmployee = true;
+                        result.employee = task.employee;
+                        
+                        result.otherTasks.push({
+                            shop: task.shop,
+                            typeWork: task.typeWork,
+                            direction: task.direction,
+                        })
+                    }
+                }
+
+            }
+        } else {
+            return result
+        }
+
+        return result
+    }
     const handleClickEmploymentCell = (
         record: IOutsourcingApplicationsTableRow,
         data: IOutsourcingApplications,
         isAssigned: boolean
     ) => {
+        let currIsAssigned = isAssigned 
+        // console.log('record', record)
+        // console.log('data', data)
+        // console.log('isAssigned', isAssigned)
+        
+        
+        const employeeIsFreeData = checkEmployeeOtherTasks(
+            data.date,
+            data.timeStart,
+            data.timeEnd,
+            record.employeeGuid,
+            data.guidStringTask,
+        )
+
+        if (employeeIsFreeData.isFreeEmployee) {
+            const description = employeeIsFreeData.otherTasks.map((e, index) => {
+                return `${index + 1}. Магазин: ${e.shop} / Направление: ${e.direction} / Вид работы: ${e.typeWork}` 
+            }).join(', ')
+            openNotification(
+                'info',
+                'Пересечение времени',
+                `Сотрудник ${employeeIsFreeData.employee} назначен по: ${description}`
+            )
+        } else {
         setNewTableRows((prevTableRows) => {
-            const updatedRows = prevTableRows.map((row) => {
-                if(row.employeeGuid === record.employeeGuid) {
-                    return {
-                        ...row,
-                        outsourcingApplication: row.outsourcingApplication.map(app => 
-                            app.date === data.date && app.guidStringTask === data.guidStringTask ? 
-                                {
-                                    ...app,
-                                    countFact: isAssigned ? app.countFact + 1 : Math.max(app.countFact - 1, 0),
-                                    employee: isAssigned ? record.employeeGuid : '',
-                                    guidEmployee: isAssigned ? record.guidEmployee : '',
-                                    employeeGuid: isAssigned? record.guidEmployee : '',
+            let outsourcingApplication: IOutsourcingApplications[]
+            prevTableRows.forEach((row) => {
+                if (row.employeeGuid === record.employeeGuid) {
+                    outsourcingApplication = row.outsourcingApplication.map(
+                        (app) => {
+                            if (
+                                app.date === data.date &&
+                                app.guidStringTask === data.guidStringTask
+                            ) {
+                                if (!currIsAssigned) {
+                                    if (app.countPlan > app.countFact) {
+                                        openNotification(
+                                            'info',
+                                            'Добавлен',
+                                            'Сотрудник добавлен'
+                                        )
+                                        currIsAssigned = !currIsAssigned
+                                        return {
+                                            ...app,
+                                            countFact: app.countFact + 1,
+                                            employee: record.employee,
+                                            guidEmployee: record.employeeGuid,
+                                            employeeGuid: record.employeeGuid,
+                                        }
+                                    } else {
+                                        openNotification(
+                                            'info',
+                                            'Заявка заполнена',
+                                            'Свободных мест в заявке нет'
+                                        )
+                                        return app
+                                    }
+                                } else {
+                                    currIsAssigned = !currIsAssigned
+                                    openNotification(
+                                        'info',
+                                        'Удален',
+                                        'Сотрудник удален'
+                                    )
+                                    return {
+                                        ...app,
+                                        countFact: app.countFact - 1,
+                                        employee: '',
+                                        guidEmployee: '',
+                                        employeeGuid: '',
+                                    }
                                 }
-                                :
-                                app
-                            )
+                            } else {
+                                return app
+                            }
+                        }
+                    )
+                }
+            })
+            return prevTableRows.map((row) => ({
+                ...row,
+                outsourcingApplication: outsourcingApplication,
+            }))
+        })
+
+        setApplicationEmployeesByDate((prev) => {
+            if (!prev) return prev
+
+            const updatedState = { ...prev }
+
+            if (updatedState[data.date]) {
+                for (let emp in updatedState[data.date]) {
+                    if (
+                        updatedState[data.date][emp].guidStringTask ===
+                        data.guidStringTask
+                    ) {
+                        if (currIsAssigned) {
+                            if (
+                                updatedState[data.date][emp].guidEmployee ===
+                                    '' &&
+                                updatedState[data.date][emp].employee === ''
+                            ) {
+                                updatedState[data.date][emp].employee =
+                                    record.employee
+                                updatedState[data.date][emp].guidEmployee =
+                                    record.employeeGuid
+                                updatedState[data.date][emp].countFact++
+                                return updatedState
+                            }
+                        } else {
+                            if (
+                                updatedState[data.date][emp].employee ===
+                                    record.employee ||
+                                updatedState[data.date][emp].guidEmployee ===
+                                    record.employeeGuid
+                            ) {
+                                updatedState[data.date][emp].employee = ''
+                                updatedState[data.date][emp].guidEmployee = ''
+                                updatedState[data.date][emp].countFact--
+                                return updatedState
+                            }
+                        }
                     }
                 }
-                return row
-            })
-            return updatedRows
+            }
+            return updatedState
         })
+        return currIsAssigned
+        }
+        return isAssigned
     }
 
     const changeTableEmployee = (
@@ -182,29 +279,12 @@ export const OutsourcingApplicationRowAdd: React.FC<
         setSelectedEmployees(employees)
     }
 
-    console.log('selectedEmployees', selectedEmployees)
-
-    // const getColumns = useMemo(() => {
-    //     return [
-    //         {
-    //             title: 'Сотрудники',
-    //             dataIndex: 'employee',
-    //             align: 'left',
-    //             ellipsis: true,
-    //             className: 'min-width outsorsing-table__shop',
-    //             fixed: 'left',
-    //             width: 150,
-    //         },
-    //         ...columnsAdd,
-    //     ]
-    // }, [columnsAdd, selectedEmployees])
-
     const getColumnsAdd = useCallback(() => {
         const columns: any = []
 
         let day1 = dayjs(startDate, DateFormat.toStringDDDot).clone()
         let day2 = dayjs(endDate, DateFormat.toStringDDDot).clone()
-        let index = 0;
+        let index = 0
 
         while (day1 <= day2) {
             columns.push({
@@ -236,11 +316,15 @@ export const OutsourcingApplicationRowAdd: React.FC<
                                                 // toogleEmploymentCells={
                                                 //     toogleEmploymentCells
                                                 // }
-                                                onToggle={(isAssigned) =>
-                                                    handleClickEmploymentCell(record, row, isAssigned)
+                                                onClick={(isAssigned) =>
+                                                    handleClickEmploymentCell(
+                                                        record,
+                                                        row,
+                                                        isAssigned
+                                                    )
                                                 }
+
                                                 newTableRows={newTableRows}
-                                                reset={props.visible} // для сброса данных на дефолт при открытии/закрытии
                                             />
                                         )
                                     }
@@ -259,7 +343,7 @@ export const OutsourcingApplicationRowAdd: React.FC<
         return columns
     }, [startDate, endDate])
 
-    const colums = useMemo(() => {
+    const columns = useMemo(() => {
         return [
             {
                 title: 'Сотрудники',
@@ -287,6 +371,20 @@ export const OutsourcingApplicationRowAdd: React.FC<
     const resetTableData = () => {
         setNewTableRows([])
     }
+
+    // Создаём строку "Итого" с логикой подсчёта для каждого столбца
+    const summaryRow = useMemo(() => {
+        const totalRow: any = { employee: 'Итого' }
+        newTableRows.forEach((row) => {
+            Object.keys(row).forEach((date) => {
+                if (date !== 'employee' && date !== 'employeeGuid') {
+                    // Пример логики: суммирование значений в столбцах
+                    totalRow[date] = (totalRow[date] || 0) + (row[date] ? 1 : 0)
+                }
+            })
+        })
+        return totalRow
+    }, [newTableRows])
     return (
         <OutsourcingApplicationRowAddComponent
             visible={props.visible}
@@ -299,9 +397,8 @@ export const OutsourcingApplicationRowAdd: React.FC<
             listEmployees={props.listEmployees}
             addRowRecord={props.addRowRecord}
             newTableRows={newTableRows}
-            deleteEmployeeByIndex={props.deleteEmployeeByIndex}
             datePickerOnChangeHandler={datePickerOnChangeHandler}
-            columns={colums}
+            columns={columns}
             resetTableData={resetTableData}
         />
     )

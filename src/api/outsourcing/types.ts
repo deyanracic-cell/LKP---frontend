@@ -59,13 +59,20 @@ export interface IOutsourcingApplicationsRequest {
     stores: string
 }
 
+export interface IOutsourcingApplicationAddRowEmployeesRequest {
+    employeeGuid: 'string'
+    timeStart: 'string'
+    timeEnd: 'string'
+    guidStringTask: 'string'
+}
+
 export interface IOutsourcingApplicationAddRowRequest
     extends IOutsourcingApplicationsRequest {
     typeWork: string
     direction: string
     store: string
     guidStringTask: string
-    data: { employee: string; dateFrom: string; dateTo: string; guidStringTask: string}[]
+    employees: IOutsourcingApplicationAddRowEmployeesRequest[]
 }
 
 export interface IOutsourcingApplicationAddDayRequest
