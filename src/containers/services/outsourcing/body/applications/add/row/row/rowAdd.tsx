@@ -120,7 +120,7 @@ export const OutsourcingApplicationRowAdd: React.FC<
                     if(timeOverlap) {
                         result.isFreeEmployee = true;
                         result.employee = task.employee;
-                        
+
                         result.otherTasks.push({
                             shop: task.shop,
                             typeWork: task.typeWork,
@@ -142,8 +142,8 @@ export const OutsourcingApplicationRowAdd: React.FC<
         isAssigned: boolean
     ) => {
         let currIsAssigned = isAssigned 
-        // console.log('record', record)
-        // console.log('data', data)
+        console.log('record', record)
+        console.log('data', data)
         // console.log('isAssigned', isAssigned)
         
         
@@ -169,6 +169,12 @@ export const OutsourcingApplicationRowAdd: React.FC<
             let outsourcingApplication: IOutsourcingApplications[]
             prevTableRows.forEach((row) => {
                 if (row.employeeGuid === record.employeeGuid) {
+                    let totalFactCount: number = row.outsourcingApplication.reduce((acc, curr) => acc + curr.countFact, 0)
+                    let totalPlannedCount: number =
+                        row.outsourcingApplication.reduce(
+                            (acc, curr) => acc + curr.countPlan,
+                            0
+                        )
                     outsourcingApplication = row.outsourcingApplication.map(
                         (app) => {
                             if (
@@ -176,7 +182,8 @@ export const OutsourcingApplicationRowAdd: React.FC<
                                 app.guidStringTask === data.guidStringTask
                             ) {
                                 if (!currIsAssigned) {
-                                    if (app.countPlan > app.countFact) {
+                                    // if (app.countPlan > app.countFact) {
+                                    if (totalPlannedCount > totalFactCount) {
                                         openNotification(
                                             'info',
                                             'Добавлен',
@@ -191,6 +198,15 @@ export const OutsourcingApplicationRowAdd: React.FC<
                                             employeeGuid: record.employeeGuid,
                                         }
                                     } else {
+                                        // console.log(
+                                        //     'app.countPlan',
+                                        //     app.countPlan
+                                        // )
+                                        // console.log(
+                                        //     'app.countFact',
+                                        //     data.countFact
+                                        // )
+
                                         openNotification(
                                             'info',
                                             'Заявка заполнена',
