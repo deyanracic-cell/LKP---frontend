@@ -32,21 +32,31 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
     },
     { skip: !props.visible && !props.addRowRecord }
   );
-  const [tableEmployees, setTableEmployees] = useState<
-      { index: number; employeeGuid: string; employee: string }[]
-  >([])
+
   const [employeesDataRowRequiest, setEmployeesDataRowRequiest] =
       useState<IOutsourcingApplicationAddRowEmployeesRequest[]>([])
   // console.log('employeesDataRowRequiest', employeesDataRowRequiest)
   const [isDisabledBtnSendEmployees, setIsDisabledBtnSendEmployees] = useState(true);
+  const [applicationRowAddPerformFetch, { isLoading: loading }] =
+      outsourcingApi.endpoints.addOtsourcingApplicationRow.useMutation()
 
+  const [form] = Form.useForm()
   const filteredEmployees = useMemo(() => {
       return (
           dataEmployees?.data?.tableContent.filter(
               (employee) => employee.statusName === 'VERIFICATION_PASSED'
           ) || []
       )
-  }, [dataEmployees, props.addRowRecord])
+  }, [dataEmployees])
+
+  // если имеются изменения по назначениям - разрешаем отправить, иначе смысла отправлять запрос нет
+  // useEffect(() => {
+  //   if(employeesDataRowRequiest.length > 0) {
+  //     setIsDisabledBtnSendEmployees(false)
+  //   } else {
+  //     setIsDisabledBtnSendEmployees(true)
+  //   }
+  // }, [employeesDataRowRequiest])
 
   useEffect(() => {
       setFilteredListEmployees(filteredEmployees)
@@ -57,11 +67,6 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
           refreshTableEmployees()
       }
   }, [props.visible, refreshTableEmployees])
-
-  const [applicationRowAddPerformFetch, { isLoading: loading }] =
-    outsourcingApi.endpoints.addOtsourcingApplicationRow.useMutation();
-
-  const [form] = Form.useForm();
 
   useEffect(() => {
       form.setFieldsValue({
@@ -77,10 +82,8 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
   }, [stateOutsourcing.period])
 
   const close = useCallback(() => {
-    // form.resetFields();
     form.resetFields(['employees'])
     props.setVisible(false);
-    // dispatch(outsourcingActions.setViewAddEmployee(false));
   }, [form, props]);
 
   const applyParameters = useCallback(async () => {
@@ -104,25 +107,8 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
           direction: props.addRowRecord.directionId,
           typeWork: props.addRowRecord.typeWorkId,
           guidStringTask: props.addRowRecord.guidStringTask,
-          employees: employeesDataRowRequiest,
-          //   data: tableEmployees
-          //       .filter(
-          //           (employee) =>
-          //               employee.employeeGuid !== undefined &&
-          //               employee.guidStringTask !== undefined &&
-          //               employee.timeEnd !== undefined &&
-          //               employee.timeStart !== undefined
-          //       )
-          //       .map((entry) => ({
-          //           employee: entry.employeeGuid || '',
-          //           dateFrom: dayjs(entry.timeStart, 'DD.MM.YYYY').format(
-          //               'YYYY-MM-DDTHH:mm:ssZ'
-          //           ),
-          //           dateTo: dayjs(entry.timeEnd, 'DD.MM.YYYY').format(
-          //               'YYYY-MM-DDTHH:mm:ssZ'
-          //           ),
-          //           guidStringTask: entry.guidStringTask,
-          //       })),
+          employees: employeesDataRowRequiest, //data
+          
       }
       try {
         await applicationRowAddPerformFetch(requestData).unwrap();
@@ -132,7 +118,6 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
       } catch {}
     });
   }, [
-    tableEmployees,
     applicationRowAddPerformFetch,
     close,
     currentSupplier.id,
@@ -161,8 +146,8 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
           addRowRecord={props.addRowRecord}
           // stateOutsourcing={stateOutsourcing}
           isDisabledBtnSendEmployees={isDisabledBtnSendEmployees}
-          // tableContent={tableEmployees}
           setEmployeesDataRowRequiest={setEmployeesDataRowRequiest}
+          employeesDataRowRequiest={employeesDataRowRequiest}
       />
   )
 };

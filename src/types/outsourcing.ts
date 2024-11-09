@@ -153,6 +153,7 @@ export interface OutsourcingApplicationRowAddProps {
     setEmployeesDataRowRequiest: React.Dispatch<
         React.SetStateAction<IOutsourcingApplicationAddRowEmployeesRequest[]>
     >
+    employeesDataRowRequiest: IOutsourcingApplicationAddRowEmployeesRequest[]
     startDate: string
     endDate: string
     visible: boolean

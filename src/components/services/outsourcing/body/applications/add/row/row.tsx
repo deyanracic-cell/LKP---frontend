@@ -22,8 +22,8 @@ export const OutsourcingApplicationRowAddComponent: React.FC<
             title={`${props.addRowRecord.shop}: ${props.addRowRecord.direction}, ${props.addRowRecord.typeWork}, ${props.addRowRecord.gender}`}
             open={props.visible}
             onCancel={() => {
-                props.close()
                 props.resetTableData()
+                props.close()
             }}
             footer={
                 <Space direction="horizontal" size={2}>
@@ -31,8 +31,8 @@ export const OutsourcingApplicationRowAddComponent: React.FC<
                         className="red"
                         key={'close'}
                         onClick={() => {
-                            props.close()
                             props.resetTableData()
+                            props.close()
                         }}
                     >
                         <Space>

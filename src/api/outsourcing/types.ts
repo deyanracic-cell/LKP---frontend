@@ -60,10 +60,10 @@ export interface IOutsourcingApplicationsRequest {
 }
 
 export interface IOutsourcingApplicationAddRowEmployeesRequest {
-    employeeGuid: 'string'
-    timeStart: 'string'
-    timeEnd: 'string'
-    guidStringTask: 'string'
+    employeeGuid: string
+    dateFrom: string
+    dateTo: string
+    guidStringTask: string
 }
 
 export interface IOutsourcingApplicationAddRowRequest
