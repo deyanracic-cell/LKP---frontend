@@ -66,7 +66,8 @@ export const OutsourcingApplicationRowAdd: React.FC<
         timeStart: string,
         timeEnd: string,
         employeeGuid: string,
-        guidStringTask: string
+        guidStringTask: string,
+        guidString: string
     ) => {
         const result: {
             isFreeEmployee: boolean
@@ -96,7 +97,8 @@ export const OutsourcingApplicationRowAdd: React.FC<
             for (let task of dateMatches) {
                 if (
                     task.guidEmployee === employeeGuid &&
-                    task.guidStringTask !== guidStringTask
+                    // task.guidStringTask !== guidStringTask
+                    task.guidTask !== guidString
                 ) {
                     const timeOverlap = checkTimeCrossing(
                         task.timeStart,
@@ -273,7 +275,8 @@ export const OutsourcingApplicationRowAdd: React.FC<
                 data.timeStart,
                 data.timeEnd,
                 record.employeeGuid,
-                data.guidStringTask
+                data.guidStringTask,
+                data.guidTask
             )
 
             // выводим сообщение если у сотрудника пересечение времени по другим заявкам
