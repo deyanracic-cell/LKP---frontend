@@ -60,7 +60,7 @@ export interface IOutsourcingApplicationsRequest {
 }
 
 export interface IOutsourcingApplicationAddRowEmployeesRequest {
-    employeeGuid: string
+    employee: string
     dateFrom: string
     dateTo: string
     guidStringTask: string

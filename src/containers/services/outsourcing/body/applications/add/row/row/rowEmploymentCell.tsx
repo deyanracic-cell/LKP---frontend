@@ -11,24 +11,29 @@ interface OutsourcingApplicationRowEmploymentCellProps {
     record: IOutsourcingApplicationsTableAddTableRow
     row: IOutsourcingApplications
     onClick: (value: boolean) => boolean
+    totalInfo: {
+        totalPlanCount: number
+        totalFactCount: number
+        assignedEmployees: string[]
+    }
 }
 
 export const OutsourcingApplicationRowEmploymentCell: React.FC<
     OutsourcingApplicationRowEmploymentCellProps
-> = ({
-    record,
-    row: data,
-    onClick,
-}) => {
+> = ({ record, row: data, onClick, totalInfo }) => {
+            console.log('totalInfo', totalInfo)
+
     const [isAssigned, setIsAssigned] = useState(false)
-    const [isDisabledBtnSendEmployees, setIsDisabledBtnSendEmployeesBtnSendEmploy] = useState(false) // временное решения пока не решим проблему с удалением уже назначенных сотрудников
+    const [
+        isDisabledBtnSendEmployees,
+        setIsDisabledBtnSendEmployeesBtnSendEmploy,
+    ] = useState(false) // временное решения пока не решим проблему с удалением уже назначенных сотрудников
     const [isLineTotal, setIsLineTotal] = useState(false)
 
     const findAssignedEmployee = (
         record: IOutsourcingApplicationsTableAddTableRow,
         data: IOutsourcingApplications
     ) => {
-        // console.log('findAssignedEmployee record', record)
         // console.log('findAssignedEmployee data', data)
 
         const isAssigned = record.outsourcingApplication.some(
@@ -37,7 +42,7 @@ export const OutsourcingApplicationRowEmploymentCell: React.FC<
                     emp.guidEmployee === record.employeeGuid) &&
                 emp.date === data.date
         )
-        if(record.employee === 'Итого'){
+        if (record.employee === 'Итого') {
             setIsLineTotal(true)
         } else {
             setIsLineTotal(false)
@@ -78,16 +83,16 @@ export const OutsourcingApplicationRowEmploymentCell: React.FC<
                 //         : 'outsourcing-not-satisfied'
                 // }`}
                 className={`outsourcing-td ${
-                    isLineTotal ? 'outsourcingApplicationRowEmploymentCell__total'
-                    :
-                    isAssigned
+                    isLineTotal
+                        ? 'outsourcingApplicationRowEmploymentCell__total'
+                        : isAssigned
                         ? 'outsourcing-satisfied'
                         : 'outsourcing-not-satisfied'
                 }`}
-                // content={assignedEmployees.map((e) => (
-                //     <div>{e}</div>
-                // ))}
-                // title={'Назначен сотрудник:'}
+                content={totalInfo.assignedEmployees.map((e) => (
+                    <div>{e}</div>
+                ))}
+                title={'Назначен сотрудник:'}
             >
                 {/* <Col span={24} style={{ height: '100%', width: '100%' }}>
                     {totalPlannedCount}/{totalFactCount}

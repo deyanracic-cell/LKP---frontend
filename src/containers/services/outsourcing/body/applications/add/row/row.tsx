@@ -50,13 +50,13 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
   }, [dataEmployees])
 
   // если имеются изменения по назначениям - разрешаем отправить, иначе смысла отправлять запрос нет
-  // useEffect(() => {
-  //   if(employeesDataRowRequiest.length > 0) {
-  //     setIsDisabledBtnSendEmployees(false)
-  //   } else {
-  //     setIsDisabledBtnSendEmployees(true)
-  //   }
-  // }, [employeesDataRowRequiest])
+  useEffect(() => {
+    if(employeesDataRowRequiest.length > 0) {
+      setIsDisabledBtnSendEmployees(false)
+    } else {
+      setIsDisabledBtnSendEmployees(true)
+    }
+  }, [employeesDataRowRequiest])
 
   useEffect(() => {
       setFilteredListEmployees(filteredEmployees)
@@ -81,56 +81,70 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
       // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stateOutsourcing.period])
 
+  const addEmployeeRequest = (
+      emp: IOutsourcingApplicationAddRowEmployeesRequest
+  ) => {
+    setEmployeesDataRowRequiest((prev) => [...prev, {...emp}])
+  }
+
+  const deleteEmployeeRequest = (
+      emp: IOutsourcingApplicationAddRowEmployeesRequest
+  ) => {
+    setEmployeesDataRowRequiest((prev) => prev.filter(e => e.employee !== emp.employee))
+  }
   const close = useCallback(() => {
     form.resetFields(['employees'])
     props.setVisible(false);
   }, [form, props]);
 
   const applyParameters = useCallback(async () => {
-    form.validateFields().then(async (formValues) => {
-      const requestData: IOutsourcingApplicationAddRowRequest = {
-          supplierCode: currentSupplier.id,
-          dateFrom: dayjs(
-              stateOutsourcing.period.startDate,
-              DateFormat.toStringDDDot
-          ).format(),
-          dateTo: dayjs(
-              stateOutsourcing.period.endDate,
-              DateFormat.toStringDDDot
-          ).format(),
-          stores:
-              stateCommon.checkStores.length !==
-              stateCommon.availableStores.length
-                  ? stateCommon.checkStores.map((param) => param.id).join(',')
-                  : 'None',
-          store: props.addRowRecord.shopId,
-          direction: props.addRowRecord.directionId,
-          typeWork: props.addRowRecord.typeWorkId,
-          guidStringTask: props.addRowRecord.guidStringTask,
-          employees: employeesDataRowRequiest, //data
-          
-      }
-      try {
-        await applicationRowAddPerformFetch(requestData).unwrap();
-        openNotification("success", "Готово", "Заявка добавлена");
-        props.refreshTableApplications();
-        close();
-      } catch {}
-    });
+      form.validateFields().then(async (formValues) => {
+          const requestData: IOutsourcingApplicationAddRowRequest = {
+              supplierCode: currentSupplier.id,
+              dateFrom: dayjs(
+                  stateOutsourcing.period.startDate,
+                  DateFormat.toStringDDDot
+              ).format(),
+              dateTo: dayjs(
+                  stateOutsourcing.period.endDate,
+                  DateFormat.toStringDDDot
+              ).format(),
+              stores:
+                  stateCommon.checkStores.length !==
+                  stateCommon.availableStores.length
+                      ? stateCommon.checkStores
+                            .map((param) => param.id)
+                            .join(',')
+                      : 'None',
+              store: props.addRowRecord.shopId,
+              direction: props.addRowRecord.directionId,
+              typeWork: props.addRowRecord.typeWorkId,
+              guidStringTask: props.addRowRecord.guidStringTask,
+              employees: employeesDataRowRequiest, //data
+          }
+          console.log('applicationRowAddPerformFetch', requestData)
+          try {
+            await applicationRowAddPerformFetch(requestData).unwrap();
+            openNotification("success", "Готово", "Заявка добавлена");
+            props.refreshTableApplications();
+            close();
+          } catch {}
+      })
   }, [
-    applicationRowAddPerformFetch,
-    close,
-    currentSupplier.id,
-    form,
-    props.addRowRecord.directionId,
-    props.addRowRecord.guidStringTask,
-    props.addRowRecord.shopId,
-    props.addRowRecord.typeWorkId,
-    stateCommon.availableStores.length,
-    stateCommon.checkStores,
-    stateOutsourcing.period.endDate,
-    stateOutsourcing.period.startDate,
-  ]);
+      applicationRowAddPerformFetch,
+      close,
+      currentSupplier.id,
+      form,
+      props.addRowRecord.directionId,
+      props.addRowRecord.guidStringTask,
+      props.addRowRecord.shopId,
+      props.addRowRecord.typeWorkId,
+      stateCommon.availableStores.length,
+      stateCommon.checkStores,
+      stateOutsourcing.period.endDate,
+      stateOutsourcing.period.startDate,
+      employeesDataRowRequiest,
+  ])
 
   return (
       <OutsourcingApplicationRowAdd
@@ -146,8 +160,9 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
           addRowRecord={props.addRowRecord}
           // stateOutsourcing={stateOutsourcing}
           isDisabledBtnSendEmployees={isDisabledBtnSendEmployees}
-          setEmployeesDataRowRequiest={setEmployeesDataRowRequiest}
           employeesDataRowRequiest={employeesDataRowRequiest}
+          addEmployeeRequest={addEmployeeRequest}
+          deleteEmployeeRequest={deleteEmployeeRequest}
       />
   )
 };

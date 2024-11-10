@@ -150,9 +150,15 @@ export interface IOutsourcingApplicationRowAddContainerProps {
 }
 
 export interface OutsourcingApplicationRowAddProps {
-    setEmployeesDataRowRequiest: React.Dispatch<
-        React.SetStateAction<IOutsourcingApplicationAddRowEmployeesRequest[]>
-    >
+    // setEmployeesDataRowRequiest: React.Dispatch<
+    //     React.SetStateAction<IOutsourcingApplicationAddRowEmployeesRequest[]>
+    // >
+    addEmployeeRequest: (
+        emp: IOutsourcingApplicationAddRowEmployeesRequest
+    ) => void
+    deleteEmployeeRequest: (
+        emp: IOutsourcingApplicationAddRowEmployeesRequest
+    ) => void
     employeesDataRowRequiest: IOutsourcingApplicationAddRowEmployeesRequest[]
     startDate: string
     endDate: string

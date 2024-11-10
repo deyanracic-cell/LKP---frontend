@@ -17,6 +17,7 @@ import { useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
 import { openNotification } from 'modules/common'
 import { checkTimeCrossing } from 'modules/utils'
+import { Button } from 'antd'
 
 export const OutsourcingApplicationRowAdd: React.FC<
     OutsourcingApplicationRowAddProps
@@ -37,11 +38,8 @@ export const OutsourcingApplicationRowAdd: React.FC<
             [key: string]: IOutsourcingApplicationsByDate[]
         }>()
     const [forceRender, setForceRender] = useState(0)
-    // console.log('newTableRows', newTableRows)
-    // console.log('selectedEmployees', selectedEmployees)
     console.log('applicationEmployeesByDate', applicationEmployeesByDate)
-
-    console.log('----------------newTableRows', newTableRows)
+    // console.log('newTableRows', newTableRows)
     useEffect(() => {
         setApplicationEmployeesByDate({
             ...stateOutsourcing.applicationEmpoyeesByDate,
@@ -162,6 +160,12 @@ export const OutsourcingApplicationRowAdd: React.FC<
                                 'Добавлен',
                                 'Сотрудник добавлен'
                             )
+                            props.addEmployeeRequest({
+                                employee: record.employeeGuid,
+                                dateFrom: app.date,
+                                dateTo: app.date,
+                                guidStringTask: app.guidStringTask,
+                            })
                             currIsAssigned = true
                             return {
                                 ...app,
@@ -188,6 +192,12 @@ export const OutsourcingApplicationRowAdd: React.FC<
                     } else {
                         // Удаляем сотрудника
                         openNotification('info', 'Удален', 'Сотрудник удален')
+                        props.deleteEmployeeRequest({
+                            employee: record.employeeGuid,
+                            dateFrom: app.date,
+                            dateTo: app.date,
+                            guidStringTask: app.guidStringTask,
+                        })
                         currIsAssigned = false
                         isUpdated = true
                         return {
@@ -202,10 +212,6 @@ export const OutsourcingApplicationRowAdd: React.FC<
                     return app
                 }
             })
-        console.log(
-            'updatedOutsourcingApplication',
-            updatedOutsourcingApplication
-        )
 
         const updatedNewTableRows = newTableRows.map((row) => ({
             ...row,
@@ -221,36 +227,30 @@ export const OutsourcingApplicationRowAdd: React.FC<
         isAssigned: boolean
     ): void => {
         if (!applicationEmployeesByDate) return applicationEmployeesByDate
+        let isUpdated = false // Флаг, что произошли изменения
 
         const updatedState = structuredClone(applicationEmployeesByDate)
 
-        if (updatedState[data.date]) {
-            for (let emp in updatedState[data.date]) {
-                if (
-                    updatedState[data.date][emp].guidStringTask ===
-                    data.guidStringTask
-                ) {
+        const currDate = updatedState[data.date]
+        if (currDate) {
+            for (let emp in currDate) {
+                if (currDate[emp].guidTask === data.guidTask && !isUpdated) {
                     if (isAssigned) {
-                        if (
-                            updatedState[data.date][emp].guidEmployee === '' &&
-                            updatedState[data.date][emp].employee === ''
-                        ) {
-                            updatedState[data.date][emp].employee =
-                                record.employee
-                            updatedState[data.date][emp].guidEmployee =
-                                record.employeeGuid
-                            updatedState[data.date][emp].countFact++
+                        if (currDate[emp].countPlan > currDate[emp].countFact) {
+                            currDate[emp].employee = record.employee
+                            currDate[emp].guidEmployee = record.employeeGuid
+                            currDate[emp].countFact++
+                            isUpdated = true
                         }
                     } else {
                         if (
-                            updatedState[data.date][emp].employee ===
-                                record.employee ||
-                            updatedState[data.date][emp].guidEmployee ===
-                                record.employeeGuid
+                            currDate[emp].employee === record.employee ||
+                            currDate[emp].guidEmployee === record.employeeGuid
                         ) {
-                            updatedState[data.date][emp].employee = ''
-                            updatedState[data.date][emp].guidEmployee = ''
-                            updatedState[data.date][emp].countFact--
+                            currDate[emp].employee = ''
+                            currDate[emp].guidEmployee = ''
+                            currDate[emp].countFact--
+                            isUpdated = true
                         }
                     }
                 }
@@ -307,13 +307,60 @@ export const OutsourcingApplicationRowAdd: React.FC<
         setSelectedEmployees(employees)
     }
 
+    const getTotalRowInfo = useCallback(
+        (
+            row: IOutsourcingApplications,
+            record: IOutsourcingApplicationsTableAddTableRow
+        ) => {
+            let filteredApplications: IOutsourcingApplicationsByDate[] = []
+            if (
+                applicationEmployeesByDate &&
+                applicationEmployeesByDate[row.date]
+            ) {
+                filteredApplications = applicationEmployeesByDate[
+                    row.date
+                ].filter((r) => {
+                    if (
+                        r.directionId == record.directionId &&
+                        r.typeWorkId === record.typeWorkId &&
+                        r.date === row.date &&
+                        r.guidTask === row.guidTask &&
+                        r.timeStart === row.timeStart &&
+                        r.timeEnd === row.timeEnd &&
+                        r.gender === row.gender &&
+                        r.shopId === record.shopId
+                    ) {
+                        return r
+                    }
+                })
+            }
+            let totalPlanCount = filteredApplications.reduce(
+                (acc, curr) => acc + curr.countPlan,
+                0
+            )
+
+            let totalFactCount = filteredApplications.filter(
+                (e) => e.countFact > 0
+            ).length
+
+            let assignedEmployees = filteredApplications
+                .filter((e) => e.employee !== '')
+                .map((e) => e.employee)
+                .sort()
+
+            return { totalPlanCount, totalFactCount, assignedEmployees }
+        },
+        [applicationEmployeesByDate]
+    )
+
     const getColumnsAdd = useCallback(() => {
         const columns: any = []
 
         let day1 = dayjs(startDate, DateFormat.toStringDDDot).clone()
-        let day2 = dayjs(endDate, DateFormat.toStringDDDot).clone()
+        const day2 = dayjs(endDate, DateFormat.toStringDDDot).clone()
 
         while (day1 <= day2) {
+            const dayKey = day1.format('YYYY-MM-DD')
             columns.push({
                 title: day1.format('DD.MM'),
                 className: 'head-dt outsorsing-table__cell',
@@ -326,18 +373,70 @@ export const OutsourcingApplicationRowAdd: React.FC<
                         className: 'outsourcing-datetd',
                         children: [
                             {
-                                dataIndex: day1.format('YYYY-MM-DD'),
+                                dataIndex: dayKey,
                                 align: 'center',
                                 className:
                                     'outsourcing-datetd outsourcing-datetd_top outsorsing-table__cell',
+                                // render: (
+                                //     row: IOutsourcingApplications,
+                                //     record: IOutsourcingApplicationsTableAddTableRow
+                                // ) => {
+                                //     // console.log('row:', row) // Ожидаемая дата
+                                //     // console.log('record:', record) // Ожидаемая дата
+
+                                //     // необходимо отобразить его в строке с record.employee === ('Запрошенные/назначенные') и чтобы там были данные по подсчету total
+                                //     if (row) {
+                                //         const total = getTotalRowInfo(
+                                //             row,
+                                //             record
+                                //         )
+                                //         if (
+                                //             record.employee ===
+                                //             'Запрошенные/назначенные'
+                                //         ) {
+                                //             return (
+                                //                 <p>
+                                //                     {total?.totalPlanCount}/
+                                //                     {total?.totalFactCount}
+                                //                 </p>
+                                //             )
+                                //         }
+                                //         return (
+                                //             <OutsourcingApplicationRowEmploymentCell
+                                //                 key={`${record.employeeGuid}-${row.guidTask}-${forceRender}`}
+                                //                 record={record}
+                                //                 row={row}
+                                //                 onClick={(isAssigned) =>
+                                //                     handleClickEmploymentCell(
+                                //                         record,
+                                //                         row,
+                                //                         isAssigned
+                                //                     )
+                                //                 }
+                                //                 totalInfo={total}
+                                //             />
+                                //         )
+                                //     }
+                                //     return null
+                                // },
                                 render: (
                                     row: IOutsourcingApplications,
                                     record: IOutsourcingApplicationsTableAddTableRow
                                 ) => {
-                                    if (row) {
+                                    if (
+                                        record.employee ===
+                                        'Запрошенные/назначенные'
+                                    ) {
+                                        return <p></p>
+                                    }
+                                    if(row && record) {
+                                        const total = getTotalRowInfo(
+                                            row,
+                                            record
+                                        )
+
                                         return (
                                             <OutsourcingApplicationRowEmploymentCell
-                                                // key={record.employeeGuid}
                                                 key={`${record.employeeGuid}-${row.guidTask}-${forceRender}`}
                                                 record={record}
                                                 row={row}
@@ -348,8 +447,9 @@ export const OutsourcingApplicationRowAdd: React.FC<
                                                         isAssigned
                                                     )
                                                 }
+                                                totalInfo={total}
                                             />
-                                        )
+                                        )  
                                     }
                                 },
                             },
@@ -357,13 +457,25 @@ export const OutsourcingApplicationRowAdd: React.FC<
                     },
                 ],
             })
+
             day1 = day1.add(1, 'day')
         }
-        console.log('columns', columns)
-        //@ts-ignore
         return columns
-    }, [startDate, endDate, newTableRows, selectedDataEmployeesTable])
-
+    }, [
+        startDate,
+        endDate,
+        newTableRows,
+        selectedDataEmployeesTable,
+        // forceRender,
+        applicationEmployeesByDate,
+        // summaryRow,
+    ])
+    const updatedAllTableRows = useCallback(
+        (record: IOutsourcingApplicationsTableAddTableRow) => {
+            // логика записи на всю строку
+        },
+        [newTableRows]
+    )
     const columns = useMemo(() => {
         return [
             {
@@ -374,6 +486,32 @@ export const OutsourcingApplicationRowAdd: React.FC<
                 className: 'min-width outsorsing-table__shop',
                 fixed: 'left',
                 width: 150,
+            },
+            {
+                title: 'На всю строку',
+                dataIndex: 'actions',
+                align: 'center',
+                fixed: 'left',
+                width: 120,
+                render: (
+                    _: any,
+                    record: IOutsourcingApplicationsTableAddTableRow
+                ) => {
+                    if (
+                        record &&
+                        record.employee !== 'Запрошенные/назначенные'
+                    ) {
+                        return (
+                            <Button
+                                type="primary"
+                                onClick={() => updatedAllTableRows(record)}
+                            >
+                                Назначить
+                            </Button>
+                        )
+                    }
+                    return null
+                },
             },
             ...getColumnsAdd(),
         ]
@@ -394,38 +532,25 @@ export const OutsourcingApplicationRowAdd: React.FC<
         setSelectedEmployees([])
     }
 
-    // Создаём строку "Итого"
-    const summaryRow = useMemo(() => {
-        // Инициализируем строку "Итого"
-        const totalRow: any = {
-            employee: 'Итого',
-            outsourcingApplication: [],
-        }
-
-        let day1 = dayjs(startDate, DateFormat.toStringDDDot).clone()
-        let day2 = dayjs(endDate, DateFormat.toStringDDDot).clone()
-
-        while (day1 <= day2) {
-            const currentDate = day1.format('YYYY-MM-DD')
-
-            totalRow.title = day1.format('DD-MM')
-            totalRow[day1.format('YYYY-MM-DD')] = day1.format('YYYY-MM-DD')
-            // totalRow.render = () => {
-            //     return <>--fdsfds--</>
-            // }
-        }
-
-        return totalRow
-    }, [newTableRows, startDate, endDate])
-
-    // Формируем финальный массив строк для таблицы
+    //формируем финальный массив строк для таблицы
     const tableRowsWithSummary = useMemo(() => {
-        console.log('summaryRow', summaryRow)
         if (selectedEmployees.length > 0) {
-            return [...newTableRows, summaryRow]
+            return [
+                ...newTableRows,
+                {
+                    employee: 'Запрошенные/назначенные',
+                    outsourcingApplication: [],
+                },
+            ]
         }
-        return newTableRows
-    }, [newTableRows, summaryRow])
+        return [
+            ...newTableRows,
+            {
+                employee: 'Запрошенные/назначенные',
+                outsourcingApplication: [],
+            },
+        ]
+    }, [newTableRows])
     return (
         <OutsourcingApplicationRowAddComponent
             visible={props.visible}
