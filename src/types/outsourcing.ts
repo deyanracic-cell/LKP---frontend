@@ -159,6 +159,7 @@ export interface OutsourcingApplicationRowAddProps {
     deleteEmployeeRequest: (
         emp: IOutsourcingApplicationAddRowEmployeesRequest
     ) => void
+    resetEmployeesRequest: () => void
     employeesDataRowRequiest: IOutsourcingApplicationAddRowEmployeesRequest[]
     startDate: string
     endDate: string

@@ -21,7 +21,7 @@ interface OutsourcingApplicationRowEmploymentCellProps {
 export const OutsourcingApplicationRowEmploymentCell: React.FC<
     OutsourcingApplicationRowEmploymentCellProps
 > = ({ record, row: data, onClick, totalInfo }) => {
-            console.log('totalInfo', totalInfo)
+    // console.log('totalInfo', totalInfo)
 
     const [isAssigned, setIsAssigned] = useState(false)
     const [
@@ -53,19 +53,20 @@ export const OutsourcingApplicationRowEmploymentCell: React.FC<
     }
     useEffect(() => {
         findAssignedEmployee(record, data)
-    }, [])
+    }, [record, data])
 
     const handleCellClick = () => {
-        if (!isDisabledBtnSendEmployees) {
-            const currentIsAssigned = onClick(isAssigned)
-            setIsAssigned(currentIsAssigned)
-        } else {
-            openNotification(
-                'info',
-                'Не доступно!',
-                'Ранее назначенного сотрудника можно удалить, только по назначению по дню'
-            )
-        }
+        const currentIsAssigned = onClick(isAssigned)
+        // if (!isDisabledBtnSendEmployees) {
+        //     const currentIsAssigned = onClick(isAssigned)
+        //     setIsAssigned(currentIsAssigned)
+        // } else {
+        //     openNotification(
+        //         'info',
+        //         'Не доступно!',
+        //         'Ранее назначенного сотрудника можно удалить, только по назначению по дню'
+        //     )
+        // }
     }
 
     return (
