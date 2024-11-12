@@ -15,7 +15,6 @@ import {
     IOutsourcingAddDayInfo,
     IOutsourcingApplications,
     IOutsourcingApplicationsByDate,
-    IOutsourcingApplicationsResponse,
     IOutsourcingApplicationsTableRow,
 } from 'api/outsourcing/types'
 import { OutsourcingApplicationsComponent } from 'components/services/outsourcing/body/applications'
@@ -305,18 +304,15 @@ export const OutsourcingApplicationsContainer: React.FC<
     }
 
     const clickApplicationAddRow = (
-        record: IOutsourcingApplicationsTableRow
+        record: IOutsourcingApplicationsTableRow,
     ) => {
         setAddRowRecord(record)
         setVisibleAddRow(true)
     }
 
     const clickApplicationAddDay = (
-        // record: IOutsourcingApplicationsTableRow,
-        // data: IOutsourcingApplications
         data: IOutsourcingAddDayInfo
     ) => {
-        // setAddDayRecord({ record: record, data: data })
         setAddDayRecord(data)
         setVisibleAddDay(true)
     }

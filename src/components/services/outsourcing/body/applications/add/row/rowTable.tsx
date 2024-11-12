@@ -12,6 +12,7 @@ export const OutsourcingApplicationRowAddTableComponent: React.FC<
     return (
         <Table
             style={{marginTop: '10px'}}
+            // rowKey={(record) => `${record.id}-${record.date}`}
             rowKey={1}
             className="outsourcing-table"
             id="addRow-table"

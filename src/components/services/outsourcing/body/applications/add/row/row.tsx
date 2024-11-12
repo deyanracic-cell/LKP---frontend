@@ -48,6 +48,7 @@ export const OutsourcingApplicationRowAddComponent: React.FC<
                         key={'save'}
                         onClick={() => {
                             props.applyParameters()
+                            props.resetTableData()
                         }}
                     >
                         <Space>

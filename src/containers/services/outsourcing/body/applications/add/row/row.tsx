@@ -3,7 +3,7 @@ import { Form } from "antd";
 import { useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
 import { outsourcingApi } from "api/outsourcing/api";
-import { IOutsourcingAddDayEmployeeTableRow, IOutsourcingApplicationAddRowEmployeesRequest, IOutsourcingApplicationAddRowRequest, IOutsourcingEmployeesTableRow } from "api/outsourcing/types";
+import { IOutsourcingApplicationAddRowEmployeesRequest, IOutsourcingApplicationAddRowRequest, IOutsourcingEmployeesTableRow } from "api/outsourcing/types";
 import { openNotification } from "modules/common";
 import { DateFormat, IOutsourcingApplicationRowAddContainerProps } from "types";
 import dayjs from "dayjs";
@@ -35,7 +35,6 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
 
   const [employeesDataRowRequiest, setEmployeesDataRowRequiest] =
       useState<IOutsourcingApplicationAddRowEmployeesRequest[]>([])
-  console.log('employeesDataRowRequiest', employeesDataRowRequiest)
   const [isDisabledBtnSendEmployees, setIsDisabledBtnSendEmployees] = useState(true);
   const [applicationRowAddPerformFetch, { isLoading: loading }] =
       outsourcingApi.endpoints.addOtsourcingApplicationRow.useMutation()
@@ -93,11 +92,9 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
     setEmployeesDataRowRequiest((prev) => prev.filter(e => e.employee !== emp.employee))
   }
 
-  const resetEmployeesRequest = () => {
-    setEmployeesDataRowRequiest([])
-  }
   const close = useCallback(() => {
     form.resetFields(['employees'])
+    setEmployeesDataRowRequiest([])
     props.setVisible(false);
   }, [form, props]);
 
@@ -126,7 +123,6 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
               guidStringTask: props.addRowRecord.guidStringTask,
               employees: employeesDataRowRequiest, //data
           }
-          // console.log('applicationRowAddPerformFetch', requestData)
           try {
             await applicationRowAddPerformFetch(requestData).unwrap();
             openNotification("success", "Готово", "Заявка добавлена");
@@ -167,7 +163,6 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
           employeesDataRowRequiest={employeesDataRowRequiest}
           addEmployeeRequest={addEmployeeRequest}
           deleteEmployeeRequest={deleteEmployeeRequest}
-          resetEmployeesRequest={resetEmployeesRequest}
       />
   )
 };

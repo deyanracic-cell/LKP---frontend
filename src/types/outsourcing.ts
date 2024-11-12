@@ -159,7 +159,6 @@ export interface OutsourcingApplicationRowAddProps {
     deleteEmployeeRequest: (
         emp: IOutsourcingApplicationAddRowEmployeesRequest
     ) => void
-    resetEmployeesRequest: () => void
     employeesDataRowRequiest: IOutsourcingApplicationAddRowEmployeesRequest[]
     startDate: string
     endDate: string
@@ -170,17 +169,7 @@ export interface OutsourcingApplicationRowAddProps {
     form: FormInstance<any>
     listEmployees: IOutsourcingEmployeesTableRow[]
     addRowRecord: IOutsourcingApplicationsTableRow
-    // stateOutsourcing: IOutsourcingState
-    // changeTableEmployee: (
-    //     index: number,
-    //     employeeGuid: string | undefined,
-    //     employee: string | undefined
-    //     // startTime: string,
-    //     // endTime: string,
-    //     // guidStringTask: string
-    // ) => void
     isDisabledBtnSendEmployees: boolean
-    // tableContent: any
 }
 export interface IOutsourcingApplicationRowAddComponentProps {
     form: FormInstance<any>
@@ -212,10 +201,6 @@ export interface OutsourcingApplicationRowAddFormComponentProps {
 export interface IOutsourcingApplicationDayAddContainerProps {
     visible: boolean
     setVisible: (visible: boolean) => void
-    // addDayRecord: {
-    //     record: IOutsourcingApplicationsTableRow
-    //     data: IOutsourcingApplications
-    // }
     addDayRecord: IOutsourcingAddDayInfo
     refreshTableApplications: () => void
 }
@@ -227,10 +212,6 @@ export interface IOutsourcingApplicationDayAddComponentProps {
     applyParameters: () => void
     form: FormInstance<any>
     listEmployees: IOutsourcingEmployeesTableRow[]
-    // addDayRecord: {
-    //     record: IOutsourcingApplicationsTableRow
-    //     data: IOutsourcingApplications
-    // }
     addDayRecord: IOutsourcingAddDayInfo
     tableEmployees: IOutsourcingAddDayEmployeeTableRow[]
     changeTableEmployee: (
@@ -250,10 +231,6 @@ export interface IOutsourcingBreakTimePeriodComponentProps {
     close: () => void
     applyParameters: () => void
     form: FormInstance<any>
-    // addDayRecord: {
-    //     record: IOutsourcingApplicationsTableRow
-    //     data: IOutsourcingApplications
-    // }
     addDayRecord: IOutsourcingAddDayInfo
 }
 
