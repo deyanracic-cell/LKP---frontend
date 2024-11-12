@@ -754,7 +754,6 @@ export const OutsourcingApplicationRowAdd: React.FC<
             changeTableEmployee={changeTableEmployee}
             listEmployees={props.listEmployees}
             addRowRecord={props.addRowRecord}
-            // newTableRows={newTableRows}
             newTableRows={tableRowsWithSummary}
             datePickerOnChangeHandler={datePickerOnChangeHandler}
             columns={columns}
