@@ -3,7 +3,7 @@ import { ICommon, IPeriodString, IValue } from './common'
 import {
     IOutsourcingAddDayEmployeeTableRow,
     IOutsourcingAddDayInfo,
-    IOutsourcingApplications,
+    IOutsourcingApplicationAddRowEmployeesRequest,
     IOutsourcingApplicationsByDate,
     IOutsourcingApplicationsTableRow,
     IOutsourcingEmployeesTableRow,
@@ -149,7 +149,19 @@ export interface IOutsourcingApplicationRowAddContainerProps {
     refreshTableApplications: () => void
 }
 
-export interface IOutsourcingApplicationRowAddComponentProps {
+export interface OutsourcingApplicationRowAddProps {
+    // setEmployeesDataRowRequiest: React.Dispatch<
+    //     React.SetStateAction<IOutsourcingApplicationAddRowEmployeesRequest[]>
+    // >
+    addEmployeeRequest: (
+        emp: IOutsourcingApplicationAddRowEmployeesRequest
+    ) => void
+    deleteEmployeeRequest: (
+        emp: IOutsourcingApplicationAddRowEmployeesRequest
+    ) => void
+    employeesDataRowRequiest: IOutsourcingApplicationAddRowEmployeesRequest[]
+    startDate: string
+    endDate: string
     visible: boolean
     loading: boolean
     close: () => void
@@ -157,24 +169,38 @@ export interface IOutsourcingApplicationRowAddComponentProps {
     form: FormInstance<any>
     listEmployees: IOutsourcingEmployeesTableRow[]
     addRowRecord: IOutsourcingApplicationsTableRow
-    stateOutsourcing: IOutsourcingState
-    changeTableEmployee: (
-        index: number,
-        employeeGuid: string | undefined,
-        startTime: string,
-        endTime: string,
-        guidStringTask: string
-    ) => void
-    deleteEmployeeByIndex: (index: number) => void
     isDisabledBtnSendEmployees: boolean
 }
+export interface IOutsourcingApplicationRowAddComponentProps {
+    form: FormInstance<any>
+    listEmployees: IOutsourcingEmployeesTableRow[]
+    addRowRecord: IOutsourcingApplicationsTableRow
+    datePickerOnChangeHandler: (date: any, dateString: string[]) => void
+    changeTableEmployee: (
+        employees: { employee: string; employeeGuid: string }[]
+    ) => void
+    columns: any[]
+    newTableRows: any[]
+    visible: boolean
+    loading: boolean
+    close: () => void
+    applyParameters: () => void
+    isDisabledBtnSendEmployees: boolean
+    resetTableData: () => void
+}
+
+export interface OutsourcingApplicationRowAddFormComponentProps {
+    form: FormInstance<any>
+    listEmployees: IOutsourcingEmployeesTableRow[]
+    datePickerOnChangeHandler: (date: any, dateString: string[]) => void
+    changeTableEmployee: (
+        employees: { employee: string; employeeGuid: string }[]
+    ) => void
+}
+
 export interface IOutsourcingApplicationDayAddContainerProps {
     visible: boolean
     setVisible: (visible: boolean) => void
-    // addDayRecord: {
-    //     record: IOutsourcingApplicationsTableRow
-    //     data: IOutsourcingApplications
-    // }
     addDayRecord: IOutsourcingAddDayInfo
     refreshTableApplications: () => void
 }
@@ -186,10 +212,6 @@ export interface IOutsourcingApplicationDayAddComponentProps {
     applyParameters: () => void
     form: FormInstance<any>
     listEmployees: IOutsourcingEmployeesTableRow[]
-    // addDayRecord: {
-    //     record: IOutsourcingApplicationsTableRow
-    //     data: IOutsourcingApplications
-    // }
     addDayRecord: IOutsourcingAddDayInfo
     tableEmployees: IOutsourcingAddDayEmployeeTableRow[]
     changeTableEmployee: (
@@ -209,10 +231,6 @@ export interface IOutsourcingBreakTimePeriodComponentProps {
     close: () => void
     applyParameters: () => void
     form: FormInstance<any>
-    // addDayRecord: {
-    //     record: IOutsourcingApplicationsTableRow
-    //     data: IOutsourcingApplications
-    // }
     addDayRecord: IOutsourcingAddDayInfo
 }
 

@@ -179,7 +179,7 @@ EmployeeEmploymentCellProps) => {
                     title={'Назначен сотрудник:'}
                 >
                     <Col span={24}>
-                        {totalFactCount}/{totalFactCount}
+                        {totalPlannedCount}/{totalFactCount}
                     </Col>
                     <Col span={24}>
                         {dayjs(data.timeStart, 'HH:mm:ss').format('HH')}-
@@ -195,7 +195,7 @@ EmployeeEmploymentCellProps) => {
                         title={'Назначен сотрудник:'}
                     >
                         <Col span={24}>
-                            {totalFactCount}/{totalFactCount}
+                            {totalPlannedCount}/{totalFactCount}
                         </Col>
                         <Col span={24}>
                             {dayjs(data.timeStart, 'HH:mm:ss').format('HH')}-

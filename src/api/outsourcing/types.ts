@@ -33,6 +33,12 @@ export interface IOutsourcingApplicationsTableRow {
     outsourcingApplication: IOutsourcingApplications[]
 }
 
+export interface IOutsourcingApplicationsTableAddTableRow
+    extends IOutsourcingApplicationsTableRow {
+    employee: string
+    employeeGuid: string
+}
+
 export interface IOutsourcingApplicationsApiResponse extends ICommonResponse {
     data?: IOutsourcingApplicationsTableContentApi[]
 }
@@ -53,13 +59,20 @@ export interface IOutsourcingApplicationsRequest {
     stores: string
 }
 
+export interface IOutsourcingApplicationAddRowEmployeesRequest {
+    employee: string
+    dateFrom: string
+    dateTo: string
+    guidStringTask: string
+}
+
 export interface IOutsourcingApplicationAddRowRequest
     extends IOutsourcingApplicationsRequest {
     typeWork: string
     direction: string
     store: string
     guidStringTask: string
-    data: { employee: string; dateFrom: string; dateTo: string; guidStringTask: string}[]
+    employees: IOutsourcingApplicationAddRowEmployeesRequest[]
 }
 
 export interface IOutsourcingApplicationAddDayRequest
