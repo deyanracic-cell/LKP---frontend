@@ -245,7 +245,7 @@ export const OutsourcingApplicationRowAdd: React.FC<
             // let day1 = dayjs(startDate, DateFormat.toStringDDDot).clone()
             let day1 = dayjs().clone()
             const day2 = dayjs(endDate, DateFormat.toStringDDDot).clone()
-
+            
             // проходим по каждой дате в указанном диапазоне начиная с текущей даты
             while (day1 <= day2) {
                 const dayKey = day1.format('YYYY-MM-DD')
@@ -692,10 +692,7 @@ export const OutsourcingApplicationRowAdd: React.FC<
                                 type="primary"
                                 // onClick={() => handleClickAllEmploymentCell(record, startDate, endDate)} // потом добивать общую функцию для расчета логики назначений
                                 onClick={() => {
-                                    updatedAllTableRows(
-                                        record,
-                                        startDate,
-                                    )
+                                    updatedAllTableRows(record, endDate)
                                     updatedAllApplicationEmployeesByDate(
                                         record,
                                         endDate
