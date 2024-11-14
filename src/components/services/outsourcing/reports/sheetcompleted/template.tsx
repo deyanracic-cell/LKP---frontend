@@ -6,6 +6,7 @@ import { DateFormat, IOutsourcingSheetCompletedTemplProps } from 'types'
 export const SheetCompletedTemplate: React.FC<
     IOutsourcingSheetCompletedTemplProps
 > = (props: IOutsourcingSheetCompletedTemplProps) => {
+    console.log('props.data', props.data)
     const columns = useMemo(() => {
         const columns = []
 
@@ -39,8 +40,7 @@ export const SheetCompletedTemplate: React.FC<
                 <span>
                     <span className="print-title">Часы:</span>
                     &nbsp;
-                    {props.data.reportHeader.hourDay.toString()} /{' '}
-                    {props.data.reportHeader.hourNight.toString()}
+                    {totalDays + totalNights}
                 </span>
             </div>
             <div>
@@ -77,8 +77,8 @@ export const SheetCompletedTemplate: React.FC<
                         {columns.map((elem: JSX.Element) => {
                             return elem
                         })}
-                        <th>Итого за день</th>
-                        <th>Итого за ночь</th>
+                        <th>Итог</th>
+                        {/* <th>Итого за ночь</th> */}
                     </tr>
                 </thead>
                 <tbody>
@@ -97,31 +97,32 @@ export const SheetCompletedTemplate: React.FC<
                                         )
                                         return d ? (
                                             <td className="td_center  td_minwidth">
-                                                {d?.day.toString()}/
-                                                {d?.night.toString()}
+                                                {Number(d?.day.toString()) + Number(d?.night.toString())}
                                             </td>
                                         ) : (
                                             <td className="td_minwidth"></td>
                                         )
                                     })}
-                                    <td className="td_center">{r.totalDay}</td>
                                     <td className="td_center">
-                                        {r.totalNight}
+                                        {r.totalDay + r.totalNight}
                                     </td>
+                                    {/* <td className="td_center">
+                                        {r.totalNight}
+                                    </td> */}
                                 </tr>
                             )
                         }
                     )}
                     <tr>
-                        <td className="td_center" colSpan={columns.length}>
+                        <td className="td_center" colSpan={columns.length + 5}>
                             Итого
                         </td>
-                        <td className="td_center" colSpan={5}>
+                        {/* <td className="td_center" colSpan={5}>
                             Общее:
                             {totalDays + totalNights}
-                        </td>
-                        <td className="td_center">{totalDays}</td>
-                        <td className="td_center">{totalNights}</td>
+                        </td> */}
+                        <td className="td_center">{totalDays + totalNights}</td>
+                        {/* <td className="td_center">{totalNights}</td> */}
                     </tr>
                 </tbody>
             </table>
