@@ -26,7 +26,11 @@ export const TabsOutsourcingContainer: React.FC<
                         children: (
                             // <div className="height-without-tab-div">
                             <>
-                                <OutsourcingApplicationLegendComponent />
+                                <OutsourcingApplicationLegendComponent
+                                    redText="новая"
+                                    greenText="отработанная"
+                                    yellowText="измененная"
+                                />
                                 <OutsourcingApplicationsCompletingContainer />
                                 <OutsourcingApplicationsContainer />
                             </>
