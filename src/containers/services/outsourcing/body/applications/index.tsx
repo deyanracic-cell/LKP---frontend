@@ -15,12 +15,13 @@ import {
     IOutsourcingAddDayInfo,
     IOutsourcingApplications,
     IOutsourcingApplicationsByDate,
+    IOutsourcingApplicationsResponse,
     IOutsourcingApplicationsTableRow,
 } from 'api/outsourcing/types'
 import { OutsourcingApplicationsComponent } from 'components/services/outsourcing/body/applications'
 import { outsourcingActions } from 'redux/actions'
 import dayjs from 'dayjs'
-import { OutsourcingApplicationRowAddContainer } from './add/row/row'
+import { OutsourcingApplicationRowAddContainer } from './add/row'
 import { OutsourcingApplicationDayAddContainer } from './add/day'
 import { EmployeeEmploymentCell } from './cell/employeeCount'
 
@@ -168,7 +169,6 @@ export const OutsourcingApplicationsContainer: React.FC<
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [dataApi, dispatch, stateOutsourcing.checkFilterApplicationEmployees])
-    
     const getGroupEmployeesByDateAndTask = (
         // dataApi: IOutsourcingApplicationsResponse | undefined
         dataApplicationFiltered: IOutsourcingApplicationsTableRow[]
@@ -304,15 +304,19 @@ export const OutsourcingApplicationsContainer: React.FC<
     }
 
     const clickApplicationAddRow = (
-        record: IOutsourcingApplicationsTableRow,
+        record: IOutsourcingApplicationsTableRow
     ) => {
-        setAddRowRecord(record)
-        setVisibleAddRow(true)
+        // временная заглушка
+        // setAddRowRecord(record)
+        // setVisibleAddRow(true)
     }
 
     const clickApplicationAddDay = (
+        // record: IOutsourcingApplicationsTableRow,
+        // data: IOutsourcingApplications
         data: IOutsourcingAddDayInfo
     ) => {
+        // setAddDayRecord({ record: record, data: data })
         setAddDayRecord(data)
         setVisibleAddDay(true)
     }
