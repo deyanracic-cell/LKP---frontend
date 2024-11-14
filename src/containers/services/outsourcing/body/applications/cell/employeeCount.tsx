@@ -10,7 +10,6 @@ import { useEffect, useMemo, useState } from 'react'
 import { useSelector } from 'react-redux'
 import { IRootState } from 'redux/reducers/state'
 
-
 interface EmployeeEmploymentCellProps {
     record: IOutsourcingApplicationsTableRow
     row: IOutsourcingApplications
@@ -25,8 +24,7 @@ export const EmployeeEmploymentCell = ({
     record,
     row: data,
     clickApplicationAddDay,
-}:
-EmployeeEmploymentCellProps) => {
+}: EmployeeEmploymentCellProps) => {
     const stateOutsourcing = useSelector(
         (state: IRootState) => state.outsourcing
     )
@@ -44,31 +42,25 @@ EmployeeEmploymentCellProps) => {
                 data: IOutsourcingApplications
             ): IOutsourcingApplicationsByDate[] => {
                 let filteredApplications: IOutsourcingApplicationsByDate[] = []
-                    if (
+                if (stateOutsourcing.applicationEmpoyeesByDate[data.date]) {
+                    filteredApplications =
                         stateOutsourcing.applicationEmpoyeesByDate[
                             data.date
-                        ]
-                    ) {
-                        filteredApplications =
-                            stateOutsourcing.applicationEmpoyeesByDate[
-                                data.date
-                            ].filter((r) => {
-                                if (
-                                    r.directionId ==
-                                        record.directionId &&
-                                    r.typeWorkId ===
-                                        record.typeWorkId &&
-                                    r.date === data.date &&
-                                    r.guidTask === data.guidTask &&
-                                    r.timeStart === data.timeStart &&
-                                    r.timeEnd === data.timeEnd &&
-                                    r.gender === data.gender &&
-                                    r.shopId === record.shopId
-                                ) {
-                                    return r
-                                }
-                            })
-                    }
+                        ].filter((r) => {
+                            if (
+                                r.directionId == record.directionId &&
+                                r.typeWorkId === record.typeWorkId &&
+                                r.date === data.date &&
+                                r.guidTask === data.guidTask &&
+                                r.timeStart === data.timeStart &&
+                                r.timeEnd === data.timeEnd &&
+                                r.gender === data.gender &&
+                                r.shopId === record.shopId
+                            ) {
+                                return r
+                            }
+                        })
+                }
                 return filteredApplications
             },
         [stateOutsourcing.applicationEmpoyeesByDate, record, data]
@@ -80,8 +72,7 @@ EmployeeEmploymentCellProps) => {
                 record,
                 data
             )
-            if(filteredEmployees.length > 0) {
-                
+            if (filteredEmployees.length > 0) {
                 const {
                     shopId,
                     directionId,
@@ -94,7 +85,7 @@ EmployeeEmploymentCellProps) => {
                     guidStringTask,
                     direction,
                     typeWork,
-                    shop
+                    shop,
                 } = filteredEmployees[0]
                 setDataAddDay({
                     shopId,
@@ -108,8 +99,8 @@ EmployeeEmploymentCellProps) => {
                     guidStringTask,
                     direction,
                     typeWork,
-                    shop
-                }) 
+                    shop,
+                })
 
                 setTotalPlannedCount(() =>
                     filteredEmployees.reduce(
@@ -119,9 +110,7 @@ EmployeeEmploymentCellProps) => {
                 )
                 setTotalFactCount(
                     () =>
-                        filteredEmployees.filter(
-                            (e) => e.countFact > 0
-                        ).length
+                        filteredEmployees.filter((e) => e.countFact > 0).length
                 )
                 setAssignedEmployees(() =>
                     filteredEmployees
@@ -179,7 +168,7 @@ EmployeeEmploymentCellProps) => {
                     title={'Назначен сотрудник:'}
                 >
                     <Col span={24}>
-                        {totalFactCount}/{totalFactCount}
+                        {totalPlannedCount}/{totalFactCount}
                     </Col>
                     <Col span={24}>
                         {dayjs(data.timeStart, 'HH:mm:ss').format('HH')}-
@@ -195,7 +184,7 @@ EmployeeEmploymentCellProps) => {
                         title={'Назначен сотрудник:'}
                     >
                         <Col span={24}>
-                            {totalFactCount}/{totalFactCount}
+                            {totalPlannedCount}/{totalFactCount}
                         </Col>
                         <Col span={24}>
                             {dayjs(data.timeStart, 'HH:mm:ss').format('HH')}-

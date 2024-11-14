@@ -15,13 +15,12 @@ import {
     IOutsourcingAddDayInfo,
     IOutsourcingApplications,
     IOutsourcingApplicationsByDate,
-    IOutsourcingApplicationsResponse,
     IOutsourcingApplicationsTableRow,
 } from 'api/outsourcing/types'
 import { OutsourcingApplicationsComponent } from 'components/services/outsourcing/body/applications'
 import { outsourcingActions } from 'redux/actions'
 import dayjs from 'dayjs'
-import { OutsourcingApplicationRowAddContainer } from './add/row'
+import { OutsourcingApplicationRowAddContainer } from './add/row/row'
 import { OutsourcingApplicationDayAddContainer } from './add/day'
 import { EmployeeEmploymentCell } from './cell/employeeCount'
 
@@ -169,26 +168,27 @@ export const OutsourcingApplicationsContainer: React.FC<
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [dataApi, dispatch, stateOutsourcing.checkFilterApplicationEmployees])
+
     const getGroupEmployeesByDateAndTask = (
         // dataApi: IOutsourcingApplicationsResponse | undefined
         dataApplicationFiltered: IOutsourcingApplicationsTableRow[]
     ) => {
         const employeesWithTaskInfo: IOutsourcingApplicationsByDate[] = []
         // dataApi?.data.tableContent.forEach((row) => {
-            dataApplicationFiltered.forEach((row) => {
-                const taskInfo = {
-                    directionId: row.directionId,
-                    typeWorkId: row.typeWorkId,
-                    shop: row.shop,
-                    shopId: row.shopId,
-                    key: row.key,
-                    direction: row.direction,
-                    typeWork: row.typeWork,
-                }
-                row.outsourcingApplication.forEach((e) => {
-                    employeesWithTaskInfo.push({ ...e, ...taskInfo })
-                })
+        dataApplicationFiltered.forEach((row) => {
+            const taskInfo = {
+                directionId: row.directionId,
+                typeWorkId: row.typeWorkId,
+                shop: row.shop,
+                shopId: row.shopId,
+                key: row.key,
+                direction: row.direction,
+                typeWork: row.typeWork,
+            }
+            row.outsourcingApplication.forEach((e) => {
+                employeesWithTaskInfo.push({ ...e, ...taskInfo })
             })
+        })
 
         const employeesGroupedByDate: {
             [key: string]: IOutsourcingApplicationsByDate[]
@@ -306,17 +306,11 @@ export const OutsourcingApplicationsContainer: React.FC<
     const clickApplicationAddRow = (
         record: IOutsourcingApplicationsTableRow
     ) => {
-        // временная заглушка
-        // setAddRowRecord(record)
-        // setVisibleAddRow(true)
+        setAddRowRecord(record)
+        setVisibleAddRow(true)
     }
 
-    const clickApplicationAddDay = (
-        // record: IOutsourcingApplicationsTableRow,
-        // data: IOutsourcingApplications
-        data: IOutsourcingAddDayInfo
-    ) => {
-        // setAddDayRecord({ record: record, data: data })
+    const clickApplicationAddDay = (data: IOutsourcingAddDayInfo) => {
         setAddDayRecord(data)
         setVisibleAddDay(true)
     }

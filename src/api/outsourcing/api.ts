@@ -141,7 +141,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                     url: `/outsourcing/applications/${body.supplierCode}/${body.dateFrom}/${body.dateTo}`,
                     method: 'POST',
                     body: {
-                        employees: body.data,
+                        employees: body.employees,
                         direction: body.direction,
                         typeWork: body.typeWork,
                         guidStringTask: body.guidStringTask,
@@ -231,7 +231,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                                 timeStart: d.timeStart,
                                 timeEnd: d.timeEnd,
                                 guidStringTask: d.guidStringTask,
-                                comment: d.comment || ''
+                                comment: d.comment || '',
                             } as IOutsourcingAddDayEmployeeTableRow)
                     ),
                 }
