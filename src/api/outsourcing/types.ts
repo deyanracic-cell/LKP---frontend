@@ -64,6 +64,7 @@ export interface IOutsourcingApplicationAddRowEmployeesRequest {
     dateFrom: string
     dateTo: string
     guidStringTask: string
+    deleted: boolean
 }
 
 export interface IOutsourcingApplicationAddRowRequest

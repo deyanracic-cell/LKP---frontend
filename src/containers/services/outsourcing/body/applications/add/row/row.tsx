@@ -42,6 +42,7 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
     const [employeesDataRowRequiest, setEmployeesDataRowRequiest] = useState<
         IOutsourcingApplicationAddRowEmployeesRequest[]
     >([])
+
     const [isDisabledBtnSendEmployees, setIsDisabledBtnSendEmployees] =
         useState(true)
     const [applicationRowAddPerformFetch, { isLoading: loading }] =
@@ -85,18 +86,123 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [stateOutsourcing.period])
 
+    // const addEmployeeRequest = (
+    //     emp: IOutsourcingApplicationAddRowEmployeesRequest
+    // ) => {
+
+    //     const isAddTask = employeesDataRowRequiest.some(
+    //         (t) =>
+    //             // t.guidStringTask === emp.guidStringTask &&
+    //             t.dateFrom === emp.dateFrom &&
+    //             t.dateTo === emp.dateTo &&
+    //             t.employee === emp.employee
+    //     )
+
+    //     let employeesTaskList
+
+    //     if (isAddTask) {
+    //         employeesTaskList = employeesDataRowRequiest.map((e) => {
+    //             if (
+    //                 e.dateFrom === emp.dateFrom &&
+    //                 e.dateTo === emp.dateTo &&
+    //                 e.employee === emp.employee
+    //             ) {
+    //                 return { ...e, deleted: false }
+    //             }
+    //             return e
+    //         })
+    //     } else {
+    //         employeesTaskList = [...employeesDataRowRequiest, {...emp, deleted: false}]
+    //     }
+
+    //     setEmployeesDataRowRequiest(employeesTaskList)
+    // }
+
+    // const deleteEmployeeRequest = (
+    //     emp: IOutsourcingApplicationAddRowEmployeesRequest
+    // ) => {
+
+    //     const isAddTask = employeesDataRowRequiest.some(
+    //         (t) =>
+    //             t.dateFrom === emp.dateFrom &&
+    //             t.dateTo === emp.dateTo &&
+    //             t.employee === emp.employee
+    //     )
+
+    //     let employeesTaskList
+
+    //     if(isAddTask) {
+    //         employeesTaskList = employeesDataRowRequiest.filter(
+    //             (e) =>
+    //                 // e.guidStringTask !== emp.guidStringTask &&
+    //                 e.dateFrom !== emp.dateFrom &&
+    //                 e.dateTo !== emp.dateTo &&
+    //                 e.employee !== emp.employee
+    //         )
+    //     } else {
+    //         employeesTaskList = [...employeesDataRowRequiest, { ...emp, deleted: true }]
+    //     }
+
+    //     setEmployeesDataRowRequiest(employeesTaskList)
+    // }
     const addEmployeeRequest = (
         emp: IOutsourcingApplicationAddRowEmployeesRequest
     ) => {
-        setEmployeesDataRowRequiest((prev) => [...prev, { ...emp }])
-    }
+        const existingEmployeeIndex = employeesDataRowRequiest.findIndex(
+            (t) =>
+                t.employee === emp.employee &&
+                t.dateFrom === emp.dateFrom &&
+                t.dateTo === emp.dateTo 
+                // t.guidStringTask === emp.guidStringTask
+        )
 
+        let updatedEmployeesTaskList
+
+        if (existingEmployeeIndex !== -1) {
+            //если сотрудник уже есть в списке, обновляем его статус на deleted: false
+            updatedEmployeesTaskList = employeesDataRowRequiest.map((e, index) =>
+                index === existingEmployeeIndex ? { ...e, deleted: false } : e
+            )
+        } else {
+            //если сотрудника нет в списке, добавляем его
+            updatedEmployeesTaskList = [
+                ...employeesDataRowRequiest,
+                { ...emp, deleted: false },
+            ]
+        }
+
+        setEmployeesDataRowRequiest(updatedEmployeesTaskList)
+    }
     const deleteEmployeeRequest = (
         emp: IOutsourcingApplicationAddRowEmployeesRequest
     ) => {
-        setEmployeesDataRowRequiest((prev) =>
-            prev.filter((e) => e.employee !== emp.employee)
+        const existingEmployeeIndex = employeesDataRowRequiest.findIndex(
+            (t) =>
+                t.employee === emp.employee &&
+                t.dateFrom === emp.dateFrom &&
+                t.dateTo === emp.dateTo 
+                // t.guidStringTask === emp.guidStringTask
         )
+
+        let updatedEmployeesTaskList
+
+        if (existingEmployeeIndex !== -1) {
+            //если сотрудник уже есть в списке, обновляем его статус на deleted: true
+            updatedEmployeesTaskList = employeesDataRowRequiest.map(
+                (e, index) =>
+                    index === existingEmployeeIndex
+                        ? { ...e, deleted: true }
+                        : e
+            )
+        } else {
+            //если сотрудника нет в списке, добавляем его с deleted: true
+            updatedEmployeesTaskList = [
+                ...employeesDataRowRequiest,
+                { ...emp, deleted: true },
+            ]
+        }
+
+        setEmployeesDataRowRequiest(updatedEmployeesTaskList)
     }
 
     const close = useCallback(() => {

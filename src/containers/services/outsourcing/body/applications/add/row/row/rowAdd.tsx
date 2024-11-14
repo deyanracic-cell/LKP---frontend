@@ -161,6 +161,7 @@ export const OutsourcingApplicationRowAdd: React.FC<
                                     dateFrom: app.date,
                                     dateTo: app.date,
                                     guidStringTask: app.guidStringTask,
+                                    deleted: false
                                 })
                                 currIsAssigned = true
                                 return {
@@ -202,6 +203,7 @@ export const OutsourcingApplicationRowAdd: React.FC<
                                         dateFrom: app.date,
                                         dateTo: app.date,
                                         guidStringTask: app.guidStringTask,
+                                        deleted: true
                                     })
                                     currIsAssigned = false
                                     isUpdated = true
@@ -286,6 +288,7 @@ export const OutsourcingApplicationRowAdd: React.FC<
                                                 dateTo: task.date,
                                                 guidStringTask:
                                                     task.guidStringTask,
+                                                    deleted: false
                                             })
                                             // назначаем сотрудника на задачу
                                             task.countFact += 1
