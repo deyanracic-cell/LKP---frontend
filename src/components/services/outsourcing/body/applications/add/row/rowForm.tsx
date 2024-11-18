@@ -48,6 +48,7 @@ export const OutsourcingApplicationRowAddFormComponent: React.FC<
                         maxTagCount={'responsive'}
                         placeholder="Укажите сотрудников"
                         optionFilterProp="children"
+                        getPopupContainer={(triggerNode) => triggerNode.parentNode}
                         allowClear={true}
                         filterOption={(input, option) =>
                             (option?.label ?? '')

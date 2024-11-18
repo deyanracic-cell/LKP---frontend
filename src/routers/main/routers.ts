@@ -6,7 +6,7 @@ import { IRoute } from "types/route";
 
 const LoginPage = React.lazy(() => import("pages/auth/login"));
 const SignUpPage = React.lazy(() => import("pages/auth/signUp"));
-const FormSupplierPage = React.lazy(() => import('pages/formSupplier'))
+// const FormSupplierPage = React.lazy(() => import('pages/formSupplier'))
 
 const MainPage = React.lazy(() => import("pages/main"));
 const ConfidentialityPage = React.lazy(() => import("pages/confidentiality"));
@@ -71,7 +71,7 @@ export const authorizedZone = (roles: string[]): IRoute[] => {
           path: '/documentsSupplier',
           Component: DocumentsSupplierPage,
       },
-      { key: 6, exact: true, path: '/sign', Component: FormSupplierPage }
+      // { key: 6, exact: true, path: '/sign', Component: FormSupplierPage }
   )
 
   return routers;
