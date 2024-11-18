@@ -48,10 +48,7 @@ export default function SignUpContainer() {
         phone: values.phone,
         email: values.email,
         password: values.password,
-        // waresGroup: values.waresGroup,
-        waresGroup: values.waresGroup.filter(
-            (value: string | number) => typeof value === 'string'
-        ),
+        waresGroup: values.waresGroup,
         services: values.services,
     } as IRegisterPartnerRequest
 

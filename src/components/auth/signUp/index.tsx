@@ -325,25 +325,24 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                       <ProForm.Item
                           name="waresGroup"
                           label="Группы товаров поставщика"
-                          valuePropName="checkedKeys"
-                          trigger="onCheck"
                           rules={[
                               {
                                   required: true,
-                                  message:
-                                      'Пожалуйста, выберите группы товаров',
+                                  message: 'Пожалуйста, укажите сервисы',
                               },
                           ]}
                       >
-                          {waresGroup?.options ? (
-                              <Tree
-                                  checkable
-                                  defaultExpandAll={true}
-                                  treeData={waresGroup?.options}
-                              />
-                          ) : (
-                              <></>
-                          )}
+                          <Checkbox.Group style={{ width: '100%' }}>
+                              <Row>
+                                  {waresGroup?.result.map((value) => (
+                                      <Col key={value.groupId} span={12}>
+                                          <Checkbox value={value.groupId}>
+                                              {value.groupName}
+                                          </Checkbox>
+                                      </Col>
+                                  ))}
+                              </Row>
+                          </Checkbox.Group>
                       </ProForm.Item>
                       <ProForm.Item
                           name="services"
