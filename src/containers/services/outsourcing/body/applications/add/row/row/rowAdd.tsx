@@ -19,8 +19,8 @@ export const OutsourcingApplicationRowAdd: React.FC<
     OutsourcingApplicationRowAddProps
 > = (props) => {
     const SUMMARY_ROW_TITLE = 'Запрошено/назначено'
-    const stateOutsourcing = useSelector(
-        (state: IRootState) => state.outsourcing
+    const applicationEmpoyeesByDate = useSelector(
+        (state: IRootState) => state.outsourcing.applicationEmpoyeesByDate
     )
     const [startDate, setStartDate] = useState(props.startDate)
     const [endDate, setEndDate] = useState(props.endDate)
@@ -34,12 +34,16 @@ export const OutsourcingApplicationRowAdd: React.FC<
         useState<{
             [key: string]: IOutsourcingApplicationsByDate[]
         }>()
-
+    
+    useEffect(() => {
+        setStartDate(props.startDate)
+        setEndDate(props.endDate)
+    }, [props.endDate, props.startDate])
     useEffect(() => {
         setApplicationEmployeesByDate({
-            ...stateOutsourcing.applicationEmpoyeesByDate,
+            ...applicationEmpoyeesByDate,
         })
-    }, [stateOutsourcing.applicationEmpoyeesByDate])
+    }, [applicationEmpoyeesByDate])
 
     const selectedDataEmployeesTable = useMemo(() => {
         return selectedEmployees.map((emp) => {
@@ -317,7 +321,6 @@ export const OutsourcingApplicationRowAdd: React.FC<
             // создаем глубокую копию состояния applicationEmployeesByDate
             const updatedState = structuredClone(applicationEmployeesByDate)
 
-            // let day1 = dayjs(startDate, DateFormat.toStringDDDot).clone()
             let day1 = dayjs().clone()
             const day2 = dayjs(endDate, DateFormat.toStringDDDot).clone()
 
@@ -713,7 +716,7 @@ export const OutsourcingApplicationRowAdd: React.FC<
 
     const resetTableData = () => {
         setApplicationEmployeesByDate({
-            ...stateOutsourcing.applicationEmpoyeesByDate,
+            ...applicationEmpoyeesByDate,
         })
         setNewTableRows([])
         setSelectedEmployees([])

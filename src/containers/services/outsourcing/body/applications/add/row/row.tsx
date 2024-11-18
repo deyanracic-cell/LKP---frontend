@@ -16,8 +16,8 @@ import { OutsourcingApplicationRowAdd } from './row/rowAdd'
 export const OutsourcingApplicationRowAddContainer: React.FC<
     IOutsourcingApplicationRowAddContainerProps
 > = (props) => {
-    const stateOutsourcing = useSelector(
-        (state: IRootState) => state.outsourcing
+    const stateOutsourcingPeriod = useSelector(
+        (state: IRootState) => state.outsourcing.period
     )
     const stateCommon = useSelector((state: IRootState) => state.common)
     const currentSupplier = useSelector(
@@ -79,72 +79,13 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
     useEffect(() => {
         form.setFieldsValue({
             period: [
-                dayjs(stateOutsourcing.period.startDate, DateFormat.toStringDD),
-                dayjs(stateOutsourcing.period.endDate, DateFormat.toStringDD),
+                dayjs(stateOutsourcingPeriod.startDate, DateFormat.toStringDD),
+                dayjs(stateOutsourcingPeriod.endDate, DateFormat.toStringDD),
             ],
         })
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [stateOutsourcing.period])
+    }, [stateOutsourcingPeriod])
 
-    // const addEmployeeRequest = (
-    //     emp: IOutsourcingApplicationAddRowEmployeesRequest
-    // ) => {
-
-    //     const isAddTask = employeesDataRowRequiest.some(
-    //         (t) =>
-    //             // t.guidStringTask === emp.guidStringTask &&
-    //             t.dateFrom === emp.dateFrom &&
-    //             t.dateTo === emp.dateTo &&
-    //             t.employee === emp.employee
-    //     )
-
-    //     let employeesTaskList
-
-    //     if (isAddTask) {
-    //         employeesTaskList = employeesDataRowRequiest.map((e) => {
-    //             if (
-    //                 e.dateFrom === emp.dateFrom &&
-    //                 e.dateTo === emp.dateTo &&
-    //                 e.employee === emp.employee
-    //             ) {
-    //                 return { ...e, deleted: false }
-    //             }
-    //             return e
-    //         })
-    //     } else {
-    //         employeesTaskList = [...employeesDataRowRequiest, {...emp, deleted: false}]
-    //     }
-
-    //     setEmployeesDataRowRequiest(employeesTaskList)
-    // }
-
-    // const deleteEmployeeRequest = (
-    //     emp: IOutsourcingApplicationAddRowEmployeesRequest
-    // ) => {
-
-    //     const isAddTask = employeesDataRowRequiest.some(
-    //         (t) =>
-    //             t.dateFrom === emp.dateFrom &&
-    //             t.dateTo === emp.dateTo &&
-    //             t.employee === emp.employee
-    //     )
-
-    //     let employeesTaskList
-
-    //     if(isAddTask) {
-    //         employeesTaskList = employeesDataRowRequiest.filter(
-    //             (e) =>
-    //                 // e.guidStringTask !== emp.guidStringTask &&
-    //                 e.dateFrom !== emp.dateFrom &&
-    //                 e.dateTo !== emp.dateTo &&
-    //                 e.employee !== emp.employee
-    //         )
-    //     } else {
-    //         employeesTaskList = [...employeesDataRowRequiest, { ...emp, deleted: true }]
-    //     }
-
-    //     setEmployeesDataRowRequiest(employeesTaskList)
-    // }
     const addEmployeeRequest = (
         emp: IOutsourcingApplicationAddRowEmployeesRequest
     ) => {
@@ -216,11 +157,11 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
             const requestData: IOutsourcingApplicationAddRowRequest = {
                 supplierCode: currentSupplier.id,
                 dateFrom: dayjs(
-                    stateOutsourcing.period.startDate,
+                    stateOutsourcingPeriod.startDate,
                     DateFormat.toStringDDDot
                 ).format(),
                 dateTo: dayjs(
-                    stateOutsourcing.period.endDate,
+                    stateOutsourcingPeriod.endDate,
                     DateFormat.toStringDDDot
                 ).format(),
                 stores:
@@ -254,15 +195,15 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
         props.addRowRecord.typeWorkId,
         stateCommon.availableStores.length,
         stateCommon.checkStores,
-        stateOutsourcing.period.endDate,
-        stateOutsourcing.period.startDate,
+        stateOutsourcingPeriod.endDate,
+        stateOutsourcingPeriod.startDate,
         employeesDataRowRequiest,
     ])
 
     return (
         <OutsourcingApplicationRowAdd
-            startDate={stateOutsourcing.period.startDate}
-            endDate={stateOutsourcing.period.endDate}
+            startDate={stateOutsourcingPeriod.startDate}
+            endDate={stateOutsourcingPeriod.endDate}
             visible={props.visible}
             loading={loadingEmployees || loading}
             applyParameters={applyParameters}
