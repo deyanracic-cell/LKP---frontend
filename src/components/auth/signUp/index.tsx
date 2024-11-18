@@ -35,6 +35,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
     registrationApi.endpoints.getPartnerTypes.useQuery();
   const { data: waresGroup, isFetching: loadingWaresGroup } =
     registrationApi.endpoints.getWaresGroups.useQuery();
+  console.log('waresGroup', waresGroup)
   const { data: services, isFetching: loadingServices } =
     registrationApi.endpoints.getServices.useQuery();
   const contractValues = [
@@ -137,17 +138,17 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                         new Error("ИНН может состоять только из 10 цифр")
                       );
                     }
-                    var checkDigit = function (
+                    const checkDigit = function (
                       inn: any,
                       coefficients: number[]
                     ) {
-                      var n = 0;
+                      let n = 0;
                       for (var i in coefficients) {
                         n += coefficients[i] * inn[i];
                       }
                       return (n % 11) % 10;
                     };
-                    var n10 = checkDigit(value, [2, 4, 10, 3, 5, 9, 4, 6, 8]);
+                    const n10 = checkDigit(value, [2, 4, 10, 3, 5, 9, 4, 6, 8]);
                     if (n10 !== parseInt(value[9])) {
                       return Promise.reject(
                         new Error("Неправильное контрольное число")
