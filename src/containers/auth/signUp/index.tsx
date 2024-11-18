@@ -56,7 +56,6 @@ export default function SignUpContainer() {
     } as IRegisterPartnerRequest
 
     setLoading(true);
-    console.log('submitRegistration', data)
     try {
       await registerPartnerFetch(data).unwrap();
       openNotification(

@@ -15,8 +15,7 @@ import { registrationApi } from "api/registrartion/api";
 import { IPartnerInfoByInnResponse } from "api/registrartion/types";
 import Reaptcha from "reaptcha";
 import environment from "config";
-import React, { Key } from "react";
-import { Tooltip } from "antd/lib";
+import React, { Key, useEffect, useState } from "react";
 
 interface SignUpFormProps {
   submitRegistration(values: any): Promise<boolean | void>;
@@ -32,15 +31,21 @@ interface SignUpFormProps {
 }
 
 
+interface IService {
+  label: React.ReactNode,
+  value: string;
+}
+
 export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
   const { data: typeValues, isFetching: loadingTypeValues } =
     registrationApi.endpoints.getPartnerTypes.useQuery();
   const { data: waresGroup, isFetching: loadingWaresGroup } =
     registrationApi.endpoints.getWaresGroups.useQuery();
-  console.log('waresGroup', waresGroup)
   const { data: services, isFetching: loadingServices } =
     registrationApi.endpoints.getServices.useQuery();
 
+  const [filteredServices, setFilteredServices] = useState<IService[]>([])
+  const [selectedType, setSelectedType] = useState<string | undefined>(undefined)
   const contractValues = [
       {
           value: 0,
@@ -52,43 +57,9 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
       },
   ]
 
-  const providerValues = [
-      {
-          value: 0,
-          label: 'ООО «Тензор»',
-      },
-      {
-          value: 1,
-          label: 'АО «ПФ «СКБ Контур»',
-      },
-      {
-          value: 2,
-          label: 'АО «Калуга Астрал»',
-      },
-      {
-          value: 3,
-          label: 'ООО «Корус Консалтинг СНГ»»',
-      },
-      {
-          value: 4,
-          label: 'АО «НТЦ СТЭК»',
-      },
-      {
-          value: 5,
-          label: 'ООО «Такском»',
-      },
-  ]
-
-  const electronicDocumentExchangeValues = [
-      {
-          value: 'yes',
-          label: 'да',
-      },
-      {
-          value: 'no',
-          label: 'нет',
-      },
-  ]
+  const handleTypeChange = (value: string) => {
+    setSelectedType(value);
+  }
 
   const renameButton = (key: Key | null, name: string) => {
     switch (key) {
@@ -102,6 +73,13 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
         return name;
     }
   };
+
+  useEffect(() => {
+    if(selectedType){
+      const filtered = selectedType === 'outsourcing' ? services?.filter((s) => s.value === 'outsourcing') : services?.filter((s) => s.value !== 'outsourcing')
+      setFilteredServices(filtered || [])
+    }
+  },[selectedType])
 
   return (
       <div className="sign-up-form">
@@ -149,6 +127,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                           debounceTime={undefined}
                           request={undefined}
                           valueEnum={undefined}
+                          onChange={handleTypeChange}
                       />
                       <ProFormSelect
                           label="У вас уже есть действующий договор поставки с торговой сетью Самбери/Раз-Два?"
@@ -169,7 +148,6 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                   required: true,
                                   validator: (_, value: number | string) => {
                                       // const [name, name1, name2] = value || [];
-                                      // console.log(formMapRef.current.values())
                                       value = value.toString()
                                       if (/[^0-9]/.test(value)) {
                                           return Promise.reject(
@@ -379,7 +357,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                       >
                           <Checkbox.Group style={{ width: '100%' }}>
                               <Row>
-                                  {services?.map((o) => (
+                                  {filteredServices?.map((o) => (
                                       <Col key={o.value} span={12}>
                                           <Checkbox value={o.value}>
                                               {o.label}
@@ -389,51 +367,6 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                               </Row>
                           </Checkbox.Group>
                       </ProForm.Item>
-                      <ProFormSelect
-                          label="Возможность электронного обмена документами в системе EDI"
-                          name={'electronic-document-exchange'}
-                          options={electronicDocumentExchangeValues}
-                          rules={[{ required: true }]}
-                          params={undefined}
-                          debounceTime={undefined}
-                          request={undefined}
-                          valueEnum={undefined}
-                      />
-                      <Typography.Title level={5}>
-                          Часть 2. Технические условия сотрудничества
-                      </Typography.Title>
-                      <Typography.Text>
-                          Если вы выберите типовые условия сотрудничества, вам
-                          будет предложено заключить типовой договор поставки с
-                          возможностью его подписания в ЭДО в течение 3 рабочих
-                          дней. При этом некоторые поля Анкеты будут скрыты от
-                          выбора. Если вы откажетесь от типовых условий
-                          сотрудничества, то в Анкете будут доступны разные
-                          варианты условий, но срок согласования может составить
-                          не менее 10 рабочих дней в зависимости от переговоров
-                          и наличия протоколов разногласий
-                      </Typography.Text>
-                      <ProFormSelect
-                          label="Провайдер EDI/ЭДО"
-                          name={'provider'}
-                          options={providerValues}
-                          rules={[{ required: true }]}
-                          params={undefined}
-                          debounceTime={undefined}
-                          request={undefined}
-                          valueEnum={undefined}
-                      />
-
-                      <ProFormText
-                          label={
-                              <Tooltip title="ID контрагента можно скопировать из системы Контур.Диадок, СБИС или других провайдеров">
-                                  ID в системе ЭДО
-                              </Tooltip>
-                          }
-                          name={'id-edo'}
-                          rules={[{ required: true }]}
-                      />
-
                       <ProFormCheckbox
                           name="agreement"
                           rules={[
@@ -495,58 +428,3 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
   )
 };
 
- const waresGroup = {
-     options: [
-         {
-             title: 'АЛКОГОЛЬНАЯ И ТАБАЧНАЯ ПРОДУКЦИЯ',
-             key: 8,
-             children: [
-                 {
-                     title: 'ВИНО',
-                     key: '6da1c9a4-1dde-4441-a25b-7f88cb4ef84a',
-                 },
-                 {
-                     title: 'ПИВО, СЛАБОАЛКОГОЛЬ',
-                     key: '3af1b104-52d5-40cb-bf54-9909a18beb97',
-                 },
-             ],
-         },
-         {
-             title: 'НАПИТКИ БЕЗАЛКОГОЛЬНЫЕ',
-             key: 9,
-             children: [
-                 {
-                     title: 'ВОДА, НАПИТКИ БЕЗАЛКОГОЛЬНЫЕ',
-                     key: '8d7d5b8a-5e7d-45ce-9fa9-58cb86e8ba0c',
-                 },
-             ],
-         },
-     ],
-     result: [
-         {
-             id: null,
-             groupId: '6da1c9a4-1dde-4441-a25b-7f88cb4ef84a',
-             groupName: 'ВИНО',
-             groupCode: 100562,
-             paymentDeferment: 40,
-             waresType: 'FOOD',
-             groupTypeId: 8,
-             groupTypeName: 'АЛКОГОЛЬНАЯ И ТАБАЧНАЯ ПРОДУКЦИЯ',
-             mercury: false,
-             segments: ['260'],
-         },
-         {
-             id: null,
-             groupId: '8d7d5b8a-5e7d-45ce-9fa9-58cb86e8ba0c',
-             groupName: 'ВОДА, НАПИТКИ БЕЗАЛКОГОЛЬНЫЕ',
-             groupCode: 100563,
-             paymentDeferment: 40,
-             waresType: 'FOOD',
-             groupTypeId: 9,
-             groupTypeName: 'НАПИТКИ БЕЗАЛКОГОЛЬНЫЕ',
-             mercury: false,
-             segments: ['265'],
-         },
-         
-     ],
- }

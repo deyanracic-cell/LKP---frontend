@@ -117,10 +117,10 @@ export const CheckLoginForm: React.FC<CheckLoginFormProps> = (props) => {
         <Button type="primary" htmlType="submit" className="login-form-button">
           Далее
         </Button>
-        {/* <Space>
+        <Space>
           или
           <NavLink to={"/signUp"}>Зарегистрироваться</NavLink>
-        </Space> */}
+        </Space>
       </Form.Item>
     </Form>
   );
