@@ -49,11 +49,11 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
   const contractValues = [
       {
           value: 0,
-          label: 'Не заключен договор с Самбери/Раз-Два',
+          label: 'Не заключен договор с Самбери/Раз-Два/Близкий',
       },
       {
           value: 1,
-          label: 'Заключен договор с Самбери/Раз-Два',
+          label: 'Заключен договор с Самбери/Раз-Два/Близкий',
       },
   ]
 
@@ -130,7 +130,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                           onChange={handleTypeChange}
                       />
                       <ProFormSelect
-                          label="У вас уже есть действующий договор поставки с торговой сетью Самбери/Раз-Два?"
+                          label="У вас уже есть действующий договор поставки с торговой сетью Самбери/Раз-Два/Близкий"
                           name={'contract'}
                           options={contractValues}
                           rules={[{ required: true }]}

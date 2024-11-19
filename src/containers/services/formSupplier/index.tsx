@@ -335,6 +335,7 @@ export const FormSupplierContainer: React.FC = () => {
           "2",
           formMapRef.current.length - 1
         );
+        console.log('data', data)
         const response = await formSavePerformFetch(data).unwrap();
         if (response.data.formId) {
           setFormId("");
