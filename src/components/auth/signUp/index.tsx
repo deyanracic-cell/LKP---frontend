@@ -49,12 +49,12 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
   const contractValues = [
       {
           value: 0,
-          label: 'Не заключен договор с Самбери/Раз-Два/Близкий',
+          label: 'Заключен договор с Самбери/Раз-Два/Близкий',
       },
       {
           value: 1,
-          label: 'Заключен договор с Самбери/Раз-Два/Близкий',
-      },
+          label: 'Не заключен договор с Самбери/Раз-Два/Близкий',
+      }
   ]
 
   const handleTypeChange = (value: string) => {

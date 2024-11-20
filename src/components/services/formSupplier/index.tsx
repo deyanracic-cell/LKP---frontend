@@ -117,7 +117,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
       label: "Нет",
     },
   ];
-  
+
   const requiredUser = true;
     // const requiredUser = false
 
@@ -180,6 +180,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
     )?.required;
     if (!value && required) {
       return Promise.reject();
+      // return Promise.reject(new Error("Поле обязательно для заполнения"))
     }
     return Promise.resolve();
   };
@@ -458,7 +459,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       title="Общие сведения"
                       grid={true}
                       initialValues={{
-                          alcoTable: [{}],
+                          alcoTable: [],
                           waresGroups: [{}],
                       }}
                       onFinish={async (values) => {
@@ -583,6 +584,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                               format: DateFormat.toStringDDDot,
                           }}
                           label="Дата создания компании (холдинга)"
+                          rules={[{ required: requiredUser }]}
                       />
                       <ProFormText
                           label="Юр. адрес (адрес регистрации)"
@@ -740,6 +742,128 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                               copyIconProps={false}
                           >
                               {(f, index) => {
+                                  const isRequired = (field: string) => {
+                                      const code =
+                                          props.formMapRef.current[0].current.getFieldValue(
+                                              ['employees', index, 'code']
+                                          )
+                                      return contactListResponse?.data.find(
+                                          (u) => u.id === code
+                                      )?.required
+                                  }
+                                  return (
+                                      <ProFormGroup size={'small'}>
+                                          <ProFormText name={'code'} hidden />
+                                          <ProFormText
+                                              label="Роль"
+                                              colProps={{ md: 3 }}
+                                              name={'post'}
+                                              readonly
+                                          />
+                                          <ProFormText
+                                              label="Должность"
+                                              colProps={{ flex: 'auto' }}
+                                              name={'job'}
+                                              rules={[
+                                                  {
+                                                      required:
+                                                          isRequired('job'),
+                                                      message:
+                                                          'Поле обязательно для заполнения',
+                                                  },
+                                                  ({ getFieldValue }) => ({
+                                                      validator(_, value) {
+                                                          return validatorEmployee(
+                                                              getFieldValue,
+                                                              index,
+                                                              value
+                                                          )
+                                                      },
+                                                  }),
+                                              ]}
+                                          />
+                                          <ProFormText
+                                              label="ФИО"
+                                              colProps={{ flex: 'auto' }}
+                                              name={'fio'}
+                                              rules={[
+                                                  {
+                                                      required:
+                                                          isRequired('fio'),
+                                                      message:
+                                                          'Поле обязательно для заполнения',
+                                                  },
+                                                  ({ getFieldValue }) => ({
+                                                      validator(_, value) {
+                                                          return validatorEmployee(
+                                                              getFieldValue,
+                                                              index,
+                                                              value
+                                                          )
+                                                      },
+                                                  }),
+                                              ]}
+                                          />
+                                          <ProFormText
+                                              label="Телефон"
+                                              colProps={{ flex: 'auto' }}
+                                              name={'phone'}
+                                              rules={[
+                                                  {
+                                                      required:
+                                                          isRequired('phone'),
+                                                      message:
+                                                          'Поле обязательно для заполнения',
+                                                  },
+                                                  ({ getFieldValue }) => ({
+                                                      validator(_, value) {
+                                                          return validatorEmployee(
+                                                              getFieldValue,
+                                                              index,
+                                                              value
+                                                          )
+                                                      },
+                                                  }),
+                                              ]}
+                                          />
+                                          <ProFormText
+                                              label="Эл.адрес"
+                                              colProps={{ flex: 'auto' }}
+                                              name={'email'}
+                                              rules={[
+                                                  {
+                                                      required:
+                                                          isRequired('email'),
+                                                      message:
+                                                          'Поле обязательно для заполнения',
+                                                  },
+                                                  {
+                                                      type: 'email',
+                                                      message:
+                                                          'Пожалуйста, введите корректный E-mail!',
+                                                  },
+                                                  ({ getFieldValue }) => ({
+                                                      validator(_, value) {
+                                                          return validatorEmployee(
+                                                              getFieldValue,
+                                                              index,
+                                                              value
+                                                          )
+                                                      },
+                                                  }),
+                                              ]}
+                                          />
+                                      </ProFormGroup>
+                                  )
+                              }}
+                          </ProFormList>
+                          {/* <ProFormList
+                              name={'employees'}
+                              creatorButtonProps={false}
+                              deleteIconProps={false}
+                              copyIconProps={false}
+                          >
+                              {(f, index) => {
                                   return (
                                       <ProFormGroup size={'small'}>
                                           <ProFormText name={'code'} hidden />
@@ -821,7 +945,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                       </ProFormGroup>
                                   )
                               }}
-                          </ProFormList>
+                          </ProFormList> */}
                       </ProCard>
 
                       <ProCard
@@ -1009,7 +1133,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                   {
                                       validator: async (_, waresGroups) => {
                                           const hasPriority = waresGroups?.some(
-                                              (item: any) => item.priority === true
+                                              (item: any) =>
+                                                  item.priority === true
                                           )
                                           if (!hasPriority) {
                                               throw new Error(
