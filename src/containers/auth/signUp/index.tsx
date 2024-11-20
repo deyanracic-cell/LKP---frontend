@@ -36,21 +36,21 @@ export default function SignUpContainer() {
         return
     }
     const data = {
-      type: values.type,
-      contract: values.contract,
-      inn: values.inn,
-      name: values.name,
-      address: values.address,
-      job: values.job,
-      lastname: values.lastname,
-      firstname: values.firstname,
-      surname: values.surname,
-      phone: values.phone,
-      email: values.email,
-      password: values.password,
-      waresGroup: values.waresGroup,
-      services: values.services,
-    } as IRegisterPartnerRequest;
+        type: values.type,
+        contract: values.contract,
+        inn: String(values.inn),
+        name: values.name,
+        address: values.address,
+        job: values.job,
+        lastname: values.lastname,
+        firstname: values.firstname,
+        surname: values.surname,
+        phone: values.phone,
+        email: values.email,
+        password: values.password,
+        waresGroup: values.waresGroup,
+        services: values.services,
+    } as IRegisterPartnerRequest
 
     setLoading(true);
     try {
