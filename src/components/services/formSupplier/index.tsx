@@ -119,8 +119,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
     },
   ];
 
-  // const requiredUser = true;
-    const requiredUser = false
+  const requiredUser = true;
+    // const requiredUser = false
 
   const returnStandardFileList = () => {
     const waresGroups = props.formMapRef.current.length
