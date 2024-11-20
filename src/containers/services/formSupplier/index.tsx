@@ -228,10 +228,12 @@ export const FormSupplierContainer: React.FC = () => {
       function switcherData(step: number) {
         switch (step) {
           case 0:
+            const firstStepTemp = formMapRef.current[0].current?.getFieldsFormatValue?.(
+              true
+            ) as ISaveFormPostFirstStep
+            const firstStepEmployees = firstStepTemp.employees.filter((emp) => emp.email && emp.fio && emp.phone && emp.job)
             return {
-              firstStep: formMapRef.current[0].current?.getFieldsFormatValue?.(
-                true
-              ) as ISaveFormPostFirstStep,
+              firstStep: {...firstStepTemp, employees: firstStepEmployees}
             };
           case 1:
             return {
