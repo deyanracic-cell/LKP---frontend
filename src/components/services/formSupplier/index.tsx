@@ -660,19 +660,19 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                   label="Дополнительный расчетный счет"
                                   colProps={{ md: 12, xl: 8 }}
                                   name={'additionalCurrentAccount'}
-                                  rules={[{ required: requiredUser, max: 20 }]}
+                                  rules={[{ required: false, max: 20 }]}
                               />
                               <ProFormText
                                   label="В"
                                   colProps={{ md: 12, xl: 8 }}
                                   name={'additionalBank'}
-                                  rules={[{ required: requiredUser }]}
+                                  rules={[{ required: false }]}
                               />
                               <ProFormText
                                   label="Дополнительный БИК"
                                   colProps={{ md: 12, xl: 8 }}
                                   name={'additionalBik'}
-                                  rules={[{ required: requiredUser, max: 9 }]}
+                                  rules={[{ required: false, max: 9 }]}
                               />
                           </ProFormGroup>
                       </ProCard>
@@ -747,9 +747,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                               copyIconProps={false}
                           >
                               {(f, index) => {
-                                  const employee = contactListResponse?.data[index]
+                                  const employee =
+                                      contactListResponse?.data[index]
                                   const isGroupRequired = employee?.required
-                                  
+
                                   return (
                                       <ProFormGroup size={'small'}>
                                           <ProFormText name={'code'} hidden />
@@ -1159,93 +1160,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                   </ProFormGroup>
                               )}
                           </ProFormList>
-
-                          {/* <ProFormList
-                name={"waresGroups"}
-                min={1}
-                creatorButtonProps={{
-                  creatorButtonText: "Добавить строку",
-                }}
-                deleteIconProps={{ tooltipText: "Удалить строку" }}
-                copyIconProps={{ tooltipText: "Копировать строку" }}
-                // copyIconProps={false}
-              >
-                {(f, index) => (
-                  <ProFormGroup size={"small"}>
-                    <ProFormSelect
-                      label="Направление"
-                      colProps={{ flex: "auto" }}
-                      name={"waresFood"}
-                      rules={[{ required: requiredUser }]}
-                      options={waresGroupsResponse?.waresType}
-                    />
-                    <ProFormDependency name={["waresFood"]}>
-                      {(depValues) => (
-                        <ProFormSelect
-                          label="Группа"
-                          colProps={{ flex: "auto" }}
-                          name={"groupType"}
-                          rules={[{ required: requiredUser }]}
-                          options={getWaresGroupUniqueData(
-                            waresGroupsResponse?.data.filter(
-                              (d) => d.waresType === depValues.waresFood
-                            ),
-                            "groupTypeId",
-                            "groupTypeName"
-                          )}
-                        />
-                      )}
-                    </ProFormDependency>
-                    <ProFormDependency name={["waresFood", "groupType"]}>
-                      {(depValues) => (
-                        <ProFormSelect
-                          label="Сегменты"
-                          colProps={{ flex: "auto" }}
-                          name={"segmentType"}
-                          options={waresGroupsResponse?.data
-                            .filter(
-                              (d) =>
-                                d.waresType === depValues.waresFood &&
-                                d.groupTypeId === depValues.groupType
-                            )
-                            .map((d) => ({
-                              value: d.groupId,
-                              label: d.groupName,
-                            }))}
-                          rules={[{ required: requiredUser }]}
-                        />
-                      )}
-                    </ProFormDependency>
-                    <ProFormCheckbox
-                      name="priority"
-                      colProps={{ flex: "auto" }}
-                      label="Приоритетный"
-                      // disabled={true}
-                      fieldProps={{ value: index === 0 ? true : false }}
-                      tooltip={
-                        "Приоритетная группа в коммерческом предложении. По ней будет определяться основной согласователь КП"
-                      }
-                    />
-
-                    <ProFormText
-                      label="Торговые марки"
-                      colProps={{ flex: "auto" }}
-                      name={"brands"}
-                    />
-                    <ProFormSelect
-                      label="Статус в отношении категории или ТМ"
-                      colProps={{ flex: "auto" }}
-                      name={"status"}
-                      rules={[{ required: requiredUser }]}
-                      options={
-                        organizationStatusTMResponse?.data
-                          ? organizationStatusTMResponse?.data
-                          : []
-                      }
-                    />
-                  </ProFormGroup>
-                )}
-              </ProFormList> */}
                       </ProCard>
 
                       <ProFormDependency name={['waresGroups']}>
@@ -2386,3 +2300,5 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
       </div>
   )
 };
+
+
