@@ -530,12 +530,12 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       <ProFormText
                           label="Наименование холдинга (если поставщик входит в холдинг)"
                           name={'holdingName'}
-                          rules={[{ required: requiredUser }]}
+                          rules={[{ required: false }]}
                       />
                       <ProFormText
                           label="Предыдущее название поставщика (в случае смены юридического лица поставщика)"
                           name={'previousName'}
-                          rules={[{ required: requiredUser }]}
+                          rules={[{ required: false }]}
                       />
                       <ProFormText
                           label="ИНН"
