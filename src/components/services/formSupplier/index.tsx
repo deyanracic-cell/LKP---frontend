@@ -752,88 +752,117 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                   const isGroupRequired = employee?.required
 
                                   return (
-                                      <ProFormGroup size={'small'}>
-                                          <ProFormText name={'code'} hidden />
-                                          <ProFormText
-                                              label="Роль"
-                                              colProps={{ md: 3 }}
-                                              name={'post'}
-                                              readonly
-                                          />
-                                          <ProFormText
-                                              label="Должность"
-                                              colProps={{ flex: 'auto' }}
-                                              name={'job'}
-                                              rules={[
-                                                  {
-                                                      required: isGroupRequired,
-                                                      message:
-                                                          'Поле обязательно для заполнения',
-                                                  },
-                                              ]}
-                                              placeholder={`${
-                                                  isGroupRequired
-                                                      ? 'обязательно для заполнения'
-                                                      : 'не обязательно для заполнения'
-                                              }`}
-                                          />
-                                          <ProFormText
-                                              label="ФИО"
-                                              colProps={{ flex: 'auto' }}
-                                              name={'fio'}
-                                              rules={[
-                                                  {
-                                                      required: isGroupRequired,
-                                                      message:
-                                                          'Поле обязательно для заполнения',
-                                                  },
-                                              ]}
-                                              placeholder={`${
-                                                  isGroupRequired
-                                                      ? 'обязательно для заполнения'
-                                                      : 'не обязательно для заполнения'
-                                              }`}
-                                          />
-                                          <ProFormText
-                                              label="Телефон"
-                                              colProps={{ flex: 'auto' }}
-                                              name={'phone'}
-                                              rules={[
-                                                  {
-                                                      required: isGroupRequired,
-                                                      message:
-                                                          'Поле обязательно для заполнения',
-                                                  },
-                                              ]}
-                                              placeholder={`${
-                                                  isGroupRequired
-                                                      ? 'обязательно для заполнения'
-                                                      : 'не обязательно для заполнения'
-                                              }`}
-                                          />
-                                          <ProFormText
-                                              label="Эл.адрес"
-                                              colProps={{ flex: 'auto' }}
-                                              name={'email'}
-                                              rules={[
-                                                  {
-                                                      required: isGroupRequired,
-                                                      message:
-                                                          'Поле обязательно для заполнения',
-                                                  },
-                                                  {
-                                                      type: 'email',
-                                                      message:
-                                                          'Пожалуйста, введите корректный E-mail!',
-                                                  },
-                                              ]}
-                                              placeholder={`${
-                                                  isGroupRequired
-                                                      ? 'обязательно для заполнения'
-                                                      : 'не обязательно для заполнения'
-                                              }`}
-                                          />
-                                      </ProFormGroup>
+                                      <div>
+                                          <ProFormGroup size={'small'}>
+                                              <ProFormText
+                                                  name={'code'}
+                                                  hidden
+                                              />
+
+                                              <ProFormText
+                                                  label="Роль"
+                                                  colProps={{ md: 3 }}
+                                                  name={'post'}
+                                                  style={{ margin: '0px' }}
+                                                  readonly
+                                              >
+                                                  <Typography.Text
+                                                      style={{
+                                                          verticalAlign:
+                                                              'center',
+                                                      }}
+                                                  >
+                                                      {employee?.value}
+                                                      <span
+                                                          style={{
+                                                              color: 'red',
+                                                          }}
+                                                      >{`${
+                                                          isGroupRequired
+                                                              ? '*'
+                                                              : ''
+                                                      }`}</span>
+                                                  </Typography.Text>
+                                              </ProFormText>
+                                              <ProFormText
+                                                  label="Должность"
+                                                  colProps={{ flex: 'auto' }}
+                                                  name={'job'}
+                                                  rules={[
+                                                      {
+                                                          required:
+                                                              isGroupRequired,
+                                                          message:
+                                                              'Поле обязательно для заполнения',
+                                                      },
+                                                  ]}
+                                                  placeholder={`${
+                                                      isGroupRequired
+                                                          ? 'обязательно для заполнения'
+                                                          : 'не обязательно для заполнения'
+                                                  }`}
+                                              />
+                                              <ProFormText
+                                                  label="ФИО"
+                                                  colProps={{ flex: 'auto' }}
+                                                  name={'fio'}
+                                                  rules={[
+                                                      {
+                                                          required:
+                                                              isGroupRequired,
+                                                          message:
+                                                              'Поле обязательно для заполнения',
+                                                      },
+                                                  ]}
+                                                  placeholder={`${
+                                                      isGroupRequired
+                                                          ? 'обязательно для заполнения'
+                                                          : 'не обязательно для заполнения'
+                                                  }`}
+                                              />
+                                              <ProFormText
+                                                  label="Телефон"
+                                                  colProps={{ flex: 'auto' }}
+                                                  name={'phone'}
+                                                  rules={[
+                                                      {
+                                                          required:
+                                                              isGroupRequired,
+                                                          message:
+                                                              'Поле обязательно для заполнения',
+                                                      },
+                                                  ]}
+                                                  placeholder={`${
+                                                      isGroupRequired
+                                                          ? 'обязательно для заполнения'
+                                                          : 'не обязательно для заполнения'
+                                                  }`}
+                                              />
+                                              <ProFormText
+                                                  label="Эл.адрес"
+                                                  colProps={{ flex: 'auto' }}
+                                                  name={'email'}
+                                                  rules={[
+                                                      {
+                                                          required:
+                                                              isGroupRequired,
+                                                          message:
+                                                              'Поле обязательно для заполнения',
+                                                      },
+                                                      {
+                                                          type: 'email',
+                                                          message:
+                                                              'Пожалуйста, введите корректный E-mail!',
+                                                      },
+                                                  ]}
+                                                  placeholder={`${
+                                                      isGroupRequired
+                                                          ? 'обязательно для заполнения'
+                                                          : 'не обязательно для заполнения'
+                                                  }`}
+                                              />
+                                          </ProFormGroup>
+                                      </div>
                                   )
                               }}
                           </ProFormList>
