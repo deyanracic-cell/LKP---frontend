@@ -506,7 +506,12 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                       }
                                   )
                               }}
-                              onSearch={(text) => infoByNamePerformFetch(text)}
+                            //   onSearch={(text) => infoByNamePerformFetch(text)}
+                              onSearch={(text) => {
+                                if(text.length > 0) {
+                                    infoByNamePerformFetch(text)
+                                }
+                              }}
                           />
                       </ProFormItem>
                       <ProFormText
