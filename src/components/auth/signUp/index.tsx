@@ -76,8 +76,12 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
 
   useEffect(() => {
     if(selectedType){
-      const filtered = selectedType === 'outsourcing' ? services?.filter((s) => s.value === 'outsourcing') : services?.filter((s) => s.value !== 'outsourcing')
-      setFilteredServices(filtered || [])
+        const filtered =
+            selectedType === 'outsourcing'
+                ? services?.filter((s) => s.value === 'outsourcing')
+                : services?.filter((s) => s.value !== 'outsourcing')
+        setFilteredServices(filtered || [])
+        props.formMapRef.current[2]?.current.setFieldsValue({services: []}) // сбрасываем форму после смены типа компании
     }
   },[selectedType])
 
@@ -143,6 +147,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                           label="ИНН"
                           name={'inn'}
                           // width="md"
+                        //   validateTrigger="onBlur"
                           rules={[
                               {
                                   required: true,
