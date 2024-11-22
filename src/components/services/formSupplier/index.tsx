@@ -378,6 +378,43 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
     };
   };
 
+const handleWaresFoodChange = (index: number) => {
+    //сбрасываем значения при изменении
+    props.formMapRef.current[0]?.current?.setFieldsValue({
+        waresGroups: [
+            ...props.formMapRef.current[0]?.current
+                ?.getFieldValue('waresGroups')
+                .map((row: any, i: number) =>
+                    i === index
+                        ? {
+                              ...row,
+                              groupType: undefined,
+                              segmentType: undefined,
+                          }
+                        : row
+                ),
+        ],
+    })
+}
+
+const handleWaresGroupChange = (index: number) => {
+    //сбрасываем значения при изменении
+    props.formMapRef.current[0]?.current?.setFieldsValue({
+        waresGroups: [
+            ...props.formMapRef.current[0]?.current
+                ?.getFieldValue('waresGroups')
+                .map((row: any, i: number) =>
+                    i === index
+                        ? {
+                              ...row,
+                              segmentType: undefined,
+                          }
+                        : row
+                ),
+        ],
+    })
+}
+
   return (
       <div className="form-supplier-content">
           <PageHeader
@@ -506,11 +543,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                       }
                                   )
                               }}
-                            //   onSearch={(text) => infoByNamePerformFetch(text)}
+                              //   onSearch={(text) => infoByNamePerformFetch(text)}
                               onSearch={(text) => {
-                                if(text.length > 0) {
-                                    infoByNamePerformFetch(text)
-                                }
+                                  if (text.length > 0) {
+                                      infoByNamePerformFetch(text)
+                                  }
                               }}
                           />
                       </ProFormItem>
@@ -1080,6 +1117,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                           options={
                                               waresGroupsResponse?.waresType
                                           }
+                                          onChange={() =>
+                                              handleWaresFoodChange(
+                                                  index
+                                              )
+                                          }
                                       />
                                       <ProFormDependency name={['waresFood']}>
                                           {(depValues) => (
@@ -1102,6 +1144,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                       'groupTypeId',
                                                       'groupTypeName'
                                                   )}
+                                                  onChange={() =>
+                                                      handleWaresGroupChange(
+                                                          index
+                                                      )
+                                                  }
                                               />
                                           )}
                                       </ProFormDependency>
