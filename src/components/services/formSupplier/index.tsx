@@ -378,6 +378,43 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
     };
   };
 
+const handleWaresFoodChange = (index: number) => {
+    //сбрасываем значения при изменении
+    props.formMapRef.current[0]?.current?.setFieldsValue({
+        waresGroups: [
+            ...props.formMapRef.current[0]?.current
+                ?.getFieldValue('waresGroups')
+                .map((row: any, i: number) =>
+                    i === index
+                        ? {
+                              ...row,
+                              groupType: undefined,
+                              segmentType: undefined,
+                          }
+                        : row
+                ),
+        ],
+    })
+}
+
+const handleWaresGroupChange = (index: number) => {
+    //сбрасываем значения при изменении
+    props.formMapRef.current[0]?.current?.setFieldsValue({
+        waresGroups: [
+            ...props.formMapRef.current[0]?.current
+                ?.getFieldValue('waresGroups')
+                .map((row: any, i: number) =>
+                    i === index
+                        ? {
+                              ...row,
+                              segmentType: undefined,
+                          }
+                        : row
+                ),
+        ],
+    })
+}
+
   return (
       <div className="form-supplier-content">
           <PageHeader
@@ -506,7 +543,12 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                       }
                                   )
                               }}
-                              onSearch={(text) => infoByNamePerformFetch(text)}
+                              //   onSearch={(text) => infoByNamePerformFetch(text)}
+                              onSearch={(text) => {
+                                  if (text.length > 0) {
+                                      infoByNamePerformFetch(text)
+                                  }
+                              }}
                           />
                       </ProFormItem>
                       <ProFormText
@@ -752,88 +794,117 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                   const isGroupRequired = employee?.required
 
                                   return (
-                                      <ProFormGroup size={'small'}>
-                                          <ProFormText name={'code'} hidden />
-                                          <ProFormText
-                                              label="Роль"
-                                              colProps={{ md: 3 }}
-                                              name={'post'}
-                                              readonly
-                                          />
-                                          <ProFormText
-                                              label="Должность"
-                                              colProps={{ flex: 'auto' }}
-                                              name={'job'}
-                                              rules={[
-                                                  {
-                                                      required: isGroupRequired,
-                                                      message:
-                                                          'Поле обязательно для заполнения',
-                                                  },
-                                              ]}
-                                              placeholder={`${
-                                                  isGroupRequired
-                                                      ? 'обязательно для заполнения'
-                                                      : 'не обязательно для заполнения'
-                                              }`}
-                                          />
-                                          <ProFormText
-                                              label="ФИО"
-                                              colProps={{ flex: 'auto' }}
-                                              name={'fio'}
-                                              rules={[
-                                                  {
-                                                      required: isGroupRequired,
-                                                      message:
-                                                          'Поле обязательно для заполнения',
-                                                  },
-                                              ]}
-                                              placeholder={`${
-                                                  isGroupRequired
-                                                      ? 'обязательно для заполнения'
-                                                      : 'не обязательно для заполнения'
-                                              }`}
-                                          />
-                                          <ProFormText
-                                              label="Телефон"
-                                              colProps={{ flex: 'auto' }}
-                                              name={'phone'}
-                                              rules={[
-                                                  {
-                                                      required: isGroupRequired,
-                                                      message:
-                                                          'Поле обязательно для заполнения',
-                                                  },
-                                              ]}
-                                              placeholder={`${
-                                                  isGroupRequired
-                                                      ? 'обязательно для заполнения'
-                                                      : 'не обязательно для заполнения'
-                                              }`}
-                                          />
-                                          <ProFormText
-                                              label="Эл.адрес"
-                                              colProps={{ flex: 'auto' }}
-                                              name={'email'}
-                                              rules={[
-                                                  {
-                                                      required: isGroupRequired,
-                                                      message:
-                                                          'Поле обязательно для заполнения',
-                                                  },
-                                                  {
-                                                      type: 'email',
-                                                      message:
-                                                          'Пожалуйста, введите корректный E-mail!',
-                                                  },
-                                              ]}
-                                              placeholder={`${
-                                                  isGroupRequired
-                                                      ? 'обязательно для заполнения'
-                                                      : 'не обязательно для заполнения'
-                                              }`}
-                                          />
-                                      </ProFormGroup>
+                                      <div>
+                                          <ProFormGroup size={'small'}>
+                                              <ProFormText
+                                                  name={'code'}
+                                                  hidden
+                                              />
+
+                                              <ProFormText
+                                                  label="Роль"
+                                                  colProps={{ md: 3 }}
+                                                  name={'post'}
+                                                  style={{ margin: '0px' }}
+                                                  readonly
+                                              >
+                                                  <Typography.Text
+                                                      style={{
+                                                          verticalAlign:
+                                                              'center',
+                                                      }}
+                                                  >
+                                                      {employee?.value}
+                                                      <span
+                                                          style={{
+                                                              color: 'red',
+                                                          }}
+                                                      >{`${
+                                                          isGroupRequired
+                                                              ? '*'
+                                                              : ''
+                                                      }`}</span>
+                                                  </Typography.Text>
+                                              </ProFormText>
+                                              <ProFormText
+                                                  label="Должность"
+                                                  colProps={{ flex: 'auto' }}
+                                                  name={'job'}
+                                                  rules={[
+                                                      {
+                                                          required:
+                                                              isGroupRequired,
+                                                          message:
+                                                              'Поле обязательно для заполнения',
+                                                      },
+                                                  ]}
+                                                  placeholder={`${
+                                                      isGroupRequired
+                                                          ? 'обязательно для заполнения'
+                                                          : 'не обязательно для заполнения'
+                                                  }`}
+                                              />
+                                              <ProFormText
+                                                  label="ФИО"
+                                                  colProps={{ flex: 'auto' }}
+                                                  name={'fio'}
+                                                  rules={[
+                                                      {
+                                                          required:
+                                                              isGroupRequired,
+                                                          message:
+                                                              'Поле обязательно для заполнения',
+                                                      },
+                                                  ]}
+                                                  placeholder={`${
+                                                      isGroupRequired
+                                                          ? 'обязательно для заполнения'
+                                                          : 'не обязательно для заполнения'
+                                                  }`}
+                                              />
+                                              <ProFormText
+                                                  label="Телефон"
+                                                  colProps={{ flex: 'auto' }}
+                                                  name={'phone'}
+                                                  rules={[
+                                                      {
+                                                          required:
+                                                              isGroupRequired,
+                                                          message:
+                                                              'Поле обязательно для заполнения',
+                                                      },
+                                                  ]}
+                                                  placeholder={`${
+                                                      isGroupRequired
+                                                          ? 'обязательно для заполнения'
+                                                          : 'не обязательно для заполнения'
+                                                  }`}
+                                              />
+                                              <ProFormText
+                                                  label="Эл.адрес"
+                                                  colProps={{ flex: 'auto' }}
+                                                  name={'email'}
+                                                  rules={[
+                                                      {
+                                                          required:
+                                                              isGroupRequired,
+                                                          message:
+                                                              'Поле обязательно для заполнения',
+                                                      },
+                                                      {
+                                                          type: 'email',
+                                                          message:
+                                                              'Пожалуйста, введите корректный E-mail!',
+                                                      },
+                                                  ]}
+                                                  placeholder={`${
+                                                      isGroupRequired
+                                                          ? 'обязательно для заполнения'
+                                                          : 'не обязательно для заполнения'
+                                                  }`}
+                                              />
+                                          </ProFormGroup>
+                                      </div>
                                   )
                               }}
                           </ProFormList>
@@ -1046,6 +1117,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                           options={
                                               waresGroupsResponse?.waresType
                                           }
+                                          onChange={() =>
+                                              handleWaresFoodChange(
+                                                  index
+                                              )
+                                          }
                                       />
                                       <ProFormDependency name={['waresFood']}>
                                           {(depValues) => (
@@ -1068,6 +1144,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                       'groupTypeId',
                                                       'groupTypeName'
                                                   )}
+                                                  onChange={() =>
+                                                      handleWaresGroupChange(
+                                                          index
+                                                      )
+                                                  }
                                               />
                                           )}
                                       </ProFormDependency>
