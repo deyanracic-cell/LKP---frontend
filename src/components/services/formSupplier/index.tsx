@@ -28,13 +28,14 @@ import {
   StepsForm,
 } from "@ant-design/pro-components";
 import { DateFormat, FromSupplierComponentProps } from "types";
-import React, { Key } from "react";
+import React, { Key, useCallback } from "react";
 import { formSupplierApi } from "api/formSupplier/api";
 import { commonApi } from "api/common/api";
 import { getWaresGroupUniqueData } from "api/common/util";
 import { Button } from "antd/lib";
 import { ValidateStatus } from "antd/lib/form/FormItem";
 import { IValueLabelTypical } from "api/formSupplier/types";
+import { debounce } from "lodash";
 
 const { Text, Link } = Typography;
 
@@ -415,6 +416,14 @@ const handleWaresGroupChange = (index: number) => {
     })
 }
 
+const debouncedFetch = useCallback(
+    debounce((text) => {
+        infoByNamePerformFetch(text)
+    }, 1000),
+    [] 
+)
+
+
   return (
       <div className="form-supplier-content">
           <PageHeader
@@ -545,8 +554,8 @@ const handleWaresGroupChange = (index: number) => {
                               }}
                               //   onSearch={(text) => infoByNamePerformFetch(text)}
                               onSearch={(text) => {
-                                  if (text.length > 0) {
-                                      infoByNamePerformFetch(text)
+                                  if (text.length > 1) {
+                                    debouncedFetch(text)
                                   }
                               }}
                           />
