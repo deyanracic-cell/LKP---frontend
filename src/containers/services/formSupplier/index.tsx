@@ -8,6 +8,7 @@ import { formSupplierApi } from "api/formSupplier/api";
 import { DateFormat } from "types";
 import { UploadFile } from "antd/lib";
 import {
+  IContactOfProviderTable,
   IFilePostData,
   ISaveFormPostFirstStep,
   ISaveFormPostFourthStep,
@@ -116,6 +117,20 @@ export const FormSupplierContainer: React.FC = () => {
               nds: formData.firstStep.nds ? 1 : 0,
               personalAgree: formData.firstStep.personalAgree ? 1 : 0,
               stm: formData.firstStep.stm ? 1 : 0,
+          },
+          secondStep: {
+              ...formData.secondStep,
+              signingStandardForm: formData.secondStep.signingStandardForm
+                  ? 1
+                  : 0,
+              contactOfProviderTable: formData.secondStep.contactOfProviderTable.map((contactOfProvider:IContactOfProviderTable) => {
+                return {
+                  ...contactOfProvider,
+                  timeRange: contactOfProvider.timeRange.map((time: string) =>
+                      dayjs(time).format('HH:mm')
+                  )
+                }
+              })
           },
       }
   }
@@ -360,7 +375,7 @@ export const FormSupplierContainer: React.FC = () => {
           "2",
           formMapRef.current.length - 1
         );
-        console.log('data', data)
+        // console.log('data', data)
         const response = await formSavePerformFetch(data).unwrap();
         if (response.data.formId) {
           setFormId("");

@@ -309,7 +309,7 @@ interface ISchemeTable {
   days: string;
 }
 
-interface IContactOfProviderTable {
+export interface IContactOfProviderTable {
   producer: string;
   segment: string;
   city: string;

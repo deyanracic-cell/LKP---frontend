@@ -73,6 +73,11 @@ export default function SignUpContainer() {
         name: infoByInn.data.shortName,
         address: infoByInn.data.address,
       });
+    } else if (infoByInn?.data === null && formMapRef?.current[0]?.current) {
+        formMapRef.current[0].current.setFieldsValue({
+            name: '',
+            address: '',
+        })
     }
   }, [infoByInn]);
 
