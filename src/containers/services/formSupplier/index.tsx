@@ -104,6 +104,22 @@ export const FormSupplierContainer: React.FC = () => {
     );
   }, []);
 
+  const normizeFormValues = (formData: any) => {
+      return {
+          ...formData,
+          firstStep: {
+              ...formData.firstStep,
+              edi: formData.firstStep.edi ? 1 : 0,
+              edo: formData.firstStep.edo ? 1 : 0,
+              alcoIs: formData.firstStep.alcoIs ? 1 : 0,
+              barcodePossibility: formData.firstStep.barcodePossibility ? 1 : 0,
+              nds: formData.firstStep.nds ? 1 : 0,
+              personalAgree: formData.firstStep.personalAgree ? 1 : 0,
+              stm: formData.firstStep.stm ? 1 : 0,
+          },
+      }
+  }
+
   useEffect(() => {
     setFormId("");
     setFileUploadList([]);
@@ -128,6 +144,11 @@ export const FormSupplierContainer: React.FC = () => {
           setFormValues(formData);
         }
       } else if (formData) {
+        // console.log(
+        //     'normizeFormValues(formData)',
+        //     normizeFormValues(formData)
+        // )
+        
         modal.confirm({
           title: "Продолжить редактирование ранее созданной анкеты?",
           centered: true,
@@ -135,7 +156,8 @@ export const FormSupplierContainer: React.FC = () => {
           okText: "Подтвердить",
           cancelText: "Начать заново",
           onOk() {
-            setFormValues(formData);
+            setFormValues(normizeFormValues(formData))
+            // setFormValues(formData);
           },
         });
       }
@@ -287,6 +309,7 @@ export const FormSupplierContainer: React.FC = () => {
       setLoading(true);
       try {
         const response = await formSaveStepPerformFetch(data).unwrap();
+        // console.log('response', response)
         if (response.data.formId) {
           setFormId(response.data.formId);
           if (needSuccessMess) {
