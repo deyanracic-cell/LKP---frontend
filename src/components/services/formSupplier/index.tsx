@@ -4,7 +4,6 @@ import {
   Space,
   Spin,
   Typography,
-  message,
 } from "antd";
 import "./styles.css";
 import type { UploadRequestOption } from "rc-upload/lib/interface";
@@ -171,21 +170,21 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
     }
   };
 
-  const validatorEmployee = (
-    getFieldValue: (name: any) => any,
-    index: number,
-    value: any
-  ) => {
-    const code = getFieldValue(["employees", index, "code"]);
-    const required = contactListResponse?.data.find(
-      (u) => u.id === code
-    )?.required;
-    if (!value && required) {
-      return Promise.reject();
-      // return Promise.reject(new Error("Поле обязательно для заполнения"))
-    }
-    return Promise.resolve();
-  };
+//   const validatorEmployee = (
+//     getFieldValue: (name: any) => any,
+//     index: number,
+//     value: any
+//   ) => {
+//     const code = getFieldValue(["employees", index, "code"]);
+//     const required = contactListResponse?.data.find(
+//       (u) => u.id === code
+//     )?.required;
+//     if (!value && required) {
+//       return Promise.reject();
+//       // return Promise.reject(new Error("Поле обязательно для заполнения"))
+//     }
+//     return Promise.resolve();
+//   };
 
   const YesNoValuesTypical = (typicalConditionYes: boolean) => [
     {
@@ -514,7 +513,15 @@ const debouncedFetch = useCallback(
                           waresGroups: [{}],
                       }}
                       onFinish={async (values) => {
-                          return await props.submitStepRegistration(0, false)
+                        //   console.log('onFinish step1')
+                        //   return await props.submitStepRegistration(0, false)
+                        const success =  await props.submitStepRegistration(
+                            0,
+                            false
+                        )
+
+                        //   console.log('success', success)
+                          return success
                       }}
                       // size="small"
                   >
@@ -555,7 +562,7 @@ const debouncedFetch = useCallback(
                               //   onSearch={(text) => infoByNamePerformFetch(text)}
                               onSearch={(text) => {
                                   if (text.length > 1) {
-                                    debouncedFetch(text)
+                                      debouncedFetch(text)
                                   }
                               }}
                           />
@@ -1127,9 +1134,7 @@ const debouncedFetch = useCallback(
                                               waresGroupsResponse?.waresType
                                           }
                                           onChange={() =>
-                                              handleWaresFoodChange(
-                                                  index
-                                              )
+                                              handleWaresFoodChange(index)
                                           }
                                       />
                                       <ProFormDependency name={['waresFood']}>
@@ -1251,7 +1256,6 @@ const debouncedFetch = useCallback(
                               )}
                           </ProFormList>
                       </ProCard>
-
                       <ProFormDependency name={['waresGroups']}>
                           {({ waresGroups }) => {
                               let mercury
