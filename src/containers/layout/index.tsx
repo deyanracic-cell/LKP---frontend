@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useCallback } from "react";
 import MainRouter from "routers/main";
 import { HeaderApp } from "components/LayoutApp/HeaderApp";
 import { selectUserState, selectMenuFoldState } from "selectors/layout";
@@ -26,6 +26,10 @@ import {
   MENU_LAYOUT_COLOR,
 } from 'const/constants'
 import { ModalUserNoUuid } from "components/main/modalUserNoUuid";
+import { useAppDispatch } from "redux/store";
+import { authActions } from 'redux/actions'
+
+import { useNavigate } from "react-router-dom";
 dayjs.extend(isSameOrAfter);
 dayjs.extend(isBetween);
 dayjs.extend(isoWeek);
@@ -35,64 +39,72 @@ const { Content } = Layout;
 // dayjs.locale('ru')
 
 const LayoutContainer: React.FC = () => {
+  const dispatch = useAppDispatch()
+  const navigate = useNavigate()
   const userState = useSelector(selectUserState, shallowEqual);
   const menuFoldState = useSelector(selectMenuFoldState, shallowEqual);
 
+  const logoutCallback = useCallback(() => {
+      dispatch(authActions.logout({ navigate: navigate }))
+  }, [dispatch, navigate])
   return (
-    <ConfigProvider
-            locale={locale}
-            theme={{
-                components: {
-                    Layout: {
+      <ConfigProvider
+          locale={locale}
+          theme={{
+              components: {
+                  Layout: {
                       headerBg: HEADER_LAYOUT_COLOR,
                       siderBg: LAYOUT_COLOR,
                       bodyBg: LAYOUT_COLOR,
-          
-                    },
-                    Menu: {
-                        colorBgContainer: LAYOUT_COLOR,
-                        itemSelectedBg: LAYOUT_COLOR,
-                    },
-                    Table: {
-                        headerBg: TABLE_HEADER_COLOR,
-                        rowHoverBg: TABLE_ROW_HOWER_COLOR,
-                    },
-                },
-            }}
-        >
-      <Layout>
-        <MenuContainer />
-        <Layout>
-          <HeaderApp
-            name={userState.currentSupplier?.value}
-            menuFold={menuFoldState}
-          />
-          <Content className="site-layout-content">
-            <div className="a-content">
-              {userState && userState.currentSupplier && userState.needChkLegitimacy === true ? (
-                <div>
-                  <ModalLegitimacy />
-                </div>
-              ) : (
-                ""
-              )}
-              {userState && !userState.uuid && !userState.currentSupplier ? (
-                <div>
-                  <ModalUserNoUuid />
-                </div>
-              ) : (
-                ""
-              )}
-              <div>
-                <MainRouter />
-              </div>
-            </div>
-          </Content>
-          <FooterApp />
-        </Layout>
-      </Layout>
-    </ConfigProvider>
-  );
+                  },
+                  Menu: {
+                      colorBgContainer: LAYOUT_COLOR,
+                      itemSelectedBg: LAYOUT_COLOR,
+                  },
+                  Table: {
+                      headerBg: TABLE_HEADER_COLOR,
+                      rowHoverBg: TABLE_ROW_HOWER_COLOR,
+                  },
+              },
+          }}
+      >
+          <Layout>
+              <MenuContainer />
+              <Layout>
+                  <HeaderApp
+                      name={userState.currentSupplier?.value}
+                      menuFold={menuFoldState}
+                  />
+                  <Content className="site-layout-content">
+                      <div className="a-content">
+                          {userState &&
+                          userState.currentSupplier &&
+                          userState.needChkLegitimacy === true ? (
+                              <div>
+                                  <ModalLegitimacy />
+                              </div>
+                          ) : (
+                              ''
+                          )}
+                          {userState &&
+                          !userState.uuid &&
+                          !userState.currentSupplier ? (
+                              <div>
+                                  <ModalUserNoUuid logout={logoutCallback} />
+                              </div>
+                          ) : (
+                              ''
+                          )}
+                          <div>
+                              <MainRouter />
+                          </div>
+                      </div>
+                  </Content>
+                  <FooterApp />
+              </Layout>
+          </Layout>
+      </ConfigProvider>
+  )
 };
 
 export default LayoutContainer;
