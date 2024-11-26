@@ -147,7 +147,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                           label="ИНН"
                           name={'inn'}
                           // width="md"
-                        //   validateTrigger="onBlur"
+                          //   validateTrigger="onBlur"
                           rules={[
                               {
                                   required: true,
@@ -259,8 +259,103 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                               type="hidden"
                           ></Input.Password>
                       </Form.Item>
-
                       <ProForm.Group key="password">
+                          <ProFormText.Password
+                              name="password"
+                              label="Пароль"
+                              width={'md'}
+                              fieldProps={{
+                                  autoComplete: 'off/new-password',
+                              }}
+                              hasFeedback
+                              rules={[
+                                  {
+                                      required: true,
+                                      validator: (_, value: string) => {
+                                          if (!value) {
+                                              return Promise.reject(
+                                                  new Error('Введите пароль')
+                                              )
+                                          } else if (!/[A-Z]/.test(value)) {
+                                              return Promise.reject(
+                                                  new Error(
+                                                      'Пароль должен содержать хотя бы одну заглавную букву'
+                                                  )
+                                              )
+                                          } else if (!/[a-z]/.test(value)) {
+                                              return Promise.reject(
+                                                  new Error(
+                                                      'Пароль должен содержать хотя бы одну строчную букву'
+                                                  )
+                                              )
+                                          } else if (!/[0-9]/.test(value)) {
+                                              return Promise.reject(
+                                                  new Error(
+                                                      'Пароль должен содержать хотя бы одну цифру'
+                                                  )
+                                              )
+                                          } else if (
+                                              !/[!@#$%^&*]/.test(value)
+                                          ) {
+                                              return Promise.reject(
+                                                  new Error(
+                                                      'Пароль должен содержать хотя бы один специальный символ'
+                                                  )
+                                              )
+                                          } else if (/\s/.test(value)) {
+                                              return Promise.reject(
+                                                  new Error(
+                                                      'Пароль не должен содержать пробелы'
+                                                  )
+                                              )
+                                          } else if (value.length < 8) {
+                                              return Promise.reject(
+                                                  new Error(
+                                                      'Пароль должен быть не менее 8 символов'
+                                                  )
+                                              )
+                                          }
+                                          return Promise.resolve()
+                                      },
+                                  },
+                              ]}
+                          />
+                          <ProFormDependency name={['password']}>
+                              {({ password }) => (
+                                  <ProFormText.Password
+                                      name="confirmPassword"
+                                      fieldProps={{
+                                          autoComplete: 'off/new-password',
+                                      }}
+                                      width={'md'}
+                                      hasFeedback
+                                      label="Подтверждение пароля"
+                                      rules={[
+                                          {
+                                              required: true,
+                                              message: 'Подтвердите пароль',
+                                          },
+                                          {
+                                              validator: (_, value: string) => {
+                                                  if (
+                                                      !value ||
+                                                      password === value
+                                                  ) {
+                                                      return Promise.resolve()
+                                                  }
+                                                  return Promise.reject(
+                                                      new Error(
+                                                          'Пароли не совпадают'
+                                                      )
+                                                  )
+                                              },
+                                          },
+                                      ]}
+                                  />
+                              )}
+                          </ProFormDependency>
+                      </ProForm.Group>
+                      {/* <ProForm.Group key="password">
                           <ProFormText.Password
                               name="password"
                               label="Пароль"
@@ -324,7 +419,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                   )
                               }}
                           </ProFormDependency>
-                      </ProForm.Group>
+                      </ProForm.Group> */}
                   </StepsForm.StepForm>
                   <StepsForm.StepForm name="step3" title={'Дополнительно'}>
                       <ProForm.Item
