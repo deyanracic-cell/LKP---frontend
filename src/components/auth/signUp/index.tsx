@@ -231,9 +231,49 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                           <ProFormText label="Отчество" name={'surname'} />
                       </ProForm.Group>
                       <ProFormText
-                          label="Телефон (работа)"
+                        //   label="Телефон (работа)"
+                          label="Номер телефона"
                           name={'phone'}
-                          rules={[{ required: true }]}
+                          rules={[
+                            { 
+                                required: true,
+                                message: 'Введите номер телефона'
+                            },
+                            {
+                                pattern: /^\d{10}/,
+                                message: 'Номер телефон должен состоять из 10 цифр (без +7)'
+                            },
+                            {
+                                validator: (_, value: string) => {
+                                    const numericValue = value.replace(/\D/g, '')
+                                    if(numericValue.length > 10) {
+                                        return Promise.reject(new Error('Номер телефон должен состоять из 10 цифр (без +7)'))
+                                    }
+                                    return Promise.resolve()
+                                },
+                            }
+                            ]}
+                            fieldProps={{
+                                maxLength: 12,
+                                // formatter: (value: string) => {
+                                //    const numericValue = value.replace(/\D/g, '').slice(1)
+                                //     return numericValue ? `+7 ${numericValue}` : '+7'
+                                // },
+                                onChange: (e: any) => {
+                                    const numericValue = e.target.value.replace(/\D/g, '')
+                                    e.target.value = `+7 ${numericValue.slice(0, 10)}`
+                                    
+                                },
+                                onBlur: (e: any) => {
+                                    const numericValue = e.target.value.replace(/\D/g, '').slice(1)
+                                    if(numericValue.length < 10) {
+                                        e.target.value = `+7 `
+                                    }
+                                }
+                            }}
+                            normalize={(value: string) => {
+                                return value ? value.replace('+7 ', '') : ''
+                            }}
                       />
                       <ProFormText
                           label="Email"
