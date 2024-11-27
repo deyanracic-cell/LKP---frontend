@@ -48,7 +48,7 @@ const LayoutContainer: React.FC = () => {
   useEffect(() => {
     if (userState){
         setIsActiveModalUserNoUuid(
-            !userState.uuid && !userState.currentSupplier
+            !userState.uuid && !userState.currentSupplier && !userState.questionnaireRequired
         )
     } 
   }, [userState.uuid, userState.currentSupplier])
@@ -97,7 +97,8 @@ const LayoutContainer: React.FC = () => {
                           )}
                           {userState &&
                           !userState.uuid &&
-                          !userState.currentSupplier ? (
+                          !userState.currentSupplier &&
+                          !userState.questionnaireRequired ? (
                               <div>
                                   <ModalUserNoUuid
                                       isActiveModalUserNoUuid={

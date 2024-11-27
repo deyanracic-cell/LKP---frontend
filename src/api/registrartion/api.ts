@@ -1,7 +1,7 @@
 import { apiSlice } from "api/apiSlice";
 import { IPartnerInfoByInnResponse, IRegisterPartnerRequest, IWaresGroupsRegistrationResponse } from "./types";
 import { IValueLabel } from "types";
-import { ICommonResponse } from "api/types";
+import { ICommonResponse, IRegisterPartnerResponse } from "api/types";
 import { getServiceData, getTreeData } from "./util";
 import { IWaresGroupsComm } from "api/common/types";
 
@@ -29,7 +29,8 @@ export const registrationApi = apiSlice.injectEndpoints({
       query: (inn) => `/registration/info/inn/${inn}`,
     }),
     registerPartner: builder.mutation<
-      ICommonResponse,
+      // ICommonResponse,
+      IRegisterPartnerResponse,
       IRegisterPartnerRequest
     >({
       query: (params) => {

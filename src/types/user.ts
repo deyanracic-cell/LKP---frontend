@@ -25,8 +25,10 @@ export interface IUser {
     phone: string | null
     smsWasSend: boolean | null
     unauth: IUnAuthUser
-    objLegitimacy: [] 
-    needChkLegitimacy: boolean 
+    objLegitimacy: []
+    needChkLegitimacy: boolean
+    questionnaireRequired: boolean
+    questionnaireSent: boolean
 }
 
 export type SetUserCurrentSupplierActionType = {

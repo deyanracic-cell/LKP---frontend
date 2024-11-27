@@ -25,3 +25,15 @@ export interface IAttachmentsData {
 export interface IAttachmentsResponse extends ICommonResponse {
   data: IAttachmentsData[];
 }
+export interface IRegisterPartnerResponse extends ICommonResponse {
+    data: {
+        error: boolean
+        questionnaire: boolean
+        messages: string[]
+    }
+    tokens: {
+        accessToken: string
+        refreshToken: string
+        expiresIn: number
+    }
+}

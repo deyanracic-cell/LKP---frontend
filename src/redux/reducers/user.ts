@@ -26,6 +26,8 @@ const initialState: IUser = {
   },
   objLegitimacy: [],
   needChkLegitimacy: false as boolean,
+  questionnaireRequired: false as boolean,
+  questionnaireSent: false as boolean,
 };
 
 export interface IMainRouterProps {
