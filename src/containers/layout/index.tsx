@@ -1,4 +1,4 @@
-import React, { useCallback } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import MainRouter from "routers/main";
 import { HeaderApp } from "components/LayoutApp/HeaderApp";
 import { selectUserState, selectMenuFoldState } from "selectors/layout";
@@ -43,6 +43,15 @@ const LayoutContainer: React.FC = () => {
   const navigate = useNavigate()
   const userState = useSelector(selectUserState, shallowEqual);
   const menuFoldState = useSelector(selectMenuFoldState, shallowEqual);
+  const [isActiveModalUserNoUuid, setIsActiveModalUserNoUuid] = useState<boolean>(false)
+
+  useEffect(() => {
+    if (userState){
+        setIsActiveModalUserNoUuid(
+            !userState.uuid && !userState.currentSupplier
+        )
+    } 
+  }, [userState.uuid, userState.currentSupplier])
 
   const logoutCallback = useCallback(() => {
       dispatch(authActions.logout({ navigate: navigate }))
@@ -90,7 +99,15 @@ const LayoutContainer: React.FC = () => {
                           !userState.uuid &&
                           !userState.currentSupplier ? (
                               <div>
-                                  <ModalUserNoUuid logout={logoutCallback} />
+                                  <ModalUserNoUuid
+                                      isActiveModalUserNoUuid={
+                                          isActiveModalUserNoUuid
+                                      }
+                                      setIsActiveModalUserNoUuid={
+                                          setIsActiveModalUserNoUuid
+                                      }
+                                      logout={logoutCallback}
+                                  />
                               </div>
                           ) : (
                               ''
