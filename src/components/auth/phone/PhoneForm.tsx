@@ -73,7 +73,7 @@ export const PhoneForm: React.FC<PhoneFormProps> = (props) => {
                 //     {(inputProps: any) => <Input  value={props.user.unauth.phone} {...inputProps} disabled prefix={<PhoneOutlined className="site-form-item-icon" />} placeholder="Телефон"/>}
                 // </InputMask>
                 <Row>
-                    Введите код, который мы направили вам на телефон +
+                    Введите код, который мы направили вам на телефон +7
                     {replaceNumbers(props.user.unauth.phone)}
                 </Row>
             ) : (
