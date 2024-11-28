@@ -82,12 +82,12 @@ export default function SignUpContainer() {
                     tokenIsRefresh: false,
                 }))
 
-                // переходим на страницу анкеты
-                if (questionnaire) {
-                    navigate(`/questionnaire`, { replace: true })
-                } else {
-                    navigate('/', { replace: true })
-                }
+                // переходим на страницу анкеты - реализовали по запросу пользователя после авторизации по запросу me
+                // if (questionnaire) {
+                //     navigate(`/questionnaire`, { replace: true })
+                // } else {
+                //     navigate('/', { replace: true })
+                // }
                 return Promise.resolve(true)
             } finally {
                 setLoading(false)

@@ -2,33 +2,33 @@ import { IUser } from "types";
 import { UserActionsType, USER_ACTIONS } from "redux/actions";
 
 const initialState: IUser = {
-  login: null as string | null,
-  uuid: null as string | null,
-  email: null as string | null,
-  avatar: null as string | null,
-  name: null as string | null,
-  roles: [] as string[],
-  // notUsePhone: null as boolean | null,
-  phone: null as string | null,
-  suppliers: [],
-  currentSupplier: {
-    id: "",
-    value: "",
-  },
-  smsWasSend: null as boolean | null,
-  unauth: {
-    login: "",
-    notUsePhone: null,
-    phone: "",
+    login: null as string | null,
+    uuid: null as string | null,
+    email: null as string | null,
+    avatar: null as string | null,
+    name: null as string | null,
+    roles: [] as string[],
+    // notUsePhone: null as boolean | null,
+    phone: null as string | null,
+    suppliers: [],
+    currentSupplier: {
+        id: '',
+        value: '',
+    },
     smsWasSend: null as boolean | null,
-    showPassword: null as boolean | null,
-    showPhone: null as boolean | null,
-  },
-  objLegitimacy: [],
-  needChkLegitimacy: false as boolean,
-  questionnaireRequired: false as boolean,
-  questionnaireSent: false as boolean,
-};
+    unauth: {
+        login: '',
+        notUsePhone: null,
+        phone: '',
+        smsWasSend: null as boolean | null,
+        showPassword: null as boolean | null,
+        showPhone: null as boolean | null,
+    },
+    objLegitimacy: [],
+    needChkLegitimacy: false as boolean,
+    questionnaireRequired: null as boolean | null,
+    questionnaireSent: null as boolean | null,
+}
 
 export interface IMainRouterProps {
   accessToken: string | null;
