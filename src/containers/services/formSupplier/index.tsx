@@ -106,7 +106,6 @@ export const FormSupplierContainer: React.FC = () => {
   }, []);
 
   const normizeFormValues = (formData: any) => {
-
       if (formData.secondStep) {
         return {
             ...formData,
@@ -168,7 +167,6 @@ export const FormSupplierContainer: React.FC = () => {
             },
         }
       }
-
   }
 
   useEffect(() => {
