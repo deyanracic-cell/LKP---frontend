@@ -47,25 +47,13 @@ const LayoutContainer: React.FC = () => {
 
   useEffect(() => {
       if (userState) {
-        if(typeof userState.questionnaireRequired === 'boolean' && typeof userState.questionnaireSent === 'boolean') {
-            if (
-                userState.questionnaireRequired &&
-                !userState.questionnaireSent
-            ) {
-                navigate('/questionnaire', { replace: true })
-            } // перенаправлять пользователя тут или после регистрации (решили тут)
-        }
-        setIsActiveModalUserNoUuid(
+          setIsActiveModalUserNoUuid(
             !userState.uuid &&
-                !userState.currentSupplier &&
-                !userState.questionnaireRequired
-        )
+            !userState.currentSupplier)
       }
   }, [
       userState.uuid,
       userState.currentSupplier,
-      userState.questionnaireRequired,
-      userState.questionnaireSent,
   ])
   
   const logoutCallback = useCallback(() => {

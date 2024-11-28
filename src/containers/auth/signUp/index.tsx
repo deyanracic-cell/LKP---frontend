@@ -67,8 +67,7 @@ export default function SignUpContainer() {
             setLoading(true)
             try {
                 const response = await registerPartnerFetch(data).unwrap()
-                const { questionnaire, messages } = response.data
-                const description = messages.join('. ')
+                const description = response.data.messages.join('. ')
                 openNotification(
                     'success',
                     'Выполнено',
@@ -82,12 +81,6 @@ export default function SignUpContainer() {
                     tokenIsRefresh: false,
                 }))
 
-                // переходим на страницу анкеты - реализовали по запросу пользователя после авторизации по запросу me
-                // if (questionnaire) {
-                //     navigate(`/questionnaire`, { replace: true })
-                // } else {
-                //     navigate('/', { replace: true })
-                // }
                 return Promise.resolve(true)
             } finally {
                 setLoading(false)
