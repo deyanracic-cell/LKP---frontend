@@ -81,6 +81,10 @@ export default function SignUpContainer() {
                     tokenIsRefresh: false,
                 }))
 
+                if(response.data.questionnaire) {
+                    navigate('/questionnaire', { replace: true })
+                }
+
                 return Promise.resolve(true)
             } finally {
                 setLoading(false)
