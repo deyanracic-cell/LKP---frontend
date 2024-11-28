@@ -9,7 +9,9 @@ import {
 
 import { LogoutOutlined } from "@ant-design/icons"
 interface ModalUserNoUuidProps {
-  logout: () => void
+    logout: () => void
+    isActiveModalUserNoUuid: boolean
+    setIsActiveModalUserNoUuid: React.Dispatch<React.SetStateAction<boolean>>
 }
 
 export const ModalUserNoUuid: React.FC<ModalUserNoUuidProps> = (props) => {
@@ -20,10 +22,11 @@ export const ModalUserNoUuid: React.FC<ModalUserNoUuidProps> = (props) => {
                     Внимание!
                 </Typography.Title>
             }
-            open={true}
+            open={props.isActiveModalUserNoUuid}
             centered={true}
-            closeIcon={false}
+            closeIcon={true}
             footer={null}
+            onCancel={() => props.setIsActiveModalUserNoUuid(false)}
         >
             <Flex vertical gap="middle" justify="center" align="center">
                 <Typography.Text>
