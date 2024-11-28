@@ -29,6 +29,7 @@ import { lsDeleteToken, lsSaveToken } from 'modules/local_storage/token'
 import { authMe } from 'modules/auth'
 import { openNotification } from 'modules/common'
 import { IRootState } from 'redux/reducers/state'
+import { selectUserState } from 'selectors'
 
 const authInfo = ['accessToken', 'refreshToken', 'expiresIn']
 const sendSmsUser = ['login', 'phone']
@@ -122,13 +123,20 @@ function* signInWorker(action: AuthActionsType) {
             return
         }
         const store: IUnAuthUser = yield select(getUnauth)
-        
+
         if (store.notUsePhone) {
             yield lsSaveToken({ data: data })
             yield put(authActions.setAuthInfo(_.pick(data, authInfo) as IAuth))
             yield call(authMe as any)
-            action.payload.navigate("/", { replace: true });
-            // yield put(push('/'))
+
+            // проверяем состояние пользователя для перенаправления
+            const userState: IUser = yield select(selectUserState)
+            if(userState.questionnaireRequired && !userState.questionnaireSent) {
+                action.payload.navigate('/questionnaire', { replace: true })
+            } else {
+                action.payload.navigate('/', { replace: true })
+            }
+            // action.payload.navigate("/", { replace: true });
         } else {
             // открываем страницу с вводом телефона
             yield put(userActions.showPhone(true))
@@ -212,7 +220,20 @@ function* confirmSmsWorker(action: AuthActionsType) {
         yield put(authActions.setAuthInfo(_.pick(data, authInfo) as IAuth))
         yield call(authMe as any)
         // yield put(push('/'))
-        action.payload.navigate("/", { replace: true });
+
+        // проверяем состояние пользователя для перенаправления
+        const userState: IUser = yield select(selectUserState)
+        if (
+            userState.questionnaireRequired &&
+            !userState.questionnaireSent
+        ) {
+            action.payload.navigate('/questionnaire', {
+                replace: true,
+            })
+        } else {
+            action.payload.navigate('/', { replace: true })
+        }
+        // action.payload.navigate("/", { replace: true });
     } catch (error) {
         openNotification('error', 'Ошибка при подтверждении кода ', '' + error)
     }
