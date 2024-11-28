@@ -106,33 +106,69 @@ export const FormSupplierContainer: React.FC = () => {
   }, []);
 
   const normizeFormValues = (formData: any) => {
-      return {
-          ...formData,
-          firstStep: {
-              ...formData.firstStep,
-              edi: formData.firstStep.edi ? 1 : 0,
-              edo: formData.firstStep.edo ? 1 : 0,
-              alcoIs: formData.firstStep.alcoIs ? 1 : 0,
-              barcodePossibility: formData.firstStep.barcodePossibility ? 1 : 0,
-              nds: formData.firstStep.nds ? 1 : 0,
-              personalAgree: formData.firstStep.personalAgree ? 1 : 0,
-              stm: formData.firstStep.stm ? 1 : 0,
-          },
-          secondStep: {
-              ...formData.secondStep,
-              signingStandardForm: formData.secondStep.signingStandardForm
-                  ? 1
-                  : 0,
-              contactOfProviderTable: formData.secondStep.contactOfProviderTable.map((contactOfProvider:IContactOfProviderTable) => {
-                return {
-                  ...contactOfProvider,
-                  timeRange: contactOfProvider.timeRange.map((time: string) =>
-                      dayjs(time).format('HH:mm')
-                  )
-                }
-              })
-          },
+
+      if (formData.secondStep) {
+        return {
+            ...formData,
+            firstStep: {
+                ...formData.firstStep,
+                edi: formData.firstStep.edi ? 1 : 0,
+                edo: formData.firstStep.edo ? 1 : 0,
+                alcoIs: formData.firstStep.alcoIs ? 1 : 0,
+                barcodePossibility: formData.firstStep
+                    .barcodePossibility
+                    ? 1
+                    : 0,
+                nds: formData.firstStep.nds ? 1 : 0,
+                personalAgree: formData.firstStep.personalAgree
+                    ? 1
+                    : 0,
+                stm: formData.firstStep.stm ? 1 : 0,
+            },
+            secondStep: {
+                ...formData.secondStep,
+                signingStandardForm: formData.secondStep
+                    .signingStandardForm
+                    ? 1
+                    : 0,
+                contactOfProviderTable:
+                    formData.secondStep.contactOfProviderTable.map(
+                        (
+                            contactOfProvider: IContactOfProviderTable
+                        ) => {
+                            return {
+                                ...contactOfProvider,
+                                timeRange:
+                                    contactOfProvider.timeRange.map(
+                                        (time: string) =>
+                                            dayjs(time).format(
+                                                'HH:mm'
+                                            )
+                                    ),
+                            }
+                        }
+                    ),
+            },
+        }
+      } else {
+        return {
+            ...formData,
+            firstStep: {
+                ...formData.firstStep,
+                edi: formData.firstStep.edi ? 1 : 0,
+                edo: formData.firstStep.edo ? 1 : 0,
+                alcoIs: formData.firstStep.alcoIs ? 1 : 0,
+                barcodePossibility: formData.firstStep
+                    .barcodePossibility
+                    ? 1
+                    : 0,
+                nds: formData.firstStep.nds ? 1 : 0,
+                personalAgree: formData.firstStep.personalAgree ? 1 : 0,
+                stm: formData.firstStep.stm ? 1 : 0,
+            },
+        }
       }
+
   }
 
   useEffect(() => {
