@@ -353,28 +353,31 @@ export const FormSupplierContainer: React.FC = () => {
   );
 
   const submitStepRegistration = useCallback(
-    async (steps: number, needSuccessMess: boolean = true) => {
-      const data: ISaveFormPostRequest = getValuesForm("1", steps);
-      setLoading(true);
-      try {
-        const response = await formSaveStepPerformFetch(data).unwrap();
-        // console.log('response', response)
-        if (response.data.formId) {
-          setFormId(response.data.formId);
-          if (needSuccessMess) {
-            openNotification("success", "Выполнено", "Анкета сохранена");
+      async (steps: number, needSuccessMess: boolean = true) => {
+          const data: ISaveFormPostRequest = getValuesForm('1', steps)
+          setLoading(true)
+          try {
+              const response = await formSaveStepPerformFetch(data).unwrap()
+              if (response.data.formId) {
+                  setFormId(response.data.formId)
+                  if (needSuccessMess) {
+                      openNotification(
+                          'success',
+                          'Выполнено',
+                          'Анкета сохранена'
+                      )
+                  }
+                  return true
+              }
+              return false
+          } catch (error) {
+              return false
+          } finally {
+              setLoading(false)
           }
-          return true;
-        }
-        return false;
-      } catch (error) {
-        return false;
-      } finally {
-        setLoading(false);
-      }
-    },
-    [formSaveStepPerformFetch, getValuesForm]
-  );
+      },
+      [formSaveStepPerformFetch, getValuesForm]
+  )
 
   const validateAndsubmitFirstStepRegistration = useCallback(
     async (step: number) => {
@@ -402,49 +405,52 @@ export const FormSupplierContainer: React.FC = () => {
   );
 
   const submitForm = useCallback(
-    async (values: any) => {
-      setLoading(true);
-      try {
-        const data: ISaveFormPostRequest = getValuesForm(
-          "2",
-          formMapRef.current.length - 1
-        );
-        // console.log('data', data)
-        const response = await formSavePerformFetch(data).unwrap();
-        if (response.data.formId) {
-          setFormId("");
-          openNotification("success", "Выполнено", "Анкета зарегистрирована");
-          return Promise.resolve(true);
-        }
-        return Promise.reject(false);
-      } catch {
-        return Promise.reject(false);
-      } finally {
-        setLoading(false);
-      }
-    },
-    [formSavePerformFetch, getValuesForm]
-  );
+      async (values: any) => {
+          setLoading(true)
+          try {
+              const data: ISaveFormPostRequest = getValuesForm(
+                  '2',
+                  formMapRef.current.length - 1
+              )
+              const response = await formSavePerformFetch(data).unwrap()
+              if (response.data.formId) {
+                  setFormId('')
+                  openNotification(
+                      'success',
+                      'Выполнено',
+                      'Анкета зарегистрирована'
+                  )
+                  return Promise.resolve(true)
+              }
+              return Promise.reject(false)
+          } catch {
+              return Promise.reject(false)
+          } finally {
+              setLoading(false)
+          }
+      },
+      [formSavePerformFetch, getValuesForm]
+  )
 
   return (
-    <>
-      <FormSupplierComponent
-        formMapRef={formMapRef}
-        formId={formId}
-        loading={loading || loadingFormActive}
-        setLoading={setLoading}
-        submitStepRegistration={submitStepRegistration}
-        uploadFile={uploadFile}
-        deleteFile={deleteFile}
-        fileUploadList={fileUploadList}
-        returnFileList={returnFileList}
-        validateAndsubmitFirstStepRegistration={
-          validateAndsubmitFirstStepRegistration
-        }
-        submitForm={submitForm}
-        disabledForm={disabledForm}
-      />
-      {contextHolder}
-    </>
-  );
+      <>
+          <FormSupplierComponent
+              formMapRef={formMapRef}
+              formId={formId}
+              loading={loading || loadingFormActive}
+              setLoading={setLoading}
+              submitStepRegistration={submitStepRegistration}
+              uploadFile={uploadFile}
+              deleteFile={deleteFile}
+              fileUploadList={fileUploadList}
+              returnFileList={returnFileList}
+              validateAndsubmitFirstStepRegistration={
+                  validateAndsubmitFirstStepRegistration
+              }
+              submitForm={submitForm}
+              disabledForm={disabledForm}
+          />
+          {contextHolder}
+      </>
+  )
 };
