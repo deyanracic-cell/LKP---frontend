@@ -27,8 +27,8 @@ export interface IUser {
     unauth: IUnAuthUser
     objLegitimacy: []
     needChkLegitimacy: boolean
-    questionnaireRequired: boolean | null
-    questionnaireSent: boolean | null
+    questionnaireRequired: boolean
+    questionnaireSent: boolean
 }
 
 export type SetUserCurrentSupplierActionType = {

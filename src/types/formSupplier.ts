@@ -4,18 +4,21 @@ import { IFilePostData } from "api/formSupplier/types";
 
 
 export interface FromSupplierComponentProps {
-  submitStepRegistration(steps: number, needSuccessMess: boolean): Promise<boolean | void>;
-  formId: string;
-  formMapRef: React.MutableRefObject<React.MutableRefObject<any>[]>;
-  loading: boolean;
-  setLoading(loading: boolean): any;
-  uploadFile(options:UploadRequestOption<any>, codeFile: string): void
-  deleteFile(file: UploadFile<File>): Promise<boolean | void>
-  fileUploadList: IFilePostData[]
-  returnFileList(codeFile: string): UploadFile<any>[];
-  validateAndsubmitFirstStepRegistration(step: number): void
-  submitForm(values: any): Promise<boolean | void>
-  disabledForm: boolean
+    submitStepRegistration(
+        steps: number,
+        needSuccessMess: boolean
+    ): Promise<boolean | void>
+    formId: string
+    formMapRef: React.MutableRefObject<React.MutableRefObject<any>[]>
+    loading: boolean
+    setLoading(loading: boolean): any
+    uploadFile(options: UploadRequestOption<any>, codeFile: string): void
+    deleteFile(file: UploadFile<File>): Promise<boolean | void>
+    fileUploadList: IFilePostData[]
+    returnFileList(codeFile: string): UploadFile<any>[]
+    validateAndsubmitFirstStepRegistration(step: number): void
+    submitForm(values: any): Promise<boolean | void>
+    disabledForm: boolean
 }
 
 

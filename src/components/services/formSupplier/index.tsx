@@ -35,12 +35,17 @@ import { Button } from "antd/lib";
 import { ValidateStatus } from "antd/lib/form/FormItem";
 import { IValueLabelTypical } from "api/formSupplier/types";
 import { debounce } from "lodash";
+import { useSelector } from "react-redux";
+import { IRootState } from "redux/reducers/state";
+import { openNotification } from "modules/common";
 
 const { Text, Link } = Typography;
 
 export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
   props
 ) => {
+
+  const isQuestionnaireSent = useSelector((state: IRootState) => state.user.questionnaireSent) // если ранее отправлял анкету, блочим поля
   const [modal, contextHolder] = Modal.useModal();
   const { data: waresGroupsResponse, isFetching: loadingWaresGroup } =
     commonApi.endpoints.getWaresGroupsComm.useQuery();
@@ -428,7 +433,7 @@ const debouncedFetch = useCallback(
           <PageHeader
               className="form-supplier-page-header"
               backIcon={false}
-              title="РЕГИСТРАЦИОННАЯ АНКЕТА ПОСТАВЩИКА"
+              title={`РЕГИСТРАЦИОННАЯ АНКЕТА ПОСТАВЩИКА ${isQuestionnaireSent ? "(РЕЖИМ ПРОСМОТРА)" : ""}`}
           />
 
           <Spin
@@ -465,13 +470,23 @@ const debouncedFetch = useCallback(
                           .scrollIntoView()
                   }}
                   onFinish={async (values) => {
+                      if (isQuestionnaireSent) {
+                          openNotification(
+                              'info',
+                              'Анкета уже отправлена',
+                              'Изменения в анкете запрещены'
+                          )
+                          return false
+                      }
                       return await props.submitForm(values)
                   }}
                   submitter={{
                       render: (_, dom) => {
                           const buttons = (
                               <Button
-                                  disabled={props.disabledForm}
+                                  disabled={
+                                      props.disabledForm || isQuestionnaireSent
+                                  }
                                   onClick={() =>
                                       props.validateAndsubmitFirstStepRegistration(
                                           _.step
@@ -513,14 +528,13 @@ const debouncedFetch = useCallback(
                           waresGroups: [{}],
                       }}
                       onFinish={async (values) => {
-                        //   console.log('onFinish step1')
-                        //   return await props.submitStepRegistration(0, false)
-                        const success =  await props.submitStepRegistration(
-                            0,
-                            false
-                        )
-
-                        //   console.log('success', success)
+                          if (isQuestionnaireSent) {
+                              return true
+                          }
+                          const success = await props.submitStepRegistration(
+                              0,
+                              false
+                          )
                           return success
                       }}
                       // size="small"
@@ -536,6 +550,7 @@ const debouncedFetch = useCallback(
                           ]}
                       >
                           <AutoComplete
+                              disabled={isQuestionnaireSent}
                               placeholder="Организационно-правовая форма, Название"
                               options={infoByName?.options}
                               onSelect={(value, option) => {
@@ -568,6 +583,7 @@ const debouncedFetch = useCallback(
                           />
                       </ProFormItem>
                       <ProFormText
+                          disabled={isQuestionnaireSent}
                           label="Сокращенное наименование"
                           placeholder={
                               'Название, организационно-правовая форма'
@@ -576,6 +592,7 @@ const debouncedFetch = useCallback(
                           rules={[{ required: requiredUser }]}
                       />
                       <ProFormSelect
+                          disabled={isQuestionnaireSent}
                           label="Вид поставщика"
                           name={'type'}
                           rules={[{ required: requiredUser }]}
@@ -586,40 +603,47 @@ const debouncedFetch = useCallback(
                           }
                       />
                       <ProFormText
+                          disabled={isQuestionnaireSent}
                           label="Наименование холдинга (если поставщик входит в холдинг)"
                           name={'holdingName'}
                           rules={[{ required: false }]}
                       />
                       <ProFormText
+                          disabled={isQuestionnaireSent}
                           label="Предыдущее название поставщика (в случае смены юридического лица поставщика)"
                           name={'previousName'}
                           rules={[{ required: false }]}
                       />
                       <ProFormText
+                          disabled={isQuestionnaireSent}
                           label="ИНН"
                           colProps={{ md: 18, xl: 12 }}
                           name={'inn'}
                           rules={[{ required: requiredUser }]}
                       />
                       <ProFormText
+                          disabled={isQuestionnaireSent}
                           label="КПП"
                           colProps={{ md: 18, xl: 12 }}
                           name={'kpp'}
                           rules={[{ required: requiredUser, max: 9 }]}
                       />
                       <ProFormText
+                          disabled={isQuestionnaireSent}
                           label="ОГРН"
                           colProps={{ md: 18, xl: 12 }}
                           name={'ogrn'}
                           rules={[{ required: requiredUser, max: 15 }]}
                       />
                       <ProFormText
+                          disabled={isQuestionnaireSent}
                           label="ОКПО"
                           colProps={{ md: 18, xl: 12 }}
                           name={'okpo'}
                           rules={[{ required: requiredUser, max: 10 }]}
                       />
                       <ProFormSelect
+                          disabled={isQuestionnaireSent}
                           label="Плательщик НДС"
                           name={'nds'}
                           rules={[{ required: requiredUser }]}
@@ -630,6 +654,7 @@ const debouncedFetch = useCallback(
                           {({ nds }) => {
                               return (
                                   <ProFormSelect
+                                      disabled={isQuestionnaireSent}
                                       label="Система налогообложения"
                                       name={'taxWay'}
                                       colProps={{ md: 12, xl: 8 }}
@@ -642,6 +667,7 @@ const debouncedFetch = useCallback(
                           }}
                       </ProFormDependency>
                       <ProFormDatePicker
+                          disabled={isQuestionnaireSent}
                           name="companyCreatedDate"
                           fieldProps={{
                               format: DateFormat.toStringDDDot,
@@ -650,6 +676,7 @@ const debouncedFetch = useCallback(
                           rules={[{ required: requiredUser }]}
                       />
                       <ProFormText
+                          disabled={isQuestionnaireSent}
                           label="Юр. адрес (адрес регистрации)"
                           name={'jurAddr'}
                           placeholder={
@@ -658,6 +685,7 @@ const debouncedFetch = useCallback(
                           rules={[{ required: requiredUser }]}
                       />
                       <ProFormText
+                          disabled={isQuestionnaireSent}
                           label="Фактическое местонахождение офиса"
                           name={'officeAddr'}
                           placeholder={
@@ -666,6 +694,7 @@ const debouncedFetch = useCallback(
                           rules={[{ required: requiredUser }]}
                       />
                       <ProFormText
+                          disabled={isQuestionnaireSent}
                           label="Почтовый адрес"
                           name={'postAddr'}
                           placeholder={
@@ -674,6 +703,7 @@ const debouncedFetch = useCallback(
                           rules={[{ required: requiredUser }]}
                       />
                       <ProFormText
+                          disabled={isQuestionnaireSent}
                           label="Сайт компании"
                           name={'site'}
                           rules={[{ required: requiredUser }]}
@@ -689,24 +719,28 @@ const debouncedFetch = useCallback(
                       >
                           <ProFormGroup>
                               <ProFormText
+                                  disabled={isQuestionnaireSent}
                                   label="Основной расчетный счет"
                                   name={'mainCurrentAccount'}
                                   colProps={{ md: 12, xl: 6 }}
                                   rules={[{ required: requiredUser, max: 20 }]}
                               />
                               <ProFormText
+                                  disabled={isQuestionnaireSent}
                                   label="В"
                                   name={'bank'}
                                   colProps={{ md: 12, xl: 6 }}
                                   rules={[{ required: requiredUser }]}
                               />
                               <ProFormText
+                                  disabled={isQuestionnaireSent}
                                   label="Корреспондентский счет"
                                   name={'correspondentAccount'}
                                   colProps={{ md: 12, xl: 6 }}
                                   rules={[{ required: requiredUser, max: 20 }]}
                               />
                               <ProFormText
+                                  disabled={isQuestionnaireSent}
                                   label="БИК"
                                   name={'bik'}
                                   colProps={{ md: 12, xl: 6 }}
@@ -715,18 +749,21 @@ const debouncedFetch = useCallback(
                           </ProFormGroup>
                           <ProFormGroup>
                               <ProFormText
+                                  disabled={isQuestionnaireSent}
                                   label="Дополнительный расчетный счет"
                                   colProps={{ md: 12, xl: 8 }}
                                   name={'additionalCurrentAccount'}
                                   rules={[{ required: false, max: 20 }]}
                               />
                               <ProFormText
+                                  disabled={isQuestionnaireSent}
                                   label="В"
                                   colProps={{ md: 12, xl: 8 }}
                                   name={'additionalBank'}
                                   rules={[{ required: false }]}
                               />
                               <ProFormText
+                                  disabled={isQuestionnaireSent}
                                   label="Дополнительный БИК"
                                   colProps={{ md: 12, xl: 8 }}
                                   name={'additionalBik'}
@@ -745,18 +782,21 @@ const debouncedFetch = useCallback(
                       >
                           <ProFormGroup>
                               <ProFormText
+                                  disabled={isQuestionnaireSent}
                                   label="Должность"
                                   colProps={{ md: 10, xl: 6 }}
                                   name={'positionManager'}
                                   rules={[{ required: requiredUser }]}
                               />
                               <ProFormText
+                                  disabled={isQuestionnaireSent}
                                   label="ФИО (полностью)"
                                   colProps={{ md: 13, xl: 9 }}
                                   name={'fioManager'}
                                   rules={[{ required: requiredUser }]}
                               />
                               <ProFormText
+                                  disabled={isQuestionnaireSent}
                                   label="Действует на основании"
                                   colProps={{ md: 13, xl: 9 }}
                                   name={'documentManager'}
@@ -764,6 +804,7 @@ const debouncedFetch = useCallback(
                               />
                           </ProFormGroup>
                           <ProFormText
+                              disabled={isQuestionnaireSent}
                               label="ФИО Главного бухгалтера (полностью)"
                               name={'fioChiefAccountant'}
                               rules={[{ required: requiredUser }]}
@@ -775,21 +816,25 @@ const debouncedFetch = useCallback(
                           </Text>
                           <ProFormGroup>
                               <ProFormText
+                                  disabled={isQuestionnaireSent}
                                   label="Должность"
                                   colProps={{ md: 9, xl: 6 }}
                                   name={'positionViceManager'}
                               />
                               <ProFormText
+                                  disabled={isQuestionnaireSent}
                                   label="ФИО (полностью)"
                                   colProps={{ md: 11, xl: 8 }}
                                   name={'fioViceManager'}
                               />
                               <ProFormText
+                                  disabled={isQuestionnaireSent}
                                   label="Действует на основании"
                                   colProps={{ md: 9, xl: 6 }}
                                   name={'documentViceManager'}
                               />
                               <ProFormDatePicker
+                                  disabled={isQuestionnaireSent}
                                   name="dateBeginDover"
                                   colProps={{ md: 7, xl: 4 }}
                                   fieldProps={{
@@ -818,6 +863,7 @@ const debouncedFetch = useCallback(
                                               />
 
                                               <ProFormText
+                                                  disabled={isQuestionnaireSent}
                                                   label="Роль"
                                                   colProps={{ md: 3 }}
                                                   name={'post'}
@@ -843,6 +889,7 @@ const debouncedFetch = useCallback(
                                                   </Typography.Text>
                                               </ProFormText>
                                               <ProFormText
+                                                  disabled={isQuestionnaireSent}
                                                   label="Должность"
                                                   colProps={{ flex: 'auto' }}
                                                   name={'job'}
@@ -861,6 +908,7 @@ const debouncedFetch = useCallback(
                                                   }`}
                                               />
                                               <ProFormText
+                                                  disabled={isQuestionnaireSent}
                                                   label="ФИО"
                                                   colProps={{ flex: 'auto' }}
                                                   name={'fio'}
@@ -879,6 +927,7 @@ const debouncedFetch = useCallback(
                                                   }`}
                                               />
                                               <ProFormText
+                                                  disabled={isQuestionnaireSent}
                                                   label="Телефон"
                                                   colProps={{ flex: 'auto' }}
                                                   name={'phone'}
@@ -897,6 +946,7 @@ const debouncedFetch = useCallback(
                                                   }`}
                                               />
                                               <ProFormText
+                                                  disabled={isQuestionnaireSent}
                                                   label="Эл.адрес"
                                                   colProps={{ flex: 'auto' }}
                                                   name={'email'}
@@ -935,6 +985,7 @@ const debouncedFetch = useCallback(
                           }}
                       >
                           <ProFormSelect
+                              disabled={isQuestionnaireSent}
                               label="Наличие алкогольной лицензии"
                               name="alcoIs"
                               rules={[{ required: requiredUser }]}
@@ -947,6 +998,7 @@ const debouncedFetch = useCallback(
                                       <>
                                           <ProFormGroup>
                                               <ProFormText
+                                                  disabled={isQuestionnaireSent}
                                                   label="Серия"
                                                   name={'alcoLicensingSeries'}
                                                   colProps={{ md: 12, xl: 8 }}
@@ -960,6 +1012,7 @@ const debouncedFetch = useCallback(
                                               />
 
                                               <ProFormText
+                                                  disabled={isQuestionnaireSent}
                                                   label="Номер"
                                                   name={'alcoLicensingNumber'}
                                                   colProps={{ md: 12, xl: 8 }}
@@ -975,6 +1028,7 @@ const debouncedFetch = useCallback(
 
                                           <ProFormGroup>
                                               <ProFormText
+                                                  disabled={isQuestionnaireSent}
                                                   label="Лицензионный орган"
                                                   name={'alcoLicensingAuth'}
                                                   colProps={{ md: 18, xl: 12 }}
@@ -986,6 +1040,7 @@ const debouncedFetch = useCallback(
                                                   ]}
                                               />
                                               <ProFormDateRangePicker
+                                                  disabled={isQuestionnaireSent}
                                                   fieldProps={{
                                                       format: DateFormat.toStringDDDot,
                                                   }}
@@ -1010,21 +1065,38 @@ const debouncedFetch = useCallback(
                                           <ProFormList
                                               name={'alcoTable'}
                                               min={1}
-                                              creatorButtonProps={{
-                                                  creatorButtonText:
-                                                      'Добавить строку',
-                                              }}
-                                              deleteIconProps={{
-                                                  tooltipText: 'Удалить строку',
-                                              }}
-                                              copyIconProps={{
-                                                  tooltipText:
-                                                      'Копировать строку',
-                                              }}
+                                              creatorButtonProps={
+                                                  isQuestionnaireSent
+                                                      ? false
+                                                      : {
+                                                            creatorButtonText:
+                                                                'Добавить строку',
+                                                        }
+                                              }
+                                              deleteIconProps={
+                                                  isQuestionnaireSent
+                                                      ? false
+                                                      : {
+                                                            tooltipText:
+                                                                'Удалить строку',
+                                                        }
+                                              }
+                                              copyIconProps={
+                                                  isQuestionnaireSent
+                                                      ? false
+                                                      : {
+                                                            tooltipText:
+                                                                'Копировать строку',
+                                                        }
+                                              }
+
                                               // copyIconProps={false}
                                           >
                                               <ProFormGroup>
                                                   <ProFormText
+                                                      disabled={
+                                                          isQuestionnaireSent
+                                                      }
                                                       label={'Адрес'}
                                                       colProps={{
                                                           md: 16,
@@ -1042,6 +1114,9 @@ const debouncedFetch = useCallback(
                                                       ]}
                                                   />
                                                   <ProFormText
+                                                      disabled={
+                                                          isQuestionnaireSent
+                                                      }
                                                       label={'КПП ОП'}
                                                       colProps={{
                                                           md: 10,
@@ -1060,6 +1135,9 @@ const debouncedFetch = useCallback(
                                                       ]}
                                                   />
                                                   <ProFormText
+                                                      disabled={
+                                                          isQuestionnaireSent
+                                                      }
                                                       label={'Площадь'}
                                                       colProps={{
                                                           md: 10,
@@ -1097,15 +1175,25 @@ const debouncedFetch = useCallback(
                           <ProFormList
                               name={'waresGroups'}
                               min={1}
-                              creatorButtonProps={{
-                                  creatorButtonText: 'Добавить строку',
-                              }}
-                              deleteIconProps={{
-                                  tooltipText: 'Удалить строку',
-                              }}
-                              copyIconProps={{
-                                  tooltipText: 'Копировать строку',
-                              }}
+                              creatorButtonProps={
+                                  isQuestionnaireSent
+                                      ? false
+                                      : { creatorButtonText: 'Добавить строку' }
+                              }
+                              deleteIconProps={
+                                  isQuestionnaireSent
+                                      ? false
+                                      : {
+                                            tooltipText: 'Удалить строку',
+                                        }
+                              }
+                              copyIconProps={
+                                  isQuestionnaireSent
+                                      ? false
+                                      : {
+                                            tooltipText: 'Копировать строку',
+                                        }
+                              }
                               // copyIconProps={false}
                               rules={[
                                   {
@@ -1126,6 +1214,7 @@ const debouncedFetch = useCallback(
                               {(f, index) => (
                                   <ProFormGroup size={'small'}>
                                       <ProFormSelect
+                                          disabled={isQuestionnaireSent}
                                           label="Направление"
                                           colProps={{ flex: 'auto' }}
                                           name={'waresFood'}
@@ -1140,6 +1229,7 @@ const debouncedFetch = useCallback(
                                       <ProFormDependency name={['waresFood']}>
                                           {(depValues) => (
                                               <ProFormSelect
+                                                  disabled={isQuestionnaireSent}
                                                   label="Группа"
                                                   colProps={{ flex: 'auto' }}
                                                   name={'groupType'}
@@ -1171,6 +1261,7 @@ const debouncedFetch = useCallback(
                                       >
                                           {(depValues) => (
                                               <ProFormSelect
+                                                  disabled={isQuestionnaireSent}
                                                   label="Сегменты"
                                                   colProps={{ flex: 'auto' }}
                                                   name={'segmentType'}
@@ -1196,6 +1287,7 @@ const debouncedFetch = useCallback(
                                           )}
                                       </ProFormDependency>
                                       <ProFormCheckbox
+                                          disabled={isQuestionnaireSent}
                                           name={['priority']}
                                           colProps={{ flex: 'auto' }}
                                           label="Приоритетный"
@@ -1237,11 +1329,13 @@ const debouncedFetch = useCallback(
                                       />
 
                                       <ProFormText
+                                          disabled={isQuestionnaireSent}
                                           label="Торговые марки"
                                           colProps={{ flex: 'auto' }}
                                           name={'brands'}
                                       />
                                       <ProFormSelect
+                                          disabled={isQuestionnaireSent}
                                           label="Статус в отношении категории или ТМ"
                                           colProps={{ flex: 'auto' }}
                                           name={'status'}
@@ -1274,6 +1368,7 @@ const debouncedFetch = useCallback(
                               }
                               return mercury ? (
                                   <ProFormText
+                                      disabled={isQuestionnaireSent}
                                       label={
                                           <Space>
                                               GUID (хозяйствующего субъекта, а
@@ -1300,6 +1395,7 @@ const debouncedFetch = useCallback(
                       </ProFormDependency>
 
                       <ProFormSelect
+                          disabled={isQuestionnaireSent}
                           mode={'multiple'}
                           label="Формат торговой сети для поставок (Суперсторы «Самбери, супермаркеты «Самбери /Spar», дискаунтеры «Близкий», минимаркеты «Раз-Два».)"
                           name={'format'}
@@ -1308,6 +1404,7 @@ const debouncedFetch = useCallback(
                       />
 
                       <ProFormSelect
+                          disabled={isQuestionnaireSent}
                           label="Возможность производства товаров под Собственной торговой маркой (СТМ)"
                           colProps={{ md: 18, xl: 12 }}
                           name={'stm'}
@@ -1316,6 +1413,7 @@ const debouncedFetch = useCallback(
                       />
 
                       <ProFormSelect
+                          disabled={isQuestionnaireSent}
                           label="Вид коммерческого предложения * (Статус договора)"
                           colProps={{ md: 18, xl: 12 }}
                           name={'commercialOffer'}
@@ -1328,6 +1426,7 @@ const debouncedFetch = useCallback(
                       />
 
                       <ProFormSelect
+                          disabled={isQuestionnaireSent}
                           label="Возможность электронного обмена документами в системе EDI"
                           name="edi"
                           rules={[{ required: requiredUser }]}
@@ -1335,6 +1434,7 @@ const debouncedFetch = useCallback(
                       />
 
                       <ProFormSelect
+                          disabled={isQuestionnaireSent}
                           label="Подтверждаю возможность работы с юридически значимыми документами по ЭДО"
                           name="edo"
                           rules={[{ required: requiredUser }]}
@@ -1346,6 +1446,7 @@ const debouncedFetch = useCallback(
                               return (
                                   <>
                                       <ProFormSelect
+                                          disabled={isQuestionnaireSent}
                                           label="Провайдер EDI/ЭДО"
                                           name="providerEdo"
                                           rules={[
@@ -1359,6 +1460,7 @@ const debouncedFetch = useCallback(
                                           )}
                                       />
                                       <ProFormText
+                                          disabled={isQuestionnaireSent}
                                           label={'ID в системе ЭДО'}
                                           tooltip={
                                               'ID контрагента можно скопировать из системы Контур.Диадок, СБИС или других провайдеров'
@@ -1382,6 +1484,7 @@ const debouncedFetch = useCallback(
                       </ProFormDependency>
 
                       <ProFormSelect
+                          disabled={isQuestionnaireSent}
                           label="Наличие возможности печати маркировочных ярлыков с указанием штрих-кодов"
                           name="barcodePossibility"
                           rules={[{ required: requiredUser }]}
@@ -1389,6 +1492,7 @@ const debouncedFetch = useCallback(
                       />
 
                       <ProFormCheckbox
+                          disabled={isQuestionnaireSent}
                           name="personalAgree"
                           rules={[{ required: requiredUser }]}
                       >
@@ -1413,6 +1517,9 @@ const debouncedFetch = useCallback(
                           contactOfProviderTable: [{}],
                       }}
                       onFinish={async (values) => {
+                          if (isQuestionnaireSent) {
+                              return true
+                          }
                           return await props.submitStepRegistration(1, false)
                       }}
                   >
@@ -1438,6 +1545,7 @@ const debouncedFetch = useCallback(
                       >
                           <ProFormGroup size={'small'}>
                               <ProFormSelect
+                                  disabled={isQuestionnaireSent}
                                   label={
                                       <Space>
                                           Подтвердить согласие на подписание
@@ -1501,20 +1609,31 @@ const debouncedFetch = useCallback(
                           <ProFormList
                               name={'schemeTable'}
                               min={1}
-                              creatorButtonProps={{
-                                  creatorButtonText: 'Добавить строку',
-                              }}
-                              deleteIconProps={{
-                                  tooltipText: 'Удалить строку',
-                              }}
-                              copyIconProps={{
-                                  tooltipText: 'Копировать строку',
-                              }}
+                              creatorButtonProps={
+                                  isQuestionnaireSent
+                                      ? false
+                                      : { creatorButtonText: 'Добавить строку' }
+                              }
+                              deleteIconProps={
+                                  isQuestionnaireSent
+                                      ? false
+                                      : {
+                                            tooltipText: 'Удалить строку',
+                                        }
+                              }
+                              copyIconProps={
+                                  isQuestionnaireSent
+                                      ? false
+                                      : {
+                                            tooltipText: 'Копировать строку',
+                                        }
+                              }
                               // copyIconProps={false}
                           >
                               {(f, index) => (
                                   <ProFormGroup size={'small'}>
                                       <ProFormSelect
+                                          disabled={isQuestionnaireSent}
                                           label="Куда"
                                           colProps={{ flex: 'auto' }}
                                           name="where"
@@ -1550,6 +1669,7 @@ const debouncedFetch = useCallback(
                                       >
                                           {({ getFieldValue }) => (
                                               <ProFormSelect
+                                                  disabled={isQuestionnaireSent}
                                                   label="Способ отправки грузов"
                                                   colProps={{ flex: 'auto' }}
                                                   name="way"
@@ -1587,6 +1707,7 @@ const debouncedFetch = useCallback(
                                       >
                                           {({ getFieldValue }) => (
                                               <ProFormSelect
+                                                  disabled={isQuestionnaireSent}
                                                   label="Условия отправки грузов"
                                                   colProps={{ flex: 'auto' }}
                                                   name="cond"
@@ -1611,6 +1732,7 @@ const debouncedFetch = useCallback(
                                       </ProForm.Item>
 
                                       <ProFormText
+                                          disabled={isQuestionnaireSent}
                                           label={
                                               'Мин. партия отгрузки: в руб./или в транс.ед.'
                                           }
@@ -1619,6 +1741,7 @@ const debouncedFetch = useCallback(
                                           placeholder={'Напр. 1 коробка и т.д.'}
                                       />
                                       <ProFormText
+                                          disabled={isQuestionnaireSent}
                                           label={
                                               '% трансп. затрат от суммы отгрузки'
                                           }
@@ -1629,6 +1752,7 @@ const debouncedFetch = useCallback(
                                           }
                                       />
                                       <ProFormText
+                                          disabled={isQuestionnaireSent}
                                           label={
                                               'Срок транспортировки груза, дней'
                                           }
@@ -1652,25 +1776,37 @@ const debouncedFetch = useCallback(
                           <ProFormList
                               name={'contactOfProviderTable'}
                               min={1}
-                              creatorButtonProps={{
-                                  creatorButtonText: 'Добавить строку',
-                              }}
-                              deleteIconProps={{
-                                  tooltipText: 'Удалить строку',
-                              }}
-                              copyIconProps={{
-                                  tooltipText: 'Копировать строку',
-                              }}
+                              creatorButtonProps={
+                                  isQuestionnaireSent
+                                      ? false
+                                      : { creatorButtonText: 'Добавить строку' }
+                              }
+                              deleteIconProps={
+                                  isQuestionnaireSent
+                                      ? false
+                                      : {
+                                            tooltipText: 'Удалить строку',
+                                        }
+                              }
+                              copyIconProps={
+                                  isQuestionnaireSent
+                                      ? false
+                                      : {
+                                            tooltipText: 'Копировать строку',
+                                        }
+                              }
                               // copyIconProps={false}
                           >
                               <ProFormGroup size={'small'}>
                                   <ProFormText
+                                      disabled={isQuestionnaireSent}
                                       label={'Производитель'}
                                       colProps={{ flex: 'auto' }}
                                       name={'producer'}
                                       rules={[{ required: requiredUser }]}
                                   />
                                   <ProFormSelect
+                                      disabled={isQuestionnaireSent}
                                       label="Сегменты"
                                       colProps={{ flex: 'auto' }}
                                       name="segment"
@@ -1688,6 +1824,7 @@ const debouncedFetch = useCallback(
                                   />
 
                                   <ProFormSelect
+                                      disabled={isQuestionnaireSent}
                                       label="Города"
                                       colProps={{ flex: 'auto' }}
                                       name="city"
@@ -1704,12 +1841,14 @@ const debouncedFetch = useCallback(
                                       }
                                   />
                                   <ProFormText
+                                      disabled={isQuestionnaireSent}
                                       label={'ФИО, должность'}
                                       colProps={{ flex: 'auto' }}
                                       name={'fio'}
                                       rules={[{ required: requiredUser }]}
                                   />
                                   <ProFormText
+                                      disabled={isQuestionnaireSent}
                                       label="Эл.адрес"
                                       colProps={{ flex: 'auto' }}
                                       name={'email'}
@@ -1721,6 +1860,7 @@ const debouncedFetch = useCallback(
                                       ]}
                                   />
                                   <ProFormText
+                                      disabled={isQuestionnaireSent}
                                       name="phone"
                                       label={'Телефон'}
                                       colProps={{ flex: 'auto' }}
@@ -1731,6 +1871,7 @@ const debouncedFetch = useCallback(
                                       ]}
                                   />
                                   <ProFormTimePicker.RangePicker
+                                      disabled={isQuestionnaireSent}
                                       name="timeRange"
                                       colProps={{ flex: 'auto' }}
                                       label="Время работы"
@@ -1754,6 +1895,7 @@ const debouncedFetch = useCallback(
                           >
                               {({ getFieldValue }) => (
                                   <ProFormSelect
+                                      disabled={isQuestionnaireSent}
                                       label="Бесплатная доставка поставщика до"
                                       colProps={{ md: 12, xl: 8 }}
                                       name="freeDelivery"
@@ -1780,6 +1922,7 @@ const debouncedFetch = useCallback(
                                       )?.needCity
                                   return needCity ? (
                                       <ProFormSelect
+                                          disabled={isQuestionnaireSent}
                                           label="Указать в каком городе"
                                           colProps={{ flex: 'auto' }}
                                           name="deliveryCity"
@@ -1813,6 +1956,7 @@ const debouncedFetch = useCallback(
                           >
                               {({ getFieldValue }) => (
                                   <ProFormSelect
+                                      disabled={isQuestionnaireSent}
                                       label="Осуществляется ли поставщиком доставка товара на поддонах? "
                                       name="pallet"
                                       colProps={{ md: 12, xl: 8 }}
@@ -1844,6 +1988,7 @@ const debouncedFetch = useCallback(
                                       >
                                           {({ getFieldValue }) => (
                                               <ProFormSelect
+                                                  disabled={isQuestionnaireSent}
                                                   label="Являются ли поддоны возвратной тарой"
                                                   name="palletsReturn"
                                                   colProps={{ md: 12, xl: 8 }}
@@ -1879,6 +2024,7 @@ const debouncedFetch = useCallback(
                           >
                               {({ getFieldValue }) => (
                                   <ProFormSelect
+                                      disabled={isQuestionnaireSent}
                                       label="Рекомендуемый температурный режим для грузов"
                                       colProps={{ md: 12, xl: 8 }}
                                       name="temperature"
@@ -1903,6 +2049,7 @@ const debouncedFetch = useCallback(
                                       )?.needDetail
                                   return needDetail ? (
                                       <ProFormText
+                                          disabled={isQuestionnaireSent}
                                           rules={[{ required: requiredUser }]}
                                           colProps={{ flex: 'auto' }}
                                           label={
@@ -1925,6 +2072,9 @@ const debouncedFetch = useCallback(
                       scrollToFirstError={true}
                       grid={true}
                       onFinish={async (values) => {
+                          if (isQuestionnaireSent) {
+                              return true
+                          }
                           return await props.submitStepRegistration(2, false)
                           // if (props.formId) {
                           //   return true;
@@ -1959,6 +2109,7 @@ const debouncedFetch = useCallback(
                               >
                                   {({ getFieldValue }) => (
                                       <ProFormDigit
+                                          disabled={isQuestionnaireSent}
                                           label="Планируемая стартовая отсрочка платежа"
                                           name="defermentOfPayment"
                                           colProps={{ md: 18, xl: 12 }}
@@ -1984,6 +2135,7 @@ const debouncedFetch = useCallback(
                               >
                                   {({ getFieldValue }) => (
                                       <ProFormSelect
+                                          disabled={isQuestionnaireSent}
                                           label="Переход права собственности"
                                           name="transferOfOwnership"
                                           {...propsTypicalConditions(
@@ -2009,6 +2161,7 @@ const debouncedFetch = useCallback(
                               >
                                   {({ getFieldValue }) => (
                                       <ProFormDigit
+                                          disabled={isQuestionnaireSent}
                                           label="Штраф за недопоставку, % от суммы недопоставленного товара"
                                           name="underSupplyGoods"
                                           colProps={{ md: 18, xl: 12 }}
@@ -2032,6 +2185,7 @@ const debouncedFetch = useCallback(
                               >
                                   {({ getFieldValue }) => (
                                       <ProFormDigit
+                                          disabled={isQuestionnaireSent}
                                           label="Штраф за недопоставку на промо"
                                           name="underSupplyPromo"
                                           colProps={{ md: 18, xl: 12 }}
@@ -2055,6 +2209,7 @@ const debouncedFetch = useCallback(
                               >
                                   {({ getFieldValue }) => (
                                       <ProFormDigit
+                                          disabled={isQuestionnaireSent}
                                           label="Согласованный уровень сервиса по заказам"
                                           name="serviceForOrders"
                                           colProps={{ md: 18, xl: 12 }}
@@ -2078,6 +2233,7 @@ const debouncedFetch = useCallback(
                               >
                                   {({ getFieldValue }) => (
                                       <ProFormDigit
+                                          disabled={isQuestionnaireSent}
                                           label="Штраф за нарушение поставщиком сроков выплаты согласованных Сторонами премий и услуг"
                                           name="penaltyPaymentPremiums"
                                           colProps={{ md: 18, xl: 12 }}
@@ -2103,6 +2259,7 @@ const debouncedFetch = useCallback(
                               >
                                   {({ getFieldValue }) => (
                                       <ProFormDigit
+                                          disabled={isQuestionnaireSent}
                                           label="Штраф за нарушение Покупателем сроков оплаты за товар"
                                           name="penaltyPaymentGoods"
                                           colProps={{ md: 18, xl: 12 }}
@@ -2128,6 +2285,7 @@ const debouncedFetch = useCallback(
                               >
                                   {({ getFieldValue }) => (
                                       <ProFormDigit
+                                          disabled={isQuestionnaireSent}
                                           label="Штраф за не уведомление Покупателя об отгрузке алкогольной продукции"
                                           name="penaltyShipmentAlco"
                                           colProps={{ md: 18, xl: 12 }}
@@ -2153,6 +2311,7 @@ const debouncedFetch = useCallback(
                               >
                                   {({ getFieldValue }) => (
                                       <ProFormDigit
+                                          disabled={isQuestionnaireSent}
                                           label="Штраф за не уведомление или просрочку уведомления о складе алкогольной продукции"
                                           name="penaltyAlcoWarehouse"
                                           colProps={{ md: 18, xl: 12 }}
@@ -2178,6 +2337,7 @@ const debouncedFetch = useCallback(
                               >
                                   {({ getFieldValue }) => (
                                       <ProFormDigit
+                                          disabled={isQuestionnaireSent}
                                           label="Штраф в случае нарушения условий поставлять товары, загруженными на поддон"
                                           name="penaltyLoadedPallet"
                                           colProps={{ md: 18, xl: 12 }}
@@ -2203,6 +2363,7 @@ const debouncedFetch = useCallback(
                               >
                                   {({ getFieldValue }) => (
                                       <ProFormDigit
+                                          disabled={isQuestionnaireSent}
                                           label="Штраф за недостоверные данные в карточке Поставщика"
                                           name="penaltyWrongDataSupplier"
                                           colProps={{ md: 18, xl: 12 }}
@@ -2229,6 +2390,7 @@ const debouncedFetch = useCallback(
                               >
                                   {({ getFieldValue }) => (
                                       <ProFormDigit
+                                          disabled={isQuestionnaireSent}
                                           label="Штраф за недостоверные данные в карточке товара"
                                           name="penaltyWrongDataGoods"
                                           colProps={{ md: 18, xl: 12 }}
@@ -2254,6 +2416,7 @@ const debouncedFetch = useCallback(
                               >
                                   {({ getFieldValue }) => (
                                       <ProFormDigit
+                                          disabled={isQuestionnaireSent}
                                           label="Штраф за подлог товара"
                                           name="penaltyForgeryGoods"
                                           colProps={{ md: 18, xl: 12 }}
@@ -2279,6 +2442,7 @@ const debouncedFetch = useCallback(
                               >
                                   {({ getFieldValue }) => (
                                       <ProFormDigit
+                                          disabled={isQuestionnaireSent}
                                           label="Сроки по договору поставки. Период фиксирования цен"
                                           name="priceFixingPeriod"
                                           colProps={{ md: 18, xl: 12 }}
@@ -2304,6 +2468,7 @@ const debouncedFetch = useCallback(
                               >
                                   {({ getFieldValue }) => (
                                       <ProFormDigit
+                                          disabled={isQuestionnaireSent}
                                           label="Период уведомления об изменении ассортимента поставляемой продукции"
                                           name="periodChangesGoods"
                                           colProps={{ md: 18, xl: 12 }}
@@ -2329,6 +2494,7 @@ const debouncedFetch = useCallback(
                               >
                                   {({ getFieldValue }) => (
                                       <ProFormDigit
+                                          disabled={isQuestionnaireSent}
                                           label="Период уведомления о расторжении договора Поставщиком"
                                           name="periodTerminationContract"
                                           colProps={{ md: 18, xl: 12 }}
@@ -2368,6 +2534,7 @@ const debouncedFetch = useCallback(
                           {filesResponse?.data.map((f) => {
                               return (
                                   <ProFormUploadButton
+                                      disabled={isQuestionnaireSent}
                                       key={f.code}
                                       title="Загрузить"
                                       label={f.title}
