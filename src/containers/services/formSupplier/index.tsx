@@ -131,14 +131,14 @@ export const FormSupplierContainer: React.FC = () => {
                     ? 1
                     : 0,
                 contactOfProviderTable:
-                    formData.secondStep.contactOfProviderTable.map(
+                    formData.secondStep.contactOfProviderTable?.map(
                         (
                             contactOfProvider: IContactOfProviderTable
                         ) => {
                             return {
                                 ...contactOfProvider,
                                 timeRange:
-                                    contactOfProvider.timeRange.map(
+                                    contactOfProvider?.timeRange?.map(
                                         (time: string) =>
                                             dayjs(time).format(
                                                 'HH:mm'
