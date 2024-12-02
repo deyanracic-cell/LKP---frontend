@@ -474,7 +474,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                       >
                           <Checkbox.Group style={{ width: '100%' }}>
                               <Row>
-                                  {waresGroup?.result.map((value) => (
+                                  {waresGroup?.data.map((value) => (
                                       <Col key={value.groupId} span={12}>
                                           <Checkbox value={value.groupId}>
                                               {value.groupName}
