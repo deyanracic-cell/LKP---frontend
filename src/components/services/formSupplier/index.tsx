@@ -38,6 +38,7 @@ import { debounce } from "lodash";
 import { useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
 import { openNotification } from "modules/common";
+import { registrationApi } from "api/registrartion/api";
 
 const { Text, Link } = Typography;
 
@@ -47,8 +48,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
 
   const isQuestionnaireSent = useSelector((state: IRootState) => state.user.questionnaireSent) // если ранее отправлял анкету, блочим поля
   const [modal, contextHolder] = Modal.useModal();
+//   const { data: waresGroupsResponse, isFetching: loadingWaresGroup } =
+//     commonApi.endpoints.getWaresGroupsComm.useQuery();
+
   const { data: waresGroupsResponse, isFetching: loadingWaresGroup } =
-    commonApi.endpoints.getWaresGroupsComm.useQuery();
+      registrationApi.endpoints.getWaresGroups.useQuery()
 
   const {
     data: OrganizationTypesResponse,

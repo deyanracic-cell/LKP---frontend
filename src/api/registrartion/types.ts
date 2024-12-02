@@ -1,6 +1,7 @@
 import { DataNode } from "antd/lib/tree";
 import { IWaresGroupsComm } from "api/common/types";
 import { ICommonResponse } from "api/types";
+import { IValueLabel } from "types";
 
 export interface IPartnerInfoByInnResponse extends ICommonResponse {
   data: {
@@ -27,7 +28,10 @@ export interface IRegisterPartnerRequest {
 
 }
 
-export interface IWaresGroupsRegistrationResponse  {
-  result: IWaresGroupsComm[];
-  options: DataNode[]
+export interface IWaresGroupsRegistrationResponse {
+    // result: IWaresGroupsComm[]
+    data: IWaresGroupsComm[]
+
+    // options: DataNode[]
+    waresType: IValueLabel[]
 }
