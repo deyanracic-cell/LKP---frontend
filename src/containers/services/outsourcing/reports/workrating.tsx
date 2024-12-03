@@ -3,6 +3,8 @@ import { outsourcingApi } from 'api/outsourcing/api'
 import {
     IOutsourcingSheetCompletedReport,
     IOutsourcingSheetCompletedRequest,
+    IOutsourcingSheetWorkRaitingReportRow,
+    IOutsourcingWorkRaitingData,
 } from 'api/outsourcing/types'
 import { OutsourcingSheetCompletedReportForm } from 'components/services/outsourcing/reports/sheetcompleted'
 import { OutsourcingWorkRatingForm } from 'components/services/outsourcing/reports/workrating'
@@ -19,8 +21,8 @@ const OutsourcingReportWorkRatingContainer: React.FC = () => {
     const { data: workTypesResponse, isFetching: loadingWorkTypes } =
         outsourcingApi.endpoints.getWorkTypes.useQuery()
 
-    const [sheetCompletedReportPerformFetch, { isLoading: loading }] =
-        outsourcingApi.endpoints.getSheetCompletedReport.useMutation()
+    const [sheetCompletedReportWorkRaitingFetch, { isLoading: loading }] =
+        outsourcingApi.endpoints.getSheetWorkRaitingReport.useMutation()
     const currentSupplier = useSelector(
         (state: IRootState) => state.user.currentSupplier
     )
@@ -38,11 +40,12 @@ const OutsourcingReportWorkRatingContainer: React.FC = () => {
     const stateOutsourcingPeriod = useSelector(
         (state: IRootState) => state.outsourcing.period
     )
-    const [reportResult, setReportResult] = useState({
-        dateFrom: new Date(),
-        dateTo: new Date(),
-        reports: [] as IOutsourcingSheetCompletedReport[],
-    })
+    const [reportResult, setReportResult] =
+        useState<IOutsourcingWorkRaitingData>({
+            dateFrom: new Date(),
+            dateTo: new Date(),
+            rows: [],
+        })
     const [form] = Form.useForm()
 
     useEffect(() => {
@@ -87,7 +90,7 @@ const OutsourcingReportWorkRatingContainer: React.FC = () => {
                 separate: formValues.separate ? formValues.separate : false,
             }
             try {
-                const res = await sheetCompletedReportPerformFetch(
+                const res = await sheetCompletedReportWorkRaitingFetch(
                     requestData
                 ).unwrap()
                 setReportResult(res.data)
@@ -95,7 +98,7 @@ const OutsourcingReportWorkRatingContainer: React.FC = () => {
             } catch {}
         })
     }, [
-        sheetCompletedReportPerformFetch,
+        sheetCompletedReportWorkRaitingFetch,
         currentSupplier.id,
         form,
         stateCommon.availableStores.length,

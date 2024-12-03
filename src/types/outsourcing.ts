@@ -14,6 +14,7 @@ import {
     IOutsourcingSelectionEmployeesResponse,
     IOutsourcingSheetCompletedData,
     IOutsourcingSheetCompletedReport,
+    IOutsourcingWorkRaitingData,
 } from 'api/outsourcing/types'
 import { FormInstance } from 'antd'
 
@@ -254,9 +255,14 @@ export interface IOutsourcingSheetCompletedReportProps
     reportResult?: IOutsourcingSheetCompletedData
 }
 
+export interface IOutsourcingSheetWorkRaitingProps
+    extends IOutsourcingBaseReportProps {
+    reportResult?: IOutsourcingWorkRaitingData
+}
+
 export interface IOutsourcingWorkRatingCompletedReportProps
     extends IOutsourcingBaseReportProps {
-    reportResult?: IOutsourcingSheetCompletedData
+    reportResult?: IOutsourcingWorkRaitingData
     employees: IOutsourcingEmployeesTableRow[]
 }
 

@@ -1,4 +1,4 @@
-import { IOutsourcingSheetCompletedReportRow } from 'api/outsourcing/types'
+import { IOutsourcingSheetCompletedReportRow, IOutsourcingSheetWorkRaitingReportRow } from 'api/outsourcing/types'
 import dayjs from 'dayjs'
 import { useMemo } from 'react'
 import { DateFormat, IOutsourcingSheetCompletedTemplProps } from 'types'
@@ -146,7 +146,7 @@ export const WorkRatingCompletedTemplate: React.FC<
                 </thead>
                 <tbody>
                     {props.data.rows?.map(
-                        (r: IOutsourcingSheetCompletedReportRow, index) => {
+                        (r: IOutsourcingSheetWorkRaitingReportRow, index) => {
                             return (
                                 <tr>
                                     <td>ФИО сотрудника</td>
@@ -155,20 +155,23 @@ export const WorkRatingCompletedTemplate: React.FC<
                                     <td className="td_center">
                                         оценка за день
                                     </td>
+
                                     {columns.map((day, i) => {
-                                        const d = r.days.find(
-                                            (v) => v.day === i + 1
-                                        )
-                                        return d ? (
-                                            <td className="td_center  td_minwidth">
-                                                {/* {d?.day.toString()}/
-                                                {d?.night.toString()} */}
-                                                оценка в маг
-                                            </td>
-                                        ) : (
-                                            <td className="td_minwidth"></td>
-                                        )
+                                        // const d = r.days.find(
+                                        //     (v) => v.date === i + 1
+                                        // )
+                                        return <td className="td_minwidth"></td>
+                                        // return d ? (
+                                        //     <td className="td_center  td_minwidth">
+                                        //         {/* {d?.day.toString()}/
+                                        //         {d?.night.toString()} */}
+                                        //         оценка в маг
+                                        //     </td>
+                                        // ) : (
+                                        //     <td className="td_minwidth"></td>
+                                        // )
                                     })}
+                                    
                                 </tr>
                             )
                         }
