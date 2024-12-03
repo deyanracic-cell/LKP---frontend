@@ -19,18 +19,23 @@ const PriceChange = React.lazy(() => import("pages/priceChange"));
 const Outsourcing = React.lazy(() => import("pages/outsourcing"));
 const OutsourcingSheetCompletedReport = React.lazy(() => import("containers/services/outsourcing/reports/sheetcompleted"));
 const OutsourcingPlanFactReport = React.lazy(() => import("containers/services/outsourcing/reports/planfact"));
+const OutsourcingSheetWorkRaitingReport = React.lazy(
+    () => import('containers/services/outsourcing/reports/workrating')
+)
+
 
 export enum Services {
-  supplierUndersupply = "undersupply",
-  penaltyregistry = "penaltyregistry",
-  undersupplyReport = "undersupplyReport",
-  scheduleDelivery = "scheduleDelivery",
-  invoice = "invoice",
-  priceChange = "priceChange",
-  form = "form",
-  outsourcing = "outsourcing",
-  outsourcingSheetCompletedReport = "outsourcingSheetCompletedReport",
-  outsourcingPlanFactReport = "outsourcingPlanFactReport",
+    supplierUndersupply = 'undersupply',
+    penaltyregistry = 'penaltyregistry',
+    undersupplyReport = 'undersupplyReport',
+    scheduleDelivery = 'scheduleDelivery',
+    invoice = 'invoice',
+    priceChange = 'priceChange',
+    form = 'form',
+    outsourcing = 'outsourcing',
+    outsourcingSheetCompletedReport = 'outsourcingSheetCompletedReport',
+    outsourcingPlanFactReport = 'outsourcingPlanFactReport',
+    outsourcingSheetWorkRaitingReport = 'outsourcingSheetWorkRaitingReport',
 }
 
 export const authorizedServices = (roles: string[]) => {
@@ -135,6 +140,14 @@ export const authorizedServices = (roles: string[]) => {
       title: "План-факт расхождения",
       itAntIcon: false,
     });
+    arr.set(Services.outsourcingSheetWorkRaitingReport, {
+        exact: true,
+        path: '/services/outsourcing/reports/workraiting',
+        component: OutsourcingSheetWorkRaitingReport,
+        icon: TeamOutlined,
+        title: 'Отчет оценки качества работ',
+        itAntIcon: false,
+    })
   }
   return arr;
 };
