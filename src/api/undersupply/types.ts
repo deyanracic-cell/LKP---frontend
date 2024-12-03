@@ -154,6 +154,12 @@ export type PenaltyRegistryResponse = {
     supplierSolutionId: string
     isAvailable: boolean
     attachments: boolean
+    isPromo: boolean,
+    promoValue: string,
+    format: string,
+    formatId: string,
+    producer: string,
+    producerId: string,
 }
 
 // export interface PenaltyRegistryResponse extends CommonResponse {
@@ -161,10 +167,15 @@ export type PenaltyRegistryResponse = {
 // }
 
 export type PenaltyRegistryRequest = {
-  supplierCode: string;
-  periodStart: string;
-  periodEnd: string;
-};
+    supplierCode: string
+    periodStart: string
+    periodEnd: string
+    segments: string[]
+    producers: string[]
+    storeFormats: string[]
+    isPromo: boolean | null
+    managerSolutionStatus: string[]
+}
 
 
 export interface PaymentOptionsResponse extends ICommonResponse {

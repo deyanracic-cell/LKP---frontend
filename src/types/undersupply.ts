@@ -30,6 +30,15 @@ export type PeriodTypeUndersupply = {
   endDate: DateTypeUndersupply;
 };
 
+export type PenaltyRegistryFiltersParams = {
+    period: PeriodTypeUndersupply
+    segmentsParamsValue: IValue[]
+    producersParamsValue: IValue[]
+    storeFormatsParamsValue: IValue[]
+    managerSolutionsStatusParamsValue: IValue[]
+    isPromo: boolean | null
+}
+
 export type UndersupplyTableContentParametersType = {
   supplierCode: string;
   orderStatus: string;
@@ -195,12 +204,26 @@ export type ParametersTableSupplierContainerPropsType = {
   period: PeriodTypeUndersupply;
 };
 
+// export type ParamsFilterPenalty = {
+//     segments: string[]
+//     producers: string[]
+//     storeFormats: string[]
+//     isPromo: boolean
+//     managerSolutionStatus: string[]
+// }
+
 export type ParametersPenaltyRegistryContainerPropsType = {
-  parametersVisible: boolean;
-  setParametersVisible: (visible: boolean) => void;
-  period: PeriodTypeUndersupply;
-  setPeriod: (period: PeriodTypeUndersupply) => void;
-};
+    parametersVisible: boolean
+    setParametersVisible: (visible: boolean) => void
+    period: PeriodTypeUndersupply
+    setFiltersParams: (params: any) => void
+    // setPeriod: (period: PeriodTypeUndersupply) => void
+    // setSegmentsParamsValue: (value: any) => void
+    // setProducersParamsValue: (value: any) => void
+    // setStoreFormatsParamsValue: (value: any) => void
+    // setManagerSolutionsStatusParamsValue: (value: any) => void
+    // setIsPromo: (value: boolean | null) => void
+}
 
 export type PageHeaderTableSupplierContainerPropsType = {
   setParametersVisible: (visible: boolean) => void;
@@ -249,17 +272,17 @@ export type ActionsColumnsType = {
 };
 
 export type ParametersTableSupplierFormPropsType = {
-  form: FormInstance<any>;
-  parametersVisible: boolean;
-  setParametersVisible: (visible: boolean) => void;
-  applyParameters: () => void;
-  status: IValue;
-  statusList: IValue[];
-  setNewStatus: Dispatch<SetStateAction<IValue>>;
-  setDefaultParameters: () => void;
-  period: PeriodTypeUndersupply;
-  datePickerOnChangeHandler: (date: any, dateString: string[]) => void;
-};
+    form: FormInstance<any>
+    parametersVisible: boolean
+    setParametersVisible: (visible: boolean) => void
+    applyParameters: () => void
+    status: IValue
+    statusList: IValue[]
+    setNewStatus: Dispatch<SetStateAction<IValue>>
+    setDefaultParameters: () => void
+    period: PeriodTypeUndersupply
+    datePickerOnChangeHandler: (date: any, dateString: string[]) => void
+}
 
 export type MenuPenaltyRegistryContainerPropsType = {
   period: PeriodTypeUndersupply;
@@ -267,46 +290,56 @@ export type MenuPenaltyRegistryContainerPropsType = {
 };
 
 export type PenaltyRegistryFormPropsType = {
-  onConfirmHandler: (
-    e: React.MouseEvent<HTMLElement> | undefined,
-    record: PenaltyRegistryResponse
-  ) => void;
-  tableContent: PenaltyRegistryResponse[];
-  // handleSearch: (
-  //     selectedKeys: string[],
-  //     confirm: () => void,
-  //     dataIndex: string
-  // ) => void
-  // handleReset: (clearFilters: () => void) => void
-  form: FormInstance<any>;
-  isEditing: (record: PenaltyRegistryResponse) => void;
-  supplierSolutionOnChangeHandler: (
-    value: string,
-    record: PenaltyRegistryResponse
-  ) => void;
-  supplierSolutionOnClear: (record: PenaltyRegistryResponse) => void;
-  penaltyRegistryVisible: boolean;
-  onCloseHandler: () => void;
-  period: PeriodTypeUndersupply;
-  setPeriod: Dispatch<SetStateAction<PeriodTypeUndersupply>>;
-  loading: boolean;
-  pageSize: number;
-  setPageSize: (pageSize: number) => void;
-  downloadFileClick: (segment: string, date: string) => void;
-  managerSolutionsFilter: string[];
-  paymentOptions: IValue[] | undefined;
-  paymentOptionsLoading: boolean;
-};
+    onConfirmHandler: (
+        e: React.MouseEvent<HTMLElement> | undefined,
+        record: PenaltyRegistryResponse
+    ) => void
+    tableContent: PenaltyRegistryResponse[]
+    // handleSearch: (
+    //     selectedKeys: string[],
+    //     confirm: () => void,
+    //     dataIndex: string
+    // ) => void
+    // handleReset: (clearFilters: () => void) => void
+    form: FormInstance<any>
+    isEditing: (record: PenaltyRegistryResponse) => void
+    supplierSolutionOnChangeHandler: (
+        value: string,
+        record: PenaltyRegistryResponse
+    ) => void
+    supplierSolutionOnClear: (record: PenaltyRegistryResponse) => void
+    penaltyRegistryVisible: boolean
+    onCloseHandler: () => void
+    period: PeriodTypeUndersupply
+    // setPeriod: Dispatch<SetStateAction<PeriodTypeUndersupply>>;
+    loading: boolean
+    pageSize: number
+    setPageSize: (pageSize: number) => void
+    downloadFileClick: (segment: string, date: string) => void
+    managerSolutionsFilter: string[]
+    paymentOptions: IValue[] | undefined
+    paymentOptionsLoading: boolean
+}
+
+
 
 export type ParametersPenaltyRegistryFormPropsType = {
-  form: FormInstance<any>;
-  parametersVisible: boolean;
-  setParametersVisible: (visible: boolean) => void;
-  applyParameters: () => void;
-  setDefaultParameters: () => void;
-  period: PeriodTypeUndersupply;
-  datePickerOnChangeHandler: (date: any, dateString: string[]) => void;
-};
+    form: FormInstance<any>
+    parametersVisible: boolean
+    setParametersVisible: (visible: boolean) => void
+    applyParameters: () => void
+    setDefaultParameters: () => void
+    period: PeriodTypeUndersupply
+    datePickerOnChangeHandler: (date: any, dateString: string[]) => void
+    stateCommon: ICommon
+    setSegmentsParamsValue: (value: any) => void
+    setProducersParamsValue: (value: any) => void
+    setStoreFormatsParamsValue: (value: any) => void
+    setManagerSolutionsStatusParamsValue: (value: any) => void
+    setIsPromo: (value: boolean | null) => void
+    listPromo: { key: boolean; value: string }[]
+    listManagerSolutionsStatus: { key: string; value: string }[]
+}
 
 export interface IEditableCellProps extends React.HTMLAttributes<HTMLElement> {
   editing: boolean;
@@ -330,21 +363,24 @@ export type PenaltyInfoFormPropsType = {
 };
 
 export type PenaltyRegistrySupplierTableContentApiType = {
-  supplier: IValue;
-  date: string;
-  segment: IValue;
-  managerSolution: IValue;
-  amountToPay: number;
-  comment: string;
-  supplierSolution: IValue;
-  undersupplyQuantity: number;
-  undersupplySum: number;
-  penaltyAmount: number;
-  penaltyPercentage: number;
-  pureServiceLevel: number;
-  isAvailable: boolean;
-  attachments: boolean;
-};
+    supplier: IValue
+    date: string
+    segment: IValue
+    managerSolution: IValue
+    amountToPay: number
+    comment: string
+    supplierSolution: IValue
+    undersupplyQuantity: number
+    undersupplySum: number
+    penaltyAmount: number
+    penaltyPercentage: number
+    pureServiceLevel: number
+    isAvailable: boolean
+    attachments: boolean
+    isPromo: boolean
+    storeFormat: IValue
+    producer: IValue
+}
 
 // export type BatchParametersApiType = {
 //     quantityOfGoods: number

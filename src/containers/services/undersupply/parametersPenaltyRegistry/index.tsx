@@ -1,18 +1,55 @@
 import React, { useState } from "react";
-import { ParametersPenaltyRegistryContainerPropsType } from "types";
+import { ParametersPenaltyRegistryContainerPropsType, PenaltyRegistryFiltersParams } from "types";
 import { Form } from "antd";
 import { ParametersPenaltyRegistryForm } from "components/services/undersupply/parametersPenaltyRegistry";
+import { useSelector } from "react-redux";
+import { IRootState } from "redux/reducers/state";
+import { LIST_MANAGER_SOLUTIONS_STATUS, LIST_PROMO } from "const/constants";
 
 export const ParametersPenaltyRegistryContainer: React.FC<
   ParametersPenaltyRegistryContainerPropsType
 > = (props) => {
   const [form] = Form.useForm();
   const [newPeriod, setNewPeriod] = useState(props.period);
+  const [segmentsParamsValue, setSegmentsParamsValue] = useState([])
+  const [producersParamsValue, setProducersParamsValue] = useState([])
+  const [storeFormatsParamsValue, setStoreFormatsParamsValue] = useState([])
+  const [managerSolutionsStatusParamsValue, setManagerSolutionsStatusParamsValue] =
+      useState([])
+  const [isPromo, setIsPromo] = useState<boolean | null>(null)
 
+  const stateCommon = useSelector((state: IRootState) => state.common)
   const applyParameters = () => {
     if (newPeriod !== props.period) {
-      props.setPeriod(newPeriod);
+      props.setFiltersParams((prev: PenaltyRegistryFiltersParams) => ({
+          ...prev,
+          period: newPeriod,
+          segmentsParamsValue,
+          producersParamsValue,
+          storeFormatsParamsValue,
+          managerSolutionsStatusParamsValue,
+          isPromo,
+      }))
+    } else {
+      props.setFiltersParams((prev: PenaltyRegistryFiltersParams) => ({
+          ...prev,
+          segmentsParamsValue,
+          producersParamsValue,
+          storeFormatsParamsValue,
+          managerSolutionsStatusParamsValue,
+          isPromo,
+      }))
     }
+          //     segmentsParamsValue: [],
+          // producersParamsValue: [],
+          // storeFormatsParamsValue: [],
+          // managerSolutionsStatusParamsValue: [],
+          // isPromo: null,
+
+    // if (newPeriod !== props.period) {
+    //     props.setPeriod(newPeriod);
+    // }
+
   };
 
   const datePickerOnChangeHandler = (date: any, dateString: string[]) => {
@@ -33,14 +70,24 @@ export const ParametersPenaltyRegistryContainer: React.FC<
   };
 
   return (
-    <ParametersPenaltyRegistryForm
-      form={form}
-      parametersVisible={props.parametersVisible}
-      setParametersVisible={props.setParametersVisible}
-      applyParameters={applyParameters}
-      period={props.period}
-      datePickerOnChangeHandler={datePickerOnChangeHandler}
-      setDefaultParameters={setDefaultParameters}
-    />
-  );
+      <ParametersPenaltyRegistryForm
+          form={form}
+          parametersVisible={props.parametersVisible}
+          setParametersVisible={props.setParametersVisible}
+          setSegmentsParamsValue={setSegmentsParamsValue}
+          setProducersParamsValue={setProducersParamsValue}
+          setStoreFormatsParamsValue={setStoreFormatsParamsValue}
+          setManagerSolutionsStatusParamsValue={
+              setManagerSolutionsStatusParamsValue
+          }
+          setIsPromo={setIsPromo}
+          applyParameters={applyParameters}
+          period={props.period}
+          datePickerOnChangeHandler={datePickerOnChangeHandler}
+          setDefaultParameters={setDefaultParameters}
+          stateCommon={stateCommon}
+          listPromo={LIST_PROMO}
+          listManagerSolutionsStatus={LIST_MANAGER_SOLUTIONS_STATUS}
+      />
+  )
 };
