@@ -70,7 +70,7 @@ export const PageHeaderOutsourcingForm: React.FC<
       },
       {
           label: (
-              <NavLink to="/services/outsourcing/reports/sheetcompleted">
+              <NavLink to="/services/outsourcing/reports/workraiting">
                   Отчет оценки качества работ
               </NavLink>
           ),
