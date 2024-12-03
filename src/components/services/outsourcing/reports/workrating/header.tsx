@@ -7,7 +7,7 @@ import {
     Select,
     Space,
 } from 'antd'
-// import { IOutsourcingWorkRatingCompletedReportProps } from 'types'
+import { IOutsourcingWorkRatingCompletedReportProps } from 'types'
 import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button_ok_white.svg'
 import { inputContainOption } from 'modules/antd/utils'
 import locale from 'antd/es/date-picker/locale/ru_RU'
@@ -16,7 +16,7 @@ import { PageHeader } from '@ant-design/pro-layout'
 const { Option } = Select
 
 export const OutsourcingWorkRatingReportHeader: React.FC<
-    any
+    IOutsourcingWorkRatingCompletedReportProps
 > = (props) => {
     return (
         <>
@@ -73,7 +73,7 @@ export const OutsourcingWorkRatingReportHeader: React.FC<
                             }
                             allowClear={true}
                         >
-                            {props.employees?.map((employee: any) => (
+                            {props.employees?.map((employee) => (
                                 <Option
                                     key={employee.employeeGuid}
                                     value={employee.employee}
@@ -102,7 +102,7 @@ export const OutsourcingWorkRatingReportHeader: React.FC<
                             }
                             allowClear={true}
                         >
-                            {props.workTypes?.map((param: any) => (
+                            {props.workTypes?.map((param) => (
                                 <Option key={param.guid} value={param.guid}>
                                     {param.guid
                                         ? param.name
@@ -127,7 +127,7 @@ export const OutsourcingWorkRatingReportHeader: React.FC<
                                 if (value.includes('all')) {
                                     const fr =
                                         props.stateCommon.filterStores.map(
-                                            (param: any) => param.id
+                                            (param) => param.id
                                         )
                                     props.form.setFieldsValue({
                                         stores: fr,
@@ -139,11 +139,13 @@ export const OutsourcingWorkRatingReportHeader: React.FC<
                                 }
                             }}
                         >
-                            {props.stateCommon.filterStores.map((param: any) => (
-                                <Option key={param.id} value={param.id}>
-                                    {param.value}
-                                </Option>
-                            ))}
+                            {props.stateCommon.filterStores.map(
+                                (param) => (
+                                    <Option key={param.id} value={param.id}>
+                                        {param.value}
+                                    </Option>
+                                )
+                            )}
                         </Select>
                     </Form.Item>
                 </Col>

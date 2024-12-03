@@ -254,6 +254,16 @@ export interface IOutsourcingSheetCompletedReportProps
     reportResult?: IOutsourcingSheetCompletedData
 }
 
+export interface IOutsourcingWorkRatingCompletedReportProps
+    extends IOutsourcingBaseReportProps {
+    reportResult?: IOutsourcingSheetCompletedData
+    employees: IOutsourcingEmployeesTableRow[]
+}
+
+export interface IOutsourcingWorkRatingProps {
+    loading: boolean
+} 
+
 export interface IOutsourcingSheetCompletedTemplProps {
     dateFrom: Date
     dateTo: Date

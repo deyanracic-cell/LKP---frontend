@@ -1,5 +1,5 @@
 import { Form, Spin } from 'antd'
-// import { IOutsourcingWorkRatingCompletedReportProps } from 'types'
+import { IOutsourcingWorkRatingCompletedReportProps } from 'types'
 import '../styles.css'
 // import { OutsourcingSheetCompletedReportHeader } from './header'
 import { LAYOUT_HEIGHT, PADDING_MAIN } from 'const/constants'
@@ -8,7 +8,7 @@ import { OutsourcingWorkRatingReportBody } from './body'
 // import { OutsourcingSheetCompletedReportBody } from './body'
 
 export const OutsourcingWorkRatingForm: React.FC<
-    any
+    IOutsourcingWorkRatingCompletedReportProps
 > = (props) => {
     return (
         <div
