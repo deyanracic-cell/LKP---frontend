@@ -203,7 +203,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
             supplierSolution: value ? value : '',
             userUuid: user.uuid,
             isPromo: record.isPromo,
-            producerCode: String(record.producerId),
+            producerCode: record.producerId,
             formatId: record.formatId,
           })
           await penaltyRegistrySavePerformFetch(requestData).unwrap();
