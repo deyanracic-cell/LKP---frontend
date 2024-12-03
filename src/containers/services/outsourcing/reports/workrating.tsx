@@ -69,21 +69,13 @@ const OutsourcingReportWorkRatingContainer: React.FC = () => {
                     formValues.period[1],
                     DateFormat.toStringDDDot
                 ).format(),
-                stores:
-                    formValues.checkStores &&
-                    formValues.checkStores.length !==
-                        stateCommon.availableStores.length
-                        ? formValues.checkStores.map((param: string) => ({
-                              store: param,
-                          }))
-                        : [],
+                stores: formValues.checkStores ? formValues.checkStores : [],
                 typeWorks: formValues.workTypes
-                    ? formValues.workTypes.map((guid: string) => ({
-                          typeWork: guid,
-                      }))
+                    ? formValues.workTypes
                     : [],
                 employees: formValues.workEmployees
-                    ? formValues.workEmployees: [],
+                    ? formValues.workEmployees
+                    : [],
                 separate: formValues.separate ? formValues.separate : false,
             }
             try {
