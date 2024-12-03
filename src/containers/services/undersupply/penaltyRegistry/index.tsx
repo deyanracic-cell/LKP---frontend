@@ -259,7 +259,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
           segmentCode: segment.id,
           userUuid: user.uuid,
           isPromo: record.isPromo,
-          producerCode: String(record.producerId),
+          producerCode: record.producerId,
           formatId: record.formatId
         });
         await penaltyRegistryConfirmPerformFetch(requestData).unwrap();
