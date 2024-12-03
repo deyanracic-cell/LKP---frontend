@@ -76,7 +76,8 @@ export const OutsourcingWorkRatingReportHeader: React.FC<
                             {props.employees?.map((employee) => (
                                 <Option
                                     key={employee.employeeGuid}
-                                    value={employee.employee}
+                                    // value={employee.employee}
+                                    value={employee.employeeGuid}
                                 >
                                     {employee.employeeGuid
                                         ? employee.employee
@@ -139,13 +140,11 @@ export const OutsourcingWorkRatingReportHeader: React.FC<
                                 }
                             }}
                         >
-                            {props.stateCommon.filterStores.map(
-                                (param) => (
-                                    <Option key={param.id} value={param.id}>
-                                        {param.value}
-                                    </Option>
-                                )
-                            )}
+                            {props.stateCommon.filterStores.map((param) => (
+                                <Option key={param.id} value={param.id}>
+                                    {param.value}
+                                </Option>
+                            ))}
                         </Select>
                     </Form.Item>
                 </Col>

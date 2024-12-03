@@ -1,16 +1,16 @@
-import { IOutsourcingSheetCompletedReportProps } from 'types'
+import { IOutsourcingWorkRatingCompletedReportProps } from 'types'
 import { WorkRatingCompletedTemplate } from './template'
 import { Button, Space } from 'antd'
 import { ReactComponent as PrintIcon } from 'icons/print.svg'
 
 export const OutsourcingWorkRatingReportBody: React.FC<
-    IOutsourcingSheetCompletedReportProps
-> = (props: IOutsourcingSheetCompletedReportProps) => {
+    IOutsourcingWorkRatingCompletedReportProps
+> = (props: IOutsourcingWorkRatingCompletedReportProps) => {
     let key = 0
     return (
         <>
-            {props.reportResult && props.reportResult.reports.length !== 0 ? (
-                props.reportResult.reports.map((report) => {
+            {props.reportResult && props.reportResult.rows.length !== 0 ? (
+                props.reportResult.rows.map((report) => {
                     key++
                     const templateProps = {
                         key: key,

@@ -456,7 +456,7 @@ export interface OutsourcingSheetCompletedReportDay {
 }
 
 export interface OutsourcingSheetWorkRaitingReportDay {
-    rating: 4
+    rating: number
     date: string
     shopName: string
 }
@@ -487,7 +487,7 @@ export interface IOutsourcingSheetCompletedReport {
         hourDay: Number
         hourNight: Number
     }
-    rows: IOutsourcingSheetWorkRaitingReportRow[]
+    rows: IOutsourcingSheetCompletedReportRow[]
 }
 
 export interface IOutsourcingSheetCompletedData {
@@ -499,7 +499,7 @@ export interface IOutsourcingSheetCompletedData {
 export interface IOutsourcingWorkRaitingData {
     dateFrom: Date
     dateTo: Date
-    rows: IOutsourcingSheetCompletedReport[]
+    rows: IOutsourcingSheetWorkRaitingReportRow[]
 }
 
 export interface IOutsourcingSheetCompletedResponse extends ICommonResponse {

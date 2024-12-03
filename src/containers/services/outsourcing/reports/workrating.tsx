@@ -82,11 +82,8 @@ const OutsourcingReportWorkRatingContainer: React.FC = () => {
                           typeWork: guid,
                       }))
                     : [],
-                employees: formValues.employees
-                    ? formValues.employees.map((f: { employeeId: string }) => ({
-                          employee: f.employeeId,
-                      }))
-                    : [],
+                employees: formValues.workEmployees
+                    ? formValues.workEmployees: [],
                 separate: formValues.separate ? formValues.separate : false,
             }
             try {

@@ -9,7 +9,7 @@ import { OutsourcingWorkRatingReportBody } from './body'
 
 export const OutsourcingWorkRatingForm: React.FC<
     IOutsourcingWorkRatingCompletedReportProps
-> = (props) => {
+> = (props: IOutsourcingWorkRatingCompletedReportProps) => {
     return (
         <div
             id="sheet-completed-content"
@@ -22,7 +22,7 @@ export const OutsourcingWorkRatingForm: React.FC<
             <Spin size="large" spinning={props.loading}>
                 <Form form={props.form} layout="horizontal" size="small">
                     <OutsourcingWorkRatingReportHeader {...props} />
-                    {/* <OutsourcingWorkRatingReportBody {...props} /> */}
+                    <OutsourcingWorkRatingReportBody {...props} />
                 </Form>
             </Spin>
         </div>
