@@ -61,7 +61,6 @@ export const TableSupplierContainer: React.FC = () => {
         getUndersupplyTable,
         { data: tableContent, isFetching: tableLoading },
     ] = undersupplyApi.endpoints.getUndersupplyTable.useLazyQuery()
-
     const refreshPageSizeScroll = useCallback(() => {
         const divCom = document.getElementsByClassName(
             'div-table-undersupply'

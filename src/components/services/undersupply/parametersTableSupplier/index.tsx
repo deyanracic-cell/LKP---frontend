@@ -11,92 +11,95 @@ export const ParametersTableSupplierForm: React.FC<
   ParametersTableSupplierFormPropsType
 > = (props) => {
   return (
-    <Modal
-      className="modal"
-      forceRender
-      title={
-        <div>
-          ОТБОРЫ
-          <Tooltip title="Применить" key="ok">
-            <Button
-              className="button-ok"
-              icon={<ButtonOkIcon />}
-              ghost={true}
-              shape="circle"
-              onClick={() => {
-                props.applyParameters();
-                props.setParametersVisible(false);
-              }}
-            />
-          </Tooltip>
-        </div>
-      }
-      open={props.parametersVisible}
-      onCancel={() => {
-        props.setParametersVisible(false);
-        props.setDefaultParameters();
-      }}
-      footer={null}
-    >
-      <Form
-        labelCol={{ span: 5 }}
-        form={props.form}
-        layout="horizontal"
-        size="small"
-        hideRequiredMark
-        initialValues={{
-          status: props.status.id,
-          period: [props.period.startDate.dayjs, props.period.endDate.dayjs],
-        }}
+      <Modal
+          className="modal"
+          forceRender
+          title={
+              <div>
+                  ОТБОРЫ
+                  <Tooltip title="Применить" key="ok">
+                      <Button
+                          className="button-ok"
+                          icon={<ButtonOkIcon />}
+                          ghost={true}
+                          shape="circle"
+                          onClick={() => {
+                              props.applyParameters()
+                              props.setParametersVisible(false)
+                          }}
+                      />
+                  </Tooltip>
+              </div>
+          }
+          open={props.parametersVisible}
+          onCancel={() => {
+              props.setParametersVisible(false)
+              props.setDefaultParameters()
+          }}
+          footer={null}
       >
-        <Form.Item
-          name="status"
-          label="Статус заказа"
-          rules={[
-            {
-              required: true,
-              message: "Укажите статус заказа",
-            },
-          ]}
-        >
-          <Select
-            placeholder="Укажите статус заказа"
-            onChange={(
-              value: string,
-              optionData: any
-              // {
-              //     key: string
-              //     value: string
-              //     children: string
-              // }
-            ) => {
-              if ("children" in optionData) {
-                props.setNewStatus({
-                  id: value,
-                  value: optionData.children,
-                });
-              }
-            }}
+          <Form
+              labelCol={{ span: 5 }}
+              form={props.form}
+              layout="horizontal"
+              size="small"
+              hideRequiredMark
+              initialValues={{
+                  status: props.status.id,
+                  period: [
+                      props.period.startDate.dayjs,
+                      props.period.endDate.dayjs,
+                  ],
+              }}
           >
-            {props.statusList.map((param) => (
-              <Option key={param.id} value={param.id}>
-                {param.value}
-              </Option>
-            ))}
-          </Select>
-        </Form.Item>
+              <Form.Item
+                  name="status"
+                  label="Статус заказа"
+                  rules={[
+                      {
+                          required: true,
+                          message: 'Укажите статус заказа',
+                      },
+                  ]}
+              >
+                  <Select
+                      placeholder="Укажите статус заказа"
+                      onChange={(
+                          value: string,
+                          optionData: any
+                          // {
+                          //     key: string
+                          //     value: string
+                          //     children: string
+                          // }
+                      ) => {
+                          if ('children' in optionData) {
+                              props.setNewStatus({
+                                  id: value,
+                                  value: optionData.children,
+                              })
+                          }
+                      }}
+                  >
+                      {props.statusList.map((param) => (
+                          <Option key={param.id} value={param.id}>
+                              {param.value}
+                          </Option>
+                      ))}
+                  </Select>
+              </Form.Item>
 
-        <Form.Item name="period" label="Период">
-          <DatePicker.RangePicker
-            className="range-picker"
-            format={DateFormat.toStringDDDot}
-            locale={locale}
-            // @ts-ignore
-            getPopupContainer={(trigger) => trigger.parentElement}
-            onChange={props.datePickerOnChangeHandler}
-          />
-        </Form.Item>
-      </Form>
-    </Modal>
-  );
+              <Form.Item name="period" label="Период">
+                  <DatePicker.RangePicker
+                      className="range-picker"
+                      format={DateFormat.toStringDDDot}
+                      locale={locale}
+                      // @ts-ignore
+                      getPopupContainer={(trigger) => trigger.parentElement}
+                      onChange={props.datePickerOnChangeHandler}
+                  />
+              </Form.Item>
+          </Form>
+      </Modal>
+  )
 };
