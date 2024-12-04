@@ -51,28 +51,32 @@ export const PageHeaderOutsourcingForm: React.FC<
     },
   ];
 
-  const reportMenuItems: MenuProps["items"] = [
-    {
-      label: (
-        <NavLink
-            to='/services/outsourcing/reports/sheetcompleted'
-          >
-            Лист учета оказанных услуг
-          </NavLink>
-      ),
-      key: "sheetCompletedReport",
-    },
-    {
-      label: (
-        <NavLink
-            to='/services/outsourcing/reports/pf'
-          >
-            План-факт (расхождения)
-          </NavLink>
-      ),
-      key: "sheetCompletedReport",
-    },
-  ];
+  const reportMenuItems: MenuProps['items'] = [
+      {
+          label: (
+              <NavLink to="/services/outsourcing/reports/sheetcompleted">
+                  Лист учета оказанных услуг
+              </NavLink>
+          ),
+          key: 'sheetCompletedReport',
+      },
+      {
+          label: (
+              <NavLink to="/services/outsourcing/reports/pf">
+                  План-факт (расхождения)
+              </NavLink>
+          ),
+          key: 'sheetCompletedReport',
+      },
+      {
+          label: (
+              <NavLink to="/services/outsourcing/reports/workraiting">
+                  Отчет оценки качества работ
+              </NavLink>
+          ),
+          key: 'sheetWorkRaitingReport',
+      },
+  ]
 
   return (
     <PageHeader

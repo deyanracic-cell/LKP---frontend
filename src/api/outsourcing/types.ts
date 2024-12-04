@@ -440,10 +440,25 @@ export interface IOutsourcingSheetCompletedRequest {
     employees: IOutsourcingEmployees[]
 }
 
+export interface IOutsourcingSheetWorkRaitingRequest {
+    supplierCode: string
+    dateFrom: string
+    dateTo: string
+    stores: IOutsourcingStore[]
+    typeWorks: IOutsourcingTypeWorks[]
+    employees: IOutsourcingEmployees[]
+}
+
 export interface OutsourcingSheetCompletedReportDay {
     dayNum: Number
     day: Number
     night: Number
+}
+
+export interface OutsourcingSheetWorkRaitingReportDay {
+    rating: number
+    date: string
+    shopName: string
 }
 
 export interface IOutsourcingSheetCompletedReportRow {
@@ -457,6 +472,14 @@ export interface IOutsourcingSheetCompletedReportRow {
     totalDay: number
     totalNight: number
     days: OutsourcingSheetCompletedReportDay[]
+}
+
+export interface IOutsourcingSheetWorkRaitingReportRow {
+    employeeName: string
+    employeeID: string
+    typeWorkName: string
+    typeWorkID: string
+    days: OutsourcingSheetWorkRaitingReportDay[]
 }
 
 export interface IOutsourcingSheetCompletedReport {
@@ -473,8 +496,18 @@ export interface IOutsourcingSheetCompletedData {
     reports: IOutsourcingSheetCompletedReport[]
 }
 
+export interface IOutsourcingWorkRaitingData {
+    dateFrom: Date
+    dateTo: Date
+    rows: IOutsourcingSheetWorkRaitingReportRow[]
+}
+
 export interface IOutsourcingSheetCompletedResponse extends ICommonResponse {
     data: IOutsourcingSheetCompletedData
+}
+
+export interface IOutsourcingWorkRaitingResponse extends ICommonResponse {
+    data: IOutsourcingWorkRaitingData
 }
 
 export interface IOutsourcingPlanFactRequest {

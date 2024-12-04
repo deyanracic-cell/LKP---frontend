@@ -1,0 +1,34 @@
+import { IOutsourcingWorkRatingCompletedReportProps } from 'types'
+import { WorkRatingCompletedTemplate } from './template'
+import { Button, Space } from 'antd'
+import { ReactComponent as PrintIcon } from 'icons/print.svg'
+
+export const OutsourcingWorkRatingReportBody: React.FC<
+    IOutsourcingWorkRatingCompletedReportProps
+> = (props: IOutsourcingWorkRatingCompletedReportProps) => {
+    return (
+        <>
+            {props.reportResult && props.reportResult.rows.length !== 0 ? (
+                <>
+                    <Button
+                        className="primary"
+                        onClick={() => {
+                            props.printTemplate(
+                                <WorkRatingCompletedTemplate
+                                    {...props.reportResult}
+                                />
+                            )
+                        }}
+                    >
+                        <Space align="baseline">
+                            <PrintIcon /> Печатать
+                        </Space>
+                    </Button>
+                    <WorkRatingCompletedTemplate {...props.reportResult} />
+                </>
+            ) : (
+                <p>Нет данных</p>
+            )}
+        </>
+    )
+}

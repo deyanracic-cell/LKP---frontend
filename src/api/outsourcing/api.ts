@@ -33,6 +33,8 @@ import {
     IOutsourcingPlanFactResponse,
     IOutsourcingPlanFactRequest,
     IOutsourcingEmployeeUpdateRequest,
+    IOutsourcingSheetWorkRaitingRequest,
+    IOutsourcingWorkRaitingResponse,
 } from './types'
 import {
     getPretensionInfoContent,
@@ -545,6 +547,25 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                     body: {
                         supplierId: params.supplierCode,
                         separate: params.separate,
+                        dateFrom: params.dateFrom,
+                        dateTo: params.dateTo,
+                        stores: params.stores,
+                        typeWorks: params.typeWorks,
+                        employees: params.employees,
+                    },
+                }
+            },
+        }),
+        getSheetWorkRaitingReport: builder.mutation<
+            IOutsourcingWorkRaitingResponse,
+            IOutsourcingSheetWorkRaitingRequest
+        >({
+            query: (params) => {
+                return {
+                    url: `/outsourcing/report/quality`,
+                    method: 'POST',
+                    body: {
+                        supplierId: params.supplierCode,
                         dateFrom: params.dateFrom,
                         dateTo: params.dateTo,
                         stores: params.stores,

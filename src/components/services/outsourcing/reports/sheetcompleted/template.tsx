@@ -6,7 +6,6 @@ import { DateFormat, IOutsourcingSheetCompletedTemplProps } from 'types'
 export const SheetCompletedTemplate: React.FC<
     IOutsourcingSheetCompletedTemplProps
 > = (props: IOutsourcingSheetCompletedTemplProps) => {
-    console.log('props.data', props.data)
     const columns = useMemo(() => {
         const columns = []
 
