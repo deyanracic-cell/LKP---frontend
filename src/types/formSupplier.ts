@@ -1,6 +1,6 @@
 import type {  UploadRequestOption} from 'rc-upload/lib/interface';
 import { UploadFile } from "antd/lib";
-import { IFilePostData } from "api/formSupplier/types";
+import { ICommercialRulesResponse, IFilePostData } from "api/formSupplier/types";
 
 
 export interface FromSupplierComponentProps {

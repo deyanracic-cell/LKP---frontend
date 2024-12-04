@@ -27,10 +27,9 @@ import {
   StepsForm,
 } from "@ant-design/pro-components";
 import { DateFormat, FromSupplierComponentProps } from "types";
-import React, { Key, useCallback } from "react";
+import React, { Key, useCallback, useEffect } from "react";
 import { formSupplierApi } from "api/formSupplier/api";
-import { commonApi } from "api/common/api";
-import { getWaresGroupData, getWaresGroupUniqueData } from "api/common/util";
+import { getWaresGroupUniqueData } from "api/common/util";
 import { Button } from "antd/lib";
 import { ValidateStatus } from "antd/lib/form/FormItem";
 import { IValueLabelTypical } from "api/formSupplier/types";
@@ -46,64 +45,18 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
   props
 ) => {
 
-//   const isQuestionnaireSent = useSelector((state: IRootState) => state.user.questionnaireSent) // если ранее отправлял анкету, блочим поля
-const isQuestionnaireSent = false // временно для теста 
+  const isQuestionnaireSent = useSelector((state: IRootState) => state.user.questionnaireSent) // если ранее отправлял анкету, блочим поля
 
 const [modal, contextHolder] = Modal.useModal();
+
+// этот метод пока не доступен
 //   const { data: waresGroupsResponse, isFetching: loadingWaresGroup } =
 //     commonApi.endpoints.getWaresGroupsComm.useQuery();
 
-//   const { data: waresGroupsResponse, isFetching: loadingWaresGroup } =
-//       registrationApi.endpoints.getWaresGroups.useQuery()
+    //используем этот метод для получения группы товаров
+  const { data: waresGroupsResponse, isFetching: loadingWaresGroup } =
+      registrationApi.endpoints.getWaresGroups.useQuery()
 
-// временно для теста 
-    const waresGroupsResponse = getWaresGroupData([
-            {
-                groupId: '6da1c9a4-1dde-4441-a25b-7f88cb4ef84a',
-                groupName: 'ВИНО',
-                groupCode: '100562',
-                paymentDeferment: 40,
-                waresType: 'FOOD',
-                groupTypeId: '8',
-                groupTypeName: 'АЛКОГОЛЬНАЯ И ТАБАЧНАЯ ПРОДУКЦИЯ',
-                mercury: false,
-                segments: ['260'],
-            },
-            {
-                groupId: '8d7d5b8a-5e7d-45ce-9fa9-58cb86e8ba0c',
-                groupName: 'ВОДА, НАПИТКИ БЕЗАЛКОГОЛЬНЫЕ',
-                groupCode: '100563',
-                paymentDeferment: 40,
-                waresType: 'FOOD',
-                groupTypeId: '9',
-                groupTypeName: 'НАПИТКИ БЕЗАЛКОГОЛЬНЫЕ',
-                mercury: false,
-                segments: ['265'],
-            },
-            {
-                groupId: '8ea9ecb0-e147-4bff-a342-2be795fed77b',
-                groupName: 'ДЕКОРАТИВНАЯ КОСМЕТИКА, ПАРФЮМЕРИЯ, БИЖУТЕРИЯ',
-                groupCode: '100589',
-                paymentDeferment: 120,
-                waresType: 'NON_FOOD',
-                groupTypeId: '21',
-                groupTypeName: 'КОСМЕТИКА ПАРФЮМЕРИЯ ЛИЧНАЯ ГИГИЕНА',
-                mercury: false,
-                segments: ['391'],
-            },
-            {
-                groupId: '04f1dc23-5747-427b-9995-fda69028ddd3',
-                groupName: 'ДЕТСКОЕ ПИТАНИЕ',
-                groupCode: '100568',
-                paymentDeferment: 25,
-                waresType: 'FOOD',
-                groupTypeId: '10',
-                groupTypeName: 'ДЕТСКОЕ ПИТАНИЕ',
-                mercury: true,
-                segments: ['285'],
-            },
-        ],
-    )
   const {
     data: OrganizationTypesResponse,
     isFetching: loadingOrganizationTypes,
@@ -228,22 +181,6 @@ const [modal, contextHolder] = Modal.useModal();
         return name;
     }
   };
-
-//   const validatorEmployee = (
-//     getFieldValue: (name: any) => any,
-//     index: number,
-//     value: any
-//   ) => {
-//     const code = getFieldValue(["employees", index, "code"]);
-//     const required = contactListResponse?.data.find(
-//       (u) => u.id === code
-//     )?.required;
-//     if (!value && required) {
-//       return Promise.reject();
-//       // return Promise.reject(new Error("Поле обязательно для заполнения"))
-//     }
-//     return Promise.resolve();
-//   };
 
   const YesNoValuesTypical = (typicalConditionYes: boolean) => [
     {
@@ -387,9 +324,9 @@ const [modal, contextHolder] = Modal.useModal();
         }
       } else if (key === "periodChangesGoods") {
         const code =
-          waresGroupResponse?.waresType === "FOOD"
-            ? "periodChangesGoodsFood"
-            : "periodChangesGoodsNonFood";
+            waresGroupResponse?.waresType === 'Продуктовое направление (FOOD)'
+                ? 'periodChangesGoodsFood'
+                : 'periodChangesGoodsNonFood'
         return isRulesCommonTypicalConditions(code, value);
       }
     } else {
@@ -417,25 +354,83 @@ const [modal, contextHolder] = Modal.useModal();
       }),
     };
   };
+const propsRulesCommercialTerms = (key: string) => {
+    let rule
+    const waresGroups =
+        props.formMapRef.current[0].current?.getFieldValue('waresGroups')
 
-  const propsRulesCommercialTerms = (key: string) => {
-    const rule = commercialRulesResponse?.data.find((r) => r.name === key);
+    if (key === 'periodChangesGoods') {
+        //логика для выбора поля в зависимости от waresType
+        
+        // const waresType = waresGroupsResponse?.waresType[0]?.label
+        const waresType =
+            props.formMapRef.current[0].current?.getFieldValue('waresFood') // тут значения нет, пока пользователь не сделает выбор и в начале undefined, как без useEffect это можно отследить и брать актуальные значения для этой 
+            console.log('waresType', waresType)
+        const relevantKey =
+            waresType === 'Продуктовое направление (FOOD)'
+                ? 'periodChangesGoodsFood'
+                : 'periodChangesGoodsNonFood'
+        rule = commercialRulesResponse?.data.find((r) => r.name === relevantKey)
+        console.log('periodChangesGoods rule', rule)
+    } else if (key === 'defermentOfPayment') {
+        //логика для defermentOfPayment
+        const waresPriorityGroup = waresGroups?.find(
+            (e: any) => e.priority === true
+        )
+
+        const computedInitialValue = waresGroupsResponse?.data.find(
+            (el) => el.groupId === waresPriorityGroup?.segmentType
+        )?.paymentDeferment
+
+        const rulesDefermentOfPayment = commercialRulesResponse?.data.find(
+            (r) => r.name === key
+        )        
+        rule = {
+            ...rulesDefermentOfPayment,
+            initialValue: computedInitialValue,
+            typicalConditionMin: computedInitialValue,
+            typicalConditionMax: 1000,
+            value: computedInitialValue
+        }
+    } else {
+        //обычная логика поиска правил
+        rule = commercialRulesResponse?.data.find((r) => r.name === key)
+    }
+
+    //вычисление initialValue
+    const computedInitialValue =
+        rule?.initialValue ??
+        (rule?.typicalConditionMin !== null
+            ? rule?.typicalConditionMin
+            : undefined)
 
     return {
-      ...(rule &&
-        "min" in rule && {
-          min: rule.min,
+        ...(rule && {
+            min: rule.min !== null ? rule.min : undefined,
+            max: rule.max !== null ? rule.max : undefined,
+            initialValue: computedInitialValue,
         }),
-      ...(rule &&
-        "max" in rule && {
-          max: rule.max,
-        }),
-      ...(rule &&
-        rule.initialValue && {
-          initialValue: rule.initialValue,
-        }),
-    };
-  };
+    }
+}
+
+//   const propsRulesCommercialTerms = (key: string) => {
+//       const rule = commercialRulesResponse?.data.find((r) => r.name === key)
+
+//       // Логика для определения initialValue
+//       const computedInitialValue =
+//           rule?.initialValue ??
+//           (rule?.typicalConditionMin !== null
+//               ? rule?.typicalConditionMin
+//               : undefined)
+
+//       return {
+//           ...(rule && {
+//               min: rule.min !== null ? rule.min : undefined,
+//               max: rule.max !== null ? rule.max : undefined,
+//               initialValue: computedInitialValue,
+//           }),
+//       }
+//   }
 
 const handleWaresFoodChange = (index: number) => {
     //сбрасываем значения при изменении
@@ -487,13 +482,15 @@ const debouncedFetch = useCallback(
           <PageHeader
               className="form-supplier-page-header"
               backIcon={false}
-              title={`РЕГИСТРАЦИОННАЯ АНКЕТА ПОСТАВЩИКА ${isQuestionnaireSent ? "(РЕЖИМ ПРОСМОТРА)" : ""}`}
+              title={`РЕГИСТРАЦИОННАЯ АНКЕТА ПОСТАВЩИКА ${
+                  isQuestionnaireSent ? '(РЕЖИМ ПРОСМОТРА)' : ''
+              }`}
           />
 
           <Spin
               spinning={
                   props.loading ||
-                //   loadingWaresGroup ||
+                  loadingWaresGroup ||
                   loadingOrganizationTypes ||
                   loadingInfoByName ||
                   loadingOrganizationStatusTM ||
@@ -1929,7 +1926,7 @@ const debouncedFetch = useCallback(
                                       name="timeRange"
                                       colProps={{ flex: 'auto' }}
                                       label="Время работы"
-                                      rules={[ {required: requiredUser}]}
+                                      rules={[{ required: requiredUser }]}
                                       fieldProps={{
                                           format: 'HH:mm',
                                       }}
@@ -2214,22 +2211,26 @@ const debouncedFetch = useCallback(
                                       currentValues.underSupplyGoods
                                   }
                               >
-                                  {({ getFieldValue }) => (
-                                      <ProFormDigit
-                                          disabled={isQuestionnaireSent}
-                                          label="Штраф за недопоставку, % от суммы недопоставленного товара"
-                                          name="underSupplyGoods"
-                                          colProps={{ md: 18, xl: 12 }}
-                                          {...propsRulesCommercialTerms(
-                                              'underSupplyGoods'
-                                          )}
-                                          {...propsRulesTypicalConditions(
-                                              getFieldValue('underSupplyGoods'),
-                                              'underSupplyGoods',
-                                              '%'
-                                          )}
-                                      />
-                                  )}
+                                  {({ getFieldValue }) => {
+                                      return (
+                                          <ProFormDigit
+                                              disabled={isQuestionnaireSent}
+                                              label="Штраф за недопоставку, % от суммы недопоставленного товара"
+                                              name="underSupplyGoods"
+                                              colProps={{ md: 18, xl: 12 }}
+                                              {...propsRulesCommercialTerms(
+                                                  'underSupplyGoods'
+                                              )}
+                                              {...propsRulesTypicalConditions(
+                                                  getFieldValue(
+                                                      'underSupplyGoods'
+                                                  ),
+                                                  'underSupplyGoods',
+                                                  '%'
+                                              )}
+                                          />
+                                      )
+                                  }}
                               </ProForm.Item>
                               <ProForm.Item
                                   noStyle
