@@ -30,7 +30,7 @@ import { DateFormat, FromSupplierComponentProps } from "types";
 import React, { Key, useCallback } from "react";
 import { formSupplierApi } from "api/formSupplier/api";
 import { commonApi } from "api/common/api";
-import { getWaresGroupUniqueData } from "api/common/util";
+import { getWaresGroupData, getWaresGroupUniqueData } from "api/common/util";
 import { Button } from "antd/lib";
 import { ValidateStatus } from "antd/lib/form/FormItem";
 import { IValueLabelTypical } from "api/formSupplier/types";
@@ -46,14 +46,64 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
   props
 ) => {
 
-  const isQuestionnaireSent = useSelector((state: IRootState) => state.user.questionnaireSent) // если ранее отправлял анкету, блочим поля
-  const [modal, contextHolder] = Modal.useModal();
+//   const isQuestionnaireSent = useSelector((state: IRootState) => state.user.questionnaireSent) // если ранее отправлял анкету, блочим поля
+const isQuestionnaireSent = false // временно для теста 
+
+const [modal, contextHolder] = Modal.useModal();
 //   const { data: waresGroupsResponse, isFetching: loadingWaresGroup } =
 //     commonApi.endpoints.getWaresGroupsComm.useQuery();
 
-  const { data: waresGroupsResponse, isFetching: loadingWaresGroup } =
-      registrationApi.endpoints.getWaresGroups.useQuery()
+//   const { data: waresGroupsResponse, isFetching: loadingWaresGroup } =
+//       registrationApi.endpoints.getWaresGroups.useQuery()
 
+// временно для теста 
+    const waresGroupsResponse = getWaresGroupData([
+            {
+                groupId: '6da1c9a4-1dde-4441-a25b-7f88cb4ef84a',
+                groupName: 'ВИНО',
+                groupCode: '100562',
+                paymentDeferment: 40,
+                waresType: 'FOOD',
+                groupTypeId: '8',
+                groupTypeName: 'АЛКОГОЛЬНАЯ И ТАБАЧНАЯ ПРОДУКЦИЯ',
+                mercury: false,
+                segments: ['260'],
+            },
+            {
+                groupId: '8d7d5b8a-5e7d-45ce-9fa9-58cb86e8ba0c',
+                groupName: 'ВОДА, НАПИТКИ БЕЗАЛКОГОЛЬНЫЕ',
+                groupCode: '100563',
+                paymentDeferment: 40,
+                waresType: 'FOOD',
+                groupTypeId: '9',
+                groupTypeName: 'НАПИТКИ БЕЗАЛКОГОЛЬНЫЕ',
+                mercury: false,
+                segments: ['265'],
+            },
+            {
+                groupId: '8ea9ecb0-e147-4bff-a342-2be795fed77b',
+                groupName: 'ДЕКОРАТИВНАЯ КОСМЕТИКА, ПАРФЮМЕРИЯ, БИЖУТЕРИЯ',
+                groupCode: '100589',
+                paymentDeferment: 120,
+                waresType: 'NON_FOOD',
+                groupTypeId: '21',
+                groupTypeName: 'КОСМЕТИКА ПАРФЮМЕРИЯ ЛИЧНАЯ ГИГИЕНА',
+                mercury: false,
+                segments: ['391'],
+            },
+            {
+                groupId: '04f1dc23-5747-427b-9995-fda69028ddd3',
+                groupName: 'ДЕТСКОЕ ПИТАНИЕ',
+                groupCode: '100568',
+                paymentDeferment: 25,
+                waresType: 'FOOD',
+                groupTypeId: '10',
+                groupTypeName: 'ДЕТСКОЕ ПИТАНИЕ',
+                mercury: true,
+                segments: ['285'],
+            },
+        ],
+    )
   const {
     data: OrganizationTypesResponse,
     isFetching: loadingOrganizationTypes,
@@ -443,7 +493,7 @@ const debouncedFetch = useCallback(
           <Spin
               spinning={
                   props.loading ||
-                  loadingWaresGroup ||
+                //   loadingWaresGroup ||
                   loadingOrganizationTypes ||
                   loadingInfoByName ||
                   loadingOrganizationStatusTM ||
