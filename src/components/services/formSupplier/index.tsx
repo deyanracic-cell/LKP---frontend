@@ -1929,6 +1929,7 @@ const debouncedFetch = useCallback(
                                       name="timeRange"
                                       colProps={{ flex: 'auto' }}
                                       label="Время работы"
+                                      rules={[ {required: requiredUser}]}
                                       fieldProps={{
                                           format: 'HH:mm',
                                       }}

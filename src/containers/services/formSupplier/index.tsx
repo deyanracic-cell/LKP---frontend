@@ -193,22 +193,21 @@ export const FormSupplierContainer: React.FC = () => {
           setFormValues(formData);
         }
       } else if (formData) {
-        // console.log(
-        //     'normizeFormValues(formData)',
-        //     normizeFormValues(formData)
-        // )
-        
-        modal.confirm({
-          title: "Продолжить редактирование ранее созданной анкеты?",
-          centered: true,
-          icon: <ExclamationCircleOutlined rev={undefined} />,
-          okText: "Подтвердить",
-          cancelText: "Начать заново",
-          onOk() {
+        if(!userState.questionnaireSent) {
+          modal.confirm({
+              title: 'Продолжить редактирование ранее созданной анкеты?',
+              centered: true,
+              icon: <ExclamationCircleOutlined rev={undefined} />,
+              okText: 'Подтвердить',
+              cancelText: 'Начать заново',
+              onOk() {
+                  setFormValues(normizeFormValues(formData))
+                  // setFormValues(formData);
+              },
+          })
+        } else {
             setFormValues(normizeFormValues(formData))
-            // setFormValues(formData);
-          },
-        });
+        }
       }
     }
   }, [formActiveResponse]);
