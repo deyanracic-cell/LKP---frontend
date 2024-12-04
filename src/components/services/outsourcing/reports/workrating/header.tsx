@@ -12,7 +12,7 @@ import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button_ok_white.svg'
 import { inputContainOption } from 'modules/antd/utils'
 import locale from 'antd/es/date-picker/locale/ru_RU'
 import { PageHeader } from '@ant-design/pro-layout'
-
+import './styles.css'
 const { Option } = Select
 
 export const OutsourcingWorkRatingReportHeader: React.FC<

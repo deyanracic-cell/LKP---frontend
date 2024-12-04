@@ -277,6 +277,12 @@ export interface IOutsourcingSheetCompletedTemplProps {
     data: IOutsourcingSheetCompletedReport
 }
 
+export interface IOutsourcingWorkRaitingTemplProps {
+    dateFrom: string
+    dateTo: string
+    rows: IOutsourcingWorkRaitingData
+}
+
 export interface IOutsourcingPlanFactReportProps
     extends IOutsourcingBaseReportProps {
     reportResult?: IOutsourcingPlanFactData

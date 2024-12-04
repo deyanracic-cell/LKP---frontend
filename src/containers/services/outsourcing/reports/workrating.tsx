@@ -1,12 +1,9 @@
 import { Form } from 'antd'
 import { outsourcingApi } from 'api/outsourcing/api'
 import {
-    IOutsourcingSheetCompletedReport,
     IOutsourcingSheetCompletedRequest,
-    IOutsourcingSheetWorkRaitingReportRow,
     IOutsourcingWorkRaitingData,
 } from 'api/outsourcing/types'
-import { OutsourcingSheetCompletedReportForm } from 'components/services/outsourcing/reports/sheetcompleted'
 import { OutsourcingWorkRatingForm } from 'components/services/outsourcing/reports/workrating'
 import dayjs from 'dayjs'
 import { openNotification } from 'modules/common'
@@ -59,6 +56,94 @@ const OutsourcingReportWorkRatingContainer: React.FC = () => {
 
     const generateReport = useCallback(async () => {
         form.validateFields().then(async (formValues) => {
+            //моковые данные, как будет готов запрос изменить
+            const mockData = {
+                data: {
+                    dateFrom: dayjs('2024-07-01T00:00:00+03:00').toDate(),
+                    dateTo: dayjs('2024-08-31T00:00:00+03:00').toDate(),
+                    rows: [
+                        {
+                            employeeName: 'Яковлева Ольга Анатольевна',
+                            employeeID: '113060d1-76f6-11ef-815a-005056911f21',
+                            typeWorkName: 'Выкладка товара',
+                            typeWorkID: 'd175f6fc-79f5-11ee-8152-005056911f21',
+                            days: [
+                                {
+                                    rating: 4,
+                                    date: '2024-08-01T00:00:00+03:00',
+                                    shopName:
+                                        'Самбери 05(ул.Воронежская, 31, г. Хабаровск)',
+                                },
+                                {
+                                    rating: 4,
+                                    date: '2024-08-01T00:00:00+03:00',
+                                    shopName:
+                                        'Самбери 01(ул.Воронежская, 31, г. Хабаровск)',
+                                },
+                                {
+                                    rating: 3,
+                                    date: '2024-08-01T00:00:00+03:00',
+                                    shopName:
+                                        'Самбери 02(ул.Воронежская, 31, г. Хабаровск)',
+                                },
+                                {
+                                    rating: 5,
+                                    date: '2024-08-04T00:00:00+03:00',
+                                    shopName:
+                                        'Самбери 04(ул. Воронежская, 30, г. Хабаровск)',
+                                },
+                                {
+                                    rating: 4,
+                                    date: '2024-08-07T00:00:00+03:00',
+                                    shopName:
+                                        'Самбери 03(ул. Воронежская, 29, г. Хабаровск)',
+                                },
+                                {
+                                    rating: 2,
+                                    date: '2024-08-10T00:00:00+03:00',
+                                    shopName:
+                                        'Самбери 15(ул. Воронежская, 32, г. Хабаровск)',
+                                },
+                            ],
+                        },
+                        {
+                            employeeName: 'Иванов Ольга Анатольевна',
+                            employeeID: '113060d2-76f6-11ef-815a-005056911f21',
+                            typeWorkName: 'Выкладка груза',
+                            typeWorkID: 'd175f6fc-79f5-11ee-8152-005056911f21',
+                            days: [
+                                {
+                                    rating: 4,
+                                    date: '2024-08-02T00:00:00+03:00',
+                                    shopName:
+                                        'Самбери 05(ул.Воронежская, 31, г. Хабаровск)',
+                                },
+                                {
+                                    rating: 5,
+                                    date: '2024-08-04T00:00:00+03:00',
+                                    shopName:
+                                        'Самбери 04(ул. Воронежская, 30, г. Хабаровск)',
+                                },
+                                {
+                                    rating: 4,
+                                    date: '2024-08-07T00:00:00+03:00',
+                                    shopName:
+                                        'Самбери 03(ул. Воронежская, 29, г. Хабаровск)',
+                                },
+                                {
+                                    rating: 2,
+                                    date: '2024-08-10T00:00:00+03:00',
+                                    shopName:
+                                        'Самбери 15(ул. Воронежская, 32, г. Хабаровск)',
+                                },
+                            ],
+                        },
+                    ],
+                },
+                messages: ['ok'],
+                resultCode: 0,
+            }
+            setReportResult(mockData.data)
             const requestData: IOutsourcingSheetCompletedRequest = {
                 supplierCode: currentSupplier.id,
                 dateFrom: dayjs(
@@ -82,9 +167,10 @@ const OutsourcingReportWorkRatingContainer: React.FC = () => {
                 const res = await sheetCompletedReportWorkRaitingFetch(
                     requestData
                 ).unwrap()
-                setReportResult(res.data)
+                // setReportResult(res.data)
                 openNotification('success', 'Готово', 'Отчёт сформирован')
             } catch {}
+            
         })
     }, [
         sheetCompletedReportWorkRaitingFetch,
@@ -100,16 +186,6 @@ const OutsourcingReportWorkRatingContainer: React.FC = () => {
     return (
         <>
             {user.currentSupplier.value && (
-                // <OutsourcingSheetCompletedReportForm
-                //     form={form}
-                //     workTypes={workTypesResponse}
-                //     generateReport={generateReport}
-                //     loading={loading || loadingWorkTypes}
-                //     stateCommon={stateCommon}
-                //     reportResult={reportResult}
-                //     supplier={currentSupplier.value}
-                //     printTemplate={printTemplate}
-                // />
                 <OutsourcingWorkRatingForm 
                     form={form}
                     workTypes={workTypesResponse}
