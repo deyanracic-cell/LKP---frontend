@@ -21,8 +21,10 @@ import dayjs from "dayjs";
 import { Modal, Space } from "antd";
 import { ExclamationCircleOutlined } from "@ant-design/icons";
 import { UploadFileStatus } from "antd/lib/upload/interface";
+import { useNavigate } from "react-router-dom";
 
 export const FormSupplierContainer: React.FC = () => {
+  const navigate = useNavigate();
   const [modal, contextHolder] = Modal.useModal();
   const userState = useSelector((state: IRootState) => state.user);
   const [loading, setLoading] = useState(false);
@@ -193,22 +195,21 @@ export const FormSupplierContainer: React.FC = () => {
           setFormValues(formData);
         }
       } else if (formData) {
-        // console.log(
-        //     'normizeFormValues(formData)',
-        //     normizeFormValues(formData)
-        // )
-        
-        modal.confirm({
-          title: "Продолжить редактирование ранее созданной анкеты?",
-          centered: true,
-          icon: <ExclamationCircleOutlined rev={undefined} />,
-          okText: "Подтвердить",
-          cancelText: "Начать заново",
-          onOk() {
+        if(!userState.questionnaireSent) {
+          modal.confirm({
+              title: 'Продолжить редактирование ранее созданной анкеты?',
+              centered: true,
+              icon: <ExclamationCircleOutlined rev={undefined} />,
+              okText: 'Подтвердить',
+              cancelText: 'Начать заново',
+              onOk() {
+                  setFormValues(normizeFormValues(formData))
+                  // setFormValues(formData);
+              },
+          })
+        } else {
             setFormValues(normizeFormValues(formData))
-            // setFormValues(formData);
-          },
-        });
+        }
       }
     }
   }, [formActiveResponse]);
@@ -420,6 +421,7 @@ export const FormSupplierContainer: React.FC = () => {
                       'Выполнено',
                       'Анкета зарегистрирована'
                   )
+                  navigate('/', { replace: true })
                   return Promise.resolve(true)
               }
               return Promise.reject(false)
