@@ -22,8 +22,12 @@ import { Modal, Space } from "antd";
 import { ExclamationCircleOutlined } from "@ant-design/icons";
 import { UploadFileStatus } from "antd/lib/upload/interface";
 import { useNavigate } from "react-router-dom";
+import { lsToken } from "modules/local_storage/token";
+import { useDispatch } from "react-redux";
+import { authActions } from "redux/actions";
 
 export const FormSupplierContainer: React.FC = () => {
+  const dispatch = useDispatch()
   const navigate = useNavigate();
   const [modal, contextHolder] = Modal.useModal();
   const userState = useSelector((state: IRootState) => state.user);
@@ -405,6 +409,22 @@ export const FormSupplierContainer: React.FC = () => {
     [submitStepRegistration]
   );
 
+  const getMeInfo = () => {
+      const tokens = lsToken()
+
+      if (!tokens || !tokens.data) {
+        console.error('Отсуствуют токены или некорректны')
+        return
+      }
+
+      dispatch(
+          authActions.setAuthInfo({
+              ...tokens.data,
+              tokenIsRefresh: false,
+          })
+      )
+  }
+
   const submitForm = useCallback(
       async (values: any) => {
           setLoading(true)
@@ -421,6 +441,7 @@ export const FormSupplierContainer: React.FC = () => {
                       'Выполнено',
                       'Анкета зарегистрирована'
                   )
+                  getMeInfo()
                   navigate('/', { replace: true })
                   return Promise.resolve(true)
               }
