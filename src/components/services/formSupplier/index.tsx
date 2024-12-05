@@ -356,46 +356,43 @@ const [modal, contextHolder] = Modal.useModal();
   };
 const propsRulesCommercialTerms = (key: string) => {
     let rule
-    const waresGroups =
-        props.formMapRef.current[0].current?.getFieldValue('waresGroups')
-
+    // const waresGroups =
+    //     props.formMapRef.current[0].current?.getFieldValue('waresGroups')
     if (key === 'periodChangesGoods') {
         //логика для выбора поля в зависимости от waresType
-        
-        // const waresType = waresGroupsResponse?.waresType[0]?.label
         const waresType =
-            props.formMapRef.current[0].current?.getFieldValue('waresFood') // тут значения нет, пока пользователь не сделает выбор и в начале undefined, как без useEffect это можно отследить и брать актуальные значения для этой 
-            console.log('waresType', waresType)
+            props.formMapRef.current[0].current?.getFieldValue('waresFood') // тут значения нет, пока пользователь не сделает выбор и в начале undefined, как без useEffect это можно отследить и брать актуальные значения для этой
         const relevantKey =
             waresType === 'Продуктовое направление (FOOD)'
                 ? 'periodChangesGoodsFood'
                 : 'periodChangesGoodsNonFood'
         rule = commercialRulesResponse?.data.find((r) => r.name === relevantKey)
-        console.log('periodChangesGoods rule', rule)
-    } else if (key === 'defermentOfPayment') {
-        //логика для defermentOfPayment
-        const waresPriorityGroup = waresGroups?.find(
-            (e: any) => e.priority === true
-        )
-
-        const computedInitialValue = waresGroupsResponse?.data.find(
-            (el) => el.groupId === waresPriorityGroup?.segmentType
-        )?.paymentDeferment
-
-        const rulesDefermentOfPayment = commercialRulesResponse?.data.find(
-            (r) => r.name === key
-        )        
-        rule = {
-            ...rulesDefermentOfPayment,
-            initialValue: computedInitialValue,
-            typicalConditionMin: computedInitialValue,
-            typicalConditionMax: 1000,
-            value: computedInitialValue
-        }
     } else {
         //обычная логика поиска правил
         rule = commercialRulesResponse?.data.find((r) => r.name === key)
     }
+    // else if (key === 'defermentOfPayment') {
+    //     //логика для defermentOfPayment
+    //     const waresPriorityGroup = waresGroups?.find(
+    //         (e: any) => e.priority === true
+    //     )
+
+    //     const computedInitialValue = waresGroupsResponse?.data.find(
+    //         (el) => el.groupId === waresPriorityGroup?.segmentType
+    //     )?.paymentDeferment
+
+    //     const rulesDefermentOfPayment = commercialRulesResponse?.data.find(
+    //         (r) => r.name === key
+    //     )        
+    //     rule = {
+    //         ...rulesDefermentOfPayment,
+    //         initialValue: computedInitialValue,
+    //         typicalConditionMin: computedInitialValue,
+    //         typicalConditionMax: 1000,
+    //         value: computedInitialValue
+    //     }
+    // } 
+
 
     //вычисление initialValue
     const computedInitialValue =
