@@ -297,42 +297,83 @@ const [modal, contextHolder] = Modal.useModal();
       return bool;
     }
   };
-
-  const isRulesTypicalConditions = (key: string, value: any) => {
-    if (["defermentOfPayment", "periodChangesGoods"].includes(key)) {
-      const waresGroups =
-        props.formMapRef.current[0].current?.getFieldValue("waresGroups");
-      if (
-        !waresGroups ||
-        waresGroups.length === 0 ||
-        Object.keys(waresGroups[0]).length === 0
-      ) {
-        return true;
-      }
-      const segmentValue = waresGroups[0].segmentType;
-      var waresGroupResponse = waresGroupsResponse?.data.find(
-        (w) => w.groupId === segmentValue
-      );
-      if (key === "defermentOfPayment") {
-        if (
-          waresGroupResponse?.paymentDeferment &&
-          waresGroupResponse?.paymentDeferment > value
-        ) {
-          return false;
+const isRulesTypicalConditions = (key: string, value: any) => {
+    if (['defermentOfPayment', 'periodChangesGoods'].includes(key)) {
+        const formMapRef = props.formMapRef.current
+        if (formMapRef && formMapRef[0] && formMapRef[0].current) {
+            const waresGroups =
+                formMapRef[0].current.getFieldValue('waresGroups')
+            if (
+                !waresGroups ||
+                waresGroups.length === 0 ||
+                Object.keys(waresGroups[0]).length === 0
+            ) {
+                return true
+            }
+            const segmentValue = waresGroups[0].segmentType
+            const waresGroupResponse = waresGroupsResponse?.data.find(
+                (w) => w.groupId === segmentValue
+            )
+            if (key === 'defermentOfPayment') {
+                if (
+                    waresGroupResponse?.paymentDeferment &&
+                    waresGroupResponse.paymentDeferment > value
+                ) {
+                    return false
+                } else {
+                    return true
+                }
+            } else if (key === 'periodChangesGoods') {
+                const code =
+                    waresGroupResponse?.waresType ===
+                    'Продуктовое направление (FOOD)'
+                        ? 'periodChangesGoodsFood'
+                        : 'periodChangesGoodsNonFood'
+                return isRulesCommonTypicalConditions(code, value)
+            }
         } else {
-          return true;
+            // console.warn('formMapRef.current is undefined')
+            return true // Возвращаем значение по умолчанию, если ссылка на форму не найдена
         }
-      } else if (key === "periodChangesGoods") {
-        const code =
-            waresGroupResponse?.waresType === 'Продуктовое направление (FOOD)'
-                ? 'periodChangesGoodsFood'
-                : 'periodChangesGoodsNonFood'
-        return isRulesCommonTypicalConditions(code, value);
-      }
     } else {
-      return isRulesCommonTypicalConditions(key, value);
+        return isRulesCommonTypicalConditions(key, value)
     }
-  };
+}
+//   const isRulesTypicalConditions = (key: string, value: any) => {
+//     if (["defermentOfPayment", "periodChangesGoods"].includes(key)) {
+//       const waresGroups =
+//         props.formMapRef.current[0].current?.getFieldValue("waresGroups");
+//       if (
+//         !waresGroups ||
+//         waresGroups.length === 0 ||
+//         Object.keys(waresGroups[0]).length === 0
+//       ) {
+//         return true;
+//       }
+//       const segmentValue = waresGroups[0].segmentType;
+//       var waresGroupResponse = waresGroupsResponse?.data.find(
+//         (w) => w.groupId === segmentValue
+//       );
+//       if (key === "defermentOfPayment") {
+//         if (
+//           waresGroupResponse?.paymentDeferment &&
+//           waresGroupResponse?.paymentDeferment > value
+//         ) {
+//           return false;
+//         } else {
+//           return true;
+//         }
+//       } else if (key === "periodChangesGoods") {
+//         const code =
+//             waresGroupResponse?.waresType === 'Продуктовое направление (FOOD)'
+//                 ? 'periodChangesGoodsFood'
+//                 : 'periodChangesGoodsNonFood'
+//         return isRulesCommonTypicalConditions(code, value);
+//       }
+//     } else {
+//       return isRulesCommonTypicalConditions(key, value);
+//     }
+//   };
 
   const propsRulesTypicalConditions = (
     value: any,
@@ -354,61 +395,96 @@ const [modal, contextHolder] = Modal.useModal();
       }),
     };
   };
-const propsRulesCommercialTerms = (key: string) => {
-    let rule
-    // const waresGroups =
-    //     props.formMapRef.current[0].current?.getFieldValue('waresGroups')
-    if (key === 'periodChangesGoods') {
-        //логика для выбора поля в зависимости от waresType
-        const waresType =
-            props.formMapRef.current[0].current?.getFieldValue('waresFood') // тут значения нет, пока пользователь не сделает выбор и в начале undefined, как без useEffect это можно отследить и брать актуальные значения для этой
-        const relevantKey =
-            waresType === 'Продуктовое направление (FOOD)'
-                ? 'periodChangesGoodsFood'
-                : 'periodChangesGoodsNonFood'
-        rule = commercialRulesResponse?.data.find((r) => r.name === relevantKey)
-    } else {
-        //обычная логика поиска правил
-        rule = commercialRulesResponse?.data.find((r) => r.name === key)
-    }
-    // else if (key === 'defermentOfPayment') {
-    //     //логика для defermentOfPayment
-    //     const waresPriorityGroup = waresGroups?.find(
-    //         (e: any) => e.priority === true
-    //     )
 
-    //     const computedInitialValue = waresGroupsResponse?.data.find(
-    //         (el) => el.groupId === waresPriorityGroup?.segmentType
-    //     )?.paymentDeferment
+  const propsRulesCommercialTerms = (key: string) => {
+      let rule
+      const formMapRef = props.formMapRef.current
+      if (formMapRef && formMapRef[0] && formMapRef[0].current) {
+          if (key === 'periodChangesGoods') {
+              const waresType = formMapRef[0].current.getFieldValue('waresFood')
+              const relevantKey =
+                  waresType === 'Продуктовое направление (FOOD)'
+                      ? 'periodChangesGoodsFood'
+                      : 'periodChangesGoodsNonFood'
+              rule = commercialRulesResponse?.data.find(
+                  (r) => r.name === relevantKey
+              )
+          } else {
+              rule = commercialRulesResponse?.data.find((r) => r.name === key)
+          }
+      } else {
+        //   console.warn('formMapRef.current is undefined')
+      }
 
-    //     const rulesDefermentOfPayment = commercialRulesResponse?.data.find(
-    //         (r) => r.name === key
-    //     )        
-    //     rule = {
-    //         ...rulesDefermentOfPayment,
-    //         initialValue: computedInitialValue,
-    //         typicalConditionMin: computedInitialValue,
-    //         typicalConditionMax: 1000,
-    //         value: computedInitialValue
-    //     }
-    // } 
+      const computedInitialValue =
+          rule?.initialValue ??
+          (rule?.typicalConditionMin !== null
+              ? rule?.typicalConditionMin
+              : undefined)
+
+      return {
+          ...(rule && {
+              min: rule.min !== null ? rule.min : undefined,
+              max: rule.max !== null ? rule.max : undefined,
+              initialValue: computedInitialValue,
+          }),
+      }
+  }
+// const propsRulesCommercialTerms = (key: string) => {
+//     let rule
+//     // const waresGroups =
+//     //     props.formMapRef.current[0].current?.getFieldValue('waresGroups')
+//     if (key === 'periodChangesGoods') {
+//         //логика для выбора поля в зависимости от waresType
+//         const waresType =
+//             props.formMapRef.current[0].current?.getFieldValue('waresFood') // тут значения нет, пока пользователь не сделает выбор и в начале undefined, как без useEffect это можно отследить и брать актуальные значения для этой
+//         const relevantKey =
+//             waresType === 'Продуктовое направление (FOOD)'
+//                 ? 'periodChangesGoodsFood'
+//                 : 'periodChangesGoodsNonFood'
+//         rule = commercialRulesResponse?.data.find((r) => r.name === relevantKey)
+//     } else {
+//         //обычная логика поиска правил
+//         rule = commercialRulesResponse?.data.find((r) => r.name === key)
+//     }
+//     // else if (key === 'defermentOfPayment') {
+//     //     //логика для defermentOfPayment
+//     //     const waresPriorityGroup = waresGroups?.find(
+//     //         (e: any) => e.priority === true
+//     //     )
+
+//     //     const computedInitialValue = waresGroupsResponse?.data.find(
+//     //         (el) => el.groupId === waresPriorityGroup?.segmentType
+//     //     )?.paymentDeferment
+
+//     //     const rulesDefermentOfPayment = commercialRulesResponse?.data.find(
+//     //         (r) => r.name === key
+//     //     )        
+//     //     rule = {
+//     //         ...rulesDefermentOfPayment,
+//     //         initialValue: computedInitialValue,
+//     //         typicalConditionMin: computedInitialValue,
+//     //         typicalConditionMax: 1000,
+//     //         value: computedInitialValue
+//     //     }
+//     // } 
 
 
-    //вычисление initialValue
-    const computedInitialValue =
-        rule?.initialValue ??
-        (rule?.typicalConditionMin !== null
-            ? rule?.typicalConditionMin
-            : undefined)
+//     //вычисление initialValue
+//     const computedInitialValue =
+//         rule?.initialValue ??
+//         (rule?.typicalConditionMin !== null
+//             ? rule?.typicalConditionMin
+//             : undefined)
 
-    return {
-        ...(rule && {
-            min: rule.min !== null ? rule.min : undefined,
-            max: rule.max !== null ? rule.max : undefined,
-            initialValue: computedInitialValue,
-        }),
-    }
-}
+//     return {
+//         ...(rule && {
+//             min: rule.min !== null ? rule.min : undefined,
+//             max: rule.max !== null ? rule.max : undefined,
+//             initialValue: computedInitialValue,
+//         }),
+//     }
+// }
 
 //   const propsRulesCommercialTerms = (key: string) => {
 //       const rule = commercialRulesResponse?.data.find((r) => r.name === key)
@@ -1324,6 +1400,7 @@ const debouncedFetch = useCallback(
                                                       .map((d) => ({
                                                           value: d.groupId,
                                                           label: d.groupName,
+                                                          key: `${d.groupTypeId}-${index}-segmentType`,
                                                       }))}
                                                   rules={[
                                                       {
@@ -1501,9 +1578,10 @@ const debouncedFetch = useCallback(
                                               { required: edo ? true : false },
                                           ]}
                                           options={providersEdoResponse?.data.map(
-                                              (p) => ({
+                                              (p, index) => ({
                                                   value: p.code,
                                                   label: p.name,
+                                                  key: `${p.code}-${index}-providerEdo`,
                                               })
                                           )}
                                       />
@@ -1692,9 +1770,10 @@ const debouncedFetch = useCallback(
                                                         ?.filter(
                                                             (c) => c.presence
                                                         )
-                                                        .map((c) => ({
+                                                        .map((c, index) => ({
                                                             value: c.id,
                                                             label: c.value,
+                                                            key: `${c.id}-${index}-where`,
                                                         }))
                                                   : []
                                           }
@@ -1862,9 +1941,10 @@ const debouncedFetch = useCallback(
                                       options={
                                           waresGroupsResponse?.data
                                               ? waresGroupsResponse?.data.map(
-                                                    (w) => ({
+                                                    (w, index) => ({
                                                         value: w.groupId,
                                                         label: w.groupName,
+                                                        key: `${w.groupId}-${index}-segment`,
                                                     })
                                                 )
                                               : []
@@ -1881,9 +1961,10 @@ const debouncedFetch = useCallback(
                                           citiesResponse?.data
                                               ? citiesResponse?.data
                                                     ?.filter((c) => c.presence)
-                                                    .map((c) => ({
+                                                    .map((c, index) => ({
                                                         value: c.id,
                                                         label: c.value,
+                                                        key: `${c.id}-${index}-city`,
                                                     }))
                                               : []
                                       }
