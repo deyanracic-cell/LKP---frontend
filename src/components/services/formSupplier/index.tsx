@@ -309,26 +309,32 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
             ) {
                 return true
             }
-            const segmentValue = waresGroups[0].segmentType
-            const waresGroupResponse = waresGroupsResponse?.data.find(
-                (w) => w.groupId === segmentValue
+
+            console.log('isRulesTypicalConditions waresGroups', waresGroups)
+
+            //вычисляем и устанавливаем типичные условия или нет для defermentOfPayment
+            const waresGroupPriority = waresGroups?.find(
+                (e: any) => e?.priority === true
+            )
+            const paymentDeferment = waresGroupsResponse?.data.find(
+                (e) => e.groupId === waresGroupPriority.segmentType
             )
             if (key === 'defermentOfPayment') {
                 if (
-                    waresGroupResponse?.paymentDeferment &&
-                    waresGroupResponse.paymentDeferment > value
+                    paymentDeferment?.paymentDeferment &&
+                    paymentDeferment.paymentDeferment > value
                 ) {
                     return false
                 } else {
                     return true
                 }
             } else if (key === 'periodChangesGoods') {
-                const code =
-                    waresGroupResponse?.waresType ===
-                    'Продуктовое направление (FOOD)'
-                        ? 'periodChangesGoodsFood'
-                        : 'periodChangesGoodsNonFood'
-                return isRulesCommonTypicalConditions(code, value)
+                // const code =
+                //     waresGroupResponse?.waresType ===
+                //     'Продуктовое направление (FOOD)'
+                //         ? 'periodChangesGoodsFood'
+                //         : 'periodChangesGoodsNonFood'
+                // return isRulesCommonTypicalConditions(code, value)
             }
         } else {
             // console.warn('formMapRef.current is undefined')
@@ -339,6 +345,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
     }
     }
 
+                                        //       {...propsRulesTypicalConditions(
+                                        //       getFieldValue(
+                                        //           'defermentOfPayment'
+                                        //       ),
+                                        //       'defermentOfPayment',
+                                        //       'дней'
+                                        //   )}
     const propsRulesTypicalConditions = (
     value: any,
     key: string,
@@ -364,30 +377,30 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
       let rule
       const formMapRef = props.formMapRef.current
 
-      if (key === 'periodChangesGoods') {
-          if (formMapRef && formMapRef[0] && formMapRef[0].current) {
-              const direction =
-                  formMapRef[0].current.getFieldValue('waresGroups')
-              const waresTypePrioriy = direction.find(
-                  (e: any) => e.priority === true
-              )
-              if (waresTypePrioriy?.waresFood) {
-                  const relevantKey =
-                      waresTypePrioriy?.waresFood ===
-                      'Продуктовое направление (FOOD)'
-                          ? 'periodChangesGoodsFood'
-                          : 'periodChangesGoodsNonFood'
+    //   if (key === 'periodChangesGoods') {
+    //       if (formMapRef && formMapRef[0] && formMapRef[0].current) {
+    //           const direction =
+    //               formMapRef[0].current.getFieldValue('waresGroups')
+    //           const waresTypePrioriy = direction.find(
+    //               (e: any) => e.priority === true
+    //           )
+    //           if (waresTypePrioriy?.waresFood) {
+    //               const relevantKey =
+    //                   waresTypePrioriy?.waresFood ===
+    //                   'Продуктовое направление (FOOD)'
+    //                       ? 'periodChangesGoodsFood'
+    //                       : 'periodChangesGoodsNonFood'
 
-                    rule =
-                        commercialRulesResponse?.data.find(
-                            (r) => r.name === relevantKey
-                        )
-              }
-          }
-        } else {
-            rule = commercialRulesResponse?.data.find((r) => r.name === key)
-        }
-
+    //                 rule =
+    //                     commercialRulesResponse?.data.find(
+    //                         (r) => r.name === relevantKey
+    //                     )
+    //           }
+    //       }
+    //     } else {
+    //         rule = commercialRulesResponse?.data.find((r) => r.name === key)
+    //     }
+rule = commercialRulesResponse?.data.find((r) => r.name === key)
       const computedInitialValue =
           rule?.initialValue ??
           (rule?.typicalConditionMin !== null
@@ -402,80 +415,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
           }),
       }
   }
-// const propsRulesCommercialTerms = (key: string) => {
-//     let rule
-//     // const waresGroups =
-//     //     props.formMapRef.current[0].current?.getFieldValue('waresGroups')
-//     if (key === 'periodChangesGoods') {
-//         //логика для выбора поля в зависимости от waresType
-//         const waresType =
-//             props.formMapRef.current[0].current?.getFieldValue('waresFood') // тут значения нет, пока пользователь не сделает выбор и в начале undefined, как без useEffect это можно отследить и брать актуальные значения для этой
-//         const relevantKey =
-//             waresType === 'Продуктовое направление (FOOD)'
-//                 ? 'periodChangesGoodsFood'
-//                 : 'periodChangesGoodsNonFood'
-//         rule = commercialRulesResponse?.data.find((r) => r.name === relevantKey)
-//     } else {
-//         //обычная логика поиска правил
-//         rule = commercialRulesResponse?.data.find((r) => r.name === key)
-//     }
-//     // else if (key === 'defermentOfPayment') {
-//     //     //логика для defermentOfPayment
-//     //     const waresPriorityGroup = waresGroups?.find(
-//     //         (e: any) => e.priority === true
-//     //     )
-
-//     //     const computedInitialValue = waresGroupsResponse?.data.find(
-//     //         (el) => el.groupId === waresPriorityGroup?.segmentType
-//     //     )?.paymentDeferment
-
-//     //     const rulesDefermentOfPayment = commercialRulesResponse?.data.find(
-//     //         (r) => r.name === key
-//     //     )        
-//     //     rule = {
-//     //         ...rulesDefermentOfPayment,
-//     //         initialValue: computedInitialValue,
-//     //         typicalConditionMin: computedInitialValue,
-//     //         typicalConditionMax: 1000,
-//     //         value: computedInitialValue
-//     //     }
-//     // } 
-
-
-//     //вычисление initialValue
-//     const computedInitialValue =
-//         rule?.initialValue ??
-//         (rule?.typicalConditionMin !== null
-//             ? rule?.typicalConditionMin
-//             : undefined)
-
-//     return {
-//         ...(rule && {
-//             min: rule.min !== null ? rule.min : undefined,
-//             max: rule.max !== null ? rule.max : undefined,
-//             initialValue: computedInitialValue,
-//         }),
-//     }
-// }
-
-//   const propsRulesCommercialTerms = (key: string) => {
-//       const rule = commercialRulesResponse?.data.find((r) => r.name === key)
-
-//       // Логика для определения initialValue
-//       const computedInitialValue =
-//           rule?.initialValue ??
-//           (rule?.typicalConditionMin !== null
-//               ? rule?.typicalConditionMin
-//               : undefined)
-
-//       return {
-//           ...(rule && {
-//               min: rule.min !== null ? rule.min : undefined,
-//               max: rule.max !== null ? rule.max : undefined,
-//               initialValue: computedInitialValue,
-//           }),
-//       }
-//   }
 
     const handleWaresFoodChange = (index: number) => {
         const waresGroups = props.formMapRef.current[0]?.current?.getFieldValue('waresGroups')
