@@ -25,6 +25,7 @@ import { useNavigate } from "react-router-dom";
 import { lsToken } from "modules/local_storage/token";
 import { useDispatch } from "react-redux";
 import { authActions } from "redux/actions";
+import { registrationApi } from "api/registrartion/api";
 
 export const FormSupplierContainer: React.FC = () => {
   const dispatch = useDispatch()
@@ -35,6 +36,9 @@ export const FormSupplierContainer: React.FC = () => {
   const [disabledForm, setDisabledForm] = useState(false);
   const [formId, setFormId] = useState("");
   const [fileUploadList, setFileUploadList] = useState([] as IFilePostData[]);
+
+  const { data: waresGroupsResponse, isFetching: loadingWaresGroup } =
+    registrationApi.endpoints.getWaresGroups.useQuery()
 
   const formMapRef = useRef<
     React.MutableRefObject<ProFormInstance<any> | undefined>[]
@@ -112,67 +116,111 @@ export const FormSupplierContainer: React.FC = () => {
   }, []);
 
   const normizeFormValues = (formData: any) => {
-      if (formData.secondStep) {
-        return {
-            ...formData,
-            firstStep: {
-                ...formData.firstStep,
-                edi: formData.firstStep.edi ? 1 : 0,
-                edo: formData.firstStep.edo ? 1 : 0,
-                alcoIs: formData.firstStep.alcoIs ? 1 : 0,
-                barcodePossibility: formData.firstStep
-                    .barcodePossibility
-                    ? 1
-                    : 0,
-                nds: formData.firstStep.nds ? 1 : 0,
-                personalAgree: formData.firstStep.personalAgree
-                    ? 1
-                    : 0,
-                stm: formData.firstStep.stm ? 1 : 0,
-            },
-            secondStep: {
-                ...formData.secondStep,
-                signingStandardForm: formData.secondStep
-                    .signingStandardForm
-                    ? 1
-                    : 0,
-                contactOfProviderTable:
-                    formData.secondStep.contactOfProviderTable?.map(
-                        (
-                            contactOfProvider: IContactOfProviderTable
-                        ) => {
-                            return {
-                                ...contactOfProvider,
-                                timeRange:
-                                    contactOfProvider?.timeRange?.map(
-                                        (time: string) =>
-                                            dayjs(time).format(
-                                                'HH:mm'
-                                            )
-                                    ),
+        const waresGroupPriority = formData?.firstStep?.waresGroups.find(
+            (e: any) => e.priority === true
+        )
+        const defermentOfPayment = waresGroupsResponse?.data.find(
+            (e) => e.groupId === waresGroupPriority.segmentType
+        )
+        if (formData.secondStep && !formData.thirdStep) {
+            return {
+                ...formData,
+                firstStep: {
+                    ...formData.firstStep,
+                    edi: formData.firstStep.edi ? 1 : 0,
+                    edo: formData.firstStep.edo ? 1 : 0,
+                    alcoIs: formData.firstStep.alcoIs ? 1 : 0,
+                    barcodePossibility: formData.firstStep.barcodePossibility
+                        ? 1
+                        : 0,
+                    nds: formData.firstStep.nds ? 1 : 0,
+                    personalAgree: formData.firstStep.personalAgree ? 1 : 0,
+                    stm: formData.firstStep.stm ? 1 : 0,
+                },
+                secondStep: {
+                    ...formData.secondStep,
+                    signingStandardForm: formData.secondStep.signingStandardForm
+                        ? 1
+                        : 0,
+                    contactOfProviderTable:
+                        formData.secondStep.contactOfProviderTable?.map(
+                            (contactOfProvider: IContactOfProviderTable) => {
+                                return {
+                                    ...contactOfProvider,
+                                    timeRange:
+                                        contactOfProvider?.timeRange?.map(
+                                            (time: string) =>
+                                                dayjs(time).format('HH:mm')
+                                        ),
+                                }
                             }
-                        }
-                    ),
-            },
+                        ),
+                },
+                thirdStep: {
+                    ...formData.thirdStep,
+                    defermentOfPayment: defermentOfPayment
+                        ? defermentOfPayment.paymentDeferment
+                        : 0,
+                },
+            }
+        } else if (formData.secondStep && formData.thirdStep) {
+            return {
+                ...formData,
+                firstStep: {
+                    ...formData.firstStep,
+                    edi: formData.firstStep.edi ? 1 : 0,
+                    edo: formData.firstStep.edo ? 1 : 0,
+                    alcoIs: formData.firstStep.alcoIs ? 1 : 0,
+                    barcodePossibility: formData.firstStep.barcodePossibility
+                        ? 1
+                        : 0,
+                    nds: formData.firstStep.nds ? 1 : 0,
+                    personalAgree: formData.firstStep.personalAgree ? 1 : 0,
+                    stm: formData.firstStep.stm ? 1 : 0,
+                },
+                secondStep: {
+                    ...formData.secondStep,
+                    signingStandardForm: formData.secondStep.signingStandardForm
+                        ? 1
+                        : 0,
+                    contactOfProviderTable:
+                        formData.secondStep.contactOfProviderTable?.map(
+                            (contactOfProvider: IContactOfProviderTable) => {
+                                return {
+                                    ...contactOfProvider,
+                                    timeRange:
+                                        contactOfProvider?.timeRange?.map(
+                                            (time: string) =>
+                                                dayjs(time).format('HH:mm')
+                                        ),
+                                }
+                            }
+                        ),
+                },
+            }
+        } else {
+            return {
+                ...formData,
+                firstStep: {
+                    ...formData.firstStep,
+                    edi: formData.firstStep.edi ? 1 : 0,
+                    edo: formData.firstStep.edo ? 1 : 0,
+                    alcoIs: formData.firstStep.alcoIs ? 1 : 0,
+                    barcodePossibility: formData.firstStep.barcodePossibility
+                        ? 1
+                        : 0,
+                    nds: formData.firstStep.nds ? 1 : 0,
+                    personalAgree: formData.firstStep.personalAgree ? 1 : 0,
+                    stm: formData.firstStep.stm ? 1 : 0,
+                },
+                thirdStep: {
+                    ...formData.thirdStep,
+                    defermentOfPayment: defermentOfPayment
+                        ? defermentOfPayment.paymentDeferment
+                        : 0,
+                },
+            }
         }
-      } else {
-        return {
-            ...formData,
-            firstStep: {
-                ...formData.firstStep,
-                edi: formData.firstStep.edi ? 1 : 0,
-                edo: formData.firstStep.edo ? 1 : 0,
-                alcoIs: formData.firstStep.alcoIs ? 1 : 0,
-                barcodePossibility: formData.firstStep
-                    .barcodePossibility
-                    ? 1
-                    : 0,
-                nds: formData.firstStep.nds ? 1 : 0,
-                personalAgree: formData.firstStep.personalAgree ? 1 : 0,
-                stm: formData.firstStep.stm ? 1 : 0,
-            },
-        }
-      }
   }
 
   useEffect(() => {
@@ -216,7 +264,7 @@ export const FormSupplierContainer: React.FC = () => {
         }
       }
     }
-  }, [formActiveResponse]);
+  }, [formActiveResponse, waresGroupsResponse]);
 
   useEffect(() => {
     if (contactListResponse?.data) {
