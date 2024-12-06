@@ -27,7 +27,7 @@ import {
   StepsForm,
 } from "@ant-design/pro-components";
 import { DateFormat, FromSupplierComponentProps } from "types";
-import React, { Key, useCallback, useEffect } from "react";
+import React, { Key, useCallback } from "react";
 import { formSupplierApi } from "api/formSupplier/api";
 import { getWaresGroupUniqueData } from "api/common/util";
 import { Button } from "antd/lib";
@@ -44,10 +44,9 @@ const { Text, Link } = Typography;
 export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
   props
 ) => {
-
   const isQuestionnaireSent = useSelector((state: IRootState) => state.user.questionnaireSent) // если ранее отправлял анкету, блочим поля
 
-const [modal, contextHolder] = Modal.useModal();
+  const [modal, contextHolder] = Modal.useModal();
 
 // этот метод пока не доступен
 //   const { data: waresGroupsResponse, isFetching: loadingWaresGroup } =
@@ -297,7 +296,7 @@ const [modal, contextHolder] = Modal.useModal();
       return bool;
     }
   };
-const isRulesTypicalConditions = (key: string, value: any) => {
+    const isRulesTypicalConditions = (key: string, value: any) => {
     if (['defermentOfPayment', 'periodChangesGoods'].includes(key)) {
         const formMapRef = props.formMapRef.current
         if (formMapRef && formMapRef[0] && formMapRef[0].current) {
@@ -338,83 +337,56 @@ const isRulesTypicalConditions = (key: string, value: any) => {
     } else {
         return isRulesCommonTypicalConditions(key, value)
     }
-}
-//   const isRulesTypicalConditions = (key: string, value: any) => {
-//     if (["defermentOfPayment", "periodChangesGoods"].includes(key)) {
-//       const waresGroups =
-//         props.formMapRef.current[0].current?.getFieldValue("waresGroups");
-//       if (
-//         !waresGroups ||
-//         waresGroups.length === 0 ||
-//         Object.keys(waresGroups[0]).length === 0
-//       ) {
-//         return true;
-//       }
-//       const segmentValue = waresGroups[0].segmentType;
-//       var waresGroupResponse = waresGroupsResponse?.data.find(
-//         (w) => w.groupId === segmentValue
-//       );
-//       if (key === "defermentOfPayment") {
-//         if (
-//           waresGroupResponse?.paymentDeferment &&
-//           waresGroupResponse?.paymentDeferment > value
-//         ) {
-//           return false;
-//         } else {
-//           return true;
-//         }
-//       } else if (key === "periodChangesGoods") {
-//         const code =
-//             waresGroupResponse?.waresType === 'Продуктовое направление (FOOD)'
-//                 ? 'periodChangesGoodsFood'
-//                 : 'periodChangesGoodsNonFood'
-//         return isRulesCommonTypicalConditions(code, value);
-//       }
-//     } else {
-//       return isRulesCommonTypicalConditions(key, value);
-//     }
-//   };
+    }
 
-  const propsRulesTypicalConditions = (
+    const propsRulesTypicalConditions = (
     value: any,
     key: string,
     addonAfter: string
-  ) => {
+    ) => {
     const isTypical = isRulesTypicalConditions(key, value);
     return {
-      ...returnPropsTypicalConditions(isTypical, value),
-      ...{
+        ...returnPropsTypicalConditions(isTypical, value),
+        ...{
         fieldProps: {
-          addonAfter: addonAfter,
+            addonAfter: addonAfter,
         },
-      },
-      ...(value !== undefined && {
+        },
+        ...(value !== undefined && {
         // hasFeedback: true, //<--- you can set this only to true if result is success
 
         fieldProps: { className: "typical-conditions", addonAfter: addonAfter },
-      }),
+        }),
     };
-  };
+    };
 
   const propsRulesCommercialTerms = (key: string) => {
       let rule
       const formMapRef = props.formMapRef.current
-      if (formMapRef && formMapRef[0] && formMapRef[0].current) {
-          if (key === 'periodChangesGoods') {
-              const waresType = formMapRef[0].current.getFieldValue('waresFood')
-              const relevantKey =
-                  waresType === 'Продуктовое направление (FOOD)'
-                      ? 'periodChangesGoodsFood'
-                      : 'periodChangesGoodsNonFood'
-              rule = commercialRulesResponse?.data.find(
-                  (r) => r.name === relevantKey
+
+      if (key === 'periodChangesGoods') {
+          if (formMapRef && formMapRef[0] && formMapRef[0].current) {
+              const direction =
+                  formMapRef[0].current.getFieldValue('waresGroups')
+              const waresTypePrioriy = direction.find(
+                  (e: any) => e.priority === true
               )
-          } else {
-              rule = commercialRulesResponse?.data.find((r) => r.name === key)
+              if (waresTypePrioriy?.waresFood) {
+                  const relevantKey =
+                      waresTypePrioriy?.waresFood ===
+                      'Продуктовое направление (FOOD)'
+                          ? 'periodChangesGoodsFood'
+                          : 'periodChangesGoodsNonFood'
+
+                    rule =
+                        commercialRulesResponse?.data.find(
+                            (r) => r.name === relevantKey
+                        )
+              }
           }
-      } else {
-        //   console.warn('formMapRef.current is undefined')
-      }
+        } else {
+            rule = commercialRulesResponse?.data.find((r) => r.name === key)
+        }
 
       const computedInitialValue =
           rule?.initialValue ??
@@ -505,49 +477,81 @@ const isRulesTypicalConditions = (key: string, value: any) => {
 //       }
 //   }
 
-const handleWaresFoodChange = (index: number) => {
-    //сбрасываем значения при изменении
-    props.formMapRef.current[0]?.current?.setFieldsValue({
-        waresGroups: [
-            ...props.formMapRef.current[0]?.current
-                ?.getFieldValue('waresGroups')
-                .map((row: any, i: number) =>
+    const handleWaresFoodChange = (index: number) => {
+        const waresGroups = props.formMapRef.current[0]?.current?.getFieldValue('waresGroups')
+        //сбрасываем значения при изменении
+        props.formMapRef.current[0]?.current?.setFieldsValue({
+            waresGroups: [
+                ...waresGroups.map((row: any, i: number) =>
                     i === index
                         ? {
-                              ...row,
-                              groupType: undefined,
-                              segmentType: undefined,
-                          }
+                            ...row,
+                            groupType: undefined,
+                            segmentType: undefined,
+                        }
                         : row
                 ),
-        ],
-    })
-}
+            ],
+        })
+    }
 
-const handleWaresGroupChange = (index: number) => {
-    //сбрасываем значения при изменении
-    props.formMapRef.current[0]?.current?.setFieldsValue({
-        waresGroups: [
-            ...props.formMapRef.current[0]?.current
-                ?.getFieldValue('waresGroups')
-                .map((row: any, i: number) =>
-                    i === index
-                        ? {
-                              ...row,
-                              segmentType: undefined,
-                          }
-                        : row
-                ),
-        ],
-    })
-}
+    const handleWaresGroupChange = (index: number) => {
+        //сбрасываем значения при изменении
+        props.formMapRef.current[0]?.current?.setFieldsValue({
+            waresGroups: [
+                ...props.formMapRef.current[0]?.current
+                    ?.getFieldValue('waresGroups')
+                    .map((row: any, i: number) =>
+                        i === index
+                            ? {
+                                ...row,
+                                segmentType: undefined,
+                            }
+                            : row
+                    ),
+            ],
+        })
+    }
 
-const debouncedFetch = useCallback(
-    debounce((text) => {
-        infoByNamePerformFetch(text)
-    }, 1000),
-    [] 
-)
+    const handlePriorityChange = (e: any, index: number) => {
+        //получаем текущее значение формы
+        const values =
+            props.formMapRef.current[0]?.current?.getFieldsValue()
+                ?.waresGroups || []
+
+        //обновляем все элементы
+        const updatedValues = values.map((item: any, idx: number) => ({
+            ...item,
+            priority: idx === index ? e.target.checked : false,
+        }))
+
+        //устанавливаем обновлённые значения в форму
+        props.formMapRef.current[0]?.current?.setFieldsValue({
+            waresGroups: updatedValues,
+        })
+
+        //вычисляем и устанавливаем initialValue для defermentOfPayment
+        const waresGroupPriority = updatedValues?.find(
+            (e: any) => e?.priority === true
+        )
+        if (waresGroupPriority) {
+            const paymentDeferment = waresGroupsResponse?.data.find(
+                (e) => e.groupId === waresGroupPriority.segmentType
+            )
+            props.formMapRef.current[2]?.current?.setFieldsValue({
+                defermentOfPayment: paymentDeferment
+                    ? paymentDeferment.paymentDeferment
+                    : 0,
+            })
+        }
+    }
+
+    const debouncedFetch = useCallback(
+        debounce((text) => {
+            infoByNamePerformFetch(text)
+        }, 1000),
+        [] 
+    )
 
 
   return (
@@ -1383,33 +1387,39 @@ const debouncedFetch = useCallback(
                                       <ProFormDependency
                                           name={['waresFood', 'groupType']}
                                       >
-                                          {(depValues) => (
-                                              <ProFormSelect
-                                                  disabled={isQuestionnaireSent}
-                                                  label="Сегменты"
-                                                  colProps={{ flex: 'auto' }}
-                                                  name={'segmentType'}
-                                                  options={waresGroupsResponse?.data
-                                                      .filter(
-                                                          (d) =>
-                                                              d.waresType ===
-                                                                  depValues.waresFood &&
-                                                              d.groupTypeId ===
-                                                                  depValues.groupType
-                                                      )
-                                                      .map((d) => ({
-                                                          value: d.groupId,
-                                                          label: d.groupName,
-                                                          key: `${d.groupTypeId}-${index}-segmentType`,
-                                                      }))}
-                                                  rules={[
-                                                      {
-                                                          required:
-                                                              requiredUser,
-                                                      },
-                                                  ]}
-                                              />
-                                          )}
+                                          {(depValues) => {
+                                              return (
+                                                  <ProFormSelect
+                                                      disabled={
+                                                          isQuestionnaireSent
+                                                      }
+                                                      label="Сегменты"
+                                                      colProps={{
+                                                          flex: 'auto',
+                                                      }}
+                                                      name={'segmentType'}
+                                                      options={waresGroupsResponse?.data
+                                                          .filter(
+                                                              (d) =>
+                                                                  d.waresType ===
+                                                                      depValues.waresFood &&
+                                                                  d.groupTypeId ===
+                                                                      depValues.groupType
+                                                          )
+                                                          .map((d) => ({
+                                                              value: d.groupId,
+                                                              label: d.groupName,
+                                                              key: `${d.groupTypeId}-${index}-segmentType`,
+                                                          }))}
+                                                      rules={[
+                                                          {
+                                                              required:
+                                                                  requiredUser,
+                                                          },
+                                                      ]}
+                                                  />
+                                              )
+                                          }}
                                       </ProFormDependency>
                                       <ProFormCheckbox
                                           disabled={isQuestionnaireSent}
@@ -1417,36 +1427,7 @@ const debouncedFetch = useCallback(
                                           colProps={{ flex: 'auto' }}
                                           label="Приоритетный"
                                           fieldProps={{
-                                              onChange: (e) => {
-                                                  //получаем текущее значение формы
-                                                  const values =
-                                                      props.formMapRef.current[0]?.current?.getFieldsValue()
-                                                          ?.waresGroups || []
-
-                                                  //обновляем все элементы
-                                                  const updatedValues =
-                                                      values.map(
-                                                          (
-                                                              item: any,
-                                                              idx: number
-                                                          ) => ({
-                                                              ...item,
-                                                              priority:
-                                                                  idx === index
-                                                                      ? e.target
-                                                                            .checked
-                                                                      : false,
-                                                          })
-                                                      )
-
-                                                  //устанавливаем обновлённые значения в форму
-                                                  props.formMapRef.current[0]?.current?.setFieldsValue(
-                                                      {
-                                                          waresGroups:
-                                                              updatedValues,
-                                                      }
-                                                  )
-                                              },
+                                              onChange: (e) => handlePriorityChange(e, index)
                                           }}
                                           tooltip={
                                               'Приоритетная группа в коммерческом предложении. По ней будет определяться основной согласователь КП'
@@ -2243,9 +2224,10 @@ const debouncedFetch = useCallback(
                                           label="Планируемая стартовая отсрочка платежа"
                                           name="defermentOfPayment"
                                           colProps={{ md: 18, xl: 12 }}
-                                          {...propsRulesCommercialTerms(
-                                              'defermentOfPayment'
-                                          )}
+                                          //вычисляем значения по дефолту при выборе priority
+                                            {...propsRulesCommercialTerms(
+                                                'defermentOfPayment'
+                                            )}
                                           {...propsRulesTypicalConditions(
                                               getFieldValue(
                                                   'defermentOfPayment'
@@ -2606,9 +2588,10 @@ const debouncedFetch = useCallback(
                                           label="Период уведомления об изменении ассортимента поставляемой продукции"
                                           name="periodChangesGoods"
                                           colProps={{ md: 18, xl: 12 }}
-                                          {...propsRulesCommercialTerms(
-                                              'periodChangesGoods'
-                                          )}
+
+                                          //   {...propsRulesCommercialTerms(
+                                          //       'periodChangesGoods'
+                                          //   )}
                                           {...propsRulesTypicalConditions(
                                               getFieldValue(
                                                   'periodChangesGoods'
