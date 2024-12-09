@@ -343,10 +343,20 @@ export const undersupplyApi = apiSlice.injectEndpoints({
                                 i.customerUnderdeliveryQuantity,
                             customerUnderdeliverySum:
                                 i.customerUnderdeliverySum,
-                            reasonUnderdelivery: i.reasonUnderdelivery,
+
                             serviceLevelQuantity: i.serviceLevelQuantity,
                             serviceLevelSum: i.serviceLevelSum,
-                            managerComment: i.managerComment,
+
+                            managerSolution: i.managerSolution, // решение менеджера (поле добавить)
+                            // reasonUnderdelivery: i.reasonUnderdelivery, // причина менеджера (reasonUnderdelivery переименовать на managerReasonUnderdelivery)
+                            managerReasonUnderdelivery:
+                                i.managerReasonUnderdelivery, // причина менеджера
+                            managerComment: i.managerComment, // коммент менеджера
+
+                            supplierSolution: i.supplierSolution, // решение поставшика(поле добавить)
+                            supplierReasonUnderdelivery:
+                                i.supplierReasonUnderdelivery, // причина поставщика (поле добавить)
+                            supplierComment: i.supplierComment, // коммент поставщика (поле добавить)`
                         } as UndersupplyReportResponse)
                 )
                 return data
@@ -371,3 +381,14 @@ export const {
   useLazyExcelUploadQuery,
   useLazyGetBatchParametersQuery,
 } = undersupplyApi;
+
+
+const data = {
+    managerSolution: "",  // решение менеджера (поле добавить)
+    reasonUnderdelivery: "", // причина менеджера (переименовать на managerReasonUnderdelivery)
+    managerComment: "", // коммент менеджера
+
+	supplierSolution: "", // решение поставшика(поле добавить)
+    supplierReasonUnderdelivery: "", // причина поставщика (поле добавить)
+    supplierComment: "", // коммент поставщика (поле добавить)`
+}
