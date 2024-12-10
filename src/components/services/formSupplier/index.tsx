@@ -764,7 +764,9 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                       colProps={{ md: 12, xl: 8 }}
                                       rules={[{ required: requiredUser }]}
                                       options={taxSystemsResponse?.data.filter(
-                                          (t) => t.payerVAT === Boolean(nds)
+                                          (t) =>
+                                              t.payerVAT === Boolean(nds) ||
+                                              t.payerVAT === null
                                       )}
                                   />
                               )

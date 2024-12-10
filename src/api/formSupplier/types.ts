@@ -68,7 +68,7 @@ export interface ITempModesResponse extends ICommonResponse {
 }
 
 export interface ITaxSystemData extends IValueLabel {
-  payerVAT: boolean;
+  payerVAT: boolean | null;
 }
 
 export interface ITaxSystemsResponse extends ICommonResponse {
