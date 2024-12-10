@@ -1,21 +1,24 @@
-@import 'const/styles.css';
+@import './../../../const/styles.css';
 
 .ant-menu {
-    margin-top: 5px !important;
 }
 
-.services-menu {
+.services-menu menu{
     /* text-align: end; */
 }
 
 .services-menu .hr-line {
     position: relative;
-    margin: -5px 10px;
-    padding: 0 0 5px 0;
+    padding: 0 0 15px 0;
     height: 1px;
     border: none;
     border-top: 1px solid #a6a6a6;
     z-index: 1;
+    margin: 0 auto;
+    max-width: 241px;
+    stroke-width: 1px;
+    stroke: var(--COLOR_TEXT_SECOND);
+    opacity: 0.3;
 }
 
 .ant-menu:not(.ant-menu-horizontal) .ant-menu-item-selected {
@@ -24,7 +27,7 @@
 }
 .ant-menu-item-selected a,
 .ant-menu-item-selected a:hover {
-    color: rgba(0, 0, 0, 0.85) !important
+    /* color: rgba(0, 0, 0, 0.85) !important  */
 }
 
 .ant-menu-vertical .ant-menu-item::after,
@@ -50,5 +53,32 @@
     padding: 0 calc(50% - 24px / 2);
 }
 .services-menu .ant-menu.ant-menu-inline li.ant-menu-item{
-    padding-left: 16px !important;
+    padding: 32px !important;
+    padding-right: 32px !important;
+    margin: 0;
+}
+
+.services-menu ul li a {
+    font-family: var(--BASE_FONT) !important;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.services-menu_active{
+    color: var(--COLOR_TEXT_SECOND) !important;
+    
+}
+.services-menu_not-active{
+    color: var(--COLOR_TEXT_SECOND) !important;
+    opacity: .3;
+    transition: 0.3s;
+}
+
+.services-menu_not-active:hover{
+    opacity: 1;
+}
+.ServicesMenu__layout{
+
 }

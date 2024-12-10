@@ -116,14 +116,14 @@ export const authorizedServices = (roles: string[]) => {
 
   if (roles.indexOf("supplier-outsourcing") > -1) {
     arr.set(Services.outsourcing, {
-      exact: true,
-      path: "/services/outsourcing",
-      component: Outsourcing,
-      title: "Аутсорс",
-      icon: TeamOutlined,
-      icon_mini: TeamOutlined,
-      itAntIcon: true,
-    });
+        exact: true,
+        path: '/services/outsourcing',
+        component: Outsourcing,
+        title: 'Аутсорс',
+        icon: TeamOutlined,
+        icon_mini: TeamOutlined,
+        itAntIcon: true,
+    })
     arr.set(Services.outsourcingSheetCompletedReport, {
       exact: true,
       path: "/services/outsourcing/reports/sheetcompleted",

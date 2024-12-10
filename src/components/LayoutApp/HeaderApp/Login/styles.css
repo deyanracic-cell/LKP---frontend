@@ -1,11 +1,15 @@
 
+@import './../../../../const/styles.css';
 
-.siderHeader{
+.HeaderLogin{
     /* background: white; */
-    height: var(--HEAD_HEIGHT);
+    /* height: var(--HEAD_HEIGHT); */
+    position: relative;
+    width: 100%;
+    height: 113px;
 }
 
-.ant-layout-sider-collapsed .siderHeader{
+.ant-layout-sider-collapsed .HeaderLogin{
     height: 150px;
 }
 
@@ -50,14 +54,13 @@
 }
 
 .user {
-    font-family: Lato;
+    color: var(--COLOR_TEXT_SECOND);
+    font-family: var(--BASE_FONT);
+    font-size: 14px;
     font-style: normal;
-    font-weight: bold;
-    font-size: 12px;
-    line-height: 17px;
-    color: #181818;
+    font-weight: 700;
+    line-height: 120%;
     word-wrap: break-word;
-    margin-top: 15px;
 }
 
 .user img {
@@ -69,7 +72,7 @@
 }
 
 .link-logout {
-    color: black;
+    color: var(--COLOR_TEXT_SECOND);
     padding-left: 5px;
     font-size: 14px;
     vertical-align: middle;
@@ -96,11 +99,11 @@
     display: none;
 }
 
-.loginContainer {
+.HeaderLogin__loginContainer {
     width: var(--LEFT_MENU_WIDTH);
     flex-direction: row;
 }
-.ant-layout-sider-collapsed .loginContainer {
+.ant-layout-sider-collapsed .HeaderLogin__loginContainer {
     width: var(--LEFT_MENU_COLLAPSED_WIDTH);
 }
 
@@ -126,4 +129,43 @@
     float: none;
     font-size: 20px;
     margin: 0;
+}
+
+.subtitle span {
+    font-size: 12px;
+}
+
+.HeaderLogin__avatar{
+    background-color: #d0e6f0;
+}
+
+.HeaderLogin__avatar:hover{
+    cursor: pointer;
+}
+.HeaderLogin__notifications{
+    display: flex;
+    justify-items: center;
+    opacity: .3;
+    transition: all 1s ease;
+}
+.HeaderLogin__notifications:hover{
+    opacity: 1;
+}
+.HeaderLogin__notifications_active{
+    opacity: 1;
+}
+.HeaderLogin__notifications-btn{
+    background: none;
+    border: none;
+    color: var(--COLOR_TEXT_SECOND);
+    font-family: var(--BASE_FONT);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 120%; /* 16.8px */
+    /* opacity: .3; */
+}
+.HeaderLogin__notificationIcon{
+    width: 28px;
+    height: 30.004px;
 }

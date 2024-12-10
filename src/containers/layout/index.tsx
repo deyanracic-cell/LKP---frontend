@@ -65,7 +65,7 @@ const LayoutContainer: React.FC = () => {
           theme={{
               components: {
                   Layout: {
-                      headerBg: HEADER_LAYOUT_COLOR,
+                    //   headerBg: HEADER_LAYOUT_COLOR,
                       siderBg: LAYOUT_COLOR,
                       bodyBg: LAYOUT_COLOR,
                   },
