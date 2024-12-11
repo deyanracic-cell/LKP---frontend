@@ -1,7 +1,7 @@
 import { IRootState } from "redux/reducers/state";
 import { IMenu, IMenuItem, ISupplier, IUser, MenuKeys } from "types";
 import { createSelector } from "reselect";
-import { HomeOutlined } from "@ant-design/icons";
+import { ReactComponent as MainIcon} from "../assets/icons/main-icon.svg";
 import { authorizedServices, Services } from "base/router";
 
 const selectRoles = (state: IRootState) => state.user.roles;
@@ -11,12 +11,12 @@ export const menuItems = (roles: string[]): IMenuItem[] => {
   const menu = [];
   let authServices = authorizedServices(roles);
   menu.push({
-    key: MenuKeys.Main,
-    link: "/",
-    title: "ГЛАВНАЯ",
-    icon: HomeOutlined,
-    itAntIcon: true,
-  });
+      key: MenuKeys.Main,
+      link: '/',
+      title: 'ГЛАВНАЯ',
+      icon: MainIcon,
+      itAntIcon: true,
+  })
   if (authServices.has(Services.form))
     menu.push({
       key: MenuKeys.Form,

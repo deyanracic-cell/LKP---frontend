@@ -8,7 +8,10 @@
     width: 100%;
     height: 113px;
 }
-
+.HeaderLogin__user{
+    display: flex;
+    column-gap: 11px;
+}
 .ant-layout-sider-collapsed .HeaderLogin{
     height: 150px;
 }
@@ -27,27 +30,29 @@
     transition-delay: 0.1s;
 }
 
-.login {
+.HeaderLogin__row {
     position: relative;
-    padding-left: 16px;
+    padding: 14px 22px;
+    row-gap: 16px;
+    /* padding-left: 16px;
     bottom: 5px;
     float: left;
     font-size: smaller;
     width: 100%;
-    height: 100%;
+    height: 100%; */
 }
 
-.ant-layout-sider-collapsed .login {
+/* .ant-layout-sider-collapsed .HeaderLogin__row {
     padding-left: 0;
     justify-content: center;
 }
 
-.ant-layout-sider-collapsed .login div {
+.ant-layout-sider-collapsed .HeaderLogin__row div {
     max-width: var(--LEFT_MENU_COLLAPSED_WIDTH);
     width: var(--LEFT_MENU_COLLAPSED_WIDTH);
     flex-direction: column;
     text-align: center;
-}
+} */
 
 .font-smaller {
     font-size: smaller;
@@ -143,8 +148,6 @@
     cursor: pointer;
 }
 .HeaderLogin__notifications{
-    display: flex;
-    justify-items: center;
     opacity: .3;
     transition: all 1s ease;
 }
@@ -155,6 +158,9 @@
     opacity: 1;
 }
 .HeaderLogin__notifications-btn{
+    display: flex;
+    justify-items: center;
+    column-gap: 19px;
     background: none;
     border: none;
     color: var(--COLOR_TEXT_SECOND);
@@ -165,7 +171,72 @@
     line-height: 120%; /* 16.8px */
     /* opacity: .3; */
 }
+.HeaderLogin__loginContainer .HeaderLogin__notifications .HeaderLogin__notifications-btn:hover, .HeaderLogin__loginContainer .HeaderLogin__notifications .HeaderLogin__notifications-btn:focus{
+    background: none;
+    border: none;
+    color: var(--COLOR_TEXT_SECOND);
+}
 .HeaderLogin__notificationIcon{
     width: 28px;
     height: 30.004px;
+}
+
+/* Стили кнопки */
+.HeaderLogin__toogle-btn {
+  position: absolute;
+  top: 22px;
+  right: -14px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  background-color: white;
+  transition: all .5s ease;
+}
+.HeaderLogin__toogle-menu-icon {
+  width: 7px;
+  height: 14px;
+  transition: all .5s ease;
+  fill: var(--COLOR-DEFAULT); 
+  transform: rotate(180deg);
+}
+.HeaderLogin__toogle-btn:hover .HeaderLogin__toogle-menu-icon path{
+  fill: var(--COLOR-ACTIVE_ITEMS);
+  transition: all .5s ease;
+}
+.HeaderLogin__toogle-menu-icon.HeaderLogin__toogle-menu-icon_rotated {
+  transform: rotate(0deg);
+}
+
+.HeaderLogin .HeaderLogin__notifications .HeaderLogin__notifications-btn{
+    padding: 0 10px;
+}
+.HeaderLogin__notification-container{
+    position: relative;
+}
+.HeaderLogin__notification-count{
+    background-color: var(--COLOR-ITEMS-SECOND);
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    position: absolute;
+    top: -1px;
+    right: -5px;
+}
+
+.HeaderLogin__notification-count-text{
+    color: var(--COLOR_TEXT_SECOND);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 140%; /* 16.8px */
 }

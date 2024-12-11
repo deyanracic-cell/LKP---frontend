@@ -4,8 +4,8 @@ import { ILoginProps } from "types";
 import { NavLink, useNavigate } from "react-router-dom";
 import { Avatar, Dropdown } from "antd";
 import type { MenuProps } from "antd";
-import { ReactComponent as NotificationIcon} from "../../../../assets/icons/notification-icon.svg";
-import { ReactComponent as AsideOpenIcon } from '../../../../assets/icons/aside__open.svg'
+import { ReactComponent as NotificationIcon} from "icons/notification-icon.svg";
+import { ReactComponent as AsideOpenIcon } from 'icons/aside__arrow.svg'
 
 import {
   UserOutlined,
@@ -45,7 +45,7 @@ export const HeaderLogin: React.FC<ILoginProps> = (props) => {
   return (
       <div className="HeaderLogin">
           <Col className="HeaderLogin__loginContainer" flex={'none'}>
-              <Row className="login">
+              <Row className="HeaderLogin__row">
                   <div className="HeaderLogin__user">
                       <Avatar
                           className="HeaderLogin__avatar"
@@ -118,7 +118,6 @@ export const HeaderLogin: React.FC<ILoginProps> = (props) => {
                       </div>
                   </div>
                   <div className="HeaderLogin__notifications">
-                      <NotificationIcon className="HeaderLogin__notificationIcon" />
                       <Button
                           className="HeaderLogin__notifications-btn"
                           onClick={() =>
@@ -128,11 +127,19 @@ export const HeaderLogin: React.FC<ILoginProps> = (props) => {
                               isOpenNotifications ? 'Свернуть' : 'Развернуть'
                           }
                       >
+                          <div className="HeaderLogin__notification-container">
+                              <NotificationIcon className="HeaderLogin__notificationIcon" />
+                              <div className="HeaderLogin__notification-count">
+                                  <span className="HeaderLogin__notification-count-text">
+                                      2
+                                  </span>
+                              </div>
+                          </div>
                           Уведомления
                       </Button>
                   </div>
-                  <Button
-                      className="collapsed-btn"
+                  <button
+                      className="HeaderLogin__toogle-btn" //collapsed-btn
                       onClick={props.editCollapsed}
                       title={props.menuFold ? 'Развернуть' : 'Свернуть'}
                   >
@@ -141,8 +148,14 @@ export const HeaderLogin: React.FC<ILoginProps> = (props) => {
                                 ? MenuUnfoldOutlined
                                 : MenuFoldOutlined
                         )} */}
-                      <AsideOpenIcon />
-                  </Button>
+                      <AsideOpenIcon
+                          className={`HeaderLogin__toogle-menu-icon ${
+                              props.menuFold
+                                  ? 'HeaderLogin__toogle-menu-icon_rotated'
+                                  : ''
+                          }`}
+                      />
+                  </button>
               </Row>
           </Col>
       </div>
