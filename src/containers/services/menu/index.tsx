@@ -27,7 +27,7 @@ export const MenuContainer: React.FC = () => {
                  <LoginContainer />
                  <ServicesMenu {...menuState} />
              </div>
-             <FooterTechnicalSupport />
+             <FooterTechnicalSupport menuFold={menuState.menuFold}/>
          </Sider>
      )
 }

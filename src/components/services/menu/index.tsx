@@ -12,7 +12,7 @@ export const ServicesMenu: React.FC<IMenu> = (props: IMenu) => {
   console.log('props', props)
   return (
       <div className="Services-menu">
-          <div className="Services-menu__hr-line" />
+          <div className={`Services-menu__hr-line ${props.menuFold ? 'Services-menu__hr-line_menuFold' : ''}`} />
           <Menu
               style={{ backgroundColor: BACKGROUND_SECOND_COLOR }}
               // selectedKeys={[props.selectedKeys]}
@@ -34,7 +34,7 @@ export const ServicesMenu: React.FC<IMenu> = (props: IMenu) => {
                                   className: 'Services-menu__icon iconMenuAnt',
                               })}
                           </div>
-                          <p className="Services-menu__text">
+                          <p className={`Services-menu__text ${props.menuFold ? 'Services-menu__text_opacity' : ''}`}>
                               {title[0] + title.slice(1).toLowerCase()}
                           </p>
                       </NavLink>

@@ -44,45 +44,56 @@ export const HeaderLogin: React.FC<ILoginProps> = (props) => {
 
   return (
       <div className="HeaderLogin">
-          <Col className="HeaderLogin__loginContainer" flex={'none'}>
-              <Row className="HeaderLogin__row">
+          <div className="HeaderLogin__loginContainer">
+              <div className="HeaderLogin__row">
                   <div className="HeaderLogin__user">
-                      <Avatar
+                      <image
+                          className="HeaderLogin__avatar"
+                          onClick={() =>
+                              navigate('/questionnaire', { replace: true })
+                          }
+                      >
+                          <UserOutlined rev={undefined} />
+                      </image>
+                      {/* <Avatar
                           className="HeaderLogin__avatar"
                           icon={<UserOutlined rev={undefined} />}
                           src={props.user.avatar}
                           onClick={() =>
                               navigate('/questionnaire', { replace: true })
                           }
-                      />
-                      <div className="user">
+                      /> */}
+                      <div
+                          className={`HeaderLogin__user-info ${
+                              props.menuFold
+                                  ? 'HeaderLogin__user-info_opacity'
+                                  : ''
+                          }`}
+                      >
                           {props.user.login ? (
-                              <div>
-                                  <span
-                                      className={
-                                          props.menuFold
-                                              ? 'wrapper'
-                                              : 'wrapper open'
-                                      }
-                                  >
-                                      {!props.menuFold ? props.user.name : ''}
-                                  </span>
-                                  <NavLink
-                                      className="link-logout"
-                                      title="Выйти"
-                                      to={'#'}
-                                      onClick={props.logout}
-                                  >
-                                      {React.createElement(ExportOutlined)}
-                                  </NavLink>
-                                  <br />
+                              <>
+                                  <div className="HeaderLogin__user-info-top">
+                                      <p className="HeaderLogin__login">
+                                          {!props.menuFold
+                                              ? props.user.name
+                                              : ''}
+                                      </p>
+                                      <NavLink
+                                          className="HeaderLogin__link-logout"
+                                          title="Выйти"
+                                          to={'#'}
+                                          onClick={props.logout}
+                                      >
+                                          {React.createElement(ExportOutlined)}
+                                      </NavLink>
+                                  </div>
                                   {items.length ? (
                                       <span
-                                          className={
+                                          className={`HeaderLogin__wrapper ${
                                               props.menuFold
-                                                  ? 'wrapper'
-                                                  : 'wrapper open'
-                                          }
+                                                  ? ''
+                                                  : 'HeaderLogin__wrapper_open'
+                                          }`}
                                       >
                                           <Dropdown menu={{ items, onClick }}>
                                               <div className="subtitle">
@@ -102,12 +113,14 @@ export const HeaderLogin: React.FC<ILoginProps> = (props) => {
                                   ) : (
                                       ''
                                   )}
-                              </div>
+                              </>
                           ) : (
-                              <div className="header-login">
-                                  <span>{!props.menuFold ? 'Войти' : ''}</span>
+                              <div className="HeaderLogin__user-info-top">
+                                  <p className="HeaderLogin__login">
+                                      {!props.menuFold ? 'Войти' : ''}
+                                  </p>
                                   <NavLink
-                                      className="link-logout"
+                                      className="HeaderLogin__link-logout"
                                       to={'/login'}
                                       title="Авторизация в ЛКП"
                                   >
@@ -117,27 +130,41 @@ export const HeaderLogin: React.FC<ILoginProps> = (props) => {
                           )}
                       </div>
                   </div>
-                  <div className="HeaderLogin__notifications">
-                      <Button
-                          className="HeaderLogin__notifications-btn"
-                          onClick={() =>
-                              setIsOpenNotifications((prev) => !prev)
-                          }
-                          title={
-                              isOpenNotifications ? 'Свернуть' : 'Развернуть'
-                          }
-                      >
-                          <div className="HeaderLogin__notification-container">
-                              <NotificationIcon className="HeaderLogin__notificationIcon" />
-                              <div className="HeaderLogin__notification-count">
-                                  <span className="HeaderLogin__notification-count-text">
-                                      2
-                                  </span>
+                  {props.user?.login && props.user?.uuid ? (
+                      <div className="HeaderLogin__notifications">
+                          <Button
+                              className="HeaderLogin__notifications-btn"
+                              onClick={() =>
+                                  setIsOpenNotifications((prev) => !prev)
+                              }
+                              title={
+                                  isOpenNotifications
+                                      ? 'Свернуть'
+                                      : 'Развернуть'
+                              }
+                          >
+                              <div className="HeaderLogin__notification-container">
+                                  <NotificationIcon className="HeaderLogin__notificationIcon" />
+                                  <div className="HeaderLogin__notification-count">
+                                      <span className="HeaderLogin__notification-count-text">
+                                          2
+                                      </span>
+                                  </div>
                               </div>
-                          </div>
-                          Уведомления
-                      </Button>
-                  </div>
+                              <p
+                                  className={`HeaderLogin__notification-btn-text ${
+                                      props.menuFold
+                                          ? 'HeaderLogin__notification-btn-text_opacity'
+                                          : ''
+                                  }`}
+                              >
+                                  Уведомления
+                              </p>
+                          </Button>
+                      </div>
+                  ) : (
+                      <></>
+                  )}
                   <button
                       className="HeaderLogin__toogle-btn" //collapsed-btn
                       onClick={props.editCollapsed}
@@ -156,8 +183,8 @@ export const HeaderLogin: React.FC<ILoginProps> = (props) => {
                           }`}
                       />
                   </button>
-              </Row>
-          </Col>
+              </div>
+          </div>
       </div>
   )
 };

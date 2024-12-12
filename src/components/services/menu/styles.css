@@ -39,6 +39,11 @@
     stroke-width: 1px;
     stroke: var(--COLOR_TEXT_SECOND);
     opacity: 0.3;
+    transition: all .3s ease ;
+}
+
+.Services-menu .Services-menu__hr-line_menuFold{
+    max-width: 46px;
 }
 
 .ant-menu:not(.ant-menu-horizontal) .ant-menu-item-selected {
@@ -98,6 +103,11 @@
 
 .Services-menu__text{
     margin: 0;
+    transition: opacity 0.3s ease;
+}
+.Services-menu__text_opacity{
+    pointer-events: none;
+    opacity: 0;
 }
 .Services-menu ul li {
     display: flex !important;

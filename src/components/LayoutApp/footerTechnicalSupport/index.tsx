@@ -1,42 +1,47 @@
 import React from 'react'
-import { ReactComponent as PhoneIcon} from '../../../assets/icons/phone-icon.svg'
-import { ReactComponent as TechnicalIcon } from '../../../assets/icons/technical-support-icon.svg'
+import { ReactComponent as PhoneIcon} from 'icons/phone-icon.svg'
+import { ReactComponent as TechnicalIcon } from 'icons/technical-support-icon.svg'
 // import Link from 'antd/es/typography/Link'
 import './styles.css'
 import { Link } from 'react-router-dom'
 
-export const FooterTechnicalSupport: React.FC = () => {
+interface FooterTechnicalSupportProps {
+    menuFold: boolean
+}
+export const FooterTechnicalSupport: React.FC<FooterTechnicalSupportProps> = (
+    props: FooterTechnicalSupportProps
+) => {
     return (
-        <div className="FooterTechnicalSupport">
-            <div className="FooterTechnicalSupport__container">
+        <div className={`FooterTechnicalSupport ${props.menuFold ? 'FooterTechnicalSupport_menuFold' : ''}`}>
+            <a className="FooterTechnicalSupport__link" href="tel:+88002502684">
                 <TechnicalIcon className="FooterTechnicalSupport__icon" />
-                <div className="FooterTechnicalSupport__info">
-                    <p className="FooterTechnicalSupport__title">
-                        Техподдержка для поставщиков
-                    </p>
-                    <a
-                        className="FooterTechnicalSupport__link"
-                        href="https://t.me/Nevada_LKP_bot"
-                        
-                    >
-                        @Nevada_LKP_bot
-                    </a>
-                </div>
-            </div>
-            <div className="FooterTechnicalSupport__container">
+                {!props.menuFold ?                 
+                    <div className="FooterTechnicalSupport__info">
+                        <p className="FooterTechnicalSupport__title">
+                            Техподдержка для поставщиков
+                        </p>
+                        <p className="FooterTechnicalSupport__text">
+                            @Nevada_LKP_bot
+                        </p>
+                    </div> : 
+                    <></>
+                }
+
+            </a>
+            <a className="FooterTechnicalSupport__link" href="tel:+88002502684">
                 <PhoneIcon className="FooterTechnicalSupport__icon" />
-                <div className="FooterTechnicalSupport__info">
-                    <p className="FooterTechnicalSupport__title">
-                        Горячая линия для поставщика
-                    </p>
-                    <a
-                        className="FooterTechnicalSupport__link"
-                        href="tel:+88002502684"
-                    >
-                        8 (800) 250-26-84
-                    </a>
-                </div>
-            </div>
+                {!props.menuFold ? 
+                    <div className="FooterTechnicalSupport__info">
+                        <p className="FooterTechnicalSupport__title">
+                            Горячая линия для поставщика
+                        </p>
+                        <p className="FooterTechnicalSupport__text">
+                            8 (800) 250-26-84
+                        </p>
+                    </div> :
+                    <></>
+                }
+            </a>
         </div>
     )
 }

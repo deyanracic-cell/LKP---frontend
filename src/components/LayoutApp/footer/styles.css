@@ -47,7 +47,7 @@
 }
 .FooterApp__link:hover {
     color: var(--COLOR-ACTIVE_ITEMS);
-    transition: color 1s;
+    transition: color .3s;
 }
 .FooterApp__title {
     margin: 0;

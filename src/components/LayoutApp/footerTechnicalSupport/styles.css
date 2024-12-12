@@ -6,11 +6,14 @@
     flex-direction: column;
     row-gap: 15px;
 }
-.FooterTechnicalSupport__container{
+.FooterTechnicalSupport_menuFold{
+    row-gap: 29px;
+}
+/* .FooterTechnicalSupport__container{
     display: flex;
     gap: 20px;
     align-items: center;
-}
+} */
 .FooterTechnicalSupport__info{
     display: flex;
     flex-direction: column;
@@ -19,6 +22,8 @@
 .FooterTechnicalSupport__icon{
     width: 26px;
     height: 26px;
+    opacity: .3;
+    transition: opacity .3 ease;
 }
 
 .FooterTechnicalSupport__title {
@@ -31,10 +36,33 @@
     line-height: 110%;
 }
 .FooterTechnicalSupport__link{
+    /* color: var(--COLOR_TEXT_SECOND);
+    font-family: var(--BASE_FONT);
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal; */
+
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+
+.FooterTechnicalSupport__text{
     color: var(--COLOR_TEXT_SECOND);
     font-family: var(--BASE_FONT);
     font-size: 20px;
     font-style: normal;
     font-weight: 700;
     line-height: normal;
+    margin: 0;
+    transition: all .3s ease;
+}
+.FooterTechnicalSupport__link:hover .FooterTechnicalSupport__text{
+    color: var(--COLOR-ITEMS-SECOND);
+}
+
+.FooterTechnicalSupport__link:hover .FooterTechnicalSupport__icon{
+    opacity: 1;
 }
