@@ -723,28 +723,137 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                           label="ИНН"
                           colProps={{ md: 18, xl: 12 }}
                           name={'inn'}
-                          rules={[{ required: requiredUser }]}
+                          rules={[
+                              {
+                                  required: requiredUser,
+                                  message: 'ИНН обязателен для заполнения',
+                              },
+                              () => ({
+                                  validator(_, value) {
+                                      if (!/^\d+$/.test(value)) {
+                                          return Promise.reject(
+                                              new Error(
+                                                  'ИНН может состоять только из цифр'
+                                              )
+                                          )
+                                      }
+                                      if (
+                                          !value ||
+                                          value.length === 10 ||
+                                          value.length === 12
+                                      ) {
+                                          return Promise.resolve()
+                                      }
+                                      return Promise.reject(
+                                          new Error(
+                                              'ИНН должен содержать либо 10 цифр (юр. лицо), либо 12 цифр (физ. лицо)'
+                                          )
+                                      )
+                                  },
+                              }),
+                          ]}
                       />
                       <ProFormText
                           disabled={isQuestionnaireSent}
                           label="КПП"
                           colProps={{ md: 18, xl: 12 }}
                           name={'kpp'}
-                          rules={[{ required: requiredUser, max: 9 }]}
+                          rules={[
+                              {
+                                  required: requiredUser,
+                                  message: 'КПП обязателен для заполнения',
+                              },
+                              () => ({
+                                  validator(_, value) {
+                                      if (!/^\d+$/.test(value)) {
+                                          return Promise.reject(
+                                              new Error(
+                                                  'КПП может состоять только из цифр'
+                                              )
+                                          )
+                                      }
+                                      if (value.length <= 9) {
+                                          return Promise.resolve()
+                                      }
+                                      return Promise.reject(
+                                          new Error(
+                                              'КПП должен состоять из 9 цифр'
+                                          )
+                                      )
+                                  },
+                              }),
+                          ]}
                       />
                       <ProFormText
                           disabled={isQuestionnaireSent}
                           label="ОГРН"
                           colProps={{ md: 18, xl: 12 }}
                           name={'ogrn'}
-                          rules={[{ required: requiredUser, max: 15 }]}
+                          rules={[
+                              {
+                                  required: requiredUser,
+                                  message: 'ОГРН обязателен для заполнения',
+                              },
+                              () => ({
+                                  validator(_, value) {
+                                      if (!/^\d+$/.test(value)) {
+                                          return Promise.reject(
+                                              new Error(
+                                                  'ОГРН может состоять только из цифр'
+                                              )
+                                          )
+                                      }
+                                      if (
+                                          !value ||
+                                          value.length === 13 ||
+                                          value.length === 15
+                                      ) {
+                                          return Promise.resolve()
+                                      }
+                                      return Promise.reject(
+                                          new Error(
+                                              'ОГРН должен состоять из 13 или 15 цифр'
+                                          )
+                                      )
+                                  },
+                              }),
+                          ]}
                       />
                       <ProFormText
                           disabled={isQuestionnaireSent}
                           label="ОКПО"
                           colProps={{ md: 18, xl: 12 }}
                           name={'okpo'}
-                          rules={[{ required: requiredUser, max: 10 }]}
+                          //   rules={[{ required: requiredUser, max: 10 }]}
+                          rules={[
+                              {
+                                  required: requiredUser,
+                                  message: 'ОКПО обязателен для заполнения',
+                              },
+                              () => ({
+                                  validator(_, value) {
+                                      if (!/^\d+$/.test(value)) {
+                                          return Promise.reject(
+                                              new Error(
+                                                  'ОКПО может состоять только из цифр'
+                                              )
+                                          )
+                                      }
+                                      if (
+                                          !value ||
+                                          value.length === 8 ||
+                                          value.length === 10
+                                      ) {
+                                          return Promise.resolve()
+                                      }
+                                      return Promise.reject(
+                                          new Error(
+                                              'ОКПО должен состоять из 8 или 10 цифр'
+                                          )
+                                      )
+                                  },
+                              }),
+                          ]}
                       />
                       <ProFormSelect
                           disabled={isQuestionnaireSent}
@@ -812,7 +921,24 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                           disabled={isQuestionnaireSent}
                           label="Сайт компании"
                           name={'site'}
-                          rules={[{ required: requiredUser }]}
+                          //   rules={[{ required: requiredUser }]}
+                          rules={[
+                              { required: requiredUser },
+                              () => ({
+                                  validator(_, value) {
+                                      const urlRegex =
+                                          /^(https?:\/\/)?([a-z0-9.-]+)\.([a-z]{2,})(:[0-9]{2,5})?(\/.*)?$/i
+                                      if (!urlRegex.test(value)) {
+                                          return Promise.reject(
+                                              new Error(
+                                                  'Введите корректный адрес сайта. Пример: https://example.com'
+                                              )
+                                          )
+                                      }
+                                      return Promise.resolve()
+                                  },
+                              }),
+                          ]}
                       />
 
                       <ProCard
@@ -829,11 +955,35 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                   label="Основной расчетный счет"
                                   name={'mainCurrentAccount'}
                                   colProps={{ md: 12, xl: 6 }}
-                                  rules={[{ required: requiredUser, max: 20 }]}
+                                  rules={[
+                                      { required: requiredUser },
+                                      () => ({
+                                          validator(_, value) {
+                                              if (!/^\d+$/.test(value)) {
+                                                  return Promise.reject(
+                                                      new Error(
+                                                          'Расчетный счет может состоять только из цифр'
+                                                      )
+                                                  )
+                                              }
+                                              if (
+                                                  value.length < 20 ||
+                                                  value.length > 20
+                                              ) {
+                                                  return Promise.reject(
+                                                      new Error(
+                                                          'Расчетный счет должен состоять из 20 цифр'
+                                                      )
+                                                  )
+                                              }
+                                              return Promise.resolve()
+                                          },
+                                      }),
+                                  ]}
                               />
                               <ProFormText
                                   disabled={isQuestionnaireSent}
-                                  label="В"
+                                  label="В банке"
                                   name={'bank'}
                                   colProps={{ md: 12, xl: 6 }}
                                   rules={[{ required: requiredUser }]}
@@ -843,14 +993,62 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                   label="Корреспондентский счет"
                                   name={'correspondentAccount'}
                                   colProps={{ md: 12, xl: 6 }}
-                                  rules={[{ required: requiredUser, max: 20 }]}
+                                  rules={[
+                                      { required: requiredUser },
+                                      () => ({
+                                          validator(_, value) {
+                                              if (!/^\d+$/.test(value)) {
+                                                  return Promise.reject(
+                                                      new Error(
+                                                          'Корреспондентский счет может состоять только из цифр'
+                                                      )
+                                                  )
+                                              }
+                                              if (
+                                                  value.length < 20 ||
+                                                  value.length > 20
+                                              ) {
+                                                  return Promise.reject(
+                                                      new Error(
+                                                          'Корреспондентский счет должен состоять из 20 цифр'
+                                                      )
+                                                  )
+                                              }
+                                              return Promise.resolve()
+                                          },
+                                      }),
+                                  ]}
                               />
                               <ProFormText
                                   disabled={isQuestionnaireSent}
                                   label="БИК"
                                   name={'bik'}
                                   colProps={{ md: 12, xl: 6 }}
-                                  rules={[{ required: requiredUser, max: 9 }]}
+                                  rules={[
+                                      { required: requiredUser },
+                                      () => ({
+                                          validator(_, value) {
+                                              if (!/^\d+$/.test(value)) {
+                                                  return Promise.reject(
+                                                      new Error(
+                                                          'БИК может состоять только из цифр'
+                                                      )
+                                                  )
+                                              }
+                                              if (
+                                                  value.length < 9 ||
+                                                  value.length > 9
+                                              ) {
+                                                  return Promise.reject(
+                                                      new Error(
+                                                          'БИК должен состоять из 9 цифр'
+                                                      )
+                                                  )
+                                              }
+                                              return Promise.resolve()
+                                          },
+                                      }),
+                                  ]}
                               />
                           </ProFormGroup>
                           <ProFormGroup>
@@ -858,26 +1056,169 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                   disabled={isQuestionnaireSent}
                                   label="Дополнительный расчетный счет"
                                   colProps={{ md: 12, xl: 8 }}
-                                  name={'additionalCurrentAccount'}
-                                  rules={[{ required: false, max: 20 }]}
+                                  name="additionalCurrentAccount"
+                                  dependencies={[
+                                      'additionalBank',
+                                      'additionalBik',
+                                  ]}
+                                  rules={[
+                                      ({ getFieldValue }) => ({
+                                          validator(_, value) {
+                                              const additionalBank =
+                                                  getFieldValue(
+                                                      'additionalBank'
+                                                  )
+
+                                              const additionalBik =
+                                                  getFieldValue('additionalBik')
+                                              if (
+                                                  !value &&
+                                                  !additionalBank &&
+                                                  !additionalBik
+                                              ) {
+                                                  return Promise.resolve()
+                                              }
+
+                                              if (
+                                                  (!value && additionalBank) ||
+                                                  (!value && additionalBik)
+                                              ) {
+                                                  return Promise.reject(
+                                                      new Error(
+                                                          'Обязателен при заполнении других полей'
+                                                      )
+                                                  )
+                                              }
+
+                                              if (!/^\d+$/.test(value)) {
+                                                  return Promise.reject(
+                                                      new Error(
+                                                          'Дополнительный расчетный счет может состоять только из цифр'
+                                                      )
+                                                  )
+                                              }
+
+                                              if (value.length !== 20) {
+                                                  return Promise.reject(
+                                                      new Error(
+                                                          'Дополнительный расчетный счет должен состоять из 20 цифр'
+                                                      )
+                                                  )
+                                              }
+
+                                              return Promise.resolve()
+                                          },
+                                      }),
+                                  ]}
                               />
                               <ProFormText
                                   disabled={isQuestionnaireSent}
-                                  label="В"
+                                  label="В банке"
                                   colProps={{ md: 12, xl: 8 }}
-                                  name={'additionalBank'}
-                                  rules={[{ required: false }]}
+                                  name="additionalBank"
+                                  dependencies={[
+                                      'additionalCurrentAccount',
+                                      'additionalBik',
+                                  ]}
+                                  rules={[
+                                      ({ getFieldValue }) => ({
+                                          validator(_, value) {
+                                              const additionalCurrentAccount =
+                                                  getFieldValue(
+                                                      'additionalCurrentAccount'
+                                                  )
+                                              const additionalBik =
+                                                  getFieldValue('additionalBik')
+
+                                              if (
+                                                  !value &&
+                                                  !additionalCurrentAccount &&
+                                                  !additionalBik
+                                              ) {
+                                                  return Promise.resolve()
+                                              }
+
+                                              if (
+                                                  (!value &&
+                                                      additionalCurrentAccount) ||
+                                                  (!value && additionalBik)
+                                              ) {
+                                                  return Promise.reject(
+                                                      new Error(
+                                                          'Обязателен при заполнении других полей'
+                                                      )
+                                                  )
+                                              }
+
+                                              return Promise.resolve()
+                                          },
+                                      }),
+                                  ]}
                               />
                               <ProFormText
                                   disabled={isQuestionnaireSent}
                                   label="Дополнительный БИК"
                                   colProps={{ md: 12, xl: 8 }}
-                                  name={'additionalBik'}
-                                  rules={[{ required: false, max: 9 }]}
+                                  name="additionalBik"
+                                  dependencies={[
+                                      'additionalCurrentAccount',
+                                      'additionalBank',
+                                  ]}
+                                  rules={[
+                                      ({ getFieldValue }) => ({
+                                          validator(_, value) {
+                                              const additionalCurrentAccount =
+                                                  getFieldValue(
+                                                      'additionalCurrentAccount'
+                                                  )
+                                              const additionalBank =
+                                                  getFieldValue(
+                                                      'additionalBank'
+                                                  )
+
+                                              if (
+                                                  !value &&
+                                                  !additionalCurrentAccount &&
+                                                  !additionalBank
+                                              ) {
+                                                  return Promise.resolve()
+                                              }
+
+                                              if (
+                                                  (!value &&
+                                                      additionalCurrentAccount) ||
+                                                  (!value && additionalBank)
+                                              ) {
+                                                  return Promise.reject(
+                                                      new Error(
+                                                          'Обязателен при заполнении других полей'
+                                                      )
+                                                  )
+                                              }
+
+                                              if (!/^\d+$/.test(value)) {
+                                                  return Promise.reject(
+                                                      new Error(
+                                                          'БИК может состоять только из цифр'
+                                                      )
+                                                  )
+                                              }
+
+                                              if (value.length !== 9) {
+                                                  return Promise.reject(
+                                                      new Error(
+                                                          'БИК должен состоять из 9 цифр'
+                                                      )
+                                                  )
+                                              }
+
+                                              return Promise.resolve()
+                                          },
+                                      }),
+                                  ]}
                               />
                           </ProFormGroup>
                       </ProCard>
-
                       <ProCard
                           title="Руководители организации"
                           bordered
@@ -925,18 +1266,152 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                   disabled={isQuestionnaireSent}
                                   label="Должность"
                                   colProps={{ md: 9, xl: 6 }}
+                                  dependencies={[
+                                      'fioViceManager',
+                                      'documentViceManager',
+                                      'dateBeginDover',
+                                  ]}
+                                  rules={[
+                                      ({ getFieldValue }) => ({
+                                          validator(_, value) {
+                                              const fioViceManager =
+                                                  getFieldValue(
+                                                      'fioViceManager'
+                                                  )
+                                              const documentViceManager =
+                                                  getFieldValue(
+                                                      'documentViceManager'
+                                                  )
+                                              const dateBeginDover =
+                                                  getFieldValue(
+                                                      'dateBeginDover'
+                                                  )
+
+                                              if (
+                                                  !value &&
+                                                  !fioViceManager &&
+                                                  !documentViceManager &&
+                                                  !dateBeginDover
+                                              ) {
+                                                  return Promise.resolve()
+                                              }
+                                              if (
+                                                  (!value && fioViceManager) ||
+                                                  (!value &&
+                                                      documentViceManager) ||
+                                                  (!value && dateBeginDover)
+                                              ) {
+                                                  return Promise.reject(
+                                                      new Error(
+                                                          'Обязателен при заполнении других полей'
+                                                      )
+                                                  )
+                                              }
+                                              return Promise.resolve()
+                                          },
+                                      }),
+                                  ]}
                                   name={'positionViceManager'}
                               />
                               <ProFormText
                                   disabled={isQuestionnaireSent}
                                   label="ФИО (полностью)"
                                   colProps={{ md: 11, xl: 8 }}
+                                  dependencies={[
+                                      'positionViceManager',
+                                      'documentViceManager',
+                                      'dateBeginDover',
+                                  ]}
+                                  rules={[
+                                      ({ getFieldValue }) => ({
+                                          validator(_, value) {
+                                              const positionViceManager =
+                                                  getFieldValue(
+                                                      'positionViceManager'
+                                                  )
+                                              const documentViceManager =
+                                                  getFieldValue(
+                                                      'documentViceManager'
+                                                  )
+                                              const dateBeginDover =
+                                                  getFieldValue(
+                                                      'dateBeginDover'
+                                                  )
+                                              if (
+                                                  !value &&
+                                                  !positionViceManager &&
+                                                  !documentViceManager &&
+                                                  !dateBeginDover
+                                              ) {
+                                                  return Promise.resolve()
+                                              }
+                                              if (
+                                                  (!value &&
+                                                      positionViceManager) ||
+                                                  (!value &&
+                                                      documentViceManager) ||
+                                                  (!value && dateBeginDover)
+                                              ) {
+                                                  return Promise.reject(
+                                                      new Error(
+                                                          'Обязателен при заполнении других полей'
+                                                      )
+                                                  )
+                                              }
+                                              return Promise.resolve()
+                                          },
+                                      }),
+                                  ]}
                                   name={'fioViceManager'}
                               />
                               <ProFormText
                                   disabled={isQuestionnaireSent}
                                   label="Действует на основании"
                                   colProps={{ md: 9, xl: 6 }}
+                                  dependencies={[
+                                      'positionViceManager',
+                                      'fioViceManager',
+                                      'dateBeginDover',
+                                  ]}
+                                  rules={[
+                                      ({ getFieldValue }) => ({
+                                          validator(_, value) {
+                                              const positionViceManager =
+                                                  getFieldValue(
+                                                      'positionViceManager'
+                                                  )
+                                              const fioViceManager =
+                                                  getFieldValue(
+                                                      'fioViceManager'
+                                                  )
+                                              const dateBeginDover =
+                                                  getFieldValue(
+                                                      'dateBeginDover'
+                                                  )
+                                              if (
+                                                  !value &&
+                                                  !positionViceManager &&
+                                                  !fioViceManager &&
+                                                  !dateBeginDover
+                                              ) {
+                                                  return Promise.resolve()
+                                              }
+                                              if (
+                                                  (!value &&
+                                                      positionViceManager) ||
+                                                  (!value && fioViceManager) ||
+                                                  (!value && dateBeginDover)
+                                              ) {
+                                                  return Promise.reject(
+                                                      new Error(
+                                                          'Обязателен при заполнении других полей'
+                                                      )
+                                                  )
+                                              }
+                                              return Promise.resolve()
+                                          },
+                                      }),
+                                  ]}
                                   name={'documentViceManager'}
                               />
                               <ProFormDatePicker
@@ -946,6 +1421,51 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                   fieldProps={{
                                       format: DateFormat.toStringDDDot,
                                   }}
+                                  dependencies={[
+                                      'positionViceManager',
+                                      'fioViceManager',
+                                      'documentViceManager',
+                                  ]}
+                                  rules={[
+                                      ({ getFieldValue }) => ({
+                                          validator(_, value) {
+                                              const positionViceManager =
+                                                  getFieldValue(
+                                                      'positionViceManager'
+                                                  )
+                                              const fioViceManager =
+                                                  getFieldValue(
+                                                      'fioViceManager'
+                                                  )
+                                              const documentViceManager =
+                                                  getFieldValue(
+                                                      'documentViceManager'
+                                                  )
+                                              if (
+                                                  !value &&
+                                                  !positionViceManager &&
+                                                  !fioViceManager &&
+                                                  !documentViceManager
+                                              ) {
+                                                  return Promise.resolve()
+                                              }
+                                              if (
+                                                  (!value &&
+                                                      positionViceManager) ||
+                                                  (!value && fioViceManager) ||
+                                                  (!value &&
+                                                      documentViceManager)
+                                              ) {
+                                                  return Promise.reject(
+                                                      new Error(
+                                                          'Обязателен при заполнении других полей'
+                                                      )
+                                                  )
+                                              }
+                                              return Promise.resolve()
+                                          },
+                                      }),
+                                  ]}
                                   label="от"
                               />
                           </ProFormGroup>
@@ -999,6 +1519,23 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                   label="Должность"
                                                   colProps={{ flex: 'auto' }}
                                                   name={'job'}
+                                                  dependencies={[
+                                                      [
+                                                          'employees',
+                                                          index,
+                                                          'fio',
+                                                      ],
+                                                      [
+                                                          'employees',
+                                                          index,
+                                                          'phone',
+                                                      ],
+                                                      [
+                                                          'employees',
+                                                          index,
+                                                          'email',
+                                                      ],
+                                                  ]}
                                                   rules={[
                                                       {
                                                           required:
@@ -1006,18 +1543,81 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                           message:
                                                               'Поле обязательно для заполнения',
                                                       },
+                                                      ({ getFieldValue }) => ({
+                                                          validator(_, value) {
+                                                              const fio =
+                                                                  getFieldValue(
+                                                                      [
+                                                                          'employees',
+                                                                          index,
+                                                                          'fio',
+                                                                      ]
+                                                                  )
+                                                              const phone =
+                                                                  getFieldValue(
+                                                                      [
+                                                                          'employees',
+                                                                          index,
+                                                                          'phone',
+                                                                      ]
+                                                                  )
+                                                              const email =
+                                                                  getFieldValue(
+                                                                      [
+                                                                          'employees',
+                                                                          index,
+                                                                          'email',
+                                                                      ]
+                                                                  )
+                                                              if (
+                                                                  !value &&
+                                                                  !fio &&
+                                                                  !phone &&
+                                                                  !email
+                                                              ) {
+                                                                  return Promise.resolve()
+                                                              }
+                                                              if (
+                                                                  (!value &&
+                                                                      fio) ||
+                                                                  (!value &&
+                                                                      phone) ||
+                                                                  (!value &&
+                                                                      email)
+                                                              ) {
+                                                                  return Promise.reject(
+                                                                      new Error(
+                                                                          'Обязателен при заполнении других полей'
+                                                                      )
+                                                                  )
+                                                              }
+                                                              return Promise.resolve()
+                                                          },
+                                                      }),
                                                   ]}
-                                                  placeholder={`${
-                                                      isGroupRequired
-                                                          ? 'обязательно для заполнения'
-                                                          : 'не обязательно для заполнения'
-                                                  }`}
                                               />
                                               <ProFormText
                                                   disabled={isQuestionnaireSent}
                                                   label="ФИО"
                                                   colProps={{ flex: 'auto' }}
                                                   name={'fio'}
+                                                  dependencies={[
+                                                      [
+                                                          'employees',
+                                                          index,
+                                                          'job',
+                                                      ],
+                                                      [
+                                                          'employees',
+                                                          index,
+                                                          'phone',
+                                                      ],
+                                                      [
+                                                          'employees',
+                                                          index,
+                                                          'email',
+                                                      ],
+                                                  ]}
                                                   rules={[
                                                       {
                                                           required:
@@ -1025,37 +1625,206 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                           message:
                                                               'Поле обязательно для заполнения',
                                                       },
+                                                      ({ getFieldValue }) => ({
+                                                          validator(_, value) {
+                                                              const job =
+                                                                  getFieldValue(
+                                                                      [
+                                                                          'employees',
+                                                                          index,
+                                                                          'job',
+                                                                      ]
+                                                                  )
+                                                              const phone =
+                                                                  getFieldValue(
+                                                                      [
+                                                                          'employees',
+                                                                          index,
+                                                                          'phone',
+                                                                      ]
+                                                                  )
+                                                              const email =
+                                                                  getFieldValue(
+                                                                      [
+                                                                          'employees',
+                                                                          index,
+                                                                          'email',
+                                                                      ]
+                                                                  )
+                                                              if (
+                                                                  !value &&
+                                                                  !job &&
+                                                                  !phone &&
+                                                                  !email
+                                                              ) {
+                                                                  return Promise.resolve()
+                                                              }
+                                                              if (
+                                                                  (!value &&
+                                                                      job) ||
+                                                                  (!value &&
+                                                                      phone) ||
+                                                                  (!value &&
+                                                                      email)
+                                                              ) {
+                                                                  return Promise.reject(
+                                                                      new Error(
+                                                                          'Обязателен при заполнении других полей'
+                                                                      )
+                                                                  )
+                                                              }
+                                                              return Promise.resolve()
+                                                          },
+                                                      }),
                                                   ]}
-                                                  placeholder={`${
-                                                      isGroupRequired
-                                                          ? 'обязательно для заполнения'
-                                                          : 'не обязательно для заполнения'
-                                                  }`}
                                               />
                                               <ProFormText
                                                   disabled={isQuestionnaireSent}
                                                   label="Телефон"
                                                   colProps={{ flex: 'auto' }}
                                                   name={'phone'}
+                                                  dependencies={[
+                                                      [
+                                                          'employees',
+                                                          index,
+                                                          'job',
+                                                      ],
+                                                      [
+                                                          'employees',
+                                                          index,
+                                                          'fio',
+                                                      ],
+                                                      [
+                                                          'employees',
+                                                          index,
+                                                          'email',
+                                                      ],
+                                                  ]}
                                                   rules={[
                                                       {
                                                           required:
                                                               isGroupRequired,
                                                           message:
-                                                              'Поле обязательно для заполнения',
+                                                              'Введите номер телефона',
                                                       },
+                                                      {
+                                                          pattern: /^\d{10}/,
+                                                          message:
+                                                              'Номер телефон должен состоять из 10 цифр (без +7)',
+                                                      },
+                                                      ({ getFieldValue }) => ({
+                                                          validator(_, value) {
+                                                              const job =
+                                                                  getFieldValue(
+                                                                      [
+                                                                          'employees',
+                                                                          index,
+                                                                          'job',
+                                                                      ]
+                                                                  )
+                                                              const fio =
+                                                                  getFieldValue(
+                                                                      [
+                                                                          'employees',
+                                                                          index,
+                                                                          'fio',
+                                                                      ]
+                                                                  )
+                                                              const email =
+                                                                  getFieldValue(
+                                                                      [
+                                                                          'employees',
+                                                                          index,
+                                                                          'email',
+                                                                      ]
+                                                                  )
+                                                              if (
+                                                                  !value &&
+                                                                  !job &&
+                                                                  !fio &&
+                                                                  !email
+                                                              ) {
+                                                                  return Promise.resolve()
+                                                              }
+                                                              if (
+                                                                  (!value &&
+                                                                      job) ||
+                                                                  (!value &&
+                                                                      fio) ||
+                                                                  (!value &&
+                                                                      email)
+                                                              ) {
+                                                                  return Promise.reject(
+                                                                      new Error(
+                                                                          'Обязателен при заполнении других полей'
+                                                                      )
+                                                                  )
+                                                              }
+                                                              const numericValue =
+                                                                  value.replace(
+                                                                      /\D/g,
+                                                                      ''
+                                                                  )
+                                                              if (
+                                                                  numericValue.length >
+                                                                  10
+                                                              ) {
+                                                                  return Promise.reject(
+                                                                      new Error(
+                                                                          'Номер телефон должен состоять из 10 цифр (без +7)'
+                                                                      )
+                                                                  )
+                                                              }
+                                                              return Promise.resolve()
+                                                          },
+                                                      }),
+                                                      //   {
+                                                      //       validator: (
+                                                      //           _,
+                                                      //           value: string
+                                                      //       ) => {
+                                                      //           const numericValue =
+                                                      //               value.replace(
+                                                      //                   /\D/g,
+                                                      //                   ''
+                                                      //               )
+                                                      //           if (
+                                                      //               numericValue.length >
+                                                      //               10
+                                                      //           ) {
+                                                      //               return Promise.reject(
+                                                      //                   new Error(
+                                                      //                       'Номер телефон должен состоять из 10 цифр (без +7)'
+                                                      //                   )
+                                                      //               )
+                                                      //           }
+                                                      //           return Promise.resolve()
+                                                      //       },
+                                                      //   },
                                                   ]}
-                                                  placeholder={`${
-                                                      isGroupRequired
-                                                          ? 'обязательно для заполнения'
-                                                          : 'не обязательно для заполнения'
-                                                  }`}
                                               />
                                               <ProFormText
                                                   disabled={isQuestionnaireSent}
                                                   label="Эл.адрес"
                                                   colProps={{ flex: 'auto' }}
                                                   name={'email'}
+                                                  dependencies={[
+                                                      [
+                                                          'employees',
+                                                          index,
+                                                          'job',
+                                                      ],
+                                                      [
+                                                          'employees',
+                                                          index,
+                                                          'fio',
+                                                      ],
+                                                      [
+                                                          'employees',
+                                                          index,
+                                                          'phone',
+                                                      ],
+                                                  ]}
                                                   rules={[
                                                       {
                                                           required:
@@ -1068,12 +1837,58 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                           message:
                                                               'Пожалуйста, введите корректный E-mail!',
                                                       },
+                                                      ({ getFieldValue }) => ({
+                                                          validator(_, value) {
+                                                              const job =
+                                                                  getFieldValue(
+                                                                      [
+                                                                          'employees',
+                                                                          index,
+                                                                          'job',
+                                                                      ]
+                                                                  )
+                                                              const phone =
+                                                                  getFieldValue(
+                                                                      [
+                                                                          'employees',
+                                                                          index,
+                                                                          'phone',
+                                                                      ]
+                                                                  )
+                                                              const fio =
+                                                                  getFieldValue(
+                                                                      [
+                                                                          'employees',
+                                                                          index,
+                                                                          'fio',
+                                                                      ]
+                                                                  )
+                                                              if (
+                                                                  !value &&
+                                                                  !job &&
+                                                                  !phone &&
+                                                                  !fio
+                                                              ) {
+                                                                  return Promise.resolve()
+                                                              }
+                                                              if (
+                                                                  (!value &&
+                                                                      job) ||
+                                                                  (!value &&
+                                                                      phone) ||
+                                                                  (!value &&
+                                                                      fio)
+                                                              ) {
+                                                                  return Promise.reject(
+                                                                      new Error(
+                                                                          'Обязателен при заполнении других полей'
+                                                                      )
+                                                                  )
+                                                              }
+                                                              return Promise.resolve()
+                                                          },
+                                                      }),
                                                   ]}
-                                                  placeholder={`${
-                                                      isGroupRequired
-                                                          ? 'обязательно для заполнения'
-                                                          : 'не обязательно для заполнения'
-                                                  }`}
                                               />
                                           </ProFormGroup>
                                       </div>
@@ -1410,7 +2225,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                           colProps={{ flex: 'auto' }}
                                           label="Приоритетный"
                                           fieldProps={{
-                                              onChange: (e) => handlePriorityChange(e, index)
+                                              onChange: (e) =>
+                                                  handlePriorityChange(
+                                                      e,
+                                                      index
+                                                  ),
                                           }}
                                           tooltip={
                                               'Приоритетная группа в коммерческом предложении. По ней будет определяться основной согласователь КП'
@@ -1603,7 +2422,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       dateFormatter={'string'}
                       grid={true}
                       initialValues={{
-                          schemeTable: [{}],
+                          schemeTable: [{}, {}],
                           contactOfProviderTable: [{}],
                       }}
                       onFinish={async (values) => {
@@ -1698,7 +2517,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       >
                           <ProFormList
                               name={'schemeTable'}
-                              min={1}
+                              min={2}
                               creatorButtonProps={
                                   isQuestionnaireSent
                                       ? false
@@ -1720,139 +2539,201 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                               }
                               // copyIconProps={false}
                           >
-                              {(f, index) => (
-                                  <ProFormGroup size={'small'}>
-                                      <ProFormSelect
-                                          disabled={isQuestionnaireSent}
-                                          label="Куда"
-                                          colProps={{ flex: 'auto' }}
-                                          name="where"
-                                          rules={[{ required: requiredUser }]}
-                                          options={
-                                              citiesResponse?.data
-                                                  ? citiesResponse?.data
-                                                        ?.filter(
-                                                            (c) => c.presence
-                                                        )
-                                                        .map((c, index) => ({
-                                                            value: c.id,
-                                                            label: c.value,
-                                                            key: `${c.id}-${index}-where`,
-                                                        }))
-                                                  : []
-                                          }
-                                      />
+                              {(f, index) => {
+                                  return (
+                                      <ProFormGroup size={'small'}>
+                                          <ProFormSelect
+                                              disabled={isQuestionnaireSent}
+                                              label="Куда"
+                                              colProps={{ flex: 'auto' }}
+                                              name="where"
+                                              rules={[
+                                                  { required: requiredUser },
+                                              ]}
+                                              options={
+                                                  citiesResponse?.data
+                                                      ? citiesResponse?.data
+                                                            ?.filter(
+                                                                (c) =>
+                                                                    c.presence
+                                                            )
+                                                            .map(
+                                                                (c, index) => ({
+                                                                    value: c.id,
+                                                                    label: c.value,
+                                                                    key: `${c.id}-${index}-where`,
+                                                                })
+                                                            )
+                                                      : []
+                                              }
+                                              placeholder={`${
+                                                  requiredUser
+                                                      ? 'обязательно для заполнения'
+                                                      : 'не обязательно для заполнения'
+                                              }`}
+                                          />
 
-                                      <ProForm.Item
-                                          noStyle
-                                          shouldUpdate={(
-                                              prevValues,
-                                              currentValues
-                                          ) =>
-                                              prevValues.schemeTable[index]
-                                                  .way !==
-                                                  currentValues.schemeTable[
-                                                      index
-                                                  ].way ||
-                                              prevValues.signingStandardForm !==
-                                                  currentValues.signingStandardForm
-                                          }
-                                      >
-                                          {({ getFieldValue }) => (
-                                              <ProFormSelect
-                                                  disabled={isQuestionnaireSent}
-                                                  label="Способ отправки грузов"
-                                                  colProps={{ flex: 'auto' }}
-                                                  name="way"
-                                                  // избавляемся от onChange, потому что при проставлении ранее сохраненнлй формы, событие не вызывается (политика ant)
-                                                  // onChange={(v) => props.onChangeTypicalConditions("way", v)}
-                                                  {...propsTypicalConditions(
-                                                      getFieldValue([
-                                                          'schemeTable',
-                                                          index,
-                                                          'way',
-                                                      ]),
-                                                      methodSendingResponse?.data
-                                                  )}
-                                                  options={optionsDisabled(
-                                                      methodSendingResponse?.data
-                                                  )}
-                                              />
-                                          )}
-                                      </ProForm.Item>
+                                          <ProForm.Item
+                                              noStyle
+                                              shouldUpdate={(
+                                                  prevValues,
+                                                  currentValues
+                                              ) =>
+                                                  prevValues?.schemeTable[index]
+                                                      ?.way !==
+                                                      currentValues.schemeTable[
+                                                          index
+                                                      ]?.way ||
+                                                  prevValues.signingStandardForm !==
+                                                      currentValues.signingStandardForm
+                                              }
+                                          >
+                                              {({ getFieldValue }) => (
+                                                  <ProFormSelect
+                                                      disabled={
+                                                          isQuestionnaireSent
+                                                      }
+                                                      label="Способ отправки грузов"
+                                                      colProps={{
+                                                          flex: 'auto',
+                                                      }}
+                                                      name="way"
+                                                      // избавляемся от onChange, потому что при проставлении ранее сохраненнлй формы, событие не вызывается (политика ant)
+                                                      // onChange={(v) => props.onChangeTypicalConditions("way", v)}
+                                                      {...propsTypicalConditions(
+                                                          getFieldValue([
+                                                              'schemeTable',
+                                                              index,
+                                                              'way',
+                                                          ]),
+                                                          methodSendingResponse?.data
+                                                      )}
+                                                      options={optionsDisabled(
+                                                          methodSendingResponse?.data
+                                                      )}
+                                                      placeholder={`${
+                                                          requiredUser
+                                                              ? 'обязательно для заполнения'
+                                                              : 'не обязательно для заполнения'
+                                                      }`}
+                                                  />
+                                              )}
+                                          </ProForm.Item>
 
-                                      <ProForm.Item
-                                          noStyle
-                                          shouldUpdate={(
-                                              prevValues,
-                                              currentValues
-                                          ) =>
-                                              prevValues.schemeTable[index]
-                                                  .cond !==
-                                                  currentValues.schemeTable[
-                                                      index
-                                                  ].cond ||
-                                              prevValues.signingStandardForm !==
-                                                  currentValues.signingStandardForm
-                                          }
-                                      >
-                                          {({ getFieldValue }) => (
-                                              <ProFormSelect
-                                                  disabled={isQuestionnaireSent}
-                                                  label="Условия отправки грузов"
-                                                  colProps={{ flex: 'auto' }}
-                                                  name="cond"
-                                                  {...propsTypicalConditions(
-                                                      getFieldValue([
-                                                          'schemeTable',
-                                                          index,
-                                                          'cond',
-                                                      ]),
-                                                      conditionsSendingResponse?.data
-                                                  )}
-                                                  options={optionsDisabled(
-                                                      conditionsSendingResponse?.data
-                                                  )}
-                                                  // options={
-                                                  //   conditionsSendingResponse?.data
-                                                  //     ? conditionsSendingResponse?.data
-                                                  //     : []
-                                                  // }
-                                              />
-                                          )}
-                                      </ProForm.Item>
+                                          <ProForm.Item
+                                              noStyle
+                                              shouldUpdate={(
+                                                  prevValues,
+                                                  currentValues
+                                              ) =>
+                                                  prevValues.schemeTable[index]
+                                                      ?.cond !==
+                                                      currentValues.schemeTable[
+                                                          index
+                                                      ]?.cond ||
+                                                  prevValues.signingStandardForm !==
+                                                      currentValues.signingStandardForm
+                                              }
+                                          >
+                                              {({ getFieldValue }) => (
+                                                  <ProFormSelect
+                                                      disabled={
+                                                          isQuestionnaireSent
+                                                      }
+                                                      label="Условия отправки грузов"
+                                                      colProps={{
+                                                          flex: 'auto',
+                                                      }}
+                                                      name="cond"
+                                                      {...propsTypicalConditions(
+                                                          getFieldValue([
+                                                              'schemeTable',
+                                                              index,
+                                                              'cond',
+                                                          ]),
+                                                          conditionsSendingResponse?.data
+                                                      )}
+                                                      options={optionsDisabled(
+                                                          conditionsSendingResponse?.data
+                                                      )}
+                                                      // options={
+                                                      //   conditionsSendingResponse?.data
+                                                      //     ? conditionsSendingResponse?.data
+                                                      //     : []
+                                                      // }
+                                                      placeholder={`${
+                                                          requiredUser
+                                                              ? 'обязательно для заполнения'
+                                                              : 'не обязательно для заполнения'
+                                                      }`}
+                                                  />
+                                              )}
+                                          </ProForm.Item>
 
-                                      <ProFormText
-                                          disabled={isQuestionnaireSent}
-                                          label={
-                                              'Мин. партия отгрузки: в руб./или в транс.ед.'
-                                          }
-                                          colProps={{ flex: 'auto' }}
-                                          name={'min'}
-                                          placeholder={'Напр. 1 коробка и т.д.'}
-                                      />
-                                      <ProFormText
-                                          disabled={isQuestionnaireSent}
-                                          label={
-                                              '% трансп. затрат от суммы отгрузки'
-                                          }
-                                          colProps={{ flex: 'auto' }}
-                                          name={'percent'}
-                                          placeholder={
-                                              'если доставка за свой счет указать % собств.затрат)'
-                                          }
-                                      />
-                                      <ProFormText
-                                          disabled={isQuestionnaireSent}
-                                          label={
-                                              'Срок транспортировки груза, дней'
-                                          }
-                                          colProps={{ flex: 'auto' }}
-                                          name={'days'}
-                                          rules={[{ required: requiredUser }]}
-                                      />
-                                  </ProFormGroup>
-                              )}
+                                          <ProFormText
+                                              disabled={isQuestionnaireSent}
+                                              label={
+                                                  'Мин. партия отгрузки: в руб./или в транс.ед.'
+                                              }
+                                              colProps={{ flex: 'auto' }}
+                                              name={'min'}
+                                              placeholder={
+                                                  'Напр. 1 коробка и т.д.'
+                                              }
+                                          />
+                                          <ProFormText
+                                              disabled={isQuestionnaireSent}
+                                              label={
+                                                  '% трансп. затрат от суммы отгрузки'
+                                              }
+                                              colProps={{ flex: 'auto' }}
+                                              name={'percent'}
+                                              placeholder={
+                                                  'если доставка за свой счет указать % собств.затрат)'
+                                              }
+                                          />
+                                          <ProFormText
+                                              disabled={isQuestionnaireSent}
+                                              label={
+                                                  'Срок транспортировки груза, дней'
+                                              }
+                                              colProps={{ flex: 'auto' }}
+                                              name={'days'}
+                                              rules={[
+                                                  { required: requiredUser },
+                                                  () => ({
+                                                      validator(_, value) {
+                                                          if (
+                                                              !/^\d+$/.test(
+                                                                  value
+                                                              )
+                                                          ) {
+                                                              return Promise.reject(
+                                                                  new Error(
+                                                                      'Можно указывать только цифры'
+                                                                  )
+                                                              )
+                                                          }
+                                                          if (value < 1) {
+                                                              return Promise.reject(
+                                                                  new Error(
+                                                                      'Необходимо указать больше 0 дней'
+                                                                  )
+                                                              )
+                                                          }
+                                                          return Promise.resolve()
+                                                      },
+                                                  }),
+                                              ]}
+                                              placeholder={`${
+                                                  requiredUser
+                                                      ? 'обязательно для заполнения'
+                                                      : 'не обязательно для заполнения'
+                                              }`}
+                                          />
+                                      </ProFormGroup>
+                                  )
+                              }}
                           </ProFormList>
                       </ProCard>
 
@@ -1957,9 +2838,36 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                       name="phone"
                                       label={'Телефон'}
                                       colProps={{ flex: 'auto' }}
+                                      //   rules={[
+                                      //       {
+                                      //           required: requiredUser,
+                                      //       },
+                                      //   ]}
                                       rules={[
                                           {
                                               required: requiredUser,
+                                              message: 'Введите номер телефона',
+                                          },
+                                          {
+                                              pattern: /^\d{10}/,
+                                              message:
+                                                  'Номер телефон должен состоять из 10 цифр (без +7)',
+                                          },
+                                          {
+                                              validator: (_, value: string) => {
+                                                  const numericValue =
+                                                      value.replace(/\D/g, '')
+                                                  if (
+                                                      numericValue.length > 10
+                                                  ) {
+                                                      return Promise.reject(
+                                                          new Error(
+                                                              'Номер телефон должен состоять из 10 цифр (без +7)'
+                                                          )
+                                                      )
+                                                  }
+                                                  return Promise.resolve()
+                                              },
                                           },
                                       ]}
                                   />
@@ -2208,9 +3116,9 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                           name="defermentOfPayment"
                                           colProps={{ md: 18, xl: 12 }}
                                           //вычисляем значения по дефолту при выборе priority
-                                            {...propsRulesCommercialTerms(
-                                                'defermentOfPayment'
-                                            )}
+                                          {...propsRulesCommercialTerms(
+                                              'defermentOfPayment'
+                                          )}
                                           {...propsRulesTypicalConditions(
                                               getFieldValue(
                                                   'defermentOfPayment'
@@ -2571,10 +3479,9 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                           label="Период уведомления об изменении ассортимента поставляемой продукции"
                                           name="periodChangesGoods"
                                           colProps={{ md: 18, xl: 12 }}
-
-                                            {...propsRulesCommercialTerms(
-                                                'periodChangesGoods'
-                                            )}
+                                          {...propsRulesCommercialTerms(
+                                              'periodChangesGoods'
+                                          )}
                                           {...propsRulesTypicalConditions(
                                               getFieldValue(
                                                   'periodChangesGoods'
