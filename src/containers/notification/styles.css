@@ -1,0 +1,82 @@
+@import '../../const/styles.css';
+.NotificationContent__dropdown{
+    max-width: 228px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    row-gap: 6px;
+}
+.NotificationContent__dropdown-divider{
+    display: flex;
+    justify-content: space-between;
+    column-gap: 10px;
+    padding-bottom: 0;
+    align-items: center;
+}
+.NotificationContent__divider-text{
+    color: var(--black, #0A0A0A);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 120%;
+    margin: 0;
+}
+.NotificationContent__divider-btn{
+    color: var(--COLOR-ACTIVE_ITEMS);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 120%;
+    border: none;
+    text-decoration: underline;
+    text-decoration-color: var(--COLOR-ACTIVE_ITEMS);
+    padding: 0;
+    height: 100%;
+}
+.NotificationContent__new-header{
+    display: flex;
+    column-gap: 10px;
+    justify-content: space-between;
+}
+.NotificationContent__new-title{
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 120%;
+    margin: 0;
+}
+.NotificationContent__new-time{
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 120%;
+}
+.NotificationContent__new-description{
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 120%;
+    margin: 0;
+}
+.NotificationContent__news .ant-list-items{
+    display: flex;
+    flex-direction: column;
+    column-gap: 6px;
+    row-gap: 6px;
+}
+.NotificationContent__dropdown .NotificationContent__news .NotificationContent__new{
+    cursor: pointer;
+    padding: 6px 14px 6px 6px;
+    border-radius: 10px;
+    border: 1px solid #E2E2E2;
+    background: var(--white, #FFF);
+    box-shadow: 0px 0px 30px 0px rgba(0, 0, 0, 0.04);
+}

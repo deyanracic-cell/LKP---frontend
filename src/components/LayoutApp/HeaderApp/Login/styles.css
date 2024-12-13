@@ -2,8 +2,6 @@
 @import './../../../../const/styles.css';
 
 .HeaderLogin{
-    /* background: white; */
-    /* height: var(--HEAD_HEIGHT); */
     position: relative;
     width: 100%;
     height: 120px;
@@ -13,10 +11,6 @@
     column-gap: 11px;
     align-items: center;
 }
-/* .ant-layout-sider-collapsed .HeaderLogin{
-    height: 150px;
-} */
-
 .HeaderLogin__wrapper {
     cursor: pointer;
     visibility: hidden;
@@ -36,30 +30,7 @@
     position: relative;
     padding: 14px 22px;
     row-gap: 16px;
-    /* padding-left: 16px;
-    bottom: 5px;
-    float: left;
-    font-size: smaller;
-    width: 100%;
-    height: 100%; */
 }
-
-/* .ant-layout-sider-collapsed .HeaderLogin__row {
-    padding-left: 0;
-    justify-content: center;
-}
-
-.ant-layout-sider-collapsed .HeaderLogin__row div {
-    max-width: var(--LEFT_MENU_COLLAPSED_WIDTH);
-    width: var(--LEFT_MENU_COLLAPSED_WIDTH);
-    flex-direction: column;
-    text-align: center;
-} */
-
-.font-smaller {
-    font-size: smaller;
-}
-
 .HeaderLogin__user-info {
     color: var(--COLOR_TEXT_SECOND);
     font-family: var(--BASE_FONT);
@@ -86,9 +57,6 @@
 
 .HeaderLogin__link-logout {
     color: var(--COLOR_TEXT_SECOND);
-    /* margin-left: 5px;
-    font-size: 20px;
-    vertical-align: middle; */
     display: block;
 }
 
@@ -108,15 +76,9 @@
 .ant-btn.collapsed-btn {
     margin-right: 2px;
 }
-
-/* .header-login {
-    margin-top: 10px;
-} */
-
 .ant-layout-sider-collapsed .subtitle {
     display: none;
 }
-
 .HeaderLogin__loginContainer {
     width: var(--LEFT_MENU_WIDTH);
     flex-direction: row;
@@ -124,10 +86,8 @@
 .ant-layout-sider-collapsed .HeaderLogin__loginContainer {
     width: var(--LEFT_MENU_COLLAPSED_WIDTH);
 }
-
 .ant-btn.collapsed-btn {
     transform: scale(1, 1);
-    /* background-color: var(--LAYOUT_COLOR); */
     right: 3px;
     border: 0;
     box-shadow: none;
@@ -141,14 +101,12 @@
 .ant-btn.collapsed-btn:focus {
     border: 0;
 }
-
 .ant-layout-sider-collapsed .collapsed-btn, .ant-layout-sider-collapsed .user {
     right: 0;
     float: none;
     font-size: 20px;
     margin: 0;
 }
-
 .subtitle span {
     font-size: 12px;
 }
@@ -163,45 +121,10 @@
     align-items: center;
     justify-content: center;
     transition: opacity .3s ease;
-    /* margin-left: 10px; */
 }
 .HeaderLogin__avatar:hover{
     opacity: .5;
 }
-.HeaderLogin__notifications{
-    opacity: .3;
-    transition: all 1s ease;
-}
-.HeaderLogin__notifications:hover{
-    opacity: 1;
-}
-.HeaderLogin__notifications_active{
-    opacity: 1;
-}
-.HeaderLogin__notifications-btn{
-    display: flex;
-    justify-items: center;
-    align-items: center;
-    column-gap: 19px;
-    background: none;
-    border: none;
-    cursor: pointer;
-}
-.HeaderLogin__notifications-btn:focus{
-    outline: none !important;
-    box-shadow: none !important;
-}
-.HeaderLogin__loginContainer .HeaderLogin__notifications .HeaderLogin__notifications-btn:hover, .HeaderLogin__loginContainer .HeaderLogin__notifications .HeaderLogin__notifications-btn:focus{
-    background: none;
-    border: none;
-    color: var(--COLOR_TEXT_SECOND);
-}
-.HeaderLogin__notificationIcon{
-    width: 28px;
-    height: 30.004px;
-}
-
-/* Стили кнопки */
 .HeaderLogin__toogle-btn {
   position: absolute;
   top: 22px;
@@ -219,7 +142,6 @@
   transition: all .5s ease;
   z-index: 999;
 }
-
 .HeaderLogin__toogle-menu-icon {
   width: 7px;
   height: 14px;
@@ -234,82 +156,11 @@
 .HeaderLogin__toogle-menu-icon.HeaderLogin__toogle-menu-icon_rotated {
   transform: rotate(0deg);
 }
-
-.HeaderLogin .HeaderLogin__notifications .HeaderLogin__notifications-btn{
-    padding: 0 10px;
-}
-.HeaderLogin__notification-container{
-    position: relative;
-}
-.HeaderLogin__notification-count{
-    background-color: var(--COLOR-ITEMS-SECOND);
-    width: 18px;
-    height: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    position: absolute;
-    top: -1px;
-    right: -5px;
-}
-
-.HeaderLogin__notification-count-text{
-    color: var(--COLOR_TEXT_SECOND);
-    font-family: var(--BASE_FONT);
-    font-size: 12px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: 140%; /* 16.8px */
-}
-.HeaderLogin__notification-btn-text{
-    color: var(--COLOR_TEXT_SECOND);
-    font-family: var(--BASE_FONT);
-    font-size: 14px;
-    font-style: normal;
-    font-weight: 700;
-    line-height: 120%; /* 16.8px */
-    margin: 0;
-    transition: opacity 0.3s ease;
-}
-
-.HeaderLogin__notification-btn-text_opacity{
-    opacity: 0;
-    pointer-events: none;
-}
 .HeaderLogin__login{
     margin: 0;
 }
-
 .HeaderLogin__user-info-top{
     display: flex;
     column-gap: 5px;
     align-items: center;
-}
-
-.HeaderLogin__notifications-overlay{
-    width: 256px;
-    height: 248px;
-    overflow-y: auto;
-    background-color: #fff;
-    padding: 6px;
-    box-sizing: border-box;
-    border-radius: 10px;
-    box-shadow: 0px 0px 30px 0px rgba(0, 0, 0, 0.04);
-}
-.HeaderLogin__notifications-overlay::-webkit-scrollbar{
-    width: 10px;
-}
-.HeaderLogin__notifications-overlay::-webkit-scrollbar-track{
-    /* background: red; */
-    scrollbar-color: var(--COLOR-ACTIVE_ITEMS) #fff;
-    border-radius: 10px;
-
-    /* border: 6px solid grey; */
-    box-shadow: inset 0 0 0 1px #E2E2E2;
-    margin: 6px;
-}
-.HeaderLogin__notifications-overlay::-webkit-scrollbar-thumb{
-    background-color: var(--COLOR-ACTIVE_ITEMS);
-    border-radius: 10px;
 }

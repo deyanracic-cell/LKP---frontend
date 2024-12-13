@@ -16,6 +16,7 @@ import {
 } from "@ant-design/icons";
 import "./styles.css";
 import { selectSupplierWithIdState } from "selectors";
+import { NotificationContainer } from "containers/notification";
 
 export const HeaderLogin: React.FC<ILoginProps> = (props) => {
   const navigate = useNavigate()
@@ -129,44 +130,11 @@ export const HeaderLogin: React.FC<ILoginProps> = (props) => {
                           )}
                       </div>
                   </div>
-                  {/* {props.user?.login && props.user?.uuid ? (
-                      <div className="HeaderLogin__notifications">
-                          <Dropdown
-                              overlay={props.content}
-                              trigger={['click']}
-                              overlayClassName="HeaderLogin__notifications-overlay"
-                          >
-                              <button
-                                  className="HeaderLogin__notifications-btn"
-                                  onClick={() => {
-                                      if (props.menuFold) {
-                                          props.editCollapsed()
-                                      }
-                                  }}
-                              >
-                                  <div className="HeaderLogin__notification-container">
-                                      <NotificationIcon className="HeaderLogin__notificationIcon" />
-                                      <div className="HeaderLogin__notification-count">
-                                          <span className="HeaderLogin__notification-count-text">
-                                              2
-                                          </span>
-                                      </div>
-                                  </div>
-                                  <p
-                                      className={`HeaderLogin__notification-btn-text ${
-                                          props.menuFold
-                                              ? 'HeaderLogin__notification-btn-text_opacity'
-                                              : ''
-                                      }`}
-                                  >
-                                      Уведомления
-                                  </p>
-                              </button>
-                          </Dropdown>
-                      </div>
+                  {props.user?.login && props.user?.uuid ? (
+                    <NotificationContainer menuFold={props.menuFold} editCollapsed={props.editCollapsed}/>
                   ) : (
                       <></>
-                  )} */}
+                  )}
                   <button
                       className="HeaderLogin__toogle-btn" //collapsed-btn
                       onClick={props.editCollapsed}
