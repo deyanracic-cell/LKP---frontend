@@ -129,7 +129,7 @@ export const HeaderLogin: React.FC<ILoginProps> = (props) => {
                           )}
                       </div>
                   </div>
-                  {props.user?.login && props.user?.uuid ? (
+                  {/* {props.user?.login && props.user?.uuid ? (
                       <div className="HeaderLogin__notifications">
                           <Dropdown
                               overlay={props.content}
@@ -166,7 +166,7 @@ export const HeaderLogin: React.FC<ILoginProps> = (props) => {
                       </div>
                   ) : (
                       <></>
-                  )}
+                  )} */}
                   <button
                       className="HeaderLogin__toogle-btn" //collapsed-btn
                       onClick={props.editCollapsed}
