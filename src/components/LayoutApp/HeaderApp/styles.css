@@ -13,7 +13,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-
+    column-gap: 20px;
 }
 .HeaderApp__input{
     max-width: 580px;

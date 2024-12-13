@@ -34,20 +34,17 @@
     margin: 0;
     padding: 0;
     list-style: none;
-    text-decoration-line: underline;
-    text-decoration-style: solid;
-    text-decoration-skip-ink: none;
-    text-decoration-thickness: auto;
-    text-underline-offset: auto;
-    text-underline-position: from-font;
 }
 .FooterApp__link {
-    text-decoration: none;
     color: var(--COLOR_TEXT_SECOND);
+    text-decoration: underline;
+    text-decoration-skip-ink: none;
 }
 .FooterApp__link:hover {
     color: var(--COLOR-ACTIVE_ITEMS);
-    transition: color .3s;
+    transition: all .3s ease;
+    text-decoration: underline;
+    text-decoration-color: var(--COLOR-ACTIVE_ITEMS);
 }
 .FooterApp__title {
     margin: 0;

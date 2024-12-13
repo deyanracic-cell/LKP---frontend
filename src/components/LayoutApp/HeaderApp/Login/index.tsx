@@ -1,8 +1,7 @@
 import React, { useState } from "react";
-import { Col, Row, Button } from "antd";
+import { Col, Row, Button, List, Divider, Dropdown } from 'antd'
 import { ILoginProps } from "types";
 import { NavLink, useNavigate } from "react-router-dom";
-import { Avatar, Dropdown } from "antd";
 import type { MenuProps } from "antd";
 import { ReactComponent as NotificationIcon} from "icons/notification-icon.svg";
 import { ReactComponent as AsideOpenIcon } from 'icons/aside__arrow.svg'
@@ -23,7 +22,7 @@ export const HeaderLogin: React.FC<ILoginProps> = (props) => {
   const onClick: MenuProps["onClick"] = ({ key }: { key: string }) => {
     props.editSupplier(selectSupplierWithIdState(props.user, key));
   };
-  const [isOpenNotifications, setIsOpenNotifications] = useState(false)
+
 
   const items: MenuProps["items"] = props.user.suppliers.map(
     ({ id, value }) => ({
@@ -132,35 +131,38 @@ export const HeaderLogin: React.FC<ILoginProps> = (props) => {
                   </div>
                   {props.user?.login && props.user?.uuid ? (
                       <div className="HeaderLogin__notifications">
-                          <Button
-                              className="HeaderLogin__notifications-btn"
-                              onClick={() =>
-                                  setIsOpenNotifications((prev) => !prev)
-                              }
-                              title={
-                                  isOpenNotifications
-                                      ? 'Свернуть'
-                                      : 'Развернуть'
-                              }
+                          <Dropdown
+                              overlay={props.content}
+                              trigger={['click']}
+                              overlayClassName="HeaderLogin__notifications-overlay"
                           >
-                              <div className="HeaderLogin__notification-container">
-                                  <NotificationIcon className="HeaderLogin__notificationIcon" />
-                                  <div className="HeaderLogin__notification-count">
-                                      <span className="HeaderLogin__notification-count-text">
-                                          2
-                                      </span>
-                                  </div>
-                              </div>
-                              <p
-                                  className={`HeaderLogin__notification-btn-text ${
-                                      props.menuFold
-                                          ? 'HeaderLogin__notification-btn-text_opacity'
-                                          : ''
-                                  }`}
+                              <button
+                                  className="HeaderLogin__notifications-btn"
+                                  onClick={() => {
+                                      if (props.menuFold) {
+                                          props.editCollapsed()
+                                      }
+                                  }}
                               >
-                                  Уведомления
-                              </p>
-                          </Button>
+                                  <div className="HeaderLogin__notification-container">
+                                      <NotificationIcon className="HeaderLogin__notificationIcon" />
+                                      <div className="HeaderLogin__notification-count">
+                                          <span className="HeaderLogin__notification-count-text">
+                                              2
+                                          </span>
+                                      </div>
+                                  </div>
+                                  <p
+                                      className={`HeaderLogin__notification-btn-text ${
+                                          props.menuFold
+                                              ? 'HeaderLogin__notification-btn-text_opacity'
+                                              : ''
+                                      }`}
+                                  >
+                                      Уведомления
+                                  </p>
+                              </button>
+                          </Dropdown>
                       </div>
                   ) : (
                       <></>

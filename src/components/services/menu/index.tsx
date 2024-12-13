@@ -9,7 +9,6 @@ import { FooterTechnicalSupport } from "components/LayoutApp/footerTechnicalSupp
 export const ServicesMenu: React.FC<IMenu> = (props: IMenu) => {
   const menuItems = props.menuItems;
   const locationPath = props.pathname;
-  console.log('props', props)
   return (
       <div className="Services-menu">
           <div className={`Services-menu__hr-line ${props.menuFold ? 'Services-menu__hr-line_menuFold' : ''}`} />

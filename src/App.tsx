@@ -24,8 +24,8 @@ const App: React.FC = () => {
             <GoogleFontLoader
                 fonts={[
                     {
-                        // font: "Lato",
-                        font: 'Circe',
+                        font: "Lato",
+                        // font: 'Circe',
                         weights: [400, 700],
                     },
                     {
