@@ -1,0 +1,107 @@
+@import '../../const/styles.css';
+.LoginContainer__dropdown{
+    max-width: 228px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    row-gap: 6px;
+    /* width: 256px;
+    height: 248px;
+    overflow-y: scroll;
+    scrollbar-width: thin;
+    scrollbar-color: var(--COLOR-ACTIVE_ITEMS);
+    background-color: #fff;
+    padding: 6px;
+    box-sizing: border-box;
+    border-radius: 10px;
+    box-shadow: 0px 0px 30px 0px rgba(0, 0, 0, 0.04); */
+}
+/* .LoginContainer__dropdown::-webkit-scrollbar{
+    width: 20px !important;
+}
+.LoginContainer__dropdown::-webkit-scrollbar-track{
+    color: var(--COLOR-ACTIVE_ITEMS) !important;
+}
+.LoginContainer__dropdown::-webkit-scrollbar-thumb{
+    background: var(--COLOR-ACTIVE_ITEMS) !important;
+    border-radius: 4px;
+}
+.LoginContainer__dropdown::-webkit-scrollbar-thumb:hover{
+    opacity: .3;
+} */
+
+.LoginContainer__dropdown-divider{
+    display: flex;
+    justify-content: space-between;
+    column-gap: 10px;
+    padding-bottom: 0;
+    align-items: center;
+}
+.LoginContainer__divider-text{
+    color: var(--black, #0A0A0A);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 120%; /* 14.4px */
+    margin: 0;
+}
+.LoginContainer__divider-btn{
+    color: var(--COLOR-ACTIVE_ITEMS);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 120%; /* 14.4px */
+    /* background: transparent; */
+    border: none;
+    text-decoration: underline;
+    text-decoration-color: var(--COLOR-ACTIVE_ITEMS);
+    padding: 0;
+    height: 100%;
+}
+.LoginContainer__new-header{
+    display: flex;
+    column-gap: 10px;
+    justify-content: space-between;
+}
+.LoginContainer__new-title{
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 120%; /* 14.4px */
+    margin: 0;
+}
+.LoginContainer__new-time{
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 120%; /* 14.4px */
+}
+.LoginContainer__new-description{
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 120%; /* 14.4px */
+    margin: 0;
+}
+.LoginContainer__news .ant-list-items{
+    display: flex;
+    flex-direction: column;
+    column-gap: 6px;
+    row-gap: 6px;
+}
+.LoginContainer__dropdown .LoginContainer__news .LoginContainer__new{
+    cursor: pointer;
+    padding: 6px 14px 6px 6px;
+    border-radius: 10px;
+    border: 1px solid #E2E2E2;
+    background: var(--white, #FFF);
+    box-shadow: 0px 0px 30px 0px rgba(0, 0, 0, 0.04);
+}

@@ -7,6 +7,10 @@ import { ReactComponent as DocumentManager } from "icons/document_manager.svg";
 import { ReactComponent as DocumentManagerMini } from "icons/document_manager_mini.svg";
 import { ReactComponent as PriceChangeIcon } from "icons/price_change.svg";
 import { ReactComponent as PriceChangeIconMini } from "icons/price_change_mini.svg";
+import { ReactComponent as ShortagesIcon } from 'icons/shortages-icon.svg'
+import { ReactComponent as SupplyIcon } from 'icons/supply-icon.svg'
+import { ReactComponent as DocumentManagerIcon } from 'icons/document-manager-icon.svg'
+import { ReactComponent as RevaluationIcon } from 'icons/revaluation-icon.svg'
 import { ScheduleOutlined, TeamOutlined } from "@ant-design/icons";
 
 const UndersupplyPage = React.lazy(() => import("pages/undersupply"));
@@ -53,14 +57,14 @@ export const authorizedServices = (roles: string[]) => {
   // }
   if (roles.indexOf("supplier-undersupply") > -1) {
     arr.set(Services.supplierUndersupply, {
-      exact: true,
-      path: "/services/undersupply",
-      component: UndersupplyPage,
-      title: "Недопоставки",
-      icon: UndersupplyIcon,
-      icon_mini: UndersupplyIconMini,
-      itAntIcon: false,
-    });
+        exact: true,
+        path: '/services/undersupply',
+        component: UndersupplyPage,
+        title: 'Недопоставки',
+        icon: UndersupplyIcon,
+        icon_mini: ShortagesIcon,
+        itAntIcon: false,
+    })
     arr.set(Services.penaltyregistry, {
       exact: true,
       path: "/services/undersupply/penaltyregistry",
@@ -80,50 +84,50 @@ export const authorizedServices = (roles: string[]) => {
 
   if (roles.indexOf("supplier-schedule_delivery") > -1) {
     arr.set(Services.scheduleDelivery, {
-      exact: true,
-      path: "/services/scheduleDelivery",
-      component: ScheduleDelivery,
-      title: "График поставки",
-      icon: ScheduleDeliveryIcon,
-      icon_mini: ScheduleOutlined,
-      itAntIcon: true,
-    });
+        exact: true,
+        path: '/services/scheduleDelivery',
+        component: ScheduleDelivery,
+        title: 'Поставка',
+        icon: ScheduleDeliveryIcon,
+        icon_mini: SupplyIcon,
+        itAntIcon: true,
+    })
   }
 
   if (roles.indexOf("supplier-invoice") > -1) {
     arr.set(Services.invoice, {
       exact: true,
-      path: "/services/invoice",
+      path: '/services/invoice',
       component: Invoice,
-      title: "Диспетчер документов",
+      title: 'Диспетчер документов',
       icon: DocumentManager,
-      icon_mini: DocumentManagerMini,
+      icon_mini: DocumentManagerIcon,
       itAntIcon: false,
-    });
+    })
   }
 
   if (roles.indexOf("supplier-pricelist") > -1) {
     arr.set(Services.priceChange, {
       exact: true,
-      path: "/services/priceChange",
+      path: '/services/priceChange',
       component: PriceChange,
-      title: "Переоценка",
+      title: 'Переоценка',
       icon: PriceChangeIconMini,
-      icon_mini: PriceChangeIcon,
+      icon_mini: RevaluationIcon,
       itAntIcon: false,
-    });
+    })
   }
 
   if (roles.indexOf("supplier-outsourcing") > -1) {
     arr.set(Services.outsourcing, {
-      exact: true,
-      path: "/services/outsourcing",
-      component: Outsourcing,
-      title: "Аутсорс",
-      icon: TeamOutlined,
-      icon_mini: TeamOutlined,
-      itAntIcon: true,
-    });
+        exact: true,
+        path: '/services/outsourcing',
+        component: Outsourcing,
+        title: 'Аутсорс',
+        icon: TeamOutlined,
+        icon_mini: RevaluationIcon,
+        itAntIcon: true,
+    })
     arr.set(Services.outsourcingSheetCompletedReport, {
       exact: true,
       path: "/services/outsourcing/reports/sheetcompleted",

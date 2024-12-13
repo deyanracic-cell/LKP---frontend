@@ -20,29 +20,30 @@ const App: React.FC = () => {
   );
   if (supportedBrowsers.test(navigator.userAgent)) {
     block = (
-      <>
-        <GoogleFontLoader
-          fonts={[
-            {
-              font: "Lato",
-              weights: [200, 400],
-            },
-            {
-              font: "Roboto",
-              weights: [300, 700],
-            },
-          ]}
-          subsets={["cyrillic-ext"]}
-        />
-        <Provider store={store}>
-          <BrowserRouter>
-            {/* <ConnectedRouter history={history}> */}
-            <AppContainer />
-            {/* </ConnectedRouter> */}
-          </BrowserRouter>
-        </Provider>
-      </>
-    );
+        <>
+            <GoogleFontLoader
+                fonts={[
+                    {
+                        font: "Lato",
+                        // font: 'Circe',
+                        weights: [400, 700],
+                    },
+                    {
+                        font: 'Evolventa',
+                        weights: [400, 700],
+                    },
+                ]}
+                subsets={['cyrillic-ext']}
+            />
+            <Provider store={store}>
+                <BrowserRouter>
+                    {/* <ConnectedRouter history={history}> */}
+                    <AppContainer />
+                    {/* </ConnectedRouter> */}
+                </BrowserRouter>
+            </Provider>
+        </>
+    )
   }
   return block;
 };
