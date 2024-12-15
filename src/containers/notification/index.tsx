@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import dayjs from 'dayjs'
 import { Button, List } from 'antd'
+import { ReactComponent as ArrowIcon } from 'icons/aside__arrow.svg'
 
 import './styles.css'
 import { NotificationComponent } from 'components/notification'
@@ -130,6 +131,7 @@ export const NotificationContainer: React.FC<NotificationContainerProps> = (prop
                                 </p>
                             }
                         />
+                        <ArrowIcon className="NotificationContent__new-arrow-icon" />
                     </List.Item>
                 )}
             />
