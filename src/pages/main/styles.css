@@ -26,3 +26,13 @@
 .vidget-statistic-info .td-value {
     color: var(--TEXT_HIGHLIGHT_COLOR);
 }
+
+.MainPage{
+    padding: 40px 20px 60px 20px;
+    box-sizing: border-box;
+    background-color: var(--MAIN_LAYOUT_COLOR);
+}
+.MainPage__container{
+    max-width: var(--MAIN_CONTENT_MAX_WIDTH);
+    margin: 0 auto;
+}

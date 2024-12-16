@@ -4,62 +4,65 @@ import { PenaltyInfoContainer } from 'containers/services/undersupply/penaltyInf
 import { ServicesListContainer } from 'containers/services/servicesList'
 import { ReportsListContainer } from 'containers/services/reportsList'
 import { Col, Row } from 'antd'
-import { MARGIN_MAIN } from 'const/constants'
 import './styles.css'
 import { ScheduleApplicationsInfoContainer } from 'containers/services/scheduleDelivery/applicationsInfo'
 import { RegisterInfoContainer } from 'containers/services/invoice/registerInfo'
 import { Services } from 'base/router'
 import { ContainerHasAccess } from 'containers/main/hasAccess'
 import { OutsourcingInfoContainer } from 'containers/services/outsourcing/outsourcingInfo'
+import { MainGreetingContainer } from 'containers/main/mainGreetings'
 
 const MainPage=()=> {
     return (
-        <div style={{ margin: MARGIN_MAIN }}>
-            <Row justify="start" gutter={[0, 16]}>
-                <Col flex="1 0 760px" style={{ width: '200px' }}>
-                    <BannersContainer />
-                </Col>
-                <Col flex="1 0 400px" style={{ maxWidth: '420px' }}>
-                    <ServicesListContainer />
-                </Col>
-                <Col flex="1 0 380px" style={{ maxWidth: '380px' }}>
-                    <ReportsListContainer />
-                </Col>
-                <Col flex={0} style={{ maxWidth: '400px' }}>
-                    <LegitimacyContainer />
-                </Col>
-            </Row>
-            <Row justify="start">
-                {/* <Col span={20}>
+        <main className="MainPage">
+            <div className="MainPage__container">
+                <MainGreetingContainer />
+                <Row justify="start" gutter={[0, 16]}>
+                    <Col flex="1 0 760px" style={{ width: '200px' }}>
+                        <BannersContainer />
+                    </Col>
+                    <Col flex="1 0 400px" style={{ maxWidth: '420px' }}>
+                        <ServicesListContainer />
+                    </Col>
+                    <Col flex="1 0 380px" style={{ maxWidth: '380px' }}>
+                        <ReportsListContainer />
+                    </Col>
+                    <Col flex={0} style={{ maxWidth: '400px' }}>
+                        <LegitimacyContainer />
+                    </Col>
+                </Row>
+                <Row justify="start">
+                    {/* <Col span={20}>
                     <MainInfoContainer />
                 </Col> */}
-                <Col flex={'auto'}>
-                    <ContainerHasAccess
-                        service={Services.penaltyregistry}
-                        component={PenaltyInfoContainer}
-                    />
-                </Col>
-                <Col flex={'auto'}>
-                    <ContainerHasAccess
-                        service={Services.scheduleDelivery}
-                        component={ScheduleApplicationsInfoContainer}
-                    />
-                </Col>
-                <Col flex={'auto'}>
-                    <ContainerHasAccess
-                        service={Services.invoice}
-                        component={RegisterInfoContainer}
-                    />
-                </Col>
-                <Col flex={'auto'}>
-                    <ContainerHasAccess
-                        service={Services.outsourcing}
-                        component={OutsourcingInfoContainer}
-                    />
-                </Col>
-                <Col flex={19}></Col>
-            </Row>
-        </div>
+                    <Col flex={'auto'}>
+                        <ContainerHasAccess
+                            service={Services.penaltyregistry}
+                            component={PenaltyInfoContainer}
+                        />
+                    </Col>
+                    <Col flex={'auto'}>
+                        <ContainerHasAccess
+                            service={Services.scheduleDelivery}
+                            component={ScheduleApplicationsInfoContainer}
+                        />
+                    </Col>
+                    <Col flex={'auto'}>
+                        <ContainerHasAccess
+                            service={Services.invoice}
+                            component={RegisterInfoContainer}
+                        />
+                    </Col>
+                    <Col flex={'auto'}>
+                        <ContainerHasAccess
+                            service={Services.outsourcing}
+                            component={OutsourcingInfoContainer}
+                        />
+                    </Col>
+                    <Col flex={19}></Col>
+                </Row>
+            </div>
+        </main>
     )
 }
-export default  MainPage
+export default MainPage
