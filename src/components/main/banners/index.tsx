@@ -1,5 +1,6 @@
 import { Carousel, Typography } from 'antd'
 import { commonApi } from 'api/common/api'
+import { ReactComponent as BtnArrowIcon} from '../../../icons/btn-arrow-icon.svg';
 import { dotPositions } from 'types/banner'
 import './styles.css'
 
@@ -59,29 +60,32 @@ export const Banner: React.FC = () => {
     ]
     return (
         <section className="banner-new">
-            <h3 className="banner-new__main-title">Новости</h3>
-            {mockData.map(({ id, title, shortDescription, date }) => (
-                <article className="banner-new__new" key={id}>
-                    <h4 className="banner-new__new-title">{title}</h4>
-                    <p className="banner-new__description">
-                        {shortDescription}
-                    </p>
-                    <p className="banner-new__footer-text">
-                        Спасибо за вашу поддержку и оставайтесь с нами.
-                    </p>
-                    <div className="banner-new__footer">
-                        <p className="banner-new__date">{date}</p>
-                        <button className="banner-new__btn">
-                            Читать подробнее
-                        </button>
-                    </div>
-                </article>
-            ))}
+            <div className="banner-new__container">
+                <h3 className="banner-new__main-title">Новости</h3>
+                {mockData.map(({ id, title, shortDescription, date }) => (
+                    <article className="banner-new__new" key={id}>
+                        <h4 className="banner-new__new-title">{title}</h4>
+                        <p className="banner-new__description">
+                            {shortDescription}
+                        </p>
+                        <p className="banner-new__footer-text">
+                            Спасибо за вашу поддержку и оставайтесь с нами.
+                        </p>
+                        <div className="banner-new__footer">
+                            <p className="banner-new__date">{date}</p>
+                            <button className="banner-new__btn">
+                                <p className="banner-new__btn-text">
+                                    Читать подробнее
+                                </p>
+                                <BtnArrowIcon className="banner-new__btn-icon" />
+                            </button>
+                        </div>
+                    </article>
+                ))}
+            </div>
         </section>
     )
 }
-
-
             // <Carousel {...settings}>
             //     {response?.data.map(
             //         ({ title, background, innerHTML }, index: number) => (
