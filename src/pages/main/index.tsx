@@ -17,7 +17,13 @@ const MainPage=()=> {
         <main className="MainPage">
             <div className="MainPage__container">
                 <MainGreetingContainer />
-                <Row justify="start" gutter={[0, 16]}>
+                <div className="MainPage__grid">
+                    <BannersContainer />
+                    <ServicesListContainer />
+                    <ReportsListContainer />
+                    <LegitimacyContainer /> // ЮРИДИЧЕСКАЯ ЛЕГИТИМНОСТЬ
+                </div>
+                {/* <Row justify="start" gutter={[0, 16]}>
                     <Col flex="1 0 760px" style={{ width: '200px' }}>
                         <BannersContainer />
                     </Col>
@@ -30,11 +36,8 @@ const MainPage=()=> {
                     <Col flex={0} style={{ maxWidth: '400px' }}>
                         <LegitimacyContainer />
                     </Col>
-                </Row>
-                <Row justify="start">
-                    {/* <Col span={20}>
-                    <MainInfoContainer />
-                </Col> */}
+                </Row> */}
+                {/* <Row justify="start">
                     <Col flex={'auto'}>
                         <ContainerHasAccess
                             service={Services.penaltyregistry}
@@ -60,7 +63,7 @@ const MainPage=()=> {
                         />
                     </Col>
                     <Col flex={19}></Col>
-                </Row>
+                </Row> */}
             </div>
         </main>
     )

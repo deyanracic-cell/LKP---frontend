@@ -3,7 +3,14 @@ import { useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
 
 export const MainGreetingContainer = () => {
-    const userName = useSelector((state: IRootState) => state.user.name)
-    return <MainGreetingsComponent userName={userName} />
+    const user = useSelector((state: IRootState) => state.user)
+    return (
+        <>
+            {user.currentSupplier?.value && (
+                <MainGreetingsComponent userName={user.name} />
+            )}
+        </>
+    )
+    
 }
  
