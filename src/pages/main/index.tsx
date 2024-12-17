@@ -19,9 +19,13 @@ const MainPage=()=> {
                 <MainGreetingContainer />
                 <div className="MainPage__grid">
                     <BannersContainer />
-                    <ServicesListContainer />
+                    <div className="MainPage__flex">
+                        <ServicesListContainer />
+                    </div>
+
                     <ReportsListContainer />
-                    <LegitimacyContainer /> // ЮРИДИЧЕСКАЯ ЛЕГИТИМНОСТЬ
+                    <LegitimacyContainer />
+                    {/* ЮРИДИЧЕСКАЯ ЛЕГИТИМНОСТЬ */}
                 </div>
                 {/* <Row justify="start" gutter={[0, 16]}>
                     <Col flex="1 0 760px" style={{ width: '200px' }}>
