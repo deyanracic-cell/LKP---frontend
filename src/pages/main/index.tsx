@@ -11,6 +11,7 @@ import { Services } from 'base/router'
 import { ContainerHasAccess } from 'containers/main/hasAccess'
 import { OutsourcingInfoContainer } from 'containers/services/outsourcing/outsourcingInfo'
 import { MainGreetingContainer } from 'containers/main/mainGreetings'
+import { MainMessagesContainer } from 'containers/main/mainMessages'
 
 const MainPage=()=> {
     return (
@@ -21,6 +22,7 @@ const MainPage=()=> {
                     <BannersContainer />
                     <div className="MainPage__flex">
                         <ServicesListContainer />
+                        <MainMessagesContainer />
                     </div>
 
                     <ReportsListContainer />
