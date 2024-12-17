@@ -1,0 +1,52 @@
+@import '/src/const/styles.css';
+
+.MainMessagesComponent p{
+    margin: 0;
+}
+.MainMessagesComponent__promo{
+    border-radius: 10px;
+    background: var(--COLOR-ACTIVE_ITEMS);
+    box-shadow: 0px 0px 30px 0px rgba(0, 0, 0, 0.04);
+    width: 230px;
+    height: 100px;
+    padding: 10px;
+    box-sizing: border-box;
+}
+.MainMessagesComponent__title{
+    margin: 0;
+    color: var(--white, #FFF);
+    font-family: var(--BASE_FONT_SECOND);
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+.MainMessagesComponent__btn{
+    color: var(--white, #FFF);
+    font-family: var(--BASE_FONT);
+    font-size: 11px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 80%;
+    text-decoration-line: underline;
+    text-decoration-style: solid;
+    text-decoration-skip-ink: none;
+    text-decoration-thickness: auto;
+    text-underline-offset: auto;
+    text-underline-position: from-font;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+.MainMessagesComponent__text{
+    color: var(--white, #FFF);
+    font-family: var(--BASE_FONT_SECOND);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 140%;
+}
+.MainMessagesComponent__text_bold{
+    font-weight: 700;
+}
