@@ -97,6 +97,7 @@
     justify-content: space-between;
     align-items: center;
     column-gap: 20px;
+    padding-top: 12px;
 }
 .banner-new__date {
     color: var(--COLOR_TEXT_FIRST);
@@ -144,4 +145,10 @@
 }
 .banner-new__new:first-of-type{
     padding-top: 12px;
+}
+.banner-new__modal .ant-modal-content{
+    padding: 42px 14px 35px 16px;
+}
+.banner-new__modal .ant-modal-header{
+    margin-bottom: 20px;
 }
