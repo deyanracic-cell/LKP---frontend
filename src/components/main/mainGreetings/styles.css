@@ -1,5 +1,8 @@
 @import "const/styles.css";
 
+.MainGreetingsComponent{
+    padding-bottom: 40px;
+}
 .MainGreetingsComponent .ant-spin-container{
     display: flex;
     justify-content: space-between;

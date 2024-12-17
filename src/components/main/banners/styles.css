@@ -62,7 +62,6 @@
     font-weight: 700;
     line-height: normal;
     margin: 0;
-    padding-bottom: 12px;
 }
 .banner-new__new-title {
     color: var(--COLOR_TEXT_FIRST);
@@ -133,4 +132,16 @@
 }
 .banner-new__btn:hover .banner-new__btn-text{
     color: var(--COLOR-ACTIVE_ITEMS);
+}
+.banner-new__divider{
+    width: 50px;
+    height: 1px;
+    background-color: #E2E2E2;
+    margin-top: 20px;
+}
+.banner-new__new{
+    padding-top: 20px;
+}
+.banner-new__new:first-of-type{
+    padding-top: 12px;
 }
