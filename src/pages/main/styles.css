@@ -41,3 +41,8 @@
     grid-template-rows: auto;
     grid-gap: 20px;
 }
+.MainPage__flex{
+    display: flex;
+    flex-direction: column;
+    row-gap: 20px;
+}
