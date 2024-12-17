@@ -13,15 +13,30 @@ export const MainMessagesComponent = () => {
                 <p className="MainMessagesComponent__text">
                     <span className="MainMessagesComponent__text_bold">
                         260
-                    </span> вино
+                    </span>{' '}
+                    вино
                 </p>
                 <p className="MainMessagesComponent__text">
                     <span className="MainMessagesComponent__text_bold">
                         255
-                    </span> напитки алкогольные
+                    </span>{' '}
+                    напитки алкогольные
                 </p>
                 <button className="MainMessagesComponent__btn">
                     Доступны дополнительные промо места
+                </button>
+            </article>
+            <article className="MainMessagesComponent__promo MainMessagesComponent__promo_main">
+                <h3 className="MainMessagesComponent__title">Важное</h3>
+                <p className="MainMessagesComponent__text MainMessagesComponent__text_main">
+                    Вы не подтвердили, что ознакомились с
+                    <span className="MainMessagesComponent__text_underline">
+                        {' '}
+                        Ассортиментной политикой
+                    </span>
+                </p>
+                <button className="MainMessagesComponent__btn">
+                    Подтвердить согласие
                 </button>
             </article>
         </div>

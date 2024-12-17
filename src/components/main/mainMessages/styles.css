@@ -1,5 +1,10 @@
 @import '/src/const/styles.css';
 
+.MainMessagesComponent{
+    display: flex;
+    justify-content: space-between;
+    column-gap: 10px;
+}
 .MainMessagesComponent p{
     margin: 0;
 }
@@ -11,6 +16,10 @@
     height: 100px;
     padding: 10px;
     box-sizing: border-box;
+}
+.MainMessagesComponent__promo_main{
+    width: 255px;
+    background: var(--COLOR-ITEMS-SECOND);
 }
 .MainMessagesComponent__title{
     margin: 0;
@@ -47,6 +56,19 @@
     font-weight: 400;
     line-height: 140%;
 }
+.MainMessagesComponent__text_main{
+    font-size: 12px;
+}
 .MainMessagesComponent__text_bold{
     font-weight: 700;
+}
+.MainMessagesComponent__text_underline{
+    cursor: pointer;
+    font-family: var(--BASE_FONT);
+    text-decoration-line: underline;
+    text-decoration-style: solid;
+    text-decoration-skip-ink: none;
+    text-decoration-thickness: auto;
+    text-underline-offset: auto;
+    text-underline-position: from-font;
 }
