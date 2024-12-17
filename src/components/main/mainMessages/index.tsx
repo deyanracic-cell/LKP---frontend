@@ -7,7 +7,7 @@ interface MainMessagesComponentProps {
 
 export const MainMessagesComponent = () => {
     return (
-        <div className="MainMessagesComponent">
+        <section className="MainMessagesComponent">
             <article className="MainMessagesComponent__promo">
                 <h3 className="MainMessagesComponent__title">Промо</h3>
                 <p className="MainMessagesComponent__text">
@@ -39,6 +39,6 @@ export const MainMessagesComponent = () => {
                     Подтвердить согласие
                 </button>
             </article>
-        </div>
+        </section>
     )
 }
