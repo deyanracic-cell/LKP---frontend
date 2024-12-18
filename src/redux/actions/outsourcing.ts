@@ -18,7 +18,8 @@ export enum OUTSOURCING_ACTIONS {
     SET_APPLICATION_EMPLOYEE = 'LKP/OUTSOUTCING/SET_APPLICATION_EMPLOYEE',
     SET_CHECK_FILTER_APPLICATION_EMPLOYEE = 'LKP/OUTSOUTCING/SET_CHECKP_FILTER_APPLICATION_EMPLOYEE',
     SET_APPLICATION_EMPLOYEE_BY_DATE = 'LKP/OUTSOUTCING/SET_APPLICATION_EMPLOYEE_BY_DATE',
-    SET_CURRENT_EMPLOYEE_UPDATE = 'LKP/OUTSOUTCING/SET_CURRENT_EMPLOYEE_UPDATE',
+    // SET_CURRENT_EMPLOYEE_UPDATE = 'LKP/OUTSOUTCING/SET_CURRENT_EMPLOYEE_UPDATE',
+    SET_CURRENT_EMPLOYEE_GUID_UPDATE = 'LKP/OUTSOUTCING/SET_CURRENT_EMPLOYEE_GUID_UPDATE',
 }
 
 export const outsourcingActions = {
@@ -94,11 +95,12 @@ export const outsourcingActions = {
             type: OUTSOURCING_ACTIONS.SET_APPLICATION_EMPLOYEE_BY_DATE,
             payload,
         } as const),
-    setCurrentEmployeeUpdate: (payload: IOutsourcingEmployeesTableRow) =>
+    setCurrentEmployeeUpdate: (payload: string) =>
         ({
-            type: OUTSOURCING_ACTIONS.SET_CURRENT_EMPLOYEE_UPDATE,
+            type: OUTSOURCING_ACTIONS.SET_CURRENT_EMPLOYEE_GUID_UPDATE,
             payload,
         } as const),
+
     setCheckFilterApplicationEmployees: (payload: string[]) =>
         ({
             type: OUTSOURCING_ACTIONS.SET_CHECK_FILTER_APPLICATION_EMPLOYEE,

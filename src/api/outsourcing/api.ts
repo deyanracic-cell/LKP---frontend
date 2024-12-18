@@ -254,6 +254,8 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                             params.stores !== 'None' && {
                                 stores: params.stores,
                             }),
+                        returnFiles: params.returnFiles,
+                        employeeGuid: params.employeeGuid ? params.employeeGuid : ''
                     },
                 }
             },
@@ -379,6 +381,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                                 {
                                     supplierCode: params.supplierCode,
                                     stores: params.stores,
+                                    returnFiles: false,
                                 },
                                 (draft) => {
                                     draft.data.tableContent =

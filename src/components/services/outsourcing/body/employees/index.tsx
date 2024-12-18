@@ -132,7 +132,7 @@ export const OutsourcingEmployeesComponent: React.FC<
                                 shape="circle"
                                 disabled={record.statusName !== 'REVISION'}
                                 onClick={() => {
-                                    props.editEmployee(record);
+                                    props.editEmployee(record.employeeGuid);
                                 }}
                             />
 
