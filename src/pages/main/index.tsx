@@ -25,25 +25,11 @@ const MainPage=()=> {
                         <MainMessagesContainer />
                     </div>
 
-                    <ReportsListContainer />
                     <LegitimacyContainer />
+                    <ReportsListContainer />
                     {/* ЮРИДИЧЕСКАЯ ЛЕГИТИМНОСТЬ */}
                 </div>
-                {/* <Row justify="start" gutter={[0, 16]}>
-                    <Col flex="1 0 760px" style={{ width: '200px' }}>
-                        <BannersContainer />
-                    </Col>
-                    <Col flex="1 0 400px" style={{ maxWidth: '420px' }}>
-                        <ServicesListContainer />
-                    </Col>
-                    <Col flex="1 0 380px" style={{ maxWidth: '380px' }}>
-                        <ReportsListContainer />
-                    </Col>
-                    <Col flex={0} style={{ maxWidth: '400px' }}>
-                        <LegitimacyContainer />
-                    </Col>
-                </Row> */}
-                {/* <Row justify="start">
+                <Row justify="start">
                     <Col flex={'auto'}>
                         <ContainerHasAccess
                             service={Services.penaltyregistry}
@@ -69,7 +55,7 @@ const MainPage=()=> {
                         />
                     </Col>
                     <Col flex={19}></Col>
-                </Row> */}
+                </Row>
             </div>
         </main>
     )

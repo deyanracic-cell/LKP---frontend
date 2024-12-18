@@ -1,7 +1,6 @@
 @import 'const/styles.css';
 
-.report-list {
-    /*font-family: "Roboto Medium";*/
+/* .report-list {
     height: 300px;
     min-width: 354px;
     max-width: 360px;
@@ -52,4 +51,140 @@
 }
 .services-list svg{
     color: #6B6B6B !important;
+} */
+.ReportsListForm{
+    border-radius: 10px;
+    background: #FFF;
+    box-shadow: 0px 0px 30px 0px rgba(0, 0, 0, 0.04);
+    width: 495px;
+    height: 320px;
+    padding: 15px;
+    box-sizing: border-box;
+
+    background-image: url("../../../icons/reports-background.svg");
+    background-repeat: no-repeat;
+    background-position: right bottom;
+    background-size: 332px 172px;
+}
+.ReportsListForm__header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.ReportsListForm__title{
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT_SECOND);
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    margin: 0;
+}
+.ReportsListForm__main{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-top: 35px;
+    height: 257px;
+}
+.ReportsListForm__list{
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 8px;
+    row-gap: 8px;
+    max-height: 136px;
+    overflow-y: auto;
+}
+.ReportsListForm__link{  
+    background: #F2F2F2;
+    border-radius: 20px;
+    display: flex;
+    padding: 10px;
+    justify-content: center;
+    align-items: center;
+    column-gap: 4px;
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: Circe;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 140%;
+    cursor: pointer;
+    transition: all .3s ease;
+    height: 40px;
+    padding: 10px;
+}
+.ReportsListForm__link:hover{
+    background: var(--COLOR-ACTIVE_ITEMS);
+    color: var(--COLOR_TEXT_SECOND);
+}
+.ReportsListForm__dowload-icon g path{
+    stroke: black;
+}
+.ReportsListForm__link:hover .ReportsListForm__dowload-icon g path{
+    stroke: #fff;
+}
+.ReportsListForm__additionally{
+    width: 187px;
+    display: flex;
+    column-gap: 4px;
+    padding: 10px;
+    align-items: center;
+    background: transparent;
+    border: 2px dashed var(--COLOR-ACTIVE_ITEMS);
+    border-radius: 20px;
+    cursor: pointer;
+}
+.ReportsListForm__additionally-text{
+    margin: 0;
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT_SECOND);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 140%;
+    transition: all .3 ease;
+}
+.ReportsListForm__additionally-icon{
+    width: 12px;
+    height: 12px;
+    transition: all .3 ease;
+}
+.ReportsListForm__additionally:hover .ReportsListForm__additionally-text{
+    color: var(--COLOR-ACTIVE_ITEMS);
+}
+.ReportsListForm__additionally:hover .ReportsListForm__additionally-icon path{
+    fill: var(--COLOR-ACTIVE_ITEMS);
+}
+.ReportsListForm__select-container{
+    display: flex;
+    column-gap: 5px;
+    align-items: center;
+}
+.ReportsListForm__select-text{
+    margin: 0;
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 80%;
+}
+.ReportsListForm__select{
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 140%;
+    padding: 3px 6px;
+    border-radius: 6px;
+    background: #F2F2F2;
+}
+.ReportsListForm__select:hover .ant-select-selector{
+    border-color: var(--COLOR-ACTIVE_ITEMS) !important;
+
+}
+.ReportsListForm__select-container .ant-select-open .ant-select-selector{
+    border-color: var(--COLOR-ACTIVE_ITEMS) !important;
 }
