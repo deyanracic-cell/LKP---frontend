@@ -39,6 +39,7 @@ export const OutsourcingEmployeeAddContainer: React.FC = () => {
       }
 
       const requestData: IOutsourcingEmployeeAddRequest = {
+          returnFiles: true,
           supplierCode: currentSupplier.id,
           stores:
               stateCommon.checkStores.length !==

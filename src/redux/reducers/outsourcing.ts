@@ -21,31 +21,7 @@ const initialState: IOutsourcingState = {
     applicationEmpoyees: [],
     checkFilterApplicationEmployees: [],
     applicationEmpoyeesByDate: {},
-    currentEmployeeUpdate: {
-        address: '',
-        birthdate: '',
-        city: '',
-        cityGuid: '',
-        date: '',
-        employee: '',
-        employeeGuid: '',
-        fileData: '',
-        firstname: '',
-        inn: '',
-        passport: '',
-        passportNumber: '',
-        passportSeries: '',
-        patronymic: '',
-        phone: '',
-        reasonForRevision: '',
-        status: '',
-        statusName: '',
-        surname: '',
-        guidUnreliable: '',
-        oldSurname: '',
-        passportIssueDate: '',
-        checkID: '',
-    },
+    currentEmployeeUpdateGuid: "",
 }
 
 export type InitialStateType = typeof initialState;
@@ -127,12 +103,10 @@ export const outsourcingReducer = (
                 ...state,
                 applicationEmpoyeesByDate: action.payload,
             }
-        case OUTSOURCING_ACTIONS.SET_CURRENT_EMPLOYEE_UPDATE:
+        case OUTSOURCING_ACTIONS.SET_CURRENT_EMPLOYEE_GUID_UPDATE:
             return {
                 ...state,
-                currentEmployeeUpdate: {
-                    ...action.payload,
-                },
+                currentEmployeeUpdateGuid: action.payload,
             }
         case OUTSOURCING_ACTIONS.SET_CHECK_FILTER_APPLICATION_EMPLOYEE:
             return {
