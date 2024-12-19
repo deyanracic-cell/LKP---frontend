@@ -11,59 +11,85 @@ import { openNotification } from 'modules/common'
 import dayjs from 'dayjs'
 
 export const OutsourcingEmployeeEditContainer: React.FC = () => {
-    const { viewEditEmployee, currentEmployeeUpdate, employeePhoto } =
+    const { currentEmployeeUpdateGuid, viewEditEmployee, employeePhoto } =
         useSelector((state: IRootState) => state.outsourcing)
+
     const stateCommon = useSelector((state: IRootState) => state.common)
     const currentSupplier = useSelector(
         (state: IRootState) => state.user.currentSupplier
     )
+
+    const {
+        data: getCurrentEmployee,
+        refetch: refreshCurrentEmployee,
+        isFetching: loadingEmployees,
+    } = outsourcingApi.endpoints.getOtsourcingEmployees.useQuery({
+        supplierCode: currentSupplier.id,
+        stores:
+            stateCommon.checkStores.length !==
+            stateCommon.availableStores.length
+                ? stateCommon.checkStores.map((param) => param.id).join(',')
+                : 'None',
+        returnFiles: true,
+        employeeGuid: currentEmployeeUpdateGuid,
+    })
+
     const dispatch = useAppDispatch()
     const [form] = Form.useForm()
     const [employeeUpdatePerformFetch, { isLoading: loading }] =
         outsourcingApi.endpoints.updateOtsourcingEmployee.useMutation()
-    const [formData, setFormData] = useState({
-        inn: currentEmployeeUpdate.inn,
-        surname: currentEmployeeUpdate.surname,
-        firstname: currentEmployeeUpdate.firstname,
-        patronymic: currentEmployeeUpdate.patronymic,
-        passportSeries: currentEmployeeUpdate.passportSeries,
-        passportNumber: currentEmployeeUpdate.passportNumber,
-        address: currentEmployeeUpdate.address,
-        phone: currentEmployeeUpdate.phone,
-        birthdate: dayjs(currentEmployeeUpdate.birthdate, 'DD.MM.YYYY'),
-        city: currentEmployeeUpdate.city,
-        date: dayjs(currentEmployeeUpdate.date, 'DD.MM.YYYY'),
-        oldSurname: currentEmployeeUpdate.oldSurname,
-        passportIssueDate: dayjs(
-            currentEmployeeUpdate.passportIssueDate,
-            'YYYY.MM.DD'
-        ),
-    })
+    const [formData, setFormData] = useState({})
     useEffect(() => {
-        form.setFieldsValue({
-            inn: currentEmployeeUpdate.inn,
-            surname: currentEmployeeUpdate.surname,
-            firstname: currentEmployeeUpdate.firstname,
-            patronymic: currentEmployeeUpdate.patronymic,
-            passportSeries: currentEmployeeUpdate.passportSeries,
-            passportNumber: currentEmployeeUpdate.passportNumber,
-            address: currentEmployeeUpdate.address,
-            phone: currentEmployeeUpdate.phone,
-            birthdate: dayjs(currentEmployeeUpdate.birthdate, 'DD.MM.YYYY'),
-            city: currentEmployeeUpdate.city,
-            date: dayjs(currentEmployeeUpdate.date, 'DD.MM.YYYY'),
-            oldSurname: currentEmployeeUpdate.oldSurname,
-            passportIssueDate: dayjs(
-                currentEmployeeUpdate.passportIssueDate,
-                'YYYY.MM.DD'
-            ),
-        })
-    }, [currentEmployeeUpdate])
+        if (viewEditEmployee) {
+            refreshCurrentEmployee()
+        }
+    }, [viewEditEmployee, refreshCurrentEmployee])
+    useEffect(() => {
+        if (getCurrentEmployee && viewEditEmployee) {
+            form.setFieldsValue({
+                // fileData: getCurrentEmployee?.data.tableContent[0].fileData,
+                inn: getCurrentEmployee.data.tableContent[0].inn,
+                surname: getCurrentEmployee.data.tableContent[0].surname,
+                firstname: getCurrentEmployee.data.tableContent[0].firstname,
+                patronymic: getCurrentEmployee.data.tableContent[0].patronymic,
+                passportSeries:
+                    getCurrentEmployee.data.tableContent[0].passportSeries,
+                passportNumber:
+                    getCurrentEmployee.data.tableContent[0].passportNumber,
+                address: getCurrentEmployee.data.tableContent[0].address,
+                phone: getCurrentEmployee.data.tableContent[0].phone,
+                birthdate: dayjs(
+                    getCurrentEmployee.data.tableContent[0].birthdate,
+                    'DD.MM.YYYY'
+                ),
+                city: getCurrentEmployee.data.tableContent[0].city,
+                date: dayjs(
+                    getCurrentEmployee.data.tableContent[0].date,
+                    'DD.MM.YYYY'
+                ),
+                oldSurname: getCurrentEmployee.data.tableContent[0].oldSurname,
+                passportIssueDate: dayjs(
+                    getCurrentEmployee.data.tableContent[0].passportIssueDate,
+                    'YYYY.MM.DD'
+                ),
+            })
+            dispatch(
+                outsourcingActions.setEmployeePhoto(
+                    getCurrentEmployee.data.tableContent[0].fileData
+                )
+            )
+        }
+    }, [
+        form,
+        dispatch,
+        getCurrentEmployee,
+        refreshCurrentEmployee,
+        viewEditEmployee,
+    ])
     useEffect(() => {
         // cинхронизация Redux и локального состояния формы
         form.setFieldsValue(formData)
     }, [form, formData])
-
 
     const close = () => {
         form.resetFields()
@@ -74,15 +100,14 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
     const applyParameters = async () => {
         await form.validateFields()
 
-        // временно отключаем пока не будет приходит фото с бека
-        // if (!employeePhoto) {
-        //     openNotification(
-        //         'warning',
-        //         'Редактирование сотрудника',
-        //         'Укажите, пожалуйста, фото, если необходимо'
-        //     )
-        //     return
-        // }
+        if (!employeePhoto) {
+            openNotification(
+                'warning',
+                'Редактирование сотрудника',
+                'Загрузите, пожалуйста фото'
+            )
+            return
+        }
 
         const formValues = form.getFieldsValue()
         const matchingCity = stateCommon.availableCities.find(
@@ -90,7 +115,7 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
         )
         const cityValues = matchingCity ? matchingCity.id : formValues.city
         const requestData: IOutsourcingEmployeeUpdateRequest = {
-            employeeGuid: currentEmployeeUpdate.employeeGuid,
+            employeeGuid: currentEmployeeUpdateGuid,
             supplierCode: currentSupplier.id,
             stores:
                 stateCommon.checkStores.length !==
@@ -110,10 +135,15 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
             birthdate: formValues.birthdate,
             cityGuid: cityValues,
             date: formValues.date,
-            guidUnreliable: currentEmployeeUpdate.guidUnreliable,
+            guidUnreliable: getCurrentEmployee
+                ? getCurrentEmployee?.data.tableContent[0].guidUnreliable
+                : '',
+
             oldSurname: formValues.oldSurname,
             passportIssueDate: formValues.passportIssueDate,
-            checkID: currentEmployeeUpdate.checkID,
+            checkID: getCurrentEmployee
+                ? getCurrentEmployee?.data.tableContent[0].checkID
+                : '',
         }
 
         try {
@@ -132,7 +162,7 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
     return (
         <OutsourcingEmployeeAddComponent
             visible={viewEditEmployee}
-            loading={loading}
+            loading={loading || loadingEmployees}
             applyParameters={applyParameters}
             close={close}
             form={form}

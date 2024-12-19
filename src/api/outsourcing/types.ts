@@ -187,6 +187,8 @@ export interface IOutsourcingEmployeesApiResponse extends ICommonResponse {
 export interface IOutsourcingEmployeesRequest {
     supplierCode: string
     stores: string
+    returnFiles?: boolean
+    employeeGuid?: string
 }
 
 export interface IOutsourcingEmployeeAddRequest

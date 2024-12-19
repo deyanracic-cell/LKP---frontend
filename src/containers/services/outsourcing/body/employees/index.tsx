@@ -116,22 +116,19 @@ export const OutsourcingEmployeesContainer: React.FC = () => {
     )
 
   const editEmployee = useCallback(
-    async (record: IOutsourcingEmployeesTableRow) => {
-      try {
-        dispatch(outsourcingActions.setCurrentEmployeeUpdate(record)) // сохраняем в state для отрисовке данных в форме редактирования (с бека приходит пустое поле fileData)
-        dispatch(outsourcingActions.loading(true));
-        dispatch(outsourcingActions.setViewEditEmployee(true))
-        
-      } finally {
-        dispatch(outsourcingActions.loading(false));
-      }
-    },
-    [
-      currentSupplier.id,
-      dispatch,
-      employeeDeletePerformFetch,
-    ]
-  );
+      async (employeeGuid: string) => {
+          try {
+              dispatch(
+                  outsourcingActions.setCurrentEmployeeUpdate(employeeGuid)
+              )
+              dispatch(outsourcingActions.loading(true))
+              dispatch(outsourcingActions.setViewEditEmployee(true))
+          } finally {
+              dispatch(outsourcingActions.loading(false))
+          }
+      },
+      [currentSupplier.id, dispatch, employeeDeletePerformFetch]
+  )
   return (
     <OutsourcingEmployeesComponent
       tableContent={dataApi ? dataApi.data.tableContent : []}

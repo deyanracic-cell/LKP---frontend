@@ -44,7 +44,7 @@ export interface IOutsourcingState {
     editPretensionId: string
     employeePhoto: string
     applicationEmpoyees: applicationEmpoyeeInfo[]
-    currentEmployeeUpdate: IOutsourcingEmployeesTableRow
+    currentEmployeeUpdateGuid: string
     checkFilterApplicationEmployees: string[]
     applicationEmpoyeesByDate: {
         [key: string]: IOutsourcingApplicationsByDate[]
@@ -91,7 +91,7 @@ export interface IOutsourcingEmployeesComponentProps {
     loading: boolean
     filterListCity: string[]
     deleteEmployee: (record: IOutsourcingEmployeesTableRow) => void
-    editEmployee: (record: IOutsourcingEmployeesTableRow) => void
+    editEmployee: (employeeGuid: string) => void
 }
 
 export interface IOutsourcingEmployeeAddComponentProps {
