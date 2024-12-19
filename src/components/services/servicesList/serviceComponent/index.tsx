@@ -8,11 +8,11 @@ interface ServiceComponentProps {
     title: string
     path: string
     headerText: string
-    headerTextRes: string
+    headerTextRes: string | number
     mainTextOne: string
-    mainTextOneRes: string
+    mainTextOneRes: string | number
     mainTextTwo: string
-    mainTextTwoRes: string
+    mainTextTwoRes: string | number
 }
 
 export const ServiceComponent: React.FC<ServiceComponentProps> = (props) => {
@@ -48,9 +48,12 @@ export const ServiceComponent: React.FC<ServiceComponentProps> = (props) => {
                 </p>
             </div>
             <div className="ServiceComponent__footer">
-                <button className="ServiceComponent__footer-btn">
+                <NavLink
+                    className="ServiceComponent__footer-btn"
+                    to={props.path}
+                >
                     Смотреть подробнее
-                </button>
+                </NavLink>
                 <BtnLinkArrowOrangeIcon />
             </div>
         </article>
