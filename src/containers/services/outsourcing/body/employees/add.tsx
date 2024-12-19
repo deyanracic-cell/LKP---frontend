@@ -34,7 +34,7 @@ export const OutsourcingEmployeeAddContainer: React.FC = () => {
   const applyParameters = useCallback(async () => {
     form.validateFields().then(async (formValues) => {
       if (!stateOutsourcing.employeePhoto) {
-        openNotification("warning", "Добавление сотрудника", "Укажите, пожалуйста, фото");
+        openNotification("warning", "Добавление сотрудника", "Загрузите, пожалуйста фото");
         return
       }
 

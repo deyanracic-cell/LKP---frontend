@@ -19,20 +19,20 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
         (state: IRootState) => state.user.currentSupplier
     )
 
-      const {
-          data: getCurrentEmployee,
-          refetch: refreshCurrentEmployee,
-          isFetching: loadingEmployees,
-      } = outsourcingApi.endpoints.getOtsourcingEmployees.useQuery({
-          supplierCode: currentSupplier.id,
-          stores:
-              stateCommon.checkStores.length !==
-              stateCommon.availableStores.length
-                  ? stateCommon.checkStores.map((param) => param.id).join(',')
-                  : 'None',
-          returnFiles: true,
-          employeeGuid: currentEmployeeUpdateGuid,
-      })
+    const {
+        data: getCurrentEmployee,
+        refetch: refreshCurrentEmployee,
+        isFetching: loadingEmployees,
+    } = outsourcingApi.endpoints.getOtsourcingEmployees.useQuery({
+        supplierCode: currentSupplier.id,
+        stores:
+            stateCommon.checkStores.length !==
+            stateCommon.availableStores.length
+                ? stateCommon.checkStores.map((param) => param.id).join(',')
+                : 'None',
+        returnFiles: true,
+        employeeGuid: currentEmployeeUpdateGuid,
+    })
 
     const dispatch = useAppDispatch()
     const [form] = Form.useForm()
@@ -45,7 +45,7 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
         }
     }, [viewEditEmployee, refreshCurrentEmployee])
     useEffect(() => {
-        if (getCurrentEmployee) {
+        if (getCurrentEmployee && viewEditEmployee) {
             form.setFieldsValue({
                 // fileData: getCurrentEmployee?.data.tableContent[0].fileData,
                 inn: getCurrentEmployee.data.tableContent[0].inn,
@@ -83,12 +83,13 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
         form,
         dispatch,
         getCurrentEmployee,
+        refreshCurrentEmployee,
+        viewEditEmployee,
     ])
     useEffect(() => {
         // cинхронизация Redux и локального состояния формы
         form.setFieldsValue(formData)
     }, [form, formData])
-
 
     const close = () => {
         form.resetFields()
@@ -103,7 +104,7 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
             openNotification(
                 'warning',
                 'Редактирование сотрудника',
-                'Укажите, пожалуйста, фото, если необходимо'
+                'Загрузите, пожалуйста фото'
             )
             return
         }
