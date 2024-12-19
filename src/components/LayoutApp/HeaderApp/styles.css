@@ -1,4 +1,4 @@
-@import '/src/const/styles.css';
+@import 'const/styles.css';
 
 .HeaderApp {
     width: 100%;
@@ -7,7 +7,7 @@
     min-height: 74px;
 }
 .HeaderApp__content{
-    max-width: 1080px;
+    max-width: var(--MAIN_CONTENT_MAX_WIDTH);
     width: 100%;
     margin: 0 auto;
     display: flex;
