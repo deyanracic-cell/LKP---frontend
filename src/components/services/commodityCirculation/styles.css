@@ -11,6 +11,8 @@
 .CommodityCirculationComponent__container{
     width: 100%;
     overflow-x: auto;
+    white-space: nowrap;
+    padding: 32px 0 0 0;
 }
 .CommodityCirculationComponent__header{
     display: flex;
@@ -57,7 +59,7 @@
     justify-content: space-between;
     align-items: center;
     column-gap: 10px;
-    padding: 6px 0;
+    padding-top: 6px;
 }
 .CommodityCirculationComponent__sum{
     color: var(--COLOR_TEXT_FIRST);
@@ -96,4 +98,20 @@
 .CommodityCirculationComponent__barChart{
     width: 505px;
     height: 168px;
+}
+
+.CommodityCirculationComponent__cell{
+    /* border-radius: 20px; */
+}
+
+.CommodityCirculationComponent__YAxis{
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 80%;
+}
+.CommodityCirculationComponent__XAxis{
+    /* padding-top: 12px; */
 }

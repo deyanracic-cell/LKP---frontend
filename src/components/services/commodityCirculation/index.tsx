@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import {
     BarChart,
     Bar,
@@ -17,20 +17,44 @@ import { ReactComponent as BtnArrowIcon } from '../../../icons/btn-arrow-icon.sv
 const { Option } = Select
 
 //моковые данные
-const mockData = [
-    { month: 'янв', turnover: 100_000 },
-    { month: 'фев', turnover: 300_000 },
-    { month: 'мар', turnover: 425_539 },
-    { month: 'апр', turnover: 250_000 },
-    { month: 'май', turnover: 200_000 },
-    { month: 'июн', turnover: 150_000 },
-    { month: 'июл', turnover: 50_000 },
-    { month: 'авг', turnover: 100_000 },
-    { month: 'сен', turnover: 300_000 },
-    { month: 'окт', turnover: 200_000 },
-    { month: 'ноя', turnover: 150_000 },
-    { month: 'дек', turnover: 500_000 },
-]
+const mockData = [ 
+    { month: "янв", turnover: 100000, year: "2022" }, 
+    { month: "фев", turnover: 300000, year: "2022" }, 
+    { month: "мар", turnover: 425539, year: "2022" }, 
+    { month: "апр", turnover: 250000, year: "2022" }, 
+    { month: "май", turnover: 200000, year: "2022" }, 
+    { month: "июн", turnover: 150000, year: "2022" }, 
+    { month: "июл", turnover: 50000, year: "2022" }, 
+    { month: "авг", turnover: 100000, year: "2022" }, 
+    { month: "сен", turnover: 300000, year: "2022" }, 
+    { month: "окт", turnover: 200000, year: "2022" }, 
+    { month: "ноя", turnover: 150000, year: "2022" }, 
+    { month: "дек", turnover: 500000, year: "2022" }, 
+    { month: "янв", turnover: 200000, year: "2023" }, 
+    { month: "фев", turnover: 350000, year: "2023" }, 
+    { month: "мар", turnover: 500000, year: "2023" }, 
+    { month: "апр", turnover: 300000, year: "2023" }, 
+    { month: "май", turnover: 250000, year: "2023" }, 
+    { month: "июн", turnover: 200000, year: "2023" }, 
+    { month: "июл", turnover: 100000, year: "2023" }, 
+    { month: "авг", turnover: 150000, year: "2023" }, 
+    { month: "сен", turnover: 400000, year: "2023" }, 
+    { month: "окт", turnover: 300000, year: "2023" }, 
+    { month: "ноя", turnover: 200000, year: "2023" }, 
+    { month: "дек", turnover: 600000, year: "2023" }, 
+    { month: "янв", turnover: 300000, year: "2024" }, 
+    { month: "фев", turnover: 400000, year: "2024" }, 
+    { month: "мар", turnover: 525000, year: "2024" }, 
+    { month: "апр", turnover: 350000, year: "2024" }, 
+    { month: "май", turnover: 300000, year: "2024" }, 
+    { month: "июн", turnover: 250000, year: "2024" }, 
+    { month: "июл", turnover: 150000, year: "2024" }, 
+    { month: "авг", turnover: 200000, year: "2024" }, 
+    { month: "сен", turnover: 450000, year: "2024" }, 
+    { month: "окт", turnover: 350000, year: "2024" }, 
+    { month: "ноя", turnover: 300000, year: "2024" }, 
+    { month: "дек", turnover: 7000000, year: "2024" }, 
+];
 
 //форматирование значений для оси Y
 const formatYAxisTicks = (value: number): string => {
@@ -68,29 +92,42 @@ const calculateYAxisTicks = (maxValue: number): number[] => {
 
 export const CommodityCirculationComponent: React.FC = () => {
     const [selectedYears, setSelectedYears] = useState(['2024'])
-    const [selectedBars, setSelectedBars] = useState<string[]>([]) //выбранные столбцы
-    const maxTurnover = Math.max(...mockData.map((data) => data.turnover)) //вычисление максимального значения
-    const yAxisTicks = calculateYAxisTicks(maxTurnover)
-    console.log(yAxisTicks)
+    const [selectedBars, setSelectedBars] = useState<
+        { month: string; year: string; turnover: number }[]
+    >([]) //выбранные столбцы
+
+    const filterData = useMemo(() => {
+        return mockData.filter((data: any) => selectedYears.includes(data.year))
+    }, [mockData, selectedYears])
+
+    //вычисление максимального значения
+    const maxTurnover = useMemo(() => {
+        return Math.max(...filterData.map((data) => data.turnover))
+    }, [filterData])
+    
+    const yAxisTicks = useMemo(() => {
+        return calculateYAxisTicks(maxTurnover)
+    }, [mockData, selectedYears])
 
     //обработчик клика по столбцу
     const handleBarClick = (data: any) => {
-        const { month } = data
-        if (selectedBars.includes(month)) {
-            setSelectedBars(selectedBars.filter((m) => m !== month)) //удаляем, если уже выбран
+        const { month, year, turnover } = data
+        if (selectedBars.some((b) => b.month === month && b.year === year)) {
+            setSelectedBars(
+                selectedBars.filter(
+                    (m) => !(m.month === month && m.year === year)
+                )
+            ) //удаляем, если уже выбран
         } else {
-            setSelectedBars([...selectedBars, month]) //добавляем в выбранные
+            setSelectedBars([...selectedBars, { month, year, turnover }]) //добавляем в выбранные
         }
     }
 
-    //рассчитываем итоговую сумму
-    const totalTurnover = selectedBars.length
-        ? mockData
-              .filter((d) => selectedBars.includes(d.month))
-              .reduce((sum, d) => sum + d.turnover, 0)
-        : mockData.reduce((sum, d) => sum + d.turnover, 0)
-
-
+    const totalTurnover = useMemo(() => {
+        return selectedBars.length
+            ? selectedBars.reduce((acc, curr) => acc + curr.turnover, 0)
+            : filterData.reduce((sum, d) => sum + d.turnover, 0)
+    }, [filterData, selectedBars])
 
     return (
         <div className="CommodityCirculationComponent">
@@ -102,7 +139,9 @@ export const CommodityCirculationComponent: React.FC = () => {
                     className="CommodityCirculationComponent__select"
                     mode="multiple"
                     defaultValue={['2024']}
-                    onChange={(value) => setSelectedYears(value as string[])}
+                    onChange={(value) => {
+                        setSelectedYears(value as string[])
+                    }}
                 >
                     <Option value="2022">2022</Option>
                     <Option value="2023">2023</Option>
@@ -126,18 +165,31 @@ export const CommodityCirculationComponent: React.FC = () => {
             <div className="CommodityCirculationComponent__container">
                 <BarChart
                     className="CommodityCirculationComponent__barChart"
-                    width={505}
+                    width={
+                        filterData.length / 12 === 3
+                            ? 1515
+                            : filterData.length / 12 === 2
+                            ? 1010
+                            : 505
+                    }
                     height={168}
-                    data={mockData}
+                    data={filterData}
                     // margin={{ top: 20, right: 30, left: 20, bottom: 5 }}
                 >
                     {/* <CartesianGrid strokeDasharray="3 3" /> */}
-                    <XAxis dataKey="month" tickLine={false} />
+                    <XAxis
+                        dataKey="month"
+                        tickLine={false}
+                        className="CommodityCirculationComponent__XAxis"
+                    />
                     <YAxis
                         tickCount={3}
                         tickFormatter={formatYAxisTicks}
                         ticks={yAxisTicks}
                         tickLine={false}
+                        className="CommodityCirculationComponent__YAxis"
+                        minTickGap={1}
+                        // width={30}
                     />
                     <Tooltip
                         formatter={(value: number) =>
@@ -152,11 +204,16 @@ export const CommodityCirculationComponent: React.FC = () => {
                         onClick={handleBarClick}
                         isAnimationActive={false}
                     >
-                        {mockData.map((entry, index) => (
+                        {filterData.map((entry, index) => (
                             <Cell
+                                className="CommodityCirculationComponent__cell"
                                 key={`cell-${index}`}
                                 fill={
-                                    selectedBars.includes(entry.month)
+                                    selectedBars.filter(
+                                        (b) =>
+                                            b.month === entry.month &&
+                                            b.year === entry.year
+                                    ).length
                                         ? '#72A534'
                                         : '#82ca9d'
                                 }
