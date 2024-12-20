@@ -481,7 +481,28 @@ export const FormSupplierContainer: React.FC = () => {
                   '2',
                   formMapRef.current.length - 1
               )
-              const response = await formSavePerformFetch(data).unwrap()
+              const normilizeData = {
+                  ...data,
+                  secondStep: {
+                      ...data.secondStep,
+                      contactOfProviderTable:
+                          data?.secondStep?.contactOfProviderTable?.map(
+                              (contactOfProvider: IContactOfProviderTable) => {
+                                  return {
+                                      ...contactOfProvider,
+                                      timeRange:
+                                          contactOfProvider?.timeRange?.map(
+                                              (time: string) =>
+                                                  dayjs(time).format('HH:mm')
+                                          ),
+                                  }
+                              }
+                          ),
+                  },
+              }
+              const response = await formSavePerformFetch(
+                  normilizeData as ISaveFormPostRequest
+              ).unwrap()
               if (response.data.formId) {
                   setFormId('')
                   openNotification(
