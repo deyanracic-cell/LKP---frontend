@@ -1,60 +1,60 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useMemo, useState } from 'react'
 import {
     BarChart,
     Bar,
     XAxis,
     YAxis,
-    CartesianGrid,
-    Tooltip,
-    Legend,
     Cell,
+    Tooltip,
+    LabelList,
 } from 'recharts'
 import { Select } from 'antd'
 import './styles.css'
 import { ReactComponent as BtnArrowIcon } from '../../../icons/btn-arrow-icon.svg'
+import { ReactComponent as TooltipBg } from '../../../icons/bar-tooltip-bg.svg'
 
 
 const { Option } = Select
 
 //моковые данные
-const mockData = [ 
-    { month: "янв", turnover: 100000, year: "2022" }, 
-    { month: "фев", turnover: 300000, year: "2022" }, 
-    { month: "мар", turnover: 425539, year: "2022" }, 
-    { month: "апр", turnover: 250000, year: "2022" }, 
-    { month: "май", turnover: 200000, year: "2022" }, 
-    { month: "июн", turnover: 150000, year: "2022" }, 
-    { month: "июл", turnover: 50000, year: "2022" }, 
-    { month: "авг", turnover: 100000, year: "2022" }, 
-    { month: "сен", turnover: 300000, year: "2022" }, 
-    { month: "окт", turnover: 200000, year: "2022" }, 
-    { month: "ноя", turnover: 150000, year: "2022" }, 
-    { month: "дек", turnover: 500000, year: "2022" }, 
-    { month: "янв", turnover: 200000, year: "2023" }, 
-    { month: "фев", turnover: 350000, year: "2023" }, 
-    { month: "мар", turnover: 500000, year: "2023" }, 
-    { month: "апр", turnover: 300000, year: "2023" }, 
-    { month: "май", turnover: 250000, year: "2023" }, 
-    { month: "июн", turnover: 200000, year: "2023" }, 
-    { month: "июл", turnover: 100000, year: "2023" }, 
-    { month: "авг", turnover: 150000, year: "2023" }, 
-    { month: "сен", turnover: 400000, year: "2023" }, 
-    { month: "окт", turnover: 300000, year: "2023" }, 
-    { month: "ноя", turnover: 200000, year: "2023" }, 
-    { month: "дек", turnover: 600000, year: "2023" }, 
-    { month: "янв", turnover: 300000, year: "2024" }, 
-    { month: "фев", turnover: 400000, year: "2024" }, 
-    { month: "мар", turnover: 525000, year: "2024" }, 
-    { month: "апр", turnover: 350000, year: "2024" }, 
-    { month: "май", turnover: 300000, year: "2024" }, 
-    { month: "июн", turnover: 250000, year: "2024" }, 
-    { month: "июл", turnover: 150000, year: "2024" }, 
-    { month: "авг", turnover: 200000, year: "2024" }, 
-    { month: "сен", turnover: 450000, year: "2024" }, 
-    { month: "окт", turnover: 350000, year: "2024" }, 
-    { month: "ноя", turnover: 300000, year: "2024" }, 
-    { month: "дек", turnover: 7000000, year: "2024" }, 
-];
+const mockData = [
+    { month: 'янв', turnover: 200000, year: '2022', id: 1 },
+    { month: 'фев', turnover: 300000, year: '2022', id: 2 },
+    { month: 'мар', turnover: 425539, year: '2022', id: 3 },
+    { month: 'апр', turnover: 250000, year: '2022', id: 4 },
+    { month: 'май', turnover: 200000, year: '2022', id: 5 },
+    { month: 'июн', turnover: 150000, year: '2022', id: 6 },
+    { month: 'июл', turnover: 50000, year: '2022', id: 7 },
+    { month: 'авг', turnover: 100000, year: '2022', id: 8 },
+    { month: 'сен', turnover: 300000, year: '2022', id: 9 },
+    { month: 'окт', turnover: 200000, year: '2022', id: 10 },
+    { month: 'ноя', turnover: 150000, year: '2022', id: 11 },
+    { month: 'дек', turnover: 500000, year: '2022', id: 12 },
+    { month: 'янв', turnover: 200000, year: '2023', id: 13 },
+    { month: 'фев', turnover: 350000, year: '2023', id: 14 },
+    { month: 'мар', turnover: 500000, year: '2023', id: 15 },
+    { month: 'апр', turnover: 300000, year: '2023', id: 16 },
+    { month: 'май', turnover: 250000, year: '2023', id: 17 },
+    { month: 'июн', turnover: 200000, year: '2023', id: 18 },
+    { month: 'июл', turnover: 150000, year: '2023', id: 19 },
+    { month: 'авг', turnover: 150000, year: '2023', id: 20 },
+    { month: 'сен', turnover: 400000, year: '2023', id: 21 },
+    { month: 'окт', turnover: 300000, year: '2023', id: 22 },
+    { month: 'ноя', turnover: 200000, year: '2023', id: 23 },
+    { month: 'дек', turnover: 600000, year: '2023', id: 24 },
+    { month: 'янв', turnover: 200000, year: '2024', id: 25 },
+    { month: 'фев', turnover: 400000, year: '2024', id: 26 },
+    { month: 'мар', turnover: 525000, year: '2024', id: 27 },
+    { month: 'апр', turnover: 350000, year: '2024', id: 28 },
+    { month: 'май', turnover: 300000, year: '2024', id: 29 },
+    { month: 'июн', turnover: 250000, year: '2024', id: 30 },
+    { month: 'июл', turnover: 150000, year: '2024', id: 31 },
+    { month: 'авг', turnover: 200000, year: '2024', id: 32 },
+    { month: 'сен', turnover: 450000, year: '2024', id: 33 },
+    { month: 'окт', turnover: 350000, year: '2024', id: 34 },
+    { month: 'ноя', turnover: 300000, year: '2024', id: 35 },
+    { month: 'дек', turnover: 700000, year: '2024', id: 36 },
+]
 
 //форматирование значений для оси Y
 const formatYAxisTicks = (value: number): string => {
@@ -90,12 +90,46 @@ const calculateYAxisTicks = (maxValue: number): number[] => {
     }
 }
 
+
+const CustomBarShapre = (props: any) => {
+    const { x, y, width, height, fill } = props
+    return (
+        <rect
+            x={x}
+            y={y}
+            width={width}
+            height={height - 15}
+            rx={14}
+            ry={14}
+            fill={fill}        
+        />
+    )
+}
+
+const CustomTooltip = ({ active, payload, label, coordinate }: any) => {
+    if (active && payload && payload.length) {
+        const { x: centerX } = coordinate
+        const { turnover } = payload[0].payload
+        return (
+            <div
+                className="CommodityCirculationComponent__tooltip-wrapper"
+                style={{ left: `${centerX}px` }}
+            >
+                <TooltipBg className="CommodityCirculationComponent__tooltip-bg" />
+                <p className="CommodityCirculationComponent__tooltip-text">{`${turnover}₽`}</p>
+                <div className="CommodityCirculationComponent__tooltip-line" />
+            </div>
+        )
+    }
+    return null
+}
+
 export const CommodityCirculationComponent: React.FC = () => {
     const [selectedYears, setSelectedYears] = useState(['2024'])
     const [selectedBars, setSelectedBars] = useState<
-        { month: string; year: string; turnover: number }[]
+        { month: string; year: string; turnover: number, id: number }[]
     >([]) //выбранные столбцы
-
+    const [hoveredBarId, setHoveredBarId] = useState<number | null>(null)
     const filterData = useMemo(() => {
         return mockData.filter((data: any) => selectedYears.includes(data.year))
     }, [mockData, selectedYears])
@@ -111,7 +145,7 @@ export const CommodityCirculationComponent: React.FC = () => {
 
     //обработчик клика по столбцу
     const handleBarClick = (data: any) => {
-        const { month, year, turnover } = data
+        const { month, year, turnover, id } = data
         if (selectedBars.some((b) => b.month === month && b.year === year)) {
             setSelectedBars(
                 selectedBars.filter(
@@ -119,7 +153,7 @@ export const CommodityCirculationComponent: React.FC = () => {
                 )
             ) //удаляем, если уже выбран
         } else {
-            setSelectedBars([...selectedBars, { month, year, turnover }]) //добавляем в выбранные
+            setSelectedBars([...selectedBars, { month, year, turnover, id }]) //добавляем в выбранные
         }
     }
 
@@ -152,17 +186,14 @@ export const CommodityCirculationComponent: React.FC = () => {
                 <p className="CommodityCirculationComponent__sum">
                     {totalTurnover.toLocaleString()}₽
                 </p>
-                <button
-                    className="CommodityCirculationComponent__btn"
-                    onClick={() => console.log('dowload document')}
-                >
+                <button className="CommodityCirculationComponent__btn">
                     <p className="CommodityCirculationComponent__btn-text">
                         Подробный отчет
                     </p>
                     <BtnArrowIcon className="CommodityCirculationComponent__btn-icon" />
                 </button>
             </div>
-            <div className="CommodityCirculationComponent__container">
+            <div className="CommodityCirculationComponent__barChart-container">
                 <BarChart
                     className="CommodityCirculationComponent__barChart"
                     width={
@@ -172,15 +203,17 @@ export const CommodityCirculationComponent: React.FC = () => {
                             ? 1010
                             : 505
                     }
-                    height={168}
+                    height={208}
                     data={filterData}
-                    // margin={{ top: 20, right: 30, left: 20, bottom: 5 }}
+                    // margin={{ bottom: 15 }}
                 >
                     {/* <CartesianGrid strokeDasharray="3 3" /> */}
                     <XAxis
                         dataKey="month"
                         tickLine={false}
                         className="CommodityCirculationComponent__XAxis"
+                        padding={{ left: 15 }}
+                        tickMargin={7}
                     />
                     <YAxis
                         tickCount={3}
@@ -189,35 +222,43 @@ export const CommodityCirculationComponent: React.FC = () => {
                         tickLine={false}
                         className="CommodityCirculationComponent__YAxis"
                         minTickGap={1}
-                        // width={30}
                     />
                     <Tooltip
-                        formatter={(value: number) =>
-                            `${value.toLocaleString()}₽`
-                        }
+                        cursor={{ fill: 'transparent' }}
+                        content={<CustomTooltip />}
+                        viewBox={{ x: 0, y: 0 }}
                     />
-                    {/* <Legend /> */}
                     <Bar
                         className="CommodityCirculationComponent__bar"
                         dataKey="turnover"
-                        fill="#82ca9d"
+                        fill="#C8C8C8"
+                        background={CustomBarShapre}
+                        shape={CustomBarShapre}
                         onClick={handleBarClick}
-                        isAnimationActive={false}
+                        isAnimationActive
+                        onMouseMove={(e) => {
+                            if (e && e.payload) {
+                                setHoveredBarId(e.payload.id)
+                            }
+                        }}
+                        onMouseLeave={() => setHoveredBarId(null)}
                     >
                         {filterData.map((entry, index) => (
-                            <Cell
-                                className="CommodityCirculationComponent__cell"
-                                key={`cell-${index}`}
-                                fill={
-                                    selectedBars.filter(
-                                        (b) =>
-                                            b.month === entry.month &&
-                                            b.year === entry.year
-                                    ).length
-                                        ? '#72A534'
-                                        : '#82ca9d'
-                                }
-                            />
+                            <>
+                                <Cell
+                                    className="CommodityCirculationComponent__cell"
+                                    key={`cell-${index}`}
+                                    fill={
+                                        selectedBars.filter(
+                                            (b) =>
+                                                b.month === entry.month &&
+                                                b.year === entry.year
+                                        ).length || hoveredBarId === entry.id
+                                            ? '#72A534'
+                                            : '#C8C8C8'
+                                    }
+                                />
+                            </>
                         ))}
                     </Bar>
                 </BarChart>

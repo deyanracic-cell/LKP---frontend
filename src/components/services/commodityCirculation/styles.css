@@ -5,12 +5,12 @@
     border-radius: 10px;
     background: #FFF;
     box-shadow: 0px 0px 30px 0px rgba(0, 0, 0, 0.04);
-    width: 565px;
+    width: 100%;
     overflow: hidden;
 }
-.CommodityCirculationComponent__container{
+.CommodityCirculationComponent__barChart-container{
     width: 100%;
-    overflow-x: auto;
+    overflow-y: auto;
     white-space: nowrap;
     padding: 32px 0 0 0;
 }
@@ -96,12 +96,19 @@
     color: var(--COLOR-ACTIVE_ITEMS);
 }
 .CommodityCirculationComponent__barChart{
-    width: 505px;
-    height: 168px;
+
+}
+
+.CommodityCirculationComponent__barChart svg recharts-rectangle{
+    /* fill: aqua !important; */
 }
 
 .CommodityCirculationComponent__cell{
-    /* border-radius: 20px; */
+    cursor: pointer;
+}
+.CommodityCirculationComponent__cell:hover{
+    fill: var(--COLOR-ACTIVE_ITEMS);
+    
 }
 
 .CommodityCirculationComponent__YAxis{
@@ -113,5 +120,44 @@
     line-height: 80%;
 }
 .CommodityCirculationComponent__XAxis{
-    /* padding-top: 12px; */
+}
+.CommodityCirculationComponent__bar g g{
+    cursor: pointer;
+}
+.CommodityCirculationComponent__cell-container{
+}
+.CommodityCirculationComponent__tooltip-wrapper{
+    position: absolute;
+    top: -24px;
+    transform: translateX(-50%);
+    border-radius: 5px;
+    pointer-events: none;
+    white-space: nowrap;
+    background: transparent;
+    z-index: 1;
+}
+.CommodityCirculationComponent__tooltip-bg{
+    position: absolute;
+    transform: translateX(-50%);
+    top: -30px;
+    left: 0;
+    width: 200px;    
+    height: 100px;
+    z-index: 1;
+}
+.CommodityCirculationComponent__tooltip-text{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+}
+.CommodityCirculationComponent__tooltip-line{
+    height: 130px;
+    border: 1px dashed #fff;
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
 }

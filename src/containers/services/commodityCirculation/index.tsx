@@ -1,12 +1,14 @@
 import { CommodityCirculationComponent } from "components/services/commodityCirculation";
-import dayjs from "dayjs";
-import { useState } from "react";
+import { useSelector } from 'react-redux'
+import { IRootState } from 'redux/reducers/state'
 
 export const CommodityCirculationContainer = () => {
-    // const currentYears = dayjs().year()
-    // const [selectedYears, setSelectedYears] = useState()
+    const user = useSelector((state: IRootState) => state.user)
+    
     return (
-        <CommodityCirculationComponent />
+        <>
+            {user.currentSupplier?.value &&  <CommodityCirculationComponent />}
+        </>
     )
 }
  
