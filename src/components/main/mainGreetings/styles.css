@@ -13,15 +13,6 @@
     flex-direction: column;
     gap: 4px;
 }
-.MainGreetingsComponent__title{
-    color: var(--COLOR_TEXT_FIRST);
-    font-family: var(--BASE_FONT_SECOND);
-    font-size: 36px;
-    font-style: normal;
-    font-weight: 700;
-    line-height: normal;
-    margin: 0;
-}
 .MainGreetingsComponent__subtitle{
     color: #989898;
     font-family: var(--BASE_FONT);

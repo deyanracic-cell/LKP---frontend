@@ -1,5 +1,6 @@
 import { Spin } from 'antd/lib';
 import './styles.css';
+import { TitlePage } from 'components/ui/titlePage/titlePage';
 
 interface MainGreetingsComponentProps {
     userName: string | null;
@@ -15,9 +16,7 @@ export const MainGreetingsComponent: React.FC<MainGreetingsComponentProps> = (
                 delay={300}
             >
                 <div className="MainGreetingsComponent__info">
-                    <p className="MainGreetingsComponent__title">
-                        Добрый день, {props.userName ? props.userName : ''}!
-                    </p>
+                    <TitlePage title={`Добрый день, ${props.userName ? props.userName : ''}!`}/>
                     <p className="MainGreetingsComponent__subtitle">
                         Ознакомьтесь со статистикой за последний месяц
                     </p>

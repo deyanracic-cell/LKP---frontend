@@ -1,6 +1,5 @@
 import { Layout } from 'antd'
 import { NavLink } from 'react-router-dom'
-import { BACKGROUND_SECOND_COLOR } from 'const/constants'
 import './styles.css'
 
 const { Footer } = Layout
@@ -9,7 +8,6 @@ const FooterApp: React.FC = () => {
     return (
         <Footer className="FooterApp">
             <div
-                style={{ backgroundColor: BACKGROUND_SECOND_COLOR }}
                 className="FooterApp__container"
             >
                 <div className="FooterApp__content">

@@ -1,0 +1,8 @@
+@import '/src//const/styles.css';
+
+.ScheduleDelivery{
+    background-color: var(--MAIN_LAYOUT_COLOR);
+    padding: 20px 10px 33px 20px;
+    overflow: auto;
+    height: var(--LAYOUT_HEIGHT);
+}
