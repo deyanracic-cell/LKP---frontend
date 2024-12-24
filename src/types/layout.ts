@@ -40,5 +40,4 @@ export interface ILoginProps {
     logout: () => void
     editCollapsed: () => void
     editSupplier: (supplier: ISupplier) => void
-    content: any
 }

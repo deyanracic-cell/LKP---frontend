@@ -5,11 +5,15 @@ import { ReactComponent as ArrowIcon } from 'icons/aside__arrow.svg'
 
 import './styles.css'
 import { NotificationComponent } from 'components/notification'
+import { notificationApi } from 'api/notification/api'
+import { useSelector } from 'react-redux'
+import { IRootState } from 'redux/reducers/state'
+import { Spin } from 'antd/lib'
 
 const notifications = [
     {
         id: 1,
-        title: 'Новое уведомление',
+        title: 'Новое уведомление1',
         date: dayjs().toISOString(),
         description: 'Это уведомление за сегодня',
         isRead: false,
@@ -70,7 +74,15 @@ interface NotificationContainerProps {
     editCollapsed: () => void
 }
 export const NotificationContainer: React.FC<NotificationContainerProps> = (props) => {
+    const currentSupplier = useSelector(
+        (state: IRootState) => state.user.currentSupplier
+    )
     const [notificationList, setNotificationList] = useState(notifications)
+
+    const [triggerGetNotifications, { data: notificationsData, isLoading: notificationLoading }] =
+        notificationApi.useLazyGetNotificationsQuery()
+
+    console.log('notificationsData', notificationsData)
 
     const handleMarkAsRead = (id: number) => {
         // setNotificationList((prev) =>
@@ -87,8 +99,37 @@ export const NotificationContainer: React.FC<NotificationContainerProps> = (prop
         // )
         console.log('markAllAsRead')
     }
+
+    //пример
+    // setLoading(true)
+    // try {
+    //     const response = await registerPartnerFetch(data).unwrap()
+    //     const description = response.data.messages.join('. ')
+    //     openNotification(
+    //         'success',
+    //         'Выполнено',
+    //         // "Запрос на регистрацию отправлен, о результатах сообщим на email! Вы можете авторизоваться и заполнить анкету поставщика"
+    //         description
+    //     )
+    //     // авторизовываем сразу пользователя
+    //     await lsSaveToken({ data: response.tokens})
+    //     dispatch(authActions.setAuthInfo({
+    //         ...response.tokens,
+    //         tokenIsRefresh: false,
+    //     }))
+
+    //     if(response.data.questionnaire) {
+    //         navigate('/questionnaire', { replace: true })
+    //     }
+
+    //     return Promise.resolve(true)
+    // } finally {
+    //     setLoading(false)
+    // }
+
+
     const content = (
-        <div className="NotificationContent__dropdown">
+        <Spin spinning={notificationLoading} className="NotificationContent__dropdown">
             <div className="NotificationContent__dropdown-divider">
                 <p className="NotificationContent__divider-text">Сегодня</p>
                 <Button
@@ -173,15 +214,16 @@ export const NotificationContainer: React.FC<NotificationContainerProps> = (prop
                     </List.Item>
                 )}
             />
-        </div>
+        </Spin>
     )
 
-    const getNotification = () => {
+    const getNotifications = () => {
+        triggerGetNotifications()
         console.log('getNotification')
     }
     return (
         <NotificationComponent
-            getNotification={getNotification}
+            getNotification={getNotifications}
             content={content}
             markAllAsRead={markAllAsRead}
             handleMarkAsRead={handleMarkAsRead}
