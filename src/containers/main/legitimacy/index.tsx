@@ -25,7 +25,6 @@ export const LegitimacyContainer: React.FC = () => {
             {needChkLegitimacy && currentSupplier && (
                 <BannerLegitimacy setVisibleModal={setVisibleModal} />
             )}
-            {/* <BannerLegitimacy setVisibleModal={setVisibleModal} /> */}
         </>
     )
 }

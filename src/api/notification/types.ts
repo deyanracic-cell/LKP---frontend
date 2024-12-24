@@ -12,7 +12,13 @@ export interface INotificationResponse extends ICommonResponse {
     data: INotification[]
 }
 
-export interface INotificationRequest {
-    id: string,
+export interface INotificationReadRequest {
+    id: string
     isRead: boolean
 }
+
+export interface INotificationGetRequest {
+    is_read: boolean | null
+    page_num: number
+}
+

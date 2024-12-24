@@ -7,40 +7,39 @@ import './styles.css'
 import { NotificationComponent } from 'components/notification'
 import { notificationApi } from 'api/notification/api'
 import { Spin } from 'antd/lib'
-import { error } from 'console'
 import { useNavigate } from 'react-router-dom'
 
 const notifications = [
     {
         id: 'e3232e2e',
-        createdAt: '2024-12-24T06:45:54.373Z',
+        createdAt: '2024-12-24T02:45:54.373Z',
         isRead: false,
         title: 'Титульный текст',
         message:
             'lorem ipsum dolor sit amet, consectetur lorem ipsum dolor sit amet',
-        url: 'dsadasasd',
+        url: '/services/priceChange',
     },
     {
         id: 'e323223ee2e',
-        createdAt: '2024-12-25T06:45:54.373Z',
+        createdAt: '2024-12-25T06:40:54.373Z',
         isRead: false,
-        title: 'Титульный текст',
+        title: 'Титульный текст пусто',
         message:
             'lorem ipsum dolor sit amet, consectetur lorem ipsum dolor sit amet',
-        url: 'dsadasasd',
+        url: '',
     },
     {
         id: 'e3232qwe2e',
-        createdAt: '2024-12-26T06:45:54.373Z',
+        createdAt: '2024-12-26T06:35:54.373Z',
         isRead: false,
-        title: 'Титульный текст',
+        title: 'Титульный текст null',
         message:
             'lorem ipsum dolor sit amet, consectetur lorem ipsum dolor sit amet',
-        url: 'dsadasasd',
+        url: null,
     },
     {
         id: 'e3232edas2e',
-        createdAt: '2024-12-27T06:45:54.373Z',
+        createdAt: '2024-12-27T02:45:54.373Z',
         isRead: false,
         title: 'Титульный текст',
         message:
@@ -55,45 +54,46 @@ interface NotificationContainerProps {
 }
 export const NotificationContainer: React.FC<NotificationContainerProps> = (props) => {
     const navigate = useNavigate()
-    const [
-        triggerGetNotifications,
-        { data: notificationsData, isLoading: isLoadingNotification },
-    ] = notificationApi.useLazyGetNotificationsQuery()
+    // const [
+    //     triggerGetNotifications,
+    //     { data: notificationsData, isLoading: isLoadingNotification },
+    // ] = notificationApi.useLazyGetNotificationsQuery()
 
     const [triggerMarkAsRead, { isLoading: isLoadingMarkAsRead }] = notificationApi.usePostReadNotificationMutation()
     const [triggerMarkAllAsRead, { isLoading: isLoadingMarkAllAsRead }] =
         notificationApi.usePostReadsNotificationsMutation()
 
-    console.log('notificationsData', notificationsData)
-
     const getNotifications = useCallback(() => {
-        triggerGetNotifications()
+        // triggerGetNotifications({page_num: 1, is_read: true})
         console.log('getNotification')
-    }, [triggerGetNotifications])
+    }, [])
 
-    useEffect(() => {
-        getNotifications()
+    // useEffect(() => {
+    //     getNotifications()
 
-        const intervalId = setInterval(getNotifications, 30_000)
-        return () => clearInterval(intervalId)
+    //     const intervalId = setInterval(getNotifications, 30_000)
+    //     return () => clearInterval(intervalId)
 
-    }, [triggerGetNotifications, getNotifications])
+    // }, [triggerGetNotifications, getNotifications])
 
     const handleMarkAsRead = useCallback(
-        async (id: string, url: string) => {
+        async (id: string, url: string | null, isRead: boolean) => {
             try {
                 const response = await triggerMarkAsRead({
                     id,
-                    isRead: true,
+                    isRead: !isRead,
                 }).unwrap()
-                // navigate(url, { replace: true })
+
+                if (url) {
+                    navigate(url, { replace: true })
+                }
                 console.log('response', response)
             } catch (e) {
                 console.error('Failed to mark as read', e)
             }
             console.log('handleMarkAsRead')
         },
-        [triggerMarkAsRead]
+        [triggerMarkAsRead, navigate]
     )
 
     const markAllAsRead = useCallback(async () => {
@@ -108,7 +108,8 @@ export const NotificationContainer: React.FC<NotificationContainerProps> = (prop
 
     const content = (
         <Spin
-            spinning={isLoadingNotification}
+            spinning={false}
+            // spinning={isLoadingNotification}
             className="NotificationContent__dropdown"
         >
             <div className="NotificationContent__dropdown-divider">
@@ -123,15 +124,21 @@ export const NotificationContainer: React.FC<NotificationContainerProps> = (prop
             </div>
             <List
                 className="NotificationContent__news"
-                dataSource={notifications.filter((notif) =>
-                    dayjs(notif.createdAt)
-                )}
+                dataSource={notifications
+                    .filter((notif) =>
+                        dayjs(notif.createdAt).isSame(dayjs(), 'day')
+                    )
+                    .sort((a, b) =>
+                        dayjs(b.createdAt).diff(dayjs(a.createdAt))
+                    )}
                 renderItem={(item) => (
                     <Spin
                         spinning={isLoadingMarkAsRead || isLoadingMarkAllAsRead}
                     >
                         <List.Item
-                            onClick={() => handleMarkAsRead(item.id, item.url)}
+                            onClick={() =>
+                                handleMarkAsRead(item.id, item.url, item.isRead)
+                            }
                             className={`NotificationContent__new ${
                                 item.isRead
                                     ? ''
@@ -157,7 +164,9 @@ export const NotificationContainer: React.FC<NotificationContainerProps> = (prop
                                     </p>
                                 }
                             />
-                            <ArrowIcon className="NotificationContent__new-arrow-icon" />
+                            {item.url &&(
+                                <ArrowIcon className="NotificationContent__new-arrow-icon" />
+                            )}
                         </List.Item>
                     </Spin>
                 )}
@@ -167,16 +176,22 @@ export const NotificationContainer: React.FC<NotificationContainerProps> = (prop
             </div>
             <List
                 className="NotificationContent__news"
-                dataSource={notifications.filter(
-                    (notif) => !dayjs(notif.createdAt)
-                )}
+                dataSource={notifications
+                    .filter(
+                        (notif) =>
+                            !dayjs(notif.createdAt).isSame(dayjs(), 'day')
+                    )
+                    .sort((a, b) =>
+                        dayjs(b.createdAt).diff(dayjs(a.createdAt))
+                    )}
                 renderItem={(item) => (
                     <List.Item
-                        onClick={() => handleMarkAsRead(item.id, item.url)}
-                        style={{
-                            backgroundColor: item.isRead ? '#f0f0f0' : '#fff',
-                        }}
-                        className={`NotificationContent__new`}
+                        onClick={() =>
+                            handleMarkAsRead(item.id, item.url, item.isRead)
+                        }
+                        className={`NotificationContent__new ${
+                            item.isRead ? '' : 'NotificationContent__new_active'
+                        }`}
                     >
                         <List.Item.Meta
                             title={
@@ -197,6 +212,9 @@ export const NotificationContainer: React.FC<NotificationContainerProps> = (prop
                                 </p>
                             }
                         />
+                        {item.url && (
+                            <ArrowIcon className="NotificationContent__new-arrow-icon" />
+                        )}
                     </List.Item>
                 )}
             />
