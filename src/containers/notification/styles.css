@@ -82,10 +82,32 @@
 }
 .NotificationContent__new{
     position: relative;
+    border-radius: 10px;
+    cursor: pointer;
+}
+.NotificationContent__news .NotificationContent__new{
+    padding: 6px 14px 6px 6px;
 }
 .NotificationContent__new-arrow-icon{
     position: absolute;
     top: 50%;
     right: 3px;
     transform: translateY(-50%);
+}
+.NotificationContent__new_active{
+    background: var(--COLOR-ACTIVE_ITEMS);
+}
+.NotificationContent__new.NotificationContent__new_active h4{
+    color: var(--COLOR_TEXT_SECOND);
+}
+.NotificationContent__new.NotificationContent__new_active p{
+    color: var(--COLOR_TEXT_SECOND);
+}
+.NotificationContent__new.NotificationContent__new_active small{
+    color: var(--COLOR_TEXT_SECOND);
+}
+.Notification__overlay .ant-spin-container{
+    display: flex;
+    flex-direction: column;
+    row-gap: 6px;
 }

@@ -5,11 +5,8 @@ import './styles.css'
 
 interface NotificationComponentProps {
     menuFold: boolean
-    notificationList: any[]
     content: any
     editCollapsed: () => void
-    markAllAsRead: () => void
-    handleMarkAsRead: (id: number) => void
     getNotification: () => void
 }
 export const NotificationComponent: React.FC<NotificationComponentProps> = (props) => {
