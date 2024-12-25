@@ -13,15 +13,23 @@ export const ReportsListContainer: React.FC = () => {
         MONTH[currentMonth]
     )
 
+    // return (
+    //     <>
+    //         {user.currentSupplier?.value && (
+    //             <ReportsListForm
+    //                 user={user}
+    //                 currentMonth={currentMonth}
+    //                 setSelectiedMonth={setSelectiedMonth}
+    //             />
+    //         )}
+    //     </>
+    // )
+
     return (
-        <>
-            {user.currentSupplier?.value && (
-                <ReportsListForm
-                    user={user}
-                    currentMonth={currentMonth}
-                    setSelectiedMonth={setSelectiedMonth}
-                />
-            )}
-        </>
+        <ReportsListForm
+            user={user}
+            currentMonth={currentMonth}
+            setSelectiedMonth={setSelectiedMonth}
+        />
     )
 }
