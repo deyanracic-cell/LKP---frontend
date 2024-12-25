@@ -8,6 +8,7 @@ import { useState } from 'react';
 
 interface IBannerProps {
     data: IBanner[]
+    userCurrentSupplier?: string
 }
 
 export const Banner: React.FC<IBannerProps> = (props) => {
@@ -28,7 +29,11 @@ export const Banner: React.FC<IBannerProps> = (props) => {
 
     return (
         <>
-            <section className="banner-new">
+            <section
+                className={`banner-new ${
+                    props.userCurrentSupplier ? '' : 'banner-new_vh'
+                }`}
+            >
                 <div className="banner-new__container">
                     <h3 className="banner-new__main-title">Новости</h3>
                     {props.data.map(({ title, innerHTML }, index) => (
@@ -37,6 +42,7 @@ export const Banner: React.FC<IBannerProps> = (props) => {
                                 {title[0] + title.slice(1).toLocaleLowerCase()}
                             </h4>
                             <div
+                                className="banner-new__new-content"
                                 dangerouslySetInnerHTML={{
                                     __html: innerHTML,
                                 }}
