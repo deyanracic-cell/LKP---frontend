@@ -20,3 +20,6 @@
     flex-direction: column;
     row-gap: 20px;
 }
+.MainPage_vh{
+    height: var(--LAYOUT_HEIGHT);
+}
