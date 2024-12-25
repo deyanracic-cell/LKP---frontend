@@ -21,7 +21,7 @@ export const NotificationComponent: React.FC<NotificationComponentProps> = (prop
             <Dropdown
                 overlay={
                     <InfinityScroll
-                        scrollThreshold={0.4}
+                        scrollThreshold={0.8}
                         className="Notification__overlay"
                         dataLength={props.notificationListLength}
                         next={props.loadMoreNotifications}

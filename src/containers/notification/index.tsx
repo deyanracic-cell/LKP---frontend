@@ -1,19 +1,19 @@
+import './styles.css'
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import dayjs from 'dayjs'
 import { Button, List } from 'antd'
-import { ReactComponent as ArrowIcon } from 'icons/aside__arrow.svg'
-import './styles.css'
 import { NotificationComponent } from 'components/notification'
 import { notificationApi } from 'api/notification/api'
-import { Spin } from 'antd/lib'
 import { useNavigate } from 'react-router-dom'
 import { INotification } from 'api/notification/types'
+import { NotificationContentItem } from 'components/notification/content/contentItem'
 interface NotificationContainerProps {
     menuFold: boolean;
     editCollapsed: () => void
 }
 
 const PAGE_SIZE = 20
+const NOTIFICATION_UPDATE_INTERVAL = 30_000
 
 export const NotificationContainer: React.FC<NotificationContainerProps> = (props) => {
     const navigate = useNavigate()
@@ -22,18 +22,16 @@ export const NotificationContainer: React.FC<NotificationContainerProps> = (prop
         setLoadMoreNotificationsPageNumber,
     ] = useState(2)
     const [notificationList, setNotificationList] = useState<INotification[]>([])
-    console.log('notificationList', notificationList)
     const [activeSpinLoadingItems, setActiveSpinLoadingItems] = useState<string[]>([])
     const [countActiveNotifications, setActiveNotifications] = useState(0)
     const [isDropdownOpen, setIsDropdownOpen] = useState(false)
-    console.log('isDropdownOpen', isDropdownOpen)
     const [
         triggerGetNotifications,
-        { data: notificationsData, isLoading: isLoadingNotification },
+        { isLoading: isLoadingNotification },
     ] = notificationApi.useLazyGetNotificationsQuery()
 
-    const [triggerMarkAsRead, { isLoading: isLoadingMarkAsRead }] = notificationApi.usePostReadNotificationMutation()
-    const [triggerMarkAllAsRead, { isLoading: isLoadingMarkAllAsRead }] =
+    const [triggerMarkAsRead ] = notificationApi.usePostReadNotificationMutation()
+    const [triggerMarkAllAsRead ] =
         notificationApi.usePostReadsNotificationsMutation()
 
     const getNotifications = useCallback(async () => {
@@ -45,11 +43,10 @@ export const NotificationContainer: React.FC<NotificationContainerProps> = (prop
             }).unwrap()
             setNotificationList(response.data)
             setActiveNotifications(response.countUnread)
+            setLoadMoreNotificationsPageNumber(2)
         } catch (e) {
             console.error('Failed get notifications', e)
         }
-
-        console.log('getNotification')
     }, [triggerGetNotifications])
 
     useEffect(() => {
@@ -57,7 +54,7 @@ export const NotificationContainer: React.FC<NotificationContainerProps> = (prop
             if (!isDropdownOpen) {
                 getNotifications()
             }
-        }, 10_000)
+        }, NOTIFICATION_UPDATE_INTERVAL)
         return () => clearInterval(intervalId)
     }, [getNotifications, isDropdownOpen])
 
@@ -96,23 +93,28 @@ export const NotificationContainer: React.FC<NotificationContainerProps> = (prop
                     prev.filter((itemId) => itemId !== id)
                 )
             }
-            console.log('handleMarkAsRead')
         },
         [triggerMarkAsRead, setActiveSpinLoadingItems]
     )
 
     const markAllAsRead = useCallback(async () => {
         try {
-            const response = await triggerMarkAllAsRead().unwrap()
-            console.log('response', response)
+            await triggerMarkAllAsRead().unwrap()
+            setNotificationList((prev) =>
+                prev.map((notification) => {
+                    return {
+                       ...notification,
+                        isRead: true,
+                    }
+                })
+            )
+            setActiveNotifications(0)
         } catch (e) {
             console.error('Failed to mark all as read', e)
         }
-        console.log('markAllAsRead')
     }, [triggerMarkAllAsRead])
 
     const loadMoreNotifications = useCallback(async () => {
-        console.log('loadMoreNotifications')
         if (isLoadingNotification) {
             return
         }
@@ -136,15 +138,11 @@ export const NotificationContainer: React.FC<NotificationContainerProps> = (prop
 
     useEffect(() => {
         getNotifications()
-    }, [])
-
-
+    }, [getNotifications])
 
     const content = useMemo(
         () => (
-            <div
-                className="NotificationContent__dropdown"
-            >
+            <div className="NotificationContent__dropdown">
                 <div className="NotificationContent__dropdown-divider">
                     <p className="NotificationContent__divider-text">Сегодня</p>
                     <Button
@@ -173,53 +171,14 @@ export const NotificationContainer: React.FC<NotificationContainerProps> = (prop
                             dayjs(b.createdAt).diff(dayjs(a.createdAt))
                         )}
                     renderItem={(item) => (
-                        <Spin
-                            spinning={activeSpinLoadingItems.includes(item.id)}
-                        >
-                            <List.Item
-                                onClick={() => {
-                                    handleNavigateNotification(item.url)
-                                    if (!item.isRead) {
-                                        handleMarkAsRead(
-                                            item.id,
-                                            item.isRead
-                                        )
-                                    }
-                                    // handleMarkAsRead(
-                                    //     item.id,
-                                    //     item.isRead
-                                    // )
-                                }}
-                                className={`NotificationContent__new ${
-                                    item.isRead
-                                        ? ''
-                                        : 'NotificationContent__new_active'
-                                }`}
-                            >
-                                <List.Item.Meta
-                                    title={
-                                        <div className="NotificationContent__new-header">
-                                            <p className="NotificationContent__new-title">
-                                                {item.title}
-                                            </p>
-                                            <small className="NotificationContent__new-time">
-                                                {dayjs(item.createdAt).format(
-                                                    'YYYY.MM.DD HH:mm'
-                                                )}
-                                            </small>
-                                        </div>
-                                    }
-                                    description={
-                                        <p className="NotificationContent__new-description">
-                                            {item.message}
-                                        </p>
-                                    }
-                                />
-                                {item.url && (
-                                    <ArrowIcon className="NotificationContent__new-arrow-icon" />
-                                )}
-                            </List.Item>
-                        </Spin>
+                        <NotificationContentItem
+                            item={item}
+                            activeSpinLoadingItems={activeSpinLoadingItems}
+                            handleNavigateNotification={
+                                handleNavigateNotification
+                            }
+                            handleMarkAsRead={handleMarkAsRead}
+                        />
                     )}
                 />
                 <div className="NotificationContent__dropdown-divider">
@@ -244,53 +203,14 @@ export const NotificationContainer: React.FC<NotificationContainerProps> = (prop
                             dayjs(b.createdAt).diff(dayjs(a.createdAt))
                         )}
                     renderItem={(item) => (
-                        <Spin
-                            spinning={activeSpinLoadingItems.includes(item.id)}
-                        >
-                            <List.Item
-                                onClick={() => {
-                                    handleNavigateNotification(item.url)
-                                    if (!item.isRead) {
-                                        handleMarkAsRead(
-                                            item.id,
-                                            item.isRead
-                                        )
-                                    }
-                                    // handleMarkAsRead(
-                                    //     item.id,
-                                    //     item.isRead
-                                    // )
-                                }}
-                                className={`NotificationContent__new ${
-                                    item.isRead
-                                        ? ''
-                                        : 'NotificationContent__new_active'
-                                }`}
-                            >
-                                <List.Item.Meta
-                                    title={
-                                        <div className="NotificationContent__new-header">
-                                            <p className="NotificationContent__new-title">
-                                                {item.title}
-                                            </p>
-                                            <small className="NotificationContent__new-time">
-                                                {dayjs(item.createdAt).format(
-                                                    'YYYY.MM.DD HH:mm'
-                                                )}
-                                            </small>
-                                        </div>
-                                    }
-                                    description={
-                                        <p className="NotificationContent__new-description">
-                                            {item.message}
-                                        </p>
-                                    }
-                                />
-                                {item.url && (
-                                    <ArrowIcon className="NotificationContent__new-arrow-icon" />
-                                )}
-                            </List.Item>
-                        </Spin>
+                        <NotificationContentItem
+                            item={item}
+                            activeSpinLoadingItems={activeSpinLoadingItems}
+                            handleNavigateNotification={
+                                handleNavigateNotification
+                            }
+                            handleMarkAsRead={handleMarkAsRead}
+                        />
                     )}
                 />
             </div>

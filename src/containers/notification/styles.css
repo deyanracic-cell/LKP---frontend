@@ -35,6 +35,11 @@
     padding: 0;
     height: 100%;
 }
+.NotificationContent__divider-btn:hover{
+    color: var(--COLOR_TEXT_FIRST) !important;
+    text-decoration-color: var(--COLOR_TEXT_FIRST);
+    transition: all .3s ease;
+}
 .NotificationContent__new-header{
     display: flex;
     column-gap: 10px;
