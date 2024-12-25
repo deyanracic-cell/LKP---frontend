@@ -1,26 +1,56 @@
 import React from 'react'
 import { Dropdown } from 'antd'
 import { ReactComponent as NotificationIcon } from 'icons/notification-icon.svg'
+import InfinityScroll from 'react-infinite-scroll-component'
 import './styles.css'
+import { Divider, Skeleton } from 'antd/lib'
 
 interface NotificationComponentProps {
     menuFold: boolean
     content: any
     editCollapsed: () => void
-    getNotification: () => void
+    count: number
+    notificationListLength: number
+    loadMoreNotifications: () => void
+    isLoadingNotification: boolean
+    setIsDropdownOpen: (isOpen: boolean) => void
 }
 export const NotificationComponent: React.FC<NotificationComponentProps> = (props) => {
     return (
         <div className="Notification">
             <Dropdown
-                overlay={props.content}
+                overlay={
+                    <InfinityScroll
+                        scrollThreshold={0.4}
+                        className="Notification__overlay"
+                        dataLength={props.notificationListLength}
+                        next={props.loadMoreNotifications}
+                        hasMore={true}
+                        height={248}
+                        loader={
+                            <Skeleton
+                                loading={props.isLoadingNotification}
+                                className="NotificationContent__skeleton"
+                                title={{ width: '50%' }}
+                                paragraph={{ rows: 1, width: '100%' }}
+                                active
+                            />
+                        }
+                        endMessage={
+                            <Divider
+                                plain
+                                className="NotificationContent__endMessage"
+                            >
+                                Все уведомления получены
+                            </Divider>
+                        }
+                    >
+                        {props.content}
+                    </InfinityScroll>
+                }
                 trigger={['click']}
-                onOpenChange={(open) => {
-                    if (open) {
-                        props.getNotification()
-                    }
-                }}
-                overlayClassName="Notification__overlay"
+                onOpenChange={(open) => props.setIsDropdownOpen(open)}
+                // overlayClassName="Notification__overlay"
             >
                 <button
                     className="Notifications__btn"
@@ -32,11 +62,13 @@ export const NotificationComponent: React.FC<NotificationComponentProps> = (prop
                 >
                     <div className="Notification__container">
                         <NotificationIcon className="Notification__icon" />
-                        <div className="Notification__count">
-                            <span className="Notification__count-text">
-                                2
-                            </span>
-                        </div>
+                        {props.count > 0 && (
+                            <div className="Notification__count">
+                                <span className="Notification__count-text">
+                                    {props.count}
+                                </span>
+                            </div>
+                        )}
                     </div>
                     <p
                         className={`Notification__btn-text ${

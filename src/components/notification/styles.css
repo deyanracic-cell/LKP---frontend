@@ -65,8 +65,8 @@
 }
 .Notification__overlay{
     width: 256px;
-    height: 248px;
-    overflow-y: auto;
+    /* height: 248px; */
+    /* overflow: auto; */
     background-color: #fff;
     padding: 6px;
     box-sizing: border-box;

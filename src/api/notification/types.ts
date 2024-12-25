@@ -10,6 +10,7 @@ export interface INotification {
 }
 export interface INotificationResponse extends ICommonResponse {
     data: INotification[]
+    countUnread: number
 }
 
 export interface INotificationReadRequest {
@@ -20,5 +21,6 @@ export interface INotificationReadRequest {
 export interface INotificationGetRequest {
     is_read: boolean | null
     page_num: number
+    page_size: number
 }
 

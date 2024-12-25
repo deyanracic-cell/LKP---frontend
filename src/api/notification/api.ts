@@ -9,7 +9,7 @@ export const notificationApi = apiSlice.injectEndpoints({
             INotificationGetRequest
         >({
             query: (params) =>
-                `/notifications?page_num=${Number(params.page_num)}?page_size=20?is_read=${params.is_read}`,
+                `/notifications?page_num=${params.page_num}&page_size=${params.page_size}`,
         }),
         postReadsNotifications: builder.mutation<ICommonResponse, void>({
             query: () => {
