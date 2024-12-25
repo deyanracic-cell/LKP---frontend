@@ -7,7 +7,7 @@ import {
     unauthorizedServicesIroute,
 } from 'base/router'
 import { authorizedZone, unauthorizedZoneIroute } from './main/routers'
-import NotFound from 'components/common/notFound'
+import NotFound from 'components/common/notFound/notFound'
 
 export const Router: React.FC<IRouterProps> = (props: IRouterProps) => {
     const authServices = authorizedServicesIroute(props.roles)
