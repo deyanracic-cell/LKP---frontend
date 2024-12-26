@@ -2,11 +2,11 @@ import { IOutsourcingSheetWorkRaitingReportRow, IOutsourcingWorkRaitingData, Out
 import dayjs from 'dayjs'
 import { useMemo } from 'react'
 
-const generateColumns = (
-    dateFrom: string,
-    dateTo: string,
-    rows: any[]
-) => {
+const generateColumns = ({
+    dateFrom,
+    dateTo,
+    rows
+}: IOutsourcingWorkRaitingData) => {
     const start = dayjs(dateFrom)
     const end = dayjs(dateTo)
     const uniqueColumns: {
@@ -67,13 +67,14 @@ const generateColumns = (
     ))
 }
 
-export const WorkRatingCompletedTemplate: React.FC<
-   any 
-> = (props) => {
+export const WorkRatingCompletedTemplate: React.FC<IOutsourcingWorkRaitingData> = (
+    props
+) => {
     const columns = useMemo(
-        () => generateColumns(props.dateFrom, props.dateTo, props.rows),
+        () => generateColumns({dateFrom: props.dateFrom, dateTo:props.dateTo, rows:props.rows}),
         [props.dateFrom, props.dateTo, props.rows]
     )
+    console.log('WorkRatingCompletedTemplate props', props)
     return (
         <div className="print-tamplate ">
             <h2>Оценка качества работ</h2>
@@ -87,13 +88,13 @@ export const WorkRatingCompletedTemplate: React.FC<
                 </span>
             </div>
 
-            <div>
+            {/* <div>
                 <span>
                     <span className="print-title">Контрагент:</span>
                     &nbsp;
                     {props.supplier}
                 </span>
-            </div>
+            </div> */}
 
             <p style={{ marginBottom: '25px' }} />
             <table className="pagebreak">
