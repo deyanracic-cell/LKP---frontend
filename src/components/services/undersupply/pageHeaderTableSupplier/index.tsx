@@ -45,72 +45,91 @@ export const PageHeaderTableSupplierForm: React.FC<
   let authServices = authorizedServices(props.user.roles);
 
   return (
-    <PageHeader
-      className="supplier-page-header"
-      backIcon={false}
-      title="НЕДОПОСТАВКИ"
-      subTitle={
-        <Space size={"small"} key="supplier-header-subtitle">
-          <Tooltip title="Фильтры" key="filter">
-            <Button
-              className="button-filter"
-              icon={<FilterIcon />}
-              ghost={true}
-              shape="circle"
-              onClick={() => {
-                props.setParametersVisible(true);
-              }}
-            />
-          </Tooltip>
-          <Tooltip title="Excel" key="excel">
-            <Dropdown menu={{ items, onClick }} trigger={["click"]}>
-              <Button
-                className="button-excel"
-                icon={<ExcelIcon />}
-                ghost={true}
-                shape="circle"
-              ></Button>
-            </Dropdown>
-          </Tooltip>
-          <Tooltip title="Обновить" key="refresh">
-            <Button
-              className="button-refresh"
-              icon={<RefreshIcon />}
-              ghost={true}
-              shape="circle"
-              onClick={() => {
-                props.refreshTableContent();
-              }}
-            />
-          </Tooltip>
-          {props.instruction ? (
-            <Tooltip title="Инструкция" key="manual">
-              <a
-                key="instruction"
-                download
-                target="_blank"
-                rel="noreferrer"
-                href={props.instruction}
-              >
-                <Button icon={<ManualIcon />} ghost={true} shape="circle" />
-              </a>
-            </Tooltip>
-          ) : null}
-        </Space>
-      }
-      extra={
-        authServices.has(Services.penaltyregistry)
-          ? [
-              <NavLink
-                key="penalty-info-href"
-                className="undersupply-penalty-info-href"
-                to={authServices.get(Services.penaltyregistry).path}
-              >
-                {authServices.get(Services.penaltyregistry).title}
-              </NavLink>,
-            ]
-          : []
-      }
-    />
-  );
+      <PageHeader
+          className="supplier-page-header"
+          backIcon={false}
+          title="НЕДОПОСТАВКИ"
+          subTitle={
+              <Space size={'small'} key="supplier-header-subtitle">
+                  <Tooltip title="Фильтры" key="filter">
+                      <Button
+                          className="button-filter"
+                          icon={<FilterIcon />}
+                          ghost={true}
+                          shape="circle"
+                          onClick={() => {
+                              props.setParametersVisible(true)
+                          }}
+                      />
+                  </Tooltip>
+                  <Tooltip title="Excel" key="excel">
+                      <Dropdown menu={{ items, onClick }} trigger={['click']}>
+                          <Button
+                              className="button-excel"
+                              icon={<ExcelIcon />}
+                              ghost={true}
+                              shape="circle"
+                          ></Button>
+                      </Dropdown>
+                  </Tooltip>
+                  <Tooltip title="Обновить" key="refresh">
+                      <Button
+                          className="button-refresh"
+                          icon={<RefreshIcon />}
+                          ghost={true}
+                          shape="circle"
+                          onClick={() => {
+                              props.refreshTableContent()
+                          }}
+                      />
+                  </Tooltip>
+                  {props.instruction ? (
+                      <Tooltip title="Инструкция" key="manual">
+                          <a
+                              key="instruction"
+                              download
+                              target="_blank"
+                              rel="noreferrer"
+                              href={props.instruction}
+                          >
+                              <Button
+                                  icon={<ManualIcon />}
+                                  ghost={true}
+                                  shape="circle"
+                              />
+                          </a>
+                      </Tooltip>
+                  ) : null}
+              </Space>
+          }
+          extra={
+              authServices.has(Services.penaltyregistry) ? (
+                  [
+                      <NavLink
+                          key="penalty-info-href"
+                          className="undersupply-penalty-info-href"
+                          to={authServices.get(Services.penaltyregistry).path}
+                      >
+                          {authServices.get(Services.penaltyregistry).title}
+                      </NavLink>,
+                      <NavLink
+                          key="undersupply-report-href"
+                          className="undersupply-penalty-info-href"
+                          to={authServices.get(Services.undersupplyReport).path}
+                      >
+                          Уровень сервиса
+                      </NavLink>,
+                  ]
+              ) : (
+                  <NavLink
+                      key="undersupply-report-href"
+                      className="undersupply-penalty-info-href"
+                      to={authServices.get(Services.undersupplyReport).path}
+                  >
+                      Уровень сервиса
+                  </NavLink>
+              )
+          }
+      />
+  )
 };

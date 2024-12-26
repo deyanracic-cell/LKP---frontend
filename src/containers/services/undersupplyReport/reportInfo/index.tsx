@@ -131,38 +131,38 @@ export const UndersupplyReportContainer: React.FC = () => {
   }, []);
 
   return (
-    <div className="div-common" style={{ height: "100%" }}>
-      <PageHeaderReportSupplierForm
-        refreshTableContent={refreshTableContent}
-        datePickerOnChangeHandler={datePickerOnChangeHandler}
-        setParametersVisible={setParametersVisible}
-        startDate={newStartDate}
-        endDate={newEndDate}
-        instruction={instruction}
-      />
-      <ParamsUndersupplyReportForm
-        form={form}
-        parametersVisible={parametersVisible}
-        setParametersVisible={setParametersVisible}
-        refreshTableContent={refreshTableContent}
-        datePickerOnChangeHandler={datePickerOnChangeHandler}
-        // startDate={newStartDate}
-        // endDate={newEndDate}
-        setDefaultParameters={setDefaultParameters}
-        stateCommon={stateCommon}
-        formatsParamsValue={formatsParamsValue}
-        setFormatsParamsValue={setFormatsParamsValue}
-        citiesParamsValue={citiesParamsValue}
-        setCitiesParamsValue={setCitiesParamsValue}
-      />
-      {currentSupplier.value && (
-        <UndersupplyInfoForm
-          data={undersupplyInfo ? undersupplyInfo : []}
-          gridRef={gridRef}
-          onFirstDataRendered={onFirstDataRendered}
-          loading={loading}
-        />
-      )}
-    </div>
-  );
+      <div className="div-common" style={{ height: '100%' }}>
+          <PageHeaderReportSupplierForm
+              refreshTableContent={refreshTableContent}
+              datePickerOnChangeHandler={datePickerOnChangeHandler}
+              setParametersVisible={setParametersVisible}
+              startDate={newStartDate}
+              endDate={newEndDate}
+              instruction={instruction}
+          />
+          <ParamsUndersupplyReportForm
+              form={form}
+              parametersVisible={parametersVisible}
+              setParametersVisible={setParametersVisible}
+              refreshTableContent={refreshTableContent}
+              datePickerOnChangeHandler={datePickerOnChangeHandler}
+              // startDate={newStartDate}
+              // endDate={newEndDate}
+              setDefaultParameters={setDefaultParameters}
+              stateCommon={stateCommon}
+              formatsParamsValue={formatsParamsValue}
+              setFormatsParamsValue={setFormatsParamsValue}
+              citiesParamsValue={citiesParamsValue}
+              setCitiesParamsValue={setCitiesParamsValue}
+          />
+          {currentSupplier.value && (
+              <UndersupplyInfoForm
+                  data={undersupplyInfo ? undersupplyInfo : []}
+                  gridRef={gridRef}
+                  onFirstDataRendered={onFirstDataRendered}
+                  loading={loading}
+              />
+          )}
+      </div>
+  )
 };
