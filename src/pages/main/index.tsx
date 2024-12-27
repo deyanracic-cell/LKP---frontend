@@ -55,29 +55,27 @@ const MainPage=()=> {
 
     return (
         <main
-            className={`MainPage ${
-                userCurrentSupplier ? '' : 'MainPage_vh'
-            }`}
+            className={`MainPage ${userCurrentSupplier ? '' : 'MainPage_vh'}`}
         >
-            {userCurrentSupplier ? (
-                <div className="MainPage__container">
-                    <MainGreetingContainer />
-                    <div className="MainPage__grid">
-                        <BannersContainer />
-                        <div className="MainPage__flex">
-                            <ServicesListContainer />
-                            <MainMessagesContainer />
+            <div className="MainPage__container">
+                {userCurrentSupplier ? (
+                    <>
+                        <MainGreetingContainer />
+                        <div className="MainPage__grid">
+                            <BannersContainer />
+                            <div className="MainPage__flex">
+                                <ServicesListContainer />
+                                <MainMessagesContainer />
+                            </div>
+                            <LegitimacyContainer />
+                            <ReportsListContainer />
+                            {/* ЮРИДИЧЕСКАЯ ЛЕГИТИМНОСТЬ */}
                         </div>
-                        <LegitimacyContainer />
-                        <ReportsListContainer />
-                        {/* ЮРИДИЧЕСКАЯ ЛЕГИТИМНОСТЬ */}
-                    </div>
-                </div>
-            ) : (
-                <div className="MainPage__container">
+                    </>
+                ) : (
                     <BannersContainer />
-                </div>
-            )}
+                )}
+            </div>
         </main>
     )
 }
