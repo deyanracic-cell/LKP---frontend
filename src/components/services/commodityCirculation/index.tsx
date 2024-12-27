@@ -236,7 +236,7 @@ export const CommodityCirculationComponent: React.FC = () => {
                         shape={CustomBarShapre}
                         onClick={handleBarClick}
                         isAnimationActive
-                        onMouseMove={(e) => {
+                        onMouseMove={(e: any) => {
                             if (e && e.payload) {
                                 setHoveredBarId(e.payload.id)
                             }
