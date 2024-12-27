@@ -130,7 +130,7 @@ export const HeaderLogin: React.FC<ILoginProps> = (props) => {
                           )}
                       </div>
                   </div>
-                  {props.user?.login && props.user?.uuid ? (
+                  {props.user?.login ? (
                     <NotificationContainer menuFold={props.menuFold} editCollapsed={props.editCollapsed}/>
                   ) : (
                       <></>
