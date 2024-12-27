@@ -2,5 +2,7 @@
 
 .UndersupplyPage {
     height: var(--LAYOUT_HEIGHT);
+    max-height: var(--LAYOUT_HEIGHT);
     padding: var(--CONTENT_MAIN_PAGGINGS);
+    overflow: auto;
 }
