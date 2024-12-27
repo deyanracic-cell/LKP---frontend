@@ -6,7 +6,7 @@ import { IRootState } from 'redux/reducers/state'
 
 export const BannersContainer: React.FC = () => {
     const userCurrentSupplier = useSelector(
-        (state: IRootState) => state.user.currentSupplier.value
+        (state: IRootState) => state.user.currentSupplier?.value
     )    
     const { data: response } = commonApi.endpoints.getBanners.useQuery()
 
