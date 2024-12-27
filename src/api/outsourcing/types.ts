@@ -502,6 +502,7 @@ export interface IOutsourcingWorkRaitingData {
     dateFrom: Date
     dateTo: Date
     rows: IOutsourcingSheetWorkRaitingReportRow[]
+    supplier?: string
 }
 
 export interface IOutsourcingSheetCompletedResponse extends ICommonResponse {

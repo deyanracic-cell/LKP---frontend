@@ -74,9 +74,8 @@ export const WorkRatingCompletedTemplate: React.FC<IOutsourcingWorkRaitingData> 
         () => generateColumns({dateFrom: props.dateFrom, dateTo:props.dateTo, rows:props.rows}),
         [props.dateFrom, props.dateTo, props.rows]
     )
-    console.log('WorkRatingCompletedTemplate props', props)
     return (
-        <div className="print-tamplate ">
+        <div className="print-tamplate">
             <h2>Оценка качества работ</h2>
             <div>
                 <span>
@@ -88,18 +87,19 @@ export const WorkRatingCompletedTemplate: React.FC<IOutsourcingWorkRaitingData> 
                 </span>
             </div>
 
-            {/* <div>
+            <div>
                 <span>
                     <span className="print-title">Контрагент:</span>
                     &nbsp;
                     {props.supplier}
                 </span>
-            </div> */}
+            </div>
 
             <p style={{ marginBottom: '25px' }} />
             <table className="pagebreak">
                 <thead>
                     <tr>
+                        <th>№</th>
                         <th>Сотрудник</th>
                         <th>Вид работы</th>
                         {columns}
@@ -110,7 +110,7 @@ export const WorkRatingCompletedTemplate: React.FC<IOutsourcingWorkRaitingData> 
                 </thead>
                 <tbody>
                     {props.rows?.map(
-                        (r: IOutsourcingSheetWorkRaitingReportRow) => {
+                        (r: IOutsourcingSheetWorkRaitingReportRow, index) => {
                             const allRatings = r.days.map(
                                 (day: OutsourcingSheetWorkRaitingReportDay) => {
                                     return day.rating
@@ -127,6 +127,7 @@ export const WorkRatingCompletedTemplate: React.FC<IOutsourcingWorkRaitingData> 
                                     : ''
                             return (
                                 <tr key={r.employeeID}>
+                                    <td style={{textAlign: "center"}}>{index + 1}</td>
                                     <td>{r.employeeName}</td>
                                     <td>{r.typeWorkName}</td>
 
