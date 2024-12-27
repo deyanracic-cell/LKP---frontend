@@ -4,3 +4,15 @@
 .site-layout-content {
     /* background: var(--LAYOUT_COLOR); */
 }
+#root .ant-spin-dot-holder{
+    color: var(--COLOR-ACTIVE_ITEMS);
+}
+#root .ant-spin-text{
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 110%;
+    padding-top: 10px;
+}

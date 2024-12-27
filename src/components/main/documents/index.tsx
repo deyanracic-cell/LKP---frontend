@@ -2,7 +2,7 @@ import React from 'react'
 import { Spin } from 'antd'
 import { PageHeader } from '@ant-design/pro-layout'
 import { commonApi } from 'api/common/api'
-import NotFound from 'components/common/notFound'
+import NotFound from 'components/common/notFound/notFound'
 import './styles.css'
 interface IProps {
     code: string
