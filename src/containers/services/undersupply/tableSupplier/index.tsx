@@ -442,7 +442,7 @@ export const TableSupplierContainer: React.FC = () => {
             <Spin size="large" spinning={loading} delay={300}>
                 <div
                     className="div-table"
-                    style={{ height: 'var(--LAYOUT_HEIGHT)' }}
+                    // style={{ height: 'var(--LAYOUT_HEIGHT)' }}
                 >
                     <PageHeaderTableSupplierContainer
                         setParametersVisible={setParametersVisible}

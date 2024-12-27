@@ -1,8 +1,4 @@
 .undersupply-table {
-    /* padding-left: 5px; */
-    padding: var(--PADDING_MAIN);
-    padding-top: 0 !important;
-    /* margin: var(--MARGIN_MAIN); */
     width: auto;
 }
 .undersupply-table .min-width{

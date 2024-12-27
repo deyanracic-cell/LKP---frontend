@@ -19,10 +19,14 @@ import { DownloadOutlined, UploadOutlined } from "@ant-design/icons";
 import type { MenuProps } from "antd";
 import { TitlePage } from "components/ui/titlePage/titlePage";
 import { ButtonIcon } from "components/ui/buttonIcon/buttonIcon";
+import { NavLinkBtn } from "components/ui/navLinkBtn/navLinkBtn";
 
 export const PageHeaderTableSupplierForm: React.FC<
   PageHeaderTableSupplierFormPropsType
 > = (props) => {
+    console.log(props)
+        console.log(authorizedServices)
+
   const onClick: MenuProps["onClick"] = (e: any) => {
     props.handleClickExcel(e);
   };
@@ -54,132 +58,95 @@ export const PageHeaderTableSupplierForm: React.FC<
 
   return (
       <PageHeader
-          className="supplier-page-header"
+          className="supplier-page-header PageHeaderTableSupplierForm"
           backIcon={false}
           title={<TitlePage title="Недопоставки" />}
-          subTitle={
-              <Space size={'small'} key="supplier-header-subtitle">
-                  {/* <Tooltip title="Фильтры" key="filter">
-                      <Button
+          extra={
+              <div
+                  key="supplier-header-subtitle"
+                  className="PageHeaderTableSupplierForm__container"
+              >
+                  <div className="PageHeaderTableSupplierForm__btns">
+                      <ButtonIcon
+                          title="Фильтры"
+                          key="filter"
                           className="button-filter"
                           icon={<FilterIcon />}
-                          ghost={true}
-                          shape="circle"
                           onClick={() => {
                               props.setParametersVisible(true)
                           }}
                       />
-                  </Tooltip> */}
-                  <ButtonIcon
-                      title="Фильтры"
-                      key="filter"
-                      className="button-filter"
-                      icon={<FilterIcon />}
-                      onClick={() => {
-                          props.setParametersVisible(true)
-                      }}
-                  />
-                  {/* <Tooltip title="Excel" key="excel">
                       <Dropdown menu={{ items, onClick }} trigger={['click']}>
-                          <Button
+                          <ButtonIcon
+                              title="Excel"
+                              key="excel"
                               className="button-excel"
                               icon={<ExcelIcon />}
-                              ghost={true}
-                              shape="circle"
-                          ></Button>
+                          />
                       </Dropdown>
-                  </Tooltip> */}
-                  <Dropdown menu={{ items, onClick }} trigger={['click']}>
                       <ButtonIcon
-                          title="Excel"
-                          key="excel"
-                          className="button-excel"
-                          icon={<ExcelIcon />}
-                      />
-                  </Dropdown>
-
-                  {/* <Tooltip title="Обновить" key="refresh">
-                      <Button
+                          title="Обновить"
+                          key="refresh"
                           className="button-refresh"
                           icon={<RefreshIcon />}
-                          ghost={true}
-                          shape="circle"
                           onClick={() => {
                               props.refreshTableContent()
                           }}
                       />
-                  </Tooltip> */}
-                  <ButtonIcon
-                      title="Обновить"
-                      key="refresh"
-                      className="button-refresh"
-                      icon={<RefreshIcon />}
-                      onClick={() => {
-                          props.refreshTableContent()
-                      }}
-                  />
-                  {props.instruction ? (
-                      // <Tooltip title="Инструкция" key="manual">
-                      //     <a
-                      //         key="instruction"
-                      //         download
-                      //         target="_blank"
-                      //         rel="noreferrer"
-                      //         href={props.instruction}
-                      //     >
-                      //         <Button
-                      //             icon={<ManualIcon />}
-                      //             ghost={true}
-                      //             shape="circle"
-                      //         />
-                      //     </a>
-                      // </Tooltip>
-                      <a
-                          key="instruction"
-                          download
-                          target="_blank"
-                          rel="noreferrer"
-                          href={props.instruction}
-                      >
-                          <ButtonIcon
-                              title="Инструкция"
-                              key="manual"
-                              icon={<ManualIcon />}
-                              onClick={() => {
-                                  props.refreshTableContent()
-                              }}
-                          />
-                      </a>
-                  ) : null}
-              </Space>
-          }
-          extra={
-              authServices.has(Services.penaltyregistry) ? (
-                  [
-                      <NavLink
-                          key="penalty-info-href"
-                          className="undersupply-penalty-info-href"
-                          to={authServices.get(Services.penaltyregistry).path}
-                      >
-                          {authServices.get(Services.penaltyregistry).title}
-                      </NavLink>,
-                      <NavLink
-                          key="undersupply-report-href"
-                          className="undersupply-penalty-info-href"
-                          to={authServices.get(Services.undersupplyReport).path}
-                      >
-                          Уровень сервиса
-                      </NavLink>,
-                  ]
-              ) : (
-                  <NavLink
-                      key="undersupply-report-href"
-                      className="undersupply-penalty-info-href"
-                      to={authServices.get(Services.undersupplyReport).path}
-                  >
-                      Уровень сервиса
-                  </NavLink>
-              )
+                      {props.instruction ? (
+                          <a
+                              key="instruction"
+                              download
+                              target="_blank"
+                              rel="noreferrer"
+                              href={props.instruction}
+                          >
+                              <ButtonIcon
+                                  title="Инструкция"
+                                  key="manual"
+                                  icon={<ManualIcon />}
+                                  onClick={() => {
+                                      props.refreshTableContent()
+                                  }}
+                              />
+                          </a>
+                      ) : null}
+                  </div>
+                  <div className="PageHeaderTableSupplierForm__links">
+                      {authServices.has(Services.penaltyregistry)
+                          ? [
+                                <NavLinkBtn
+                                    key="penalty-info-href"
+                                    className="undersupply-penalty-info-href"
+                                    to={
+                                        authServices.get(
+                                            Services.penaltyregistry
+                                        ).path
+                                    }
+                                    text={
+                                        authServices.get(
+                                            Services.penaltyregistry
+                                        ).title
+                                    }
+                                />,
+                                <NavLinkBtn
+                                    key="undersupply-report-href"
+                                    className="undersupply-penalty-info-href"
+                                    to={
+                                        authServices.get(
+                                            Services.undersupplyReport
+                                        ).path
+                                    }
+                                    text={
+                                        authServices.get(
+                                            Services.outsourcingSheetCompletedReport
+                                        ).title
+                                    }
+                                />,
+                            ]
+                          : null}
+                  </div>
+              </div>
           }
       />
   )

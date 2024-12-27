@@ -1,7 +1,7 @@
 @import "const/styles.css";
 
 .MainGreetingsComponent{
-    padding-bottom: 40px;
+    padding-bottom: var(--CONTENT_HEADER_PADDING_BOTTOM);
 }
 .MainGreetingsComponent .ant-spin-container{
     display: flex;

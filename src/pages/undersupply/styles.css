@@ -1,0 +1,6 @@
+@import '/src/const/styles.css';
+
+.UndersupplyPage {
+    height: var(--LAYOUT_HEIGHT);
+    padding: var(--CONTENT_MAIN_PAGGINGS);
+}
