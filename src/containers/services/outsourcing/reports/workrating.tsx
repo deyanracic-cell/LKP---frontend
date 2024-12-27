@@ -26,7 +26,6 @@ const OutsourcingReportWorkRatingContainer: React.FC = () => {
     const stateCommon = useSelector((state: IRootState) => state.common)
     const {
         data: dataEmployees,
-        refetch: refreshTableEmployees,
         isFetching: loadingEmployees,
     } = outsourcingApi.endpoints.getOtsourcingEmployees.useQuery(
         {
@@ -34,6 +33,7 @@ const OutsourcingReportWorkRatingContainer: React.FC = () => {
             stores: '',
         },
     )
+
     const stateOutsourcingPeriod = useSelector(
         (state: IRootState) => state.outsourcing.period
     )
@@ -57,93 +57,93 @@ const OutsourcingReportWorkRatingContainer: React.FC = () => {
     const generateReport = useCallback(async () => {
         form.validateFields().then(async (formValues) => {
             //моковые данные, как будет готов запрос изменить
-            const mockData = {
-                data: {
-                    dateFrom: dayjs('2024-07-01T00:00:00+03:00').toDate(),
-                    dateTo: dayjs('2024-08-31T00:00:00+03:00').toDate(),
-                    rows: [
-                        {
-                            employeeName: 'Яковлева Ольга Анатольевна',
-                            employeeID: '113060d1-76f6-11ef-815a-005056911f21',
-                            typeWorkName: 'Выкладка товара',
-                            typeWorkID: 'd175f6fc-79f5-11ee-8152-005056911f21',
-                            days: [
-                                {
-                                    rating: 4,
-                                    date: '2024-08-01T00:00:00+03:00',
-                                    shopName:
-                                        'Самбери 05(ул.Воронежская, 31, г. Хабаровск)',
-                                },
-                                {
-                                    rating: 4,
-                                    date: '2024-08-01T00:00:00+03:00',
-                                    shopName:
-                                        'Самбери 01(ул.Воронежская, 31, г. Хабаровск)',
-                                },
-                                {
-                                    rating: 3,
-                                    date: '2024-08-01T00:00:00+03:00',
-                                    shopName:
-                                        'Самбери 02(ул.Воронежская, 31, г. Хабаровск)',
-                                },
-                                {
-                                    rating: 5,
-                                    date: '2024-08-04T00:00:00+03:00',
-                                    shopName:
-                                        'Самбери 04(ул. Воронежская, 30, г. Хабаровск)',
-                                },
-                                {
-                                    rating: 4,
-                                    date: '2024-08-07T00:00:00+03:00',
-                                    shopName:
-                                        'Самбери 03(ул. Воронежская, 29, г. Хабаровск)',
-                                },
-                                {
-                                    rating: 2,
-                                    date: '2024-08-10T00:00:00+03:00',
-                                    shopName:
-                                        'Самбери 15(ул. Воронежская, 32, г. Хабаровск)',
-                                },
-                            ],
-                        },
-                        {
-                            employeeName: 'Иванов Ольга Анатольевна',
-                            employeeID: '113060d2-76f6-11ef-815a-005056911f21',
-                            typeWorkName: 'Выкладка груза',
-                            typeWorkID: 'd175f6fc-79f5-11ee-8152-005056911f21',
-                            days: [
-                                {
-                                    rating: 4,
-                                    date: '2024-08-02T00:00:00+03:00',
-                                    shopName:
-                                        'Самбери 05(ул.Воронежская, 31, г. Хабаровск)',
-                                },
-                                {
-                                    rating: 5,
-                                    date: '2024-08-04T00:00:00+03:00',
-                                    shopName:
-                                        'Самбери 04(ул. Воронежская, 30, г. Хабаровск)',
-                                },
-                                {
-                                    rating: 4,
-                                    date: '2024-08-07T00:00:00+03:00',
-                                    shopName:
-                                        'Самбери 03(ул. Воронежская, 29, г. Хабаровск)',
-                                },
-                                {
-                                    rating: 2,
-                                    date: '2024-08-10T00:00:00+03:00',
-                                    shopName:
-                                        'Самбери 15(ул. Воронежская, 32, г. Хабаровск)',
-                                },
-                            ],
-                        },
-                    ],
-                },
-                messages: ['ok'],
-                resultCode: 0,
-            }
-            setReportResult(mockData.data)
+            // const mockData = {
+            //     data: {
+            //         dateFrom: dayjs('2024-11-26T04:53:46.669Z').toDate(),
+            //         dateTo: dayjs('2024-12-26T04:53:46.669Z').toDate(),
+            //         rows: [
+            //             {
+            //                 employeeName: 'Яковлева Ольга Анатольевна',
+            //                 employeeID: '113060d1-76f6-11ef-815a-005056911f21',
+            //                 typeWorkName: 'Выкладка товара',
+            //                 typeWorkID: 'd175f6fc-79f5-11ee-8152-005056911f21',
+            //                 days: [
+            //                     {
+            //                         rating: 4,
+            //                         date: '2024-12-26T04:53:46.669Z',
+            //                         shopName:
+            //                             'Самбери 05(ул.Воронежская, 31, г. Хабаровск)',
+            //                     },
+            //                     {
+            //                         rating: 4,
+            //                         date: '2024-12-25T04:53:46.669Z',
+            //                         shopName:
+            //                             'Самбери 01(ул.Воронежская, 31, г. Хабаровск)',
+            //                     },
+            //                     {
+            //                         rating: 3,
+            //                         date: '2024-12-26T04:53:46.669Z',
+            //                         shopName:
+            //                             'Самбери 02(ул.Воронежская, 31, г. Хабаровск)',
+            //                     },
+            //                     {
+            //                         rating: 5,
+            //                         date: '2024-12-26T04:53:46.669Z',
+            //                         shopName:
+            //                             'Самбери 04(ул. Воронежская, 30, г. Хабаровск)',
+            //                     },
+            //                     {
+            //                         rating: 4,
+            //                         date: '2024-12-25T04:53:46.669Z',
+            //                         shopName:
+            //                             'Самбери 03(ул. Воронежская, 29, г. Хабаровск)',
+            //                     },
+            //                     {
+            //                         rating: 2,
+            //                         date: '2024-12-26T04:53:46.669Z',
+            //                         shopName:
+            //                             'Самбери 15(ул. Воронежская, 32, г. Хабаровск)',
+            //                     },
+            //                 ],
+            //             },
+            //             {
+            //                 employeeName: 'Иванов Ольга Анатольевна',
+            //                 employeeID: '113060d2-76f6-11ef-815a-005056911f21',
+            //                 typeWorkName: 'Выкладка груза',
+            //                 typeWorkID: 'd175f6fc-79f5-11ee-8152-005056911f21',
+            //                 days: [
+            //                     {
+            //                         rating: 4,
+            //                         date: '2024-12-24T04:53:46.669Z',
+            //                         shopName:
+            //                             'Самбери 05(ул.Воронежская, 31, г. Хабаровск)',
+            //                     },
+            //                     {
+            //                         rating: 5,
+            //                         date: '2024-12-22T04:53:46.669Z',
+            //                         shopName:
+            //                             'Самбери 04(ул. Воронежская, 30, г. Хабаровск)',
+            //                     },
+            //                     {
+            //                         rating: 4,
+            //                         date: '2024-12-24T04:53:46.669Z',
+            //                         shopName:
+            //                             'Самбери 03(ул. Воронежская, 29, г. Хабаровск)',
+            //                     },
+            //                     {
+            //                         rating: 2,
+            //                         date: '2024-12-26T04:53:46.669Z',
+            //                         shopName:
+            //                             'Самбери 15(ул. Воронежская, 32, г. Хабаровск)',
+            //                     },
+            //                 ],
+            //             },
+            //         ],
+            //     },
+            //     messages: ['ok'],
+            //     resultCode: 0,
+            // }
+            // setReportResult(mockData.data)
             const requestData: IOutsourcingSheetCompletedRequest = {
                 supplierCode: currentSupplier.id,
                 dateFrom: dayjs(
@@ -167,7 +167,7 @@ const OutsourcingReportWorkRatingContainer: React.FC = () => {
                 const res = await sheetCompletedReportWorkRaitingFetch(
                     requestData
                 ).unwrap()
-                // setReportResult(res.data)
+                setReportResult(res.data)
                 openNotification('success', 'Готово', 'Отчёт сформирован')
             } catch {}
             
@@ -176,7 +176,6 @@ const OutsourcingReportWorkRatingContainer: React.FC = () => {
         sheetCompletedReportWorkRaitingFetch,
         currentSupplier.id,
         form,
-        stateCommon.availableStores.length,
     ])
 
     const printTemplate = useCallback(async (template: JSX.Element) => {
@@ -186,16 +185,21 @@ const OutsourcingReportWorkRatingContainer: React.FC = () => {
     return (
         <>
             {user.currentSupplier.value && (
-                <OutsourcingWorkRatingForm 
+                <OutsourcingWorkRatingForm
                     form={form}
                     workTypes={workTypesResponse}
                     generateReport={generateReport}
-                    loading={loading || loadingWorkTypes}
+                    loading={loading || loadingWorkTypes || loadingEmployees}
                     stateCommon={stateCommon}
                     reportResult={reportResult}
-                    employees={dataEmployees?.data.tableContent ? dataEmployees.data.tableContent : []}
+                    employees={
+                        dataEmployees?.data.tableContent
+                            ? dataEmployees.data.tableContent
+                            : []
+                    }
                     supplier={currentSupplier.value}
-                    printTemplate={printTemplate}/>
+                    printTemplate={printTemplate}
+                />
             )}
         </>
     )

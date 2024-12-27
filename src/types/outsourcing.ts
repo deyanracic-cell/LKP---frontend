@@ -262,7 +262,7 @@ export interface IOutsourcingSheetWorkRaitingProps
 
 export interface IOutsourcingWorkRatingCompletedReportProps
     extends IOutsourcingBaseReportProps {
-    reportResult?: IOutsourcingWorkRaitingData
+    reportResult: IOutsourcingWorkRaitingData
     employees: IOutsourcingEmployeesTableRow[]
 }
 

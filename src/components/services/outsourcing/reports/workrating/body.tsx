@@ -16,6 +16,7 @@ export const OutsourcingWorkRatingReportBody: React.FC<
                             props.printTemplate(
                                 <WorkRatingCompletedTemplate
                                     {...props.reportResult}
+                                    supplier={props.supplier}
                                 />
                             )
                         }}
@@ -24,7 +25,10 @@ export const OutsourcingWorkRatingReportBody: React.FC<
                             <PrintIcon /> Печатать
                         </Space>
                     </Button>
-                    <WorkRatingCompletedTemplate {...props.reportResult} />
+                    <WorkRatingCompletedTemplate
+                        {...props.reportResult}
+                        supplier={props.supplier}
+                    />
                 </>
             ) : (
                 <p>Нет данных</p>
