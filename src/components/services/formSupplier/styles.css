@@ -29,13 +29,15 @@ color: #52c41a;
 
 .form-supplier-page-header__title-subtext{
     margin: 0;
-    color: var(--COLOR_TEXT_FIRST);
+    color: rgba(0, 0, 0, 0.45);
     font-family: var(--BASE_FONT_SECOND);
-    font-size: 20px;
-    font-style: italic;
-    font-weight: 400;
+    font-size: 16px;
+    font-weight: 700;
     line-height: normal;
     margin: 0;
+}
+.form-supplier-page-header__title-subtext_status{
+    color: var(--COLOR-ACTIVE_ITEMS)
 }
 
 .form-supplier-page-header .ant-page-header-heading-title {

@@ -546,10 +546,14 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
           <PageHeader
               className="form-supplier-page-header"
               backIcon={false}
-            title={<>
-                <TitlePage className="font-size-26" title={`Регистрационная анкета поставщика`} />
-              <p className="form-supplier-page-header__title-subtext">{props.statusName}</p>
-            </>}
+              title={
+                <>
+                    <TitlePage className="font-size-26" title={`Регистрационная анкета поставщика`} />
+                    {props.statusName && (
+                        <p className="form-supplier-page-header__title-subtext">Статус: <span className="form-supplier-page-header__title-subtext_status">{props.statusName}</span></p>
+                    )}
+                </>
+            }
           />
 
           <Spin
