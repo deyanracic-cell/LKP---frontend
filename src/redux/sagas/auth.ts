@@ -131,7 +131,12 @@ function* signInWorker(action: AuthActionsType) {
 
             // проверяем состояние пользователя для перенаправления
             const userState: IUser = yield select(selectUserState)
-            if(userState.questionnaireRequired && !userState.questionnaireSent) {
+            if (
+                (userState.questionnaireRequired &&
+                    userState.questionnaireCanEdit) ||
+                (userState.questionnaireRequired &&
+                    userState.questionnaireCanEdit === null)
+            ) {
                 action.payload.navigate('/questionnaire', { replace: true })
             } else {
                 action.payload.navigate('/', { replace: true })
@@ -224,8 +229,10 @@ function* confirmSmsWorker(action: AuthActionsType) {
         // проверяем состояние пользователя для перенаправления
         const userState: IUser = yield select(selectUserState)
         if (
-            userState.questionnaireRequired &&
-            !userState.questionnaireSent
+            (userState.questionnaireRequired &&
+                userState.questionnaireCanEdit) ||
+            (userState.questionnaireRequired &&
+                userState.questionnaireCanEdit === null)
         ) {
             action.payload.navigate('/questionnaire', {
                 replace: true,

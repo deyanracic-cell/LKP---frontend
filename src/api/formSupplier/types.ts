@@ -12,8 +12,9 @@ export interface ICorportalFormStatusData {
   editable: boolean;
 }
 export interface IFormSupplierActiveData {
-  corportalData: ICorportalFormStatusData;
-  formData: ISaveFormPostRequest;
+    corportalData: ICorportalFormStatusData
+    formData: ISaveFormPostRequest
+    statusName: string
 }
 export interface IFormSupplierActiveResponse extends ICommonResponse {
   data: IFormSupplierActiveData;

@@ -19,6 +19,7 @@ export interface FromSupplierComponentProps {
     validateAndsubmitFirstStepRegistration(step: number): void
     submitForm(values: any): Promise<boolean | void>
     disabledForm: boolean
+    statusName: string
 }
 
 

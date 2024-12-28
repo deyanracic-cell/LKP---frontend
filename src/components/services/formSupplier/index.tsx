@@ -27,7 +27,7 @@ import {
   StepsForm,
 } from "@ant-design/pro-components";
 import { DateFormat, FromSupplierComponentProps } from "types";
-import React, { Key, useCallback } from "react";
+import React, { Key, useCallback, useMemo } from "react";
 import { formSupplierApi } from "api/formSupplier/api";
 import { getWaresGroupUniqueData } from "api/common/util";
 import { Button } from "antd/lib";
@@ -38,13 +38,24 @@ import { useSelector } from "react-redux";
 import { IRootState } from "redux/reducers/state";
 import { openNotification } from "modules/common";
 import { registrationApi } from "api/registrartion/api";
+import { TitlePage } from "components/ui/titlePage/titlePage";
 
 const { Text, Link } = Typography;
 
 export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
   props
 ) => {
-  const isQuestionnaireSent = useSelector((state: IRootState) => state.user.questionnaireSent) // если ранее отправлял анкету, блочим поля
+    console.log(props)
+  const questionnaireCanEdit = useSelector(
+      (state: IRootState) => state.user.questionnaireCanEdit
+  ) // если ранее отправлял анкету, блочим поля (null || true разрешено) (false блочим)
+  const blockingFiled = useMemo(() => {
+      if (questionnaireCanEdit === null || questionnaireCanEdit) {
+          return false
+      } else if (!questionnaireCanEdit) {
+          return true
+      }
+  }, [questionnaireCanEdit])
 
   const [modal, contextHolder] = Modal.useModal();
 
@@ -535,9 +546,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
           <PageHeader
               className="form-supplier-page-header"
               backIcon={false}
-              title={`РЕГИСТРАЦИОННАЯ АНКЕТА ПОСТАВЩИКА ${
-                  isQuestionnaireSent ? '(РЕЖИМ ПРОСМОТРА)' : ''
-              }`}
+            title={<>
+                <TitlePage className="font-size-26" title={`Регистрационная анкета поставщика`} />
+              <p className="form-supplier-page-header__title-subtext">{props.statusName}</p>
+            </>}
           />
 
           <Spin
@@ -574,7 +586,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                           .scrollIntoView()
                   }}
                   onFinish={async (values) => {
-                      if (isQuestionnaireSent) {
+                      if (blockingFiled) {
                           openNotification(
                               'info',
                               'Анкета уже отправлена',
@@ -589,7 +601,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                           const buttons = (
                               <Button
                                   disabled={
-                                      props.disabledForm || isQuestionnaireSent
+                                      props.disabledForm || blockingFiled
                                   }
                                   onClick={() =>
                                       props.validateAndsubmitFirstStepRegistration(
@@ -632,7 +644,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                           waresGroups: [{}],
                       }}
                       onFinish={async (values) => {
-                          if (isQuestionnaireSent) {
+                          if (blockingFiled) {
                               return true
                           }
                           const success = await props.submitStepRegistration(
@@ -654,7 +666,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                           ]}
                       >
                           <AutoComplete
-                              disabled={isQuestionnaireSent}
+                              disabled={blockingFiled}
                               placeholder="Организационно-правовая форма, Название"
                               options={infoByName?.options}
                               onSelect={(value, option) => {
@@ -687,7 +699,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                           />
                       </ProFormItem>
                       <ProFormText
-                          disabled={isQuestionnaireSent}
+                          disabled={blockingFiled}
                           label="Сокращенное наименование"
                           placeholder={
                               'Название, организационно-правовая форма'
@@ -696,7 +708,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                           rules={[{ required: requiredUser }]}
                       />
                       <ProFormSelect
-                          disabled={isQuestionnaireSent}
+                          disabled={blockingFiled}
                           label="Вид поставщика"
                           name={'type'}
                           rules={[{ required: requiredUser }]}
@@ -707,19 +719,19 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                           }
                       />
                       <ProFormText
-                          disabled={isQuestionnaireSent}
+                          disabled={blockingFiled}
                           label="Наименование холдинга (если поставщик входит в холдинг)"
                           name={'holdingName'}
                           rules={[{ required: false }]}
                       />
                       <ProFormText
-                          disabled={isQuestionnaireSent}
+                          disabled={blockingFiled}
                           label="Предыдущее название поставщика (в случае смены юридического лица поставщика)"
                           name={'previousName'}
                           rules={[{ required: false }]}
                       />
                       <ProFormText
-                          disabled={isQuestionnaireSent}
+                          disabled={blockingFiled}
                           label="ИНН"
                           colProps={{ md: 18, xl: 12 }}
                           name={'inn'}
@@ -754,7 +766,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                           ]}
                       />
                       <ProFormText
-                          disabled={isQuestionnaireSent}
+                          disabled={blockingFiled}
                           label="КПП"
                           colProps={{ md: 18, xl: 12 }}
                           name={'kpp'}
@@ -785,7 +797,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                           ]}
                       />
                       <ProFormText
-                          disabled={isQuestionnaireSent}
+                          disabled={blockingFiled}
                           label="ОГРН"
                           colProps={{ md: 18, xl: 12 }}
                           name={'ogrn'}
@@ -820,7 +832,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                           ]}
                       />
                       <ProFormText
-                          disabled={isQuestionnaireSent}
+                          disabled={blockingFiled}
                           label="ОКПО"
                           colProps={{ md: 18, xl: 12 }}
                           name={'okpo'}
@@ -856,7 +868,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                           ]}
                       />
                       <ProFormSelect
-                          disabled={isQuestionnaireSent}
+                          disabled={blockingFiled}
                           label="Плательщик НДС"
                           name={'nds'}
                           rules={[{ required: requiredUser }]}
@@ -867,7 +879,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                           {({ nds }) => {
                               return (
                                   <ProFormSelect
-                                      disabled={isQuestionnaireSent}
+                                      disabled={blockingFiled}
                                       label="Система налогообложения"
                                       name={'taxWay'}
                                       colProps={{ md: 12, xl: 8 }}
@@ -882,7 +894,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                           }}
                       </ProFormDependency>
                       <ProFormDatePicker
-                          disabled={isQuestionnaireSent}
+                          disabled={blockingFiled}
                           name="companyCreatedDate"
                           fieldProps={{
                               format: DateFormat.toStringDDDot,
@@ -891,7 +903,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                           rules={[{ required: requiredUser }]}
                       />
                       <ProFormText
-                          disabled={isQuestionnaireSent}
+                          disabled={blockingFiled}
                           label="Юр. адрес (адрес регистрации)"
                           name={'jurAddr'}
                           placeholder={
@@ -900,7 +912,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                           rules={[{ required: requiredUser }]}
                       />
                       <ProFormText
-                          disabled={isQuestionnaireSent}
+                          disabled={blockingFiled}
                           label="Фактическое местонахождение офиса"
                           name={'officeAddr'}
                           placeholder={
@@ -909,7 +921,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                           rules={[{ required: requiredUser }]}
                       />
                       <ProFormText
-                          disabled={isQuestionnaireSent}
+                          disabled={blockingFiled}
                           label="Почтовый адрес"
                           name={'postAddr'}
                           placeholder={
@@ -918,7 +930,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                           rules={[{ required: requiredUser }]}
                       />
                       <ProFormText
-                          disabled={isQuestionnaireSent}
+                          disabled={blockingFiled}
                           label="Сайт компании"
                           name={'site'}
                           //   rules={[{ required: requiredUser }]}
@@ -951,7 +963,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       >
                           <ProFormGroup>
                               <ProFormText
-                                  disabled={isQuestionnaireSent}
+                                  disabled={blockingFiled}
                                   label="Основной расчетный счет"
                                   name={'mainCurrentAccount'}
                                   colProps={{ md: 12, xl: 6 }}
@@ -982,14 +994,14 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                   ]}
                               />
                               <ProFormText
-                                  disabled={isQuestionnaireSent}
+                                  disabled={blockingFiled}
                                   label="В банке"
                                   name={'bank'}
                                   colProps={{ md: 12, xl: 6 }}
                                   rules={[{ required: requiredUser }]}
                               />
                               <ProFormText
-                                  disabled={isQuestionnaireSent}
+                                  disabled={blockingFiled}
                                   label="Корреспондентский счет"
                                   name={'correspondentAccount'}
                                   colProps={{ md: 12, xl: 6 }}
@@ -1020,7 +1032,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                   ]}
                               />
                               <ProFormText
-                                  disabled={isQuestionnaireSent}
+                                  disabled={blockingFiled}
                                   label="БИК"
                                   name={'bik'}
                                   colProps={{ md: 12, xl: 6 }}
@@ -1053,7 +1065,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                           </ProFormGroup>
                           <ProFormGroup>
                               <ProFormText
-                                  disabled={isQuestionnaireSent}
+                                  disabled={blockingFiled}
                                   label="Дополнительный расчетный счет"
                                   colProps={{ md: 12, xl: 8 }}
                                   name="additionalCurrentAccount"
@@ -1112,7 +1124,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                   ]}
                               />
                               <ProFormText
-                                  disabled={isQuestionnaireSent}
+                                  disabled={blockingFiled}
                                   label="В банке"
                                   colProps={{ md: 12, xl: 8 }}
                                   name="additionalBank"
@@ -1156,7 +1168,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                   ]}
                               />
                               <ProFormText
-                                  disabled={isQuestionnaireSent}
+                                  disabled={blockingFiled}
                                   label="Дополнительный БИК"
                                   colProps={{ md: 12, xl: 8 }}
                                   name="additionalBik"
@@ -1229,21 +1241,21 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       >
                           <ProFormGroup>
                               <ProFormText
-                                  disabled={isQuestionnaireSent}
+                                  disabled={blockingFiled}
                                   label="Должность"
                                   colProps={{ md: 10, xl: 6 }}
                                   name={'positionManager'}
                                   rules={[{ required: requiredUser }]}
                               />
                               <ProFormText
-                                  disabled={isQuestionnaireSent}
+                                  disabled={blockingFiled}
                                   label="ФИО (полностью)"
                                   colProps={{ md: 13, xl: 9 }}
                                   name={'fioManager'}
                                   rules={[{ required: requiredUser }]}
                               />
                               <ProFormText
-                                  disabled={isQuestionnaireSent}
+                                  disabled={blockingFiled}
                                   label="Действует на основании"
                                   colProps={{ md: 13, xl: 9 }}
                                   name={'documentManager'}
@@ -1251,7 +1263,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                               />
                           </ProFormGroup>
                           <ProFormText
-                              disabled={isQuestionnaireSent}
+                              disabled={blockingFiled}
                               label="ФИО Главного бухгалтера (полностью)"
                               name={'fioChiefAccountant'}
                               rules={[{ required: requiredUser }]}
@@ -1263,7 +1275,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                           </Text>
                           <ProFormGroup>
                               <ProFormText
-                                  disabled={isQuestionnaireSent}
+                                  disabled={blockingFiled}
                                   label="Должность"
                                   colProps={{ md: 9, xl: 6 }}
                                   dependencies={[
@@ -1314,7 +1326,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                   name={'positionViceManager'}
                               />
                               <ProFormText
-                                  disabled={isQuestionnaireSent}
+                                  disabled={blockingFiled}
                                   label="ФИО (полностью)"
                                   colProps={{ md: 11, xl: 8 }}
                                   dependencies={[
@@ -1365,7 +1377,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                   name={'fioViceManager'}
                               />
                               <ProFormText
-                                  disabled={isQuestionnaireSent}
+                                  disabled={blockingFiled}
                                   label="Действует на основании"
                                   colProps={{ md: 9, xl: 6 }}
                                   dependencies={[
@@ -1415,7 +1427,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                   name={'documentViceManager'}
                               />
                               <ProFormDatePicker
-                                  disabled={isQuestionnaireSent}
+                                  disabled={blockingFiled}
                                   name="dateBeginDover"
                                   colProps={{ md: 7, xl: 4 }}
                                   fieldProps={{
@@ -1489,7 +1501,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                               />
 
                                               <ProFormText
-                                                  disabled={isQuestionnaireSent}
+                                                  disabled={blockingFiled}
                                                   label="Роль"
                                                   colProps={{ md: 3 }}
                                                   name={'post'}
@@ -1515,7 +1527,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                   </Typography.Text>
                                               </ProFormText>
                                               <ProFormText
-                                                  disabled={isQuestionnaireSent}
+                                                  disabled={blockingFiled}
                                                   label="Должность"
                                                   colProps={{ flex: 'auto' }}
                                                   name={'job'}
@@ -1597,7 +1609,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                   ]}
                                               />
                                               <ProFormText
-                                                  disabled={isQuestionnaireSent}
+                                                  disabled={blockingFiled}
                                                   label="ФИО"
                                                   colProps={{ flex: 'auto' }}
                                                   name={'fio'}
@@ -1679,7 +1691,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                   ]}
                                               />
                                               <ProFormText
-                                                  disabled={isQuestionnaireSent}
+                                                  disabled={blockingFiled}
                                                   label="Телефон"
                                                   colProps={{ flex: 'auto' }}
                                                   name={'phone'}
@@ -1804,7 +1816,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                   ]}
                                               />
                                               <ProFormText
-                                                  disabled={isQuestionnaireSent}
+                                                  disabled={blockingFiled}
                                                   label="Эл.адрес"
                                                   colProps={{ flex: 'auto' }}
                                                   name={'email'}
@@ -1906,7 +1918,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                           }}
                       >
                           <ProFormSelect
-                              disabled={isQuestionnaireSent}
+                              disabled={blockingFiled}
                               label="Наличие алкогольной лицензии"
                               name="alcoIs"
                               rules={[{ required: requiredUser }]}
@@ -1919,7 +1931,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                       <>
                                           <ProFormGroup>
                                               <ProFormText
-                                                  disabled={isQuestionnaireSent}
+                                                  disabled={blockingFiled}
                                                   label="Серия"
                                                   name={'alcoLicensingSeries'}
                                                   colProps={{ md: 12, xl: 8 }}
@@ -1933,7 +1945,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                               />
 
                                               <ProFormText
-                                                  disabled={isQuestionnaireSent}
+                                                  disabled={blockingFiled}
                                                   label="Номер"
                                                   name={'alcoLicensingNumber'}
                                                   colProps={{ md: 12, xl: 8 }}
@@ -1949,7 +1961,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
 
                                           <ProFormGroup>
                                               <ProFormText
-                                                  disabled={isQuestionnaireSent}
+                                                  disabled={blockingFiled}
                                                   label="Лицензионный орган"
                                                   name={'alcoLicensingAuth'}
                                                   colProps={{ md: 18, xl: 12 }}
@@ -1961,7 +1973,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                   ]}
                                               />
                                               <ProFormDateRangePicker
-                                                  disabled={isQuestionnaireSent}
+                                                  disabled={blockingFiled}
                                                   fieldProps={{
                                                       format: DateFormat.toStringDDDot,
                                                   }}
@@ -1987,7 +1999,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                               name={'alcoTable'}
                                               min={1}
                                               creatorButtonProps={
-                                                  isQuestionnaireSent
+                                                  blockingFiled
                                                       ? false
                                                       : {
                                                             creatorButtonText:
@@ -1995,7 +2007,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                         }
                                               }
                                               deleteIconProps={
-                                                  isQuestionnaireSent
+                                                  blockingFiled
                                                       ? false
                                                       : {
                                                             tooltipText:
@@ -2003,7 +2015,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                         }
                                               }
                                               copyIconProps={
-                                                  isQuestionnaireSent
+                                                  blockingFiled
                                                       ? false
                                                       : {
                                                             tooltipText:
@@ -2016,7 +2028,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                               <ProFormGroup>
                                                   <ProFormText
                                                       disabled={
-                                                          isQuestionnaireSent
+                                                          blockingFiled
                                                       }
                                                       label={'Адрес'}
                                                       colProps={{
@@ -2036,7 +2048,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                   />
                                                   <ProFormText
                                                       disabled={
-                                                          isQuestionnaireSent
+                                                          blockingFiled
                                                       }
                                                       label={'КПП ОП'}
                                                       colProps={{
@@ -2057,7 +2069,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                   />
                                                   <ProFormText
                                                       disabled={
-                                                          isQuestionnaireSent
+                                                          blockingFiled
                                                       }
                                                       label={'Площадь'}
                                                       colProps={{
@@ -2097,19 +2109,19 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                               name={'waresGroups'}
                               min={1}
                               creatorButtonProps={
-                                  isQuestionnaireSent
+                                  blockingFiled
                                       ? false
                                       : { creatorButtonText: 'Добавить строку' }
                               }
                               deleteIconProps={
-                                  isQuestionnaireSent
+                                  blockingFiled
                                       ? false
                                       : {
                                             tooltipText: 'Удалить строку',
                                         }
                               }
                               copyIconProps={
-                                  isQuestionnaireSent
+                                  blockingFiled
                                       ? false
                                       : {
                                             tooltipText: 'Копировать строку',
@@ -2135,7 +2147,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                               {(f, index) => (
                                   <ProFormGroup size={'small'}>
                                       <ProFormSelect
-                                          disabled={isQuestionnaireSent}
+                                          disabled={blockingFiled}
                                           label="Направление"
                                           colProps={{ flex: 'auto' }}
                                           name={'waresFood'}
@@ -2150,7 +2162,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                       <ProFormDependency name={['waresFood']}>
                                           {(depValues) => (
                                               <ProFormSelect
-                                                  disabled={isQuestionnaireSent}
+                                                  disabled={blockingFiled}
                                                   label="Группа"
                                                   colProps={{ flex: 'auto' }}
                                                   name={'groupType'}
@@ -2184,7 +2196,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                               return (
                                                   <ProFormSelect
                                                       disabled={
-                                                          isQuestionnaireSent
+                                                          blockingFiled
                                                       }
                                                       label="Сегменты"
                                                       colProps={{
@@ -2220,7 +2232,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                           }}
                                       </ProFormDependency>
                                       <ProFormCheckbox
-                                          disabled={isQuestionnaireSent}
+                                          disabled={blockingFiled}
                                           name={['priority']}
                                           colProps={{ flex: 'auto' }}
                                           label="Приоритетный"
@@ -2237,13 +2249,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                       />
 
                                       <ProFormText
-                                          disabled={isQuestionnaireSent}
+                                          disabled={blockingFiled}
                                           label="Торговые марки"
                                           colProps={{ flex: 'auto' }}
                                           name={'brands'}
                                       />
                                       <ProFormSelect
-                                          disabled={isQuestionnaireSent}
+                                          disabled={blockingFiled}
                                           label="Статус в отношении категории или ТМ"
                                           colProps={{ flex: 'auto' }}
                                           name={'status'}
@@ -2276,7 +2288,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                               }
                               return mercury ? (
                                   <ProFormText
-                                      disabled={isQuestionnaireSent}
+                                      disabled={blockingFiled}
                                       label={
                                           <Space>
                                               GUID (хозяйствующего субъекта, а
@@ -2303,7 +2315,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       </ProFormDependency>
 
                       <ProFormSelect
-                          disabled={isQuestionnaireSent}
+                          disabled={blockingFiled}
                           mode={'multiple'}
                           label="Формат торговой сети для поставок (Суперсторы «Самбери, супермаркеты «Самбери /Spar», дискаунтеры «Близкий», минимаркеты «Раз-Два».)"
                           name={'format'}
@@ -2312,7 +2324,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       />
 
                       <ProFormSelect
-                          disabled={isQuestionnaireSent}
+                          disabled={blockingFiled}
                           label="Возможность производства товаров под Собственной торговой маркой (СТМ)"
                           colProps={{ md: 18, xl: 12 }}
                           name={'stm'}
@@ -2321,7 +2333,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       />
 
                       <ProFormSelect
-                          disabled={isQuestionnaireSent}
+                          disabled={blockingFiled}
                           label="Вид коммерческого предложения * (Статус договора)"
                           colProps={{ md: 18, xl: 12 }}
                           name={'commercialOffer'}
@@ -2334,7 +2346,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       />
 
                       <ProFormSelect
-                          disabled={isQuestionnaireSent}
+                          disabled={blockingFiled}
                           label="Возможность электронного обмена документами в системе EDI"
                           name="edi"
                           rules={[{ required: requiredUser }]}
@@ -2342,7 +2354,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       />
 
                       <ProFormSelect
-                          disabled={isQuestionnaireSent}
+                          disabled={blockingFiled}
                           label="Подтверждаю возможность работы с юридически значимыми документами по ЭДО"
                           name="edo"
                           rules={[{ required: requiredUser }]}
@@ -2354,7 +2366,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                               return (
                                   <>
                                       <ProFormSelect
-                                          disabled={isQuestionnaireSent}
+                                          disabled={blockingFiled}
                                           label="Провайдер EDI/ЭДО"
                                           name="providerEdo"
                                           rules={[
@@ -2369,7 +2381,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                           )}
                                       />
                                       <ProFormText
-                                          disabled={isQuestionnaireSent}
+                                          disabled={blockingFiled}
                                           label={'ID в системе ЭДО'}
                                           tooltip={
                                               'ID контрагента можно скопировать из системы Контур.Диадок, СБИС или других провайдеров'
@@ -2393,7 +2405,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       </ProFormDependency>
 
                       <ProFormSelect
-                          disabled={isQuestionnaireSent}
+                          disabled={blockingFiled}
                           label="Наличие возможности печати маркировочных ярлыков с указанием штрих-кодов"
                           name="barcodePossibility"
                           rules={[{ required: requiredUser }]}
@@ -2401,7 +2413,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       />
 
                       <ProFormCheckbox
-                          disabled={isQuestionnaireSent}
+                          disabled={blockingFiled}
                           name="personalAgree"
                           rules={[{ required: requiredUser }]}
                       >
@@ -2426,7 +2438,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                           contactOfProviderTable: [{}],
                       }}
                       onFinish={async (values) => {
-                          if (isQuestionnaireSent) {
+                          if (blockingFiled) {
                               return true
                           }
                           return await props.submitStepRegistration(1, false)
@@ -2454,7 +2466,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       >
                           <ProFormGroup size={'small'}>
                               <ProFormSelect
-                                  disabled={isQuestionnaireSent}
+                                  disabled={blockingFiled}
                                   label={
                                       <Space>
                                           Подтвердить согласие на подписание
@@ -2519,19 +2531,19 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                               name={'schemeTable'}
                               min={2}
                               creatorButtonProps={
-                                  isQuestionnaireSent
+                                  blockingFiled
                                       ? false
                                       : { creatorButtonText: 'Добавить строку' }
                               }
                               deleteIconProps={
-                                  isQuestionnaireSent
+                                  blockingFiled
                                       ? false
                                       : {
                                             tooltipText: 'Удалить строку',
                                         }
                               }
                               copyIconProps={
-                                  isQuestionnaireSent
+                                  blockingFiled
                                       ? false
                                       : {
                                             tooltipText: 'Копировать строку',
@@ -2543,7 +2555,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                   return (
                                       <ProFormGroup size={'small'}>
                                           <ProFormSelect
-                                              disabled={isQuestionnaireSent}
+                                              disabled={blockingFiled}
                                               label="Куда"
                                               colProps={{ flex: 'auto' }}
                                               name="where"
@@ -2591,7 +2603,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                               {({ getFieldValue }) => (
                                                   <ProFormSelect
                                                       disabled={
-                                                          isQuestionnaireSent
+                                                          blockingFiled
                                                       }
                                                       label="Способ отправки грузов"
                                                       colProps={{
@@ -2638,7 +2650,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                               {({ getFieldValue }) => (
                                                   <ProFormSelect
                                                       disabled={
-                                                          isQuestionnaireSent
+                                                          blockingFiled
                                                       }
                                                       label="Условия отправки грузов"
                                                       colProps={{
@@ -2671,7 +2683,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                           </ProForm.Item>
 
                                           <ProFormText
-                                              disabled={isQuestionnaireSent}
+                                              disabled={blockingFiled}
                                               label={
                                                   'Мин. партия отгрузки: в руб./или в транс.ед.'
                                               }
@@ -2682,7 +2694,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                               }
                                           />
                                           <ProFormText
-                                              disabled={isQuestionnaireSent}
+                                              disabled={blockingFiled}
                                               label={
                                                   '% трансп. затрат от суммы отгрузки'
                                               }
@@ -2693,7 +2705,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                               }
                                           />
                                           <ProFormText
-                                              disabled={isQuestionnaireSent}
+                                              disabled={blockingFiled}
                                               label={
                                                   'Срок транспортировки груза, дней'
                                               }
@@ -2749,19 +2761,19 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                               name={'contactOfProviderTable'}
                               min={1}
                               creatorButtonProps={
-                                  isQuestionnaireSent
+                                  blockingFiled
                                       ? false
                                       : { creatorButtonText: 'Добавить строку' }
                               }
                               deleteIconProps={
-                                  isQuestionnaireSent
+                                  blockingFiled
                                       ? false
                                       : {
                                             tooltipText: 'Удалить строку',
                                         }
                               }
                               copyIconProps={
-                                  isQuestionnaireSent
+                                  blockingFiled
                                       ? false
                                       : {
                                             tooltipText: 'Копировать строку',
@@ -2771,14 +2783,14 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                           >
                               <ProFormGroup size={'small'}>
                                   <ProFormText
-                                      disabled={isQuestionnaireSent}
+                                      disabled={blockingFiled}
                                       label={'Производитель'}
                                       colProps={{ flex: 'auto' }}
                                       name={'producer'}
                                       rules={[{ required: requiredUser }]}
                                   />
                                   <ProFormSelect
-                                      disabled={isQuestionnaireSent}
+                                      disabled={blockingFiled}
                                       label="Сегменты"
                                       colProps={{ flex: 'auto' }}
                                       name="segment"
@@ -2797,7 +2809,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                   />
 
                                   <ProFormSelect
-                                      disabled={isQuestionnaireSent}
+                                      disabled={blockingFiled}
                                       label="Города"
                                       colProps={{ flex: 'auto' }}
                                       name="city"
@@ -2815,14 +2827,14 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                       }
                                   />
                                   <ProFormText
-                                      disabled={isQuestionnaireSent}
+                                      disabled={blockingFiled}
                                       label={'ФИО, должность'}
                                       colProps={{ flex: 'auto' }}
                                       name={'fio'}
                                       rules={[{ required: requiredUser }]}
                                   />
                                   <ProFormText
-                                      disabled={isQuestionnaireSent}
+                                      disabled={blockingFiled}
                                       label="Эл.адрес"
                                       colProps={{ flex: 'auto' }}
                                       name={'email'}
@@ -2834,7 +2846,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                       ]}
                                   />
                                   <ProFormText
-                                      disabled={isQuestionnaireSent}
+                                      disabled={blockingFiled}
                                       name="phone"
                                       label={'Телефон'}
                                       colProps={{ flex: 'auto' }}
@@ -2872,7 +2884,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                       ]}
                                   />
                                   <ProFormTimePicker.RangePicker
-                                      disabled={isQuestionnaireSent}
+                                      disabled={blockingFiled}
                                       name="timeRange"
                                       colProps={{ flex: 'auto' }}
                                       label="Время работы"
@@ -2897,7 +2909,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                           >
                               {({ getFieldValue }) => (
                                   <ProFormSelect
-                                      disabled={isQuestionnaireSent}
+                                      disabled={blockingFiled}
                                       label="Бесплатная доставка поставщика до"
                                       colProps={{ md: 12, xl: 8 }}
                                       name="freeDelivery"
@@ -2924,7 +2936,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                       )?.needCity
                                   return needCity ? (
                                       <ProFormSelect
-                                          disabled={isQuestionnaireSent}
+                                          disabled={blockingFiled}
                                           label="Указать в каком городе"
                                           colProps={{ flex: 'auto' }}
                                           name="deliveryCity"
@@ -2958,7 +2970,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                           >
                               {({ getFieldValue }) => (
                                   <ProFormSelect
-                                      disabled={isQuestionnaireSent}
+                                      disabled={blockingFiled}
                                       label="Осуществляется ли поставщиком доставка товара на поддонах? "
                                       name="pallet"
                                       colProps={{ md: 12, xl: 8 }}
@@ -2990,7 +3002,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                       >
                                           {({ getFieldValue }) => (
                                               <ProFormSelect
-                                                  disabled={isQuestionnaireSent}
+                                                  disabled={blockingFiled}
                                                   label="Являются ли поддоны возвратной тарой"
                                                   name="palletsReturn"
                                                   colProps={{ md: 12, xl: 8 }}
@@ -3026,7 +3038,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                           >
                               {({ getFieldValue }) => (
                                   <ProFormSelect
-                                      disabled={isQuestionnaireSent}
+                                      disabled={blockingFiled}
                                       label="Рекомендуемый температурный режим для грузов"
                                       colProps={{ md: 12, xl: 8 }}
                                       name="temperature"
@@ -3051,7 +3063,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                       )?.needDetail
                                   return needDetail ? (
                                       <ProFormText
-                                          disabled={isQuestionnaireSent}
+                                          disabled={blockingFiled}
                                           rules={[{ required: requiredUser }]}
                                           colProps={{ flex: 'auto' }}
                                           label={
@@ -3074,7 +3086,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       scrollToFirstError={true}
                       grid={true}
                       onFinish={async (values) => {
-                          if (isQuestionnaireSent) {
+                          if (blockingFiled) {
                               return true
                           }
                           return await props.submitStepRegistration(2, false)
@@ -3111,7 +3123,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                               >
                                   {({ getFieldValue }) => (
                                       <ProFormDigit
-                                          disabled={isQuestionnaireSent}
+                                          disabled={blockingFiled}
                                           label="Планируемая стартовая отсрочка платежа"
                                           name="defermentOfPayment"
                                           colProps={{ md: 18, xl: 12 }}
@@ -3138,7 +3150,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                               >
                                   {({ getFieldValue }) => (
                                       <ProFormSelect
-                                          disabled={isQuestionnaireSent}
+                                          disabled={blockingFiled}
                                           label="Переход права собственности"
                                           name="transferOfOwnership"
                                           {...propsTypicalConditions(
@@ -3165,7 +3177,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                   {({ getFieldValue }) => {
                                       return (
                                           <ProFormDigit
-                                              disabled={isQuestionnaireSent}
+                                              disabled={blockingFiled}
                                               label="Штраф за недопоставку, % от суммы недопоставленного товара"
                                               name="underSupplyGoods"
                                               colProps={{ md: 18, xl: 12 }}
@@ -3192,7 +3204,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                               >
                                   {({ getFieldValue }) => (
                                       <ProFormDigit
-                                          disabled={isQuestionnaireSent}
+                                          disabled={blockingFiled}
                                           label="Штраф за недопоставку на промо"
                                           name="underSupplyPromo"
                                           colProps={{ md: 18, xl: 12 }}
@@ -3216,7 +3228,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                               >
                                   {({ getFieldValue }) => (
                                       <ProFormDigit
-                                          disabled={isQuestionnaireSent}
+                                          disabled={blockingFiled}
                                           label="Согласованный уровень сервиса по заказам"
                                           name="serviceForOrders"
                                           colProps={{ md: 18, xl: 12 }}
@@ -3240,7 +3252,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                               >
                                   {({ getFieldValue }) => (
                                       <ProFormDigit
-                                          disabled={isQuestionnaireSent}
+                                          disabled={blockingFiled}
                                           label="Штраф за нарушение поставщиком сроков выплаты согласованных Сторонами премий и услуг"
                                           name="penaltyPaymentPremiums"
                                           colProps={{ md: 18, xl: 12 }}
@@ -3266,7 +3278,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                               >
                                   {({ getFieldValue }) => (
                                       <ProFormDigit
-                                          disabled={isQuestionnaireSent}
+                                          disabled={blockingFiled}
                                           label="Штраф за нарушение Покупателем сроков оплаты за товар"
                                           name="penaltyPaymentGoods"
                                           colProps={{ md: 18, xl: 12 }}
@@ -3292,7 +3304,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                               >
                                   {({ getFieldValue }) => (
                                       <ProFormDigit
-                                          disabled={isQuestionnaireSent}
+                                          disabled={blockingFiled}
                                           label="Штраф за не уведомление Покупателя об отгрузке алкогольной продукции"
                                           name="penaltyShipmentAlco"
                                           colProps={{ md: 18, xl: 12 }}
@@ -3318,7 +3330,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                               >
                                   {({ getFieldValue }) => (
                                       <ProFormDigit
-                                          disabled={isQuestionnaireSent}
+                                          disabled={blockingFiled}
                                           label="Штраф за не уведомление или просрочку уведомления о складе алкогольной продукции"
                                           name="penaltyAlcoWarehouse"
                                           colProps={{ md: 18, xl: 12 }}
@@ -3344,7 +3356,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                               >
                                   {({ getFieldValue }) => (
                                       <ProFormDigit
-                                          disabled={isQuestionnaireSent}
+                                          disabled={blockingFiled}
                                           label="Штраф в случае нарушения условий поставлять товары, загруженными на поддон"
                                           name="penaltyLoadedPallet"
                                           colProps={{ md: 18, xl: 12 }}
@@ -3370,7 +3382,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                               >
                                   {({ getFieldValue }) => (
                                       <ProFormDigit
-                                          disabled={isQuestionnaireSent}
+                                          disabled={blockingFiled}
                                           label="Штраф за недостоверные данные в карточке Поставщика"
                                           name="penaltyWrongDataSupplier"
                                           colProps={{ md: 18, xl: 12 }}
@@ -3397,7 +3409,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                               >
                                   {({ getFieldValue }) => (
                                       <ProFormDigit
-                                          disabled={isQuestionnaireSent}
+                                          disabled={blockingFiled}
                                           label="Штраф за недостоверные данные в карточке товара"
                                           name="penaltyWrongDataGoods"
                                           colProps={{ md: 18, xl: 12 }}
@@ -3423,7 +3435,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                               >
                                   {({ getFieldValue }) => (
                                       <ProFormDigit
-                                          disabled={isQuestionnaireSent}
+                                          disabled={blockingFiled}
                                           label="Штраф за подлог товара"
                                           name="penaltyForgeryGoods"
                                           colProps={{ md: 18, xl: 12 }}
@@ -3449,7 +3461,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                               >
                                   {({ getFieldValue }) => (
                                       <ProFormDigit
-                                          disabled={isQuestionnaireSent}
+                                          disabled={blockingFiled}
                                           label="Сроки по договору поставки. Период фиксирования цен"
                                           name="priceFixingPeriod"
                                           colProps={{ md: 18, xl: 12 }}
@@ -3475,7 +3487,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                               >
                                   {({ getFieldValue }) => (
                                       <ProFormDigit
-                                          disabled={isQuestionnaireSent}
+                                          disabled={blockingFiled}
                                           label="Период уведомления об изменении ассортимента поставляемой продукции"
                                           name="periodChangesGoods"
                                           colProps={{ md: 18, xl: 12 }}
@@ -3501,7 +3513,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                               >
                                   {({ getFieldValue }) => (
                                       <ProFormDigit
-                                          disabled={isQuestionnaireSent}
+                                          disabled={blockingFiled}
                                           label="Период уведомления о расторжении договора Поставщиком"
                                           name="periodTerminationContract"
                                           colProps={{ md: 18, xl: 12 }}
@@ -3541,7 +3553,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                           {filesResponse?.data.map((f) => {
                               return (
                                   <ProFormUploadButton
-                                      disabled={isQuestionnaireSent}
+                                      disabled={blockingFiled}
                                       key={f.code}
                                       title="Загрузить"
                                       label={f.title}

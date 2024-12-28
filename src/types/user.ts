@@ -28,7 +28,7 @@ export interface IUser {
     objLegitimacy: []
     needChkLegitimacy: boolean
     questionnaireRequired: boolean
-    questionnaireSent: boolean
+    questionnaireCanEdit: boolean
 }
 
 export type SetUserCurrentSupplierActionType = {

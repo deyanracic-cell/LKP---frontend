@@ -36,7 +36,7 @@ export const FormSupplierContainer: React.FC = () => {
   const [disabledForm, setDisabledForm] = useState(false);
   const [formId, setFormId] = useState("");
   const [fileUploadList, setFileUploadList] = useState([] as IFilePostData[]);
-
+  const [statusName, setStatusName] = useState<string>('')
   const { data: waresGroupsResponse, isFetching: loadingWaresGroup } =
     registrationApi.endpoints.getWaresGroups.useQuery()
 
@@ -224,46 +224,51 @@ export const FormSupplierContainer: React.FC = () => {
   }
 
   useEffect(() => {
-    setFormId("");
-    setFileUploadList([]);
-    setDisabledForm(false);
-    if (formActiveResponse?.data) {
-      const corportalData = formActiveResponse?.data.corportalData;
-      const formData = formActiveResponse?.data.formData;
-      if (corportalData) {
-        modal.info({
-          title: corportalData.status,
-          content: corportalData.errorDetails ? (
-            <Space direction="vertical">
-              {Object.values(corportalData.errorDetails)}
-            </Space>
-          ) : (
-            ""
-          ),
-          centered: true,
-        });
-        setDisabledForm(!corportalData.editable);
-        if (formData) {
-          setFormValues(formData);
-        }
-      } else if (formData) {
-        if(!userState.questionnaireSent) {
-          modal.confirm({
-              title: 'Продолжить редактирование ранее созданной анкеты?',
-              centered: true,
-              icon: <ExclamationCircleOutlined rev={undefined} />,
-              okText: 'Подтвердить',
-              cancelText: 'Начать заново',
-              onOk() {
+      setFormId('')
+      setFileUploadList([])
+      setDisabledForm(false)
+      if (formActiveResponse?.data) {
+          const corportalData = formActiveResponse?.data.corportalData
+          console.log(
+              'formActiveResponse?.data?.statusName',
+              formActiveResponse?.data?.statusName
+          )
+          setStatusName(formActiveResponse?.data?.statusName)
+          const formData = formActiveResponse?.data.formData
+          if (corportalData) {
+              modal.info({
+                  title: corportalData.status,
+                  content: corportalData.errorDetails ? (
+                      <Space direction="vertical">
+                          {Object.values(corportalData.errorDetails)}
+                      </Space>
+                  ) : (
+                      ''
+                  ),
+                  centered: true,
+              })
+              setDisabledForm(!corportalData.editable)
+              if (formData) {
+                  setFormValues(formData)
+              }
+          } else if (formData) {
+              if (userState.questionnaireCanEdit) {
+                  modal.confirm({
+                      title: 'Продолжить редактирование ранее созданной анкеты?',
+                      centered: true,
+                      icon: <ExclamationCircleOutlined rev={undefined} />,
+                      okText: 'Подтвердить',
+                      cancelText: 'Начать заново',
+                      onOk() {
+                          setFormValues(normizeFormValues(formData))
+                          // setFormValues(formData);
+                      },
+                  })
+              } else {
                   setFormValues(normizeFormValues(formData))
-                  // setFormValues(formData);
-              },
-          })
-        } else {
-            setFormValues(normizeFormValues(formData))
-        }
+              }
+          }
       }
-    }
   }, [formActiveResponse, waresGroupsResponse]);
 
   useEffect(() => {
@@ -527,6 +532,7 @@ export const FormSupplierContainer: React.FC = () => {
   return (
       <>
           <FormSupplierComponent
+              statusName={statusName}
               formMapRef={formMapRef}
               formId={formId}
               loading={loading || loadingFormActive}
