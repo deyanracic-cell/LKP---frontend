@@ -1,7 +1,5 @@
-import { NavLink } from "react-router-dom";
-import React from "react";
-import "./style.css";
-import { Button, Tooltip, Dropdown, Upload, Space } from "antd";
+import React from "react";import "./style.css";
+import { Dropdown, Upload } from "antd";
 import { PageHeader } from "@ant-design/pro-layout";
 // import { ReactComponent as FilterIcon } from "icons/filter.svg";
 import { ReactComponent as FilterIcon } from 'icons/btn-filter-icon.svg'
@@ -24,9 +22,6 @@ import { NavLinkBtn } from "components/ui/navLinkBtn/navLinkBtn";
 export const PageHeaderTableSupplierForm: React.FC<
   PageHeaderTableSupplierFormPropsType
 > = (props) => {
-    console.log(props)
-        console.log(authorizedServices)
-
   const onClick: MenuProps["onClick"] = (e: any) => {
     props.handleClickExcel(e);
   };
@@ -69,7 +64,6 @@ export const PageHeaderTableSupplierForm: React.FC<
                   <div className="PageHeaderTableSupplierForm__btns">
                       <ButtonIcon
                           title="Фильтры"
-                          key="filter"
                           className="button-filter"
                           icon={<FilterIcon />}
                           onClick={() => {
@@ -79,14 +73,12 @@ export const PageHeaderTableSupplierForm: React.FC<
                       <Dropdown menu={{ items, onClick }} trigger={['click']}>
                           <ButtonIcon
                               title="Excel"
-                              key="excel"
                               className="button-excel"
                               icon={<ExcelIcon />}
                           />
                       </Dropdown>
                       <ButtonIcon
                           title="Обновить"
-                          key="refresh"
                           className="button-refresh"
                           icon={<RefreshIcon />}
                           onClick={() => {
@@ -103,7 +95,6 @@ export const PageHeaderTableSupplierForm: React.FC<
                           >
                               <ButtonIcon
                                   title="Инструкция"
-                                  key="manual"
                                   icon={<ManualIcon />}
                                   onClick={() => {
                                       props.refreshTableContent()

@@ -1,3 +1,4 @@
+import './styles.css'
 import { useState, useEffect, useCallback } from 'react'
 import { IValue, IUndersupplyTableFilters } from 'types'
 import { TableSupplierForm } from 'components/services/undersupply/tableSupplier'
@@ -5,7 +6,6 @@ import { UserActionContainer } from '../userAction'
 import { Spin } from 'antd'
 import { commonActions, undersupplyActions } from 'redux/actions'
 import { IRootState } from 'redux/reducers/state'
-import './styles.css'
 import { useSelector } from 'react-redux'
 import { PageHeaderTableSupplierContainer } from '../pageHeaderTableSupplier'
 import { ParametersTableSupplierContainer } from '../parametersTableSupplier'
@@ -461,10 +461,6 @@ export const TableSupplierContainer: React.FC = () => {
                     />
                     <div
                         className="div-table-undersupply"
-                        style={{
-                            maxHeight: 'var(--CONTENT_WITHOUT_HEAD_HEIGHT)',
-                            height: 'var(--CONTENT_WITHOUT_HEAD_HEIGHT)',
-                        }}
                     >
                         <TableSupplierForm
                             loading={tableLoading}

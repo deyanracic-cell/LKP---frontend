@@ -6,15 +6,19 @@ interface ButtonIconProps {
     icon: React.ReactNode;
     onClick?: () => void;
     className?: string;
-    key?: string;
+    buttonKey?: string;
 }
-export const ButtonIcon:React.FC<ButtonIconProps> = ({title, icon, onClick, className, key}) => {
+export const ButtonIcon: React.FC<ButtonIconProps> = ({
+    title,
+    icon,
+    onClick,
+    className,
+}) => {
     return (
-        <Tooltip title={title} key={key}>
-            <button
-                onClick={onClick}
-                className={`ButtonIcon_btn ${className}`}
-            >{icon}</button>
+        <Tooltip title={title}>
+            <button onClick={onClick} className={`ButtonIcon_btn ${className}`}>
+                {icon}
+            </button>
         </Tooltip>
     )
 }

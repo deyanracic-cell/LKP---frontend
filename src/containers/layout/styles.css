@@ -1,14 +1,16 @@
 @import '/src/const/styles.css';
 
-
 .site-layout-content{
     background: var(--MAIN_LAYOUT_COLOR);
+    padding: var(--CONTENT_MAIN_PAGGINGS);
+    min-height: var(--LAYOUT_HEIGHT);
+    max-height: var(--LAYOUT_HEIGHT);
+    width: 100%;
 }
 .a-content {
-    min-height: var(--LAYOUT_HEIGHT);
-    max-width: var(--MAIN_CONTENT_MAX_WIDTH);
     margin: 0 auto;
-
+    max-width: var(--MAIN_CONTENT_MAX_WIDTH);
+    width: 100%;
 }
 .ant-modal .ant-modal-header{
     margin-bottom: 24px;

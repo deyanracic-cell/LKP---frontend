@@ -1,13 +1,10 @@
 @import '/src/const/styles.css';
 
 .MainPage{
-    padding: var(--CONTENT_MAIN_PAGGINGS);
-    /* box-sizing: border-box;
-    background-color: var(--MAIN_LAYOUT_COLOR); */
+
 }
 .MainPage__container{
-    /* max-width: var(--MAIN_CONTENT_MAX_WIDTH);
-    margin: 0 auto; */
+
 }
 .MainPage__grid{
     display: grid;
