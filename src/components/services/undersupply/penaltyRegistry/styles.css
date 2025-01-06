@@ -1,33 +1,13 @@
-.div-table {
-    overflow: auto;
-}
-/* .penalty-table { */
-    /* padding-left: 5px; */
-    /* padding: var(--PADDING_MAIN);
-    padding-top: 0 !important; */
-    /* margin: var(--MARGIN_MAIN); */
-    /* width: auto;
-} */
-
 .select-solution {
     font-size: 11pt;
     width: 100%;
 }
-
-.penalty-table{    
-    padding: var(--PADDING_MAIN);
-    padding-top: 0 !important;
-}
-
 .penaltyRegistry__status-text span{
-    /* text-wra */
     white-space: normal !important;
 }
-
 .penalty-table table{    
     table-layout: auto !important;
 }
-
 .penaltyRegistry__row-promo{
     background-color: pink !important;
 }

@@ -1,8 +1,6 @@
 @import '/src/const/styles.css';
-.div-table {
-    overflow: auto
-}
-.div-table-undersupply{
+/* .div-table-undersupply{
     height: var(--CONTENT_WITHOUT_HEAD_HEIGHT);
     max-height: var(--CONTENT_WITHOUT_HEAD_HEIGHT);
-}
+} */
+

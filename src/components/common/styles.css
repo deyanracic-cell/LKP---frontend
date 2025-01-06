@@ -11,7 +11,13 @@
 .ant-table {
     /* font-family: var(--BASE_FONT) !important; */
 }
-
+.div-table {
+    overflow: auto;
+}
+.div-table .div-table__container {
+    height: var(--CONTENT_WITHOUT_HEAD_HEIGHT);
+    max-height: var(--CONTENT_WITHOUT_HEAD_HEIGHT);
+}
 /* .ant-table-thead > tr > th {
     font-size: 14px !important;
     font-weight: bold !important;
@@ -53,6 +59,10 @@
 
 .div-search {
     padding: 8px !important;
+}
+.div-search .div-table__container{
+    height: var(--CONTENT_WITHOUT_HEAD_HEIGHT);
+    max-height: var(--CONTENT_WITHOUT_HEAD_HEIGHT);
 }
 .react-draggable{
     height: 100%;

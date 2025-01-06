@@ -307,7 +307,7 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
         size={"small"}
         scroll={{ x: "100%" }}
         pagination={{
-          position: ["bottomRight"],
+          position: ["bottomLeft"],
           responsive: true,
           hideOnSinglePage: true,
           onShowSizeChange: (current, size) => props.setPageSize(size),
@@ -323,15 +323,7 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
         }
           
         }
-
       />
-      <Button
-        key="ref"
-        hidden={true}
-        download
-        href="# top"
-        id="downloadFile"
-      ></Button>
     </Form>
   );
 };

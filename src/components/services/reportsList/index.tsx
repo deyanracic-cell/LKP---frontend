@@ -7,6 +7,7 @@ import { Select } from "antd/lib";
 import { ReactComponent as DowloadIcon } from "../../../icons/dowload-icon.svg";
 import { ReactComponent as PlusIcon } from '../../../icons/plus-icon.svg';
 import { MONTH } from "const/constants";
+import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed";
 
 const { Option } = Select
 
@@ -97,56 +98,15 @@ export const ReportsListForm: React.FC<ReportsListFormProps> = (props) => {
                         ''
                     )}
                 </div>
-                <button className="ReportsListForm__additionally">
-                    <p className="ReportsListForm__additionally-text">
-                        Дополнительные отчеты
-                    </p>
-                    <PlusIcon className="ReportsListForm__additionally-icon" />
-                </button>
+                <div style={{width: "187px"}}>
+                    <ButtonDashed
+                        text="Дополнительные отчеты"
+                        icon={
+                            <PlusIcon/>
+                        }
+                    />
+                </div>
             </div>
         </section>
     )
 }
-
-    // <Card size="small" type="inner" className="report-list">
-    //     <div className="report-heading-name">
-    //         <p>ОТЧЁТЫ</p>
-    //     </div>
-    //     <Row align="middle" gutter={[16, 16]}>
-    //         {authServices.has(Services.undersupplyReport) ? (
-    //             <Col span={12}>
-    //                 <Row align="middle" gutter={8} wrap={false}>
-    //                     <Col>
-    //                         <NavLink
-    //                             to={
-    //                                 authServices.get(Services.undersupplyReport)
-    //                                     .path
-    //                             }
-    //                         >
-    //                             {React.createElement(
-    //                                 authServices.get(Services.undersupplyReport)
-    //                                     .icon
-    //                             )}
-    //                         </NavLink>
-    //                     </Col>
-    //                     <Col>
-    //                         <NavLink
-    //                             className="nav-link"
-    //                             to={
-    //                                 authServices.get(Services.undersupplyReport)
-    //                                     .path
-    //                             }
-    //                         >
-    //                             {
-    //                                 authServices.get(Services.undersupplyReport)
-    //                                     .title
-    //                             }
-    //                         </NavLink>
-    //                     </Col>
-    //                 </Row>
-    //             </Col>
-    //         ) : (
-    //             ''
-    //         )}
-    //     </Row>
-    // </Card>

@@ -1,16 +1,10 @@
 import React from "react";import "./style.css";
 import { Dropdown, Upload } from "antd";
 import { PageHeader } from "@ant-design/pro-layout";
-// import { ReactComponent as FilterIcon } from "icons/filter.svg";
 import { ReactComponent as FilterIcon } from 'icons/btn-filter-icon.svg'
 import { ReactComponent as ExcelIcon } from 'icons/btn-excel-icon.svg'
 import { ReactComponent as RefreshIcon } from 'icons/btn-refresh-icon.svg'
-
-// import { ReactComponent as RefreshIcon } from "icons/refresh.svg";
-// import { ReactComponent as ExcelIcon } from "icons/excel.svg";
 import { ReactComponent as ManualIcon } from 'icons/btn-instruction-icon.svg'
-
-// import { ReactComponent as ManualIcon } from "icons/manual.svg";
 import { authorizedServices, Services } from "base/router";
 import { PageHeaderTableSupplierFormPropsType } from "types";
 import { DownloadOutlined, UploadOutlined } from "@ant-design/icons";
@@ -96,9 +90,9 @@ export const PageHeaderTableSupplierForm: React.FC<
                               <ButtonIcon
                                   title="Инструкция"
                                   icon={<ManualIcon />}
-                                  onClick={() => {
-                                      props.refreshTableContent()
-                                  }}
+                                //   onClick={() => {
+                                //       props.refreshTableContent()
+                                //   }}
                               />
                           </a>
                       ) : null}

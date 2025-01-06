@@ -1,3 +1,4 @@
+@import "/src/const/styles.css";
 .undersupply-penalty-info-href {
     font-family: var(--BASE_FONT);
     font-size: 18px;

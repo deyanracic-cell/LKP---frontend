@@ -63,7 +63,7 @@ export const TableSupplierContainer: React.FC = () => {
     ] = undersupplyApi.endpoints.getUndersupplyTable.useLazyQuery()
     const refreshPageSizeScroll = useCallback(() => {
         const divCom = document.getElementsByClassName(
-            'div-table-undersupply'
+            'div-table__container'
         )[0]
 
         const divTbl = document.getElementById('undersupply-table')
@@ -440,10 +440,7 @@ export const TableSupplierContainer: React.FC = () => {
     return (
         <>
             <Spin size="large" spinning={loading} delay={300}>
-                <div
-                    className="div-table"
-                    // style={{ height: 'var(--LAYOUT_HEIGHT)' }}
-                >
+                <div className="div-table">
                     <PageHeaderTableSupplierContainer
                         setParametersVisible={setParametersVisible}
                         refreshTableContent={refreshTableContent}
@@ -459,9 +456,7 @@ export const TableSupplierContainer: React.FC = () => {
                         status={status}
                         period={period}
                     />
-                    <div
-                        className="div-table-undersupply"
-                    >
+                    <div className="div-table__container">
                         <TableSupplierForm
                             loading={tableLoading}
                             tableContent={
