@@ -9,6 +9,9 @@
     background: none;
     padding: 0;
     cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 .ButtonActionIcon.action-accept{
     background-color: var(--COLOR_ACTION_BTN_FIRST);
