@@ -6,6 +6,7 @@
     min-height: var(--LAYOUT_HEIGHT);
     max-height: var(--LAYOUT_HEIGHT);
     width: 100%;
+    overflow: auto;
 }
 .a-content {
     margin: 0 auto;

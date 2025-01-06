@@ -141,10 +141,10 @@
     margin-top: 20px;
 }
 .banner-new__new{
-    padding-top: 20px;
+    padding-top: 21px;
 }
 .banner-new__new:first-of-type{
-    padding-top: 12px;
+    padding-top: 21px;
 }
 .banner-new__modal .ant-modal-content{
     padding: 42px 14px 35px 16px;
@@ -153,7 +153,7 @@
     margin-bottom: 20px;
 }
 .banner-new__new-content{
-    height: 105px;
+    height: 125px;
     overflow: hidden;
     position: relative;
 }
