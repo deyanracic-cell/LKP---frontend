@@ -60,7 +60,7 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
 
   const columns = [
       {
-          title: 'ПЕРИОД',
+          title: 'Период',
           dataIndex: 'date',
           align: 'left',
           width: 100,
@@ -68,7 +68,7 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
           ...getColumnSearchProps('date', 'по периоду'),
       },
       {
-          title: noWrapTitle('ПРОИЗВОДИТЕЛЬ'),
+          title: noWrapTitle('Производитель'),
           dataIndex: 'producer',
           align: 'right',
           width: 87,
@@ -79,7 +79,7 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
           ...getColumnSearchProps('producer', 'по производителю'),
       },
       {
-          title: 'СЕГМЕНТ',
+          title: 'Сегмент',
           dataIndex: 'segment',
           align: 'left',
           responsive: ['sm'],
@@ -100,7 +100,7 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
               a.serviceLevel - b.serviceLevel,
       },
       {
-          title: noWrapTitle('ФОРМАТ'),
+          title: noWrapTitle('Формат'),
           dataIndex: 'format',
           align: 'right',
           width: 87,
@@ -110,7 +110,7 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
           ...getColumnSearchProps('format', 'по формату'),
       },
       {
-          title: noWrapTitle('ПРОМО'),
+          title: noWrapTitle('Промо'),
           dataIndex: 'promoValue',
           align: 'right',
           width: 87,
@@ -121,7 +121,7 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
               record.promoValue === value,
       },
       {
-          title: 'НЕДОПОСТАВКА',
+          title: 'Недопоставка',
           children: [
               {
                   title: 'Количество',
@@ -148,7 +148,7 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
           ],
       },
       {
-          title: 'ШТРАФ',
+          title: 'Штраф',
           children: [
               {
                   title: 'Процент',
@@ -175,7 +175,7 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
           ],
       },
       {
-          title: noWrapTitle('РЕШЕНИЕ ООО "ДВ НЕВАДА"'),
+          title: noWrapTitle('Решение ООО "ДВ НЕВАДА"'),
           children: [
               {
                   title: 'Статус',
@@ -242,7 +242,7 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
           ],
       },
       {
-          title: noWrapTitle('РЕШЕНИЕ ПОСТАВЩИКА'),
+          title: noWrapTitle('Решение поставщика'),
           children: [
               {
                   title: 'Статус',
@@ -290,40 +290,40 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
   }
 
   return (
-    <Form form={props.form} component={false}>
-      <Table
-        className={"penalty-table"}
-        id="penalty-table"
-        loading={props.loading}
-        components={{
-          body: {
-            cell: EditableCell,
-          },
-        }}
-        // @ts-ignore
-        columns={columns}
-        dataSource={props.tableContent}
-        bordered
-        size={"small"}
-        scroll={{ x: "100%" }}
-        pagination={{
-          position: ["bottomLeft"],
-          responsive: true,
-          hideOnSinglePage: true,
-          onShowSizeChange: (current, size) => props.setPageSize(size),
-          pageSize: props.pageSize,
-          // defaultPageSize: props.pageSize
-        }}
-        rowClassName={(record, index) => {
-          let className = index % 2 === 0 ? "table-row-light" : "table-row-dark"
-          if (record.promoValue === 'да') {
-              className += ' penaltyRegistry__row-promo'
-          }
-          return className
-        }
-          
-        }
-      />
-    </Form>
-  );
+      <Form form={props.form} component={false}>
+          <Table
+              className="penalty-table"
+              id="penalty-table"
+              loading={props.loading}
+              components={{
+                  body: {
+                      cell: EditableCell,
+                  },
+              }}
+              // @ts-ignore
+              columns={columns}
+              dataSource={props.tableContent}
+              bordered
+              size={'small'}
+              scroll={{ x: '100%' }}
+              pagination={{
+                  className: 'penalty-table__pagination',
+                  position: ['bottomLeft'],
+                  responsive: true,
+                  hideOnSinglePage: true,
+                  onShowSizeChange: (current, size) => props.setPageSize(size),
+                  pageSize: props.pageSize,
+                  // defaultPageSize: props.pageSize
+              }}
+              // rowClassName={(record, index) => {
+              //   let className = index % 2 === 0 ? "table-row-light" : "table-row-dark"
+              //   if (record.promoValue === 'да') {
+              //       className += ' penaltyRegistry__row-promo'
+              //   }
+              //   return className
+              //   }
+              // }
+          />
+      </Form>
+  )
 };
