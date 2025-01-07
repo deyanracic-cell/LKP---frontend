@@ -1,0 +1,43 @@
+import './styles.css'
+import { NavLink } from "react-router-dom"
+
+interface BaseButtonProps {
+    className?: string
+    to?: string
+    onClick?: () => void
+    text: string
+    type: 'button' | 'link'
+}
+
+export const BaseButton: React.FC<BaseButtonProps> = ({
+    className,
+    to,
+    text,
+    type,
+    onClick,
+}) => {
+    switch (type) {
+        case 'button':
+            return (
+                <button
+                    className={`BaseButton ${className}`}
+                    type="button"
+                    onClick={onClick}
+                >
+                    <p className="BaseButton__text">{text}</p>
+                </button>
+            )
+        case 'link':
+            return (
+                <NavLink
+                    className={`BaseButton ${className}`}
+                    to={to ? to : '/'}
+                >
+                    <p className="BaseButton__text">{text}</p>
+                </NavLink>
+            )
+        default:
+            return null
+    }
+}
+ 

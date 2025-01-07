@@ -12,7 +12,7 @@ export const ButtonDashed: React.FC<ButtonDashedProps> = ({
     onClick,
     className,
     disabled,
-    text
+    text,
 }) => {
     return (
         <button

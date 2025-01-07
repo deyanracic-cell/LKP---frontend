@@ -1,6 +1,6 @@
 @import '/src/const/styles.css';
 
-.NavLinkBtn{
+.BaseButton{
     display: inline-flex;
     height: 50px;
     padding: 16px;
@@ -13,10 +13,10 @@
     cursor: pointer;
     transition: all .3s ease;
 }
-.NavLinkBtn:hover{
+.BaseButton:hover{
     opacity: .8;
 }
-.NavLinkBtn__text{
+.BaseButton__text{
     color: var(--COLOR_TEXT_SECOND);
     font-family: var(--BASE_FONT);
     font-size: 14px;

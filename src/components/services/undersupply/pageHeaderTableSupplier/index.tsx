@@ -11,7 +11,7 @@ import { DownloadOutlined, UploadOutlined } from "@ant-design/icons";
 import type { MenuProps } from "antd";
 import { TitlePage } from "components/ui/titlePage/titlePage";
 import { ButtonIcon } from "components/ui/buttonIcon/buttonIcon";
-import { NavLinkBtn } from "components/ui/navLinkBtn/navLinkBtn";
+import { BaseButton } from "components/ui/BaseButton/BaseButton";
 
 export const PageHeaderTableSupplierForm: React.FC<
   PageHeaderTableSupplierFormPropsType
@@ -90,9 +90,9 @@ export const PageHeaderTableSupplierForm: React.FC<
                               <ButtonIcon
                                   title="Инструкция"
                                   icon={<ManualIcon />}
-                                //   onClick={() => {
-                                //       props.refreshTableContent()
-                                //   }}
+                                  //   onClick={() => {
+                                  //       props.refreshTableContent()
+                                  //   }}
                               />
                           </a>
                       ) : null}
@@ -100,9 +100,10 @@ export const PageHeaderTableSupplierForm: React.FC<
                   <div className="PageHeaderTableSupplierForm__links">
                       {authServices.has(Services.penaltyregistry)
                           ? [
-                                <NavLinkBtn
+                                <BaseButton
                                     key="penalty-info-href"
                                     className="undersupply-penalty-info-href"
+                                    type="link"
                                     to={
                                         authServices.get(
                                             Services.penaltyregistry
@@ -114,9 +115,10 @@ export const PageHeaderTableSupplierForm: React.FC<
                                         ).title
                                     }
                                 />,
-                                <NavLinkBtn
+                                <BaseButton
                                     key="undersupply-report-href"
                                     className="undersupply-penalty-info-href"
+                                    type="link"
                                     to={
                                         authServices.get(
                                             Services.undersupplyReport

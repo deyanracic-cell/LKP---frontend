@@ -8,7 +8,7 @@ import { PageHeaderPenaltyRegistryPropsType } from "types";
 import { authorizedServices, Services } from "base/router";
 import { TitlePage } from "components/ui/titlePage/titlePage";
 import { ButtonIcon } from "components/ui/buttonIcon/buttonIcon";
-import { NavLinkBtn } from "components/ui/navLinkBtn/navLinkBtn";
+import { BaseButton } from "components/ui/BaseButton/BaseButton";
 import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed";
 import { ReactComponent as DowloadIcon } from "../../../../../src/icons/dowload-black-icon.svg"
 
@@ -66,9 +66,10 @@ export const PageHeaderPenaltyRegistryForm: React.FC<
                   <div className="PageHeaderPenaltyRegistryForm__links">
                       {authServices.has(Services.supplierUndersupply)
                           ? [
-                                <NavLinkBtn
+                                <BaseButton
                                     key="penalty-info-href"
                                     className="undersupply-href"
+                                    type="link"
                                     to={
                                         authServices.get(
                                             Services.supplierUndersupply
