@@ -97,42 +97,39 @@ export const PageHeaderTableSupplierForm: React.FC<
                           </a>
                       ) : null}
                   </div>
-                  <div className="PageHeaderTableSupplierForm__links">
-                      {authServices.has(Services.penaltyregistry)
-                          ? [
-                                <BaseButton
-                                    key="penalty-info-href"
-                                    className="undersupply-penalty-info-href"
-                                    type="link"
-                                    to={
-                                        authServices.get(
-                                            Services.penaltyregistry
-                                        ).path
-                                    }
-                                    text={
-                                        authServices.get(
-                                            Services.penaltyregistry
-                                        ).title
-                                    }
-                                />,
-                                <BaseButton
-                                    key="undersupply-report-href"
-                                    className="undersupply-penalty-info-href"
-                                    type="link"
-                                    to={
-                                        authServices.get(
-                                            Services.undersupplyReport
-                                        ).path
-                                    }
-                                    text={
-                                        authServices.get(
-                                            Services.outsourcingSheetCompletedReport
-                                        ).title
-                                    }
-                                />,
-                            ]
-                          : null}
-                  </div>
+                  {authServices.has(Services.penaltyregistry) && (
+                      <div className="PageHeaderTableSupplierForm__links">
+                          <BaseButton
+                              width={133}
+                              key="penalty-info-href"
+                              className="undersupply-penalty-info-href"
+                              type="link"
+                              to={
+                                  authServices.get(Services.penaltyregistry)
+                                      .path
+                              }
+                              text={
+                                  authServices.get(Services.penaltyregistry)
+                                      .title
+                              }
+                          />
+                          <BaseButton
+                              width={133}
+                              key="undersupply-report-href"
+                              className="undersupply-penalty-info-href"
+                              type="link"
+                              to={
+                                  authServices.get(Services.undersupplyReport)
+                                      .path
+                              }
+                              text={
+                                  authServices.get(
+                                      Services.outsourcingSheetCompletedReport
+                                  ).title
+                              }
+                          />
+                      </div>
+                  )}
               </div>
           }
       />

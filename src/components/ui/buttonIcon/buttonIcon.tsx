@@ -16,7 +16,7 @@ export const ButtonIcon: React.FC<ButtonIconProps> = ({
 }) => {
     return (
         <Tooltip title={title}>
-            <button onClick={onClick} className={`ButtonIcon_btn ${className}`}>
+            <button onClick={onClick} className={`ButtonIcon_btn ${className ? className : ''}`}>
                 {icon}
             </button>
         </Tooltip>

@@ -10,6 +10,7 @@ import { CheckLogin, ILogin } from "types/handlers/ILogin";
 import { IUser } from "types";
 import { openNotification } from "modules/common";
 import { NavLink } from "react-router-dom";
+import { BaseButton } from "components/ui/BaseButton/BaseButton";
 
 interface CheckLoginFormProps {
   checkLogin(values: CheckLogin): void;
@@ -38,12 +39,12 @@ export const CheckLoginForm: React.FC<CheckLoginFormProps> = (props) => {
   return (
     <Form
       name="loginForm"
-      className="login-form"
+      className="CheckLoginForm"
       initialValues={{ remember: true }}
       onFinish={onFinish}
       onFinishFailed={onFinishFailed}
     >
-      <h3 className="main-label">Авторизация</h3>
+      <h3 className="CheckLoginForm__title">Авторизация</h3>
       <Form.Item
         name="login"
         rules={[
@@ -114,12 +115,9 @@ export const CheckLoginForm: React.FC<CheckLoginFormProps> = (props) => {
       </Form.Item>
 
       <Form.Item>
-        <Button type="primary" htmlType="submit" className="login-form-button">
-          Далее
-        </Button>
-        <Space>
-          или
-          <NavLink to={"/signUp"}>Зарегистрироваться</NavLink>
+        <BaseButton text="Далее" type="submit"/>
+        <Space className="CheckLoginForm__registration">или
+          <NavLink className="CheckLoginForm__reg-link" to={"/signUp"}>Зарегистрироваться</NavLink>
         </Space>
       </Form.Item>
     </Form>

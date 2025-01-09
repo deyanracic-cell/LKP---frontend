@@ -6,6 +6,7 @@ import { IUser, IConfirmSms } from 'types'
 import './styles.css'
 import { MaskedInput } from 'antd-mask-input'
 import { openNotification } from 'modules/common'
+import { BaseButton } from 'components/ui/BaseButton/BaseButton'
 
 interface PhoneFormProps {
     submit(values: ISendSms): void
@@ -62,22 +63,23 @@ export const PhoneForm: React.FC<PhoneFormProps> = (props) => {
     return (
         <Form
             name="loginForm"
-            className="login-form"
+            className="PhoneForm"
             onFinish={onFinish}
             onFinishFailed={onFinishFailed}
         >
-            <h3 className="main-label">SMS-Авторизация</h3>
+            <h3 className="PhoneForm__title">SMS-Авторизация</h3>
             {props.user && props.user.unauth.phone ? (
                 // так не работало  из-за  defaultValue  постоянно обновлялся компонент во время ввода кода и падал
                 // <InputMask mask="+7 999 999 99 99" disabled defaultValue={props.user.unauth.phone ? props.user.unauth.phone : ""} >
                 //     {(inputProps: any) => <Input  value={props.user.unauth.phone} {...inputProps} disabled prefix={<PhoneOutlined className="site-form-item-icon" />} placeholder="Телефон"/>}
                 // </InputMask>
-                <Row>
+                <p className="PhoneForm__subtitle">
                     Введите код, который мы направили вам на телефон +7
                     {replaceNumbers(props.user.unauth.phone)}
-                </Row>
+                </p>
             ) : (
                 <Form.Item
+                    className="PhoneForm__number"
                     name="phone"
                     rules={[
                         {
@@ -93,9 +95,6 @@ export const PhoneForm: React.FC<PhoneFormProps> = (props) => {
                         mask={'+7 000 000 00 00'}
                         prefix={<PhoneOutlined rev={undefined} />}
                     />
-                    {/* <InputMask mask="+7 999 999 99 99">
-                        {(inputProps: any) => <Input  {...inputProps}  prefix={<PhoneOutlined className="site-form-item-icon" />} placeholder="Телефон"/>}
-                    </InputMask> */}
                 </Form.Item>
             )}
 
@@ -109,52 +108,42 @@ export const PhoneForm: React.FC<PhoneFormProps> = (props) => {
                         },
                     ]}
                 >
-                    <>
-                    <br />
-                    <Spin size="large" spinning={props.loading}>
-                        {!props.loading ? (
-                            <ReactCodeInput
-                                name="reactCode"
-                                inputMode="numeric"
-                                fields={4}
-                                onChange={(e) => props.setCode(e)}
-                            />
+                    <div className="PhoneForm__code">
+                        <Spin size="large" spinning={props.loading}>
+                            {!props.loading ? (
+                                <ReactCodeInput
+                                    name="reactCode"
+                                    inputMode="numeric"
+                                    fields={4}
+                                    onChange={(e) => props.setCode(e)}
+                                />
+                            ) : (
+                                ''
+                            )}
+                        </Spin>
+                        {props.time > 0 && props.timerOn ? (
+                            <span className="counter">
+                                Выслать код через {props.timeCount}
+                            </span>
                         ) : (
-                            ''
-                        )}
-                    </Spin>
-                    <br />
-                    {props.time > 0 && props.timerOn ? (
-                        <span className="counter">
-                            Выслать код через {props.timeCount}
-                        </span>
-                    ) : (
-                        <span>
                             <Button
+                                className="PhoneForm__new-code"
                                 type="link"
                                 onClick={() => {
                                     reSendSms()
                                 }}
                             >
-                                {' '}
                                 Получить новый код
-                            </Button>{' '}
-                        </span>
-                    )}
-                    </>
+                            </Button>
+                        )}
+                    </div>
                 </Form.Item>
             ) : (
                 ''
             )}
 
-            <Form.Item>
-                <Button
-                    type="primary"
-                    htmlType="submit"
-                    className="login-form-button"
-                >
-                    Подтвердить
-                </Button>
+            <Form.Item className="PhoneForm__container-submit">
+                <BaseButton text="Подтвердить" type="submit" width={250} />
             </Form.Item>
         </Form>
     )

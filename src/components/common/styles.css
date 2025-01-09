@@ -9,10 +9,10 @@
 
 
 .ant-table {
-    /* font-family: var(--BASE_FONT) !important; */
+    font-family: var(--BASE_FONT) !important;
 }
 .div-table {
-    overflow: auto;
+    /* overflow: auto; */
 }
 .div-table .div-table__container {
     height: var(--CONTENT_WITHOUT_HEAD_HEIGHT);

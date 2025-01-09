@@ -60,3 +60,45 @@ button.red{
     background: var(--COLOR_SELECTED_ITEMS) !important;
     border-radius: 10px !important;
 }
+
+.ant-table-body{
+    padding-bottom: 10px;
+}
+.ant-table-body::-webkit-scrollbar { 
+    background-color: #fff;
+} 
+.ant-table-body::-webkit-scrollbar-thumb { 
+    background-color: var(--COLOR_SELECTED_ITEMS);
+    border-radius: 5.5px; 
+} 
+.ant-table-body::-webkit-scrollbar-track { 
+    background-color: #f0f0f0;
+} 
+.ant-table-body { 
+    scrollbar-color: var(--COLOR_SELECTED_ITEMS) #fff;
+}
+
+.ant-checkbox.ant-checkbox-checked .ant-checkbox-inner{
+    background-color: var(--COLOR_SELECTED_ITEMS);
+    border-color: var(--COLOR_SELECTED_ITEMS);
+}
+.ant-checkbox-wrapper:hover .ant-checkbox.ant-checkbox-checked .ant-checkbox-inner {
+    background-color: var(--COLOR_HOVER_FIRST) !important;
+    border-color: var(--COLOR_HOVER_FIRST) !important;
+}
+.ant-checkbox-wrapper:hover .ant-checkbox-inner {
+    border: 1px solid #d9d9d9 !important;
+}
+.ant-input-outlined:focus-within {
+    border-color: var(--COLOR_SELECTED_ITEMS);
+}
+.ant-input-outlined:hover {
+    border-color: var(--COLOR_HOVER_FIRST);
+}
+.react-code-input input:focus {
+    border-color: var(--COLOR_SELECTED_ITEMS);
+    outline: 1px solid var(--COLOR_HOVER_FIRST);
+}
+.react-code-input input:hover {
+    border-color: var(--COLOR_HOVER_FIRST) !important;
+}

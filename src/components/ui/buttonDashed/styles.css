@@ -6,7 +6,7 @@
     align-items: center;
     justify-content: center;
     background: transparent;
-    border: 2px dashed var(--COLOR-ACTIVE_ITEMS);
+    border: 2px dashed var(--COLOR_BASE_BTN);
     border-radius: 20px;
     cursor: pointer;
     width: 100%;
@@ -27,13 +27,12 @@
     transition: all .3s ease;
 }
 .ButtonDashed:hover .ButtonDashed__text{
-    color: var(--COLOR-ACTIVE_ITEMS);
+    color: var(--COLOR_HOVER_FIRST);
 }
 .ButtonDashed .ButtonDashed__icon path{
-    /* stroke: #0A0A0A; */
     transition: all .3s ease;
 }
 .ButtonDashed:hover .ButtonDashed__icon path{
-    stroke: var(--COLOR-ACTIVE_ITEMS);
-    fill: var(--COLOR-ACTIVE_ITEMS);
+    stroke: var(--COLOR_HOVER_FIRST);
+    fill: var(--COLOR_HOVER_FIRST);
 }

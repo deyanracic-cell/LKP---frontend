@@ -15,13 +15,13 @@
     align-items: center;
 }
 .ButtonIcon_btn:hover{
-    background-color: var(--COLOR-ACTIVE_ITEMS);
+    background-color: var(--COLOR_HOVER_FIRST);
 }
 
 .ButtonIcon_btn:hover svg path {
-    fill: white;
+    fill: var(--COLOR_HOVER_SECOND);
 }
 .ButtonIcon_btn.button-refresh:hover svg path {
     fill: none;
-    stroke: white;
+    stroke: var(--COLOR_HOVER_SECOND);
 }

@@ -57,7 +57,9 @@
 
 .HeaderLogin__link-logout {
     color: var(--COLOR_TEXT_SECOND);
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .ant-layout-sider-collapsed .HeaderLogin__link-logout {
@@ -66,7 +68,7 @@
 }
 
 .HeaderLogin__link-logout:hover {
-    color: #40a9ff;
+    color: var(--COLOR_HOVER_FIRST);
 }
 
 .HeaderLogin__user-info_opacity .HeaderLogin__link-logout{
@@ -150,7 +152,7 @@
   transform: rotate(180deg);
 }
 .HeaderLogin__toogle-btn:hover .HeaderLogin__toogle-menu-icon path{
-  fill: var(--COLOR-ACTIVE_ITEMS);
+  fill: var(--COLOR_HOVER_FIRST);
   transition: all .5s ease;
 }
 .HeaderLogin__toogle-menu-icon.HeaderLogin__toogle-menu-icon_rotated {

@@ -24,7 +24,7 @@
 }
 .FooterApp div {
     color: var(--COLOR_TEXT_SECOND);
-    font-family: Circe;
+    font-family: var(--BASE_FONT);
     font-size: 12px;
     font-style: normal;
     font-weight: 350;
@@ -43,10 +43,10 @@
     text-decoration-skip-ink: none;
 }
 .FooterApp__link:hover {
-    color: var(--COLOR-ACTIVE_ITEMS);
+    color: var(--COLOR_HOVER_FIRST);
     transition: all .3s ease;
     text-decoration: underline;
-    text-decoration-color: var(--COLOR-ACTIVE_ITEMS);
+    text-decoration-color: var(--COLOR_HOVER_FIRST);
 }
 .FooterApp__title {
     margin: 0;

@@ -4,7 +4,6 @@
     width: auto;
     border-radius: 10px;
     background: #FFF;
-    /* box-shadow: 0px 0px 30px 0px rgba(0, 0, 0, 0.04); */
 }
 .undersupply-table .min-width{
     min-width: 140px;
@@ -62,7 +61,7 @@
     color: var(--COLOR-ACTIVE_ITEMS);
 }
 .undersupply-table .undersupply-table__pagination .ant-pagination-item-active:hover a{
-    color: var(--COLOR_TEXT_SECOND);
+    color: var(--COLOR_HOVER_SECOND);
 }
 .undersupply-table__pagination .ant-pagination-item {
     color: var(--COLOR_TEXT_FIRST);
@@ -76,7 +75,7 @@
     color: var(--COLOR_TEXT_SECOND);
 }
 .undersupply-table__pagination .ant-pagination-item:hover a{
-    color: var(--COLOR-ACTIVE_ITEMS);
+    color: var(--COLOR_HOVER_FIRST);
 }
 .undersupply-table__pagination .anticon-double-left.ant-pagination-item-link-icon svg{
     fill: var(--COLOR-ACTIVE_ITEMS);
@@ -92,13 +91,13 @@
     fill: var(--COLOR-ACTIVE_ITEMS);
 }
 .undersupply-table__pagination .ant-pagination-next:hover svg {
-    fill: var(--COLOR-ITEMS-SECOND);
+    fill: var(--COLOR_HOVER_THIRD);
 }
 .undersupply-table__pagination .ant-pagination-prev svg {
     fill: var(--COLOR-ACTIVE_ITEMS);
 }
 .undersupply-table__pagination .ant-pagination-prev:hover svg {
-    fill: var(--COLOR-ITEMS-SECOND);
+    fill: var(--COLOR_HOVER_THIRD);
 }
 
 .undersupply-table__pagination .ant-pagination-jump-next.ant-pagination-jump-next-custom-icon svg{

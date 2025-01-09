@@ -12,7 +12,7 @@ export const ButtonActionIcon: React.FC<ButtonActionIconProps> = ({
     onClick,
 }) => {
     return (
-        <button className={`ButtonActionIcon ${className}`} onClick={onClick}>
+        <button className={`ButtonActionIcon ${className ? className : ''}`} onClick={onClick}>
             {icon}
         </button>
     )

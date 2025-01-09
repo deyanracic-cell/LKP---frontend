@@ -35,6 +35,7 @@ export const UserActionForm: React.FC<UserActionFormPropsType> = (props) => {
                 </div>,
             ]}
             onCancel={props.handleButtonClick}
+            closeIcon={<CloseIcon />}
         >
             <Title level={5}>Применить для</Title>
             <SelectBatchParameters
