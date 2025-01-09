@@ -4,6 +4,9 @@ import { UserActionFormPropsType } from "types";
 import { SelectBatchParameters } from "./selectBatchParameters";
 import { SelectReasons } from "./selectReasons";
 import "./styles.css";
+import { BaseButton } from "components/ui/BaseButton/BaseButton";
+import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed";
+import { ReactComponent as CloseIcon } from '../../../../icons/cancel-icon.svg'
 
 const { Title } = Typography;
 const { TextArea } = Input;
@@ -11,63 +14,72 @@ const { TextArea } = Input;
 export const UserActionForm: React.FC<UserActionFormPropsType> = (props) => {
   if (props.actionType === "investigation") {
     return (
-      <Modal
-        className="Action"
-        title="Выяснение причин"
-        centered
-        open={props.actionVisible}
-        footer={[
-          <Button key="cancel" shape="round" onClick={props.handleButtonClick}>
-            Отмена
-          </Button>,
-          <Button
-            key="ok"
-            type="primary"
-            shape="round"
-            onClick={props.handleButtonClick}
-          >
-            ОК
-          </Button>,
-        ]}
-        onCancel={props.handleButtonClick}
-      >
-        <Title level={5}>Применить для</Title>
-        <SelectBatchParameters
-          batchParametersRequest={props.batchParametersRequest}
-          setBatchParameterValue={props.setBatchParameterValue}
-          batchParameterValue={props.batchParameterValue}
-        />
-      </Modal>
-    );
+        <Modal
+            className="Action"
+            title={<p className="Action__title">Выяснение причин</p>}
+            centered
+            open={props.actionVisible}
+            footer={[
+                <div className="Action__footer-container">
+                    <ButtonDashed
+                        text="Отмена"
+                        onClick={props.handleButtonClick}
+                        width={194}
+                    />
+                    <BaseButton
+                        text="Применить"
+                        type="button"
+                        onClick={props.handleButtonClick}
+                        width={250}
+                    />
+                </div>,
+            ]}
+            onCancel={props.handleButtonClick}
+        >
+            <Title level={5}>Применить для</Title>
+            <SelectBatchParameters
+                batchParametersRequest={props.batchParametersRequest}
+                setBatchParameterValue={props.setBatchParameterValue}
+                batchParameterValue={props.batchParameterValue}
+            />
+        </Modal>
+    )
   } else {
     return (
-      <Modal
-        className="Action"
-        title="Подтвердить/оспорить недопоставку"
-        centered
-        open={props.actionVisible}
-        footer={[
-          <Button key="cancel" shape="round" onClick={props.handleButtonClick}>
-            Отмена
-          </Button>,
-          <Button
-            key="ok"
-            type="primary"
-            shape="round"
-            onClick={props.handleButtonClick}
-          >
-            ОК
-          </Button>,
-        ]}
-        //onOk={handleButtonClick}
-        onCancel={props.handleButtonClick}
-      >
-        <Title level={5}>Причина недопоставки</Title>
-        <SelectReasons
-          reasonId={props.reasonId}
-          setReasonValue={props.setReasonValue}
-        />
-        {/* <Select
+        <Modal
+            className="Action"
+            title={
+                <p className="Action__title">
+                    Подтвердить/оспорить недопоставку
+                </p>
+            }
+            centered
+            open={props.actionVisible}
+            footer={[
+                <div className="Action__footer-container">
+                    <ButtonDashed
+                        text="Отмена"
+                        onClick={props.handleButtonClick}
+                        width={194}
+                    />
+                    <BaseButton
+                        text="Применить"
+                        type="button"
+                        onClick={props.handleButtonClick}
+                        width={250}
+                    />
+                </div>,
+            ]}
+            //onOk={handleButtonClick}
+            closeIcon={<CloseIcon />}
+            onCancel={props.handleButtonClick}
+        >
+            <p className="Action__subtitle">Причина недопоставки</p>
+            <SelectReasons
+                reasonId={props.reasonId}
+                setReasonValue={props.setReasonValue}
+            />
+            {/* <Select
           className="select-reason"
           showSearch
           placeholder="Укажите причину"
@@ -90,23 +102,24 @@ export const UserActionForm: React.FC<UserActionFormPropsType> = (props) => {
             </Option>
           ))}
         </Select> */}
-        <p />
-        <Title level={5}>Комментарий</Title>
-        <TextArea
-          rows={3}
-          value={props.commentValue}
-          onChange={(event) => {
-            props.setCommentValue(event.target.value);
-          }}
-        />
-        <p />
-        <Title level={5}>Применить для</Title>
-        <SelectBatchParameters
-          batchParametersRequest={props.batchParametersRequest}
-          setBatchParameterValue={props.setBatchParameterValue}
-          batchParameterValue={props.batchParameterValue}
-        />
-        {/* <Select
+            <p />
+            <p className="Action__subtitle">Комментарий</p>
+            <TextArea
+                className="Action__textarea"
+                rows={3}
+                value={props.commentValue}
+                onChange={(event) => {
+                    props.setCommentValue(event.target.value)
+                }}
+            />
+            <p />
+            <p className="Action__subtitle">Применить для</p>
+            <SelectBatchParameters
+                batchParametersRequest={props.batchParametersRequest}
+                setBatchParameterValue={props.setBatchParameterValue}
+                batchParameterValue={props.batchParameterValue}
+            />
+            {/* <Select
                     className="select-batchParameters"
                     placeholder="Укажите операцию"
                     value={props.batchParameterValue}
@@ -119,7 +132,7 @@ export const UserActionForm: React.FC<UserActionFormPropsType> = (props) => {
                         <Option key={param.id}>{param.value}</Option>
                     ))}
                 </Select> */}
-      </Modal>
-    );
+        </Modal>
+    )
   }
 };

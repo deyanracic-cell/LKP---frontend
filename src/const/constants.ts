@@ -1,5 +1,6 @@
 import exp from 'constants'
 
+export const COLOR_ACTIVE_ITEMS = 'var(--COLOR-ACTIVE_ITEMS)'
 export const LAYOUT_COLOR = '#f6f7f8'
 export const SERVICE_HEADER_COLOR = '#f6f7f8'
 export const HEADER_LAYOUT_COLOR = '#FFFFFF'

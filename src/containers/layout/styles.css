@@ -51,3 +51,12 @@ button.red{
     background: var(--COLOR_SELECTED_ITEMS) !important;
     color: white !important;
 }
+.rc-virtual-list-scrollbar.rc-virtual-list-scrollbar-vertical {
+    border: 1px solid #E2E2E2;
+    border-radius: 10px;
+    width: 10px !important;
+}
+.rc-virtual-list-scrollbar.rc-virtual-list-scrollbar-vertical .rc-virtual-list-scrollbar-thumb{
+    background: var(--COLOR_SELECTED_ITEMS) !important;
+    border-radius: 10px !important;
+}

@@ -1,11 +1,12 @@
 import './styles.css'
 
 interface ButtonDashedProps {
-    icon: React.ReactNode
-    onClick?: () => void
+    icon?: React.ReactNode
+    onClick?: (event: any) => void
     className?: string
     disabled?: boolean
     text: string
+    width?: number
 }
 export const ButtonDashed: React.FC<ButtonDashedProps> = ({
     icon,
@@ -13,15 +14,17 @@ export const ButtonDashed: React.FC<ButtonDashedProps> = ({
     className,
     disabled,
     text,
+    width
 }) => {
     return (
         <button
             onClick={onClick}
             className={`ButtonDashed ${className ? 'className' : ''}`}
+            style={{ maxWidth: width ? width + 'px' : '100%' }}
             disabled={disabled}
         >
             <p className="ButtonDashed__text">{text}</p>
-            <div className="ButtonDashed__icon">{icon}</div>
+            {icon && <div className="ButtonDashed__icon">{icon}</div>}
         </button>
     )
 }

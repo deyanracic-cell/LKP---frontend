@@ -1,6 +1,7 @@
 @import '/src/const/styles.css';
 
 .BaseButton{
+    border: none;
     display: inline-flex;
     height: 50px;
     padding: 16px;
@@ -9,9 +10,10 @@
     gap: 10px;
     flex-shrink: 0;
     border-radius: 30px;
-    background: var(--COLOR-ACTIVE_ITEMS);
+    background: var(--COLOR_BASE_BTN);
     cursor: pointer;
     transition: all .3s ease;
+    width: 100%;
 }
 .BaseButton:hover{
     opacity: .8;
@@ -23,4 +25,5 @@
     font-style: normal;
     font-weight: 400;
     line-height: 110%;
+    margin: 0;
 }

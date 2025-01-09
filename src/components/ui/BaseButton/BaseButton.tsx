@@ -4,9 +4,10 @@ import { NavLink } from "react-router-dom"
 interface BaseButtonProps {
     className?: string
     to?: string
-    onClick?: () => void
+    onClick?: (event: any) => void
     text: string
     type: 'button' | 'link'
+    width?: number
 }
 
 export const BaseButton: React.FC<BaseButtonProps> = ({
@@ -15,12 +16,14 @@ export const BaseButton: React.FC<BaseButtonProps> = ({
     text,
     type,
     onClick,
+    width
 }) => {
     switch (type) {
         case 'button':
             return (
                 <button
                     className={`BaseButton ${className}`}
+                    style={{ maxWidth: width ? width + 'px' : '100%'}}
                     type="button"
                     onClick={onClick}
                 >

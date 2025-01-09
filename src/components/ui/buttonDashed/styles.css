@@ -4,10 +4,12 @@
     column-gap: 4px;
     padding: 10px;
     align-items: center;
+    justify-content: center;
     background: transparent;
     border: 2px dashed var(--COLOR-ACTIVE_ITEMS);
     border-radius: 20px;
     cursor: pointer;
+    width: 100%;
 }
 .ButtonDashed__text{
     margin: 0;
