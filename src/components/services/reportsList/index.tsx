@@ -55,48 +55,6 @@ export const ReportsListForm: React.FC<ReportsListFormProps> = (props) => {
                     ) : (
                         ''
                     )}
-                    {authServices.has(Services.undersupplyReport) ? (
-                        <NavLink
-                            className="ReportsListForm__link"
-                            to={
-                                authServices.get(Services.undersupplyReport)
-                                    .path
-                            }
-                        >
-                            {authServices.get(Services.undersupplyReport).title}
-                            <DowloadIcon className="ReportsListForm__dowload-icon" />
-                        </NavLink>
-                    ) : (
-                        ''
-                    )}
-                    {authServices.has(Services.undersupplyReport) ? (
-                        <NavLink
-                            className="ReportsListForm__link"
-                            to={
-                                authServices.get(Services.undersupplyReport)
-                                    .path
-                            }
-                        >
-                            {authServices.get(Services.undersupplyReport).title}
-                            <DowloadIcon className="ReportsListForm__dowload-icon" />
-                        </NavLink>
-                    ) : (
-                        ''
-                    )}
-                    {authServices.has(Services.undersupplyReport) ? (
-                        <NavLink
-                            className="ReportsListForm__link"
-                            to={
-                                authServices.get(Services.undersupplyReport)
-                                    .path
-                            }
-                        >
-                            {authServices.get(Services.undersupplyReport).title}
-                            <DowloadIcon className="ReportsListForm__dowload-icon" />
-                        </NavLink>
-                    ) : (
-                        ''
-                    )}
                 </div>
                 <div style={{width: "187px"}}>
                     <ButtonDashed

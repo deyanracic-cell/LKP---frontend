@@ -22,21 +22,3 @@
     line-height: 140%;
     margin: 0;
 }
-.MainGreetingsComponent__btn{
-    display: inline-flex;
-    height: 50px;
-    padding: 16px;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-    flex-shrink: 0;
-    border: none;
-    border-radius: 30px;
-    background-color: var(--COLOR-ACTIVE_ITEMS);
-    color: var(--COLOR_TEXT_SECOND);
-    font-family: var(--BASE_FONT);
-    font-size: 14px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: 110%;
-}
