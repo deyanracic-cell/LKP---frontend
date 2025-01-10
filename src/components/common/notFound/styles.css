@@ -65,7 +65,7 @@
     font-weight: 400;
     line-height: 110%;
     border-radius: 30px;
-    background: var(--COLOR-ACTIVE_ITEMS);
+    background: var(--COLOR_BASE_BTN);
     border: none;
     padding: 16px;
     cursor: pointer;

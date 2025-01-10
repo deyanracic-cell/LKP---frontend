@@ -50,11 +50,13 @@ export const SelectBatchParameters: React.FC<
   let content;
   if (batchParametersResponse) {
     content = getBatchParameters(batchParametersResponse?.data)?.map(
-      (param) => (
-        // @ts-ignore
-        <Option key={param.id}>{param.value}</Option>
-      )
-    );
+        (param) => (
+            // @ts-ignore
+            <Option key={param.id} className={'select-batchParameters__option'}>
+                {param.value}
+            </Option>
+        )
+    )
   }
   return (
     <Select

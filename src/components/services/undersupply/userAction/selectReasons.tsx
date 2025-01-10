@@ -19,29 +19,35 @@ export const SelectReasons: React.FC<ISelectReasonsPropsType> = (props) => {
   //   );
   // }
   return (
-    <Select
-      className="select-reason"
-      showSearch
-      placeholder="Укажите причину"
-      optionFilterProp="children"
-      filterOption={(input, option) => inputContainOption(input, option)}
-      filterSort={(optionA, optionB) =>
-        optionA && optionB && optionA.children && optionB.children
-          ? optionA.children
-              .toString()
-              .toLowerCase()
-              .localeCompare(optionB.children.toString().toLowerCase())
-          : 0
-      }
-      value={props.reasonId}
-      onChange={(value) => props.setReasonValue(value)}
-    >
-      {data?.data.map((reason) => (
-        <Option key={reason.id} value={reason.id}>
-          {reason.value}
-        </Option>
-      ))}
-      {/* {content} */}
-    </Select>
-  );
+      <Select
+          className="select-reason"
+          showSearch
+          placeholder="Укажите причину"
+          optionFilterProp="children"
+          filterOption={(input, option) => inputContainOption(input, option)}
+          filterSort={(optionA, optionB) =>
+              optionA && optionB && optionA.children && optionB.children
+                  ? optionA.children
+                        .toString()
+                        .toLowerCase()
+                        .localeCompare(
+                            optionB.children.toString().toLowerCase()
+                        )
+                  : 0
+          }
+          value={props.reasonId}
+          onChange={(value) => props.setReasonValue(value)}
+      >
+          {data?.data.map((reason) => (
+              <Option
+                  key={reason.id}
+                  value={reason.id}
+                  className={'select-reason__option'}
+              >
+                  {reason.value}
+              </Option>
+          ))}
+          {/* {content} */}
+      </Select>
+  )
 };

@@ -70,38 +70,6 @@
 .ReportsListForm__link:hover .ReportsListForm__dowload-icon g path{
     stroke: #fff;
 }
-.ReportsListForm__additionally{
-    width: 187px;
-    display: flex;
-    column-gap: 4px;
-    padding: 10px;
-    align-items: center;
-    background: transparent;
-    border: 2px dashed var(--COLOR-ACTIVE_ITEMS);
-    border-radius: 20px;
-    cursor: pointer;
-}
-.ReportsListForm__additionally-text{
-    margin: 0;
-    color: var(--COLOR_TEXT_FIRST);
-    font-family: var(--BASE_FONT_SECOND);
-    font-size: 14px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: 140%;
-    transition: all .3 ease;
-}
-.ReportsListForm__additionally-icon{
-    width: 12px;
-    height: 12px;
-    transition: all .3 ease;
-}
-.ReportsListForm__additionally:hover .ReportsListForm__additionally-text{
-    color: var(--COLOR-ACTIVE_ITEMS);
-}
-.ReportsListForm__additionally:hover .ReportsListForm__additionally-icon path{
-    fill: var(--COLOR-ACTIVE_ITEMS);
-}
 .ReportsListForm__select-container{
     display: flex;
     column-gap: 5px;

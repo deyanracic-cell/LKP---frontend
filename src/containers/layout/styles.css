@@ -1,11 +1,19 @@
 @import '/src/const/styles.css';
 
-.a-content {
+.site-layout-content{
+    background: var(--MAIN_LAYOUT_COLOR);
+    padding: var(--CONTENT_MAIN_PAGGINGS);
     min-height: var(--LAYOUT_HEIGHT);
+    max-height: var(--LAYOUT_HEIGHT);
+    width: 100%;
+    overflow: auto;
 }
-.ant-modal .ant-modal-header{
-    margin-bottom: 24px;
+.a-content {
+    margin: 0 auto;
+    /* max-width: var(--MAIN_CONTENT_MAX_WIDTH); */
+    width: 100%;
 }
+
 .llll {
     background: rgba(253, 253, 253, 0.685);
     border: 2px;
@@ -37,7 +45,6 @@ button.red{
     background: var(--COLOR_RED_BUTTON) !important;
     color: white !important;
 }
-.ant-select-item-option-selected:not(.ant-select-item-option-disabled){
-    background: var(--COLOR_SELECTED_ITEMS) !important;
-    color: white !important;
+.required_orange{
+    color: #FE8126;
 }

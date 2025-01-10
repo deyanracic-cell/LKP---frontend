@@ -1,12 +1,12 @@
 import './styles.css'
-import { Button, Spin, Table, Tooltip } from 'antd'
+import { Spin, Table, Tooltip } from 'antd'
 import { ActionsColumnsType, IValue, TableSupplierFormPropsType } from 'types'
-import { ReactComponent as AcceptIcon } from 'icons/accept.svg'
-import { ReactComponent as CanselIcon } from 'icons/cancel.svg'
-import { ReactComponent as QuestionIcon } from 'icons/question.svg'
+import { ReactComponent as AcceptIcon } from 'icons/ok-icon.svg'
+import { ReactComponent as CanselIcon } from 'icons/cancel-icon.svg'
+import { ReactComponent as QuestionIcon } from 'icons/quiestion-icon.svg'
 import { uuidv4 } from 'modules/undersupply'
 import { filterSearch, getColumnSearchProps, noWrapTitle } from 'modules/utils'
-import { COLOR_GREEN_BUTTON } from 'const/constants'
+import { ButtonActionIcon } from 'components/ui/buttonActionIcon/buttonActionIcon'
 
 export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
     props
@@ -20,7 +20,8 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
     function getColumns() {
         const commonColumns = [
             {
-                title: 'ЗАКАЗ',
+                title: 'Заказ',
+                width: 240,
                 children: [
                     {
                         title: noWrapTitle('Дата'),
@@ -41,6 +42,7 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                         ),
                     },
                     {
+                        width: 90,
                         title: noWrapTitle('Магазин'),
                         dataIndex: 'store',
                         align: 'left',
@@ -57,13 +59,13 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
             {
                 title: 'ТТН',
                 dataIndex: 'ttnNumber',
-                align: 'left',
-                width: 70,
+                align: 'center',
+                width: 80,
                 filteredValue: null,
                 ...getColumnSearchProps('ttnNumber', 'по номеру ТТН'),
             },
             {
-                title: 'ДАТА ПОСТУПЛЕНИЯ',
+                title: 'Дата поступления',
                 width: 180,
                 children: [
                     {
@@ -85,9 +87,10 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                 ],
             },
             {
-                title: 'НОМЕНКЛАТУРА',
+                title: 'Номенклатура',
                 children: [
                     {
+                        width: 70,
                         title: 'Код',
                         dataIndex: 'code',
                         align: 'left',
@@ -123,12 +126,12 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                 ],
             },
             {
-                title: 'ОСТАТОК',
+                title: 'Остаток',
                 children: [
                     {
                         title: noWrapTitle('Кол-во'),
                         dataIndex: 'quantity',
-                        align: 'right',
+                        align: 'left',
                         width: 70,
                         responsive: ['xs'],
                         filteredValue: null,
@@ -136,7 +139,7 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                     {
                         title: noWrapTitle('Сумма'),
                         dataIndex: 'sum',
-                        align: 'right',
+                        align: 'left',
                         responsive: ['xs'],
                         filteredValue: null,
                     },
@@ -146,7 +149,7 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
 
         if (props.actionComposition.length > 0) {
             const columnsProps = getColumnsProps()
-            let actionsColumns: ActionsColumnsType[] = []
+            const actionsColumns: ActionsColumnsType[] = []
             actionsColumns.push({
                 key: 'gre',
                 responsive: ['xs'],
@@ -154,20 +157,15 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                 render: (row) => {
                     const actionElement: JSX.Element[] =
                         props.actionComposition.map((action: string) => {
-                            // @ts-ignore
-                            let columnProps = columnsProps[action]
+                            const columnProps = columnsProps[action]
                             return (
                                 <Tooltip
                                     title={columnProps.name}
                                     key={uuidv4()}
                                 >
-                                    {' '}
-                                    <Button
-                                        className="button-action"
+                                    <ButtonActionIcon
+                                        className={columnProps.className}
                                         icon={columnProps.icon}
-                                        // ghost={true}
-                                        style={columnProps.style}
-                                        shape="circle"
                                         onClick={() => {
                                             props.handleActionOnClick(
                                                 row,
@@ -178,7 +176,7 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                                 </Tooltip>
                             )
                         })
-                    return <>{actionElement}</>
+                    return <div className='TableSupplierForm__actionBtns'>{actionElement}</div>
                 },
             })
 
@@ -188,44 +186,32 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                 filteredValue: null,
                 // @ts-ignore
                 children: actionsColumns,
+                rowSpan: 2
             })
         }
 
         return commonColumns
     }
 
-    function getColumnsProps() {
-        return {
-            accept: {
-                name: 'Подтвердить',
-                responsive: ['xs'],
-                icon: <AcceptIcon />,
-                style: {
-                    backgroundColor: COLOR_GREEN_BUTTON,
-                    color: 'white',
+        function getColumnsProps(): {[key: string]:{name: string, icon: React.ReactNode, className: string}} {
+            return {
+                accept: {
+                    name: 'Подтвердить',
+                    icon: <AcceptIcon />,
+                    className: 'action-accept',
                 },
-            },
-            reject: {
-                name: 'Оспорить',
-                responsive: ['xs'],
-                icon: <CanselIcon />,
-                style: {
-                    backgroundColor: '#828282',
-                    color: 'white',
+                reject: {
+                    name: 'Оспорить',
+                    icon: <CanselIcon />,
+                    className: 'action-cancel',
                 },
-            },
-            investigation: {
-                name: 'Выяснение причин',
-                responsive: ['xs'],
-                icon: <QuestionIcon />,
-                style: {
-                    backgroundColor: '#fff500',
-                    color: 'white',
+                investigation: {
+                    name: 'Выяснение причин',
+                    icon: <QuestionIcon />,
+                    className: 'action-question',
                 },
-            },
+            }
         }
-    }
-
     const columns = getColumns()
 
     return (
@@ -240,8 +226,9 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
             onChange={props.handleChange}
             loading={props.loading}
             pagination={{
+                className: 'undersupply-table__pagination',
                 current: props.currentPage,
-                position: ['bottomRight'],
+                position: ['bottomLeft'],
                 responsive: true,
                 showSizeChanger: true,
                 hideOnSinglePage: true,
@@ -250,9 +237,9 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                 onShowSizeChange: (current, size) => props.setPageSize(size),
             }}
             scroll={{ x: 'max-content', y: props.scroll }}
-            rowClassName={(record, index) =>
-                index % 2 === 0 ? 'table-row-light' : 'table-row-dark'
-            }
+            // rowClassName={(record, index) =>
+            //     index % 2 === 0 ? 'table-row-light' : 'table-row-dark'
+            // }
         />
     )
 }

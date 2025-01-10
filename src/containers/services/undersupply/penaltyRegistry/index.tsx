@@ -316,7 +316,7 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
   );
 
   return (
-      <div className="div-table" style={{ height: 'var(--LAYOUT_HEIGHT)' }}>
+      <div className="div-table">
           <Spin size="large" spinning={loading} delay={300}>
               <PageHeaderPenaltyRegistryContainer
                   setParametersVisible={setParametersVisible}
@@ -330,27 +330,29 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
                   setFiltersParams={setFiltersParams}
                   period={filtersParams.period}
               />
-              <PenaltyRegistryForm
-                  tableContent={tableContent ? tableContent : []}
-                  form={form}
-                  isEditing={isEditing}
-                  supplierSolutionOnChangeHandler={
-                      supplierSolutionOnChangeHandler
-                  }
-                  supplierSolutionOnClear={supplierSolutionOnClear}
-                  penaltyRegistryVisible={penaltyRegistryVisible}
-                  onCloseHandler={onCloseHandler}
-                  onConfirmHandler={onConfirmHandler}
-                  period={filtersParams.period}
-                  // setPeriod={setPeriod}
-                  loading={tableLoading}
-                  pageSize={pageSize}
-                  setPageSize={setPageSize}
-                  downloadFileClick={downloadFileClick}
-                  managerSolutionsFilter={managerSolutionsFilter}
-                  paymentOptions={paymentOptions?.data}
-                  paymentOptionsLoading={paymentOptionsLoading}
-              />
+              <div className="div-table__container">
+                  <PenaltyRegistryForm
+                      tableContent={tableContent ? tableContent : []}
+                      form={form}
+                      isEditing={isEditing}
+                      supplierSolutionOnChangeHandler={
+                          supplierSolutionOnChangeHandler
+                      }
+                      supplierSolutionOnClear={supplierSolutionOnClear}
+                      penaltyRegistryVisible={penaltyRegistryVisible}
+                      onCloseHandler={onCloseHandler}
+                      onConfirmHandler={onConfirmHandler}
+                      period={filtersParams.period}
+                      // setPeriod={setPeriod}
+                      loading={tableLoading}
+                      pageSize={pageSize}
+                      setPageSize={setPageSize}
+                      downloadFileClick={downloadFileClick}
+                      managerSolutionsFilter={managerSolutionsFilter}
+                      paymentOptions={paymentOptions?.data}
+                      paymentOptionsLoading={paymentOptionsLoading}
+                  />
+              </div>
           </Spin>
       </div>
   )

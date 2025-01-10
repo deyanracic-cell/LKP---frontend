@@ -6,6 +6,6 @@ interface TitlePageProps {
 }
 
 export const TitlePage: React.FC<TitlePageProps> = ({title, className}) => {
-    return <h2 className={`TitlePage ${className}`}>{title}</h2>
+    return <h2 className={`TitlePage ${className ? className : ''}`}>{title}</h2>
 }
  

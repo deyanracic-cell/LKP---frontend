@@ -24,6 +24,7 @@ import {
   TABLE_ROW_HOWER_COLOR,
   FOOTER_LAYOUT_COLOR,
   MENU_LAYOUT_COLOR,
+  COLOR_ACTIVE_ITEMS,
 } from 'const/constants'
 import { ModalUserNoUuid } from "components/main/modalUserNoUuid";
 import { useAppDispatch } from "redux/store";
@@ -65,7 +66,7 @@ const LayoutContainer: React.FC = () => {
           theme={{
               components: {
                   Layout: {
-                    //   headerBg: HEADER_LAYOUT_COLOR,
+                      //   headerBg: HEADER_LAYOUT_COLOR,
                       siderBg: LAYOUT_COLOR,
                       bodyBg: LAYOUT_COLOR,
                   },

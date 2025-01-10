@@ -1,8 +1,18 @@
-.undersupply-penalty-info-href {
-    font-family: var(--BASE_FONT);
-    font-size: 18px;
+@import "/src/const/styles.css";
+.PageHeaderTableSupplierForm{
+    padding: 0 0 var(--CONTENT_HEADER_PADDING_BOTTOM) 0;
 }
-
-.supplier-page-header{    
-    padding: var(--PADDING_MAIN);
+.PageHeaderTableSupplierForm__container{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+.PageHeaderTableSupplierForm__btns{
+    display: flex;
+    gap: 10px;
+}
+.PageHeaderTableSupplierForm__links{
+    display: flex;
+    gap: 10px;
 }

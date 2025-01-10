@@ -1,13 +1,20 @@
 @import 'const/styles.css';
 
-.undersupplyrep-page-header{
+/* .undersupplyrep-page-header{
     padding: 0;
     height: var(--PAGE_HEAD_HEIGHT);
-}
-.ant-picker-range{
-    margin-left: 5px;
-    margin-right: 8px;
-}
-/* .a-content{
-    height: var(--LAYOUT_HEIGHT);
 } */
+.PageHeaderReportSupplierForm{
+    padding: 0 0 var(--CONTENT_HEADER_PADDING_BOTTOM) 0;
+}
+
+.PageHeaderReportSupplierForm__container{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+.PageHeaderReportSupplierForm__btns{
+    display: flex;
+    gap: 10px;
+}

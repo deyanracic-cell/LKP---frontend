@@ -1,12 +1,11 @@
 @import '/src/const/styles.css';
 
 .MainPage{
-    padding: 40px 20px 60px 20px;
-    box-sizing: border-box;
-    background-color: var(--MAIN_LAYOUT_COLOR);
+
 }
 .MainPage__container{
     max-width: var(--MAIN_CONTENT_MAX_WIDTH);
+    width: 100%;
     margin: 0 auto;
 }
 .MainPage__grid{
@@ -14,6 +13,7 @@
     grid-template-columns: 565px 495px;
     grid-template-rows: auto;
     grid-gap: 20px;
+    justify-content: center;
 }
 .MainPage__flex{
     display: flex;
@@ -22,4 +22,10 @@
 }
 .MainPage_vh{
     height: var(--LAYOUT_HEIGHT);
+}
+
+@media (max-width: 1400px) {
+    .MainPage__grid{
+        grid-template-columns: 1fr;
+    }
 }

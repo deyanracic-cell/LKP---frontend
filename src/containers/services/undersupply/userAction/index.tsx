@@ -18,28 +18,28 @@ export const UserActionContainer: React.FC<UserActionContainerPropsType> = (
   }
 
   function handleButtonClick(event: any) {
-    if (event.target.innerText === "ОК") {
-      if (props.actionType !== "investigation") {
-        let failure = false;
-        if (reasonId === null) {
-          openNotification(
-            "warning",
-            "Операция не выполнена",
-            "Укажите причину недопоставки"
-          );
-          failure = true;
+    if (event.target.innerText === 'Применить') {
+        if (props.actionType !== 'investigation') {
+            let failure = false
+            if (reasonId === null) {
+                openNotification(
+                    'warning',
+                    'Операция не выполнена',
+                    'Укажите причину недопоставки'
+                )
+                failure = true
+            }
+            if (commentValue.length === 0 || commentValue.trim().length === 0) {
+                openNotification(
+                    'warning',
+                    'Операция не выполнена',
+                    'Необходимо заполнить комментарий'
+                )
+                failure = true
+            }
+            if (failure) return
         }
-        if (commentValue.length === 0 || commentValue.trim().length === 0) {
-          openNotification(
-            "warning",
-            "Операция не выполнена",
-            "Необходимо заполнить комментарий"
-          );
-          failure = true;
-        }
-        if (failure) return;
-      }
-      props.handleUserAction(batchParameterValue, reasonId, commentValue);
+        props.handleUserAction(batchParameterValue, reasonId, commentValue)
     }
     props.setActionVisible(false);
     clearLocalState();

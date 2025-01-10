@@ -9,11 +9,6 @@
 .FooterTechnicalSupport_menuFold{
     row-gap: 29px;
 }
-/* .FooterTechnicalSupport__container{
-    display: flex;
-    gap: 20px;
-    align-items: center;
-} */
 .FooterTechnicalSupport__info{
     display: flex;
     flex-direction: column;
@@ -25,7 +20,6 @@
     opacity: .3;
     transition: opacity .3 ease;
 }
-
 .FooterTechnicalSupport__title {
     font-family: var(--BASE_FONT);
     margin: 0;
@@ -36,19 +30,10 @@
     line-height: 110%;
 }
 .FooterTechnicalSupport__link{
-    /* color: var(--COLOR_TEXT_SECOND);
-    font-family: var(--BASE_FONT);
-    font-size: 20px;
-    font-style: normal;
-    font-weight: 700;
-    line-height: normal; */
-
     display: flex;
     gap: 20px;
     align-items: center;
 }
-
-
 .FooterTechnicalSupport__text{
     color: var(--COLOR_TEXT_SECOND);
     font-family: var(--BASE_FONT);
@@ -60,9 +45,8 @@
     transition: all .3s ease;
 }
 .FooterTechnicalSupport__link:hover .FooterTechnicalSupport__text{
-    color: var(--COLOR-ITEMS-SECOND);
+    color: var(--COLOR_HOVER_THIRD);
 }
-
 .FooterTechnicalSupport__link:hover .FooterTechnicalSupport__icon{
     opacity: 1;
 }

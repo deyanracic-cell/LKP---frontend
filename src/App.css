@@ -1,9 +1,5 @@
 @import 'const/styles.css';
 
-
-.site-layout-content {
-    /* background: var(--LAYOUT_COLOR); */
-}
 #root .ant-spin-dot-holder{
     color: var(--COLOR-ACTIVE_ITEMS);
 }

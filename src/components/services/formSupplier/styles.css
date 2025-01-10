@@ -16,10 +16,10 @@
 .typical-conditions.ant-select-status-success:not(.ant-select-disabled):not(.ant-select-customize-input):not(.ant-pagination-size-changer)
  .ant-select-selector, 
  .typical-conditions .ant-input-number-status-success:not(.ant-input-number-disabled):not(.ant-input-number-borderless).ant-input-number{
-border-color: #52c41a;
+border-color: var(--COLOR-ACTIVE_ITEMS)
 }
 .ant-form-item .ant-form-item-explain-success .typical-conditions{
-color: #52c41a;
+color: var(--COLOR-ACTIVE_ITEMS)
 }
 .form-supplier-page-header__title-container{
     display: flex;
@@ -37,7 +37,7 @@ color: #52c41a;
     margin: 0;
 }
 .form-supplier-page-header__title-subtext_status{
-    color: var(--COLOR-ACTIVE_ITEMS)
+    color: var(--COLOR-ACTIVE_ITEMS);
 }
 
 .form-supplier-page-header .ant-page-header-heading-title {

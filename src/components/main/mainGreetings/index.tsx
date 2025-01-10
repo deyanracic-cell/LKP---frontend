@@ -1,6 +1,7 @@
 import { Spin } from 'antd/lib';
 import './styles.css';
 import { TitlePage } from 'components/ui/titlePage/titlePage';
+import { BaseButton } from 'components/ui/BaseButton/BaseButton';
 
 interface MainGreetingsComponentProps {
     userName: string | null;
@@ -11,19 +12,18 @@ export const MainGreetingsComponent: React.FC<MainGreetingsComponentProps> = (
 ) => {
     return (
         <div className="MainGreetingsComponent">
-            <Spin
-                spinning={Boolean(!props.userName)}
-                delay={300}
-            >
+            <Spin spinning={Boolean(!props.userName)} delay={300}>
                 <div className="MainGreetingsComponent__info">
-                    <TitlePage title={`Добрый день, ${props.userName ? props.userName : ''}!`}/>
+                    <TitlePage
+                        title={`Добрый день, ${
+                            props.userName ? props.userName : ''
+                        }!`}
+                    />
                     <p className="MainGreetingsComponent__subtitle">
                         Ознакомьтесь со статистикой за последний месяц
                     </p>
                 </div>
-                <button className="MainGreetingsComponent__btn">
-                    Подробный отчет
-                </button>
+                <BaseButton text="Подробный отчет" type='button' width={138}/>
             </Spin>
         </div>
     )
