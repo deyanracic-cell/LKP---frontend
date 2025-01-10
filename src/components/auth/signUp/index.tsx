@@ -231,52 +231,82 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                           <ProFormText label="Отчество" name={'surname'} />
                       </ProForm.Group>
                       <ProFormText
-                        //   label="Телефон (работа)"
-                          label="Номер телефона"
+                          //   label="Телефон (работа)"
+                          label={
+                              <p className="SignUpForm__subtitle">
+                                  Номер телефона{' '}
+                                  <span className="SignUpForm__subtitle_second">
+                                      используется при авторизации для получение
+                                      кода
+                                  </span>
+                              </p>
+                          }
                           name={'phone'}
                           rules={[
-                            { 
-                                required: true,
-                                message: 'Введите номер телефона'
-                            },
-                            {
-                                pattern: /^\d{10}/,
-                                message: 'Номер телефон должен состоять из 10 цифр (без +7)'
-                            },
-                            {
-                                validator: (_, value: string) => {
-                                    const numericValue = value.replace(/\D/g, '')
-                                    if(numericValue.length > 10) {
-                                        return Promise.reject(new Error('Номер телефон должен состоять из 10 цифр (без +7)'))
-                                    }
-                                    return Promise.resolve()
-                                },
-                            }
-                            ]}
-                            fieldProps={{
-                                maxLength: 12,
-                                // formatter: (value: string) => {
-                                //    const numericValue = value.replace(/\D/g, '').slice(1)
-                                //     return numericValue ? `+7 ${numericValue}` : '+7'
-                                // },
-                                onChange: (e: any) => {
-                                    const numericValue = e.target.value.replace(/\D/g, '')
-                                    e.target.value = `+7 ${numericValue.slice(0, 10)}`
-                                    
-                                },
-                                onBlur: (e: any) => {
-                                    const numericValue = e.target.value.replace(/\D/g, '').slice(1)
-                                    if(numericValue.length < 10) {
-                                        e.target.value = `+7 `
-                                    }
-                                }
-                            }}
-                            normalize={(value: string) => {
-                                return value ? value.replace('+7 ', '') : ''
-                            }}
+                              {
+                                  required: true,
+                                  message: 'Введите номер телефона',
+                              },
+                              {
+                                  pattern: /^\d{10}/,
+                                  message:
+                                      'Номер телефон должен состоять из 10 цифр (без +7)',
+                              },
+                              {
+                                  validator: (_, value: string) => {
+                                      const numericValue = value.replace(
+                                          /\D/g,
+                                          ''
+                                      )
+                                      if (numericValue.length > 10) {
+                                          return Promise.reject(
+                                              new Error(
+                                                  'Номер телефон должен состоять из 10 цифр (без +7)'
+                                              )
+                                          )
+                                      }
+                                      return Promise.resolve()
+                                  },
+                              },
+                          ]}
+                          fieldProps={{
+                              maxLength: 12,
+                              // formatter: (value: string) => {
+                              //    const numericValue = value.replace(/\D/g, '').slice(1)
+                              //     return numericValue ? `+7 ${numericValue}` : '+7'
+                              // },
+                              onChange: (e: any) => {
+                                  const numericValue = e.target.value.replace(
+                                      /\D/g,
+                                      ''
+                                  )
+                                  e.target.value = `+7 ${numericValue.slice(
+                                      0,
+                                      10
+                                  )}`
+                              },
+                              onBlur: (e: any) => {
+                                  const numericValue = e.target.value
+                                      .replace(/\D/g, '')
+                                      .slice(1)
+                                  if (numericValue.length < 10) {
+                                      e.target.value = `+7 `
+                                  }
+                              },
+                          }}
+                          normalize={(value: string) => {
+                              return value ? value.replace('+7 ', '') : ''
+                          }}
                       />
                       <ProFormText
-                          label="Email"
+                          label={
+                              <p className="SignUpForm__subtitle">
+                                  Email{' '}
+                                  <span className="SignUpForm__subtitle_second ">
+                                      используется при авторизации - логин
+                                  </span>
+                              </p>
+                          }
                           name={'email'}
                           fieldProps={{
                               defaultValue: '',
@@ -473,8 +503,18 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                           ]}
                       >
                           <Checkbox.Group style={{ width: '100%' }}>
+                              {/* <Row>
+                                  {waresGroup?.data
+                                      .map((value) => (
+                                          <Col key={value.groupId} span={12}>
+                                              <Checkbox value={value.groupId}>
+                                                  {value.groupName}
+                                              </Checkbox>
+                                          </Col>
+                                      ))}
+                              </Row> */}
                               <Row>
-                                  {waresGroup?.data.map((value) => (
+                                  {waresGroup?.data?.slice().sort((a,b) => a.groupName.localeCompare(b.groupName)).map((value) => (
                                       <Col key={value.groupId} span={12}>
                                           <Checkbox value={value.groupId}>
                                               {value.groupName}

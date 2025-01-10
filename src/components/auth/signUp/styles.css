@@ -1,3 +1,4 @@
+@import '/src/const/styles.css';
 .sign-up-form-container{
     
   display: grid;
@@ -37,4 +38,17 @@ max-height: calc( var(--LAYOUT_HEIGHT) - 250px);
 }
 .sign-up-form .ant-pro-steps-form-step:has(#step3){
     height: calc( var(--LAYOUT_HEIGHT) - 250px);
+}
+
+.SignUpForm__subtitle{
+    margin: 0;
+}
+.SignUpForm__subtitle_second{
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 80%;
+    opacity: .4;
 }
