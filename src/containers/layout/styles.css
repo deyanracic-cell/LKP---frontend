@@ -75,7 +75,7 @@ button.red{
     background-color: #f0f0f0;
 } 
 .ant-table-body { 
-    scrollbar-color: var(--COLOR_SELECTED_ITEMS) #fff;
+    scrollbar-color: var(--COLOR-ACTIVE_ITEMS) #fff;
 }
 
 .ant-checkbox.ant-checkbox-checked .ant-checkbox-inner{
@@ -89,6 +89,7 @@ button.red{
 .ant-checkbox-wrapper:hover .ant-checkbox-inner {
     border: 1px solid #d9d9d9 !important;
 }
+
 .ant-input-outlined:focus-within {
     border-color: var(--COLOR_SELECTED_ITEMS);
 }
@@ -101,4 +102,45 @@ button.red{
 }
 .react-code-input input:hover {
     border-color: var(--COLOR_HOVER_FIRST) !important;
+}
+
+.ant-picker.ant-picker-range.ant-picker-outlined:hover{
+    border-color: var(--COLOR_HOVER_FIRST);
+}
+.ant-picker.ant-picker-range.ant-picker-outlined:focus-within{
+    border-color: var(--COLOR_SELECTED_ITEMS);
+}
+.ant-picker-focused .ant-picker-active-bar {
+    background-color: var(--COLOR_SELECTED_ITEMS);
+}
+.ant-picker-body .ant-picker-content .ant-picker-cell-in-view.ant-picker-cell-range-start .ant-picker-cell-inner{
+    background-color: var(--COLOR_SELECTED_ITEMS);
+}
+.ant-picker-body .ant-picker-content .ant-picker-cell-in-view.ant-picker-cell-range-end .ant-picker-cell-inner{
+    background-color: var(--COLOR_SELECTED_ITEMS);
+}
+.ant-picker-cell-today .ant-picker-cell-inner{
+    border: 1px solid var(--COLOR_SELECTED_ITEMS);
+}
+.ant-picker-range{
+    margin-left: 5px;
+    margin-right: 8px;
+}
+
+.ag-wrapper.ag-input-wrapper.ag-checkbox-input-wrapper.ag-checked::after{
+    color: var(--COLOR_SELECTED_ITEMS);
+}
+
+.ag-wrapper.ag-input-wrapper.ag-toggle-button-input-wrapper.ag-checked{
+    background-color: var(--COLOR_SELECTED_ITEMS);
+    border-color: var(--COLOR_SELECTED_ITEMS);
+}
+.ag-wrapper.ag-input-wrapper.ag-toggle-button-input-wrapper.ag-checked::before{
+    border-color: var(--COLOR_SELECTED_ITEMS);
+}
+.ag-input-field-input.ag-toggle-button-input{
+    cursor: pointer;
+}
+.ag-input-field-label.ag-label.ag-toggle-button-label{
+    cursor: pointer;
 }

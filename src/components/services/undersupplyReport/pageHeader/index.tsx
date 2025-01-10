@@ -1,68 +1,76 @@
 import "./style.css";
-import { Button, Tooltip, DatePicker, Space } from "antd";
+import { Tooltip, DatePicker } from "antd";
 import { PageHeader } from "@ant-design/pro-layout";
 import { DateFormat, PageHeaderReportSupplierFormPropsType } from "types";
-import { SearchOutlined } from "@ant-design/icons";
 import "dayjs/locale/ru";
-import { ReactComponent as FilterIcon } from "icons/filter.svg";
-import { ReactComponent as ManualIcon } from "icons/manual.svg";
+import { TitlePage } from "components/ui/titlePage/titlePage";
+import { ButtonIcon } from "components/ui/buttonIcon/buttonIcon";
+import { ReactComponent as FilterIcon } from 'icons/btn-filter-icon.svg'
+import { ReactComponent as ManualIcon } from 'icons/btn-instruction-icon.svg'
+import { BaseButton } from "components/ui/BaseButton/BaseButton";
 
 export const PageHeaderReportSupplierForm: React.FC<
   PageHeaderReportSupplierFormPropsType
 > = (props) => {
   const { RangePicker } = DatePicker;
   return (
-    <PageHeader
-      className="undersupplyrep-page-header"
-      backIcon={false}
-      title="УРОВЕНЬ СЕРВИСА"
-      subTitle={
-        <Space size={"small"} key="undersupplyrep-header-subtitle">
-          <Tooltip title="Фильтры" key="filter">
-            <Button
-              icon={<FilterIcon />}
-              ghost={true}
-              shape="circle"
-              onClick={() => {
-                props.setParametersVisible(true);
-              }}
-            />
-          </Tooltip>
-          {props.instruction ? (
-            <Tooltip title="Инструкция" key="manual">
-              <a
-                key="instruction"
-                download
-                target="_blank"
-                rel="noreferrer"
-                href={props.instruction}
+      <PageHeader
+          className="undersupplyrep-page-header PageHeaderReportSupplierForm"
+          backIcon={false}
+          title={<TitlePage title="Уровень сервиса" />}
+          extra={
+              <div
+                  className="PageHeaderReportSupplierForm__container"
+                  key="undersupplyrep-header-subtitle"
               >
-                <Button icon={<ManualIcon />} ghost={true} shape="circle" />
-              </a>
-            </Tooltip>
-          ) : null}
-          <Tooltip title="Период" key="period">
-            <RangePicker
-              {...(props.startDate.dayjs && props.endDate.dayjs
-                ? { defaultValue: [props.startDate.dayjs, props.endDate.dayjs] }
-                : {})}
-              format={DateFormat.toStringDDDot}
-              onChange={props.datePickerOnChangeHandler}
-            />
-          </Tooltip>
-          <Tooltip title="Поиск" key="search">
-            <Button
-              type="primary"
-              icon={<SearchOutlined rev={undefined} />}
-              onClick={() => {
-                props.refreshTableContent();
-              }}
-            >
-              Поиск
-            </Button>
-          </Tooltip>
-        </Space>
-      }
-    />
-  );
+                  <ButtonIcon
+                      title="Фильтры"
+                      className="button-filter"
+                      icon={<FilterIcon />}
+                      onClick={() => {
+                          props.setParametersVisible(true)
+                      }}
+                  />
+                  {props.instruction ? (
+                      <Tooltip title="Инструкция" key="manual">
+                          <a
+                              key="instruction"
+                              download
+                              target="_blank"
+                              rel="noreferrer"
+                              href={props.instruction}
+                          >
+                              <ButtonIcon
+                                  title="Инструкция"
+                                  icon={<ManualIcon />}
+                              />
+                          </a>
+                      </Tooltip>
+                  ) : null}
+                  <Tooltip title="Период" key="period">
+                      <RangePicker
+                          {...(props.startDate.dayjs && props.endDate.dayjs
+                              ? {
+                                    defaultValue: [
+                                        props.startDate.dayjs,
+                                        props.endDate.dayjs,
+                                    ],
+                                }
+                              : {})}
+                          format={DateFormat.toStringDDDot}
+                          onChange={props.datePickerOnChangeHandler}
+                      />
+                  </Tooltip>
+                  <Tooltip title="Поиск" key="search">
+                      <BaseButton
+                          text="Поиск"
+                          type="button"
+                          onClick={props.refreshTableContent}
+                          width={100}
+                      />
+                  </Tooltip>
+              </div>
+          }
+      />
+  )
 };

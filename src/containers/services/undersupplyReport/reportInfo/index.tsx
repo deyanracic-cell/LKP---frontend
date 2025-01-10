@@ -131,7 +131,7 @@ export const UndersupplyReportContainer: React.FC = () => {
   }, []);
 
   return (
-      <div className="div-common" style={{ height: '100%' }}>
+      <div className="div-common">
           <PageHeaderReportSupplierForm
               refreshTableContent={refreshTableContent}
               datePickerOnChangeHandler={datePickerOnChangeHandler}
