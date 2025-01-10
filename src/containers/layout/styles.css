@@ -144,3 +144,8 @@ button.red{
 .ag-input-field-label.ag-label.ag-toggle-button-label{
     cursor: pointer;
 }
+
+.ant-dropdown .ant-dropdown-menu .ant-dropdown-menu-item.ant-dropdown-menu-item-only-child.ant-dropdown-menu-item-active{
+    background-color: var(--COLOR_HOVER_FIRST);
+    color: var(--COLOR_HOVER_SECOND);
+}
