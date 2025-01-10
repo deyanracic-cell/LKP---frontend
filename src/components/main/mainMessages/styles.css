@@ -72,3 +72,9 @@
     text-underline-offset: auto;
     text-underline-position: from-font;
 }
+
+@media (max-width: 1400px) {
+    .MainMessagesComponent{
+        justify-content: center;
+    }
+}

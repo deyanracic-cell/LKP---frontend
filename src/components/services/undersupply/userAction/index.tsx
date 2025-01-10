@@ -1,4 +1,4 @@
-import { Input, Button, Modal, Typography } from "antd";
+import { Input, Modal, Typography } from "antd";
 import React from "react";
 import { UserActionFormPropsType } from "types";
 import { SelectBatchParameters } from "./selectBatchParameters";
@@ -7,6 +7,7 @@ import "./styles.css";
 import { BaseButton } from "components/ui/BaseButton/BaseButton";
 import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed";
 import { ReactComponent as CloseIcon } from '../../../../icons/cancel-icon.svg'
+import { TitleModal } from "components/ui/titleModal/titleModal";
 
 const { Title } = Typography;
 const { TextArea } = Input;
@@ -15,8 +16,8 @@ export const UserActionForm: React.FC<UserActionFormPropsType> = (props) => {
   if (props.actionType === "investigation") {
     return (
         <Modal
-            className="Action"
-            title={<p className="Action__title">Выяснение причин</p>}
+            className="modal Action"
+            title={<TitleModal text="Выяснение причин" />}
             centered
             open={props.actionVisible}
             footer={[
@@ -48,12 +49,8 @@ export const UserActionForm: React.FC<UserActionFormPropsType> = (props) => {
   } else {
     return (
         <Modal
-            className="Action"
-            title={
-                <p className="Action__title">
-                    Подтвердить/оспорить недопоставку
-                </p>
-            }
+            className="modal Action"
+            title={<TitleModal text="Подтвердить/оспорить недопоставку" />}
             centered
             open={props.actionVisible}
             footer={[

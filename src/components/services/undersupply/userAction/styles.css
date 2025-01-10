@@ -50,34 +50,17 @@
     outline-color: var(--COLOR-ACTIVE_ITEMS) !important;
 }
 .Action{
-    padding: 20px;
-    max-width: 500px;
+    /* max-width: var(--MODAL_MAX_WIDTH); */
     width: 100%;
 }
-.Action .ant-modal-close{
-    width: 20px;
-    height: 20px;
-    top: -25px;
-    right: -25px;
+.Action .ant-modal-content{
+    padding: var(--MODAL_PADDING);
 }
-.Action .ant-modal-close-x svg{
-    width: 100%;
-    height: 100%;
-}
+
 .Action__footer-container{
     display: flex;
     justify-content: space-between;
     gap: 16px;
-}
-.Action__title{
-    color: var(--COLOR_TEXT_FIRST);
-    font-family: var(--BASE_FONT_SECOND);
-    font-size: 24px;
-    font-style: normal;
-    font-weight: 700;
-    line-height: normal;
-    margin: 0;
-    padding-bottom: 5px;
 }
 .Action__subtitle{
     margin: 15px 0 8px;

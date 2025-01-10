@@ -2,6 +2,8 @@
 
 .MainGreetingsComponent{
     padding-bottom: var(--CONTENT_HEADER_PADDING_BOTTOM);
+    max-width: var(--MAIN_CONTENT_MAX_WIDTH);
+    margin: 0 auto;
 }
 .MainGreetingsComponent .ant-spin-container{
     display: flex;
