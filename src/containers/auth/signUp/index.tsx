@@ -9,10 +9,7 @@ import { openNotification } from "modules/common";
 import Reaptcha from "reaptcha";
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
-import { ICheckLogin, ILogin } from "types";
 import { authActions } from "redux/actions";
-import { IRouter } from "types/route";
-import { IRootState } from "redux/reducers/state";
 import { lsSaveToken } from "modules/local_storage/token";
 
 export default function SignUpContainer() {
@@ -90,7 +87,7 @@ export default function SignUpContainer() {
                 setLoading(false)
             }
         },
-        [navigate, reCapthca, registerPartnerFetch]
+        [navigate, reCapthca, registerPartnerFetch, dispatch]
     )
 
     useEffect(() => {
