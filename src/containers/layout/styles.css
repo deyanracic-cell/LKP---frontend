@@ -48,3 +48,18 @@ button.red{
 .required_orange{
     color: #FE8126;
 }
+
+.ant-pro-steps-form .ant-steps-item-active .ant-steps-item-icon{
+    border-color: var(--COLOR-ACTIVE_ITEMS);
+    background-color: var(--COLOR-ACTIVE_ITEMS);
+}
+.ant-pro-steps-form .ant-steps-item-icon{
+    min-width: 32px;
+}
+.ant-pro-steps-form .ant-steps-item.ant-steps-item-finish .ant-steps-icon{
+    color: var(--COLOR-ACTIVE_ITEMS)
+}
+.ant-steps-item .ant-steps-item-content .ant-steps-item-title::after{
+    height: 0;
+    width: 0;
+}

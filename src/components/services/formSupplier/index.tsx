@@ -1,7 +1,6 @@
 import {
   AutoComplete,
   Modal,
-  Space,
   Spin,
   Typography,
 } from "antd";
@@ -40,7 +39,7 @@ import { openNotification } from "modules/common";
 import { registrationApi } from "api/registrartion/api";
 import { TitlePage } from "components/ui/titlePage/titlePage";
 
-const { Text, Link } = Typography;
+const { Link } = Typography;
 
 export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
   props
@@ -326,8 +325,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
 
         //логика установка значений для defermentOfPayment и periodChangesGoods
 
-        const hasInitialValues =
-            props.formMapRef.current[2]?.current?.getFieldsValue()
+        // const hasInitialValues =
+        //     props.formMapRef.current[2]?.current?.getFieldsValue()
 
         //ищем приоритетную группу
         const waresGroupPriority = updatedValues?.find(
@@ -542,21 +541,30 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
 
 
   return (
-      <div className="form-supplier-content">
+      <div className="form-supplier-content FormSupplierComponent">
           <PageHeader
-              className="form-supplier-page-header"
+              className="form-supplier-page-header FormSupplierComponent__header"
               backIcon={false}
               title={
-                <>
-                    <TitlePage className="font-size-26" title={`Регистрационная анкета поставщика`} />
-                    {props.statusName && (
-                        <p className="form-supplier-page-header__title-subtext">Статус: <span className="form-supplier-page-header__title-subtext_status">{props.statusName}</span></p>
-                    )}
-                </>
-            }
+                  <>
+                      <TitlePage
+                          className="font-size-26"
+                          title={`Регистрационная анкета поставщика`}
+                      />
+                      {props.statusName && (
+                          <p className="form-supplier-page-header__title-subtext">
+                              Статус:{' '}
+                              <span className="form-supplier-page-header__title-subtext_status">
+                                  {props.statusName}
+                              </span>
+                          </p>
+                      )}
+                  </>
+              }
           />
 
           <Spin
+              className="FormSupplierComponent__spinner"
               spinning={
                   props.loading ||
                   loadingWaresGroup ||
@@ -604,9 +612,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       render: (_, dom) => {
                           const buttons = (
                               <Button
-                                  disabled={
-                                      props.disabledForm || blockingFiled
-                                  }
+                                  className="FormSupplierComponent__btn BaseButton"
+                                  disabled={props.disabledForm || blockingFiled}
                                   onClick={() =>
                                       props.validateAndsubmitFirstStepRegistration(
                                           _.step
@@ -620,6 +627,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                               <>
                                   {React.Children.map(dom, (child, i) =>
                                       React.cloneElement(child, {
+                                          className:
+                                              'FormSupplierComponent__btn BaseButton',
                                           children: renameButton(
                                               child.key,
                                               child.props.children
@@ -637,6 +646,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                   }}
               >
                   <StepsForm.StepForm
+                      className="FormSupplierComponent__step"
                       dateFormatter={'string'}
                       disabled={props.disabledForm}
                       name="step1"
@@ -661,7 +671,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                   >
                       <ProFormItem
                           name="fullName"
-                          label="Полное наименование"
+                          label={
+                              <p className="FormSupplierComponent__subtitle">
+                                  Полное наименование
+                              </p>
+                          }
                           style={{ width: '100%' }}
                           rules={[
                               {
@@ -704,7 +718,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       </ProFormItem>
                       <ProFormText
                           disabled={blockingFiled}
-                          label="Сокращенное наименование"
+                          label={
+                              <p className="FormSupplierComponent__subtitle">
+                                  Сокращенное наименование
+                              </p>
+                          }
                           placeholder={
                               'Название, организационно-правовая форма'
                           }
@@ -713,7 +731,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       />
                       <ProFormSelect
                           disabled={blockingFiled}
-                          label="Вид поставщика"
+                          label={
+                              <p className="FormSupplierComponent__subtitle">
+                                  Вид поставщика
+                              </p>
+                          }
                           name={'type'}
                           rules={[{ required: requiredUser }]}
                           options={
@@ -724,19 +746,33 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       />
                       <ProFormText
                           disabled={blockingFiled}
-                          label="Наименование холдинга (если поставщик входит в холдинг)"
+                          label={
+                              <p className="FormSupplierComponent__subtitle">
+                                  Наименование холдинга (если поставщик входит в
+                                  холдинг)
+                              </p>
+                          }
                           name={'holdingName'}
                           rules={[{ required: false }]}
                       />
                       <ProFormText
                           disabled={blockingFiled}
-                          label="Предыдущее название поставщика (в случае смены юридического лица поставщика)"
+                          label={
+                              <p className="FormSupplierComponent__subtitle">
+                                  Предыдущее название поставщика (в случае смены
+                                  юридического лица поставщика)
+                              </p>
+                          }
                           name={'previousName'}
                           rules={[{ required: false }]}
                       />
                       <ProFormText
                           disabled={blockingFiled}
-                          label="ИНН"
+                          label={
+                              <p className="FormSupplierComponent__subtitle">
+                                  ИНН
+                              </p>
+                          }
                           colProps={{ md: 18, xl: 12 }}
                           name={'inn'}
                           rules={[
@@ -771,7 +807,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       />
                       <ProFormText
                           disabled={blockingFiled}
-                          label="КПП"
+                          label={
+                              <p className="FormSupplierComponent__subtitle">
+                                  КПП
+                              </p>
+                          }
                           colProps={{ md: 18, xl: 12 }}
                           name={'kpp'}
                           rules={[
@@ -802,7 +842,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       />
                       <ProFormText
                           disabled={blockingFiled}
-                          label="ОГРН"
+                          label={
+                              <p className="FormSupplierComponent__subtitle">
+                                  ОГРН
+                              </p>
+                          }
                           colProps={{ md: 18, xl: 12 }}
                           name={'ogrn'}
                           rules={[
@@ -837,7 +881,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       />
                       <ProFormText
                           disabled={blockingFiled}
-                          label="ОКПО"
+                          label={
+                              <p className="FormSupplierComponent__subtitle">
+                                  ОКПО
+                              </p>
+                          }
                           colProps={{ md: 18, xl: 12 }}
                           name={'okpo'}
                           //   rules={[{ required: requiredUser, max: 10 }]}
@@ -873,7 +921,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       />
                       <ProFormSelect
                           disabled={blockingFiled}
-                          label="Плательщик НДС"
+                          label={
+                              <p className="FormSupplierComponent__subtitle">
+                                  Плательщик НДС
+                              </p>
+                          }
                           name={'nds'}
                           rules={[{ required: requiredUser }]}
                           colProps={{ md: 12, xl: 6 }}
@@ -884,7 +936,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                               return (
                                   <ProFormSelect
                                       disabled={blockingFiled}
-                                      label="Система налогообложения"
+                                      label={
+                                          <p className="FormSupplierComponent__subtitle">
+                                              Система налогообложения
+                                          </p>
+                                      }
                                       name={'taxWay'}
                                       colProps={{ md: 12, xl: 8 }}
                                       rules={[{ required: requiredUser }]}
@@ -903,12 +959,20 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                           fieldProps={{
                               format: DateFormat.toStringDDDot,
                           }}
-                          label="Дата создания компании (холдинга)"
+                          label={
+                              <p className="FormSupplierComponent__subtitle">
+                                  Дата создания компании (холдинга)
+                              </p>
+                          }
                           rules={[{ required: requiredUser }]}
                       />
                       <ProFormText
                           disabled={blockingFiled}
-                          label="Юр. адрес (адрес регистрации)"
+                          label={
+                              <p className="FormSupplierComponent__subtitle">
+                                  Юр. адрес (адрес регистрации)
+                              </p>
+                          }
                           name={'jurAddr'}
                           placeholder={
                               'Индекс, город, улица, дом, корпус или строение, номер офиса или квартиры'
@@ -917,7 +981,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       />
                       <ProFormText
                           disabled={blockingFiled}
-                          label="Фактическое местонахождение офиса"
+                          label={
+                              <p className="FormSupplierComponent__subtitle">
+                                  Фактическое местонахождение офиса
+                              </p>
+                          }
                           name={'officeAddr'}
                           placeholder={
                               'Индекс, город, улица, дом, корпус или строение, номер офиса или квартиры'
@@ -926,7 +994,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       />
                       <ProFormText
                           disabled={blockingFiled}
-                          label="Почтовый адрес"
+                          label={
+                              <p className="FormSupplierComponent__subtitle">
+                                  Почтовый адрес
+                              </p>
+                          }
                           name={'postAddr'}
                           placeholder={
                               'Индекс, город, улица, дом, корпус или строение, номер офиса или квартиры'
@@ -935,9 +1007,12 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       />
                       <ProFormText
                           disabled={blockingFiled}
-                          label="Сайт компании"
+                          label={
+                              <p className="FormSupplierComponent__subtitle">
+                                  Сайт компании
+                              </p>
+                          }
                           name={'site'}
-                          //   rules={[{ required: requiredUser }]}
                           rules={[
                               { required: requiredUser },
                               () => ({
@@ -968,7 +1043,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                           <ProFormGroup>
                               <ProFormText
                                   disabled={blockingFiled}
-                                  label="Основной расчетный счет"
+                                  label={
+                                      <p className="FormSupplierComponent__subtitle">
+                                          Основной расчетный счет
+                                      </p>
+                                  }
                                   name={'mainCurrentAccount'}
                                   colProps={{ md: 12, xl: 6 }}
                                   rules={[
@@ -999,14 +1078,22 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                               />
                               <ProFormText
                                   disabled={blockingFiled}
-                                  label="В банке"
+                                  label={
+                                      <p className="FormSupplierComponent__subtitle">
+                                          В банке
+                                      </p>
+                                  }
                                   name={'bank'}
                                   colProps={{ md: 12, xl: 6 }}
                                   rules={[{ required: requiredUser }]}
                               />
                               <ProFormText
                                   disabled={blockingFiled}
-                                  label="Корреспондентский счет"
+                                  label={
+                                      <p className="FormSupplierComponent__subtitle">
+                                          Корреспондентский счет
+                                      </p>
+                                  }
                                   name={'correspondentAccount'}
                                   colProps={{ md: 12, xl: 6 }}
                                   rules={[
@@ -1037,7 +1124,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                               />
                               <ProFormText
                                   disabled={blockingFiled}
-                                  label="БИК"
+                                  label={
+                                      <p className="FormSupplierComponent__subtitle">
+                                          БИК
+                                      </p>
+                                  }
                                   name={'bik'}
                                   colProps={{ md: 12, xl: 6 }}
                                   rules={[
@@ -1070,7 +1161,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                           <ProFormGroup>
                               <ProFormText
                                   disabled={blockingFiled}
-                                  label="Дополнительный расчетный счет"
+                                  label={
+                                      <p className="FormSupplierComponent__subtitle">
+                                          Дополнительный расчетный счет
+                                      </p>
+                                  }
                                   colProps={{ md: 12, xl: 8 }}
                                   name="additionalCurrentAccount"
                                   dependencies={[
@@ -1129,7 +1224,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                               />
                               <ProFormText
                                   disabled={blockingFiled}
-                                  label="В банке"
+                                  label={
+                                      <p className="FormSupplierComponent__subtitle">
+                                          В банке
+                                      </p>
+                                  }
                                   colProps={{ md: 12, xl: 8 }}
                                   name="additionalBank"
                                   dependencies={[
@@ -1173,7 +1272,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                               />
                               <ProFormText
                                   disabled={blockingFiled}
-                                  label="Дополнительный БИК"
+                                  label={
+                                      <p className="FormSupplierComponent__subtitle">
+                                          Дополнительный БИК
+                                      </p>
+                                  }
                                   colProps={{ md: 12, xl: 8 }}
                                   name="additionalBik"
                                   dependencies={[
@@ -1246,21 +1349,33 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                           <ProFormGroup>
                               <ProFormText
                                   disabled={blockingFiled}
-                                  label="Должность"
+                                  label={
+                                      <p className="FormSupplierComponent__subtitle">
+                                          Должность
+                                      </p>
+                                  }
                                   colProps={{ md: 10, xl: 6 }}
                                   name={'positionManager'}
                                   rules={[{ required: requiredUser }]}
                               />
                               <ProFormText
                                   disabled={blockingFiled}
-                                  label="ФИО (полностью)"
+                                  label={
+                                      <p className="FormSupplierComponent__subtitle">
+                                          ФИО (полностью)
+                                      </p>
+                                  }
                                   colProps={{ md: 13, xl: 9 }}
                                   name={'fioManager'}
                                   rules={[{ required: requiredUser }]}
                               />
                               <ProFormText
                                   disabled={blockingFiled}
-                                  label="Действует на основании"
+                                  label={
+                                      <p className="FormSupplierComponent__subtitle">
+                                          Действует на основании
+                                      </p>
+                                  }
                                   colProps={{ md: 13, xl: 9 }}
                                   name={'documentManager'}
                                   rules={[{ required: requiredUser }]}
@@ -1268,19 +1383,27 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                           </ProFormGroup>
                           <ProFormText
                               disabled={blockingFiled}
-                              label="ФИО Главного бухгалтера (полностью)"
+                              label={
+                                  <p className="FormSupplierComponent__subtitle">
+                                      ФИО Главного бухгалтера (полностью)
+                                  </p>
+                              }
                               name={'fioChiefAccountant'}
                               rules={[{ required: requiredUser }]}
                           />
-                          <Text italic type="secondary">
+                          <p className="FormSupplierComponent__subtitle FormSupplierComponent__subtitle_italic">
                               Лицо уполномоченное на подписание договоров
                               (заполняется в случае если подписывать Договор
                               будет не Руководитель организации):
-                          </Text>
+                          </p>
                           <ProFormGroup>
                               <ProFormText
                                   disabled={blockingFiled}
-                                  label="Должность"
+                                  label={
+                                      <p className="FormSupplierComponent__subtitle">
+                                          Должность
+                                      </p>
+                                  }
                                   colProps={{ md: 9, xl: 6 }}
                                   dependencies={[
                                       'fioViceManager',
@@ -1331,7 +1454,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                               />
                               <ProFormText
                                   disabled={blockingFiled}
-                                  label="ФИО (полностью)"
+                                  label={
+                                      <p className="FormSupplierComponent__subtitle">
+                                          ФИО (полностью)
+                                      </p>
+                                  }
                                   colProps={{ md: 11, xl: 8 }}
                                   dependencies={[
                                       'positionViceManager',
@@ -1382,7 +1509,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                               />
                               <ProFormText
                                   disabled={blockingFiled}
-                                  label="Действует на основании"
+                                  label={
+                                      <p className="FormSupplierComponent__subtitle">
+                                          Действует на основании
+                                      </p>
+                                  }
                                   colProps={{ md: 9, xl: 6 }}
                                   dependencies={[
                                       'positionViceManager',
@@ -1432,6 +1563,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                               />
                               <ProFormDatePicker
                                   disabled={blockingFiled}
+                                  label={
+                                      <p className="FormSupplierComponent__subtitle">
+                                          от
+                                      </p>
+                                  }
                                   name="dateBeginDover"
                                   colProps={{ md: 7, xl: 4 }}
                                   fieldProps={{
@@ -1482,7 +1618,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                           },
                                       }),
                                   ]}
-                                  label="от"
                               />
                           </ProFormGroup>
                           <ProFormList
@@ -1506,13 +1641,29 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
 
                                               <ProFormText
                                                   disabled={blockingFiled}
-                                                  label="Роль"
+                                                  label={
+                                                      <p className="FormSupplierComponent__subtitle">
+                                                          Роль
+                                                      </p>
+                                                  }
                                                   colProps={{ md: 3 }}
                                                   name={'post'}
                                                   style={{ margin: '0px' }}
                                                   readonly
                                               >
-                                                  <Typography.Text
+                                                  <p className="FormSupplierComponent__subtitle">
+                                                      {employee?.value}
+                                                      <span
+                                                          style={{
+                                                              color: 'red',
+                                                          }}
+                                                      >{`${
+                                                          isGroupRequired
+                                                              ? ' *'
+                                                              : ''
+                                                      }`}</span>
+                                                  </p>
+                                                  {/* <Typography.Text
                                                       style={{
                                                           verticalAlign:
                                                               'center',
@@ -1528,11 +1679,15 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                               ? '*'
                                                               : ''
                                                       }`}</span>
-                                                  </Typography.Text>
+                                                  </Typography.Text> */}
                                               </ProFormText>
                                               <ProFormText
                                                   disabled={blockingFiled}
-                                                  label="Должность"
+                                                  label={
+                                                      <p className="FormSupplierComponent__subtitle">
+                                                          Должность
+                                                      </p>
+                                                  }
                                                   colProps={{ flex: 'auto' }}
                                                   name={'job'}
                                                   dependencies={[
@@ -1614,7 +1769,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                               />
                                               <ProFormText
                                                   disabled={blockingFiled}
-                                                  label="ФИО"
+                                                  label={
+                                                      <p className="FormSupplierComponent__subtitle">
+                                                          ФИО
+                                                      </p>
+                                                  }
                                                   colProps={{ flex: 'auto' }}
                                                   name={'fio'}
                                                   dependencies={[
@@ -1696,7 +1855,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                               />
                                               <ProFormText
                                                   disabled={blockingFiled}
-                                                  label="Телефон"
+                                                  label={
+                                                      <p className="FormSupplierComponent__subtitle">
+                                                          Телефон
+                                                      </p>
+                                                  }
                                                   colProps={{ flex: 'auto' }}
                                                   name={'phone'}
                                                   dependencies={[
@@ -1821,7 +1984,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                               />
                                               <ProFormText
                                                   disabled={blockingFiled}
-                                                  label="Эл.адрес"
+                                                  label={
+                                                      <p className="FormSupplierComponent__subtitle">
+                                                          Эл.адрес
+                                                      </p>
+                                                  }
                                                   colProps={{ flex: 'auto' }}
                                                   name={'email'}
                                                   dependencies={[
@@ -1923,7 +2090,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       >
                           <ProFormSelect
                               disabled={blockingFiled}
-                              label="Наличие алкогольной лицензии"
+                              label={
+                                  <p className="FormSupplierComponent__subtitle">
+                                      Наличие алкогольной лицензии
+                                  </p>
+                              }
                               name="alcoIs"
                               rules={[{ required: requiredUser }]}
                               colProps={{ md: 12, xl: 8 }}
@@ -1936,7 +2107,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                           <ProFormGroup>
                                               <ProFormText
                                                   disabled={blockingFiled}
-                                                  label="Серия"
+                                                  label={
+                                                      <p className="FormSupplierComponent__subtitle">
+                                                          Серия
+                                                      </p>
+                                                  }
                                                   name={'alcoLicensingSeries'}
                                                   colProps={{ md: 12, xl: 8 }}
                                                   rules={[
@@ -1950,7 +2125,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
 
                                               <ProFormText
                                                   disabled={blockingFiled}
-                                                  label="Номер"
+                                                  label={
+                                                      <p className="FormSupplierComponent__subtitle">
+                                                          Номер
+                                                      </p>
+                                                  }
                                                   name={'alcoLicensingNumber'}
                                                   colProps={{ md: 12, xl: 8 }}
                                                   rules={[
@@ -1962,11 +2141,14 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                   ]}
                                               />
                                           </ProFormGroup>
-
                                           <ProFormGroup>
                                               <ProFormText
                                                   disabled={blockingFiled}
-                                                  label="Лицензионный орган"
+                                                  label={
+                                                      <p className="FormSupplierComponent__subtitle">
+                                                          Лицензионный орган
+                                                      </p>
+                                                  }
                                                   name={'alcoLicensingAuth'}
                                                   colProps={{ md: 18, xl: 12 }}
                                                   rules={[
@@ -1978,11 +2160,15 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                               />
                                               <ProFormDateRangePicker
                                                   disabled={blockingFiled}
+                                                  label={
+                                                      <p className="FormSupplierComponent__subtitle">
+                                                          Период действия
+                                                      </p>
+                                                  }
                                                   fieldProps={{
                                                       format: DateFormat.toStringDDDot,
                                                   }}
                                                   name="alcoDateRange"
-                                                  label="Период действия"
                                                   colProps={{ md: 18, xl: 12 }}
                                                   rules={[
                                                       {
@@ -1992,13 +2178,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                   ]}
                                               />
                                           </ProFormGroup>
-                                          <Text italic type="secondary">
+                                          <p className="FormSupplierComponent__subtitle FormSupplierComponent__subtitle_italic">
                                               Обособленные подразделения
                                               (Перечислить обособленные
                                               подразделения, указанные в
                                               лицензии на продажу алкогольной
                                               продукции)
-                                          </Text>
+                                          </p>
                                           <ProFormList
                                               name={'alcoTable'}
                                               min={1}
@@ -2031,9 +2217,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                           >
                                               <ProFormGroup>
                                                   <ProFormText
-                                                      disabled={
-                                                          blockingFiled
-                                                      }
+                                                      disabled={blockingFiled}
                                                       label={'Адрес'}
                                                       colProps={{
                                                           md: 16,
@@ -2051,9 +2235,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                       ]}
                                                   />
                                                   <ProFormText
-                                                      disabled={
-                                                          blockingFiled
-                                                      }
+                                                      disabled={blockingFiled}
                                                       label={'КПП ОП'}
                                                       colProps={{
                                                           md: 10,
@@ -2072,9 +2254,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                       ]}
                                                   />
                                                   <ProFormText
-                                                      disabled={
-                                                          blockingFiled
-                                                      }
+                                                      disabled={blockingFiled}
                                                       label={'Площадь'}
                                                       colProps={{
                                                           md: 10,
@@ -2152,7 +2332,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                   <ProFormGroup size={'small'}>
                                       <ProFormSelect
                                           disabled={blockingFiled}
-                                          label="Направление"
+                                          label={
+                                              <p className="FormSupplierComponent__subtitle">
+                                                  Направление
+                                              </p>
+                                          }
                                           colProps={{ flex: 'auto' }}
                                           name={'waresFood'}
                                           rules={[{ required: requiredUser }]}
@@ -2167,7 +2351,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                           {(depValues) => (
                                               <ProFormSelect
                                                   disabled={blockingFiled}
-                                                  label="Группа"
+                                                  label={
+                                                      <p className="FormSupplierComponent__subtitle">
+                                                          Группа
+                                                      </p>
+                                                  }
                                                   colProps={{ flex: 'auto' }}
                                                   name={'groupType'}
                                                   rules={[
@@ -2199,10 +2387,12 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                           {(depValues) => {
                                               return (
                                                   <ProFormSelect
-                                                      disabled={
-                                                          blockingFiled
+                                                      disabled={blockingFiled}
+                                                      label={
+                                                          <p className="FormSupplierComponent__subtitle">
+                                                              Сегменты
+                                                          </p>
                                                       }
-                                                      label="Сегменты"
                                                       colProps={{
                                                           flex: 'auto',
                                                       }}
@@ -2237,9 +2427,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                       </ProFormDependency>
                                       <ProFormCheckbox
                                           disabled={blockingFiled}
+                                          label={
+                                              <p className="FormSupplierComponent__subtitle">
+                                                  Приоритетный
+                                              </p>
+                                          }
                                           name={['priority']}
                                           colProps={{ flex: 'auto' }}
-                                          label="Приоритетный"
                                           fieldProps={{
                                               onChange: (e) =>
                                                   handlePriorityChange(
@@ -2254,13 +2448,22 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
 
                                       <ProFormText
                                           disabled={blockingFiled}
-                                          label="Торговые марки"
+                                          label={
+                                              <p className="FormSupplierComponent__subtitle">
+                                                  Торговые марки
+                                              </p>
+                                          }
                                           colProps={{ flex: 'auto' }}
                                           name={'brands'}
                                       />
                                       <ProFormSelect
                                           disabled={blockingFiled}
-                                          label="Статус в отношении категории или ТМ"
+                                          label={
+                                              <p className="FormSupplierComponent__subtitle">
+                                                  Статус в отношении категории
+                                                  или ТМ
+                                              </p>
+                                          }
                                           colProps={{ flex: 'auto' }}
                                           name={'status'}
                                           rules={[{ required: requiredUser }]}
@@ -2293,8 +2496,24 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                               return mercury ? (
                                   <ProFormText
                                       disabled={blockingFiled}
+                                      //   label={
+                                      //       <Space>
+                                      //           GUID (хозяйствующего субъекта, а
+                                      //           не площадки) поставщика в базе
+                                      //           Меркурий (обязателен для некоторых
+                                      //           групп товаров)
+                                      //           <Link
+                                      //               href={
+                                      //                   'https://cerberus.vetrf.ru/cerberus/hs/'
+                                      //               }
+                                      //               target="_blank"
+                                      //           >
+                                      //               Цербер
+                                      //           </Link>
+                                      //       </Space>
+                                      //   }
                                       label={
-                                          <Space>
+                                          <p className="FormSupplierComponent__subtitle">
                                               GUID (хозяйствующего субъекта, а
                                               не площадки) поставщика в базе
                                               Меркурий (обязателен для некоторых
@@ -2307,7 +2526,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                               >
                                                   Цербер
                                               </Link>
-                                          </Space>
+                                          </p>
                                       }
                                       name={'mercuryGuid'}
                                       rules={[{ required: requiredUser }]}
@@ -2321,7 +2540,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                       <ProFormSelect
                           disabled={blockingFiled}
                           mode={'multiple'}
-                          label="Формат торговой сети для поставок (Суперсторы «Самбери, супермаркеты «Самбери /Spar», дискаунтеры «Близкий», минимаркеты «Раз-Два».)"
+                          label={
+                              <p className="FormSupplierComponent__subtitle">
+                                  Формат торговой сети для поставок (Суперсторы
+                                  «Самбери, супермаркеты «Самбери /Spar»,
+                                  дискаунтеры «Близкий», минимаркеты «Раз-Два».)
+                              </p>
+                          }
                           name={'format'}
                           rules={[{ required: requiredUser }]}
                           options={formatsResponse?.data}
@@ -2329,7 +2554,12 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
 
                       <ProFormSelect
                           disabled={blockingFiled}
-                          label="Возможность производства товаров под Собственной торговой маркой (СТМ)"
+                          label={
+                              <p className="FormSupplierComponent__subtitle">
+                                  Возможность производства товаров под
+                                  Собственной торговой маркой (СТМ)
+                              </p>
+                          }
                           colProps={{ md: 18, xl: 12 }}
                           name={'stm'}
                           rules={[{ required: requiredUser }]}
@@ -2338,7 +2568,12 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
 
                       <ProFormSelect
                           disabled={blockingFiled}
-                          label="Вид коммерческого предложения * (Статус договора)"
+                          label={
+                              <p className="FormSupplierComponent__subtitle">
+                                  Вид коммерческого предложения * (Статус
+                                  договора)
+                              </p>
+                          }
                           colProps={{ md: 18, xl: 12 }}
                           name={'commercialOffer'}
                           rules={[{ required: requiredUser }]}
@@ -2351,7 +2586,12 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
 
                       <ProFormSelect
                           disabled={blockingFiled}
-                          label="Возможность электронного обмена документами в системе EDI"
+                          label={
+                              <p className="FormSupplierComponent__subtitle">
+                                  Возможность электронного обмена документами в
+                                  системе EDI
+                              </p>
+                          }
                           name="edi"
                           rules={[{ required: requiredUser }]}
                           options={YesNoValues}
@@ -2359,7 +2599,12 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
 
                       <ProFormSelect
                           disabled={blockingFiled}
-                          label="Подтверждаю возможность работы с юридически значимыми документами по ЭДО"
+                          label={
+                              <p className="FormSupplierComponent__subtitle">
+                                  Подтверждаю возможность работы с юридически
+                                  значимыми документами по ЭДО
+                              </p>
+                          }
                           name="edo"
                           rules={[{ required: requiredUser }]}
                           options={YesNoValues}
@@ -2371,7 +2616,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                   <>
                                       <ProFormSelect
                                           disabled={blockingFiled}
-                                          label="Провайдер EDI/ЭДО"
+                                          label={
+                                              <p className="FormSupplierComponent__subtitle">
+                                                  Провайдер EDI/ЭДО
+                                              </p>
+                                          }
                                           name="providerEdo"
                                           rules={[
                                               { required: edo ? true : false },
@@ -2386,7 +2635,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                       />
                                       <ProFormText
                                           disabled={blockingFiled}
-                                          label={'ID в системе ЭДО'}
+                                          label={
+                                              <p className="FormSupplierComponent__subtitle">
+                                                  ID в системе ЭДО
+                                              </p>
+                                          }
                                           tooltip={
                                               'ID контрагента можно скопировать из системы Контур.Диадок, СБИС или других провайдеров'
                                           }
@@ -2410,7 +2663,12 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
 
                       <ProFormSelect
                           disabled={blockingFiled}
-                          label="Наличие возможности печати маркировочных ярлыков с указанием штрих-кодов"
+                          label={
+                              <p className="FormSupplierComponent__subtitle">
+                                  Наличие возможности печати маркировочных
+                                  ярлыков с указанием штрих-кодов
+                              </p>
+                          }
                           name="barcodePossibility"
                           rules={[{ required: requiredUser }]}
                           options={YesNoValues}
@@ -2421,16 +2679,20 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                           name="personalAgree"
                           rules={[{ required: requiredUser }]}
                       >
-                          Настоящим при размещении (вводе) своих персональных
-                          данных на Интернет-сайте lkp-new.samberi.com я даю
-                          свое СОГЛАСИЕ на обработку своих персональных данных,
-                          указанных в настоящей Анкете, и подтверждаю, что даю
-                          такое согласие, действуя в своей воле и в своем
-                          интересе.
+                          <p className="FormSupplierComponent__subtitle">
+                              Настоящим при размещении (вводе) своих
+                              персональных данных на Интернет-сайте
+                              lkp-new.samberi.com я даю свое СОГЛАСИЕ на
+                              обработку своих персональных данных, указанных в
+                              настоящей Анкете, и подтверждаю, что даю такое
+                              согласие, действуя в своей воле и в своем
+                              интересе.
+                          </p>
                       </ProFormCheckbox>
                   </StepsForm.StepForm>
 
                   <StepsForm.StepForm
+                      className="FormSupplierComponent__step"
                       name="step2"
                       title={'Технические условия сотрудничества'}
                       disabled={props.disabledForm}
@@ -2448,8 +2710,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                           return await props.submitStepRegistration(1, false)
                       }}
                   >
-                      <Text strong italic style={{ fontSize: 18 }}>
-                          {/* <Title level={4}> */}
+                      <p className="FormSupplierComponent__subtitle FormSupplierComponent__subtitle_italic FormSupplierComponent__subtitle_fs-16">
                           Если ниже будут выбраны типовые условия
                           сотрудничества, вам будет предложено заключить типовой
                           договор поставки с возможностью его подписания в ЭДО в
@@ -2457,8 +2718,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                           нетиповые или вы выберите возможность составления
                           листа разногласий к договору поставки, то срок
                           согласования может составить не менее 10 рабочих дней
-                          {/* </Title> */}
-                      </Text>
+                      </p>
                       <ProCard
                           title="Типовая форма договора поставки Покупателя"
                           bordered
@@ -2472,16 +2732,17 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                               <ProFormSelect
                                   disabled={blockingFiled}
                                   label={
-                                      <Space>
-                                          Подтвердить согласие на подписание
+                                      <p className="FormSupplierComponent__subtitle">
+                                          Подтвердить согласие на подписание{' '}
                                           <Link
+                                              className="FormSupplierComponent__subtitle-link"
                                               href={returnStandardFileList()}
                                               target="_blank"
                                           >
                                               типовой формы договора поставки
                                               Покупателя
                                           </Link>
-                                      </Space>
+                                      </p>
                                   }
                                   colProps={{ md: 18, xl: 12 }}
                                   name={'signingStandardForm'}
@@ -2497,29 +2758,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                       },
                                   ]}
                               />
-                              {/* <ProForm.Item
-                  noStyle
-                  shouldUpdate={(prevValues, currentValues) =>
-                    prevValues.waresGroups !== currentValues.waresGroups
-                  }
-                >
-                  {() => {
-                    //решение неочень, обновляется при любом событии формы, надо подумать
-                    const file = returnStandardFileList();
-                    return file ? (
-                      <ProFormUploadButton
-                        max={1}
-                        fileList={file}
-                        colProps={{ flex: "auto" }}
-                        fieldProps={{
-                          showUploadList: { showRemoveIcon: false },
-                        }}
-                      />
-                    ) : (
-                      ""
-                    );
-                  }}
-                </ProForm.Item> */}
                           </ProFormGroup>
                       </ProCard>
                       <ProCard
@@ -2560,7 +2798,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                       <ProFormGroup size={'small'}>
                                           <ProFormSelect
                                               disabled={blockingFiled}
-                                              label="Куда"
+                                              label={
+                                                  <p className="FormSupplierComponent__subtitle">
+                                                      Куда
+                                                  </p>
+                                              }
                                               colProps={{ flex: 'auto' }}
                                               name="where"
                                               rules={[
@@ -2606,10 +2848,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                           >
                                               {({ getFieldValue }) => (
                                                   <ProFormSelect
-                                                      disabled={
-                                                          blockingFiled
+                                                      disabled={blockingFiled}
+                                                      label={
+                                                          <p className="FormSupplierComponent__subtitle">
+                                                              Способ отправки
+                                                              грузов
+                                                          </p>
                                                       }
-                                                      label="Способ отправки грузов"
                                                       colProps={{
                                                           flex: 'auto',
                                                       }}
@@ -2653,10 +2898,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                           >
                                               {({ getFieldValue }) => (
                                                   <ProFormSelect
-                                                      disabled={
-                                                          blockingFiled
+                                                      disabled={blockingFiled}
+                                                      label={
+                                                          <p className="FormSupplierComponent__subtitle">
+                                                              Условия отправки
+                                                              грузов
+                                                          </p>
                                                       }
-                                                      label="Условия отправки грузов"
                                                       colProps={{
                                                           flex: 'auto',
                                                       }}
@@ -2689,7 +2937,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                           <ProFormText
                                               disabled={blockingFiled}
                                               label={
-                                                  'Мин. партия отгрузки: в руб./или в транс.ед.'
+                                                  <p className="FormSupplierComponent__subtitle">
+                                                      Мин. партия отгрузки: в
+                                                      руб./или в транс.ед.
+                                                  </p>
                                               }
                                               colProps={{ flex: 'auto' }}
                                               name={'min'}
@@ -2700,7 +2951,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                           <ProFormText
                                               disabled={blockingFiled}
                                               label={
-                                                  '% трансп. затрат от суммы отгрузки'
+                                                  <p className="FormSupplierComponent__subtitle">
+                                                      % трансп. затрат от суммы
+                                                      отгрузки
+                                                  </p>
                                               }
                                               colProps={{ flex: 'auto' }}
                                               name={'percent'}
@@ -2711,7 +2965,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                           <ProFormText
                                               disabled={blockingFiled}
                                               label={
-                                                  'Срок транспортировки груза, дней'
+                                                  <p className="FormSupplierComponent__subtitle">
+                                                      Срок транспортировки
+                                                      груза, дней
+                                                  </p>
                                               }
                                               colProps={{ flex: 'auto' }}
                                               name={'days'}
@@ -2788,14 +3045,22 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                               <ProFormGroup size={'small'}>
                                   <ProFormText
                                       disabled={blockingFiled}
-                                      label={'Производитель'}
+                                      label={
+                                          <p className="FormSupplierComponent__subtitle">
+                                              Производитель
+                                          </p>
+                                      }
                                       colProps={{ flex: 'auto' }}
                                       name={'producer'}
                                       rules={[{ required: requiredUser }]}
                                   />
                                   <ProFormSelect
                                       disabled={blockingFiled}
-                                      label="Сегменты"
+                                      label={
+                                          <p className="FormSupplierComponent__subtitle">
+                                              Сегменты
+                                          </p>
+                                      }
                                       colProps={{ flex: 'auto' }}
                                       name="segment"
                                       rules={[{ required: requiredUser }]}
@@ -2814,7 +3079,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
 
                                   <ProFormSelect
                                       disabled={blockingFiled}
-                                      label="Города"
+                                      label={
+                                          <p className="FormSupplierComponent__subtitle">
+                                              Города
+                                          </p>
+                                      }
                                       colProps={{ flex: 'auto' }}
                                       name="city"
                                       rules={[{ required: requiredUser }]}
@@ -2832,14 +3101,22 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                   />
                                   <ProFormText
                                       disabled={blockingFiled}
-                                      label={'ФИО, должность'}
+                                      label={
+                                          <p className="FormSupplierComponent__subtitle">
+                                              ФИО, должность
+                                          </p>
+                                      }
                                       colProps={{ flex: 'auto' }}
                                       name={'fio'}
                                       rules={[{ required: requiredUser }]}
                                   />
                                   <ProFormText
                                       disabled={blockingFiled}
-                                      label="Эл.адрес"
+                                      label={
+                                          <p className="FormSupplierComponent__subtitle">
+                                              Эл.адрес
+                                          </p>
+                                      }
                                       colProps={{ flex: 'auto' }}
                                       name={'email'}
                                       rules={[
@@ -2852,13 +3129,12 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                   <ProFormText
                                       disabled={blockingFiled}
                                       name="phone"
-                                      label={'Телефон'}
+                                      label={
+                                          <p className="FormSupplierComponent__subtitle">
+                                              Телефон
+                                          </p>
+                                      }
                                       colProps={{ flex: 'auto' }}
-                                      //   rules={[
-                                      //       {
-                                      //           required: requiredUser,
-                                      //       },
-                                      //   ]}
                                       rules={[
                                           {
                                               required: requiredUser,
@@ -2889,9 +3165,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                   />
                                   <ProFormTimePicker.RangePicker
                                       disabled={blockingFiled}
+                                      label={
+                                          <p className="FormSupplierComponent__subtitle">
+                                              Время работы
+                                          </p>
+                                      }
                                       name="timeRange"
                                       colProps={{ flex: 'auto' }}
-                                      label="Время работы"
                                       rules={[{ required: requiredUser }]}
                                       fieldProps={{
                                           format: 'HH:mm',
@@ -2914,8 +3194,12 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                               {({ getFieldValue }) => (
                                   <ProFormSelect
                                       disabled={blockingFiled}
-                                      label="Бесплатная доставка поставщика до"
-                                      colProps={{ md: 12, xl: 8 }}
+                                      label={
+                                          <p className="FormSupplierComponent__subtitle">
+                                              Бесплатная доставка поставщика до
+                                          </p>
+                                      }
+                                      colProps={{ md: 18, xl: 12 }}
                                       name="freeDelivery"
                                       {...propsTypicalConditions(
                                           getFieldValue('freeDelivery'),
@@ -2941,7 +3225,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                   return needCity ? (
                                       <ProFormSelect
                                           disabled={blockingFiled}
-                                          label="Указать в каком городе"
+                                          label={
+                                              <p className="FormSupplierComponent__subtitle">
+                                                  Указать в каком городе
+                                              </p>
+                                          }
                                           colProps={{ flex: 'auto' }}
                                           name="deliveryCity"
                                           rules={[{ required: requiredUser }]}
@@ -2975,9 +3263,14 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                               {({ getFieldValue }) => (
                                   <ProFormSelect
                                       disabled={blockingFiled}
-                                      label="Осуществляется ли поставщиком доставка товара на поддонах? "
+                                      label={
+                                          <p className="FormSupplierComponent__subtitle">
+                                              Осуществляется ли поставщиком
+                                              доставка товара на поддонах?
+                                          </p>
+                                      }
                                       name="pallet"
-                                      colProps={{ md: 12, xl: 8 }}
+                                      colProps={{ md: 18, xl: 12 }}
                                       {...propsTypicalConditions(
                                           getFieldValue('pallet'),
                                           YesNoValuesTypical(true)
@@ -3007,9 +3300,14 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                           {({ getFieldValue }) => (
                                               <ProFormSelect
                                                   disabled={blockingFiled}
-                                                  label="Являются ли поддоны возвратной тарой"
+                                                  label={
+                                                      <p className="FormSupplierComponent__subtitle">
+                                                          Являются ли поддоны
+                                                          возвратной тарой
+                                                      </p>
+                                                  }
                                                   name="palletsReturn"
-                                                  colProps={{ md: 12, xl: 8 }}
+                                                  colProps={{ md: 18, xl: 12 }}
                                                   {...propsTypicalConditions(
                                                       getFieldValue(
                                                           'palletsReturn'
@@ -3043,8 +3341,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                               {({ getFieldValue }) => (
                                   <ProFormSelect
                                       disabled={blockingFiled}
-                                      label="Рекомендуемый температурный режим для грузов"
-                                      colProps={{ md: 12, xl: 8 }}
+                                      label={
+                                          <p className="FormSupplierComponent__subtitle">
+                                              Рекомендуемый температурный режим
+                                              для грузов
+                                          </p>
+                                      }
+                                      colProps={{ md: 18, xl: 12 }}
                                       name="temperature"
                                       {...propsTypicalConditions(
                                           getFieldValue('temperature'),
@@ -3068,11 +3371,14 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                   return needDetail ? (
                                       <ProFormText
                                           disabled={blockingFiled}
+                                          label={
+                                              <p className="FormSupplierComponent__subtitle">
+                                                  Укажите режим хранения и для
+                                                  каких видов товаров
+                                              </p>
+                                          }
                                           rules={[{ required: requiredUser }]}
                                           colProps={{ flex: 'auto' }}
-                                          label={
-                                              'Укажите режим хранения и для каких видов товаров'
-                                          }
                                           name={'temperatureDetail'}
                                       />
                                   ) : (
@@ -3084,6 +3390,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                   </StepsForm.StepForm>
 
                   <StepsForm.StepForm
+                      className="FormSupplierComponent__step"
                       name="step3"
                       title={'Коммерческие условия'}
                       disabled={props.disabledForm}
@@ -3128,7 +3435,12 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                   {({ getFieldValue }) => (
                                       <ProFormDigit
                                           disabled={blockingFiled}
-                                          label="Планируемая стартовая отсрочка платежа"
+                                          label={
+                                              <p className="FormSupplierComponent__subtitle">
+                                                  Планируемая стартовая отсрочка
+                                                  платежа
+                                              </p>
+                                          }
                                           name="defermentOfPayment"
                                           colProps={{ md: 18, xl: 12 }}
                                           //вычисляем значения по дефолту при выборе priority
@@ -3154,8 +3466,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                               >
                                   {({ getFieldValue }) => (
                                       <ProFormSelect
+                                          colProps={{ md: 18, xl: 12 }}
                                           disabled={blockingFiled}
-                                          label="Переход права собственности"
+                                          label={
+                                              <p className="FormSupplierComponent__subtitle">
+                                                  Переход права собственности
+                                              </p>
+                                          }
                                           name="transferOfOwnership"
                                           {...propsTypicalConditions(
                                               getFieldValue(
@@ -3182,7 +3499,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                       return (
                                           <ProFormDigit
                                               disabled={blockingFiled}
-                                              label="Штраф за недопоставку, % от суммы недопоставленного товара"
+                                              label={
+                                                  <p className="FormSupplierComponent__subtitle">
+                                                      Штраф за недопоставку, %
+                                                      от суммы недопоставленного
+                                                      товара
+                                                  </p>
+                                              }
                                               name="underSupplyGoods"
                                               colProps={{ md: 18, xl: 12 }}
                                               {...propsRulesCommercialTerms(
@@ -3209,7 +3532,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                   {({ getFieldValue }) => (
                                       <ProFormDigit
                                           disabled={blockingFiled}
-                                          label="Штраф за недопоставку на промо"
+                                          label={
+                                              <p className="FormSupplierComponent__subtitle">
+                                                  Штраф за недопоставку на промо
+                                              </p>
+                                          }
                                           name="underSupplyPromo"
                                           colProps={{ md: 18, xl: 12 }}
                                           {...propsRulesCommercialTerms(
@@ -3233,7 +3560,12 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                   {({ getFieldValue }) => (
                                       <ProFormDigit
                                           disabled={blockingFiled}
-                                          label="Согласованный уровень сервиса по заказам"
+                                          label={
+                                              <p className="FormSupplierComponent__subtitle">
+                                                  Согласованный уровень сервиса
+                                                  по заказам
+                                              </p>
+                                          }
                                           name="serviceForOrders"
                                           colProps={{ md: 18, xl: 12 }}
                                           {...propsRulesCommercialTerms(
@@ -3257,7 +3589,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                   {({ getFieldValue }) => (
                                       <ProFormDigit
                                           disabled={blockingFiled}
-                                          label="Штраф за нарушение поставщиком сроков выплаты согласованных Сторонами премий и услуг"
+                                          label={
+                                              <p className="FormSupplierComponent__subtitle">
+                                                  Штраф за нарушение поставщиком
+                                                  сроков выплаты согласованных
+                                                  Сторонами премий и услуг
+                                              </p>
+                                          }
                                           name="penaltyPaymentPremiums"
                                           colProps={{ md: 18, xl: 12 }}
                                           {...propsRulesCommercialTerms(
@@ -3283,7 +3621,12 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                   {({ getFieldValue }) => (
                                       <ProFormDigit
                                           disabled={blockingFiled}
-                                          label="Штраф за нарушение Покупателем сроков оплаты за товар"
+                                          label={
+                                              <p className="FormSupplierComponent__subtitle">
+                                                  Штраф за нарушение Покупателем
+                                                  сроков оплаты за товар
+                                              </p>
+                                          }
                                           name="penaltyPaymentGoods"
                                           colProps={{ md: 18, xl: 12 }}
                                           {...propsRulesCommercialTerms(
@@ -3309,7 +3652,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                   {({ getFieldValue }) => (
                                       <ProFormDigit
                                           disabled={blockingFiled}
-                                          label="Штраф за не уведомление Покупателя об отгрузке алкогольной продукции"
+                                          label={
+                                              <p className="FormSupplierComponent__subtitle">
+                                                  Штраф за не уведомление
+                                                  Покупателя об отгрузке
+                                                  алкогольной продукции
+                                              </p>
+                                          }
                                           name="penaltyShipmentAlco"
                                           colProps={{ md: 18, xl: 12 }}
                                           {...propsRulesCommercialTerms(
@@ -3335,7 +3684,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                   {({ getFieldValue }) => (
                                       <ProFormDigit
                                           disabled={blockingFiled}
-                                          label="Штраф за не уведомление или просрочку уведомления о складе алкогольной продукции"
+                                          label={
+                                              <p className="FormSupplierComponent__subtitle">
+                                                  Штраф за не уведомление или
+                                                  просрочку уведомления о складе
+                                                  алкогольной продукции
+                                              </p>
+                                          }
                                           name="penaltyAlcoWarehouse"
                                           colProps={{ md: 18, xl: 12 }}
                                           {...propsRulesCommercialTerms(
@@ -3361,7 +3716,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                   {({ getFieldValue }) => (
                                       <ProFormDigit
                                           disabled={blockingFiled}
-                                          label="Штраф в случае нарушения условий поставлять товары, загруженными на поддон"
+                                          label={
+                                              <p className="FormSupplierComponent__subtitle">
+                                                  Штраф в случае нарушения
+                                                  условий поставлять товары,
+                                                  загруженными на поддон
+                                              </p>
+                                          }
                                           name="penaltyLoadedPallet"
                                           colProps={{ md: 18, xl: 12 }}
                                           {...propsRulesCommercialTerms(
@@ -3387,7 +3748,12 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                   {({ getFieldValue }) => (
                                       <ProFormDigit
                                           disabled={blockingFiled}
-                                          label="Штраф за недостоверные данные в карточке Поставщика"
+                                          label={
+                                              <p className="FormSupplierComponent__subtitle">
+                                                  Штраф за недостоверные данные
+                                                  в карточке Поставщика
+                                              </p>
+                                          }
                                           name="penaltyWrongDataSupplier"
                                           colProps={{ md: 18, xl: 12 }}
                                           {...propsRulesCommercialTerms(
@@ -3414,7 +3780,12 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                   {({ getFieldValue }) => (
                                       <ProFormDigit
                                           disabled={blockingFiled}
-                                          label="Штраф за недостоверные данные в карточке товара"
+                                          label={
+                                              <p className="FormSupplierComponent__subtitle">
+                                                  Штраф за недостоверные данные
+                                                  в карточке товара
+                                              </p>
+                                          }
                                           name="penaltyWrongDataGoods"
                                           colProps={{ md: 18, xl: 12 }}
                                           {...propsRulesCommercialTerms(
@@ -3440,7 +3811,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                   {({ getFieldValue }) => (
                                       <ProFormDigit
                                           disabled={blockingFiled}
-                                          label="Штраф за подлог товара"
+                                          label={
+                                              <p className="FormSupplierComponent__subtitle">
+                                                  Штраф за подлог товара
+                                              </p>
+                                          }
                                           name="penaltyForgeryGoods"
                                           colProps={{ md: 18, xl: 12 }}
                                           {...propsRulesCommercialTerms(
@@ -3466,7 +3841,12 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                   {({ getFieldValue }) => (
                                       <ProFormDigit
                                           disabled={blockingFiled}
-                                          label="Сроки по договору поставки. Период фиксирования цен"
+                                          label={
+                                              <p className="FormSupplierComponent__subtitle">
+                                                  Сроки по договору поставки.
+                                                  Период фиксирования цен
+                                              </p>
+                                          }
                                           name="priceFixingPeriod"
                                           colProps={{ md: 18, xl: 12 }}
                                           {...propsRulesCommercialTerms(
@@ -3492,7 +3872,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                   {({ getFieldValue }) => (
                                       <ProFormDigit
                                           disabled={blockingFiled}
-                                          label="Период уведомления об изменении ассортимента поставляемой продукции"
+                                          label={
+                                              <p className="FormSupplierComponent__subtitle">
+                                                  Период уведомления об
+                                                  изменении ассортимента
+                                                  поставляемой продукции
+                                              </p>
+                                          }
                                           name="periodChangesGoods"
                                           colProps={{ md: 18, xl: 12 }}
                                           {...propsRulesCommercialTerms(
@@ -3518,7 +3904,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                   {({ getFieldValue }) => (
                                       <ProFormDigit
                                           disabled={blockingFiled}
-                                          label="Период уведомления о расторжении договора Поставщиком"
+                                          label={
+                                              <p className="FormSupplierComponent__subtitle">
+                                                  Период уведомления о
+                                                  расторжении договора
+                                                  Поставщиком
+                                              </p>
+                                          }
                                           name="periodTerminationContract"
                                           colProps={{ md: 18, xl: 12 }}
                                           {...propsRulesCommercialTerms(
@@ -3541,6 +3933,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                   </StepsForm.StepForm>
 
                   <StepsForm.StepForm
+                      className="FormSupplierComponent__step"
                       name="step4"
                       title={'Дополнительные документы'}
                       disabled={props.disabledForm}
@@ -3550,17 +3943,20 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                           title="Добавить файлы"
                           bordered
                           headerBordered
-                          style={{
-                              marginBlockEnd: 24,
-                          }}
+                          className="FormSupplierComponent__download"
                       >
                           {filesResponse?.data.map((f) => {
                               return (
                                   <ProFormUploadButton
+                                      className="FormSupplierComponent__downloadButton"
                                       disabled={blockingFiled}
                                       key={f.code}
                                       title="Загрузить"
-                                      label={f.title}
+                                      label={
+                                          <p className="FormSupplierComponent__subtitle">
+                                              {f.title}
+                                          </p>
+                                      }
                                       name={['files', f.code]}
                                       max={1}
                                       fileList={props.returnFileList(f.code)}

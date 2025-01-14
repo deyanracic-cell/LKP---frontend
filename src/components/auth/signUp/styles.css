@@ -38,6 +38,12 @@ max-height: calc( var(--LAYOUT_HEIGHT) - 250px);
 }
 
 .SignUpForm__subtitle{
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
     margin: 0;
 }
 .SignUpForm__subtitle_second{
@@ -55,16 +61,16 @@ max-height: calc( var(--LAYOUT_HEIGHT) - 250px);
 .SignUpForm .ant-pro-steps-form .ant-row .ant-col{
     padding: 0 !important;
 }
-.SignUpForm .ant-pro-steps-form .ant-steps-item-active .ant-steps-item-icon{
+/* .SignUpForm .ant-pro-steps-form .ant-steps-item-active .ant-steps-item-icon{
     border-color: var(--COLOR-ACTIVE_ITEMS);
     background-color: var(--COLOR-ACTIVE_ITEMS);
-}
-.SignUpForm .ant-pro-steps-form .ant-steps-item-icon{
+} */
+/* .SignUpForm .ant-pro-steps-form .ant-steps-item-icon{
     min-width: 32px;
 }
 .SignUpForm .ant-pro-steps-form .ant-steps-item.ant-steps-item-finish .ant-steps-icon{
     color: var(--COLOR-ACTIVE_ITEMS)
-}
+} */
 .SignUpForm__btn span{
     color: var(--COLOR_TEXT_SECOND);
     font-family: var(--BASE_FONT);
@@ -91,21 +97,13 @@ max-height: calc( var(--LAYOUT_HEIGHT) - 250px);
     font-weight: 400;
     line-height: 100%;
 }
-.SignUpForm .ant-steps-item .ant-steps-item-content .ant-steps-item-title::after{
+/* .SignUpForm .ant-steps-item .ant-steps-item-content .ant-steps-item-title::after{
     height: 0;
     width: 0;
-}
+} */
 .SignUpForm .ant-steps-item-container{
     display: flex;
     align-items: center;
-}
-.SignUpForm__subtitle{
-    color: var(--COLOR_TEXT_FIRST);
-    font-family: var(--BASE_FONT);
-    font-size: 12px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: 100%;
 }
 .SignUpForm .ant-select-selection-placeholder{
     color: var(--COLOR_TEXT_FIRST);
