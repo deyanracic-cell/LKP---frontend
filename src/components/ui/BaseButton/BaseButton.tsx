@@ -8,6 +8,7 @@ interface BaseButtonProps {
     text: string
     type: 'button' | 'link' | 'submit'
     width?: number
+    disabled?: boolean
 }
 
 export const BaseButton: React.FC<BaseButtonProps> = ({
@@ -17,11 +18,13 @@ export const BaseButton: React.FC<BaseButtonProps> = ({
     type,
     onClick,
     width,
+    disabled,
 }) => {
     switch (type) {
         case 'button':
             return (
                 <button
+                    disabled={disabled}
                     className={`BaseButton ${className ? className : ''}`}
                     style={{ maxWidth: width ? width + 'px' : '100%' }}
                     type={type}
@@ -33,6 +36,7 @@ export const BaseButton: React.FC<BaseButtonProps> = ({
         case 'submit':
             return (
                 <button
+                    disabled={disabled}
                     className={`BaseButton ${className ? className : ''}`}
                     style={{ maxWidth: width ? width + 'px' : '100%' }}
                     type={type}

@@ -4,7 +4,7 @@
     min-width: 290px;
     max-width: 400px;
     display: flex;
-    gap: 20px;
+    gap: 15px;
     flex-flow: column;
     animation-name: appear;
     animation-duration: 2s;
@@ -39,4 +39,12 @@
     display: flex;
     justify-content: center;
     align-items: center;
+}
+.CheckLoginForm .ant-form-item-explain-error{
+    font-family: var(--BASE_FONT_SECOND);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+    padding: 3px 0;
 }

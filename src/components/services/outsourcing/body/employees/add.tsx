@@ -1,23 +1,24 @@
 import {
     Modal,
-    Button,
     Select,
     Form,
     DatePicker,
     Spin,
-    Space,
     Input,
     Row,
     Col,
 } from 'antd'
 import { IOutsourcingEmployeeAddComponentProps } from 'types'
 import locale from 'antd/es/date-picker/locale/ru_RU'
-import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button_ok_white.svg'
-import { ReactComponent as ButtonCancelWhiteIcon } from 'icons/button_cancel_white.svg'
 import { PhoneOutlined } from '@ant-design/icons'
 import dayjs, { Dayjs } from 'dayjs'
 import { UploadPhoto } from './photo'
 import { MaskedInput } from 'antd-mask-input'
+import { TitleModal } from 'components/ui/titleModal/titleModal'
+import { ReactComponent as ModalCloseIcon } from '../../../../../icons/cancel-icon.svg'
+import './styles.css';
+import { BaseButton } from 'components/ui/BaseButton/BaseButton'
+import { ButtonDashed } from 'components/ui/buttonDashed/buttonDashed'
 
 const { Option } = Select
 const minAgeDate = dayjs().add(-14, 'year')
@@ -27,7 +28,7 @@ export const OutsourcingEmployeeAddComponent: React.FC<
 > = (props) => {
     return (
         <Modal
-            className="modal add-employee"
+            className="modal add-employee OutsourcingEmployeeAddComponent"
             width="700px"
             styles={{ body: { overflowY: 'auto' } }}
             // bodyStyle={{ overflowY: "auto" }}
@@ -36,10 +37,11 @@ export const OutsourcingEmployeeAddComponent: React.FC<
             maskClosable={false}
             getContainer={false}
             forceRender
-            title={props.title}
+            title={<TitleModal text={props.title} />}
             open={props.visible}
             onCancel={props.close}
             footer={null}
+            closeIcon={<ModalCloseIcon />}
         >
             <Form
                 labelCol={{ span: 7 }}
@@ -51,7 +53,7 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                 }}
             >
                 <Spin spinning={props.loading} delay={300}>
-                    <Form.Item>
+                    <Form.Item className="OutsourcingEmployeeAddComponent__item">
                         <UploadPhoto
                             form={props.form}
                             isEdit={props.title === 'Редактирование сотрудника'}
@@ -59,35 +61,63 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                         />
                     </Form.Item>
                     <Form.Item
+                        className="OutsourcingEmployeeAddComponent__item"
                         name="surname"
-                        label="Фамилия"
+                        label={
+                            <p className="OutsourcingEmployeeAddComponent__subtitle">
+                                Фамилия
+                            </p>
+                        }
                         rules={[{ required: true, message: '' }]}
                     >
                         <Input />
                     </Form.Item>
-                    <Form.Item name="oldSurname" label="Старая фамилия">
+                    <Form.Item
+                        className="OutsourcingEmployeeAddComponent__item"
+                        name="oldSurname"
+                        label={
+                            <p className="OutsourcingEmployeeAddComponent__subtitle">
+                                Старая фамилия
+                            </p>
+                        }
+                    >
                         <Input placeholder={'Если фамилия менялась'} />
                     </Form.Item>
 
                     <Form.Item
+                        className="OutsourcingEmployeeAddComponent__item"
                         name="firstname"
-                        label="Имя"
+                        label={
+                            <p className="OutsourcingEmployeeAddComponent__subtitle">
+                                Имя
+                            </p>
+                        }
                         rules={[{ required: true, message: '' }]}
                     >
                         <Input />
                     </Form.Item>
 
                     <Form.Item
+                        className="OutsourcingEmployeeAddComponent__item"
                         name="patronymic"
-                        label="Отчество"
+                        label={
+                            <p className="OutsourcingEmployeeAddComponent__subtitle">
+                                Отчество
+                            </p>
+                        }
                         rules={[{ required: true, message: '' }]}
                     >
                         <Input />
                     </Form.Item>
 
                     <Form.Item
+                        className="OutsourcingEmployeeAddComponent__item"
                         name="birthdate"
-                        label="Дата рождения"
+                        label={
+                            <p className="OutsourcingEmployeeAddComponent__subtitle">
+                                Дата рождения
+                            </p>
+                        }
                         rules={[{ required: true, message: '' }]}
                     >
                         <DatePicker
@@ -102,11 +132,16 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                     </Form.Item>
 
                     <Row style={{ width: '100%' }} justify={'end'}>
-                        <Col span={9}>
+                        <Col span={11}>
                             <Form.Item
+                                className="OutsourcingEmployeeAddComponent__item"
                                 hasFeedback
                                 name="passportSeries"
-                                label="Паспорт"
+                                label={
+                                    <p className="OutsourcingEmployeeAddComponent__subtitle">
+                                        Паспорт
+                                    </p>
+                                }
                                 validateDebounce={1000}
                                 rules={[
                                     {
@@ -126,6 +161,7 @@ export const OutsourcingEmployeeAddComponent: React.FC<
 
                         <Col span={13}>
                             <Form.Item
+                                className="OutsourcingEmployeeAddComponent__item"
                                 hasFeedback
                                 name="passportNumber"
                                 validateDebounce={1000}
@@ -144,8 +180,13 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                         </Col>
                     </Row>
                     <Form.Item
+                        className="OutsourcingEmployeeAddComponent__item"
                         name="passportIssueDate"
-                        label="Дата выдачи паспорта"
+                        label={
+                            <p className="OutsourcingEmployeeAddComponent__subtitle">
+                                Дата выдачи паспорта
+                            </p>
+                        }
                         rules={[{ required: true, message: '' }]}
                     >
                         <DatePicker
@@ -157,8 +198,13 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                     </Form.Item>
 
                     <Form.Item
+                        className="OutsourcingEmployeeAddComponent__item"
                         name="inn"
-                        label="ИНН"
+                        label={
+                            <p className="OutsourcingEmployeeAddComponent__subtitle">
+                                ИНН
+                            </p>
+                        }
                         rules={[{ required: true, message: '' }]}
                     >
                         <Input />
@@ -166,8 +212,13 @@ export const OutsourcingEmployeeAddComponent: React.FC<
 
                     {props.title === 'Редактирование сотрудника' ? (
                         <Form.Item
+                            className="OutsourcingEmployeeAddComponent__item"
                             name="phone"
-                            label="Номер телефона"
+                            label={
+                                <p className="OutsourcingEmployeeAddComponent__subtitle">
+                                    Номер телефона
+                                </p>
+                            }
                             rules={[
                                 {
                                     required: true,
@@ -188,8 +239,13 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                         </Form.Item>
                     ) : (
                         <Form.Item
+                            className="OutsourcingEmployeeAddComponent__item"
                             name="phone"
-                            label="Номер телефона"
+                            label={
+                                <p className="OutsourcingEmployeeAddComponent__subtitle">
+                                    Номер телефона
+                                </p>
+                            }
                             rules={[
                                 {
                                     required: true,
@@ -208,7 +264,11 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                     )}
                     <Form.Item
                         name="address"
-                        label="Адрес регистрации"
+                        label={
+                            <p className="OutsourcingEmployeeAddComponent__subtitle">
+                                Адрес регистрации
+                            </p>
+                        }
                         rules={[{ required: true, message: '' }]}
                     >
                         <Input
@@ -219,8 +279,13 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                     </Form.Item>
 
                     <Form.Item
+                        className="OutsourcingEmployeeAddComponent__item"
                         name="city"
-                        label="Город работы"
+                        label={
+                            <p className="OutsourcingEmployeeAddComponent__subtitle">
+                                Город работы
+                            </p>
+                        }
                         rules={[{ required: true, message: '' }]}
                     >
                         <Select
@@ -247,7 +312,15 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                             ))}
                         </Select>
                     </Form.Item>
-                    <Form.Item name="date" label="Применить с">
+                    <Form.Item
+                        className="OutsourcingEmployeeAddComponent__item"
+                        name="date"
+                        label={
+                            <p className="OutsourcingEmployeeAddComponent__subtitle">
+                                Применить с
+                            </p>
+                        }
+                    >
                         <DatePicker
                             format="DD.MM.YYYY"
                             size="small"
@@ -258,34 +331,14 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                             }}
                         />
                     </Form.Item>
-
-                    <Row justify={'end'}>
-                        <Button
-                            className="red"
-                            key={'close'}
-                            size="middle"
-                            onClick={props.close}
-                        >
-                            <Space>
-                                <ButtonCancelWhiteIcon />
-                                Отмена
-                            </Space>
-                        </Button>
-
-                        <Button
-                            className="primary"
+                    <div className="OutsourcingEmployeeAddComponent__footer">
+                        <ButtonDashed text="Отмена" onClick={props.close} />
+                        <BaseButton
+                            text="Сохранить"
+                            type="submit"
                             disabled={props.loading}
-                            key={'save'}
-                            size="middle"
-                            htmlType="submit"
-                            style={{ marginLeft: '3px' }}
-                        >
-                            <Space>
-                                <ButtonOkWhiteIcon />
-                                Сохранить
-                            </Space>
-                        </Button>
-                    </Row>
+                        />
+                    </div>
                 </Spin>
             </Form>
         </Modal>
