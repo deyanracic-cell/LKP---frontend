@@ -1,15 +1,14 @@
 import { useState, useEffect, useCallback } from "react";
 import { useSelector } from "react-redux";
-import { DateFormat, IAvailableStores, IPeriod, IPeriodString } from "types";
+import { DateFormat, IAvailableStores, IPeriodString } from "types";
 import { commonActions, outsourcingActions } from "redux/actions";
 import { openNotification } from "modules/common";
-import { Form, Spin } from "antd";
+import { Form } from "antd";
 import { IRootState } from "redux/reducers/state";
 import { useAppDispatch } from "redux/store";
 import { ModalParamsShopsComponent } from "components/main/modalParamsShop";
 import dayjs from "dayjs";
 import { outsourcingApi } from "api/outsourcing/api";
-import { IOutsourcingEmployeesTableRow } from "api/outsourcing/types";
 
 interface Props {
   parametersVisible: boolean;

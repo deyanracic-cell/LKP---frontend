@@ -1,0 +1,78 @@
+@import '/src/const/styles.css';
+
+.ModalChangeApplicationForm__subtitle{
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 80%;
+}
+.ModalChangeApplicationForm__item{
+    margin-bottom: 15px;
+}
+.ModalChangeApplicationForm .ant-select .ant-select-selector{
+    border-radius: 0;
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 80%;
+}
+.ModalChangeApplicationForm .ant-picker{
+    border-radius: 0;
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 80%;
+    height: 24px;
+}
+.ModalChangeApplicationForm textarea{
+    border-radius: 0;
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 80%;
+    padding: 2px;
+}
+.ModalChangeApplicationForm .ant-picker-input input{
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 80%;
+}
+.ModalChangeApplicationForm .ant-input-group-addon{
+    border-radius: 0;
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 80%;
+}
+.ModalChangeApplicationForm .ant-input-wrapper.ant-input-group input{
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 80%;
+    height: 24px;
+}
+.ModalChangeApplicationForm__footer{
+    display: flex;
+    flex-direction: column;
+    row-gap: 20px;
+}
+.ModalChangeApplicationForm__footer-container{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 5px;
+}

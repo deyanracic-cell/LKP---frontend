@@ -26,12 +26,12 @@
     font-style: normal;
     font-weight: 400;
     line-height: 80%;
-    height: 30px;
+    height: 24px;
     border-radius: 0;
 }
 .OutsourcingEmployeeAddComponent .ant-picker{
     border-radius: 0;
-    height: 30px;
+    height: 24px;
 }
 .OutsourcingEmployeeAddComponent .ant-picker input{
     color: var(--COLOR_TEXT_FIRST);
@@ -41,9 +41,9 @@
     font-weight: 400;
     line-height: 80%;
 }
-.ant-form-item.OutsourcingEmployeeAddComponent__item .ant-col label{
-    height: 30px;
-}
+/* .ant-form-item.OutsourcingEmployeeAddComponent__item .ant-col label{
+    height: 24px;
+} */
 .OutsourcingEmployeeAddComponent__item .ant-input-affix-wrapper{
     border-radius: 0;
     color: var(--COLOR_TEXT_FIRST);
@@ -66,7 +66,7 @@
     line-height: 80%;
 }
 .ant-form-item.OutsourcingEmployeeAddComponent__item .ant-select{
-    height: 30px;
+    height: 24px;
 }
 .OutsourcingEmployeeAddComponent__item {
     margin-bottom: 15px
