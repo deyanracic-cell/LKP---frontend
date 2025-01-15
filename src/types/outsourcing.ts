@@ -102,6 +102,7 @@ export interface IOutsourcingEmployeeAddComponentProps {
     form: FormInstance<any>
     listCities: IValue[]
     title: string
+    isRevision?: boolean
 }
 
 export interface IOutsourcingPretensionsComponentProps {

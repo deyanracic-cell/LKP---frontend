@@ -34,11 +34,15 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
         employeeGuid: currentEmployeeUpdateGuid,
     })
 
+    console.log('getCurrentEmployee', getCurrentEmployee)
+
     const dispatch = useAppDispatch()
     const [form] = Form.useForm()
     const [employeeUpdatePerformFetch, { isLoading: loading }] =
         outsourcingApi.endpoints.updateOtsourcingEmployee.useMutation()
     const [formData, setFormData] = useState({})
+    const [isRevision, setIsRevision] = useState(false)
+
     useEffect(() => {
         if (viewEditEmployee) {
             refreshCurrentEmployee()
@@ -73,6 +77,7 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
                     'YYYY.MM.DD'
                 ),
             })
+            setIsRevision(getCurrentEmployee.data.tableContent[0].statusName === 'REVISION')
             dispatch(
                 outsourcingActions.setEmployeePhoto(
                     getCurrentEmployee.data.tableContent[0].fileData
@@ -144,6 +149,7 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
             checkID: getCurrentEmployee
                 ? getCurrentEmployee?.data.tableContent[0].checkID
                 : '',
+            editMoreColumns: isRevision,
         }
 
         try {
@@ -168,6 +174,7 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
             form={form}
             listCities={stateCommon.availableCities}
             title="Редактирование сотрудника"
+            isRevision={!isRevision}
         />
     )
 }
