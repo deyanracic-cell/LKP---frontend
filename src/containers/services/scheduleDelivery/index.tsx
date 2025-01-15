@@ -1,15 +1,15 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import PageHeaderScheduleDeliveryContainer from "containers/services/scheduleDelivery/header";
 import { IRootState } from "redux/reducers/state";
 import "./styles.css";
 import { useSelector } from "react-redux";
-import { commonActions, scheduleDeliveryActions } from "redux/actions";
+import { scheduleDeliveryActions } from "redux/actions";
 import { TabsScheduleDeliveryContainer } from "containers/services/scheduleDelivery/body";
 import { Spin } from "antd";
 import { SettingsScheduleDeliveryContainer } from "./settings";
 import { useAppDispatch } from "redux/store";
 import { ModalParamsShopsContainer } from "containers/main/modalParamsShop";
-import { IPeriod, IPeriodString } from "types";
+import { IPeriodString } from "types";
 
 export const ScheduleDeliveryContainer: React.FC = () => {
   const dispatch = useAppDispatch();

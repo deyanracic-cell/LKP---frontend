@@ -37,7 +37,7 @@ export const FormSupplierContainer: React.FC = () => {
   const [formId, setFormId] = useState("");
   const [fileUploadList, setFileUploadList] = useState([] as IFilePostData[]);
   const [statusName, setStatusName] = useState<string>('')
-  const { data: waresGroupsResponse, isFetching: loadingWaresGroup } =
+  const { data: waresGroupsResponse } =
     registrationApi.endpoints.getWaresGroups.useQuery()
 
   const formMapRef = useRef<
@@ -530,7 +530,7 @@ export const FormSupplierContainer: React.FC = () => {
   )
 
   return (
-      <>
+      <div className="FormSupplierContainer">
           <FormSupplierComponent
               statusName={statusName}
               formMapRef={formMapRef}
@@ -549,6 +549,6 @@ export const FormSupplierContainer: React.FC = () => {
               disabledForm={disabledForm}
           />
           {contextHolder}
-      </>
+      </div>
   )
 };

@@ -26,6 +26,7 @@
     font-weight: 400;
     line-height: 110%;
     margin: 0;
+    text-align: center;
 }
 .undersupply-penalty-info-href {
     font-family: var(--BASE_FONT);

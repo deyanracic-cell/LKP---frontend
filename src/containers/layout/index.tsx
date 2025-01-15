@@ -18,13 +18,8 @@ import dayjs from "dayjs";
 import customParseFormat from "dayjs/plugin/customParseFormat";
 import {
   LAYOUT_COLOR,
-  HEADER_LAYOUT_COLOR,
   TABLE_HEADER_COLOR,
-  TABLE_ROW2_COLOR,
   TABLE_ROW_HOWER_COLOR,
-  FOOTER_LAYOUT_COLOR,
-  MENU_LAYOUT_COLOR,
-  COLOR_ACTIVE_ITEMS,
 } from 'const/constants'
 import { ModalUserNoUuid } from "components/main/modalUserNoUuid";
 import { useAppDispatch } from "redux/store";

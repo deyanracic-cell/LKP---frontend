@@ -1,0 +1,87 @@
+@import '/src/const/styles.css';
+
+.OutsourcingEmployeeAddComponent__subtitle{
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 80%;
+}
+.OutsourcingEmployeeAddComponent label::after{
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 80%;
+}
+.OutsourcingEmployeeAddComponent .ant-upload:hover{
+    border-color: var(--COLOR_HOVER_FIRST) !important;
+}
+.OutsourcingEmployeeAddComponent .ant-input{
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 80%;
+    height: 24px;
+    border-radius: 0;
+}
+.OutsourcingEmployeeAddComponent .ant-picker{
+    border-radius: 0;
+    height: 24px;
+}
+.OutsourcingEmployeeAddComponent .ant-picker input{
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 80%;
+}
+/* .ant-form-item.OutsourcingEmployeeAddComponent__item .ant-col label{
+    height: 24px;
+} */
+.OutsourcingEmployeeAddComponent__item .ant-input-affix-wrapper{
+    border-radius: 0;
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 80%;
+}
+.OutsourcingEmployeeAddComponent__item .ant-form-item-control-input-content{
+    padding: 0 5px;
+}
+.ant-form-item.OutsourcingEmployeeAddComponent__item .ant-select .ant-select-selector{
+    border-radius: 0;
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 80%;
+}
+.ant-form-item.OutsourcingEmployeeAddComponent__item .ant-select{
+    height: 24px;
+}
+.OutsourcingEmployeeAddComponent__item {
+    margin-bottom: 15px
+}
+.OutsourcingEmployeeAddComponent .ant-form-item-explain-error{
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+    padding: 3px 0;
+}
+.OutsourcingEmployeeAddComponent__footer{
+    padding-top: 5px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
