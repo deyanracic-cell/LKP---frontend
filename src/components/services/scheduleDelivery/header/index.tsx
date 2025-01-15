@@ -38,7 +38,6 @@ export const PageHeaderScheduleDeliveryForm: React.FC<
       <PageHeader
           className="schedule-page-header"
           backIcon={false}
-          // title="ПОСТАВКА"
           title={<TitlePage title="Поставка" />}
           subTitle={
               <Space size={'small'} key="schedule-header-subtitle">

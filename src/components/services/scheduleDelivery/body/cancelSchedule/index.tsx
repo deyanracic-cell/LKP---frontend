@@ -1,19 +1,20 @@
 import {
-    Button,
     DatePicker,
     Form,
     Modal,
-    Space,
     Spin,
     Input,
     Select,
 } from 'antd'
-import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button_ok_white.svg'
-import { ReactComponent as ButtonCancelWhiteIcon } from 'icons/button_cancel_white.svg'
 import { DateFormat, ICancelScheduleProps, IOptions, IValue } from 'types'
+import { ReactComponent as ModalCloseIcon } from '../../../../../icons/cancel-icon.svg'
 import locale from 'antd/es/date-picker/locale/ru_RU'
 import dayjs, { Dayjs } from 'dayjs'
 import _ from 'lodash'
+import { ButtonDashed } from 'components/ui/buttonDashed/buttonDashed'
+import { BaseButton } from 'components/ui/BaseButton/BaseButton'
+import './styles.css'
+import { TitleModal } from 'components/ui/titleModal/titleModal'
 const { Option } = Select
 const { TextArea } = Input
 
@@ -24,8 +25,8 @@ export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (
     //   scheduleDeliveryApi.endpoints.getProhibitionRegularPeriod.useQuery();
     return (
         <Modal
-            className="modal"
-            width="600px"
+            className="modal ModalCancelScheduleDelivery"
+            width="700px"
             // bodyStyle={{ overflowY: 'auto' }}
             styles={{ body: { overflowY: 'auto' } }}
             centered
@@ -34,38 +35,38 @@ export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (
             getContainer={false}
             forceRender
             title={
-                'Отключение ' +
-                (props.rowDelete?.isTemporarySchedule
-                    ? 'временного'
-                    : 'регулярного') +
-                ' графика поставки'
+                <TitleModal
+                    text={
+                        'Отключение ' +
+                        (props.rowDelete?.isTemporarySchedule
+                            ? 'временного'
+                            : 'регулярного') +
+                        ' графика поставки'
+                    }
+                />
             }
             open={props.visible}
             onCancel={props.closeModal}
+            closeIcon={<ModalCloseIcon />}
             footer={
-                <Space direction="horizontal" size={2}>
-                    <Button
-                        className="red"
+                <div className="ModalCancelScheduleDelivery__footer">
+                    <ButtonDashed
                         key="close"
+                        text="Отмена"
                         onClick={props.closeModal}
-                    >
-                        <ButtonCancelWhiteIcon />
-                        <span style={{ marginLeft: '10px' }}>Отмена</span>
-                    </Button>
-                    <Button
-                        className="primary"
+                    />
+                    <BaseButton
                         key="save"
+                        text="Подтвердить"
+                        type="button"
                         onClick={() => props.applyParameters()}
-                    >
-                        <ButtonOkWhiteIcon />
-                        <span style={{ marginLeft: '10px' }}>Подтвердить</span>
-                    </Button>
-                </Space>
+                    />
+                </div>
             }
         >
             <Spin spinning={props.loading} delay={300}>
                 <Form
-                    labelCol={{ span: 8 }}
+                    labelCol={{ span: 9 }}
                     form={props.form}
                     layout="horizontal"
                     size="small"
@@ -77,8 +78,13 @@ export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (
                     {_.isEmpty(props.rowDelete) ? (
                         <>
                             <Form.Item
+                                className="ModalCancelScheduleDelivery__item"
                                 name="formats"
-                                label="Форматы"
+                                label={
+                                    <p className="ModalCancelScheduleDelivery__subtitle">
+                                        Форматы
+                                    </p>
+                                }
                                 rules={[{ required: true, message: '' }]}
                             >
                                 <Select
@@ -131,8 +137,13 @@ export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (
                                 </Select>
                             </Form.Item>
                             <Form.Item
+                                className="ModalCancelScheduleDelivery__item"
                                 name="cities"
-                                label="Города"
+                                label={
+                                    <p className="ModalCancelScheduleDelivery__subtitle">
+                                        Города
+                                    </p>
+                                }
                                 rules={[{ required: true, message: '' }]}
                             >
                                 <Select
@@ -185,8 +196,13 @@ export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (
                                 </Select>
                             </Form.Item>
                             <Form.Item
+                                className="ModalCancelScheduleDelivery__item"
                                 name="stores"
-                                label="Магазины"
+                                label={
+                                    <p className="ModalCancelScheduleDelivery__subtitle">
+                                        Магазины
+                                    </p>
+                                }
                                 rules={[{ required: true, message: '' }]}
                             >
                                 <Select
@@ -229,8 +245,13 @@ export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (
                                 </Select>
                             </Form.Item>
                             <Form.Item
+                                className="ModalCancelScheduleDelivery__item"
                                 name="waresGroup"
-                                label="Товарная группа"
+                                label={
+                                    <p className="ModalCancelScheduleDelivery__subtitle">
+                                        Товарная группа
+                                    </p>
+                                }
                                 rules={[{ required: true, message: '' }]}
                             >
                                 <Select
@@ -266,8 +287,13 @@ export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (
                                 </Select>
                             </Form.Item>
                             <Form.Item
+                                className="ModalCancelScheduleDelivery__item"
                                 name="producer"
-                                label="Производитель"
+                                label={
+                                    <p className="ModalCancelScheduleDelivery__subtitle">
+                                        Производитель
+                                    </p>
+                                }
                                 rules={[{ required: true, message: '' }]}
                             >
                                 <Select
@@ -303,8 +329,13 @@ export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (
                                 </Select>
                             </Form.Item>
                             <Form.Item
+                                className="ModalCancelScheduleDelivery__item"
                                 name="tempMode"
-                                label={<span>&deg;Т режим</span>}
+                                label={
+                                    <p className="ModalCancelScheduleDelivery__subtitle">
+                                        &deg;Т режим
+                                    </p>
+                                }
                                 rules={[{ required: true, message: '' }]}
                             >
                                 <Select
@@ -357,8 +388,13 @@ export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (
                         ''
                     )}
                     <Form.Item
+                        className="ModalCancelScheduleDelivery__item"
                         name="dateFrom"
-                        label="Отключить график с"
+                        label={
+                            <p className="ModalCancelScheduleDelivery__subtitle">
+                                Отключить график с
+                            </p>
+                        }
                         // help={
                         //   prohibitionRegularPeriod
                         //     ? "Установлен запрет на изменение графиков в период: " +
@@ -386,8 +422,13 @@ export const ModalCancelScheduleDelivery: React.FC<ICancelScheduleProps> = (
                         />
                     </Form.Item>
                     <Form.Item
+                        className="ModalCancelScheduleDelivery__item"
                         name="comment"
-                        label="Причины отключения"
+                        label={
+                            <p className="ModalCancelScheduleDelivery__subtitle">
+                                Причины отключения
+                            </p>
+                        }
                         rules={[{ required: true, message: '' }]}
                     >
                         <TextArea rows={4} style={{ resize: 'none' }} />
