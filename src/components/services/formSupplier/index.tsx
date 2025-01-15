@@ -44,7 +44,6 @@ const { Link } = Typography;
 export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
   props
 ) => {
-    console.log(props)
   const questionnaireCanEdit = useSelector(
       (state: IRootState) => state.user.questionnaireCanEdit
   ) // если ранее отправлял анкету, блочим поля (null || true разрешено) (false блочим)
@@ -635,7 +634,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                           ),
                                           disabled:
                                               child.key === 'submit'
-                                                  ? props.disabledForm
+                                                  ? props.disabledForm ||
+                                                  blockingFiled
                                                   : false,
                                       })
                                   )}

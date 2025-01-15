@@ -229,10 +229,6 @@ export const FormSupplierContainer: React.FC = () => {
       setDisabledForm(false)
       if (formActiveResponse?.data) {
           const corportalData = formActiveResponse?.data.corportalData
-          console.log(
-              'formActiveResponse?.data?.statusName',
-              formActiveResponse?.data?.statusName
-          )
           setStatusName(formActiveResponse?.data?.statusName)
           const formData = formActiveResponse?.data.formData
           if (corportalData) {
