@@ -191,8 +191,7 @@ export interface IOutsourcingEmployeesRequest {
     employeeGuid?: string
 }
 
-export interface IOutsourcingEmployeeAddRequest
-    extends IOutsourcingEmployeesRequest {
+export interface IOutsourcingEmployeeAddRequest extends IOutsourcingEmployeesRequest {
     inn: string
     name: string
     firstname: string
@@ -215,6 +214,7 @@ export interface IOutsourcingEmployeeUpdateRequest
     extends IOutsourcingEmployeeAddRequest {
     employeeGuid: string
     checkID: string
+    editMoreColumns: boolean
 }
 
 export interface IExcelUploadOutsourcingEmployeesRequest

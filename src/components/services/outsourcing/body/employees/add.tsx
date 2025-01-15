@@ -70,7 +70,7 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                         }
                         rules={[{ required: true, message: '' }]}
                     >
-                        <Input />
+                        <Input disabled={props.isRevision} />
                     </Form.Item>
                     <Form.Item
                         className="OutsourcingEmployeeAddComponent__item"
@@ -81,7 +81,10 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                             </p>
                         }
                     >
-                        <Input placeholder={'Если фамилия менялась'} />
+                        <Input
+                            placeholder={'Если фамилия менялась'}
+                            disabled={props.isRevision}
+                        />
                     </Form.Item>
 
                     <Form.Item
@@ -94,7 +97,7 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                         }
                         rules={[{ required: true, message: '' }]}
                     >
-                        <Input />
+                        <Input disabled={props.isRevision} />
                     </Form.Item>
 
                     <Form.Item
@@ -107,7 +110,7 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                         }
                         rules={[{ required: true, message: '' }]}
                     >
-                        <Input />
+                        <Input disabled={props.isRevision} />
                     </Form.Item>
 
                     <Form.Item
@@ -121,6 +124,7 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                         rules={[{ required: true, message: '' }]}
                     >
                         <DatePicker
+                            disabled={props.isRevision}
                             format="DD.MM.YYYY"
                             size="small"
                             style={{ width: '100%' }}
@@ -153,6 +157,7 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                                 ]}
                             >
                                 <Input
+                                    disabled={props.isRevision}
                                     placeholder="серия"
                                     style={{ marginLeft: '10px' }}
                                 />
@@ -175,7 +180,10 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                                     // message: "Номер должен состоять из 6 цифр" }
                                 ]}
                             >
-                                <Input placeholder="номер" />
+                                <Input
+                                    placeholder="номер"
+                                    disabled={props.isRevision}
+                                />
                             </Form.Item>
                         </Col>
                     </Row>
@@ -190,6 +198,7 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                         rules={[{ required: true, message: '' }]}
                     >
                         <DatePicker
+                            disabled={props.isRevision}
                             format="DD.MM.YYYY"
                             size="small"
                             style={{ width: '100%' }}
@@ -207,7 +216,7 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                         }
                         rules={[{ required: true, message: '' }]}
                     >
-                        <Input />
+                        <Input disabled={props.isRevision} />
                     </Form.Item>
 
                     {props.title === 'Редактирование сотрудника' ? (
@@ -272,6 +281,7 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                         rules={[{ required: true, message: '' }]}
                     >
                         <Input
+                            disabled={props.isRevision}
                             placeholder={
                                 'Индекс, город, улица, дом, корпус или строение, номер квартиры'
                             }
