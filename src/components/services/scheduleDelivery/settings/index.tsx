@@ -1,47 +1,41 @@
 import {
   Modal,
-  Button,
   Tooltip,
   Form,
-  Space,
   Switch,
   Spin,
   Select,
 } from "antd";
-import { ReactComponent as ButtonOkIcon } from "icons/button_ok.svg";
+import { ReactComponent as ModalCloseIcon } from '../../../../icons/cancel-icon.svg'
 import "./style.css";
 import { ISettingsScheduleDeliveryFormProps } from "types";
+import { BaseButton } from "components/ui/BaseButton/BaseButton";
+import { TitleModal } from "components/ui/titleModal/titleModal";
 const { Option } = Select;
 export const SettingsScheduleDeliveryForm: React.FC<
   ISettingsScheduleDeliveryFormProps
 > = (props: ISettingsScheduleDeliveryFormProps) => {
   return (
     <Modal
-      className="modal"
+      className="modal SettingsScheduleDeliveryForm"
       forceRender
       width={400}
       title={
-        <Space>
-          НАСТРОЙКИ
-          <Tooltip title="Применить" key="ok">
-            <Button
-              className="button-ok"
-              icon={<ButtonOkIcon />}
-              ghost={true}
-              shape="circle"
-              onClick={() => {
-                props.applyParameters();
-              }}
-            />
-          </Tooltip>
-        </Space>
+        <TitleModal text="Настройки"/>
       }
       open={props.settingsVisible}
       onCancel={() => {
         props.setDefaultParameters();
         props.setSettingsVisible(false);
       }}
-      footer={null}
+      closeIcon={<ModalCloseIcon />}
+      footer={
+        <div className="SettingsScheduleDeliveryForm__footer">
+            <Tooltip title="Применить" key="ok">
+              <BaseButton text="Применить" onClick={() => props.applyParameters()} type="button"/>
+            </Tooltip>
+        </div>
+      }
     >
       <Spin size="large" spinning={props.loading}>
         <Form
@@ -58,6 +52,7 @@ export const SettingsScheduleDeliveryForm: React.FC<
           }}
         >
           <Form.Item
+            className="SettingsScheduleDeliveryForm__item"
             noStyle
             shouldUpdate={(prevValues, currentValues) =>
               prevValues.crashByCity !== currentValues.crashByCity
@@ -66,7 +61,7 @@ export const SettingsScheduleDeliveryForm: React.FC<
             {({ getFieldValue }) => (
               <Form.Item
                 name="crashByRegion"
-                label="Разбивать условия по регионам"
+                label={<p className="SettingsScheduleDeliveryForm__subtitle">Разбивать условия по регионам</p>}
                 rules={[{ required: true, message: "" }]}
                 valuePropName="checked"
                 colon={false}
@@ -80,6 +75,7 @@ export const SettingsScheduleDeliveryForm: React.FC<
           </Form.Item>
 
           <Form.Item
+            className="SettingsScheduleDeliveryForm__item"
             noStyle
             shouldUpdate={(prevValues, currentValues) =>
               prevValues.crashByRegion !== currentValues.crashByRegion
@@ -88,7 +84,7 @@ export const SettingsScheduleDeliveryForm: React.FC<
             {({ getFieldValue }) => (
               <Form.Item
                 name="crashByCity"
-                label="Разбивать условия по городам"
+                label={<p className="SettingsScheduleDeliveryForm__subtitle">Разбивать условия по городам</p>}
                 rules={[{ required: true, message: "" }]}
                 valuePropName="checked"
                 colon={false}
@@ -101,8 +97,9 @@ export const SettingsScheduleDeliveryForm: React.FC<
             )}
           </Form.Item>
           <Form.Item
+            className="SettingsScheduleDeliveryForm__item"
             name="temporaryOrRegular"
-            label="Отображать"
+            label={<p className="SettingsScheduleDeliveryForm__subtitle">Отображать</p>}
             rules={[{ required: true, message: "" }]}
             // valuePropName="checked"
             colon={false}

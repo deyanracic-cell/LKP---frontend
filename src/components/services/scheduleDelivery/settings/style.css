@@ -1,6 +1,10 @@
-.switch-crash.ant-switch.ant-switch-checked{
-    background: var(--COLOR_GREEN_BUTTON) !important;
-}
-.switch-crash.ant-switch{
-    background: var(--COLOR_RED_BUTTON) !important;
+@import '/src/const/styles.css';
+
+.SettingsScheduleDeliveryForm__subtitle{
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
 }

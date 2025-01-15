@@ -1,19 +1,20 @@
 import {
   Modal,
-  Button,
   Tooltip,
   Select,
   Form,
   FormInstance,
   DatePicker,
 } from "antd";
-import { ReactComponent as ButtonOkIcon } from "icons/button_ok.svg";
 import { ICommon, IPeriodString } from "types";
 import { inputContainOption } from "modules/antd/utils";
 import locale from "antd/es/date-picker/locale/ru_RU";
 import { Spin } from "antd/lib";
 import "./style.css";
 import { IOutsourcingEmployeesTableRow } from "api/outsourcing/types";
+import { BaseButton } from "components/ui/BaseButton/BaseButton";
+import { TitleModal } from "components/ui/titleModal/titleModal";
+import { ReactComponent as ModalCloseIcon } from '../../../icons/cancel-icon.svg'
 
 const { Option } = Select;
 
@@ -42,29 +43,24 @@ export const ModalParamsShopsComponent: React.FC<Props> = (props) => {
       <Modal
           forceRender
           className="modal"
-          title={
-              <div>
-                  ФИЛЬТРЫ
-                  <Tooltip title="Применить" key="ok">
-                      <Button
-                          className="button-ok"
-                          icon={<ButtonOkIcon />}
-                          ghost={true}
-                          shape="circle"
-                          onClick={() => {
-                              props.applyParameters()
-                              // props.setParametersVisible(false)
-                          }}
-                      />
-                  </Tooltip>
-              </div>
-          }
+          title={<TitleModal text="Фильтры" />}
           open={props.parametersVisible}
           onCancel={() => {
               // props.setParametersVisible(false)
               props.setDefaultParameters()
           }}
-          footer={null}
+          closeIcon={<ModalCloseIcon />}
+          footer={
+              <div className="ModalParamsShopsComponent__footer">
+                  <Tooltip title="Применить" key="ok">
+                      <BaseButton
+                          text="Применить"
+                          onClick={() => props.applyParameters()}
+                          type="button"
+                      />
+                  </Tooltip>
+              </div>
+          }
       >
           <Form
               labelCol={{ span: 5 }}
@@ -106,8 +102,13 @@ export const ModalParamsShopsComponent: React.FC<Props> = (props) => {
                       ''
                   )}
                   <Form.Item
+                      className="ModalParamsShopsComponent__item"
                       name="formats"
-                      label="Форматы"
+                      label={
+                          <p className="ModalParamsShopsComponent__subtitle">
+                              Форматы
+                          </p>
+                      }
                       rules={[{ required: true, message: '' }]}
                   >
                       <Select
@@ -133,8 +134,13 @@ export const ModalParamsShopsComponent: React.FC<Props> = (props) => {
                       </Select>
                   </Form.Item>
                   <Form.Item
+                      className="ModalParamsShopsComponent__item"
                       name="cities"
-                      label="Города"
+                      label={
+                          <p className="ModalParamsShopsComponent__subtitle">
+                              Города
+                          </p>
+                      }
                       rules={[{ required: true, message: '' }]}
                   >
                       <Select
@@ -158,8 +164,13 @@ export const ModalParamsShopsComponent: React.FC<Props> = (props) => {
                       </Select>
                   </Form.Item>
                   <Form.Item
+                      className="ModalParamsShopsComponent__item"
                       name="stores"
-                      label="Магазины"
+                      label={
+                          <p className="ModalParamsShopsComponent__subtitle">
+                              Магазины
+                          </p>
+                      }
                       rules={[{ required: true, message: '' }]}
                   >
                       <Select
@@ -196,8 +207,13 @@ export const ModalParamsShopsComponent: React.FC<Props> = (props) => {
                       </Select>
                   </Form.Item>
                   <Form.Item
+                      className="ModalParamsShopsComponent__item"
                       name="employees"
-                      label="Сотрудники"
+                      label={
+                          <p className="ModalParamsShopsComponent__subtitle">
+                              Сотрудники
+                          </p>
+                      }
                       // rules={[{ required: true, message: '' }]}
                   >
                       <Select
@@ -206,9 +222,9 @@ export const ModalParamsShopsComponent: React.FC<Props> = (props) => {
                           placeholder="Укажите сотрудников"
                           optionFilterProp="children"
                           allowClear={true}
-                        //   value={props.listEmployees.map(
-                        //       (employee) => employee.employeeGuid
-                        //   )}
+                          //   value={props.listEmployees.map(
+                          //       (employee) => employee.employeeGuid
+                          //   )}
                           filterOption={(input: string, option: any) =>
                               inputContainOption(input, option)
                           }
