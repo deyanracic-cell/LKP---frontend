@@ -135,9 +135,9 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
             address: formValues.address,
             phone: formValues.phone.replace(/[^\d]/g, ''),
             fileData: employeePhoto,
-            birthdate: formValues.birthdate,
+            birthdate: dayjs(formValues.birthdate).format('YYYY-MM-DD'),
             cityGuid: cityValues,
-            date: formValues.date,
+            date: dayjs(formValues.date).format('YYYY-MM-DD'),
             guidUnreliable: getCurrentEmployee
                 ? getCurrentEmployee?.data.tableContent[0].guidUnreliable
                 : '',
