@@ -34,8 +34,6 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
         employeeGuid: currentEmployeeUpdateGuid,
     })
 
-    console.log('getCurrentEmployee', getCurrentEmployee)
-
     const dispatch = useAppDispatch()
     const [form] = Form.useForm()
     const [employeeUpdatePerformFetch, { isLoading: loading }] =
