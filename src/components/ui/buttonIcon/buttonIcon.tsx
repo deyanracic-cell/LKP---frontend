@@ -2,11 +2,11 @@ import { Tooltip } from "antd/lib"
 import './styles.css'
 
 interface ButtonIconProps {
-    title: string;
-    icon: React.ReactNode;
-    onClick?: () => void;
-    className?: string;
-    buttonKey?: string;
+    title: string
+    icon: React.ReactNode
+    onClick?: (e: any) => void
+    className?: string
+    buttonKey?: string
 }
 export const ButtonIcon: React.FC<ButtonIconProps> = ({
     title,

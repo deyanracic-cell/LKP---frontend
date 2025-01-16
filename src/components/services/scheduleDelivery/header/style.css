@@ -1,3 +1,9 @@
-.button-active {
-    border-color: var(--COLOR_GREEN_BUTTON) !important;
+.PageHeaderScheduleDeliveryForm__headerContainer{
+    display: flex;
+    gap: 20px;
+}
+
+.PageHeaderScheduleDeliveryForm__btns{
+    display: flex;
+    gap: 10px;
 }

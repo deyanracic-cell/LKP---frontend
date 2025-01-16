@@ -88,6 +88,7 @@ export const PageHeaderTableSupplierForm: React.FC<
                               href={props.instruction}
                           >
                               <ButtonIcon
+                                  key="manual"
                                   title="Инструкция"
                                   icon={<ManualIcon />}
                                   //   onClick={() => {
