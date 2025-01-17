@@ -149,7 +149,6 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
                 : '',
             editMoreColumns: isRevision,
         }
-
         try {
             await employeeUpdatePerformFetch(requestData).unwrap()
             openNotification(
