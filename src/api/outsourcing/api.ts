@@ -278,6 +278,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                         supplierId: body.supplierCode,
                     },
                     body: {
+                        employeeGuid: '',
                         inn: body.inn,
                         name: `${body.surname} ${body.firstname} ${body.patronymic}`,
                         firstname: body.firstname,
