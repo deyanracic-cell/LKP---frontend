@@ -112,7 +112,7 @@
     width: 10px !important;
 }
 .rc-virtual-list-scrollbar.rc-virtual-list-scrollbar-vertical .rc-virtual-list-scrollbar-thumb{
-    background: var(--COLOR_SELECTED_ITEMS) !important;
+    background: var(--COLOR_SELECTED_ITEMS_FIRST) !important;
     border-radius: 10px !important;
 }
 
@@ -123,7 +123,7 @@
     background-color: #fff;
 } 
 .ant-table-body::-webkit-scrollbar-thumb { 
-    background-color: var(--COLOR_SELECTED_ITEMS);
+    background-color: var(--COLOR_SELECTED_ITEMS_FIRST);
     border-radius: 5.5px; 
 } 
 .ant-table-body::-webkit-scrollbar-track { 
@@ -134,8 +134,8 @@
 }
 
 .ant-checkbox.ant-checkbox-checked .ant-checkbox-inner{
-    background-color: var(--COLOR_SELECTED_ITEMS);
-    border-color: var(--COLOR_SELECTED_ITEMS);
+    background-color: var(--COLOR_SELECTED_ITEMS_FIRST);
+    border-color: var(--COLOR_SELECTED_ITEMS_FIRST);
 }
 .ant-checkbox-wrapper:hover .ant-checkbox.ant-checkbox-checked .ant-checkbox-inner {
     background-color: var(--COLOR_HOVER_FIRST) !important;
@@ -146,13 +146,13 @@
 }
 
 .ant-input-outlined:focus-within {
-    border-color: var(--COLOR_SELECTED_ITEMS);
+    border-color: var(--COLOR_SELECTED_ITEMS_FIRST);
 }
 .ant-input-outlined:hover {
     border-color: var(--COLOR_HOVER_FIRST);
 }
 .react-code-input input:focus {
-    border-color: var(--COLOR_SELECTED_ITEMS);
+    border-color: var(--COLOR_SELECTED_ITEMS_FIRST);
     outline: 1px solid var(--COLOR_HOVER_FIRST);
 }
 .react-code-input input:hover {
@@ -163,34 +163,34 @@
     border-color: var(--COLOR_HOVER_FIRST);
 }
 .ant-picker.ant-picker-range.ant-picker-outlined:focus-within{
-    border-color: var(--COLOR_SELECTED_ITEMS);
+    border-color: var(--COLOR_SELECTED_ITEMS_FIRST);
 }
 .ant-picker-focused .ant-picker-active-bar {
-    background-color: var(--COLOR_SELECTED_ITEMS);
+    background-color: var(--COLOR_SELECTED_ITEMS_FIRST);
 }
 .ant-picker-body .ant-picker-content .ant-picker-cell-in-view.ant-picker-cell-range-start .ant-picker-cell-inner{
-    background-color: var(--COLOR_SELECTED_ITEMS);
+    background-color: var(--COLOR_SELECTED_ITEMS_FIRST);
 }
 .ant-picker-body .ant-picker-content .ant-picker-cell-in-view.ant-picker-cell-range-end .ant-picker-cell-inner{
-    background-color: var(--COLOR_SELECTED_ITEMS);
+    background-color: var(--COLOR_SELECTED_ITEMS_FIRST);
 }
 .ant-picker-cell-today .ant-picker-cell-inner{
-    border: 1px solid var(--COLOR_SELECTED_ITEMS);
+    border: 1px solid var(--COLOR_SELECTED_ITEMS_FIRST);
 }
 .ant-picker-range{
     border-radius: 0;
 }
 
 .ag-wrapper.ag-input-wrapper.ag-checkbox-input-wrapper.ag-checked::after{
-    color: var(--COLOR_SELECTED_ITEMS);
+    color: var(--COLOR_SELECTED_ITEMS_FIRST);
 }
 
 .ag-wrapper.ag-input-wrapper.ag-toggle-button-input-wrapper.ag-checked{
-    background-color: var(--COLOR_SELECTED_ITEMS);
-    border-color: var(--COLOR_SELECTED_ITEMS);
+    background-color: var(--COLOR_SELECTED_ITEMS_FIRST);
+    border-color: var(--COLOR_SELECTED_ITEMS_FIRST);
 }
 .ag-wrapper.ag-input-wrapper.ag-toggle-button-input-wrapper.ag-checked::before{
-    border-color: var(--COLOR_SELECTED_ITEMS);
+    border-color: var(--COLOR_SELECTED_ITEMS_FIRST);
 }
 .ag-input-field-input.ag-toggle-button-input{
     cursor: pointer;
@@ -220,7 +220,7 @@
     border-color: var(--COLOR_HOVER_FIRST) !important;
 }
 .ant-select .ant-select-selector:focus-within {
-    border-color: var(--COLOR_HOVER_FIRST) !important;;
+    border-color: var(--COLOR_HOVER_FIRST) !important;
 }
 
 .modal{
@@ -237,32 +237,64 @@
     height: 100%;
 }
 
-.ant-select-item.ant-select-item-option{
+.ant-form-item .ant-select{
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
     font-size: 12px;
     font-style: normal;
     font-weight: 400;
-    line-height: 80%;
+    line-height: 100%;
     align-items: center;
+}
+.ant-select-dropdown{
+    border-radius: 0;
+}
+.ant-select-dropdown .ant-select-item{
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+    align-items: center;
+    border-radius: 0;
+}
+.ant-select-item.ant-select-item-option.ant-select-item-option-selected{
+    background: var(--COLOR_SELECTED_ITEMS_FIRST);
+    color: var(--COLOR_TEXT_SECOND);
+    transition: all .3s ease;
+}
+
+.ant-select-item.ant-select-item-option.ant-select-item-option-selected:hover{
+    color: var(--COLOR_TEXT_SECOND);
+    opacity: .8;
 }
 .ant-select-item.ant-select-item-option:hover{
     color: var(--COLOR_HOVER_FIRST);
+}
+.rc-virtual-list-holder-inner{
+    width: calc(100% - 15px);
+}
+.ant-form-item .ant-select .ant-select-selector{
+    border-radius: 0;
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+    align-items: center;
+}
+.ant-form-item .ant-picker {
+    border-radius: 0;
+}
+.ant-form-item textarea{
+    border-radius: 0;
 }
 
 .ant-select-item .ant-select-item-option-state{
     display: none;
 }
-
-.ant-select-item.ant-select-item-option.ant-select-item-option-selected{
-    background: var(--COLOR_SELECTED_ITEMS);
-    color: white;
-    transition: all .3s ease;
-}
-.ant-select-item.ant-select-item-option.ant-select-item-option-selected:hover{
-    opacity: .8;
-}
-
 
 .ant-select-item.ant-select-item-option.ant-pro-filed-search-select-option.ant-select-item-option-disabled{
     color: var(--COLOR_TEXT_FIRST);
@@ -345,4 +377,24 @@
 }
 .ant-modal .ant-modal-content .ant-modal-confirm-btns .ant-btn:hover:last-of-type{
     opacity: .8;
+}
+
+.switch-crash.ant-switch.ant-switch-checked{
+    background: var(--COLOR_SELECTED_ITEMS_FIRST) !important;
+}
+.switch-crash.ant-switch{
+    background: var(--COLOR_SELECTED_ITEMS_SECOND) !important;
+}
+
+.ant-spin .ant-spin-dot-holder{
+    color: var(--COLOR-ACTIVE_ITEMS);
+}
+.ant-spin .ant-spin-text{
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 110%;
+    padding-top: 10px;
 }

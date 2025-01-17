@@ -137,43 +137,6 @@ export const ModalChangeApplicationForm: React.FC<
             onCancel={closeModal}
             closeIcon={<ModalCloseIcon />}
             footer={
-                // <Space direction="horizontal" size={2}>
-                // <Button
-                //     type="link"
-                //     key={'preview'}
-                //     onClick={props.previewClick}
-                // >
-                //     Предварительный просмотр
-                // </Button>
-                //     <Button className="red" key={'close'} onClick={closeModal}>
-                //         <Space>
-                //             <ButtonCancelWhiteIcon />
-                //             Отмена
-                //         </Space>
-                //     </Button>
-                //     <Button
-                //         className="primary"
-                //         disabled={props.upsertLoad}
-                //         key={'save'}
-                //         onClick={() => props.applyParameters(false)}
-                //     >
-                //         <Space>
-                //             <ButtonOkWhiteIcon />
-                //             Сохранить
-                //         </Space>
-                //     </Button>
-                //     <Button
-                //         className="green"
-                //         disabled={props.upsertLoad}
-                //         key={'send'}
-                //         onClick={() => props.applyParameters(true)}
-                //     >
-                //         <Space>
-                //             <ButtonOkWhiteIcon />
-                //             Сохранить и отправить
-                //         </Space>
-                //     </Button>
-                // </Space>
                 <div className="ModalChangeApplicationForm__footer">
                     <Button
                         type="link"
@@ -183,14 +146,20 @@ export const ModalChangeApplicationForm: React.FC<
                         Предварительный просмотр
                     </Button>
                     <div className="ModalChangeApplicationForm__footer-container">
-                        <ButtonDashed text="Отмена" onClick={closeModal} />
+                        <ButtonDashed
+                            text="Отмена"
+                            onClick={closeModal}
+                            key="close"
+                        />
                         <BaseButton
+                            key='save'
                             text="Сохранить"
                             type="button"
                             onClick={() => props.applyParameters(false)}
                             disabled={props.upsertLoad}
                         />
                         <BaseButton
+                            key='send'
                             text="Сохранить и отправить"
                             type="button"
                             onClick={() => props.applyParameters(true)}

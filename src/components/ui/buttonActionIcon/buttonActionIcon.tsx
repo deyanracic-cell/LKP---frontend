@@ -1,7 +1,7 @@
 import './styles.css'
 
 interface ButtonActionIconProps {
-    className: string
+    className: string,
     icon: React.ReactNode
     onClick?: () => void
 }

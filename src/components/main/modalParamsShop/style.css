@@ -1,6 +1,10 @@
-.button-ok {
-    margin-left: 15px;
-}
-.range-picker{
-    width: 372px
+@import '/src/const/styles.css';
+
+.ModalParamsShopsComponent__subtitle{
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
 }

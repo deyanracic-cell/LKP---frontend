@@ -1,19 +1,24 @@
-import { Button, Dropdown, Space, Tooltip } from "antd";
+import { Dropdown } from "antd";
 import { PageHeader } from "@ant-design/pro-layout";
 import "./style.css";
-import { ReactComponent as FilterIcon } from "icons/filter.svg";
-import { ReactComponent as RefreshIcon } from "icons/refresh.svg";
 import { IPageHeaderScheduleDeliveryForm } from "types";
-import { ReactComponent as ExcelIcon } from "icons/excel.svg";
-import { ReactComponent as ManualIcon } from "icons/manual.svg";
+import { ReactComponent as FilterIcon } from 'icons/btn-filter-icon.svg'
+import { ReactComponent as ExcelIcon } from 'icons/btn-excel-icon.svg'
+import { ReactComponent as RefreshIcon } from 'icons/btn-refresh-icon.svg'
+import { ReactComponent as ManualIcon } from 'icons/btn-instruction-icon.svg'
+import { ReactComponent as SettingIcon } from 'icons/btn-setting-icon.svg'
+import { ReactComponent as PlusIcon } from 'icons/plus-icon.svg'
 import {
-  SettingOutlined,
   MinusOutlined,
   PlusOutlined,
-  PlusCircleOutlined,
 } from "@ant-design/icons";
 import type { MenuProps } from "antd";
 import { TitlePage } from "components/ui/titlePage/titlePage";
+import { ButtonIcon } from "components/ui/buttonIcon/buttonIcon";
+import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed";
+import { useMemo } from "react";
+import { BaseButton } from "components/ui/BaseButton/BaseButton";
+import { TAB_KEYS } from "const/constants";
 
 export const PageHeaderScheduleDeliveryForm: React.FC<
   IPageHeaderScheduleDeliveryForm
@@ -34,98 +39,110 @@ export const PageHeaderScheduleDeliveryForm: React.FC<
       icon: <MinusOutlined rev={undefined} />,
     },
   ];
+
+  const tabs = useMemo(() => {
+    return (
+        <div className="PageHeaderScheduleDeliveryForm__tabs">
+            <BaseButton
+                className={`border-r20 ${
+                    props.activeTab === TAB_KEYS.SCHEDULE ? '' : 'not-active'
+                }`}
+                width={64}
+                text="График"
+                type="button"
+                key={TAB_KEYS.SCHEDULE}
+                onClick={() => props.setActiveTab(TAB_KEYS.SCHEDULE)}
+            />
+            <BaseButton
+                className={`border-r20 ${
+                    props.activeTab === TAB_KEYS.CONDITIONS ? '' : 'not-active'
+                }`}
+                width={72}
+                text="Условия"
+                type="button"
+                key={TAB_KEYS.CONDITIONS}
+                onClick={() => props.setActiveTab(TAB_KEYS.CONDITIONS)}
+            />
+            <BaseButton
+                className={`border-r20 ${
+                    props.activeTab === TAB_KEYS.APPLICATIONS
+                        ? ''
+                        : 'not-active'
+                }`}
+                width={64}
+                text="Заявки"
+                type="button"
+                key={TAB_KEYS.APPLICATIONS}
+                onClick={() => props.setActiveTab(TAB_KEYS.APPLICATIONS)}
+            />
+        </div>
+    )
+  }, [props.activeTab, props.setActiveTab])
   return (
       <PageHeader
-          className="schedule-page-header"
+          className="schedule-page-header PageHeaderScheduleDeliveryForm"
           backIcon={false}
-          // title="ПОСТАВКА"
-          title={<TitlePage title="Поставка" />}
-          subTitle={
-              <Space size={'small'} key="schedule-header-subtitle">
-                  {['conditions', 'applications'].includes(props.activeTab) ? (
+          title={
+              <div className="PageHeaderScheduleDeliveryForm__titleContainer">
+                  <TitlePage title="Поставка" />
+                  {tabs}
+              </div>
+          }
+          extra={
+              <div
+                  className="PageHeaderScheduleDeliveryForm__headerContainer"
+                  key="schedule-header-subtitle"
+              >
+                  {[TAB_KEYS.CONDITIONS, TAB_KEYS.APPLICATIONS].includes(
+                      props.activeTab
+                  ) ? (
                       <Dropdown
                           key="dropdown"
                           menu={{ items, onClick }}
                           trigger={['click']}
                       >
-                          <Button
-                              icon={
-                                  <PlusCircleOutlined
-                                      style={{
-                                          color: 'var(--COLOR_GREEN_BUTTON)',
-                                          fontSize: 15,
-                                          verticalAlign: 'middle',
-                                      }}
-                                      rev={undefined}
-                                  />
-                              }
-                          >
-                              СОЗДАТЬ
-                          </Button>
+                          <ButtonDashed text="Создать" icon={<PlusIcon />} />
                       </Dropdown>
                   ) : null}
-                  <Tooltip title="Фильтры" key="filter">
-                      <Button
-                          className={
-                              props.stateCommon.checkStores.length !==
-                              props.stateCommon.availableStores.length
-                                  ? 'button-active'
-                                  : ''
-                          }
+                  <div className="PageHeaderScheduleDeliveryForm__btns">
+                      <ButtonIcon
+                          key="filter"
+                          title="Фильтры"
                           icon={<FilterIcon />}
-                          ghost={true}
-                          shape="circle"
                           onClick={() => {
                               props.setParametersVisible(true)
                           }}
                       />
-                  </Tooltip>
-                  <Tooltip title="Обновить" key="refresh">
-                      <Button
+                      <ButtonIcon
+                          key="refresh"
+                          title="Обновить"
                           className="button-refresh"
                           icon={<RefreshIcon />}
-                          ghost={true}
-                          shape="circle"
                           onClick={() => {
                               props.refreshTbls()
                           }}
                       />
-                  </Tooltip>
-                  {['conditions', 'schedule'].includes(props.activeTab) ? (
-                      <Tooltip title="Выгрузить" key="excel">
-                          <Button
-                              className="button-excel"
+                      {[TAB_KEYS.SCHEDULE, TAB_KEYS.CONDITIONS].includes(props.activeTab) ? (
+                          <ButtonIcon
+                              key="excel"
+                              title="Выгрузить"
                               icon={<ExcelIcon />}
-                              ghost={true}
                               onClick={(e) => {
                                   props.handleClickExcel(e)
                               }}
-                              shape="circle"
-                          ></Button>
-                      </Tooltip>
-                  ) : null}
-                  {props.activeTab === 'conditions' ? (
-                      <Tooltip title="Настройки" key="settings">
-                          <Button
-                              icon={
-                                  <SettingOutlined
-                                      style={{
-                                          color: 'var(--COLOR_PRIMARY_BUTTON)',
-                                          fontSize: 21,
-                                      }}
-                                      rev={undefined}
-                                  />
-                              }
-                              ghost={true}
-                              shape="circle"
+                          />
+                      ) : null}
+                      {props.activeTab === TAB_KEYS.CONDITIONS ? (
+                          <ButtonIcon
+                              key="settings"
+                              title="Настройки"
+                              icon={<SettingIcon />}
                               onClick={() => {
                                   props.setSettingsVisible(true)
                               }}
                           />
-                      </Tooltip>
-                  ) : null}
-                  {props.instruction ? (
-                      <Tooltip title="Инструкция" key="manual">
+                      ) : null}
+                      {props.instruction ? (
                           <a
                               key="instruction"
                               download
@@ -133,15 +150,15 @@ export const PageHeaderScheduleDeliveryForm: React.FC<
                               rel="noreferrer"
                               href={props.instruction}
                           >
-                              <Button
+                              <ButtonIcon
+                                  key="manual"
+                                  title="Инструкция"
                                   icon={<ManualIcon />}
-                                  ghost={true}
-                                  shape="circle"
                               />
                           </a>
-                      </Tooltip>
-                  ) : null}
-              </Space>
+                      ) : null}
+                  </div>
+              </div>
           }
       />
   )

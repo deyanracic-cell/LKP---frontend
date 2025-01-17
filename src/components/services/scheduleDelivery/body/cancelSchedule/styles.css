@@ -1,0 +1,43 @@
+@import '/src/const/styles.css';
+
+.ModalCancelScheduleDelivery__footer{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(100px, 1fr));
+    gap: 5px;
+}
+.ModalCancelScheduleDelivery__subtitle{
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+}
+.ModalCancelScheduleDelivery .ModalCancelScheduleDelivery__item .ant-select-selector{
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+}
+.ModalCancelScheduleDelivery .ModalCancelScheduleDelivery__item .ant-picker{
+    height: 24px;
+}
+.ModalCancelScheduleDelivery .ModalCancelScheduleDelivery__item .ant-picker input{
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+}
+.ModalCancelScheduleDelivery .ModalCancelScheduleDelivery__item .ant-form-item-control-input-content textarea{
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+    padding: 3px;
+}
