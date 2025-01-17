@@ -92,17 +92,20 @@ export const ScheduleDeliveryContainer: React.FC = () => {
           settingsVisible={settingsVisible}
           setSettingsVisible={setSettingsVisible}
         />
-        <TabsScheduleDeliveryContainer
-          activeTab={activeTab}
-          title={title}
-          setTitle={setTitle}
-          needSetDefaultParams={needSetDefaultParams}
-          setNeedSetDefaultParams={setNeedSetDefaultParams}
-          visibleModalChg={visibleModalChg}
-          setVisibleModalChg={setVisibleModalChg}
-          visibleModalCancel={visibleModalCancel}
-          setVisibleModalCancel={setVisibleModalCancel}
-        />
+        <div className="div-table__container">
+          <TabsScheduleDeliveryContainer
+            activeTab={activeTab}
+            title={title}
+            setTitle={setTitle}
+            needSetDefaultParams={needSetDefaultParams}
+            setNeedSetDefaultParams={setNeedSetDefaultParams}
+            visibleModalChg={visibleModalChg}
+            setVisibleModalChg={setVisibleModalChg}
+            visibleModalCancel={visibleModalCancel}
+            setVisibleModalCancel={setVisibleModalCancel}
+          />
+        </div>
+
       </Spin>
     </div>
   );
