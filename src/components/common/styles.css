@@ -266,9 +266,12 @@
 }
 
 .ant-select-item.ant-select-item-option.ant-select-item-option-selected:hover{
-    color: var(--COLOR_TEXT_FIRST);
+    color: var(--COLOR_TEXT_SECOND);
+    opacity: .8;
 }
-
+.ant-select-item.ant-select-item-option:hover{
+    color: var(--COLOR_HOVER_FIRST);
+}
 .rc-virtual-list-holder-inner{
     width: calc(100% - 15px);
 }
@@ -288,10 +291,6 @@
 .ant-form-item textarea{
     border-radius: 0;
 }
-.ant-select-item.ant-select-item-option:hover{
-    color: var(--COLOR_HOVER_FIRST);
-}
-
 
 .ant-select-item .ant-select-item-option-state{
     display: none;

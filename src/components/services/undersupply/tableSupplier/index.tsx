@@ -2,7 +2,7 @@ import './styles.css'
 import { Spin, Table, Tooltip } from 'antd'
 import { ActionsColumnsType, IValue, TableSupplierFormPropsType } from 'types'
 import { ReactComponent as AcceptIcon } from 'icons/ok-icon.svg'
-import { ReactComponent as CanselIcon } from 'icons/cancel-icon.svg'
+import { ReactComponent as CancelIcon } from 'icons/cancel-icon.svg'
 import { ReactComponent as QuestionIcon } from 'icons/quiestion-icon.svg'
 import { uuidv4 } from 'modules/undersupply'
 import { filterSearch, getColumnSearchProps, noWrapTitle } from 'modules/utils'
@@ -202,7 +202,7 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                 },
                 reject: {
                     name: 'Оспорить',
-                    icon: <CanselIcon />,
+                    icon: <CancelIcon />,
                     className: 'action-cancel',
                 },
                 investigation: {

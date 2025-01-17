@@ -1,3 +1,4 @@
+import './styles.css'
 import { useCallback, useEffect, useState } from 'react'
 import { IValue, ITableScheduleCondContainerProps } from 'types'
 import { TableScheduleConditions } from 'components/services/scheduleDelivery/body/conditions'
@@ -5,11 +6,9 @@ import { getScrollPaginationTable } from 'modules/utils'
 import { IRootState } from 'redux/reducers/state'
 import { useSelector } from 'react-redux'
 import { scheduleDeliveryActions } from 'redux/actions'
-import Space from 'antd/lib/space'
-import { Button, TablePaginationConfig, Tooltip } from 'antd'
-import { COLOR_GREEN_BUTTON } from 'const/constants'
-import { EditOutlined } from '@ant-design/icons'
-import { ReactComponent as CanselIcon } from 'icons/cancel.svg'
+import { TablePaginationConfig, Tooltip } from 'antd'
+import { ReactComponent as CancelIcon } from 'icons/cancel-icon.svg'
+import { ReactComponent as EditIcon } from 'icons/edit-icon.svg'
 import { scheduleDeliveryApi } from 'api/scheduleDelivery/api'
 import {
     IScheduleTableConditionsContent,
@@ -21,6 +20,7 @@ import {
     SorterResult,
     TableCurrentDataSource,
 } from 'antd/lib/table/interface'
+import { ButtonActionIcon } from 'components/ui/buttonActionIcon/buttonActionIcon'
 
 export const TableScheduleConditionsContainer: React.FC<
     ITableScheduleCondContainerProps
@@ -57,50 +57,36 @@ export const TableScheduleConditionsContainer: React.FC<
             // width: 90,
             render: (text: string, record: IScheduleTableConditionsContent) => {
                 return (
-                    <>
-                        <Space>
-                            {!record.isTemporarySchedule ? (
-                                <Tooltip
-                                    title="Редактировать условия поставки"
-                                    key={'edit'}
-                                >
-                                    <Button
-                                        className="button-action"
-                                        icon={<EditOutlined rev={undefined} />}
-                                        style={{
-                                            backgroundColor: COLOR_GREEN_BUTTON,
-                                            color: 'white',
-                                        }}
-                                        // ghost={true}
-                                        shape="circle"
-                                        onClick={() => {
-                                            props.editScheduleDelivery(record)
-                                        }}
-                                    />
-                                </Tooltip>
-                            ) : (
-                                ''
-                            )}
+                    <div className="TableScheduleConditionsContainer__actions">
+                        {!record.isTemporarySchedule ? (
                             <Tooltip
-                                title="Отключить график поставки"
-                                key={'cancel'}
+                                title="Редактировать условия поставки"
+                                key={'edit'}
                             >
-                                <Button
-                                    className="button-action"
-                                    icon={<CanselIcon />}
-                                    style={{
-                                        backgroundColor: '#828282',
-                                        color: 'white',
-                                    }}
-                                    // ghost={true}
-                                    shape="circle"
+                                <ButtonActionIcon
+                                    className="action-accept"
+                                    icon={<EditIcon />}
                                     onClick={() => {
-                                        props.cancelScheduleDelivery(record)
+                                        props.editScheduleDelivery(record)
                                     }}
                                 />
                             </Tooltip>
-                        </Space>
-                    </>
+                        ) : (
+                            ''
+                        )}
+                        <Tooltip
+                            title="Отключить график поставки"
+                            key={'cancel'}
+                        >
+                            <ButtonActionIcon
+                                className="action-cancel"
+                                icon={<CancelIcon />}
+                                onClick={() => {
+                                    props.cancelScheduleDelivery(record)
+                                }}
+                            />
+                        </Tooltip>
+                    </div>
                 )
             },
         },
