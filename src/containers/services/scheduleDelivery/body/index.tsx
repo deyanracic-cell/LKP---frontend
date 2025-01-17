@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Tabs } from 'antd'
 import {
     IScheduleDeliveryDays,
@@ -22,6 +22,7 @@ import {
 } from 'api/scheduleDelivery/types'
 import { scheduleDeliveryApi } from 'api/scheduleDelivery/api'
 import { useAppDispatch } from 'redux/store'
+import { TAB_KEYS } from 'const/constants'
 
 export const TabsScheduleDeliveryContainer: React.FC<
     ITabsScheduleDeliveryContainerProps
@@ -161,74 +162,66 @@ export const TabsScheduleDeliveryContainer: React.FC<
         setParamsApplicationRequest(requestData)
     }
 
+    const tableContent = useMemo(() => {
+        switch (props.activeTab) {
+            case TAB_KEYS.SCHEDULE:
+                return (
+                    <div
+                        style={{
+                            maxHeight: scroll,
+                            overflowY: 'auto',
+                            overflowX: 'hidden',
+                        }}
+                    >
+                        <TableScheduleFormContainer />
+                    </div>
+                )
+            case TAB_KEYS.CONDITIONS:
+                return (
+                    <div className="conditions-div" style={{ height: scroll }}>
+                        <TableScheduleConditionsContainer
+                            editScheduleDelivery={editScheduleDelivery}
+                            cancelScheduleDelivery={cancelScheduleDelivery}
+                        />
+                    </div>
+                )
+            case TAB_KEYS.APPLICATIONS:
+                return (
+                    <div
+                        className="applications-div"
+                        style={{ height: scroll }}
+                    >
+                        <ScheduleApplicationContainer
+                            visibleModalChg={props.visibleModalChg}
+                            setVisibleModalChg={props.setVisibleModalChg}
+                            setTitle={props.setTitle}
+                            sendSheduleApplication={sendSheduleApplication}
+                            setSdApplicationId={setSdApplicationId}
+                            setNeedSetDefaultParams={
+                                props.setNeedSetDefaultParams
+                            }
+                            setModalEdit={setModalEdit}
+                        />
+                    </div>
+                )
+            default:
+                return <div></div>
+        }
+    }, [
+        props.activeTab,
+        cancelScheduleDelivery,
+        editScheduleDelivery,
+        props.setNeedSetDefaultParams,
+        props.setTitle,
+        props.setVisibleModalChg,
+        props.visibleModalChg,
+        scroll,
+        sendSheduleApplication,
+    ])
+
     return (
         <>
-            <Tabs
-                defaultActiveKey={props.activeTab}
-                onChange={(key: string) => {
-                    props.setActiveTab(key)
-                }}
-                items={[
-                    {
-                        label: 'ГРАФИК',
-                        key: 'schedule',
-                        children: (
-                            <div
-                                style={{
-                                    maxHeight: scroll,
-                                    overflowY: 'auto',
-                                    overflowX: 'hidden',
-                                }}
-                            >
-                                <TableScheduleFormContainer />
-                            </div>
-                        ),
-                    },
-                    {
-                        label: 'УСЛОВИЯ',
-                        key: 'conditions',
-                        children: (
-                            <div
-                                className="conditions-div"
-                                style={{ height: scroll }}
-                            >
-                                <TableScheduleConditionsContainer
-                                    editScheduleDelivery={editScheduleDelivery}
-                                    cancelScheduleDelivery={
-                                        cancelScheduleDelivery
-                                    }
-                                />
-                            </div>
-                        ),
-                    },
-                    {
-                        label: 'ЗАЯВКИ',
-                        key: 'applications',
-                        children: (
-                            <div
-                                className="applications-div"
-                                style={{ height: scroll }}
-                            >
-                                <ScheduleApplicationContainer
-                                    visibleModalChg={props.visibleModalChg}
-                                    setVisibleModalChg={
-                                        props.setVisibleModalChg
-                                    }
-                                    setTitle={props.setTitle}
-                                    sendSheduleApplication={
-                                        sendSheduleApplication
-                                    }
-                                    setSdApplicationId={setSdApplicationId}
-                                    setNeedSetDefaultParams={
-                                        props.setNeedSetDefaultParams
-                                    }
-                                    setModalEdit={setModalEdit}
-                                />
-                            </div>
-                        ),
-                    },
-                ]}
-            />
+            {tableContent}
             <ModalChangeApplicationContainer
                 visible={props.visibleModalChg}
                 setVisible={props.setVisibleModalChg}

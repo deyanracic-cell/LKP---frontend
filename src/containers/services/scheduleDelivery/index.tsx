@@ -10,6 +10,7 @@ import { SettingsScheduleDeliveryContainer } from "./settings";
 import { useAppDispatch } from "redux/store";
 import { ModalParamsShopsContainer } from "containers/main/modalParamsShop";
 import { IPeriodString } from "types";
+import { TAB_KEYS } from "const/constants";
 
 export const ScheduleDeliveryContainer: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -24,7 +25,7 @@ export const ScheduleDeliveryContainer: React.FC = () => {
 
   const [formatsParamsValue, setFormatsParamsValue] = useState(false);
   const [citiesParamsValue, setCitiesParamsValue] = useState(false);
-  const [activeTab, setActiveTab] = useState("schedule");
+  const [activeTab, setActiveTab] = useState(TAB_KEYS.SCHEDULE);
   const [visibleModalCancel, setVisibleModalCancel] = useState(false);
 
   const refreshTbls = () => {
@@ -73,6 +74,7 @@ export const ScheduleDeliveryContainer: React.FC = () => {
           setSettingsVisible={setSettingsVisible}
           refreshTbls={refreshTbls}
           activeTab={activeTab}
+          setActiveTab={setActiveTab}
           handleClickAddConditions={handleClickAddConditions}
         />
         <ModalParamsShopsContainer
@@ -91,7 +93,6 @@ export const ScheduleDeliveryContainer: React.FC = () => {
           setSettingsVisible={setSettingsVisible}
         />
         <TabsScheduleDeliveryContainer
-          setActiveTab={setActiveTab}
           activeTab={activeTab}
           title={title}
           setTitle={setTitle}

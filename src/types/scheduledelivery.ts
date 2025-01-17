@@ -36,22 +36,24 @@ export interface IScheduleDelivery {
 }
 
 export interface IPageHeaderScheduleDeliveryForm {
-  setParametersVisible: (visible: boolean) => void;
-  setSettingsVisible: (visible: boolean) => void;
-  refreshTbls: () => void;
-  stateCommon: ICommon;
-  handleClickExcel: (e: any) => void;
-  activeTab: string;
-  instruction: string | null;
-  handleClickAddConditions: (e: any) => void;
+  setParametersVisible: (visible: boolean) => void
+  setSettingsVisible: (visible: boolean) => void
+  refreshTbls: () => void
+  stateCommon: ICommon
+  handleClickExcel: (e: any) => void
+  activeTab: string
+  setActiveTab: (activeTab: string) => void
+  instruction: string | null
+  handleClickAddConditions: (e: any) => void
 }
 
 export interface IPageHeaderScheduleDeliveryContainerProps {
-  setParametersVisible: (visible: boolean) => void;
-  setSettingsVisible: (visible: boolean) => void;
-  refreshTbls: () => void;
-  activeTab: string;
-  handleClickAddConditions: (event: any) => void;
+  setParametersVisible: (visible: boolean) => void
+  setSettingsVisible: (visible: boolean) => void
+  refreshTbls: () => void
+  activeTab: string
+  setActiveTab: (activeTab: string) => void
+  handleClickAddConditions: (event: any) => void
 }
 
 export interface IParamsScheduleDeliveryContainerProps {
@@ -69,7 +71,6 @@ export interface ISettingsScheduleDeliveryContainerProps {
 }
 export interface ITabsScheduleDeliveryContainerProps {
   activeTab: string;
-  setActiveTab: (activeTab: string) => void;
   title: string;
   setTitle: (title: string) => void;
   needSetDefaultParams: boolean;

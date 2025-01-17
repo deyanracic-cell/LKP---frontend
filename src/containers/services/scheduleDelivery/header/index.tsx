@@ -8,6 +8,7 @@ import { IRootState } from "redux/reducers/state";
 import { scheduleDeliveryApi } from "api/scheduleDelivery/api";
 import { useAppDispatch } from "redux/store";
 import dayjs from "dayjs";
+import { TAB_KEYS } from "const/constants";
 
 export const PageHeaderScheduleDeliveryContainer: React.FC<
   IPageHeaderScheduleDeliveryContainerProps
@@ -27,7 +28,7 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<
 
   const handleClickExcel = async (event: any) => {
     switch (props.activeTab) {
-      case "schedule":
+      case TAB_KEYS.SCHEDULE:
         dispatch(scheduleDeliveryActions.loading(true));
         try {
           const response = await excelScheduleDownloadPerformFetch({
@@ -49,7 +50,7 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<
           dispatch(scheduleDeliveryActions.loading(false));
         }
         break;
-      case "conditions":
+      case TAB_KEYS.CONDITIONS:
         dispatch(scheduleDeliveryActions.loading(true));
         try {
           const response = await excelConditionsDownloadPerformFetch({
@@ -84,6 +85,7 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<
       stateCommon={stateCommon}
       handleClickExcel={handleClickExcel}
       activeTab={props.activeTab}
+      setActiveTab={props.setActiveTab}
       instruction={instruction}
       handleClickAddConditions={props.handleClickAddConditions}
     />

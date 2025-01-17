@@ -87,3 +87,9 @@ export const CONTRACT_VALUES = [
         label: 'Не заключен договор с Самбери/Раз-Два/Близкий',
     },
 ]
+
+export const TAB_KEYS = {
+    SCHEDULE: 'schedule',
+    CONDITIONS:'conditions',
+    APPLICATIONS:'applications',
+}

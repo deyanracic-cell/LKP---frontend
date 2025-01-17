@@ -16,6 +16,9 @@ import type { MenuProps } from "antd";
 import { TitlePage } from "components/ui/titlePage/titlePage";
 import { ButtonIcon } from "components/ui/buttonIcon/buttonIcon";
 import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed";
+import { useMemo } from "react";
+import { BaseButton } from "components/ui/BaseButton/BaseButton";
+import { TAB_KEYS } from "const/constants";
 
 export const PageHeaderScheduleDeliveryForm: React.FC<
   IPageHeaderScheduleDeliveryForm
@@ -36,17 +39,63 @@ export const PageHeaderScheduleDeliveryForm: React.FC<
       icon: <MinusOutlined rev={undefined} />,
     },
   ];
+
+  const tabs = useMemo(() => {
+    return (
+        <div className="PageHeaderScheduleDeliveryForm__tabs">
+            <BaseButton
+                className={`border-r20 ${
+                    props.activeTab === TAB_KEYS.SCHEDULE ? '' : 'not-active'
+                }`}
+                width={64}
+                text="График"
+                type="button"
+                key={TAB_KEYS.SCHEDULE}
+                onClick={() => props.setActiveTab(TAB_KEYS.SCHEDULE)}
+            />
+            <BaseButton
+                className={`border-r20 ${
+                    props.activeTab === TAB_KEYS.CONDITIONS ? '' : 'not-active'
+                }`}
+                width={72}
+                text="Условия"
+                type="button"
+                key={TAB_KEYS.CONDITIONS}
+                onClick={() => props.setActiveTab(TAB_KEYS.CONDITIONS)}
+            />
+            <BaseButton
+                className={`border-r20 ${
+                    props.activeTab === TAB_KEYS.APPLICATIONS
+                        ? ''
+                        : 'not-active'
+                }`}
+                width={64}
+                text="Заявки"
+                type="button"
+                key={TAB_KEYS.APPLICATIONS}
+                onClick={() => props.setActiveTab(TAB_KEYS.APPLICATIONS)}
+            />
+        </div>
+    )
+  }, [props.activeTab, props.setActiveTab])
   return (
       <PageHeader
-          className="schedule-page-header"
+          className="schedule-page-header PageHeaderScheduleDeliveryForm"
           backIcon={false}
-          title={<TitlePage title="Поставка" />}
-          subTitle={
+          title={
+              <div className="PageHeaderScheduleDeliveryForm__titleContainer">
+                  <TitlePage title="Поставка" />
+                  {tabs}
+              </div>
+          }
+          extra={
               <div
                   className="PageHeaderScheduleDeliveryForm__headerContainer"
                   key="schedule-header-subtitle"
               >
-                  {['conditions', 'applications'].includes(props.activeTab) ? (
+                  {[TAB_KEYS.CONDITIONS, TAB_KEYS.APPLICATIONS].includes(
+                      props.activeTab
+                  ) ? (
                       <Dropdown
                           key="dropdown"
                           menu={{ items, onClick }}
@@ -73,7 +122,7 @@ export const PageHeaderScheduleDeliveryForm: React.FC<
                               props.refreshTbls()
                           }}
                       />
-                      {['conditions', 'schedule'].includes(props.activeTab) ? (
+                      {[TAB_KEYS.SCHEDULE, TAB_KEYS.CONDITIONS].includes(props.activeTab) ? (
                           <ButtonIcon
                               key="excel"
                               title="Выгрузить"
@@ -83,7 +132,7 @@ export const PageHeaderScheduleDeliveryForm: React.FC<
                               }}
                           />
                       ) : null}
-                      {props.activeTab === 'conditions' ? (
+                      {props.activeTab === TAB_KEYS.CONDITIONS ? (
                           <ButtonIcon
                               key="settings"
                               title="Настройки"
