@@ -208,6 +208,7 @@ export interface IOutsourcingEmployeeAddRequest extends IOutsourcingEmployeesReq
     guidUnreliable: string
     oldSurname: string
     passportIssueDate: string
+    employeeGuid?: string
 }
 
 export interface IOutsourcingEmployeeUpdateRequest

@@ -34,8 +34,6 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
         employeeGuid: currentEmployeeUpdateGuid,
     })
 
-    console.log('getCurrentEmployee', getCurrentEmployee)
-
     const dispatch = useAppDispatch()
     const [form] = Form.useForm()
     const [employeeUpdatePerformFetch, { isLoading: loading }] =
@@ -137,9 +135,9 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
             address: formValues.address,
             phone: formValues.phone.replace(/[^\d]/g, ''),
             fileData: employeePhoto,
-            birthdate: formValues.birthdate,
+            birthdate: dayjs(formValues.birthdate).format('YYYY-MM-DD'),
             cityGuid: cityValues,
-            date: formValues.date,
+            date: dayjs(formValues.date).format('YYYY-MM-DD'),
             guidUnreliable: getCurrentEmployee
                 ? getCurrentEmployee?.data.tableContent[0].guidUnreliable
                 : '',
@@ -151,7 +149,6 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
                 : '',
             editMoreColumns: isRevision,
         }
-
         try {
             await employeeUpdatePerformFetch(requestData).unwrap()
             openNotification(
