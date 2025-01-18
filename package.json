@@ -47,7 +47,25 @@
         "test": "react-scripts test",
         "eject": "react-scripts eject",
         "supportedBrowsers": "echo \"export default $(browserslist-useragent-regexp --allowHigherVersions);\" > src/supportedBrowsers.js",
-        "supportedBrowsersWindows": "(echo export default && browserslist-useragent-regexp --allowHigherVersions) > src/supportedBrowsers.js"
+        "supportedBrowsersWindows": "(echo export default && browserslist-useragent-regexp --allowHigherVersions) > src/supportedBrowsers.js",
+        "lint": "eslint --debug \"src/**/*.{js,jsx,ts,tsx}\"",
+        "lint:write": "eslint --debug \"src/**/*.{js,jsx,ts,tsx}\" --fix",
+        "prettier": "prettier --write \"src/**/*.{js,jsx,ts,tsx,json,css,scss,md}\""
+    },
+    "husky": {
+        "hooks": {
+            "pre-commit": "lint-staged"
+        }
+    },
+    "lint-staged": {
+        "*.{js,jsx,ts,tsx}": [
+            "npm run lint:write",
+            "git add"
+        ],
+        "*.{json,css,scss,md,html}": [
+            "prettier --write",
+            "git add"
+        ]
     },
     "eslintConfig": {
         "extends": [
