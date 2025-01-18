@@ -1,0 +1,31 @@
+{
+    "extends": [
+        "airbnb",
+        "eslint:recommended",
+        "plugin:@typescript-eslint/recommended",
+        "prettier"
+    ],
+    "parser": "@typescript-eslint/parser",
+    "plugins": ["prettier", "@typescript-eslint"],
+    "rules": {
+        "prettier/prettier": "error", // отображаем ошибки prettier
+        "import/extensions": "off",
+        "react/function-component-definition": [
+            "error",
+            {
+                "namedComponents": "arrow-function",
+                "unnamedComponents": "arrow-function"
+            } // функц компоненты на стрелочные
+        ],
+        "import/prefer-default-export": "off", // запрещаем default export
+        "react/jsx-filename-extension": [
+            "error",
+            { "extensions": [".js", "jsx", ".ts", ".tsx"] } // разрешаем использовать jsx в файлах с расш tsx
+        ]
+    },
+    "settings": {
+        "import/resolver": {
+            "typescript": {}
+        } // настройки импорта
+    }
+}
