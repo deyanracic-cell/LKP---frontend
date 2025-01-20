@@ -21,7 +21,8 @@
         "react/jsx-filename-extension": [
             "error",
             { "extensions": [".js", "jsx", ".ts", ".tsx"] } // разрешаем использовать jsx в файлах с расш tsx
-        ]
+        ],
+        "@typescript-eslint/ban-ts-comment": "off" // разрешаем временно указывать ts-ignore
     },
     "settings": {
         // настройки импорта

@@ -287,17 +287,3 @@ export interface IPossibleOptions {
 export interface IPossibleOptionsResponse extends ICommonResponse {
     data: IPossibleOptions[]
 }
-
-export interface IScheduleTableConditionsContentApi {
-    storeList: IAvailableStores[]
-    waresGroups: IValue[]
-    producers: IValue[]
-    periodicity: { value: number; name: string }
-    weekendsOrder: string
-    timeOrder: string
-    sending: IValue
-    tempMode: IValue[]
-    dateFrom: string
-    dateTo: string
-    deliveryDays: IScheduleDeliveryDays[]
-}

@@ -214,11 +214,11 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
                         const supplierSolutions = getSupplierSolutions()
                         updatePenaltyRegistry(
                             (cache: PenaltyRegistryResponse) => {
-                                // @ts-ignore
                                 cache.supplierSolutionId = value
-                                // @ts-ignore
                                 cache.supplierSolution =
-                                    supplierSolutions[value]
+                                    supplierSolutions[
+                                        value as keyof typeof supplierSolutions
+                                    ]
                             },
                             record.key
                         )
@@ -274,9 +274,10 @@ export const PenaltyRegistryContainer: React.FC<any> = (props) => {
                 const supplierSolutions = getSupplierSolutions()
                 updatePenaltyRegistry((cache: PenaltyRegistryResponse) => {
                     cache.isAvailable = false
-                    // @ts-ignore
                     cache.supplierSolution =
-                        supplierSolutions[cache.supplierSolutionId]
+                        supplierSolutions[
+                            cache.supplierSolutionId as keyof typeof supplierSolutions
+                        ]
                 }, record.key)
             } finally {
                 setLoading(false)

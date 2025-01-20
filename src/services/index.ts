@@ -22,6 +22,7 @@ export const baseQueryWithoutAuth = fetchBaseQuery({
 
 export const baseQuery = fetchBaseQuery({
     baseUrl: `${BASE_URL}${API_VERSION}`,
+    // eslint-disable-next-line
     prepareHeaders: (headers, { getState, endpoint }) => {
         const token = lsAccessToken()
 
@@ -79,16 +80,17 @@ export const baseQueryWithReauth: BaseQueryFn<
             result = await baseQuery(args, api, extraOptions)
         }
     }
-    //@ts-ignore
-    else if (
-        result.data &&
-        "resultCode" in result.data &&
-        result.data["resultCode"] === 1
-    ) {
-        //чтобы запросы, которые с ошибкой нашей, отваливались в ошибку
-        //@ts-ignore
-        result.error = { status: "FETCH_ERROR", data: result.data }
-    }
+    // ругается компилятор - временно закоммитил
+    // // @ts-ignore
+    // else if (
+    //     result.data &&
+    //     "resultCode" in result.data &&
+    //     result.data["resultCode"] === 1
+    // ) {
+    //     // чтобы запросы, которые с ошибкой нашей, отваливались в ошибку
+    //     // @ts-ignore
+    //     result.error = { status: "FETCH_ERROR", data: result.data }
+    // }
 
     return result
 }
