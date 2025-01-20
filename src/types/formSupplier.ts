@@ -1,7 +1,6 @@
-import type {  UploadRequestOption} from 'rc-upload/lib/interface';
-import { UploadFile } from "antd/lib";
-import { ICommercialRulesResponse, IFilePostData } from "api/formSupplier/types";
-
+import type { UploadRequestOption } from "rc-upload/lib/interface"
+import { UploadFile } from "antd/lib"
+import { ICommercialRulesResponse, IFilePostData } from "api/formSupplier/types"
 
 export interface FromSupplierComponentProps {
     submitStepRegistration(
@@ -22,55 +21,50 @@ export interface FromSupplierComponentProps {
     statusName: string
 }
 
-
-
-
-export interface ISupplierName{
-  full_with_opf: string
-  short_with_opf: string
+export interface ISupplierName {
+    full_with_opf: string
+    short_with_opf: string
 }
 
-
-export interface ISupplierManagement{
-  name: string
-  post: string
+export interface ISupplierManagement {
+    name: string
+    post: string
 }
-export interface ISupplierAddress{
-  value: string
+export interface ISupplierAddress {
+    value: string
 }
 enum SupplierType {
-  legal = 'LEGAL',
-  individual = 'INDIVIDUAL',
+    legal = "LEGAL",
+    individual = "INDIVIDUAL",
 }
-export interface ISupplierState{
-  status: SupplierStatusType
+export interface ISupplierState {
+    status: SupplierStatusType
 }
 export enum SupplierStatusType {
-  active = 'ACTIVE',
-  liquidating = 'LIQUIDATING',
-  liquidated = 'LIQUIDATED',
-  bankrupt = 'BANKRUPT',
-  reorganizing = 'REORGANIZING',
+    active = "ACTIVE",
+    liquidating = "LIQUIDATING",
+    liquidated = "LIQUIDATED",
+    bankrupt = "BANKRUPT",
+    reorganizing = "REORGANIZING",
 }
 
-
-export interface ISupplierDataByName{
-  name: ISupplierName
-  inn: string
-  kpp: string
-  ogrn: string
-  okpo: string
-  type: SupplierType
-  management: ISupplierManagement
-  address: ISupplierAddress
-  state: ISupplierState
+export interface ISupplierDataByName {
+    name: ISupplierName
+    inn: string
+    kpp: string
+    ogrn: string
+    okpo: string
+    type: SupplierType
+    management: ISupplierManagement
+    address: ISupplierAddress
+    state: ISupplierState
 }
 
 export type ContragentContactTableData = {
-  post: string
-  required: boolean
-  inputNameJob: string
-  inputNameFio: string
-  inputNamePhone: string
-  inputNameEmail: string
+    post: string
+    required: boolean
+    inputNameJob: string
+    inputNameFio: string
+    inputNamePhone: string
+    inputNameEmail: string
 }

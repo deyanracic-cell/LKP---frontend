@@ -1,9 +1,9 @@
-import './styles.css'
-import { Button, Table } from 'antd'
-import { IOutsourcingApplicationsComponentProps } from 'types'
-import { filterList, filterSearch } from 'modules/utils'
-import { IOutsourcingApplicationsTableRow } from 'api/outsourcing/types'
-import { useEffect, useMemo, useState } from 'react'
+import "./styles.css"
+import { Button, Table } from "antd"
+import { IOutsourcingApplicationsComponentProps } from "types"
+import { filterList, filterSearch } from "modules/utils"
+import { IOutsourcingApplicationsTableRow } from "api/outsourcing/types"
+import { useEffect, useMemo, useState } from "react"
 
 export const OutsourcingApplicationsComponent: React.FC<
     IOutsourcingApplicationsComponentProps
@@ -14,12 +14,12 @@ export const OutsourcingApplicationsComponent: React.FC<
         return [
             //т.к. у ячеек с датой строго задана ширина, то для фиксированных столбцов тоже нужно задать, иначе при изменении столбцов, будет каша
             {
-                title: 'Магазины',
-                dataIndex: 'shop',
-                align: 'left',
+                title: "Магазины",
+                dataIndex: "shop",
+                align: "left",
                 ellipsis: true,
-                className: 'min-width outsorsing-table__shop',
-                fixed: 'left',
+                className: "min-width outsorsing-table__shop",
+                fixed: "left",
                 width: 150,
                 sorter: (
                     a: IOutsourcingApplicationsTableRow,
@@ -40,7 +40,7 @@ export const OutsourcingApplicationsComponent: React.FC<
                     return (
                         <div
                             className="shop-table__position"
-                            title={addressName || ''}
+                            title={addressName || ""}
                         >
                             <p className="shop-table__text">{shop}</p>
                         </div>
@@ -48,13 +48,13 @@ export const OutsourcingApplicationsComponent: React.FC<
                 },
             },
             {
-                title: 'Направление',
-                dataIndex: 'direction',
-                align: 'left',
+                title: "Направление",
+                dataIndex: "direction",
+                align: "left",
                 ellipsis: true,
-                className: 'min-width outsorsing-table__direction',
+                className: "min-width outsorsing-table__direction",
                 width: 200,
-                fixed: 'left',
+                fixed: "left",
                 sorter: (
                     a: IOutsourcingApplicationsTableRow,
                     b: IOutsourcingApplicationsTableRow
@@ -68,13 +68,13 @@ export const OutsourcingApplicationsComponent: React.FC<
                 ) => record.direction === value,
             },
             {
-                title: 'Вид работы',
-                dataIndex: 'typeWork',
-                align: 'left',
+                title: "Вид работы",
+                dataIndex: "typeWork",
+                align: "left",
                 ellipsis: true,
-                className: 'min-width outsorsing-table__typeWork',
+                className: "min-width outsorsing-table__typeWork",
                 width: 280,
-                fixed: 'left',
+                fixed: "left",
                 sorter: (
                     a: IOutsourcingApplicationsTableRow,
                     b: IOutsourcingApplicationsTableRow
@@ -97,9 +97,9 @@ export const OutsourcingApplicationsComponent: React.FC<
                             size="small"
                             style={{
                                 padding: 0,
-                                whiteSpace: 'break-spaces',
+                                whiteSpace: "break-spaces",
                                 // width: "80%",
-                                textAlign: 'left',
+                                textAlign: "left",
                             }}
                             onClick={(event) => {
                                 event.stopPropagation()
@@ -112,13 +112,13 @@ export const OutsourcingApplicationsComponent: React.FC<
                 },
             },
             {
-                title: 'Пол (м/ж)',
-                dataIndex: 'gender',
-                align: 'left',
-                className: 'outsorsing-table__gender',
+                title: "Пол (м/ж)",
+                dataIndex: "gender",
+                align: "left",
+                className: "outsorsing-table__gender",
                 ellipsis: true,
-                fixed: 'left',
-                filters: filterList(['М', 'Ж']),
+                fixed: "left",
+                filters: filterList(["М", "Ж"]),
                 filterSearch: (input: any, record: any) =>
                     filterSearch(input, record),
                 onFilter: (
@@ -151,11 +151,11 @@ export const OutsourcingApplicationsComponent: React.FC<
             dataSource={props.tableContent}
             bordered
             pagination={false}
-            size={'small'}
-            scroll={{ x: 'max-content' }}
+            size={"small"}
+            scroll={{ x: "max-content" }}
             rowClassName={(record, index) =>
-                'outsourcing-tr ' +
-                (index % 2 === 0 ? 'table-row-light' : 'table-row-dark')
+                "outsourcing-tr " +
+                (index % 2 === 0 ? "table-row-light" : "table-row-dark")
             }
             sticky={true}
         />

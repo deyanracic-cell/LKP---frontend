@@ -1,6 +1,6 @@
-@import '/src/const/styles.css';
+@import "/src/const/styles.css";
 
-.NotFound{
+.NotFound {
     padding: 40px 20px 60px 20px;
     box-sizing: border-box;
     background-color: var(--MAIN_LAYOUT_COLOR);
@@ -9,7 +9,7 @@
     align-items: center;
     height: var(--LAYOUT_HEIGHT);
 }
-.NotFound__container{
+.NotFound__container {
     width: 514.001px;
     display: flex;
     justify-content: center;
@@ -18,25 +18,25 @@
     position: relative;
     z-index: 1;
 }
-.NotFound__container::after{
+.NotFound__container::after {
     content: "";
     position: absolute;
     top: -120px;
     width: 100%;
     height: 255.315px;
-    background-image: url('/src/icons/not-found-banana-bg.svg');
+    background-image: url("/src/icons/not-found-banana-bg.svg");
     background-size: contain;
     background-repeat: no-repeat;
     z-index: -1;
 }
-.NotFound_bg{
+.NotFound_bg {
     position: absolute;
     top: -110px;
     width: 514.001px;
     height: 255.315px;
     z-index: 0;
 }
-.NotFound__title{
+.NotFound__title {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT_SECOND);
     font-size: 250px;
@@ -46,7 +46,7 @@
     margin: 0;
     text-align: center;
 }
-.NotFound__subtitle{
+.NotFound__subtitle {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT_SECOND);
     font-size: 36px;
@@ -57,7 +57,7 @@
     text-align: center;
     padding-bottom: 30px;
 }
-.NotFound__btn{
+.NotFound__btn {
     color: var(--COLOR_TEXT_SECOND);
     font-family: var(--BASE_FONT);
     font-size: 14px;
@@ -69,11 +69,9 @@
     border: none;
     padding: 16px;
     cursor: pointer;
-    transition: all .3s ease;
+    transition: all 0.3s ease;
     max-width: 180px;
 }
-.NotFound__btn:hover{
-    opacity: .8;
+.NotFound__btn:hover {
+    opacity: 0.8;
 }
-
-

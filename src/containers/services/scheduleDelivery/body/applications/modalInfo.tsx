@@ -1,14 +1,14 @@
-import { useState, useCallback } from 'react'
-import { IScheduleModalInfoContainerProps } from 'types'
-import { ModalInfoApplicationComponent } from 'components/services/scheduleDelivery/body/applications/info'
-import { Form } from 'antd'
-import { ModalChangeApproval } from 'components/services/scheduleDelivery/body/applications/changeApproval'
-import { scheduleDeliveryActions } from 'redux/actions'
-import { useSelector } from 'react-redux'
-import { IRootState } from 'redux/reducers/state'
-import { scheduleDeliveryApi } from 'api/scheduleDelivery/api'
-import { ISetApprovalRequest } from 'api/scheduleDelivery/types'
-import { useAppDispatch } from 'redux/store'
+import { useState, useCallback } from "react"
+import { IScheduleModalInfoContainerProps } from "types"
+import { ModalInfoApplicationComponent } from "components/services/scheduleDelivery/body/applications/info"
+import { Form } from "antd"
+import { ModalChangeApproval } from "components/services/scheduleDelivery/body/applications/changeApproval"
+import { scheduleDeliveryActions } from "redux/actions"
+import { useSelector } from "react-redux"
+import { IRootState } from "redux/reducers/state"
+import { scheduleDeliveryApi } from "api/scheduleDelivery/api"
+import { ISetApprovalRequest } from "api/scheduleDelivery/types"
+import { useAppDispatch } from "redux/store"
 
 export const ModalInfoApplicationContainer: React.FC<
     IScheduleModalInfoContainerProps

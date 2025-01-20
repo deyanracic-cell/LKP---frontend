@@ -1,4 +1,4 @@
-@import './../../../const/styles.css';
+@import "./../../../const/styles.css";
 
 .ant-menu {
     display: flex;
@@ -8,7 +8,7 @@
 .ant-menu::before {
     display: none;
 }
-.ant-menu .ant-menu-item{
+.ant-menu .ant-menu-item {
     height: 46px;
 }
 .ant-menu-item-selected {
@@ -23,7 +23,7 @@
     border-right: none !important;
 }
 
-.Services-menu menu{
+.Services-menu menu {
     /* text-align: end; */
 }
 
@@ -39,10 +39,10 @@
     stroke-width: 1px;
     stroke: var(--COLOR_TEXT_SECOND);
     opacity: 0.3;
-    transition: all .3s ease ;
+    transition: all 0.3s ease;
 }
 
-.Services-menu .Services-menu__hr-line_menuFold{
+.Services-menu .Services-menu__hr-line_menuFold {
     max-width: 46px;
 }
 
@@ -80,32 +80,31 @@
     line-height: normal;
 }
 
-.Services-menu__link_active{
+.Services-menu__link_active {
     color: var(--COLOR_TEXT_SECOND) !important;
-    
 }
 
-.Services-menu_not-active{
+.Services-menu_not-active {
     color: var(--COLOR_TEXT_SECOND) !important;
-    opacity: .3;
+    opacity: 0.3;
     transition: 0.3s;
 }
 
-.Services-menu_not-active:hover{
+.Services-menu_not-active:hover {
     opacity: 1;
 }
 
-.Services-menu__link{
+.Services-menu__link {
     display: flex;
     align-items: center;
     column-gap: 10px;
 }
 
-.Services-menu__text{
+.Services-menu__text {
     margin: 0;
     transition: opacity 0.3s ease;
 }
-.Services-menu__text_opacity{
+.Services-menu__text_opacity {
     pointer-events: none;
     opacity: 0;
 }
@@ -113,7 +112,7 @@
     display: flex !important;
     align-items: center;
 }
-.Services-menu__container-icon{
+.Services-menu__container-icon {
     width: 46px;
     height: 46px;
     padding: 10px;
@@ -121,15 +120,15 @@
     display: flex;
     align-items: center;
 }
-.Services-menu__icon{
+.Services-menu__icon {
     /* padding: 10px; */
     width: 26px;
     height: 26px;
 }
-.Services-menu__link_active .Services-menu__container-icon{
+.Services-menu__link_active .Services-menu__container-icon {
     background-color: var(--COLOR-ACTIVE_ITEMS);
 }
-.Services-menu .ant-menu-item{
+.Services-menu .ant-menu-item {
     margin: 0;
     padding-left: 22px;
     padding-right: 10px;

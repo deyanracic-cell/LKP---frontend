@@ -1,6 +1,6 @@
-@import '/src/const/styles.css';
+@import "/src/const/styles.css";
 
-.BaseButton{
+.BaseButton {
     border: none;
     display: inline-flex;
     height: 50px;
@@ -12,13 +12,13 @@
     border-radius: 30px;
     background: var(--COLOR_BASE_BTN);
     cursor: pointer;
-    transition: all .3s ease;
+    transition: all 0.3s ease;
     width: 100%;
 }
-.BaseButton:hover{
-    opacity: .8;
+.BaseButton:hover {
+    opacity: 0.8;
 }
-.BaseButton__text{
+.BaseButton__text {
     color: var(--COLOR_TEXT_SECOND);
     font-family: var(--BASE_FONT);
     font-size: 14px;
@@ -32,19 +32,19 @@
     font-family: var(--BASE_FONT);
     font-size: 18px;
 }
-.BaseButton.border-r20{
+.BaseButton.border-r20 {
     border-radius: 20px;
 }
-.BaseButton.not-active{
+.BaseButton.not-active {
     background-color: var(--COLOR_ITEMS-THIRD);
     border: 1px solid var(--COLOR_BASE_BTN);
 }
-.BaseButton.not-active .BaseButton__text{
+.BaseButton.not-active .BaseButton__text {
     color: var(--COLOR_TEXT_FIRST);
 }
-.BaseButton.not-active:hover{
+.BaseButton.not-active:hover {
     opacity: 1;
 }
-.BaseButton.not-active:hover .BaseButton__text{
+.BaseButton.not-active:hover .BaseButton__text {
     color: var(--COLOR_HOVER_FIRST);
 }

@@ -1,6 +1,10 @@
-import { apiSlice } from "api/apiSlice";
-import { INotificationGetRequest, INotificationReadRequest, INotificationResponse } from "./types";
-import { ICommonResponse } from "api/types";
+import { apiSlice } from "api/apiSlice"
+import {
+    INotificationGetRequest,
+    INotificationReadRequest,
+    INotificationResponse,
+} from "./types"
+import { ICommonResponse } from "api/types"
 
 export const notificationApi = apiSlice.injectEndpoints({
     endpoints: (builder) => ({
@@ -15,7 +19,7 @@ export const notificationApi = apiSlice.injectEndpoints({
             query: () => {
                 return {
                     url: `/notifications/set_read`,
-                    method: 'POST',
+                    method: "POST",
                 }
             },
         }),
@@ -26,7 +30,7 @@ export const notificationApi = apiSlice.injectEndpoints({
             query: (params) => {
                 return {
                     url: `/notifications/${params.id}`,
-                    method: 'PATCH',
+                    method: "PATCH",
                     body: {
                         isRead: params.isRead,
                     },

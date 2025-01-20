@@ -1,9 +1,9 @@
-@import '/src/const/styles.css';
-.sign-up-form-container{
-  display: grid;
-  place-items: center;
-  align-content: center;
-  /* height: var(--LAYOUT_HEIGHT); */
+@import "/src/const/styles.css";
+.sign-up-form-container {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    /* height: var(--LAYOUT_HEIGHT); */
 }
 .sign-up-form {
     min-width: 450px;
@@ -12,7 +12,7 @@
     -moz-box-shadow: 10px 10px 40px 2px rgb(194, 194, 196);
     box-shadow: 10px 10px 40px 2px rgb(96, 96, 117);
 }
-.SignUpForm{
+.SignUpForm {
     padding: 20px;
     border-radius: 10px;
 }
@@ -23,21 +23,20 @@
     text-align: center;
 }
 
-#step3_agreement .ant-checkbox-group-item{
+#step3_agreement .ant-checkbox-group-item {
     width: 100%;
 }
 
-.sign-up-form .ant-pro-steps-form-step{
+.sign-up-form .ant-pro-steps-form-step {
     /* .sign-up-form .ant-pro-steps-form-step:has(#step3){ */
-overflow-y: auto;
-max-height: calc( var(--LAYOUT_HEIGHT) - 250px);
-
+    overflow-y: auto;
+    max-height: calc(var(--LAYOUT_HEIGHT) - 250px);
 }
-.sign-up-form .ant-pro-steps-form-step:has(#step3){
-    height: calc( var(--LAYOUT_HEIGHT) - 250px);
+.sign-up-form .ant-pro-steps-form-step:has(#step3) {
+    height: calc(var(--LAYOUT_HEIGHT) - 250px);
 }
 
-.SignUpForm__subtitle{
+.SignUpForm__subtitle {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
     font-size: 12px;
@@ -46,19 +45,19 @@ max-height: calc( var(--LAYOUT_HEIGHT) - 250px);
     line-height: 100%;
     margin: 0;
 }
-.SignUpForm__subtitle_second{
+.SignUpForm__subtitle_second {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
     font-size: 12px;
     font-style: normal;
     font-weight: 400;
     line-height: 80%;
-    opacity: .4;
+    opacity: 0.4;
 }
-.SignUpForm .ant-pro-steps-form .ant-row{
+.SignUpForm .ant-pro-steps-form .ant-row {
     margin: 0 !important;
 }
-.SignUpForm .ant-pro-steps-form .ant-row .ant-col{
+.SignUpForm .ant-pro-steps-form .ant-row .ant-col {
     padding: 0 !important;
 }
 /* .SignUpForm .ant-pro-steps-form .ant-steps-item-active .ant-steps-item-icon{
@@ -71,7 +70,7 @@ max-height: calc( var(--LAYOUT_HEIGHT) - 250px);
 .SignUpForm .ant-pro-steps-form .ant-steps-item.ant-steps-item-finish .ant-steps-icon{
     color: var(--COLOR-ACTIVE_ITEMS)
 } */
-.SignUpForm__btn span{
+.SignUpForm__btn span {
     color: var(--COLOR_TEXT_SECOND);
     font-family: var(--BASE_FONT);
     font-size: 14px;
@@ -79,17 +78,20 @@ max-height: calc( var(--LAYOUT_HEIGHT) - 250px);
     font-weight: 400;
     line-height: 110%;
 }
-.SignUpForm__btn:hover{
+.SignUpForm__btn:hover {
     background-color: var(--COLOR-ACTIVE_ITEMS) !important;
-    opacity: .8;
+    opacity: 0.8;
 }
-.SignUpForm .ant-spin-container{
+.SignUpForm .ant-spin-container {
     padding-top: 15px;
 }
-.SignUpForm .ant-pro-steps-form-container .ant-pro-steps-form-step .ant-form-item{
+.SignUpForm
+    .ant-pro-steps-form-container
+    .ant-pro-steps-form-step
+    .ant-form-item {
     margin-bottom: 15px;
 }
-.SignUpForm .ant-steps-item .ant-steps-item-content .ant-steps-item-title{
+.SignUpForm .ant-steps-item .ant-steps-item-content .ant-steps-item-title {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
     font-size: 14px;
@@ -101,24 +103,24 @@ max-height: calc( var(--LAYOUT_HEIGHT) - 250px);
     height: 0;
     width: 0;
 } */
-.SignUpForm .ant-steps-item-container{
+.SignUpForm .ant-steps-item-container {
     display: flex;
     align-items: center;
 }
-.SignUpForm .ant-select-selection-placeholder{
+.SignUpForm .ant-select-selection-placeholder {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
     font-size: 12px;
     font-style: normal;
     font-weight: 400;
     line-height: 100%;
-    opacity: .4;
+    opacity: 0.4;
 }
-.SignUpForm .ant-select .ant-select-selector{
+.SignUpForm .ant-select .ant-select-selector {
     border-radius: 0;
     height: 40px;
 }
-.SignUpForm .ant-input-number{
+.SignUpForm .ant-input-number {
     border-radius: 0;
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
@@ -130,7 +132,7 @@ max-height: calc( var(--LAYOUT_HEIGHT) - 250px);
     display: flex;
     align-items: center;
 }
-.SignUpForm .ant-select-selection-item{
+.SignUpForm .ant-select-selection-item {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
     font-size: 12px;
@@ -138,7 +140,7 @@ max-height: calc( var(--LAYOUT_HEIGHT) - 250px);
     font-weight: 400;
     line-height: 100%;
 }
-.SignUpForm .ant-input{
+.SignUpForm .ant-input {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
     font-size: 12px;
@@ -146,21 +148,21 @@ max-height: calc( var(--LAYOUT_HEIGHT) - 250px);
     font-weight: 400;
     line-height: 100%;
 }
-.SignUpForm .ant-input-number-input{
+.SignUpForm .ant-input-number-input {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
     font-size: 12px;
     font-style: normal;
     font-weight: 400;
-    line-height: 100%; 
+    line-height: 100%;
 }
-.SignUpForm .ant-input-number:hover{
+.SignUpForm .ant-input-number:hover {
     border-color: var(--COLOR_HOVER_FIRST);
 }
-.SignUpForm .ant-input-number:focus-within{
+.SignUpForm .ant-input-number:focus-within {
     border-color: var(--COLOR-ACTIVE_ITEMS);
 }
-.SignUpForm .ant-input-affix-wrapper{
+.SignUpForm .ant-input-affix-wrapper {
     width: 100% !important;
     border-radius: 0;
     height: 40px;
@@ -171,25 +173,25 @@ max-height: calc( var(--LAYOUT_HEIGHT) - 250px);
     font-weight: 400;
     line-height: 100%;
 }
-.SignUpForm .ant-pro-steps-form-container{
+.SignUpForm .ant-pro-steps-form-container {
     margin: 0;
     max-width: 100%;
     width: 100%;
 }
-.SignUpForm .ant-pro-steps-form-step{
-    margin-block-start: 15px
+.SignUpForm .ant-pro-steps-form-step {
+    margin-block-start: 15px;
 }
 .SignUpForm .ant-pro-steps-form-container .ant-space {
     width: 100%;
     gap: 10px;
 }
-.SignUpForm .ant-space .ant-space-item{
+.SignUpForm .ant-space .ant-space-item {
     width: 100%;
 }
 .SignUpForm .ant-space .ant-space-item .SignUpForm__btn {
     margin-top: 20px;
 }
-.SignUpForm .ant-form-item-explain-error{
+.SignUpForm .ant-form-item-explain-error {
     font-family: var(--BASE_FONT);
     font-size: 12px;
     font-style: normal;
@@ -197,7 +199,7 @@ max-height: calc( var(--LAYOUT_HEIGHT) - 250px);
     line-height: 100%;
     padding: 3px 0;
 }
-.SignUpForm .ant-checkbox-wrapper{
+.SignUpForm .ant-checkbox-wrapper {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
     font-size: 12px;
@@ -205,6 +207,6 @@ max-height: calc( var(--LAYOUT_HEIGHT) - 250px);
     font-weight: 400;
     line-height: 100%;
 }
-.SignUpForm .ant-btn{
+.SignUpForm .ant-btn {
     color: var(--COLOR-ACTIVE_ITEMS);
 }

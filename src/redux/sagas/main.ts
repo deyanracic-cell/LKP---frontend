@@ -1,12 +1,12 @@
-import { openNotification } from 'modules/common'
-import { put, takeLatest } from 'redux-saga/effects'
-import { mainActions, MainActionsType, MAIN_ACTIONS } from 'redux/actions'
+import { openNotification } from "modules/common"
+import { put, takeLatest } from "redux-saga/effects"
+import { mainActions, MainActionsType, MAIN_ACTIONS } from "redux/actions"
 
 function* HomeWorker(action: MainActionsType) {
     try {
-        yield put(mainActions.initializeApp(''))
+        yield put(mainActions.initializeApp(""))
     } catch (e: any) {
-        openNotification('error', 'Ошибка', `${e.message}`)
+        openNotification("error", "Ошибка", `${e.message}`)
     }
 }
 

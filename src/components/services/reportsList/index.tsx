@@ -1,13 +1,13 @@
-import "./styles.css";
-import { authorizedServices, Services } from "base/router";
-import { NavLink } from "react-router-dom";
-import { IUser } from "types";
-import React from "react";
-import { Select } from "antd/lib";
-import { ReactComponent as DowloadIcon } from "../../../icons/dowload-icon.svg";
-import { ReactComponent as PlusIcon } from '../../../icons/plus-icon.svg';
-import { MONTH } from "const/constants";
-import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed";
+import "./styles.css"
+import { authorizedServices, Services } from "base/router"
+import { NavLink } from "react-router-dom"
+import { IUser } from "types"
+import React from "react"
+import { Select } from "antd/lib"
+import { ReactComponent as DowloadIcon } from "../../../icons/dowload-icon.svg"
+import { ReactComponent as PlusIcon } from "../../../icons/plus-icon.svg"
+import { MONTH } from "const/constants"
+import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
 
 const { Option } = Select
 
@@ -53,15 +53,13 @@ export const ReportsListForm: React.FC<ReportsListFormProps> = (props) => {
                             <DowloadIcon className="ReportsListForm__dowload-icon" />
                         </NavLink>
                     ) : (
-                        ''
+                        ""
                     )}
                 </div>
-                <div style={{width: "187px"}}>
+                <div style={{ width: "187px" }}>
                     <ButtonDashed
                         text="Дополнительные отчеты"
-                        icon={
-                            <PlusIcon/>
-                        }
+                        icon={<PlusIcon />}
                     />
                 </div>
             </div>

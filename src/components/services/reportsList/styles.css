@@ -1,8 +1,8 @@
-@import 'const/styles.css';
+@import "const/styles.css";
 
-.ReportsListForm{
+.ReportsListForm {
     border-radius: 10px;
-    background: #FFF;
+    background: #fff;
     box-shadow: 0px 0px 30px 0px rgba(0, 0, 0, 0.04);
     height: 320px;
     padding: 15px;
@@ -12,12 +12,12 @@
     background-position: right bottom;
     background-size: 332px 172px;
 }
-.ReportsListForm__header{
+.ReportsListForm__header {
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
-.ReportsListForm__title{
+.ReportsListForm__title {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT_SECOND);
     font-size: 24px;
@@ -26,14 +26,14 @@
     line-height: normal;
     margin: 0;
 }
-.ReportsListForm__main{
+.ReportsListForm__main {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     padding-top: 35px;
     height: 257px;
 }
-.ReportsListForm__list{
+.ReportsListForm__list {
     display: flex;
     flex-wrap: wrap;
     column-gap: 8px;
@@ -41,8 +41,8 @@
     max-height: 136px;
     overflow-y: auto;
 }
-.ReportsListForm__link{  
-    background: #F2F2F2;
+.ReportsListForm__link {
+    background: #f2f2f2;
     border-radius: 20px;
     display: flex;
     padding: 10px;
@@ -56,26 +56,26 @@
     font-weight: 400;
     line-height: 140%;
     cursor: pointer;
-    transition: all .3s ease;
+    transition: all 0.3s ease;
     height: 40px;
     padding: 10px;
 }
-.ReportsListForm__link:hover{
+.ReportsListForm__link:hover {
     background: var(--COLOR-ACTIVE_ITEMS);
     color: var(--COLOR_TEXT_SECOND);
 }
-.ReportsListForm__dowload-icon g path{
+.ReportsListForm__dowload-icon g path {
     stroke: black;
 }
-.ReportsListForm__link:hover .ReportsListForm__dowload-icon g path{
+.ReportsListForm__link:hover .ReportsListForm__dowload-icon g path {
     stroke: #fff;
 }
-.ReportsListForm__select-container{
+.ReportsListForm__select-container {
     display: flex;
     column-gap: 5px;
     align-items: center;
 }
-.ReportsListForm__select-text{
+.ReportsListForm__select-text {
     margin: 0;
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
@@ -84,7 +84,7 @@
     font-weight: 400;
     line-height: 80%;
 }
-.ReportsListForm__select{
+.ReportsListForm__select {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
     font-size: 14px;
@@ -93,12 +93,11 @@
     line-height: 140%;
     padding: 3px 6px;
     border-radius: 6px;
-    background: #F2F2F2;
+    background: #f2f2f2;
 }
-.ReportsListForm__select:hover .ant-select-selector{
+.ReportsListForm__select:hover .ant-select-selector {
     border-color: var(--COLOR-ACTIVE_ITEMS) !important;
-
 }
-.ReportsListForm__select-container .ant-select-open .ant-select-selector{
+.ReportsListForm__select-container .ant-select-open .ant-select-selector {
     border-color: var(--COLOR-ACTIVE_ITEMS) !important;
 }

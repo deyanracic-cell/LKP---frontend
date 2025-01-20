@@ -1,0 +1,10 @@
+# Ignore artifacts:
+/.git
+/.vscode
+node_modules
+build
+coverage
+tsconfig.json
+eslintrc.json
+
+*.yaml

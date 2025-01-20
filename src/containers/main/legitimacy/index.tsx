@@ -1,9 +1,9 @@
-import React, { useCallback } from 'react'
-import { BannerLegitimacy } from 'components/main/legitimacy'
-import { useSelector } from 'react-redux'
-import { IRootState } from 'redux/reducers/state'
-import { appActions } from 'redux/actions'
-import { useAppDispatch } from 'redux/store'
+import React, { useCallback } from "react"
+import { BannerLegitimacy } from "components/main/legitimacy"
+import { useSelector } from "react-redux"
+import { IRootState } from "redux/reducers/state"
+import { appActions } from "redux/actions"
+import { useAppDispatch } from "redux/store"
 
 export const LegitimacyContainer: React.FC = () => {
     const dispatch = useAppDispatch()

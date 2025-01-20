@@ -1,4 +1,4 @@
-@import 'const/styles.css';
+@import "const/styles.css";
 
 .HeaderApp {
     width: 100%;
@@ -6,7 +6,7 @@
     padding: 15px 20px;
     height: var(--HEAD_HEIGHT);
 }
-.HeaderApp__content{
+.HeaderApp__content {
     /* max-width: var(--MAIN_CONTENT_MAX_WIDTH); */
     width: 100%;
     margin: 0 auto;
@@ -15,11 +15,11 @@
     align-items: center;
     column-gap: 20px;
 }
-.HeaderApp__input{
+.HeaderApp__input {
     max-width: 580px;
     width: 100%;
     padding: 14px 15px 10px 15px;
-    color: #9F9F9F;
+    color: #9f9f9f;
     font-family: var(--BASE-FONT);
     font-size: 14px;
     font-style: normal;
@@ -27,7 +27,7 @@
     line-height: normal;
 }
 .HeaderApp__content .HeaderApp__input span {
-    margin-inline-end: 10px
+    margin-inline-end: 10px;
 }
 .HeaderApp__input:hover {
     outline: none;
@@ -36,16 +36,15 @@
 }
 .HeaderApp__input:active {
     outline: none;
-    border: 1px solid #9F9F9F;
+    border: 1px solid #9f9f9f;
     box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.1);
 }
-.HeaderApp__logo{
+.HeaderApp__logo {
     max-width: 178px;
     width: 100%;
     height: 36px;
 }
-.HeaderApp__search-icon{
+.HeaderApp__search-icon {
     width: 18px;
     height: 18px;
 }
-

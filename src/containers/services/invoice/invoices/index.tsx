@@ -1,21 +1,21 @@
-import { Invoices } from 'components/services/invoice/invoices'
+import { Invoices } from "components/services/invoice/invoices"
 import {
     IInvoicesTableFilters,
     IInvoicesTableTextSearchFilters,
-} from 'types/invoice'
-import React, { useState, useEffect, useCallback } from 'react'
-import { useSelector } from 'react-redux'
-import { IRootState } from 'redux/reducers/state'
-import { openNotification } from 'modules/common'
-import { invoicesActions } from 'redux/actions/invoices'
-import { emptyDate } from 'modules/undersupply'
-import { IInvoicesResponse, IRegisterItemsData } from 'api/invoice/types'
-import { invoiceApi } from 'api/invoice/api'
-import { Col } from 'antd'
-import { TransferContainer } from '../transfer'
-import { useAppDispatch } from 'redux/store'
-import dayjs from 'dayjs'
-import { DateFormat } from 'types'
+} from "types/invoice"
+import React, { useState, useEffect, useCallback } from "react"
+import { useSelector } from "react-redux"
+import { IRootState } from "redux/reducers/state"
+import { openNotification } from "modules/common"
+import { invoicesActions } from "redux/actions/invoices"
+import { emptyDate } from "modules/undersupply"
+import { IInvoicesResponse, IRegisterItemsData } from "api/invoice/types"
+import { invoiceApi } from "api/invoice/api"
+import { Col } from "antd"
+import { TransferContainer } from "../transfer"
+import { useAppDispatch } from "redux/store"
+import dayjs from "dayjs"
+import { DateFormat } from "types"
 
 export const InvoicesContainer: React.FC = () => {
     const dispatch = useAppDispatch()
@@ -109,76 +109,76 @@ export const InvoicesContainer: React.FC = () => {
             sort:
                 paramsPagination.params && paramsPagination.params.order
                     ? paramsPagination.params.order.field +
-                      '+' +
+                      "+" +
                       paramsPagination.params.order.dir
-                    : '',
+                    : "",
             firms:
                 paramsPagination.params &&
                 paramsPagination.params.filters &&
                 paramsPagination.params.filters.firm
-                    ? paramsPagination.params.filters.firm.join(',')
-                    : '',
+                    ? paramsPagination.params.filters.firm.join(",")
+                    : "",
             cities:
                 paramsPagination.params &&
                 paramsPagination.params.filters &&
                 paramsPagination.params.filters.city
-                    ? paramsPagination.params.filters.city.join(',')
-                    : '',
+                    ? paramsPagination.params.filters.city.join(",")
+                    : "",
             stores:
                 paramsPagination.params &&
                 paramsPagination.params.filters &&
                 paramsPagination.params.filters.store
-                    ? paramsPagination.params.filters.store.join(',')
-                    : '',
+                    ? paramsPagination.params.filters.store.join(",")
+                    : "",
             storeFormats:
                 paramsPagination.params &&
                 paramsPagination.params.filters &&
                 paramsPagination.params.filters.storeFormat
-                    ? paramsPagination.params.filters.storeFormat.join(',')
-                    : '',
+                    ? paramsPagination.params.filters.storeFormat.join(",")
+                    : "",
             storages:
                 paramsPagination.params &&
                 paramsPagination.params.filters &&
                 paramsPagination.params.filters.storage
-                    ? paramsPagination.params.filters.storage.join(',')
-                    : '',
+                    ? paramsPagination.params.filters.storage.join(",")
+                    : "",
             errors:
                 paramsPagination.params &&
                 paramsPagination.params.filters &&
                 paramsPagination.params.filters.errors
-                    ? paramsPagination.params.filters.errors.join(',')
-                    : '',
+                    ? paramsPagination.params.filters.errors.join(",")
+                    : "",
             statuses:
                 paramsPagination.params &&
                 paramsPagination.params.filters &&
                 paramsPagination.params.filters.status
-                    ? paramsPagination.params.filters.status.join(',')
-                    : '',
+                    ? paramsPagination.params.filters.status.join(",")
+                    : "",
             orderNumber:
                 paramsPagination.textSearchFilter &&
                 paramsPagination.textSearchFilter.orderNumber
                     ? paramsPagination.textSearchFilter.orderNumber
-                    : '',
+                    : "",
             supplierInvoiceNumber:
                 paramsPagination.textSearchFilter &&
                 paramsPagination.textSearchFilter.supplierInvoiceNumber
                     ? paramsPagination.textSearchFilter.supplierInvoiceNumber
-                    : '',
+                    : "",
             number:
                 paramsPagination.textSearchFilter &&
                 paramsPagination.textSearchFilter.number
                     ? paramsPagination.textSearchFilter.number
-                    : '',
+                    : "",
             sum:
                 paramsPagination.textSearchFilter &&
                 paramsPagination.textSearchFilter.sum
                     ? paramsPagination.textSearchFilter.sum
-                    : '',
+                    : "",
             supplierInvoiceSum:
                 paramsPagination.textSearchFilter &&
                 paramsPagination.textSearchFilter.supplierInvoiceSum
                     ? paramsPagination.textSearchFilter.supplierInvoiceSum
-                    : '',
+                    : "",
         })
 
     const [addNewRegisterData] =
@@ -193,8 +193,8 @@ export const InvoicesContainer: React.FC = () => {
     }, [stateInvoices.reLoadInvoices])
 
     const refreshPageSizeScroll = useCallback(() => {
-        const divCom = document.getElementsByClassName('col-invoices')[0]
-        const divTbl = document.getElementById('invoice-table')
+        const divCom = document.getElementsByClassName("col-invoices")[0]
+        const divTbl = document.getElementById("invoice-table")
         let yDivComm = 0
         let tHeaderBottom = 0
         let yDivPag = 0
@@ -202,12 +202,12 @@ export const InvoicesContainer: React.FC = () => {
         if (divCom) {
             if (divTbl) {
                 const tHeader =
-                    divTbl.getElementsByClassName('ant-table-thead')[0]
+                    divTbl.getElementsByClassName("ant-table-thead")[0]
                 if (tHeader) {
                     tHeaderBottom = tHeader.getBoundingClientRect().height
                 }
                 divPag = divCom.getElementsByClassName(
-                    'ant-table-pagination'
+                    "ant-table-pagination"
                 )[0]
                 if (divPag) {
                     yDivPag = divPag.getBoundingClientRect().height
@@ -235,14 +235,14 @@ export const InvoicesContainer: React.FC = () => {
             if (sortInfo) {
                 params.order = {
                     field: sortInfo.field,
-                    dir: sortInfo.order === 'ascend' ? 'asc' : 'desc',
+                    dir: sortInfo.order === "ascend" ? "asc" : "desc",
                 }
             }
             let indexTr = 0
             if (stateInvoices.selectedRowInvoicesKey) {
                 const trs = document
-                    .getElementById('invoice-table')
-                    ?.querySelectorAll('tbody tr[data-row-key]')
+                    .getElementById("invoice-table")
+                    ?.querySelectorAll("tbody tr[data-row-key]")
                 trs?.forEach((tr: any, index: number) => {
                     if (
                         tr.dataset.rowKey ===
@@ -302,10 +302,10 @@ export const InvoicesContainer: React.FC = () => {
             order: null as { field: string; dir: string } | null,
         }
 
-        if (sorter.hasOwnProperty('column') && sorter.order) {
+        if (sorter.hasOwnProperty("column") && sorter.order) {
             params.order = {
                 field: sorter.field,
-                dir: sorter.order === 'ascend' ? 'asc' : 'desc',
+                dir: sorter.order === "ascend" ? "asc" : "desc",
             }
         }
 
@@ -321,9 +321,9 @@ export const InvoicesContainer: React.FC = () => {
         (record: IInvoicesResponse) => {
             if (!record.paymentSuspended) {
                 openNotification(
-                    'error',
-                    'Ошибка',
-                    'Пожалуйста, выберите для добавления в реестр Приходную накладную с ошибками!'
+                    "error",
+                    "Ошибка",
+                    "Пожалуйста, выберите для добавления в реестр Приходную накладную с ошибками!"
                 )
                 return false
             }
@@ -356,9 +356,9 @@ export const InvoicesContainer: React.FC = () => {
                     )
                 ) {
                     openNotification(
-                        'info',
-                        'Ошибка',
-                        'Документ уже добавлен в реестр'
+                        "info",
+                        "Ошибка",
+                        "Документ уже добавлен в реестр"
                     )
                     return
                 }
@@ -387,9 +387,9 @@ export const InvoicesContainer: React.FC = () => {
         )
         if (recordsWithoutError.length) {
             openNotification(
-                'error',
-                'Ошибка',
-                'Пожалуйста, выберите для добавления в реестр Приходную накладную с ошибками! Данные накладные не содержат ошибок: ' +
+                "error",
+                "Ошибка",
+                "Пожалуйста, выберите для добавления в реестр Приходную накладную с ошибками! Данные накладные не содержат ошибок: " +
                     recordsWithoutError.map((record) => record.number)
             )
             return false
@@ -404,7 +404,7 @@ export const InvoicesContainer: React.FC = () => {
                             invoiceDate: record.fullDate,
                             supplierInvoiceNumber: record.supplierInvoiceNumber,
                             errors: record.paymentSuspended,
-                        } as IRegisterItemsData)
+                        }) as IRegisterItemsData
                 )
             )
         )
@@ -439,9 +439,9 @@ export const InvoicesContainer: React.FC = () => {
             if (stateInvoices.createRegister || stateInvoices.editRegister) {
                 if (!record.paymentSuspended) {
                     openNotification(
-                        'error',
-                        'Ошибка',
-                        'Пожалуйста, выберите для добавления в реестр Приходную накладную с ошибками!'
+                        "error",
+                        "Ошибка",
+                        "Пожалуйста, выберите для добавления в реестр Приходную накладную с ошибками!"
                     )
                     return false
                 }
@@ -459,9 +459,9 @@ export const InvoicesContainer: React.FC = () => {
                     )
                 ) {
                     openNotification(
-                        'info',
-                        'Ошибка',
-                        'Документ уже добавлен в реестр'
+                        "info",
+                        "Ошибка",
+                        "Документ уже добавлен в реестр"
                     )
                     return
                 }
@@ -470,7 +470,7 @@ export const InvoicesContainer: React.FC = () => {
                     await addNewRegisterData({
                         registerId: stateInvoices.selectedRowRegistersKey
                             ? stateInvoices.selectedRowRegistersKey
-                            : 'new',
+                            : "new",
                         body: { invoices: [record.id] },
                         // invoicesId: record.id,
                         newData: [newData],
@@ -533,8 +533,8 @@ export const InvoicesContainer: React.FC = () => {
                 flex="1 0 68%"
                 className={
                     stateCollapseRegister
-                        ? 'col-invoices collapse'
-                        : 'col-invoices'
+                        ? "col-invoices collapse"
+                        : "col-invoices"
                 }
             >
                 <Invoices
@@ -569,8 +569,8 @@ export const InvoicesContainer: React.FC = () => {
                 flex="1 0 2%"
                 className={
                     stateCollapseRegister
-                        ? 'col-transfer collapse'
-                        : 'col-transfer'
+                        ? "col-transfer collapse"
+                        : "col-transfer"
                 }
             >
                 <TransferContainer checkAllRow={checkAllRow} />

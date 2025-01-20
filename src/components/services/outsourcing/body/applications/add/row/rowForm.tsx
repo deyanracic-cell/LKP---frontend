@@ -1,8 +1,8 @@
-import { Select, Form, DatePicker, Flex } from 'antd'
-import { OutsourcingApplicationRowAddFormComponentProps } from 'types'
-import locale from 'antd/es/date-picker/locale/ru_RU'
-import './styles.css'
-import { IOutsourcingEmployeesTableRow } from 'api/outsourcing/types'
+import { Select, Form, DatePicker, Flex } from "antd"
+import { OutsourcingApplicationRowAddFormComponentProps } from "types"
+import locale from "antd/es/date-picker/locale/ru_RU"
+import "./styles.css"
+import { IOutsourcingEmployeesTableRow } from "api/outsourcing/types"
 
 const { Option } = Select
 
@@ -18,10 +18,10 @@ export const OutsourcingApplicationRowAddFormComponent: React.FC<
         >
             <Flex
                 gap={10}
-                style={{ width: '100%' }}
-                wrap={'wrap'}
-                justify={'center'}
-                align={'center'}
+                style={{ width: "100%" }}
+                wrap={"wrap"}
+                justify={"center"}
+                align={"center"}
             >
                 <Form.Item
                     name="period"
@@ -45,13 +45,15 @@ export const OutsourcingApplicationRowAddFormComponent: React.FC<
                 >
                     <Select
                         mode="multiple"
-                        maxTagCount={'responsive'}
+                        maxTagCount={"responsive"}
                         placeholder="Укажите сотрудников"
                         optionFilterProp="children"
-                        getPopupContainer={(triggerNode) => triggerNode.parentNode}
+                        getPopupContainer={(triggerNode) =>
+                            triggerNode.parentNode
+                        }
                         allowClear={true}
                         filterOption={(input, option) =>
-                            (option?.label ?? '')
+                            (option?.label ?? "")
                                 .toLowerCase()
                                 .includes(input.toLowerCase())
                         }
@@ -60,7 +62,7 @@ export const OutsourcingApplicationRowAddFormComponent: React.FC<
                                 employee: string
                                 employeeGuid: string
                             }[]
-                            if (value.includes('all')) {
+                            if (value.includes("all")) {
                                 selectedEmployees = props.listEmployees.map(
                                     (emp: IOutsourcingEmployeesTableRow) => ({
                                         employeeGuid: emp.employeeGuid,

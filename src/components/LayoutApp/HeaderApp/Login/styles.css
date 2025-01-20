@@ -1,12 +1,11 @@
+@import "./../../../../const/styles.css";
 
-@import './../../../../const/styles.css';
-
-.HeaderLogin{
+.HeaderLogin {
     position: relative;
     width: 100%;
     height: 120px;
 }
-.HeaderLogin__user{
+.HeaderLogin__user {
     display: flex;
     column-gap: 11px;
     align-items: center;
@@ -15,7 +14,9 @@
     cursor: pointer;
     visibility: hidden;
     opacity: 0;
-    transition: visibility 0s linear 0.4s, opacity 0.4s linear;
+    transition:
+        visibility 0s linear 0.4s,
+        opacity 0.4s linear;
 }
 
 .HeaderLogin__wrapper.HeaderLogin__wrapper_open {
@@ -39,7 +40,7 @@
     font-weight: 700;
     line-height: 120%;
     word-wrap: break-word;
-    transition: opacity .3s ease;
+    transition: opacity 0.3s ease;
 }
 
 .HeaderLogin__user-info img {
@@ -50,7 +51,7 @@
     margin-left: 0;
 }
 
-.HeaderLogin__user-info_opacity{
+.HeaderLogin__user-info_opacity {
     opacity: 0;
     pointer-events: none;
 }
@@ -71,7 +72,7 @@
     color: var(--COLOR_HOVER_FIRST);
 }
 
-.HeaderLogin__user-info_opacity .HeaderLogin__link-logout{
+.HeaderLogin__user-info_opacity .HeaderLogin__link-logout {
     pointer-events: none;
 }
 
@@ -103,7 +104,8 @@
 .ant-btn.collapsed-btn:focus {
     border: 0;
 }
-.ant-layout-sider-collapsed .collapsed-btn, .ant-layout-sider-collapsed .user {
+.ant-layout-sider-collapsed .collapsed-btn,
+.ant-layout-sider-collapsed .user {
     right: 0;
     float: none;
     font-size: 20px;
@@ -112,7 +114,7 @@
 .subtitle span {
     font-size: 12px;
 }
-.HeaderLogin__avatar{
+.HeaderLogin__avatar {
     background-color: #d0e6f0;
     min-width: 45px;
     width: 45px;
@@ -122,46 +124,46 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: opacity .3s ease;
+    transition: opacity 0.3s ease;
 }
-.HeaderLogin__avatar:hover{
-    opacity: .5;
+.HeaderLogin__avatar:hover {
+    opacity: 0.5;
 }
 .HeaderLogin__toogle-btn {
-  position: absolute;
-  top: 22px;
-  right: -14px;
-  width: 28px;
-  height: 28px;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  cursor: pointer;
-  background-color: white;
-  transition: all .5s ease;
-  z-index: 999;
+    position: absolute;
+    top: 22px;
+    right: -14px;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    background-color: white;
+    transition: all 0.5s ease;
+    z-index: 999;
 }
 .HeaderLogin__toogle-menu-icon {
-  width: 7px;
-  height: 14px;
-  transition: all .5s ease;
-  fill: var(--COLOR-DEFAULT); 
-  transform: rotate(180deg);
+    width: 7px;
+    height: 14px;
+    transition: all 0.5s ease;
+    fill: var(--COLOR-DEFAULT);
+    transform: rotate(180deg);
 }
-.HeaderLogin__toogle-btn:hover .HeaderLogin__toogle-menu-icon path{
-  fill: var(--COLOR_HOVER_FIRST);
-  transition: all .5s ease;
+.HeaderLogin__toogle-btn:hover .HeaderLogin__toogle-menu-icon path {
+    fill: var(--COLOR_HOVER_FIRST);
+    transition: all 0.5s ease;
 }
 .HeaderLogin__toogle-menu-icon.HeaderLogin__toogle-menu-icon_rotated {
-  transform: rotate(0deg);
+    transform: rotate(0deg);
 }
-.HeaderLogin__login{
+.HeaderLogin__login {
     margin: 0;
 }
-.HeaderLogin__user-info-top{
+.HeaderLogin__user-info-top {
     display: flex;
     column-gap: 5px;
     align-items: center;

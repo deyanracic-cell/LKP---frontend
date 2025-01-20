@@ -1,8 +1,8 @@
-import logo from 'assets/images/logo.png'
-import { ISupplierInfo } from 'types'
-import { Layout, Input } from 'antd'
-import { ReactComponent as SearchIcon} from '../../../assets/icons/search-icon.svg'
-import './styles.css'
+import logo from "assets/images/logo.png"
+import { ISupplierInfo } from "types"
+import { Layout, Input } from "antd"
+import { ReactComponent as SearchIcon } from "../../../assets/icons/search-icon.svg"
+import "./styles.css"
 
 const { Header } = Layout
 
@@ -17,7 +17,7 @@ export const HeaderApp: React.FC<ISupplierInfo> = (props: ISupplierInfo) => {
                     className="HeaderApp__input"
                     size="large"
                     placeholder="Найти параметр"
-                    prefix={<SearchIcon className="HeaderApp__search-icon"/>}
+                    prefix={<SearchIcon className="HeaderApp__search-icon" />}
                 />
 
                 <img className="HeaderApp__logo" src={logo} alt="logo" />

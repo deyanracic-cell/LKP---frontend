@@ -1,6 +1,6 @@
-@import '/src/const/styles.css';
+@import "/src/const/styles.css";
 
-.site-layout-content{
+.site-layout-content {
     background: var(--MAIN_LAYOUT_COLOR);
     padding: var(--CONTENT_MAIN_PAGGINGS);
     min-height: var(--LAYOUT_HEIGHT);
@@ -31,35 +31,35 @@
     box-shadow: 0.2em 0.2em 4px rgba(0, 0, 0, 0.25);
 }
 
-button.green{
+button.green {
     background: var(--COLOR_GREEN_BUTTON) !important;
     color: white !important;
 }
 
-button.primary{
+button.primary {
     background: var(--COLOR_PRIMARY_BUTTON) !important;
     color: white !important;
 }
 
-button.red{
+button.red {
     background: var(--COLOR_RED_BUTTON) !important;
     color: white !important;
 }
-.required_orange{
-    color: #FE8126;
+.required_orange {
+    color: #fe8126;
 }
 
-.ant-pro-steps-form .ant-steps-item-active .ant-steps-item-icon{
+.ant-pro-steps-form .ant-steps-item-active .ant-steps-item-icon {
     border-color: var(--COLOR-ACTIVE_ITEMS);
     background-color: var(--COLOR-ACTIVE_ITEMS);
 }
-.ant-pro-steps-form .ant-steps-item-icon{
+.ant-pro-steps-form .ant-steps-item-icon {
     min-width: 32px;
 }
-.ant-pro-steps-form .ant-steps-item.ant-steps-item-finish .ant-steps-icon{
-    color: var(--COLOR-ACTIVE_ITEMS)
+.ant-pro-steps-form .ant-steps-item.ant-steps-item-finish .ant-steps-icon {
+    color: var(--COLOR-ACTIVE_ITEMS);
 }
-.ant-steps-item .ant-steps-item-content .ant-steps-item-title::after{
+.ant-steps-item .ant-steps-item-content .ant-steps-item-title::after {
     height: 0;
     width: 0;
 }

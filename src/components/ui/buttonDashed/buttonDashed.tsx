@@ -1,4 +1,4 @@
-import './styles.css'
+import "./styles.css"
 
 interface ButtonDashedProps {
     icon?: React.ReactNode
@@ -14,13 +14,13 @@ export const ButtonDashed: React.FC<ButtonDashedProps> = ({
     className,
     disabled,
     text,
-    width
+    width,
 }) => {
     return (
         <button
             onClick={onClick}
-            className={`ButtonDashed ${className ? 'className' : ''}`}
-            style={{ maxWidth: width ? width + 'px' : '100%' }}
+            className={`ButtonDashed ${className ? "className" : ""}`}
+            style={{ maxWidth: width ? width + "px" : "100%" }}
             disabled={disabled}
         >
             <p className="ButtonDashed__text">{text}</p>

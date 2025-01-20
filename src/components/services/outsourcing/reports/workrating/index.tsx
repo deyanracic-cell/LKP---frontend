@@ -1,10 +1,10 @@
-import { Form, Spin } from 'antd'
-import { IOutsourcingWorkRatingCompletedReportProps } from 'types'
-import '../styles.css'
+import { Form, Spin } from "antd"
+import { IOutsourcingWorkRatingCompletedReportProps } from "types"
+import "../styles.css"
 // import { OutsourcingSheetCompletedReportHeader } from './header'
-import { LAYOUT_HEIGHT, PADDING_MAIN } from 'const/constants'
-import { OutsourcingWorkRatingReportHeader } from './header'
-import { OutsourcingWorkRatingReportBody } from './body'
+import { LAYOUT_HEIGHT, PADDING_MAIN } from "const/constants"
+import { OutsourcingWorkRatingReportHeader } from "./header"
+import { OutsourcingWorkRatingReportBody } from "./body"
 // import { OutsourcingSheetCompletedReportBody } from './body'
 
 export const OutsourcingWorkRatingForm: React.FC<
@@ -16,7 +16,7 @@ export const OutsourcingWorkRatingForm: React.FC<
             style={{
                 padding: PADDING_MAIN,
                 height: LAYOUT_HEIGHT,
-                overflow: 'auto',
+                overflow: "auto",
             }}
         >
             <Spin size="large" spinning={props.loading}>

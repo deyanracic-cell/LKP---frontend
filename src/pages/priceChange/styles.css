@@ -1,16 +1,15 @@
-#price-change-content{
+#price-change-content {
     padding: var(--PADDING_MAIN);
     height: var(--LAYOUT_HEIGHT);
     overflow: auto;
 }
 
-
-.col-wares-groups{
+.col-wares-groups {
     max-height: 60%;
     height: 60%;
     overflow-y: auto;
 }
-.col-applications{
+.col-applications {
     margin-top: 10px;
     max-height: 39%;
     height: 39%;

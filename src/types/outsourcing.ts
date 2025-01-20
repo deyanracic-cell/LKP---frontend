@@ -1,5 +1,5 @@
-import { IUser } from 'types'
-import { ICommon, IPeriodString, IValue } from './common'
+import { IUser } from "types"
+import { ICommon, IPeriodString, IValue } from "./common"
 import {
     IOutsourcingAddDayEmployeeTableRow,
     IOutsourcingAddDayInfo,
@@ -15,13 +15,13 @@ import {
     IOutsourcingSheetCompletedData,
     IOutsourcingSheetCompletedReport,
     IOutsourcingWorkRaitingData,
-} from 'api/outsourcing/types'
-import { FormInstance } from 'antd'
+} from "api/outsourcing/types"
+import { FormInstance } from "antd"
 
 export enum StatusPretension {
-    formed = 'Сформирована',
-    toBeApprove = 'НаСогласовании',
-    approve = 'Согласована',
+    formed = "Сформирована",
+    toBeApprove = "НаСогласовании",
+    approve = "Согласована",
 }
 
 export interface applicationEmpoyeeInfo {
@@ -269,7 +269,7 @@ export interface IOutsourcingWorkRatingCompletedReportProps
 
 export interface IOutsourcingWorkRatingProps {
     loading: boolean
-} 
+}
 
 export interface IOutsourcingSheetCompletedTemplProps {
     dateFrom: Date

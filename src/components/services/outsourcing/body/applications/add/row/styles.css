@@ -1,9 +1,9 @@
-.addRow__form{
+.addRow__form {
     display: flex;
     flex-direction: column;
     row-gap: 20px;
 }
-.addRow__item{
+.addRow__item {
     width: 100%;
     margin-bottom: 0;
 }

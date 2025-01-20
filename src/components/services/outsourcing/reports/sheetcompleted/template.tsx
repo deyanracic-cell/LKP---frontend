@@ -1,7 +1,7 @@
-import { IOutsourcingSheetCompletedReportRow } from 'api/outsourcing/types'
-import dayjs from 'dayjs'
-import { useMemo } from 'react'
-import { DateFormat, IOutsourcingSheetCompletedTemplProps } from 'types'
+import { IOutsourcingSheetCompletedReportRow } from "api/outsourcing/types"
+import dayjs from "dayjs"
+import { useMemo } from "react"
+import { DateFormat, IOutsourcingSheetCompletedTemplProps } from "types"
 
 export const SheetCompletedTemplate: React.FC<
     IOutsourcingSheetCompletedTemplProps
@@ -13,7 +13,7 @@ export const SheetCompletedTemplate: React.FC<
         const day2 = new Date(props.dateTo).getDate()
 
         while (day1 <= day2) {
-            columns.push(<th style={{ width: '30px' }}>{day1.toString()}</th>)
+            columns.push(<th style={{ width: "30px" }}>{day1.toString()}</th>)
             day1++
         }
 
@@ -47,11 +47,11 @@ export const SheetCompletedTemplate: React.FC<
                     <span className="print-title">Отчётный период:</span>
                     &nbsp; c &nbsp;
                     {dayjs(props.dateFrom, DateFormat.toStringYYY).format(
-                        'DD.MM.YYYY'
+                        "DD.MM.YYYY"
                     )}
                     &nbsp; по &nbsp;
                     {dayjs(props.dateTo, DateFormat.toStringYYY).format(
-                        'DD.MM.YYYY'
+                        "DD.MM.YYYY"
                     )}
                 </span>
             </div>
@@ -64,7 +64,7 @@ export const SheetCompletedTemplate: React.FC<
                 </span>
             </div>
 
-            <p style={{ marginBottom: '25px' }} />
+            <p style={{ marginBottom: "25px" }} />
             <table className="pagebreak">
                 <thead>
                     <tr>
@@ -96,7 +96,8 @@ export const SheetCompletedTemplate: React.FC<
                                         )
                                         return d ? (
                                             <td className="td_center  td_minwidth">
-                                                {Number(d?.day.toString()) + Number(d?.night.toString())}
+                                                {Number(d?.day.toString()) +
+                                                    Number(d?.night.toString())}
                                             </td>
                                         ) : (
                                             <td className="td_minwidth"></td>
@@ -125,23 +126,23 @@ export const SheetCompletedTemplate: React.FC<
                     </tr>
                 </tbody>
             </table>
-            <p style={{ marginBottom: '25px' }} />
+            <p style={{ marginBottom: "25px" }} />
             <span className="print-title wrapper space-around">
                 <span>утверждаю Исполнитель:</span>
                 <span>утверждаю Заказчик:</span>
             </span>
-            <p style={{ marginBottom: '25px' }} />
+            <p style={{ marginBottom: "25px" }} />
             <span className="wrapper space-around">
                 <span
                     style={{
-                        width: '165px',
-                        borderBottom: '1px solid black',
+                        width: "165px",
+                        borderBottom: "1px solid black",
                     }}
                 ></span>
                 <span
                     style={{
-                        width: '165px',
-                        borderBottom: '1px solid black',
+                        width: "165px",
+                        borderBottom: "1px solid black",
                     }}
                 ></span>
             </span>

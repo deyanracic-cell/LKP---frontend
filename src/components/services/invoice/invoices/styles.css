@@ -1,8 +1,10 @@
-.col-invoices .min-width{
+.col-invoices .min-width {
     min-width: 120px;
 }
 
-.col-invoices .ant-table-wrapper, .col-invoices .ant-spin-nested-loading, .col-invoices .ant-spin-container{
+.col-invoices .ant-table-wrapper,
+.col-invoices .ant-spin-nested-loading,
+.col-invoices .ant-spin-container {
     height: 100%;
 }
 .col-invoices .ant-table-pagination.ant-pagination {

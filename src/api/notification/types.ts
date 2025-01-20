@@ -1,11 +1,11 @@
-import { ICommonResponse } from "api/types";
+import { ICommonResponse } from "api/types"
 
 export interface INotification {
-    id: string,
-    createdAt: string,
-    isRead: boolean,
-    title: string,
-    message: string,
+    id: string
+    createdAt: string
+    isRead: boolean
+    title: string
+    message: string
     url: string
 }
 export interface INotificationResponse extends ICommonResponse {
@@ -23,4 +23,3 @@ export interface INotificationGetRequest {
     page_num: number
     page_size: number
 }
-

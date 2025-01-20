@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef, useCallback } from 'react'
+import { useEffect, useState, useRef, useCallback } from "react"
 import {
     IAvailableStores,
     DateType,
@@ -8,18 +8,18 @@ import {
     IScheduleDeliveryDays,
     IModalInfoParams,
     DateFormat,
-} from 'types'
-import { TableScheduleApplication } from 'components/services/scheduleDelivery/body/applications'
-import { openNotification } from 'modules/common'
-import dayjs from 'dayjs'
-import { scheduleDeliveryActions } from 'redux/actions'
-import { useSelector } from 'react-redux'
-import { IRootState } from 'redux/reducers/state'
-import { getScrollPaginationTable } from 'modules/utils'
-import { IScheduleTableConditionsContentApi } from 'api/scheduleDelivery/types'
-import { ModalInfoApplicationContainer } from './modalInfo'
-import { scheduleDeliveryApi } from 'api/scheduleDelivery/api'
-import { useAppDispatch } from 'redux/store'
+} from "types"
+import { TableScheduleApplication } from "components/services/scheduleDelivery/body/applications"
+import { openNotification } from "modules/common"
+import dayjs from "dayjs"
+import { scheduleDeliveryActions } from "redux/actions"
+import { useSelector } from "react-redux"
+import { IRootState } from "redux/reducers/state"
+import { getScrollPaginationTable } from "modules/utils"
+import { IScheduleTableConditionsContentApi } from "api/scheduleDelivery/types"
+import { ModalInfoApplicationContainer } from "./modalInfo"
+import { scheduleDeliveryApi } from "api/scheduleDelivery/api"
+import { useAppDispatch } from "redux/store"
 
 export const ScheduleApplicationContainer: React.FC<
     IScheduleApplicationContainerProps
@@ -28,12 +28,12 @@ export const ScheduleApplicationContainer: React.FC<
     const stateCommon = useSelector((state: IRootState) => state.common)
     const stateSchedule = useSelector((state: IRootState) => state.schedule)
     const user = useSelector((state: IRootState) => state.user)
-    const [statusParamsValue, setStatusParamsValue] = useState('None')
-    const [fromParamsValue, setFromParamsValue] = useState('None')
+    const [statusParamsValue, setStatusParamsValue] = useState("None")
+    const [fromParamsValue, setFromParamsValue] = useState("None")
     const initialDate = {
         start: {
-            dayjs: dayjs().add(-1, 'month'),
-            dateString: dayjs().add(-1, 'month').format(DateFormat.toStringDD),
+            dayjs: dayjs().add(-1, "month"),
+            dateString: dayjs().add(-1, "month").format(DateFormat.toStringDD),
         } as DateType,
         end: {
             dayjs: dayjs(),
@@ -43,7 +43,7 @@ export const ScheduleApplicationContainer: React.FC<
 
     const [newStartDate, setNewStartDate] = useState(initialDate.start)
     const [newEndDate, setNewEndDate] = useState(initialDate.end)
-    const [comment, setComment] = useState('')
+    const [comment, setComment] = useState("")
 
     const timer = useRef(null)
     const timerMs = 1000
@@ -76,8 +76,8 @@ export const ScheduleApplicationContainer: React.FC<
 
     useEffect(() => {
         let pagePagination = getScrollPaginationTable(
-            'applications-div',
-            'application-table'
+            "applications-div",
+            "application-table"
         ).pagination
         if (pagePagination) {
             setPageSize(pagePagination)
@@ -122,7 +122,7 @@ export const ScheduleApplicationContainer: React.FC<
     }, [stateCommon.checkStores])
 
     useEffect(() => {
-        if (stateSchedule.sdApplicationIdUpdateTbl !== '') {
+        if (stateSchedule.sdApplicationIdUpdateTbl !== "") {
             scheduleApplicationDataUpdateTblPerformFetch({
                 sdApplicationId: stateSchedule.sdApplicationIdUpdateTbl,
                 queryApplications: {
@@ -137,8 +137,8 @@ export const ScheduleApplicationContainer: React.FC<
                         stateCommon.availableStores.length
                             ? stateCommon.checkStores
                                   .map((param: IValue) => param.id)
-                                  .join(',')
-                            : 'None',
+                                  .join(",")
+                            : "None",
                     status: statusParamsValue,
                     from: fromParamsValue,
                 },
@@ -156,10 +156,11 @@ export const ScheduleApplicationContainer: React.FC<
             dispatch(scheduleDeliveryActions.loadingUpsertApplication(true))
             props.setVisibleModalChg(true)
             setComment(comment)
-            props.setTitle('Редактирование заявки №' + applicationNumber)
-            const response = await scheduleApplicationEditDataPerformFetch(
-                sdApplicationId
-            ).unwrap()
+            props.setTitle("Редактирование заявки №" + applicationNumber)
+            const response =
+                await scheduleApplicationEditDataPerformFetch(
+                    sdApplicationId
+                ).unwrap()
 
             if (Object.keys(response.data.oldData).length) {
                 props.setModalEdit(true)
@@ -222,9 +223,9 @@ export const ScheduleApplicationContainer: React.FC<
             periodicity: row.periodicity.value,
             sending: row.sending.id,
             weekendsOrder:
-                row.weekendsOrder !== '' ? row.weekendsOrder.split(', ') : [],
+                row.weekendsOrder !== "" ? row.weekendsOrder.split(", ") : [],
             timeOrder:
-                row.timeOrder !== '' ? dayjs(row.timeOrder, 'HH:mm') : null,
+                row.timeOrder !== "" ? dayjs(row.timeOrder, "HH:mm") : null,
             itemsOrderDays: orderDays,
             dayDelivery: row.deliveryDays.map(
                 (p: IScheduleDeliveryDays) => p.day
@@ -242,7 +243,7 @@ export const ScheduleApplicationContainer: React.FC<
         setSpinStatus(false)
         setSpinFrom(false)
         if (
-            user.currentSupplier.id !== '' &&
+            user.currentSupplier.id !== "" &&
             stateCommon.checkStores.length > 0
         ) {
             //   setLoading(true);
@@ -256,8 +257,8 @@ export const ScheduleApplicationContainer: React.FC<
                     stateCommon.availableStores.length
                         ? stateCommon.checkStores
                               .map((param: IValue) => param.id)
-                              .join(',')
-                        : 'None',
+                              .join(",")
+                        : "None",
                 status: statusParamsValue,
                 from: fromParamsValue,
             })
@@ -312,13 +313,13 @@ export const ScheduleApplicationContainer: React.FC<
                         stateCommon.availableStores.length
                             ? stateCommon.checkStores
                                   .map((param: IValue) => param.id)
-                                  .join(',')
-                            : 'None',
+                                  .join(",")
+                            : "None",
                     status: statusParamsValue,
                     from: fromParamsValue,
                 },
             }).unwrap()
-            openNotification('success', 'Готово', 'Заявка удалена!')
+            openNotification("success", "Готово", "Заявка удалена!")
         } finally {
         }
     }

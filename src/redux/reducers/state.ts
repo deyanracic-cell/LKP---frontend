@@ -9,8 +9,8 @@ import {
     IScheduleDelivery,
     IStateInvoices,
     IStatePriceChange,
-    IOutsourcingState
-} from 'types'
+    IOutsourcingState,
+} from "types"
 
 export interface IRootState {
     api: any

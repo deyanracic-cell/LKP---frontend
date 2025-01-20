@@ -40,4 +40,3 @@ export type SetUserActionType = {
     type: string
     payload: IUser
 }
-

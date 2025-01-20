@@ -1,7 +1,7 @@
-import { IOutsourcingSheetCompletedReportProps } from 'types'
-import { SheetCompletedTemplate } from './template'
-import { Button, Space } from 'antd'
-import { ReactComponent as PrintIcon } from 'icons/print.svg'
+import { IOutsourcingSheetCompletedReportProps } from "types"
+import { SheetCompletedTemplate } from "./template"
+import { Button, Space } from "antd"
+import { ReactComponent as PrintIcon } from "icons/print.svg"
 
 export const OutsourcingSheetCompletedReportBody: React.FC<
     IOutsourcingSheetCompletedReportProps

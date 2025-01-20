@@ -1,28 +1,28 @@
-import './styles.css'
-import { useCallback, useEffect, useState } from 'react'
-import { Spin } from 'antd'
+import "./styles.css"
+import { useCallback, useEffect, useState } from "react"
+import { Spin } from "antd"
 import {
     applicationEmpoyeeInfo,
     DateFormat,
     IOutsourcingApplicationsContainerProps,
-} from 'types'
-import { useSelector } from 'react-redux'
-import { IRootState } from 'redux/reducers/state'
-import { useAppDispatch } from 'redux/store'
-import { outsourcingApi } from 'api/outsourcing/api'
-import { getWeekDay } from 'modules/weeksday'
+} from "types"
+import { useSelector } from "react-redux"
+import { IRootState } from "redux/reducers/state"
+import { useAppDispatch } from "redux/store"
+import { outsourcingApi } from "api/outsourcing/api"
+import { getWeekDay } from "modules/weeksday"
 import {
     IOutsourcingAddDayInfo,
     IOutsourcingApplications,
     IOutsourcingApplicationsByDate,
     IOutsourcingApplicationsTableRow,
-} from 'api/outsourcing/types'
-import { OutsourcingApplicationsComponent } from 'components/services/outsourcing/body/applications'
-import { outsourcingActions } from 'redux/actions'
-import dayjs from 'dayjs'
-import { OutsourcingApplicationRowAddContainer } from './add/row/row'
-import { OutsourcingApplicationDayAddContainer } from './add/day'
-import { EmployeeEmploymentCell } from './cell/employeeCount'
+} from "api/outsourcing/types"
+import { OutsourcingApplicationsComponent } from "components/services/outsourcing/body/applications"
+import { outsourcingActions } from "redux/actions"
+import dayjs from "dayjs"
+import { OutsourcingApplicationRowAddContainer } from "./add/row/row"
+import { OutsourcingApplicationDayAddContainer } from "./add/day"
+import { EmployeeEmploymentCell } from "./cell/employeeCount"
 
 export const OutsourcingApplicationsContainer: React.FC<
     IOutsourcingApplicationsContainerProps
@@ -92,8 +92,8 @@ export const OutsourcingApplicationsContainer: React.FC<
         stores:
             stateCommon.checkStores.length !==
             stateCommon.availableStores.length
-                ? stateCommon.checkStores.map((param) => param.id).join(',')
-                : 'None',
+                ? stateCommon.checkStores.map((param) => param.id).join(",")
+                : "None",
     })
 
     const getTableContentFiltered = (
@@ -252,29 +252,29 @@ export const OutsourcingApplicationsContainer: React.FC<
         })
 
         while (day1 <= day2) {
-            const dateKey = day1.format('YYYY-MM-DD')
+            const dateKey = day1.format("YYYY-MM-DD")
             const dayTotals = daillyTotals[dateKey] || {
                 countFact: 0,
                 countPlan: 0,
             }
 
             columns.push({
-                title: day1.format('DD.MM'),
-                className: 'head-dt outsorsing-table__cell',
-                align: 'center',
+                title: day1.format("DD.MM"),
+                className: "head-dt outsorsing-table__cell",
+                align: "center",
                 width: 55,
                 children: [
                     {
                         title: getWeekDay(day1.isoWeekday())?.toUpperCase(),
-                        align: 'center',
-                        className: 'outsourcing-datetd',
+                        align: "center",
+                        className: "outsourcing-datetd",
                         children: [
                             {
                                 title: `${dayTotals.countPlan}/${dayTotals.countFact}`,
-                                dataIndex: day1.format('YYYY-MM-DD'),
-                                align: 'center',
+                                dataIndex: day1.format("YYYY-MM-DD"),
+                                align: "center",
                                 className:
-                                    'outsourcing-datetd outsourcing-datetd_top outsorsing-table__cell',
+                                    "outsourcing-datetd outsourcing-datetd_top outsorsing-table__cell",
                                 render: (
                                     row: IOutsourcingApplications,
                                     record: IOutsourcingApplicationsTableRow
@@ -296,7 +296,7 @@ export const OutsourcingApplicationsContainer: React.FC<
                     },
                 ],
             })
-            day1 = day1.add(1, 'day')
+            day1 = day1.add(1, "day")
         }
 
         //@ts-ignore
@@ -318,7 +318,7 @@ export const OutsourcingApplicationsContainer: React.FC<
     // захоркоженный поиск адреса магазина, работает с таким форматом "Самбери 01 (ул.Шкотова, 15А, г. Хабаровск)"
     const getAddressShop = useCallback(
         (shop: string) => {
-            let addressName = ''
+            let addressName = ""
             const regex = /\(([^)]+)\)$/ // ищем последнюю группу в круглых скобках
             stateCommon.availableStores.forEach((store) => {
                 if (store.value.trim().startsWith(shop.trim())) {

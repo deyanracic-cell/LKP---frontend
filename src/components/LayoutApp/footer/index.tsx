@@ -1,15 +1,13 @@
-import { Layout } from 'antd'
-import { NavLink } from 'react-router-dom'
-import './styles.css'
+import { Layout } from "antd"
+import { NavLink } from "react-router-dom"
+import "./styles.css"
 
 const { Footer } = Layout
 
 const FooterApp: React.FC = () => {
     return (
         <Footer className="FooterApp">
-            <div
-                className="FooterApp__container"
-            >
+            <div className="FooterApp__container">
                 <div className="FooterApp__content">
                     <p className="FooterApp__title">ООО «ДВ НЕВАДА», 2024</p>
                     <ul className="FooterApp__list">
@@ -25,7 +23,7 @@ const FooterApp: React.FC = () => {
                             <NavLink
                                 className="FooterApp__link"
                                 title="Коммерческая тайна"
-                                to={'/commercialSecret'}
+                                to={"/commercialSecret"}
                             >
                                 Коммерческая тайна
                             </NavLink>

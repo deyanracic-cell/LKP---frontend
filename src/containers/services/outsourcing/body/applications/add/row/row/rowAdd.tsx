@@ -1,24 +1,24 @@
-import { DateFormat, OutsourcingApplicationRowAddProps } from 'types'
-import dayjs from 'dayjs'
-import { useCallback, useEffect, useMemo, useState } from 'react'
-import { getWeekDay } from 'modules/weeksday'
+import { DateFormat, OutsourcingApplicationRowAddProps } from "types"
+import dayjs from "dayjs"
+import { useCallback, useEffect, useMemo, useState } from "react"
+import { getWeekDay } from "modules/weeksday"
 import {
     IOutsourcingApplications,
     IOutsourcingApplicationsByDate,
     IOutsourcingApplicationsTableAddTableRow,
-} from 'api/outsourcing/types'
-import { OutsourcingApplicationRowAddComponent } from 'components/services/outsourcing/body/applications/add/row/row'
-import { OutsourcingApplicationRowEmploymentCell } from './rowEmploymentCell'
-import { useSelector } from 'react-redux'
-import { IRootState } from 'redux/reducers/state'
-import { openNotification } from 'modules/common'
-import { checkTimeCrossing } from 'modules/utils'
-import { Button } from 'antd'
+} from "api/outsourcing/types"
+import { OutsourcingApplicationRowAddComponent } from "components/services/outsourcing/body/applications/add/row/row"
+import { OutsourcingApplicationRowEmploymentCell } from "./rowEmploymentCell"
+import { useSelector } from "react-redux"
+import { IRootState } from "redux/reducers/state"
+import { openNotification } from "modules/common"
+import { checkTimeCrossing } from "modules/utils"
+import { Button } from "antd"
 
 export const OutsourcingApplicationRowAdd: React.FC<
     OutsourcingApplicationRowAddProps
 > = (props) => {
-    const SUMMARY_ROW_TITLE = 'Запрошено/назначено'
+    const SUMMARY_ROW_TITLE = "Запрошено/назначено"
     const applicationEmpoyeesByDate = useSelector(
         (state: IRootState) => state.outsourcing.applicationEmpoyeesByDate
     )
@@ -34,7 +34,7 @@ export const OutsourcingApplicationRowAdd: React.FC<
         useState<{
             [key: string]: IOutsourcingApplicationsByDate[]
         }>()
-    
+
     useEffect(() => {
         setStartDate(props.startDate)
         setEndDate(props.endDate)
@@ -74,7 +74,7 @@ export const OutsourcingApplicationRowAdd: React.FC<
                 typeWork: string
                 direction: string
             }[]
-        } = { isAvailable: false, employee: '', otherTasks: [] }
+        } = { isAvailable: false, employee: "", otherTasks: [] }
         if (!applicationEmployeesByDate) {
             return result
         }
@@ -123,7 +123,7 @@ export const OutsourcingApplicationRowAdd: React.FC<
     const updatedTableRows = useCallback(
         (
             record: IOutsourcingApplicationsTableAddTableRow,
-            data: Pick<IOutsourcingApplications, 'guidTask' | 'date'>,
+            data: Pick<IOutsourcingApplications, "guidTask" | "date">,
             isAssigned: boolean
         ): boolean => {
             let currIsAssigned = isAssigned
@@ -165,7 +165,7 @@ export const OutsourcingApplicationRowAdd: React.FC<
                                     dateFrom: app.date,
                                     dateTo: app.date,
                                     guidStringTask: app.guidStringTask,
-                                    deleted: false
+                                    deleted: false,
                                 })
                                 currIsAssigned = true
                                 return {
@@ -182,9 +182,9 @@ export const OutsourcingApplicationRowAdd: React.FC<
                                 currIsAssigned = false
                                 isUpdated = true
                                 openNotification(
-                                    'info',
-                                    'Ошибка',
-                                    'Нельзя добавить сотрудника к заявке, т.к. максимальное количество сотрудников достигнуто'
+                                    "info",
+                                    "Ошибка",
+                                    "Нельзя добавить сотрудника к заявке, т.к. максимальное количество сотрудников достигнуто"
                                 )
                                 return app
                             } else {
@@ -207,16 +207,16 @@ export const OutsourcingApplicationRowAdd: React.FC<
                                         dateFrom: app.date,
                                         dateTo: app.date,
                                         guidStringTask: app.guidStringTask,
-                                        deleted: true
+                                        deleted: true,
                                     })
                                     currIsAssigned = false
                                     isUpdated = true
                                     return {
                                         ...app,
                                         countFact: app.countFact - 1,
-                                        employee: '',
-                                        guidEmployee: '',
-                                        employeeGuid: '',
+                                        employee: "",
+                                        guidEmployee: "",
+                                        employeeGuid: "",
                                     }
                                 } else {
                                     return app
@@ -248,7 +248,7 @@ export const OutsourcingApplicationRowAdd: React.FC<
 
             // проходим по каждой дате в указанном диапазоне начиная с текущей даты
             while (day1 <= day2) {
-                const dayKey = day1.format('YYYY-MM-DD')
+                const dayKey = day1.format("YYYY-MM-DD")
                 const data = record[dayKey]
                 if (data) {
                     // проверка доступности сотрудника для текущей задачи
@@ -292,7 +292,7 @@ export const OutsourcingApplicationRowAdd: React.FC<
                                                 dateTo: task.date,
                                                 guidStringTask:
                                                     task.guidStringTask,
-                                                    deleted: false
+                                                deleted: false,
                                             })
                                             // назначаем сотрудника на задачу
                                             task.countFact += 1
@@ -307,7 +307,7 @@ export const OutsourcingApplicationRowAdd: React.FC<
                     )
                 }
 
-                day1 = day1.add(1, 'day')
+                day1 = day1.add(1, "day")
             }
 
             setNewTableRows(newRows)
@@ -326,7 +326,7 @@ export const OutsourcingApplicationRowAdd: React.FC<
 
             // проходим по всем датам в указанном диапазоне
             while (day1 <= day2) {
-                const dayKey = day1.format('YYYY-MM-DD')
+                const dayKey = day1.format("YYYY-MM-DD")
                 const data = record[dayKey]
 
                 // если есть данные по текущей дате, то проверяем их
@@ -374,7 +374,7 @@ export const OutsourcingApplicationRowAdd: React.FC<
                     }
                 }
 
-                day1 = day1.add(1, 'day')
+                day1 = day1.add(1, "day")
             }
 
             setApplicationEmployeesByDate(updatedState)
@@ -423,8 +423,8 @@ export const OutsourcingApplicationRowAdd: React.FC<
                                 currDate[emp].guidEmployee ===
                                     record.employeeGuid
                             ) {
-                                currDate[emp].employee = ''
-                                currDate[emp].guidEmployee = ''
+                                currDate[emp].employee = ""
+                                currDate[emp].guidEmployee = ""
                                 currDate[emp].countFact--
                                 isUpdated = true
                             }
@@ -451,11 +451,11 @@ export const OutsourcingApplicationRowAdd: React.FC<
             let currIsAssigned = isAssigned
 
             const currentDay = dayjs()
-            const clickDay = dayjs(data.date, 'YYYY-MM-DD')
-            if (clickDay.isBefore(currentDay, 'day')) {
+            const clickDay = dayjs(data.date, "YYYY-MM-DD")
+            if (clickDay.isBefore(currentDay, "day")) {
                 openNotification(
-                    'info',
-                    'Запрет',
+                    "info",
+                    "Запрет",
                     `Запрещено назначение на прошедшие даты заявок`
                 )
             } else {
@@ -478,10 +478,10 @@ export const OutsourcingApplicationRowAdd: React.FC<
                                 e.typeWork
                             }`
                         })
-                        .join(', ')
+                        .join(", ")
                     openNotification(
-                        'info',
-                        'Пересечение времени',
+                        "info",
+                        "Пересечение времени",
                         `Сотрудник ${isEmployeeAvailableData.employee} назначен по: ${description}`
                     )
                 } else {
@@ -529,7 +529,7 @@ export const OutsourcingApplicationRowAdd: React.FC<
                 })
             }
             const assignedEmployees = filteredApplications
-                .filter((e) => e.employee !== '')
+                .filter((e) => e.employee !== "")
                 .map((e) => e.employee)
                 .sort()
 
@@ -569,30 +569,30 @@ export const OutsourcingApplicationRowAdd: React.FC<
         const day2 = dayjs(endDate, DateFormat.toStringDDDot).clone()
 
         while (day1 <= day2) {
-            const dayKey = day1.format('YYYY-MM-DD')
+            const dayKey = day1.format("YYYY-MM-DD")
             columns.push({
-                title: day1.format('DD.MM'),
-                className: 'head-dt outsorsing-table__cell',
-                align: 'center',
+                title: day1.format("DD.MM"),
+                className: "head-dt outsorsing-table__cell",
+                align: "center",
                 width: 55,
                 children: [
                     {
                         title: getWeekDay(day1.isoWeekday())?.toUpperCase(),
-                        align: 'center',
-                        className: 'outsourcing-datetd',
+                        align: "center",
+                        className: "outsourcing-datetd",
                         children: [
                             {
                                 dataIndex: dayKey,
-                                align: 'center',
+                                align: "center",
                                 className:
-                                    'outsourcing-datetd outsourcing-datetd_top outsorsing-table__cell',
+                                    "outsourcing-datetd outsourcing-datetd_top outsorsing-table__cell",
                                 render: (
                                     row: IOutsourcingApplications,
                                     record: IOutsourcingApplicationsTableAddTableRow
                                 ) => {
                                     if (
                                         record &&
-                                        record.key === 'summary-row'
+                                        record.key === "summary-row"
                                     ) {
                                         const total = getTotalCountRowInfo(
                                             newTableRows,
@@ -602,7 +602,7 @@ export const OutsourcingApplicationRowAdd: React.FC<
                                             return (
                                                 <p
                                                     style={{
-                                                        fontWeight: 'bold',
+                                                        fontWeight: "bold",
                                                     }}
                                                 >
                                                     {total?.plan}/{total?.fact}
@@ -642,7 +642,7 @@ export const OutsourcingApplicationRowAdd: React.FC<
                 ],
             })
 
-            day1 = day1.add(1, 'day')
+            day1 = day1.add(1, "day")
         }
         return columns
     }, [
@@ -656,25 +656,25 @@ export const OutsourcingApplicationRowAdd: React.FC<
     const columns = useMemo(() => {
         return [
             {
-                title: 'Сотрудники',
-                dataIndex: 'employee',
-                align: 'left',
+                title: "Сотрудники",
+                dataIndex: "employee",
+                align: "left",
                 ellipsis: true,
-                className: 'min-width outsorsing-table__shop',
-                fixed: 'left',
+                className: "min-width outsorsing-table__shop",
+                fixed: "left",
                 width: 150,
                 render: (text: any, record: any) =>
-                    record.key === 'summary-row' ? (
-                        <span style={{ fontWeight: 'bold' }}>{text}</span>
+                    record.key === "summary-row" ? (
+                        <span style={{ fontWeight: "bold" }}>{text}</span>
                     ) : (
                         <span>{text}</span>
                     ),
             },
             {
-                title: 'На всю строку',
-                dataIndex: 'actions',
-                align: 'center',
-                fixed: 'left',
+                title: "На всю строку",
+                dataIndex: "actions",
+                align: "center",
+                fixed: "left",
                 width: 120,
                 render: (
                     _: any,
@@ -725,7 +725,7 @@ export const OutsourcingApplicationRowAdd: React.FC<
     //формируем финальный массив строк для таблицы
     const tableRowsWithSummary = useMemo(() => {
         const summaryRow = {
-            key: 'summary-row',
+            key: "summary-row",
             employee: SUMMARY_ROW_TITLE,
             outsourcingApplication: [],
         }

@@ -22,28 +22,28 @@ border-color: transparent transparent transparent #98bd59 ;
     display: block;
 } */
 
-.regular{
+.regular {
     background-color: #75914b;
-
 }
-.temporary{
+.temporary {
     background-color: #9ab968bf;
     /* background-color: #bbda87; */
 }
 
-.schedule-table tbody .schedule-datetd{    
+.schedule-table tbody .schedule-datetd {
     padding: 0 !important;
 }
-.schedule-table tbody .schedule-tr td{    
+.schedule-table tbody .schedule-tr td {
     height: 24px;
     padding-top: 0 !important;
     padding-bottom: 0 !important;
 }
 
-.schedule-table th.schedule-datetd{    
+.schedule-table th.schedule-datetd {
     font-size: 12px !important;
 }
 
-.schedule-table thead th.head-dt, .schedule-table thead th.schedule-datetd{    
+.schedule-table thead th.head-dt,
+.schedule-table thead th.schedule-datetd {
     padding: 0 !important;
 }

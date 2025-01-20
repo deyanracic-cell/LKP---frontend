@@ -1,16 +1,16 @@
-import { shallowEqual, useSelector } from "react-redux";
-import { selectUserState } from "selectors/layout";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { SignUpForm } from "components/auth/signUp";
-import { ProFormInstance } from "@ant-design/pro-components";
-import { registrationApi } from "api/registrartion/api";
-import { IRegisterPartnerRequest } from "api/registrartion/types";
-import { openNotification } from "modules/common";
-import Reaptcha from "reaptcha";
-import { useNavigate } from "react-router-dom";
-import { useDispatch } from "react-redux";
-import { authActions } from "redux/actions";
-import { lsSaveToken } from "modules/local_storage/token";
+import { shallowEqual, useSelector } from "react-redux"
+import { selectUserState } from "selectors/layout"
+import { useCallback, useEffect, useRef, useState } from "react"
+import { SignUpForm } from "components/auth/signUp"
+import { ProFormInstance } from "@ant-design/pro-components"
+import { registrationApi } from "api/registrartion/api"
+import { IRegisterPartnerRequest } from "api/registrartion/types"
+import { openNotification } from "modules/common"
+import Reaptcha from "reaptcha"
+import { useNavigate } from "react-router-dom"
+import { useDispatch } from "react-redux"
+import { authActions } from "redux/actions"
+import { lsSaveToken } from "modules/local_storage/token"
 
 export default function SignUpContainer() {
     const userState = useSelector(selectUserState, shallowEqual)
@@ -37,9 +37,9 @@ export default function SignUpContainer() {
         async (values: any) => {
             if (!reCapthca) {
                 openNotification(
-                    'error',
-                    'Ошибка',
-                    'Подтвердите, что вы не робот!'
+                    "error",
+                    "Ошибка",
+                    "Подтвердите, что вы не робот!"
                 )
                 setLoading(false)
                 return
@@ -64,22 +64,24 @@ export default function SignUpContainer() {
             setLoading(true)
             try {
                 const response = await registerPartnerFetch(data).unwrap()
-                const description = response.data.messages.join('. ')
+                const description = response.data.messages.join(". ")
                 openNotification(
-                    'success',
-                    'Выполнено',
+                    "success",
+                    "Выполнено",
                     // "Запрос на регистрацию отправлен, о результатах сообщим на email! Вы можете авторизоваться и заполнить анкету поставщика"
                     description
                 )
                 // авторизовываем сразу пользователя
-                await lsSaveToken({ data: response.tokens})
-                dispatch(authActions.setAuthInfo({
-                    ...response.tokens,
-                    tokenIsRefresh: false,
-                }))
+                await lsSaveToken({ data: response.tokens })
+                dispatch(
+                    authActions.setAuthInfo({
+                        ...response.tokens,
+                        tokenIsRefresh: false,
+                    })
+                )
 
-                if(response.data.questionnaire) {
-                    navigate('/questionnaire', { replace: true })
+                if (response.data.questionnaire) {
+                    navigate("/questionnaire", { replace: true })
                 }
 
                 return Promise.resolve(true)
@@ -101,8 +103,8 @@ export default function SignUpContainer() {
             formMapRef?.current[0]?.current
         ) {
             formMapRef.current[0].current.setFieldsValue({
-                name: '',
-                address: '',
+                name: "",
+                address: "",
             })
         }
     }, [infoByInn])

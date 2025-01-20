@@ -10,22 +10,20 @@ import {
     TimePicker,
     Table,
     Row,
-} from 'antd'
-import { IOutsourcingApplicationDayAddComponentProps } from 'types'
-import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button_ok_white.svg'
-import { ReactComponent as ButtonCancelWhiteIcon } from 'icons/button_cancel_white.svg'
-import dayjs from 'dayjs'
-import { IOutsourcingAddDayEmployeeTableRow } from 'api/outsourcing/types'
-import './styles.css'
+} from "antd"
+import { IOutsourcingApplicationDayAddComponentProps } from "types"
+import { ReactComponent as ButtonOkWhiteIcon } from "icons/button_ok_white.svg"
+import { ReactComponent as ButtonCancelWhiteIcon } from "icons/button_cancel_white.svg"
+import dayjs from "dayjs"
+import { IOutsourcingAddDayEmployeeTableRow } from "api/outsourcing/types"
+import "./styles.css"
 
 function formEditingAvailable(
     props: IOutsourcingApplicationDayAddComponentProps
 ): boolean {
     if (!props.addDayRecord) return true
 
-    return (
-        new Date(props.addDayRecord.date) > new Date(Date.now() - 86400000)
-    )
+    return new Date(props.addDayRecord.date) > new Date(Date.now() - 86400000)
 }
 
 export const OutsourcingApplicationDayAddComponent: React.FC<
@@ -34,9 +32,9 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
     function getColumns() {
         const commonColumns = [
             {
-                title: 'Период',
-                dataIndex: 'startTime',
-                align: 'center',
+                title: "Период",
+                dataIndex: "startTime",
+                align: "center",
                 width: 80,
                 render: (
                     startTime: string,
@@ -57,20 +55,20 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                                     formatString[0],
                                     formatString[1],
                                     record.guidStringTask,
-                                    ''
+                                    ""
                                 )
                             }
-                            format={'HH:mm'}
+                            format={"HH:mm"}
                             allowClear={false}
                             minuteStep={15}
-                            disabledTime={(_, type?: 'start' | 'end') => {
+                            disabledTime={(_, type?: "start" | "end") => {
                                 const hStart = dayjs(
                                     props.addDayRecord.timeStart,
-                                    'HH:mm:ss'
+                                    "HH:mm:ss"
                                 ).hour()
                                 const hEnd = dayjs(
                                     props.addDayRecord.timeEnd,
-                                    'HH:mm:ss'
+                                    "HH:mm:ss"
                                 ).hour()
                                 // if (type === "start") {
                                 //   return { disabledHours: () => [...Array(hStart).keys()] };
@@ -87,38 +85,30 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                                 // }
                             }}
                             value={[
-                                dayjs(record.timeStart, 'HH:mm'),
-                                dayjs(record.timeEnd, 'HH:mm'),
+                                dayjs(record.timeStart, "HH:mm"),
+                                dayjs(record.timeEnd, "HH:mm"),
                             ]}
                         />
                     )
                 },
             },
             {
-                title: 'Пол',
-                dataIndex: 'gender',
-                align: 'center',
+                title: "Пол",
+                dataIndex: "gender",
+                align: "center",
                 width: 45,
-                render: (
-                    index: number
-                ) => {
-                    return (
-                        <span>{props.addDayRecord.gender}</span>
-                    )
+                render: (index: number) => {
+                    return <span>{props.addDayRecord.gender}</span>
                 },
             },
             {
-                title: 'Примечание',
-                dataIndex: 'comment',
-                align: 'left',
+                title: "Примечание",
+                dataIndex: "comment",
+                align: "left",
                 width: 250,
-                render: (
-                    text: string,
-                    record: any,
-                    index: number
-                ) => {
+                render: (text: string, record: any, index: number) => {
                     return (
-                        <span style={{ width: '150px' }}>
+                        <span style={{ width: "150px" }}>
                             {/* {props.addDayRecord.data.comment} */}
                             {record.comment}
                         </span>
@@ -126,9 +116,9 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                 },
             },
             {
-                title: 'Сотрудник',
-                dataIndex: 'employeeGuid',
-                align: 'left',
+                title: "Сотрудник",
+                dataIndex: "employeeGuid",
+                align: "left",
                 width: 150,
                 render: (
                     employeeGuid: string,
@@ -138,7 +128,7 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                     return (
                         <Form.Item
                             noStyle
-                            name={['employee', record.key]}
+                            name={["employee", record.key]}
                             // rules={[{ required: true, message: '' }]}
                         >
                             <Select
@@ -147,15 +137,14 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                                 optionFilterProp="children"
                                 allowClear={true}
                                 onChange={(employeeGuid: string) => {
-                                    const employee =
-                                        props.listEmployees.find(
-                                            (
-                                                employee
-                                            ) =>
-                                                employee.employeeGuid ===
-                                                employeeGuid
-                                        )
-                                    const emp = employeeGuid ? employeeGuid : undefined
+                                    const employee = props.listEmployees.find(
+                                        (employee) =>
+                                            employee.employeeGuid ===
+                                            employeeGuid
+                                    )
+                                    const emp = employeeGuid
+                                        ? employeeGuid
+                                        : undefined
                                     props.changeTableEmployee(
                                         index,
                                         emp,
@@ -166,7 +155,7 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                                     )
                                 }}
                                 filterOption={(input, option) =>
-                                    (option?.label ?? '')
+                                    (option?.label ?? "")
                                         .toLowerCase()
                                         .includes(input.toLowerCase())
                                 }
@@ -196,7 +185,7 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
             maskClosable={false}
             getContainer={false}
             forceRender
-            title={'Планирование дня'}
+            title={"Планирование дня"}
             open={props.visible}
             onCancel={props.close}
             footer={null}
@@ -214,14 +203,14 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                 <Spin spinning={props.loading} delay={300}>
                     <Form.Item label="Период">
                         <Space.Compact>
-                            <Form.Item name={['period', 'date']} noStyle>
+                            <Form.Item name={["period", "date"]} noStyle>
                                 <DatePicker disabled format="DD.MM.YYYY" />
                             </Form.Item>
-                            <Form.Item name={['period', 'time']} noStyle>
+                            <Form.Item name={["period", "time"]} noStyle>
                                 {/* <Input style={{ width: '50%' }} placeholder="Input street" /> */}
                                 <TimePicker.RangePicker
                                     style={{ width: 150 }}
-                                    format={'HH:mm'}
+                                    format={"HH:mm"}
                                     disabled
                                 />
                             </Form.Item>
@@ -246,9 +235,9 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                             dataSource={props.tableEmployees}
                             bordered
                             pagination={false}
-                            size={'small'}
+                            size={"small"}
                             sticky={true}
-                            scroll={{ y: 300, x: 'max-content' }}
+                            scroll={{ y: 300, x: "max-content" }}
                         />
                     </Form.Item>
                     <Form.Item label="Заказано/Запланировано(ч)">
@@ -265,10 +254,10 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                         <Input readOnly />
                     </Form.Item>
 
-                    <Row justify={'end'}>
+                    <Row justify={"end"}>
                         <Button
                             className="red"
-                            key={'close'}
+                            key={"close"}
                             disabled={props.loading}
                             size="middle"
                             onClick={props.close}
@@ -281,10 +270,10 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
 
                         <Button
                             className="primary"
-                            key={'save'}
+                            key={"save"}
                             size="middle"
                             htmlType="submit"
-                            style={{ marginLeft: '3px' }}
+                            style={{ marginLeft: "3px" }}
                         >
                             <Space>
                                 <ButtonOkWhiteIcon />

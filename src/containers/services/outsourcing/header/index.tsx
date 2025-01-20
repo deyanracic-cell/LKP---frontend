@@ -1,17 +1,17 @@
 import {
     IPageHeaderOutsourcingContainerProps,
     UploadCustomRequestType,
-} from 'types'
-import { useSelector } from 'react-redux'
-import { IRootState } from 'redux/reducers/state'
-import { useAppDispatch } from 'redux/store'
-import { PageHeaderOutsourcingForm } from 'components/services/outsourcing/header'
-import { outsourcingActions } from 'redux/actions'
-import { openNotification } from 'modules/common'
-import { outsourcingApi } from 'api/outsourcing/api'
-import { fileToBase64 } from 'containers/main/excel'
-import { useCallback } from 'react'
-import { SERVER } from 'modules/api'
+} from "types"
+import { useSelector } from "react-redux"
+import { IRootState } from "redux/reducers/state"
+import { useAppDispatch } from "redux/store"
+import { PageHeaderOutsourcingForm } from "components/services/outsourcing/header"
+import { outsourcingActions } from "redux/actions"
+import { openNotification } from "modules/common"
+import { outsourcingApi } from "api/outsourcing/api"
+import { fileToBase64 } from "containers/main/excel"
+import { useCallback } from "react"
+import { SERVER } from "modules/api"
 
 export const PageHeaderOutsourcingContainer: React.FC<
     IPageHeaderOutsourcingContainerProps
@@ -36,14 +36,13 @@ export const PageHeaderOutsourcingContainer: React.FC<
         outsourcingApi.endpoints.postFileEmployees.useMutation()
 
     const [downloadTemplateEmployeesFetch] =
-    outsourcingApi.endpoints.downloadTemplateEmployees.useMutation();
-    
+        outsourcingApi.endpoints.downloadTemplateEmployees.useMutation()
+
     const downloadFileEmployees = async () => {
-      try {
-        await downloadTemplateEmployeesFetch({
-        }).unwrap();
-      } finally {
-      }
+        try {
+            await downloadTemplateEmployeesFetch({}).unwrap()
+        } finally {
+        }
     }
 
     const uploadFileEmployees = useCallback(
@@ -51,8 +50,8 @@ export const PageHeaderOutsourcingContainer: React.FC<
             const { file } = options
             await fileToBase64(file)
                 .then(async (fileBase64: string | unknown) => {
-                    if (typeof fileBase64 !== 'string') return
-                    const k = 'base64,'
+                    if (typeof fileBase64 !== "string") return
+                    const k = "base64,"
                     const i = fileBase64.indexOf(k)
 
                     dispatch(outsourcingActions.loading(true))
@@ -65,12 +64,12 @@ export const PageHeaderOutsourcingContainer: React.FC<
                                 stateCommon.availableStores.length
                                     ? stateCommon.checkStores
                                           .map((param) => param.id)
-                                          .join(',')
-                                    : 'None',
+                                          .join(",")
+                                    : "None",
                         }).unwrap()
                         openNotification(
-                            'success',
-                            'Готово',
+                            "success",
+                            "Готово",
                             `Файл загружен. Добавлено ${response.data.tableContent.length} сотрудников`
                         )
                     } finally {

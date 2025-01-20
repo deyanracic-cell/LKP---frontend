@@ -1,7 +1,7 @@
-import './styles.css'
+import "./styles.css"
 
 interface TitleModalProps {
-    text: string;
+    text: string
 }
 
 export const TitleModal: React.FC<TitleModalProps> = ({ text }) => {

@@ -1,20 +1,19 @@
+@import "/src/const/styles.css";
 
-@import '/src/const/styles.css';
-
-.ButtonIcon_btn{
+.ButtonIcon_btn {
     width: 40px;
     height: 40px;
     border-radius: 10px;
-    background: #E2E2E2;
+    background: #e2e2e2;
     box-shadow: 0px 0px 30px 0px rgba(0, 0, 0, 0.04);
     border: none;
     cursor: pointer;
-    transition: all .3s ease;
+    transition: all 0.3s ease;
     display: flex;
     justify-content: center;
     align-items: center;
 }
-.ButtonIcon_btn:hover{
+.ButtonIcon_btn:hover {
     background-color: var(--COLOR_HOVER_FIRST);
 }
 

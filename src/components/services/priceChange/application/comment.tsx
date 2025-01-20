@@ -1,9 +1,9 @@
-import React from 'react'
-import { Button, Form, Input } from 'antd'
-import { ICommentProps } from 'types'
-import './styles.css'
-import { ModalDraggable } from 'containers/main/draggableModal'
-import { CloseOutlined, CheckCircleOutlined } from '@ant-design/icons'
+import React from "react"
+import { Button, Form, Input } from "antd"
+import { ICommentProps } from "types"
+import "./styles.css"
+import { ModalDraggable } from "containers/main/draggableModal"
+import { CloseOutlined, CheckCircleOutlined } from "@ant-design/icons"
 const { TextArea } = Input
 
 export const CommentComponent: React.FC<ICommentProps> = (
@@ -28,7 +28,7 @@ export const CommentComponent: React.FC<ICommentProps> = (
                         key="cancel"
                         icon={<CloseOutlined rev={undefined} />}
                     >
-                        {' '}
+                        {" "}
                         Отмена
                     </Button>
 

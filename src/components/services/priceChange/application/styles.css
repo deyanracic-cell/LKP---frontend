@@ -5,18 +5,23 @@
     display: none;
 }
 
-#application-wares-table, #group-table{
+#application-wares-table,
+#group-table {
     margin-top: 15px;
     margin-bottom: 15px;
 }
-#application-wares-table td, #application-wares-table th, 
-#applications-table td, #waresgroups-table td,
-#group-table td, #group-table th,
-#group-copy-table td, #group-copy-table th{
+#application-wares-table td,
+#application-wares-table th,
+#applications-table td,
+#waresgroups-table td,
+#group-table td,
+#group-table th,
+#group-copy-table td,
+#group-copy-table th {
     padding-top: 2px;
     padding-bottom: 2px;
 }
-.application-price-change .ant-modal-body{
+.application-price-change .ant-modal-body {
     padding-top: 0;
 }
 

@@ -1,303 +1,289 @@
-import { ICommonResponse } from "api/types";
-import { IAvailableStores, IValue } from "types";
+import { ICommonResponse } from "api/types"
+import { IAvailableStores, IValue } from "types"
 
 export interface IApplicationsInfoResponse extends ICommonResponse {
-  data: {
-    // reportingDate: string
-    creating: string;
-    toBeAgreed: string;
-    toBeAgreedSupplier: string;
-    toBeAgreedManager: string;
-    overdue: string;
-  };
+    data: {
+        // reportingDate: string
+        creating: string
+        toBeAgreed: string
+        toBeAgreedSupplier: string
+        toBeAgreedManager: string
+        overdue: string
+    }
 }
 
 export interface IExcelScheduleRequest {
-  supplierCode: string;
-  dateFrom: string;
-  dateTo: string;
-  stores: string;
+    supplierCode: string
+    dateFrom: string
+    dateTo: string
+    stores: string
 }
 
 export interface IExcelConditionsRequest {
-  supplierCode: string;
-  login: string | null;
-  stores: string;
+    supplierCode: string
+    login: string | null
+    stores: string
 }
 
 export interface IScheduleCommonResponse {
-  data: any[];
+    data: any[]
 }
 
 export interface IScheduleCommonRequest {
-  supplierCode: string;
-  dateFrom: string;
-  dateTo: string;
-  stores: string;
+    supplierCode: string
+    dateFrom: string
+    dateTo: string
+    stores: string
 }
 
 export interface IScheduleDeliveryPropsData {
-  dateOrder: string;
-  timeOrder: string;
-  sending: IValue;
-  waresGroups: IValue[];
-  producers: IValue[];
-  tempMode: IValue[];
+    dateOrder: string
+    timeOrder: string
+    sending: IValue
+    waresGroups: IValue[]
+    producers: IValue[]
+    tempMode: IValue[]
 }
 export interface IScheduleDeliveryCommApi {
-  date: string;
-  scheduleData: IScheduleDeliveryPropsData[];
-  temporaryScheduleData: IScheduleDeliveryPropsData[];
+    date: string
+    scheduleData: IScheduleDeliveryPropsData[]
+    temporaryScheduleData: IScheduleDeliveryPropsData[]
 }
 export interface IScheduleDeliveryComm {
-  date: string;
-  // isTemporarySchedule: boolean
-  scheduleData: IScheduleDeliveryPropsData[];
-  temporaryScheduleData: IScheduleDeliveryPropsData[];
+    date: string
+    // isTemporarySchedule: boolean
+    scheduleData: IScheduleDeliveryPropsData[]
+    temporaryScheduleData: IScheduleDeliveryPropsData[]
 }
 
 export interface IScheduleTableContentApi extends IValue {
-  city: IValue;
-  format: IValue;
-  scheduleDelivery: IScheduleDeliveryCommApi[];
+    city: IValue
+    format: IValue
+    scheduleDelivery: IScheduleDeliveryCommApi[]
 }
 
 export interface IScheduleDeliveryDays {
-  day: string;
-  orderDays: number;
+    day: string
+    orderDays: number
 }
 export interface IScheduleTableConditionsContentApi {
-  storeList: IAvailableStores[];
-  waresGroups: IValue[];
-  producers: IValue[];
-  periodicity: { value: number; name: string };
-  weekendsOrder: string;
-  timeOrder: string;
-  sending: IValue;
-  tempMode: IValue[];
-  dateFrom: string;
-  dateTo: string;
-  isTemporarySchedule: boolean
-  deliveryDays: IScheduleDeliveryDays[];
+    storeList: IAvailableStores[]
+    waresGroups: IValue[]
+    producers: IValue[]
+    periodicity: { value: number; name: string }
+    weekendsOrder: string
+    timeOrder: string
+    sending: IValue
+    tempMode: IValue[]
+    dateFrom: string
+    dateTo: string
+    isTemporarySchedule: boolean
+    deliveryDays: IScheduleDeliveryDays[]
 }
 
 export interface IScheduleTableConditionsContent {
-  key: number;
-  arrStores: string[];
-  arrCities: string[];
-  arrFormats: string[];
-  arrRegions: string[];
-  waresGroups: IValue[];
-  valueWaresGroups: string[];
-  producers: IValue[];
-  valueProducers: string[];
-  periodicityString: string;
-  periodicity: { value: number; name: string };
-  weekendsOrder: string;
-  timeOrder: string;
-  sending: IValue;
-  sendingValue: string;
-  tempMode: IValue[];
-  arrObjCities: IValue[];
-  arrObjFormats: IValue[];
-  storeList: IAvailableStores[];
-  deliveryDays: IScheduleDeliveryDays[];
-  dateFromTo: string
-  dateFrom: string
-  dateTo: string
-  isTemporarySchedule: boolean
-  rowClass: string;
+    key: number
+    arrStores: string[]
+    arrCities: string[]
+    arrFormats: string[]
+    arrRegions: string[]
+    waresGroups: IValue[]
+    valueWaresGroups: string[]
+    producers: IValue[]
+    valueProducers: string[]
+    periodicityString: string
+    periodicity: { value: number; name: string }
+    weekendsOrder: string
+    timeOrder: string
+    sending: IValue
+    sendingValue: string
+    tempMode: IValue[]
+    arrObjCities: IValue[]
+    arrObjFormats: IValue[]
+    storeList: IAvailableStores[]
+    deliveryDays: IScheduleDeliveryDays[]
+    dateFromTo: string
+    dateFrom: string
+    dateTo: string
+    isTemporarySchedule: boolean
+    rowClass: string
 }
 
 export interface ITableScheduleConditionsFilters {
-  format: string[] | null;
-  region: string[] | null;
-  city: string[] | null;
-  store: string[] | null;
-  waresGroup: string[] | null;
-  producer: string[] | null;
-  sending: string[] | null;
+    format: string[] | null
+    region: string[] | null
+    city: string[] | null
+    store: string[] | null
+    waresGroup: string[] | null
+    producer: string[] | null
+    sending: string[] | null
 }
 
 export interface IScheduleConditionResponse {
-  data: IScheduleTableConditionsContent[];
-  filter: ITableScheduleConditionsFilters;
+    data: IScheduleTableConditionsContent[]
+    filter: ITableScheduleConditionsFilters
 }
 
 export interface IScheduleConditionRequest {
-  login: string | null;
-  supplierCode: string;
-  stores: string;
-  temporaryOrRegular: string
+    login: string | null
+    supplierCode: string
+    stores: string
+    temporaryOrRegular: string
 }
 export interface IScheduleApplicationDataAddApi {
-  storeList: string;
-  waresGroups: string;
-  producers: string;
-  tempMode: string;
-  periodicity: number;
-  weekendsOrder: string;
-  timeOrder: string;
-  sending: string;
-  comment: string;
-  dateFrom: string;
-  dateTo: string;
-  deliveryDays: IScheduleDeliveryDays[];
+    storeList: string
+    waresGroups: string
+    producers: string
+    tempMode: string
+    periodicity: number
+    weekendsOrder: string
+    timeOrder: string
+    sending: string
+    comment: string
+    dateFrom: string
+    dateTo: string
+    deliveryDays: IScheduleDeliveryDays[]
 }
 
 export interface IApplicationAddRequest {
-  oldData: IScheduleApplicationDataAddApi | null;
-  newData: IScheduleApplicationDataAddApi;
-  supplierCode: string;
-  sdApplicationId: string;
-  userUuid: string | null;
-  isTemporarySchedule: boolean
-  needSend: boolean
+    oldData: IScheduleApplicationDataAddApi | null
+    newData: IScheduleApplicationDataAddApi
+    supplierCode: string
+    sdApplicationId: string
+    userUuid: string | null
+    isTemporarySchedule: boolean
+    needSend: boolean
 }
 
 export interface IApplicationPreviewRequest extends IApplicationAddRequest {}
 
 export interface ISendApplicationRequest {
-  sdApplicationId: string;
-  userUuid: string | null;
+    sdApplicationId: string
+    userUuid: string | null
 }
 
 export interface IDataIdResponse extends ICommonResponse {
-  data: { id: string };
+    data: { id: string }
 }
 
 export interface ICancelScheduleRequest {
-  dateFrom: string;
-  originalDateFrom: string;
-  comment: string;
-  storeList: string;
-  waresGroups: string;
-  producers: string;
-  tempMode: string;
-  supplierCode: string;
-  userUuid: string | null;
-  isTemporarySchedule: boolean
+    dateFrom: string
+    originalDateFrom: string
+    comment: string
+    storeList: string
+    waresGroups: string
+    producers: string
+    tempMode: string
+    supplierCode: string
+    userUuid: string | null
+    isTemporarySchedule: boolean
 }
 
 export interface ISettingsResponse extends ICommonResponse {
-  data: { crashByRegion: boolean; crashByCity: boolean };
+    data: { crashByRegion: boolean; crashByCity: boolean }
 }
 
 export interface IEditSettingsRequest {
-  login: string | null;
-  crashByRegion: string;
-  crashByCity: string;
+    login: string | null
+    crashByRegion: string
+    crashByCity: string
 }
 
 export interface IApplicationInfoResponse {
-  key: number;
-  name: string;
-  stores: JSX.Element;
-  cities: JSX.Element;
-  formats: JSX.Element;
-  waresGroups: JSX.Element;
-  producers: JSX.Element;
-  periodicity: JSX.Element;
-  weekendsOrder: JSX.Element;
-  timeOrder: JSX.Element;
-  sending: JSX.Element;
-  tempMode: JSX.Element;
-  deliveryDays: JSX.Element;
+    key: number
+    name: string
+    stores: JSX.Element
+    cities: JSX.Element
+    formats: JSX.Element
+    waresGroups: JSX.Element
+    producers: JSX.Element
+    periodicity: JSX.Element
+    weekendsOrder: JSX.Element
+    timeOrder: JSX.Element
+    sending: JSX.Element
+    tempMode: JSX.Element
+    deliveryDays: JSX.Element
 }
 
 export interface IScheduleApplicationInfoApi {
-  oldData: IScheduleTableConditionsContentApi;
-  newData: IScheduleTableConditionsContentApi;
-  sdApplicationId: string;
-  isApplicationAddDelete: boolean;
+    oldData: IScheduleTableConditionsContentApi
+    newData: IScheduleTableConditionsContentApi
+    sdApplicationId: string
+    isApplicationAddDelete: boolean
 }
 export interface IApplicationEditDataResponse extends ICommonResponse {
-  data: IScheduleApplicationInfoApi;
+    data: IScheduleApplicationInfoApi
 }
 
 export interface ISetApprovalRequest {
-  sdApplicationId: string;
-  comment: string;
-  userUuid: string | null;
-  approval: boolean;
+    sdApplicationId: string
+    comment: string
+    userUuid: string | null
+    approval: boolean
 }
 
 export interface IApplicationsRequest {
-  supplierCode: string;
-  userUuid: string | null;
-  dateFrom: string;
-  dateTo: string;
-  stores: string;
-  status: string;
-  from: string;
+    supplierCode: string
+    userUuid: string | null
+    dateFrom: string
+    dateTo: string
+    stores: string
+    status: string
+    from: string
 }
 export interface IScheduleTableStatus {
-  value: string;
-  class: string;
-  editable: boolean;
+    value: string
+    class: string
+    editable: boolean
 }
 
 export interface IApplicationsResponse {
-  sdApplicationId: string;
-  key: string;
-  number: number;
-  date: string;
-  status: IScheduleTableStatus;
-  author: string;
-  comment: string;
-  statusClass: string;
-  needApprovalSupplier: boolean;
-  commentStatus: string;
-  authorIsSupplier: boolean;
-  isTemporarySchedule: boolean;
-  // orderDays: number
+    sdApplicationId: string
+    key: string
+    number: number
+    date: string
+    status: IScheduleTableStatus
+    author: string
+    comment: string
+    statusClass: string
+    needApprovalSupplier: boolean
+    commentStatus: string
+    authorIsSupplier: boolean
+    isTemporarySchedule: boolean
+    // orderDays: number
 }
 
 export interface IScheduleTableApplicationContentApi {
-  id: string;
-  number: number;
-  date: string;
-  status: { id: string; value: string; editable: boolean };
-  author: IValue;
-  comment: string;
-  needApprovalSupplier: boolean;
-  commentStatus: string;
-  authorIsSupplier: boolean;
-  isTemporarySchedule: boolean;
-  // orderDays: number
+    id: string
+    number: number
+    date: string
+    status: { id: string; value: string; editable: boolean }
+    author: IValue
+    comment: string
+    needApprovalSupplier: boolean
+    commentStatus: string
+    authorIsSupplier: boolean
+    isTemporarySchedule: boolean
+    // orderDays: number
 }
 
 export interface IApplicationDeleteRequest {
-  sdApplicationId: string;
-  userUuid: string | null;
-  queryApplications: IApplicationsRequest;
+    sdApplicationId: string
+    userUuid: string | null
+    queryApplications: IApplicationsRequest
 }
 
 export interface IApplicationRequest {
-  sdApplicationId: string;
-  queryApplications: IApplicationsRequest;
+    sdApplicationId: string
+    queryApplications: IApplicationsRequest
 }
 
 export interface IPossibleOptions {
-  waresGroupId: string;
-  producerId: string;
-  tempModeId: string;
+    waresGroupId: string
+    producerId: string
+    tempModeId: string
 }
 
 export interface IPossibleOptionsResponse extends ICommonResponse {
-  data: IPossibleOptions[];
-}
-
-export interface IScheduleTableConditionsContentApi {
-  storeList: IAvailableStores[];
-  waresGroups: IValue[];
-  producers: IValue[];
-  periodicity: { value: number; name: string };
-  weekendsOrder: string;
-  timeOrder: string;
-  sending: IValue;
-  tempMode: IValue[];
-  dateFrom: string;
-  dateTo: string;
-  deliveryDays: IScheduleDeliveryDays[];
+    data: IPossibleOptions[]
 }

@@ -1,4 +1,4 @@
-.ParametersTableSupplierForm__subtitle{
+.ParametersTableSupplierForm__subtitle {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
     font-size: 12px;
@@ -7,33 +7,41 @@
     line-height: 80%;
     margin: 0;
 }
-.ParamsUndersupplyReportForm__form{
+.ParamsUndersupplyReportForm__form {
     display: flex;
     flex-direction: column;
     row-gap: 15px;
 }
-.ParamsUndersupplyReportForm__form .ant-form-item{
+.ParamsUndersupplyReportForm__form .ant-form-item {
     margin: 0;
 }
-.ParamsUndersupplyReportForm .ParamsUndersupplyReportForm__form .ant-select-selector .ant-select-selection-placeholder{
+.ParamsUndersupplyReportForm
+    .ParamsUndersupplyReportForm__form
+    .ant-select-selector
+    .ant-select-selection-placeholder {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
     font-size: 12px;
     font-style: normal;
     font-weight: 400;
-    line-height: 80%; 
+    line-height: 80%;
     opacity: 0.4;
 }
-.ParamsUndersupplyReportForm .ParamsUndersupplyReportForm__form .ant-select-selection-overflow-item span{
+.ParamsUndersupplyReportForm
+    .ParamsUndersupplyReportForm__form
+    .ant-select-selection-overflow-item
+    span {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
     font-size: 12px;
     font-style: normal;
     font-weight: 400;
-    line-height: 80%; 
+    line-height: 80%;
     display: flex;
     align-items: center;
 }
-.ParamsUndersupplyReportForm .ParamsUndersupplyReportForm__form .ant-select-selector{
+.ParamsUndersupplyReportForm
+    .ParamsUndersupplyReportForm__form
+    .ant-select-selector {
     height: 40px;
 }

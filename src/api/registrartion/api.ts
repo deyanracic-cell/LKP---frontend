@@ -1,11 +1,14 @@
-import { apiSlice } from "api/apiSlice";
-import { IPartnerInfoByInnResponse, IRegisterPartnerRequest, IWaresGroupsRegistrationResponse } from "./types";
-import { IValueLabel } from "types";
-import { ICommonResponse, IRegisterPartnerResponse } from "api/types";
-import { getServiceData, getTreeData } from "./util";
-import { IWaresGroupsComm } from "api/common/types";
-import { getWaresGroupData } from "api/common/util";
-
+import { apiSlice } from "api/apiSlice"
+import {
+    IPartnerInfoByInnResponse,
+    IRegisterPartnerRequest,
+    IWaresGroupsRegistrationResponse,
+} from "./types"
+import { IValueLabel } from "types"
+import { ICommonResponse, IRegisterPartnerResponse } from "api/types"
+import { getServiceData, getTreeData } from "./util"
+import { IWaresGroupsComm } from "api/common/types"
+import { getWaresGroupData } from "api/common/util"
 
 export const registrationApi = apiSlice.injectEndpoints({
     endpoints: (builder) => ({
@@ -51,7 +54,7 @@ export const registrationApi = apiSlice.injectEndpoints({
             query: (params) => {
                 return {
                     url: `/registration/partner`,
-                    method: 'POST',
+                    method: "POST",
                     body: params,
                 }
             },

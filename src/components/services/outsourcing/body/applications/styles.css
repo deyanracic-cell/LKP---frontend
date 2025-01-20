@@ -1,4 +1,3 @@
-
 .outsourcing-td {
     width: 100%;
     color: #ffffff;
@@ -16,45 +15,45 @@
 .outsourcing-change-plan {
     background-color: var(--COLOR-APPLICATIONS-TABLE-MODIFIELD);
     color: black;
-
 }
 
-.outsourcing-table tbody .outsourcing-datetd{    
+.outsourcing-table tbody .outsourcing-datetd {
     padding: 0 !important;
 }
-.outsourcing-table tbody .outsourcing-tr td{    
+.outsourcing-table tbody .outsourcing-tr td {
     height: 24px;
     padding-top: 0 !important;
     padding-bottom: 0 !important;
 }
 
-.outsourcing-table th.outsourcing-datetd{    
+.outsourcing-table th.outsourcing-datetd {
     font-size: 12px !important;
 }
 
-.outsourcing-table thead th.head-dt, .outsourcing-table thead th.outsourcing-datetd{    
+.outsourcing-table thead th.head-dt,
+.outsourcing-table thead th.outsourcing-datetd {
     padding: 0 !important;
 }
 
-.outsourcing-datetd_top div{
+.outsourcing-datetd_top div {
     display: flex;
     height: 100%;
     justify-content: center;
     align-items: flex-start;
 }
 
-.outsourcing-table .min-width{    
+.outsourcing-table .min-width {
     position: relative;
     min-width: 130px;
 }
-.outsourcing-table .shop-table__position{
+.outsourcing-table .shop-table__position {
     /* position: absolute;
     top: 0;
     left: 0;
     right: 0;
     bottom: 0; */
 }
-.outsourcing-table .shop-table__text{
+.outsourcing-table .shop-table__text {
     padding: 0 8px;
 }
 .outsourcing-table .ant-table-empty table {
@@ -62,16 +61,16 @@
     /* width: max-content; */
 }
 
-.outsorsing-table__shop{
+.outsorsing-table__shop {
     width: 170px;
 }
 
-.outsorsing-table__direction{
+.outsorsing-table__direction {
     width: 300px;
 }
-.outsorsing-table__typeWork{
+.outsorsing-table__typeWork {
     width: 280px;
 }
-.outsorsing-table__gender{
+.outsorsing-table__gender {
     width: 105px;
 }

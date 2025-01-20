@@ -1,215 +1,215 @@
-import { ICommonResponse } from "api/types";
-import { IValue, IWaresLists } from "types";
+import { ICommonResponse } from "api/types"
+import { IValue, IWaresLists } from "types"
 
 export interface IExcelPriceChangeRequest {
-  supplierId: string;
-  waresGroup: string;
+    supplierId: string
+    waresGroup: string
 }
 
 export interface IApplicationsApi {
-  id: string;
-  name: string;
-  number: string;
-  date: string;
-  status: IValue;
-  focus: boolean;
-  error: boolean;
+    id: string
+    name: string
+    number: string
+    date: string
+    status: IValue
+    focus: boolean
+    error: boolean
 }
 
 export interface IApplicationsColumn {
-  key: string;
-  name: string;
-  number: string;
-  date: string;
-  applicationId: string;
-  focus: boolean;
-  error?: boolean;
+    key: string
+    name: string
+    number: string
+    date: string
+    applicationId: string
+    focus: boolean
+    error?: boolean
 }
 
 export interface IApplications extends IApplicationsColumn {
-  children: IApplicationsColumn[];
-  sortStatus: number | undefined;
+    children: IApplicationsColumn[]
+    sortStatus: number | undefined
 }
 export interface IApplicationsResponse {
-  tableContent: IApplications[];
-  dataApi: IApplicationsApi[];
+    tableContent: IApplications[]
+    dataApi: IApplicationsApi[]
 }
 export interface IApplicationsRequest {
-  supplierId: string;
-  applicationId?: string;
+    supplierId: string
+    applicationId?: string
 }
 
 export interface IWaresGroupsRequest {
-  supplierId: string;
-  showDisabled: boolean;
+    supplierId: string
+    showDisabled: boolean
 }
 
 export interface IWaresGroupsApi {
-  id: string;
-  name: string;
-  date: string;
-  active: boolean;
+    id: string
+    name: string
+    date: string
+    active: boolean
 }
 
 export interface IWaresGroupsResponse {
-  key: string;
-  id: string;
-  name: string;
-  date: string;
-  active: boolean;
+    key: string
+    id: string
+    name: string
+    date: string
+    active: boolean
 }
 export interface IApplicationsDeleteRequest {
-  applicationId: string;
-  fileId: string;
+    applicationId: string
+    fileId: string
 }
 export interface IApplicationsPostRequest {
-  applicationId: string;
-  name: string;
-  extension: string;
-  data: string;
-  userUuid: string | null;
+    applicationId: string
+    name: string
+    extension: string
+    data: string
+    userUuid: string | null
 }
 export interface IDirectionsResponse {
-  label: string;
-  value: string;
+    label: string
+    value: string
 }
 export interface IApplicationRequest {
-  applicationId: string;
-  activity: boolean;
-  searchedWares: string;
+    applicationId: string
+    activity: boolean
+    searchedWares: string
 }
 
 export interface IPriceWaresApi {
-  lastPrice: number;
-  lastDate: string;
-  newPrice: number;
-  yearPrice: number;
-  comment: string | null;
+    lastPrice: number
+    lastDate: string
+    newPrice: number
+    yearPrice: number
+    comment: string | null
 }
 
 export interface IApprovalApi {
-  position: string;
-  comment: string;
-  approval: boolean;
+    position: string
+    comment: string
+    approval: boolean
 }
 
 export interface IRegionPriceWaresApi extends IPriceWaresApi {
-  id: string;
-  value: string;
-  approval?: IApprovalApi[];
+    id: string
+    value: string
+    approval?: IApprovalApi[]
 }
 export interface IWaresListsApi {
-  id: string;
-  activity: boolean;
-  changed?: boolean;
-  name: string;
-  code: string;
-  warning: boolean;
-  warningDescription: string;
-  // priceGroup: IValue;
-  producer: string;
-  regionsPrice: IRegionPriceWaresApi[];
+    id: string
+    activity: boolean
+    changed?: boolean
+    name: string
+    code: string
+    warning: boolean
+    warningDescription: string
+    // priceGroup: IValue;
+    producer: string
+    regionsPrice: IRegionPriceWaresApi[]
 }
 
 export interface IApplicationApi {
-  id: string;
-  number: string;
-  comment: string;
-  dateFrom: string;
-  status: IValue;
-  direction: IValue;
-  waresList: IWaresListsApi[];
-  priceList: IValue;
-  base: IValue;
+    id: string
+    number: string
+    comment: string
+    dateFrom: string
+    status: IValue
+    direction: IValue
+    waresList: IWaresListsApi[]
+    priceList: IValue
+    base: IValue
 }
 
 export interface IApplicationResponse extends ICommonResponse {
-  data: IApplicationApi;
+    data: IApplicationApi
 }
 export interface IWaresListRequest {
-  supplierId: string;
-  waresGroup: string | undefined;
-  activity: boolean;
-  searchedWares: string;
+    supplierId: string
+    waresGroup: string | undefined
+    activity: boolean
+    searchedWares: string
 }
 
 export interface IWaresListResponse {
-  tableContent: IWaresLists[];
-  regions: IValue[];
-  changedWaresId: string[];
-  changedWaresPrice: { id: string; regId: string; price: number }[];
-  approvalPositions: string[];
+    tableContent: IWaresLists[]
+    regions: IValue[]
+    changedWaresId: string[]
+    changedWaresPrice: { id: string; regId: string; price: number }[]
+    approvalPositions: string[]
 }
 
 export interface IRegionsPriceApi {
-  newPrice: number;
-  comment: string;
-  id: string;
-  lastPrice: number;
-  lastDate: string;
-  yearPrice: number;
+    newPrice: number
+    comment: string
+    id: string
+    lastPrice: number
+    lastDate: string
+    yearPrice: number
 }
 
 export interface IChangeWaresPriceApi {
-  id: string;
-  regions: IRegionsPriceApi[];
+    id: string
+    regions: IRegionsPriceApi[]
 }
 
 export interface IPostApplicationRequest {
-  direction: string;
-  priceGroup: string | undefined;
-  dateFrom: string;
-  changeWares: IChangeWaresPriceApi[];
-  supplierCode: string;
-  status: string;
-  comment: string;
-  // applicationId: string;
+    direction: string
+    priceGroup: string | undefined
+    dateFrom: string
+    changeWares: IChangeWaresPriceApi[]
+    supplierCode: string
+    status: string
+    comment: string
+    // applicationId: string;
 }
 
 export interface IPutApplicationRequest {
-  applicationId: string;
-  oldStatus: string;
-  body: IPostApplicationRequest;
+    applicationId: string
+    oldStatus: string
+    body: IPostApplicationRequest
 }
 
 export interface IReApproveApplicationRequest {
-  priceChangeAppId: string;
-  userUuid: string | null;
-  supplierId: string;
+    priceChangeAppId: string
+    userUuid: string | null
+    supplierId: string
 }
 export interface ICancelFormationApplicationRequest
-  extends IReApproveApplicationRequest {}
+    extends IReApproveApplicationRequest {}
 export interface ISendToApproveApplicationRequest
-  extends IReApproveApplicationRequest {
-  data: IPostApplicationRequest;
-  oldStatus: string;
+    extends IReApproveApplicationRequest {
+    data: IPostApplicationRequest
+    oldStatus: string
 }
 export interface IWaresPriceHistoryRequest {
-  supplierId: string;
-  wares: string;
-  waresGroup: string;
+    supplierId: string
+    wares: string
+    waresGroup: string
 }
 
 export interface IHistoryWaresResponse {
-  id: string;
-  period: string;
-  waresgroupName: string;
-  wares: string;
-  region: string;
-  percent: number;
-  price: number;
+    id: string
+    period: string
+    waresgroupName: string
+    wares: string
+    region: string
+    percent: number
+    price: number
 }
 
 export interface IExcelUploadRequest {
-  supplierId: string;
-  waresGroup: string;
-  applicationId: string;
-  data: string;
+    supplierId: string
+    waresGroup: string
+    applicationId: string
+    data: string
 }
 
 export interface IWaresRulesResponse extends ICommonResponse {
-  data: {
-    inflation: number;
-    day: number;
-  };
+    data: {
+        inflation: number
+        day: number
+    }
 }

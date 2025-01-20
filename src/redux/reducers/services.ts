@@ -1,5 +1,5 @@
-import { IServices } from 'types'
-import { ServicesActionsType, SERVICES_ACTIONS } from 'redux/actions'
+import { IServices } from "types"
+import { ServicesActionsType, SERVICES_ACTIONS } from "redux/actions"
 
 const initialState: IServices = {
     penaltyRegistryVisible: false,

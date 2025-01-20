@@ -1,11 +1,11 @@
-import { IOutsourcingApplicationRowAddComponentProps } from 'types'
-import './styles.css'
-import { OutsourcingApplicationRowAddTableComponent } from './rowTable'
-import { OutsourcingApplicationRowAddFormComponent } from './rowForm'
-import { Button, Modal, Space } from 'antd'
-import { ReactComponent as ButtonCancelWhiteIcon } from 'icons/button_cancel_white.svg'
-import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button_ok_white.svg'
-import { OutsourcingApplicationLegendComponent } from '../../legend/legend'
+import { IOutsourcingApplicationRowAddComponentProps } from "types"
+import "./styles.css"
+import { OutsourcingApplicationRowAddTableComponent } from "./rowTable"
+import { OutsourcingApplicationRowAddFormComponent } from "./rowForm"
+import { Button, Modal, Space } from "antd"
+import { ReactComponent as ButtonCancelWhiteIcon } from "icons/button_cancel_white.svg"
+import { ReactComponent as ButtonOkWhiteIcon } from "icons/button_ok_white.svg"
+import { OutsourcingApplicationLegendComponent } from "../../legend/legend"
 
 export const OutsourcingApplicationRowAddComponent: React.FC<
     IOutsourcingApplicationRowAddComponentProps
@@ -29,7 +29,7 @@ export const OutsourcingApplicationRowAddComponent: React.FC<
                 <Space direction="horizontal" size={2}>
                     <Button
                         className="red"
-                        key={'close'}
+                        key={"close"}
                         onClick={() => {
                             props.resetTableData()
                             props.close()
@@ -45,7 +45,7 @@ export const OutsourcingApplicationRowAddComponent: React.FC<
                         disabled={
                             props.loading || props.isDisabledBtnSendEmployees
                         }
-                        key={'save'}
+                        key={"save"}
                         onClick={() => {
                             props.applyParameters()
                             props.resetTableData()

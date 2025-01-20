@@ -1,6 +1,6 @@
-import { ICommonResponse } from 'api/types'
-import { Dayjs } from 'dayjs'
-import { IValue } from 'types'
+import { ICommonResponse } from "api/types"
+import { Dayjs } from "dayjs"
+import { IValue } from "types"
 
 export interface IOutsourcingInfoResponse extends ICommonResponse {
     data: {
@@ -14,7 +14,7 @@ export interface IOutsourcingWorkTypesResponse extends ICommonResponse {
             id: string
             guid: string
             value: string
-        }
+        },
     ]
 }
 export interface IOutsourcingApplicationsTableRow {
@@ -191,7 +191,8 @@ export interface IOutsourcingEmployeesRequest {
     employeeGuid?: string
 }
 
-export interface IOutsourcingEmployeeAddRequest extends IOutsourcingEmployeesRequest {
+export interface IOutsourcingEmployeeAddRequest
+    extends IOutsourcingEmployeesRequest {
     inn: string
     name: string
     firstname: string

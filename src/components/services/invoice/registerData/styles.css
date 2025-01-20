@@ -1,5 +1,5 @@
-.title-register{
-    background-color: #25A4FF !important;
+.title-register {
+    background-color: #25a4ff !important;
     color: white !important;
 }
 
@@ -10,10 +10,11 @@
     padding-left: 5px;
 }
 
-#register-data tr.error, #register-data tr.error td.ant-table-cell-row-hover{
-    background-color: #FFC7C7 !important;
+#register-data tr.error,
+#register-data tr.error td.ant-table-cell-row-hover {
+    background-color: #ffc7c7 !important;
 }
 #register-data .close-button:hover {
     color: white !important;
     border-color: white !important;
-  }
+}

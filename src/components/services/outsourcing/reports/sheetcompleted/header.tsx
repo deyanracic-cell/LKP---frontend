@@ -7,12 +7,12 @@ import {
     Row,
     Select,
     Space,
-} from 'antd'
-import { IOutsourcingSheetCompletedReportProps } from 'types'
-import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button_ok_white.svg'
-import { inputContainOption } from 'modules/antd/utils'
-import locale from 'antd/es/date-picker/locale/ru_RU'
-import { PageHeader } from '@ant-design/pro-layout'
+} from "antd"
+import { IOutsourcingSheetCompletedReportProps } from "types"
+import { ReactComponent as ButtonOkWhiteIcon } from "icons/button_ok_white.svg"
+import { inputContainOption } from "modules/antd/utils"
+import locale from "antd/es/date-picker/locale/ru_RU"
+import { PageHeader } from "@ant-design/pro-layout"
 
 const { Option } = Select
 
@@ -31,7 +31,7 @@ export const OutsourcingSheetCompletedReportHeader: React.FC<
                             <Button
                                 className="green"
                                 disabled={props.loading}
-                                key={'generateReport'}
+                                key={"generateReport"}
                                 onClick={() => props.generateReport()}
                             >
                                 <Space>
@@ -43,7 +43,7 @@ export const OutsourcingSheetCompletedReportHeader: React.FC<
                     </Space>,
                 ]}
             />
-            <Row style={{ width: '100%', marginTop: '10px' }}>
+            <Row style={{ width: "100%", marginTop: "10px" }}>
                 <Col>
                     <Form.Item name="period" label="Период">
                         <DatePicker.RangePicker
@@ -57,7 +57,7 @@ export const OutsourcingSheetCompletedReportHeader: React.FC<
                         />
                     </Form.Item>
                 </Col>
-                <Col style={{ marginLeft: '10px' }}>
+                <Col style={{ marginLeft: "10px" }}>
                     <Form.Item
                         name="separate"
                         label="Разделять по подразделениям"
@@ -72,7 +72,7 @@ export const OutsourcingSheetCompletedReportHeader: React.FC<
                 </Col>
             </Row>
 
-            <Row style={{ width: '100%', marginTop: '-10px' }}>
+            <Row style={{ width: "100%", marginTop: "-10px" }}>
                 <Col span={12}>
                     <Form.Item
                         name="workTypes"
@@ -93,13 +93,13 @@ export const OutsourcingSheetCompletedReportHeader: React.FC<
                                 <Option key={param.guid} value={param.guid}>
                                     {param.guid
                                         ? param.name
-                                        : 'Типы работ отстутствуют'}
+                                        : "Типы работ отстутствуют"}
                                 </Option>
                             ))}
                         </Select>
                     </Form.Item>
                 </Col>
-                <Col span={11} style={{ marginLeft: '10px' }}>
+                <Col span={11} style={{ marginLeft: "10px" }}>
                     <Form.Item name="checkStores" label="Магазины">
                         <Select
                             mode="multiple"
@@ -111,7 +111,7 @@ export const OutsourcingSheetCompletedReportHeader: React.FC<
                                 inputContainOption(input, option)
                             }
                             onChange={(value: string | string[]) => {
-                                if (value.includes('all')) {
+                                if (value.includes("all")) {
                                     const fr =
                                         props.stateCommon.filterStores.map(
                                             (param) => param.id

@@ -1,5 +1,5 @@
-@import '../../const/styles.css';
-.LoginContainer__dropdown{
+@import "../../const/styles.css";
+.LoginContainer__dropdown {
     max-width: 228px;
     width: 100%;
     display: flex;
@@ -7,15 +7,15 @@
     row-gap: 6px;
 }
 
-.LoginContainer__dropdown-divider{
+.LoginContainer__dropdown-divider {
     display: flex;
     justify-content: space-between;
     column-gap: 10px;
     padding-bottom: 0;
     align-items: center;
 }
-.LoginContainer__divider-text{
-    color: var(--black, #0A0A0A);
+.LoginContainer__divider-text {
+    color: var(--black, #0a0a0a);
     font-family: var(--BASE_FONT);
     font-size: 12px;
     font-style: normal;
@@ -23,7 +23,7 @@
     line-height: 120%; /* 14.4px */
     margin: 0;
 }
-.LoginContainer__divider-btn{
+.LoginContainer__divider-btn {
     color: var(--COLOR-ACTIVE_ITEMS);
     font-family: var(--BASE_FONT);
     font-size: 12px;
@@ -37,12 +37,12 @@
     padding: 0;
     height: 100%;
 }
-.LoginContainer__new-header{
+.LoginContainer__new-header {
     display: flex;
     column-gap: 10px;
     justify-content: space-between;
 }
-.LoginContainer__new-title{
+.LoginContainer__new-title {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
     font-size: 12px;
@@ -51,7 +51,7 @@
     line-height: 120%; /* 14.4px */
     margin: 0;
 }
-.LoginContainer__new-time{
+.LoginContainer__new-time {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
     font-size: 12px;
@@ -59,7 +59,7 @@
     font-weight: 400;
     line-height: 120%; /* 14.4px */
 }
-.LoginContainer__new-description{
+.LoginContainer__new-description {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
     font-size: 12px;
@@ -68,17 +68,17 @@
     line-height: 120%; /* 14.4px */
     margin: 0;
 }
-.LoginContainer__news .ant-list-items{
+.LoginContainer__news .ant-list-items {
     display: flex;
     flex-direction: column;
     column-gap: 6px;
     row-gap: 6px;
 }
-.LoginContainer__dropdown .LoginContainer__news .LoginContainer__new{
+.LoginContainer__dropdown .LoginContainer__news .LoginContainer__new {
     cursor: pointer;
     padding: 6px 14px 6px 6px;
     border-radius: 10px;
-    border: 1px solid #E2E2E2;
-    background: var(--white, #FFF);
+    border: 1px solid #e2e2e2;
+    background: var(--white, #fff);
     box-shadow: 0px 0px 30px 0px rgba(0, 0, 0, 0.04);
 }

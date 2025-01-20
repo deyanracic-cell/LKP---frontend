@@ -1,23 +1,20 @@
-import {
-    IUndersupply,
-    StatusType,
-    DateTypeUndersupply,
-} from 'types'
+import { IUndersupply, StatusType, DateTypeUndersupply } from "types"
 
-import { UndersupplyActionsType, UNDERSUPPLY_ACTIONS } from 'redux/actions'
+import { UndersupplyActionsType, UNDERSUPPLY_ACTIONS } from "redux/actions"
 
 const initialState: IUndersupply = {
     status: {
         id: "undersupply",
-        value: "Недопоставка"} as StatusType,
+        value: "Недопоставка",
+    } as StatusType,
     period: {
         startDate: {
             dayjs: undefined,
-            dateString: '01.01.0001',
+            dateString: "01.01.0001",
         } as DateTypeUndersupply,
         endDate: {
             dayjs: undefined,
-            dateString: '01.01.0001',
+            dateString: "01.01.0001",
         } as DateTypeUndersupply,
     },
     loading: false,

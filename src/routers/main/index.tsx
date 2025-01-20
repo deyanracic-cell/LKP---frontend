@@ -1,9 +1,9 @@
-import React from 'react'
-import { shallowEqual, useSelector } from 'react-redux'
-import { IRootState } from 'redux/reducers/state'
-import { IRouter, IRouterProps } from 'types/route'
-import { unauthorizedZone, authorizedZone } from 'routers/main/routers'
-import { Router } from 'routers/router'
+import React from "react"
+import { shallowEqual, useSelector } from "react-redux"
+import { IRootState } from "redux/reducers/state"
+import { IRouter, IRouterProps } from "types/route"
+import { unauthorizedZone, authorizedZone } from "routers/main/routers"
+import { Router } from "routers/router"
 
 const selectAppState = (state: IRootState): IRouter => ({
     accessToken: state.auth.accessToken,

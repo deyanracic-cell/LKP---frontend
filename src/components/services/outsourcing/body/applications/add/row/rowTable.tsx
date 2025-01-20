@@ -1,4 +1,4 @@
-import { Table } from 'antd'
+import { Table } from "antd"
 
 interface OutsourcingApplicationRowAddTableProps {
     columns: any[]
@@ -10,7 +10,7 @@ export const OutsourcingApplicationRowAddTableComponent: React.FC<
 > = (props) => {
     return (
         <Table
-            style={{ marginTop: '10px' }}
+            style={{ marginTop: "10px" }}
             // rowKey={(record) => `${record.id}-${record.date}`}
             rowKey={1}
             className="outsourcing-table"
@@ -20,8 +20,8 @@ export const OutsourcingApplicationRowAddTableComponent: React.FC<
             dataSource={props.newTableRows}
             bordered
             pagination={false}
-            size={'small'}
-            scroll={{ x: 'max-content' }}
+            size={"small"}
+            scroll={{ x: "max-content" }}
             // rowClassName={(record, index) =>
             //     'outsourcing-tr ' +
             //     (index % 2 === 0

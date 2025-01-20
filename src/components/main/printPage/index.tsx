@@ -1,4 +1,3 @@
-
 const css = `
     body {
         background: rgb(204,204,204);
@@ -85,11 +84,9 @@ const PrintPage = (title: string, body: JSX.Element) => (
             <style>{css}</style>
         </head>
         <body>
-            <div data-size="A4" >
-                {body}
-            </div>
+            <div data-size="A4">{body}</div>
         </body>
     </html>
-  )
+)
 
 export default PrintPage

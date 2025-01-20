@@ -1,31 +1,33 @@
-@import '/src/const/styles.css';
+@import "/src/const/styles.css";
 
-.ParametersTableSupplierForm{
+.ParametersTableSupplierForm {
     width: 100%;
 }
-.ParametersTableSupplierForm .ant-modal-content{
+.ParametersTableSupplierForm .ant-modal-content {
     padding: var(--MODAL_PADDING);
 }
-.ParametersTableSupplierForm .ParametersTableSupplierForm__range-picker{
+.ParametersTableSupplierForm .ParametersTableSupplierForm__range-picker {
     width: 100%;
     height: 40px;
 }
-.ParametersTableSupplierForm__form{
+.ParametersTableSupplierForm__form {
     display: flex;
     flex-direction: column;
     row-gap: 15px;
 }
-.ParametersTableSupplierForm__form-item{
+.ParametersTableSupplierForm__form-item {
     margin-bottom: 0;
 }
-.ParametersTableSupplierForm .ParametersTableSupplierForm__select.ant-select{
+.ParametersTableSupplierForm .ParametersTableSupplierForm__select.ant-select {
     height: 40px;
 }
-.ParametersTableSupplierForm .ParametersTableSupplierForm__select.ant-select .ant-select-selector{
+.ParametersTableSupplierForm
+    .ParametersTableSupplierForm__select.ant-select
+    .ant-select-selector {
     border-radius: 0;
     padding: 6px;
 }
-.ParametersTableSupplierForm__subtitle{
+.ParametersTableSupplierForm__subtitle {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
     font-size: 12px;
@@ -34,7 +36,7 @@
     line-height: 80%;
     margin: 0;
 }
-.ParametersTableSupplierForm__select .ant-select-selection-item{
+.ParametersTableSupplierForm__select .ant-select-selection-item {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
     font-size: 12px;
@@ -42,14 +44,14 @@
     font-weight: 400;
     line-height: 80%;
 }
-.ParametersTableSupplierForm__range-picker input::placeholder{
+.ParametersTableSupplierForm__range-picker input::placeholder {
     font-family: var(--BASE_FONT);
     font-size: 12px;
     font-style: normal;
     font-weight: 400;
     line-height: 80%;
 }
-.ParametersTableSupplierForm__range-picker input[value]{
+.ParametersTableSupplierForm__range-picker input[value] {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
     font-size: 12px;
@@ -57,6 +59,6 @@
     font-weight: 400;
     line-height: 80%;
 }
-.ParametersTableSupplierForm .ant-modal-footer{
+.ParametersTableSupplierForm .ant-modal-footer {
     margin-top: 20px;
 }

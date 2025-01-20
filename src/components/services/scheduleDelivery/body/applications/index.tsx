@@ -1,5 +1,5 @@
-import '../styles.css'
-import './styles.css'
+import "../styles.css"
+import "./styles.css"
 import {
     Button,
     DatePicker,
@@ -9,28 +9,28 @@ import {
     Table,
     Tag,
     Tooltip,
-} from 'antd'
-import { DateFormat, ITableScheduleAppProps } from 'types'
-import locale from 'antd/es/date-picker/locale/ru_RU'
+} from "antd"
+import { DateFormat, ITableScheduleAppProps } from "types"
+import locale from "antd/es/date-picker/locale/ru_RU"
 import {
     LoadingOutlined,
     EditOutlined,
     SendOutlined,
     DeleteOutlined,
-} from '@ant-design/icons'
+} from "@ant-design/icons"
 import {
     COLOR_GREEN_BUTTON,
     COLOR_PRIMARY_BUTTON,
     COLOR_RED_BUTTON,
-} from 'const/constants'
-import { getColumnSearchProps } from 'modules/utils'
-import { SelectAuthor } from './selectAuthor'
-import { SelectStatuses } from './selectStatuses'
+} from "const/constants"
+import { getColumnSearchProps } from "modules/utils"
+import { SelectAuthor } from "./selectAuthor"
+import { SelectStatuses } from "./selectStatuses"
 import {
     IApplicationsResponse,
     IScheduleTableStatus,
-} from 'api/scheduleDelivery/types'
-import { Fragment } from 'react'
+} from "api/scheduleDelivery/types"
+import { Fragment } from "react"
 
 export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (
     props
@@ -42,9 +42,9 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (
     function getColumns() {
         const commonColumns = [
             {
-                title: 'Наименование',
-                dataIndex: 'number',
-                align: 'left',
+                title: "Наименование",
+                dataIndex: "number",
+                align: "left",
                 sorter: (a: { number: number }, b: { number: number }) =>
                     a.number - b.number,
                 render: (number: number, record: IApplicationsResponse) => {
@@ -71,7 +71,7 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (
                         </Button>
                     )
                 },
-                ...getColumnSearchProps('number', 'Заявок'),
+                ...getColumnSearchProps("number", "Заявок"),
             },
             {
                 title: (
@@ -80,7 +80,7 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (
                             className="range-picker"
                             format={DateFormat.toStringDDDot}
                             size="small"
-                            style={{ width: '89%' }}
+                            style={{ width: "89%" }}
                             locale={locale}
                             allowClear={false}
                             onChange={props.datePickerOnChangeHandler}
@@ -90,7 +90,7 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (
                             ]}
                             suffixIcon={
                                 <Spin
-                                    style={{ marginLeft: '4px' }}
+                                    style={{ marginLeft: "4px" }}
                                     indicator={antIcon}
                                     spinning={props.spinDate}
                                 />
@@ -98,8 +98,8 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (
                         />
                     </>
                 ),
-                dataIndex: 'date',
-                align: 'left',
+                dataIndex: "date",
+                align: "left",
             },
             {
                 title: (
@@ -109,8 +109,8 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (
                         spin={props.spinStatus}
                     />
                 ),
-                dataIndex: 'status',
-                align: 'left',
+                dataIndex: "status",
+                align: "left",
                 render: (
                     status: IScheduleTableStatus,
                     record: IApplicationsResponse
@@ -134,40 +134,40 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (
                         user={props.user}
                     />
                 ),
-                dataIndex: 'author',
-                align: 'left',
+                dataIndex: "author",
+                align: "left",
             },
             {
-                title: 'Комментарий к заявке',
-                dataIndex: 'comment',
-                align: 'left',
+                title: "Комментарий к заявке",
+                dataIndex: "comment",
+                align: "left",
                 sorter: (a: IApplicationsResponse, b: IApplicationsResponse) =>
                     a.comment.localeCompare(b.comment),
-                ...getColumnSearchProps('comment', 'по комментарию'),
+                ...getColumnSearchProps("comment", "по комментарию"),
             },
             {
-                title: 'Комментарий при согласовании',
-                dataIndex: 'commentStatus',
-                align: 'left',
+                title: "Комментарий при согласовании",
+                dataIndex: "commentStatus",
+                align: "left",
                 sorter: (a: IApplicationsResponse, b: IApplicationsResponse) =>
                     a.commentStatus.localeCompare(b.commentStatus),
                 ...getColumnSearchProps(
-                    'commentStatus',
-                    'по причинам отклонения'
+                    "commentStatus",
+                    "по причинам отклонения"
                 ),
             },
             {
-                title: '',
-                dataIndex: 'status',
-                align: 'left',
-                fixed: 'right',
+                title: "",
+                dataIndex: "status",
+                align: "left",
+                fixed: "right",
                 width: 150,
                 render: (
                     status: IScheduleTableStatus,
                     record: IApplicationsResponse
                 ) => {
                     return (
-                        <Fragment key={'action' + record.key}>
+                        <Fragment key={"action" + record.key}>
                             {status.editable && record.authorIsSupplier ? (
                                 <Space size={2} direction="horizontal">
                                     <Tooltip title="Редактировать заявку">
@@ -179,7 +179,7 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (
                                             style={{
                                                 backgroundColor:
                                                     COLOR_GREEN_BUTTON,
-                                                color: 'white',
+                                                color: "white",
                                             }}
                                             // ghost={true}
                                             shape="circle"
@@ -213,7 +213,7 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (
                                                 style={{
                                                     backgroundColor:
                                                         COLOR_PRIMARY_BUTTON,
-                                                    color: 'white',
+                                                    color: "white",
                                                 }}
                                                 // ghost={true}
                                                 shape="circle"
@@ -241,7 +241,7 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (
                                                 style={{
                                                     backgroundColor:
                                                         COLOR_RED_BUTTON,
-                                                    color: 'white',
+                                                    color: "white",
                                                 }}
                                                 // ghost={true}
                                                 shape="circle"
@@ -250,7 +250,7 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (
                                     </Tooltip>
                                 </Space>
                             ) : (
-                                ''
+                                ""
                             )}
                         </Fragment>
                     )
@@ -274,15 +274,15 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (
             bordered
             size="small"
             pagination={{
-                position: ['bottomRight'],
+                position: ["bottomRight"],
                 responsive: true,
                 hideOnSinglePage: true,
                 onShowSizeChange: (current, size) => props.setPageSize(size),
                 pageSize: props.pageSize,
-                size: 'small',
+                size: "small",
             }}
             rowClassName={(record, index) =>
-                record.isTemporarySchedule ? ' temporarySchedule' : ''
+                record.isTemporarySchedule ? " temporarySchedule" : ""
             }
         />
     )
