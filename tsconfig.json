@@ -15,10 +15,11 @@
         "isolatedModules": true,
         "noEmit": true,
         "jsx": "react-jsx",
-        "baseUrl": "src",
+        // "baseUrl": "src",
+        "baseUrl": "./src",
         "paths": {
-            "types": ["/src/types/index"]
+            "types": ["types/index"]
         }
     },
-    "include": ["src"]
+    "include": ["./src"]
 }

@@ -24,8 +24,14 @@
         ]
     },
     "settings": {
+        // настройки импорта
         "import/resolver": {
-            "typescript": {}
-        } // настройки импорта
+            "typescript": {
+                "project": "./tsconfig.json"
+            }
+        },
+        "node": {
+            "path": ["src"]
+        }
     }
 }
