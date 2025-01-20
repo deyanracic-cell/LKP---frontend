@@ -1,6 +1,7 @@
 import { Dropdown } from "antd"
 import { PageHeader } from "@ant-design/pro-layout"
-import "./style.css"
+import React, { useMemo } from "react"
+import type { MenuProps } from "antd"
 import { IPageHeaderScheduleDeliveryForm } from "types"
 import { ReactComponent as FilterIcon } from "icons/btn-filter-icon.svg"
 import { ReactComponent as ExcelIcon } from "icons/btn-excel-icon.svg"
@@ -8,13 +9,14 @@ import { ReactComponent as RefreshIcon } from "icons/btn-refresh-icon.svg"
 import { ReactComponent as ManualIcon } from "icons/btn-instruction-icon.svg"
 import { ReactComponent as SettingIcon } from "icons/btn-setting-icon.svg"
 import { ReactComponent as PlusIcon } from "icons/plus-icon.svg"
-import type { MenuProps } from "antd"
+import { ReactComponent as MinusIcon } from "icons/minus-icon.svg"
+
 import { TitlePage } from "components/ui/titlePage/titlePage"
 import { ButtonIcon } from "components/ui/buttonIcon/buttonIcon"
 import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
-import React, { useMemo } from "react"
 import { BaseButton } from "components/ui/BaseButton/BaseButton"
 import { TAB_KEYS } from "const/constants"
+import "./style.css"
 
 export const PageHeaderScheduleDeliveryForm: React.FC<
     IPageHeaderScheduleDeliveryForm
@@ -36,12 +38,14 @@ export const PageHeaderScheduleDeliveryForm: React.FC<
         {
             label: "Заявка на новый график поставки",
             key: "add",
-            // icon: <PlusOutlined rev={undefined} />,
+            icon: (
+                <PlusIcon className="PageHeaderScheduleDeliveryForm__plusIcon" />
+            ),
         },
         {
             label: "Заявка на отключение графиков поставки",
             key: "del",
-            // icon: <MinusOutlined rev={undefined} />,
+            icon: <MinusIcon />,
         },
     ]
 

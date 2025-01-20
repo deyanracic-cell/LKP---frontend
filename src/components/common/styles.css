@@ -207,12 +207,14 @@
 .ant-dropdown
     .ant-dropdown-menu
     .ant-dropdown-menu-item.ant-dropdown-menu-item-only-child.ant-dropdown-menu-item-active {
-    background-color: var(--COLOR_HOVER_FIRST);
-    color: var(--COLOR_HOVER_SECOND);
+    /* background-color: var(--COLOR_HOVER_FIRST);
+    color: var(--COLOR_HOVER_SECOND); */
+    color: var(--COLOR_HOVER_FIRST) !important;
 }
 .ant-dropdown-menu-item.ant-dropdown-menu-item-active {
-    background-color: var(--COLOR_HOVER_FIRST) !important;
-    color: var(--COLOR_HOVER_SECOND) !important;
+    /* background-color: var(--COLOR_HOVER_FIRST) !important;
+    color: var(--COLOR_HOVER_SECOND) !important; */
+    color: var(--COLOR_HOVER_FIRST) !important;
 }
 .ant-dropdown-menu-item.ant-dropdown-menu-item-active .ant-upload {
     color: var(--COLOR_HOVER_SECOND) !important;
