@@ -1,6 +1,6 @@
-@import '/src/const/styles.css';
+@import "/src/const/styles.css";
 
-.ModalParamsShopsComponent__subtitle{
+.ModalParamsShopsComponent__subtitle {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
     font-size: 12px;

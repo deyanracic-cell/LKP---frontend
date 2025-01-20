@@ -1,17 +1,17 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Form } from 'antd'
-import { useSelector } from 'react-redux'
-import { IRootState } from 'redux/reducers/state'
-import { outsourcingApi } from 'api/outsourcing/api'
+import { useCallback, useEffect, useMemo, useState } from "react"
+import { Form } from "antd"
+import { useSelector } from "react-redux"
+import { IRootState } from "redux/reducers/state"
+import { outsourcingApi } from "api/outsourcing/api"
 import {
     IOutsourcingApplicationAddRowEmployeesRequest,
     IOutsourcingApplicationAddRowRequest,
     IOutsourcingEmployeesTableRow,
-} from 'api/outsourcing/types'
-import { openNotification } from 'modules/common'
-import { DateFormat, IOutsourcingApplicationRowAddContainerProps } from 'types'
-import dayjs from 'dayjs'
-import { OutsourcingApplicationRowAdd } from './row/rowAdd'
+} from "api/outsourcing/types"
+import { openNotification } from "modules/common"
+import { DateFormat, IOutsourcingApplicationRowAddContainerProps } from "types"
+import dayjs from "dayjs"
+import { OutsourcingApplicationRowAdd } from "./row/rowAdd"
 
 export const OutsourcingApplicationRowAddContainer: React.FC<
     IOutsourcingApplicationRowAddContainerProps
@@ -52,7 +52,7 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
     const filteredEmployees = useMemo(() => {
         return (
             dataEmployees?.data?.tableContent.filter(
-                (employee) => employee.statusName === 'VERIFICATION_PASSED'
+                (employee) => employee.statusName === "VERIFICATION_PASSED"
             ) || []
         )
     }, [dataEmployees])
@@ -93,16 +93,19 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
             (t) =>
                 t.employee === emp.employee &&
                 t.dateFrom === emp.dateFrom &&
-                t.dateTo === emp.dateTo 
-                // t.guidStringTask === emp.guidStringTask
+                t.dateTo === emp.dateTo
+            // t.guidStringTask === emp.guidStringTask
         )
 
         let updatedEmployeesTaskList
 
         if (existingEmployeeIndex !== -1) {
             //если сотрудник уже есть в списке, обновляем его статус на deleted: false
-            updatedEmployeesTaskList = employeesDataRowRequiest.map((e, index) =>
-                index === existingEmployeeIndex ? { ...e, deleted: false } : e
+            updatedEmployeesTaskList = employeesDataRowRequiest.map(
+                (e, index) =>
+                    index === existingEmployeeIndex
+                        ? { ...e, deleted: false }
+                        : e
             )
         } else {
             //если сотрудника нет в списке, добавляем его
@@ -121,8 +124,8 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
             (t) =>
                 t.employee === emp.employee &&
                 t.dateFrom === emp.dateFrom &&
-                t.dateTo === emp.dateTo 
-                // t.guidStringTask === emp.guidStringTask
+                t.dateTo === emp.dateTo
+            // t.guidStringTask === emp.guidStringTask
         )
 
         let updatedEmployeesTaskList
@@ -147,7 +150,7 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
     }
 
     const close = useCallback(() => {
-        form.resetFields(['employees'])
+        form.resetFields(["employees"])
         setEmployeesDataRowRequiest([])
         props.setVisible(false)
     }, [form, props])
@@ -169,8 +172,8 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
                     stateCommon.availableStores.length
                         ? stateCommon.checkStores
                               .map((param) => param.id)
-                              .join(',')
-                        : 'None',
+                              .join(",")
+                        : "None",
                 store: props.addRowRecord.shopId,
                 direction: props.addRowRecord.directionId,
                 typeWork: props.addRowRecord.typeWorkId,
@@ -179,7 +182,7 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
             }
             try {
                 await applicationRowAddPerformFetch(requestData).unwrap()
-                openNotification('success', 'Готово', 'Заявка добавлена')
+                openNotification("success", "Готово", "Заявка добавлена")
                 props.refreshTableApplications()
                 close()
             } catch {}

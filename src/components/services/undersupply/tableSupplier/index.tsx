@@ -1,12 +1,12 @@
-import './styles.css'
-import { Spin, Table, Tooltip } from 'antd'
-import { ActionsColumnsType, IValue, TableSupplierFormPropsType } from 'types'
-import { ReactComponent as AcceptIcon } from 'icons/ok-icon.svg'
-import { ReactComponent as CancelIcon } from 'icons/cancel-icon.svg'
-import { ReactComponent as QuestionIcon } from 'icons/quiestion-icon.svg'
-import { uuidv4 } from 'modules/undersupply'
-import { filterSearch, getColumnSearchProps, noWrapTitle } from 'modules/utils'
-import { ButtonActionIcon } from 'components/ui/buttonActionIcon/buttonActionIcon'
+import "./styles.css"
+import { Spin, Table, Tooltip } from "antd"
+import { ActionsColumnsType, IValue, TableSupplierFormPropsType } from "types"
+import { ReactComponent as AcceptIcon } from "icons/ok-icon.svg"
+import { ReactComponent as CancelIcon } from "icons/cancel-icon.svg"
+import { ReactComponent as QuestionIcon } from "icons/quiestion-icon.svg"
+import { uuidv4 } from "modules/undersupply"
+import { filterSearch, getColumnSearchProps, noWrapTitle } from "modules/utils"
+import { ButtonActionIcon } from "components/ui/buttonActionIcon/buttonActionIcon"
 
 export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
     props
@@ -20,33 +20,33 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
     function getColumns() {
         const commonColumns = [
             {
-                title: 'Заказ',
+                title: "Заказ",
                 width: 240,
                 children: [
                     {
-                        title: noWrapTitle('Дата'),
-                        dataIndex: 'orderDate',
-                        align: 'left',
-                        responsive: ['xs'],
+                        title: noWrapTitle("Дата"),
+                        dataIndex: "orderDate",
+                        align: "left",
+                        responsive: ["xs"],
                         filteredValue: null,
                     },
                     {
-                        title: noWrapTitle('Номер'),
-                        dataIndex: 'orderNumber',
-                        align: 'left',
-                        responsive: ['xs'],
+                        title: noWrapTitle("Номер"),
+                        dataIndex: "orderNumber",
+                        align: "left",
+                        responsive: ["xs"],
                         filteredValue: null,
                         ...getColumnSearchProps(
-                            'orderNumber',
-                            'по номеру заказа'
+                            "orderNumber",
+                            "по номеру заказа"
                         ),
                     },
                     {
                         width: 90,
-                        title: noWrapTitle('Магазин'),
-                        dataIndex: 'store',
-                        align: 'left',
-                        responsive: ['xs'],
+                        title: noWrapTitle("Магазин"),
+                        dataIndex: "store",
+                        align: "left",
+                        responsive: ["xs"],
                         filters: filterList(props.stores),
                         filteredValue:
                             props.filteredValue && props.filteredValue.store,
@@ -57,29 +57,29 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                 ],
             },
             {
-                title: 'ТТН',
-                dataIndex: 'ttnNumber',
-                align: 'center',
+                title: "ТТН",
+                dataIndex: "ttnNumber",
+                align: "center",
                 width: 80,
                 filteredValue: null,
-                ...getColumnSearchProps('ttnNumber', 'по номеру ТТН'),
+                ...getColumnSearchProps("ttnNumber", "по номеру ТТН"),
             },
             {
-                title: 'Дата поступления',
+                title: "Дата поступления",
                 width: 180,
                 children: [
                     {
-                        title: 'План',
-                        dataIndex: 'receiptDatePlan',
-                        align: 'left',
+                        title: "План",
+                        dataIndex: "receiptDatePlan",
+                        align: "left",
                         width: 90,
                         filteredValue: null,
                         // responsive: ['xs'],
                     },
                     {
-                        title: 'Факт',
-                        dataIndex: 'receiptDateFact',
-                        align: 'left',
+                        title: "Факт",
+                        dataIndex: "receiptDateFact",
+                        align: "left",
                         width: 90,
                         filteredValue: null,
                         // responsive: ['xs'],
@@ -87,36 +87,36 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                 ],
             },
             {
-                title: 'Номенклатура',
+                title: "Номенклатура",
                 children: [
                     {
                         width: 70,
-                        title: 'Код',
-                        dataIndex: 'code',
-                        align: 'left',
-                        responsive: ['xs'],
+                        title: "Код",
+                        dataIndex: "code",
+                        align: "left",
+                        responsive: ["xs"],
                         sorter: false,
                         filteredValue: null,
 
-                        ...getColumnSearchProps('code', 'по коду'),
+                        ...getColumnSearchProps("code", "по коду"),
                     },
                     {
-                        title: noWrapTitle('Наименование'),
-                        dataIndex: 'name',
-                        align: 'left',
+                        title: noWrapTitle("Наименование"),
+                        dataIndex: "name",
+                        align: "left",
                         sorter: true,
                         filteredValue: null,
                         sortOrder:
                             props.sortInfo &&
-                            props.sortInfo.field === 'name' &&
+                            props.sortInfo.field === "name" &&
                             props.sortInfo.order,
-                        ...getColumnSearchProps('name', 'по наименованию'),
+                        ...getColumnSearchProps("name", "по наименованию"),
                     },
                     {
-                        title: noWrapTitle('Производитель'),
-                        dataIndex: 'producer',
-                        align: 'left',
-                        className: 'min-width',
+                        title: noWrapTitle("Производитель"),
+                        dataIndex: "producer",
+                        align: "left",
+                        className: "min-width",
                         filters: filterList(props.availableProducers),
                         filteredValue:
                             props.filteredValue && props.filteredValue.producer,
@@ -126,21 +126,21 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                 ],
             },
             {
-                title: 'Остаток',
+                title: "Остаток",
                 children: [
                     {
-                        title: noWrapTitle('Кол-во'),
-                        dataIndex: 'quantity',
-                        align: 'left',
+                        title: noWrapTitle("Кол-во"),
+                        dataIndex: "quantity",
+                        align: "left",
                         width: 70,
-                        responsive: ['xs'],
+                        responsive: ["xs"],
                         filteredValue: null,
                     },
                     {
-                        title: noWrapTitle('Сумма'),
-                        dataIndex: 'sum',
-                        align: 'left',
-                        responsive: ['xs'],
+                        title: noWrapTitle("Сумма"),
+                        dataIndex: "sum",
+                        align: "left",
+                        responsive: ["xs"],
                         filteredValue: null,
                     },
                 ],
@@ -151,9 +151,9 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
             const columnsProps = getColumnsProps()
             const actionsColumns: ActionsColumnsType[] = []
             actionsColumns.push({
-                key: 'gre',
-                responsive: ['xs'],
-                align: 'center',
+                key: "gre",
+                responsive: ["xs"],
+                align: "center",
                 render: (row) => {
                     const actionElement: JSX.Element[] =
                         props.actionComposition.map((action: string) => {
@@ -176,42 +176,52 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                                 </Tooltip>
                             )
                         })
-                    return <div className='TableSupplierForm__actionBtns'>{actionElement}</div>
+                    return (
+                        <div className="TableSupplierForm__actionBtns">
+                            {actionElement}
+                        </div>
+                    )
                 },
             })
 
             commonColumns.push({
-                title: 'Действие',
-                align: 'center',
+                title: "Действие",
+                align: "center",
                 filteredValue: null,
                 // @ts-ignore
                 children: actionsColumns,
-                rowSpan: 2
+                rowSpan: 2,
             })
         }
 
         return commonColumns
     }
 
-        function getColumnsProps(): {[key: string]:{name: string, icon: React.ReactNode, className: string}} {
-            return {
-                accept: {
-                    name: 'Подтвердить',
-                    icon: <AcceptIcon />,
-                    className: 'action-accept',
-                },
-                reject: {
-                    name: 'Оспорить',
-                    icon: <CancelIcon />,
-                    className: 'action-cancel',
-                },
-                investigation: {
-                    name: 'Выяснение причин',
-                    icon: <QuestionIcon />,
-                    className: 'action-question',
-                },
-            }
+    function getColumnsProps(): {
+        [key: string]: {
+            name: string
+            icon: React.ReactNode
+            className: string
         }
+    } {
+        return {
+            accept: {
+                name: "Подтвердить",
+                icon: <AcceptIcon />,
+                className: "action-accept",
+            },
+            reject: {
+                name: "Оспорить",
+                icon: <CancelIcon />,
+                className: "action-cancel",
+            },
+            investigation: {
+                name: "Выяснение причин",
+                icon: <QuestionIcon />,
+                className: "action-question",
+            },
+        }
+    }
     const columns = getColumns()
 
     return (
@@ -226,9 +236,9 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
             onChange={props.handleChange}
             loading={props.loading}
             pagination={{
-                className: 'undersupply-table__pagination',
+                className: "undersupply-table__pagination",
                 current: props.currentPage,
-                position: ['bottomLeft'],
+                position: ["bottomLeft"],
                 responsive: true,
                 showSizeChanger: true,
                 hideOnSinglePage: true,
@@ -236,7 +246,7 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                 pageSize: props.pageSize,
                 onShowSizeChange: (current, size) => props.setPageSize(size),
             }}
-            scroll={{ x: 'max-content', y: props.scroll }}
+            scroll={{ x: "max-content", y: props.scroll }}
             // rowClassName={(record, index) =>
             //     index % 2 === 0 ? 'table-row-light' : 'table-row-dark'
             // }

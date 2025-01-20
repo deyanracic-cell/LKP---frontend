@@ -1,11 +1,15 @@
-import { IOutsourcingSheetWorkRaitingReportRow, IOutsourcingWorkRaitingData, OutsourcingSheetWorkRaitingReportDay } from 'api/outsourcing/types'
-import dayjs from 'dayjs'
-import { useMemo } from 'react'
+import {
+    IOutsourcingSheetWorkRaitingReportRow,
+    IOutsourcingWorkRaitingData,
+    OutsourcingSheetWorkRaitingReportDay,
+} from "api/outsourcing/types"
+import dayjs from "dayjs"
+import { useMemo } from "react"
 
 const generateColumns = ({
     dateFrom,
     dateTo,
-    rows
+    rows,
 }: IOutsourcingWorkRaitingData) => {
     const start = dayjs(dateFrom)
     const end = dayjs(dateTo)
@@ -18,14 +22,14 @@ const generateColumns = ({
     for (
         let currentDate = start;
         currentDate.isBefore(end) || currentDate.isSame(end);
-        currentDate = currentDate.add(1, 'day')
+        currentDate = currentDate.add(1, "day")
     ) {
-        const currentFormatted = currentDate.format('DD.MM.YY')
+        const currentFormatted = currentDate.format("DD.MM.YY")
         let hasShopName = false //флаг, есть ли данные для этой даты
 
         rows.forEach((row) => {
             row.days.forEach((day: any) => {
-                const dayDate = dayjs(day.date).format('DD.MM.YY')
+                const dayDate = dayjs(day.date).format("DD.MM.YY")
                 if (
                     dayDate === currentFormatted &&
                     !uniqueColumns.some(
@@ -47,7 +51,7 @@ const generateColumns = ({
         if (hasShopName) {
             uniqueColumns.push({
                 date: currentFormatted,
-                shopName: 'cр. оценка',
+                shopName: "cр. оценка",
                 isAverage: true,
             })
         }
@@ -57,8 +61,8 @@ const generateColumns = ({
         <th
             key={`${col.date}-${col.shopName}`}
             style={{
-                width: '100px',
-                backgroundColor: col.isAverage ? '#DCDCDC' : 'transparent',
+                width: "100px",
+                backgroundColor: col.isAverage ? "#DCDCDC" : "transparent",
             }}
         >
             <div>{col.date}</div>
@@ -67,11 +71,16 @@ const generateColumns = ({
     ))
 }
 
-export const WorkRatingCompletedTemplate: React.FC<IOutsourcingWorkRaitingData> = (
-    props
-) => {
+export const WorkRatingCompletedTemplate: React.FC<
+    IOutsourcingWorkRaitingData
+> = (props) => {
     const columns = useMemo(
-        () => generateColumns({dateFrom: props.dateFrom, dateTo:props.dateTo, rows:props.rows}),
+        () =>
+            generateColumns({
+                dateFrom: props.dateFrom,
+                dateTo: props.dateTo,
+                rows: props.rows,
+            }),
         [props.dateFrom, props.dateTo, props.rows]
     )
     return (
@@ -81,9 +90,9 @@ export const WorkRatingCompletedTemplate: React.FC<IOutsourcingWorkRaitingData> 
                 <span>
                     <span className="print-title">Отчётный период:</span>
                     &nbsp; c &nbsp;
-                    {dayjs(props.dateFrom).format('DD.MM.YYYY')}
+                    {dayjs(props.dateFrom).format("DD.MM.YYYY")}
                     &nbsp; по &nbsp;
-                    {dayjs(props.dateTo).format('DD.MM.YYYY')}
+                    {dayjs(props.dateTo).format("DD.MM.YYYY")}
                 </span>
             </div>
 
@@ -95,7 +104,7 @@ export const WorkRatingCompletedTemplate: React.FC<IOutsourcingWorkRaitingData> 
                 </span>
             </div>
 
-            <p style={{ marginBottom: '25px' }} />
+            <p style={{ marginBottom: "25px" }} />
             <table className="pagebreak">
                 <thead>
                     <tr>
@@ -103,7 +112,7 @@ export const WorkRatingCompletedTemplate: React.FC<IOutsourcingWorkRaitingData> 
                         <th>Сотрудник</th>
                         <th>Вид работы</th>
                         {columns}
-                        <th style={{ backgroundColor: '#D3D3D3' }}>
+                        <th style={{ backgroundColor: "#D3D3D3" }}>
                             Итого cр. оценка
                         </th>
                     </tr>
@@ -124,17 +133,19 @@ export const WorkRatingCompletedTemplate: React.FC<IOutsourcingWorkRaitingData> 
                                               0
                                           ) / allRatings.length
                                       ).toFixed(1)
-                                    : ''
+                                    : ""
                             return (
                                 <tr key={r.employeeID}>
-                                    <td style={{textAlign: "center"}}>{index + 1}</td>
+                                    <td style={{ textAlign: "center" }}>
+                                        {index + 1}
+                                    </td>
                                     <td>{r.employeeName}</td>
                                     <td>{r.typeWorkName}</td>
 
                                     {columns.map((col: any) => {
                                         const isAverage =
                                             col.props.children[1].props
-                                                .children === 'cр. оценка'
+                                                .children === "cр. оценка"
                                         const currentDate =
                                             col.props.children[0].props.children
                                         if (isAverage) {
@@ -143,7 +154,7 @@ export const WorkRatingCompletedTemplate: React.FC<IOutsourcingWorkRaitingData> 
                                                 .filter(
                                                     (day: any) =>
                                                         dayjs(day.date).format(
-                                                            'DD.MM.YY'
+                                                            "DD.MM.YY"
                                                         ) === currentDate
                                                 )
                                                 .map((day: any) => day.rating)
@@ -159,7 +170,7 @@ export const WorkRatingCompletedTemplate: React.FC<IOutsourcingWorkRaitingData> 
                                                               0
                                                           ) / ratings.length
                                                       ).toFixed(1)
-                                                    : ''
+                                                    : ""
 
                                             return (
                                                 <td
@@ -167,7 +178,7 @@ export const WorkRatingCompletedTemplate: React.FC<IOutsourcingWorkRaitingData> 
                                                     className="td_center td_minwidth"
                                                     style={{
                                                         backgroundColor:
-                                                            '#DCDCDC',
+                                                            "#DCDCDC",
                                                     }}
                                                 >
                                                     {average}
@@ -178,7 +189,7 @@ export const WorkRatingCompletedTemplate: React.FC<IOutsourcingWorkRaitingData> 
                                             const matchingDay = r.days.find(
                                                 (day: any) =>
                                                     dayjs(day.date).format(
-                                                        'DD.MM.YY'
+                                                        "DD.MM.YY"
                                                     ) ===
                                                         col.props.children[0]
                                                             .props.children &&
@@ -193,14 +204,14 @@ export const WorkRatingCompletedTemplate: React.FC<IOutsourcingWorkRaitingData> 
                                                 >
                                                     {matchingDay
                                                         ? matchingDay.rating
-                                                        : ''}
+                                                        : ""}
                                                 </td>
                                             )
                                         }
                                     })}
                                     <td
                                         className="td_center td_minwidth"
-                                        style={{ backgroundColor: '#D3D3D3' }}
+                                        style={{ backgroundColor: "#D3D3D3" }}
                                     >
                                         {totalAverage}
                                     </td>
@@ -210,23 +221,23 @@ export const WorkRatingCompletedTemplate: React.FC<IOutsourcingWorkRaitingData> 
                     )}
                 </tbody>
             </table>
-            <p style={{ marginBottom: '25px' }} />
+            <p style={{ marginBottom: "25px" }} />
             <span className="print-title wrapper space-around">
                 <span>утверждаю Исполнитель:</span>
                 <span>утверждаю Заказчик:</span>
             </span>
-            <p style={{ marginBottom: '25px' }} />
+            <p style={{ marginBottom: "25px" }} />
             <span className="wrapper space-around">
                 <span
                     style={{
-                        width: '165px',
-                        borderBottom: '1px solid black',
+                        width: "165px",
+                        borderBottom: "1px solid black",
                     }}
                 ></span>
                 <span
                     style={{
-                        width: '165px',
-                        borderBottom: '1px solid black',
+                        width: "165px",
+                        borderBottom: "1px solid black",
                     }}
                 ></span>
             </span>

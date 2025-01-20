@@ -1,5 +1,11 @@
-import { IAvailableStores, ICommon, IInstruction, IOptions, IValue } from 'types'
-import { CommonActionsType, COMMON_ACTIONS } from 'redux/actions'
+import {
+    IAvailableStores,
+    ICommon,
+    IInstruction,
+    IOptions,
+    IValue,
+} from "types"
+import { CommonActionsType, COMMON_ACTIONS } from "redux/actions"
 
 const initialState: ICommon = {
     stores: [] as IValue[],
@@ -13,7 +19,7 @@ const initialState: ICommon = {
     availableWaresGroups: [] as IOptions[],
     availableTempModes: [] as IOptions[],
     instruction: {} as IInstruction,
-    loadingAvailableStores: false
+    loadingAvailableStores: false,
 }
 
 export type InitialStateType = typeof initialState

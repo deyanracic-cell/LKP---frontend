@@ -1,7 +1,7 @@
-import { List, Spin } from "antd/lib";
-import { INotification } from "api/notification/types";
-import { ReactComponent as ArrowIcon } from 'icons/aside__arrow.svg'
-import dayjs from 'dayjs'
+import { List, Spin } from "antd/lib"
+import { INotification } from "api/notification/types"
+import { ReactComponent as ArrowIcon } from "icons/aside__arrow.svg"
+import dayjs from "dayjs"
 
 interface INotificationContentItemProps {
     item: INotification
@@ -9,9 +9,9 @@ interface INotificationContentItemProps {
     handleMarkAsRead: (id: string, isRead: boolean) => Promise<void>
     activeSpinLoadingItems: string[]
 }
-export const NotificationContentItem: React.FC<INotificationContentItemProps> = (
-    props
-) => {
+export const NotificationContentItem: React.FC<
+    INotificationContentItemProps
+> = (props) => {
     const {
         item,
         handleNavigateNotification,
@@ -32,7 +32,7 @@ export const NotificationContentItem: React.FC<INotificationContentItemProps> = 
                     // )
                 }}
                 className={`NotificationContent__new ${
-                    item.isRead ? '' : 'NotificationContent__new_active'
+                    item.isRead ? "" : "NotificationContent__new_active"
                 }`}
             >
                 <List.Item.Meta
@@ -43,7 +43,7 @@ export const NotificationContentItem: React.FC<INotificationContentItemProps> = 
                             </p>
                             <small className="NotificationContent__new-time">
                                 {dayjs(item.createdAt).format(
-                                    'YYYY.MM.DD HH:mm'
+                                    "YYYY.MM.DD HH:mm"
                                 )}
                             </small>
                         </div>
@@ -61,4 +61,3 @@ export const NotificationContentItem: React.FC<INotificationContentItemProps> = 
         </Spin>
     )
 }
- 

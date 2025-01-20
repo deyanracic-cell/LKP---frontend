@@ -1,54 +1,54 @@
-import React from 'react'
-import './styles.css'
-import { IInvoiceProps } from 'types/invoice'
-import { Button, Col, InputNumber, Row, Spin, Table, Typography } from 'antd'
-import { CloseOutlined } from '@ant-design/icons'
-import { invoiceApi } from 'api/invoice/api'
-import { ReactComponent as PrintIcon } from 'icons/print.svg'
+import React from "react"
+import "./styles.css"
+import { IInvoiceProps } from "types/invoice"
+import { Button, Col, InputNumber, Row, Spin, Table, Typography } from "antd"
+import { CloseOutlined } from "@ant-design/icons"
+import { invoiceApi } from "api/invoice/api"
+import { ReactComponent as PrintIcon } from "icons/print.svg"
 
 const { Text } = Typography
 export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {
     const columns = [
         {
-            title: '№',
-            dataIndex: 'line',
+            title: "№",
+            dataIndex: "line",
             width: 40,
-            align: 'left',
+            align: "left",
         },
         {
-            title: 'Номенклатура',
-            dataIndex: 'productName',
-            align: 'left',
+            title: "Номенклатура",
+            dataIndex: "productName",
+            align: "left",
             ellipsis: true,
         },
         {
-            title: 'Кол-во',
-            dataIndex: 'amount',
+            title: "Кол-во",
+            dataIndex: "amount",
             width: 70,
-            align: 'right',
+            align: "right",
         },
         {
-            title: 'ЕИ',
-            dataIndex: 'unit',
-            align: 'right',
+            title: "ЕИ",
+            dataIndex: "unit",
+            align: "right",
             width: 40,
         },
         {
-            title: 'Цена',
-            dataIndex: 'price',
-            align: 'right',
+            title: "Цена",
+            dataIndex: "price",
+            align: "right",
             width: 70,
         },
         {
-            title: 'Сумма',
-            dataIndex: 'sum',
+            title: "Сумма",
+            dataIndex: "sum",
             width: 70,
-            align: 'right',
+            align: "right",
         },
     ]
     const { data: invoice, isFetching: loading } =
         invoiceApi.endpoints.getInvoice.useQuery(props.invoiceId, {
-            skip: !props.visible || props.invoiceId === '',
+            skip: !props.visible || props.invoiceId === "",
         })
 
     return (
@@ -56,7 +56,7 @@ export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {
             <Spin size="large" spinning={loading}>
                 <div className="div-before">
                     <Row align="middle" className="header-ttn" justify="center">
-                        <Col flex={'33px'}>
+                        <Col flex={"33px"}>
                             {invoice ? (
                                 <Button
                                     className="close-button"
@@ -71,14 +71,14 @@ export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {
                                     }
                                 />
                             ) : (
-                                ''
+                                ""
                             )}
                         </Col>
-                        <Col flex={'auto'} style={{ textAlign: 'center' }}>
+                        <Col flex={"auto"} style={{ textAlign: "center" }}>
                             ТОВАРНАЯ НАКЛАДНАЯ
                         </Col>
 
-                        <Col flex={'33px'}>
+                        <Col flex={"33px"}>
                             <Button
                                 className="close-button"
                                 icon={<CloseOutlined rev={undefined} />}
@@ -112,7 +112,7 @@ export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {
                         </Col>
                         <Col span={8}>
                             <InputNumber
-                                style={{ textAlign: 'right' }}
+                                style={{ textAlign: "right" }}
                                 value={invoice?.supplierInvoiceSum}
                                 readOnly={true}
                             />
@@ -153,13 +153,13 @@ export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {
                 <Table
                     //@ts-ignore
                     columns={columns}
-                    id={props.divId + 'table'}
+                    id={props.divId + "table"}
                     dataSource={invoice?.items}
                     bordered
-                    size={'small'}
+                    size={"small"}
                     pagination={false}
                     scroll={{ y: props.scroll }}
-                    rowKey={'line'}
+                    rowKey={"line"}
                 />
                 <Row className="div-after">
                     <Col span={10}>

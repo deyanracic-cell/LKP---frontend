@@ -1,18 +1,10 @@
-import {
-    Button,
-    Col,
-    DatePicker,
-    Form,
-    Row,
-    Select,
-    Space,
-} from 'antd'
-import { IOutsourcingWorkRatingCompletedReportProps } from 'types'
-import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button_ok_white.svg'
-import { inputContainOption } from 'modules/antd/utils'
-import locale from 'antd/es/date-picker/locale/ru_RU'
-import { PageHeader } from '@ant-design/pro-layout'
-import './styles.css'
+import { Button, Col, DatePicker, Form, Row, Select, Space } from "antd"
+import { IOutsourcingWorkRatingCompletedReportProps } from "types"
+import { ReactComponent as ButtonOkWhiteIcon } from "icons/button_ok_white.svg"
+import { inputContainOption } from "modules/antd/utils"
+import locale from "antd/es/date-picker/locale/ru_RU"
+import { PageHeader } from "@ant-design/pro-layout"
+import "./styles.css"
 const { Option } = Select
 
 export const OutsourcingWorkRatingReportHeader: React.FC<
@@ -30,7 +22,7 @@ export const OutsourcingWorkRatingReportHeader: React.FC<
                             <Button
                                 className="green"
                                 disabled={props.loading}
-                                key={'generateReport'}
+                                key={"generateReport"}
                                 onClick={() => props.generateReport()}
                             >
                                 <Space>
@@ -81,7 +73,7 @@ export const OutsourcingWorkRatingReportHeader: React.FC<
                                 >
                                     {employee.employeeGuid
                                         ? employee.employee
-                                        : 'Не выбраны сотрудники'}
+                                        : "Не выбраны сотрудники"}
                                 </Option>
                             ))}
                         </Select>
@@ -107,7 +99,7 @@ export const OutsourcingWorkRatingReportHeader: React.FC<
                                 <Option key={param.guid} value={param.guid}>
                                     {param.guid
                                         ? param.name
-                                        : 'Типы работ отстутствуют'}
+                                        : "Типы работ отстутствуют"}
                                 </Option>
                             ))}
                         </Select>
@@ -125,7 +117,7 @@ export const OutsourcingWorkRatingReportHeader: React.FC<
                                 inputContainOption(input, option)
                             }
                             onChange={(value: string | string[]) => {
-                                if (value.includes('all')) {
+                                if (value.includes("all")) {
                                     const fr =
                                         props.stateCommon.filterStores.map(
                                             (param) => param.id

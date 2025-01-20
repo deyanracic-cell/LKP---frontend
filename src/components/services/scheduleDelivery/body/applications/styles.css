@@ -1,25 +1,23 @@
-
-.creation{
+.creation {
     background: #828282 !important;
     color: white;
 }
-.isUnderAccept{
-    background: #25A4FF !important;
+.isUnderAccept {
+    background: #25a4ff !important;
     color: white;
 }
-.accepted{
-    background: #19BB4F !important;
+.accepted {
+    background: #19bb4f !important;
     color: white;
 }
-.rejected{
-    background: #DC4B3E !important;
+.rejected {
+    background: #dc4b3e !important;
     color: white;
 }
 #application-table thead .anticon-loading.anticon-spin {
-    color: #1890ff
+    color: #1890ff;
 }
 
-
-#application-table .temporarySchedule>td{
+#application-table .temporarySchedule > td {
     background-color: rgba(124, 205, 216, 0.25) !important;
 }

@@ -12,17 +12,17 @@ export const uuidv4 = () => {
 
 export const emptyDate = {
     dayjs: undefined,
-    dateString: '01.01.0001',
-    dateString2: '0001-01-01'
+    dateString: "01.01.0001",
+    dateString2: "0001-01-01",
 }
 
 export const emptyPeriod: PeriodTypeUndersupply = {
     startDate: {
         dayjs: undefined,
-        dateString: '01.01.0001',
+        dateString: "01.01.0001",
     },
     endDate: {
         dayjs: undefined,
-        dateString: '01.01.0001',
+        dateString: "01.01.0001",
     },
 }

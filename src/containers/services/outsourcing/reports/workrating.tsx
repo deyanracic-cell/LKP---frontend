@@ -1,17 +1,17 @@
-import { Form } from 'antd'
-import { outsourcingApi } from 'api/outsourcing/api'
+import { Form } from "antd"
+import { outsourcingApi } from "api/outsourcing/api"
 import {
     IOutsourcingSheetCompletedRequest,
     IOutsourcingWorkRaitingData,
-} from 'api/outsourcing/types'
-import { OutsourcingWorkRatingForm } from 'components/services/outsourcing/reports/workrating'
-import dayjs from 'dayjs'
-import { openNotification } from 'modules/common'
-import { printPage } from 'modules/print/utils'
-import { useCallback, useEffect, useState } from 'react'
-import { useSelector } from 'react-redux'
-import { IRootState } from 'redux/reducers/state'
-import { DateFormat } from 'types'
+} from "api/outsourcing/types"
+import { OutsourcingWorkRatingForm } from "components/services/outsourcing/reports/workrating"
+import dayjs from "dayjs"
+import { openNotification } from "modules/common"
+import { printPage } from "modules/print/utils"
+import { useCallback, useEffect, useState } from "react"
+import { useSelector } from "react-redux"
+import { IRootState } from "redux/reducers/state"
+import { DateFormat } from "types"
 
 const OutsourcingReportWorkRatingContainer: React.FC = () => {
     const user = useSelector((state: IRootState) => state.user)
@@ -24,15 +24,11 @@ const OutsourcingReportWorkRatingContainer: React.FC = () => {
         (state: IRootState) => state.user.currentSupplier
     )
     const stateCommon = useSelector((state: IRootState) => state.common)
-    const {
-        data: dataEmployees,
-        isFetching: loadingEmployees,
-    } = outsourcingApi.endpoints.getOtsourcingEmployees.useQuery(
-        {
+    const { data: dataEmployees, isFetching: loadingEmployees } =
+        outsourcingApi.endpoints.getOtsourcingEmployees.useQuery({
             supplierCode: currentSupplier.id,
-            stores: '',
-        },
-    )
+            stores: "",
+        })
 
     const stateOutsourcingPeriod = useSelector(
         (state: IRootState) => state.outsourcing.period
@@ -155,31 +151,25 @@ const OutsourcingReportWorkRatingContainer: React.FC = () => {
                     DateFormat.toStringDDDot
                 ).format(),
                 stores: formValues.checkStores ? formValues.checkStores : [],
-                typeWorks: formValues.workTypes
-                    ? formValues.workTypes
-                    : [],
+                typeWorks: formValues.workTypes ? formValues.workTypes : [],
                 employees: formValues.workEmployees
                     ? formValues.workEmployees
                     : [],
                 separate: formValues.separate ? formValues.separate : false,
             }
             try {
-                const res = await sheetCompletedReportWorkRaitingFetch(
-                    requestData
-                ).unwrap()
+                const res =
+                    await sheetCompletedReportWorkRaitingFetch(
+                        requestData
+                    ).unwrap()
                 setReportResult(res.data)
-                openNotification('success', 'Готово', 'Отчёт сформирован')
+                openNotification("success", "Готово", "Отчёт сформирован")
             } catch {}
-            
         })
-    }, [
-        sheetCompletedReportWorkRaitingFetch,
-        currentSupplier.id,
-        form,
-    ])
+    }, [sheetCompletedReportWorkRaitingFetch, currentSupplier.id, form])
 
     const printTemplate = useCallback(async (template: JSX.Element) => {
-        printPage('Оценки качества работ', template)
+        printPage("Оценки качества работ", template)
     }, [])
 
     return (

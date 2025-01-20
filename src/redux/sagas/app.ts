@@ -1,13 +1,12 @@
 import { call, delay, put, takeLatest } from "redux-saga/effects"
 import { authActions, APP_ACTIONS, appActions } from "redux/actions"
-import { lsToken } from "modules/local_storage/token";
-import { openNotification } from "modules/common";
-import { ITokenData } from "types";
+import { lsToken } from "modules/local_storage/token"
+import { openNotification } from "modules/common"
+import { ITokenData } from "types"
 
-
-function *refreshToken() {
+function* refreshToken() {
     const token: ITokenData = yield lsToken().data
-    if(token && token.refreshToken)
+    if (token && token.refreshToken)
         yield put(authActions.refreshToken(token.refreshToken))
 }
 
@@ -17,7 +16,7 @@ function* appIntializeWorker() {
         yield delay(200)
         yield put(appActions.initializedSuccess(true))
     } catch (error) {
-        openNotification('error', 'Ошибка', 'при инициализации приложения')
+        openNotification("error", "Ошибка", "при инициализации приложения")
     }
 }
 

@@ -1,8 +1,7 @@
-import "./styles.css";
+import "./styles.css"
 
 interface MainMessagesComponentProps {
-    color: string;
-
+    color: string
 }
 
 export const MainMessagesComponent = () => {
@@ -13,13 +12,13 @@ export const MainMessagesComponent = () => {
                 <p className="MainMessagesComponent__text">
                     <span className="MainMessagesComponent__text_bold">
                         260
-                    </span>{' '}
+                    </span>{" "}
                     вино
                 </p>
                 <p className="MainMessagesComponent__text">
                     <span className="MainMessagesComponent__text_bold">
                         255
-                    </span>{' '}
+                    </span>{" "}
                     напитки алкогольные
                 </p>
                 <button className="MainMessagesComponent__btn">
@@ -31,7 +30,7 @@ export const MainMessagesComponent = () => {
                 <p className="MainMessagesComponent__text MainMessagesComponent__text_main">
                     Вы не подтвердили, что ознакомились с
                     <span className="MainMessagesComponent__text_underline">
-                        {' '}
+                        {" "}
                         Ассортиментной политикой
                     </span>
                 </p>

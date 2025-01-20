@@ -1,23 +1,24 @@
-#schedule-content .ant-tabs-nav{
+#schedule-content .ant-tabs-nav {
     margin-bottom: 0 !important;
     padding-bottom: 16px;
 }
 
-.waresroup-tag{
-    background: #fff;    
+.waresroup-tag {
+    background: #fff;
     border-style: none;
 }
-.min-width{
+.min-width {
     min-width: 113px;
 }
-.newCondition, .newCondition:hover td{
+.newCondition,
+.newCondition:hover td {
     background-color: rgba(204, 255, 204, 0.25) !important;
 }
-.temporarySchedule, .temporarySchedule:hover td{
+.temporarySchedule,
+.temporarySchedule:hover td {
     background-color: rgba(124, 205, 216, 0.25) !important;
 }
 
-
-.collapsed-column{
+.collapsed-column {
     top: 1px;
 }

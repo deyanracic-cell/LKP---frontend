@@ -1,10 +1,10 @@
-import { Spin } from 'antd/lib';
-import './styles.css';
-import { TitlePage } from 'components/ui/titlePage/titlePage';
-import { BaseButton } from 'components/ui/BaseButton/BaseButton';
+import { Spin } from "antd/lib"
+import "./styles.css"
+import { TitlePage } from "components/ui/titlePage/titlePage"
+import { BaseButton } from "components/ui/BaseButton/BaseButton"
 
 interface MainGreetingsComponentProps {
-    userName: string | null;
+    userName: string | null
 }
 
 export const MainGreetingsComponent: React.FC<MainGreetingsComponentProps> = (
@@ -16,16 +16,15 @@ export const MainGreetingsComponent: React.FC<MainGreetingsComponentProps> = (
                 <div className="MainGreetingsComponent__info">
                     <TitlePage
                         title={`Добрый день, ${
-                            props.userName ? props.userName : ''
+                            props.userName ? props.userName : ""
                         }!`}
                     />
                     <p className="MainGreetingsComponent__subtitle">
                         Ознакомьтесь со статистикой за последний месяц
                     </p>
                 </div>
-                <BaseButton text="Подробный отчет" type='button' width={138}/>
+                <BaseButton text="Подробный отчет" type="button" width={138} />
             </Spin>
         </div>
     )
 }
- 

@@ -1,12 +1,12 @@
-import { DateFormat, IOutsourcingState, IPeriodString } from "types";
+import { DateFormat, IOutsourcingState, IPeriodString } from "types"
 
-import { OUTSOURCING_ACTIONS, OutsourcingActionsType } from "redux/actions";
-import dayjs from "dayjs";
+import { OUTSOURCING_ACTIONS, OutsourcingActionsType } from "redux/actions"
+import dayjs from "dayjs"
 
 const initialState: IOutsourcingState = {
     period: {
-        startDate: dayjs().startOf('month').format(DateFormat.toStringDDDot),
-        endDate: dayjs().endOf('month').format(DateFormat.toStringDDDot),
+        startDate: dayjs().startOf("month").format(DateFormat.toStringDDDot),
+        endDate: dayjs().endOf("month").format(DateFormat.toStringDDDot),
     } as IPeriodString,
     loading: false,
     reloadApplications: false,
@@ -15,16 +15,16 @@ const initialState: IOutsourcingState = {
     viewAddEmployee: false,
     viewEditEmployee: false,
     viewAddPretension: false,
-    editPretensionId: '',
+    editPretensionId: "",
     loadingPretension: false,
-    employeePhoto: '',
+    employeePhoto: "",
     applicationEmpoyees: [],
     checkFilterApplicationEmployees: [],
     applicationEmpoyeesByDate: {},
     currentEmployeeUpdateGuid: "",
 }
 
-export type InitialStateType = typeof initialState;
+export type InitialStateType = typeof initialState
 
 export const outsourcingReducer = (
     state = initialState,

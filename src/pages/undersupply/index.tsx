@@ -1,5 +1,5 @@
-import './styles.css'
-import {TableSupplierContainer} from 'containers/services/undersupply/tableSupplier'
+import "./styles.css"
+import { TableSupplierContainer } from "containers/services/undersupply/tableSupplier"
 
 function UndersupplyPage() {
     return (

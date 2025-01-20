@@ -1,8 +1,8 @@
-import { NavLink } from 'react-router-dom'
+import { NavLink } from "react-router-dom"
 import React from "react"
-import './styles.css'
-import { ReactComponent as BtnLinkArrowIcon} from "../../../../icons/btn-link-arrow-icon.svg"
-import { ReactComponent as BtnLinkArrowOrangeIcon } from '../../../../icons/arrow-link-orange-icon.svg'
+import "./styles.css"
+import { ReactComponent as BtnLinkArrowIcon } from "../../../../icons/btn-link-arrow-icon.svg"
+import { ReactComponent as BtnLinkArrowOrangeIcon } from "../../../../icons/arrow-link-orange-icon.svg"
 
 interface ServiceComponentProps {
     title: string

@@ -1,24 +1,24 @@
-@import './../../../const/styles.css';
+@import "./../../../const/styles.css";
 
-.FooterTechnicalSupport{
+.FooterTechnicalSupport {
     padding: 0 0 25px 32px;
     display: flex;
     flex-direction: column;
     row-gap: 15px;
 }
-.FooterTechnicalSupport_menuFold{
+.FooterTechnicalSupport_menuFold {
     row-gap: 29px;
 }
-.FooterTechnicalSupport__info{
+.FooterTechnicalSupport__info {
     display: flex;
     flex-direction: column;
     row-gap: 5px;
 }
-.FooterTechnicalSupport__icon{
+.FooterTechnicalSupport__icon {
     width: 26px;
     height: 26px;
-    opacity: .3;
-    transition: opacity .3 ease;
+    opacity: 0.3;
+    transition: opacity 0.3 ease;
 }
 .FooterTechnicalSupport__title {
     font-family: var(--BASE_FONT);
@@ -29,12 +29,12 @@
     font-weight: 400;
     line-height: 110%;
 }
-.FooterTechnicalSupport__link{
+.FooterTechnicalSupport__link {
     display: flex;
     gap: 20px;
     align-items: center;
 }
-.FooterTechnicalSupport__text{
+.FooterTechnicalSupport__text {
     color: var(--COLOR_TEXT_SECOND);
     font-family: var(--BASE_FONT);
     font-size: 20px;
@@ -42,11 +42,11 @@
     font-weight: 700;
     line-height: normal;
     margin: 0;
-    transition: all .3s ease;
+    transition: all 0.3s ease;
 }
-.FooterTechnicalSupport__link:hover .FooterTechnicalSupport__text{
+.FooterTechnicalSupport__link:hover .FooterTechnicalSupport__text {
     color: var(--COLOR_HOVER_THIRD);
 }
-.FooterTechnicalSupport__link:hover .FooterTechnicalSupport__icon{
+.FooterTechnicalSupport__link:hover .FooterTechnicalSupport__icon {
     opacity: 1;
 }

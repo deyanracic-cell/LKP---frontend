@@ -1,5 +1,5 @@
-@import '/src/const/styles.css';
-.CheckLoginForm{
+@import "/src/const/styles.css";
+.CheckLoginForm {
     padding: 30px 20px;
     min-width: 290px;
     max-width: 400px;
@@ -15,15 +15,15 @@
     -ms-transform: translate(-50%, -50%);
     transform: translate(-50%, -50%);
     border-radius: 10px;
-    background: var(--white, #FFF);
+    background: var(--white, #fff);
     -webkit-box-shadow: 17px 13px 80px 2px rgb(195, 195, 197);
     -moz-box-shadow: 17px 13px 80px 2px rgb(194, 194, 196);
     box-shadow: 17px 13px 80px 2px rgb(96, 96, 117);
 }
-.CheckLoginForm .ant-form-item{
+.CheckLoginForm .ant-form-item {
     margin: 0;
 }
-.CheckLoginForm__title{
+.CheckLoginForm__title {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT_SECOND);
     font-size: 24px;
@@ -33,14 +33,14 @@
     margin: 0;
     text-align: center;
 }
-.CheckLoginForm__registration{
+.CheckLoginForm__registration {
     margin: 0;
     padding-top: 10px;
     display: flex;
     justify-content: center;
     align-items: center;
 }
-.CheckLoginForm .ant-form-item-explain-error{
+.CheckLoginForm .ant-form-item-explain-error {
     font-family: var(--BASE_FONT_SECOND);
     font-size: 12px;
     font-style: normal;

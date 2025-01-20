@@ -1,13 +1,13 @@
-import { all } from 'redux-saga/effects';
+import { all } from "redux-saga/effects"
 import apiSaga from "./api"
 import appSaga from "./app"
 import authSaga from "./auth"
 import mainSaga from "./main"
-import commonSaga from './common'
-import userSaga from './user'
-import invoicesSaga from './invoices'
-import scheduleSaga from './scheduledelivery'
-import priceChangeSaga from './priceChange'
+import commonSaga from "./common"
+import userSaga from "./user"
+import invoicesSaga from "./invoices"
+import scheduleSaga from "./scheduledelivery"
+import priceChangeSaga from "./priceChange"
 
 export default function* rootSaga() {
     yield all([
@@ -19,6 +19,6 @@ export default function* rootSaga() {
         userSaga(),
         invoicesSaga(),
         scheduleSaga(),
-        priceChangeSaga()
-    ]);
+        priceChangeSaga(),
+    ])
 }

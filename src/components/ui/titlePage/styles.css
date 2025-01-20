@@ -1,6 +1,6 @@
-@import '/src/const/styles.css';
+@import "/src/const/styles.css";
 
-.TitlePage{
+.TitlePage {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT_SECOND);
     font-size: 36px;
@@ -10,6 +10,6 @@
     margin: 0;
 }
 
-.TitlePage.font-size-26{
+.TitlePage.font-size-26 {
     font-size: 26px;
 }

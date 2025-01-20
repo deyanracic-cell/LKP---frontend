@@ -1,10 +1,10 @@
-import { Modal } from 'antd/lib';
-import { ReactComponent as BtnArrowIcon} from '../../../icons/btn-arrow-icon.svg';
-import { ReactComponent as ModalCloseIcon } from '../../../icons/modal-close-icon.svg';
+import { Modal } from "antd/lib"
+import { ReactComponent as BtnArrowIcon } from "../../../icons/btn-arrow-icon.svg"
+import { ReactComponent as ModalCloseIcon } from "../../../icons/modal-close-icon.svg"
 
-import './styles.css';
-import { IBanner} from 'api/common/types';
-import { useState } from 'react';
+import "./styles.css"
+import { IBanner } from "api/common/types"
+import { useState } from "react"
 
 interface IBannerProps {
     data: IBanner[]
@@ -31,7 +31,7 @@ export const Banner: React.FC<IBannerProps> = (props) => {
         <>
             <section
                 className={`banner-new ${
-                    props.userCurrentSupplier ? '' : 'banner-new_vh'
+                    props.userCurrentSupplier ? "" : "banner-new_vh"
                 }`}
             >
                 <div className="banner-new__container">
@@ -74,7 +74,7 @@ export const Banner: React.FC<IBannerProps> = (props) => {
                     selectedNews?.title
                         ? selectedNews.title[0] +
                           selectedNews.title.slice(1).toLocaleLowerCase()
-                        : ''
+                        : ""
                 }
                 visible={isModalVisible}
                 onCancel={handleCancel}
@@ -84,7 +84,7 @@ export const Banner: React.FC<IBannerProps> = (props) => {
             >
                 <div
                     dangerouslySetInnerHTML={{
-                        __html: selectedNews?.content || '',
+                        __html: selectedNews?.content || "",
                     }}
                 ></div>
             </Modal>

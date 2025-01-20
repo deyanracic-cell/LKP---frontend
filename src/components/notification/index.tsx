@@ -1,9 +1,9 @@
-import React from 'react'
-import { Dropdown } from 'antd'
-import { ReactComponent as NotificationIcon } from 'icons/notification-icon.svg'
-import InfinityScroll from 'react-infinite-scroll-component'
-import './styles.css'
-import { Divider, Skeleton } from 'antd/lib'
+import React from "react"
+import { Dropdown } from "antd"
+import { ReactComponent as NotificationIcon } from "icons/notification-icon.svg"
+import InfinityScroll from "react-infinite-scroll-component"
+import "./styles.css"
+import { Divider, Skeleton } from "antd/lib"
 
 interface NotificationComponentProps {
     menuFold: boolean
@@ -15,7 +15,9 @@ interface NotificationComponentProps {
     isLoadingNotification: boolean
     setIsDropdownOpen: (isOpen: boolean) => void
 }
-export const NotificationComponent: React.FC<NotificationComponentProps> = (props) => {
+export const NotificationComponent: React.FC<NotificationComponentProps> = (
+    props
+) => {
     return (
         <div className="Notification">
             <Dropdown
@@ -31,8 +33,8 @@ export const NotificationComponent: React.FC<NotificationComponentProps> = (prop
                             <Skeleton
                                 loading={props.isLoadingNotification}
                                 className="NotificationContent__skeleton"
-                                title={{ width: '50%' }}
-                                paragraph={{ rows: 1, width: '100%' }}
+                                title={{ width: "50%" }}
+                                paragraph={{ rows: 1, width: "100%" }}
                                 active
                             />
                         }
@@ -48,7 +50,7 @@ export const NotificationComponent: React.FC<NotificationComponentProps> = (prop
                         {props.content}
                     </InfinityScroll>
                 }
-                trigger={['click']}
+                trigger={["click"]}
                 onOpenChange={(open) => props.setIsDropdownOpen(open)}
                 // overlayClassName="Notification__overlay"
             >
@@ -73,8 +75,8 @@ export const NotificationComponent: React.FC<NotificationComponentProps> = (prop
                     <p
                         className={`Notification__btn-text ${
                             props.menuFold
-                                ? 'Notification__btn-text_opacity'
-                                : ''
+                                ? "Notification__btn-text_opacity"
+                                : ""
                         }`}
                     >
                         Уведомления

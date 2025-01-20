@@ -1,10 +1,10 @@
-import { Popover, Row } from 'antd'
+import { Popover, Row } from "antd"
 import {
     IOutsourcingApplications,
     IOutsourcingApplicationsTableAddTableRow,
-} from 'api/outsourcing/types'
-import { useEffect, useState } from 'react'
-import './styles.css'
+} from "api/outsourcing/types"
+import { useEffect, useState } from "react"
+import "./styles.css"
 
 interface OutsourcingApplicationRowEmploymentCellProps {
     record: IOutsourcingApplicationsTableAddTableRow
@@ -29,7 +29,7 @@ export const OutsourcingApplicationRowEmploymentCell: React.FC<
                     emp.guidEmployee === record.employeeGuid) &&
                 emp.date === data.date
         )
-        if (record.employee === 'Итого') {
+        if (record.employee === "Итого") {
             setIsLineTotal(true)
         } else {
             setIsLineTotal(false)
@@ -48,22 +48,22 @@ export const OutsourcingApplicationRowEmploymentCell: React.FC<
         <Row
             onClick={handleClickCell}
             gutter={[0, 0]}
-            justify={'center'}
-            align={'middle'}
-            className={'outsourcingApplicationRowEmploymentCell__row'}
+            justify={"center"}
+            align={"middle"}
+            className={"outsourcingApplicationRowEmploymentCell__row"}
         >
             <Popover
                 className={`outsourcing-td ${
                     isLineTotal
-                        ? 'outsourcingApplicationRowEmploymentCell__total'
+                        ? "outsourcingApplicationRowEmploymentCell__total"
                         : isAssigned
-                        ? 'outsourcing-satisfied'
-                        : 'outsourcing-not-satisfied'
+                          ? "outsourcing-satisfied"
+                          : "outsourcing-not-satisfied"
                 }`}
                 content={totalAssignedEmployeesInfo.map((e) => (
                     <div>{e}</div>
                 ))}
-                title={'Назначен сотрудник:'}
+                title={"Назначен сотрудник:"}
             ></Popover>
         </Row>
     )

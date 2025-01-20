@@ -1,33 +1,32 @@
 .button-active {
     border-color: var(--COLOR_GREEN_BUTTON) !important;
 }
-#sheet-completed-content .outsourcing-page-header{
-    padding:  0 !important;
+#sheet-completed-content .outsourcing-page-header {
+    padding: 0 !important;
 }
 #sheet-completed-content .div-table {
     height: 100%;
-} 
-#sheet-completed-content .ant-tabs-nav{
-    margin-bottom: 0 ;
+}
+#sheet-completed-content .ant-tabs-nav {
+    margin-bottom: 0;
     padding-bottom: 16px;
 }
-#sheet-completed-content .ant-table-small td{
+#sheet-completed-content .ant-table-small td {
     padding-top: 2px;
     padding-bottom: 2px;
 }
-.height-without-tab-div{
+.height-without-tab-div {
     max-height: var(--CONTENT_WITHOUT_HEAD_AND_TABS_HEIGHT);
     height: var(--CONTENT_WITHOUT_HEAD_AND_TABS_HEIGHT);
     overflow-y: auto;
-
 }
 
 .print-border {
-    border-width:1px;
+    border-width: 1px;
     border: 1px solid black;
 }
 
-.print-tamplate[data-size=A4] {
+.print-tamplate[data-size="A4"] {
     background: white;
     width: 29.7cm;
     display: block;
@@ -47,13 +46,18 @@
 }
 
 @media print {
-    body, div[data-size=A4] {
+    body,
+    div[data-size="A4"] {
         margin: 0;
         box-shadow: 0;
         padding: 0;
     }
-    a[href]:after { content: none; }
-    @page { margin: 0; }
+    a[href]:after {
+        content: none;
+    }
+    @page {
+        margin: 0;
+    }
 }
 
 .print-title {
@@ -61,14 +65,14 @@
 }
 
 .print-tamplate table {
-    font-size:12px;
-    border-width:0px;
-    width:100%;
+    font-size: 12px;
+    border-width: 0px;
+    width: 100%;
     border-collapse: collapse;
 }
 .print-tamplate td {
     border: 1px solid black;
-    font-size:12x;
+    font-size: 12x;
 }
 .print-tamplate th {
     border: 1px solid black;
@@ -77,7 +81,6 @@
     border: 3px solid black;
 }
 
-
 .print-right {
     max-width: 9em;
     margin-left: auto;
@@ -85,7 +88,6 @@
 .arround-left {
     float: left;
     margin: 0 1.5%;
-    
 }
 .arround-right {
     float: right;
@@ -94,22 +96,17 @@
 .wrapper {
     display: flex;
     flex-direction: row;
-    
 }
 .arround-left {
     float: left;
     margin: 0 1.5%;
-    width: 50%;  
+    width: 50%;
 }
 .arround-right {
     float: right;
     margin: 0 1.5%;
     width: 50%;
-    
 }
 .space-around {
     justify-content: space-around;
 }
-
-
-

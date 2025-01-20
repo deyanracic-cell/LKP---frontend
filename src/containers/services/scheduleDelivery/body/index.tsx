@@ -1,28 +1,28 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Tabs } from 'antd'
+import { useCallback, useEffect, useMemo, useState } from "react"
+import { Tabs } from "antd"
 import {
     IScheduleDeliveryDays,
     IScheduleInitialModalContent,
     ITabsScheduleDeliveryContainerProps,
-} from 'types'
-import { TableScheduleFormContainer } from 'containers/services/scheduleDelivery/body/common'
-import { TableScheduleConditionsContainer } from 'containers/services/scheduleDelivery/body/conditions'
-import { ScheduleApplicationContainer } from 'containers/services/scheduleDelivery/body/applications'
-import { ModalChangeApplicationContainer } from 'containers/services/scheduleDelivery/body/upsertApplication'
-import dayjs from 'dayjs'
-import { openNotification } from 'modules/common'
-import { useSelector } from 'react-redux'
-import { scheduleDeliveryActions } from 'redux/actions'
-import { IRootState } from 'redux/reducers/state'
-import { ModalCancelScheduleDeliveryContainer } from './cancelSchedule'
-import { ModalConditionsPreviewContainer } from './applicationPreview'
+} from "types"
+import { TableScheduleFormContainer } from "containers/services/scheduleDelivery/body/common"
+import { TableScheduleConditionsContainer } from "containers/services/scheduleDelivery/body/conditions"
+import { ScheduleApplicationContainer } from "containers/services/scheduleDelivery/body/applications"
+import { ModalChangeApplicationContainer } from "containers/services/scheduleDelivery/body/upsertApplication"
+import dayjs from "dayjs"
+import { openNotification } from "modules/common"
+import { useSelector } from "react-redux"
+import { scheduleDeliveryActions } from "redux/actions"
+import { IRootState } from "redux/reducers/state"
+import { ModalCancelScheduleDeliveryContainer } from "./cancelSchedule"
+import { ModalConditionsPreviewContainer } from "./applicationPreview"
 import {
     IScheduleTableConditionsContent,
     IApplicationPreviewRequest,
-} from 'api/scheduleDelivery/types'
-import { scheduleDeliveryApi } from 'api/scheduleDelivery/api'
-import { useAppDispatch } from 'redux/store'
-import { TAB_KEYS } from 'const/constants'
+} from "api/scheduleDelivery/types"
+import { scheduleDeliveryApi } from "api/scheduleDelivery/api"
+import { useAppDispatch } from "redux/store"
+import { TAB_KEYS } from "const/constants"
 
 export const TabsScheduleDeliveryContainer: React.FC<
     ITabsScheduleDeliveryContainerProps
@@ -36,7 +36,7 @@ export const TabsScheduleDeliveryContainer: React.FC<
     )
     const user = useSelector((state: IRootState) => state.user)
     const [scroll, setScroll] = useState(0)
-    const [sdApplicationId, setSdApplicationId] = useState('')
+    const [sdApplicationId, setSdApplicationId] = useState("")
     const [paramsApplicationRequest, setParamsApplicationRequest] = useState(
         {} as IApplicationPreviewRequest
     )
@@ -53,7 +53,7 @@ export const TabsScheduleDeliveryContainer: React.FC<
             dispatch(scheduleDeliveryActions.setInitialModalValue(null))
             dispatch(scheduleDeliveryActions.setNewModalValue(null))
             setModalEdit(false)
-            setSdApplicationId('')
+            setSdApplicationId("")
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [initialModalValue, newModalValue, props.visibleModalChg])
@@ -64,17 +64,17 @@ export const TabsScheduleDeliveryContainer: React.FC<
     }, [])
 
     const getHeightSCroll = () => {
-        const divCom = document.getElementById('div-common')
+        const divCom = document.getElementById("div-common")
         let yDivComm = 0
         let yDivNav = 0
         let yDivHead = 0
         if (divCom) {
             yDivComm = divCom.getBoundingClientRect().height
-            const divNav = divCom.getElementsByClassName('ant-tabs-nav')[0]
+            const divNav = divCom.getElementsByClassName("ant-tabs-nav")[0]
             if (divNav) yDivNav = divNav.getBoundingClientRect().height
 
             const divHead = divCom.getElementsByClassName(
-                'schedule-page-header'
+                "schedule-page-header"
             )[0]
             if (divHead) {
                 yDivHead = divHead.getBoundingClientRect().height
@@ -102,11 +102,11 @@ export const TabsScheduleDeliveryContainer: React.FC<
                 periodicity: row.periodicity.value,
                 sending: row.sending.id,
                 weekendsOrder:
-                    row.weekendsOrder !== ''
-                        ? row.weekendsOrder.split(', ')
+                    row.weekendsOrder !== ""
+                        ? row.weekendsOrder.split(", ")
                         : [],
                 timeOrder:
-                    row.timeOrder !== '' ? dayjs(row.timeOrder, 'HH:mm') : null,
+                    row.timeOrder !== "" ? dayjs(row.timeOrder, "HH:mm") : null,
                 itemsOrderDays: orderDays,
                 dayDelivery: row.deliveryDays.map(
                     (p: IScheduleDeliveryDays) => p.day
@@ -118,7 +118,7 @@ export const TabsScheduleDeliveryContainer: React.FC<
             }
             setModalEdit(true)
             props.setVisibleModalChg(true)
-            props.setTitle('Редактирование условий поставки')
+            props.setTitle("Редактирование условий поставки")
             dispatch(scheduleDeliveryActions.setInitialModalValue(data))
             dispatch(scheduleDeliveryActions.loadingUpsertApplication(false))
         },
@@ -139,9 +139,9 @@ export const TabsScheduleDeliveryContainer: React.FC<
             )
 
             openNotification(
-                'success',
-                'Готово',
-                'Заявка отправлена на согласование!'
+                "success",
+                "Готово",
+                "Заявка отправлена на согласование!"
             )
         } finally {
             dispatch(scheduleDeliveryActions.loading(false))
@@ -169,8 +169,8 @@ export const TabsScheduleDeliveryContainer: React.FC<
                     <div
                         style={{
                             maxHeight: scroll,
-                            overflowY: 'auto',
-                            overflowX: 'hidden',
+                            overflowY: "auto",
+                            overflowX: "hidden",
                         }}
                     >
                         <TableScheduleFormContainer />

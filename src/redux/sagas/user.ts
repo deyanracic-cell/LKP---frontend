@@ -1,13 +1,13 @@
-import api from 'modules/api'
-import { SET_CURRENT_SUPPLIER } from 'modules/endpoints'
-import { call, put, takeLatest } from 'redux-saga/effects'
-import { commonActions, USER_ACTIONS } from 'redux/actions'
+import api from "modules/api"
+import { SET_CURRENT_SUPPLIER } from "modules/endpoints"
+import { call, put, takeLatest } from "redux-saga/effects"
+import { commonActions, USER_ACTIONS } from "redux/actions"
 import {
     SetUserActionType,
     ISupplier,
     SetUserCurrentSupplierActionType,
     IUser,
-} from 'types'
+} from "types"
 
 function* SetCurrentSupplier(action: SetUserCurrentSupplierActionType) {
     yield put(commonActions.getAvailableStores(action.payload as ISupplier))
@@ -21,7 +21,7 @@ function* SetCurrentSupplier(action: SetUserCurrentSupplierActionType) {
 function* SetUser(action: SetUserActionType) {
     let user = action.payload as IUser
     yield put(commonActions.getInstructions())
-    if (user.currentSupplier && user.currentSupplier?.id !== '') {
+    if (user.currentSupplier && user.currentSupplier?.id !== "") {
         yield put(commonActions.getAvailableStores(user.currentSupplier))
         yield put(commonActions.getAvailableProducers(user.currentSupplier))
         yield put(commonActions.getAvailableWaresGroups(user.currentSupplier))
@@ -45,10 +45,8 @@ function* setCurrentUserWorker(action: SetUserCurrentSupplierActionType) {
             setCurrentUser as any,
             action.payload
         )
-    } catch (error) {
-    }
+    } catch (error) {}
 }
-
 
 export default function* watchCommon() {
     yield takeLatest(USER_ACTIONS.SET_CURRENT_SUPPLIER, SetCurrentSupplier)

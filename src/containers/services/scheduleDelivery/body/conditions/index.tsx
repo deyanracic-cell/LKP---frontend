@@ -1,26 +1,26 @@
-import './styles.css'
-import { useCallback, useEffect, useState } from 'react'
-import { IValue, ITableScheduleCondContainerProps } from 'types'
-import { TableScheduleConditions } from 'components/services/scheduleDelivery/body/conditions'
-import { getScrollPaginationTable } from 'modules/utils'
-import { IRootState } from 'redux/reducers/state'
-import { useSelector } from 'react-redux'
-import { scheduleDeliveryActions } from 'redux/actions'
-import { TablePaginationConfig, Tooltip } from 'antd'
-import { ReactComponent as CancelIcon } from 'icons/cancel-icon.svg'
-import { ReactComponent as EditIcon } from 'icons/edit-icon.svg'
-import { scheduleDeliveryApi } from 'api/scheduleDelivery/api'
+import "./styles.css"
+import { useCallback, useEffect, useState } from "react"
+import { IValue, ITableScheduleCondContainerProps } from "types"
+import { TableScheduleConditions } from "components/services/scheduleDelivery/body/conditions"
+import { getScrollPaginationTable } from "modules/utils"
+import { IRootState } from "redux/reducers/state"
+import { useSelector } from "react-redux"
+import { scheduleDeliveryActions } from "redux/actions"
+import { TablePaginationConfig, Tooltip } from "antd"
+import { ReactComponent as CancelIcon } from "icons/cancel-icon.svg"
+import { ReactComponent as EditIcon } from "icons/edit-icon.svg"
+import { scheduleDeliveryApi } from "api/scheduleDelivery/api"
 import {
     IScheduleTableConditionsContent,
     ITableScheduleConditionsFilters,
-} from 'api/scheduleDelivery/types'
-import { useAppDispatch } from 'redux/store'
+} from "api/scheduleDelivery/types"
+import { useAppDispatch } from "redux/store"
 import {
     FilterValue,
     SorterResult,
     TableCurrentDataSource,
-} from 'antd/lib/table/interface'
-import { ButtonActionIcon } from 'components/ui/buttonActionIcon/buttonActionIcon'
+} from "antd/lib/table/interface"
+import { ButtonActionIcon } from "components/ui/buttonActionIcon/buttonActionIcon"
 
 export const TableScheduleConditionsContainer: React.FC<
     ITableScheduleCondContainerProps
@@ -50,10 +50,10 @@ export const TableScheduleConditionsContainer: React.FC<
 
     const columnsAdd = [
         {
-            title: '',
-            dataIndex: 'key',
-            align: 'center',
-            fixed: 'right',
+            title: "",
+            dataIndex: "key",
+            align: "center",
+            fixed: "right",
             // width: 90,
             render: (text: string, record: IScheduleTableConditionsContent) => {
                 return (
@@ -61,7 +61,7 @@ export const TableScheduleConditionsContainer: React.FC<
                         {!record.isTemporarySchedule ? (
                             <Tooltip
                                 title="Редактировать условия поставки"
-                                key={'edit'}
+                                key={"edit"}
                             >
                                 <ButtonActionIcon
                                     className="action-accept"
@@ -72,11 +72,11 @@ export const TableScheduleConditionsContainer: React.FC<
                                 />
                             </Tooltip>
                         ) : (
-                            ''
+                            ""
                         )}
                         <Tooltip
                             title="Отключить график поставки"
-                            key={'cancel'}
+                            key={"cancel"}
                         >
                             <ButtonActionIcon
                                 className="action-cancel"
@@ -104,8 +104,8 @@ export const TableScheduleConditionsContainer: React.FC<
             stateCommon.availableStores.length
                 ? stateCommon.checkStores
                       .map((param: IValue) => param.id)
-                      .join(',')
-                : 'None',
+                      .join(",")
+                : "None",
         temporaryOrRegular: stateSchedule.temporaryOrRegularSchedule,
     })
 
@@ -132,7 +132,7 @@ export const TableScheduleConditionsContainer: React.FC<
     }, [tableConditionsContent])
 
     const filterRow = (
-        key: 'arrFormats' | 'arrRegions' | 'arrCities',
+        key: "arrFormats" | "arrRegions" | "arrCities",
         filters: string[] | null | undefined,
         row: IScheduleTableConditionsContent
     ) => {
@@ -159,21 +159,21 @@ export const TableScheduleConditionsContainer: React.FC<
                 tableConditionsContent?.data.filter((i) => {
                     const filterCities = tableConditionsFiltersValue?.city
                         ? filterRow(
-                              'arrCities',
+                              "arrCities",
                               tableConditionsFiltersValue?.city,
                               i
                           )
                         : true
                     const filterRegions = tableConditionsFiltersValue?.region
                         ? filterRow(
-                              'arrRegions',
+                              "arrRegions",
                               tableConditionsFiltersValue?.region,
                               i
                           )
                         : true
                     const filterFormats = tableConditionsFiltersValue?.format
                         ? filterRow(
-                              'arrFormats',
+                              "arrFormats",
                               tableConditionsFiltersValue?.format,
                               i
                           )
@@ -196,8 +196,8 @@ export const TableScheduleConditionsContainer: React.FC<
 
     useEffect(() => {
         const scroll = getScrollPaginationTable(
-            'conditions-div',
-            'schedule-conditions-table'
+            "conditions-div",
+            "schedule-conditions-table"
         ).scroll
         if (scroll) {
             setScroll(scroll)
@@ -213,7 +213,7 @@ export const TableScheduleConditionsContainer: React.FC<
             | SorterResult<IScheduleTableConditionsContent>[],
         extra: TableCurrentDataSource<IScheduleTableConditionsContent>
     ) => {
-        if (extra.action === 'filter') {
+        if (extra.action === "filter") {
             setTableConditionsFiltersValue({
                 //@ts-ignore
                 format: filters.arrFormats,
@@ -239,7 +239,7 @@ export const TableScheduleConditionsContainer: React.FC<
 
     return (
         <TableScheduleConditions
-            id={'schedule-conditions-table'}
+            id={"schedule-conditions-table"}
             tableContent={dataSource}
             loading={loadingConditions || loading}
             scroll={scroll}

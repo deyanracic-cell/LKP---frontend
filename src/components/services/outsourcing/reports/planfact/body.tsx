@@ -1,20 +1,22 @@
-import { IOutsourcingPlanFactReportProps } from 'types'
-import { PlanFactTemplate } from './template'
-import { Button, Space } from 'antd'
-import { ReactComponent as PrintIcon } from 'icons/print.svg'
-import { IOutsourcingPlanFactData } from 'api/outsourcing/types'
+import { IOutsourcingPlanFactReportProps } from "types"
+import { PlanFactTemplate } from "./template"
+import { Button, Space } from "antd"
+import { ReactComponent as PrintIcon } from "icons/print.svg"
+import { IOutsourcingPlanFactData } from "api/outsourcing/types"
 
 export const OutsourcingPlanFactReportBody: React.FC<
     IOutsourcingPlanFactReportProps
 > = (props: IOutsourcingPlanFactReportProps) => {
     const templateProps = {
-        dateFrom: props.reportResult && props.reportResult.reportHeader
-            ? new Date(props.reportResult.reportHeader.dateFrom)
-            : new Date(),
+        dateFrom:
+            props.reportResult && props.reportResult.reportHeader
+                ? new Date(props.reportResult.reportHeader.dateFrom)
+                : new Date(),
 
-        dateTo: props.reportResult && props.reportResult.reportHeader
-            ? new Date(props.reportResult.reportHeader.dateTo)
-            : new Date(),
+        dateTo:
+            props.reportResult && props.reportResult.reportHeader
+                ? new Date(props.reportResult.reportHeader.dateTo)
+                : new Date(),
 
         supplier: props.supplier,
         data: props.reportResult as IOutsourcingPlanFactData,
@@ -28,7 +30,10 @@ export const OutsourcingPlanFactReportBody: React.FC<
                         className="primary"
                         onClick={() => {
                             props.printTemplate(
-                                <PlanFactTemplate {...templateProps} key={'pf_1'}/>
+                                <PlanFactTemplate
+                                    {...templateProps}
+                                    key={"pf_1"}
+                                />
                             )
                         }}
                     >
@@ -36,7 +41,7 @@ export const OutsourcingPlanFactReportBody: React.FC<
                             <PrintIcon /> Печатать
                         </Space>
                     </Button>
-                    <PlanFactTemplate {...templateProps} key={'pf_2'}/>
+                    <PlanFactTemplate {...templateProps} key={"pf_2"} />
                 </>
             ) : (
                 <div>Нет данных</div>

@@ -1,12 +1,12 @@
-import React from 'react'
-import './styles.css'
-import { IRegistersProps } from 'types/invoice'
-import { Button, Space, Table, Tooltip, Typography } from 'antd'
-import { Collapse } from 'antd'
-import { PlusCircleOutlined } from '@ant-design/icons'
-import { ReactComponent as RefreshIcon } from 'icons/refresh.svg'
-import { filterList, filterSearch, getColumnSearchProps } from 'modules/utils'
-import { IRegistersTable } from 'api/invoice/types'
+import React from "react"
+import "./styles.css"
+import { IRegistersProps } from "types/invoice"
+import { Button, Space, Table, Tooltip, Typography } from "antd"
+import { Collapse } from "antd"
+import { PlusCircleOutlined } from "@ant-design/icons"
+import { ReactComponent as RefreshIcon } from "icons/refresh.svg"
+import { filterList, filterSearch, getColumnSearchProps } from "modules/utils"
+import { IRegistersTable } from "api/invoice/types"
 
 const { Panel } = Collapse
 
@@ -15,22 +15,22 @@ export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
     function getColumns() {
         const commonColumns = [
             {
-                title: '№ Реестра',
-                dataIndex: 'number',
-                align: 'left',
+                title: "№ Реестра",
+                dataIndex: "number",
+                align: "left",
                 sorter: (a: any, b: any) => a.number.localeCompare(b.number),
-                ...getColumnSearchProps('number', 'Реестра'),
+                ...getColumnSearchProps("number", "Реестра"),
             },
             {
-                title: 'Дата',
-                dataIndex: 'date',
-                align: 'left',
+                title: "Дата",
+                dataIndex: "date",
+                align: "left",
                 sorter: (a: any, b: any) => a.date.localeCompare(b.date),
             },
             {
-                title: 'Статус',
-                dataIndex: 'status',
-                align: 'left',
+                title: "Статус",
+                dataIndex: "status",
+                align: "left",
                 sorter: (a: any, b: any) => a.status.localeCompare(b.status),
                 filters: filterList(props.statusFilter, props.loading),
                 filterSearch: (input: any, record: any) =>
@@ -39,9 +39,9 @@ export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
                     record.status === value,
             },
             {
-                title: 'Отработано',
-                dataIndex: 'completed',
-                align: 'right',
+                title: "Отработано",
+                dataIndex: "completed",
+                align: "right",
                 render: (completed: number, record: IRegistersTable) => {
                     return (
                         <span>
@@ -51,22 +51,22 @@ export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
                 },
             },
             {
-                title: 'Готовность',
-                dataIndex: 'percentReady',
-                align: 'right',
+                title: "Готовность",
+                dataIndex: "percentReady",
+                align: "right",
             },
             {
-                title: 'Ошибки',
-                dataIndex: 'errors',
-                align: 'left',
+                title: "Ошибки",
+                dataIndex: "errors",
+                align: "left",
                 render: (errors: boolean, record: IRegistersTable) => {
-                    return errors ? <Text type="danger">Да</Text> : ''
+                    return errors ? <Text type="danger">Да</Text> : ""
                 },
             },
             {
-                title: 'В работе с',
-                dataIndex: 'dateStart',
-                align: 'left',
+                title: "В работе с",
+                dataIndex: "dateStart",
+                align: "left",
                 sorter: (a: any, b: any) =>
                     a.dateStart.localeCompare(b.dateStart),
             },
@@ -78,7 +78,7 @@ export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
     const columns = getColumns()
 
     return (
-        <Collapse defaultActiveKey={['1']} ghost onChange={props.chgCollapse}>
+        <Collapse defaultActiveKey={["1"]} ghost onChange={props.chgCollapse}>
             <Panel
                 header={
                     <Space size={3}>
@@ -103,7 +103,11 @@ export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
                                 shape="circle"
                                 icon={
                                     <PlusCircleOutlined
-                                        style={{ fontSize: 19, justifyContent: 'center', display: 'flex' }}
+                                        style={{
+                                            fontSize: 19,
+                                            justifyContent: "center",
+                                            display: "flex",
+                                        }}
                                         rev={undefined}
                                     />
                                 }
@@ -125,7 +129,7 @@ export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
                     dataSource={props.registers}
                     loading={props.loading}
                     bordered
-                    size={'small'}
+                    size={"small"}
                     pagination={false}
                     scroll={{ y: props.scroll }}
                     onRow={(record, rowIndex) => {
@@ -137,8 +141,8 @@ export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
                     }}
                     rowClassName={(record, index) =>
                         record.key === props.selectedRowKey
-                            ? 'ant-table-row-selected'
-                            : ''
+                            ? "ant-table-row-selected"
+                            : ""
                     }
                 />
             </Panel>

@@ -1,7 +1,7 @@
 export interface IAuth {
     accessToken: string | null
     refreshToken: string | null
-    expiresIn: number,
+    expiresIn: number
     tokenIsRefresh: boolean
 }
 export interface ILogin {

@@ -1,7 +1,7 @@
-.completingApplication__container{
+.completingApplication__container {
     padding: 10px 0;
 }
-.completingApplication__item{
+.completingApplication__item {
     max-width: 320px;
     width: 100%;
     margin-bottom: 0;
@@ -11,7 +11,6 @@
 /* .completingApplication__item select{
     width: 100%;
 } */
-.completingApplication__item .ant-form-item-row{
+.completingApplication__item .ant-form-item-row {
     width: 100%;
 }
-

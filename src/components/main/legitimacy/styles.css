@@ -1,7 +1,6 @@
-@import 'const/styles.css';
+@import "const/styles.css";
 
 .legitimacy {
-    
     height: 300px;
     min-width: 354px;
     max-width: 360px;

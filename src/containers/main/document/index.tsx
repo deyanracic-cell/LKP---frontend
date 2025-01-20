@@ -1,10 +1,10 @@
-import React from "react";
-import { Document } from "components/main/documents";
+import React from "react"
+import { Document } from "components/main/documents"
 
 const DocumentContainer: React.FC<{ code: string }> = (props: {
-  code: string;
+    code: string
 }) => {
-  return <Document code={props.code} />;
-};
+    return <Document code={props.code} />
+}
 
-export default DocumentContainer;
+export default DocumentContainer

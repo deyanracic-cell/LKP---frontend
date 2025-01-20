@@ -1,5 +1,5 @@
 import { Tooltip } from "antd/lib"
-import './styles.css'
+import "./styles.css"
 
 interface ButtonIconProps {
     title: string
@@ -16,10 +16,12 @@ export const ButtonIcon: React.FC<ButtonIconProps> = ({
 }) => {
     return (
         <Tooltip title={title}>
-            <button onClick={onClick} className={`ButtonIcon_btn ${className ? className : ''}`}>
+            <button
+                onClick={onClick}
+                className={`ButtonIcon_btn ${className ? className : ""}`}
+            >
                 {icon}
             </button>
         </Tooltip>
     )
 }
- 

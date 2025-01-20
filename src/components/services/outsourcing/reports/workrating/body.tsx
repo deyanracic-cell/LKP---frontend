@@ -1,7 +1,7 @@
-import { IOutsourcingWorkRatingCompletedReportProps } from 'types'
-import { WorkRatingCompletedTemplate } from './template'
-import { Button, Space } from 'antd'
-import { ReactComponent as PrintIcon } from 'icons/print.svg'
+import { IOutsourcingWorkRatingCompletedReportProps } from "types"
+import { WorkRatingCompletedTemplate } from "./template"
+import { Button, Space } from "antd"
+import { ReactComponent as PrintIcon } from "icons/print.svg"
 
 export const OutsourcingWorkRatingReportBody: React.FC<
     IOutsourcingWorkRatingCompletedReportProps

@@ -1,4 +1,4 @@
-import { apiSlice } from 'api/apiSlice'
+import { apiSlice } from "api/apiSlice"
 import {
     IOutsourcingApplicationsRequest,
     IOutsourcingApplicationsResponse,
@@ -35,7 +35,7 @@ import {
     IOutsourcingEmployeeUpdateRequest,
     IOutsourcingSheetWorkRaitingRequest,
     IOutsourcingWorkRaitingResponse,
-} from './types'
+} from "./types"
 import {
     getPretensionInfoContent,
     getTableApplicationsContent,
@@ -46,10 +46,10 @@ import {
     updateApplications,
     updateEmployees,
     updatePretensions,
-} from './util'
-import { IAttachmentsResponse, ICommonResponse, IIdResponse } from 'api/types'
-import { downloadBlobFile } from 'containers/main/excel'
-import { IOutsourcingTypeWorks } from 'types'
+} from "./util"
+import { IAttachmentsResponse, ICommonResponse, IIdResponse } from "api/types"
+import { downloadBlobFile } from "containers/main/excel"
+import { IOutsourcingTypeWorks } from "types"
 
 export const outsourcingApi = apiSlice.injectEndpoints({
     endpoints: (builder) => ({
@@ -92,7 +92,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
             query: (body) => {
                 return {
                     url: `/outsourcing/employees/${body.employeeGuid}`,
-                    method: 'PATCH',
+                    method: "PATCH",
                     params: {
                         supplierId: body.supplierCode,
                     },
@@ -143,7 +143,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
             query: (body) => {
                 return {
                     url: `/outsourcing/applications/${body.supplierCode}/${body.dateFrom}/${body.dateTo}`,
-                    method: 'POST',
+                    method: "POST",
                     body: {
                         employees: body.employees,
                         direction: body.direction,
@@ -181,7 +181,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
             query: (body) => {
                 return {
                     url: `/outsourcing/applications/day/${body.supplierCode}/${body.dateFrom}/${body.dateTo}`,
-                    method: 'POST',
+                    method: "POST",
                     body: {
                         employees: body.employees,
                         direction: body.direction,
@@ -235,8 +235,8 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                                 timeStart: d.timeStart,
                                 timeEnd: d.timeEnd,
                                 guidStringTask: d.guidStringTask,
-                                comment: d.comment || '',
-                            } as IOutsourcingAddDayEmployeeTableRow)
+                                comment: d.comment || "",
+                            }) as IOutsourcingAddDayEmployeeTableRow
                     ),
                 }
             },
@@ -248,16 +248,18 @@ export const outsourcingApi = apiSlice.injectEndpoints({
         >({
             query: (params) => {
                 return {
-                    url: '/outsourcing/employees',
-                    method: 'GET',
+                    url: "/outsourcing/employees",
+                    method: "GET",
                     params: {
                         supplierId: params.supplierCode,
                         ...(params.stores &&
-                            params.stores !== 'None' && {
+                            params.stores !== "None" && {
                                 stores: params.stores,
                             }),
                         returnFiles: params.returnFiles,
-                        employeeGuid: params.employeeGuid ? params.employeeGuid : ''
+                        employeeGuid: params.employeeGuid
+                            ? params.employeeGuid
+                            : "",
                     },
                 }
             },
@@ -272,13 +274,13 @@ export const outsourcingApi = apiSlice.injectEndpoints({
         >({
             query: (body) => {
                 return {
-                    url: '/outsourcing/employees',
-                    method: 'POST',
+                    url: "/outsourcing/employees",
+                    method: "POST",
                     params: {
                         supplierId: body.supplierCode,
                     },
                     body: {
-                        employeeGuid: '',
+                        employeeGuid: "",
                         inn: body.inn,
                         name: `${body.surname} ${body.firstname} ${body.patronymic}`,
                         firstname: body.firstname,
@@ -295,7 +297,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                         guidUnreliable: body.guidUnreliable,
                         oldSurname: body.oldSurname,
                         passportIssueDate: body.passportIssueDate,
-                        checkID: '',
+                        checkID: "",
                     },
                 }
             },
@@ -326,7 +328,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                             `Сотрудники.xlsx`
                         ),
                     // cache: "no-cache",
-                    method: 'GET',
+                    method: "GET",
                 }
             },
         }),
@@ -338,7 +340,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
             query: (body) => {
                 return {
                     url: `/outsourcing/employees/excel/upload/${body.supplierCode}`,
-                    method: 'POST',
+                    method: "POST",
                     body: { data: body.data },
                 }
             },
@@ -365,7 +367,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
             query: (body) => {
                 return {
                     url: `/outsourcing/employees/${body.employeeGuid}`,
-                    method: 'DELETE',
+                    method: "DELETE",
                     params: {
                         supplierId: body.supplierCode,
                     },
@@ -380,7 +382,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                     if (response.data.resultCode === 0) {
                         dispatch(
                             outsourcingApi.util.updateQueryData(
-                                'getOtsourcingEmployees',
+                                "getOtsourcingEmployees",
                                 {
                                     supplierCode: params.supplierCode,
                                     stores: params.stores,
@@ -428,7 +430,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
             query: (body) => {
                 return {
                     url: `/outsourcing/pretensions/${body.supplierCode}`,
-                    method: 'POST',
+                    method: "POST",
                     body: body.data,
                 }
             },
@@ -473,7 +475,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
             query: (params) => {
                 return {
                     url: `/outsourcing/pretension/${params.applicationId}/attachments/${params.fileId}`,
-                    method: 'DELETE',
+                    method: "DELETE",
                     // body: { id: params.fileId },
                 }
             },
@@ -486,7 +488,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                     if (response.data.resultCode === 0) {
                         dispatch(
                             outsourcingApi.util.updateQueryData(
-                                'getAttachments',
+                                "getAttachments",
                                 params.applicationId,
                                 (draft) => {
                                     // The `draft` is Immer-wrapped and can be "mutated" like in createSlice
@@ -508,7 +510,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
             query: (params) => {
                 return {
                     url: `/outsourcing/pretension/${params.applicationId}/attachments`,
-                    method: 'POST',
+                    method: "POST",
                     body: {
                         name: params.name,
                         extension: params.extension,
@@ -527,7 +529,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                     if (response.data.resultCode === 0) {
                         dispatch(
                             outsourcingApi.util.updateQueryData(
-                                'getAttachments',
+                                "getAttachments",
                                 params.applicationId,
                                 (draft) => {
                                     // The `draft` is Immer-wrapped and can be "mutated" like in createSlice
@@ -549,7 +551,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
             query: (params) => {
                 return {
                     url: `/outsourcing/report/sheet_completed`,
-                    method: 'POST',
+                    method: "POST",
                     body: {
                         supplierId: params.supplierCode,
                         separate: params.separate,
@@ -569,7 +571,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
             query: (params) => {
                 return {
                     url: `/outsourcing/report/quality`,
-                    method: 'POST',
+                    method: "POST",
                     body: {
                         supplierId: params.supplierCode,
                         dateFrom: params.dateFrom,
@@ -588,7 +590,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
             query: (params) => {
                 return {
                     url: `/outsourcing/report/plan_fact_divergence`,
-                    method: 'POST',
+                    method: "POST",
                     body: {
                         supplierId: params.supplierCode,
                         dateFrom: params.dateFrom,

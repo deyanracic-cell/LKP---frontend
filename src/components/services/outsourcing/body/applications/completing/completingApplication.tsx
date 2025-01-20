@@ -1,9 +1,9 @@
 import { Button, DatePicker, Flex, Form, Row, Select, Space } from "antd"
-import locale from 'antd/es/date-picker/locale/ru_RU'
-import { FormInstance } from "antd/lib";
-import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button_ok_white.svg'
+import locale from "antd/es/date-picker/locale/ru_RU"
+import { FormInstance } from "antd/lib"
+import { ReactComponent as ButtonOkWhiteIcon } from "icons/button_ok_white.svg"
 import { ICommon } from "types"
-import './styles.css'
+import "./styles.css"
 interface ICompletingApplicationComponentProps {
     stateCommon: ICommon
     form: FormInstance<any>
@@ -13,9 +13,9 @@ interface ICompletingApplicationComponentProps {
 }
 const { Option } = Select
 
-const CompletingApplicationComponent: React.FC<ICompletingApplicationComponentProps> = (
-    props
-) => {
+const CompletingApplicationComponent: React.FC<
+    ICompletingApplicationComponentProps
+> = (props) => {
     return (
         <Form
             form={props.form}
@@ -28,10 +28,10 @@ const CompletingApplicationComponent: React.FC<ICompletingApplicationComponentPr
             size="small"
         >
             <Flex
-                gap={'small'}
+                gap={"small"}
                 justify="center"
                 className="completingApplication__container"
-                wrap={'wrap'}
+                wrap={"wrap"}
             >
                 <Form.Item
                     name="period"
@@ -59,7 +59,7 @@ const CompletingApplicationComponent: React.FC<ICompletingApplicationComponentPr
                         optionFilterProp="children"
                         allowClear={true}
                         onChange={(value: string | string[]) => {
-                            if (value.includes('all')) {
+                            if (value.includes("all")) {
                                 let fr = props.stateCommon.filterStores.map(
                                     (param) => param.id
                                 )
@@ -86,7 +86,7 @@ const CompletingApplicationComponent: React.FC<ICompletingApplicationComponentPr
                     className="red"
                     size="middle"
                     htmlType="submit"
-                    style={{ marginLeft: '3px' }}
+                    style={{ marginLeft: "3px" }}
                 >
                     <Space>
                         <ButtonOkWhiteIcon />
@@ -97,5 +97,5 @@ const CompletingApplicationComponent: React.FC<ICompletingApplicationComponentPr
         </Form>
     )
 }
- 
-export default CompletingApplicationComponent;
+
+export default CompletingApplicationComponent

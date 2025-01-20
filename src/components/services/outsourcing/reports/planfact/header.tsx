@@ -1,17 +1,9 @@
-import {
-    Button,
-    Col,
-    DatePicker,
-    Form,
-    Row,
-    Select,
-    Space,
-} from 'antd'
-import { IOutsourcingPlanFactReportProps } from 'types'
-import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button_ok_white.svg'
-import { inputContainOption } from 'modules/antd/utils'
-import locale from 'antd/es/date-picker/locale/ru_RU'
-import { PageHeader } from '@ant-design/pro-layout'
+import { Button, Col, DatePicker, Form, Row, Select, Space } from "antd"
+import { IOutsourcingPlanFactReportProps } from "types"
+import { ReactComponent as ButtonOkWhiteIcon } from "icons/button_ok_white.svg"
+import { inputContainOption } from "modules/antd/utils"
+import locale from "antd/es/date-picker/locale/ru_RU"
+import { PageHeader } from "@ant-design/pro-layout"
 
 const { Option } = Select
 
@@ -30,7 +22,7 @@ export const OutsourcingPlanFactReportHeader: React.FC<
                             <Button
                                 className="green"
                                 disabled={props.loading}
-                                key={'generateReport'}
+                                key={"generateReport"}
                                 onClick={() => props.generateReport()}
                             >
                                 <Space>
@@ -42,7 +34,7 @@ export const OutsourcingPlanFactReportHeader: React.FC<
                     </Space>,
                 ]}
             />
-            <Row style={{ width: '100%', marginTop: '10px' }}>
+            <Row style={{ width: "100%", marginTop: "10px" }}>
                 <Col>
                     <Form.Item name="period" label="Период">
                         <DatePicker.RangePicker
@@ -58,7 +50,7 @@ export const OutsourcingPlanFactReportHeader: React.FC<
                 </Col>
             </Row>
 
-            <Row style={{ width: '100%', marginTop: '-10px' }}>
+            <Row style={{ width: "100%", marginTop: "-10px" }}>
                 <Col span={12}>
                     <Form.Item
                         name="workTypes"
@@ -79,7 +71,7 @@ export const OutsourcingPlanFactReportHeader: React.FC<
                                 <Option key={param.guid} value={param.guid}>
                                     {param.guid
                                         ? param.name
-                                        : 'Типы работ отстутствуют'}
+                                        : "Типы работ отстутствуют"}
                                 </Option>
                             ))}
                         </Select>

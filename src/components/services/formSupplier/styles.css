@@ -1,37 +1,37 @@
-@import '/src/const/styles.css';
-.form-supplier-content{
+@import "/src/const/styles.css";
+.form-supplier-content {
     height: var(--CONTENT_HEIGHT);
     overflow: auto;
 }
 
-.FormSupplierComponent__header{
+.FormSupplierComponent__header {
     padding: 0 0 20px 0;
 }
-.form-supplier-content .ant-pro-steps-form-steps-container{
+.form-supplier-content .ant-pro-steps-form-steps-container {
     max-width: 100% !important;
 }
 
-.FormSupplierComponent .ant-pro-steps-form .ant-row{
+.FormSupplierComponent .ant-pro-steps-form .ant-row {
     margin-left: 0 !important;
     margin-right: 0 !important;
 }
-.ant-steps-item{
+.ant-steps-item {
     padding-inline-start: 0 !important;
     white-space: wrap !important;
 }
-.FormSupplierComponent .ant-steps-item-container{
+.FormSupplierComponent .ant-steps-item-container {
     display: flex;
     align-items: center;
     justify-content: center;
 }
-.FormSupplierComponent .ant-steps-horizontal{
+.FormSupplierComponent .ant-steps-horizontal {
     justify-content: center;
     column-gap: 10px;
     row-gap: 15px;
     display: grid !important;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
 }
-.FormSupplierComponent .ant-steps-item{
+.FormSupplierComponent .ant-steps-item {
     color: rgba(0, 0, 0, 0.45);
     font-family: var(--BASE_FONT_SECOND);
     font-size: 14px;
@@ -39,15 +39,15 @@
     line-height: normal;
     margin: 0;
 }
-.FormSupplierComponent .ant-steps-item-content{
+.FormSupplierComponent .ant-steps-item-content {
     min-width: 150px;
-    display: block !important;  
+    display: block !important;
 }
-.FormSupplierComponent .ant-steps-item-title{
+.FormSupplierComponent .ant-steps-item-title {
     white-space: nowrap;
-	overflow: hidden;
-   	text-overflow: ellipsis;
-	width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
     color: rgba(0, 0, 0, 0.45);
     font-family: var(--BASE_FONT_SECOND);
     font-size: 14px;
@@ -55,11 +55,11 @@
     line-height: normal;
     margin: 0;
 }
-.FormSupplierComponent .ant-btn:hover{
+.FormSupplierComponent .ant-btn:hover {
     border-color: var(--COLOR_HOVER_FIRST) !important;
     color: var(--COLOR_HOVER_FIRST) !important;
 }
-.FormSupplierComponent .ant-form-item-explain-error{
+.FormSupplierComponent .ant-form-item-explain-error {
     font-family: var(--BASE_FONT_SECOND);
     font-size: 12px;
     font-style: normal;
@@ -67,16 +67,16 @@
     line-height: 100%;
     padding: 3px 0;
 }
-.FormSupplierComponent .ant-space{
+.FormSupplierComponent .ant-space {
     padding-top: 20px;
     justify-content: right;
     width: 100%;
 }
-.FormSupplierComponent .ant-space .ant-space-item{
+.FormSupplierComponent .ant-space .ant-space-item {
     max-width: 250px;
     width: 100%;
 }
-.FormSupplierComponent__btn span{
+.FormSupplierComponent__btn span {
     color: var(--COLOR_TEXT_SECOND);
     font-family: var(--BASE_FONT);
     font-size: 14px;
@@ -84,9 +84,9 @@
     font-weight: 400;
     line-height: 110%;
 }
-.FormSupplierComponent__btn:hover{
+.FormSupplierComponent__btn:hover {
     background-color: var(--COLOR-ACTIVE_ITEMS) !important;
-    opacity: .8;
+    opacity: 0.8;
 }
 
 /* .typical-conditions.ant-select-status-success:not(.ant-select-disabled):not(.ant-select-customize-input):not(.ant-pagination-size-changer)
@@ -94,7 +94,7 @@
  .typical-conditions .ant-input-number-status-success:not(.ant-input-number-disabled):not(.ant-input-number-borderless).ant-input-number{
 border-color: var(--COLOR-ACTIVE_ITEMS)
 } */
-.ant-form-item .ant-form-item-explain-success .typical-conditions{
+.ant-form-item .ant-form-item-explain-success .typical-conditions {
     color: var(--COLOR-ACTIVE_ITEMS);
     font-family: var(--BASE_FONT_SECOND);
     font-size: 12px;
@@ -103,13 +103,13 @@ border-color: var(--COLOR-ACTIVE_ITEMS)
     line-height: 100%;
     padding: 3px 0;
 }
-.form-supplier-page-header__title-container{
+.form-supplier-page-header__title-container {
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
-.form-supplier-page-header__title-subtext{
+.form-supplier-page-header__title-subtext {
     margin: 0;
     color: rgba(0, 0, 0, 0.45);
     font-family: var(--BASE_FONT_SECOND);
@@ -118,7 +118,7 @@ border-color: var(--COLOR-ACTIVE_ITEMS)
     line-height: normal;
     margin: 0;
 }
-.form-supplier-page-header__title-subtext_status{
+.form-supplier-page-header__title-subtext_status {
     color: var(--COLOR-ACTIVE_ITEMS);
 }
 
@@ -130,13 +130,15 @@ border-color: var(--COLOR-ACTIVE_ITEMS)
     column-gap: 10px;
     flex-wrap: wrap;
 }
-.form-supplier-page-header .ant-page-header-heading .ant-page-header-heading-left {
+.form-supplier-page-header
+    .ant-page-header-heading
+    .ant-page-header-heading-left {
     display: block;
     margin: 0;
     width: 100%;
 }
 
-.FormSupplierComponent__subtitle{
+.FormSupplierComponent__subtitle {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
     font-size: 12px;
@@ -144,24 +146,24 @@ border-color: var(--COLOR-ACTIVE_ITEMS)
     font-weight: 400;
     line-height: 100%;
 }
-.FormSupplierComponent .ant-form .ant-form-item .ant-col{
+.FormSupplierComponent .ant-form .ant-form-item .ant-col {
     padding: 0;
 }
-.FormSupplierComponent__subtitle_italic{
+.FormSupplierComponent__subtitle_italic {
     font-style: italic;
     text-align: center;
 }
-.FormSupplierComponent__subtitle_fs-16{
+.FormSupplierComponent__subtitle_fs-16 {
     font-size: 16px;
 }
-.FormSupplierComponent__subtitle-link{
+.FormSupplierComponent__subtitle-link {
     font-family: var(--BASE_FONT);
     font-size: 12px;
     font-style: normal;
     font-weight: 400;
     line-height: 100%;
 }
-.FormSupplierComponent .ant-pro-steps-form-step .ant-btn{
+.FormSupplierComponent .ant-pro-steps-form-step .ant-btn {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
     font-size: 12px;
@@ -171,7 +173,7 @@ border-color: var(--COLOR-ACTIVE_ITEMS)
     border-radius: 0;
 }
 
-.FormSupplierComponent .ant-pro-steps-form-container .ant-select-selector{
+.FormSupplierComponent .ant-pro-steps-form-container .ant-select-selector {
     border-radius: 0;
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
@@ -180,7 +182,7 @@ border-color: var(--COLOR-ACTIVE_ITEMS)
     font-weight: 400;
     line-height: 100%;
 }
-.FormSupplierComponent .ant-picker-input input{
+.FormSupplierComponent .ant-picker-input input {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
     font-size: 12px;
@@ -188,7 +190,7 @@ border-color: var(--COLOR-ACTIVE_ITEMS)
     font-weight: 400;
     line-height: 100%;
 }
-.FormSupplierComponent .ant-input-affix-wrapper{
+.FormSupplierComponent .ant-input-affix-wrapper {
     border-radius: 0;
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
@@ -197,17 +199,19 @@ border-color: var(--COLOR-ACTIVE_ITEMS)
     font-weight: 400;
     line-height: 100%;
 }
-.FormSupplierComponent .ant-pro-steps-form-container  .ant-picker{
+.FormSupplierComponent .ant-pro-steps-form-container .ant-picker {
     border-radius: 0;
     min-height: 30px;
 }
 /* .FormSupplierComponent .ant-input-number-input{
     border-radius: 0;
 } */
-.FormSupplierComponent .ant-pro-steps-form-container  .ant-input-number{
+.FormSupplierComponent .ant-pro-steps-form-container .ant-input-number {
     border-radius: 0;
 }
-.FormSupplierComponent .ant-pro-steps-form-container  .ant-input-number-group-addon{
+.FormSupplierComponent
+    .ant-pro-steps-form-container
+    .ant-input-number-group-addon {
     border-radius: 0;
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
@@ -216,7 +220,7 @@ border-color: var(--COLOR-ACTIVE_ITEMS)
     font-weight: 400;
     line-height: 100%;
 }
-.FormSupplierComponent .ant-input-number-input-wrap{
+.FormSupplierComponent .ant-input-number-input-wrap {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
     font-size: 12px;
@@ -224,7 +228,7 @@ border-color: var(--COLOR-ACTIVE_ITEMS)
     font-weight: 400;
     line-height: 100%;
 }
-.FormSupplierComponent .ant-pro-card .ant-pro-card-title{
+.FormSupplierComponent .ant-pro-card .ant-pro-card-title {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
     font-size: 15px;
@@ -232,12 +236,15 @@ border-color: var(--COLOR-ACTIVE_ITEMS)
     font-weight: 400;
     line-height: 100%;
 }
-.FormSupplierComponent .FormSupplierComponent__step .ant-input-disabled{
+.FormSupplierComponent .FormSupplierComponent__step .ant-input-disabled {
     color: rgba(0, 0, 0, 0.25);
 }
-.FormSupplierComponent .FormSupplierComponent__step .ant-input-number-disabled input{
+.FormSupplierComponent
+    .FormSupplierComponent__step
+    .ant-input-number-disabled
+    input {
     color: rgba(0, 0, 0, 0.25);
 }
-.FormSupplierComponent .FormSupplierComponent__step .ant-input-number:hover{
+.FormSupplierComponent .FormSupplierComponent__step .ant-input-number:hover {
     border-color: var(--COLOR_HOVER_FIRST);
 }

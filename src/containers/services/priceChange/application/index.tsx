@@ -1,9 +1,9 @@
-import React, { useState, useEffect, useCallback } from 'react'
-import { useSelector } from 'react-redux'
-import { IRootState } from 'redux/reducers/state'
-import { openNotification } from 'modules/common'
-import dayjs, { Dayjs } from 'dayjs'
-import { ApplicationComponent } from 'components/services/priceChange/application'
+import React, { useState, useEffect, useCallback } from "react"
+import { useSelector } from "react-redux"
+import { IRootState } from "redux/reducers/state"
+import { openNotification } from "modules/common"
+import dayjs, { Dayjs } from "dayjs"
+import { ApplicationComponent } from "components/services/priceChange/application"
 import {
     actionStatus,
     DateFormat,
@@ -13,21 +13,21 @@ import {
     IWaresLists,
     StatusApplication,
     UploadCustomRequestType,
-} from 'types'
-import { priceChangeActions } from 'redux/actions'
-import { Button, Form, InputNumber, Modal, Space } from 'antd'
-import { noWrapTitle } from 'modules/utils'
-import { CommentComponent } from 'components/services/priceChange/application/comment'
-import { HistoryComponent } from 'components/services/priceChange/application/history'
-import { downloadExcel, fileToBase64 } from 'containers/main/excel'
-import { ReactComponent as ButtonDeleteIcon } from 'icons/delete.svg'
+} from "types"
+import { priceChangeActions } from "redux/actions"
+import { Button, Form, InputNumber, Modal, Space } from "antd"
+import { noWrapTitle } from "modules/utils"
+import { CommentComponent } from "components/services/priceChange/application/comment"
+import { HistoryComponent } from "components/services/priceChange/application/history"
+import { downloadExcel, fileToBase64 } from "containers/main/excel"
+import { ReactComponent as ButtonDeleteIcon } from "icons/delete.svg"
 import {
     CheckOutlined,
     EditOutlined,
     ExclamationCircleOutlined,
-} from '@ant-design/icons'
-import { GroupContainer } from './group'
-import { priceChangeApi } from 'api/priceChange/api'
+} from "@ant-design/icons"
+import { GroupContainer } from "./group"
+import { priceChangeApi } from "api/priceChange/api"
 import {
     IApprovalApi,
     IChangeWaresPriceApi,
@@ -36,12 +36,12 @@ import {
     IRegionsPriceApi,
     IWaresListsApi,
     IWaresPriceHistoryRequest,
-} from 'api/priceChange/types'
-import { getTableWaresListContent } from 'api/priceChange/util'
+} from "api/priceChange/types"
+import { getTableWaresListContent } from "api/priceChange/util"
 
-import _ from 'lodash'
-import { useAppDispatch } from 'redux/store'
-import { COLOR_GREEN_BUTTON } from 'const/constants'
+import _ from "lodash"
+import { useAppDispatch } from "redux/store"
+import { COLOR_GREEN_BUTTON } from "const/constants"
 
 export const ApplicationContainer: React.FC = () => {
     const dispatch = useAppDispatch()
@@ -68,17 +68,17 @@ export const ApplicationContainer: React.FC = () => {
     const [historyParams, setHistoryParams] = useState(
         {} as IWaresPriceHistoryRequest
     )
-    const [titleApplication, setTitleApplication] = useState('')
-    const [editWaresGroup, setEditWaresGroup] = useState('')
+    const [titleApplication, setTitleApplication] = useState("")
+    const [editWaresGroup, setEditWaresGroup] = useState("")
     const [statusApplication, setStatusApplication] = useState({
         id: StatusApplication.formation,
         value: actionStatus.get(StatusApplication.formation)?.value,
     } as IValue)
     const [baseDocument, setBaseDocument] = useState({} as IValue)
-    const [activeKey, setActiveKey] = useState('main')
+    const [activeKey, setActiveKey] = useState("main")
 
     const [visibleGroup, setVisibleGroup] = useState(false)
-    const [searchedColumn, setSearchedColumn] = useState('')
+    const [searchedColumn, setSearchedColumn] = useState("")
 
     const { data: responseWaresRules, isFetching: loadingWaresRules } =
         priceChangeApi.endpoints.getWaresRulesPriceChange.useQuery()
@@ -121,7 +121,7 @@ export const ApplicationContainer: React.FC = () => {
                 !responseWaresRules?.data.inflation &&
                 !responseWaresRules?.data.day
             ) {
-                return { warning: false, desc: '' }
+                return { warning: false, desc: "" }
             }
 
             let warningInflation = false,
@@ -149,20 +149,20 @@ export const ApplicationContainer: React.FC = () => {
                     !warningDay &&
                     date &&
                     date.diff(
-                        dayjs(region.lastDate, 'YYYY-MM-DDTHH:mm:ss'),
-                        'days'
+                        dayjs(region.lastDate, "YYYY-MM-DDTHH:mm:ss"),
+                        "days"
                     ) < responseWaresRules?.data.day
                 ) {
                     warningDay = true
                 }
             }
             warning = warningInflation || warningDay
-            let desc = ''
+            let desc = ""
             if (warningInflation) {
                 desc +=
-                    'Общий уровень изменения цены за год не должен превышать процент инфляции(' +
+                    "Общий уровень изменения цены за год не должен превышать процент инфляции(" +
                     responseWaresRules?.data.inflation +
-                    '%).'
+                    "%)."
             }
             if (warningDay) {
                 desc +=
@@ -216,18 +216,18 @@ export const ApplicationContainer: React.FC = () => {
             dateFrom: responseApplication.data.dateFrom
                 ? dayjs(
                       responseApplication.data.dateFrom,
-                      'YYYY-MM-DDTHH:mm:ss'
+                      "YYYY-MM-DDTHH:mm:ss"
                   )
-                : '',
+                : "",
             // status: result.status.value,
             comment: responseApplication.data.comment,
             // ...newPrice
         })
         updateWaresTablePrice(responseApplication.data.waresList)
         setTitleApplication(
-            'Заявка №' +
+            "Заявка №" +
                 responseApplication.data.number +
-                ' на изменение цен прайса ' +
+                " на изменение цен прайса " +
                 responseApplication.data.priceList.value
         )
         setBaseDocument(responseApplication.data.base)
@@ -252,16 +252,16 @@ export const ApplicationContainer: React.FC = () => {
         }).unwrap()
 
         setTitleApplication(
-            'Заявка на изменение цен прайса ' +
+            "Заявка на изменение цен прайса " +
                 (priceChangeState.waresGroup
                     ? priceChangeState.waresGroup.value
-                    : '')
+                    : "")
         )
         setEditPriceRows([])
         setTableContent(responseWaresList.tableContent)
         setRegions(responseWaresList.regions)
         setEditWaresGroup(
-            priceChangeState.waresGroup ? priceChangeState.waresGroup.id : ''
+            priceChangeState.waresGroup ? priceChangeState.waresGroup.id : ""
         )
         dispatch(priceChangeActions.loadingApplicationModal(false))
     }, [
@@ -304,7 +304,7 @@ export const ApplicationContainer: React.FC = () => {
     ])
 
     function nameNewPriceCommon(id: string, regionId?: string) {
-        return 'priceCommon_' + id + '_' + regionId
+        return "priceCommon_" + id + "_" + regionId
     }
     const check = useCallback(
         (
@@ -329,7 +329,7 @@ export const ApplicationContainer: React.FC = () => {
             )
             return newPrice && price
                 ? Number((newPrice / price) * 100 - 100).toFixed(2)
-                : ''
+                : ""
         },
         [form]
     )
@@ -346,10 +346,10 @@ export const ApplicationContainer: React.FC = () => {
                         }
                         return i
                     })
-                    if (key === 'newPrice') {
+                    if (key === "newPrice") {
                         const warning = checkWaresRules(
                             t,
-                            form.getFieldValue('dateFrom')
+                            form.getFieldValue("dateFrom")
                         )
                         t.warning = warning.warning
                         t.warningDescription = warning.desc
@@ -365,7 +365,7 @@ export const ApplicationContainer: React.FC = () => {
         recordsComment: IChangeData[]
     ) => {
         const newData = onInputChangePrice(recordsPrice, true)
-        const newData2 = newTableData('comment', recordsComment, newData)
+        const newData2 = newTableData("comment", recordsComment, newData)
         setTableContent(newData2)
     }
 
@@ -387,7 +387,7 @@ export const ApplicationContainer: React.FC = () => {
     const onInputChangePrice = useCallback(
         (records: IChangePriceData[], dontNeedSetTableContent?: boolean) => {
             const newData = onInputChange(
-                'newPrice',
+                "newPrice",
                 records.map((record) => ({
                     //   index: record.index,
                     value: record.value,
@@ -421,7 +421,7 @@ export const ApplicationContainer: React.FC = () => {
             text: string | null | undefined,
             recordId: string
         ) => {
-            formComment.setFieldsValue({ comment: text ? text : '' })
+            formComment.setFieldsValue({ comment: text ? text : "" })
             setCommentParams({
                 rowIndex: rowIndex,
                 regId: regId,
@@ -443,11 +443,11 @@ export const ApplicationContainer: React.FC = () => {
             return regions.map((r: IValue) => {
                 const column: any = [
                     {
-                        title: noWrapTitle('Последние изменения'),
+                        title: noWrapTitle("Последние изменения"),
                         children: [
                             {
-                                title: noWrapTitle('Цена (текущая)'),
-                                align: 'right',
+                                title: noWrapTitle("Цена (текущая)"),
+                                align: "right",
                                 width: 120,
                                 render: (
                                     column: IWaresLists,
@@ -462,10 +462,10 @@ export const ApplicationContainer: React.FC = () => {
                                 },
                             },
                             {
-                                title: noWrapTitle('Дата'),
+                                title: noWrapTitle("Дата"),
                                 // dataIndex: 'lastDateCommon',
                                 // key: 'lastDateCommon',
-                                align: 'left',
+                                align: "left",
                                 width: 90,
                                 render: (
                                     column: IWaresLists,
@@ -479,16 +479,16 @@ export const ApplicationContainer: React.FC = () => {
                                     return price?.lastDate
                                         ? dayjs(
                                               price.lastDate,
-                                              'YYYY-MM-DDTHH:mm:ss'
-                                          ).format('DD.MM.YYYY')
-                                        : ''
+                                              "YYYY-MM-DDTHH:mm:ss"
+                                          ).format("DD.MM.YYYY")
+                                        : ""
                                 },
                             },
                         ],
                     },
                     {
-                        title: noWrapTitle('Новая цена'),
-                        align: 'right',
+                        title: noWrapTitle("Новая цена"),
+                        align: "right",
                         width: 120,
                         render: (
                             column: IWaresLists,
@@ -498,19 +498,19 @@ export const ApplicationContainer: React.FC = () => {
                             const price = recordRegionPrice(record, r.id)
                             return actionStatus
                                 .get(statusApplication.id as StatusApplication)
-                                ?.access.includes('edit') ? (
+                                ?.access.includes("edit") ? (
                                 <Form.Item
                                     name={nameNewPriceCommon(record.id, r.id)}
                                 >
                                     <InputNumber
                                         min="0"
                                         type="number"
-                                        style={{ width: '100%' }}
+                                        style={{ width: "100%" }}
                                         onChange={(value: string | null) =>
                                             onInputChangePrice([
                                                 {
                                                     index: index,
-                                                    value: value ? value : '',
+                                                    value: value ? value : "",
                                                     regionId: r.id,
                                                     recordId: record.id,
                                                 },
@@ -524,12 +524,12 @@ export const ApplicationContainer: React.FC = () => {
                         },
                     },
                     {
-                        title: noWrapTitle('Комментарий'),
+                        title: noWrapTitle("Комментарий"),
                         // dataIndex: 'comment',
                         // key: 'comment',
-                        align: 'right',
+                        align: "right",
                         width: 120,
-                        className: 'comment',
+                        className: "comment",
                         render: (
                             column: IWaresLists,
                             record: IWaresLists,
@@ -540,7 +540,7 @@ export const ApplicationContainer: React.FC = () => {
                                 <Space>
                                     <span
                                         data-region={r.id}
-                                        style={{ whiteSpace: 'nowrap' }}
+                                        style={{ whiteSpace: "nowrap" }}
                                     >
                                         {price?.comment}
                                     </span>
@@ -548,7 +548,7 @@ export const ApplicationContainer: React.FC = () => {
                                         .get(
                                             statusApplication.id as StatusApplication
                                         )
-                                        ?.access.includes('edit') ? (
+                                        ?.access.includes("edit") ? (
                                         <Button
                                             title="Редактировать комментарий"
                                             icon={
@@ -569,7 +569,7 @@ export const ApplicationContainer: React.FC = () => {
                                             }}
                                         />
                                     ) : (
-                                        ''
+                                        ""
                                     )}
                                 </Space>
                             )
@@ -577,13 +577,13 @@ export const ApplicationContainer: React.FC = () => {
                     },
                     {
                         title: (
-                            <span style={{ whiteSpace: 'nowrap' }}>
+                            <span style={{ whiteSpace: "nowrap" }}>
                                 Цена на <br /> начало года
                             </span>
                         ),
                         // dataIndex: 'yearPriceCommon',
                         // key: 'yearPriceCommon',
-                        align: 'right',
+                        align: "right",
                         width: 95,
                         render: (
                             column: IWaresLists,
@@ -595,13 +595,13 @@ export const ApplicationContainer: React.FC = () => {
                         },
                     },
                     {
-                        title: noWrapTitle('Процент изменения цены'),
+                        title: noWrapTitle("Процент изменения цены"),
                         children: [
                             {
-                                title: noWrapTitle('от текущей'),
-                                dataIndex: 'id',
-                                key: 'id',
-                                align: 'right',
+                                title: noWrapTitle("от текущей"),
+                                dataIndex: "id",
+                                key: "id",
+                                align: "right",
                                 width: 90,
                                 render: (id: string, record: IWaresLists) => {
                                     return (
@@ -634,10 +634,10 @@ export const ApplicationContainer: React.FC = () => {
                                 },
                             },
                             {
-                                title: noWrapTitle('от начала года'),
-                                dataIndex: 'newPerYear',
-                                key: 'newPerYear',
-                                align: 'right',
+                                title: noWrapTitle("от начала года"),
+                                dataIndex: "newPerYear",
+                                key: "newPerYear",
+                                align: "right",
                                 width: 110,
                                 render: (id: string, record: IWaresLists) => {
                                     return (
@@ -674,15 +674,15 @@ export const ApplicationContainer: React.FC = () => {
                 ]
                 if (approvalPosition.length) {
                     column.push({
-                        title: 'История согласования',
+                        title: "История согласования",
                         children: approvalPosition.reduce(
                             (prev: any, curr: string) => {
                                 return [
                                     ...prev,
                                     {
                                         title: curr,
-                                        align: 'center',
-                                        className: 'min-width',
+                                        align: "center",
+                                        className: "min-width",
                                         // width: 120,
                                         render: (
                                             column: IWaresLists,
@@ -700,7 +700,7 @@ export const ApplicationContainer: React.FC = () => {
                                                 )
                                             return approval?.approval ? (
                                                 <CheckOutlined
-                                                    style={{ color: 'green' }}
+                                                    style={{ color: "green" }}
                                                     rev={undefined}
                                                 />
                                             ) : (
@@ -709,9 +709,9 @@ export const ApplicationContainer: React.FC = () => {
                                         },
                                     },
                                     {
-                                        title: 'Комментарий',
-                                        align: 'right',
-                                        className: 'min-width',
+                                        title: "Комментарий",
+                                        align: "right",
+                                        className: "min-width",
                                         // width: 120,
                                         render: (
                                             column: IWaresLists,
@@ -753,18 +753,18 @@ export const ApplicationContainer: React.FC = () => {
 
     const closeModal = useCallback(() => {
         dispatch(priceChangeActions.setViewApplicationAdd(false))
-        dispatch(priceChangeActions.setEditApplicationID(''))
+        dispatch(priceChangeActions.setEditApplicationID(""))
         setTableContent([])
         setRegions([])
         setApprovalPositions([])
         setEditPriceRows([])
-        setEditWaresGroup('')
+        setEditWaresGroup("")
         setStatusApplication({
             id: StatusApplication.formation,
             value: actionStatus.get(StatusApplication.formation)?.value,
         } as IValue)
         setBaseDocument({} as IValue)
-        setActiveKey('main')
+        setActiveKey("main")
         form.resetFields()
     }, [dispatch, form])
 
@@ -774,8 +774,8 @@ export const ApplicationContainer: React.FC = () => {
             funcAfter?: (applicationId: string) => void
         ) => {
             try {
-                let statusId = ''
-                let applicationId = ''
+                let statusId = ""
+                let applicationId = ""
                 if (priceChangeState.editApplicationId) {
                     const response1 =
                         await chgPriceChangeApplicationPerformFetch({
@@ -840,9 +840,9 @@ export const ApplicationContainer: React.FC = () => {
                     .then(async (values) => {
                         if (!editPriceRows.length) {
                             openNotification(
-                                'error',
-                                'Ошибка при сохранении заявки',
-                                'Нет данных для изменения'
+                                "error",
+                                "Ошибка при сохранении заявки",
+                                "Нет данных для изменения"
                             )
                             dispatch(
                                 priceChangeActions.loadingApplicationModal(
@@ -858,11 +858,11 @@ export const ApplicationContainer: React.FC = () => {
                             if (editPriceRows.includes(record.id)) {
                                 if (record.warning) {
                                     warningText.push(
-                                        '(' +
+                                        "(" +
                                             record.code +
-                                            ') ' +
+                                            ") " +
                                             record.name +
-                                            ': ' +
+                                            ": " +
                                             record.warningDescription
                                     )
                                 }
@@ -875,7 +875,7 @@ export const ApplicationContainer: React.FC = () => {
                                                 newPrice: p.newPrice,
                                                 comment: p.comment
                                                     ? p.comment
-                                                    : '',
+                                                    : "",
                                                 lastPrice: p.lastPrice,
                                                 lastDate: p.lastDate,
                                                 yearPrice: p.yearPrice,
@@ -903,7 +903,7 @@ export const ApplicationContainer: React.FC = () => {
                         }
                         if (warningText.length) {
                             Modal.confirm({
-                                title: 'Противоречия условиям изменения цены',
+                                title: "Противоречия условиям изменения цены",
                                 content: (
                                     <Space>{warningText.map((w) => w)}</Space>
                                 ),
@@ -913,7 +913,7 @@ export const ApplicationContainer: React.FC = () => {
                                         rev={undefined}
                                     />
                                 ),
-                                okText: 'Подтвердить',
+                                okText: "Подтвердить",
                                 onOk() {
                                     applyParameters(requestData, funcAfter)
                                 },
@@ -950,7 +950,7 @@ export const ApplicationContainer: React.FC = () => {
         formComment
             .validateFields()
             .then((values) => {
-                onInputChange('comment', [
+                onInputChange("comment", [
                     {
                         // index: commentParams.rowIndex,
                         value: values.comment,
@@ -989,8 +989,8 @@ export const ApplicationContainer: React.FC = () => {
     const uploadExcel = async (options: UploadCustomRequestType) => {
         const { file } = options
         await fileToBase64(file).then(async (fileBase64: string | unknown) => {
-            if (typeof fileBase64 !== 'string') return
-            const k = 'base64,'
+            if (typeof fileBase64 !== "string") return
+            const k = "base64,"
             const i = fileBase64.indexOf(k)
             if (i === -1) return
             dispatch(priceChangeActions.loadingApplicationModal(true))
@@ -1006,7 +1006,7 @@ export const ApplicationContainer: React.FC = () => {
                     response.changedWaresId
                 )
                 setTableContent(response.tableContent)
-                openNotification('success', 'Готово', 'Файл загружен')
+                openNotification("success", "Готово", "Файл загружен")
             } finally {
                 dispatch(priceChangeActions.loadingApplicationModal(false))
             }
@@ -1134,7 +1134,7 @@ export const ApplicationContainer: React.FC = () => {
                                         regionsPrice.push({
                                             id: p.id,
                                             newPrice: p.newPrice,
-                                            comment: p.comment ? p.comment : '',
+                                            comment: p.comment ? p.comment : "",
                                             lastPrice: p.lastPrice,
                                             lastDate: p.lastDate,
                                             yearPrice: p.yearPrice,
@@ -1219,9 +1219,10 @@ export const ApplicationContainer: React.FC = () => {
     const handleClickDownloadHistoryExcel = useCallback(async () => {
         dispatch(priceChangeActions.loadingApplicationModal(true))
         try {
-            const response = await excelApplicationDownloadHistoryPerformFetch(
-                historyParams
-            ).unwrap()
+            const response =
+                await excelApplicationDownloadHistoryPerformFetch(
+                    historyParams
+                ).unwrap()
 
             downloadExcel(
                 response.data,

@@ -1,4 +1,4 @@
-import { IUser, ISupplier } from 'types'
+import { IUser, ISupplier } from "types"
 
 export interface ISupplierInfo {
     name: string
@@ -6,14 +6,14 @@ export interface ISupplierInfo {
 }
 
 export enum MenuKeys {
-    Main = 'main',
-    SupplierTasks = 'supplier-tasks',
-    SupplierUndersupply = 'supplier-undersupply',
-    ScheduleDelivery = 'schedule-delivery',
-    Invoice = 'supplier-invoice',
-    PriceChange = 'supplier-price',
-    Form = 'form',
-    Outsourcing = 'supplier-outsourcing'
+    Main = "main",
+    SupplierTasks = "supplier-tasks",
+    SupplierUndersupply = "supplier-undersupply",
+    ScheduleDelivery = "schedule-delivery",
+    Invoice = "supplier-invoice",
+    PriceChange = "supplier-price",
+    Form = "form",
+    Outsourcing = "supplier-outsourcing",
 }
 
 export interface IMenuItem {

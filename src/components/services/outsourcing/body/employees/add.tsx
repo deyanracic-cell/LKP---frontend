@@ -1,27 +1,18 @@
-import {
-    Modal,
-    Select,
-    Form,
-    DatePicker,
-    Spin,
-    Input,
-    Row,
-    Col,
-} from 'antd'
-import { IOutsourcingEmployeeAddComponentProps } from 'types'
-import locale from 'antd/es/date-picker/locale/ru_RU'
-import { PhoneOutlined } from '@ant-design/icons'
-import dayjs, { Dayjs } from 'dayjs'
-import { UploadPhoto } from './photo'
-import { MaskedInput } from 'antd-mask-input'
-import { TitleModal } from 'components/ui/titleModal/titleModal'
-import { ReactComponent as ModalCloseIcon } from '../../../../../icons/cancel-icon.svg'
-import './styles.css';
-import { BaseButton } from 'components/ui/BaseButton/BaseButton'
-import { ButtonDashed } from 'components/ui/buttonDashed/buttonDashed'
+import { Modal, Select, Form, DatePicker, Spin, Input, Row, Col } from "antd"
+import { IOutsourcingEmployeeAddComponentProps } from "types"
+import locale from "antd/es/date-picker/locale/ru_RU"
+import { PhoneOutlined } from "@ant-design/icons"
+import dayjs, { Dayjs } from "dayjs"
+import { UploadPhoto } from "./photo"
+import { MaskedInput } from "antd-mask-input"
+import { TitleModal } from "components/ui/titleModal/titleModal"
+import { ReactComponent as ModalCloseIcon } from "../../../../../icons/cancel-icon.svg"
+import "./styles.css"
+import { BaseButton } from "components/ui/BaseButton/BaseButton"
+import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
 
 const { Option } = Select
-const minAgeDate = dayjs().add(-14, 'year')
+const minAgeDate = dayjs().add(-14, "year")
 
 export const OutsourcingEmployeeAddComponent: React.FC<
     IOutsourcingEmployeeAddComponentProps
@@ -30,7 +21,7 @@ export const OutsourcingEmployeeAddComponent: React.FC<
         <Modal
             className="modal add-employee OutsourcingEmployeeAddComponent"
             width="700px"
-            styles={{ body: { overflowY: 'auto' } }}
+            styles={{ body: { overflowY: "auto" } }}
             // bodyStyle={{ overflowY: "auto" }}
             centered
             keyboard={false}
@@ -56,7 +47,7 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                     <Form.Item className="OutsourcingEmployeeAddComponent__item">
                         <UploadPhoto
                             form={props.form}
-                            isEdit={props.title === 'Редактирование сотрудника'}
+                            isEdit={props.title === "Редактирование сотрудника"}
                             visible={props.visible}
                         />
                     </Form.Item>
@@ -68,7 +59,7 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                                 Фамилия
                             </p>
                         }
-                        rules={[{ required: true, message: '' }]}
+                        rules={[{ required: true, message: "" }]}
                     >
                         <Input disabled={props.isRevision} />
                     </Form.Item>
@@ -82,7 +73,7 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                         }
                     >
                         <Input
-                            placeholder={'Если фамилия менялась'}
+                            placeholder={"Если фамилия менялась"}
                             disabled={props.isRevision}
                         />
                     </Form.Item>
@@ -95,7 +86,7 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                                 Имя
                             </p>
                         }
-                        rules={[{ required: true, message: '' }]}
+                        rules={[{ required: true, message: "" }]}
                     >
                         <Input disabled={props.isRevision} />
                     </Form.Item>
@@ -108,7 +99,7 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                                 Отчество
                             </p>
                         }
-                        rules={[{ required: true, message: '' }]}
+                        rules={[{ required: true, message: "" }]}
                     >
                         <Input disabled={props.isRevision} />
                     </Form.Item>
@@ -121,21 +112,21 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                                 Дата рождения
                             </p>
                         }
-                        rules={[{ required: true, message: '' }]}
+                        rules={[{ required: true, message: "" }]}
                     >
                         <DatePicker
                             disabled={props.isRevision}
                             format="DD.MM.YYYY"
                             size="small"
-                            style={{ width: '100%' }}
+                            style={{ width: "100%" }}
                             locale={locale}
                             disabledDate={(currentDate: Dayjs) => {
-                                return minAgeDate.isBefore(currentDate, 'day')
+                                return minAgeDate.isBefore(currentDate, "day")
                             }}
                         />
                     </Form.Item>
 
-                    <Row style={{ width: '100%' }} justify={'end'}>
+                    <Row style={{ width: "100%" }} justify={"end"}>
                         <Col span={11}>
                             <Form.Item
                                 className="OutsourcingEmployeeAddComponent__item"
@@ -151,7 +142,7 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                                     {
                                         required: true,
                                         message:
-                                            'Пожалуйста, введите серию паспорта',
+                                            "Пожалуйста, введите серию паспорта",
                                     },
                                     // { pattern: new RegExp("^\\d{4}$"), message: "Серия должна состоять из 4 цифр" }
                                 ]}
@@ -159,7 +150,7 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                                 <Input
                                     disabled={props.isRevision}
                                     placeholder="серия"
-                                    style={{ marginLeft: '10px' }}
+                                    style={{ marginLeft: "10px" }}
                                 />
                             </Form.Item>
                         </Col>
@@ -174,7 +165,7 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                                     {
                                         required: true,
                                         message:
-                                            'Пожалуйста, введите номер паспорта',
+                                            "Пожалуйста, введите номер паспорта",
                                     },
                                     // { pattern: new RegExp("^\\d{6}$"),
                                     // message: "Номер должен состоять из 6 цифр" }
@@ -195,13 +186,13 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                                 Дата выдачи паспорта
                             </p>
                         }
-                        rules={[{ required: true, message: '' }]}
+                        rules={[{ required: true, message: "" }]}
                     >
                         <DatePicker
                             disabled={props.isRevision}
                             format="DD.MM.YYYY"
                             size="small"
-                            style={{ width: '100%' }}
+                            style={{ width: "100%" }}
                             locale={locale}
                         />
                     </Form.Item>
@@ -214,12 +205,12 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                                 ИНН
                             </p>
                         }
-                        rules={[{ required: true, message: '' }]}
+                        rules={[{ required: true, message: "" }]}
                     >
                         <Input disabled={props.isRevision} />
                     </Form.Item>
 
-                    {props.title === 'Редактирование сотрудника' ? (
+                    {props.title === "Редактирование сотрудника" ? (
                         <Form.Item
                             className="OutsourcingEmployeeAddComponent__item"
                             name="phone"
@@ -231,13 +222,13 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                             rules={[
                                 {
                                     required: true,
-                                    message: 'Пожалуйста, введите телефон!',
+                                    message: "Пожалуйста, введите телефон!",
                                 },
                                 {
                                     pattern: new RegExp(
-                                        '^\\d{1}\\d{3}\\d{3}\\d{2}\\d{2}$'
+                                        "^\\d{1}\\d{3}\\d{3}\\d{2}\\d{2}$"
                                     ),
-                                    message: 'Некорректный формат телефона',
+                                    message: "Некорректный формат телефона",
                                 },
                             ]}
                         >
@@ -258,15 +249,15 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                             rules={[
                                 {
                                     required: true,
-                                    message: 'Пожалуйста, введите телефон!',
+                                    message: "Пожалуйста, введите телефон!",
                                     pattern: new RegExp(
-                                        '^\\+7 \\d{3} \\d{3} \\d{2} \\d{2}$'
+                                        "^\\+7 \\d{3} \\d{3} \\d{2} \\d{2}$"
                                     ),
                                 },
                             ]}
                         >
                             <MaskedInput
-                                mask={'+7 000 000 00 00'}
+                                mask={"+7 000 000 00 00"}
                                 prefix={<PhoneOutlined rev={undefined} />}
                             />
                         </Form.Item>
@@ -278,12 +269,12 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                                 Адрес регистрации
                             </p>
                         }
-                        rules={[{ required: true, message: '' }]}
+                        rules={[{ required: true, message: "" }]}
                     >
                         <Input
                             disabled={props.isRevision}
                             placeholder={
-                                'Индекс, город, улица, дом, корпус или строение, номер квартиры'
+                                "Индекс, город, улица, дом, корпус или строение, номер квартиры"
                             }
                         />
                     </Form.Item>
@@ -296,7 +287,7 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                                 Город работы
                             </p>
                         }
-                        rules={[{ required: true, message: '' }]}
+                        rules={[{ required: true, message: "" }]}
                     >
                         <Select
                             placeholder="Укажите город"
@@ -317,7 +308,7 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                                 <Option key={param.id} value={param.id}>
                                     {param.id
                                         ? param.value
-                                        : 'Город неопределен'}
+                                        : "Город неопределен"}
                                 </Option>
                             ))}
                         </Select>
@@ -334,10 +325,10 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                         <DatePicker
                             format="DD.MM.YYYY"
                             size="small"
-                            style={{ width: '100%' }}
+                            style={{ width: "100%" }}
                             locale={locale}
                             disabledDate={(currentDate: Dayjs) => {
-                                return dayjs().isAfter(currentDate, 'day')
+                                return dayjs().isAfter(currentDate, "day")
                             }}
                         />
                     </Form.Item>

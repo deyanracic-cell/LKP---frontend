@@ -1,4 +1,4 @@
-import '../styles.css'
+import "../styles.css"
 import {
     Button,
     DatePicker,
@@ -10,24 +10,24 @@ import {
     Spin,
     Switch,
     TimePicker,
-} from 'antd'
-import { DateFormat, IModalChangeApplicationFormProps, IOptions } from 'types'
-import { ReactComponent as ModalCloseIcon } from '../../../../../icons/cancel-icon.svg'
-import locale from 'antd/es/date-picker/locale/ru_RU'
+} from "antd"
+import { DateFormat, IModalChangeApplicationFormProps, IOptions } from "types"
+import { ReactComponent as ModalCloseIcon } from "../../../../../icons/cancel-icon.svg"
+import locale from "antd/es/date-picker/locale/ru_RU"
 import {
     arrWeeksDay,
     getDisabledWeekendsDays,
     getWeekDay,
     getWeekNumber,
-} from 'modules/weeksday'
-import dayjs, { Dayjs } from 'dayjs'
-import { scheduleDeliveryApi } from 'api/scheduleDelivery/api'
-import _ from 'lodash'
-import { openNotification } from 'modules/common'
-import { TitleModal } from 'components/ui/titleModal/titleModal'
-import './styles.css'
-import { BaseButton } from 'components/ui/BaseButton/BaseButton'
-import { ButtonDashed } from 'components/ui/buttonDashed/buttonDashed'
+} from "modules/weeksday"
+import dayjs, { Dayjs } from "dayjs"
+import { scheduleDeliveryApi } from "api/scheduleDelivery/api"
+import _ from "lodash"
+import { openNotification } from "modules/common"
+import { TitleModal } from "components/ui/titleModal/titleModal"
+import "./styles.css"
+import { BaseButton } from "components/ui/BaseButton/BaseButton"
+import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
 const { Option } = Select
 const { TextArea } = Input
 const weeksday = arrWeeksDay()
@@ -51,40 +51,40 @@ export const ModalChangeApplicationForm: React.FC<
 
     const disabledDate = (currentDate: Dayjs, getFieldValue: any) => {
         // let ruCurrentDate = currentDate.locale('ru')
-        const dayDelivery = getFieldValue('dayDelivery')?.map((i: string) =>
+        const dayDelivery = getFieldValue("dayDelivery")?.map((i: string) =>
             getWeekNumber(i)
         )
         const currentWeekDay = currentDate.isoWeekday()
         const disabledWeekDay = dayDelivery
             ? !dayDelivery.includes(currentWeekDay)
             : true
-        if (getFieldValue('temporarySchedule')) {
+        if (getFieldValue("temporarySchedule")) {
             return (
-                currentDate < dayjs().startOf('day') ||
+                currentDate < dayjs().startOf("day") ||
                 !currentDate.isBetween(
                     temporaryPeriod?.startDate.dayjs,
                     temporaryPeriod?.endDate.dayjs,
-                    'days',
-                    '[]'
+                    "days",
+                    "[]"
                 ) ||
                 disabledWeekDay
             )
         } else if (prohibitionRegularPeriod) {
             return (
-                currentDate < dayjs().startOf('day') ||
+                currentDate < dayjs().startOf("day") ||
                 currentDate.isBetween(
                     prohibitionRegularPeriod?.startDate.dayjs,
                     prohibitionRegularPeriod?.endDate.dayjs,
-                    'days',
-                    '[]'
+                    "days",
+                    "[]"
                 ) ||
                 disabledWeekDay
             )
         }
-        return currentDate < dayjs().startOf('day') || disabledWeekDay
+        return currentDate < dayjs().startOf("day") || disabledWeekDay
     }
     const validatorDate = (value: Dayjs, getFieldValue: any) => {
-        const dayDelivery = getFieldValue('dayDelivery')?.map((i: string) =>
+        const dayDelivery = getFieldValue("dayDelivery")?.map((i: string) =>
             getWeekNumber(i)
         )
         if (!value) {
@@ -92,13 +92,13 @@ export const ModalChangeApplicationForm: React.FC<
         }
         const currentWeekDay = value.isoWeekday()
         if (!dayDelivery || dayDelivery.includes(currentWeekDay)) {
-            if (getFieldValue('temporarySchedule')) {
+            if (getFieldValue("temporarySchedule")) {
                 if (
                     value.isBetween(
                         temporaryPeriod?.startDate.dayjs,
                         temporaryPeriod?.endDate.dayjs,
-                        'days',
-                        '[]'
+                        "days",
+                        "[]"
                     )
                 ) {
                     return Promise.resolve()
@@ -108,8 +108,8 @@ export const ModalChangeApplicationForm: React.FC<
                     !value.isBetween(
                         prohibitionRegularPeriod?.startDate.dayjs,
                         prohibitionRegularPeriod?.endDate.dayjs,
-                        'days',
-                        '[]'
+                        "days",
+                        "[]"
                     )
                 ) {
                     return Promise.resolve()
@@ -126,7 +126,7 @@ export const ModalChangeApplicationForm: React.FC<
             className="modal chg-application ModalChangeApplicationForm"
             width="700px"
             // bodyStyle={{ overflowY: 'auto' }}
-            styles={{ body: { overflowY: 'auto' } }}
+            styles={{ body: { overflowY: "auto" } }}
             centered
             keyboard={false}
             maskClosable={false}
@@ -140,7 +140,7 @@ export const ModalChangeApplicationForm: React.FC<
                 <div className="ModalChangeApplicationForm__footer">
                     <Button
                         type="link"
-                        key={'preview'}
+                        key={"preview"}
                         onClick={props.previewClick}
                     >
                         Предварительный просмотр
@@ -152,14 +152,14 @@ export const ModalChangeApplicationForm: React.FC<
                             key="close"
                         />
                         <BaseButton
-                            key='save'
+                            key="save"
                             text="Сохранить"
                             type="button"
                             onClick={() => props.applyParameters(false)}
                             disabled={props.upsertLoad}
                         />
                         <BaseButton
-                            key='send'
+                            key="send"
                             text="Сохранить и отправить"
                             type="button"
                             onClick={() => props.applyParameters(true)}
@@ -184,7 +184,7 @@ export const ModalChangeApplicationForm: React.FC<
                                 Форматы
                             </p>
                         }
-                        rules={[{ required: true, message: '' }]}
+                        rules={[{ required: true, message: "" }]}
                     >
                         <Select
                             mode="multiple"
@@ -204,7 +204,7 @@ export const ModalChangeApplicationForm: React.FC<
                             }
                             onChange={(value: string | string[]) => {
                                 //@ts-ignore
-                                if (value.includes('all')) {
+                                if (value.includes("all")) {
                                     let fr =
                                         props.stateCommon.availableFormats.map(
                                             (param) => param.id
@@ -223,7 +223,7 @@ export const ModalChangeApplicationForm: React.FC<
                                 <Option key={param.id} value={param.id}>
                                     {param.id
                                         ? param.value
-                                        : 'Формат не настроен'}
+                                        : "Формат не настроен"}
                                 </Option>
                             ))}
                         </Select>
@@ -236,7 +236,7 @@ export const ModalChangeApplicationForm: React.FC<
                                 Города
                             </p>
                         }
-                        rules={[{ required: true, message: '' }]}
+                        rules={[{ required: true, message: "" }]}
                     >
                         <Select
                             mode="multiple"
@@ -256,7 +256,7 @@ export const ModalChangeApplicationForm: React.FC<
                             }
                             onChange={(value: string | string[]) => {
                                 //@ts-ignore
-                                if (value.includes('all')) {
+                                if (value.includes("all")) {
                                     let fr =
                                         props.stateCommon.availableCities.map(
                                             (param) => param.id
@@ -275,7 +275,7 @@ export const ModalChangeApplicationForm: React.FC<
                                 <Option key={param.id} value={param.id}>
                                     {param.id
                                         ? param.value
-                                        : 'Город неопределен'}
+                                        : "Город неопределен"}
                                 </Option>
                             ))}
                         </Select>
@@ -288,7 +288,7 @@ export const ModalChangeApplicationForm: React.FC<
                                 Магазины
                             </p>
                         }
-                        rules={[{ required: true, message: '' }]}
+                        rules={[{ required: true, message: "" }]}
                     >
                         <Select
                             mode="multiple"
@@ -308,7 +308,7 @@ export const ModalChangeApplicationForm: React.FC<
                             }
                             onChange={(value: string | string[]) => {
                                 //@ts-ignore
-                                if (value.includes('all')) {
+                                if (value.includes("all")) {
                                     let fr = props.filterStores.map(
                                         (param) => param.id
                                     )
@@ -337,7 +337,7 @@ export const ModalChangeApplicationForm: React.FC<
                                 Товарные группы
                             </p>
                         }
-                        rules={[{ required: !props.modalEdit, message: '' }]}
+                        rules={[{ required: !props.modalEdit, message: "" }]}
                     >
                         <Select
                             mode="multiple"
@@ -382,7 +382,7 @@ export const ModalChangeApplicationForm: React.FC<
                                 Производители
                             </p>
                         }
-                        rules={[{ required: !props.modalEdit, message: '' }]}
+                        rules={[{ required: !props.modalEdit, message: "" }]}
                     >
                         <Select
                             mode="multiple"
@@ -427,7 +427,7 @@ export const ModalChangeApplicationForm: React.FC<
                                 &deg;Т режим
                             </p>
                         }
-                        rules={[{ required: !props.modalEdit, message: '' }]}
+                        rules={[{ required: !props.modalEdit, message: "" }]}
                     >
                         <Select
                             mode="multiple"
@@ -472,7 +472,7 @@ export const ModalChangeApplicationForm: React.FC<
                                 Способ отправки
                             </p>
                         }
-                        rules={[{ required: true, message: '' }]}
+                        rules={[{ required: true, message: "" }]}
                     >
                         <Select
                             placeholder="Укажите способ отправки"
@@ -493,7 +493,7 @@ export const ModalChangeApplicationForm: React.FC<
                                 Периодичность поставки
                             </p>
                         }
-                        rules={[{ required: true, message: '' }]}
+                        rules={[{ required: true, message: "" }]}
                     >
                         <Input
                             type="number"
@@ -510,7 +510,7 @@ export const ModalChangeApplicationForm: React.FC<
                                 Дни поставки
                             </p>
                         }
-                        rules={[{ required: true, message: '' }]}
+                        rules={[{ required: true, message: "" }]}
                     >
                         <Select
                             mode="multiple"
@@ -521,7 +521,7 @@ export const ModalChangeApplicationForm: React.FC<
                             //@ts-ignore
                             onSelect={(value: any, option: Option) => {
                                 //@ts-ignore
-                                if (value.includes('all')) {
+                                if (value.includes("all")) {
                                     props.handleAddFullClick()
                                     let fr = weeksday.map((param) => param.name)
                                     props.form.setFieldsValue({
@@ -536,7 +536,7 @@ export const ModalChangeApplicationForm: React.FC<
                                 props.handleRemoveClick(value)
                             }}
                             onChange={(value: string | string[]) => {
-                                props.form.validateFields(['dateFrom'])
+                                props.form.validateFields(["dateFrom"])
                             }}
                         >
                             <Option value="all">Выбрать всё</Option>
@@ -589,7 +589,7 @@ export const ModalChangeApplicationForm: React.FC<
                                                                 {
                                                                     required:
                                                                         true,
-                                                                    message: '',
+                                                                    message: "",
                                                                 },
                                                                 ({
                                                                     getFieldValue,
@@ -605,11 +605,11 @@ export const ModalChangeApplicationForm: React.FC<
                                                                         }
                                                                         const daysDelivery =
                                                                             getFieldValue(
-                                                                                'dayDelivery'
+                                                                                "dayDelivery"
                                                                             )
                                                                         const itemsOrderDays =
                                                                             getFieldValue(
-                                                                                'itemsOrderDays'
+                                                                                "itemsOrderDays"
                                                                             )
                                                                         const arrDays =
                                                                             [
@@ -647,7 +647,7 @@ export const ModalChangeApplicationForm: React.FC<
                                                                                     deliveryDay ===
                                                                                         4 &&
                                                                                     daysBefore ===
-                                                                                        '0'
+                                                                                        "0"
                                                                                 ) {
                                                                                     fridayZero =
                                                                                         true
@@ -710,17 +710,17 @@ export const ModalChangeApplicationForm: React.FC<
                                                                             ) {
                                                                                 //выводим ошибку, только на последнем элементе
                                                                                 openNotification(
-                                                                                    'error',
-                                                                                    'Ошибка',
-                                                                                    'Недопустимый график поставки. На день заказа ' +
+                                                                                    "error",
+                                                                                    "Ошибка",
+                                                                                    "Недопустимый график поставки. На день заказа " +
                                                                                         getWeekDay(
                                                                                             currentIndex
                                                                                         ) +
-                                                                                        ' приходится более одного дня поставки: ' +
+                                                                                        " приходится более одного дня поставки: " +
                                                                                         currentDays.join(
-                                                                                            ', '
+                                                                                            ", "
                                                                                         ) +
-                                                                                        '. Измените срок поставки'
+                                                                                        ". Измените срок поставки"
                                                                                 )
                                                                             }
                                                                             return Promise.reject()
@@ -739,9 +739,9 @@ export const ModalChangeApplicationForm: React.FC<
                                                                                 value.name
                                                                             ) {
                                                                                 openNotification(
-                                                                                    'error',
-                                                                                    'Ошибка',
-                                                                                    'Не допустима установка на день заказа ПТ более одного дня поставки при наличии графика ПТ-0'
+                                                                                    "error",
+                                                                                    "Ошибка",
+                                                                                    "Не допустима установка на день заказа ПТ более одного дня поставки при наличии графика ПТ-0"
                                                                                 )
                                                                             }
                                                                             return Promise.reject()
@@ -760,17 +760,17 @@ export const ModalChangeApplicationForm: React.FC<
                                                                                 value.name
                                                                             ) {
                                                                                 openNotification(
-                                                                                    'error',
-                                                                                    'Ошибка',
-                                                                                    'Недопустимый график поставки. На день заказа ' +
+                                                                                    "error",
+                                                                                    "Ошибка",
+                                                                                    "Недопустимый график поставки. На день заказа " +
                                                                                         getWeekDay(
                                                                                             currentIndex
                                                                                         ) +
-                                                                                        ' приходится более 3 дней поставки: ' +
+                                                                                        " приходится более 3 дней поставки: " +
                                                                                         currentDays.join(
-                                                                                            ', '
+                                                                                            ", "
                                                                                         ) +
-                                                                                        '. Измените срок поставки'
+                                                                                        ". Измените срок поставки"
                                                                                 )
                                                                             }
                                                                             return Promise.reject()
@@ -787,7 +787,7 @@ export const ModalChangeApplicationForm: React.FC<
                                                                                         value.name &&
                                                                                     props.form.getFieldError(
                                                                                         [
-                                                                                            'itemsOrderDays',
+                                                                                            "itemsOrderDays",
                                                                                             i.name,
                                                                                         ]
                                                                                     )
@@ -795,7 +795,7 @@ export const ModalChangeApplicationForm: React.FC<
                                                                                         0 &&
                                                                                     props.form.getFieldValue(
                                                                                         [
-                                                                                            'itemsOrderDays',
+                                                                                            "itemsOrderDays",
                                                                                             i.name,
                                                                                         ]
                                                                                     ) !==
@@ -803,7 +803,7 @@ export const ModalChangeApplicationForm: React.FC<
                                                                                 ) {
                                                                                     needValidateFields.push(
                                                                                         [
-                                                                                            'itemsOrderDays',
+                                                                                            "itemsOrderDays",
                                                                                             i.name,
                                                                                         ]
                                                                                     )
@@ -845,7 +845,7 @@ export const ModalChangeApplicationForm: React.FC<
                                     </Form.Item>
                                 </>
                             ) : (
-                                ''
+                                ""
                             )
                         }
                     </Form.List>
@@ -857,12 +857,12 @@ export const ModalChangeApplicationForm: React.FC<
                                 Время заказа, до
                             </p>
                         }
-                        rules={[{ required: true, message: '' }]}
+                        rules={[{ required: true, message: "" }]}
                     >
                         <TimePicker
-                            style={{ width: '100%' }}
+                            style={{ width: "100%" }}
                             locale={locale}
-                            format={'HH:mm'}
+                            format={"HH:mm"}
                         />
                     </Form.Item>
                     <Form.Item
@@ -897,9 +897,9 @@ export const ModalChangeApplicationForm: React.FC<
                                             const arrDisabled =
                                                 getDisabledWeekendsDays(
                                                     getFieldValue(
-                                                        'itemsOrderDays'
+                                                        "itemsOrderDays"
                                                     ),
-                                                    getFieldValue('dayDelivery')
+                                                    getFieldValue("dayDelivery")
                                                 )
                                             if (
                                                 !value ||
@@ -911,7 +911,7 @@ export const ModalChangeApplicationForm: React.FC<
                                             }
                                             return Promise.reject(
                                                 new Error(
-                                                    'Выходные дни пересекаются с днями заказа'
+                                                    "Выходные дни пересекаются с днями заказа"
                                                 )
                                             )
                                         },
@@ -927,7 +927,7 @@ export const ModalChangeApplicationForm: React.FC<
                                     allowClear={true}
                                     onChange={(value: string | string[]) => {
                                         //@ts-ignore
-                                        if (value.includes('all')) {
+                                        if (value.includes("all")) {
                                             let fr = weeksday.map(
                                                 (param) => param.name
                                             )
@@ -943,8 +943,8 @@ export const ModalChangeApplicationForm: React.FC<
                                             key={param.key}
                                             value={param.name}
                                             disabled={getDisabledWeekendsDays(
-                                                getFieldValue('itemsOrderDays'),
-                                                getFieldValue('dayDelivery')
+                                                getFieldValue("itemsOrderDays"),
+                                                getFieldValue("dayDelivery")
                                             ).includes(param.name)}
                                         >
                                             {param.name}
@@ -973,7 +973,7 @@ export const ModalChangeApplicationForm: React.FC<
                             />
                         </Form.Item>
                     ) : (
-                        ''
+                        ""
                     )}
                     <Form.Item
                         className="ModalChangeApplicationForm__item"
@@ -993,20 +993,20 @@ export const ModalChangeApplicationForm: React.FC<
                                     </p>
                                 }
                                 help={
-                                    !getFieldValue('temporarySchedule') &&
+                                    !getFieldValue("temporarySchedule") &&
                                     prohibitionRegularPeriod
-                                        ? 'Установлен запрет на изменение графиков в период: ' +
+                                        ? "Установлен запрет на изменение графиков в период: " +
                                           prohibitionRegularPeriod?.startDate.dayjs.format(
-                                              'DD.MM.YYYY'
+                                              "DD.MM.YYYY"
                                           ) +
-                                          ' - ' +
+                                          " - " +
                                           prohibitionRegularPeriod?.endDate.dayjs.format(
-                                              'DD.MM.YYYY'
+                                              "DD.MM.YYYY"
                                           )
-                                        : ''
+                                        : ""
                                 }
                                 rules={[
-                                    { required: true, message: '' },
+                                    { required: true, message: "" },
                                     ({ getFieldValue }) => ({
                                         validator(_, value) {
                                             return validatorDate(
@@ -1020,7 +1020,7 @@ export const ModalChangeApplicationForm: React.FC<
                                 <DatePicker
                                     format={DateFormat.toStringDDDot}
                                     size="small"
-                                    style={{ width: '100%' }}
+                                    style={{ width: "100%" }}
                                     locale={locale}
                                     disabledDate={(currentDate: Dayjs) => {
                                         return disabledDate(
@@ -1051,48 +1051,48 @@ export const ModalChangeApplicationForm: React.FC<
                                         </p>
                                     }
                                     help={
-                                        getFieldValue('temporarySchedule')
-                                            ? 'Доступный период для временного графика: ' +
+                                        getFieldValue("temporarySchedule")
+                                            ? "Доступный период для временного графика: " +
                                               temporaryPeriod?.startDate.dayjs.format(
-                                                  'DD.MM.YYYY'
+                                                  "DD.MM.YYYY"
                                               ) +
-                                              ' - ' +
+                                              " - " +
                                               temporaryPeriod?.endDate.dayjs.format(
-                                                  'DD.MM.YYYY'
+                                                  "DD.MM.YYYY"
                                               )
-                                            : ''
+                                            : ""
                                     }
                                     rules={[
                                         {
                                             required:
                                                 getFieldValue(
-                                                    'temporarySchedule'
+                                                    "temporarySchedule"
                                                 ),
-                                            message: '',
+                                            message: "",
                                         },
                                         ({ getFieldValue }) => ({
                                             validator(_, value) {
                                                 // return validatorDate(value, getFieldValue);
                                                 if (
                                                     getFieldValue(
-                                                        'temporarySchedule'
+                                                        "temporarySchedule"
                                                     )
                                                 ) {
                                                     if (
                                                         value.isBetween(
                                                             getFieldValue(
-                                                                'dateFrom'
+                                                                "dateFrom"
                                                             )
                                                                 ? getFieldValue(
-                                                                      'dateFrom'
+                                                                      "dateFrom"
                                                                   )
                                                                 : temporaryPeriod
                                                                       ?.startDate
                                                                       .dayjs,
                                                             temporaryPeriod
                                                                 ?.endDate.dayjs,
-                                                            'days',
-                                                            '[]'
+                                                            "days",
+                                                            "[]"
                                                         )
                                                     ) {
                                                         return Promise.resolve()
@@ -1108,12 +1108,12 @@ export const ModalChangeApplicationForm: React.FC<
                                     <DatePicker
                                         format={DateFormat.toStringDDDot}
                                         disabled={
-                                            !getFieldValue('temporarySchedule')
+                                            !getFieldValue("temporarySchedule")
                                         }
                                         defaultPickerValue={
                                             temporaryPeriod?.startDate.dayjs
                                         }
-                                        style={{ width: '100%' }}
+                                        style={{ width: "100%" }}
                                         size="small"
                                         locale={locale}
                                         disabledDate={(currentDate: Dayjs) => {
@@ -1121,28 +1121,28 @@ export const ModalChangeApplicationForm: React.FC<
 
                                             if (
                                                 getFieldValue(
-                                                    'temporarySchedule'
+                                                    "temporarySchedule"
                                                 )
                                             ) {
                                                 return (
                                                     currentDate <
                                                         dayjs().startOf(
-                                                            'day'
+                                                            "day"
                                                         ) ||
                                                     !currentDate.isBetween(
                                                         getFieldValue(
-                                                            'dateFrom'
+                                                            "dateFrom"
                                                         )
                                                             ? getFieldValue(
-                                                                  'dateFrom'
+                                                                  "dateFrom"
                                                               )
                                                             : temporaryPeriod
                                                                   ?.startDate
                                                                   .dayjs,
                                                         temporaryPeriod?.endDate
                                                             .dayjs,
-                                                        'days',
-                                                        '[]'
+                                                        "days",
+                                                        "[]"
                                                     )
                                                 )
                                             }
@@ -1153,7 +1153,7 @@ export const ModalChangeApplicationForm: React.FC<
                             )}
                         </Form.Item>
                     ) : (
-                        ''
+                        ""
                     )}
                     <Form.Item
                         className="ModalChangeApplicationForm__item"

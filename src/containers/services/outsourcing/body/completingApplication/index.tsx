@@ -1,11 +1,11 @@
-import { Form } from 'antd'
-import CompletingApplicationComponent from 'components/services/outsourcing/body/applications/completing/completingApplication'
-import dayjs from 'dayjs'
-import { openNotification } from 'modules/common'
-import { useCallback, useEffect, useState } from 'react'
-import { useSelector } from 'react-redux'
-import { IRootState } from 'redux/reducers/state'
-import { DateFormat, IAvailableStores } from 'types'
+import { Form } from "antd"
+import CompletingApplicationComponent from "components/services/outsourcing/body/applications/completing/completingApplication"
+import dayjs from "dayjs"
+import { openNotification } from "modules/common"
+import { useCallback, useEffect, useState } from "react"
+import { useSelector } from "react-redux"
+import { IRootState } from "redux/reducers/state"
+import { DateFormat, IAvailableStores } from "types"
 
 const OutsourcingApplicationsCompletingContainer: React.FC = () => {
     const stateOutsourcing = useSelector(
@@ -15,7 +15,7 @@ const OutsourcingApplicationsCompletingContainer: React.FC = () => {
         (state: IRootState) => state.user.currentSupplier
     )
     const stateCommon = useSelector((state: IRootState) => state.common)
-    const [newChkStores, setCheckStoresValue] = useState([''])
+    const [newChkStores, setCheckStoresValue] = useState([""])
     const [newStartDate, setNewStartDate] = useState(
         stateOutsourcing.period.startDate
     )
@@ -52,7 +52,7 @@ const OutsourcingApplicationsCompletingContainer: React.FC = () => {
             if (newChkStores.includes(element.id)) listStores.push(element)
         })
         if (listStores.length === 0) {
-            openNotification('error', 'Ошибка', 'Не выбраны магазины!')
+            openNotification("error", "Ошибка", "Не выбраны магазины!")
             return
         }
 
@@ -65,8 +65,8 @@ const OutsourcingApplicationsCompletingContainer: React.FC = () => {
         try {
             // await запрос (requestData).unwrap()
             openNotification(
-                'success',
-                'Готово',
+                "success",
+                "Готово",
                 `Работа с заявкой за период c ${newStartDate} по ${newEndDate} по указанным магазинам завершена`
             )
         } catch {}

@@ -1,13 +1,13 @@
-import React, { Suspense } from 'react'
-import { Route, Routes } from 'react-router-dom'
-import Fallback from 'components/common/fallback'
-import { IRouterProps } from 'types/route'
+import React, { Suspense } from "react"
+import { Route, Routes } from "react-router-dom"
+import Fallback from "components/common/fallback"
+import { IRouterProps } from "types/route"
 import {
     authorizedServicesIroute,
     unauthorizedServicesIroute,
-} from 'base/router'
-import { authorizedZone, unauthorizedZoneIroute } from './main/routers'
-import NotFound from 'components/common/notFound/notFound'
+} from "base/router"
+import { authorizedZone, unauthorizedZoneIroute } from "./main/routers"
+import NotFound from "components/common/notFound/notFound"
 
 export const Router: React.FC<IRouterProps> = (props: IRouterProps) => {
     const authServices = authorizedServicesIroute(props.roles)
@@ -26,7 +26,7 @@ export const Router: React.FC<IRouterProps> = (props: IRouterProps) => {
                                 element={<service.Component />}
                             />
                         ))}
-                        <Route path={'*'} element={<NotFound />} />
+                        <Route path={"*"} element={<NotFound />} />
                     </>
                 ) : props.appInitialized ? (
                     <>
@@ -37,10 +37,10 @@ export const Router: React.FC<IRouterProps> = (props: IRouterProps) => {
                                 element={<service.Component />}
                             />
                         ))}
-                        <Route path={'*'} element={<NotFound />} />
+                        <Route path={"*"} element={<NotFound />} />
                     </>
                 ) : (
-                    ''
+                    ""
                 )}
                 {/* <Route
             path={"*"}

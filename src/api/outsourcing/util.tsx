@@ -1,4 +1,4 @@
-import dayjs from 'dayjs'
+import dayjs from "dayjs"
 import {
     IOutsourcingApplicationsTableRow,
     IOutsourcingApplicationsResponse,
@@ -14,10 +14,10 @@ import {
     IOutsourcingPretensionInfoApi,
     IOutsourcingPretensionInfoResponse,
     IOutsourcingWorkTypesResponse,
-} from './types'
-import { outsourcingApi } from './api'
-import scrollIntoView from 'scroll-into-view'
-import { DateFormat, IOutsourcingTypeWorks } from 'types'
+} from "./types"
+import { outsourcingApi } from "./api"
+import scrollIntoView from "scroll-into-view"
+import { DateFormat, IOutsourcingTypeWorks } from "types"
 
 export const getWorkTypes = (
     response: IOutsourcingWorkTypesResponse
@@ -62,7 +62,7 @@ export const getTableApplicationsContent = (
             guidStringTask: element.guidStringTask,
             gender: element.gender,
             comment: element.comment,
-            outsourcingApplication: element.outsourcingApplication
+            outsourcingApplication: element.outsourcingApplication,
         }
         element.outsourcingApplication.forEach((d) => {
             //@ts-ignore
@@ -93,14 +93,14 @@ export const getTableEmployeesContent = (
             city.push(element.city)
         }
         element.date = element.date
-            ? dayjs(element.date, DateFormat.toStringYYY).format('DD.MM.YYYY')
-            : ''
+            ? dayjs(element.date, DateFormat.toStringYYY).format("DD.MM.YYYY")
+            : ""
         element.birthdate = element.birthdate
             ? dayjs(element.birthdate, DateFormat.toStringYYY).format(
-                  'DD.MM.YYYY'
+                  "DD.MM.YYYY"
               )
-            : ''
-        element.passport = element.passportSeries + ' ' + element.passportNumber
+            : ""
+        element.passport = element.passportSeries + " " + element.passportNumber
     })
     const data: IOutsourcingEmployeesResponse = {
         resultCode: response.resultCode,
@@ -119,7 +119,7 @@ export const updateEmployees = async (
     // if(response.resultCode ===0){
     dispatch(
         outsourcingApi.util.updateQueryData(
-            'getOtsourcingEmployees',
+            "getOtsourcingEmployees",
             { supplierCode: supplierCode, stores: stores },
             (draft) => {
                 if (response.data.tableContent.length) {
@@ -141,7 +141,7 @@ export const updateEmployees = async (
                         ...new Set([...draft.data.city, ...response.data.city]),
                     ]
                     // @ts-ignore
-                    scrollIntoView(document.getElementById('employees-table'), {
+                    scrollIntoView(document.getElementById("employees-table"), {
                         align: {
                             top: 1,
                         },
@@ -174,7 +174,7 @@ export const getTablePretensionsContent = (
         tableContent.push({
             shop: element.shop.value,
             date: dayjs(element.date, DateFormat.toStringYYY).format(
-                'DD.MM.YYYY'
+                "DD.MM.YYYY"
             ),
             guid: element.guid,
             name: element.name,
@@ -208,7 +208,7 @@ export const updatePretensions = async (
     // if(response.resultCode ===0){
     dispatch(
         outsourcingApi.util.updateQueryData(
-            'getOtsourcingPretensions',
+            "getOtsourcingPretensions",
             {
                 supplierCode: supplierCode,
                 stores: stores,
@@ -241,7 +241,7 @@ export const updatePretensions = async (
                         draft.data.tableContent[index] =
                             response.data.tableContent[0]
                         scrollElement = document
-                            .getElementById('pretensions-table')
+                            .getElementById("pretensions-table")
                             ?.querySelectorAll(
                                 "[data-row-key='" +
                                     response.data.tableContent[0].guid +
@@ -254,7 +254,7 @@ export const updatePretensions = async (
                                 response.data.tableContent
                             )
                         scrollElement =
-                            document.getElementById('pretensions-table')
+                            document.getElementById("pretensions-table")
                         top = 1
                     }
                     // @ts-ignore
@@ -297,7 +297,7 @@ export const getTableSelectionEmployeesContent = (
             typeWork: element.typeWork.value,
             typeWorkGuid: element.typeWork.id,
             date: dayjs(element.date, DateFormat.toStringYYY).format(
-                'DD.MM.YYYY'
+                "DD.MM.YYYY"
             ),
             countFact: element.countFact,
             countPretension: element.countPretension,
@@ -328,7 +328,7 @@ export const getPretensionInfoContent = (
         res.data = {
             shop: element.shop.id,
             date: dayjs(element.date, DateFormat.toStringYYY).format(
-                'DD.MM.YYYY'
+                "DD.MM.YYYY"
             ),
             guid: element.guid,
             name: element.name,
@@ -361,7 +361,7 @@ export const updateApplications = async (
     // if(response.resultCode ===0){
     dispatch(
         outsourcingApi.util.updateQueryData(
-            'getOtsourcingApplications',
+            "getOtsourcingApplications",
             {
                 supplierCode: supplierCode,
                 stores: stores,
@@ -408,14 +408,14 @@ export const updateApplications = async (
 
                     if (elementKey) {
                         scrollElement = document
-                            .getElementById('pretensions-table')
+                            .getElementById("pretensions-table")
                             ?.querySelectorAll(
                                 "[data-row-key='" + elementKey + "']"
                             )[0]
                         top = 0.5
                     } else {
                         scrollElement =
-                            document.getElementById('outsourcing-table')
+                            document.getElementById("outsourcing-table")
                         top = 1
                     }
                     // @ts-ignore

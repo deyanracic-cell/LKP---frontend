@@ -1,6 +1,6 @@
-@import '/src/const/styles.css';
+@import "/src/const/styles.css";
 
-.ModalChangeApplicationForm__subtitle{
+.ModalChangeApplicationForm__subtitle {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
     font-size: 12px;
@@ -8,10 +8,10 @@
     font-weight: 400;
     line-height: 80%;
 }
-.ModalChangeApplicationForm__item{
+.ModalChangeApplicationForm__item {
     margin-bottom: 15px;
 }
-.ModalChangeApplicationForm .ant-select .ant-select-selector{
+.ModalChangeApplicationForm .ant-select .ant-select-selector {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
     font-size: 12px;
@@ -19,7 +19,7 @@
     font-weight: 400;
     line-height: 80%;
 }
-.ModalChangeApplicationForm .ant-picker{
+.ModalChangeApplicationForm .ant-picker {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
     font-size: 12px;
@@ -28,7 +28,7 @@
     line-height: 80%;
     height: 24px;
 }
-.ModalChangeApplicationForm textarea{
+.ModalChangeApplicationForm textarea {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
     font-size: 12px;
@@ -37,7 +37,7 @@
     line-height: 80%;
     padding: 2px;
 }
-.ModalChangeApplicationForm .ant-picker-input input{
+.ModalChangeApplicationForm .ant-picker-input input {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
     font-size: 12px;
@@ -45,7 +45,7 @@
     font-weight: 400;
     line-height: 80%;
 }
-.ModalChangeApplicationForm .ant-input-group-addon{
+.ModalChangeApplicationForm .ant-input-group-addon {
     border-radius: 0;
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
@@ -54,7 +54,7 @@
     font-weight: 400;
     line-height: 80%;
 }
-.ModalChangeApplicationForm .ant-input-wrapper.ant-input-group input{
+.ModalChangeApplicationForm .ant-input-wrapper.ant-input-group input {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
     font-size: 12px;
@@ -63,12 +63,12 @@
     line-height: 80%;
     height: 24px;
 }
-.ModalChangeApplicationForm__footer{
+.ModalChangeApplicationForm__footer {
     display: flex;
     flex-direction: column;
     row-gap: 20px;
 }
-.ModalChangeApplicationForm__footer-container{
+.ModalChangeApplicationForm__footer-container {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
     gap: 5px;

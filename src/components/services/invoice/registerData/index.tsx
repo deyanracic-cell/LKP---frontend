@@ -1,17 +1,17 @@
-import React from 'react'
-import './styles.css'
-import { IRegisterDataComponent } from 'types/invoice'
-import { Button, Col, Popconfirm, Row, Space, Table } from 'antd'
-import dayjs from 'dayjs'
-import { ReactComponent as PrintIcon } from 'icons/print.svg'
-import { ReactComponent as DeleteIcon } from 'icons/delete.svg'
-import { ReactComponent as ButtonOkWhiteIcon } from 'icons/button_ok_white.svg'
+import React from "react"
+import "./styles.css"
+import { IRegisterDataComponent } from "types/invoice"
+import { Button, Col, Popconfirm, Row, Space, Table } from "antd"
+import dayjs from "dayjs"
+import { ReactComponent as PrintIcon } from "icons/print.svg"
+import { ReactComponent as DeleteIcon } from "icons/delete.svg"
+import { ReactComponent as ButtonOkWhiteIcon } from "icons/button_ok_white.svg"
 import {
     InfoCircleOutlined,
     CloseOutlined,
     ReloadOutlined,
-} from '@ant-design/icons'
-import { IRegisterItemsData } from 'api/invoice/types'
+} from "@ant-design/icons"
+import { IRegisterItemsData } from "api/invoice/types"
 
 export const RegisterData: React.FC<IRegisterDataComponent> = (
     props: IRegisterDataComponent
@@ -21,14 +21,14 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
             {
                 title: (
                     <Row align="middle">
-                        <Col flex={'30px'}></Col>
-                        <Col flex={'auto'}>
+                        <Col flex={"30px"}></Col>
+                        <Col flex={"auto"}>
                             {props.createRegister
-                                ? 'СОЗДАНИЕ РЕЕСТРА ПРИХОДНЫХ НАКЛАДНЫХ'
-                                : 'РЕЕСТР ПРИХОДНЫХ НАКЛАДНЫХ'}
+                                ? "СОЗДАНИЕ РЕЕСТРА ПРИХОДНЫХ НАКЛАДНЫХ"
+                                : "РЕЕСТР ПРИХОДНЫХ НАКЛАДНЫХ"}
                         </Col>
 
-                        <Col flex={'30px'}>
+                        <Col flex={"30px"}>
                             <Popconfirm
                                 title="Отменить изменения в реестре?"
                                 okText="Да"
@@ -56,12 +56,12 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
                         </Col>
                     </Row>
                 ),
-                className: 'title-register',
+                className: "title-register",
                 children: [
                     {
-                        title: '№ приходной',
-                        dataIndex: 'invoiceNumber',
-                        align: 'left',
+                        title: "№ приходной",
+                        dataIndex: "invoiceNumber",
+                        align: "left",
                         render: (
                             invoiceNumber: string,
                             record: IRegisterItemsData
@@ -86,19 +86,20 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
                         },
                     },
                     {
-                        title: 'Дата приходной',
-                        dataIndex: 'invoiceDate',
-                        align: 'left',
+                        title: "Дата приходной",
+                        dataIndex: "invoiceDate",
+                        align: "left",
                         render: (invoiceDate: string) => {
-                            return dayjs(invoiceDate, 'YYYY-MM-DDTHH:mm:ss').format(
-                                'DD.MM.YYYY'
-                            )
+                            return dayjs(
+                                invoiceDate,
+                                "YYYY-MM-DDTHH:mm:ss"
+                            ).format("DD.MM.YYYY")
                         },
                     },
                     {
-                        title: '№ накладной',
-                        dataIndex: 'supplierInvoiceNumber',
-                        align: 'left',
+                        title: "№ накладной",
+                        dataIndex: "supplierInvoiceNumber",
+                        align: "left",
                         onCell: (record: IRegisterItemsData) => ({
                             colSpan:
                                 props.createRegister || props.editRegister
@@ -107,9 +108,9 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
                         }),
                     },
                     {
-                        title: '',
-                        dataIndex: 'invoiceId',
-                        align: 'center',
+                        title: "",
+                        dataIndex: "invoiceId",
+                        align: "center",
                         width: 50,
                         onCell: (record: IRegisterItemsData) => ({
                             colSpan:
@@ -156,11 +157,11 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
             columns={columns}
             dataSource={props.data}
             bordered
-            size={'small'}
+            size={"small"}
             pagination={false}
             rowKey="invoiceId"
             sticky={true}
-            rowClassName={(record, index) => (record.errors ? 'error' : '')}
+            rowClassName={(record, index) => (record.errors ? "error" : "")}
             summary={(pageData) => (
                 <Table.Summary fixed="bottom">
                     <Table.Summary.Row>
@@ -179,7 +180,7 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
                                             >
                                                 <Button className="green">
                                                     <Space align="baseline">
-                                                        <ButtonOkWhiteIcon />{' '}
+                                                        <ButtonOkWhiteIcon />{" "}
                                                         Отправить
                                                     </Space>
                                                 </Button>
@@ -214,7 +215,7 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
                                                     <Space align="baseline">
                                                         <ReloadOutlined
                                                             rev={undefined}
-                                                        />{' '}
+                                                        />{" "}
                                                         Отменить
                                                     </Space>
                                                 </Button>
@@ -232,7 +233,7 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
                                             >
                                                 <Button className="green">
                                                     <Space align="baseline">
-                                                        <ButtonOkWhiteIcon />{' '}
+                                                        <ButtonOkWhiteIcon />{" "}
                                                         Сохранить
                                                     </Space>
                                                 </Button>
@@ -259,7 +260,7 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
                                                     <Space align="baseline">
                                                         <ReloadOutlined
                                                             rev={undefined}
-                                                        />{' '}
+                                                        />{" "}
                                                         Отменить
                                                     </Space>
                                                 </Button>

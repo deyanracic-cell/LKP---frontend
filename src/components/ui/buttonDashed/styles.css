@@ -1,4 +1,4 @@
-.ButtonDashed{
+.ButtonDashed {
     display: flex;
     column-gap: 4px;
     padding: 10px;
@@ -10,7 +10,7 @@
     cursor: pointer;
     width: 100%;
 }
-.ButtonDashed__text{
+.ButtonDashed__text {
     margin: 0;
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT_SECOND);
@@ -18,20 +18,20 @@
     font-style: normal;
     font-weight: 400;
     line-height: 140%;
-    transition: all .3s ease;
+    transition: all 0.3s ease;
 }
-.ButtonDashed__icon{
+.ButtonDashed__icon {
     width: 12px;
     height: 12px;
-    transition: all .3s ease;
+    transition: all 0.3s ease;
 }
-.ButtonDashed:hover .ButtonDashed__text{
+.ButtonDashed:hover .ButtonDashed__text {
     color: var(--COLOR_HOVER_FIRST);
 }
-.ButtonDashed .ButtonDashed__icon path{
-    transition: all .3s ease;
+.ButtonDashed .ButtonDashed__icon path {
+    transition: all 0.3s ease;
 }
-.ButtonDashed:hover .ButtonDashed__icon path{
+.ButtonDashed:hover .ButtonDashed__icon path {
     stroke: var(--COLOR_HOVER_FIRST);
     fill: var(--COLOR_HOVER_FIRST);
 }

@@ -1,9 +1,9 @@
-import { Dayjs } from 'dayjs'
+import { Dayjs } from "dayjs"
 
 export enum DateFormat {
-    toStringDD= "DD-MM-YYYY",
-    toStringDDDot= "DD.MM.YYYY",
-    toStringYYY= "YYYY-MM-DD"
+    toStringDD = "DD-MM-YYYY",
+    toStringDDDot = "DD.MM.YYYY",
+    toStringYYY = "YYYY-MM-DD",
 }
 export interface IAvailableStores extends IValue {
     city: IValue
@@ -49,14 +49,14 @@ export type ResponseSegmentsType = {
 }
 
 export type DateType = {
-  dayjs: Dayjs;
-  dateString: string;
-};
+    dayjs: Dayjs
+    dateString: string
+}
 
 export type PeriodType = {
-  startDate: DateType;
-  endDate: DateType;
-};
+    startDate: DateType
+    endDate: DateType
+}
 
 export interface IPeriod {
     startDate: DateType
@@ -64,8 +64,8 @@ export interface IPeriod {
 }
 
 export interface IPeriodString {
-  startDate: string;
-  endDate: string;
+    startDate: string
+    endDate: string
 }
 
 export interface IInstructionApi {
@@ -83,20 +83,19 @@ export interface IInstruction {
     outsourcing: string | null
 }
 
-
 export interface IValueLabel {
-    value: any;
-    label: any;
-  }
+    value: any
+    label: any
+}
 
-  export type UploadCustomRequestType = {
-    onProgress: (event: { percent: number }) => void;
-    onError: (event: Error, body?: Object) => void;
-    onSuccess: (body: Object) => void;
-    data: object;
-    filename: string;
-    file: any;
-    withCredentials: boolean;
-    action: string;
-    headers: object;
-  };
+export type UploadCustomRequestType = {
+    onProgress: (event: { percent: number }) => void
+    onError: (event: Error, body?: Object) => void
+    onSuccess: (body: Object) => void
+    data: object
+    filename: string
+    file: any
+    withCredentials: boolean
+    action: string
+    headers: object
+}

@@ -1,14 +1,14 @@
-import { useEffect, useState } from 'react'
-import { Form } from 'antd'
-import { useSelector } from 'react-redux'
-import { IRootState } from 'redux/reducers/state'
-import { useAppDispatch } from 'redux/store'
-import { outsourcingApi } from 'api/outsourcing/api'
-import { IOutsourcingEmployeeUpdateRequest } from 'api/outsourcing/types'
-import { outsourcingActions } from 'redux/actions'
-import { OutsourcingEmployeeAddComponent } from 'components/services/outsourcing/body/employees/add'
-import { openNotification } from 'modules/common'
-import dayjs from 'dayjs'
+import { useEffect, useState } from "react"
+import { Form } from "antd"
+import { useSelector } from "react-redux"
+import { IRootState } from "redux/reducers/state"
+import { useAppDispatch } from "redux/store"
+import { outsourcingApi } from "api/outsourcing/api"
+import { IOutsourcingEmployeeUpdateRequest } from "api/outsourcing/types"
+import { outsourcingActions } from "redux/actions"
+import { OutsourcingEmployeeAddComponent } from "components/services/outsourcing/body/employees/add"
+import { openNotification } from "modules/common"
+import dayjs from "dayjs"
 
 export const OutsourcingEmployeeEditContainer: React.FC = () => {
     const { currentEmployeeUpdateGuid, viewEditEmployee, employeePhoto } =
@@ -28,8 +28,8 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
         stores:
             stateCommon.checkStores.length !==
             stateCommon.availableStores.length
-                ? stateCommon.checkStores.map((param) => param.id).join(',')
-                : 'None',
+                ? stateCommon.checkStores.map((param) => param.id).join(",")
+                : "None",
         returnFiles: true,
         employeeGuid: currentEmployeeUpdateGuid,
     })
@@ -62,20 +62,23 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
                 phone: getCurrentEmployee.data.tableContent[0].phone,
                 birthdate: dayjs(
                     getCurrentEmployee.data.tableContent[0].birthdate,
-                    'DD.MM.YYYY'
+                    "DD.MM.YYYY"
                 ),
                 city: getCurrentEmployee.data.tableContent[0].city,
                 date: dayjs(
                     getCurrentEmployee.data.tableContent[0].date,
-                    'DD.MM.YYYY'
+                    "DD.MM.YYYY"
                 ),
                 oldSurname: getCurrentEmployee.data.tableContent[0].oldSurname,
                 passportIssueDate: dayjs(
                     getCurrentEmployee.data.tableContent[0].passportIssueDate,
-                    'YYYY.MM.DD'
+                    "YYYY.MM.DD"
                 ),
             })
-            setIsRevision(getCurrentEmployee.data.tableContent[0].statusName === 'REVISION')
+            setIsRevision(
+                getCurrentEmployee.data.tableContent[0].statusName ===
+                    "REVISION"
+            )
             dispatch(
                 outsourcingActions.setEmployeePhoto(
                     getCurrentEmployee.data.tableContent[0].fileData
@@ -97,7 +100,7 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
     const close = () => {
         form.resetFields()
         dispatch(outsourcingActions.setViewEditEmployee(false))
-        dispatch(outsourcingActions.setEmployeePhoto(''))
+        dispatch(outsourcingActions.setEmployeePhoto(""))
     }
 
     const applyParameters = async () => {
@@ -105,9 +108,9 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
 
         if (!employeePhoto) {
             openNotification(
-                'warning',
-                'Редактирование сотрудника',
-                'Загрузите, пожалуйста фото'
+                "warning",
+                "Редактирование сотрудника",
+                "Загрузите, пожалуйста фото"
             )
             return
         }
@@ -123,8 +126,8 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
             stores:
                 stateCommon.checkStores.length !==
                 stateCommon.availableStores.length
-                    ? stateCommon.checkStores.map((param) => param.id).join(',')
-                    : 'None',
+                    ? stateCommon.checkStores.map((param) => param.id).join(",")
+                    : "None",
             inn: formValues.inn,
             name: `${formValues.surname} ${formValues.firstname} ${formValues.patronymic}`,
             firstname: formValues.firstname,
@@ -133,28 +136,28 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
             passportSeries: formValues.passportSeries,
             passportNumber: formValues.passportNumber,
             address: formValues.address,
-            phone: formValues.phone.replace(/[^\d]/g, ''),
+            phone: formValues.phone.replace(/[^\d]/g, ""),
             fileData: employeePhoto,
-            birthdate: dayjs(formValues.birthdate).format('YYYY-MM-DD'),
+            birthdate: dayjs(formValues.birthdate).format("YYYY-MM-DD"),
             cityGuid: cityValues,
-            date: dayjs(formValues.date).format('YYYY-MM-DD'),
+            date: dayjs(formValues.date).format("YYYY-MM-DD"),
             guidUnreliable: getCurrentEmployee
                 ? getCurrentEmployee?.data.tableContent[0].guidUnreliable
-                : '',
+                : "",
 
             oldSurname: formValues.oldSurname,
             passportIssueDate: formValues.passportIssueDate,
             checkID: getCurrentEmployee
                 ? getCurrentEmployee?.data.tableContent[0].checkID
-                : '',
+                : "",
             editMoreColumns: isRevision,
         }
         try {
             await employeeUpdatePerformFetch(requestData).unwrap()
             openNotification(
-                'success',
-                'Готово',
-                'Информация о сотруднике обновлена'
+                "success",
+                "Готово",
+                "Информация о сотруднике обновлена"
             )
             close()
         } catch (error) {

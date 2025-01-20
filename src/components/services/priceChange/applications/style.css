@@ -2,6 +2,7 @@
     height: 100%;
     max-height: 100%;
 }
-#applications-table td.ant-table-column-sort, #applications-table th.ant-table-column-sort{
+#applications-table td.ant-table-column-sort,
+#applications-table th.ant-table-column-sort {
     background: #fff;
 }

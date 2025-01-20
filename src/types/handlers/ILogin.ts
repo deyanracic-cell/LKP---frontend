@@ -1,10 +1,10 @@
 export interface ILogin {
-    login: string;
-    password: string;
+    login: string
+    password: string
 }
 export interface CheckLogin {
-    login: string;
+    login: string
 }
 export interface SendSms {
-    phone: string;
+    phone: string
 }

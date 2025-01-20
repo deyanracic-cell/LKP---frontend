@@ -1,61 +1,60 @@
-import React, { useState } from "react";
-import { Col, Row, Button, List, Divider, Dropdown } from 'antd'
-import { ILoginProps } from "types";
-import { NavLink, useNavigate } from "react-router-dom";
-import type { MenuProps } from "antd";
-import { ReactComponent as NotificationIcon} from "icons/notification-icon.svg";
-import { ReactComponent as AsideOpenIcon } from 'icons/aside__arrow.svg'
+import React, { useState } from "react"
+import { Col, Row, Button, List, Divider, Dropdown } from "antd"
+import { ILoginProps } from "types"
+import { NavLink, useNavigate } from "react-router-dom"
+import type { MenuProps } from "antd"
+import { ReactComponent as NotificationIcon } from "icons/notification-icon.svg"
+import { ReactComponent as AsideOpenIcon } from "icons/aside__arrow.svg"
 
 import {
-  UserOutlined,
-  MenuUnfoldOutlined,
-  MenuFoldOutlined,
-  ExportOutlined,
-  ImportOutlined,
-  CaretDownOutlined,
-} from "@ant-design/icons";
-import "./styles.css";
-import { selectSupplierWithIdState } from "selectors";
-import { NotificationContainer } from "containers/notification";
+    UserOutlined,
+    MenuUnfoldOutlined,
+    MenuFoldOutlined,
+    ExportOutlined,
+    ImportOutlined,
+    CaretDownOutlined,
+} from "@ant-design/icons"
+import "./styles.css"
+import { selectSupplierWithIdState } from "selectors"
+import { NotificationContainer } from "containers/notification"
 
 export const HeaderLogin: React.FC<ILoginProps> = (props) => {
-  const navigate = useNavigate()
-  const onClick: MenuProps["onClick"] = ({ key }: { key: string }) => {
-    props.editSupplier(selectSupplierWithIdState(props.user, key));
-  };
+    const navigate = useNavigate()
+    const onClick: MenuProps["onClick"] = ({ key }: { key: string }) => {
+        props.editSupplier(selectSupplierWithIdState(props.user, key))
+    }
 
+    const items: MenuProps["items"] = props.user.suppliers.map(
+        ({ id, value }) => ({
+            label: value,
+            key: id,
+        })
+    )
 
-  const items: MenuProps["items"] = props.user.suppliers.map(
-    ({ id, value }) => ({
-      label: value,
-      key: id,
-    })
-  );
+    // (
+    //     <Menu
+    //         onClick={supplierOnClick}
+    //         items={props.user.suppliers.map(({ id, value }) => ({
+    //             label: value,
+    //             key: id,
+    //         }))}
+    //     />
+    // )
 
-  // (
-  //     <Menu
-  //         onClick={supplierOnClick}
-  //         items={props.user.suppliers.map(({ id, value }) => ({
-  //             label: value,
-  //             key: id,
-  //         }))}
-  //     />
-  // )
-
-  return (
-      <div className="HeaderLogin">
-          <div className="HeaderLogin__loginContainer">
-              <div className="HeaderLogin__row">
-                  <div className="HeaderLogin__user">
-                      <image
-                          className="HeaderLogin__avatar"
-                          onClick={() =>
-                              navigate('/questionnaire', { replace: true })
-                          }
-                      >
-                          <UserOutlined rev={undefined} />
-                      </image>
-                      {/* <Avatar
+    return (
+        <div className="HeaderLogin">
+            <div className="HeaderLogin__loginContainer">
+                <div className="HeaderLogin__row">
+                    <div className="HeaderLogin__user">
+                        <image
+                            className="HeaderLogin__avatar"
+                            onClick={() =>
+                                navigate("/questionnaire", { replace: true })
+                            }
+                        >
+                            <UserOutlined rev={undefined} />
+                        </image>
+                        {/* <Avatar
                           className="HeaderLogin__avatar"
                           icon={<UserOutlined rev={undefined} />}
                           src={props.user.avatar}
@@ -63,98 +62,103 @@ export const HeaderLogin: React.FC<ILoginProps> = (props) => {
                               navigate('/questionnaire', { replace: true })
                           }
                       /> */}
-                      <div
-                          className={`HeaderLogin__user-info ${
-                              props.menuFold
-                                  ? 'HeaderLogin__user-info_opacity'
-                                  : ''
-                          }`}
-                      >
-                          {props.user.login ? (
-                              <>
-                                  <div className="HeaderLogin__user-info-top">
-                                      <p className="HeaderLogin__login">
-                                          {!props.menuFold
-                                              ? props.user.name
-                                              : ''}
-                                      </p>
-                                      <NavLink
-                                          className="HeaderLogin__link-logout"
-                                          title="Выйти"
-                                          to={'#'}
-                                          onClick={props.logout}
-                                      >
-                                          {React.createElement(ExportOutlined)}
-                                      </NavLink>
-                                  </div>
-                                  {items.length ? (
-                                      <span
-                                          className={`HeaderLogin__wrapper ${
-                                              props.menuFold
-                                                  ? ''
-                                                  : 'HeaderLogin__wrapper_open'
-                                          }`}
-                                      >
-                                          <Dropdown menu={{ items, onClick }}>
-                                              <div className="subtitle">
-                                                  <span>
-                                                      {
-                                                          props.user
-                                                              .currentSupplier
-                                                              ?.value
-                                                      }
-                                                      <CaretDownOutlined
-                                                          rev={undefined}
-                                                      />
-                                                  </span>
-                                              </div>
-                                          </Dropdown>
-                                      </span>
-                                  ) : (
-                                      ''
-                                  )}
-                              </>
-                          ) : (
-                              <div className="HeaderLogin__user-info-top">
-                                  <p className="HeaderLogin__login">
-                                      {!props.menuFold ? 'Войти' : ''}
-                                  </p>
-                                  <NavLink
-                                      className="HeaderLogin__link-logout"
-                                      to={'/login'}
-                                      title="Авторизация в ЛКП"
-                                  >
-                                      {React.createElement(ImportOutlined)}
-                                  </NavLink>
-                              </div>
-                          )}
-                      </div>
-                  </div>
-                  {props.user?.login ? (
-                    <NotificationContainer menuFold={props.menuFold} editCollapsed={props.editCollapsed}/>
-                  ) : (
-                      <></>
-                  )}
-                  <button
-                      className="HeaderLogin__toogle-btn" //collapsed-btn
-                      onClick={props.editCollapsed}
-                      title={props.menuFold ? 'Развернуть' : 'Свернуть'}
-                  >
-                      {/* {React.createElement(
+                        <div
+                            className={`HeaderLogin__user-info ${
+                                props.menuFold
+                                    ? "HeaderLogin__user-info_opacity"
+                                    : ""
+                            }`}
+                        >
+                            {props.user.login ? (
+                                <>
+                                    <div className="HeaderLogin__user-info-top">
+                                        <p className="HeaderLogin__login">
+                                            {!props.menuFold
+                                                ? props.user.name
+                                                : ""}
+                                        </p>
+                                        <NavLink
+                                            className="HeaderLogin__link-logout"
+                                            title="Выйти"
+                                            to={"#"}
+                                            onClick={props.logout}
+                                        >
+                                            {React.createElement(
+                                                ExportOutlined
+                                            )}
+                                        </NavLink>
+                                    </div>
+                                    {items.length ? (
+                                        <span
+                                            className={`HeaderLogin__wrapper ${
+                                                props.menuFold
+                                                    ? ""
+                                                    : "HeaderLogin__wrapper_open"
+                                            }`}
+                                        >
+                                            <Dropdown menu={{ items, onClick }}>
+                                                <div className="subtitle">
+                                                    <span>
+                                                        {
+                                                            props.user
+                                                                .currentSupplier
+                                                                ?.value
+                                                        }
+                                                        <CaretDownOutlined
+                                                            rev={undefined}
+                                                        />
+                                                    </span>
+                                                </div>
+                                            </Dropdown>
+                                        </span>
+                                    ) : (
+                                        ""
+                                    )}
+                                </>
+                            ) : (
+                                <div className="HeaderLogin__user-info-top">
+                                    <p className="HeaderLogin__login">
+                                        {!props.menuFold ? "Войти" : ""}
+                                    </p>
+                                    <NavLink
+                                        className="HeaderLogin__link-logout"
+                                        to={"/login"}
+                                        title="Авторизация в ЛКП"
+                                    >
+                                        {React.createElement(ImportOutlined)}
+                                    </NavLink>
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                    {props.user?.login ? (
+                        <NotificationContainer
+                            menuFold={props.menuFold}
+                            editCollapsed={props.editCollapsed}
+                        />
+                    ) : (
+                        <></>
+                    )}
+                    <button
+                        className="HeaderLogin__toogle-btn" //collapsed-btn
+                        onClick={props.editCollapsed}
+                        title={props.menuFold ? "Развернуть" : "Свернуть"}
+                    >
+                        {/* {React.createElement(
                             props.menuFold
                                 ? MenuUnfoldOutlined
                                 : MenuFoldOutlined
                         )} */}
-                      <AsideOpenIcon
-                          className={`HeaderLogin__toogle-menu-icon ${
-                              props.menuFold
-                                  ? 'HeaderLogin__toogle-menu-icon_rotated'
-                                  : ''
-                          }`}
-                      />
-                  </button>
-              </div>
-          </div>
-      </div>
-  )
-};
+                        <AsideOpenIcon
+                            className={`HeaderLogin__toogle-menu-icon ${
+                                props.menuFold
+                                    ? "HeaderLogin__toogle-menu-icon_rotated"
+                                    : ""
+                            }`}
+                        />
+                    </button>
+                </div>
+            </div>
+        </div>
+    )
+}
