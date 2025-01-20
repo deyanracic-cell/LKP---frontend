@@ -8,77 +8,80 @@ import { ReactComponent as RefreshIcon } from "icons/btn-refresh-icon.svg"
 import { ReactComponent as ManualIcon } from "icons/btn-instruction-icon.svg"
 import { ReactComponent as SettingIcon } from "icons/btn-setting-icon.svg"
 import { ReactComponent as PlusIcon } from "icons/plus-icon.svg"
-import { MinusOutlined, PlusOutlined } from "@ant-design/icons"
 import type { MenuProps } from "antd"
 import { TitlePage } from "components/ui/titlePage/titlePage"
 import { ButtonIcon } from "components/ui/buttonIcon/buttonIcon"
 import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
-import { useMemo } from "react"
+import React, { useMemo } from "react"
 import { BaseButton } from "components/ui/BaseButton/BaseButton"
 import { TAB_KEYS } from "const/constants"
 
 export const PageHeaderScheduleDeliveryForm: React.FC<
     IPageHeaderScheduleDeliveryForm
-> = (props) => {
+> = ({
+    handleClickAddConditions,
+    activeTab,
+    setActiveTab,
+    setParametersVisible,
+    refreshTbls,
+    handleClickExcel,
+    setSettingsVisible,
+    instruction,
+}) => {
     const onClick: MenuProps["onClick"] = ({ key }: { key: string }) => {
-        props.handleClickAddConditions(key)
+        handleClickAddConditions(key)
     }
 
     const items: MenuProps["items"] = [
         {
             label: "Заявка на новый график поставки",
             key: "add",
-            icon: <PlusOutlined rev={undefined} />,
+            // icon: <PlusOutlined rev={undefined} />,
         },
         {
             label: "Заявка на отключение графиков поставки",
             key: "del",
-            icon: <MinusOutlined rev={undefined} />,
+            // icon: <MinusOutlined rev={undefined} />,
         },
     ]
 
-    const tabs = useMemo(() => {
-        return (
+    const tabs = useMemo(
+        () => (
             <div className="PageHeaderScheduleDeliveryForm__tabs">
                 <BaseButton
                     className={`border-r20 ${
-                        props.activeTab === TAB_KEYS.SCHEDULE
-                            ? ""
-                            : "not-active"
+                        activeTab === TAB_KEYS.SCHEDULE ? "" : "not-active"
                     }`}
                     width={64}
                     text="График"
                     type="button"
                     key={TAB_KEYS.SCHEDULE}
-                    onClick={() => props.setActiveTab(TAB_KEYS.SCHEDULE)}
+                    onClick={() => setActiveTab(TAB_KEYS.SCHEDULE)}
                 />
                 <BaseButton
                     className={`border-r20 ${
-                        props.activeTab === TAB_KEYS.CONDITIONS
-                            ? ""
-                            : "not-active"
+                        activeTab === TAB_KEYS.CONDITIONS ? "" : "not-active"
                     }`}
                     width={72}
                     text="Условия"
                     type="button"
                     key={TAB_KEYS.CONDITIONS}
-                    onClick={() => props.setActiveTab(TAB_KEYS.CONDITIONS)}
+                    onClick={() => setActiveTab(TAB_KEYS.CONDITIONS)}
                 />
                 <BaseButton
                     className={`border-r20 ${
-                        props.activeTab === TAB_KEYS.APPLICATIONS
-                            ? ""
-                            : "not-active"
+                        activeTab === TAB_KEYS.APPLICATIONS ? "" : "not-active"
                     }`}
                     width={64}
                     text="Заявки"
                     type="button"
                     key={TAB_KEYS.APPLICATIONS}
-                    onClick={() => props.setActiveTab(TAB_KEYS.APPLICATIONS)}
+                    onClick={() => setActiveTab(TAB_KEYS.APPLICATIONS)}
                 />
             </div>
-        )
-    }, [props.activeTab, props.setActiveTab])
+        ),
+        [activeTab, setActiveTab]
+    )
     return (
         <PageHeader
             className="schedule-page-header PageHeaderScheduleDeliveryForm"
@@ -95,7 +98,7 @@ export const PageHeaderScheduleDeliveryForm: React.FC<
                     key="schedule-header-subtitle"
                 >
                     {[TAB_KEYS.CONDITIONS, TAB_KEYS.APPLICATIONS].includes(
-                        props.activeTab
+                        activeTab
                     ) ? (
                         <Dropdown
                             key="dropdown"
@@ -111,7 +114,7 @@ export const PageHeaderScheduleDeliveryForm: React.FC<
                             title="Фильтры"
                             icon={<FilterIcon />}
                             onClick={() => {
-                                props.setParametersVisible(true)
+                                setParametersVisible(true)
                             }}
                         />
                         <ButtonIcon
@@ -120,38 +123,38 @@ export const PageHeaderScheduleDeliveryForm: React.FC<
                             className="button-refresh"
                             icon={<RefreshIcon />}
                             onClick={() => {
-                                props.refreshTbls()
+                                refreshTbls()
                             }}
                         />
                         {[TAB_KEYS.SCHEDULE, TAB_KEYS.CONDITIONS].includes(
-                            props.activeTab
+                            activeTab
                         ) ? (
                             <ButtonIcon
                                 key="excel"
                                 title="Выгрузить"
                                 icon={<ExcelIcon />}
                                 onClick={(e) => {
-                                    props.handleClickExcel(e)
+                                    handleClickExcel(e)
                                 }}
                             />
                         ) : null}
-                        {props.activeTab === TAB_KEYS.CONDITIONS ? (
+                        {activeTab === TAB_KEYS.CONDITIONS ? (
                             <ButtonIcon
                                 key="settings"
                                 title="Настройки"
                                 icon={<SettingIcon />}
                                 onClick={() => {
-                                    props.setSettingsVisible(true)
+                                    setSettingsVisible(true)
                                 }}
                             />
                         ) : null}
-                        {props.instruction ? (
+                        {instruction ? (
                             <a
                                 key="instruction"
                                 download
                                 target="_blank"
                                 rel="noreferrer"
-                                href={props.instruction}
+                                href={instruction}
                             >
                                 <ButtonIcon
                                     key="manual"
