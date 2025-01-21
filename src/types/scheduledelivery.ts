@@ -1,6 +1,7 @@
+/* eslint-disable */ // временное отключиь - за один раз все не поправишь // нужно постепенно
+import { DateFormat, IAvailableStores, ICommon, IPeriodString } from "./common"
 import { FormInstance } from "antd"
 import { DateType, ISupplier, IUser, IValue } from "types"
-import { DateFormat, IAvailableStores, ICommon, IPeriodString } from "./common"
 import {
     IApplicationPreviewRequest,
     IApplicationsResponse,
@@ -21,7 +22,28 @@ export interface IPeriodSchedule {
     startDate: DateType
     endDate: DateType
 }
-
+export interface IScheduleDeliveryDays {
+    day: string
+    orderDays: number
+}
+export interface IScheduleInitialModalContent {
+    formats: string[]
+    cities: string[]
+    stores: string[]
+    waresGroups: string[]
+    producers: string[]
+    tempMode: string[]
+    periodicity: number
+    sending: string
+    weekendsOrder: string[]
+    timeOrder: Dayjs | null
+    dayDelivery: string[]
+    itemsOrderDays: {}
+    deliveryDays: IScheduleDeliveryDays[]
+    dateFrom: string
+    dateTo: string
+    temporarySchedule: boolean
+}
 export interface IScheduleDelivery {
     period: IPeriodString
     loading: boolean
@@ -40,7 +62,7 @@ export interface IPageHeaderScheduleDeliveryForm {
     setSettingsVisible: (visible: boolean) => void
     refreshTbls: () => void
     stateCommon: ICommon
-    handleClickExcel: (e: any) => void
+    handleClickExcel: () => void
     activeTab: string
     setActiveTab: (activeTab: string) => void
     instruction: string | null
@@ -169,15 +191,10 @@ export interface IScheduleConditionsProps {
     loadingConditions: boolean
 }
 
-export interface IScheduleDeliveryDays {
-    day: string
-    orderDays: number
-}
-
 export enum PeriodsSchedule {
-    week = "Неделя",
-    twoweek = "2 Недели",
-    month = "Месяц",
+    week = "неделя",
+    twoweek = "две недели",
+    month = "месяц",
 }
 
 export const mapPeriodsSchedule = () => {
@@ -279,25 +296,6 @@ export interface IModalChangeApplicationFormProps {
     changeTempModeForm: (value: string[]) => void
     previewClick: () => void
     user: IUser
-}
-
-export interface IScheduleInitialModalContent {
-    formats: string[]
-    cities: string[]
-    stores: string[]
-    waresGroups: string[]
-    producers: string[]
-    tempMode: string[]
-    periodicity: number
-    sending: string
-    weekendsOrder: string[]
-    timeOrder: Dayjs | null
-    dayDelivery: string[]
-    itemsOrderDays: {}
-    deliveryDays: IScheduleDeliveryDays[]
-    dateFrom: string
-    dateTo: string
-    temporarySchedule: boolean
 }
 
 export enum NotCompareWithInitial {

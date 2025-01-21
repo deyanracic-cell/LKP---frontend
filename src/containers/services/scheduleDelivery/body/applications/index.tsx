@@ -1,4 +1,6 @@
-import { useEffect, useState, useRef, useCallback } from "react"
+/* eslint-disable */
+
+import React, { useEffect, useState, useRef, useCallback } from "react"
 import {
     IAvailableStores,
     DateType,
@@ -17,6 +19,7 @@ import { useSelector } from "react-redux"
 import { IRootState } from "redux/reducers/state"
 import { getScrollPaginationTable } from "modules/utils"
 import { IScheduleTableConditionsContentApi } from "api/scheduleDelivery/types"
+// eslint-disable-next-line
 import { ModalInfoApplicationContainer } from "./modalInfo"
 import { scheduleDeliveryApi } from "api/scheduleDelivery/api"
 import { useAppDispatch } from "redux/store"
@@ -75,36 +78,35 @@ export const ScheduleApplicationContainer: React.FC<
     ] = scheduleDeliveryApi.endpoints.getApplicationEditData.useLazyQuery()
 
     useEffect(() => {
-        let pagePagination = getScrollPaginationTable(
+        const pagePagination = getScrollPaginationTable(
             "applications-div",
             "application-table"
         ).pagination
         if (pagePagination) {
             setPageSize(pagePagination)
         }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [tableContent])
 
     useEffect(() => {
         if (stateSchedule.reloadApplications) {
+            // eslint-disable-next-line
             refreshTableScheduleApplications()
             dispatch(scheduleDeliveryActions.setReloadApplications(false))
         }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [stateSchedule.reloadApplications])
 
     useEffect(() => {
         if (timer.current) {
-            //@ts-ignore
+            // @ts-ignore
             clearTimeout(timer.current)
         }
-        //@ts-ignore
+        // @ts-ignore
         timer.current = setTimeout(() => {
+            // eslint-disable-next-line
             refreshTableScheduleApplications()
         }, timerMs)
-        //@ts-ignore
+        // @ts-ignore
         return () => clearTimeout(timer.current)
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [
         user.currentSupplier.id,
         newStartDate,
@@ -118,7 +120,6 @@ export const ScheduleApplicationContainer: React.FC<
         setSpinDate(true)
         setSpinStatus(true)
         setSpinFrom(true)
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [stateCommon.checkStores])
 
     useEffect(() => {
@@ -144,12 +145,12 @@ export const ScheduleApplicationContainer: React.FC<
                 },
             })
         }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [stateSchedule.sdApplicationIdUpdateTbl])
 
     const scheduleApplicationEditData = async (
         sdApplicationId: string,
         applicationNumber: number,
+        // eslint-disable-next-line
         comment: string
     ) => {
         try {

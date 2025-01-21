@@ -6,19 +6,25 @@ import { ISelectAuthorProps } from "types"
 
 const { Option } = Select
 
-export const SelectAuthor: React.FC<ISelectAuthorProps> = (props) => {
+export const SelectAuthor: React.FC<ISelectAuthorProps> = ({
+    fromParamsValue,
+    fromOnChange,
+    spin,
+    user,
+}) => {
     const { data: response } =
         scheduleDeliveryApi.endpoints.getApplicationAuthor.useQuery(
-            props.user.currentSupplier.id
+            user.currentSupplier.id
         )
     return (
         <Select
-            style={{ width: "89%" }}
+            className="SelectAuthor"
+            // style={{ width: "89%" }}
             placeholder="Кем создано"
             size="small"
-            defaultValue={props.fromParamsValue}
-            onChange={props.fromOnChange}
-            loading={props.spin}
+            defaultValue={fromParamsValue}
+            onChange={fromOnChange}
+            loading={spin}
         >
             <Option key="None" value="None">
                 Все создатели

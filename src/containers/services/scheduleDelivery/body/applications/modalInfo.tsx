@@ -1,4 +1,6 @@
-import { useState, useCallback } from "react"
+/* eslint-disable */
+
+import React, { useState, useCallback } from "react"
 import { IScheduleModalInfoContainerProps } from "types"
 import { ModalInfoApplicationComponent } from "components/services/scheduleDelivery/body/applications/info"
 import { Form } from "antd"
@@ -12,7 +14,7 @@ import { useAppDispatch } from "redux/store"
 
 export const ModalInfoApplicationContainer: React.FC<
     IScheduleModalInfoContainerProps
-> = (props) => {
+> = ({ modalInfoParams, visible, setVisible }) => {
     const dispatch = useAppDispatch()
     const user = useSelector((state: IRootState) => state.user)
     const [visibleModalChangeApproval, setVisibleModalChangeApproval] =
@@ -35,7 +37,7 @@ export const ModalInfoApplicationContainer: React.FC<
             form.validateFields()
                 .then(async (values) => {
                     const data: ISetApprovalRequest = {
-                        sdApplicationId: props.modalInfoParams.sdApplicationId,
+                        sdApplicationId: modalInfoParams.sdApplicationId,
                         approval: approval,
                         comment: values.comment,
                         userUuid: user.uuid,
@@ -46,7 +48,7 @@ export const ModalInfoApplicationContainer: React.FC<
                             data
                         ).unwrap()
                     setVisibleModalChangeApproval(false)
-                    props.setVisible(false)
+                    setVisible(false)
                     form.resetFields()
                     //инициируем обновление записи в таблице заявок
                     dispatch(
@@ -63,16 +65,17 @@ export const ModalInfoApplicationContainer: React.FC<
         chgApprovalScheduleApplicationPerformFetch,
         dispatch,
         form,
-        props,
+        modalInfoParams,
+        setVisible,
         user.uuid,
     ])
 
     return (
         <>
             <ModalInfoApplicationComponent
-                visible={props.visible}
-                setVisible={props.setVisible}
-                modalInfoParams={props.modalInfoParams}
+                visible={visible}
+                setVisible={setVisible}
+                modalInfoParams={modalInfoParams}
                 applicationApproval={applicationApproval}
             />
             <ModalChangeApproval

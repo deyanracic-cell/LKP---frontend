@@ -1,3 +1,5 @@
+@import "/src/const/styles.css";
+
 #schedule-content .ant-tabs-nav {
     margin-bottom: 0 !important;
     padding-bottom: 16px;
@@ -6,9 +8,6 @@
 .waresroup-tag {
     background: #fff;
     border-style: none;
-}
-.min-width {
-    min-width: 113px;
 }
 .newCondition,
 .newCondition:hover td {

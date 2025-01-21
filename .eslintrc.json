@@ -9,7 +9,7 @@
     "plugins": ["prettier", "@typescript-eslint"],
     "rules": {
         "prettier/prettier": "error", // отображаем ошибки prettier
-        "import/extensions": "off",
+        "import/extensions": "off", //  временно отключили правила импортов (после исправления остальных ошибок / включим)
         "react/function-component-definition": [
             "error",
             {

@@ -1,0 +1,19 @@
+@import "/src/const/styles.css";
+
+.TabsScheduleDeliveryContainer__tableContent::-webkit-scrollbar-thumb {
+    background-color: var(--COLOR_SELECTED_ITEMS_FIRST);
+    border-radius: 5.5px;
+}
+.TabsScheduleDeliveryContainer__tableContent::-webkit-scrollbar {
+    background-color: #fff;
+}
+.TabsScheduleDeliveryContainer__tableContent::-webkit-scrollbar-thumb {
+    background-color: var(--COLOR_SELECTED_ITEMS_FIRST);
+    border-radius: 5.5px;
+}
+.TabsScheduleDeliveryContainer__tableContent::-webkit-scrollbar-track {
+    background-color: #f0f0f0;
+}
+.TabsScheduleDeliveryContainer__tableContent {
+    scrollbar-color: var(--COLOR-ACTIVE_ITEMS) #fff;
+}

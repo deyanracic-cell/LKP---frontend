@@ -1,10 +1,15 @@
+import React from "react"
 import "../styles.css"
 import "./stylesSchdComm.css"
 import { Table } from "antd"
 import { ITableScheduleFormProps } from "types"
 import { getColumnSearchProps } from "modules/utils"
 
-export const TableScheduleForm: React.FC<ITableScheduleFormProps> = (props) => {
+export const TableScheduleForm: React.FC<ITableScheduleFormProps> = ({
+    loading,
+    tableContent,
+    columnsAdd,
+}) => {
     function getColumns() {
         const commonColumns = [
             {
@@ -12,12 +17,12 @@ export const TableScheduleForm: React.FC<ITableScheduleFormProps> = (props) => {
                 dataIndex: "store",
                 align: "left",
                 fixed: "left",
-                // width: 500,
-                //@ts-ignore
+                width: 360,
+                // @ts-ignore
                 sorter: (a, b) => a.store.localeCompare(b.store),
                 ...getColumnSearchProps("store", "Магазинов"),
             },
-            ...props.columnsAdd,
+            ...columnsAdd,
         ]
 
         return commonColumns
@@ -27,20 +32,21 @@ export const TableScheduleForm: React.FC<ITableScheduleFormProps> = (props) => {
 
     return (
         <Table
-            className="schedule-table"
+            className="schedule-table TableScheduleForm"
             id="schedule-table"
-            loading={props.loading}
+            loading={loading}
             columns={columns}
-            dataSource={props.tableContent}
+            dataSource={tableContent}
             bordered
             pagination={false}
-            size={"small"}
+            size="small"
             scroll={{ x: "max-content" }}
-            rowClassName={(record, index) =>
-                "schedule-tr " +
-                (index % 2 === 0 ? "table-row-light" : "table-row-dark")
-            }
-            sticky={true}
+            // rowClassName={(record, index) =>
+            //     `schedule-tr ${
+            //         index % 2 === 0 ? "table-row-light" : "table-row-dark"
+            //     }`
+            // }
+            sticky
         />
     )
 }

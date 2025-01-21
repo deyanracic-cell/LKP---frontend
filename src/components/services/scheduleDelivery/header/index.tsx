@@ -10,7 +10,6 @@ import { ReactComponent as ManualIcon } from "icons/btn-instruction-icon.svg"
 import { ReactComponent as SettingIcon } from "icons/btn-setting-icon.svg"
 import { ReactComponent as PlusIcon } from "icons/plus-icon.svg"
 import { ReactComponent as MinusIcon } from "icons/minus-icon.svg"
-
 import { TitlePage } from "components/ui/titlePage/titlePage"
 import { ButtonIcon } from "components/ui/buttonIcon/buttonIcon"
 import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
@@ -137,8 +136,8 @@ export const PageHeaderScheduleDeliveryForm: React.FC<
                                 key="excel"
                                 title="Выгрузить"
                                 icon={<ExcelIcon />}
-                                onClick={(e) => {
-                                    handleClickExcel(e)
+                                onClick={() => {
+                                    handleClickExcel()
                                 }}
                             />
                         ) : null}
