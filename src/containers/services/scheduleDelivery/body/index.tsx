@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from "react"
-import { Tabs } from "antd"
+/* eslint-disable */
+import React, { useCallback, useEffect, useMemo, useState } from "react"
 import {
     IScheduleDeliveryDays,
     IScheduleInitialModalContent,
@@ -14,8 +14,6 @@ import { openNotification } from "modules/common"
 import { useSelector } from "react-redux"
 import { scheduleDeliveryActions } from "redux/actions"
 import { IRootState } from "redux/reducers/state"
-import { ModalCancelScheduleDeliveryContainer } from "./cancelSchedule"
-import { ModalConditionsPreviewContainer } from "./applicationPreview"
 import {
     IScheduleTableConditionsContent,
     IApplicationPreviewRequest,
@@ -23,10 +21,22 @@ import {
 import { scheduleDeliveryApi } from "api/scheduleDelivery/api"
 import { useAppDispatch } from "redux/store"
 import { TAB_KEYS } from "const/constants"
-
+import { ModalCancelScheduleDeliveryContainer } from "./cancelSchedule"
+import { ModalConditionsPreviewContainer } from "./applicationPreview"
+import "./styles.css"
 export const TabsScheduleDeliveryContainer: React.FC<
     ITabsScheduleDeliveryContainerProps
-> = (props) => {
+> = ({
+    visibleModalChg,
+    setVisibleModalChg,
+    title,
+    setTitle,
+    activeTab,
+    setNeedSetDefaultParams,
+    visibleModalCancel,
+    needSetDefaultParams,
+    setVisibleModalCancel,
+}) => {
     const dispatch = useAppDispatch()
     const newModalValue = useSelector(
         (state: IRootState) => state.schedule.newModalValue
@@ -49,19 +59,13 @@ export const TabsScheduleDeliveryContainer: React.FC<
         scheduleDeliveryApi.endpoints.sendApplication.useMutation()
 
     useEffect(() => {
-        if (!props.visibleModalChg && (initialModalValue || newModalValue)) {
+        if (!visibleModalChg && (initialModalValue || newModalValue)) {
             dispatch(scheduleDeliveryActions.setInitialModalValue(null))
             dispatch(scheduleDeliveryActions.setNewModalValue(null))
             setModalEdit(false)
             setSdApplicationId("")
         }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [initialModalValue, newModalValue, props.visibleModalChg])
-
-    useEffect(() => {
-        setScroll(getHeightSCroll())
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [])
+    }, [initialModalValue, newModalValue, visibleModalChg])
 
     const getHeightSCroll = () => {
         const divCom = document.getElementById("div-common")
@@ -82,15 +86,16 @@ export const TabsScheduleDeliveryContainer: React.FC<
         }
         return yDivComm - yDivNav - yDivHead
     }
+    useEffect(() => {
+        setScroll(getHeightSCroll())
+    }, [])
 
     const editScheduleDelivery = useCallback(
         (row: IScheduleTableConditionsContent) => {
             dispatch(scheduleDeliveryActions.loadingUpsertApplication(true))
-            let orderDays = {}
+            const orderDays: Record<string, number> = {}
             row.deliveryDays.map(
-                (
-                    p: IScheduleDeliveryDays //@ts-ignore
-                ) => (orderDays[p.day] = p.orderDays)
+                (p: IScheduleDeliveryDays) => (orderDays[p.day] = p.orderDays)
             )
             const data: IScheduleInitialModalContent = {
                 formats: row.arrObjFormats.map((param) => param.id),
@@ -117,12 +122,12 @@ export const TabsScheduleDeliveryContainer: React.FC<
                 temporarySchedule: row.isTemporarySchedule,
             }
             setModalEdit(true)
-            props.setVisibleModalChg(true)
-            props.setTitle("Редактирование условий поставки")
+            setVisibleModalChg(true)
+            setTitle("Редактирование условий поставки")
             dispatch(scheduleDeliveryActions.setInitialModalValue(data))
             dispatch(scheduleDeliveryActions.loadingUpsertApplication(false))
         },
-        [dispatch, props]
+        [dispatch, setModalEdit, setVisibleModalChg, setTitle]
     )
 
     const sendSheduleApplication = async (sdApplicationId: string) => {
@@ -151,9 +156,10 @@ export const TabsScheduleDeliveryContainer: React.FC<
     const cancelScheduleDelivery = useCallback(
         (row: IScheduleTableConditionsContent) => {
             setRowDelete(row)
-            props.setVisibleModalCancel(true)
+            setVisibleModalCancel(true)
         },
-        [props]
+        // [props]
+        [setVisibleModalCancel, setRowDelete]
     )
     const [visiblePreview, setVisiblePreview] = useState(false)
 
@@ -163,10 +169,11 @@ export const TabsScheduleDeliveryContainer: React.FC<
     }
 
     const tableContent = useMemo(() => {
-        switch (props.activeTab) {
+        switch (activeTab) {
             case TAB_KEYS.SCHEDULE:
                 return (
                     <div
+                        className="TabsScheduleDeliveryContainer__tableContent"
                         style={{
                             maxHeight: scroll,
                             overflowY: "auto",
@@ -178,7 +185,10 @@ export const TabsScheduleDeliveryContainer: React.FC<
                 )
             case TAB_KEYS.CONDITIONS:
                 return (
-                    <div className="conditions-div" style={{ height: scroll }}>
+                    <div
+                        className="conditions-div TabsScheduleDeliveryContainer__tableContent"
+                        style={{ height: scroll }}
+                    >
                         <TableScheduleConditionsContainer
                             editScheduleDelivery={editScheduleDelivery}
                             cancelScheduleDelivery={cancelScheduleDelivery}
@@ -188,54 +198,52 @@ export const TabsScheduleDeliveryContainer: React.FC<
             case TAB_KEYS.APPLICATIONS:
                 return (
                     <div
-                        className="applications-div"
+                        className="applications-div TabsScheduleDeliveryContainer__tableContent"
                         style={{ height: scroll }}
                     >
                         <ScheduleApplicationContainer
-                            visibleModalChg={props.visibleModalChg}
-                            setVisibleModalChg={props.setVisibleModalChg}
-                            setTitle={props.setTitle}
+                            visibleModalChg={visibleModalChg}
+                            setVisibleModalChg={setVisibleModalChg}
+                            setTitle={setTitle}
                             sendSheduleApplication={sendSheduleApplication}
                             setSdApplicationId={setSdApplicationId}
-                            setNeedSetDefaultParams={
-                                props.setNeedSetDefaultParams
-                            }
+                            setNeedSetDefaultParams={setNeedSetDefaultParams}
                             setModalEdit={setModalEdit}
                         />
                     </div>
                 )
             default:
-                return <div></div>
+                return <div />
         }
     }, [
-        props.activeTab,
+        activeTab,
         cancelScheduleDelivery,
         editScheduleDelivery,
-        props.setNeedSetDefaultParams,
-        props.setTitle,
-        props.setVisibleModalChg,
-        props.visibleModalChg,
+        setNeedSetDefaultParams,
+        setTitle,
+        setVisibleModalChg,
+        visibleModalChg,
         scroll,
         sendSheduleApplication,
     ])
 
     return (
-        <>
+        <div className="TabsScheduleDeliveryContainer">
             {tableContent}
             <ModalChangeApplicationContainer
-                visible={props.visibleModalChg}
-                setVisible={props.setVisibleModalChg}
-                title={props.title}
+                visible={visibleModalChg}
+                setVisible={setVisibleModalChg}
+                title={title}
                 sendSheduleApplication={sendSheduleApplication}
                 sdApplicationId={sdApplicationId}
-                needSetDefaultParams={props.needSetDefaultParams}
-                setNeedSetDefaultParams={props.setNeedSetDefaultParams}
+                needSetDefaultParams={needSetDefaultParams}
+                setNeedSetDefaultParams={setNeedSetDefaultParams}
                 modalEdit={modalEdit}
                 previewClick={previewClick}
             />
             <ModalCancelScheduleDeliveryContainer
-                visible={props.visibleModalCancel}
-                setVisible={props.setVisibleModalCancel}
+                visible={visibleModalCancel}
+                setVisible={setVisibleModalCancel}
                 rowDelete={rowDelete}
                 setRowDelete={setRowDelete}
             />
@@ -244,6 +252,6 @@ export const TabsScheduleDeliveryContainer: React.FC<
                 setVisiblePreview={setVisiblePreview}
                 paramsApplicationRequest={paramsApplicationRequest}
             />
-        </>
+        </div>
     )
 }

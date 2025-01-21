@@ -1,3 +1,4 @@
+@import "/src/const/styles.css";
 .creation {
     background: #828282 !important;
     color: white;
@@ -14,10 +15,72 @@
     background: #dc4b3e !important;
     color: white;
 }
-#application-table thead .anticon-loading.anticon-spin {
+/* #application-table thead .anticon-loading.anticon-spin {
     color: #1890ff;
+} */
+
+/* #application-table .temporarySchedule > td {
+    background-color: rgba(124, 205, 216, 0.25) !important;
+} */
+
+#application-table .range-picker {
+    width: 171px;
+    border: none;
+    padding: 0;
+}
+#application-table .range-picker input {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    border: 1px solid #e2e2e2;
+    padding: 10px 6px;
+}
+#application-table
+    .range-picker
+    .ant-picker-range-separator
+    .ant-picker-separator {
+    display: none;
+}
+#application-table .range-picker .ant-picker-range-separator {
+    position: relative;
+    width: 8px;
+    padding: 0 3px;
+}
+#application-table .range-picker .ant-picker-range-separator::after {
+    position: absolute;
+    content: "-";
+    font-size: 12px;
+    top: 50%;
+    left: 50%;
+    color: #e2e2e2;
+    transform: translate(-50%, -50%);
 }
 
-#application-table .temporarySchedule > td {
-    background-color: rgba(124, 205, 216, 0.25) !important;
+.SelectStatuses.ant-select .ant-select-selector {
+    border: none;
+}
+.SelectStatuses .ant-select-selector .ant-select-selection-item {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+.SelectAuthor.ant-select .ant-select-selector {
+    border: none;
+}
+.SelectAuthor .ant-select-selector .ant-select-selection-item {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+.scheduleDelivery__cellText_active {
+    color: var(--COLOR-ACTIVE_ITEMS);
 }

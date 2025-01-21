@@ -3,13 +3,15 @@ import { Button, Modal, Space, Table } from "antd"
 import { IModalInfoApplicationProps } from "types"
 import { ReactComponent as ButtonOkWhiteIcon } from "icons/button_ok_white.svg"
 import { ReactComponent as ButtonCancelWhiteIcon } from "icons/button_cancel_white.svg"
+import React from "react"
 import { scheduleDeliveryApi } from "api/scheduleDelivery/api"
+import { ReactComponent as ModalCloseIcon } from "../../../../../icons/cancel-icon.svg"
 
 export const ModalInfoApplicationComponent: React.FC<
     IModalInfoApplicationProps
-> = (props) => {
+> = ({ setVisible, visible, modalInfoParams, applicationApproval }) => {
     const closeModal = () => {
-        props.setVisible(false)
+        setVisible(false)
     }
 
     function getColumns() {
@@ -106,8 +108,8 @@ export const ModalInfoApplicationComponent: React.FC<
     const columns = getColumns()
     const { data, isFetching: loading } =
         scheduleDeliveryApi.endpoints.getApplicationInfo.useQuery(
-            props.modalInfoParams.sdApplicationId,
-            { skip: !props.visible }
+            modalInfoParams.sdApplicationId,
+            { skip: !visible }
         )
 
     return (
@@ -122,18 +124,19 @@ export const ModalInfoApplicationComponent: React.FC<
             getContainer={false}
             title={
                 <Space size={1} direction="horizontal">
-                    Заявка № {props.modalInfoParams.applicationNumber}{" "}
-                    {props.modalInfoParams.statusTag}
+                    Заявка № {modalInfoParams.applicationNumber}{" "}
+                    {modalInfoParams.statusTag}
                 </Space>
             }
-            open={props.visible}
+            open={visible}
             onCancel={closeModal}
+            closeIcon={<ModalCloseIcon />}
             footer={
-                props.modalInfoParams.needApprovalSupplier ? (
+                modalInfoParams.needApprovalSupplier ? (
                     <Space>
                         <Button
                             className="red"
-                            onClick={() => props.applicationApproval(false)}
+                            onClick={() => applicationApproval(false)}
                         >
                             <Space>
                                 <ButtonCancelWhiteIcon />
@@ -143,7 +146,7 @@ export const ModalInfoApplicationComponent: React.FC<
 
                         <Button
                             className="green"
-                            onClick={() => props.applicationApproval(true)}
+                            onClick={() => applicationApproval(true)}
                         >
                             <Space>
                                 <ButtonOkWhiteIcon />
@@ -157,20 +160,21 @@ export const ModalInfoApplicationComponent: React.FC<
             }
         >
             <Table
-                //@ts-ignore
+                // @ts-ignore
                 columns={columns}
                 className="info-application-table"
                 dataSource={data}
                 loading={loading}
                 bordered
-                size={"small"}
+                size="small"
                 pagination={false}
                 scroll={{ x: "max-content" }}
                 rowClassName={(record, index) =>
-                    "info-application-tr " +
-                    (index % 2 === 0 ? "table-row-light" : "table-row-dark")
+                    `info-application-tr ${
+                        index % 2 === 0 ? "table-row-light" : "table-row-dark"
+                    }`
                 }
-                sticky={true}
+                sticky
             />
         </Modal>
     )

@@ -1,3 +1,4 @@
+import React from "react"
 import { PageHeaderScheduleDeliveryForm } from "components/services/scheduleDelivery/header"
 import { openNotification } from "modules/common"
 import { DateFormat, IPageHeaderScheduleDeliveryContainerProps } from "types"
@@ -12,7 +13,14 @@ import { TAB_KEYS } from "const/constants"
 
 export const PageHeaderScheduleDeliveryContainer: React.FC<
     IPageHeaderScheduleDeliveryContainerProps
-> = (props) => {
+> = ({
+    activeTab,
+    setActiveTab,
+    setParametersVisible,
+    setSettingsVisible,
+    refreshTbls,
+    handleClickAddConditions,
+}) => {
     const dispatch = useAppDispatch()
     const instruction = useSelector(
         (state: IRootState) => state.common.instruction.scheduleDelivery
@@ -26,8 +34,8 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<
     const [excelConditionsDownloadPerformFetch] =
         scheduleDeliveryApi.endpoints.getExcelConditions.useLazyQuery()
 
-    const handleClickExcel = async (event: any) => {
-        switch (props.activeTab) {
+    const handleClickExcel = async () => {
+        switch (activeTab) {
             case TAB_KEYS.SCHEDULE:
                 dispatch(scheduleDeliveryActions.loading(true))
                 try {
@@ -93,15 +101,15 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<
 
     return (
         <PageHeaderScheduleDeliveryForm
-            setParametersVisible={props.setParametersVisible}
-            setSettingsVisible={props.setSettingsVisible}
-            refreshTbls={props.refreshTbls}
+            setParametersVisible={setParametersVisible}
+            setSettingsVisible={setSettingsVisible}
+            refreshTbls={refreshTbls}
             stateCommon={stateCommon}
             handleClickExcel={handleClickExcel}
-            activeTab={props.activeTab}
-            setActiveTab={props.setActiveTab}
+            activeTab={activeTab}
+            setActiveTab={setActiveTab}
             instruction={instruction}
-            handleClickAddConditions={props.handleClickAddConditions}
+            handleClickAddConditions={handleClickAddConditions}
         />
     )
 }

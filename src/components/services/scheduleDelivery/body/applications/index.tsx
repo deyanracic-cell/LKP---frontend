@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import "../styles.css"
 import "./styles.css"
 import {
@@ -30,7 +32,7 @@ import {
     IApplicationsResponse,
     IScheduleTableStatus,
 } from "api/scheduleDelivery/types"
-import { Fragment } from "react"
+import React, { Fragment } from "react"
 
 export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (
     props
@@ -42,64 +44,71 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (
     function getColumns() {
         const commonColumns = [
             {
-                title: "Наименование",
+                title: (
+                    <p className="scheduleDelivery__headerTitle">
+                        Наименование
+                    </p>
+                ),
                 dataIndex: "number",
                 align: "left",
+                width: 156,
                 sorter: (a: { number: number }, b: { number: number }) =>
                     a.number - b.number,
-                render: (number: number, record: IApplicationsResponse) => {
-                    return (
-                        <Button
-                            type="link"
-                            onClick={() => {
-                                props.scheduleApplicationInfo(
-                                    record.sdApplicationId,
-                                    record.number,
-                                    <Tooltip
-                                        placement="topLeft"
-                                        title={record.commentStatus}
-                                    >
-                                        <Tag className={record.status.class}>
-                                            {record.status.value}
-                                        </Tag>
-                                    </Tooltip>,
-                                    record.needApprovalSupplier
-                                )
-                            }}
-                        >
+                render: (number: number, record: IApplicationsResponse) => (
+                    <Button
+                        type="link"
+                        onClick={() => {
+                            props.scheduleApplicationInfo(
+                                record.sdApplicationId,
+                                record.number,
+                                <Tooltip
+                                    placement="topLeft"
+                                    title={record.commentStatus}
+                                >
+                                    <Tag className={record.status.class}>
+                                        {record.status.value}
+                                    </Tag>
+                                </Tooltip>,
+                                record.needApprovalSupplier
+                            )
+                        }}
+                    >
+                        <p className="scheduleDelivery__cellText scheduleDelivery__cellText_active">
                             Заявка №{number}
-                        </Button>
-                    )
-                },
+                        </p>
+                    </Button>
+                ),
                 ...getColumnSearchProps("number", "Заявок"),
             },
             {
                 title: (
-                    <>
-                        <DatePicker.RangePicker
-                            className="range-picker"
-                            format={DateFormat.toStringDDDot}
-                            size="small"
-                            style={{ width: "89%" }}
-                            locale={locale}
-                            allowClear={false}
-                            onChange={props.datePickerOnChangeHandler}
-                            defaultValue={[
-                                props.newStartDate.dayjs,
-                                props.newEndDate.dayjs,
-                            ]}
-                            suffixIcon={
-                                <Spin
-                                    style={{ marginLeft: "4px" }}
-                                    indicator={antIcon}
-                                    spinning={props.spinDate}
-                                />
-                            }
-                        />
-                    </>
+                    <DatePicker.RangePicker
+                        className="range-picker"
+                        format={DateFormat.toStringDDDot}
+                        size="small"
+                        // style={{ width: "89%" }}
+                        locale={locale}
+                        allowClear={false}
+                        onChange={props.datePickerOnChangeHandler}
+                        defaultValue={[
+                            props.newStartDate.dayjs,
+                            props.newEndDate.dayjs,
+                        ]}
+                        suffixIcon={
+                            <Spin
+                                style={{ marginLeft: "4px" }}
+                                indicator={antIcon}
+                                spinning={props.spinDate}
+                            />
+                        }
+                    />
                 ),
+                width: 171,
                 dataIndex: "date",
                 align: "left",
+                render: (date: string) => (
+                    <p className="scheduleDelivery__cellText">{date}</p>
+                ),
             },
             {
                 title: (
@@ -111,19 +120,19 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (
                 ),
                 dataIndex: "status",
                 align: "left",
+                width: 121,
                 render: (
                     status: IScheduleTableStatus,
                     record: IApplicationsResponse
-                ) => {
-                    return (
-                        <Tooltip
-                            placement="topLeft"
-                            title={record.commentStatus}
+                ) => (
+                    <Tooltip placement="topLeft" title={record.commentStatus}>
+                        <Tag
+                            className={`${status.class} scheduleDelivery__cellText`}
                         >
-                            <Tag className={status.class}>{status.value}</Tag>
-                        </Tooltip>
-                    )
-                },
+                            {status.value}
+                        </Tag>
+                    </Tooltip>
+                ),
             },
             {
                 title: (
@@ -136,17 +145,31 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (
                 ),
                 dataIndex: "author",
                 align: "left",
+                render: (author: string) => (
+                    <p className="scheduleDelivery__cellText">{author}</p>
+                ),
             },
             {
-                title: "Комментарий к заявке",
+                title: (
+                    <p className="scheduleDelivery__headerTitle">
+                        Комментарий к заявке
+                    </p>
+                ),
                 dataIndex: "comment",
                 align: "left",
                 sorter: (a: IApplicationsResponse, b: IApplicationsResponse) =>
                     a.comment.localeCompare(b.comment),
                 ...getColumnSearchProps("comment", "по комментарию"),
+                render: (comment: string) => (
+                    <p className="scheduleDelivery__cellText">{comment}</p>
+                ),
             },
             {
-                title: "Комментарий при согласовании",
+                title: (
+                    <p className="scheduleDelivery__headerTitle">
+                        Комментарий при согласовании
+                    </p>
+                ),
                 dataIndex: "commentStatus",
                 align: "left",
                 sorter: (a: IApplicationsResponse, b: IApplicationsResponse) =>
@@ -154,6 +177,11 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (
                 ...getColumnSearchProps(
                     "commentStatus",
                     "по причинам отклонения"
+                ),
+                render: (commentStatus: string) => (
+                    <p className="scheduleDelivery__cellText">
+                        {commentStatus}
+                    </p>
                 ),
             },
             {
@@ -165,96 +193,89 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (
                 render: (
                     status: IScheduleTableStatus,
                     record: IApplicationsResponse
-                ) => {
-                    return (
-                        <Fragment key={"action" + record.key}>
-                            {status.editable && record.authorIsSupplier ? (
-                                <Space size={2} direction="horizontal">
-                                    <Tooltip title="Редактировать заявку">
+                ) => (
+                    <Fragment key={"action" + record.key}>
+                        {status.editable && record.authorIsSupplier ? (
+                            <Space size={2} direction="horizontal">
+                                <Tooltip title="Редактировать заявку">
+                                    <Button
+                                        className="button-action"
+                                        icon={<EditOutlined rev={undefined} />}
+                                        style={{
+                                            backgroundColor: COLOR_GREEN_BUTTON,
+                                            color: "white",
+                                        }}
+                                        // ghost={true}
+                                        shape="circle"
+                                        onClick={() => {
+                                            props.scheduleApplicationEditData(
+                                                record.sdApplicationId,
+                                                record.number,
+                                                record.comment
+                                            )
+                                        }}
+                                    />
+                                </Tooltip>
+                                <Tooltip title="Отправить заявку на согласование">
+                                    <Popconfirm
+                                        title="Отправить заявку на согласование?"
+                                        okText="Да"
+                                        cancelText="Отмена"
+                                        onConfirm={() => {
+                                            props.sendSheduleApplication(
+                                                record.sdApplicationId
+                                            )
+                                        }}
+                                    >
                                         <Button
                                             className="button-action"
                                             icon={
-                                                <EditOutlined rev={undefined} />
+                                                <SendOutlined rev={undefined} />
                                             }
                                             style={{
                                                 backgroundColor:
-                                                    COLOR_GREEN_BUTTON,
+                                                    COLOR_PRIMARY_BUTTON,
                                                 color: "white",
                                             }}
                                             // ghost={true}
                                             shape="circle"
-                                            onClick={() => {
-                                                props.scheduleApplicationEditData(
-                                                    record.sdApplicationId,
-                                                    record.number,
-                                                    record.comment
-                                                )
-                                            }}
                                         />
-                                    </Tooltip>
-                                    <Tooltip title="Отправить заявку на согласование">
-                                        <Popconfirm
-                                            title="Отправить заявку на согласование?"
-                                            okText="Да"
-                                            cancelText="Отмена"
-                                            onConfirm={() => {
-                                                props.sendSheduleApplication(
-                                                    record.sdApplicationId
-                                                )
+                                    </Popconfirm>
+                                </Tooltip>
+                                <Tooltip title="">
+                                    <Popconfirm
+                                        title="Удалить заявку?"
+                                        okText="Да"
+                                        cancelText="Отмена"
+                                        onConfirm={() => {
+                                            props.deleteSheduleApplication(
+                                                record.sdApplicationId
+                                            )
+                                        }}
+                                    >
+                                        <Button
+                                            className="button-action"
+                                            icon={
+                                                <DeleteOutlined
+                                                    rev={undefined}
+                                                />
+                                            }
+                                            style={{
+                                                backgroundColor:
+                                                    COLOR_RED_BUTTON,
+                                                color: "white",
                                             }}
-                                        >
-                                            <Button
-                                                className="button-action"
-                                                icon={
-                                                    <SendOutlined
-                                                        rev={undefined}
-                                                    />
-                                                }
-                                                style={{
-                                                    backgroundColor:
-                                                        COLOR_PRIMARY_BUTTON,
-                                                    color: "white",
-                                                }}
-                                                // ghost={true}
-                                                shape="circle"
-                                            />
-                                        </Popconfirm>
-                                    </Tooltip>
-                                    <Tooltip title="">
-                                        <Popconfirm
-                                            title="Удалить заявку?"
-                                            okText="Да"
-                                            cancelText="Отмена"
-                                            onConfirm={() => {
-                                                props.deleteSheduleApplication(
-                                                    record.sdApplicationId
-                                                )
-                                            }}
-                                        >
-                                            <Button
-                                                className="button-action"
-                                                icon={
-                                                    <DeleteOutlined
-                                                        rev={undefined}
-                                                    />
-                                                }
-                                                style={{
-                                                    backgroundColor:
-                                                        COLOR_RED_BUTTON,
-                                                    color: "white",
-                                                }}
-                                                // ghost={true}
-                                                shape="circle"
-                                            />
-                                        </Popconfirm>
-                                    </Tooltip>
-                                </Space>
-                            ) : (
-                                ""
-                            )}
-                        </Fragment>
-                    )
-                },
+                                            // ghost={true}
+                                            shape="circle"
+                                        />
+                                    </Popconfirm>
+                                </Tooltip>
+                            </Space>
+                        ) : (
+                            ""
+                        )}
+                    </Fragment>
+                ),
             },
         ]
 
@@ -266,7 +287,7 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (
     return (
         <Table
             id="application-table"
-            class="application-table"
+            class="application-table TableScheduleApplication"
             loading={props.loading}
             //@ts-ignore
             columns={columns}

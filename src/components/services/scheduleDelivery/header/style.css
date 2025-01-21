@@ -21,3 +21,6 @@
     display: flex;
     gap: 16px;
 }
+.PageHeaderScheduleDeliveryForm__plusIcon path {
+    fill: var(--COLOR_BASE_BTN);
+}

@@ -1,6 +1,8 @@
+/* eslint-disable */
+
 import "../styles.css"
 import "./stylesConditions.css"
-import { Button, Space, Spin, Table, Tag } from "antd"
+import { Button, Space, Table, Tag } from "antd"
 import {
     IValue,
     ITableScheduleConditionsFormProps,
@@ -18,14 +20,28 @@ export const TableScheduleConditions: React.FC<
         if (!props.isPreview) {
             commonColumns.push(
                 {
-                    title: "Период действия",
+                    title: (
+                        <p className="scheduleDelivery__headerTitle">
+                            Период действия
+                        </p>
+                    ),
                     dataIndex: "dateFromTo",
                     className: "min-width",
                     align: "left",
                     fixed: "left",
+                    width: 156,
+                    render: (dateFromTo: string) => (
+                        <p className="scheduleDelivery__cellText">
+                            {dateFromTo}
+                        </p>
+                    ),
                 },
                 {
-                    title: "Формат магазина",
+                    title: (
+                        <p className="scheduleDelivery__headerTitle">
+                            Формат магазина
+                        </p>
+                    ),
                     dataIndex: "arrFormats",
                     className: "min-width",
                     hidden: props.collapsed,
@@ -37,7 +53,11 @@ export const TableScheduleConditions: React.FC<
                     ) => {
                         return (
                             <Space direction="vertical" size={1}>
-                                {arrFormats.map((i: string) => i)}
+                                {arrFormats.map((i: string, index: number) => (
+                                    <p className="scheduleDelivery__cellText">
+                                        {i}
+                                    </p>
+                                ))}
                             </Space>
                         )
                     },
@@ -54,7 +74,9 @@ export const TableScheduleConditions: React.FC<
                     //   record.arrFormats.indexOf(value) !== -1,
                 },
                 {
-                    title: "Регион",
+                    title: (
+                        <p className="scheduleDelivery__headerTitle">Регион</p>
+                    ),
                     dataIndex: "arrRegions",
                     className: "min-width",
                     hidden: props.collapsed,
@@ -64,7 +86,11 @@ export const TableScheduleConditions: React.FC<
                     render: (arrRegions: string[]) => {
                         return (
                             <Space direction="vertical" size={1}>
-                                {arrRegions.map((i: string) => i)}
+                                {arrRegions.map((i: string) => (
+                                    <p className="scheduleDelivery__cellText">
+                                        {i}
+                                    </p>
+                                ))}
                             </Space>
                         )
                     },
@@ -81,7 +107,9 @@ export const TableScheduleConditions: React.FC<
                     //   record.arrRegions.indexOf(value) !== -1,
                 },
                 {
-                    title: "Город",
+                    title: (
+                        <p className="scheduleDelivery__headerTitle">Город</p>
+                    ),
                     dataIndex: "arrCities",
                     className: "min-width",
                     align: "left",
@@ -91,7 +119,11 @@ export const TableScheduleConditions: React.FC<
                     render: (arrCities: string[]) => {
                         return (
                             <Space direction="vertical" size={1}>
-                                {arrCities.map((i: string) => i)}
+                                {arrCities.map((i: string) => (
+                                    <p className="scheduleDelivery__cellText">
+                                        {i}
+                                    </p>
+                                ))}
                             </Space>
                         )
                     },
@@ -110,7 +142,9 @@ export const TableScheduleConditions: React.FC<
                 {
                     title: (
                         <Space size={1}>
-                            Магазин
+                            <p className="scheduleDelivery__headerTitle">
+                                Магазин
+                            </p>
                             <Button
                                 type="link"
                                 className="collapsed-column ant-table-filter-trigger"
@@ -132,11 +166,15 @@ export const TableScheduleConditions: React.FC<
                     align: "left",
                     // hidden: props.collapsed,
                     fixed: "left",
-                    // width: 350,
+                    width: 125,
                     render: (arrStores: string[]) => {
                         return (
                             <Space direction="vertical" size={1}>
-                                {arrStores.map((i: string) => i)}
+                                {arrStores.map((i: string) => (
+                                    <p className="scheduleDelivery__cellText">
+                                        {i}
+                                    </p>
+                                ))}
                             </Space>
                         )
                     },
@@ -158,18 +196,25 @@ export const TableScheduleConditions: React.FC<
         }
         commonColumns.push(
             {
-                title: "Товарная группа",
+                title: (
+                    <p className="scheduleDelivery__headerTitle">
+                        Товарная группа
+                    </p>
+                ),
                 dataIndex: "waresGroups",
                 className: "min-width",
                 align: "left",
-                width: 200,
+                width: 161,
                 render: (waresGroups: IValue[]) => {
                     return (
                         <Space direction="vertical" size={1}>
                             {waresGroups.map((i: IValue) => (
-                                <Tag className="waresroup-tag" key={i.id}>
+                                <p
+                                    className="scheduleDelivery__cellText"
+                                    key={i.id}
+                                >
                                     {i.value}
-                                </Tag>
+                                </p>
                             ))}
                         </Space>
                     )
@@ -189,29 +234,51 @@ export const TableScheduleConditions: React.FC<
                 ) => record.valueWaresGroups.indexOf(value) !== -1,
             },
             {
-                title: <span>&deg;Т режим</span>,
+                title: (
+                    <p className="scheduleDelivery__headerTitle">
+                        &deg;Т режим
+                    </p>
+                ),
                 dataIndex: "tempMode",
                 className: "min-width",
                 align: "left",
-                width: 90,
+                width: 88,
                 render: (tempMode: IValue[]) => {
                     return (
                         <Space direction="vertical" size={1}>
-                            {tempMode.map((i: IValue) => i.value)}
+                            {tempMode.map((i: IValue) => (
+                                <p
+                                    className="scheduleDelivery__cellText"
+                                    key={i.id}
+                                >
+                                    {i.value}
+                                </p>
+                            ))}
                         </Space>
                     )
                 },
             },
             {
-                title: "Производитель",
+                title: (
+                    <p className="scheduleDelivery__headerTitle">
+                        Производитель
+                    </p>
+                ),
                 dataIndex: "producers",
                 className: "min-width",
                 align: "left",
-                width: 160,
+                width: 150,
                 render: (producers: IValue[]) => {
                     return (
                         <Space direction="vertical" size={1}>
-                            {producers.map((i: IValue) => i.value)}
+                            {producers.map((i: IValue) => (
+                                <p
+                                    className="scheduleDelivery__cellText"
+                                    key={i.id}
+                                >
+                                    {i.value}
+                                </p>
+                            ))}
                         </Space>
                     )
                 },
@@ -230,7 +297,12 @@ export const TableScheduleConditions: React.FC<
                 ) => record.valueProducers.indexOf(value) !== -1,
             },
             {
-                title: "Способ отправки",
+                title: (
+                    <p className="scheduleDelivery__headerTitle">
+                        Способ отправки
+                    </p>
+                ),
+                width: 194,
                 dataIndex: "sendingValue",
                 className: "min-width",
                 align: "left",
@@ -251,53 +323,80 @@ export const TableScheduleConditions: React.FC<
                     value: string,
                     record: IScheduleTableConditionsContent
                 ) => record.sendingValue === value,
-            },
-            {
-                title: "Периодичность поставки",
-                dataIndex: "periodicityString",
-                className: "min-width",
-                align: "left",
-                width: 140,
+                render: (sendingValue: string) => (
+                    <p className="scheduleDelivery__cellText">{sendingValue}</p>
+                ),
             },
             {
                 title: (
-                    <span>
-                        Дни поставки --{">"} <br /> Дней до заказа{" "}
-                    </span>
+                    <p className="scheduleDelivery__headerTitle">
+                        Периодичность поставки
+                    </p>
+                ),
+                dataIndex: "periodicityString",
+                className: "min-width",
+                align: "left",
+                width: 133,
+                render: (periodicityString: string) => (
+                    <p className="scheduleDelivery__cellText">
+                        {periodicityString}
+                    </p>
+                ),
+            },
+            {
+                title: (
+                    <p className="scheduleDelivery__headerTitle">
+                        Дни поставки - дней до заказа
+                    </p>
                 ),
                 dataIndex: "deliveryDays",
                 className: "min-width",
                 align: "left",
-                width: 130,
+                width: 128,
                 render: (deliveryDays: IScheduleDeliveryDays[]) => {
                     return (
                         <Space direction="vertical" size={1}>
                             {deliveryDays.map((i: IScheduleDeliveryDays) => (
-                                <span key={i.day + i.orderDays}>
+                                <p
+                                    className="scheduleDelivery__cellText"
+                                    key={i.day + i.orderDays}
+                                >
                                     {i.day} - {i.orderDays}
-                                </span>
+                                </p>
                             ))}
                         </Space>
                     )
                 },
             },
             {
-                title: "Время заказа, до",
+                title: (
+                    <p className="scheduleDelivery__headerTitle">
+                        Время заказа, до
+                    </p>
+                ),
                 dataIndex: "timeOrder",
                 className: "min-width",
                 align: "left",
-                width: 100,
+                width: 91,
+                render: (timeOrder: string) => (
+                    <p className="scheduleDelivery__cellText">{timeOrder}</p>
+                ),
             },
             {
                 title: (
-                    <span style={{ whiteSpace: "nowrap" }}>
-                        Выходные дни <br /> для заказа
-                    </span>
+                    <p className="scheduleDelivery__headerTitle">
+                        Выходные дни для заказа
+                    </p>
                 ),
                 dataIndex: "weekendsOrder",
                 className: "min-width",
                 align: "left",
-                width: 120,
+                width: 125,
+                render: (weekendsOrder: string) => (
+                    <p className="scheduleDelivery__cellText">
+                        {weekendsOrder}
+                    </p>
+                ),
             },
 
             ...props.columnsAdd
@@ -318,7 +417,7 @@ export const TableScheduleConditions: React.FC<
             bordered
             size={"small"}
             pagination={{
-                position: ["bottomRight"],
+                position: ["bottomLeft"],
                 responsive: true,
                 hideOnSinglePage: true,
                 defaultPageSize: 10,
@@ -333,3 +432,14 @@ export const TableScheduleConditions: React.FC<
         />
     )
 }
+// pagination={{
+//     className: "undersupply-table__pagination",
+//     current: props.currentPage,
+//     position: ["bottomLeft"],
+//     responsive: true,
+//     showSizeChanger: true,
+//     hideOnSinglePage: true,
+//     total: props.totalPages,
+//     pageSize: props.pageSize,
+//     onShowSizeChange: (current, size) => props.setPageSize(size),
+// }}

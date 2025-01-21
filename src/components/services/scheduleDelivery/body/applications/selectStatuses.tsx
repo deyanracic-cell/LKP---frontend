@@ -6,28 +6,31 @@ import { ISelectStatusesProps } from "types"
 
 const { Option } = Select
 
-export const SelectStatuses: React.FC<ISelectStatusesProps> = (props) => {
+export const SelectStatuses: React.FC<ISelectStatusesProps> = ({
+    statusParamsValue,
+    statusOnChange,
+    spin,
+}) => {
     const { data: response } =
         scheduleDeliveryApi.endpoints.getApplicationStatuses.useQuery()
     return (
         <Select
-            style={{ width: "89%" }}
+            className="SelectStatuses"
+            // style={{ width: "89%" }}
             placeholder="Статус"
             size="small"
-            defaultValue={props.statusParamsValue}
-            onChange={props.statusOnChange}
-            loading={props.spin}
+            defaultValue={statusParamsValue}
+            onChange={statusOnChange}
+            loading={spin}
         >
             <Option key="None" value="None">
                 Все статусы
             </Option>
-            {response?.data.map(
-                (e: { id: string; value: string }, index: number) => (
-                    <Option key={index} value={e.id}>
-                        {e.value}
-                    </Option>
-                )
-            )}
+            {response?.data.map((e: { id: string; value: string }) => (
+                <Option key={e.id} value={e.id}>
+                    {e.value}
+                </Option>
+            ))}
         </Select>
     )
 }
