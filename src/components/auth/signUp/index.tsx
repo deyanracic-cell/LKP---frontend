@@ -1,5 +1,3 @@
-/* eslint-disable */
-
 import { Checkbox, Col, Form, Input, Row, Spin } from "antd"
 import "./styles.css"
 import {
@@ -11,26 +9,28 @@ import {
     ProFormText,
     StepsForm,
 } from "@ant-design/pro-components"
-import { IUser } from "types"
 import { registrationApi } from "api/registrartion/api"
-import { IPartnerInfoByInnResponse } from "api/registrartion/types"
 import Reaptcha from "reaptcha"
 import environment from "config"
 import React, { Key, useEffect, useState } from "react"
 import { CONTRACT_VALUES } from "const/constants"
 import { TitleModal } from "components/ui/titleModal/titleModal"
+import { IContactErrorInfo } from "containers/auth/signUp"
 
 interface SignUpFormProps {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     submitRegistration(values: any): Promise<boolean | void>
     searchInfoByInn(inn: string): void
-    user: IUser
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     formMapRef: React.MutableRefObject<React.MutableRefObject<any>[]>
     loading: boolean
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     setLoading(loading: boolean): any
-    infoByInn: IPartnerInfoByInnResponse | undefined
-    reCapthca: boolean
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     setReCapthca(reCapthca: boolean): any
     captchaRef: React.LegacyRef<Reaptcha> | undefined
+    contactErrorInfo: IContactErrorInfo
+    checkContact: (contactValue: number) => void
 }
 
 interface IService {
@@ -72,8 +72,12 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
         if (selectedType) {
             const filtered =
                 selectedType === "outsourcing"
-                    ? services?.filter((s) => s.value === "outsourcing")
-                    : services?.filter((s) => s.value !== "outsourcing")
+                    ? services?.filter((s) => {
+                          return s.value === "outsourcing"
+                      })
+                    : services?.filter((s) => {
+                          return s.value !== "outsourcing"
+                      })
             setFilteredServices(filtered || [])
             props.formMapRef.current[2]?.current.setFieldsValue({
                 services: [],
@@ -83,7 +87,6 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
 
     return (
         <div className="sign-up-form SignUpForm">
-            {/* <h3 className="main-label">Регистрация контрагента</h3> */}
             <TitleModal text="Регистрация контрагента" />
             <Spin
                 spinning={
@@ -101,26 +104,31 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                     }}
                     submitter={{
                         render: (_, dom) => {
-                            return React.Children.map(dom, (child, i) =>
-                                React.cloneElement(child, {
+                            return React.Children.map(dom, (child) => {
+                                return React.cloneElement(child, {
                                     className: "SignUpForm__btn BaseButton",
                                     children: renameButton(
                                         child.key,
                                         child.props.children
                                     ),
+                                    disabled: props.contactErrorInfo.visible,
                                 })
-                            )
+                            })
                         },
                     }}
                 >
-                    <StepsForm.StepForm name="step1" title="Данные о компании">
+                    <StepsForm.StepForm
+                        name="step1"
+                        title="Данные о компании"
+                        className="SignUpForm__stepForm"
+                    >
                         <ProFormSelect
                             label={
                                 <p className="SignUpForm__subtitle">
                                     Тип компании
                                 </p>
                             }
-                            name={"type"}
+                            name="type"
                             rules={[{ required: true }]}
                             options={typeValues}
                             params={undefined}
@@ -136,9 +144,21 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                     с торговой сетью Самбери/Раз-Два/Близкий
                                 </p>
                             }
-                            name={"contract"}
+                            name="contract"
                             options={CONTRACT_VALUES}
-                            rules={[{ required: true }]}
+                            onChange={(value: number) => {
+                                props.checkContact(value)
+                            }}
+                            rules={[
+                                {
+                                    required: true,
+                                    message: "Заполните обязательное поле",
+                                },
+                            ]}
+                            validateStatus={
+                                props.contactErrorInfo.visible ? "error" : ""
+                            }
+                            help={props.contactErrorInfo.message}
                             params={undefined}
                             debounceTime={undefined}
                             request={undefined}
@@ -146,7 +166,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                         />
                         <ProFormDigit
                             label={<p className="SignUpForm__subtitle">ИНН</p>}
-                            name={"inn"}
+                            name="inn"
                             // width="md"
                             //   validateTrigger="onBlur"
                             rules={[
@@ -154,6 +174,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                     required: true,
                                     validator: (_, value: number | string) => {
                                         // const [name, name1, name2] = value || [];
+                                        // eslint-disable-next-line no-param-reassign
                                         value = value.toString()
                                         if (/[^0-9]/.test(value)) {
                                             return Promise.reject(
@@ -171,10 +192,12 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                             )
                                         }
                                         const checkDigit = function (
+                                            // eslint-disable-next-line @typescript-eslint/no-explicit-any
                                             inn: any,
                                             coefficients: number[]
                                         ) {
                                             let n = 0
+                                            // eslint-disable-next-line no-restricted-syntax, vars-on-top, guard-for-in, no-var
                                             for (var i in coefficients) {
                                                 n += coefficients[i] * inn[i]
                                             }
@@ -184,6 +207,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                             value,
                                             [2, 4, 10, 3, 5, 9, 4, 6, 8]
                                         )
+                                        // eslint-disable-next-line radix
                                         if (n10 !== parseInt(value[9])) {
                                             return Promise.reject(
                                                 new Error(
@@ -203,7 +227,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                     Наименование компании
                                 </p>
                             }
-                            name={"name"}
+                            name="name"
                             rules={[{ required: true }]}
                         />
                         <ProFormText
@@ -212,14 +236,15 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                     Адрес компании
                                 </p>
                             }
-                            name={"address"}
+                            name="address"
                             rules={[{ required: true }]}
                         />
                     </StepsForm.StepForm>
 
                     <StepsForm.StepForm
                         name="step2"
-                        title={"Данные о пользователе"}
+                        title="Данные о пользователе"
+                        className="SignUpForm__stepForm"
                     >
                         <ProFormText
                             label={
@@ -227,7 +252,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                     Должность
                                 </p>
                             }
-                            name={"job"}
+                            name="job"
                             rules={[{ required: true }]}
                         />
                         <ProForm.Group key="user">
@@ -237,14 +262,14 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                         Фамилия
                                     </p>
                                 }
-                                name={"lastname"}
+                                name="lastname"
                                 rules={[{ required: true }]}
                             />
                             <ProFormText
                                 label={
                                     <p className="SignUpForm__subtitle">Имя</p>
                                 }
-                                name={"firstname"}
+                                name="firstname"
                                 rules={[{ required: true }]}
                             />
                             <ProFormText
@@ -253,7 +278,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                         Отчество
                                     </p>
                                 }
-                                name={"surname"}
+                                name="surname"
                             />
                         </ProForm.Group>
                         <ProFormText
@@ -266,7 +291,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                     </span>
                                 </p>
                             }
-                            name={"phone"}
+                            name="phone"
                             rules={[
                                 {
                                     required: true,
@@ -300,6 +325,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                 //    const numericValue = value.replace(/\D/g, '').slice(1)
                                 //     return numericValue ? `+7 ${numericValue}` : '+7'
                                 // },
+                                // eslint-disable-next-line @typescript-eslint/no-explicit-any
                                 onChange: (e: any) => {
                                     const numericValue = e.target.value.replace(
                                         /\D/g,
@@ -310,6 +336,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                         10
                                     )}`
                                 },
+                                // eslint-disable-next-line @typescript-eslint/no-explicit-any
                                 onBlur: (e: any) => {
                                     const numericValue = e.target.value
                                         .replace(/\D/g, "")
@@ -332,7 +359,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                     </span>
                                 </p>
                             }
-                            name={"email"}
+                            name="email"
                             fieldProps={{
                                 defaultValue: "",
                                 autoComplete: "off/username",
@@ -352,7 +379,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                 autoComplete="new-password"
                                 hidden
                                 type="hidden"
-                            ></Input.Password>
+                            />
                         </Form.Item>
                         <ProForm.Group key="password">
                             <ProFormText.Password
@@ -362,7 +389,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                         Пароль
                                     </p>
                                 }
-                                width={"md"}
+                                width="md"
                                 fieldProps={{
                                     autoComplete: "off/new-password",
                                 }}
@@ -420,49 +447,57 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                 ]}
                             />
                             <ProFormDependency name={["password"]}>
-                                {({ password }) => (
-                                    <ProFormText.Password
-                                        name="confirmPassword"
-                                        fieldProps={{
-                                            autoComplete: "off/new-password",
-                                        }}
-                                        width={"md"}
-                                        hasFeedback
-                                        label={
-                                            <p className="SignUpForm__subtitle">
-                                                Подтверждение пароля
-                                            </p>
-                                        }
-                                        rules={[
-                                            {
-                                                required: true,
-                                                message: "Подтвердите пароль",
-                                            },
-                                            {
-                                                validator: (
-                                                    _,
-                                                    value: string
-                                                ) => {
-                                                    if (
-                                                        !value ||
-                                                        password === value
-                                                    ) {
-                                                        return Promise.resolve()
-                                                    }
-                                                    return Promise.reject(
-                                                        new Error(
-                                                            "Пароли не совпадают"
-                                                        )
-                                                    )
+                                {({ password }) => {
+                                    return (
+                                        <ProFormText.Password
+                                            name="confirmPassword"
+                                            fieldProps={{
+                                                autoComplete:
+                                                    "off/new-password",
+                                            }}
+                                            width="md"
+                                            hasFeedback
+                                            label={
+                                                <p className="SignUpForm__subtitle">
+                                                    Подтверждение пароля
+                                                </p>
+                                            }
+                                            rules={[
+                                                {
+                                                    required: true,
+                                                    message:
+                                                        "Подтвердите пароль",
                                                 },
-                                            },
-                                        ]}
-                                    />
-                                )}
+                                                {
+                                                    validator: (
+                                                        _,
+                                                        value: string
+                                                    ) => {
+                                                        if (
+                                                            !value ||
+                                                            password === value
+                                                        ) {
+                                                            return Promise.resolve()
+                                                        }
+                                                        return Promise.reject(
+                                                            new Error(
+                                                                "Пароли не совпадают"
+                                                            )
+                                                        )
+                                                    },
+                                                },
+                                            ]}
+                                        />
+                                    )
+                                }}
                             </ProFormDependency>
                         </ProForm.Group>
                     </StepsForm.StepForm>
-                    <StepsForm.StepForm name="step3" title={"Дополнительно"}>
+                    <StepsForm.StepForm
+                        name="step3"
+                        title="Дополнительно"
+                        className="SignUpForm__stepForm"
+                    >
                         <ProForm.Item
                             name="waresGroup"
                             label={
@@ -481,18 +516,25 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                 <Row>
                                     {waresGroup?.data
                                         ?.slice()
-                                        .sort((a, b) =>
-                                            a.groupName.localeCompare(
+                                        .sort((a, b) => {
+                                            return a.groupName.localeCompare(
                                                 b.groupName
                                             )
-                                        )
-                                        .map((value) => (
-                                            <Col key={value.groupId} span={12}>
-                                                <Checkbox value={value.groupId}>
-                                                    {value.groupName}
-                                                </Checkbox>
-                                            </Col>
-                                        ))}
+                                        })
+                                        .map((value) => {
+                                            return (
+                                                <Col
+                                                    key={value.groupId}
+                                                    span={12}
+                                                >
+                                                    <Checkbox
+                                                        value={value.groupId}
+                                                    >
+                                                        {value.groupName}
+                                                    </Checkbox>
+                                                </Col>
+                                            )
+                                        })}
                                 </Row>
                             </Checkbox.Group>
                         </ProForm.Item>
@@ -512,13 +554,15 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                         >
                             <Checkbox.Group style={{ width: "100%" }}>
                                 <Row>
-                                    {filteredServices?.map((o) => (
-                                        <Col key={o.value} span={12}>
-                                            <Checkbox value={o.value}>
-                                                {o.label}
-                                            </Checkbox>
-                                        </Col>
-                                    ))}
+                                    {filteredServices?.map((o) => {
+                                        return (
+                                            <Col key={o.value} span={12}>
+                                                <Checkbox value={o.value}>
+                                                    {o.label}
+                                                </Checkbox>
+                                            </Col>
+                                        )
+                                    })}
                                 </Row>
                             </Checkbox.Group>
                         </ProForm.Item>
@@ -532,32 +576,29 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                 },
                             ]}
                         >
-                            При размещении (вводе) своих персональных данных на
+                            {`При размещении (вводе) своих персональных данных на
                             Интернет-сайте lkp-new.samberi.com и нажатии на
                             кнопку "Регистрация" я даю своё СОГЛАСИЕ на
                             обработку своих персональных данных, указанных в
                             настоящей Анкете, и подтверждаю, что даю такое
-                            согласие, действуя в своей воле и своем интересе
+                            согласие, действуя в своей воле и своем интересе`}
                         </ProFormCheckbox>
                         <div className="captcha">
                             <Reaptcha
                                 ref={props.captchaRef}
                                 sitekey={environment.default.SITE_KEY}
-                                onVerify={() => props.setReCapthca(true)}
-                                onRender={() => props.setLoading(false)}
+                                onVerify={() => {
+                                    return props.setReCapthca(true)
+                                }}
+                                onRender={() => {
+                                    return props.setLoading(false)
+                                }}
                                 // size="invisible"
                             />
                         </div>
                     </StepsForm.StepForm>
                 </StepsForm>
             </Spin>
-
-            {/* <Form.Item>
-        <Space>
-          или
-          <NavLink to={"/login"}>Авторизация</NavLink>
-        </Space>
-      </Form.Item> */}
         </div>
     )
 }

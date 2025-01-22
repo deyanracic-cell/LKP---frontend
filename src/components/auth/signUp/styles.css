@@ -210,3 +210,7 @@
 .SignUpForm .ant-btn {
     color: var(--COLOR-ACTIVE_ITEMS);
 }
+
+.SignUpForm__stepForm .ant-form-item-explain {
+    padding-top: 6px;
+}
