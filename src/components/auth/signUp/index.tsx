@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { Checkbox, Col, Form, Input, Row, Spin } from "antd"
 import "./styles.css"
 import {

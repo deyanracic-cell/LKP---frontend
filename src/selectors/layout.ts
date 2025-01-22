@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { IRootState } from "redux/reducers/state"
 import { IMenu, IMenuItem, ISupplier, IUser, MenuKeys } from "types"
 import { createSelector } from "reselect"

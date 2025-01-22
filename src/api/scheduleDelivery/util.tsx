@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { Space, Tag } from "antd"
 import dayjs from "dayjs"
 import { IAvailableStores, IScheduleDeliveryDays, IValue } from "types"

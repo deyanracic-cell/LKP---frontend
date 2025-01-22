@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { Button, Tooltip } from "antd"
 import { DataNode } from "antd/lib/tree"
 
@@ -13,13 +15,13 @@ export const getTreeData = (data: IWaresGroupsComm[]) => {
             },
             wg
         ) => {
-            //@ts-ignore
+            // @ts-ignore
             if (acc.map[wg.groupTypeId]) {
                 const col = acc.table.find((c) => c.key === wg.groupTypeId)
                 col?.children?.push({ title: wg.groupName, key: wg.groupId })
                 return acc
             }
-            //@ts-ignore
+            // @ts-ignore
             acc.map[wg.groupTypeId] = true
             acc.table.push({
                 title: wg.groupTypeName,

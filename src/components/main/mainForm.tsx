@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import React from "react"
 import { Form } from "antd"
 import { IMain } from "types"

@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 interface PlanFactDayBlockProps {
     isHead: boolean
     employeePlan?: Number

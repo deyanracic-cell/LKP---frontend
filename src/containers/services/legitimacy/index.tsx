@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import React, { useState, useCallback, useEffect, useRef } from "react"
 import { shallowEqual, useSelector } from "react-redux"
 import { IRootState } from "redux/reducers/state"

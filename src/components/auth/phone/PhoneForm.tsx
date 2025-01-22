@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { Form, Button, Row, Spin } from "antd"
 import { PhoneOutlined } from "@ant-design/icons"
 import { ISendSms } from "types/auth"

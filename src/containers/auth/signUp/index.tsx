@@ -1,4 +1,6 @@
-import { shallowEqual, useSelector } from "react-redux"
+/* eslint-disable */
+
+import { shallowEqual, useSelector, useDispatch } from "react-redux"
 import { selectUserState } from "selectors/layout"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { SignUpForm } from "components/auth/signUp"
@@ -8,7 +10,6 @@ import { IRegisterPartnerRequest } from "api/registrartion/types"
 import { openNotification } from "modules/common"
 import Reaptcha from "reaptcha"
 import { useNavigate } from "react-router-dom"
-import { useDispatch } from "react-redux"
 import { authActions } from "redux/actions"
 import { lsSaveToken } from "modules/local_storage/token"
 

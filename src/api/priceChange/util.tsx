@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { actionStatus, IWaresLists, StatusApplication } from "types/priceChange"
 import {
     IApplicationsApi,

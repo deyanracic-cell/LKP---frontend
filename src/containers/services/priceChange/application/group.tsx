@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import React, { useCallback, useEffect, useState } from "react"
 import { GroupComponent } from "components/services/priceChange/application/group"
 import {

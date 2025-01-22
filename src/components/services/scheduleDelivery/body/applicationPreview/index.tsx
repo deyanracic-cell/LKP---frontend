@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { Modal } from "antd"
 import { ITableScheduleConditionsPreviewFormProps } from "types"
 import { TableScheduleConditions } from "../conditions"

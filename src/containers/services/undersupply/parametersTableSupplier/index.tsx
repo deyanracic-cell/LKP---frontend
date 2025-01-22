@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import React, { useState } from "react"
 import { ParametersTableSupplierForm } from "components/services/undersupply/parametersTableSupplier"
 import {

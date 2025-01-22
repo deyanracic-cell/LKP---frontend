@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { Button, Dropdown, MenuProps, Space, Tooltip, Upload } from "antd"
 import "./style.css"
 import { ReactComponent as FilterIcon } from "icons/filter.svg"

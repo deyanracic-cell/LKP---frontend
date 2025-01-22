@@ -5,8 +5,8 @@ export type Props = {
     x: number
     y: number
 }
-const ContextMenu = (props: Props) =>
-    props.visible ? (
+const ContextMenu = (props: Props) => {
+    return props.visible ? (
         <ul
             className="popup"
             style={{ left: `${props.x}px`, top: `${props.y}px` }}
@@ -14,7 +14,8 @@ const ContextMenu = (props: Props) =>
             <li>Like it</li>
         </ul>
     ) : (
-        <span></span>
+        <span />
     )
+}
 
 export default ContextMenu

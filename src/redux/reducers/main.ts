@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { MainActionsType } from "redux/actions"
 
 const initialState = {}

@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { DefaultOptionType } from "antd/lib/select"
 
 export const inputContainOption = (

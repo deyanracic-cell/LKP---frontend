@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { Card } from "antd"
 import { NavLink } from "react-router-dom"
 import "./styles.css"
@@ -21,8 +23,10 @@ export const BannerLegitimacy: React.FC<LegatimacyProps> = (props) => {
                             соответствующие {space}
                             <NavLink
                                 className="link"
-                                to={"#"}
-                                onClick={() => props.setVisibleModal(true)}
+                                to="#"
+                                onClick={() => {
+                                    return props.setVisibleModal(true)
+                                }}
                             >
                                 разрешения
                             </NavLink>

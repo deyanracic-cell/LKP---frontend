@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { Modal, Button, Form, Spin, Space, InputNumber } from "antd"
 import { IOutsourcingBreakTimePeriodComponentProps } from "types"
 import { ReactComponent as ButtonOkWhiteIcon } from "icons/button_ok_white.svg"

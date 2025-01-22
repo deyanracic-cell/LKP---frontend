@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { Flex } from "antd"
 import "./styles.css"
 

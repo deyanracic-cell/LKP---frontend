@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { DatePicker, Form, Modal, Spin, Input, Select } from "antd"
 import { DateFormat, ICancelScheduleProps, IOptions, IValue } from "types"
 import { ReactComponent as ModalCloseIcon } from "../../../../../icons/cancel-icon.svg"

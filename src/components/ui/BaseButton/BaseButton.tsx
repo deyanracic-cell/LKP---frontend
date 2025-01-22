@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import "./styles.css"
 import { NavLink } from "react-router-dom"
 

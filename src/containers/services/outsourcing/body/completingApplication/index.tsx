@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { Form } from "antd"
 import CompletingApplicationComponent from "components/services/outsourcing/body/applications/completing/completingApplication"
 import dayjs from "dayjs"

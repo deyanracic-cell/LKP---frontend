@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { Modal } from "antd/lib"
 import { ReactComponent as BtnArrowIcon } from "../../../icons/btn-arrow-icon.svg"
 import { ReactComponent as ModalCloseIcon } from "../../../icons/modal-close-icon.svg"

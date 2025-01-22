@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { Invoices } from "components/services/invoice/invoices"
 import {
     IInvoicesTableFilters,

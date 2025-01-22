@@ -1,7 +1,7 @@
 import { PADDING_MAIN, LAYOUT_HEIGHT } from "const/constants"
 import DocumentContainer from "containers/main/document"
 
-function CommercialSecretyPage() {
+const CommercialSecretyPage = () => {
     return (
         <div
             style={{

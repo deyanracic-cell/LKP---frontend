@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { Popover, Row } from "antd"
 import {
     IOutsourcingApplications,

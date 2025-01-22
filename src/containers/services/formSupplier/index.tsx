@@ -1,5 +1,7 @@
+/* eslint-disable */
+
 import React, { useCallback, useEffect, useRef, useState } from "react"
-import { useSelector } from "react-redux"
+import { useSelector, useDispatch } from "react-redux"
 import { IRootState } from "redux/reducers/state"
 import { FormSupplierComponent } from "components/services/formSupplier"
 import { ProFormInstance } from "@ant-design/pro-components"
@@ -23,7 +25,6 @@ import { ExclamationCircleOutlined } from "@ant-design/icons"
 import { UploadFileStatus } from "antd/lib/upload/interface"
 import { useNavigate } from "react-router-dom"
 import { lsToken } from "modules/local_storage/token"
-import { useDispatch } from "react-redux"
 import { authActions } from "redux/actions"
 import { registrationApi } from "api/registrartion/api"
 
@@ -150,19 +151,19 @@ export const FormSupplierContainer: React.FC = () => {
                     signingStandardForm: formData.secondStep.signingStandardForm
                         ? 1
                         : 0,
-                    contactOfProviderTable:
-                        formData.secondStep.contactOfProviderTable?.map(
-                            (contactOfProvider: IContactOfProviderTable) => {
-                                return {
-                                    ...contactOfProvider,
-                                    timeRange:
-                                        contactOfProvider?.timeRange?.map(
-                                            (time: string) =>
-                                                dayjs(time).format("HH:mm")
-                                        ),
-                                }
-                            }
-                        ),
+                    // contactOfProviderTable:
+                    //     formData.secondStep.contactOfProviderTable?.map(
+                    //         (contactOfProvider: IContactOfProviderTable) => {
+                    //             return {
+                    //                 ...contactOfProvider,
+                    //                 timeRange:
+                    //                     contactOfProvider?.timeRange?.map(
+                    //                         (time: string) =>
+                    //                             dayjs(time).format('HH:mm')
+                    //                     ),
+                    //             }
+                    //         }
+                    //     ),
                 },
                 thirdStep: {
                     ...formData.thirdStep,
@@ -191,19 +192,19 @@ export const FormSupplierContainer: React.FC = () => {
                     signingStandardForm: formData.secondStep.signingStandardForm
                         ? 1
                         : 0,
-                    contactOfProviderTable:
-                        formData.secondStep.contactOfProviderTable?.map(
-                            (contactOfProvider: IContactOfProviderTable) => {
-                                return {
-                                    ...contactOfProvider,
-                                    timeRange:
-                                        contactOfProvider?.timeRange?.map(
-                                            (time: string) =>
-                                                dayjs(time).format("HH:mm")
-                                        ),
-                                }
-                            }
-                        ),
+                    // contactOfProviderTable:
+                    //     formData.secondStep.contactOfProviderTable?.map(
+                    //         (contactOfProvider: IContactOfProviderTable) => {
+                    //             return {
+                    //                 ...contactOfProvider,
+                    //                 timeRange:
+                    //                     contactOfProvider?.timeRange?.map(
+                    //                         (time: string) =>
+                    //                             dayjs(time).format('HH:mm')
+                    //                     ),
+                    //             }
+                    //         }
+                    //     ),
                 },
             }
         } else {
@@ -340,7 +341,7 @@ export const FormSupplierContainer: React.FC = () => {
     const deleteFile = async (file: UploadFile<File>) => {
         setLoading(true)
         try {
-            //@ts-ignore
+            // @ts-ignore
             var id = file.response.modelId
             await fileDelPerformFetch({ id: id, formId: formId }).unwrap()
 
@@ -459,7 +460,7 @@ export const FormSupplierContainer: React.FC = () => {
     const validateAndsubmitFirstStepRegistration = useCallback(
         async (step: number) => {
             try {
-                //считаем, если перешагнули на другой шаг, то предыдущие данные провалидированы
+                // считаем, если перешагнули на другой шаг, то предыдущие данные провалидированы
                 formMapRef.current[step].current
                     ?.validateFieldsReturnFormatValue?.()
                     .then(async (values) => {

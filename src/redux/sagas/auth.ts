@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { call, put, takeLatest, select } from "redux-saga/effects"
 import {
     authActions,

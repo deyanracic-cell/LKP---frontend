@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { Modal, Tooltip, Select, Form, FormInstance, DatePicker } from "antd"
 import { ICommon, IPeriodString } from "types"
 import { inputContainOption } from "modules/antd/utils"

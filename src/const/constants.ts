@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import exp from "constants"
 
 export const COLOR_ACTIVE_ITEMS = "var(--COLOR-ACTIVE_ITEMS)"

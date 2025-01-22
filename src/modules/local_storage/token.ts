@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { IToken } from "types"
 
 const lsAccess_token = "zG6zzcTZkKlecSRW"

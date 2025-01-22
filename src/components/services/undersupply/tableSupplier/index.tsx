@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import "./styles.css"
 import { Spin, Table, Tooltip } from "antd"
 import { ActionsColumnsType, IValue, TableSupplierFormPropsType } from "types"

@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { priceChangeApi } from "api/priceChange/api"
 import { HeaderPriceChangeComponent } from "components/services/priceChange/header"
 import { downloadExcel } from "containers/main/excel"

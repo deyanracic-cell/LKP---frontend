@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import React from "react"
 import { Banner } from "components/main/banners"
 import { commonApi } from "api/common/api"

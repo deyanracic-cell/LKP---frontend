@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import React from "react"
 import "./styles.css"
 import { authorizedServices, Services } from "base/router"

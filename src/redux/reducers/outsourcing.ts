@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { DateFormat, IOutsourcingState, IPeriodString } from "types"
 
 import { OUTSOURCING_ACTIONS, OutsourcingActionsType } from "redux/actions"

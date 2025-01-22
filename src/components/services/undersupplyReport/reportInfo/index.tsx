@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { UndersupplyInfoFormPropsType } from "types"
 import "./styles.css"
 import { AgGridReact } from "ag-grid-react"

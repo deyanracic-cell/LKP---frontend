@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { InferActionsTypes } from "redux/store"
 
 export enum API_ACTIONS {

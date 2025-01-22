@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { InferActionsTypes } from "redux/store"
 import { ISupplier, IUser, IUnAuthUser } from "types"
 

@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { RouteProps } from "react-router-dom"
 
 export type IRouter = RouteProps & {

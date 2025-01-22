@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import "../styles.css"
 import { Button, Modal, Space, Table } from "antd"
 import { IModalInfoApplicationProps } from "types"

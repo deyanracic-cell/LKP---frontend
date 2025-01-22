@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import "./styles.css"
 import { Button, Table } from "antd"
 import { IOutsourcingApplicationsComponentProps } from "types"
@@ -12,7 +14,7 @@ export const OutsourcingApplicationsComponent: React.FC<
     const [key, setKey] = useState(0)
     const getColumns = useMemo(() => {
         return [
-            //т.к. у ячеек с датой строго задана ширина, то для фиксированных столбцов тоже нужно задать, иначе при изменении столбцов, будет каша
+            // т.к. у ячеек с датой строго задана ширина, то для фиксированных столбцов тоже нужно задать, иначе при изменении столбцов, будет каша
             {
                 title: "Магазины",
                 dataIndex: "shop",

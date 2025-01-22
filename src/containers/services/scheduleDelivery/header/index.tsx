@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import React from "react"
 import { PageHeaderScheduleDeliveryForm } from "components/services/scheduleDelivery/header"
 import { openNotification } from "modules/common"

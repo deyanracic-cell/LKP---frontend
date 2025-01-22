@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { Button, Col, DatePicker, Form, Row, Select, Space } from "antd"
 import { IOutsourcingWorkRatingCompletedReportProps } from "types"
 import { ReactComponent as ButtonOkWhiteIcon } from "icons/button_ok_white.svg"

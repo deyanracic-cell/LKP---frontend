@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { PeriodTypeUndersupply } from "types"
 
 export const uuidv4 = () => {

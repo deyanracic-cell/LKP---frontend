@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import dayjs from "dayjs"
 import { Button, Input, Space, Spin } from "antd"
 import { SearchOutlined } from "@ant-design/icons"

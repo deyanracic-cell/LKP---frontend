@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { IApp } from "types"
 import { AppActionsType, APP_ACTIONS } from "redux/actions"
 

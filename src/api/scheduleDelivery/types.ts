@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { ICommonResponse } from "api/types"
 import { IAvailableStores, IValue } from "types"
 

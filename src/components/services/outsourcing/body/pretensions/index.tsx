@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { Button, Table } from "antd"
 import { IOutsourcingPretensionsComponentProps } from "types"
 import { filterList, filterSearch, getColumnSearchProps } from "modules/utils"

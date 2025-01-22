@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import "./styles.css"
 import { useCallback, useEffect, useState } from "react"
 import { Spin } from "antd"

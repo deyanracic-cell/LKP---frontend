@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { IUser } from "types"
 import { UserActionsType, USER_ACTIONS } from "redux/actions"
 

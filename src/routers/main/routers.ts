@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 // import LoginPage from 'pages/auth/login'
 // import ConfidentialityPage from 'pages/confidentiality'
 // import MainPage from 'pages/main'

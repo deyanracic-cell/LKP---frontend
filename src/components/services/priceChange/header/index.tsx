@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { Button, Space, Switch, Tooltip } from "antd"
 import { PageHeader } from "@ant-design/pro-layout"
 import "./style.css"

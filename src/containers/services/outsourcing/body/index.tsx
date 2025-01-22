@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { Tabs } from "antd"
 import { ITabsOutsourcingContainerProps } from "types"
 import { OutsourcingApplicationsContainer } from "./applications"

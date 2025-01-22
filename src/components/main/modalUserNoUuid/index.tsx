@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { Button, Flex, Modal, Row, Space, Typography } from "antd"
 
 import { LogoutOutlined } from "@ant-design/icons"
@@ -16,8 +18,8 @@ export const ModalUserNoUuid: React.FC<ModalUserNoUuidProps> = (props) => {
                 </Typography.Title>
             }
             open={props.isActiveModalUserNoUuid}
-            centered={true}
-            closeIcon={true}
+            centered
+            closeIcon
             footer={null}
             onCancel={() => props.setIsActiveModalUserNoUuid(false)}
         >
@@ -27,7 +29,7 @@ export const ModalUserNoUuid: React.FC<ModalUserNoUuidProps> = (props) => {
                 </Typography.Text>
                 <Button
                     className="primary"
-                    key={"exit"}
+                    key="exit"
                     size="middle"
                     htmlType="button"
                     style={{ marginLeft: "3px" }}

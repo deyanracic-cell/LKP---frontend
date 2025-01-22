@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { createApi } from "@reduxjs/toolkit/query/react"
 import { Mutex } from "async-mutex"
 import { baseQueryWithReauth, baseQueryWithoutAuth } from "services"

@@ -1,6 +1,6 @@
 import { UndersupplyReportContainer } from "containers/services/undersupplyReport/reportInfo"
 
-function UndersupplyReport() {
+const UndersupplyReport = () => {
     return <UndersupplyReportContainer />
 }
 

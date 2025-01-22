@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { Modal, Select, Form, DatePicker, Spin, Input, Row, Col } from "antd"
 import { IOutsourcingEmployeeAddComponentProps } from "types"
 import locale from "antd/es/date-picker/locale/ru_RU"

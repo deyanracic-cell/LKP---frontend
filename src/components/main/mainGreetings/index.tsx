@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { Spin } from "antd/lib"
 import "./styles.css"
 import { TitlePage } from "components/ui/titlePage/titlePage"

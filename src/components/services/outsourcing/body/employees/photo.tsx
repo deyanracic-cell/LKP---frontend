@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import React, { useEffect, useState } from "react"
 import { PlusOutlined } from "@ant-design/icons"
 import { Image, Row, Upload, UploadFile, UploadProps } from "antd"

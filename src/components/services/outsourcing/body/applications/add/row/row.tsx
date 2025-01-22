@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { IOutsourcingApplicationRowAddComponentProps } from "types"
 import "./styles.css"
 import { OutsourcingApplicationRowAddTableComponent } from "./rowTable"

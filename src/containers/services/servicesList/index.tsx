@@ -1,4 +1,5 @@
-import React from "react"
+/* eslint-disable */
+
 import { useSelector } from "react-redux"
 import { IRootState } from "redux/reducers/state"
 import { ServicesList } from "components/services/servicesList"

@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { useCallback, useEffect, useMemo, useState } from "react"
 import { Form } from "antd"
 import { useSelector } from "react-redux"

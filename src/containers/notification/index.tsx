@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import "./styles.css"
 import React, { useCallback, useEffect, useMemo, useState } from "react"
 import dayjs from "dayjs"

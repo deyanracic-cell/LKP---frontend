@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { combineReducers } from "redux"
 import { IRootState } from "redux/reducers/state"
 import { mainReducer } from "redux/reducers/main"

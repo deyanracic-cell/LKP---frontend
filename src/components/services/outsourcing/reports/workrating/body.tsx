@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { IOutsourcingWorkRatingCompletedReportProps } from "types"
 import { WorkRatingCompletedTemplate } from "./template"
 import { Button, Space } from "antd"

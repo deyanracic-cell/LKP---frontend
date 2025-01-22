@@ -1,7 +1,7 @@
 import "./styles.css"
 import { TableSupplierContainer } from "containers/services/undersupply/tableSupplier"
 
-function UndersupplyPage() {
+const UndersupplyPage = () => {
     return (
         <div className="UndersupplyPage">
             <TableSupplierContainer />

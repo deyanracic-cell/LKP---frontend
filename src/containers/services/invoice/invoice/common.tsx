@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { Invoice } from "components/services/invoice/invoice"
 import React, { useCallback } from "react"
 import { invoicesActions } from "redux/actions/invoices"

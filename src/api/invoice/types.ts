@@ -77,11 +77,6 @@ export interface IInvoicesFiltersRequest {
     error: boolean
 }
 
-export interface IInvoicesApi {
-    invoices: IInvoiceApi[]
-    totalCount: number
-}
-
 export interface IInvoiceItem {
     line: number
     productName: string
@@ -90,7 +85,6 @@ export interface IInvoiceItem {
     unit: string
     price: number
 }
-
 export interface IInvoiceApi {
     id: string
     number: string
@@ -115,6 +109,10 @@ export interface IInvoiceApi {
     orderNumber: string
     orderDate: string
 }
+export interface IInvoicesApi {
+    invoices: IInvoiceApi[]
+    totalCount: number
+}
 
 export interface IInvoicesResponse extends IInvoiceApi {
     key: string
@@ -137,17 +135,16 @@ export interface IRegisterHeaderApi {
     dateStart: string
     editable: boolean
 }
-
-export interface IRegisterDataApi extends IRegisterHeaderApi {
-    items: IRegisterItemsData[]
-}
-
 export interface IRegisterItemsData {
     invoiceId: string
     invoiceNumber: string
     invoiceDate: string
     supplierInvoiceNumber: string
     errors: boolean
+}
+
+export interface IRegisterDataApi extends IRegisterHeaderApi {
+    items: IRegisterItemsData[]
 }
 
 export interface IRegistersTable {

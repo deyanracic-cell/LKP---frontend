@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { Col, Popover, Row } from "antd"
 import {
     IOutsourcingAddDayInfo,

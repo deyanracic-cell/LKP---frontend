@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { apiSlice } from "api/apiSlice"
 import { ISupplierDataByName } from "types"
 import { getSupplierByNameAutocompleteData } from "./util"

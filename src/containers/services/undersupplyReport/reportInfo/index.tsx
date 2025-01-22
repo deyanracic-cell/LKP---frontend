@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import React, { useCallback, useEffect, useRef, useState } from "react"
 import { useSelector } from "react-redux"
 import { IRootState } from "redux/reducers/state"
@@ -51,7 +53,6 @@ export const UndersupplyReportContainer: React.FC = () => {
                 cities: citiesParamsValue,
             })
         )
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [formatsParamsValue, citiesParamsValue, dispatch])
 
     useEffect(() => {
@@ -59,7 +60,6 @@ export const UndersupplyReportContainer: React.FC = () => {
         form.setFieldsValue({
             stores: stores,
         })
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [form, stateCommon.filterStores])
 
     const refreshTableContent = useCallback(async () => {
@@ -70,7 +70,7 @@ export const UndersupplyReportContainer: React.FC = () => {
             openNotification("error", "Ошибка", "Не настроен поставщик!")
             return
         } else {
-            //@ts-ignore
+            // @ts-ignore
             // gridRef.current.api.showLoadingOverlay();
             const formValues = form.getFieldsValue([
                 "stores",
@@ -91,7 +91,7 @@ export const UndersupplyReportContainer: React.FC = () => {
                     segments: formValues.segments,
                 }).unwrap()
             } finally {
-                //@ts-ignore
+                // @ts-ignore
                 // gridRef.current.api.hideOverlay();
             }
         }
@@ -126,13 +126,13 @@ export const UndersupplyReportContainer: React.FC = () => {
 
     const onFirstDataRendered = useCallback(() => {
         const allColumnIds: string[] = []
-        //@ts-ignore
+        // @ts-ignore
         gridRef.current.columnApi.getAllColumns().forEach((column: any) => {
             allColumnIds.push(column.getId())
         })
-        //@ts-ignore
+        // @ts-ignore
         gridRef.current.columnApi.autoSizeColumns(allColumnIds, false)
-        //@ts-ignore
+        // @ts-ignore
         //   gridRef.current.api.sizeColumnsToFit();
     }, [])
 

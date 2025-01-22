@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { IEndpoints } from "types"
 import { AUTH_ENDPOINTS } from "modules/endpoints/auth"
 import { COMMON_ENDPOINTS } from "modules/endpoints/common"

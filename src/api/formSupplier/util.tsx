@@ -16,8 +16,6 @@ export const getSupplierByNameAutocompleteData = (
                         strong
                         delete={
                             i.data.state.status !== SupplierStatusType.active
-                                ? true
-                                : false
                         }
                     >
                         {i.data.name.short_with_opf}

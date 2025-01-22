@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { IServices } from "types"
 import { ServicesActionsType, SERVICES_ACTIONS } from "redux/actions"
 

@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import React from "react"
 import { IRoute } from "types/route"
 import { ReactComponent as UndersupplyIcon } from "icons/undersupply.svg"

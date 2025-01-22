@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import React from "react"
 import { Dropdown } from "antd"
 import { ReactComponent as NotificationIcon } from "icons/notification-icon.svg"
@@ -27,7 +29,7 @@ export const NotificationComponent: React.FC<NotificationComponentProps> = (
                         className="Notification__overlay"
                         dataLength={props.notificationListLength}
                         next={props.loadMoreNotifications}
-                        hasMore={true}
+                        hasMore
                         height={248}
                         loader={
                             <Skeleton

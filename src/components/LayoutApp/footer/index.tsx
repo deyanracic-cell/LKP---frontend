@@ -23,7 +23,7 @@ const FooterApp: React.FC = () => {
                             <NavLink
                                 className="FooterApp__link"
                                 title="Коммерческая тайна"
-                                to={"/commercialSecret"}
+                                to="/commercialSecret"
                             >
                                 Коммерческая тайна
                             </NavLink>

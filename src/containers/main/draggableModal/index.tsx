@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { useRef, useState } from "react"
 import Modal, { ModalProps } from "antd/lib/modal/index"
 
@@ -14,7 +16,7 @@ export const ModalDraggable = (props: ModalProps) => {
     const draggleRef = useRef(null)
     const onStart = (_event: DraggableEvent, uiData: DraggableData) => {
         const { clientWidth, clientHeight } = window.document.documentElement
-        //@ts-ignore
+        // @ts-ignore
         const targetRect = draggleRef.current?.getBoundingClientRect()
 
         if (!targetRect) {

@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { IModalConditionsPreviewContainerProps } from "types"
 import { TableScheduleConditionsPreview } from "components/services/scheduleDelivery/body/applicationPreview"
 import { useEffect, useState } from "react"

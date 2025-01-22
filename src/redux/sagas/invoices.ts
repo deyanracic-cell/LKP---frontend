@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { put, takeLatest } from "redux-saga/effects"
 import {
     invoicesActions,

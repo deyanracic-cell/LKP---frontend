@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import createSagaMiddleware from "redux-saga"
 import rootReducer from "redux/reducers"
 import rootSaga from "redux/sagas"

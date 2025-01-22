@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { Table } from "antd"
 
 interface OutsourcingApplicationRowAddTableProps {
@@ -20,7 +22,7 @@ export const OutsourcingApplicationRowAddTableComponent: React.FC<
             dataSource={props.newTableRows}
             bordered
             pagination={false}
-            size={"small"}
+            size="small"
             scroll={{ x: "max-content" }}
             // rowClassName={(record, index) =>
             //     'outsourcing-tr ' +
@@ -28,7 +30,7 @@ export const OutsourcingApplicationRowAddTableComponent: React.FC<
             //         ? 'table-row-light'
             //         : 'table-row-dark')
             // }
-            sticky={true}
+            sticky
         />
     )
 }

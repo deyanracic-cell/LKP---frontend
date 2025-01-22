@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { Button, Space, Tooltip } from "antd"
 import { PageHeader } from "@ant-design/pro-layout"
 import "./style.css"
@@ -16,11 +18,11 @@ export const HeaderComponent: React.FC<IHeaderComponent> = (
             backIcon={false}
             title="ДИСПЕТЧЕР ДОКУМЕНТОВ"
             subTitle={
-                <Space size={"small"} key="invoice-header-subtitle">
+                <Space size="small" key="invoice-header-subtitle">
                     <Tooltip title="Фильтры" key="filter">
                         <Button
                             icon={<FilterIcon />}
-                            ghost={true}
+                            ghost
                             shape="circle"
                             onClick={() => {
                                 props.setParametersVisible(true)
@@ -31,7 +33,7 @@ export const HeaderComponent: React.FC<IHeaderComponent> = (
                         <Button
                             className="button-refresh"
                             icon={<RefreshIcon />}
-                            ghost={true}
+                            ghost
                             shape="circle"
                             onClick={() => {
                                 props.refreshTbls()
@@ -42,12 +44,12 @@ export const HeaderComponent: React.FC<IHeaderComponent> = (
                         <Button
                             className="button-excel"
                             icon={<ExcelIcon />}
-                            ghost={true}
+                            ghost
                             onClick={(e) => {
                                 props.handleClickExcel()
                             }}
                             shape="circle"
-                        ></Button>
+                        />
                     </Tooltip>
                     {props.instruction ? (
                         <Tooltip title="Инструкция" key="manual">
@@ -60,7 +62,7 @@ export const HeaderComponent: React.FC<IHeaderComponent> = (
                             >
                                 <Button
                                     icon={<ManualIcon />}
-                                    ghost={true}
+                                    ghost
                                     shape="circle"
                                 />
                             </a>

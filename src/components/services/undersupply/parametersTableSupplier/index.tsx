@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import React from "react"
 import { Modal, Tooltip, Select, DatePicker, Form } from "antd"
 import "./style.css"

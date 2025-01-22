@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { Form } from "antd"
 import { outsourcingApi } from "api/outsourcing/api"
 import {

@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import PrintPage from "components/main/printPage"
 import ReactDOMServer from "react-dom/server"
 

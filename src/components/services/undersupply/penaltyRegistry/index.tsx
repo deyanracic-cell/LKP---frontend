@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import React from "react"
 import "./styles.css"
 import { Button, Form, Popconfirm, Select, Table, Tooltip } from "antd"

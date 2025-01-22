@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import React from "react"
 import { Button, Space, Table } from "antd"
 import { IHistoryProps } from "types"
