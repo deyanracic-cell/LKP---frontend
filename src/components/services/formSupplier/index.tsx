@@ -1,7 +1,8 @@
+/* eslint-disable */
+
 import { AutoComplete, Modal, Spin, Typography } from "antd"
 import "./styles.css"
 import type { UploadRequestOption } from "rc-upload/lib/interface"
-
 import {
     PageHeader,
     ProCard,
@@ -56,7 +57,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
     //   const { data: waresGroupsResponse, isFetching: loadingWaresGroup } =
     //     commonApi.endpoints.getWaresGroupsComm.useQuery();
 
-    //используем этот метод для получения группы товаров
+    // используем этот метод для получения группы товаров
     const { data: waresGroupsResponse, isFetching: loadingWaresGroup } =
         registrationApi.endpoints.getWaresGroups.useQuery()
 
@@ -154,9 +155,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
         var listSegments = waresGroupsResponse?.data.find(
             (w) => w.groupId === segmentValue
         )?.segments[0]
+
         if (listSegments) {
             var stadardForm = standardFormsResponse?.data.find((f) =>
-                //@ts-ignore
+                // @ts-ignore
                 f.segments.includes(listSegments)
             )
         }
@@ -165,6 +167,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                 (f) => !f.segments.length
             )
         }
+
         // return [
         //   {
         //     uid: "-1",
@@ -173,6 +176,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
         //     url: stadardForm?.link,
         //   },
         // ];
+        // console.log('stadardForm', stadardForm?.link ? stadardForm?.link : '')
         return stadardForm?.link ? stadardForm?.link : ""
     }
 
@@ -313,39 +317,39 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
         }
     }
     const handlePriorityChange = (e: any, index: number) => {
-        //получаем текущее значение формы
+        // получаем текущее значение формы
         const values =
             props.formMapRef.current[0]?.current?.getFieldsValue()
                 ?.waresGroups || []
 
-        //обновляем все элементы
+        // обновляем все элементы
         const updatedValues = values.map((item: any, idx: number) => ({
             ...item,
             priority: idx === index ? e.target.checked : false,
         }))
 
-        //устанавливаем обновлённые значения в форму
+        // устанавливаем обновлённые значения в форму
         props.formMapRef.current[0]?.current?.setFieldsValue({
             waresGroups: updatedValues,
         })
 
-        //логика установка значений для defermentOfPayment и periodChangesGoods
+        // логика установка значений для defermentOfPayment и periodChangesGoods
 
         // const hasInitialValues =
         //     props.formMapRef.current[2]?.current?.getFieldsValue()
 
-        //ищем приоритетную группу
+        // ищем приоритетную группу
         const waresGroupPriority = updatedValues?.find(
             (e: any) => e?.priority === true
         )
-        //если initialValues нету, то устанавливаем initialValue для defermentOfPayment и periodChangesGoods
+        // если initialValues нету, то устанавливаем initialValue для defermentOfPayment и periodChangesGoods
         // if (!hasInitialValues.defermentOfPayment) {
         // }
         // if (!hasInitialValues.periodChangesGoods) {
         // }
 
         if (waresGroupPriority) {
-            //устанавливаем initialValue для defermentOfPayment
+            // устанавливаем initialValue для defermentOfPayment
             const paymentDeferment = waresGroupsResponse?.data.find(
                 (e) => e.groupId === waresGroupPriority.segmentType
             )
@@ -356,7 +360,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
             })
         }
 
-        //устанавливаем initialValue для periodChangesGoods
+        // устанавливаем initialValue для periodChangesGoods
         if (waresGroupPriority.waresFood === "Продуктовое направление (FOOD)") {
             const rule = commercialRulesResponse?.data.find(
                 (r) => r.name === "periodChangesGoodsFood"
@@ -391,7 +395,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     return true
                 }
 
-                //вычисляем и устанавливаем типичные условия или нет для defermentOfPayment
+                // вычисляем и устанавливаем типичные условия или нет для defermentOfPayment
                 const waresGroupPriority = waresGroups?.find(
                     (e: any) => e?.priority === true
                 )
@@ -492,7 +496,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
     const handleWaresFoodChange = (index: number) => {
         const waresGroups =
             props.formMapRef.current[0]?.current?.getFieldValue("waresGroups")
-        //сбрасываем значения при изменении
+        // сбрасываем значения при изменении
         props.formMapRef.current[0]?.current?.setFieldsValue({
             waresGroups: [
                 ...waresGroups.map((row: any, i: number) =>
@@ -512,7 +516,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
     const handleWaresGroupChange = (index: number) => {
         const waresGroups =
             props.formMapRef.current[0]?.current?.getFieldValue("waresGroups")
-        //сбрасываем значения при изменении
+        // сбрасываем значения при изменении
         props.formMapRef.current[0]?.current?.setFieldsValue({
             waresGroups: [
                 ...waresGroups.map((row: any, i: number) =>
@@ -531,7 +535,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
     const handleSegmentsChange = (index: number) => {
         const waresGroups =
             props.formMapRef.current[0]?.current?.getFieldValue("waresGroups")
-        //сбрасываем значения при изменении
+        // сбрасываем значения при изменении
         props.formMapRef.current[0]?.current?.setFieldsValue({
             waresGroups: [
                 ...waresGroups.map((row: any, i: number) =>
@@ -562,7 +566,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     <>
                         <TitlePage
                             className="font-size-26"
-                            title={`Регистрационная анкета поставщика`}
+                            title="Регистрационная анкета поставщика"
                         />
                         {props.statusName && (
                             <p className="form-supplier-page-header__title-subtext">
@@ -663,12 +667,12 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                 >
                     <StepsForm.StepForm
                         className="FormSupplierComponent__step"
-                        dateFormatter={"string"}
+                        dateFormatter="string"
                         disabled={props.disabledForm}
                         name="step1"
-                        scrollToFirstError={true}
+                        scrollToFirstError
                         title="Общие сведения"
-                        grid={true}
+                        grid
                         initialValues={{
                             alcoTable: [],
                             waresGroups: [{}],
@@ -696,6 +700,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                             rules={[
                                 {
                                     required: requiredUser,
+                                    message: "Поле обязательно для заполнения",
                                 },
                             ]}
                         >
@@ -742,11 +747,14 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                     Сокращенное наименование
                                 </p>
                             }
-                            placeholder={
-                                "Название, организационно-правовая форма"
-                            }
-                            name={"shortName"}
-                            rules={[{ required: requiredUser }]}
+                            placeholder="Название, организационно-правовая форма"
+                            name="shortName"
+                            rules={[
+                                {
+                                    required: requiredUser,
+                                    message: "Поле обязательно для заполнения",
+                                },
+                            ]}
                         />
                         <ProFormSelect
                             disabled={blockingFiled}
@@ -755,8 +763,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                     Вид поставщика
                                 </p>
                             }
-                            name={"type"}
-                            rules={[{ required: requiredUser }]}
+                            name="type"
+                            rules={[
+                                {
+                                    required: requiredUser,
+                                    message: "Поле обязательно для заполнения",
+                                },
+                            ]}
                             options={
                                 OrganizationTypesResponse?.data
                                     ? OrganizationTypesResponse.data
@@ -771,7 +784,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                     в холдинг)
                                 </p>
                             }
-                            name={"holdingName"}
+                            name="holdingName"
                             rules={[{ required: false }]}
                         />
                         <ProFormText
@@ -782,7 +795,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                     смены юридического лица поставщика)
                                 </p>
                             }
-                            name={"previousName"}
+                            name="previousName"
                             rules={[{ required: false }]}
                         />
                         <ProFormText
@@ -793,7 +806,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                 </p>
                             }
                             colProps={{ md: 18, xl: 12 }}
-                            name={"inn"}
+                            name="inn"
                             rules={[
                                 {
                                     required: requiredUser,
@@ -832,7 +845,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                 </p>
                             }
                             colProps={{ md: 18, xl: 12 }}
-                            name={"kpp"}
+                            name="kpp"
                             rules={[
                                 {
                                     required: requiredUser,
@@ -867,7 +880,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                 </p>
                             }
                             colProps={{ md: 18, xl: 12 }}
-                            name={"ogrn"}
+                            name="ogrn"
                             rules={[
                                 {
                                     required: requiredUser,
@@ -906,7 +919,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                 </p>
                             }
                             colProps={{ md: 18, xl: 12 }}
-                            name={"okpo"}
+                            name="okpo"
                             //   rules={[{ required: requiredUser, max: 10 }]}
                             rules={[
                                 {
@@ -945,32 +958,41 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                     Плательщик НДС
                                 </p>
                             }
-                            name={"nds"}
-                            rules={[{ required: requiredUser }]}
+                            name="nds"
+                            rules={[
+                                {
+                                    required: requiredUser,
+                                    message: "Поле обязательно для заполнения",
+                                },
+                            ]}
                             colProps={{ md: 12, xl: 6 }}
                             options={YesNoValues}
                         />
                         <ProFormDependency name={["nds"]}>
-                            {({ nds }) => {
-                                return (
-                                    <ProFormSelect
-                                        disabled={blockingFiled}
-                                        label={
-                                            <p className="FormSupplierComponent__subtitle">
-                                                Система налогообложения
-                                            </p>
-                                        }
-                                        name={"taxWay"}
-                                        colProps={{ md: 12, xl: 8 }}
-                                        rules={[{ required: requiredUser }]}
-                                        options={taxSystemsResponse?.data.filter(
-                                            (t) =>
-                                                t.payerVAT === Boolean(nds) ||
-                                                t.payerVAT === null
-                                        )}
-                                    />
-                                )
-                            }}
+                            {({ nds }) => (
+                                <ProFormSelect
+                                    disabled={blockingFiled}
+                                    label={
+                                        <p className="FormSupplierComponent__subtitle">
+                                            Система налогообложения
+                                        </p>
+                                    }
+                                    name="taxWay"
+                                    colProps={{ md: 12, xl: 8 }}
+                                    rules={[
+                                        {
+                                            required: requiredUser,
+                                            message:
+                                                "Поле обязательно для заполнения",
+                                        },
+                                    ]}
+                                    options={taxSystemsResponse?.data.filter(
+                                        (t) =>
+                                            t.payerVAT === Boolean(nds) ||
+                                            t.payerVAT === null
+                                    )}
+                                />
+                            )}
                         </ProFormDependency>
                         <ProFormDatePicker
                             disabled={blockingFiled}
@@ -983,7 +1005,12 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                     Дата создания компании (холдинга)
                                 </p>
                             }
-                            rules={[{ required: requiredUser }]}
+                            rules={[
+                                {
+                                    required: requiredUser,
+                                    message: "Поле обязательно для заполнения",
+                                },
+                            ]}
                         />
                         <ProFormText
                             disabled={blockingFiled}
@@ -992,11 +1019,14 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                     Юр. адрес (адрес регистрации)
                                 </p>
                             }
-                            name={"jurAddr"}
-                            placeholder={
-                                "Индекс, город, улица, дом, корпус или строение, номер офиса или квартиры"
-                            }
-                            rules={[{ required: requiredUser }]}
+                            name="jurAddr"
+                            placeholder="Индекс, город, улица, дом, корпус или строение, номер офиса или квартиры"
+                            rules={[
+                                {
+                                    required: requiredUser,
+                                    message: "Поле обязательно для заполнения",
+                                },
+                            ]}
                         />
                         <ProFormText
                             disabled={blockingFiled}
@@ -1005,11 +1035,14 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                     Фактическое местонахождение офиса
                                 </p>
                             }
-                            name={"officeAddr"}
-                            placeholder={
-                                "Индекс, город, улица, дом, корпус или строение, номер офиса или квартиры"
-                            }
-                            rules={[{ required: requiredUser }]}
+                            name="officeAddr"
+                            placeholder="Индекс, город, улица, дом, корпус или строение, номер офиса или квартиры"
+                            rules={[
+                                {
+                                    required: requiredUser,
+                                    message: "Поле обязательно для заполнения",
+                                },
+                            ]}
                         />
                         <ProFormText
                             disabled={blockingFiled}
@@ -1018,11 +1051,14 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                     Почтовый адрес
                                 </p>
                             }
-                            name={"postAddr"}
-                            placeholder={
-                                "Индекс, город, улица, дом, корпус или строение, номер офиса или квартиры"
-                            }
-                            rules={[{ required: requiredUser }]}
+                            name="postAddr"
+                            placeholder="Индекс, город, улица, дом, корпус или строение, номер офиса или квартиры"
+                            rules={[
+                                {
+                                    required: requiredUser,
+                                    message: "Поле обязательно для заполнения",
+                                },
+                            ]}
                         />
                         <ProFormText
                             disabled={blockingFiled}
@@ -1031,9 +1067,12 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                     Сайт компании
                                 </p>
                             }
-                            name={"site"}
+                            name="site"
                             rules={[
-                                { required: requiredUser },
+                                {
+                                    required: requiredUser,
+                                    message: "Поле обязательно для заполнения",
+                                },
                                 () => ({
                                     validator(_, value) {
                                         const urlRegex =
@@ -1067,10 +1106,14 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                             Основной расчетный счет
                                         </p>
                                     }
-                                    name={"mainCurrentAccount"}
+                                    name="mainCurrentAccount"
                                     colProps={{ md: 12, xl: 6 }}
                                     rules={[
-                                        { required: requiredUser },
+                                        {
+                                            required: requiredUser,
+                                            message:
+                                                "Поле обязательно для заполнения",
+                                        },
                                         () => ({
                                             validator(_, value) {
                                                 if (!/^\d+$/.test(value)) {
@@ -1104,7 +1147,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                     }
                                     name={"bank"}
                                     colProps={{ md: 12, xl: 6 }}
-                                    rules={[{ required: requiredUser }]}
+                                    rules={[
+                                        {
+                                            required: requiredUser,
+                                            message:
+                                                "Поле обязательно для заполнения",
+                                        },
+                                    ]}
                                 />
                                 <ProFormText
                                     disabled={blockingFiled}
@@ -1113,10 +1162,14 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                             Корреспондентский счет
                                         </p>
                                     }
-                                    name={"correspondentAccount"}
+                                    name="correspondentAccount"
                                     colProps={{ md: 12, xl: 6 }}
                                     rules={[
-                                        { required: requiredUser },
+                                        {
+                                            required: requiredUser,
+                                            message:
+                                                "Поле обязательно для заполнения",
+                                        },
                                         () => ({
                                             validator(_, value) {
                                                 if (!/^\d+$/.test(value)) {
@@ -1148,10 +1201,14 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                             БИК
                                         </p>
                                     }
-                                    name={"bik"}
+                                    name="bik"
                                     colProps={{ md: 12, xl: 6 }}
                                     rules={[
-                                        { required: requiredUser },
+                                        {
+                                            required: requiredUser,
+                                            message:
+                                                "Поле обязательно для заполнения",
+                                        },
                                         () => ({
                                             validator(_, value) {
                                                 if (!/^\d+$/.test(value)) {
@@ -1379,8 +1436,14 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                         </p>
                                     }
                                     colProps={{ md: 10, xl: 6 }}
-                                    name={"positionManager"}
-                                    rules={[{ required: requiredUser }]}
+                                    name="positionManager"
+                                    rules={[
+                                        {
+                                            required: requiredUser,
+                                            message:
+                                                "Поле обязательно для заполнения",
+                                        },
+                                    ]}
                                 />
                                 <ProFormText
                                     disabled={blockingFiled}
@@ -1390,8 +1453,14 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                         </p>
                                     }
                                     colProps={{ md: 13, xl: 9 }}
-                                    name={"fioManager"}
-                                    rules={[{ required: requiredUser }]}
+                                    name="fioManager"
+                                    rules={[
+                                        {
+                                            required: requiredUser,
+                                            message:
+                                                "Поле обязательно для заполнения",
+                                        },
+                                    ]}
                                 />
                                 <ProFormText
                                     disabled={blockingFiled}
@@ -1401,8 +1470,14 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                         </p>
                                     }
                                     colProps={{ md: 13, xl: 9 }}
-                                    name={"documentManager"}
-                                    rules={[{ required: requiredUser }]}
+                                    name="documentManager"
+                                    rules={[
+                                        {
+                                            required: requiredUser,
+                                            message:
+                                                "Поле обязательно для заполнения",
+                                        },
+                                    ]}
                                 />
                             </ProFormGroup>
                             <ProFormText
@@ -1412,8 +1487,14 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                         ФИО Главного бухгалтера (полностью)
                                     </p>
                                 }
-                                name={"fioChiefAccountant"}
-                                rules={[{ required: requiredUser }]}
+                                name="fioChiefAccountant"
+                                rules={[
+                                    {
+                                        required: requiredUser,
+                                        message:
+                                            "Поле обязательно для заполнения",
+                                    },
+                                ]}
                             />
                             <p className="FormSupplierComponent__subtitle FormSupplierComponent__subtitle_italic">
                                 Лицо уполномоченное на подписание договоров
@@ -1475,7 +1556,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                             },
                                         }),
                                     ]}
-                                    name={"positionViceManager"}
+                                    name="positionViceManager"
                                 />
                                 <ProFormText
                                     disabled={blockingFiled}
@@ -1530,7 +1611,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                             },
                                         }),
                                     ]}
-                                    name={"fioViceManager"}
+                                    name="fioViceManager"
                                 />
                                 <ProFormText
                                     disabled={blockingFiled}
@@ -1585,7 +1666,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                             },
                                         }),
                                     ]}
-                                    name={"documentViceManager"}
+                                    name="documentViceManager"
                                 />
                                 <ProFormDatePicker
                                     disabled={blockingFiled}
@@ -1648,7 +1729,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                 />
                             </ProFormGroup>
                             <ProFormList
-                                name={"employees"}
+                                name="employees"
                                 creatorButtonProps={false}
                                 deleteIconProps={false}
                                 copyIconProps={false}
@@ -1660,9 +1741,9 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
 
                                     return (
                                         <div>
-                                            <ProFormGroup size={"small"}>
+                                            <ProFormGroup size="small">
                                                 <ProFormText
-                                                    name={"code"}
+                                                    name="code"
                                                     hidden
                                                 />
 
@@ -1674,7 +1755,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                         </p>
                                                     }
                                                     colProps={{ md: 3 }}
-                                                    name={"post"}
+                                                    name="post"
                                                     style={{ margin: "0px" }}
                                                     readonly
                                                 >
@@ -1686,7 +1767,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                             }}
                                                         >{`${
                                                             isGroupRequired
-                                                                ? " *"
+                                                                ? "*"
                                                                 : ""
                                                         }`}</span>
                                                     </p>
@@ -1716,7 +1797,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                         </p>
                                                     }
                                                     colProps={{ flex: "auto" }}
-                                                    name={"job"}
+                                                    name="job"
                                                     dependencies={[
                                                         [
                                                             "employees",
@@ -1807,7 +1888,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                         </p>
                                                     }
                                                     colProps={{ flex: "auto" }}
-                                                    name={"fio"}
+                                                    name="fio"
                                                     dependencies={[
                                                         [
                                                             "employees",
@@ -1898,7 +1979,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                         </p>
                                                     }
                                                     colProps={{ flex: "auto" }}
-                                                    name={"phone"}
+                                                    name="phone"
                                                     dependencies={[
                                                         [
                                                             "employees",
@@ -2032,7 +2113,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                         </p>
                                                     }
                                                     colProps={{ flex: "auto" }}
-                                                    name={"email"}
+                                                    name="email"
                                                     dependencies={[
                                                         [
                                                             "employees",
@@ -2143,13 +2224,19 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                     </p>
                                 }
                                 name="alcoIs"
-                                rules={[{ required: requiredUser }]}
+                                rules={[
+                                    {
+                                        required: requiredUser,
+                                        message:
+                                            "Поле обязательно для заполнения",
+                                    },
+                                ]}
                                 colProps={{ md: 12, xl: 8 }}
                                 options={YesNoValues}
                             />
                             <ProFormDependency name={["alcoIs"]}>
-                                {({ alcoIs }) => {
-                                    return alcoIs ? (
+                                {({ alcoIs }) =>
+                                    alcoIs ? (
                                         <>
                                             <ProFormGroup>
                                                 <ProFormText
@@ -2159,12 +2246,14 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                             Серия
                                                         </p>
                                                     }
-                                                    name={"alcoLicensingSeries"}
+                                                    name="alcoLicensingSeries"
                                                     colProps={{ md: 12, xl: 8 }}
                                                     rules={[
                                                         {
                                                             required:
                                                                 requiredUser,
+                                                            message:
+                                                                "Поле обязательно для заполнения",
                                                             max: 8,
                                                         },
                                                     ]}
@@ -2183,6 +2272,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                         {
                                                             required:
                                                                 requiredUser,
+                                                            message:
+                                                                "Поле обязательно для заполнения",
                                                             max: 12,
                                                         },
                                                     ]}
@@ -2196,7 +2287,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                             Лицензионный орган
                                                         </p>
                                                     }
-                                                    name={"alcoLicensingAuth"}
+                                                    name="alcoLicensingAuth"
                                                     colProps={{
                                                         md: 18,
                                                         xl: 12,
@@ -2205,6 +2296,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                         {
                                                             required:
                                                                 requiredUser,
+                                                            message:
+                                                                "Поле обязательно для заполнения",
                                                         },
                                                     ]}
                                                 />
@@ -2227,6 +2320,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                         {
                                                             required:
                                                                 requiredUser,
+                                                            message:
+                                                                "Поле обязательно для заполнения",
                                                         },
                                                     ]}
                                                 />
@@ -2239,7 +2334,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                 продукции)
                                             </p>
                                             <ProFormList
-                                                name={"alcoTable"}
+                                                name="alcoTable"
                                                 min={1}
                                                 creatorButtonProps={
                                                     blockingFiled
@@ -2271,56 +2366,56 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                 <ProFormGroup>
                                                     <ProFormText
                                                         disabled={blockingFiled}
-                                                        label={"Адрес"}
+                                                        label="Адрес"
                                                         colProps={{
                                                             md: 16,
                                                             xl: 12,
                                                         }}
-                                                        placeholder={
-                                                            "Индекс, город, улица, дом, корпус или строение, номер офиса или квартиры"
-                                                        }
-                                                        name={"adr"}
+                                                        placeholder="Индекс, город, улица, дом, корпус или строение, номер офиса или квартиры"
+                                                        name="adr"
                                                         rules={[
                                                             {
                                                                 required:
                                                                     requiredUser,
+                                                                message:
+                                                                    "Поле обязательно для заполнения",
                                                             },
                                                         ]}
                                                     />
                                                     <ProFormText
                                                         disabled={blockingFiled}
-                                                        label={"КПП ОП"}
+                                                        label="КПП ОП"
                                                         colProps={{
                                                             md: 10,
                                                             xl: 6,
                                                         }}
-                                                        placeholder={
-                                                            "_ _ _ _ _ _ _ _ _ (9 цифр)"
-                                                        }
-                                                        name={"kpp"}
+                                                        placeholder="_ _ _ _ _ _ _ _ _ (9 цифр)"
+                                                        name="kpp"
                                                         rules={[
                                                             {
                                                                 required:
                                                                     requiredUser,
+                                                                message:
+                                                                    "Поле обязательно для заполнения",
                                                                 max: 9,
                                                             },
                                                         ]}
                                                     />
                                                     <ProFormText
                                                         disabled={blockingFiled}
-                                                        label={"Площадь"}
+                                                        label="Площадь"
                                                         colProps={{
                                                             md: 10,
                                                             xl: 6,
                                                         }}
-                                                        placeholder={
-                                                            "Например, 10,1 кв.м."
-                                                        }
-                                                        name={"square"}
+                                                        placeholder="Например, 10,1 кв.м."
+                                                        name="square"
                                                         rules={[
                                                             {
                                                                 required:
                                                                     requiredUser,
+                                                                message:
+                                                                    "Поле обязательно для заполнения",
                                                             },
                                                         ]}
                                                     />
@@ -2330,7 +2425,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                     ) : (
                                         <></>
                                     )
-                                }}
+                                }
                             </ProFormDependency>
                         </ProCard>
 
@@ -2343,7 +2438,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                             }}
                         >
                             <ProFormList
-                                name={"waresGroups"}
+                                name="waresGroups"
                                 min={1}
                                 creatorButtonProps={
                                     blockingFiled
@@ -2386,7 +2481,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                 ]}
                             >
                                 {(f, index) => (
-                                    <ProFormGroup size={"small"}>
+                                    <ProFormGroup size="small">
                                         <ProFormSelect
                                             disabled={blockingFiled}
                                             label={
@@ -2395,8 +2490,14 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                 </p>
                                             }
                                             colProps={{ flex: "auto" }}
-                                            name={"waresFood"}
-                                            rules={[{ required: requiredUser }]}
+                                            name="waresFood"
+                                            rules={[
+                                                {
+                                                    required: requiredUser,
+                                                    message:
+                                                        "Поле обязательно для заполнения",
+                                                },
+                                            ]}
                                             options={
                                                 waresGroupsResponse?.waresType
                                             }
@@ -2413,12 +2514,16 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                             Группа
                                                         </p>
                                                     }
-                                                    colProps={{ flex: "auto" }}
-                                                    name={"groupType"}
+                                                    colProps={{
+                                                        flex: "auto",
+                                                    }}
+                                                    name="groupType"
                                                     rules={[
                                                         {
                                                             required:
                                                                 requiredUser,
+                                                            message:
+                                                                "Поле обязательно для заполнения",
                                                         },
                                                     ]}
                                                     options={getWaresGroupUniqueData(
@@ -2441,46 +2546,46 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                         <ProFormDependency
                                             name={["waresFood", "groupType"]}
                                         >
-                                            {(depValues) => {
-                                                return (
-                                                    <ProFormSelect
-                                                        disabled={blockingFiled}
-                                                        label={
-                                                            <p className="FormSupplierComponent__subtitle">
-                                                                Сегменты
-                                                            </p>
-                                                        }
-                                                        colProps={{
-                                                            flex: "auto",
-                                                        }}
-                                                        name={"segmentType"}
-                                                        onChange={(e) =>
-                                                            handleSegmentsChange(
-                                                                index
-                                                            )
-                                                        }
-                                                        options={waresGroupsResponse?.data
-                                                            .filter(
-                                                                (d) =>
-                                                                    d.waresType ===
-                                                                        depValues.waresFood &&
-                                                                    d.groupTypeId ===
-                                                                        depValues.groupType
-                                                            )
-                                                            .map((d) => ({
-                                                                value: d.groupId,
-                                                                label: d.groupName,
-                                                                key: `${d.groupTypeId}-${index}-segmentType`,
-                                                            }))}
-                                                        rules={[
-                                                            {
-                                                                required:
-                                                                    requiredUser,
-                                                            },
-                                                        ]}
-                                                    />
-                                                )
-                                            }}
+                                            {(depValues) => (
+                                                <ProFormSelect
+                                                    disabled={blockingFiled}
+                                                    label={
+                                                        <p className="FormSupplierComponent__subtitle">
+                                                            Сегменты
+                                                        </p>
+                                                    }
+                                                    colProps={{
+                                                        flex: "auto",
+                                                    }}
+                                                    name={"segmentType"}
+                                                    onChange={(e) =>
+                                                        handleSegmentsChange(
+                                                            index
+                                                        )
+                                                    }
+                                                    options={waresGroupsResponse?.data
+                                                        .filter(
+                                                            (d) =>
+                                                                d.waresType ===
+                                                                    depValues.waresFood &&
+                                                                d.groupTypeId ===
+                                                                    depValues.groupType
+                                                        )
+                                                        .map((d) => ({
+                                                            value: d.groupId,
+                                                            label: d.groupName,
+                                                            key: `${d.groupTypeId}-${index}-segmentType`,
+                                                        }))}
+                                                    rules={[
+                                                        {
+                                                            required:
+                                                                requiredUser,
+                                                            message:
+                                                                "Поле обязательно для заполнения",
+                                                        },
+                                                    ]}
+                                                />
+                                            )}
                                         </ProFormDependency>
                                         <ProFormCheckbox
                                             disabled={blockingFiled}
@@ -2498,9 +2603,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                         index
                                                     ),
                                             }}
-                                            tooltip={
-                                                "Приоритетная группа в коммерческом предложении. По ней будет определяться основной согласователь КП"
-                                            }
+                                            tooltip="Приоритетная группа в коммерческом предложении. По ней будет определяться основной согласователь КП"
                                         />
 
                                         <ProFormText
@@ -2511,7 +2614,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                 </p>
                                             }
                                             colProps={{ flex: "auto" }}
-                                            name={"brands"}
+                                            name="brands"
                                         />
                                         <ProFormSelect
                                             disabled={blockingFiled}
@@ -2522,8 +2625,14 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                 </p>
                                             }
                                             colProps={{ flex: "auto" }}
-                                            name={"status"}
-                                            rules={[{ required: requiredUser }]}
+                                            name="status"
+                                            rules={[
+                                                {
+                                                    required: requiredUser,
+                                                    message:
+                                                        "Поле обязательно для заполнения",
+                                                },
+                                            ]}
                                             options={
                                                 organizationStatusTMResponse?.data
                                                     ? organizationStatusTMResponse?.data
@@ -2576,17 +2685,21 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                 Меркурий (обязателен для
                                                 некоторых групп товаров)
                                                 <Link
-                                                    href={
-                                                        "https://cerberus.vetrf.ru/cerberus/hs/"
-                                                    }
+                                                    href="https://cerberus.vetrf.ru/cerberus/hs/"
                                                     target="_blank"
                                                 >
                                                     Цербер
                                                 </Link>
                                             </p>
                                         }
-                                        name={"mercuryGuid"}
-                                        rules={[{ required: requiredUser }]}
+                                        name="mercuryGuid"
+                                        rules={[
+                                            {
+                                                required: requiredUser,
+                                                message:
+                                                    "Поле обязательно для заполнения",
+                                            },
+                                        ]}
                                     />
                                 ) : (
                                     <></>
@@ -2596,7 +2709,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
 
                         <ProFormSelect
                             disabled={blockingFiled}
-                            mode={"multiple"}
+                            mode="multiple"
                             label={
                                 <p className="FormSupplierComponent__subtitle">
                                     Формат торговой сети для поставок
@@ -2605,8 +2718,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                     «Раз-Два».)
                                 </p>
                             }
-                            name={"format"}
-                            rules={[{ required: requiredUser }]}
+                            name="format"
+                            rules={[
+                                {
+                                    required: requiredUser,
+                                    message: "Поле обязательно для заполнения",
+                                },
+                            ]}
                             options={formatsResponse?.data}
                         />
 
@@ -2619,8 +2737,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                 </p>
                             }
                             colProps={{ md: 18, xl: 12 }}
-                            name={"stm"}
-                            rules={[{ required: requiredUser }]}
+                            name="stm"
+                            rules={[
+                                {
+                                    required: requiredUser,
+                                    message: "Поле обязательно для заполнения",
+                                },
+                            ]}
                             options={YesNoValues}
                         />
 
@@ -2633,8 +2756,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                 </p>
                             }
                             colProps={{ md: 18, xl: 12 }}
-                            name={"commercialOffer"}
-                            rules={[{ required: requiredUser }]}
+                            name="commercialOffer"
+                            rules={[
+                                {
+                                    required: requiredUser,
+                                    message: "Поле обязательно для заполнения",
+                                },
+                            ]}
                             options={
                                 commercialOfferTypesResponse?.data
                                     ? commercialOfferTypesResponse?.data
@@ -2651,7 +2779,12 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                 </p>
                             }
                             name="edi"
-                            rules={[{ required: requiredUser }]}
+                            rules={[
+                                {
+                                    required: requiredUser,
+                                    message: "Поле обязательно для заполнения",
+                                },
+                            ]}
                             options={YesNoValues}
                         />
 
@@ -2664,67 +2797,68 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                 </p>
                             }
                             name="edo"
-                            rules={[{ required: requiredUser }]}
+                            rules={[
+                                {
+                                    required: requiredUser,
+                                    message: "Поле обязательно для заполнения",
+                                },
+                            ]}
                             options={YesNoValues}
                         />
 
                         <ProFormDependency name={["edo"]}>
-                            {({ edo }) => {
-                                return (
-                                    <>
-                                        <ProFormSelect
-                                            disabled={blockingFiled}
-                                            label={
-                                                <p className="FormSupplierComponent__subtitle">
-                                                    Провайдер EDI/ЭДО
-                                                </p>
-                                            }
-                                            name="providerEdo"
-                                            rules={[
-                                                {
-                                                    required: edo
-                                                        ? true
-                                                        : false,
-                                                },
-                                            ]}
-                                            options={providersEdoResponse?.data.map(
-                                                (p, index) => ({
-                                                    value: p.code,
-                                                    label: p.name,
-                                                    key: `${p.code}-${index}-providerEdo`,
-                                                })
-                                            )}
-                                        />
-                                        <ProFormText
-                                            disabled={blockingFiled}
-                                            label={
-                                                <p className="FormSupplierComponent__subtitle">
-                                                    ID в системе ЭДО
-                                                </p>
-                                            }
-                                            tooltip={
-                                                "ID контрагента можно скопировать из системы Контур.Диадок, СБИС или других провайдеров"
-                                            }
-                                            name={"idEdo"}
-                                            rules={[
-                                                {
-                                                    required: edo
-                                                        ? true
-                                                        : false,
-                                                },
-                                                {
-                                                    //более 10 символов, и минимум 1 цифра и 1 буква
-                                                    message:
-                                                        "Некорректно заполнено поле (не менее 10 символов, и среди них не все буквы, и не все цифры)",
-                                                    pattern: new RegExp(
-                                                        "^(?=.{10,})(?=.*[a-zA-Z])(?=.*\\d)^[a-zA-Z\\d]+$"
-                                                    ),
-                                                },
-                                            ]}
-                                        />
-                                    </>
-                                )
-                            }}
+                            {({ edo }) => (
+                                <>
+                                    <ProFormSelect
+                                        disabled={blockingFiled}
+                                        label={
+                                            <p className="FormSupplierComponent__subtitle">
+                                                Провайдер EDI/ЭДО
+                                            </p>
+                                        }
+                                        name="providerEdo"
+                                        rules={[
+                                            {
+                                                required: edo ? true : false,
+                                                message:
+                                                    "Поле обязательно для заполнения",
+                                            },
+                                        ]}
+                                        options={providersEdoResponse?.data.map(
+                                            (p, index) => ({
+                                                value: p.code,
+                                                label: p.name,
+                                                key: `${p.code}-${index}-providerEdo`,
+                                            })
+                                        )}
+                                    />
+                                    <ProFormText
+                                        disabled={blockingFiled}
+                                        label={
+                                            <p className="FormSupplierComponent__subtitle">
+                                                ID в системе ЭДО
+                                            </p>
+                                        }
+                                        tooltip="ID контрагента можно скопировать из системы Контур.Диадок, СБИС или других провайдеров"
+                                        name="idEdo"
+                                        rules={[
+                                            {
+                                                required: edo ? true : false,
+                                                message:
+                                                    "Поле обязательно для заполнения",
+                                            },
+                                            {
+                                                // более 10 символов, и минимум 1 цифра и 1 буква
+                                                message:
+                                                    "Некорректно заполнено поле (не менее 10 символов, и среди них не все буквы, и не все цифры)",
+                                                pattern: new RegExp(
+                                                    "^(?=.{10,})(?=.*[a-zA-Z])(?=.*\\d)^[a-zA-Z\\d]+$"
+                                                ),
+                                            },
+                                        ]}
+                                    />
+                                </>
+                            )}
                         </ProFormDependency>
 
                         <ProFormSelect
@@ -2736,14 +2870,24 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                 </p>
                             }
                             name="barcodePossibility"
-                            rules={[{ required: requiredUser }]}
+                            rules={[
+                                {
+                                    required: requiredUser,
+                                    message: "Поле обязательно для заполнения",
+                                },
+                            ]}
                             options={YesNoValues}
                         />
 
                         <ProFormCheckbox
                             disabled={blockingFiled}
                             name="personalAgree"
-                            rules={[{ required: requiredUser }]}
+                            rules={[
+                                {
+                                    required: requiredUser,
+                                    message: "Поле обязательно для заполнения",
+                                },
+                            ]}
                         >
                             <p className="FormSupplierComponent__subtitle">
                                 Настоящим при размещении (вводе) своих
@@ -2760,13 +2904,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     <StepsForm.StepForm
                         className="FormSupplierComponent__step"
                         name="step2"
-                        title={"Технические условия сотрудничества"}
+                        title="Технические условия сотрудничества"
                         disabled={props.disabledForm}
-                        scrollToFirstError={true}
-                        dateFormatter={"string"}
-                        grid={true}
+                        scrollToFirstError
+                        dateFormatter="string"
+                        grid
                         initialValues={{
-                            schemeTable: [{}, {}],
+                            schemeTable: [{}],
                             contactOfProviderTable: [{}],
                         }}
                         onFinish={async (values) => {
@@ -2775,6 +2919,38 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                             }
                             return await props.submitStepRegistration(1, false)
                         }}
+                        // onValuesChange={(changeValues: any, allValues: any) => {
+                        //     console.log(changeValues, "changeValues")
+                        //     console.log(allValues, "allValues")
+                        //     const updateSchemeTable =
+                        //         allValues.schemeTable || []
+                        //     const schemesRC = updateSchemeTable.filter(
+                        //         (scheme: any) =>
+                        //             ["0016", "0054", "0001"].includes(
+                        //                 scheme.where
+                        //             )
+                        //     )
+                        //     console.log("isSchemeRC", schemesRC)
+                        //     console.log("updateSchemeTable", updateSchemeTable)
+                        //     // если количество ТЦ === количеству всех схем - это значит, что есть выбранные ТЦ, но нет выбранного города
+                        //     // по требованию если выбран хотя бы один ТЦ, то обязательно должен быть выбран минимум один город - поэтому требуем заполнение еще и города
+                        //     if (
+                        //         schemesRC.length > 0 &&
+                        //         schemesRC.length === updateSchemeTable.length
+                        //     ) {
+                        //         updateSchemeTable.push({
+                        //             cond: "",
+                        //             days: "",
+                        //             min: "",
+                        //             percent: "",
+                        //             way: "",
+                        //             where: "",
+                        //         })
+                        //     }
+                        //     props.formMapRef.current[1].current.setFieldsValue({
+                        //         schemeTable: updateSchemeTable,
+                        //     })
+                        // }}
                     >
                         <p className="FormSupplierComponent__subtitle FormSupplierComponent__subtitle_italic FormSupplierComponent__subtitle_fs-16">
                             Если ниже будут выбраны типовые условия
@@ -2795,7 +2971,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                 marginBlockStart: 24,
                             }}
                         >
-                            <ProFormGroup size={"small"}>
+                            <ProFormGroup size="small">
                                 <ProFormSelect
                                     disabled={blockingFiled}
                                     label={
@@ -2812,8 +2988,14 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                         </p>
                                     }
                                     colProps={{ md: 18, xl: 12 }}
-                                    name={"signingStandardForm"}
-                                    rules={[{ required: requiredUser }]}
+                                    name="signingStandardForm"
+                                    rules={[
+                                        {
+                                            required: requiredUser,
+                                            message:
+                                                "Поле обязательно для заполнения",
+                                        },
+                                    ]}
                                     options={[
                                         {
                                             value: 1,
@@ -2831,270 +3013,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                             title="Предлагаемая транспортная схема поставок в города присутствия магазинов сети"
                             bordered
                             headerBordered
-                            style={{
-                                marginBlockEnd: 24,
-                                marginBlockStart: 24,
-                            }}
+                            //   style={{
+                            //       marginBlockEnd: 24,
+                            //       marginBlockStart: 24,
+                            //   }}
                         >
                             <ProFormList
-                                name={"schemeTable"}
-                                min={2}
-                                creatorButtonProps={
-                                    blockingFiled
-                                        ? false
-                                        : {
-                                              creatorButtonText:
-                                                  "Добавить строку",
-                                          }
-                                }
-                                deleteIconProps={
-                                    blockingFiled
-                                        ? false
-                                        : {
-                                              tooltipText: "Удалить строку",
-                                          }
-                                }
-                                copyIconProps={
-                                    blockingFiled
-                                        ? false
-                                        : {
-                                              tooltipText: "Копировать строку",
-                                          }
-                                }
-                                // copyIconProps={false}
-                            >
-                                {(f, index) => {
-                                    return (
-                                        <ProFormGroup size={"small"}>
-                                            <ProFormSelect
-                                                disabled={blockingFiled}
-                                                label={
-                                                    <p className="FormSupplierComponent__subtitle">
-                                                        Куда
-                                                    </p>
-                                                }
-                                                colProps={{ flex: "auto" }}
-                                                name="where"
-                                                rules={[
-                                                    { required: requiredUser },
-                                                ]}
-                                                options={
-                                                    citiesResponse?.data
-                                                        ? citiesResponse?.data
-                                                              ?.filter(
-                                                                  (c) =>
-                                                                      c.presence
-                                                              )
-                                                              .map(
-                                                                  (
-                                                                      c,
-                                                                      index
-                                                                  ) => ({
-                                                                      value: c.id,
-                                                                      label: c.value,
-                                                                      key: `${c.id}-${index}-where`,
-                                                                  })
-                                                              )
-                                                        : []
-                                                }
-                                                placeholder={`${
-                                                    requiredUser
-                                                        ? "обязательно для заполнения"
-                                                        : "не обязательно для заполнения"
-                                                }`}
-                                            />
-
-                                            <ProForm.Item
-                                                noStyle
-                                                shouldUpdate={(
-                                                    prevValues,
-                                                    currentValues
-                                                ) =>
-                                                    prevValues?.schemeTable[
-                                                        index
-                                                    ]?.way !==
-                                                        currentValues
-                                                            .schemeTable[index]
-                                                            ?.way ||
-                                                    prevValues.signingStandardForm !==
-                                                        currentValues.signingStandardForm
-                                                }
-                                            >
-                                                {({ getFieldValue }) => (
-                                                    <ProFormSelect
-                                                        disabled={blockingFiled}
-                                                        label={
-                                                            <p className="FormSupplierComponent__subtitle">
-                                                                Способ отправки
-                                                                грузов
-                                                            </p>
-                                                        }
-                                                        colProps={{
-                                                            flex: "auto",
-                                                        }}
-                                                        name="way"
-                                                        // избавляемся от onChange, потому что при проставлении ранее сохраненнлй формы, событие не вызывается (политика ant)
-                                                        // onChange={(v) => props.onChangeTypicalConditions("way", v)}
-                                                        {...propsTypicalConditions(
-                                                            getFieldValue([
-                                                                "schemeTable",
-                                                                index,
-                                                                "way",
-                                                            ]),
-                                                            methodSendingResponse?.data
-                                                        )}
-                                                        options={optionsDisabled(
-                                                            methodSendingResponse?.data
-                                                        )}
-                                                        placeholder={`${
-                                                            requiredUser
-                                                                ? "обязательно для заполнения"
-                                                                : "не обязательно для заполнения"
-                                                        }`}
-                                                    />
-                                                )}
-                                            </ProForm.Item>
-
-                                            <ProForm.Item
-                                                noStyle
-                                                shouldUpdate={(
-                                                    prevValues,
-                                                    currentValues
-                                                ) =>
-                                                    prevValues.schemeTable[
-                                                        index
-                                                    ]?.cond !==
-                                                        currentValues
-                                                            .schemeTable[index]
-                                                            ?.cond ||
-                                                    prevValues.signingStandardForm !==
-                                                        currentValues.signingStandardForm
-                                                }
-                                            >
-                                                {({ getFieldValue }) => (
-                                                    <ProFormSelect
-                                                        disabled={blockingFiled}
-                                                        label={
-                                                            <p className="FormSupplierComponent__subtitle">
-                                                                Условия отправки
-                                                                грузов
-                                                            </p>
-                                                        }
-                                                        colProps={{
-                                                            flex: "auto",
-                                                        }}
-                                                        name="cond"
-                                                        {...propsTypicalConditions(
-                                                            getFieldValue([
-                                                                "schemeTable",
-                                                                index,
-                                                                "cond",
-                                                            ]),
-                                                            conditionsSendingResponse?.data
-                                                        )}
-                                                        options={optionsDisabled(
-                                                            conditionsSendingResponse?.data
-                                                        )}
-                                                        // options={
-                                                        //   conditionsSendingResponse?.data
-                                                        //     ? conditionsSendingResponse?.data
-                                                        //     : []
-                                                        // }
-                                                        placeholder={`${
-                                                            requiredUser
-                                                                ? "обязательно для заполнения"
-                                                                : "не обязательно для заполнения"
-                                                        }`}
-                                                    />
-                                                )}
-                                            </ProForm.Item>
-
-                                            <ProFormText
-                                                disabled={blockingFiled}
-                                                label={
-                                                    <p className="FormSupplierComponent__subtitle">
-                                                        Мин. партия отгрузки: в
-                                                        руб./или в транс.ед.
-                                                    </p>
-                                                }
-                                                colProps={{ flex: "auto" }}
-                                                name={"min"}
-                                                placeholder={
-                                                    "Напр. 1 коробка и т.д."
-                                                }
-                                            />
-                                            <ProFormText
-                                                disabled={blockingFiled}
-                                                label={
-                                                    <p className="FormSupplierComponent__subtitle">
-                                                        % трансп. затрат от
-                                                        суммы отгрузки
-                                                    </p>
-                                                }
-                                                colProps={{ flex: "auto" }}
-                                                name={"percent"}
-                                                placeholder={
-                                                    "если доставка за свой счет указать % собств.затрат)"
-                                                }
-                                            />
-                                            <ProFormText
-                                                disabled={blockingFiled}
-                                                label={
-                                                    <p className="FormSupplierComponent__subtitle">
-                                                        Срок транспортировки
-                                                        груза, дней
-                                                    </p>
-                                                }
-                                                colProps={{ flex: "auto" }}
-                                                name={"days"}
-                                                rules={[
-                                                    { required: requiredUser },
-                                                    () => ({
-                                                        validator(_, value) {
-                                                            if (
-                                                                !/^\d+$/.test(
-                                                                    value
-                                                                )
-                                                            ) {
-                                                                return Promise.reject(
-                                                                    new Error(
-                                                                        "Можно указывать только цифры"
-                                                                    )
-                                                                )
-                                                            }
-                                                            if (value < 1) {
-                                                                return Promise.reject(
-                                                                    new Error(
-                                                                        "Необходимо указать больше 0 дней"
-                                                                    )
-                                                                )
-                                                            }
-                                                            return Promise.resolve()
-                                                        },
-                                                    }),
-                                                ]}
-                                                placeholder={`${
-                                                    requiredUser
-                                                        ? "обязательно для заполнения"
-                                                        : "не обязательно для заполнения"
-                                                }`}
-                                            />
-                                        </ProFormGroup>
-                                    )
-                                }}
-                            </ProFormList>
-                        </ProCard>
-
-                        <ProCard
-                            title="Контактные данные для размещения заказов"
-                            bordered
-                            headerBordered
-                            style={{
-                                marginBlockEnd: 24,
-                            }}
-                        >
-                            <ProFormList
-                                name={"contactOfProviderTable"}
+                                name="schemeTable"
                                 min={1}
                                 creatorButtonProps={
                                     blockingFiled
@@ -3120,7 +3045,256 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                 }
                                 // copyIconProps={false}
                             >
-                                <ProFormGroup size={"small"}>
+                                {(f, index) => (
+                                    <ProFormGroup size="small">
+                                        <ProFormSelect
+                                            disabled={blockingFiled}
+                                            label={
+                                                <p className="FormSupplierComponent__subtitle">
+                                                    Куда
+                                                </p>
+                                            }
+                                            colProps={{ flex: "auto" }}
+                                            name="where"
+                                            rules={[
+                                                {
+                                                    required: requiredUser,
+                                                    message:
+                                                        "Поле обязательно для заполнения",
+                                                },
+                                            ]}
+                                            options={
+                                                citiesResponse?.data
+                                                    ? citiesResponse?.data
+                                                          ?.filter(
+                                                              (c) => c.presence
+                                                          )
+                                                          .map((c, index) => ({
+                                                              value: c.id,
+                                                              label: c.value,
+                                                              key: `${c.id}-${index}-where`,
+                                                          }))
+                                                    : []
+                                            }
+                                            placeholder={`${
+                                                requiredUser
+                                                    ? "обязательно для заполнения"
+                                                    : "не обязательно для заполнения"
+                                            }`}
+                                        />
+
+                                        <ProForm.Item
+                                            noStyle
+                                            shouldUpdate={(
+                                                prevValues,
+                                                currentValues
+                                            ) =>
+                                                prevValues?.schemeTable[index]
+                                                    ?.way !==
+                                                    currentValues.schemeTable[
+                                                        index
+                                                    ]?.way ||
+                                                prevValues.signingStandardForm !==
+                                                    currentValues.signingStandardForm
+                                            }
+                                        >
+                                            {({ getFieldValue }) => (
+                                                <ProFormSelect
+                                                    disabled={blockingFiled}
+                                                    label={
+                                                        <p className="FormSupplierComponent__subtitle">
+                                                            Способ отправки
+                                                            грузов
+                                                        </p>
+                                                    }
+                                                    colProps={{
+                                                        flex: "auto",
+                                                    }}
+                                                    name="way"
+                                                    // избавляемся от onChange, потому что при проставлении ранее сохраненнлй формы, событие не вызывается (политика ant)
+                                                    // onChange={(v) => props.onChangeTypicalConditions("way", v)}
+                                                    {...propsTypicalConditions(
+                                                        getFieldValue([
+                                                            "schemeTable",
+                                                            index,
+                                                            "way",
+                                                        ]),
+                                                        methodSendingResponse?.data
+                                                    )}
+                                                    options={optionsDisabled(
+                                                        methodSendingResponse?.data
+                                                    )}
+                                                    placeholder={`${
+                                                        requiredUser
+                                                            ? "обязательно для заполнения"
+                                                            : "не обязательно для заполнения"
+                                                    }`}
+                                                />
+                                            )}
+                                        </ProForm.Item>
+
+                                        <ProForm.Item
+                                            noStyle
+                                            shouldUpdate={(
+                                                prevValues,
+                                                currentValues
+                                            ) =>
+                                                prevValues.schemeTable[index]
+                                                    ?.cond !==
+                                                    currentValues.schemeTable[
+                                                        index
+                                                    ]?.cond ||
+                                                prevValues.signingStandardForm !==
+                                                    currentValues.signingStandardForm
+                                            }
+                                        >
+                                            {({ getFieldValue }) => (
+                                                <ProFormSelect
+                                                    disabled={blockingFiled}
+                                                    label={
+                                                        <p className="FormSupplierComponent__subtitle">
+                                                            Условия отправки
+                                                            грузов
+                                                        </p>
+                                                    }
+                                                    colProps={{
+                                                        flex: "auto",
+                                                    }}
+                                                    name="cond"
+                                                    {...propsTypicalConditions(
+                                                        getFieldValue([
+                                                            "schemeTable",
+                                                            index,
+                                                            "cond",
+                                                        ]),
+                                                        conditionsSendingResponse?.data
+                                                    )}
+                                                    options={optionsDisabled(
+                                                        conditionsSendingResponse?.data
+                                                    )}
+                                                    // options={
+                                                    //   conditionsSendingResponse?.data
+                                                    //     ? conditionsSendingResponse?.data
+                                                    //     : []
+                                                    // }
+                                                    placeholder={`${
+                                                        requiredUser
+                                                            ? "обязательно для заполнения"
+                                                            : "не обязательно для заполнения"
+                                                    }`}
+                                                />
+                                            )}
+                                        </ProForm.Item>
+
+                                        <ProFormText
+                                            disabled={blockingFiled}
+                                            label={
+                                                <p className="FormSupplierComponent__subtitle">
+                                                    Мин. партия отгрузки: в
+                                                    руб./или в транс.ед.
+                                                </p>
+                                            }
+                                            colProps={{ flex: "auto" }}
+                                            name="min"
+                                            placeholder="Напр. 1 коробка и т.д."
+                                        />
+                                        <ProFormText
+                                            disabled={blockingFiled}
+                                            label={
+                                                <p className="FormSupplierComponent__subtitle">
+                                                    % трансп. затрат от суммы
+                                                    отгрузки
+                                                </p>
+                                            }
+                                            colProps={{ flex: "auto" }}
+                                            name="percent"
+                                            placeholder="если доставка за свой счет указать % собств.затрат)"
+                                        />
+                                        <ProFormText
+                                            disabled={blockingFiled}
+                                            label={
+                                                <p className="FormSupplierComponent__subtitle">
+                                                    Срок транспортировки груза,
+                                                    дней
+                                                </p>
+                                            }
+                                            colProps={{ flex: "auto" }}
+                                            name="days"
+                                            rules={[
+                                                {
+                                                    required: requiredUser,
+                                                    message:
+                                                        "Поле обязательно для заполнения",
+                                                },
+                                                () => ({
+                                                    validator(_, value) {
+                                                        if (
+                                                            !/^\d+$/.test(value)
+                                                        ) {
+                                                            return Promise.reject(
+                                                                new Error(
+                                                                    "Можно указывать только цифры"
+                                                                )
+                                                            )
+                                                        }
+                                                        if (value < 1) {
+                                                            return Promise.reject(
+                                                                new Error(
+                                                                    "Необходимо указать больше 0 дней"
+                                                                )
+                                                            )
+                                                        }
+                                                        return Promise.resolve()
+                                                    },
+                                                }),
+                                            ]}
+                                            placeholder={`${
+                                                requiredUser
+                                                    ? "обязательно для заполнения"
+                                                    : "не обязательно для заполнения"
+                                            }`}
+                                        />
+                                    </ProFormGroup>
+                                )}
+                            </ProFormList>
+                        </ProCard>
+
+                        <ProCard
+                            title="Контактные данные для размещения заказов"
+                            bordered
+                            headerBordered
+                            style={{
+                                marginBlockEnd: 24,
+                            }}
+                        >
+                            <ProFormList
+                                name="contactOfProviderTable"
+                                min={1}
+                                creatorButtonProps={
+                                    blockingFiled
+                                        ? false
+                                        : {
+                                              creatorButtonText:
+                                                  "Добавить строку",
+                                          }
+                                }
+                                deleteIconProps={
+                                    blockingFiled
+                                        ? false
+                                        : {
+                                              tooltipText: "Удалить строку",
+                                          }
+                                }
+                                copyIconProps={
+                                    blockingFiled
+                                        ? false
+                                        : {
+                                              tooltipText: "Копировать строку",
+                                          }
+                                }
+                                // copyIconProps={false}
+                            >
+                                <ProFormGroup size="small">
                                     <ProFormText
                                         disabled={blockingFiled}
                                         label={
@@ -3129,8 +3303,14 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                             </p>
                                         }
                                         colProps={{ flex: "auto" }}
-                                        name={"producer"}
-                                        rules={[{ required: requiredUser }]}
+                                        name="producer"
+                                        rules={[
+                                            {
+                                                required: requiredUser,
+                                                message:
+                                                    "Поле обязательно для заполнения",
+                                            },
+                                        ]}
                                     />
                                     <ProFormSelect
                                         disabled={blockingFiled}
@@ -3141,7 +3321,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                         }
                                         colProps={{ flex: "auto" }}
                                         name="segment"
-                                        rules={[{ required: requiredUser }]}
+                                        rules={[
+                                            {
+                                                required: requiredUser,
+                                                message:
+                                                    "Поле обязательно для заполнения",
+                                            },
+                                        ]}
                                         options={
                                             waresGroupsResponse?.data
                                                 ? waresGroupsResponse?.data.map(
@@ -3164,7 +3350,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                         }
                                         colProps={{ flex: "auto" }}
                                         name="city"
-                                        rules={[{ required: requiredUser }]}
+                                        rules={[
+                                            {
+                                                required: requiredUser,
+                                                message:
+                                                    "Поле обязательно для заполнения",
+                                            },
+                                        ]}
                                         options={
                                             citiesResponse?.data
                                                 ? citiesResponse?.data
@@ -3187,8 +3379,14 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                             </p>
                                         }
                                         colProps={{ flex: "auto" }}
-                                        name={"fio"}
-                                        rules={[{ required: requiredUser }]}
+                                        name="fio"
+                                        rules={[
+                                            {
+                                                required: requiredUser,
+                                                message:
+                                                    "Поле обязательно для заполнения",
+                                            },
+                                        ]}
                                     />
                                     <ProFormText
                                         disabled={blockingFiled}
@@ -3198,7 +3396,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                             </p>
                                         }
                                         colProps={{ flex: "auto" }}
-                                        name={"email"}
+                                        name="email"
                                         rules={[
                                             { required: requiredUser },
                                             {
@@ -3256,7 +3454,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                         }
                                         name="timeRange"
                                         colProps={{ flex: "auto" }}
-                                        rules={[{ required: requiredUser }]}
+                                        rules={[
+                                            {
+                                                required: requiredUser,
+                                                message:
+                                                    "Поле обязательно для заполнения",
+                                            },
+                                        ]}
                                         fieldProps={{
                                             format: "HH:mm",
                                         }}
@@ -3265,7 +3469,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                             </ProFormList>
                         </ProCard>
 
-                        <ProFormGroup size={"small"}>
+                        <ProFormGroup size="small">
                             <ProForm.Item
                                 noStyle
                                 shouldUpdate={(prevValues, currentValues) =>
@@ -3317,7 +3521,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                             }
                                             colProps={{ flex: "auto" }}
                                             name="deliveryCity"
-                                            rules={[{ required: requiredUser }]}
+                                            rules={[
+                                                {
+                                                    required: requiredUser,
+                                                    message:
+                                                        "Поле обязательно для заполнения",
+                                                },
+                                            ]}
                                             options={
                                                 citiesResponse?.data
                                                     ? citiesResponse?.data?.map(
@@ -3336,7 +3546,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                             </ProFormDependency>
                         </ProFormGroup>
 
-                        <ProFormGroup size={"small"}>
+                        <ProFormGroup size="small">
                             <ProForm.Item
                                 noStyle
                                 shouldUpdate={(prevValues, currentValues) =>
@@ -3369,8 +3579,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                 )}
                             </ProForm.Item>
                             <ProFormDependency name={["pallet"]}>
-                                {({ pallet }) => {
-                                    return pallet ? (
+                                {({ pallet }) =>
+                                    pallet ? (
                                         <ProForm.Item
                                             noStyle
                                             shouldUpdate={(
@@ -3417,11 +3627,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                     ) : (
                                         <></>
                                     )
-                                }}
+                                }
                             </ProFormDependency>
                         </ProFormGroup>
 
-                        <ProFormGroup size={"small"}>
+                        <ProFormGroup size="small">
                             <ProForm.Item
                                 noStyle
                                 shouldUpdate={(prevValues, currentValues) =>
@@ -3470,9 +3680,15 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                     каких видов товаров
                                                 </p>
                                             }
-                                            rules={[{ required: requiredUser }]}
+                                            rules={[
+                                                {
+                                                    required: requiredUser,
+                                                    message:
+                                                        "Поле обязательно для заполнения",
+                                                },
+                                            ]}
                                             colProps={{ flex: "auto" }}
-                                            name={"temperatureDetail"}
+                                            name="temperatureDetail"
                                         />
                                     ) : (
                                         <></>
@@ -3485,10 +3701,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     <StepsForm.StepForm
                         className="FormSupplierComponent__step"
                         name="step3"
-                        title={"Коммерческие условия"}
+                        title="Коммерческие условия"
                         disabled={props.disabledForm}
-                        scrollToFirstError={true}
-                        grid={true}
+                        scrollToFirstError
+                        grid
                         onFinish={async (values) => {
                             if (blockingFiled) {
                                 return true
@@ -3536,7 +3752,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                             }
                                             name="defermentOfPayment"
                                             colProps={{ md: 18, xl: 12 }}
-                                            //вычисляем значения по дефолту при выборе priority
+                                            // вычисляем значения по дефолту при выборе priority
                                             {...propsRulesCommercialTerms(
                                                 "defermentOfPayment"
                                             )}
@@ -3588,32 +3804,30 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                         currentValues.underSupplyGoods
                                     }
                                 >
-                                    {({ getFieldValue }) => {
-                                        return (
-                                            <ProFormDigit
-                                                disabled={blockingFiled}
-                                                label={
-                                                    <p className="FormSupplierComponent__subtitle">
-                                                        Штраф за недопоставку, %
-                                                        от суммы
-                                                        недопоставленного товара
-                                                    </p>
-                                                }
-                                                name="underSupplyGoods"
-                                                colProps={{ md: 18, xl: 12 }}
-                                                {...propsRulesCommercialTerms(
+                                    {({ getFieldValue }) => (
+                                        <ProFormDigit
+                                            disabled={blockingFiled}
+                                            label={
+                                                <p className="FormSupplierComponent__subtitle">
+                                                    Штраф за недопоставку, % от
+                                                    суммы недопоставленного
+                                                    товара
+                                                </p>
+                                            }
+                                            name="underSupplyGoods"
+                                            colProps={{ md: 18, xl: 12 }}
+                                            {...propsRulesCommercialTerms(
+                                                "underSupplyGoods"
+                                            )}
+                                            {...propsRulesTypicalConditions(
+                                                getFieldValue(
                                                     "underSupplyGoods"
-                                                )}
-                                                {...propsRulesTypicalConditions(
-                                                    getFieldValue(
-                                                        "underSupplyGoods"
-                                                    ),
-                                                    "underSupplyGoods",
-                                                    "%"
-                                                )}
-                                            />
-                                        )
-                                    }}
+                                                ),
+                                                "underSupplyGoods",
+                                                "%"
+                                            )}
+                                        />
+                                    )}
                                 </ProForm.Item>
                                 <ProForm.Item
                                     noStyle
@@ -4045,35 +4259,29 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                             headerBordered
                             className="FormSupplierComponent__download"
                         >
-                            {filesResponse?.data.map((f) => {
-                                return (
-                                    <ProFormUploadButton
-                                        className="FormSupplierComponent__downloadButton"
-                                        disabled={blockingFiled}
-                                        key={f.code}
-                                        title="Загрузить"
-                                        label={
-                                            <p className="FormSupplierComponent__subtitle">
-                                                {f.title}
-                                            </p>
-                                        }
-                                        name={["files", f.code]}
-                                        max={1}
-                                        fileList={props.returnFileList(f.code)}
-                                        fieldProps={{
-                                            customRequest: (
-                                                options: UploadRequestOption<any>
-                                            ) =>
-                                                props.uploadFile(
-                                                    options,
-                                                    f.code
-                                                ),
-                                            onRemove: props.deleteFile,
-                                        }}
-                                        rules={[{ required: f.required }]}
-                                    />
-                                )
-                            })}
+                            {filesResponse?.data.map((f) => (
+                                <ProFormUploadButton
+                                    className="FormSupplierComponent__downloadButton"
+                                    disabled={blockingFiled}
+                                    key={f.code}
+                                    title="Загрузить"
+                                    label={
+                                        <p className="FormSupplierComponent__subtitle">
+                                            {f.title}
+                                        </p>
+                                    }
+                                    name={["files", f.code]}
+                                    max={1}
+                                    fileList={props.returnFileList(f.code)}
+                                    fieldProps={{
+                                        customRequest: (
+                                            options: UploadRequestOption<any>
+                                        ) => props.uploadFile(options, f.code),
+                                        onRemove: props.deleteFile,
+                                    }}
+                                    rules={[{ required: f.required }]}
+                                />
+                            ))}
                         </ProCard>
                     </StepsForm.StepForm>
                 </StepsForm>
