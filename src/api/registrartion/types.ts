@@ -6,6 +6,7 @@ export interface IPartnerInfoByInnResponse extends ICommonResponse {
     data: {
         shortName: string
         address: string
+        isSupplier: boolean // проверки на наличие поставщика в 1с
     }
 }
 

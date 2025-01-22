@@ -13,12 +13,21 @@ import { useNavigate } from "react-router-dom"
 import { authActions } from "redux/actions"
 import { lsSaveToken } from "modules/local_storage/token"
 
-export default function SignUpContainer() {
+export interface IContactErrorInfo {
+    message: string
+    visible: boolean
+}
+export const SignUpContainer = () => {
     const userState = useSelector(selectUserState, shallowEqual)
     const [loading, setLoading] = useState(false)
     const [reCapthca, setReCapthca] = useState(false)
     const captchaRef = useRef<Reaptcha>(null)
-
+    const [contactErrorInfo, setContactErrorInfo] = useState<IContactErrorInfo>(
+        {
+            message: "",
+            visible: false,
+        }
+    )
     const navigate = useNavigate()
     const dispatch = useDispatch()
 
@@ -92,7 +101,38 @@ export default function SignUpContainer() {
         },
         [navigate, reCapthca, registerPartnerFetch, dispatch]
     )
-
+    const checkContact = useCallback(
+        (contactValue: number) => {
+            const isSupplier = infoByInn?.data.isSupplier
+            if (contactValue === 0 && isSupplier === false) {
+                // если выбран заключен договор, но в базе 1с его нет, то
+                setContactErrorInfo({
+                    visible: true,
+                    message:
+                        "“У вас не заключен договор с Самбери/РазДва/Близкий. Проверьте ИНН или измените значение на “Не заключен договор“",
+                })
+            } else if (contactValue === 1 && isSupplier === true) {
+                // если выбран не заключен договор, но в базе 1с его есть, то
+                setContactErrorInfo({
+                    visible: true,
+                    message:
+                        "“У вас заключен договор с Самбери/РазДва/Близкий. Проверьте ИНН или измените значение на “Заключен договор“",
+                })
+            } else {
+                // если не выбран ни один договор, то заполняем его из запроса
+                if (isSupplier === true) {
+                    formMapRef?.current[0].current?.setFieldValue("contract", 0)
+                } else if (isSupplier === false) {
+                    formMapRef?.current[0].current?.setFieldValue("contract", 1)
+                }
+                setContactErrorInfo({
+                    visible: false,
+                    message: "",
+                })
+            }
+        },
+        [infoByInn, setContactErrorInfo, formMapRef]
+    )
     useEffect(() => {
         if (infoByInn?.data && formMapRef?.current[0]?.current) {
             formMapRef.current[0].current.setFieldsValue({
@@ -108,6 +148,9 @@ export default function SignUpContainer() {
                 address: "",
             })
         }
+        const contactValue =
+            formMapRef?.current[0].current?.getFieldValue("contract")
+        checkContact(contactValue)
     }, [infoByInn])
 
     return (
@@ -115,15 +158,17 @@ export default function SignUpContainer() {
             <SignUpForm
                 // checkLogin={checkLogin}
                 // signIn={signIn}
+                checkContact={checkContact}
+                contactErrorInfo={contactErrorInfo}
                 formMapRef={formMapRef}
-                user={userState}
+                // user={userState}
                 searchInfoByInn={infoByInnPerformFetch}
                 loading={loadingInfoByInn || loading}
                 setLoading={setLoading}
-                infoByInn={infoByInn}
+                // infoByInn={infoByInn}
                 submitRegistration={submitRegistration}
                 setReCapthca={setReCapthca}
-                reCapthca={reCapthca}
+                // reCapthca={reCapthca}
                 captchaRef={captchaRef}
             />
         </div>
