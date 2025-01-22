@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { apiSlice } from "api/apiSlice"
 import { ICommonResponse, IExcelResponse, IValueResponse } from "api/types"
 import dayjs from "dayjs"

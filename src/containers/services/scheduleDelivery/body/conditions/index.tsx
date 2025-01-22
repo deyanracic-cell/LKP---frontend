@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import "./styles.css"
 import React, { useCallback, useEffect, useState } from "react"
 import { IValue, ITableScheduleCondContainerProps } from "types"

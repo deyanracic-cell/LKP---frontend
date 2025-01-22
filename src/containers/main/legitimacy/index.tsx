@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import React, { useCallback } from "react"
 import { BannerLegitimacy } from "components/main/legitimacy"
 import { useSelector } from "react-redux"

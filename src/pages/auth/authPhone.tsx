@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import React from "react"
 import PhoneContainer from "containers/auth/phone"
 

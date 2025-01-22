@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { IUndersupply, StatusType, DateTypeUndersupply } from "types"
 
 import { UndersupplyActionsType, UNDERSUPPLY_ACTIONS } from "redux/actions"

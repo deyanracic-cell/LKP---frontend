@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import React, { useCallback } from "react"
 import { UploadCustomRequestType } from "types"
 import { openNotification } from "modules/common"

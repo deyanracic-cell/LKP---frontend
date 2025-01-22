@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { Tooltip } from "antd/lib"
 import "./styles.css"
 

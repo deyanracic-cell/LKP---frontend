@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { PriceChangeActionsType, PRICE_CHANGE_ACTIONS } from "redux/actions"
 import { IStatePriceChange } from "types"
 

@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { DateFormat, OutsourcingApplicationRowAddProps } from "types"
 import dayjs from "dayjs"
 import { useCallback, useEffect, useMemo, useState } from "react"

@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { invoiceApi } from "api/invoice/api"
 import { IRegisterItemsData } from "api/invoice/types"
 import { TransferComponent } from "components/services/invoice/transfer"

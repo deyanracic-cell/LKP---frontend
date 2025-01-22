@@ -1,7 +1,7 @@
 import { PADDING_MAIN, LAYOUT_HEIGHT } from "const/constants"
 import { OutsourcingContainer } from "containers/services/outsourcing"
 
-function Outsourcing() {
+const Outsourcing = () => {
     return (
         <div
             id="outsourcing-content"

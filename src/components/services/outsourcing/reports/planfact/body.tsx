@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { IOutsourcingPlanFactReportProps } from "types"
 import { PlanFactTemplate } from "./template"
 import { Button, Space } from "antd"

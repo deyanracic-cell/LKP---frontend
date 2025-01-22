@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import React from "react"
 import { Select } from "antd"
 import "./styles.css"

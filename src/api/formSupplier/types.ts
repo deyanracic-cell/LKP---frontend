@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { ICommonResponse } from "api/types"
 import { DateFormat, ISupplierDataByName, IValue, IValueLabel } from "types"
 

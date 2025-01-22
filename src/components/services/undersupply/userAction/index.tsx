@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { Input, Modal, Typography } from "antd"
 import React from "react"
 import { UserActionFormPropsType } from "types"

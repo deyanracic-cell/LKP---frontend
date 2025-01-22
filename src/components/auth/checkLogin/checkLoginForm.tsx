@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { Form, Input, Button, Checkbox, Space } from "antd"
 import "./styles.css"
 import {

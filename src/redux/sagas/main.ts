@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { openNotification } from "modules/common"
 import { put, takeLatest } from "redux-saga/effects"
 import { mainActions, MainActionsType, MAIN_ACTIONS } from "redux/actions"

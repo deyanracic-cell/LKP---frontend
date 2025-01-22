@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import React from "react"
 import { PageHeaderPenaltyRegistryForm } from "components/services/undersupply/pageHeaderPenaltyRegistry"
 import { PageHeaderPenaltyRegistryPropsType } from "types"

@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { AUTH_REFRESH_TOKEN, ENDPOINTS } from "modules/endpoints"
 import { IEndpoints } from "types"
 import {

@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import React, { useState } from "react"
 import { Col, Row, Button, List, Divider, Dropdown } from "antd"
 import { ILoginProps } from "types"

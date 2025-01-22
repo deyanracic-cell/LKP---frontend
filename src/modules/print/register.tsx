@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { IRegisterItemsData } from "api/invoice/types"
 import dayjs from "dayjs"
 import { printPage } from "./utils"

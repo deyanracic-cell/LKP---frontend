@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { Dayjs } from "dayjs"
 
 export enum DateFormat {

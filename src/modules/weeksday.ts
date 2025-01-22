@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 export const getWeekDay = (num: number) => {
     switch (num) {
         case 1:

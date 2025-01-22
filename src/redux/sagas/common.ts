@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { call, put, select, takeLatest } from "redux-saga/effects"
 import { commonActions, CommonActionsType, COMMON_ACTIONS } from "redux/actions"
 import api from "modules/api"

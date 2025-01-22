@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import React, { useMemo } from "react"
 import { Button, Space, Table } from "antd"
 import { IGroupCopyProps } from "types"

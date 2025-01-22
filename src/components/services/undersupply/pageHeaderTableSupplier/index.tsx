@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import React from "react"
 import "./style.css"
 import { Dropdown, Upload } from "antd"

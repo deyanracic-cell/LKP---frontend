@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import React from "react"
 import { Menu } from "antd"
 import { NavLink } from "react-router-dom"

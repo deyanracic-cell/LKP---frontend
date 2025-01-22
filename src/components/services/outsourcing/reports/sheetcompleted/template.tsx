@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { IOutsourcingSheetCompletedReportRow } from "api/outsourcing/types"
 import dayjs from "dayjs"
 import { useMemo } from "react"

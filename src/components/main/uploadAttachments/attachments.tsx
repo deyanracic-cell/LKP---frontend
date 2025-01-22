@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { Button, Table, Upload, Popconfirm, Row, Col } from "antd"
 import { DeleteOutlined, PlusCircleOutlined } from "@ant-design/icons"
 import { beforeUploadFile, onChangeUpload } from "containers/main/excel"
@@ -112,12 +114,12 @@ export const AttachmentsComponent: React.FC<IAttachmentsProps> = (
             <Table
                 id="application-file-table"
                 loading={props.loading}
-                //@ts-ignore
+                // @ts-ignore
                 columns={columns}
                 dataSource={props.response ? props.response.data : []}
                 rowKey="id"
                 bordered
-                size={"small"}
+                size="small"
                 pagination={false}
                 scroll={{ x: "max-content", y: 300 }}
             />

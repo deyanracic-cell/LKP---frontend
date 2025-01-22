@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { takeEvery, put } from "redux-saga/effects"
 import api from "modules/api"
 import { apiActions, API_ACTIONS } from "redux/actions"

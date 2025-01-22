@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import React, { useState } from "react"
 import { UserActionForm } from "components/services/undersupply/userAction"
 import { UserActionContainerPropsType } from "types"

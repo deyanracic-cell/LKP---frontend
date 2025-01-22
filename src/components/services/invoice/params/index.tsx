@@ -19,7 +19,7 @@ export const ParamsInvoiceForm: React.FC<IParamsInvoiceFormProps> = (
                         <Button
                             className="button-ok"
                             icon={<ButtonOkIcon />}
-                            ghost={true}
+                            ghost
                             shape="circle"
                             onClick={() => {
                                 props.applyParameters()
@@ -56,7 +56,9 @@ export const ParamsInvoiceForm: React.FC<IParamsInvoiceFormProps> = (
                         format={DateFormat.toStringDDDot}
                         locale={locale}
                         // @ts-ignore
-                        getPopupContainer={(trigger) => trigger.parentElement}
+                        getPopupContainer={(trigger) => {
+                            return trigger.parentElement
+                        }}
                         onChange={props.datePickerOnChangeHandler}
                     />
                 </Form.Item>
@@ -66,7 +68,9 @@ export const ParamsInvoiceForm: React.FC<IParamsInvoiceFormProps> = (
                         format={DateFormat.toStringDDDot}
                         locale={locale}
                         // @ts-ignore
-                        getPopupContainer={(trigger) => trigger.parentElement}
+                        getPopupContainer={(trigger) => {
+                            return trigger.parentElement
+                        }}
                         onChange={props.datePaymentPickerOnChangeHandler}
                     />
                 </Form.Item>
@@ -75,7 +79,7 @@ export const ParamsInvoiceForm: React.FC<IParamsInvoiceFormProps> = (
                     label="С ошибками"
                     valuePropName="checked"
                 >
-                    <Checkbox></Checkbox>
+                    <Checkbox />
                 </Form.Item>
             </Form>
         </Modal>

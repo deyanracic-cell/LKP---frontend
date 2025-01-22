@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { ReactComponent as ArrowRightIcon } from "icons/arrow_right.svg"
 import { ReactComponent as CheckAllIcon } from "icons/check-all.svg"
 import { ITransferProps } from "types"

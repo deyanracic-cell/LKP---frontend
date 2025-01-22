@@ -1,4 +1,3 @@
-import { DataNode } from "antd/lib/tree"
 import { IWaresGroupsComm } from "api/common/types"
 import { ICommonResponse } from "api/types"
 import { IValueLabel } from "types"

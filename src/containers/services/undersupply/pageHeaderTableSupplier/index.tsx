@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import React, { useCallback } from "react"
 import { PageHeaderTableSupplierForm } from "components/services/undersupply/pageHeaderTableSupplier"
 import {

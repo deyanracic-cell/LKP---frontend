@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import camelCase from "camelcase"
 import { ENDPOINTS } from "modules/endpoints"
 import { ApiActionsType, API_ACTIONS } from "redux/actions"

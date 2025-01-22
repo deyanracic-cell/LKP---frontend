@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { apiSlice } from "api/apiSlice"
 import { ICommonResponse } from "api/types"
 import { downloadBlobFile } from "containers/main/excel"

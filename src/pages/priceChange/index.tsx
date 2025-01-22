@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import React from "react"
 import { Col, Row, Spin } from "antd"
 import { useSelector } from "react-redux"

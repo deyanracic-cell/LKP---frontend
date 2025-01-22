@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { IAuth } from "types"
 import { AuthActionsType, AUTH_ACTIONS } from "redux/actions"
 

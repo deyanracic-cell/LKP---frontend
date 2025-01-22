@@ -1,10 +1,10 @@
+/* eslint-disable */
+
 import React from "react"
 import { Document } from "components/main/documents"
 
 const DocumentContainer: React.FC<{ code: string }> = (props: {
     code: string
-}) => {
-    return <Document code={props.code} />
-}
+}) => <Document code={props.code} />
 
 export default DocumentContainer

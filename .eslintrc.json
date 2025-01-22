@@ -8,6 +8,10 @@
     "parser": "@typescript-eslint/parser",
     "plugins": ["prettier", "@typescript-eslint"],
     "rules": {
+        "arrow-body-style": ["error", "always"], // разрешено оборачивать {} т.к в проекте в основном используется этот подход
+        "react/destructuring-assignment": ["error", "never"], // т.к в проекте в основном нет деструктуризации пропсов - используем это правило
+
+        "react/react-in-jsx-scope": "off", // отключили правило обязательного импорта React для JSX
         "prettier/prettier": "error", // отображаем ошибки prettier
         "import/extensions": "off", //  временно отключили правила импортов (после исправления остальных ошибок / включим)
         "react/function-component-definition": [

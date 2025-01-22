@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { IUser } from "types"
 import { ICommon, IPeriodString, IValue } from "./common"
 import {

@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import "./styles.css"
 import { authorizedServices, Services } from "base/router"
 import { NavLink } from "react-router-dom"

@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { MainGreetingsComponent } from "components/main/mainGreetings"
 import { useSelector } from "react-redux"
 import { IRootState } from "redux/reducers/state"

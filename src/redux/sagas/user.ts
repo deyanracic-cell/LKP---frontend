@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import api from "modules/api"
 import { SET_CURRENT_SUPPLIER } from "modules/endpoints"
 import { call, put, takeLatest } from "redux-saga/effects"

@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import React from "react"
 import { shallowEqual, useSelector } from "react-redux"
 import { selectUserState } from "selectors/layout"

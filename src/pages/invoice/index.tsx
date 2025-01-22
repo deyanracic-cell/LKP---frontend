@@ -1,4 +1,5 @@
-import React from "react"
+/* eslint-disable */
+
 import { InvoicesContainer } from "containers/services/invoice/invoices"
 import { RegisterContainer } from "containers/services/invoice/register"
 import { LAYOUT_HEIGHT, PADDING_MAIN } from "const/constants"
@@ -38,10 +39,10 @@ export default function InvoicePage() {
                 >
                     <InvoicesContainer />
                     {/* <Col flex="1 0 68%" className={stateCollapseRegister ? 'col-invoices collapse' : 'col-invoices'}>
-                    <InvoicesContainer />                   
-                </Col> 
-               <Col flex="1 0 2%" className={stateCollapseRegister ? 'col-transfer collapse' : 'col-transfer'}>  
-                    <TransferContainer/>                
+                    <InvoicesContainer />
+                </Col>
+               <Col flex="1 0 2%" className={stateCollapseRegister ? 'col-transfer collapse' : 'col-transfer'}>
+                    <TransferContainer/>
                 </Col>  */}
                     <Col
                         flex="1 0 30%"

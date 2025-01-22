@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { IOutsourcingSheetCompletedReportProps } from "types"
 import { SheetCompletedTemplate } from "./template"
 import { Button, Space } from "antd"

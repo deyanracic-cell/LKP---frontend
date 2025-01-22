@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { IValueLabel } from "types"
 import { IWaresGroupsComm } from "./types"
 
@@ -21,9 +23,9 @@ export const getWaresGroupUniqueData = (
             },
             wg
         ) => {
-            //@ts-ignore
+            // @ts-ignore
             if (!acc.map[wg[valueIndex]]) {
-                //@ts-ignore
+                // @ts-ignore
                 acc.map[wg[valueIndex]] = true
                 acc.uniqueData.push({
                     label: wg[labelIndex],

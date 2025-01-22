@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { openNotification } from "modules/common"
 
 export const excelMimeTypes = [

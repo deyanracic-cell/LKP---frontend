@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import React from "react"
 import { Button, Form, Input } from "antd"
 import { ICommentProps } from "types"

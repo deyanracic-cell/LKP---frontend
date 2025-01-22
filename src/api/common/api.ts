@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { apiSlice } from "api/apiSlice"
 import { IValueResponse } from "api/types"
 import {

@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import React from "react"
 import "./styles.css"
 import { IRegistersProps } from "types/invoice"

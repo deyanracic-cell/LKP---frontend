@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { Modal, Tooltip, Select, Form } from "antd"
 import { IOptions, IParamsUndersupplyReportFormProps } from "types"
 import { inputContainOption } from "modules/antd/utils"

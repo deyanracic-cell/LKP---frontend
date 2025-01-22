@@ -11,8 +11,8 @@ export const AUTH_CONFIRM_SMS = `${API_VERSION}/auth/confirm_sms`
 export const AUTH_SEND_LEGITIMACY = `${API_VERSION}/auth/send_legitimacy`
 
 export const AUTH_ENDPOINTS = {
-    //---------------------------------------------------------
-    //Authentication
+    // ---------------------------------------------------------
+    // Authentication
     [AUTH_ME]: {
         uri: AUTH_ME,
         method: "GET",

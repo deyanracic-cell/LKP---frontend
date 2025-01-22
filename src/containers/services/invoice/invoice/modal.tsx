@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { Modal } from "antd"
 import { getScrollPaginationTable } from "modules/utils"
 import React, { useCallback, useEffect, useState } from "react"

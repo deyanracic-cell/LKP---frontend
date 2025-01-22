@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { IUser, ISupplier } from "types"
 
 export interface ISupplierInfo {

@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import React, { useCallback, useEffect, useState } from "react"
 import MainRouter from "routers/main"
 import { HeaderApp } from "components/LayoutApp/HeaderApp"

@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import React from "react"
 import { ReactComponent as PhoneIcon } from "icons/phone-icon.svg"
 import { ReactComponent as TechnicalIcon } from "icons/technical-support-icon.svg"

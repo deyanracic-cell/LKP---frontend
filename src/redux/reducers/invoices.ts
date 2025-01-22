@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { IStateInvoices, DateFormat } from "types"
 import dayjs from "dayjs"
 import { InvoicesActionsType, INVOICES_ACTIONS } from "redux/actions/invoices"

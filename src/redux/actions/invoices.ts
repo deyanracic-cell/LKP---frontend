@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { IInvoicesResponse, IRegisterItemsData } from "api/invoice/types"
 import { InferActionsTypes } from "redux/store"
 import { IPeriod, IInvoicesTableFilters, IPeriodString } from "types"

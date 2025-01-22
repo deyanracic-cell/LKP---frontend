@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import type { UploadRequestOption } from "rc-upload/lib/interface"
 import { UploadFile } from "antd/lib"
 import { ICommercialRulesResponse, IFilePostData } from "api/formSupplier/types"

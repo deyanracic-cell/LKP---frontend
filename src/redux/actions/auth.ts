@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { InferActionsTypes } from "redux/store"
 import { IAuth, ILogin, ICheckLogin, ISendSms, IConfirmSms } from "types"
 

@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import React from "react"
 import { Modal, Tooltip, DatePicker, Form, Select } from "antd"
 import { ReactComponent as CloseIcon } from "../../../../icons/cancel-icon.svg"

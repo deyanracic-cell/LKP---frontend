@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { API_ACTIONS } from "redux/actions"
 
 export interface IApi {

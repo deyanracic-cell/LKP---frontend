@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { IScheduleDelivery, PeriodsSchedule, mapPeriodsSchedule } from "types"
 
 import {

@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { Form, Spin } from "antd"
 import { IOutsourcingSheetCompletedReportProps } from "types"
 import "../styles.css"

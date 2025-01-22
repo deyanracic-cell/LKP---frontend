@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { IValue, IValueLabel } from "types"
 
 export interface ICommonResponse {

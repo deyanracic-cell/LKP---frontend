@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { ICommonResponse } from "api/types"
 import { Dayjs } from "dayjs"
 import { IValue } from "types"

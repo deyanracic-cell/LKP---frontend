@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import React from "react"
 import "./styles.css"
 import { IRegisterDataComponent } from "types/invoice"

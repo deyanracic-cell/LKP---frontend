@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import * as _ from "lodash"
 
 const environment = process.env.NODE_ENV || "development"

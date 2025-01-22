@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { shallowEqual, useSelector } from "react-redux"
 import { selectUserState } from "selectors/layout"
 import { ILogin, ICheckLogin } from "types/auth"

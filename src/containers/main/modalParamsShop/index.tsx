@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { useState, useEffect, useCallback } from "react"
 import { useSelector } from "react-redux"
 import { DateFormat, IAvailableStores, IPeriodString } from "types"

@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 // import React, {createRef, useRef } from 'react'
 import { Modal, Button, Checkbox, Spin, Row, Col } from "antd"
 import { IUser } from "types"

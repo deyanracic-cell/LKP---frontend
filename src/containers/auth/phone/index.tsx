@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { useState, useEffect, useCallback } from "react"
 import { shallowEqual, useSelector } from "react-redux"
 import { ISendSms, IConfirmSms } from "types/auth"

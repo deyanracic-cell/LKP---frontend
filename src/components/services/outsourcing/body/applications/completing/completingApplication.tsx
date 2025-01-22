@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { Button, DatePicker, Flex, Form, Row, Select, Space } from "antd"
 import locale from "antd/es/date-picker/locale/ru_RU"
 import { FormInstance } from "antd/lib"

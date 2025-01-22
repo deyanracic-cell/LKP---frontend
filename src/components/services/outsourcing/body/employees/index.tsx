@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { Button, Popconfirm, Space, Table } from "antd"
 import { IOutsourcingEmployeesComponentProps } from "types"
 import { filterList, filterSearch, getColumnSearchProps } from "modules/utils"

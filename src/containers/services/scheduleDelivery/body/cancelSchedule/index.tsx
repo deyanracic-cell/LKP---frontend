@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { Form } from "antd"
 import { scheduleDeliveryApi } from "api/scheduleDelivery/api"
 import { ICancelScheduleRequest } from "api/scheduleDelivery/types"

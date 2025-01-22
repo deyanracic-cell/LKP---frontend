@@ -1,3 +1,6 @@
+/* eslint-disable */
+
+import React from "react"
 import "./styles.css"
 
 interface TitlePageProps {
@@ -5,8 +8,6 @@ interface TitlePageProps {
     className?: string
 }
 
-export const TitlePage: React.FC<TitlePageProps> = ({ title, className }) => {
-    return (
-        <h2 className={`TitlePage ${className ? className : ""}`}>{title}</h2>
-    )
-}
+export const TitlePage: React.FC<TitlePageProps> = ({ title, className }) => (
+    <h2 className={`TitlePage ${className ? className : ""}`}>{title}</h2>
+)

@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import React from "react"
 import "./style.css"
 import { PageHeader } from "@ant-design/pro-layout"

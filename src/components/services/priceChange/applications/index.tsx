@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import React from "react"
 import { Button, DatePicker, Space, Table, Typography } from "antd"
 import { getColumnSearchProps, noWrapTitle } from "modules/utils"

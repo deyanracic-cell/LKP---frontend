@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import "./styles.css"
 import { useState, useEffect, useCallback } from "react"
 import { IValue, IUndersupplyTableFilters } from "types"

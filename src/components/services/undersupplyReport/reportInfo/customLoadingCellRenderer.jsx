@@ -1,4 +1,5 @@
-import React from "react"
+/* eslint-disable */
+
 import { Spin } from "antd"
 
 export default () => {

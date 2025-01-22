@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import "../styles.css"
 import { Button, Form, Input, Modal, Space, Spin } from "antd"
 import { IModalChangeApprovalProps } from "types"

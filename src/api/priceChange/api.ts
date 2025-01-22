@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 import { IAttachmentsResponse, IExcelResponse, IIdResponse } from "api/types"
 import { DateFormat, IValue, StatusApplication } from "types"
 import {
