@@ -25,7 +25,7 @@ import { DateFormat, FromSupplierComponentProps } from "types"
 import React, { Key, useCallback, useMemo } from "react"
 import { formSupplierApi } from "api/formSupplier/api"
 import { getWaresGroupUniqueData } from "api/common/util"
-import { Button } from "antd/lib"
+import { Button, Space } from "antd/lib"
 import { ValidateStatus } from "antd/lib/form/FormItem"
 import { IValueLabelTypical } from "api/formSupplier/types"
 import { debounce } from "lodash"
@@ -34,23 +34,13 @@ import { IRootState } from "redux/reducers/state"
 import { openNotification } from "modules/common"
 import { registrationApi } from "api/registrartion/api"
 import { TitlePage } from "components/ui/titlePage/titlePage"
+import { BaseButton } from "components/ui/BaseButton/BaseButton"
 
 const { Link } = Typography
 
 export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
     props
 ) => {
-    const questionnaireCanEdit = useSelector(
-        (state: IRootState) => state.user.questionnaireCanEdit
-    ) // если ранее отправлял анкету, блочим поля (null || true разрешено) (false блочим)
-    const blockingFiled = useMemo(() => {
-        if (questionnaireCanEdit === null || questionnaireCanEdit) {
-            return false
-        } else if (!questionnaireCanEdit) {
-            return true
-        }
-    }, [questionnaireCanEdit])
-
     const [modal, contextHolder] = Modal.useModal()
 
     // этот метод пока не доступен
@@ -136,9 +126,27 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
             label: "Нет",
         },
     ]
+    const questionnaireCanEdit = useSelector(
+        (state: IRootState) => state.user.questionnaireCanEdit
+    )
+    // если ранее отправлял анкету, блочим поля (null || true разрешено) (false блочим)
+    const blockingFiled = useMemo(() => {
+        if (questionnaireCanEdit === null || questionnaireCanEdit) {
+            return false
+        } else if (!questionnaireCanEdit) {
+            return true
+        }
+    }, [questionnaireCanEdit])
 
     const requiredUser = true
     // const requiredUser = false
+
+    // нужен метод запроса
+    const getDiadocContragents = (inn: string) => {
+        console.log(
+            `GET /api/v1.0/form_supplier/diadoc_counteragents?query=${inn}`
+        )
+    }
 
     const returnStandardFileList = () => {
         const waresGroups = props.formMapRef.current.length
@@ -731,6 +739,9 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                             boss1: data?.management.post,
                                         }
                                     )
+                                    if (data?.inn) {
+                                        getDiadocContragents(data?.inn)
+                                    }
                                 }}
                                 //   onSearch={(text) => infoByNamePerformFetch(text)}
                                 onSearch={(text) => {
@@ -826,6 +837,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                             value.length === 10 ||
                                             value.length === 12
                                         ) {
+                                            getDiadocContragents(value)
                                             return Promise.resolve()
                                         }
                                         return Promise.reject(
@@ -2806,59 +2818,111 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                             options={YesNoValues}
                         />
 
-                        <ProFormDependency name={["edo"]}>
-                            {({ edo }) => (
-                                <>
-                                    <ProFormSelect
-                                        disabled={blockingFiled}
-                                        label={
-                                            <p className="FormSupplierComponent__subtitle">
-                                                Провайдер EDI/ЭДО
-                                            </p>
-                                        }
-                                        name="providerEdo"
-                                        rules={[
-                                            {
-                                                required: edo ? true : false,
-                                                message:
-                                                    "Поле обязательно для заполнения",
-                                            },
-                                        ]}
-                                        options={providersEdoResponse?.data.map(
-                                            (p, index) => ({
-                                                value: p.code,
-                                                label: p.name,
-                                                key: `${p.code}-${index}-providerEdo`,
-                                            })
-                                        )}
-                                    />
-                                    <ProFormText
-                                        disabled={blockingFiled}
-                                        label={
-                                            <p className="FormSupplierComponent__subtitle">
-                                                ID в системе ЭДО
-                                            </p>
-                                        }
-                                        tooltip="ID контрагента можно скопировать из системы Контур.Диадок, СБИС или других провайдеров"
-                                        name="idEdo"
-                                        rules={[
-                                            {
-                                                required: edo ? true : false,
-                                                message:
-                                                    "Поле обязательно для заполнения",
-                                            },
-                                            {
-                                                // более 10 символов, и минимум 1 цифра и 1 буква
-                                                message:
-                                                    "Некорректно заполнено поле (не менее 10 символов, и среди них не все буквы, и не все цифры)",
-                                                pattern: new RegExp(
-                                                    "^(?=.{10,})(?=.*[a-zA-Z])(?=.*\\d)^[a-zA-Z\\d]+$"
-                                                ),
-                                            },
-                                        ]}
-                                    />
-                                </>
-                            )}
+                        <ProFormDependency name={["edo", "inn"]}>
+                            {({ edo, inn }) => {
+                                return edo ? (
+                                    <>
+                                        <ProFormSelect
+                                            disabled={blockingFiled}
+                                            label={
+                                                <div className="FormSupplierComponent__flex-sb">
+                                                    <p className="FormSupplierComponent__subtitle">
+                                                        Выберите провайдера и
+                                                        ваш ID в системе ЭДО
+                                                    </p>
+                                                    <BaseButton
+                                                        text="Обновить данные"
+                                                        type="button"
+                                                        width={140}
+                                                        onClick={() => {
+                                                            if (inn) {
+                                                                getDiadocContragents(
+                                                                    inn
+                                                                )
+                                                            } else {
+                                                                openNotification(
+                                                                    "info",
+                                                                    "ИНН",
+                                                                    "Заполните поле ИНН"
+                                                                )
+                                                            }
+                                                            // очищаем ранее выбранное значение
+                                                            props.formMapRef.current[0].current.setFieldValue(
+                                                                "providerEdoId"
+                                                            )
+                                                        }}
+                                                    />
+                                                </div>
+                                            }
+                                            name="providerEdoId"
+                                            rules={[
+                                                {
+                                                    required: requiredUser,
+                                                    message:
+                                                        "Поле обязательно для заполнения",
+                                                },
+                                            ]}
+                                            options={providersEdoResponse?.data.map(
+                                                (p, index) => ({
+                                                    value: p.code,
+                                                    label: p.name,
+                                                    key: `${p.code}-${index}-providerEdoId`,
+                                                })
+                                            )}
+                                        />
+                                        {/* <ProFormSelect
+                                            disabled={blockingFiled}
+                                            label={
+                                                <p className="FormSupplierComponent__subtitle">
+                                                    Провайдер EDI/ЭДО
+                                                </p>
+                                            }
+                                            name="providerEdo"
+                                            rules={[
+                                                {
+                                                    required: requiredUser,
+                                                    message:
+                                                        "Поле обязательно для заполнения",
+                                                },
+                                            ]}
+                                            options={providersEdoResponse?.data.map(
+                                                (p, index) => ({
+                                                    value: p.code,
+                                                    label: p.name,
+                                                    key: `${p.code}-${index}-providerEdo`,
+                                                })
+                                            )}
+                                        />
+                                        <ProFormText
+                                            disabled={blockingFiled}
+                                            label={
+                                                <p className="FormSupplierComponent__subtitle">
+                                                    ID в системе ЭДО
+                                                </p>
+                                            }
+                                            tooltip="ID контрагента можно скопировать из системы Контур.Диадок, СБИС или других провайдеров"
+                                            name="idEdo"
+                                            rules={[
+                                                {
+                                                    required: requiredUser,
+                                                    message:
+                                                        "Поле обязательно для заполнения",
+                                                },
+                                                {
+                                                    // более 10 символов, и минимум 1 цифра и 1 буква
+                                                    message:
+                                                        "Некорректно заполнено поле (не менее 10 символов, и среди них не все буквы, и не все цифры)",
+                                                    pattern: new RegExp(
+                                                        "^(?=.{10,})(?=.*[a-zA-Z])(?=.*\\d)^[a-zA-Z\\d]+$"
+                                                    ),
+                                                },
+                                            ]}
+                                        /> */}
+                                    </>
+                                ) : (
+                                    <></>
+                                )
+                            }}
                         </ProFormDependency>
 
                         <ProFormSelect
