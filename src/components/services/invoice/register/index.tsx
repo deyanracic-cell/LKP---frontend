@@ -3,12 +3,15 @@
 import React from "react"
 import "./styles.css"
 import { IRegistersProps } from "types/invoice"
-import { Button, Space, Table, Tooltip, Typography } from "antd"
+import { Table, Typography } from "antd"
 import { Collapse } from "antd"
-import { PlusCircleOutlined } from "@ant-design/icons"
-import { ReactComponent as RefreshIcon } from "icons/refresh.svg"
+import { ReactComponent as RefreshIcon } from "icons/btn-refresh-icon.svg"
 import { filterList, filterSearch, getColumnSearchProps } from "modules/utils"
 import { IRegistersTable } from "api/invoice/types"
+import { ButtonIcon } from "components/ui/buttonIcon/buttonIcon"
+import { TitlePage } from "components/ui/titlePage/titlePage"
+import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
+import { ReactComponent as PlusIcon } from "../../../../icons/plus-icon.svg"
 
 const { Panel } = Collapse
 
@@ -17,20 +20,26 @@ export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
     function getColumns() {
         const commonColumns = [
             {
-                title: "№ Реестра",
+                title: <p className="Register__headerTitle">№ Реестра</p>,
                 dataIndex: "number",
                 align: "left",
                 sorter: (a: any, b: any) => a.number.localeCompare(b.number),
                 ...getColumnSearchProps("number", "Реестра"),
+                render: (value: string) => {
+                    return <p className="Register__cellText">{value}</p>
+                },
             },
             {
-                title: "Дата",
+                title: <p className="Register__headerTitle">Дата</p>,
                 dataIndex: "date",
                 align: "left",
                 sorter: (a: any, b: any) => a.date.localeCompare(b.date),
+                render: (value: string) => {
+                    return <p className="Register__cellText">{value}</p>
+                },
             },
             {
-                title: "Статус",
+                title: <p className="Register__headerTitle">Статус</p>,
                 dataIndex: "status",
                 align: "left",
                 sorter: (a: any, b: any) => a.status.localeCompare(b.status),
@@ -39,38 +48,56 @@ export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
                     filterSearch(input, record),
                 onFilter: (value: string, record: IRegistersTable) =>
                     record.status === value,
+                render: (value: string) => {
+                    return <p className="Register__cellText">{value}</p>
+                },
             },
             {
-                title: "Отработано",
+                title: <p className="Register__headerTitle">Отработано</p>,
                 dataIndex: "completed",
-                align: "right",
+                align: "left",
                 render: (completed: number, record: IRegistersTable) => {
                     return (
-                        <span>
+                        <p className="Register__cellText">
                             {completed} из {record.numberDocuments}
-                        </span>
+                        </p>
                     )
                 },
             },
             {
-                title: "Готовность",
+                title: <p className="Register__headerTitle">Готовность</p>,
                 dataIndex: "percentReady",
-                align: "right",
-            },
-            {
-                title: "Ошибки",
-                dataIndex: "errors",
                 align: "left",
-                render: (errors: boolean, record: IRegistersTable) => {
-                    return errors ? <Text type="danger">Да</Text> : ""
+                render: (value: string) => {
+                    return <p className="Register__cellText">{value}</p>
                 },
             },
             {
-                title: "В работе с",
+                title: <p className="Register__headerTitle">Ошибки</p>,
+                dataIndex: "errors",
+                align: "left",
+                // render: (errors: boolean, record: IRegistersTable) => {
+                //     return errors ? <Text type="danger">Да</Text> : ""
+                // },
+                render: (errors: boolean, record: IRegistersTable) => {
+                    return errors ? (
+                        <p className="Register__cellText Register__cellText_error">
+                            Да
+                        </p>
+                    ) : (
+                        ""
+                    )
+                },
+            },
+            {
+                title: <p className="Register__headerTitle">В работе с</p>,
                 dataIndex: "dateStart",
                 align: "left",
                 sorter: (a: any, b: any) =>
                     a.dateStart.localeCompare(b.dateStart),
+                render: (value: string) => {
+                    return <p className="Register__cellText">{value}</p>
+                },
             },
         ]
 
@@ -80,58 +107,54 @@ export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
     const columns = getColumns()
 
     return (
-        <Collapse defaultActiveKey={["1"]} ghost onChange={props.chgCollapse}>
+        <Collapse
+            defaultActiveKey={["1"]}
+            ghost
+            onChange={props.chgCollapse}
+            className="Register"
+        >
             <Panel
+                className="Register__panel"
                 header={
-                    <Space size={3}>
-                        СПИСОК РЕЕСТРОВ
-                        <Tooltip title="Обновить список">
-                            <Button
+                    <div className="Register__headerContainer">
+                        <TitlePage
+                            className="font-size-30"
+                            title="Список реестров"
+                        />
+                        <div className="Register__btns">
+                            <ButtonDashed
+                                width={132}
+                                text="Создать реестр"
+                                icon={<PlusIcon />}
+                                onClick={(event) => {
+                                    // If you don't want click extra trigger collapse, you can prevent this:
+                                    event.stopPropagation()
+                                    props.createRegister()
+                                }}
+                            />
+                            <ButtonIcon
+                                title="Обновить список"
                                 className="button-refresh"
                                 icon={<RefreshIcon />}
-                                ghost={true}
-                                shape="circle"
                                 onClick={(event) => {
                                     // If you don't want click extra trigger collapse, you can prevent this:
                                     event.stopPropagation()
                                     props.refreshTbls()
                                 }}
                             />
-                        </Tooltip>
-                        <Tooltip title="Сформировать реестр">
-                            <Button
-                                className="green-plus"
-                                ghost={true}
-                                shape="circle"
-                                icon={
-                                    <PlusCircleOutlined
-                                        style={{
-                                            fontSize: 19,
-                                            justifyContent: "center",
-                                            display: "flex",
-                                        }}
-                                        rev={undefined}
-                                    />
-                                }
-                                onClick={(event) => {
-                                    // If you don't want click extra trigger collapse, you can prevent this:
-                                    event.stopPropagation()
-                                    props.createRegister()
-                                }}
-                            ></Button>
-                        </Tooltip>
-                    </Space>
+                        </div>
+                    </div>
                 }
                 key="1"
             >
                 <Table
-                    //@ts-ignore
+                    // @ts-ignore
                     columns={columns}
                     id="register-list"
                     dataSource={props.registers}
                     loading={props.loading}
                     bordered
-                    size={"small"}
+                    size="small"
                     pagination={false}
                     scroll={{ y: props.scroll }}
                     onRow={(record, rowIndex) => {

@@ -10,3 +10,49 @@ button.green-plus {
 .col-registers .ant-collapse-content-box {
     padding-left: 0 !important;
 }
+.Register__headerContainer {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+.Register__btns {
+    display: flex;
+    gap: 20px;
+}
+.Register .Register__panel.ant-collapse-item .ant-collapse-header {
+    padding: 40px 0 20px;
+}
+.Register__headerTitle {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    margin: 0;
+}
+.Register__cellText {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    margin: 0;
+}
+.Register__cellText_error {
+    color: red;
+}
+.Register .ant-collapse-item.Register__panel .ant-collapse-content-box {
+    padding: 0;
+    padding-block: 0;
+}
+.Register .ant-collapse-item.Register__panel .ant-collapse-content {
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0px 0px 30px 0px rgba(0, 0, 0, 0.04);
+}
+.Register__panel .ant-table-header .ant-table-thead .ant-table-cell {
+    background-color: #fff;
+    border-inline-end: 1px solid var(--COLOR_TABLE_BORDER);
+}

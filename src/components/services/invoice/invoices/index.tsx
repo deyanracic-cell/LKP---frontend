@@ -8,6 +8,7 @@ import { IValue } from "types"
 import { filterSearch, getColumnSearchProps, noWrapTitle } from "modules/utils"
 import { InfoCircleOutlined } from "@ant-design/icons"
 import { ReactComponent as ArrowRightIcon } from "icons/arrow_right.svg"
+import { ReactComponent as InfoIcon } from "../../../../icons/info-icon.svg"
 import { IInvoicesResponse } from "api/invoice/types"
 import { ReactComponent as CheckAllIcon } from "icons/check-all.svg"
 import { SearchOutlined } from "@ant-design/icons"
@@ -22,7 +23,7 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
     function getColumns() {
         const commonColumns = [
             {
-                title: noWrapTitle("Дата заказа"),
+                title: <p className="Invoices__headerTitle">Дата заказа</p>,
                 dataIndex: "orderDate",
                 align: "left",
                 className: "min-width",
@@ -32,9 +33,12 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                     props.sortInfo.field === "orderDate" &&
                     props.sortInfo.order,
                 ellipsis: true,
+                render: (value: string) => {
+                    return <p className="Invoices__cellText">{value}</p>
+                },
             },
             {
-                title: noWrapTitle("Номер заказа"),
+                title: <p className="Invoices__headerTitle">Номер заказа</p>,
                 dataIndex: "orderNumber",
                 align: "left",
                 className: "min-width",
@@ -44,6 +48,9 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                     props.sortInfo.field === "orderNumber" &&
                     props.sortInfo.order,
                 ellipsis: true,
+                render: (value: string) => {
+                    return <p className="Invoices__cellText">{value}</p>
+                },
                 ...getColumnSearchProps(
                     "orderNumber",
                     "по номеру заказа",
@@ -62,7 +69,7 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 ),
             },
             {
-                title: noWrapTitle("Дата ПН"),
+                title: <p className="Invoices__headerTitle">Дата ПН</p>,
                 dataIndex: "date",
                 align: "left",
                 className: "min-width",
@@ -72,9 +79,12 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                     props.sortInfo.field === "date" &&
                     props.sortInfo.order,
                 ellipsis: true,
+                render: (value: string) => {
+                    return <p className="Invoices__cellText">{value}</p>
+                },
             },
             {
-                title: noWrapTitle("Номер ПН"),
+                title: <p className="Invoices__headerTitle">Номер ПН</p>,
                 dataIndex: "number",
                 align: "left",
                 className: "min-width",
@@ -113,15 +123,16 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                             }}
                         >
                             <Space>
-                                {number}
-                                {<InfoCircleOutlined rev={undefined} />}
+                                <p className="Invoices__cellText">{number}</p>
+                                {/* {<InfoCircleOutlined rev={undefined} />} */}
+                                <InfoIcon className="Invoices__infoIcon" />
                             </Space>
                         </Button>
                     )
                 },
             },
             {
-                title: noWrapTitle("Дата ТТН"),
+                title: <p className="Invoices__headerTitle">Дата ТТН</p>,
                 dataIndex: "supplierInvoiceDate",
                 align: "left",
                 className: "min-width",
@@ -131,9 +142,12 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                     props.sortInfo.field === "supplierInvoiceDate" &&
                     props.sortInfo.order,
                 ellipsis: true,
+                render: (value: string) => {
+                    return <p className="Invoices__cellText">{value}</p>
+                },
             },
             {
-                title: noWrapTitle("Номер ТТН"),
+                title: <p className="Invoices__headerTitle">Номер ТТН</p>,
                 dataIndex: "supplierInvoiceNumber",
                 align: "left",
                 className: "min-width",
@@ -143,7 +157,9 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                     props.sortInfo.field === "supplierInvoiceNumber" &&
                     props.sortInfo.order,
                 ellipsis: true,
-
+                render: (value: string) => {
+                    return <p className="Invoices__cellText">{value}</p>
+                },
                 ...getColumnSearchProps(
                     "supplierInvoiceNumber",
                     "по номеру ТТН",
@@ -162,7 +178,7 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 ),
             },
             {
-                title: noWrapTitle("Организация"),
+                title: <p className="Invoices__headerTitle">Организация</p>,
                 dataIndex: "firm",
                 align: "left",
                 className: "min-width",
@@ -177,9 +193,12 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 filterSearch: (input: any, record: any) =>
                     filterSearch(input, record),
                 ellipsis: true,
+                render: (value: string) => {
+                    return <p className="Invoices__cellText">{value}</p>
+                },
             },
             {
-                title: noWrapTitle("Город"),
+                title: <p className="Invoices__headerTitle">Город</p>,
                 dataIndex: "city",
                 align: "left",
                 className: "min-width",
@@ -193,9 +212,12 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 filterSearch: (input: any, record: any) =>
                     filterSearch(input, record),
                 ellipsis: true,
+                render: (value: string) => {
+                    return <p className="Invoices__cellText">{value}</p>
+                },
             },
             {
-                title: noWrapTitle("Формат"),
+                title: <p className="Invoices__headerTitle">Формат</p>,
                 dataIndex: "storeFormat",
                 align: "left",
                 className: "min-width",
@@ -210,9 +232,12 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 filterSearch: (input: any, record: any) =>
                     filterSearch(input, record),
                 ellipsis: true,
+                render: (value: string) => {
+                    return <p className="Invoices__cellText">{value}</p>
+                },
             },
             {
-                title: noWrapTitle("Магазин"),
+                title: <p className="Invoices__headerTitle">Магазин</p>,
                 dataIndex: "store",
                 align: "left",
                 className: "min-width",
@@ -227,6 +252,9 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 filterSearch: (input: any, record: any) =>
                     filterSearch(input, record),
                 ellipsis: true,
+                render: (value: string) => {
+                    return <p className="Invoices__cellText">{value}</p>
+                },
             },
             // {
             //   title: noWrapTitle("Склад"),
@@ -244,11 +272,14 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
             //   ellipsis: true,
             // },
             {
-                title: noWrapTitle("Сумма"),
+                title: <p className="Invoices__headerTitle">Сумма</p>,
                 dataIndex: "sum",
-                align: "right",
+                align: "left",
                 className: "min-width",
                 ellipsis: true,
+                render: (value: number) => {
+                    return <p className="Invoices__cellText">{value}</p>
+                },
                 ...getColumnSearchProps(
                     "sum",
                     "по сумме",
@@ -257,17 +288,21 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 ),
             },
             {
-                title: noWrapTitle("Сумма НДС"),
+                title: <p className="Invoices__headerTitle">Сумма НДС</p>,
                 dataIndex: "vatAmount",
-                align: "right",
+                align: "left",
                 className: "min-width",
                 ellipsis: true,
+                render: (value: number) => {
+                    return <p className="Invoices__cellText">{value}</p>
+                },
             },
             {
-                title: noWrapTitle("Сумма ТТН"),
+                title: <p className="Invoices__headerTitle">Сумма ТТН</p>,
                 dataIndex: "supplierInvoiceSum",
-                align: "right",
+                align: "left",
                 className: "min-width",
+
                 ...getColumnSearchProps(
                     "supplierInvoiceSum",
                     "по сумме ТТН",
@@ -284,15 +319,17 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                             ? "error"
                             : "default"
                     return (
-                        <Tag color={color} key={key}>
-                            {supplierInvoiceSum}
+                        <Tag color={color} key={key} className="Invoices__tag">
+                            <p className="Invoices__cellText">
+                                {supplierInvoiceSum}
+                            </p>
                         </Tag>
                     )
                 },
                 ellipsis: true,
             },
             {
-                title: noWrapTitle("НДС ТТН"),
+                title: <p className="Invoices__headerTitle">НДС ТТН</p>,
                 dataIndex: "supplierInvoiceVatAmount",
                 align: "right",
                 className: "min-width",
@@ -307,15 +344,19 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                             ? "error"
                             : "default"
                     return (
-                        <Tag color={color} key={key}>
-                            {supplierInvoiceVatAmount}
+                        <Tag color={color} key={key} className="Invoices__tag">
+                            <p className="Invoices__cellText">
+                                {supplierInvoiceVatAmount}
+                            </p>
                         </Tag>
                     )
                 },
                 ellipsis: true,
             },
             {
-                title: noWrapTitle("Категория ошибки"),
+                title: (
+                    <p className="Invoices__headerTitle">Категория ошибки</p>
+                ),
                 dataIndex: "errors",
                 align: "left",
                 className: "min-width",
@@ -325,9 +366,12 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 filterSearch: (input: any, record: any) =>
                     filterSearch(input, record),
                 ellipsis: true,
+                render: (value: string) => {
+                    return <p className="Invoices__cellText">{value}</p>
+                },
             },
             {
-                title: noWrapTitle("Статус"),
+                title: <p className="Invoices__headerTitle">Статус</p>,
                 dataIndex: "status",
                 align: "left",
                 className: "min-width",
@@ -342,9 +386,12 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 filterSearch: (input: any, record: any) =>
                     filterSearch(input, record),
                 ellipsis: true,
+                render: (value: string) => {
+                    return <p className="Invoices__cellText">{value}</p>
+                },
             },
             {
-                title: noWrapTitle("Номера ПП"),
+                title: <p className="Invoices__headerTitle">Номера ПП</p>,
                 dataIndex: "paymentOrders",
                 align: "left",
                 className: "min-width",
@@ -361,25 +408,22 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                                 </Space>
                             }
                         >
-                            <div
-                                style={{
-                                    width: 150,
-                                    textOverflow: "ellipsis",
-                                    overflow: "hidden",
-                                }}
-                            >
+                            <p className="Invoices__cellText">
                                 {paymentOrders}
-                            </div>
+                            </p>
                         </Tooltip>
                     )
                 },
             },
             {
-                title: noWrapTitle("Плательщик"),
+                title: <p className="Invoices__headerTitle">Плательщик</p>,
                 dataIndex: "payer",
                 align: "left",
                 className: "min-width",
                 ellipsis: true,
+                render: (value: string) => {
+                    return <p className="Invoices__cellText">{value}</p>
+                },
             },
             {
                 title:
@@ -454,16 +498,17 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
     return (
         <Table
             id="invoice-table"
+            className="Invoices"
             loading={props.loading}
-            //@ts-ignore
+            // @ts-ignore
             columns={columns}
             dataSource={props.invoices}
             bordered
-            size={"small"}
+            size="small"
             onChange={props.handleChange}
             pagination={{
                 current: props.currentPage,
-                position: ["bottomRight"],
+                position: ["bottomLeft"],
                 showSizeChanger: true,
                 hideOnSinglePage: false,
                 size: "small",
@@ -487,11 +532,11 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
             rowClassName={(record, index) =>
                 props.createRegister || props.editRegister
                     ? props.selectedRowKeyForRegisterData.includes(record.key)
-                        ? "ant-table-row-selected"
-                        : ""
+                        ? "Invoices__ant-table-row-selected Invoices__ant-table-row"
+                        : "Invoices__ant-table-row"
                     : props.selectedRowKey === record.key
-                      ? "ant-table-row-selected"
-                      : ""
+                      ? "Invoices__ant-table-row-selected Invoices__ant-table-row"
+                      : "Invoices__ant-table-row"
             }
         />
     )

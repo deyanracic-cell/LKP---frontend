@@ -1,8 +1,8 @@
-#invoice-content {
+/* #invoice-content {
     padding: var(--PADDING_MAIN);
     height: var(--LAYOUT_HEIGHT);
     overflow: auto;
-}
+} */
 
 .col-invoices,
 .col-transfer,

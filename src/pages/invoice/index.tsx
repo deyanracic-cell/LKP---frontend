@@ -3,7 +3,7 @@
 import { InvoicesContainer } from "containers/services/invoice/invoices"
 import { RegisterContainer } from "containers/services/invoice/register"
 import { LAYOUT_HEIGHT, PADDING_MAIN } from "const/constants"
-import { HeaderContainer } from "containers/services/invoice/header"
+import { InvoiceHeaderContainer } from "containers/services/invoice/header"
 import { Col, Row, Spin } from "antd"
 import { RegisterDataContainer } from "containers/services/invoice/registerData"
 import { InvoiceDataContainer } from "containers/services/invoice/invoice"
@@ -23,13 +23,11 @@ export default function InvoicePage() {
         <div
             id="invoice-content"
             style={{
-                padding: PADDING_MAIN,
-                height: LAYOUT_HEIGHT,
                 overflow: "auto",
             }}
         >
             <Spin size="large" spinning={stateLoadingCommon}>
-                <HeaderContainer />
+                <InvoiceHeaderContainer />
 
                 <Row
                     style={{

@@ -2,7 +2,7 @@
 
 import { Form } from "antd"
 import { useCallback, useEffect, useState } from "react"
-import { HeaderComponent } from "components/services/invoice/header"
+import { InvoiceHeaderComponent } from "components/services/invoice/header"
 import { ParamsInvoiceForm } from "components/services/invoice/params"
 import { useSelector } from "react-redux"
 import { IRootState } from "redux/reducers/state"
@@ -15,7 +15,7 @@ import { DateFormat, IPeriod, IPeriodString } from "types"
 import { useAppDispatch } from "redux/store"
 import dayjs from "dayjs"
 
-export const HeaderContainer: React.FC = () => {
+export const InvoiceHeaderContainer: React.FC = () => {
     const dispatch = useAppDispatch()
     const user = useSelector((state: IRootState) => state.user)
     const instruction = useSelector(
@@ -220,7 +220,7 @@ export const HeaderContainer: React.FC = () => {
 
     return (
         <>
-            <HeaderComponent
+            <InvoiceHeaderComponent
                 setParametersVisible={setParametersVisible}
                 refreshTbls={refreshTbls}
                 instruction={instruction}
@@ -242,5 +242,3 @@ export const HeaderContainer: React.FC = () => {
         </>
     )
 }
-
-export default HeaderContainer

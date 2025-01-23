@@ -1,3 +1,4 @@
+@import "/src/const/styles.css";
 .col-invoices .min-width {
     min-width: 120px;
 }
@@ -10,4 +11,73 @@
 .col-invoices .ant-table-pagination.ant-pagination {
     margin: 0 !important;
     padding: 16px 0;
+}
+
+.Invoices__headerTitle {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    margin: 0;
+}
+.Invoices__cellText {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    margin: 0;
+}
+.Invoices__ant-table-row-selected {
+    background-color: var(--COLOR_SELECTED_ITEMS_FIRST);
+    transition: all 0.3s ease;
+}
+
+.Invoices__ant-table-row-selected .Invoices__cellText {
+    color: var(--COLOR_SELECTED_ITEMS_THIRD);
+}
+.Invoices__ant-table-row-selected svg circle {
+    stroke: var(--COLOR_SELECTED_ITEMS_THIRD);
+}
+.Invoices__ant-table-row-selected svg path {
+    fill: var(--COLOR_SELECTED_ITEMS_THIRD);
+}
+.Invoices .Invoices__tag {
+    padding: 5px;
+}
+.Invoices__ant-table-row-selected .Invoices__tag {
+    background-color: var(--COLOR_SELECTED_ITEMS_SECOND);
+    border: 1px solid var(--COLOR_SELECTED_ITEMS_SECOND);
+}
+.Invoices .Invoices__ant-table-row {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.Invoices .Invoices__ant-table-row:hover .ant-table-cell-row-hover {
+    cursor: pointer;
+    background-color: var(--COLOR_HOVER_FIRST);
+}
+.Invoices
+    .Invoices__ant-table-row:hover
+    .ant-table-cell-row-hover
+    .Invoices__cellText {
+    color: var(--COLOR_HOVER_SECOND);
+}
+.Invoices__ant-table-row:hover svg circle {
+    stroke: var(--COLOR_HOVER_SECOND);
+}
+.Invoices__ant-table-row:hover svg path {
+    fill: var(--COLOR_HOVER_SECOND);
+}
+.Invoices__ant-table-row:hover .Invoices__tag {
+    background-color: var(--COLOR_HOVER_THIRD);
+    border: 1px solid var(--COLOR_HOVER_THIRD);
+}
+
+.Invoices__ant-table-row-selected:hover .ant-table-cell-row-hover {
+    background-color: var(--COLOR_HOVER_FIRST) !important;
+    opacity: 0.8;
 }
