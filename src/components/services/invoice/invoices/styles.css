@@ -1,6 +1,7 @@
 @import "/src/const/styles.css";
 .col-invoices .min-width {
     min-width: 120px;
+    width: 120px;
 }
 
 .col-invoices .ant-table-wrapper,
@@ -80,4 +81,29 @@
 .Invoices__ant-table-row-selected:hover .ant-table-cell-row-hover {
     background-color: var(--COLOR_HOVER_FIRST) !important;
     opacity: 0.8;
+}
+.Invoices table .ant-table-thead .ant-table-cell {
+    background-color: #fff;
+}
+.Invoices__selectButton svg {
+    color: var(--COLOR_ITEMS-FIRST);
+    width: 11.457px;
+    height: 11.457px;
+}
+.Invoices table .ant-table-thead .ant-table-cell.Invoices__selectAll {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.Invoices
+    table
+    .ant-table-thead
+    .ant-table-cell.Invoices__selectAll.Invoices__selectAll__fill {
+    background-color: var(--COLOR_ITEMS-FIRST);
+}
+.Invoices__selectAllBtn {
+    background-color: var(--COLOR_BASE_BTN);
+    background: none;
+    border: none;
+    cursor: pointer;
 }

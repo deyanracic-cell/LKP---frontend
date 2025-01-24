@@ -21,7 +21,7 @@ export const ButtonDashed: React.FC<ButtonDashedProps> = ({
     return (
         <button
             onClick={onClick}
-            className={`ButtonDashed ${className ? "className" : ""}`}
+            className={`ButtonDashed ${className ? className : ""}`}
             style={{ maxWidth: width ? width + "px" : "100%" }}
             disabled={disabled}
         >

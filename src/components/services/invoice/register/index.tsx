@@ -1,10 +1,7 @@
-/* eslint-disable */
-
 import React from "react"
 import "./styles.css"
 import { IRegistersProps } from "types/invoice"
-import { Table, Typography } from "antd"
-import { Collapse } from "antd"
+import { Table, Collapse } from "antd"
 import { ReactComponent as RefreshIcon } from "icons/btn-refresh-icon.svg"
 import { filterList, filterSearch, getColumnSearchProps } from "modules/utils"
 import { IRegistersTable } from "api/invoice/types"
@@ -15,7 +12,6 @@ import { ReactComponent as PlusIcon } from "../../../../icons/plus-icon.svg"
 
 const { Panel } = Collapse
 
-const { Text } = Typography
 export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
     function getColumns() {
         const commonColumns = [
@@ -23,6 +19,7 @@ export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
                 title: <p className="Register__headerTitle">№ Реестра</p>,
                 dataIndex: "number",
                 align: "left",
+                // eslint-disable-next-line arrow-body-style, @typescript-eslint/no-explicit-any
                 sorter: (a: any, b: any) => a.number.localeCompare(b.number),
                 ...getColumnSearchProps("number", "Реестра"),
                 render: (value: string) => {
@@ -33,6 +30,7 @@ export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
                 title: <p className="Register__headerTitle">Дата</p>,
                 dataIndex: "date",
                 align: "left",
+                // eslint-disable-next-line arrow-body-style, @typescript-eslint/no-explicit-any
                 sorter: (a: any, b: any) => a.date.localeCompare(b.date),
                 render: (value: string) => {
                     return <p className="Register__cellText">{value}</p>
@@ -42,12 +40,16 @@ export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
                 title: <p className="Register__headerTitle">Статус</p>,
                 dataIndex: "status",
                 align: "left",
+                // eslint-disable-next-line arrow-body-style, @typescript-eslint/no-explicit-any
                 sorter: (a: any, b: any) => a.status.localeCompare(b.status),
                 filters: filterList(props.statusFilter, props.loading),
-                filterSearch: (input: any, record: any) =>
-                    filterSearch(input, record),
-                onFilter: (value: string, record: IRegistersTable) =>
-                    record.status === value,
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                filterSearch: (input: any, record: any) => {
+                    return filterSearch(input, record)
+                },
+                onFilter: (value: string, record: IRegistersTable) => {
+                    return record.status === value
+                },
                 render: (value: string) => {
                     return <p className="Register__cellText">{value}</p>
                 },
@@ -79,7 +81,7 @@ export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
                 // render: (errors: boolean, record: IRegistersTable) => {
                 //     return errors ? <Text type="danger">Да</Text> : ""
                 // },
-                render: (errors: boolean, record: IRegistersTable) => {
+                render: (errors: boolean) => {
                     return errors ? (
                         <p className="Register__cellText Register__cellText_error">
                             Да
@@ -93,8 +95,10 @@ export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
                 title: <p className="Register__headerTitle">В работе с</p>,
                 dataIndex: "dateStart",
                 align: "left",
-                sorter: (a: any, b: any) =>
-                    a.dateStart.localeCompare(b.dateStart),
+                // eslint-disable-next-line arrow-body-style, @typescript-eslint/no-explicit-any
+                sorter: (a: any, b: any) => {
+                    return a.dateStart.localeCompare(b.dateStart)
+                },
                 render: (value: string) => {
                     return <p className="Register__cellText">{value}</p>
                 },
@@ -110,7 +114,8 @@ export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
         <Collapse
             defaultActiveKey={["1"]}
             ghost
-            onChange={props.chgCollapse}
+            // сворачивает не корректно
+            // onChange={props.chgCollapse}
             className="Register"
         >
             <Panel
@@ -159,16 +164,16 @@ export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
                     scroll={{ y: props.scroll }}
                     onRow={(record, rowIndex) => {
                         return {
-                            onClick: (event) => {
+                            onClick: () => {
                                 props.rowOnClick(record, rowIndex as number)
                             }, // click row
                         }
                     }}
-                    rowClassName={(record, index) =>
-                        record.key === props.selectedRowKey
+                    rowClassName={(record) => {
+                        return record.key === props.selectedRowKey
                             ? "ant-table-row-selected"
                             : ""
-                    }
+                    }}
                 />
             </Panel>
         </Collapse>

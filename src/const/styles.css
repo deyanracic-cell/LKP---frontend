@@ -1,5 +1,5 @@
 :root {
-    --MAIN_CONTENT_MAX_WIDTH: 1080px;
+    --MAIN_CONTENT_MAX_WIDTH: 1080px; /* используется только на главной */
 
     --HEAD_HEIGHT: 74px;
     --FOOTER_HEIGHT: 57px;
@@ -60,6 +60,7 @@
     --COLOR_ACTION_BTN_HOVER: #0a0a0a;
 
     --COLOR_BASE_BTN: #72a534;
+    --COLOR_ITEMS-FIRST: #72a534;
     --COLOR-ITEMS-SECOND: #fe8126;
     --COLOR_ITEMS-THIRD: #fff;
 
@@ -69,6 +70,7 @@
 
     --COLOR_TEXT_FIRST: #0a0a0a;
     --COLOR_TEXT_SECOND: #fff;
+    --COLOR_TEXT_THIRD: #fe8126;
 
     --COLOR-ACTIVE_ITEMS: #72a534;
 

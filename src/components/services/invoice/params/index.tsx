@@ -1,45 +1,42 @@
-import { Modal, Button, Tooltip, Form, DatePicker, Checkbox } from "antd"
-import { ReactComponent as ButtonOkIcon } from "icons/button_ok.svg"
+import { Modal, Tooltip, Form, DatePicker, Checkbox } from "antd"
 import "./style.css"
 import { DateFormat, IParamsInvoiceFormProps } from "types"
 import locale from "antd/es/date-picker/locale/ru_RU"
 import dayjs from "dayjs"
+import { BaseButton } from "components/ui/BaseButton/BaseButton"
+import { TitleModal } from "components/ui/titleModal/titleModal"
+import { ReactComponent as CloseIcon } from "../../../../icons/cancel-icon.svg"
 
 export const ParamsInvoiceForm: React.FC<IParamsInvoiceFormProps> = (
     props: IParamsInvoiceFormProps
 ) => {
     return (
         <Modal
-            className="modal"
+            className="modal ParamsInvoiceForm"
             forceRender
-            title={
-                <div>
-                    ФИЛЬТРЫ
-                    <Tooltip title="Применить" key="ok">
-                        <Button
-                            className="button-ok"
-                            icon={<ButtonOkIcon />}
-                            ghost
-                            shape="circle"
-                            onClick={() => {
-                                props.applyParameters()
-                                // props.setParametersVisible(false)
-                            }}
-                        />
-                    </Tooltip>
-                </div>
-            }
+            title={<TitleModal text="Фильтры" />}
             open={props.parametersVisible}
             onCancel={() => {
                 props.setParametersVisible(false)
                 props.setDefaultParameters()
             }}
-            footer={null}
+            closeIcon={<CloseIcon />}
+            footer={
+                <Tooltip title="Применить фильтры" key="ok">
+                    <BaseButton
+                        text="Применить фильтры"
+                        type="button"
+                        onClick={() => {
+                            props.applyParameters()
+                        }}
+                    />
+                </Tooltip>
+            }
         >
             <Form
-                labelCol={{ span: 7 }}
+                labelCol={{ span: 8 }}
                 form={props.form}
-                layout="horizontal"
+                layout="vertical"
                 size="small"
                 hideRequiredMark
                 initialValues={{
@@ -50,9 +47,17 @@ export const ParamsInvoiceForm: React.FC<IParamsInvoiceFormProps> = (
                     error: true,
                 }}
             >
-                <Form.Item name="period" label="Период поступления">
+                <Form.Item
+                    className="ParamsInvoiceForm__formItem"
+                    name="period"
+                    label={
+                        <p className="ParamsInvoiceForm__subtitle">
+                            Период поступления
+                        </p>
+                    }
+                >
                     <DatePicker.RangePicker
-                        className="range-picker"
+                        className="range-picker ParamsInvoiceForm__rangePicker"
                         format={DateFormat.toStringDDDot}
                         locale={locale}
                         // @ts-ignore
@@ -62,9 +67,17 @@ export const ParamsInvoiceForm: React.FC<IParamsInvoiceFormProps> = (
                         onChange={props.datePickerOnChangeHandler}
                     />
                 </Form.Item>
-                <Form.Item name="paymentPeriod" label="Период оплаты">
+                <Form.Item
+                    className="ParamsInvoiceForm__formItem"
+                    name="paymentPeriod"
+                    label={
+                        <p className="ParamsInvoiceForm__subtitle">
+                            Период оплаты
+                        </p>
+                    }
+                >
                     <DatePicker.RangePicker
-                        className="range-picker"
+                        className="range-picker ParamsInvoiceForm__rangePicker"
                         format={DateFormat.toStringDDDot}
                         locale={locale}
                         // @ts-ignore
@@ -75,8 +88,13 @@ export const ParamsInvoiceForm: React.FC<IParamsInvoiceFormProps> = (
                     />
                 </Form.Item>
                 <Form.Item
+                    className="ParamsInvoiceForm__formItem"
                     name="error"
-                    label="С ошибками"
+                    label={
+                        <p className="ParamsInvoiceForm__subtitle">
+                            С ошибками
+                        </p>
+                    }
                     valuePropName="checked"
                 >
                     <Checkbox />

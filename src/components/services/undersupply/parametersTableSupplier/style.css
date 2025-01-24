@@ -33,7 +33,7 @@
     font-size: 12px;
     font-style: normal;
     font-weight: 400;
-    line-height: 80%;
+    line-height: 100%;
     margin: 0;
 }
 .ParametersTableSupplierForm__select .ant-select-selection-item {
@@ -42,14 +42,14 @@
     font-size: 12px;
     font-style: normal;
     font-weight: 400;
-    line-height: 80%;
+    line-height: 100%;
 }
 .ParametersTableSupplierForm__range-picker input::placeholder {
     font-family: var(--BASE_FONT);
     font-size: 12px;
     font-style: normal;
     font-weight: 400;
-    line-height: 80%;
+    line-height: 100%;
 }
 .ParametersTableSupplierForm__range-picker input[value] {
     color: var(--COLOR_TEXT_FIRST);
@@ -57,7 +57,7 @@
     font-size: 12px;
     font-style: normal;
     font-weight: 400;
-    line-height: 80%;
+    line-height: 100%;
 }
 .ParametersTableSupplierForm .ant-modal-footer {
     margin-top: 20px;
