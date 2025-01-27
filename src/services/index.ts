@@ -84,8 +84,8 @@ export const baseQueryWithReauth: BaseQueryFn<
         // чтобы запросы, которые с ошибкой нашей, отваливались в ошибку
         result.data &&
         typeof result.data === "object" &&
-        "resultCode" in (result.data as Record<string, unknown>) &&
-        (result.data as { resultCode: unknown }).resultCode === 1
+        "resultCode" in result.data &&
+        (result.data as { resultCode: number }).resultCode === 1
     ) {
         // @ts-ignore
         result.error = { status: "FETCH_ERROR", data: result.data }
