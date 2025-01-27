@@ -7,6 +7,7 @@ import {
     ICitiesResponse,
     ICommercialRulesResponse,
     IContactsResponse,
+    IDiadocCounteragentsResponse,
     IFileDelRequest,
     IFilePostRequest,
     IFilePostResponse,
@@ -103,6 +104,15 @@ export const formSupplierApi = apiSlice.injectEndpoints({
         }),
         getProvidersEdo: builder.query<IProviderEdoResponse, void>({
             query: () => `/form_supplier/providers_edo`,
+        }),
+        getDiadocCounteragents: builder.query<
+            IDiadocCounteragentsResponse,
+            string
+        >({
+            query: (inn) => ({
+                url: `/form_supplier/diadoc_counteragents`,
+                params: { query: inn },
+            }),
         }),
         getFiles: builder.query<IFilesSystemsResponse, void>({
             query: () => `/form_supplier/files`,

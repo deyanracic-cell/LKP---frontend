@@ -260,3 +260,12 @@ border-color: var(--COLOR-ACTIVE_ITEMS)
 .FormSupplierComponent__step .ant-form-item-label label {
     width: 100%;
 }
+.FormSupplierComponent__step #step1_diadocCounteragents_help div {
+    font-family: var(--BASE_FONT_SECOND);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+    padding: 3px 0;
+    color: #ff4d4f;
+}

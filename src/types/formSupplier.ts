@@ -2,7 +2,11 @@
 
 import type { UploadRequestOption } from "rc-upload/lib/interface"
 import { UploadFile } from "antd/lib"
-import { ICommercialRulesResponse, IFilePostData } from "api/formSupplier/types"
+import {
+    ICommercialRulesResponse,
+    IDiadocCounteragent,
+    IFilePostData,
+} from "api/formSupplier/types"
 
 export interface FromSupplierComponentProps {
     submitStepRegistration(
@@ -21,6 +25,9 @@ export interface FromSupplierComponentProps {
     submitForm(values: any): Promise<boolean | void>
     disabledForm: boolean
     statusName: string
+    diadocCounteragentsResponse: IDiadocCounteragent[]
+    diadocCounteragentsFetch: (inn: string) => void
+    isLoadingDiadocCounteragents: boolean
 }
 
 export interface ISupplierName {

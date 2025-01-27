@@ -179,7 +179,23 @@ export class SaveFormPost implements ISaveFormPostRequest {
         personalAgree: false,
         edo: "",
         format: [],
+        diadocCounteragents: {
+            boxId: "",
+            title: "",
+            fnsParticipantId: "",
+            status: "",
+            error: false, // уточнить про это поле
+            message: "",
+        },
     }
+}
+export interface IDiadocCounteragent {
+    boxId: string
+    title: string
+    fnsParticipantId: string
+    status: string
+    error: boolean
+    message: string | null
 }
 export interface ISaveFormPostFirstStep {
     fullName: string
@@ -237,8 +253,11 @@ export interface ISaveFormPostFirstStep {
     personalAgree: boolean
     edo: string
     format: string[]
-    providerEdo?: string
-    idEdo?: string
+
+    // в новой реализации неактуально
+    // providerEdo?: string
+    // idEdo?: string
+    diadocCounteragents: IDiadocCounteragent
 }
 export interface ISaveFormPostFourthStep {
     fileList?: IFilePostData[]
@@ -322,7 +341,7 @@ export interface IContactOfProviderTable {
     timeRange: string[]
 }
 
-interface IEmployee {
+export interface IEmployee {
     code: string
     post: string
     job: string
@@ -362,6 +381,9 @@ export interface IProviderEdoResponse extends ICommonResponse {
     data: IProviderEdoData[]
 }
 
+export interface IDiadocCounteragentsResponse extends ICommonResponse {
+    data: IDiadocCounteragent[]
+}
 export interface IStandardFormData {
     title: string
     link: string
