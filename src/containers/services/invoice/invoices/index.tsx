@@ -14,7 +14,7 @@ import { emptyDate } from "modules/undersupply"
 import { IInvoicesResponse, IRegisterItemsData } from "api/invoice/types"
 import { invoiceApi } from "api/invoice/api"
 import { Col } from "antd"
-import { TransferContainer } from "../transfer"
+// import { TransferContainer } from "../transfer"
 import { useAppDispatch } from "redux/store"
 import dayjs from "dayjs"
 import { DateFormat } from "types"
@@ -532,7 +532,7 @@ export const InvoicesContainer: React.FC = () => {
     return (
         <>
             <Col
-                flex="1 0 68%"
+                flex="1 0 60%"
                 className={
                     stateCollapseRegister
                         ? "col-invoices collapse"
@@ -567,16 +567,19 @@ export const InvoicesContainer: React.FC = () => {
                     checkAllRow={checkAllRow}
                 />
             </Col>
-            <Col
-                flex="1 0 2%"
-                className={
-                    stateCollapseRegister
-                        ? "col-transfer collapse"
-                        : "col-transfer"
-                }
-            >
-                <TransferContainer checkAllRow={checkAllRow} />
-            </Col>
+            {/* в дизайне не теперь не используется эта часть
+            {stateInvoices.showInvoiceData || stateInvoices.showRegisterData ? (
+                <Col
+                    flex="1 0 2%"
+                    className={
+                        stateCollapseRegister
+                            ? "col-transfer collapse"
+                            : "col-transfer"
+                    }
+                >
+                    <TransferContainer checkAllRow={checkAllRow} />
+                </Col>
+            ) : null} */}
         </>
     )
 }

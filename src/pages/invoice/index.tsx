@@ -2,9 +2,8 @@
 
 import { InvoicesContainer } from "containers/services/invoice/invoices"
 import { RegisterContainer } from "containers/services/invoice/register"
-import { LAYOUT_HEIGHT, PADDING_MAIN } from "const/constants"
-import { HeaderContainer } from "containers/services/invoice/header"
-import { Col, Row, Spin } from "antd"
+import { InvoiceHeaderContainer } from "containers/services/invoice/header"
+import { Spin } from "antd"
 import { RegisterDataContainer } from "containers/services/invoice/registerData"
 import { InvoiceDataContainer } from "containers/services/invoice/invoice"
 import { useSelector } from "react-redux"
@@ -19,17 +18,54 @@ export default function InvoicePage() {
     const stateCollapseRegister = useSelector(
         (state: IRootState) => state.invoices.collapseRegisters
     )
+    const stateInvoices = useSelector((state: IRootState) => state.invoices)
+
     return (
         <div
+            className="InvoicePage"
             id="invoice-content"
             style={{
-                padding: PADDING_MAIN,
-                height: LAYOUT_HEIGHT,
                 overflow: "auto",
             }}
         >
             <Spin size="large" spinning={stateLoadingCommon}>
-                <HeaderContainer />
+                <InvoiceHeaderContainer />
+
+                <div
+                    className="InvoicePage__mainContainer"
+                    // style={{
+                    //     maxHeight: "var(--CONTENT_WITHOUT_HEAD_HEIGHT)",
+                    //     height: "var(--CONTENT_WITHOUT_HEAD_HEIGHT)",
+                    // }}
+                >
+                    <InvoicesContainer />
+                    {stateInvoices.showInvoiceData ||
+                    stateInvoices.showRegisterData ? (
+                        <div
+                            className={
+                                stateCollapseRegister
+                                    ? "col-data collapse InvoicePage__invoice"
+                                    : "col-data InvoicePage__invoice"
+                            }
+                        >
+                            <InvoiceDataContainer />
+                            <RegisterDataContainer />
+                        </div>
+                    ) : null}
+                </div>
+                <div
+                    className={
+                        stateCollapseRegister
+                            ? "col-registers collapse InvoicePage__footer"
+                            : "col-registers InvoicePage__footer"
+                    }
+                >
+                    <RegisterContainer />
+                </div>
+            </Spin>
+            {/* пока оставил для примера
+            <Spin size="large" spinning={stateLoadingCommon}>
+                <InvoiceHeaderContainer />
 
                 <Row
                     style={{
@@ -38,12 +74,6 @@ export default function InvoicePage() {
                     }}
                 >
                     <InvoicesContainer />
-                    {/* <Col flex="1 0 68%" className={stateCollapseRegister ? 'col-invoices collapse' : 'col-invoices'}>
-                    <InvoicesContainer />
-                </Col>
-               <Col flex="1 0 2%" className={stateCollapseRegister ? 'col-transfer collapse' : 'col-transfer'}>
-                    <TransferContainer/>
-                </Col>  */}
                     <Col
                         flex="1 0 30%"
                         className={
@@ -66,7 +96,7 @@ export default function InvoicePage() {
                         <RegisterContainer />
                     </Col>
                 </Row>
-            </Spin>
+            </Spin> */}
             <InvoiceDataModalContainer />
         </div>
     )

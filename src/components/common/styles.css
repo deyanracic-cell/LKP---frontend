@@ -502,3 +502,7 @@
     line-height: normal;
     opacity: 0.4;
 }
+
+.ant-btn.ant-btn-primary.ant-btn-sm {
+    background-color: var(--COLOR_BASE_BTN);
+}

@@ -5,7 +5,7 @@ import "./styles.css"
 interface ButtonActionIconProps {
     className: string
     icon: React.ReactNode
-    onClick?: () => void
+    onClick?: (value: any) => void
 }
 
 export const ButtonActionIcon: React.FC<ButtonActionIconProps> = ({
@@ -15,6 +15,7 @@ export const ButtonActionIcon: React.FC<ButtonActionIconProps> = ({
 }) => {
     return (
         <button
+            type="button"
             className={`ButtonActionIcon ${className ? className : ""}`}
             onClick={onClick}
         >

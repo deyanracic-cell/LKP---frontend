@@ -1,4 +1,5 @@
 // Need to use the React-specific entry point to import createApi
+
 import {
     BaseQueryFn,
     FetchArgs,
@@ -79,18 +80,17 @@ export const baseQueryWithReauth: BaseQueryFn<
             await mutex.waitForUnlock()
             result = await baseQuery(args, api, extraOptions)
         }
+    } else if (
+        result.data &&
+        typeof result.data === "object" &&
+        "resultCode" in result.data &&
+        // eslint-disable-next-line dot-notation
+        result.data["resultCode"] === 1
+    ) {
+        // чтобы запросы, которые с ошибкой нашей, отваливались в ошибку
+        // @ts-ignore
+        result.error = { status: "FETCH_ERROR", data: result.data }
     }
-    // ругается компилятор - временно закоммитил
-    // // @ts-ignore
-    // else if (
-    //     result.data &&
-    //     "resultCode" in result.data &&
-    //     result.data["resultCode"] === 1
-    // ) {
-    //     // чтобы запросы, которые с ошибкой нашей, отваливались в ошибку
-    //     // @ts-ignore
-    //     result.error = { status: "FETCH_ERROR", data: result.data }
-    // }
 
     return result
 }

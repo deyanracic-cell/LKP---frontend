@@ -3,26 +3,28 @@
 import React from "react"
 import "./styles.css"
 import { IInvoicesProps } from "types/invoice"
+import { SearchOutlined } from "@ant-design/icons"
 import { Button, Space, Spin, Table, Tag, Tooltip } from "antd"
 import { IValue } from "types"
-import { filterSearch, getColumnSearchProps, noWrapTitle } from "modules/utils"
-import { InfoCircleOutlined } from "@ant-design/icons"
+import { filterSearch, getColumnSearchProps } from "modules/utils"
 import { ReactComponent as ArrowRightIcon } from "icons/arrow_right.svg"
 import { IInvoicesResponse } from "api/invoice/types"
-import { ReactComponent as CheckAllIcon } from "icons/check-all.svg"
-import { SearchOutlined } from "@ant-design/icons"
+import { ReactComponent as InfoIcon } from "../../../../icons/info-icon.svg"
+import { ReactComponent as SelectAllIcon } from "../../../../icons/select-multiple-icon.svg"
 
 export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
     const filterList = (arrayValues: IValue[] | undefined) => {
         return !props.invoicesFiltersLoading && arrayValues
-            ? arrayValues.map((t: IValue) => ({ text: t.value, value: t.id }))
-            : [{ text: <Spin size="small" spinning={true}></Spin> }]
+            ? arrayValues.map((t: IValue) => {
+                  return { text: t.value, value: t.id }
+              })
+            : [{ text: <Spin size="small" spinning /> }]
     }
 
     function getColumns() {
         const commonColumns = [
             {
-                title: noWrapTitle("Дата заказа"),
+                title: <p className="Invoices__headerTitle">Дата заказа</p>,
                 dataIndex: "orderDate",
                 align: "left",
                 className: "min-width",
@@ -32,9 +34,13 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                     props.sortInfo.field === "orderDate" &&
                     props.sortInfo.order,
                 ellipsis: true,
+                render: (value: string) => {
+                    return <p className="Invoices__cellText">{value}</p>
+                },
             },
             {
-                title: noWrapTitle("Номер заказа"),
+                width: 150,
+                title: <p className="Invoices__headerTitle">Номер заказа</p>,
                 dataIndex: "orderNumber",
                 align: "left",
                 className: "min-width",
@@ -44,25 +50,31 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                     props.sortInfo.field === "orderNumber" &&
                     props.sortInfo.order,
                 ellipsis: true,
+                render: (value: string) => {
+                    return <p className="Invoices__cellText">{value}</p>
+                },
                 ...getColumnSearchProps(
                     "orderNumber",
                     "по номеру заказа",
                     props.confirmSearch
                 ),
-                filterIcon: (filtered: boolean) => (
-                    <SearchOutlined
-                        className={
-                            props.textSearchFilter &&
-                            props.textSearchFilter.orderNumber
-                                ? "search-outlined"
-                                : undefined
-                        }
-                        rev={undefined}
-                    />
-                ),
+                // eslint-disable-next-line react/no-unstable-nested-components
+                filterIcon: () => {
+                    return (
+                        <SearchOutlined
+                            className={
+                                props.textSearchFilter &&
+                                props.textSearchFilter.orderNumber
+                                    ? "search-outlined"
+                                    : undefined
+                            }
+                            rev={undefined}
+                        />
+                    )
+                },
             },
             {
-                title: noWrapTitle("Дата ПН"),
+                title: <p className="Invoices__headerTitle">Дата ПН</p>,
                 dataIndex: "date",
                 align: "left",
                 className: "min-width",
@@ -72,9 +84,13 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                     props.sortInfo.field === "date" &&
                     props.sortInfo.order,
                 ellipsis: true,
+                render: (value: string) => {
+                    return <p className="Invoices__cellText">{value}</p>
+                },
             },
             {
-                title: noWrapTitle("Номер ПН"),
+                width: 140,
+                title: <p className="Invoices__headerTitle">Номер ПН</p>,
                 dataIndex: "number",
                 align: "left",
                 className: "min-width",
@@ -89,17 +105,20 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                     "по номеру ПН",
                     props.confirmSearch
                 ),
-                filterIcon: (filtered: boolean) => (
-                    <SearchOutlined
-                        className={
-                            props.textSearchFilter &&
-                            props.textSearchFilter.number
-                                ? "search-outlined"
-                                : undefined
-                        }
-                        rev={undefined}
-                    />
-                ),
+                // eslint-disable-next-line react/no-unstable-nested-components
+                filterIcon: () => {
+                    return (
+                        <SearchOutlined
+                            className={
+                                props.textSearchFilter &&
+                                props.textSearchFilter.number
+                                    ? "search-outlined"
+                                    : undefined
+                            }
+                            rev={undefined}
+                        />
+                    )
+                },
                 render: (number: string, record: IInvoicesResponse) => {
                     return (
                         <Button
@@ -113,15 +132,16 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                             }}
                         >
                             <Space>
-                                {number}
-                                {<InfoCircleOutlined rev={undefined} />}
+                                <p className="Invoices__cellText">{number}</p>
+                                {/* {<InfoCircleOutlined rev={undefined} />} */}
+                                <InfoIcon className="Invoices__infoIcon" />
                             </Space>
                         </Button>
                     )
                 },
             },
             {
-                title: noWrapTitle("Дата ТТН"),
+                title: <p className="Invoices__headerTitle">Дата ТТН</p>,
                 dataIndex: "supplierInvoiceDate",
                 align: "left",
                 className: "min-width",
@@ -131,9 +151,13 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                     props.sortInfo.field === "supplierInvoiceDate" &&
                     props.sortInfo.order,
                 ellipsis: true,
+                render: (value: string) => {
+                    return <p className="Invoices__cellText">{value}</p>
+                },
             },
             {
-                title: noWrapTitle("Номер ТТН"),
+                width: 140,
+                title: <p className="Invoices__headerTitle">Номер ТТН</p>,
                 dataIndex: "supplierInvoiceNumber",
                 align: "left",
                 className: "min-width",
@@ -143,26 +167,31 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                     props.sortInfo.field === "supplierInvoiceNumber" &&
                     props.sortInfo.order,
                 ellipsis: true,
-
+                render: (value: string) => {
+                    return <p className="Invoices__cellText">{value}</p>
+                },
                 ...getColumnSearchProps(
                     "supplierInvoiceNumber",
                     "по номеру ТТН",
                     props.confirmSearch
                 ),
-                filterIcon: (filtered: boolean) => (
-                    <SearchOutlined
-                        className={
-                            props.textSearchFilter &&
-                            props.textSearchFilter.supplierInvoiceNumber
-                                ? "search-outlined"
-                                : undefined
-                        }
-                        rev={undefined}
-                    />
-                ),
+                // eslint-disable-next-line react/no-unstable-nested-components
+                filterIcon: () => {
+                    return (
+                        <SearchOutlined
+                            className={
+                                props.textSearchFilter &&
+                                props.textSearchFilter.supplierInvoiceNumber
+                                    ? "search-outlined"
+                                    : undefined
+                            }
+                            rev={undefined}
+                        />
+                    )
+                },
             },
             {
-                title: noWrapTitle("Организация"),
+                title: <p className="Invoices__headerTitle">Организация</p>,
                 dataIndex: "firm",
                 align: "left",
                 className: "min-width",
@@ -173,13 +202,19 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                     props.sortInfo.order,
                 filters: filterList(props.invoicesFilters?.firms),
                 filteredValue:
+                    // eslint-disable-next-line dot-notation
                     props.filteredValue && props.filteredValue["firm"],
-                filterSearch: (input: any, record: any) =>
-                    filterSearch(input, record),
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                filterSearch: (input: any, record: any) => {
+                    return filterSearch(input, record)
+                },
                 ellipsis: true,
+                render: (value: string) => {
+                    return <p className="Invoices__cellText">{value}</p>
+                },
             },
             {
-                title: noWrapTitle("Город"),
+                title: <p className="Invoices__headerTitle">Город</p>,
                 dataIndex: "city",
                 align: "left",
                 className: "min-width",
@@ -190,12 +225,17 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                     props.sortInfo.order,
                 filters: filterList(props.invoicesFilters?.cities),
                 filteredValue: props.filteredValue && props.filteredValue.city,
-                filterSearch: (input: any, record: any) =>
-                    filterSearch(input, record),
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                filterSearch: (input: any, record: any) => {
+                    return filterSearch(input, record)
+                },
                 ellipsis: true,
+                render: (value: string) => {
+                    return <p className="Invoices__cellText">{value}</p>
+                },
             },
             {
-                title: noWrapTitle("Формат"),
+                title: <p className="Invoices__headerTitle">Формат</p>,
                 dataIndex: "storeFormat",
                 align: "left",
                 className: "min-width",
@@ -206,13 +246,19 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                     props.sortInfo.order,
                 filters: filterList(props.invoicesFilters?.storeFormats),
                 filteredValue:
+                    // eslint-disable-next-line dot-notation
                     props.filteredValue && props.filteredValue["storeFormat"],
-                filterSearch: (input: any, record: any) =>
-                    filterSearch(input, record),
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                filterSearch: (input: any, record: any) => {
+                    return filterSearch(input, record)
+                },
                 ellipsis: true,
+                render: (value: string) => {
+                    return <p className="Invoices__cellText">{value}</p>
+                },
             },
             {
-                title: noWrapTitle("Магазин"),
+                title: <p className="Invoices__headerTitle">Магазин</p>,
                 dataIndex: "store",
                 align: "left",
                 className: "min-width",
@@ -223,10 +269,16 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                     props.sortInfo.order,
                 filters: filterList(props.invoicesFilters?.stores),
                 filteredValue:
+                    // eslint-disable-next-line dot-notation
                     props.filteredValue && props.filteredValue["store"],
-                filterSearch: (input: any, record: any) =>
-                    filterSearch(input, record),
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                filterSearch: (input: any, record: any) => {
+                    return filterSearch(input, record)
+                },
                 ellipsis: true,
+                render: (value: string) => {
+                    return <p className="Invoices__cellText">{value}</p>
+                },
             },
             // {
             //   title: noWrapTitle("Склад"),
@@ -244,11 +296,14 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
             //   ellipsis: true,
             // },
             {
-                title: noWrapTitle("Сумма"),
+                title: <p className="Invoices__headerTitle">Сумма</p>,
                 dataIndex: "sum",
-                align: "right",
+                align: "left",
                 className: "min-width",
                 ellipsis: true,
+                render: (value: number) => {
+                    return <p className="Invoices__cellText">{value}</p>
+                },
                 ...getColumnSearchProps(
                     "sum",
                     "по сумме",
@@ -257,17 +312,22 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                 ),
             },
             {
-                title: noWrapTitle("Сумма НДС"),
+                title: <p className="Invoices__headerTitle">Сумма НДС</p>,
                 dataIndex: "vatAmount",
-                align: "right",
+                align: "left",
                 className: "min-width",
                 ellipsis: true,
+                render: (value: number) => {
+                    return <p className="Invoices__cellText">{value}</p>
+                },
             },
             {
-                title: noWrapTitle("Сумма ТТН"),
+                width: 140,
+                title: <p className="Invoices__headerTitle">Сумма ТТН</p>,
                 dataIndex: "supplierInvoiceSum",
-                align: "right",
+                align: "left",
                 className: "min-width",
+
                 ...getColumnSearchProps(
                     "supplierInvoiceSum",
                     "по сумме ТТН",
@@ -278,56 +338,69 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                     supplierInvoiceSum: number,
                     record: IInvoicesResponse
                 ) => {
-                    let key = "sum_ttn_" + record.id
-                    let color =
+                    const key = `sum_ttn_${record.id}`
+                    const color =
                         supplierInvoiceSum && supplierInvoiceSum !== record.sum
                             ? "error"
                             : "default"
                     return (
-                        <Tag color={color} key={key}>
-                            {supplierInvoiceSum}
+                        <Tag color={color} key={key} className="Invoices__tag">
+                            <p className="Invoices__cellText">
+                                {supplierInvoiceSum}
+                            </p>
                         </Tag>
                     )
                 },
                 ellipsis: true,
             },
             {
-                title: noWrapTitle("НДС ТТН"),
+                title: <p className="Invoices__headerTitle">НДС ТТН</p>,
                 dataIndex: "supplierInvoiceVatAmount",
-                align: "right",
+                align: "left",
                 className: "min-width",
                 render: (
                     supplierInvoiceVatAmount: number,
                     record: IInvoicesResponse
                 ) => {
-                    let key = "ndc_ttn_" + record.id
-                    let color =
+                    const key = `ndc_ttn_${record.id}`
+                    const color =
                         supplierInvoiceVatAmount &&
                         supplierInvoiceVatAmount !== record.vatAmount
                             ? "error"
                             : "default"
                     return (
-                        <Tag color={color} key={key}>
-                            {supplierInvoiceVatAmount}
+                        <Tag color={color} key={key} className="Invoices__tag">
+                            <p className="Invoices__cellText">
+                                {supplierInvoiceVatAmount}
+                            </p>
                         </Tag>
                     )
                 },
                 ellipsis: true,
             },
             {
-                title: noWrapTitle("Категория ошибки"),
+                width: 180,
+                title: (
+                    <p className="Invoices__headerTitle">Категория ошибки</p>
+                ),
                 dataIndex: "errors",
                 align: "left",
                 className: "min-width",
                 filters: filterList(props.invoicesFilters?.errors),
                 filteredValue:
+                    // eslint-disable-next-line dot-notation
                     props.filteredValue && props.filteredValue["errors"],
-                filterSearch: (input: any, record: any) =>
-                    filterSearch(input, record),
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                filterSearch: (input: any, record: any) => {
+                    return filterSearch(input, record)
+                },
                 ellipsis: true,
+                render: (value: string) => {
+                    return <p className="Invoices__cellText">{value}</p>
+                },
             },
             {
-                title: noWrapTitle("Статус"),
+                title: <p className="Invoices__headerTitle">Статус</p>,
                 dataIndex: "status",
                 align: "left",
                 className: "min-width",
@@ -338,20 +411,26 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                     props.sortInfo.order,
                 filters: filterList(props.invoicesFilters?.statuses),
                 filteredValue:
+                    // eslint-disable-next-line dot-notation
                     props.filteredValue && props.filteredValue["status"],
-                filterSearch: (input: any, record: any) =>
-                    filterSearch(input, record),
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                filterSearch: (input: any, record: any) => {
+                    return filterSearch(input, record)
+                },
                 ellipsis: true,
+                render: (value: string) => {
+                    return <p className="Invoices__cellText">{value}</p>
+                },
             },
             {
-                title: noWrapTitle("Номера ПП"),
+                title: <p className="Invoices__headerTitle">Номера ПП</p>,
                 dataIndex: "paymentOrders",
                 align: "left",
                 className: "min-width",
                 ellipsis: {
                     showTitle: true,
                 },
-                render: (paymentOrders: string, record: IInvoicesResponse) => {
+                render: (paymentOrders: string) => {
                     return (
                         <Tooltip
                             placement="topLeft"
@@ -361,50 +440,65 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                                 </Space>
                             }
                         >
-                            <div
-                                style={{
-                                    width: 150,
-                                    textOverflow: "ellipsis",
-                                    overflow: "hidden",
-                                }}
-                            >
+                            <p className="Invoices__cellText">
                                 {paymentOrders}
-                            </div>
+                            </p>
                         </Tooltip>
                     )
                 },
             },
             {
-                title: noWrapTitle("Плательщик"),
+                title: <p className="Invoices__headerTitle">Плательщик</p>,
                 dataIndex: "payer",
                 align: "left",
                 className: "min-width",
                 ellipsis: true,
+                render: (value: string) => {
+                    return <p className="Invoices__cellText">{value}</p>
+                },
             },
             {
                 title:
                     (props.createRegister || props.editRegister) &&
                     props.invoices.length ? (
-                        <Button
-                            title="Выбрать все на странице"
-                            type="primary"
-                            size="small"
-                            style={{ padding: 0 }}
-                            icon={
-                                <CheckAllIcon
-                                    style={{
-                                        verticalAlign: "inherit",
-                                        fill: "white",
-                                    }}
-                                />
-                            }
-                            onClick={props.checkAllRow}
-                        />
+                        // <Button
+                        //     title="Выбрать все на странице"
+                        //     type="primary"
+                        //     size="small"
+                        //     style={{ padding: 0 }}
+                        //     icon={
+                        //         <SelectAllIcon
+                        //         // style={{
+                        //         //     verticalAlign: "inherit",
+                        //         //     fill: "white",
+                        //         // }}
+                        //         />
+                        //     }
+                        //     onClick={props.checkAllRow}
+                        // />
+                        <Tooltip title="Выбрать все на странице">
+                            <button
+                                type="button"
+                                className="Invoices__selectAllBtn"
+                                title="Выбрать все на странице"
+                                onClick={props.checkAllRow}
+                            >
+                                <SelectAllIcon />
+                            </button>
+                        </Tooltip>
                     ) : (
                         ""
                     ),
                 dataIndex: "key",
                 align: "left",
+                className: `Invoices__selectAll ${
+                    // eslint-disable-next-line no-nested-ternary
+                    props.createRegister || props.editRegister
+                        ? props.invoices.length
+                            ? "Invoices__selectAll__fill"
+                            : ""
+                        : ""
+                }`,
                 fixed:
                     props.createRegister || props.editRegister
                         ? "right"
@@ -413,6 +507,7 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                     return (
                         (props.createRegister || props.editRegister) && (
                             <Button
+                                className="Invoices__selectButton"
                                 type="link"
                                 size="small"
                                 style={{ padding: 0 }}
@@ -422,13 +517,7 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                                     props.rowOnDoubleClick(record)
                                 }}
                             >
-                                <ArrowRightIcon
-                                    style={{
-                                        color: "var(--COLOR_PRIMARY_BUTTON)",
-                                        height: "12px",
-                                        strokeWidth: 200,
-                                    }}
-                                />
+                                <ArrowRightIcon />
                             </Button>
                         )
                     )
@@ -448,22 +537,25 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
             50,
             props.totalPages,
         ])
-        return Array.from(uniqueNames).sort((a: number, b: number) => a - b)
+        return Array.from(uniqueNames).sort((a: number, b: number) => {
+            return a - b
+        })
     }
 
     return (
         <Table
             id="invoice-table"
+            className="Invoices"
             loading={props.loading}
-            //@ts-ignore
+            // @ts-ignore
             columns={columns}
             dataSource={props.invoices}
             bordered
-            size={"small"}
+            size="small"
             onChange={props.handleChange}
             pagination={{
                 current: props.currentPage,
-                position: ["bottomRight"],
+                position: ["bottomLeft"],
                 showSizeChanger: true,
                 hideOnSinglePage: false,
                 size: "small",
@@ -478,21 +570,22 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
             scroll={{ x: "max-content", y: props.scroll }}
             onRow={(record, rowIndex) => {
                 return {
-                    onClick: (event) => {
+                    onClick: () => {
                         props.rowOnClick(record, rowIndex as number)
                     }, // click row
                     //   onDoubleClick: event => {props.rowOnDoubleClick(record, rowIndex as number)}, // click row
                 }
             }}
-            rowClassName={(record, index) =>
-                props.createRegister || props.editRegister
+            rowClassName={(record) => {
+                // eslint-disable-next-line no-nested-ternary
+                return props.createRegister || props.editRegister
                     ? props.selectedRowKeyForRegisterData.includes(record.key)
-                        ? "ant-table-row-selected"
-                        : ""
+                        ? "Invoices__ant-table-row-selected Invoices__ant-table-row"
+                        : "Invoices__ant-table-row"
                     : props.selectedRowKey === record.key
-                      ? "ant-table-row-selected"
-                      : ""
-            }
+                      ? "Invoices__ant-table-row-selected Invoices__ant-table-row"
+                      : "Invoices__ant-table-row"
+            }}
         />
     )
 }

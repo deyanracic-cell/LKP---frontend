@@ -1,15 +1,15 @@
-#invoice-content {
+/* #invoice-content {
     padding: var(--PADDING_MAIN);
     height: var(--LAYOUT_HEIGHT);
     overflow: auto;
-}
+} */
 
-.col-invoices,
+/* .col-invoices,
 .col-transfer,
 .col-data {
     max-height: 70%;
     height: 70%;
-}
+} */
 .col-invoices.collapse,
 .col-transfer.collapse,
 .col-data.collapse {
@@ -20,11 +20,11 @@
 .col-invoices {
     overflow-y: auto;
 }
-.col-transfer {
+/* .col-transfer {
     padding-left: 6px;
-}
+} */
 .col-data {
-    padding-left: 6px;
+    /* padding-left: 6px; */
     overflow-y: auto;
 }
 
@@ -36,4 +36,17 @@
 .col-registers.collapse {
     max-height: var(--COLLAPSE_HEAD_HEIGHT) !important;
     height: var(--COLLAPSE_HEAD_HEIGHT) !important;
+}
+.InvoicePage__mainContainer {
+    display: flex;
+    gap: 15px;
+    /* max-height: 578px;
+    height: 100%; */
+    /* height: 578px; */
+}
+.InvoicePage__footer {
+    width: 100%;
+}
+.InvoicePage__invoice {
+    width: 337px;
 }
