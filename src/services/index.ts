@@ -81,16 +81,23 @@ export const baseQueryWithReauth: BaseQueryFn<
             result = await baseQuery(args, api, extraOptions)
         }
     } else if (
+        // чтобы запросы, которые с ошибкой нашей, отваливались в ошибку
         result.data &&
         typeof result.data === "object" &&
         "resultCode" in result.data &&
-        // eslint-disable-next-line dot-notation
-        result.data["resultCode"] === 1
+        (result.data as { resultCode: number }).resultCode === 1
     ) {
-        // чтобы запросы, которые с ошибкой нашей, отваливались в ошибку
         // @ts-ignore
         result.error = { status: "FETCH_ERROR", data: result.data }
     }
-
+    // else if (
+    // чтобы запросы, которые с ошибкой нашей, отваливались в ошибку
+    //     result.data &&
+    //     "resultCode" in result.data &&
+    //     result.data["resultCode"] === 1
+    // ) {
+    //     // @ts-ignore
+    //     result.error = { status: "FETCH_ERROR", data: result.data }
+    // }
     return result
 }
