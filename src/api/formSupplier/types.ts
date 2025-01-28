@@ -332,12 +332,13 @@ interface IWaresGroupForm {
     segments: string[]
 }
 
-interface ISchemeTable {
+export interface ISchemeTable {
     where: string
     way: string
     min: string
     percent: string
     days: string
+    cond: string
 }
 
 export interface IContactOfProviderTable {

@@ -27,7 +27,11 @@ import { formSupplierApi } from "api/formSupplier/api"
 import { getWaresGroupUniqueData } from "api/common/util"
 import { Button } from "antd/lib"
 import { ValidateStatus } from "antd/lib/form/FormItem"
-import { IValueLabelTypical } from "api/formSupplier/types"
+import {
+    ISaveFormPostSecondStep,
+    ISchemeTable,
+    IValueLabelTypical,
+} from "api/formSupplier/types"
 import { debounce } from "lodash"
 import { useSelector } from "react-redux"
 import { IRootState } from "redux/reducers/state"
@@ -56,7 +60,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
         isFetching: loadingCitiesTransportScheme,
     } = formSupplierApi.endpoints.getCitiesTransportScheme.useQuery()
 
-    console.log("citiesTransportSchemeResponse", citiesTransportSchemeResponse)
     const {
         data: OrganizationTypesResponse,
         isFetching: loadingOrganizationTypes,
@@ -518,6 +521,43 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
             ],
         })
     }
+
+    const handleChangeCitiesTransportSchemes = useCallback(
+        (allValues: Partial<ISaveFormPostSecondStep>) => {
+            // получаю выбранные города, иначе пустой массив
+            const updateSchemeTable = allValues.schemeTable || []
+
+            const citiesTransportSchemesId = citiesTransportSchemeResponse?.data
+                .filter((c) => {
+                    return c.isRc
+                })
+                .map((c) => {
+                    return c.id
+                })
+            const schemesRc = updateSchemeTable.filter((scheme) =>
+                citiesTransportSchemesId?.includes(scheme.where)
+            )
+            // если количество ТЦ === количеству всех схем - это значит, что есть выбранные ТЦ, но нет выбранного города
+            // по требованию если выбран хотя бы один ТЦ, то обязательно должен быть выбран минимум один город - поэтому требуем заполнение еще и города
+            if (
+                schemesRc.length > 0 &&
+                schemesRc.length === updateSchemeTable.length
+            ) {
+                updateSchemeTable.push({
+                    cond: "",
+                    days: "",
+                    min: "",
+                    percent: "",
+                    way: "",
+                    where: "",
+                })
+            }
+            props.formMapRef.current[1].current.setFieldsValue({
+                schemeTable: updateSchemeTable,
+            })
+        },
+        [props.formMapRef, citiesTransportSchemeResponse]
+    )
 
     const handleWaresGroupChange = (index: number) => {
         const waresGroups =
@@ -2984,38 +3024,12 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                             }
                             return await props.submitStepRegistration(1, false)
                         }}
-                        // onValuesChange={(changeValues: any, allValues: any) => {
-                        //     console.log(changeValues, "changeValues")
-                        //     console.log(allValues, "allValues")
-                        //     const updateSchemeTable =
-                        //         allValues.schemeTable || []
-                        //     const schemesRC = updateSchemeTable.filter(
-                        //         (scheme: any) =>
-                        //             ["0016", "0054", "0001"].includes(
-                        //                 scheme.where
-                        //             )
-                        //     )
-                        //     console.log("isSchemeRC", schemesRC)
-                        //     console.log("updateSchemeTable", updateSchemeTable)
-                        //     // если количество ТЦ === количеству всех схем - это значит, что есть выбранные ТЦ, но нет выбранного города
-                        //     // по требованию если выбран хотя бы один ТЦ, то обязательно должен быть выбран минимум один город - поэтому требуем заполнение еще и города
-                        //     if (
-                        //         schemesRC.length > 0 &&
-                        //         schemesRC.length === updateSchemeTable.length
-                        //     ) {
-                        //         updateSchemeTable.push({
-                        //             cond: "",
-                        //             days: "",
-                        //             min: "",
-                        //             percent: "",
-                        //             way: "",
-                        //             where: "",
-                        //         })
-                        //     }
-                        //     props.formMapRef.current[1].current.setFieldsValue({
-                        //         schemeTable: updateSchemeTable,
-                        //     })
-                        // }}
+                        onValuesChange={(
+                            _,
+                            allValues: Partial<ISaveFormPostSecondStep>
+                        ) => {
+                            handleChangeCitiesTransportSchemes(allValues)
+                        }}
                     >
                         <p className="FormSupplierComponent__subtitle FormSupplierComponent__subtitle_italic FormSupplierComponent__subtitle_fs-16">
                             Если ниже будут выбраны типовые условия
@@ -3134,7 +3148,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                           (c) => ({
                                                               value: c.id,
                                                               label: c.value,
-                                                              key: `${c.id}-where`,
+                                                              key: `${c.id}`,
                                                           })
                                                       )
                                                     : []
@@ -3450,16 +3464,14 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                             },
                                         ]}
                                         options={
-                                            citiesResponse?.data
-                                                ? citiesResponse?.data
-                                                      ?.filter(
-                                                          (c) => c.presence
-                                                      )
-                                                      .map((c, index) => ({
+                                            citiesTransportSchemeResponse?.data
+                                                ? citiesTransportSchemeResponse?.data?.map(
+                                                      (c) => ({
                                                           value: c.id,
                                                           label: c.value,
-                                                          key: `${c.id}-${index}-city`,
-                                                      }))
+                                                          key: `${c.id}`,
+                                                      })
+                                                  )
                                                 : []
                                         }
                                     />
