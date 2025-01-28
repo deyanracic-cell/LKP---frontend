@@ -5,6 +5,7 @@ import { ISupplierDataByName } from "types"
 import { getSupplierByNameAutocompleteData } from "./util"
 import {
     ICitiesResponse,
+    ICitiesTransportSchemeResponse,
     ICommercialRulesResponse,
     IContactsResponse,
     IDiadocCounteragentsResponse,
@@ -161,5 +162,13 @@ export const formSupplierApi = apiSlice.injectEndpoints({
                 },
             }
         ),
+        getCitiesTransportScheme: builder.query<
+            ICitiesTransportSchemeResponse,
+            void
+        >({
+            query: () => {
+                return `/form_supplier/transportcities`
+            },
+        }),
     }),
 })

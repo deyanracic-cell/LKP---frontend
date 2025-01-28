@@ -26,6 +26,15 @@ export interface IFormSupplierResponse extends ICommonResponse {
     data: ISaveFormPostRequest
 }
 
+export interface ICitiesTransportSchemeData {
+    id: string
+    value: string
+    isRc: boolean
+}
+export interface ICitiesTransportSchemeResponse extends ICommonResponse {
+    data: ICitiesTransportSchemeData[]
+}
+
 export interface ISupplierInfoResponse extends ICommonResponse {
     data: {
         name: string
@@ -323,12 +332,13 @@ interface IWaresGroupForm {
     segments: string[]
 }
 
-interface ISchemeTable {
+export interface ISchemeTable {
     where: string
     way: string
     min: string
     percent: string
     days: string
+    cond: string
 }
 
 export interface IContactOfProviderTable {
