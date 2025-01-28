@@ -52,6 +52,12 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
         registrationApi.endpoints.getWaresGroups.useQuery()
 
     const {
+        data: citiesTransportSchemeResponse,
+        isFetching: loadingCitiesTransportScheme,
+    } = formSupplierApi.endpoints.getCitiesTransportScheme.useQuery()
+
+    console.log("citiesTransportSchemeResponse", citiesTransportSchemeResponse)
+    const {
         data: OrganizationTypesResponse,
         isFetching: loadingOrganizationTypes,
     } = formSupplierApi.endpoints.getOrganizationTypes.useQuery()
@@ -601,7 +607,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     loadingCommercialRules ||
                     loadingFormats ||
                     loadingStandardForms ||
-                    props.isLoadingDiadocCounteragents
+                    props.isLoadingDiadocCounteragents ||
+                    loadingCitiesTransportScheme
                 }
             >
                 <StepsForm
@@ -3122,18 +3129,29 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                 },
                                             ]}
                                             options={
-                                                citiesResponse?.data
-                                                    ? citiesResponse?.data
-                                                          ?.filter(
-                                                              (c) => c.presence
-                                                          )
-                                                          .map((c, index) => ({
+                                                citiesTransportSchemeResponse?.data
+                                                    ? citiesTransportSchemeResponse?.data?.map(
+                                                          (c) => ({
                                                               value: c.id,
                                                               label: c.value,
-                                                              key: `${c.id}-${index}-where`,
-                                                          }))
+                                                              key: `${c.id}-where`,
+                                                          })
+                                                      )
                                                     : []
                                             }
+                                            // options={
+                                            //     citiesResponse?.data
+                                            //         ? citiesResponse?.data
+                                            //               ?.filter(
+                                            //                   (c) => c.presence
+                                            //               )
+                                            //               .map((c, index) => ({
+                                            //                   value: c.id,
+                                            //                   label: c.value,
+                                            //                   key: `${c.id}-${index}-where`,
+                                            //               }))
+                                            //         : []
+                                            // }
                                             placeholder={`${
                                                 requiredUser
                                                     ? "обязательно для заполнения"

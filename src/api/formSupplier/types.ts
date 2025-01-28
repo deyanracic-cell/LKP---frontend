@@ -26,6 +26,15 @@ export interface IFormSupplierResponse extends ICommonResponse {
     data: ISaveFormPostRequest
 }
 
+export interface ICitiesTransportSchemeData {
+    id: string
+    value: string
+    isRc: boolean
+}
+export interface ICitiesTransportSchemeResponse extends ICommonResponse {
+    data: ICitiesTransportSchemeData[]
+}
+
 export interface ISupplierInfoResponse extends ICommonResponse {
     data: {
         name: string
