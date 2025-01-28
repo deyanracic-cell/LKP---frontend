@@ -142,20 +142,27 @@ export const FormSupplierContainer: React.FC = () => {
         const defermentOfPayment = waresGroupsResponse?.data.find((e) => {
             return e.groupId === waresGroupPriority.segmentType
         })
-        const firstStep = {
-            ...formData.firstStep,
-            edi: formData.firstStep.edi ? 1 : 0,
-            edo: formData.firstStep.edo ? 1 : 0,
-            alcoIs: formData.firstStep.alcoIs ? 1 : 0,
-            barcodePossibility: formData.firstStep.barcodePossibility ? 1 : 0,
-            nds: formData.firstStep.nds ? 1 : 0,
-            personalAgree: formData.firstStep.personalAgree ? 1 : 0,
-            stm: formData.firstStep.stm ? 1 : 0,
-            diadocCounteragents: formData.firstStep.diadocCounteragents?.boxId
-                ? formData.firstStep.diadocCounteragents?.boxId
-                : null,
+        let firstStep = {}
+        if (formData && formData?.firstStep) {
+            firstStep = {
+                ...formData.firstStep,
+                edi: formData.firstStep.edi ? 1 : 0,
+                edo: formData.firstStep.edo ? 1 : 0,
+                alcoIs: formData.firstStep.alcoIs ? 1 : 0,
+                barcodePossibility: formData.firstStep.barcodePossibility
+                    ? 1
+                    : 0,
+                nds: formData.firstStep.nds ? 1 : 0,
+                personalAgree: formData.firstStep.personalAgree ? 1 : 0,
+                stm: formData.firstStep.stm ? 1 : 0,
+                diadocCounteragents: formData.firstStep.diadocCounteragents
+                    ?.boxId
+                    ? formData.firstStep.diadocCounteragents?.boxId
+                    : null,
+            }
         }
-        if (formData.secondStep && !formData.thirdStep) {
+
+        if (formData && formData?.secondStep && !formData?.thirdStep) {
             return {
                 ...formData,
                 firstStep,
@@ -172,7 +179,7 @@ export const FormSupplierContainer: React.FC = () => {
                         : 0,
                 },
             }
-        } else if (formData.secondStep && formData.thirdStep) {
+        } else if (formData && formData?.secondStep && formData?.thirdStep) {
             return {
                 ...formData,
                 firstStep,
@@ -206,8 +213,8 @@ export const FormSupplierContainer: React.FC = () => {
             setStatusName(formActiveResponse?.data?.statusName)
 
             const formData = formActiveResponse?.data.formData
-            if (formData.firstStep?.inn && !diadocCounteragentsResponse) {
-                diadocCounteragentsFetch(formData.firstStep?.inn)
+            if (formData?.firstStep?.inn && !diadocCounteragentsResponse) {
+                diadocCounteragentsFetch(formData?.firstStep?.inn)
             }
 
             if (corportalData) {
