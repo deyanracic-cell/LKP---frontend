@@ -11,6 +11,7 @@ import { DateFormat } from "types"
 import { UploadFile } from "antd/lib"
 import {
     IContactOfProviderTable,
+    IEmployee,
     IFilePostData,
     ISaveFormPostFirstStep,
     ISaveFormPostFourthStep,
@@ -38,6 +39,13 @@ export const FormSupplierContainer: React.FC = () => {
     const [formId, setFormId] = useState("")
     const [fileUploadList, setFileUploadList] = useState([] as IFilePostData[])
     const [statusName, setStatusName] = useState<string>("")
+    const [
+        diadocCounteragentsFetch,
+        {
+            data: diadocCounteragentsResponse,
+            isFetching: isLoadingDiadocCounteragents,
+        },
+    ] = formSupplierApi.endpoints.getDiadocCounteragents.useLazyQuery()
     const { data: waresGroupsResponse } =
         registrationApi.endpoints.getWaresGroups.useQuery()
 
@@ -124,46 +132,38 @@ export const FormSupplierContainer: React.FC = () => {
         )
     }, [])
 
+    // нормализация полей, если анкета была ранее отправлена/сохранена
     const normizeFormValues = (formData: any) => {
         const waresGroupPriority = formData?.firstStep?.waresGroups.find(
-            (e: any) => e.priority === true
+            (e: any) => {
+                return e.priority === true
+            }
         )
-        const defermentOfPayment = waresGroupsResponse?.data.find(
-            (e) => e.groupId === waresGroupPriority.segmentType
-        )
+        const defermentOfPayment = waresGroupsResponse?.data.find((e) => {
+            return e.groupId === waresGroupPriority.segmentType
+        })
+        const firstStep = {
+            ...formData.firstStep,
+            edi: formData.firstStep.edi ? 1 : 0,
+            edo: formData.firstStep.edo ? 1 : 0,
+            alcoIs: formData.firstStep.alcoIs ? 1 : 0,
+            barcodePossibility: formData.firstStep.barcodePossibility ? 1 : 0,
+            nds: formData.firstStep.nds ? 1 : 0,
+            personalAgree: formData.firstStep.personalAgree ? 1 : 0,
+            stm: formData.firstStep.stm ? 1 : 0,
+            diadocCounteragents: formData.firstStep.diadocCounteragents?.boxId
+                ? formData.firstStep.diadocCounteragents?.boxId
+                : null,
+        }
         if (formData.secondStep && !formData.thirdStep) {
             return {
                 ...formData,
-                firstStep: {
-                    ...formData.firstStep,
-                    edi: formData.firstStep.edi ? 1 : 0,
-                    edo: formData.firstStep.edo ? 1 : 0,
-                    alcoIs: formData.firstStep.alcoIs ? 1 : 0,
-                    barcodePossibility: formData.firstStep.barcodePossibility
-                        ? 1
-                        : 0,
-                    nds: formData.firstStep.nds ? 1 : 0,
-                    personalAgree: formData.firstStep.personalAgree ? 1 : 0,
-                    stm: formData.firstStep.stm ? 1 : 0,
-                },
+                firstStep,
                 secondStep: {
                     ...formData.secondStep,
                     signingStandardForm: formData.secondStep.signingStandardForm
                         ? 1
                         : 0,
-                    // contactOfProviderTable:
-                    //     formData.secondStep.contactOfProviderTable?.map(
-                    //         (contactOfProvider: IContactOfProviderTable) => {
-                    //             return {
-                    //                 ...contactOfProvider,
-                    //                 timeRange:
-                    //                     contactOfProvider?.timeRange?.map(
-                    //                         (time: string) =>
-                    //                             dayjs(time).format('HH:mm')
-                    //                     ),
-                    //             }
-                    //         }
-                    //     ),
                 },
                 thirdStep: {
                     ...formData.thirdStep,
@@ -175,63 +175,28 @@ export const FormSupplierContainer: React.FC = () => {
         } else if (formData.secondStep && formData.thirdStep) {
             return {
                 ...formData,
-                firstStep: {
-                    ...formData.firstStep,
-                    edi: formData.firstStep.edi ? 1 : 0,
-                    edo: formData.firstStep.edo ? 1 : 0,
-                    alcoIs: formData.firstStep.alcoIs ? 1 : 0,
-                    barcodePossibility: formData.firstStep.barcodePossibility
-                        ? 1
-                        : 0,
-                    nds: formData.firstStep.nds ? 1 : 0,
-                    personalAgree: formData.firstStep.personalAgree ? 1 : 0,
-                    stm: formData.firstStep.stm ? 1 : 0,
-                },
+                firstStep,
                 secondStep: {
                     ...formData.secondStep,
                     signingStandardForm: formData.secondStep.signingStandardForm
                         ? 1
                         : 0,
-                    // contactOfProviderTable:
-                    //     formData.secondStep.contactOfProviderTable?.map(
-                    //         (contactOfProvider: IContactOfProviderTable) => {
-                    //             return {
-                    //                 ...contactOfProvider,
-                    //                 timeRange:
-                    //                     contactOfProvider?.timeRange?.map(
-                    //                         (time: string) =>
-                    //                             dayjs(time).format('HH:mm')
-                    //                     ),
-                    //             }
-                    //         }
-                    //     ),
-                },
-            }
-        } else {
-            return {
-                ...formData,
-                firstStep: {
-                    ...formData.firstStep,
-                    edi: formData.firstStep.edi ? 1 : 0,
-                    edo: formData.firstStep.edo ? 1 : 0,
-                    alcoIs: formData.firstStep.alcoIs ? 1 : 0,
-                    barcodePossibility: formData.firstStep.barcodePossibility
-                        ? 1
-                        : 0,
-                    nds: formData.firstStep.nds ? 1 : 0,
-                    personalAgree: formData.firstStep.personalAgree ? 1 : 0,
-                    stm: formData.firstStep.stm ? 1 : 0,
-                },
-                thirdStep: {
-                    ...formData.thirdStep,
-                    defermentOfPayment: defermentOfPayment
-                        ? defermentOfPayment.paymentDeferment
-                        : 0,
                 },
             }
         }
+        return {
+            ...formData,
+            firstStep,
+            thirdStep: {
+                ...formData.thirdStep,
+                defermentOfPayment: defermentOfPayment
+                    ? defermentOfPayment.paymentDeferment
+                    : 0,
+            },
+        }
     }
 
+    // const setFormValues
     useEffect(() => {
         setFormId("")
         setFileUploadList([])
@@ -239,7 +204,12 @@ export const FormSupplierContainer: React.FC = () => {
         if (formActiveResponse?.data) {
             const corportalData = formActiveResponse?.data.corportalData
             setStatusName(formActiveResponse?.data?.statusName)
+
             const formData = formActiveResponse?.data.formData
+            if (formData.firstStep?.inn && !diadocCounteragentsResponse) {
+                diadocCounteragentsFetch(formData.firstStep?.inn)
+            }
+
             if (corportalData) {
                 modal.info({
                     title: corportalData.status,
@@ -278,11 +248,13 @@ export const FormSupplierContainer: React.FC = () => {
 
     useEffect(() => {
         if (contactListResponse?.data) {
-            formMapRef.current[0].current?.setFieldsValue({
-                employees: contactListResponse.data.map((u) => ({
-                    post: u.value,
-                    code: u.id,
-                })),
+            formMapRef.current[0].current?.setFieldValue("employees", {
+                employees: contactListResponse.data.map((u) => {
+                    return {
+                        post: u.value,
+                        code: u.id,
+                    }
+                }),
             })
         }
     }, [contactListResponse])
@@ -298,7 +270,9 @@ export const FormSupplierContainer: React.FC = () => {
     }
 
     const returnFileList = (codeFile: string) => {
-        const userFile = fileUploadList.find((uf) => uf.codeFile === codeFile)
+        const userFile = fileUploadList.find((uf) => {
+            return uf.codeFile === codeFile
+        })
         const file = userFile ? [returnFileObj(userFile)] : []
         return file
     }
@@ -365,16 +339,31 @@ export const FormSupplierContainer: React.FC = () => {
                         const firstStepTemp =
                             formMapRef.current[0].current?.getFieldsFormatValue?.(
                                 true
-                            ) as ISaveFormPostFirstStep
-                        const firstStepEmployees =
-                            firstStepTemp.employees.filter(
-                                (emp) =>
-                                    emp.email && emp.fio && emp.phone && emp.job
                             )
+                        const firstStepEmployees =
+                            firstStepTemp.employees.filter((emp: IEmployee) => {
+                                return (
+                                    emp.email && emp.fio && emp.phone && emp.job
+                                )
+                            })
+                        // если edo false отправляем null
+                        const fistStepSelectedDiadocCounteragent =
+                            formMapRef.current[0].current?.getFieldValue("edo")
+                                ? diadocCounteragentsResponse?.data.find(
+                                      (conteragent) => {
+                                          return (
+                                              conteragent?.boxId ===
+                                              firstStepTemp?.diadocCounteragents
+                                          )
+                                      }
+                                  )
+                                : null
                         return {
                             firstStep: {
                                 ...firstStepTemp,
                                 employees: firstStepEmployees,
+                                diadocCounteragents:
+                                    fistStepSelectedDiadocCounteragent,
                             },
                         }
                     case 1:
@@ -404,7 +393,7 @@ export const FormSupplierContainer: React.FC = () => {
                 {}
             )
         },
-        [fileUploadList]
+        [fileUploadList, diadocCounteragentsResponse]
     )
 
     const getValuesForm = useCallback(
@@ -427,6 +416,7 @@ export const FormSupplierContainer: React.FC = () => {
             returnStepValues,
             userState.currentSupplier?.id,
             userState.login,
+            diadocCounteragentsResponse,
         ]
     )
 
@@ -502,10 +492,8 @@ export const FormSupplierContainer: React.FC = () => {
         async (values: any) => {
             setLoading(true)
             try {
-                const data: ISaveFormPostRequest = getValuesForm(
-                    "2",
-                    formMapRef.current.length - 1
-                )
+                const data = getValuesForm("2", formMapRef.current.length - 1)
+
                 const normilizeData = {
                     ...data,
                     secondStep: {
@@ -519,8 +507,11 @@ export const FormSupplierContainer: React.FC = () => {
                                         ...contactOfProvider,
                                         timeRange:
                                             contactOfProvider?.timeRange?.map(
-                                                (time: string) =>
-                                                    dayjs(time).format("HH:mm")
+                                                (time: string) => {
+                                                    return dayjs(time).format(
+                                                        "HH:mm"
+                                                    )
+                                                }
                                             ),
                                     }
                                 }
@@ -548,7 +539,7 @@ export const FormSupplierContainer: React.FC = () => {
                 setLoading(false)
             }
         },
-        [formSavePerformFetch, getValuesForm]
+        [formSavePerformFetch, getValuesForm, diadocCounteragentsResponse]
     )
 
     return (
@@ -569,6 +560,13 @@ export const FormSupplierContainer: React.FC = () => {
                 }
                 submitForm={submitForm}
                 disabledForm={disabledForm}
+                diadocCounteragentsResponse={
+                    diadocCounteragentsResponse?.data
+                        ? diadocCounteragentsResponse.data
+                        : []
+                }
+                diadocCounteragentsFetch={diadocCounteragentsFetch}
+                isLoadingDiadocCounteragents={isLoadingDiadocCounteragents}
             />
             {contextHolder}
         </div>

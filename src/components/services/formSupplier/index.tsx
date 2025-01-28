@@ -34,23 +34,13 @@ import { IRootState } from "redux/reducers/state"
 import { openNotification } from "modules/common"
 import { registrationApi } from "api/registrartion/api"
 import { TitlePage } from "components/ui/titlePage/titlePage"
+import { BaseButton } from "components/ui/BaseButton/BaseButton"
 
 const { Link } = Typography
 
 export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
     props
 ) => {
-    const questionnaireCanEdit = useSelector(
-        (state: IRootState) => state.user.questionnaireCanEdit
-    ) // если ранее отправлял анкету, блочим поля (null || true разрешено) (false блочим)
-    const blockingFiled = useMemo(() => {
-        if (questionnaireCanEdit === null || questionnaireCanEdit) {
-            return false
-        } else if (!questionnaireCanEdit) {
-            return true
-        }
-    }, [questionnaireCanEdit])
-
     const [modal, contextHolder] = Modal.useModal()
 
     // этот метод пока не доступен
@@ -112,8 +102,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
         isFetching: loadingCommercialRules,
     } = formSupplierApi.endpoints.getCommercialTermsRules.useQuery()
 
-    const { data: providersEdoResponse, isFetching: loadingProvidersEdo } =
-        formSupplierApi.endpoints.getProvidersEdo.useQuery()
+    // const { data: providersEdoResponse, isFetching: loadingProvidersEdo } =
+    //     formSupplierApi.endpoints.getProvidersEdo.useQuery()
 
     const { data: formatsResponse, isFetching: loadingFormats } =
         formSupplierApi.endpoints.getFormats.useQuery()
@@ -136,6 +126,17 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
             label: "Нет",
         },
     ]
+    const questionnaireCanEdit = useSelector((state: IRootState) => {
+        return state.user.questionnaireCanEdit
+    })
+    // если ранее отправлял анкету, блочим поля (null || true разрешено) (false блочим)
+    const blockingFiled = useMemo(() => {
+        if (questionnaireCanEdit === null || questionnaireCanEdit) {
+            return false
+        } else if (!questionnaireCanEdit) {
+            return true
+        }
+    }, [questionnaireCanEdit])
 
     const requiredUser = true
     // const requiredUser = false
@@ -152,9 +153,9 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
             return ""
         }
         const segmentValue = waresGroups[0].segmentType
-        var listSegments = waresGroupsResponse?.data.find(
-            (w) => w.groupId === segmentValue
-        )?.segments[0]
+        var listSegments = waresGroupsResponse?.data.find((w) => {
+            return w.groupId === segmentValue
+        })?.segments[0]
 
         if (listSegments) {
             var stadardForm = standardFormsResponse?.data.find((f) =>
@@ -599,9 +600,9 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     loadingContactList ||
                     loadingTransferOfOwnership ||
                     loadingCommercialRules ||
-                    loadingProvidersEdo ||
                     loadingFormats ||
-                    loadingStandardForms
+                    loadingStandardForms ||
+                    props.isLoadingDiadocCounteragents
                 }
             >
                 <StepsForm
@@ -731,6 +732,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                             boss1: data?.management.post,
                                         }
                                     )
+                                    if (data?.inn) {
+                                        props.diadocCounteragentsFetch(
+                                            data?.inn
+                                        )
+                                    }
                                 }}
                                 //   onSearch={(text) => infoByNamePerformFetch(text)}
                                 onSearch={(text) => {
@@ -826,6 +832,9 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                             value.length === 10 ||
                                             value.length === 12
                                         ) {
+                                            props.diadocCounteragentsFetch(
+                                                value
+                                            )
                                             return Promise.resolve()
                                         }
                                         return Promise.reject(
@@ -2806,59 +2815,109 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                             options={YesNoValues}
                         />
 
-                        <ProFormDependency name={["edo"]}>
-                            {({ edo }) => (
-                                <>
-                                    <ProFormSelect
-                                        disabled={blockingFiled}
-                                        label={
-                                            <p className="FormSupplierComponent__subtitle">
-                                                Провайдер EDI/ЭДО
-                                            </p>
-                                        }
-                                        name="providerEdo"
-                                        rules={[
-                                            {
-                                                required: edo ? true : false,
-                                                message:
-                                                    "Поле обязательно для заполнения",
-                                            },
-                                        ]}
-                                        options={providersEdoResponse?.data.map(
-                                            (p, index) => ({
-                                                value: p.code,
-                                                label: p.name,
-                                                key: `${p.code}-${index}-providerEdo`,
-                                            })
-                                        )}
-                                    />
-                                    <ProFormText
-                                        disabled={blockingFiled}
-                                        label={
-                                            <p className="FormSupplierComponent__subtitle">
-                                                ID в системе ЭДО
-                                            </p>
-                                        }
-                                        tooltip="ID контрагента можно скопировать из системы Контур.Диадок, СБИС или других провайдеров"
-                                        name="idEdo"
-                                        rules={[
-                                            {
-                                                required: edo ? true : false,
-                                                message:
-                                                    "Поле обязательно для заполнения",
-                                            },
-                                            {
-                                                // более 10 символов, и минимум 1 цифра и 1 буква
-                                                message:
-                                                    "Некорректно заполнено поле (не менее 10 символов, и среди них не все буквы, и не все цифры)",
-                                                pattern: new RegExp(
-                                                    "^(?=.{10,})(?=.*[a-zA-Z])(?=.*\\d)^[a-zA-Z\\d]+$"
-                                                ),
-                                            },
-                                        ]}
-                                    />
-                                </>
-                            )}
+                        <ProFormDependency name={["edo", "inn"]}>
+                            {({ edo, inn }) => {
+                                if (!edo) {
+                                    return null
+                                }
+                                const isListEmpty =
+                                    props.diadocCounteragentsResponse
+                                        ?.length === 0
+                                return (
+                                    <>
+                                        <ProFormSelect
+                                            fieldProps={{
+                                                loading:
+                                                    props.isLoadingDiadocCounteragents,
+                                            }}
+                                            disabled={blockingFiled}
+                                            label={
+                                                <div className="FormSupplierComponent__flex-sb">
+                                                    <p className="FormSupplierComponent__subtitle">
+                                                        Выберите провайдера и
+                                                        ваш ID в системе ЭДО
+                                                    </p>
+                                                    <BaseButton
+                                                        text="Обновить данные"
+                                                        type="button"
+                                                        width={140}
+                                                        onClick={() => {
+                                                            if (inn) {
+                                                                props.diadocCounteragentsFetch(
+                                                                    inn
+                                                                )
+                                                            } else {
+                                                                openNotification(
+                                                                    "info",
+                                                                    "ИНН",
+                                                                    "Заполните поле ИНН"
+                                                                )
+                                                            }
+                                                            // очищаем ранее выбранное значение
+                                                            props.formMapRef.current[0].current.setFieldValue(
+                                                                "diadocCounteragents"
+                                                            )
+                                                        }}
+                                                    />
+                                                </div>
+                                            }
+                                            name="diadocCounteragents"
+                                            rules={[
+                                                {
+                                                    required: requiredUser,
+                                                    message:
+                                                        "Поле обязательно для заполнения",
+                                                },
+                                                {
+                                                    validator: async (
+                                                        _,
+                                                        value
+                                                    ) => {
+                                                        const selected =
+                                                            props.diadocCounteragentsResponse?.find(
+                                                                (item) => {
+                                                                    return (
+                                                                        item.boxId ===
+                                                                        value
+                                                                    )
+                                                                }
+                                                            )
+                                                        if (selected?.error) {
+                                                            throw new Error(
+                                                                selected?.message
+                                                                    ? selected?.message
+                                                                    : "Ошибка выбора провайдера"
+                                                            )
+                                                        }
+                                                        // if (
+                                                        //     props
+                                                        //         .diadocCounteragentsResponse
+                                                        //         .length === 0
+                                                        // ) {
+                                                        //     throw new Error(
+                                                        //         "Отсуствует возможность электронного документооборота. Снимите галочку, для заполнения анкеты"
+                                                        //     )
+                                                        // }
+                                                        return Promise.resolve()
+                                                    },
+                                                },
+                                            ]}
+                                            options={props.diadocCounteragentsResponse?.map(
+                                                (conteragent) => ({
+                                                    value: conteragent.boxId,
+                                                    label: `${conteragent.title} / ${conteragent.fnsParticipantId}`,
+                                                    key: `${conteragent.boxId}-${conteragent.fnsParticipantId}`,
+                                                })
+                                            )}
+                                            help={
+                                                isListEmpty
+                                                    ? "Отсуствует возможность электронного документооборота. Снимите галочку, для заполнения анкеты"
+                                                    : undefined
+                                            }
+                                        />
+                                    </>
+                                )
+                            }}
                         </ProFormDependency>
 
                         <ProFormSelect

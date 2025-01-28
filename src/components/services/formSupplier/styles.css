@@ -90,7 +90,7 @@
 }
 
 /* .typical-conditions.ant-select-status-success:not(.ant-select-disabled):not(.ant-select-customize-input):not(.ant-pagination-size-changer)
- .ant-select-selector, 
+ .ant-select-selector,
  .typical-conditions .ant-input-number-status-success:not(.ant-input-number-disabled):not(.ant-input-number-borderless).ant-input-number{
 border-color: var(--COLOR-ACTIVE_ITEMS)
 } */
@@ -145,6 +145,7 @@ border-color: var(--COLOR-ACTIVE_ITEMS)
     font-style: normal;
     font-weight: 400;
     line-height: 100%;
+    margin: 0;
 }
 .FormSupplierComponent .ant-form .ant-form-item .ant-col {
     padding: 0;
@@ -247,4 +248,24 @@ border-color: var(--COLOR-ACTIVE_ITEMS)
 }
 .FormSupplierComponent .FormSupplierComponent__step .ant-input-number:hover {
     border-color: var(--COLOR_HOVER_FIRST);
+}
+.FormSupplierComponent__flex-sb {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px;
+    align-items: center;
+    width: 100%;
+}
+.FormSupplierComponent__step .ant-form-item-label label {
+    width: 100%;
+}
+.FormSupplierComponent__step #step1_diadocCounteragents_help div {
+    font-family: var(--BASE_FONT_SECOND);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+    padding: 3px 0;
+    color: #ff4d4f;
 }
