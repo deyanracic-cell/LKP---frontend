@@ -25,7 +25,7 @@ export const MainGreetingsComponent: React.FC<MainGreetingsComponentProps> = (
                         Ознакомьтесь со статистикой за последний месяц
                     </p>
                 </div>
-                <BaseButton text="Подробный отчет" type="button" width={138} />
+                <BaseButton text="Подробный отчет" type="button" width={143} />
             </Spin>
         </div>
     )
