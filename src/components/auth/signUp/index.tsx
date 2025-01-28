@@ -191,11 +191,11 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                                 )
                                             )
                                         }
-                                        const checkDigit = function (
+                                        const checkDigit = (
                                             // eslint-disable-next-line @typescript-eslint/no-explicit-any
                                             inn: any,
                                             coefficients: number[]
-                                        ) {
+                                        ) => {
                                             let n = 0
                                             // eslint-disable-next-line no-restricted-syntax, vars-on-top, guard-for-in, no-var
                                             for (var i in coefficients) {
