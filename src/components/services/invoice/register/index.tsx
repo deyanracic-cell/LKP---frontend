@@ -128,7 +128,7 @@ export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
                         />
                         <div className="Register__btns">
                             <ButtonDashed
-                                width={132}
+                                width={155}
                                 text="Создать реестр"
                                 icon={<PlusIcon />}
                                 onClick={(event) => {

@@ -1,0 +1,89 @@
+@font-face {
+    font-family: "Circe";
+    src: url("./circe/Circe-Thin.eot");
+    src:
+        local("Circe Thin"),
+        local("Circe-Thin"),
+        url("./circe/Circe-Thin.eot?#iefix") format("embedded-opentype"),
+        url("./circe/Circe-Thin.woff2") format("woff2"),
+        url("./circe/Circe-Thin.woff") format("woff"),
+        url("./circe/Circe-Thin.ttf") format("truetype");
+    font-weight: 100;
+    font-style: normal;
+}
+@font-face {
+    font-family: "Circe";
+    src: url("./circe/Circe-Light.eot");
+    src:
+        local("Circe Light"),
+        local("Circe-Light"),
+        url("./circe/Circe-Light.eot?#iefix") format("embedded-opentype"),
+        url("./circe/Circe-Light.woff2") format("woff2"),
+        url("./circe/Circe-Light.woff") format("woff"),
+        url("./circe/Circe-Light.ttf") format("truetype");
+    font-weight: 300;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Circe";
+    src: url("./circe/Circe-Regular.eot");
+    src:
+        local("Circe"),
+        local("Circe-Regular"),
+        url("./circe/Circe-Regular.eot?#iefix") format("embedded-opentype"),
+        url("./circe/Circe-Regular.woff2") format("woff2"),
+        url("./circe/Circe-Regular.woff") format("woff"),
+        url("./circe/Circe-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Circe";
+    src: url("./circe/Circe-Bold.eot");
+    src:
+        local("Circe Bold"),
+        local("Circe-Bold"),
+        url("./circe/Circe-Bold.eot?#iefix") format("embedded-opentype"),
+        url("./circe/Circe-Bold.woff2") format("woff2"),
+        url("./circe/Circe-Bold.woff") format("woff"),
+        url("./circe/Circe-Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+}
+@font-face {
+    font-family: "Circe Extra";
+    src: url("./circe/Circe-ExtraBold.eot");
+    src:
+        local("Circe Extra Bold"),
+        local("Circe-ExtraBold"),
+        url("./circe/Circe-ExtraBold.eot?#iefix") format("embedded-opentype"),
+        url("./circe/Circe-ExtraBold.woff2") format("woff2"),
+        url("./circe/Circe-ExtraBold.woff") format("woff"),
+        url("./circe/Circe-ExtraBold.ttf") format("truetype");
+    font-weight: 800;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Evolventa";
+    src:
+        local("Evolventa"),
+        local("Evolventa-Regular"),
+        url("./evolventa/Evolventa-Regular.otf") format("woff"),
+        url("./evolventa/Evolventa-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Evolventa";
+    src:
+        local("Evolventa Bold"),
+        local("Evolventa-Bold"),
+        url("./evolventa/Evolventa-Bold.otf") format("woff"),
+        url("./evolventa/Evolventa-Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+}
