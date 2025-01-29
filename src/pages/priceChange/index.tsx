@@ -15,24 +15,19 @@ export default function PriceChangePage() {
         (state: IRootState) => state.priceChange.loading
     )
     return (
-        <div id="price-change-content">
+        <div id="price-change-content" className="PriceChangePage">
             <Spin size="large" spinning={loading}>
                 <HeaderPriceChangeContainer />
 
-                <Row
-                    style={{
-                        maxHeight: "var(--CONTENT_WITHOUT_HEAD_HEIGHT)",
-                        height: "var(--CONTENT_WITHOUT_HEAD_HEIGHT)",
-                    }}
-                >
-                    <Col flex="1 0 100%" className="col-wares-groups">
-                        <WaresGroupsContainer />
-                    </Col>
-                    <Col flex="1 0 100%" className="col-applications">
-                        <ApplicationsContainer />
-                    </Col>
+                <div className="PriceChangePage__main">
+                    {/* <Col flex="1 0 100%" className="col-wares-groups"> */}
+                    <WaresGroupsContainer />
+                    {/* </Col> */}
+                    {/* <Col flex="1 0 100%" className="col-applications"> */}
+                    <ApplicationsContainer />
+                    {/* </Col> */}
                     {/* <InvoicesContainer />   */}
-                </Row>
+                </div>
             </Spin>
             <ApplicationContainer />
         </div>

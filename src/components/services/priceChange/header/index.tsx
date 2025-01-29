@@ -1,100 +1,99 @@
-/* eslint-disable */
-
-import { Button, Space, Switch, Tooltip } from "antd"
+import { Space, Tooltip } from "antd"
 import { PageHeader } from "@ant-design/pro-layout"
 import "./style.css"
-import { ReactComponent as ExcelIcon } from "icons/excel.svg"
-import { ReactComponent as ManualIcon } from "icons/manual.svg"
-import { ReactComponent as RefreshIcon } from "icons/refresh.svg"
+import { ReactComponent as ExcelIcon } from "icons/btn-excel-icon.svg"
+import { ReactComponent as RefreshIcon } from "icons/btn-refresh-icon.svg"
+import { ReactComponent as ManualIcon } from "icons/btn-instruction-icon.svg"
 import { IHeaderPriceChangeComponent } from "types"
-import { PlusCircleOutlined } from "@ant-design/icons"
+import { ReactComponent as PlusIcon } from "icons/plus-icon.svg"
+
+import { TitlePage } from "components/ui/titlePage/titlePage"
+import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
+import { ButtonIcon } from "components/ui/buttonIcon/buttonIcon"
+import { Checkbox } from "antd/lib"
 
 export const HeaderPriceChangeComponent: React.FC<
     IHeaderPriceChangeComponent
 > = (props: IHeaderPriceChangeComponent) => {
     return (
         <PageHeader
-            className="price-change-page-header"
+            className="price-change-page-header HeaderPriceChangeComponent"
             backIcon={false}
-            title="ПЕРЕОЦЕНКА"
-            subTitle={
-                <Space size={"small"} key="price-change-header-subtitle">
+            title={<TitlePage title="Переоценка" />}
+            extra={
+                <div
+                    key="price-change-header-subtitle"
+                    className="HeaderPriceChangeComponent__container"
+                >
+                    <Tooltip
+                        title="Показывать неактивные прайс-листы"
+                        key="disabled"
+                    >
+                        <Space className="HeaderPriceChangeComponent__checkboxContainer">
+                            Показать неактивные
+                            {/* <Switch
+                                defaultChecked={props.waresGroupDisabled}
+                                onChange={props.disabledClick}
+                            /> */}
+                            <Checkbox
+                                defaultChecked={props.waresGroupDisabled}
+                                onChange={(e) => {
+                                    props.disabledClick(e.target.checked)
+                                }}
+                            />
+                        </Space>
+                    </Tooltip>
                     <Tooltip
                         title="Создать заявку на изменение цен прайса"
                         key="add"
                     >
-                        <Button
+                        <ButtonDashed
+                            width={98}
+                            text="Создать"
+                            icon={<PlusIcon />}
                             onClick={(e) => {
                                 props.handleClickAddApplication(e)
                             }}
-                            icon={
-                                <PlusCircleOutlined
-                                    style={{
-                                        color: "var(--COLOR_GREEN_BUTTON)",
-                                        fontSize: 15,
-                                        verticalAlign: "middle",
-                                    }}
-                                    rev={undefined}
-                                />
-                            }
-                        >
-                            СОЗДАТЬ
-                        </Button>
+                        />
                     </Tooltip>
-                    <Tooltip title="Обновить" key="refresh">
-                        <Button
+                    <div className="HeaderPriceChangeComponent__btns">
+                        <ButtonIcon
+                            key="excel"
+                            title="Выгрузить"
+                            icon={<ExcelIcon />}
+                            onClick={(e) => {
+                                props.handleClickExcel(e)
+                            }}
+                        />
+                        <ButtonIcon
+                            key="refresh"
+                            title="Обновить"
                             className="button-refresh"
                             icon={<RefreshIcon />}
-                            ghost={true}
-                            shape="circle"
                             onClick={() => {
                                 props.reLoad()
                             }}
                         />
-                    </Tooltip>
-                    <Tooltip title="Выгрузить" key="excel">
-                        <Button
-                            className="button-excel"
-                            icon={<ExcelIcon />}
-                            ghost={true}
-                            onClick={(e) => {
-                                props.handleClickExcel(e)
-                            }}
-                            shape="circle"
-                        ></Button>
-                    </Tooltip>
-                    {props.instruction ? (
-                        <Tooltip title="Инструкция" key="manual">
-                            <a
-                                key="instruction"
-                                download
-                                target="_blank"
-                                rel="noreferrer"
-                                href={props.instruction}
-                            >
-                                <Button
-                                    icon={<ManualIcon />}
-                                    ghost={true}
-                                    shape="circle"
-                                />
-                            </a>
-                        </Tooltip>
-                    ) : null}
-                </Space>
-            }
-            extra={
-                <Tooltip
-                    title="Показывать неактивные прайс-листы"
-                    key="disabled"
-                >
-                    <Space>
-                        <Switch
-                            defaultChecked={props.waresGroupDisabled}
-                            onChange={props.disabledClick}
-                        />
-                        Неактивные
-                    </Space>
-                </Tooltip>
+
+                        {props.instruction ? (
+                            <Tooltip title="Инструкция" key="manual">
+                                <a
+                                    key="instruction"
+                                    download
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    href={props.instruction}
+                                >
+                                    <ButtonIcon
+                                        key="manual"
+                                        title="Инструкция"
+                                        icon={<ManualIcon />}
+                                    />
+                                </a>
+                            </Tooltip>
+                        ) : null}
+                    </div>
+                </div>
             }
         />
     )
