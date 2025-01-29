@@ -103,7 +103,7 @@ export const SignUpContainer = () => {
     )
     const checkContact = useCallback(
         (contactValue: number) => {
-            const isSupplier = infoByInn?.data.isSupplier
+            const isSupplier = infoByInn?.data?.isSupplier
             if (contactValue === 0 && isSupplier === false) {
                 // если выбран заключен договор, но в базе 1с его нет, то
                 setContactErrorInfo({

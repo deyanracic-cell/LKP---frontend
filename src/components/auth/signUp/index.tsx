@@ -129,7 +129,12 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                 </p>
                             }
                             name="type"
-                            rules={[{ required: true }]}
+                            rules={[
+                                {
+                                    required: true,
+                                    message: "Заполните обязательное поле",
+                                },
+                            ]}
                             options={typeValues}
                             params={undefined}
                             debounceTime={undefined}
@@ -172,8 +177,12 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                             rules={[
                                 {
                                     required: true,
+                                    message: "Заполните обязательное поле",
+                                },
+                                {
                                     validator: (_, value: number | string) => {
                                         // const [name, name1, name2] = value || [];
+                                        if (!value) return Promise.resolve()
                                         // eslint-disable-next-line no-param-reassign
                                         value = value.toString()
                                         if (/[^0-9]/.test(value)) {
@@ -183,11 +192,14 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                                 )
                                             )
                                         }
-                                        if (value.length !== 10) {
-                                            // throw new Error("ИНН может состоять только из 10 цифр");
+                                        if (
+                                            value.length < 10 ||
+                                            value.length > 12 ||
+                                            value.length === 11
+                                        ) {
                                             return Promise.reject(
                                                 new Error(
-                                                    "ИНН может состоять только из 10 цифр"
+                                                    "ИНН должен содержать либо 10 цифр (юр. лицо), либо 12 цифр (физ. лицо)"
                                                 )
                                             )
                                         }
@@ -228,7 +240,12 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                 </p>
                             }
                             name="name"
-                            rules={[{ required: true }]}
+                            rules={[
+                                {
+                                    required: true,
+                                    message: "Заполните обязательное поле",
+                                },
+                            ]}
                         />
                         <ProFormText
                             label={
@@ -237,7 +254,12 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                 </p>
                             }
                             name="address"
-                            rules={[{ required: true }]}
+                            rules={[
+                                {
+                                    required: true,
+                                    message: "Заполните обязательное поле",
+                                },
+                            ]}
                         />
                     </StepsForm.StepForm>
 
@@ -253,7 +275,12 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                 </p>
                             }
                             name="job"
-                            rules={[{ required: true }]}
+                            rules={[
+                                {
+                                    required: true,
+                                    message: "Заполните обязательное поле",
+                                },
+                            ]}
                         />
                         <ProForm.Group key="user">
                             <ProFormText
@@ -263,14 +290,24 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                     </p>
                                 }
                                 name="lastname"
-                                rules={[{ required: true }]}
+                                rules={[
+                                    {
+                                        required: true,
+                                        message: "Заполните обязательное поле",
+                                    },
+                                ]}
                             />
                             <ProFormText
                                 label={
                                     <p className="SignUpForm__subtitle">Имя</p>
                                 }
                                 name="firstname"
-                                rules={[{ required: true }]}
+                                rules={[
+                                    {
+                                        required: true,
+                                        message: "Заполните обязательное поле",
+                                    },
+                                ]}
                             />
                             <ProFormText
                                 label={
@@ -304,6 +341,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                 },
                                 {
                                     validator: (_, value: string) => {
+                                        if (!value) return Promise.resolve()
                                         const numericValue = value.replace(
                                             /\D/g,
                                             ""
@@ -365,7 +403,11 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                 autoComplete: "off/username",
                             }}
                             rules={[
-                                { required: true },
+                                {
+                                    required: true,
+                                    message: "Заполните обязательное поле",
+                                },
+
                                 {
                                     type: "email",
                                     message:
@@ -397,6 +439,9 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                 rules={[
                                     {
                                         required: true,
+                                        message: "Заполните обязательное поле",
+                                    },
+                                    {
                                         validator: (_, value: string) => {
                                             if (!value) {
                                                 return Promise.reject(
