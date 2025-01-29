@@ -45,6 +45,19 @@ const { Link } = Typography
 export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
     props
 ) => {
+    const requiredUser = true
+    // const requiredUser = false
+
+    const YesNoValues = [
+        {
+            value: 1,
+            label: "Да",
+        },
+        {
+            value: 0,
+            label: "Нет",
+        },
+    ]
     const [modal, contextHolder] = Modal.useModal()
 
     // этот метод пока не доступен
@@ -125,16 +138,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
         { data: infoByName, isFetching: loadingInfoByName },
     ] = formSupplierApi.endpoints.getSupplierInfoByName.useLazyQuery()
 
-    const YesNoValues = [
-        {
-            value: 1,
-            label: "Да",
-        },
-        {
-            value: 0,
-            label: "Нет",
-        },
-    ]
     const questionnaireCanEdit = useSelector((state: IRootState) => {
         return state.user.questionnaireCanEdit
     })
@@ -146,9 +149,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
             return true
         }
     }, [questionnaireCanEdit])
-
-    const requiredUser = true
-    // const requiredUser = false
 
     const returnStandardFileList = () => {
         const waresGroups = props.formMapRef.current.length
@@ -647,8 +647,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     loadingCommercialRules ||
                     loadingFormats ||
                     loadingStandardForms ||
-                    props.isLoadingDiadocCounteragents ||
-                    loadingCitiesTransportScheme
+                    loadingCitiesTransportScheme ||
+                    props.isLoadingDiadocCounteragents
                 }
             >
                 <StepsForm
@@ -770,12 +770,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                             ogrn: data?.ogrn,
                                             okpo: data?.okpo,
                                             jurAddr: data?.address.value,
-                                            boss2: data?.management.name,
-                                            contactinfo12:
-                                                data?.management.name,
-                                            contactinfo11:
-                                                data?.management.post,
-                                            boss1: data?.management.post,
+                                            // не нашел использование этих полей - пока закоммитил
+                                            // boss2: data?.management?.name,
+                                            // contactinfo12:
+                                            //     data?.management?.name,
+                                            // contactinfo11:
+                                            //     data?.management?.post,
+                                            // boss1: data?.management?.post,
                                         }
                                     )
                                     if (data?.inn) {
@@ -866,6 +867,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                 },
                                 () => ({
                                     validator(_, value) {
+                                        if (!value) return Promise.resolve()
+
                                         if (!/^\d+$/.test(value)) {
                                             return Promise.reject(
                                                 new Error(
@@ -874,20 +877,19 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                             )
                                         }
                                         if (
-                                            !value ||
-                                            value.length === 10 ||
-                                            value.length === 12
+                                            value.length < 10 ||
+                                            value.length > 12 ||
+                                            value.length === 11
                                         ) {
-                                            props.diadocCounteragentsFetch(
-                                                value
+                                            return Promise.reject(
+                                                new Error(
+                                                    "ИНН должен содержать либо 10 цифр (юр. лицо), либо 12 цифр (физ. лицо)"
+                                                )
                                             )
-                                            return Promise.resolve()
                                         }
-                                        return Promise.reject(
-                                            new Error(
-                                                "ИНН должен содержать либо 10 цифр (юр. лицо), либо 12 цифр (физ. лицо)"
-                                            )
-                                        )
+
+                                        props.diadocCounteragentsFetch(value)
+                                        return Promise.resolve()
                                     },
                                 }),
                             ]}
@@ -2872,10 +2874,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                 return (
                                     <>
                                         <ProFormSelect
-                                            fieldProps={{
-                                                loading:
-                                                    props.isLoadingDiadocCounteragents,
-                                            }}
                                             disabled={blockingFiled}
                                             label={
                                                 <div className="FormSupplierComponent__flex-sb">
