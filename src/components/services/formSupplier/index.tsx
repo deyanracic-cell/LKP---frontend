@@ -770,12 +770,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                             ogrn: data?.ogrn,
                                             okpo: data?.okpo,
                                             jurAddr: data?.address.value,
-                                            boss2: data?.management.name,
-                                            contactinfo12:
-                                                data?.management.name,
-                                            contactinfo11:
-                                                data?.management.post,
-                                            boss1: data?.management.post,
+                                            // не нашел использование этих полей - пока закоммитил
+                                            // boss2: data?.management?.name,
+                                            // contactinfo12:
+                                            //     data?.management?.name,
+                                            // contactinfo11:
+                                            //     data?.management?.post,
+                                            // boss1: data?.management?.post,
                                         }
                                     )
                                     if (data?.inn) {
