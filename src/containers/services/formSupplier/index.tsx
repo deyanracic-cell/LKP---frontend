@@ -255,7 +255,7 @@ export const FormSupplierContainer: React.FC = () => {
 
     useEffect(() => {
         if (contactListResponse?.data) {
-            formMapRef.current[0].current?.setFieldValue("employees", {
+            formMapRef.current[0].current?.setFieldsValue({
                 employees: contactListResponse.data.map((u) => {
                     return {
                         post: u.value,
@@ -347,12 +347,27 @@ export const FormSupplierContainer: React.FC = () => {
                             formMapRef.current[0].current?.getFieldsFormatValue?.(
                                 true
                             )
-                        const firstStepEmployees =
-                            firstStepTemp.employees.filter((emp: IEmployee) => {
-                                return (
-                                    emp.email && emp.fio && emp.phone && emp.job
+
+                        // сотрудники могут и не быть, если есть то возвращаем только тех у кого все заполнено
+                        const firstStepEmployees = () => {
+                            if (
+                                firstStepTemp?.employees &&
+                                firstStepTemp.employees.length > 0
+                            ) {
+                                return firstStepTemp.employees.filter(
+                                    (emp: IEmployee) => {
+                                        return (
+                                            emp.email &&
+                                            emp.fio &&
+                                            emp.phone &&
+                                            emp.job
+                                        )
+                                    }
                                 )
-                            })
+                            } else {
+                                return []
+                            }
+                        }
                         // если edo false отправляем null
                         const fistStepSelectedDiadocCounteragent =
                             formMapRef.current[0].current?.getFieldValue("edo")
@@ -368,7 +383,7 @@ export const FormSupplierContainer: React.FC = () => {
                         return {
                             firstStep: {
                                 ...firstStepTemp,
-                                employees: firstStepEmployees,
+                                employees: firstStepEmployees(),
                                 diadocCounteragents:
                                     fistStepSelectedDiadocCounteragent,
                             },
@@ -473,6 +488,8 @@ export const FormSupplierContainer: React.FC = () => {
                             "Невозможно сохранить анкету, устраните ошибки"
                         )
                     })
+            } catch (error) {
+                console.error("Ошибка валидации", error)
             } finally {
             }
         },

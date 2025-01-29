@@ -174,6 +174,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                             name="inn"
                             // width="md"
                             //   validateTrigger="onBlur"
+
                             rules={[
                                 {
                                     required: true,
@@ -203,30 +204,31 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                                 )
                                             )
                                         }
-                                        const checkDigit = (
-                                            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                                            inn: any,
-                                            coefficients: number[]
-                                        ) => {
-                                            let n = 0
-                                            // eslint-disable-next-line no-restricted-syntax, vars-on-top, guard-for-in, no-var
-                                            for (var i in coefficients) {
-                                                n += coefficients[i] * inn[i]
-                                            }
-                                            return (n % 11) % 10
-                                        }
-                                        const n10 = checkDigit(
-                                            value,
-                                            [2, 4, 10, 3, 5, 9, 4, 6, 8]
-                                        )
-                                        // eslint-disable-next-line radix
-                                        if (n10 !== parseInt(value[9])) {
-                                            return Promise.reject(
-                                                new Error(
-                                                    "Неправильное контрольное число"
-                                                )
-                                            )
-                                        }
+                                        // заммитил, не корректно отрабатывала при вводи инн физ лица
+                                        // const checkDigit = (
+                                        //     // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                                        //     inn: any,
+                                        //     coefficients: number[]
+                                        // ) => {
+                                        //     let n = 0
+                                        //     // eslint-disable-next-line no-restricted-syntax, vars-on-top, guard-for-in, no-var
+                                        //     for (var i in coefficients) {
+                                        //         n += coefficients[i] * inn[i]
+                                        //     }
+                                        //     return (n % 11) % 10
+                                        // }
+                                        // const n10 = checkDigit(
+                                        //     value,
+                                        //     [2, 4, 10, 3, 5, 9, 4, 6, 8]
+                                        // )
+                                        // // eslint-disable-next-line radix
+                                        // if (n10 !== parseInt(value[9])) {
+                                        //     return Promise.reject(
+                                        //         new Error(
+                                        //             "Неправильное контрольное число"
+                                        //         )
+                                        //     )
+                                        // }
                                         props.searchInfoByInn(value)
                                         return Promise.resolve()
                                     },
