@@ -1,4 +1,30 @@
-.price-change-page-header {
+@import "/src/const/styles.css";
+/* .price-change-page-header {
     padding: 0 !important;
     height: var(--PAGE_HEAD_HEIGHT);
+} */
+
+.HeaderPriceChangeComponent {
+    padding: 0 0 var(--CONTENT_HEADER_PADDING_BOTTOM) 0;
+}
+.HeaderPriceChangeComponent__container {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+.HeaderPriceChangeComponent .ant-page-header-heading {
+    min-height: 58px;
+}
+.HeaderPriceChangeComponent__btns {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+.HeaderPriceChangeComponent__checkboxContainer div {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
 }

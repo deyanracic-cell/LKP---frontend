@@ -1,19 +1,21 @@
-/* eslint-disable */
-
 import { Button, Table, Upload, Popconfirm, Row, Col } from "antd"
+// eslint-disable-next-line import/no-extraneous-dependencies
 import { DeleteOutlined, PlusCircleOutlined } from "@ant-design/icons"
 import { beforeUploadFile, onChangeUpload } from "containers/main/excel"
 import dayjs from "dayjs"
 import { IAttachmentsResponse } from "api/types"
 import { DateFormat } from "types"
+import "./styles.css"
 
 interface IAttachmentsProps {
     applicationId: string
     visible: boolean
     loading: boolean
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     uploadFile: any
     deleteFile: (fileId: string) => void
     response: IAttachmentsResponse | undefined
+    // eslint-disable-next-line react/require-default-props
     accept?: string[]
 }
 
@@ -23,13 +25,21 @@ export const AttachmentsComponent: React.FC<IAttachmentsProps> = (
     function getColumns() {
         const commonColumns = [
             {
-                title: "Наименование",
+                title: (
+                    <p className="AttachmentsComponent__tableTitle">
+                        Наименование
+                    </p>
+                ),
                 dataIndex: "name",
                 align: "left",
                 className: "min-width",
             },
             {
-                title: "Дата изменения",
+                title: (
+                    <p className="AttachmentsComponent__tableTitle">
+                        Дата изменения
+                    </p>
+                ),
                 dataIndex: "date",
                 align: "left",
                 className: "min-width",
@@ -40,7 +50,9 @@ export const AttachmentsComponent: React.FC<IAttachmentsProps> = (
                 },
             },
             {
-                title: "Изменил",
+                title: (
+                    <p className="AttachmentsComponent__tableTitle">Изменил</p>
+                ),
                 dataIndex: "author",
                 align: "left",
                 className: "min-width",
@@ -61,7 +73,7 @@ export const AttachmentsComponent: React.FC<IAttachmentsProps> = (
                             }}
                         >
                             <Button
-                                className="red"
+                                className="red AttachmentsComponent__tableDeleteButton"
                                 icon={<DeleteOutlined rev={undefined} />}
                                 shape="circle"
                             />
@@ -76,7 +88,7 @@ export const AttachmentsComponent: React.FC<IAttachmentsProps> = (
 
     const columns = getColumns()
     return (
-        <>
+        <div className="AttachmentsComponent">
             <Row style={{ width: "100%", paddingBottom: 20 }}>
                 <Col>
                     <Upload
@@ -88,12 +100,17 @@ export const AttachmentsComponent: React.FC<IAttachmentsProps> = (
                             : {})}
                         {...(props.accept
                             ? {
-                                  beforeUpload: (file) =>
-                                      beforeUploadFile(file, props.accept),
+                                  beforeUpload: (file) => {
+                                      return beforeUploadFile(
+                                          file,
+                                          props.accept
+                                      )
+                                  },
                               }
                             : {})}
                     >
                         <Button
+                            className="AttachmentsComponent__uploadButton"
                             size="small"
                             key="uploadFile"
                             title="Загрузить"
@@ -101,7 +118,7 @@ export const AttachmentsComponent: React.FC<IAttachmentsProps> = (
                                 <PlusCircleOutlined
                                     rev={undefined}
                                     style={{
-                                        color: "var(--COLOR_GREEN_BUTTON)",
+                                        color: "var(--COLOR_BASE_BTN)",
                                     }}
                                 />
                             }
@@ -112,7 +129,8 @@ export const AttachmentsComponent: React.FC<IAttachmentsProps> = (
                 </Col>
             </Row>
             <Table
-                id="application-file-table"
+                id="application-file-table AttachmentsComponent__table"
+                className="AttachmentsComponent__table"
                 loading={props.loading}
                 // @ts-ignore
                 columns={columns}
@@ -123,6 +141,6 @@ export const AttachmentsComponent: React.FC<IAttachmentsProps> = (
                 pagination={false}
                 scroll={{ x: "max-content", y: 300 }}
             />
-        </>
+        </div>
     )
 }

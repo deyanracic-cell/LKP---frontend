@@ -9,6 +9,7 @@
     "plugins": ["prettier", "@typescript-eslint"],
     "rules": {
         "eslint no-nested-ternary": "off",
+        "react/jsx-props-no-spreading": "off", // разрешаем распрорстранение для любого атрибута
         "arrow-body-style": ["error", "always"], // разрешено оборачивать {} т.к в проекте в основном используется этот подход
         "react/destructuring-assignment": ["error", "never"], // т.к в проекте в основном нет деструктуризации пропсов - используем это правило
         "no-else-return": ["error", { "allowElseIf": true }], // разраешаем else if

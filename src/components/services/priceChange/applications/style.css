@@ -1,8 +1,80 @@
-#applications-table {
+@import "/src/const/styles.css";
+/* #applications-table {
     height: 100%;
     max-height: 100%;
-}
-#applications-table td.ant-table-column-sort,
+} */
+/* #applications-table td.ant-table-column-sort,
 #applications-table th.ant-table-column-sort {
     background: #fff;
+} */
+#applications-table {
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0px 0px 30px 0px rgba(0, 0, 0, 0.04);
+}
+#applications-table .ant-table-tbody .ant-table-cell {
+    padding: 12px 10px 10px 10px;
+}
+#applications-table .ant-table-cell {
+    background-color: #fff;
+}
+#applications-table .anticon.active {
+    color: var(--COLOR_SELECTED_ITEMS_FIRST);
+}
+.ApplicationsComponent__headerTitle {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    margin: 0;
+}
+.ApplicationsComponent__cellText {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    margin: 0;
+}
+.ApplicationsComponent__cellText_danger {
+    color: var(--COLOR_TEXT_THIRD);
+}
+
+#applications-table
+    .ant-table-row.ant-table-row-level-0
+    .ant-table-cell.ant-table-column-sort.ant-table-cell-with-append {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+}
+#applications-table
+    .ant-table-row.ant-table-row-level-0
+    .ant-table-cell.ant-table-column-sort.ant-table-cell-with-append
+    .ant-table-row-indent.indent-level-0 {
+    display: none;
+}
+#applications-table .ant-table-row-expand-icon {
+    background-color: var(--COLOR_ITEMS-FIRST);
+    border-radius: 50%;
+    color: #fff;
+    margin-top: 0;
+    margin-inline-end: 0;
+}
+#applications-table
+    .ant-table-row-expand-icon.ant-table-row-expand-icon-expanded {
+    background-color: var(--COLOR-ITEMS-SECOND);
+}
+#applications-table
+    .ApplicationsComponent__row.ant-table-row-level-0
+    .ApplicationsComponent__btnName {
+    cursor: default;
+}
+#applications-table
+    .ApplicationsComponent__row.ant-table-row-level-1
+    .ApplicationsComponent__btnName:hover
+    .ApplicationsComponent__cellText {
+    color: var(--COLOR_HOVER_FIRST);
 }
