@@ -160,6 +160,9 @@
 .ApplicationComponent__tableSwitch.ant-switch-checked {
     background: var(--COLOR_SELECTED_ITEMS_FIRST);
 }
+.ApplicationComponent__tableSwitch.ant-switch-checked:hover {
+    background: var(--COLOR_HOVER_FIRST) !important;
+}
 .ApplicationComponent__commentValue {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
