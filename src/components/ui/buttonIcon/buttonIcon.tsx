@@ -9,20 +9,18 @@ interface ButtonIconProps {
     onClick?: (e: any) => void
     className?: string
     buttonKey?: string
+    disabled?: boolean
 }
-export const ButtonIcon: React.FC<ButtonIconProps> = ({
-    title,
-    icon,
-    onClick,
-    className,
-}) => {
+export const ButtonIcon: React.FC<ButtonIconProps> = (props) => {
     return (
-        <Tooltip title={title}>
+        <Tooltip title={props.title}>
             <button
-                onClick={onClick}
-                className={`ButtonIcon_btn ${className ? className : ""}`}
+                type="button"
+                disabled={props.disabled}
+                onClick={props.onClick}
+                className={`ButtonIcon_btn ${props.className ? props.className : ""}`}
             >
-                {icon}
+                {props.icon}
             </button>
         </Tooltip>
     )
