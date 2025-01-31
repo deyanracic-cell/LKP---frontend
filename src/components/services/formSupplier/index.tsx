@@ -894,41 +894,58 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                 }),
                             ]}
                         />
-                        <ProFormText
-                            disabled={blockingFiled}
-                            label={
-                                <p className="FormSupplierComponent__subtitle">
-                                    КПП
-                                </p>
-                            }
-                            colProps={{ md: 18, xl: 12 }}
-                            name="kpp"
-                            rules={[
-                                {
-                                    required: requiredUser,
-                                    message: "КПП обязателен для заполнения",
-                                },
-                                () => ({
-                                    validator(_, value) {
-                                        if (!/^\d+$/.test(value)) {
-                                            return Promise.reject(
-                                                new Error(
-                                                    "КПП может состоять только из цифр"
-                                                )
-                                            )
+                        <ProFormDependency name={["type"]}>
+                            {({ type }) => {
+                                // поле обязательно, только если указали Юридическое лицо
+                                const isKppRequired =
+                                    type === "Юридическое лицо"
+                                return (
+                                    <ProFormText
+                                        disabled={blockingFiled}
+                                        label={
+                                            <p className="FormSupplierComponent__subtitle">
+                                                КПП
+                                            </p>
                                         }
-                                        if (value.length <= 9) {
-                                            return Promise.resolve()
-                                        }
-                                        return Promise.reject(
-                                            new Error(
-                                                "КПП должен состоять из 9 цифр"
-                                            )
-                                        )
-                                    },
-                                }),
-                            ]}
-                        />
+                                        colProps={{ md: 18, xl: 12 }}
+                                        name="kpp"
+                                        rules={[
+                                            {
+                                                required: isKppRequired,
+                                                message:
+                                                    "КПП обязателен для заполнения",
+                                            },
+                                            () => {
+                                                return {
+                                                    validator(_, value) {
+                                                        if (!value) {
+                                                            return Promise.resolve()
+                                                        }
+                                                        if (
+                                                            !/^\d+$/.test(value)
+                                                        ) {
+                                                            return Promise.reject(
+                                                                new Error(
+                                                                    "КПП может состоять только из цифр"
+                                                                )
+                                                            )
+                                                        }
+                                                        if (value.length <= 9) {
+                                                            return Promise.resolve()
+                                                        }
+                                                        return Promise.reject(
+                                                            new Error(
+                                                                "КПП должен состоять из 9 цифр"
+                                                            )
+                                                        )
+                                                    },
+                                                }
+                                            },
+                                        ]}
+                                    />
+                                )
+                            }}
+                        </ProFormDependency>
                         <ProFormText
                             disabled={blockingFiled}
                             label={

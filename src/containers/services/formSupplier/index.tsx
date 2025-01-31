@@ -341,51 +341,53 @@ export const FormSupplierContainer: React.FC = () => {
     const returnStepValues = useCallback(
         (steps: number) => {
             function switcherData(step: number) {
+                const firstStepTemp =
+                    formMapRef.current[0].current?.getFieldsFormatValue?.(true)
+
+                // сотрудники могут и не быть, если есть то возвращаем только тех у кого все заполнено
+                const firstStepEmployees = () => {
+                    if (
+                        firstStepTemp?.employees &&
+                        firstStepTemp.employees.length > 0
+                    ) {
+                        return firstStepTemp.employees.filter(
+                            (emp: IEmployee) => {
+                                return (
+                                    emp.email && emp.fio && emp.phone && emp.job
+                                )
+                            }
+                        )
+                    }
+                    return []
+                }
+                // если edo false отправляем null
+                const fistStepSelectedDiadocCounteragent =
+                    formMapRef.current[0].current?.getFieldValue("edo")
+                        ? diadocCounteragentsResponse?.data.find(
+                              (conteragent) => {
+                                  return (
+                                      conteragent?.boxId ===
+                                      firstStepTemp?.diadocCounteragents
+                                  )
+                              }
+                          )
+                        : null
+
+                // если kpp пустое поле отправляем null
+                const fistStepKpp =
+                    formMapRef.current[0].current?.getFieldValue("kpp")
+                        ? formMapRef.current[0].current?.getFieldValue("kpp")
+                        : null
+
                 switch (step) {
                     case 0:
-                        const firstStepTemp =
-                            formMapRef.current[0].current?.getFieldsFormatValue?.(
-                                true
-                            )
-
-                        // сотрудники могут и не быть, если есть то возвращаем только тех у кого все заполнено
-                        const firstStepEmployees = () => {
-                            if (
-                                firstStepTemp?.employees &&
-                                firstStepTemp.employees.length > 0
-                            ) {
-                                return firstStepTemp.employees.filter(
-                                    (emp: IEmployee) => {
-                                        return (
-                                            emp.email &&
-                                            emp.fio &&
-                                            emp.phone &&
-                                            emp.job
-                                        )
-                                    }
-                                )
-                            } else {
-                                return []
-                            }
-                        }
-                        // если edo false отправляем null
-                        const fistStepSelectedDiadocCounteragent =
-                            formMapRef.current[0].current?.getFieldValue("edo")
-                                ? diadocCounteragentsResponse?.data.find(
-                                      (conteragent) => {
-                                          return (
-                                              conteragent?.boxId ===
-                                              firstStepTemp?.diadocCounteragents
-                                          )
-                                      }
-                                  )
-                                : null
                         return {
                             firstStep: {
                                 ...firstStepTemp,
                                 employees: firstStepEmployees(),
                                 diadocCounteragents:
                                     fistStepSelectedDiadocCounteragent,
+                                kpp: fistStepKpp,
                             },
                         }
                     case 1:
@@ -408,6 +410,8 @@ export const FormSupplierContainer: React.FC = () => {
                                 fileList: fileUploadList,
                             } as ISaveFormPostFourthStep,
                         }
+                    default:
+                        return {}
                 }
             }
             return [...Array(steps + 1).keys()].reduce(
@@ -520,6 +524,10 @@ export const FormSupplierContainer: React.FC = () => {
 
                 const normilizeData = {
                     ...data,
+                    firstStep: {
+                        ...data.firstStep,
+                        kpp: data.firstStep.kpp ? data.firstStep.kpp : null, // если строка пустая - то передаем null
+                    },
                     secondStep: {
                         ...data.secondStep,
                         contactOfProviderTable:
