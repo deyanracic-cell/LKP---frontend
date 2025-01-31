@@ -2,11 +2,18 @@
 
 import { Button, Dropdown, MenuProps, Space, Tooltip, Upload } from "antd"
 import "./style.css"
-import { ReactComponent as FilterIcon } from "icons/filter.svg"
-import { ReactComponent as RefreshIcon } from "icons/refresh.svg"
+// import { ReactComponent as FilterIcon } from "icons/filter.svg"
+// import { ReactComponent as RefreshIcon } from "icons/refresh.svg"
 import { IPageHeaderOutsourcingComponentProps } from "types"
-import { ReactComponent as ExcelIcon } from "icons/excel.svg"
-import { ReactComponent as ManualIcon } from "icons/manual.svg"
+// import { ReactComponent as ExcelIcon } from "icons/excel.svg"
+// import { ReactComponent as ManualIcon } from "icons/manual.svg"
+import { ReactComponent as FilterIcon } from "icons/btn-filter-icon.svg"
+import { ReactComponent as ExcelIcon } from "icons/btn-excel-icon.svg"
+import { ReactComponent as RefreshIcon } from "icons/btn-refresh-icon.svg"
+import { ReactComponent as ManualIcon } from "icons/btn-instruction-icon.svg"
+import { ReactComponent as SettingIcon } from "icons/btn-setting-icon.svg"
+import { ReactComponent as PlusIcon } from "icons/plus-icon.svg"
+import { ReactComponent as MinusIcon } from "icons/minus-icon.svg"
 import {
     PlusCircleOutlined,
     DownloadOutlined,
@@ -20,6 +27,9 @@ import {
 } from "containers/main/excel"
 import { PageHeader } from "@ant-design/pro-layout"
 import { NavLink } from "react-router-dom"
+import { TitlePage } from "components/ui/titlePage/titlePage"
+import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
+import { ButtonIcon } from "components/ui/buttonIcon/buttonIcon"
 
 export const PageHeaderOutsourcingForm: React.FC<
     IPageHeaderOutsourcingComponentProps
@@ -72,7 +82,8 @@ export const PageHeaderOutsourcingForm: React.FC<
                     План-факт (расхождения)
                 </NavLink>
             ),
-            key: "sheetCompletedReport",
+            // key: "sheetCompletedReport",
+            key: "planFact",
         },
         {
             label: (
@@ -88,117 +99,77 @@ export const PageHeaderOutsourcingForm: React.FC<
         <PageHeader
             className="outsourcing-page-header"
             backIcon={false}
-            title="АУТСОРС"
+            title={<TitlePage title="Аутсорс" />}
             subTitle={[
                 <Space key="outsourcing-header-subtitle">
                     {"employees" === props.activeTab ? (
                         <>
-                            <Button
+                            <ButtonDashed
+                                text="Создать"
                                 onClick={(e) => {
                                     props.handleClickAddEmployee(e)
                                 }}
-                                icon={
-                                    <PlusCircleOutlined
-                                        style={{
-                                            color: "var(--COLOR_GREEN_BUTTON)",
-                                            fontSize: 15,
-                                            verticalAlign: "middle",
-                                        }}
-                                        rev={undefined}
-                                    />
-                                }
+                                icon={<PlusIcon />}
+                            />
+                            <Dropdown
+                                menu={{ items: excelMenuItems }}
+                                trigger={["click"]}
                             >
-                                СОЗДАТЬ
-                            </Button>
-                            <Tooltip
-                                title="Загрузка сотрудников из файла"
-                                key="excel"
-                            >
-                                <Dropdown
-                                    menu={{ items: excelMenuItems }}
-                                    trigger={["click"]}
-                                >
-                                    <Button
-                                        className="button-excel"
-                                        icon={<ExcelIcon />}
-                                        ghost={true}
-                                        shape="circle"
-                                    ></Button>
-                                </Dropdown>
-                            </Tooltip>
+                                <ButtonIcon
+                                    key="excel"
+                                    title="Загрузка сотрудников из файла"
+                                    icon={<ExcelIcon />}
+                                />
+                            </Dropdown>
                         </>
                     ) : (
                         ""
                     )}
                     {"pretensions" === props.activeTab ? (
-                        <>
-                            <Button
-                                onClick={(e) => {
-                                    props.handleClickAddPretension(e)
-                                }}
-                                icon={
-                                    <PlusCircleOutlined
-                                        rev={undefined}
-                                        style={{
-                                            color: "var(--COLOR_GREEN_BUTTON)",
-                                            fontSize: 15,
-                                            verticalAlign: "middle",
-                                        }}
-                                    />
-                                }
-                            >
-                                СОЗДАТЬ
-                            </Button>
-                        </>
+                        <ButtonDashed
+                            text="Создать"
+                            onClick={(e) => {
+                                props.handleClickAddPretension(e)
+                            }}
+                            icon={<PlusIcon />}
+                        />
                     ) : (
                         ""
                     )}
-                    <Tooltip title="Фильтры" key="filter">
-                        <Button
-                            className={
-                                props.stateCommon.checkStores.length !==
-                                props.stateCommon.availableStores.length
-                                    ? "button-active"
-                                    : ""
+                    <ButtonIcon
+                        key="filter"
+                        title="Фильтры"
+                        icon={<FilterIcon />}
+                        onClick={() => {
+                            props.setParametersVisible(true)
+                        }}
+                    />
+                    <ButtonIcon
+                        key="refresh"
+                        title="Обновить"
+                        className="button-refresh"
+                        icon={<RefreshIcon />}
+                        onClick={() => {
+                            props.refreshTbls()
+                        }}
+                    />
+                    <Dropdown
+                        menu={{ items: reportMenuItems }}
+                        trigger={["click"]}
+                    >
+                        <ButtonIcon
+                            key="reports"
+                            title="Отчеты"
+                            icon={
+                                <SnippetsOutlined
+                                    style={{
+                                        color: "#ACACAC",
+                                        fontSize: "19px",
+                                    }}
+                                />
                             }
-                            icon={<FilterIcon />}
-                            ghost={true}
-                            shape="circle"
-                            onClick={() => {
-                                props.setParametersVisible(true)
-                            }}
                         />
-                    </Tooltip>
-                    <Tooltip title="Обновить" key="refresh">
-                        <Button
-                            className="button-refresh"
-                            icon={<RefreshIcon />}
-                            ghost={true}
-                            shape="circle"
-                            onClick={() => {
-                                props.refreshTbls()
-                            }}
-                        />
-                    </Tooltip>
-                    <Tooltip title="Отчеты" key="reports">
-                        <Dropdown
-                            menu={{ items: reportMenuItems }}
-                            trigger={["click"]}
-                        >
-                            <Button
-                                icon={
-                                    <SnippetsOutlined
-                                        style={{
-                                            color: "hotpink",
-                                            fontSize: "24px",
-                                        }}
-                                    />
-                                }
-                                ghost={true}
-                                shape="circle"
-                            ></Button>
-                        </Dropdown>
-                    </Tooltip>
+                    </Dropdown>
                     {props.instruction ? (
                         <Tooltip title="Инструкция" key="manual">
                             <a
@@ -208,10 +179,10 @@ export const PageHeaderOutsourcingForm: React.FC<
                                 rel="noreferrer"
                                 href={props.instruction}
                             >
-                                <Button
+                                <ButtonIcon
+                                    key="manual"
+                                    title="Инструкция"
                                     icon={<ManualIcon />}
-                                    ghost={true}
-                                    shape="circle"
                                 />
                             </a>
                         </Tooltip>

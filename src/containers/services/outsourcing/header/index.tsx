@@ -106,5 +106,3 @@ export const PageHeaderOutsourcingContainer: React.FC<
         />
     )
 }
-
-export default PageHeaderOutsourcingContainer
