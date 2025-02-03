@@ -1,3 +1,6 @@
+.legend {
+    padding: 5px;
+}
 .legend__item-color {
     height: 20px;
     width: 20px;
@@ -13,4 +16,13 @@
 
 .legend__item-color_modifield {
     background-color: var(--COLOR-APPLICATIONS-TABLE-MODIFIELD);
+}
+.legend__item-text {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    margin: 0;
 }

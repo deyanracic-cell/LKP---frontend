@@ -30,7 +30,7 @@
     font-size: 12px;
     font-style: normal;
     font-weight: 350;
-    line-height: 110%; /* 13.2px */
+    line-height: 100%;
 }
 .FooterApp__list {
     display: flex;

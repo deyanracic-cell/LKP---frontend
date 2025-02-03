@@ -112,9 +112,7 @@ const LayoutContainer: React.FC = () => {
                             ) : (
                                 ""
                             )}
-                            <div>
-                                <MainRouter />
-                            </div>
+                            <MainRouter />
                         </div>
                     </Content>
                     <FooterApp />

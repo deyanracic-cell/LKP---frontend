@@ -49,7 +49,9 @@ export const OutsourcingSheetCompletedReportBody: React.FC<
                     )
                 })
             ) : (
-                <div>Нет данных</div>
+                <p className="OutsourcingSheetCompletedReportBody__notInfo">
+                    Нет данных
+                </p>
             )}
         </>
     )

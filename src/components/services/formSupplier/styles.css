@@ -82,7 +82,7 @@
     font-size: 14px;
     font-style: normal;
     font-weight: 400;
-    line-height: 110%;
+    line-height: 100%;
 }
 .FormSupplierComponent__btn:hover {
     background-color: var(--COLOR-ACTIVE_ITEMS) !important;

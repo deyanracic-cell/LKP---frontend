@@ -33,7 +33,9 @@ export const OutsourcingWorkRatingReportBody: React.FC<
                     />
                 </>
             ) : (
-                <p>Нет данных</p>
+                <p className="OutsourcingWorkRatingReportBody__notInfo">
+                    Нет данных
+                </p>
             )}
         </>
     )

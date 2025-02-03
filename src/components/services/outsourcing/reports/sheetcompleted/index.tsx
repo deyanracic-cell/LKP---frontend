@@ -12,12 +12,13 @@ export const OutsourcingSheetCompletedReportForm: React.FC<
 > = (props: IOutsourcingSheetCompletedReportProps) => {
     return (
         <div
+            className="OutsourcingSheetCompletedReportForm"
             id="sheet-completed-content"
-            style={{
-                padding: PADDING_MAIN,
-                height: LAYOUT_HEIGHT,
-                overflow: "auto",
-            }}
+            // style={{
+            //     padding: PADDING_MAIN,
+            //     height: LAYOUT_HEIGHT,
+            //     overflow: "auto",
+            // }}
         >
             <Spin size="large" spinning={props.loading}>
                 <Form form={props.form} layout="horizontal" size="small">

@@ -97,6 +97,7 @@ export const PageHeaderOutsourcingContainer: React.FC<
             refreshTbls={props.refreshTbls}
             stateCommon={stateCommon}
             activeTab={props.activeTab}
+            setActiveTab={props.setActiveTab}
             instruction={instruction}
             handleClickAddEmployee={handleClickAddEmployee}
             downloadFileEmployees={downloadFileEmployees}

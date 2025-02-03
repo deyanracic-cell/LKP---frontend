@@ -30,18 +30,20 @@ const CompletingApplicationComponent: React.FC<
             size="small"
         >
             <Flex
-                gap={"small"}
+                gap="small"
                 justify="center"
                 className="completingApplication__container"
-                wrap={"wrap"}
+                wrap="wrap"
             >
                 <Form.Item
                     name="period"
-                    label="Период"
+                    label={
+                        <p className="completingApplication__label">Период</p>
+                    }
                     className="completingApplication__item"
                 >
                     <DatePicker.RangePicker
-                        className="completingApplication__range-picker"
+                        className="completingApplication__rangePicker"
                         format="DD.MM.YYYY"
                         locale={locale}
                         // @ts-ignore
@@ -51,7 +53,9 @@ const CompletingApplicationComponent: React.FC<
                 </Form.Item>
                 <Form.Item
                     name="stores"
-                    label="Магазины"
+                    label={
+                        <p className="completingApplication__label">Магазины</p>
+                    }
                     className="completingApplication__item"
                 >
                     <Select

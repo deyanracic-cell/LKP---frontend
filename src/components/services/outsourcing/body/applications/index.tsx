@@ -16,11 +16,16 @@ export const OutsourcingApplicationsComponent: React.FC<
         return [
             // т.к. у ячеек с датой строго задана ширина, то для фиксированных столбцов тоже нужно задать, иначе при изменении столбцов, будет каша
             {
-                title: "Магазины",
+                title: (
+                    <p className="OutsourcingApplicationsComponent__headerTitle">
+                        Магазины
+                    </p>
+                ),
                 dataIndex: "shop",
+                className: "outsorsing-table__shop",
+
                 align: "left",
                 ellipsis: true,
-                className: "min-width outsorsing-table__shop",
                 fixed: "left",
                 width: 150,
                 sorter: (
@@ -50,12 +55,16 @@ export const OutsourcingApplicationsComponent: React.FC<
                 },
             },
             {
-                title: "Направление",
+                title: (
+                    <p className="OutsourcingApplicationsComponent__headerTitle">
+                        Направление
+                    </p>
+                ),
                 dataIndex: "direction",
+                className: "outsorsing-table__direction",
                 align: "left",
                 ellipsis: true,
-                className: "min-width outsorsing-table__direction",
-                width: 200,
+                width: 250,
                 fixed: "left",
                 sorter: (
                     a: IOutsourcingApplicationsTableRow,
@@ -70,11 +79,15 @@ export const OutsourcingApplicationsComponent: React.FC<
                 ) => record.direction === value,
             },
             {
-                title: "Вид работы",
+                title: (
+                    <p className="OutsourcingApplicationsComponent__headerTitle">
+                        Вид работы
+                    </p>
+                ),
                 dataIndex: "typeWork",
                 align: "left",
                 ellipsis: true,
-                className: "min-width outsorsing-table__typeWork",
+                className: "outsorsing-table__typeWork",
                 width: 280,
                 fixed: "left",
                 sorter: (
@@ -90,19 +103,13 @@ export const OutsourcingApplicationsComponent: React.FC<
                 ) => record.typeWork === value,
                 render: (
                     typeWork: string,
-                    record: IOutsourcingApplicationsTableRow,
-                    rowIndex: Number
+                    record: IOutsourcingApplicationsTableRow
                 ) => {
                     return (
                         <Button
                             type="link"
                             size="small"
-                            style={{
-                                padding: 0,
-                                whiteSpace: "break-spaces",
-                                // width: "80%",
-                                textAlign: "left",
-                            }}
+                            className="OutsourcingApplicationsComponent__typeWorkBtn"
                             onClick={(event) => {
                                 event.stopPropagation()
                                 props.clickApplicationAddRow(record)
@@ -114,10 +121,16 @@ export const OutsourcingApplicationsComponent: React.FC<
                 },
             },
             {
-                title: "Пол (м/ж)",
+                title: (
+                    <p className="OutsourcingApplicationsComponent__headerTitle">
+                        Пол <br />
+                        (м/ж)
+                    </p>
+                ),
+                width: 105,
                 dataIndex: "gender",
-                align: "left",
                 className: "outsorsing-table__gender",
+                align: "left",
                 ellipsis: true,
                 fixed: "left",
                 filters: filterList(["М", "Ж"]),
@@ -146,19 +159,20 @@ export const OutsourcingApplicationsComponent: React.FC<
     return (
         <Table
             rowKey={key}
-            className="outsourcing-table"
-            id="outsourcing-table"
+            className="outsourcing-table OutsourcingApplicationsComponent"
+            id="outsourcing-table OutsourcingApplicationsComponent"
             loading={props.loading}
             columns={columns}
             dataSource={props.tableContent}
-            bordered
+            bordered={false}
             pagination={false}
-            size={"small"}
+            size="small"
             scroll={{ x: "max-content" }}
-            rowClassName={(record, index) =>
-                "outsourcing-tr " +
-                (index % 2 === 0 ? "table-row-light" : "table-row-dark")
-            }
+            // rowClassName={(record, index) =>
+            //     "outsourcing-tr " +
+            //     (index % 2 === 0 ? "table-row-light" : "table-row-dark")
+            // }
+            rowClassName="OutsourcingApplicationsComponent__tableRow"
             sticky={true}
         />
     )

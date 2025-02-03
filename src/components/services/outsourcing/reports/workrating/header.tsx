@@ -1,45 +1,48 @@
 /* eslint-disable */
 
-import { Button, Col, DatePicker, Form, Row, Select, Space } from "antd"
+import { Col, DatePicker, Form, Row, Select, Space } from "antd"
 import { IOutsourcingWorkRatingCompletedReportProps } from "types"
-import { ReactComponent as ButtonOkWhiteIcon } from "icons/button_ok_white.svg"
 import { inputContainOption } from "modules/antd/utils"
 import locale from "antd/es/date-picker/locale/ru_RU"
 import { PageHeader } from "@ant-design/pro-layout"
 import "./styles.css"
+import { TitlePage } from "components/ui/titlePage/titlePage"
+import { BaseButton } from "components/ui/BaseButton/BaseButton"
+import "./styles.css"
+
 const { Option } = Select
 
 export const OutsourcingWorkRatingReportHeader: React.FC<
     IOutsourcingWorkRatingCompletedReportProps
 > = (props) => {
     return (
-        <>
+        <div className="OutsourcingWorkRatingReportHeader">
             <PageHeader
-                className="outsourcing-page-header"
+                className="outsourcing-page-header OutsourcingWorkRatingReportHeader__header"
                 backIcon={false}
-                title="ОЦЕНКА КАЧЕСТВА РАБОТ"
-                subTitle={[
-                    <Space key="outsourcing-header-subtitle">
-                        <>
-                            <Button
-                                className="green"
-                                disabled={props.loading}
-                                key={"generateReport"}
-                                onClick={() => props.generateReport()}
-                            >
-                                <Space>
-                                    <ButtonOkWhiteIcon />
-                                    Сформировать
-                                </Space>
-                            </Button>
-                        </>
-                    </Space>,
+                title={<TitlePage title="Оценка качества работ" />}
+                subTitle={null}
+                extra={[
+                    <BaseButton
+                        text="Сформировать"
+                        type="button"
+                        disabled={props.loading}
+                        key="generateReport"
+                        onClick={() => props.generateReport()}
+                    />,
                 ]}
             />
 
-            <Row className="rating__header">
-                <Col span={10}>
-                    <Form.Item name="period" label="Период">
+            <Row className="OutsourcingWorkRatingReportHeader__row">
+                <Col span={11}>
+                    <Form.Item
+                        name="period"
+                        label={
+                            <p className="OutsourcingWorkRatingReportHeader__itemTitle">
+                                Период
+                            </p>
+                        }
+                    >
                         <DatePicker.RangePicker
                             className="range-picker range-picker_w100"
                             format="DD.MM.YYYY"
@@ -51,10 +54,14 @@ export const OutsourcingWorkRatingReportHeader: React.FC<
                         />
                     </Form.Item>
                 </Col>
-                <Col span={10}>
+                <Col span={11}>
                     <Form.Item
                         name="workEmployees"
-                        label="Сотрудники"
+                        label={
+                            <p className="OutsourcingWorkRatingReportHeader__itemTitle">
+                                Сотрудники
+                            </p>
+                        }
                         // rules={[{required: true, message: '' }]}
                     >
                         <Select
@@ -81,10 +88,14 @@ export const OutsourcingWorkRatingReportHeader: React.FC<
                         </Select>
                     </Form.Item>
                 </Col>
-                <Col span={10}>
+                <Col span={11}>
                     <Form.Item
                         name="workTypes"
-                        label="Виды работ"
+                        label={
+                            <p className="OutsourcingWorkRatingReportHeader__itemTitle">
+                                Виды работ
+                            </p>
+                        }
                         // rules={[{e required: true, message: '' }]}
                     >
                         <Select
@@ -107,8 +118,15 @@ export const OutsourcingWorkRatingReportHeader: React.FC<
                         </Select>
                     </Form.Item>
                 </Col>
-                <Col span={10}>
-                    <Form.Item name="checkStores" label="Магазины">
+                <Col span={11}>
+                    <Form.Item
+                        name="checkStores"
+                        label={
+                            <p className="OutsourcingWorkRatingReportHeader__itemTitle">
+                                Магазины
+                            </p>
+                        }
+                    >
                         <Select
                             mode="multiple"
                             maxTagCount="responsive"
@@ -143,6 +161,6 @@ export const OutsourcingWorkRatingReportHeader: React.FC<
                     </Form.Item>
                 </Col>
             </Row>
-        </>
+        </div>
     )
 }

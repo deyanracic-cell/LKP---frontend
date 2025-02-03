@@ -4,7 +4,7 @@
     font-size: 12px;
     font-style: normal;
     font-weight: 400;
-    line-height: 80%;
+    line-height: 100%;
     margin: 0;
 }
 .ParamsUndersupplyReportForm__form {
@@ -24,7 +24,7 @@
     font-size: 12px;
     font-style: normal;
     font-weight: 400;
-    line-height: 80%;
+    line-height: 100%;
     opacity: 0.4;
 }
 .ParamsUndersupplyReportForm
@@ -36,7 +36,7 @@
     font-size: 12px;
     font-style: normal;
     font-weight: 400;
-    line-height: 80%;
+    line-height: 100%;
     display: flex;
     align-items: center;
 }

@@ -161,21 +161,15 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                         props.actionComposition.map((action: string) => {
                             const columnProps = columnsProps[action]
                             return (
-                                <Tooltip
+                                <ButtonActionIcon
                                     title={columnProps.name}
                                     key={uuidv4()}
-                                >
-                                    <ButtonActionIcon
-                                        className={columnProps.className}
-                                        icon={columnProps.icon}
-                                        onClick={() => {
-                                            props.handleActionOnClick(
-                                                row,
-                                                action
-                                            )
-                                        }}
-                                    />
-                                </Tooltip>
+                                    className={columnProps.className}
+                                    icon={columnProps.icon}
+                                    onClick={() => {
+                                        props.handleActionOnClick(row, action)
+                                    }}
+                                />
                             )
                         })
                     return (

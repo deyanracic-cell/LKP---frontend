@@ -1,11 +1,14 @@
 /* eslint-disable */
 
-import { Button, Popconfirm, Space, Table } from "antd"
+import { Button, Popconfirm, Space, Table, Tooltip } from "antd"
 import { IOutsourcingEmployeesComponentProps } from "types"
 import { filterList, filterSearch, getColumnSearchProps } from "modules/utils"
 import { IOutsourcingEmployeesTableRow } from "api/outsourcing/types"
 import { DeleteOutlined, EditOutlined } from "@ant-design/icons"
 import { OutsourcingEmployeeEditContainer } from "containers/services/outsourcing/body/employees/edit"
+import { ButtonActionIcon } from "components/ui/buttonActionIcon/buttonActionIcon"
+import { ReactComponent as EditIcon } from "icons/edit-icon.svg"
+import { ReactComponent as CancelIcon } from "icons/cancel-icon.svg"
 
 export const OutsourcingEmployeesComponent: React.FC<
     IOutsourcingEmployeesComponentProps
@@ -13,7 +16,11 @@ export const OutsourcingEmployeesComponent: React.FC<
     function getColumns() {
         const commonColumns = [
             {
-                title: "Сотрудник",
+                title: (
+                    <p className="OutsourcingEmployeesComponent__tableHeadTitle">
+                        Сотрудник
+                    </p>
+                ),
                 dataIndex: "employee",
                 align: "left",
                 fixed: "left",
@@ -24,7 +31,11 @@ export const OutsourcingEmployeesComponent: React.FC<
                 ...getColumnSearchProps("employee", "сотрудника"),
             },
             {
-                title: "Город",
+                title: (
+                    <p className="OutsourcingEmployeesComponent__tableHeadTitle">
+                        Город
+                    </p>
+                ),
                 dataIndex: "city",
                 align: "left",
                 fixed: "left",
@@ -41,7 +52,11 @@ export const OutsourcingEmployeesComponent: React.FC<
                 ) => record.city === value,
             },
             {
-                title: "Дата рождения",
+                title: (
+                    <p className="OutsourcingEmployeesComponent__tableHeadTitle">
+                        Дата рождения
+                    </p>
+                ),
                 dataIndex: "birthdate",
                 align: "left",
                 fixed: "left",
@@ -51,7 +66,11 @@ export const OutsourcingEmployeesComponent: React.FC<
                 ) => a.date.localeCompare(b.date),
             },
             {
-                title: "Паспорт",
+                title: (
+                    <p className="OutsourcingEmployeesComponent__tableHeadTitle">
+                        Паспорт
+                    </p>
+                ),
                 dataIndex: "passport",
                 align: "left",
                 fixed: "left",
@@ -62,21 +81,33 @@ export const OutsourcingEmployeesComponent: React.FC<
                 ...getColumnSearchProps("passport", "по паспорту"),
             },
             {
-                title: "ИНН",
+                title: (
+                    <p className="OutsourcingEmployeesComponent__tableHeadTitle">
+                        ИНН
+                    </p>
+                ),
                 dataIndex: "inn",
                 align: "left",
                 fixed: "left",
                 ...getColumnSearchProps("inn", "по ИНН"),
             },
             {
-                title: "Телефон",
+                title: (
+                    <p className="OutsourcingEmployeesComponent__tableHeadTitle">
+                        Телефон
+                    </p>
+                ),
                 dataIndex: "phone",
                 align: "left",
                 fixed: "left",
                 ...getColumnSearchProps("phone", "по телефону"),
             },
             {
-                title: "Работает с",
+                title: (
+                    <p className="OutsourcingEmployeesComponent__tableHeadTitle">
+                        Работает с
+                    </p>
+                ),
                 dataIndex: "date",
                 align: "left",
                 fixed: "left",
@@ -85,19 +116,12 @@ export const OutsourcingEmployeesComponent: React.FC<
                     b: IOutsourcingEmployeesTableRow
                 ) => a.date.localeCompare(b.date),
             },
-            // {
-            //     title: 'Статус СБ',
-            //     dataIndex: 'status',
-            //     align: 'left',
-            //     fixed: 'left',
-            //     sorter: (
-            //         a: IOutsourcingEmployeesTableRow,
-            //         b: IOutsourcingEmployeesTableRow
-            //     ) => a.employee.localeCompare(b.status.value),
-            //     ...getColumnSearchProps('status', 'статуса СБ'),
-            // },
             {
-                title: "Статус СБ",
+                title: (
+                    <p className="OutsourcingEmployeesComponent__tableHeadTitle">
+                        Статус СБ
+                    </p>
+                ),
                 dataIndex: "status",
                 align: "left",
                 fixed: "left",
@@ -108,13 +132,21 @@ export const OutsourcingEmployeesComponent: React.FC<
                 ...getColumnSearchProps("status", "статуса СБ"),
             },
             {
-                title: "Комментарий СБ",
+                title: (
+                    <p className="OutsourcingEmployeesComponent__tableHeadTitle">
+                        Комментарий СБ
+                    </p>
+                ),
                 dataIndex: "reasonForRevision",
                 align: "left",
                 fixed: "left",
             },
             {
-                title: "",
+                title: (
+                    <p className="OutsourcingEmployeesComponent__tableHeadTitle">
+                        Ред./Удалить
+                    </p>
+                ),
                 dataIndex: "employeeGuid",
                 align: "center",
                 width: 100,
@@ -123,8 +155,8 @@ export const OutsourcingEmployeesComponent: React.FC<
                     record: IOutsourcingEmployeesTableRow
                 ) => {
                     return (
-                        <Space size={"small"}>
-                            <Button
+                        <Space size="small">
+                            {/* <Button
                                 className={
                                     record.statusName === "REVISION"
                                         ? "green"
@@ -132,6 +164,15 @@ export const OutsourcingEmployeesComponent: React.FC<
                                 }
                                 icon={<EditOutlined rev={undefined} />}
                                 shape="circle"
+                                onClick={() => {
+                                    props.editEmployee(record.employeeGuid)
+                                }}
+                            /> */}
+                            <ButtonActionIcon
+                                title="Редактировать сотрудника"
+                                key="edit"
+                                className="action-accept"
+                                icon={<EditIcon />}
                                 onClick={() => {
                                     props.editEmployee(record.employeeGuid)
                                 }}
@@ -146,11 +187,18 @@ export const OutsourcingEmployeesComponent: React.FC<
                                     event.stopPropagation()
                                 }
                             >
-                                <Button
-                                    // size="small"
+                                {/* <Button
                                     className="red"
                                     icon={<DeleteOutlined rev={undefined} />}
                                     shape="circle"
+                                    onClick={(event) => event.stopPropagation()}
+                                /> */}
+
+                                <ButtonActionIcon
+                                    key="cancel"
+                                    title="Удалить сотрудника"
+                                    className="action-cancel"
+                                    icon={<CancelIcon />}
                                     onClick={(event) => event.stopPropagation()}
                                 />
                             </Popconfirm>
@@ -166,17 +214,18 @@ export const OutsourcingEmployeesComponent: React.FC<
     return (
         <>
             <Table
-                className="employees-table"
-                id="employees-table"
+                className="employees-table OutsourcingEmployeesComponent"
+                id="employees-table OutsourcingEmployeesComponent"
                 loading={props.loading}
                 //@ts-ignore
                 columns={columns}
                 dataSource={props.tableContent}
                 bordered
                 pagination={false}
-                size={"small"}
-                rowKey={"employeeGuid"}
-                sticky={true}
+                rowClassName="OutsourcingEmployeesComponent__tableRow"
+                size="small"
+                // rowKey="employeeGuid" // должен быть уникальным, иначе какой смысл?
+                sticky
             />
             <OutsourcingEmployeeEditContainer />
         </>

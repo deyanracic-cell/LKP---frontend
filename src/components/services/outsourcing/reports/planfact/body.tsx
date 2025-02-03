@@ -46,7 +46,9 @@ export const OutsourcingPlanFactReportBody: React.FC<
                     <PlanFactTemplate {...templateProps} key={"pf_2"} />
                 </>
             ) : (
-                <div>Нет данных</div>
+                <p className="OutsourcingPlanFactReportBody__notInfo">
+                    Нет данных
+                </p>
             )}
         </>
     )

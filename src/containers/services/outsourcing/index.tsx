@@ -1,32 +1,35 @@
-/* eslint-disable */
-
 import React, { useState } from "react"
 import { IRootState } from "redux/reducers/state"
 import { useSelector } from "react-redux"
 import { outsourcingActions } from "redux/actions"
 import { Spin } from "antd"
 import { useAppDispatch } from "redux/store"
-import { PageHeaderOutsourcingContainer } from "./header"
-import { TabsOutsourcingContainer } from "./body"
 import { ModalParamsShopsContainer } from "containers/main/modalParamsShop"
 import { IPeriodString } from "types"
+import { TAB_KEYS_OUTSORSING } from "const/constants"
+import { TabsOutsourcingContainer } from "./body"
+import { PageHeaderOutsourcingContainer } from "./header"
 
 export const OutsourcingContainer: React.FC = () => {
     const dispatch = useAppDispatch()
     const [parametersVisible, setParametersVisible] = useState(false)
-    const stateOutsourcingLoading = useSelector(
-        (state: IRootState) => state.outsourcing.loading
-    )
-    const stateOutsourcingPeriod = useSelector(
-        (state: IRootState) => state.outsourcing.period
-    )
-    const stateCommon = useSelector((state: IRootState) => state.common)
+    const stateOutsourcingLoading = useSelector((state: IRootState) => {
+        return state.outsourcing.loading
+    })
+    const stateOutsourcingPeriod = useSelector((state: IRootState) => {
+        return state.outsourcing.period
+    })
+    const stateCommon = useSelector((state: IRootState) => {
+        return state.common
+    })
 
     const [formatsParamsValue, setFormatsParamsValue] = useState(
-        stateCommon.availableFormats.map((param) => param.id)
+        stateCommon.availableFormats.map((param) => {
+            return param.id
+        })
     )
     const [citiesParamsValue, setCitiesParamsValue] = useState(false)
-    const [activeTab, setActiveTab] = useState("applications")
+    const [activeTab, setActiveTab] = useState(TAB_KEYS_OUTSORSING.APPLICATIONS)
 
     const refreshTbls = () => {
         dispatch(outsourcingActions.setReloadAllTables(true))
@@ -44,6 +47,7 @@ export const OutsourcingContainer: React.FC = () => {
                     setParametersVisible={setParametersVisible}
                     refreshTbls={refreshTbls}
                     activeTab={activeTab}
+                    setActiveTab={setActiveTab}
                 />
                 <ModalParamsShopsContainer
                     parametersVisible={parametersVisible}
@@ -54,7 +58,7 @@ export const OutsourcingContainer: React.FC = () => {
                     setCitiesParamsValue={setCitiesParamsValue}
                     period={stateOutsourcingPeriod}
                     applyParameters={applyParameters}
-                    periodVisible={true}
+                    periodVisible
                 />
                 <TabsOutsourcingContainer
                     setActiveTab={setActiveTab}

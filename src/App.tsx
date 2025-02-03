@@ -5,8 +5,8 @@ import { AppContainer } from "containers/app"
 import { BrowserRouter } from "react-router-dom"
 import GoogleFontLoader from "react-google-font-loader"
 // import 'antd/dist/reset.css';
-import "./App.css"
 import "./index.css"
+import "./App.css"
 import supportedBrowsers from "supportedBrowsers"
 import { Result } from "antd"
 
@@ -26,8 +26,7 @@ const App: React.FC = () => {
                 <GoogleFontLoader
                     fonts={[
                         {
-                            font: "Lato",
-                            // font: 'Circe',
+                            font: "Circe",
                             weights: [400, 700],
                         },
                         {

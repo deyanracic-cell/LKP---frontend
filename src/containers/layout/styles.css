@@ -12,6 +12,7 @@
     margin: 0 auto;
     /* max-width: var(--MAIN_CONTENT_MAX_WIDTH); */
     width: 100%;
+    height: 100%;
 }
 
 .llll {
@@ -42,7 +43,7 @@ button.primary {
 }
 
 button.red {
-    background: var(--COLOR_RED_BUTTON) !important;
+    background: rgb(248, 104, 104) !important;
     color: white !important;
 }
 .required_orange {

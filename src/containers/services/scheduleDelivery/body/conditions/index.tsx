@@ -60,30 +60,27 @@ export const TableScheduleConditionsContainer: React.FC<
             render: (text: string, record: IScheduleTableConditionsContent) => (
                 <div className="TableScheduleConditionsContainer__actions">
                     {!record.isTemporarySchedule ? (
-                        <Tooltip
+                        <ButtonActionIcon
                             title="Редактировать условия поставки"
                             key="edit"
-                        >
-                            <ButtonActionIcon
-                                className="action-accept"
-                                icon={<EditIcon />}
-                                onClick={() => {
-                                    editScheduleDelivery(record)
-                                }}
-                            />
-                        </Tooltip>
+                            className="action-accept"
+                            icon={<EditIcon />}
+                            onClick={() => {
+                                editScheduleDelivery(record)
+                            }}
+                        />
                     ) : (
                         ""
                     )}
-                    <Tooltip title="Отключить график поставки" key="cancel">
-                        <ButtonActionIcon
-                            className="action-cancel"
-                            icon={<CancelIcon />}
-                            onClick={() => {
-                                cancelScheduleDelivery(record)
-                            }}
-                        />
-                    </Tooltip>
+                    <ButtonActionIcon
+                        title="Отключить график поставки"
+                        key="cancel"
+                        className="action-cancel"
+                        icon={<CancelIcon />}
+                        onClick={() => {
+                            cancelScheduleDelivery(record)
+                        }}
+                    />
                 </div>
             ),
         },
