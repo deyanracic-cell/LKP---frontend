@@ -15,41 +15,35 @@ import dayjs from "dayjs"
 export const OutsourcingEmployeeEditContainer: React.FC = () => {
     const { currentEmployeeUpdateGuid, viewEditEmployee, employeePhoto } =
         useSelector((state: IRootState) => state.outsourcing)
-
     const stateCommon = useSelector((state: IRootState) => state.common)
     const currentSupplier = useSelector(
         (state: IRootState) => state.user.currentSupplier
     )
 
-    const {
-        data: getCurrentEmployee,
-        refetch: refreshCurrentEmployee,
-        isFetching: loadingEmployees,
-    } = outsourcingApi.endpoints.getOtsourcingEmployees.useQuery({
-        supplierCode: currentSupplier.id,
-        stores:
-            stateCommon.checkStores.length !==
-            stateCommon.availableStores.length
-                ? stateCommon.checkStores.map((param) => param.id).join(",")
-                : "None",
-        returnFiles: true,
-        employeeGuid: currentEmployeeUpdateGuid,
-    })
-
+    const { data: getCurrentEmployee, isFetching: loadingEmployees } =
+        outsourcingApi.endpoints.getOtsourcingEmployees.useQuery({
+            supplierCode: currentSupplier.id,
+            stores:
+                stateCommon.checkStores.length !==
+                stateCommon.availableStores.length
+                    ? stateCommon.checkStores.map((param) => param.id).join(",")
+                    : "None",
+            returnFiles: true,
+            employeeGuid: currentEmployeeUpdateGuid,
+        })
     const dispatch = useAppDispatch()
     const [form] = Form.useForm()
     const [employeeUpdatePerformFetch, { isLoading: loading }] =
         outsourcingApi.endpoints.updateOtsourcingEmployee.useMutation()
-    const [formData, setFormData] = useState({})
     const [isRevision, setIsRevision] = useState(false)
 
+    // useEffect(() => {
+    //     if (viewEditEmployee) {
+    //         refreshCurrentEmployee()
+    //     }
+    // }, [viewEditEmployee, refreshCurrentEmployee])
     useEffect(() => {
-        if (viewEditEmployee) {
-            refreshCurrentEmployee()
-        }
-    }, [viewEditEmployee, refreshCurrentEmployee])
-    useEffect(() => {
-        if (getCurrentEmployee && viewEditEmployee) {
+        if (getCurrentEmployee?.data.tableContent && viewEditEmployee) {
             form.setFieldsValue({
                 // fileData: getCurrentEmployee?.data.tableContent[0].fileData,
                 inn: getCurrentEmployee.data.tableContent[0].inn,
@@ -84,6 +78,8 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
             dispatch(
                 outsourcingActions.setEmployeePhoto(
                     getCurrentEmployee.data.tableContent[0].fileData
+                        ? getCurrentEmployee.data.tableContent[0].fileData
+                        : null
                 )
             )
         }
@@ -91,18 +87,14 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
         form,
         dispatch,
         getCurrentEmployee,
-        refreshCurrentEmployee,
         viewEditEmployee,
+        currentEmployeeUpdateGuid,
     ])
-    useEffect(() => {
-        // cинхронизация Redux и локального состояния формы
-        form.setFieldsValue(formData)
-    }, [form, formData])
-
     const close = () => {
         form.resetFields()
         dispatch(outsourcingActions.setViewEditEmployee(false))
-        dispatch(outsourcingActions.setEmployeePhoto(""))
+        dispatch(outsourcingActions.setEmployeePhoto(null))
+        dispatch(outsourcingActions.setCurrentEmployeeGuidUpdate(""))
     }
 
     const applyParameters = async () => {

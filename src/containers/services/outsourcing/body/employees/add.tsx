@@ -1,5 +1,3 @@
-/* eslint-disable */
-
 import { useCallback } from "react"
 import { Form } from "antd"
 import { useSelector } from "react-redux"
@@ -14,13 +12,18 @@ import { openNotification } from "modules/common"
 
 export const OutsourcingEmployeeAddContainer: React.FC = () => {
     const dispatch = useAppDispatch()
-    const stateOutsourcing = useSelector(
-        (state: IRootState) => state.outsourcing
+    const { employeePhoto, viewAddEmployee } = useSelector(
+        (state: IRootState) => {
+            return state.outsourcing
+        }
     )
-    const stateCommon = useSelector((state: IRootState) => state.common)
-    const currentSupplier = useSelector(
-        (state: IRootState) => state.user.currentSupplier
-    )
+
+    const stateCommon = useSelector((state: IRootState) => {
+        return state.common
+    })
+    const currentSupplier = useSelector((state: IRootState) => {
+        return state.user.currentSupplier
+    })
 
     const [employeeAddPerformFetch, { isLoading: loading }] =
         outsourcingApi.endpoints.addOtsourcingEmployee.useMutation()
@@ -35,7 +38,7 @@ export const OutsourcingEmployeeAddContainer: React.FC = () => {
 
     const applyParameters = useCallback(async () => {
         form.validateFields().then(async (formValues) => {
-            if (!stateOutsourcing.employeePhoto) {
+            if (!employeePhoto) {
                 openNotification(
                     "warning",
                     "Добавление сотрудника",
@@ -51,7 +54,9 @@ export const OutsourcingEmployeeAddContainer: React.FC = () => {
                     stateCommon.checkStores.length !==
                     stateCommon.availableStores.length
                         ? stateCommon.checkStores
-                              .map((param) => param.id)
+                              .map((param) => {
+                                  return param.id
+                              })
                               .join(",")
                         : "None",
                 inn: formValues.inn,
@@ -63,7 +68,7 @@ export const OutsourcingEmployeeAddContainer: React.FC = () => {
                 passportNumber: formValues.passportNumber,
                 address: formValues.address,
                 phone: formValues.phone.replace(/[^\d]/g, ""),
-                fileData: stateOutsourcing.employeePhoto,
+                fileData: employeePhoto,
                 birthdate: formValues.birthdate,
                 cityGuid: formValues.city,
                 date: formValues.date?.format(),
@@ -80,7 +85,9 @@ export const OutsourcingEmployeeAddContainer: React.FC = () => {
                     "Сотрудник добавлен и отправлен на проверку в СБ"
                 )
                 close()
-            } catch {}
+            } catch (error) {
+                console.error(error)
+            }
         })
     }, [
         close,
@@ -89,12 +96,12 @@ export const OutsourcingEmployeeAddContainer: React.FC = () => {
         form,
         stateCommon.availableStores.length,
         stateCommon.checkStores,
-        stateOutsourcing,
+        employeePhoto,
     ])
 
     return (
         <OutsourcingEmployeeAddComponent
-            visible={stateOutsourcing.viewAddEmployee}
+            visible={viewAddEmployee}
             loading={loading}
             applyParameters={applyParameters}
             close={close}

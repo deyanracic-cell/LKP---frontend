@@ -3,15 +3,16 @@
 import { Modal, Select, Form, DatePicker, Spin, Input, Row, Col } from "antd"
 import { IOutsourcingEmployeeAddComponentProps } from "types"
 import locale from "antd/es/date-picker/locale/ru_RU"
-import { PhoneOutlined } from "@ant-design/icons"
 import dayjs, { Dayjs } from "dayjs"
-import { UploadPhoto } from "./photo"
 import { MaskedInput } from "antd-mask-input"
 import { TitleModal } from "components/ui/titleModal/titleModal"
-import { ReactComponent as ModalCloseIcon } from "../../../../../icons/cancel-icon.svg"
 import "./styles.css"
 import { BaseButton } from "components/ui/BaseButton/BaseButton"
+// eslint-disable-next-line import/no-extraneous-dependencies
+import { PhoneOutlined } from "@ant-design/icons"
 import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
+import { UploadPhoto } from "./photo"
+import { ReactComponent as ModalCloseIcon } from "../../../../../icons/cancel-icon.svg"
 
 const { Option } = Select
 const minAgeDate = dayjs().add(-14, "year")
@@ -48,7 +49,6 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                 <Spin spinning={props.loading} delay={300}>
                     <Form.Item className="OutsourcingEmployeeAddComponent__item">
                         <UploadPhoto
-                            form={props.form}
                             isEdit={props.title === "Редактирование сотрудника"}
                             visible={props.visible}
                         />
@@ -75,7 +75,7 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                         }
                     >
                         <Input
-                            placeholder={"Если фамилия менялась"}
+                            placeholder="Если фамилия менялась"
                             disabled={props.isRevision}
                         />
                     </Form.Item>
@@ -128,7 +128,7 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                         />
                     </Form.Item>
 
-                    <Row style={{ width: "100%" }} justify={"end"}>
+                    <Row style={{ width: "100%" }} justify="end">
                         <Col span={11}>
                             <Form.Item
                                 className="OutsourcingEmployeeAddComponent__item"
@@ -227,9 +227,7 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                                     message: "Пожалуйста, введите телефон!",
                                 },
                                 {
-                                    pattern: new RegExp(
-                                        "^\\d{1}\\d{3}\\d{3}\\d{2}\\d{2}$"
-                                    ),
+                                    pattern: /^\d{1}\d{3}\d{3}\d{2}\d{2}$/,
                                     message: "Некорректный формат телефона",
                                 },
                             ]}
@@ -252,14 +250,12 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                                 {
                                     required: true,
                                     message: "Пожалуйста, введите телефон!",
-                                    pattern: new RegExp(
-                                        "^\\+7 \\d{3} \\d{3} \\d{2} \\d{2}$"
-                                    ),
+                                    pattern: /^\+7 \d{3} \d{3} \d{2} \d{2}$/,
                                 },
                             ]}
                         >
                             <MaskedInput
-                                mask={"+7 000 000 00 00"}
+                                mask="+7 000 000 00 00"
                                 prefix={<PhoneOutlined rev={undefined} />}
                             />
                         </Form.Item>
@@ -275,9 +271,7 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                     >
                         <Input
                             disabled={props.isRevision}
-                            placeholder={
-                                "Индекс, город, улица, дом, корпус или строение, номер квартиры"
-                            }
+                            placeholder="Индекс, город, улица, дом, корпус или строение, номер квартиры"
                         />
                     </Form.Item>
 
@@ -294,7 +288,7 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                         <Select
                             placeholder="Укажите город"
                             optionFilterProp="children"
-                            allowClear={true}
+                            allowClear
                             filterOption={(
                                 input: string,
                                 option: { children: string } | undefined

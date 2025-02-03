@@ -1,13 +1,12 @@
 /* eslint-disable */
 
-import React, { useEffect, useState } from "react"
+import React, { useLayoutEffect, useState } from "react"
 import { PlusOutlined } from "@ant-design/icons"
 import { Image, Row, Upload, UploadFile, UploadProps } from "antd"
 import { BASE_URL } from "modules/api"
 import type { GetProp } from "antd"
 import { useAppDispatch } from "redux/store"
 import { outsourcingActions } from "redux/actions"
-import { FormInstance } from "antd/lib/form"
 import { useSelector } from "react-redux"
 import { IRootState } from "redux/reducers/state"
 
@@ -23,38 +22,37 @@ const getBase64 = (file: FileType): Promise<string> =>
 
 interface UploadPhotoProps {
     isEdit: boolean
-    form: FormInstance<any>
     visible: boolean
 }
 
-export const UploadPhoto: React.FC<UploadPhotoProps> = ({
-    isEdit,
-    form,
-    visible,
-}) => {
+export const UploadPhoto: React.FC<UploadPhotoProps> = (props) => {
     const dispatch = useAppDispatch()
     const [previewOpen, setPreviewOpen] = useState(false)
     const [previewImage, setPreviewImage] = useState<string | undefined>("")
     const [fileList, setFileList] = useState<UploadFile[]>([])
-    const { currentEmployeeUpdateGuid, employeePhoto } = useSelector(
-        (state: IRootState) => state.outsourcing
-    )
 
-    useEffect(() => {
-        if (!visible) {
-            //очищаем fileList при закрытии модального окна
+    const employeePhoto = useSelector((state: IRootState) => {
+        return state.outsourcing.employeePhoto
+    })
+
+    useLayoutEffect(() => {
+        if (!props.visible) {
+            // очищаем fileList при закрытии модального окна
             setFileList([])
+            setPreviewOpen(false) // закрываем модалку с фото
+            setPreviewImage("")
         }
-    }, [visible])
-    useEffect(() => {
-        if (isEdit) {
-            //получаем изображение из outsourcing.employeePhoto
+    }, [props.visible, setFileList, setPreviewOpen, setPreviewImage])
+
+    useLayoutEffect(() => {
+        if (props.isEdit) {
+            // получаем изображение из outsourcing.employeePhoto
             if (employeePhoto) {
                 const mimeType = employeePhoto.startsWith("data:image/")
                     ? ""
                     : "data:image/jpeg;base64,"
                 setPreviewImage(`${mimeType}${employeePhoto}`)
-                //устанавливаем fileList с уже загруженной картинкой
+                // устанавливаем fileList с уже загруженной картинкой
                 setFileList([
                     {
                         uid: "-1",
@@ -63,15 +61,24 @@ export const UploadPhoto: React.FC<UploadPhotoProps> = ({
                         thumbUrl: `${mimeType}${employeePhoto}`,
                     },
                 ])
+            } else {
+                setPreviewImage("")
+                setFileList([])
             }
         }
-    }, [isEdit, form, currentEmployeeUpdateGuid, employeePhoto])
+    }, [
+        props.isEdit,
+        props.visible,
+        employeePhoto,
+        setFileList,
+        setPreviewImage,
+    ])
 
     const handlePreview = async (file: UploadFile) => {
         if (!file.url && !file.preview && file.originFileObj) {
             file.preview = await getBase64(file.originFileObj as FileType)
         }
-        setPreviewImage(file.url || (file.preview as string))
+        setPreviewImage(file.url || file.thumbUrl || (file.preview as string))
         setPreviewOpen(true)
     }
 
@@ -101,7 +108,7 @@ export const UploadPhoto: React.FC<UploadPhotoProps> = ({
     )
 
     return (
-        <Row justify={"center"}>
+        <Row justify="center">
             <Upload
                 action={`${BASE_URL}/api/v1.0/outsourcing/employee/upload`}
                 listType="picture-card"
@@ -125,6 +132,7 @@ export const UploadPhoto: React.FC<UploadPhotoProps> = ({
                             !visible && setPreviewImage(""),
                     }}
                     src={previewImage}
+                    alt="Фото сотрудника"
                 />
             )}
         </Row>

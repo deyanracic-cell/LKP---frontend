@@ -83,7 +83,7 @@ export const outsourcingActions = {
             type: OUTSOURCING_ACTIONS.SET_LOADING_PRETENSION,
             payload,
         }) as const,
-    setEmployeePhoto: (payload: string) =>
+    setEmployeePhoto: (payload: string | null) =>
         ({
             type: OUTSOURCING_ACTIONS.SET_EMPLOYEE_PHOTO,
             payload,
@@ -100,7 +100,7 @@ export const outsourcingActions = {
             type: OUTSOURCING_ACTIONS.SET_APPLICATION_EMPLOYEE_BY_DATE,
             payload,
         }) as const,
-    setCurrentEmployeeUpdate: (payload: string) =>
+    setCurrentEmployeeGuidUpdate: (payload: string) =>
         ({
             type: OUTSOURCING_ACTIONS.SET_CURRENT_EMPLOYEE_GUID_UPDATE,
             payload,

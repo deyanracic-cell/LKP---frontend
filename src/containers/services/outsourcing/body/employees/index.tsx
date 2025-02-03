@@ -1,5 +1,3 @@
-/* eslint-disable */
-
 import { useCallback, useEffect } from "react"
 import { useSelector } from "react-redux"
 import { IRootState } from "redux/reducers/state"
@@ -16,13 +14,15 @@ import dayjs from "dayjs"
 
 export const OutsourcingEmployeesContainer: React.FC = () => {
     const dispatch = useAppDispatch()
-    const stateOutsourcing = useSelector(
-        (state: IRootState) => state.outsourcing
-    )
-    const stateCommon = useSelector((state: IRootState) => state.common)
-    const currentSupplier = useSelector(
-        (state: IRootState) => state.user.currentSupplier
-    )
+    const stateOutsourcing = useSelector((state: IRootState) => {
+        return state.outsourcing
+    })
+    const stateCommon = useSelector((state: IRootState) => {
+        return state.common
+    })
+    const currentSupplier = useSelector((state: IRootState) => {
+        return state.user.currentSupplier
+    })
 
     const [employeeDeletePerformFetch] =
         outsourcingApi.endpoints.deleteOtsourcingEmployee.useMutation()
@@ -36,7 +36,11 @@ export const OutsourcingEmployeesContainer: React.FC = () => {
         stores:
             stateCommon.checkStores.length !==
             stateCommon.availableStores.length
-                ? stateCommon.checkStores.map((param) => param.id).join(",")
+                ? stateCommon.checkStores
+                      .map((param) => {
+                          return param.id
+                      })
+                      .join(",")
                 : "None",
     })
 
@@ -45,11 +49,11 @@ export const OutsourcingEmployeesContainer: React.FC = () => {
             refreshTableEmployees()
             dispatch(outsourcingActions.setReloadEmployees(false))
         }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [stateOutsourcing.reloadEmployees])
 
     const deleteEmployee = useCallback(
         async (record: IOutsourcingEmployeesTableRow) => {
+            // eslint-disable-next-line no-use-before-define
             const isApponted = checkEmployeeAppointed(record) // проверяем назначен ли сотрудник с текущей даты
 
             if (!isApponted) {
@@ -62,7 +66,9 @@ export const OutsourcingEmployeesContainer: React.FC = () => {
                             stateCommon.checkStores.length !==
                             stateCommon.availableStores.length
                                 ? stateCommon.checkStores
-                                      .map((param) => param.id)
+                                      .map((param) => {
+                                          return param.id
+                                      })
                                       .join(",")
                                 : "None",
                         employeeGuid: record.employeeGuid,
@@ -125,7 +131,9 @@ export const OutsourcingEmployeesContainer: React.FC = () => {
         async (employeeGuid: string) => {
             try {
                 dispatch(
-                    outsourcingActions.setCurrentEmployeeUpdate(employeeGuid)
+                    outsourcingActions.setCurrentEmployeeGuidUpdate(
+                        employeeGuid
+                    )
                 )
                 dispatch(outsourcingActions.loading(true))
                 dispatch(outsourcingActions.setViewEditEmployee(true))

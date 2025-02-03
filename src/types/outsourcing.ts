@@ -44,7 +44,7 @@ export interface IOutsourcingState {
     viewEditEmployee: boolean
     viewAddPretension: boolean
     editPretensionId: string
-    employeePhoto: string
+    employeePhoto: null | string
     applicationEmpoyees: applicationEmpoyeeInfo[]
     currentEmployeeUpdateGuid: string
     checkFilterApplicationEmployees: string[]
