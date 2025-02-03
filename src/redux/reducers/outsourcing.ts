@@ -19,7 +19,7 @@ const initialState: IOutsourcingState = {
     viewAddPretension: false,
     editPretensionId: "",
     loadingPretension: false,
-    employeePhoto: "",
+    employeePhoto: null,
     applicationEmpoyees: [],
     checkFilterApplicationEmployees: [],
     applicationEmpoyeesByDate: {},
