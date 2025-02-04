@@ -20,28 +20,27 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
         (state: IRootState) => state.user.currentSupplier
     )
 
-    const { data: getCurrentEmployee, isFetching: loadingEmployees } =
-        outsourcingApi.endpoints.getOtsourcingEmployees.useQuery({
-            supplierCode: currentSupplier.id,
-            stores:
-                stateCommon.checkStores.length !==
-                stateCommon.availableStores.length
-                    ? stateCommon.checkStores.map((param) => param.id).join(",")
-                    : "None",
-            returnFiles: true,
-            employeeGuid: currentEmployeeUpdateGuid,
-        })
+    const {
+        data: getCurrentEmployee,
+        isFetching: loadingEmployees,
+        refetch: refreshCurrentEmployee,
+    } = outsourcingApi.endpoints.getOtsourcingEmployees.useQuery({
+        supplierCode: currentSupplier.id,
+        stores:
+            stateCommon.checkStores.length !==
+            stateCommon.availableStores.length
+                ? stateCommon.checkStores.map((param) => param.id).join(",")
+                : "None",
+        returnFiles: true,
+        employeeGuid: currentEmployeeUpdateGuid,
+    })
+
     const dispatch = useAppDispatch()
     const [form] = Form.useForm()
     const [employeeUpdatePerformFetch, { isLoading: loading }] =
         outsourcingApi.endpoints.updateOtsourcingEmployee.useMutation()
     const [isRevision, setIsRevision] = useState(false)
 
-    // useEffect(() => {
-    //     if (viewEditEmployee) {
-    //         refreshCurrentEmployee()
-    //     }
-    // }, [viewEditEmployee, refreshCurrentEmployee])
     useEffect(() => {
         if (getCurrentEmployee?.data.tableContent && viewEditEmployee) {
             form.setFieldsValue({
@@ -94,7 +93,6 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
         form.resetFields()
         dispatch(outsourcingActions.setViewEditEmployee(false))
         dispatch(outsourcingActions.setEmployeePhoto(null))
-        dispatch(outsourcingActions.setCurrentEmployeeGuidUpdate(""))
     }
 
     const applyParameters = async () => {
@@ -131,7 +129,7 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
             passportNumber: formValues.passportNumber,
             address: formValues.address,
             phone: formValues.phone.replace(/[^\d]/g, ""),
-            fileData: employeePhoto,
+            fileData: employeePhoto || "",
             birthdate: dayjs(formValues.birthdate).format("YYYY-MM-DD"),
             cityGuid: cityValues,
             date: dayjs(formValues.date).format("YYYY-MM-DD"),
@@ -153,6 +151,7 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
                 "Готово",
                 "Информация о сотруднике обновлена"
             )
+            refreshCurrentEmployee() // после обновления данных - получаем новые данные по обновленному пользователю
             close()
         } catch (error) {
             console.error(error)
