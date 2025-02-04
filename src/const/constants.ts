@@ -95,3 +95,8 @@ export const TAB_KEYS = {
     CONDITIONS: "conditions",
     APPLICATIONS: "applications",
 }
+export const TAB_KEYS_OUTSORSING = {
+    APPLICATIONS: "applications",
+    EMPLOYEES: "employees",
+    PRETENSIONS: "pretensions",
+}

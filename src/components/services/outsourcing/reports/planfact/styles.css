@@ -1,0 +1,45 @@
+@import "/src/const/styles.css";
+.OutsourcingPlanFactReportHeader .ant-page-header-heading {
+    padding: 0 0 var(--CONTENT_HEADER_PADDING_BOTTOM) 0;
+}
+.OutsourcingPlanFactReportHeader__itemTitle {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+    margin: 0;
+}
+.OutsourcingPlanFactReportHeader__header {
+    padding: 0;
+}
+.OutsourcingPlanFactReportHeader__rangePicker {
+    width: 100%;
+}
+.OutsourcingPlanFactReportHeader__rangePicker .ant-picker-input input {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+    height: 24px;
+}
+.OutsourcingPlanFactReportBody__notInfo {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+    text-align: center;
+    margin: 30px auto;
+}
+.OutsourcingPlanFactReportHeader__row {
+    gap: 10px;
+    justify-content: center;
+}
+.OutsourcingPlanFactReportHeader__row .ant-form-item {
+    margin-bottom: 0;
+}

@@ -16,6 +16,8 @@ import { IRootState } from "redux/reducers/state"
 import { openNotification } from "modules/common"
 import { checkTimeCrossing } from "modules/utils"
 import { Button } from "antd"
+import "./styles.css"
+import { BaseButton } from "components/ui/BaseButton/BaseButton"
 
 export const OutsourcingApplicationRowAdd: React.FC<
     OutsourcingApplicationRowAddProps
@@ -574,20 +576,21 @@ export const OutsourcingApplicationRowAdd: React.FC<
             const dayKey = day1.format("YYYY-MM-DD")
             columns.push({
                 title: day1.format("DD.MM"),
-                className: "head-dt outsorsing-table__cell",
+                className: "head-dt OutsourcingApplicationRowAdd__cell",
                 align: "center",
                 width: 55,
                 children: [
                     {
                         title: getWeekDay(day1.isoWeekday())?.toUpperCase(),
                         align: "center",
-                        className: "outsourcing-datetd",
+                        className:
+                            "outsourcing-datetd OutsourcingApplicationRowAdd__cell",
                         children: [
                             {
                                 dataIndex: dayKey,
                                 align: "center",
                                 className:
-                                    "outsourcing-datetd outsourcing-datetd_top outsorsing-table__cell",
+                                    "outsourcing-datetd outsourcing-datetd_top OutsourcingApplicationRowAdd__cell",
                                 render: (
                                     row: IOutsourcingApplications,
                                     record: IOutsourcingApplicationsTableAddTableRow
@@ -602,11 +605,7 @@ export const OutsourcingApplicationRowAdd: React.FC<
                                         )
                                         if (total && total.plan > 0) {
                                             return (
-                                                <p
-                                                    style={{
-                                                        fontWeight: "bold",
-                                                    }}
-                                                >
+                                                <p className="OutsourcingApplicationRowAdd__headerTableTitle">
                                                     {total?.plan}/{total?.fact}
                                                 </p>
                                             )
@@ -665,12 +664,20 @@ export const OutsourcingApplicationRowAdd: React.FC<
                 className: "min-width outsorsing-table__shop",
                 fixed: "left",
                 width: 150,
-                render: (text: any, record: any) =>
-                    record.key === "summary-row" ? (
-                        <span style={{ fontWeight: "bold" }}>{text}</span>
-                    ) : (
-                        <span>{text}</span>
-                    ),
+                render: (text: string, record: any) => {
+                    return (
+                        <p
+                            className={`OutsourcingApplicationRowAdd__cellValueText ${record.key === "summary-row" ? "OutsourcingApplicationRowAdd__cellValueText_bold" : ""}`}
+                        >
+                            {text}
+                        </p>
+                    )
+                },
+                // record.key === "summary-row" ? (
+                //     <span style={{ fontWeight: "bold" }}>{text}</span>
+                // ) : (
+                //     <span>{text}</span>
+                // ),
             },
             {
                 title: "На всю строку",
@@ -684,9 +691,10 @@ export const OutsourcingApplicationRowAdd: React.FC<
                 ) => {
                     if (record && record.employee !== SUMMARY_ROW_TITLE) {
                         return (
-                            <Button
-                                type="primary"
-                                // onClick={() => handleClickAllEmploymentCell(record, startDate, endDate)} // потом добивать общую функцию для расчета логики назначений
+                            <BaseButton
+                                className="height-32"
+                                text="Назначить"
+                                type="button"
                                 onClick={() => {
                                     updatedAllTableRows(record, endDate)
                                     updatedAllApplicationEmployeesByDate(
@@ -694,9 +702,19 @@ export const OutsourcingApplicationRowAdd: React.FC<
                                         endDate
                                     )
                                 }}
-                            >
-                                Назначить
-                            </Button>
+                            />
+                            // <Button
+                            //     type="primary"
+                            //     onClick={() => {
+                            //         updatedAllTableRows(record, endDate)
+                            //         updatedAllApplicationEmployeesByDate(
+                            //             record,
+                            //             endDate
+                            //         )
+                            //     }}
+                            // >
+                            //     Назначить
+                            // </Button>
                         )
                     }
                     return null
@@ -724,7 +742,7 @@ export const OutsourcingApplicationRowAdd: React.FC<
         setSelectedEmployees([])
     }
 
-    //формируем финальный массив строк для таблицы
+    // формируем финальный массив строк для таблицы
     const tableRowsWithSummary = useMemo(() => {
         const summaryRow = {
             key: "summary-row",

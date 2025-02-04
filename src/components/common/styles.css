@@ -406,7 +406,7 @@
     font-size: 14px;
     font-style: normal;
     font-weight: 400;
-    line-height: 110%;
+    line-height: 100%;
     padding-top: 10px;
 }
 
@@ -505,4 +505,21 @@
 
 .ant-btn.ant-btn-primary.ant-btn-sm {
     background-color: var(--COLOR_BASE_BTN);
+}
+.ant-btn.ant-btn-primary.ant-btn-sm:hover {
+    opacity: 0.8;
+    background-color: var(--COLOR_HOVER_FIRST);
+}
+.ant-btn-default.ant-btn-sm:hover {
+    border-color: var(--COLOR_HOVER_FIRST) !important;
+    color: var(--COLOR_HOVER_FIRST) !important;
+}
+.ant-popconfirm-message .ant-popconfirm-message-icon svg {
+    fill: var(--COLOR-ITEMS-SECOND);
+}
+.ant-picker.ant-picker-disabled:hover {
+    border-color: var(--COLOR_HOVER_FIRST) !important;
+}
+.ant-input-affix-wrapper.ant-input-disabled:hover {
+    border-color: var(--COLOR_HOVER_FIRST) !important;
 }

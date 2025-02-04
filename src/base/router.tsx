@@ -3,17 +3,13 @@
 import React from "react"
 import { IRoute } from "types/route"
 import { ReactComponent as UndersupplyIcon } from "icons/undersupply.svg"
-import { ReactComponent as UndersupplyIconMini } from "icons/undersupply_mini.svg"
-import { ReactComponent as ScheduleDeliveryIcon } from "icons/schedule_delivery.svg"
 import { ReactComponent as DocumentManager } from "icons/document_manager.svg"
-import { ReactComponent as DocumentManagerMini } from "icons/document_manager_mini.svg"
-import { ReactComponent as PriceChangeIcon } from "icons/price_change.svg"
-import { ReactComponent as PriceChangeIconMini } from "icons/price_change_mini.svg"
 import { ReactComponent as ShortagesIcon } from "icons/shortages-icon.svg"
 import { ReactComponent as SupplyIcon } from "icons/supply-icon.svg"
 import { ReactComponent as DocumentManagerIcon } from "icons/document-manager-icon.svg"
 import { ReactComponent as RevaluationIcon } from "icons/revaluation-icon.svg"
-import { ScheduleOutlined, TeamOutlined } from "@ant-design/icons"
+import { TeamOutlined } from "@ant-design/icons"
+import { ReactComponent as OutsorsIcon } from "icons/outsors-icon.svg"
 
 const UndersupplyPage = React.lazy(() => import("pages/undersupply"))
 const PenaltyRegistry = React.lazy(() => import("pages/penaltyRegistry"))
@@ -66,7 +62,7 @@ export const authorizedServices = (roles: string[]) => {
             path: "/services/undersupply",
             component: UndersupplyPage,
             title: "Недопоставки",
-            icon: UndersupplyIcon,
+            icon: ShortagesIcon,
             icon_mini: ShortagesIcon,
             itAntIcon: false,
         })
@@ -93,7 +89,7 @@ export const authorizedServices = (roles: string[]) => {
             path: "/services/scheduleDelivery",
             component: ScheduleDelivery,
             title: "Поставка",
-            icon: ScheduleDeliveryIcon,
+            icon: SupplyIcon,
             icon_mini: SupplyIcon,
             itAntIcon: true,
         })
@@ -117,7 +113,7 @@ export const authorizedServices = (roles: string[]) => {
             path: "/services/priceChange",
             component: PriceChange,
             title: "Переоценка",
-            icon: PriceChangeIconMini,
+            icon: RevaluationIcon,
             icon_mini: RevaluationIcon,
             itAntIcon: false,
         })
@@ -129,8 +125,8 @@ export const authorizedServices = (roles: string[]) => {
             path: "/services/outsourcing",
             component: Outsourcing,
             title: "Аутсорс",
-            icon: TeamOutlined,
-            icon_mini: RevaluationIcon,
+            icon: OutsorsIcon,
+            icon_mini: OutsorsIcon,
             itAntIcon: true,
         })
         arr.set(Services.outsourcingSheetCompletedReport, {

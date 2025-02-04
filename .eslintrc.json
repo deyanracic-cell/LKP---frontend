@@ -8,6 +8,7 @@
     "parser": "@typescript-eslint/parser",
     "plugins": ["prettier", "@typescript-eslint"],
     "rules": {
+        "react/prop-types": "off", // так как используем ts
         "eslint no-nested-ternary": "off",
         "react/jsx-props-no-spreading": "off", // разрешаем распрорстранение для любого атрибута
         "arrow-body-style": ["error", "always"], // разрешено оборачивать {} т.к в проекте в основном используется этот подход

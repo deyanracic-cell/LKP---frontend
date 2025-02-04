@@ -1,2 +1,4 @@
-@import "/src/assets/fonts/fonts.css";
-@import "const/styles.css";
+body {
+    font-size: var(--BASE_FONT);
+    margin: 0;
+}

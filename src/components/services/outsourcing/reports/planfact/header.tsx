@@ -1,11 +1,13 @@
 /* eslint-disable */
 
-import { Button, Col, DatePicker, Form, Row, Select, Space } from "antd"
-import { IOutsourcingPlanFactReportProps } from "types"
-import { ReactComponent as ButtonOkWhiteIcon } from "icons/button_ok_white.svg"
-import { inputContainOption } from "modules/antd/utils"
-import locale from "antd/es/date-picker/locale/ru_RU"
+import { BaseButton } from "components/ui/BaseButton/BaseButton"
+import { TitlePage } from "components/ui/titlePage/titlePage"
 import { PageHeader } from "@ant-design/pro-layout"
+import locale from "antd/es/date-picker/locale/ru_RU"
+import { inputContainOption } from "modules/antd/utils"
+import { IOutsourcingPlanFactReportProps } from "types"
+import { Col, DatePicker, Form, Row, Select } from "antd"
+import "./styles.css"
 
 const { Option } = Select
 
@@ -13,50 +15,53 @@ export const OutsourcingPlanFactReportHeader: React.FC<
     IOutsourcingPlanFactReportProps
 > = (props: IOutsourcingPlanFactReportProps) => {
     return (
-        <>
+        <div className="OutsourcingPlanFactReportHeader">
             <PageHeader
-                className="outsourcing-page-header"
+                className="outsourcing-page-header OutsourcingPlanFactReportHeader__header"
                 backIcon={false}
-                title="ПЛАН-ФАКТ"
-                subTitle={[
-                    <Space key="outsourcing-header-subtitle">
-                        <>
-                            <Button
-                                className="green"
-                                disabled={props.loading}
-                                key={"generateReport"}
-                                onClick={() => props.generateReport()}
-                            >
-                                <Space>
-                                    <ButtonOkWhiteIcon />
-                                    Сформировать
-                                </Space>
-                            </Button>
-                        </>
-                    </Space>,
+                title={<TitlePage title="План-факт" />}
+                subTitle={null}
+                extra={[
+                    <BaseButton
+                        type="button"
+                        text="Сформировать"
+                        disabled={props.loading}
+                        key="generateReport"
+                        onClick={() => {
+                            props.generateReport()
+                        }}
+                    />,
                 ]}
             />
-            <Row style={{ width: "100%", marginTop: "10px" }}>
-                <Col>
-                    <Form.Item name="period" label="Период">
+            <Row className="OutsourcingPlanFactReportHeader__row">
+                <Col span={11}>
+                    <Form.Item
+                        name="period"
+                        label={
+                            <p className="OutsourcingPlanFactReportHeader__itemTitle">
+                                Период
+                            </p>
+                        }
+                    >
                         <DatePicker.RangePicker
-                            className="range-picker"
+                            className="range-picker OutsourcingPlanFactReportHeader__rangePicker"
                             format="DD.MM.YYYY"
                             locale={locale}
                             // @ts-ignore
-                            getPopupContainer={(trigger) =>
-                                trigger.parentElement
-                            }
+                            getPopupContainer={(trigger) => {
+                                return trigger.parentElement
+                            }}
                         />
                     </Form.Item>
                 </Col>
-            </Row>
-
-            <Row style={{ width: "100%", marginTop: "-10px" }}>
-                <Col span={12}>
+                <Col span={11}>
                     <Form.Item
                         name="workTypes"
-                        label="Виды работ"
+                        label={
+                            <p className="OutsourcingPlanFactReportHeader__itemTitle">
+                                Виды работ
+                            </p>
+                        }
                         // rules={[{e required: true, message: '' }]}
                     >
                         <Select
@@ -79,7 +84,9 @@ export const OutsourcingPlanFactReportHeader: React.FC<
                         </Select>
                     </Form.Item>
                 </Col>
-                {/* <Col span={11} style={{ marginLeft: '10px' }}>
+            </Row>
+
+            {/* <Col span={11} style={{ marginLeft: '10px' }}>
                     <Form.Item name="checkStores" label="Магазины">
                         <Select
                             mode="multiple"
@@ -114,7 +121,6 @@ export const OutsourcingPlanFactReportHeader: React.FC<
                         </Select>
                     </Form.Item>
                 </Col> */}
-            </Row>
-        </>
+        </div>
     )
 }

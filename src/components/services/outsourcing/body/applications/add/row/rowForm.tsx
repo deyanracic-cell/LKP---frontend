@@ -21,14 +21,18 @@ export const OutsourcingApplicationRowAddFormComponent: React.FC<
             <Flex
                 gap={10}
                 style={{ width: "100%" }}
-                wrap={"wrap"}
-                justify={"center"}
-                align={"center"}
+                wrap="wrap"
+                justify="center"
+                align="center"
             >
                 <Form.Item
                     name="period"
-                    label="Период"
-                    className="addRow__item"
+                    label={
+                        <p className="OutsourcingApplicationRowAddFormComponent__formKeyText">
+                            Период
+                        </p>
+                    }
+                    className="OutsourcingApplicationRowAddFormComponent__formItem"
                 >
                     <DatePicker.RangePicker
                         className="range-picker"
@@ -41,8 +45,12 @@ export const OutsourcingApplicationRowAddFormComponent: React.FC<
                 </Form.Item>
                 <Form.Item
                     name="employees"
-                    label="Сотрудники"
-                    className="addRow__item"
+                    label={
+                        <p className="OutsourcingApplicationRowAddFormComponent__formKeyText">
+                            Сотрудники
+                        </p>
+                    }
+                    className="OutsourcingApplicationRowAddFormComponent__formItem"
                     // rules={[{ required: true, message: '' }]}
                 >
                     <Select

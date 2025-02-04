@@ -12,10 +12,9 @@ export const OutsourcingApplicationRowAddTableComponent: React.FC<
 > = (props) => {
     return (
         <Table
-            style={{ marginTop: "10px" }}
             // rowKey={(record) => `${record.id}-${record.date}`}
             rowKey={1}
-            className="outsourcing-table"
+            className="outsourcing-table OutsourcingApplicationRowAddTableComponent"
             id="addRow-table"
             // loading={props.loading}
             columns={props.columns}

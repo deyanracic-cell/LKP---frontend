@@ -2,23 +2,24 @@
 
 import {
     Modal,
-    Button,
     Select,
     Form,
     DatePicker,
-    Spin,
     Space,
     Input,
     TimePicker,
     Table,
-    Row,
 } from "antd"
 import { IOutsourcingApplicationDayAddComponentProps } from "types"
-import { ReactComponent as ButtonOkWhiteIcon } from "icons/button_ok_white.svg"
-import { ReactComponent as ButtonCancelWhiteIcon } from "icons/button_cancel_white.svg"
 import dayjs from "dayjs"
 import { IOutsourcingAddDayEmployeeTableRow } from "api/outsourcing/types"
 import "./styles.css"
+import { TitleModal } from "components/ui/titleModal/titleModal"
+import { ReactComponent as ModalCloseIcon } from "icons/cancel-icon.svg"
+import "./styles.css"
+import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
+import { BaseButton } from "components/ui/BaseButton/BaseButton"
+import { Tooltip } from "antd/lib"
 
 function formEditingAvailable(
     props: IOutsourcingApplicationDayAddComponentProps
@@ -34,7 +35,11 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
     function getColumns() {
         const commonColumns = [
             {
-                title: "Период",
+                title: (
+                    <p className="OutsourcingApplicationDayAddComponent__tableHeaderTitle">
+                        Период
+                    </p>
+                ),
                 dataIndex: "startTime",
                 align: "center",
                 width: 80,
@@ -45,8 +50,9 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                 ) => {
                     return (
                         <TimePicker.RangePicker
-                            style={{ width: 150 }}
-                            disabled={true}
+                            className="OutsourcingApplicationDayAddComponent__period"
+                            style={{ width: 140 }}
+                            disabled
                             onChange={(
                                 values: any,
                                 formatString: [string, string]
@@ -60,7 +66,7 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                                     ""
                                 )
                             }
-                            format={"HH:mm"}
+                            format="HH:mm"
                             allowClear={false}
                             minuteStep={15}
                             disabledTime={(_, type?: "start" | "end") => {
@@ -95,33 +101,49 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                 },
             },
             {
-                title: "Пол",
+                title: (
+                    <p className="OutsourcingApplicationDayAddComponent__tableHeaderTitle">
+                        Пол
+                    </p>
+                ),
                 dataIndex: "gender",
                 align: "center",
                 width: 45,
                 render: (index: number) => {
-                    return <span>{props.addDayRecord.gender}</span>
-                },
-            },
-            {
-                title: "Примечание",
-                dataIndex: "comment",
-                align: "left",
-                width: 250,
-                render: (text: string, record: any, index: number) => {
                     return (
-                        <span style={{ width: "150px" }}>
-                            {/* {props.addDayRecord.data.comment} */}
-                            {record.comment}
-                        </span>
+                        <p className="OutsourcingApplicationDayAddComponent__tableValue">
+                            {props.addDayRecord.gender}
+                        </p>
                     )
                 },
             },
             {
-                title: "Сотрудник",
+                title: (
+                    <p className="OutsourcingApplicationDayAddComponent__tableHeaderTitle">
+                        Примечание
+                    </p>
+                ),
+                dataIndex: "comment",
+                align: "left",
+                width: 200,
+                render: (text: string, record: any, index: number) => {
+                    return (
+                        <Tooltip title={record.comment}>
+                            {/* {props.addDayRecord.data.comment} */}
+                            {record.comment}
+                        </Tooltip>
+                    )
+                },
+            },
+            {
+                title: (
+                    <p className="OutsourcingApplicationDayAddComponent__tableHeaderTitle">
+                        Сотрудник
+                    </p>
+                ),
                 dataIndex: "employeeGuid",
                 align: "left",
-                width: 150,
+                width: 140,
                 render: (
                     employeeGuid: string,
                     record: IOutsourcingAddDayEmployeeTableRow,
@@ -137,7 +159,7 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                                 showSearch
                                 placeholder="Выберите сотрудника"
                                 optionFilterProp="children"
-                                allowClear={true}
+                                allowClear
                                 onChange={(employeeGuid: string) => {
                                     const employee = props.listEmployees.find(
                                         (employee) =>
@@ -180,15 +202,17 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
 
     return (
         <Modal
-            className="modal application-add-day-employee"
-            width="50%"
+            className="modal OutsourcingApplicationDayAddComponent"
+            // loading={props.loading}
+            // width="50%"
             centered
             keyboard={false}
             maskClosable={false}
             getContainer={false}
             forceRender
-            title={"Планирование дня"}
+            title={<TitleModal text="Планирование дня" />}
             open={props.visible}
+            closeIcon={<ModalCloseIcon />}
             onCancel={props.close}
             footer={null}
         >
@@ -202,88 +226,148 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                     return await props.applyParameters()
                 }}
             >
-                <Spin spinning={props.loading} delay={300}>
-                    <Form.Item label="Период">
-                        <Space.Compact>
-                            <Form.Item name={["period", "date"]} noStyle>
-                                <DatePicker disabled format="DD.MM.YYYY" />
-                            </Form.Item>
-                            <Form.Item name={["period", "time"]} noStyle>
-                                {/* <Input style={{ width: '50%' }} placeholder="Input street" /> */}
-                                <TimePicker.RangePicker
-                                    style={{ width: 150 }}
-                                    format={"HH:mm"}
-                                    disabled
-                                />
-                            </Form.Item>
-                        </Space.Compact>
-                    </Form.Item>
-                    <Form.Item name="store" label="Магазин">
-                        <Input readOnly />
-                    </Form.Item>
-                    <Form.Item name="direction" label="Направление">
-                        <Input readOnly />
-                    </Form.Item>
-                    <Form.Item name="typeWork" label="Вид работ">
-                        <Input readOnly />
-                    </Form.Item>
-                    <Form.Item label="Сотрудники">
-                        <Table
-                            className="add-day-employees-table"
-                            id="add-day-employees-table"
-                            loading={props.loading}
-                            //@ts-ignore
-                            columns={columns}
-                            dataSource={props.tableEmployees}
-                            bordered
-                            pagination={false}
-                            size={"small"}
-                            sticky={true}
-                            scroll={{ y: 300, x: "max-content" }}
-                        />
-                    </Form.Item>
-                    <Form.Item label="Заказано/Запланировано(ч)">
-                        <Space.Compact>
-                            <Form.Item name="hoursPlan" noStyle>
-                                <Input style={{ width: 120 }} readOnly />
-                            </Form.Item>
-                            <Form.Item name="hoursFact" noStyle>
-                                <Input style={{ width: 120 }} readOnly />
-                            </Form.Item>
-                        </Space.Compact>
-                    </Form.Item>
-                    <Form.Item name="comment" label="Комментарий заказчика">
-                        <Input readOnly />
-                    </Form.Item>
-
-                    <Row justify={"end"}>
-                        <Button
-                            className="red"
-                            key={"close"}
-                            disabled={props.loading}
-                            size="middle"
-                            onClick={props.close}
+                <Form.Item
+                    label={
+                        <p className="OutsourcingApplicationDayAddComponent__keyTitle">
+                            Период
+                        </p>
+                    }
+                >
+                    <Space.Compact>
+                        <Form.Item
+                            className="OutsourcingApplicationDayAddComponent__formItem"
+                            name={["period", "date"]}
+                            noStyle
                         >
-                            <Space>
-                                <ButtonCancelWhiteIcon />
-                                Отмена
-                            </Space>
-                        </Button>
-
-                        <Button
-                            className="primary"
-                            key={"save"}
-                            size="middle"
-                            htmlType="submit"
-                            style={{ marginLeft: "3px" }}
+                            <DatePicker
+                                disabled
+                                format="DD.MM.YYYY"
+                                className="OutsourcingApplicationDayAddComponent__timePicker"
+                            />
+                        </Form.Item>
+                        <Form.Item
+                            className="OutsourcingApplicationDayAddComponent__formItem"
+                            name={["period", "time"]}
+                            noStyle
                         >
-                            <Space>
-                                <ButtonOkWhiteIcon />
-                                Сохранить
-                            </Space>
-                        </Button>
-                    </Row>
-                </Spin>
+                            {/* <Input style={{ width: '50%' }} placeholder="Input street" /> */}
+                            <TimePicker.RangePicker
+                                className="OutsourcingApplicationDayAddComponent__timePicker"
+                                style={{ width: 150 }}
+                                format="HH:mm"
+                                disabled
+                            />
+                        </Form.Item>
+                    </Space.Compact>
+                </Form.Item>
+                <Form.Item
+                    className="OutsourcingApplicationDayAddComponent__formItem"
+                    name="store"
+                    label={
+                        <p className="OutsourcingApplicationDayAddComponent__keyTitle">
+                            Магазин
+                        </p>
+                    }
+                >
+                    <Input readOnly disabled />
+                </Form.Item>
+                <Form.Item
+                    className="OutsourcingApplicationDayAddComponent__formItem"
+                    name="direction"
+                    label={
+                        <p className="OutsourcingApplicationDayAddComponent__keyTitle">
+                            Направление
+                        </p>
+                    }
+                >
+                    <Input readOnly disabled />
+                </Form.Item>
+                <Form.Item
+                    className="OutsourcingApplicationDayAddComponent__formItem"
+                    name="typeWork"
+                    label={
+                        <p className="OutsourcingApplicationDayAddComponent__keyTitle">
+                            Вид работ
+                        </p>
+                    }
+                >
+                    <Input readOnly disabled />
+                </Form.Item>
+                <Form.Item
+                    className="OutsourcingApplicationDayAddComponent__formItem"
+                    label={
+                        <p className="OutsourcingApplicationDayAddComponent__keyTitle">
+                            Сотрудники
+                        </p>
+                    }
+                >
+                    <Table
+                        className="OutsourcingApplicationDayAddComponent__table"
+                        rowClassName="OutsourcingApplicationDayAddComponent__tableRow"
+                        id="add-day-employees-table OutsourcingApplicationDayAddComponent__table"
+                        bordered={false}
+                        loading={props.loading}
+                        // @ts-ignore
+                        columns={columns}
+                        dataSource={props.tableEmployees}
+                        pagination={false}
+                        size="small"
+                        sticky
+                        scroll={{ y: 300, x: "max-content" }}
+                    />
+                </Form.Item>
+                <Form.Item
+                    className="OutsourcingApplicationDayAddComponent__formItem"
+                    label={
+                        <p className="OutsourcingApplicationDayAddComponent__keyTitle">
+                            Заказ./Запл.(ч)
+                        </p>
+                    }
+                >
+                    <Space.Compact>
+                        <Form.Item
+                            className="OutsourcingApplicationDayAddComponent__formItem"
+                            name="hoursPlan"
+                            noStyle
+                        >
+                            <Input style={{ width: 120 }} readOnly disabled />
+                        </Form.Item>
+                        <Form.Item
+                            className="OutsourcingApplicationDayAddComponent__formItem"
+                            name="hoursFact"
+                            noStyle
+                        >
+                            <Input style={{ width: 120 }} readOnly disabled />
+                        </Form.Item>
+                    </Space.Compact>
+                </Form.Item>
+                <Form.Item
+                    className="OutsourcingApplicationDayAddComponent__formItem"
+                    name="comment"
+                    label={
+                        <p className="OutsourcingApplicationDayAddComponent__keyTitle">
+                            Комментарий заказчика
+                        </p>
+                    }
+                >
+                    <Input readOnly disabled />
+                </Form.Item>
+
+                <div className="OutsourcingApplicationDayAddComponent__btns">
+                    <ButtonDashed
+                        width={200}
+                        text="Отмена"
+                        key="close"
+                        disabled={props.loading}
+                        onClick={props.close}
+                    />
+                    <BaseButton
+                        width={200}
+                        text="Сохранить"
+                        key="save"
+                        type="button"
+                    />
+                </div>
             </Form>
         </Modal>
     )

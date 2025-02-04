@@ -184,6 +184,7 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
                                         }}
                                     >
                                         <ButtonActionIcon
+                                            title="Удалить документ из реестра?"
                                             className="action-cancel"
                                             icon={<CancelIcon />}
                                         />

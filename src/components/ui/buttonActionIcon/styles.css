@@ -22,6 +22,9 @@
 .ButtonActionIcon.action-question {
     background-color: var(--COLOR_ACTION_BTN_SECOND);
 }
+.ButtonActionIcon.delete {
+    background-color: var(--COLOR_ACTION_BTN_SECOND);
+}
 .ButtonActionIcon:hover {
     background-color: var(--COLOR_ACTION_BTN_HOVER);
 }

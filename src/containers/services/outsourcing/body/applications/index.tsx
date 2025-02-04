@@ -262,21 +262,22 @@ export const OutsourcingApplicationsContainer: React.FC<
 
             columns.push({
                 title: day1.format("DD.MM"),
-                className: "head-dt outsorsing-table__cell",
+                className: "head-dt OutsourcingApplicationsContainer__cell",
                 align: "center",
-                width: 55,
+                width: 50,
                 children: [
                     {
                         title: getWeekDay(day1.isoWeekday())?.toUpperCase(),
                         align: "center",
-                        className: "outsourcing-datetd",
+                        className:
+                            "outsourcing-datetd OutsourcingApplicationsContainer__cell",
                         children: [
                             {
                                 title: `${dayTotals.countPlan}/${dayTotals.countFact}`,
                                 dataIndex: day1.format("YYYY-MM-DD"),
                                 align: "center",
                                 className:
-                                    "outsourcing-datetd outsourcing-datetd_top outsorsing-table__cell",
+                                    "outsourcing-datetd outsourcing-datetd_top OutsourcingApplicationsContainer__cell",
                                 render: (
                                     row: IOutsourcingApplications,
                                     record: IOutsourcingApplicationsTableRow
@@ -336,6 +337,7 @@ export const OutsourcingApplicationsContainer: React.FC<
     )
     return (
         <Spin
+            className="OutsourcingApplicationsContainer"
             spinning={
                 // isLoading || stateOutsourcing.applicationEmpoyees.length === 0
                 isLoading

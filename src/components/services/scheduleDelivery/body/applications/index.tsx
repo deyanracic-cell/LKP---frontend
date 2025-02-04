@@ -20,11 +20,7 @@ import {
     SendOutlined,
     DeleteOutlined,
 } from "@ant-design/icons"
-import {
-    COLOR_GREEN_BUTTON,
-    COLOR_PRIMARY_BUTTON,
-    COLOR_RED_BUTTON,
-} from "const/constants"
+import { COLOR_GREEN_BUTTON, COLOR_PRIMARY_BUTTON } from "const/constants"
 import { getColumnSearchProps } from "modules/utils"
 import { SelectAuthor } from "./selectAuthor"
 import { SelectStatuses } from "./selectStatuses"
@@ -262,7 +258,7 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (
                                             }
                                             style={{
                                                 backgroundColor:
-                                                    COLOR_RED_BUTTON,
+                                                    "rgb(248, 104, 104)",
                                                 color: "white",
                                             }}
                                             // ghost={true}

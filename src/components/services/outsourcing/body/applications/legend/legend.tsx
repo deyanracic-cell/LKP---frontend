@@ -1,4 +1,4 @@
-/* eslint-disable */
+// /* eslint-disable */
 
 import { Flex } from "antd"
 import "./styles.css"
@@ -12,12 +12,12 @@ export const OutsourcingApplicationLegendComponent: React.FC<
     OutsourcingApplicationLegendComponentProps
 > = (props) => {
     return (
-        <Flex gap={20} justify={"center"} align={"center"} className="legend">
+        <Flex gap={20} justify="center" align="center" className="legend">
             {props.redText && (
                 <Flex
                     gap={5}
-                    justify={"center"}
-                    align={"center"}
+                    justify="center"
+                    align="center"
                     className="legend__item"
                 >
                     <div className="legend__item-color legend__item-color_red" />
@@ -27,8 +27,8 @@ export const OutsourcingApplicationLegendComponent: React.FC<
             {props.greenText && (
                 <Flex
                     gap={5}
-                    justify={"center"}
-                    align={"center"}
+                    justify="center"
+                    align="center"
                     className="legend__item"
                 >
                     <div className="legend__item-color legend__item-color_green" />
@@ -38,8 +38,8 @@ export const OutsourcingApplicationLegendComponent: React.FC<
             {props.yellowText && (
                 <Flex
                     gap={5}
-                    justify={"center"}
-                    align={"center"}
+                    justify="center"
+                    align="center"
                     className="legend__item"
                 >
                     <div className="legend__item-color legend__item-color_modifield" />

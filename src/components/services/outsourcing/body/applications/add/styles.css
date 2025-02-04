@@ -1,7 +1,76 @@
-.application-add-day-employee input {
-    color: black !important;
+@import "/src/const/styles.css";
+.modal.OutsourcingApplicationDayAddComponent {
+    max-width: 65dvw;
+    width: 100% !important;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0px 0px 30px 0px rgba(0, 0, 0, 0.04);
 }
-
-.application-add-day-employee span {
-    color: black !important;
+.OutsourcingApplicationDayAddComponent
+    .OutsourcingApplicationDayAddComponent__tableHeaderTitle {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 100%;
+    margin: 0;
+}
+.OutsourcingApplicationDayAddComponent__keyTitle {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+    margin: 0;
+}
+.OutsourcingApplicationDayAddComponent__btns {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+}
+.OutsourcingApplicationDayAddComponent
+    .OutsourcingApplicationDayAddComponent__timePicker
+    input {
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+    height: 24px;
+}
+.OutsourcingApplicationDayAddComponent
+    .OutsourcingApplicationDayAddComponent__formItem
+    input {
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+    height: 24px;
+    border-radius: 0;
+}
+/* .OutsourcingApplicationDayAddComponent__period input {
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+} */
+.OutsourcingApplicationDayAddComponent__tableValue {
+    font-family: var(--BASE_FONT);
+    color: var(--COLOR_TEXT_DISABLED);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+    margin: 0;
+}
+.OutsourcingApplicationDayAddComponent__table {
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0px 0px 30px 0px rgba(0, 0, 0, 0.04);
 }

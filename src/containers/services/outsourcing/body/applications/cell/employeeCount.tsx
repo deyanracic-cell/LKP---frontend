@@ -1,6 +1,6 @@
 /* eslint-disable */
-
-import { Col, Popover, Row } from "antd"
+import "./styles.css"
+import { Popover, Row } from "antd"
 import {
     IOutsourcingAddDayInfo,
     IOutsourcingApplications,
@@ -124,25 +124,55 @@ export const EmployeeEmploymentCell = ({
         }
     }, [filterApplicationsByDateAndTask])
 
-    if (totalFactCount > 0 && totalFactCount !== totalPlannedCount) {
+    const cellContent = useMemo(() => {
         return (
-            <Row
-                gutter={[0, 0]}
-                justify={"center"}
-                align={"middle"}
-                // onClick={() => clickApplicationAddDay(record, data)}
-                onClick={() => clickApplicationAddDay(dataAddDay)}
-            >
+            <div className="EmployeeEmploymentCell__cell">
+                <p className={`EmployeeEmploymentCell__cellText`}>
+                    {totalPlannedCount}/{totalFactCount}
+                </p>
+                <p className="EmployeeEmploymentCell__cellText">
+                    {dayjs(data.timeStart, "HH:mm:ss").format("HH")}-
+                    {dayjs(data.timeEnd, "HH:mm:ss").format("HH")}
+                </p>
+            </div>
+        )
+    }, [totalPlannedCount, totalFactCount, data])
+
+    return (
+        <Row
+            onClick={() => clickApplicationAddDay(dataAddDay)}
+            gutter={[0, 0]}
+            justify="center"
+            align="middle"
+        >
+            {totalFactCount > 0 && totalFactCount !== totalPlannedCount ? (
+                <>
+                    <Popover
+                        className={`outsourcing-td ${
+                            totalPlannedCount === totalFactCount
+                                ? "outsourcing-satisfied"
+                                : "outsourcing-not-satisfied"
+                        }`}
+                        content={assignedEmployees.map((e) => (
+                            <div>{e}</div>
+                        ))}
+                        title="Назначен сотрудник:"
+                    >
+                        {cellContent}
+                    </Popover>
+
+                    <Popover
+                        className={"outsourcing-td outsourcing-satisfied"}
+                        content={assignedEmployees.map((e) => (
+                            <div>{e}</div>
+                        ))}
+                        title="Назначен сотрудник:"
+                    >
+                        {cellContent}
+                    </Popover>
+                </>
+            ) : (
                 <Popover
-                    // className={`outsourcing-td ${
-                    //     totalPlannedCount === totalFactCount
-                    //         ? 'outsourcing-satisfied'
-                    //         : 'outsourcing-not-satisfied'
-                    // } ${
-                    //     totalFactCount > 0 && data.changePlan
-                    //         ? 'outsourcing-change-plan'
-                    //         : ''
-                    // }`}
                     className={`outsourcing-td ${
                         totalPlannedCount === totalFactCount
                             ? "outsourcing-satisfied"
@@ -151,96 +181,21 @@ export const EmployeeEmploymentCell = ({
                     content={assignedEmployees.map((e) => (
                         <div>{e}</div>
                     ))}
-                    title={"Назначен сотрудник:"}
+                    title="Назначен сотрудник:"
                 >
-                    <Col span={24}>
-                        {totalPlannedCount}/{totalFactCount}
-                    </Col>
-                    <Col span={24}>
-                        {dayjs(data.timeStart, "HH:mm:ss").format("HH")}-
-                        {dayjs(data.timeEnd, "HH:mm:ss").format("HH")}
-                    </Col>
+                    {cellContent}
                 </Popover>
+            )}
 
-                <Popover
-                    className={"outsourcing-td outsourcing-satisfied"}
-                    content={assignedEmployees.map((e) => (
-                        <div>{e}</div>
-                    ))}
-                    title={"Назначен сотрудник:"}
-                >
-                    <Col span={24}>
-                        {totalPlannedCount}/{totalFactCount}
-                    </Col>
-                    <Col span={24}>
-                        {dayjs(data.timeStart, "HH:mm:ss").format("HH")}-
-                        {dayjs(data.timeEnd, "HH:mm:ss").format("HH")}
-                    </Col>
-                </Popover>
-                {data.changePlan && (
-                    <Popover
-                        className={"outsourcing-td outsourcing-change-plan"}
-                        content={assignedEmployees.map((e) => (
-                            <div>{e}</div>
-                        ))}
-                        title={"Назначен сотрудник:"}
-                    >
-                        <Col span={24}>
-                            {totalPlannedCount}/{totalFactCount}
-                        </Col>
-                        <Col span={24}>
-                            {dayjs(data.timeStart, "HH:mm:ss").format("HH")}-
-                            {dayjs(data.timeEnd, "HH:mm:ss").format("HH")}
-                        </Col>
-                    </Popover>
-                )}
-            </Row>
-        )
-    }
-
-    return (
-        <Row
-            // onClick={() => clickApplicationAddDay(record, data)}
-            onClick={() => clickApplicationAddDay(dataAddDay)}
-            gutter={[0, 0]}
-            justify={"center"}
-            align={"middle"}
-            className={"outsourcing-td-v100"}
-        >
-            <Popover
-                className={`outsourcing-td ${
-                    totalPlannedCount === totalFactCount
-                        ? "outsourcing-satisfied"
-                        : "outsourcing-not-satisfied"
-                }`}
-                content={assignedEmployees.map((e) => (
-                    <div>{e}</div>
-                ))}
-                title={"Назначен сотрудник:"}
-            >
-                <Col span={24}>
-                    {totalPlannedCount}/{totalFactCount}
-                </Col>
-                <Col span={24}>
-                    {dayjs(data.timeStart, "HH:mm:ss").format("HH")}-
-                    {dayjs(data.timeEnd, "HH:mm:ss").format("HH")}
-                </Col>
-            </Popover>
             {data.changePlan && (
                 <Popover
                     className={"outsourcing-td outsourcing-change-plan"}
                     content={assignedEmployees.map((e) => (
                         <div>{e}</div>
                     ))}
-                    title={"Назначен сотрудник:"}
+                    title="Назначен сотрудник:"
                 >
-                    <Col span={24}>
-                        {totalFactCount}/{totalFactCount}
-                    </Col>
-                    <Col span={24}>
-                        {dayjs(data.timeStart, "HH:mm:ss").format("HH")}-
-                        {dayjs(data.timeEnd, "HH:mm:ss").format("HH")}
-                    </Col>
+                    {cellContent}
                 </Popover>
             )}
         </Row>

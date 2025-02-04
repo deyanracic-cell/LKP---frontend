@@ -58,6 +58,7 @@ export interface IPageHeaderOutsourcingComponentProps {
     refreshTbls: () => void
     stateCommon: ICommon
     activeTab: string
+    setActiveTab: (activeTab: string) => void
     instruction: string | null
     handleClickAddEmployee: (e: any) => void
     uploadFileEmployees: (options: any) => void
@@ -70,6 +71,7 @@ export interface IPageHeaderOutsourcingContainerProps {
     setParametersVisible: (visible: boolean) => void
     refreshTbls: () => void
     activeTab: string
+    setActiveTab: (activeTab: string) => void
 }
 export interface ITabsOutsourcingContainerProps {
     activeTab: string
