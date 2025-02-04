@@ -1,28 +1,4 @@
-.outsourcing-table tbody .outsourcing-datetd {
-    padding: 0 !important;
-}
-.outsourcing-table tbody .outsourcing-tr td {
-    height: 24px;
-    padding-top: 0 !important;
-    padding-bottom: 0 !important;
-}
-
-.outsourcing-table th.outsourcing-datetd {
-    font-size: 12px !important;
-}
-
-.outsourcing-table thead th.head-dt,
-.outsourcing-table thead th.outsourcing-datetd {
-    padding: 0 !important;
-}
-
-.outsourcing-table .shop-table__text {
-    padding: 0 8px;
-}
 .OutsourcingApplicationsComponent {
-    border-radius: 10px;
-    background: #fff;
-    box-shadow: 0px 0px 30px 0px rgba(0, 0, 0, 0.04);
     height: calc(var(--CONTENT_WITHOUT_HEAD_HEIGHT) - 30px - 42px);
     overflow: scroll;
 }

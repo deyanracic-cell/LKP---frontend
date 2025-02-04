@@ -1,7 +1,34 @@
+@import "/src/const/styles.css";
 .outsourcingApplicationRowEmploymentCell__row span {
     display: block;
     height: 30px;
 }
 .outsourcingApplicationRowEmploymentCell__total {
     background-color: white;
+}
+
+.OutsourcingApplicationRowAdd__headerTableTitle {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 100%;
+    margin: 0;
+}
+.OutsourcingApplicationRowAdd__cell {
+    width: 55px;
+    padding: 0 !important;
+}
+.OutsourcingApplicationRowAdd__cellValueText {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+    margin: 0;
+}
+.OutsourcingApplicationRowAdd__cellValueText_bold {
+    font-weight: 700;
 }

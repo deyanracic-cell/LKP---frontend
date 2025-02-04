@@ -48,3 +48,6 @@
 .BaseButton.not-active:hover .BaseButton__text {
     color: var(--COLOR_HOVER_FIRST);
 }
+.BaseButton.height-32 {
+    height: 32px;
+}

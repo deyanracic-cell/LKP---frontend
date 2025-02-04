@@ -89,7 +89,7 @@ const CompletingApplicationComponent: React.FC<
                     </Select>
                 </Form.Item>
                 <Button
-                    className="red"
+                    className="red completingApplication__btnFinish"
                     size="middle"
                     htmlType="submit"
                     style={{ marginLeft: "3px" }}

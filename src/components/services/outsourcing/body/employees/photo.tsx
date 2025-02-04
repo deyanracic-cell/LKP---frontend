@@ -101,15 +101,16 @@ export const UploadPhoto: React.FC<UploadPhotoProps> = (props) => {
     }
 
     const uploadButton = (
-        <button style={{ border: 0, background: "none" }} type="button">
+        <button className="UploadPhoto__btn" type="button">
             <PlusOutlined />
-            <div style={{ marginTop: 8 }}>Фото</div>
+            <p className="UploadPhoto__photoText">Фото</p>
         </button>
     )
 
     return (
-        <Row justify="center">
+        <Row justify="center" className="UploadPhoto">
             <Upload
+                className="UploadPhoto__upload"
                 action={`${BASE_URL}/api/v1.0/outsourcing/employee/upload`}
                 listType="picture-card"
                 fileList={fileList}
@@ -124,6 +125,7 @@ export const UploadPhoto: React.FC<UploadPhotoProps> = (props) => {
 
             {previewImage && (
                 <Image
+                    className="UploadPhoto__photo"
                     wrapperStyle={{ display: "none" }}
                     preview={{
                         visible: previewOpen,

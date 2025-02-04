@@ -7,6 +7,7 @@
     font-style: normal;
     font-weight: 400;
     line-height: 100%;
+    margin: 0;
 }
 .OutsourcingEmployeeAddComponent label::after {
     color: var(--COLOR_TEXT_FIRST);
@@ -20,7 +21,7 @@
     border-color: var(--COLOR_HOVER_FIRST) !important;
 }
 .OutsourcingEmployeeAddComponent .ant-input {
-    color: var(--COLOR_TEXT_FIRST);
+    /* color: var(--COLOR_TEXT_FIRST); */
     font-family: var(--BASE_FONT);
     font-size: 12px;
     font-style: normal;
@@ -46,12 +47,9 @@
 } */
 .OutsourcingEmployeeAddComponent__item .ant-input-affix-wrapper {
     border-radius: 0;
-    color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
     font-size: 12px;
-    font-style: normal;
     font-weight: 400;
-    line-height: 100%;
 }
 .OutsourcingEmployeeAddComponent__item .ant-form-item-control-input-content {
     padding: 0 5px;
@@ -89,9 +87,6 @@
 }
 
 .OutsourcingEmployeesComponent {
-    border-radius: 10px;
-    background: #fff;
-    box-shadow: 0px 0px 30px 0px rgba(0, 0, 0, 0.04);
     height: calc(var(--CONTENT_WITHOUT_HEAD_HEIGHT));
     overflow: scroll;
 }
@@ -117,4 +112,13 @@
     .ant-table-thead
     .ant-table-cell {
     background: #fff;
+}
+.UploadPhoto__btn {
+    cursor: pointer;
+    border: none;
+    background: none;
+}
+.UploadPhoto__photoText {
+    margin: 0;
+    padding-top: 5px;
 }

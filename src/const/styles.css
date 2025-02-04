@@ -71,6 +71,7 @@
     --COLOR_TEXT_FIRST: #0a0a0a;
     --COLOR_TEXT_SECOND: #fff;
     --COLOR_TEXT_THIRD: #fe8126;
+    --COLOR_TEXT_DISABLED: rgba(10, 10, 10, 0.4);
 
     --COLOR-ACTIVE_ITEMS: #72a534;
 

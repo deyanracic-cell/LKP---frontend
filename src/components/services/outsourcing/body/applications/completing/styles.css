@@ -27,3 +27,7 @@
     font-weight: 400;
     line-height: 100%;
 }
+.completingApplication__btnFinish:hover {
+    border-color: rgb(248, 104, 104) !important;
+    opacity: 0.8;
+}
