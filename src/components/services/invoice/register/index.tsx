@@ -158,7 +158,6 @@ export const Register: React.FC<IRegistersProps> = (props: IRegistersProps) => {
                     id="register-list"
                     dataSource={props.registers}
                     loading={props.loading}
-                    bordered
                     size="small"
                     pagination={false}
                     scroll={{ y: props.scroll }}

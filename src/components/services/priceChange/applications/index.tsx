@@ -127,7 +127,6 @@ export const ApplicationsComponent: React.FC<IApplicationsProps> = (
             // @ts-ignore
             columns={columns}
             dataSource={props.data}
-            bordered={false}
             size="small"
             pagination={false}
             sticky

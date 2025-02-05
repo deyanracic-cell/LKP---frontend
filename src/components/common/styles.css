@@ -129,6 +129,12 @@
 .ant-table-sticky-scroll .ant-table-sticky-scroll-bar {
     background-color: var(--COLOR-ACTIVE_ITEMS);
 }
+.ant-table {
+    scrollbar-color: var(--COLOR-ACTIVE_ITEMS) #fff !important;
+}
+/* .ant-table.ant-table-scroll-horizontal {
+    scrollbar-color: var(--COLOR-ACTIVE_ITEMS) #fff;
+} */
 
 .ant-checkbox.ant-checkbox-checked .ant-checkbox-inner {
     background-color: var(--COLOR_SELECTED_ITEMS_FIRST);

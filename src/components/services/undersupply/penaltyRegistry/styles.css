@@ -51,7 +51,20 @@
     font-weight: 400;
     line-height: 100%;
 }
-
+.penalty-table .ant-table tbody button {
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+}
+.penalty-table .ant-table tbody .ant-select-selection-item {
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+}
 .penalty-table__pagination {
     background: transparent;
     background-color: #f8f8f9;

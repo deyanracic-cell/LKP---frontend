@@ -164,7 +164,6 @@ export const OutsourcingApplicationsComponent: React.FC<
             loading={props.loading}
             columns={columns}
             dataSource={props.tableContent}
-            bordered={false}
             pagination={false}
             size="small"
             scroll={{ x: "max-content" }}

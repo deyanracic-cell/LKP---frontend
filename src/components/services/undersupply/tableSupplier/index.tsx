@@ -1,7 +1,7 @@
 /* eslint-disable */
 
 import "./styles.css"
-import { Spin, Table, Tooltip } from "antd"
+import { Spin, Table } from "antd"
 import { ActionsColumnsType, IValue, TableSupplierFormPropsType } from "types"
 import { ReactComponent as AcceptIcon } from "icons/ok-icon.svg"
 import { ReactComponent as CancelIcon } from "icons/cancel-icon.svg"
@@ -23,9 +23,10 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
         const commonColumns = [
             {
                 title: "Заказ",
-                width: 240,
+                // width: 240,
                 children: [
                     {
+                        width: 90,
                         title: noWrapTitle("Дата"),
                         dataIndex: "orderDate",
                         align: "left",
@@ -33,6 +34,7 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                         filteredValue: null,
                     },
                     {
+                        width: 95,
                         title: noWrapTitle("Номер"),
                         dataIndex: "orderNumber",
                         align: "left",
@@ -103,6 +105,7 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                         ...getColumnSearchProps("code", "по коду"),
                     },
                     {
+                        width: 160,
                         title: noWrapTitle("Наименование"),
                         dataIndex: "name",
                         align: "left",
@@ -115,10 +118,10 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                         ...getColumnSearchProps("name", "по наименованию"),
                     },
                     {
+                        width: 150,
                         title: noWrapTitle("Производитель"),
                         dataIndex: "producer",
                         align: "left",
-                        className: "min-width",
                         filters: filterList(props.availableProducers),
                         filteredValue:
                             props.filteredValue && props.filteredValue.producer,
@@ -142,6 +145,7 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                         title: noWrapTitle("Сумма"),
                         dataIndex: "sum",
                         align: "left",
+                        width: 70,
                         responsive: ["xs"],
                         filteredValue: null,
                     },
@@ -153,6 +157,7 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
             const columnsProps = getColumnsProps()
             const actionsColumns: ActionsColumnsType[] = []
             actionsColumns.push({
+                width: 95,
                 key: "gre",
                 responsive: ["xs"],
                 align: "center",
@@ -227,7 +232,6 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
             // @ts-ignore
             columns={columns}
             dataSource={props.tableContent}
-            bordered
             size="small"
             onChange={props.handleChange}
             loading={props.loading}
@@ -242,7 +246,8 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                 pageSize: props.pageSize,
                 onShowSizeChange: (current, size) => props.setPageSize(size),
             }}
-            scroll={{ x: "max-content", y: props.scroll }}
+            // scroll={{ x: "max-content", y: props.scroll }}
+            scroll={{ x: "100%", y: props.scroll }}
             // rowClassName={(record, index) =>
             //     index % 2 === 0 ? 'table-row-light' : 'table-row-dark'
             // }

@@ -242,7 +242,6 @@ export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {
                     columns={columns}
                     id={`${props.divId}table`}
                     dataSource={invoice?.items}
-                    bordered
                     size="small"
                     pagination={false}
                     // scroll={{ y: props.scroll }}

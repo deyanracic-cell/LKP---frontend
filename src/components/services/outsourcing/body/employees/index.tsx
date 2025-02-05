@@ -220,7 +220,6 @@ export const OutsourcingEmployeesComponent: React.FC<
                 //@ts-ignore
                 columns={columns}
                 dataSource={props.tableContent}
-                bordered
                 pagination={false}
                 rowClassName="OutsourcingEmployeesComponent__tableRow"
                 size="small"

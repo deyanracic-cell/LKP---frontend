@@ -267,6 +267,7 @@ export type PageHeaderReportSupplierFormPropsType = {
 }
 
 export type ActionsColumnsType = {
+    width?: number
     key: string
     responsive: Breakpoint[]
     align: string
