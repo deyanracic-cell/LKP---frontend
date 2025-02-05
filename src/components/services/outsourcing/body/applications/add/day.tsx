@@ -365,7 +365,7 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                         width={200}
                         text="Сохранить"
                         key="save"
-                        type="button"
+                        type="submit"
                     />
                 </div>
             </Form>
