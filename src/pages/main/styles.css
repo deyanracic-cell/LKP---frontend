@@ -1,6 +1,7 @@
 @import "/src/const/styles.css";
 
 .MainPage {
+    padding-bottom: 60px;
 }
 .MainPage__container {
     max-width: var(--MAIN_CONTENT_MAX_WIDTH);

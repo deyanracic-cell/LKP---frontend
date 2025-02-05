@@ -1,26 +1,27 @@
 @import "/src/const/styles.css";
 
-.CommodityCirculationComponent{
+.CommodityCirculationComponent {
     padding: 15px 20px 15px 15px;
     border-radius: 10px;
-    background: #FFF;
+    background: #fff;
     box-shadow: 0px 0px 30px 0px rgba(0, 0, 0, 0.04);
     width: 100%;
     overflow: hidden;
+    height: 320px;
 }
-.CommodityCirculationComponent__barChart-container{
+.CommodityCirculationComponent__barChart-container {
     width: 100%;
     overflow-y: auto;
     white-space: nowrap;
-    padding: 32px 0 0 0;
+    padding: 25px 0 0 0;
 }
-.CommodityCirculationComponent__header{
+.CommodityCirculationComponent__header {
     display: flex;
     justify-content: space-between;
     column-gap: 10px;
     align-items: center;
 }
-.CommodityCirculationComponent__title{
+.CommodityCirculationComponent__title {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT_SECOND);
     font-size: 24px;
@@ -29,7 +30,7 @@
     line-height: normal;
     margin: 0;
 }
-.CommodityCirculationComponent__select{
+.CommodityCirculationComponent__select {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT_SECOND);
     font-size: 14px;
@@ -38,30 +39,32 @@
     line-height: 140%;
     padding: 3px 6px;
     border-radius: 6px;
-    background: #F2F2F2;
+    background: #f2f2f2;
     min-width: 90px;
 }
-.CommodityCirculationComponent__header .CommodityCirculationComponent__select .ant-select-selector{
-    background: #F2F2F2;
+.CommodityCirculationComponent__header
+    .CommodityCirculationComponent__select
+    .ant-select-selector {
+    background: #f2f2f2;
 }
-.CommodityCirculationComponent .ant-select-selector{
+.CommodityCirculationComponent .ant-select-selector {
     border: none !important;
     box-shadow: none !important;
 }
-.CommodityCirculationComponent .ant-select-selector .ant-select-selection-item{
+.CommodityCirculationComponent .ant-select-selector .ant-select-selection-item {
     background: none;
 }
-.CommodityCirculationComponent__select:hover .ant-select-arrow svg{
+.CommodityCirculationComponent__select:hover .ant-select-arrow svg {
     fill: var(--COLOR-ACTIVE_ITEMS);
 }
-.CommodityCirculationComponent__main-header{
+.CommodityCirculationComponent__main-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     column-gap: 10px;
     padding-top: 6px;
 }
-.CommodityCirculationComponent__sum{
+.CommodityCirculationComponent__sum {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT_SECOND);
     font-size: 20px;
@@ -78,7 +81,7 @@
     column-gap: 3px;
     align-items: top;
 }
-.CommodityCirculationComponent__btn-text{
+.CommodityCirculationComponent__btn-text {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
     font-size: 13px;
@@ -86,32 +89,30 @@
     font-weight: 400;
     line-height: 80%;
     margin: 0;
-    transition: color .3s ease;
+    transition: color 0.3s ease;
 }
-.CommodityCirculationComponent__btn-icon{
+.CommodityCirculationComponent__btn-icon {
     width: 9px;
     height: 9px;
 }
-.CommodityCirculationComponent__btn:hover .banner-new__btn-text{
+.CommodityCirculationComponent__btn:hover .banner-new__btn-text {
     color: var(--COLOR-ACTIVE_ITEMS);
 }
-.CommodityCirculationComponent__barChart{
-
+.CommodityCirculationComponent__barChart {
 }
 
-.CommodityCirculationComponent__barChart svg recharts-rectangle{
+.CommodityCirculationComponent__barChart svg recharts-rectangle {
     /* fill: aqua !important; */
 }
 
-.CommodityCirculationComponent__cell{
+.CommodityCirculationComponent__cell {
     cursor: pointer;
 }
-.CommodityCirculationComponent__cell:hover{
+.CommodityCirculationComponent__cell:hover {
     fill: var(--COLOR-ACTIVE_ITEMS);
-    
 }
 
-.CommodityCirculationComponent__YAxis{
+.CommodityCirculationComponent__YAxis {
     color: var(--COLOR_TEXT_FIRST);
     font-family: var(--BASE_FONT);
     font-size: 12px;
@@ -119,14 +120,14 @@
     font-weight: 400;
     line-height: 80%;
 }
-.CommodityCirculationComponent__XAxis{
+.CommodityCirculationComponent__XAxis {
 }
-.CommodityCirculationComponent__bar g g{
+.CommodityCirculationComponent__bar g g {
     cursor: pointer;
 }
-.CommodityCirculationComponent__cell-container{
+.CommodityCirculationComponent__cell-container {
 }
-.CommodityCirculationComponent__tooltip-wrapper{
+.CommodityCirculationComponent__tooltip-wrapper {
     position: absolute;
     top: -24px;
     transform: translateX(-50%);
@@ -136,23 +137,23 @@
     background: transparent;
     z-index: 1;
 }
-.CommodityCirculationComponent__tooltip-bg{
+.CommodityCirculationComponent__tooltip-bg {
     position: absolute;
     transform: translateX(-50%);
     top: -30px;
     left: 0;
-    width: 200px;    
+    width: 200px;
     height: 100px;
     z-index: 1;
 }
-.CommodityCirculationComponent__tooltip-text{
+.CommodityCirculationComponent__tooltip-text {
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
     z-index: 1;
 }
-.CommodityCirculationComponent__tooltip-line{
+.CommodityCirculationComponent__tooltip-line {
     height: 130px;
     border: 1px dashed #fff;
     position: absolute;
@@ -160,4 +161,19 @@
     left: 50%;
     transform: translateX(-50%);
     z-index: 1;
+}
+.CommodityCirculationComponent__select .ant-select-selector {
+    cursor: pointer !important;
+}
+.CommodityCirculationComponent__select
+    .ant-select-selector
+    .ant-select-selection-item {
+    cursor: inherit !important;
+}
+.CommodityCirculationComponent__btn:hover
+    .CommodityCirculationComponent__btn-text {
+    color: var(--COLOR_HOVER_FIRST);
+}
+.CommodityCirculationComponent__barChart-container {
+    scrollbar-color: var(--COLOR-ACTIVE_ITEMS) #fff !important;
 }
