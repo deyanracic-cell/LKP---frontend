@@ -371,6 +371,37 @@ export const TableScheduleConditions: React.FC<
             {
                 title: (
                     <p className="scheduleDelivery__headerTitle">
+                        День поставки
+                    </p>
+                ),
+                dataIndex: "deliveryDay",
+                className: "min-width",
+                align: "left",
+                width: 128,
+            },
+            {
+                title: (
+                    <p className="scheduleDelivery__headerTitle">День заказа</p>
+                ),
+                dataIndex: "dayOfOrder",
+                className: "min-width",
+                align: "left",
+                width: 128,
+            },
+            {
+                title: (
+                    <p className="scheduleDelivery__headerTitle">
+                        Число заказа
+                    </p>
+                ),
+                dataIndex: "numberOfOrder",
+                className: "min-width",
+                align: "left",
+                width: 128,
+            },
+            {
+                title: (
+                    <p className="scheduleDelivery__headerTitle">
                         Время заказа, до
                     </p>
                 ),
@@ -411,11 +442,11 @@ export const TableScheduleConditions: React.FC<
         <Table
             id={props.id}
             loading={props.loading}
-            //@ts-ignore
+            // @ts-ignore
             columns={columns.filter((i: any) => !i.hidden)}
             dataSource={props.tableContent}
             bordered
-            size={"small"}
+            size="small"
             pagination={{
                 position: ["bottomLeft"],
                 responsive: true,

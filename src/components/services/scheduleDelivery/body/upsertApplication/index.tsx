@@ -852,6 +852,76 @@ export const ModalChangeApplicationForm: React.FC<
                     </Form.List>
                     <Form.Item
                         className="ModalChangeApplicationForm__item"
+                        name="deliveryDay"
+                        label={
+                            <p className="ModalChangeApplicationForm__subtitle">
+                                День поставки
+                            </p>
+                        }
+                        rules={[{ required: true, message: "" }]}
+                    >
+                        <Select
+                            mode="multiple"
+                            maxTagCount="responsive"
+                            placeholder="Укажите день поставки"
+                        >
+                            <Option value="all">Выбрать всё</Option>
+                            {weeksday.map((param) => (
+                                <Option
+                                    key={param.key}
+                                    number={param.number}
+                                    value={param.name}
+                                >
+                                    {param.name}
+                                </Option>
+                            ))}
+                        </Select>
+                    </Form.Item>
+                    <Form.Item
+                        className="ModalChangeApplicationForm__item"
+                        name="dayOfOrder"
+                        label={
+                            <p className="ModalChangeApplicationForm__subtitle">
+                                День заказа
+                            </p>
+                        }
+                        rules={[{ required: true, message: "" }]}
+                    >
+                        <Select
+                            // mode="multiple"
+                            maxTagCount="responsive"
+                            placeholder="Укажите день заказа"
+                        >
+                            <Option value="all">Выбрать всё</Option>
+                            {weeksday.map((param) => (
+                                <Option
+                                    key={param.key}
+                                    number={param.number}
+                                    value={param.name}
+                                >
+                                    {param.name}
+                                </Option>
+                            ))}
+                        </Select>
+                    </Form.Item>
+                    <Form.Item
+                        className="ModalChangeApplicationForm__item"
+                        name="numberOfOrder"
+                        label={
+                            <p className="ModalChangeApplicationForm__subtitle">
+                                Число заказа
+                            </p>
+                        }
+                        rules={[{ required: true, message: "" }]}
+                    >
+                        <Input
+                            placeholder="Укажите число заказа"
+                            type="number"
+                            min="1"
+                        />
+                    </Form.Item>
+                    <Form.Item
+                        className="ModalChangeApplicationForm__item"
                         name="timeOrder"
                         label={
                             <p className="ModalChangeApplicationForm__subtitle">
