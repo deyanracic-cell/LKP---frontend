@@ -129,7 +129,7 @@ export const ModalChangeApplicationForm: React.FC<
             // bodyStyle={{ overflowY: 'auto' }}
             styles={{ body: { overflowY: "auto" } }}
             centered
-            keyboard={false}
+            keyboard
             maskClosable={false}
             getContainer={false}
             forceRender

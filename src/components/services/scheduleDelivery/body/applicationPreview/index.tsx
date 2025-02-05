@@ -6,6 +6,7 @@ import { TableScheduleConditions } from "../conditions"
 import { useCallback, useState } from "react"
 import { scheduleDeliveryApi } from "api/scheduleDelivery/api"
 import { ITableScheduleConditionsFilters } from "api/scheduleDelivery/types"
+import { ReactComponent as ModalCloseIcon } from "icons/cancel-icon.svg"
 
 export const TableScheduleConditionsPreview: React.FC<
     ITableScheduleConditionsPreviewFormProps
@@ -40,12 +41,15 @@ export const TableScheduleConditionsPreview: React.FC<
             // bodyStyle={{ overflowY: "auto" }}
             styles={{ body: { overflowY: "auto" } }}
             centered
-            keyboard={false}
-            maskClosable={false}
+            keyboard
+            maskClosable
             getContainer={false}
             title="Предварительный просмотр графиков"
             open={props.visible}
-            onCancel={() => props.setVisible(false)}
+            closeIcon={<ModalCloseIcon />}
+            onCancel={() => {
+                props.setVisible(false)
+            }}
             footer={null}
         >
             <TableScheduleConditions
