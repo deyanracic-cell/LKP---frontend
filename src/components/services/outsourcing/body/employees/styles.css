@@ -122,3 +122,6 @@
     margin: 0;
     padding-top: 5px;
 }
+.OutsourcingEmployeesComponent {
+    scrollbar-color: var(--COLOR-ACTIVE_ITEMS) #fff;
+}

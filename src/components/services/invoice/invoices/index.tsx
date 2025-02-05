@@ -550,7 +550,6 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
             // @ts-ignore
             columns={columns}
             dataSource={props.invoices}
-            bordered
             size="small"
             onChange={props.handleChange}
             pagination={{

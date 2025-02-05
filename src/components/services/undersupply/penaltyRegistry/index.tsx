@@ -307,8 +307,7 @@ export const PenaltyRegistryForm: React.FC<PenaltyRegistryFormPropsType> = (
                 // @ts-ignore
                 columns={columns}
                 dataSource={props.tableContent}
-                bordered
-                size={"small"}
+                size="small"
                 scroll={{ x: "100%" }}
                 pagination={{
                     className: "penalty-table__pagination",

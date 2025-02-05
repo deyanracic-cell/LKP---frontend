@@ -63,7 +63,6 @@ export const WaresGroupsComponent: React.FC<IWaresGroupsProps> = (
             // @ts-ignore
             columns={columns}
             dataSource={props.data}
-            bordered
             size="small"
             pagination={false}
             sticky

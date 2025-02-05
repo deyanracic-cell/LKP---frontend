@@ -39,7 +39,6 @@ export const TableScheduleForm: React.FC<ITableScheduleFormProps> = ({
             loading={loading}
             columns={columns}
             dataSource={tableContent}
-            bordered
             pagination={false}
             size="small"
             scroll={{ x: "max-content" }}
