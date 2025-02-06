@@ -21,13 +21,7 @@ export default function InvoicePage() {
     const stateInvoices = useSelector((state: IRootState) => state.invoices)
 
     return (
-        <div
-            className="InvoicePage"
-            id="invoice-content"
-            style={{
-                overflow: "auto",
-            }}
-        >
+        <div className="InvoicePage" id="invoice-content">
             <Spin size="large" spinning={stateLoadingCommon}>
                 <InvoiceHeaderContainer />
 

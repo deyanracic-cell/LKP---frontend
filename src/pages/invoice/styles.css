@@ -37,6 +37,10 @@
     max-height: var(--COLLAPSE_HEAD_HEIGHT) !important;
     height: var(--COLLAPSE_HEAD_HEIGHT) !important;
 }
+.InvoicePage {
+    padding-bottom: 50px;
+    overflow: auto;
+}
 .InvoicePage__mainContainer {
     display: flex;
     gap: 15px;
