@@ -37,7 +37,7 @@ export const ModalParamsShopsComponent: React.FC<Props> = (props) => {
     return (
         <Modal
             forceRender
-            className="modal"
+            className="modal ModalParamsShopsComponent"
             title={<TitleModal text="Фильтры" />}
             open={props.parametersVisible}
             onCancel={() => {
@@ -58,6 +58,7 @@ export const ModalParamsShopsComponent: React.FC<Props> = (props) => {
             }
         >
             <Form
+                className="ModalParamsShopsComponent__form"
                 labelCol={{ span: 5 }}
                 form={props.form}
                 layout="horizontal"
@@ -74,16 +75,23 @@ export const ModalParamsShopsComponent: React.FC<Props> = (props) => {
                 // }}
             >
                 <Spin
-                    size={"small"}
+                    size="small"
                     spinning={
                         props.stateCommon.loadingAvailableStores ||
                         props.isLoadingEmployees
                     }
                 >
                     {props.periodVisible ? (
-                        <Form.Item name="period" label="Период">
+                        <Form.Item
+                            name="period"
+                            label={
+                                <p className="ModalParamsShopsComponent__subtitle">
+                                    Период
+                                </p>
+                            }
+                        >
                             <DatePicker.RangePicker
-                                className="range-picker"
+                                className="range-picker ModalParamsShopsComponent__rangePicker"
                                 format="DD.MM.YYYY"
                                 locale={locale}
                                 // @ts-ignore
