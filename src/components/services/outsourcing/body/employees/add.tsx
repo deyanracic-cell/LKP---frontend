@@ -101,7 +101,6 @@ export const OutsourcingEmployeeAddComponent: React.FC<
                                 Отчество
                             </p>
                         }
-                        rules={[{ required: true, message: "" }]}
                     >
                         <Input disabled={props.isRevision} />
                     </Form.Item>
