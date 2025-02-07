@@ -88,7 +88,7 @@ export const authorizedServices = (roles: string[]) => {
             exact: true,
             path: "/services/scheduleDelivery",
             component: ScheduleDelivery,
-            title: "Поставка",
+            title: "График поставки",
             icon: SupplyIcon,
             icon_mini: SupplyIcon,
             itAntIcon: true,

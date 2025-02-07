@@ -9,6 +9,19 @@ interface MainMessagesComponentProps {
 export const MainMessagesComponent = () => {
     return (
         <section className="MainMessagesComponent">
+            <article
+                className="MainMessagesComponent__promo"
+                style={{
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                }}
+            >
+                <p className="MainMessagesComponent__text">
+                    Сервис подачи заявок в разработке
+                </p>
+            </article>
+            {/* // ВРЕМЕННО СКРЫЛИ
             <article className="MainMessagesComponent__promo">
                 <h3 className="MainMessagesComponent__title">Промо</h3>
                 <p className="MainMessagesComponent__text">
@@ -26,7 +39,8 @@ export const MainMessagesComponent = () => {
                 <button className="MainMessagesComponent__btn">
                     Доступны дополнительные промо места
                 </button>
-            </article>
+            </article> */}
+            {/* // ВРЕМЕННО СКРЫЛИ
             <article className="MainMessagesComponent__promo MainMessagesComponent__promo_main">
                 <h3 className="MainMessagesComponent__title">Важное</h3>
                 <p className="MainMessagesComponent__text MainMessagesComponent__text_main">
@@ -39,7 +53,7 @@ export const MainMessagesComponent = () => {
                 <button className="MainMessagesComponent__btn">
                     Подтвердить согласие
                 </button>
-            </article>
+            </article> */}
         </section>
     )
 }

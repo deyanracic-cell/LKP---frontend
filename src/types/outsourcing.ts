@@ -82,7 +82,6 @@ export interface IOutsourcingApplicationsContainerProps {}
 export interface IOutsourcingApplicationsComponentProps {
     tableContent: IOutsourcingApplicationsTableRow[]
     columnsAdd: any
-    loading: boolean
     filterListTypeWork: string[]
     filterListDirection: string[]
     filterListShop: string[]
