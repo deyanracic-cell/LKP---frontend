@@ -1,5 +1,7 @@
 /* eslint-disable */
 
+import { IWeekDay } from "types"
+
 export const getWeekDay = (num: number) => {
     switch (num) {
         case 1:
@@ -60,7 +62,7 @@ export const getDisabledWeekendsDays = (
     return arrDisabledWeekends
 }
 
-export const arrWeeksDay = () => {
+export const arrWeeksDay = (): IWeekDay[] => {
     const arr = []
     arr.push(
         {

@@ -7,9 +7,30 @@
     font-style: normal;
     font-weight: 400;
     line-height: 100%;
+    margin: 0;
 }
 .ModalChangeApplicationForm__item {
     margin-bottom: 15px;
+}
+.ModalChangeApplicationForm__subtitleValue {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+    margin: 0;
+}
+.ModalChangeApplicationForm__item input {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+    margin: 0;
+    height: 24px;
+    border-radius: 0;
 }
 .ModalChangeApplicationForm .ant-select .ant-select-selector {
     color: var(--COLOR_TEXT_FIRST);
@@ -72,4 +93,7 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
     gap: 5px;
+}
+.ModalChangeApplicationForm .ant-modal-footer {
+    margin-top: 0;
 }

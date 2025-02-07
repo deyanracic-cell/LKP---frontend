@@ -296,6 +296,8 @@ export interface IModalChangeApplicationFormProps {
     changeTempModeForm: (value: string[]) => void
     previewClick: () => void
     user: IUser
+    deliveryDaysLine: string
+    nearestDelivery: string | null
 }
 
 export enum NotCompareWithInitial {
@@ -410,4 +412,12 @@ export interface IModalInfoParams {
     applicationNumber: number
     statusTag: JSX.Element
     needApprovalSupplier: boolean
+}
+
+export interface IWeekDay {
+    key: string
+    name: string
+    fullname: string
+    class: string
+    number: number
 }

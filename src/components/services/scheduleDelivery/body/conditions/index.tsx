@@ -346,6 +346,17 @@ export const TableScheduleConditions: React.FC<
             {
                 title: (
                     <p className="scheduleDelivery__headerTitle">
+                        Ближайшая дата заказа
+                    </p>
+                ),
+                dataIndex: "numberOfOrder",
+                className: "min-width",
+                align: "left",
+                width: 128,
+            },
+            {
+                title: (
+                    <p className="scheduleDelivery__headerTitle">
                         Дни поставки - дней до заказа
                     </p>
                 ),
@@ -371,7 +382,7 @@ export const TableScheduleConditions: React.FC<
             {
                 title: (
                     <p className="scheduleDelivery__headerTitle">
-                        День поставки
+                        Даты поставки
                     </p>
                 ),
                 dataIndex: "deliveryDay",
@@ -379,26 +390,7 @@ export const TableScheduleConditions: React.FC<
                 align: "left",
                 width: 128,
             },
-            {
-                title: (
-                    <p className="scheduleDelivery__headerTitle">День заказа</p>
-                ),
-                dataIndex: "dayOfOrder",
-                className: "min-width",
-                align: "left",
-                width: 128,
-            },
-            {
-                title: (
-                    <p className="scheduleDelivery__headerTitle">
-                        Число заказа
-                    </p>
-                ),
-                dataIndex: "numberOfOrder",
-                className: "min-width",
-                align: "left",
-                width: 128,
-            },
+
             {
                 title: (
                     <p className="scheduleDelivery__headerTitle">
