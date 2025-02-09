@@ -3,7 +3,6 @@ import { Provider } from "react-redux"
 import store from "redux/store"
 import { AppContainer } from "containers/app"
 import { BrowserRouter } from "react-router-dom"
-import GoogleFontLoader from "react-google-font-loader"
 // import 'antd/dist/reset.css';
 import "./index.css"
 import "./App.css"
@@ -22,28 +21,13 @@ const App: React.FC = () => {
     )
     if (supportedBrowsers.test(navigator.userAgent)) {
         block = (
-            <>
-                <GoogleFontLoader
-                    fonts={[
-                        {
-                            font: "Circe",
-                            weights: [400, 700],
-                        },
-                        {
-                            font: "Evolventa",
-                            weights: [400, 700],
-                        },
-                    ]}
-                    subsets={["cyrillic-ext"]}
-                />
-                <Provider store={store}>
-                    <BrowserRouter>
-                        {/* <ConnectedRouter history={history}> */}
-                        <AppContainer />
-                        {/* </ConnectedRouter> */}
-                    </BrowserRouter>
-                </Provider>
-            </>
+            <Provider store={store}>
+                <BrowserRouter>
+                    {/* <ConnectedRouter history={history}> */}
+                    <AppContainer />
+                    {/* </ConnectedRouter> */}
+                </BrowserRouter>
+            </Provider>
         )
     }
     return block
