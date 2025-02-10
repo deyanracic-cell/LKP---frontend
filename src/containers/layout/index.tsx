@@ -1,9 +1,7 @@
-/* eslint-disable */
-
-import React, { useCallback, useEffect, useState } from "react"
+import React, { useCallback, useEffect, useRef, useState } from "react"
 import MainRouter from "routers/main"
 import { HeaderApp } from "components/LayoutApp/HeaderApp"
-import { selectUserState, selectMenuFoldState } from "selectors/layout"
+import { selectUserState } from "selectors/layout"
 import { shallowEqual, useSelector } from "react-redux"
 import { MenuContainer } from "containers/services/menu"
 import { ModalLegitimacy } from "containers/services/legitimacy"
@@ -26,8 +24,9 @@ import {
 import { ModalUserNoUuid } from "components/main/modalUserNoUuid"
 import { useAppDispatch } from "redux/store"
 import { authActions } from "redux/actions"
-
 import { useNavigate } from "react-router-dom"
+import Mark from "mark.js"
+
 dayjs.extend(isSameOrAfter)
 dayjs.extend(isBetween)
 dayjs.extend(isoWeek)
@@ -37,10 +36,14 @@ const { Content } = Layout
 // dayjs.locale('ru')
 
 const LayoutContainer: React.FC = () => {
+    const [searchText, setSearchText] = useState("")
+    const contentRef = useRef<HTMLDivElement>(null)
+    const markInstanceRef = useRef<Mark | null>(null)
+
     const dispatch = useAppDispatch()
     const navigate = useNavigate()
     const userState = useSelector(selectUserState, shallowEqual)
-    const menuFoldState = useSelector(selectMenuFoldState, shallowEqual)
+    // const menuFoldState = useSelector(selectMenuFoldState, shallowEqual)
     const [isActiveModalUserNoUuid, setIsActiveModalUserNoUuid] =
         useState<boolean>(false)
 
@@ -51,10 +54,37 @@ const LayoutContainer: React.FC = () => {
             )
         }
     }, [userState.uuid, userState.currentSupplier])
+    useEffect(() => {
+        if (contentRef.current && !markInstanceRef.current) {
+            markInstanceRef.current = new Mark(contentRef.current)
+        }
+    }, [])
 
     const logoutCallback = useCallback(() => {
-        dispatch(authActions.logout({ navigate: navigate }))
+        dispatch(authActions.logout({ navigate }))
     }, [dispatch, navigate])
+
+    const handleSearch = useCallback(
+        (event: React.ChangeEvent<HTMLInputElement>) => {
+            const { value } = event.target
+            setSearchText(value)
+
+            const markInstance = markInstanceRef.current
+            if (!markInstance) return
+
+            if (value.trim() === "") {
+                markInstance.unmark()
+                return
+            }
+
+            markInstance.unmark({
+                done: () => {
+                    markInstance.mark(value)
+                },
+            })
+        },
+        [setSearchText]
+    )
     return (
         <ConfigProvider
             locale={locale}
@@ -76,12 +106,14 @@ const LayoutContainer: React.FC = () => {
                 },
             }}
         >
-            <Layout>
+            <Layout ref={contentRef}>
                 <MenuContainer />
                 <Layout>
                     <HeaderApp
-                        name={userState.currentSupplier?.value}
-                        menuFold={menuFoldState}
+                        // name={userState.currentSupplier?.value}
+                        // menuFold={menuFoldState}
+                        searchText={searchText}
+                        handleSearch={handleSearch}
                     />
                     <Content className="site-layout-content">
                         <div className="a-content">

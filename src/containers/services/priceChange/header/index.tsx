@@ -90,5 +90,3 @@ export const HeaderPriceChangeContainer: React.FC = () => {
         />
     )
 }
-
-export default HeaderPriceChangeContainer

@@ -3,8 +3,10 @@
 import { IUser, ISupplier } from "types"
 
 export interface ISupplierInfo {
-    name: string
-    menuFold: boolean
+    // name: string
+    // menuFold: boolean
+    searchText: string
+    handleSearch: (event: React.ChangeEvent<HTMLInputElement>) => void
 }
 
 export enum MenuKeys {

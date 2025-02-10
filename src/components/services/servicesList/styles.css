@@ -51,3 +51,14 @@
 .ServicesList::-webkit-scrollbar-button:vertical:end:decrement {
     display: none;
 }
+.ServicesList__title {
+    color: #989898;
+    font-family: var(--BASE_FONT);
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 140%;
+    margin: 0;
+    text-align: center;
+    padding: 10px;
+}

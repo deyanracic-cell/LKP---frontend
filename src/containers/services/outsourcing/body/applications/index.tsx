@@ -340,7 +340,7 @@ export const OutsourcingApplicationsContainer: React.FC<
             className="OutsourcingApplicationsContainer"
             spinning={
                 // isLoading || stateOutsourcing.applicationEmpoyees.length === 0
-                isLoading
+                isLoading || loadingApplications
             }
             delay={300}
         >
@@ -348,7 +348,6 @@ export const OutsourcingApplicationsContainer: React.FC<
                 // tableContent={dataApi ? dataApi.data.tableContent : []}
                 tableContent={tableContentFiltered}
                 columnsAdd={columnsAdd}
-                loading={loadingApplications}
                 filterListDirection={dataApi ? dataApi.data.direction : []}
                 filterListTypeWork={dataApi ? dataApi.data.typeWork : []}
                 filterListShop={dataApi ? dataApi.data.shop : []}

@@ -8,6 +8,7 @@
     font-weight: 700;
     line-height: normal;
     margin: 0;
+    text-wrap: auto;
 }
 
 .TitlePage.font-size-26 {

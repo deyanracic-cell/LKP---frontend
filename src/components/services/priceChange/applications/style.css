@@ -78,3 +78,6 @@
     .ApplicationsComponent__cellText {
     color: var(--COLOR_HOVER_FIRST);
 }
+.ApplicationsComponent .ant-table-header.ant-table-sticky-holder {
+    top: -40px !important;
+}

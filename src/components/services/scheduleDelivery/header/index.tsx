@@ -93,7 +93,7 @@ export const PageHeaderScheduleDeliveryForm: React.FC<
             backIcon={false}
             title={
                 <div className="PageHeaderScheduleDeliveryForm__titleContainer">
-                    <TitlePage title="Поставка" />
+                    <TitlePage title="График поставки" />
                     {tabs}
                 </div>
             }

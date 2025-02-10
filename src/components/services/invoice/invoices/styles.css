@@ -44,7 +44,7 @@
     stroke: var(--COLOR_SELECTED_ITEMS_THIRD);
 }
 .Invoices__ant-table-row-selected svg path {
-    fill: var(--COLOR_SELECTED_ITEMS_THIRD);
+    fill: var(--COLOR_SELECTED_ITEMS_FIRST);
 }
 .Invoices .Invoices__tag {
     padding: 5px;

@@ -1,5 +1,9 @@
 @import "const/styles.css";
 
+.Document {
+    /* min-height: calc(var(--CONTENT_WITHOUT_HEAD_HEIGHT)); */
+    /* overflow: scroll; */
+}
 .document-page-header {
     padding: 0;
 }

@@ -21,11 +21,13 @@ export const MainGreetingsComponent: React.FC<MainGreetingsComponentProps> = (
                             props.userName ? props.userName : ""
                         }!`}
                     />
+                    {/* // ВРЕМЕННО СКРЫЛИ
                     <p className="MainGreetingsComponent__subtitle">
                         Ознакомьтесь со статистикой за последний месяц
-                    </p>
+                    </p> */}
                 </div>
-                <BaseButton text="Подробный отчет" type="button" width={143} />
+                {/* // ВРЕМЕННО СКРЫЛИ
+                <BaseButton text="Подробный отчет" type="button" width={143} /> */}
             </Spin>
         </div>
     )

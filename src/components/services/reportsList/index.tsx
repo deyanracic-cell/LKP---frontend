@@ -25,8 +25,10 @@ export const ReportsListForm: React.FC<ReportsListFormProps> = (props) => {
     return (
         <section className="ReportsListForm">
             <div className="ReportsListForm__header">
-                <h3 className="ReportsListForm__title">Отчетность</h3>
-                <div className="ReportsListForm__select-container">
+                <h3 className="ReportsListForm__title">Уровень сервиса</h3>
+
+                {/* ВРЕМЕННО СКРЫЛИ
+                 <div className="ReportsListForm__select-container">
                     <p className="ReportsListForm__select-text">Отчеты за</p>
                     <Select
                         className="ReportsListForm__select"
@@ -39,7 +41,7 @@ export const ReportsListForm: React.FC<ReportsListFormProps> = (props) => {
                             </Option>
                         ))}
                     </Select>
-                </div>
+                </div> */}
             </div>
             <div className="ReportsListForm__main">
                 <div className="ReportsListForm__list">
@@ -51,19 +53,21 @@ export const ReportsListForm: React.FC<ReportsListFormProps> = (props) => {
                                     .path
                             }
                         >
-                            {authServices.get(Services.undersupplyReport).title}
-                            <DowloadIcon className="ReportsListForm__dowload-icon" />
+                            Сформировать
+                            {/* {authServices.get(Services.undersupplyReport).title}
+                            <DowloadIcon className="ReportsListForm__dowload-icon" /> */}
                         </NavLink>
                     ) : (
                         ""
                     )}
                 </div>
-                <div style={{ width: "187px" }}>
+                {/*  ВРЕМЕННО СКРЫЛИ
+                <div style={{ width: "220px" }}>
                     <ButtonDashed
                         text="Дополнительные отчеты"
                         icon={<PlusIcon />}
                     />
-                </div>
+                </div> */}
             </div>
         </section>
     )

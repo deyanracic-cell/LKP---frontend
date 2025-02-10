@@ -161,7 +161,6 @@ export const OutsourcingApplicationsComponent: React.FC<
             rowKey={key}
             className="outsourcing-table OutsourcingApplicationsComponent"
             id="outsourcing-table OutsourcingApplicationsComponent"
-            loading={props.loading}
             columns={columns}
             dataSource={props.tableContent}
             pagination={false}

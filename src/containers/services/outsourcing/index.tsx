@@ -2,7 +2,7 @@ import React, { useState } from "react"
 import { IRootState } from "redux/reducers/state"
 import { useSelector } from "react-redux"
 import { outsourcingActions } from "redux/actions"
-import { Spin } from "antd"
+// import { Spin } from "antd"
 import { useAppDispatch } from "redux/store"
 import { ModalParamsShopsContainer } from "containers/main/modalParamsShop"
 import { IPeriodString } from "types"
@@ -13,9 +13,9 @@ import { PageHeaderOutsourcingContainer } from "./header"
 export const OutsourcingContainer: React.FC = () => {
     const dispatch = useAppDispatch()
     const [parametersVisible, setParametersVisible] = useState(false)
-    const stateOutsourcingLoading = useSelector((state: IRootState) => {
-        return state.outsourcing.loading
-    })
+    // const stateOutsourcingLoading = useSelector((state: IRootState) => {
+    //     return state.outsourcing.loading
+    // })
     const stateOutsourcingPeriod = useSelector((state: IRootState) => {
         return state.outsourcing.period
     })
@@ -42,7 +42,8 @@ export const OutsourcingContainer: React.FC = () => {
 
     return (
         <div id="div-common" className="div-table">
-            <Spin size="large" spinning={stateOutsourcingLoading}>
+            <div>
+                {/* <Spin size="large" spinning={stateOutsourcingLoading}> */}
                 <PageHeaderOutsourcingContainer
                     setParametersVisible={setParametersVisible}
                     refreshTbls={refreshTbls}
@@ -64,7 +65,8 @@ export const OutsourcingContainer: React.FC = () => {
                     setActiveTab={setActiveTab}
                     activeTab={activeTab}
                 />
-            </Spin>
+                {/* </Spin> */}
+            </div>
         </div>
     )
 }
