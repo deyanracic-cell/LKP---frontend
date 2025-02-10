@@ -1,4 +1,5 @@
 import dayjs, { Dayjs } from "dayjs"
+import "dayjs/locale/ru"
 import { IWeekDay } from "types"
 
 // рассчитываем дни доставки
@@ -37,11 +38,24 @@ export const calculateDeliveryDays = (
         })
     }
 
+    // return deliveryDays
+    //     .sort((a, b) => {
+    //         return new Date(a).getTime() - new Date(b).getTime()
+    //     })
+    //     .map((day) => {
+    //         return dayjs(day).format("DD.MM.YYYY")
+    //     })
+    // cортируем даты и добавляем день недели
     return deliveryDays
         .sort((a, b) => {
             return new Date(a).getTime() - new Date(b).getTime()
-        })
+        }) // cортируем по дате
         .map((day) => {
-            return dayjs(day).format("DD.MM.YYYY")
+            const dayjsDate = dayjs(day)
+            const weekdayShort = dayjsDate.locale("ru").format("dd") // получаем сокращенное название дня недели
+            const capitalizedWeekday =
+                weekdayShort.charAt(0).toUpperCase() + weekdayShort.slice(1) // делаем первую букву заглавной
+            const formattedDate = dayjsDate.format("DD.MM.YYYY") // форматируем дату
+            return `${capitalizedWeekday} - ${formattedDate}` // возвращаем строку с днем недели и датой
         })
 }
