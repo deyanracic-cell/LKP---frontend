@@ -56,11 +56,11 @@
     height: 36px;
 }
 .HeaderApp__logoIcon_fist {
-    background-image: url("assets/images/price-hit_logo.png");
+    background-image: url("assets/images/all_logo.jpeg");
     width: 70px;
 }
 .HeaderApp__logoIcon_last {
-    background-image: url("assets/images/all_logo.jpeg");
+    background-image: url("assets/images/price-hit_logo.png");
     width: 112px;
 }
 .HeaderApp__search-icon {
