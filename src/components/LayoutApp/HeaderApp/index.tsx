@@ -1,4 +1,3 @@
-import logo from "assets/images/logo.png"
 import { ISupplierInfo } from "types"
 import { Layout, Input } from "antd"
 import { memo } from "react"
@@ -25,8 +24,10 @@ export const HeaderApp: React.FC<ISupplierInfo> = memo(
                         }}
                         allowClear
                     />
-
-                    <img className="HeaderApp__logo" src={logo} alt="logo" />
+                    <div className="HeaderApp__containerLogo">
+                        <div className="HeaderApp__logoIcon HeaderApp__logoIcon_fist" />
+                        <div className="HeaderApp__logoIcon HeaderApp__logoIcon_last" />
+                    </div>
                 </div>
             </Header>
         )
