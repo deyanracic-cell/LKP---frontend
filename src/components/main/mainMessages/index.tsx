@@ -17,8 +17,11 @@ export const MainMessagesComponent = () => {
                     alignItems: "center",
                 }}
             >
-                <p className="MainMessagesComponent__text">
-                    Сервис подачи заявок в разработке
+                <p
+                    className="MainMessagesComponent__text"
+                    style={{ textAlign: "center" }}
+                >
+                    Сервис подачи заявок на промо в разработке
                 </p>
             </article>
             {/* // ВРЕМЕННО СКРЫЛИ
