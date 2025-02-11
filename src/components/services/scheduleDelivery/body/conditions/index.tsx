@@ -343,17 +343,17 @@ export const TableScheduleConditions: React.FC<
                     </p>
                 ),
             },
-            {
-                title: (
-                    <p className="scheduleDelivery__headerTitle">
-                        Ближайшая дата заказа
-                    </p>
-                ),
-                dataIndex: "numberOfOrder",
-                className: "min-width",
-                align: "left",
-                width: 128,
-            },
+            // {
+            //     title: (
+            //         <p className="scheduleDelivery__headerTitle">
+            //             Ближайшая дата заказа
+            //         </p>
+            //     ),
+            //     dataIndex: "numberOfOrder",
+            //     className: "min-width",
+            //     align: "left",
+            //     width: 128,
+            // },
             {
                 title: (
                     <p className="scheduleDelivery__headerTitle">
@@ -379,18 +379,17 @@ export const TableScheduleConditions: React.FC<
                     )
                 },
             },
-            {
-                title: (
-                    <p className="scheduleDelivery__headerTitle">
-                        Даты поставки
-                    </p>
-                ),
-                dataIndex: "deliveryDay",
-                className: "min-width",
-                align: "left",
-                width: 128,
-            },
-
+            // {
+            //     title: (
+            //         <p className="scheduleDelivery__headerTitle">
+            //             Даты поставки
+            //         </p>
+            //     ),
+            //     dataIndex: "deliveryDay",
+            //     className: "min-width",
+            //     align: "left",
+            //     width: 128,
+            // },
             {
                 title: (
                     <p className="scheduleDelivery__headerTitle">
