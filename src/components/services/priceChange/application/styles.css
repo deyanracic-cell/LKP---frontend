@@ -173,4 +173,33 @@
 }
 .ApplicationComponent .ApplicationComponent__footer {
     row-gap: 10px;
+    align-items: center;
+}
+.ApplicationComponent.ant-page-header {
+    padding: 0;
+}
+
+.HistoryComponent.modal {
+    max-width: calc(60vw);
+    width: 100%;
+}
+
+.HistoryComponent__table .ant-table-thead .ant-table-cell {
+    background: #fff;
+}
+
+.ApplicationComponent__searchDashed:hover,
+.ApplicationComponent__searchDashed:focus,
+.ApplicationComponent__searchDashed:active {
+    color: var(--COLOR_HOVER_FIRST) !important;
+    border-color: var(--COLOR_HOVER_FIRST) !important;
+}
+.ApplicationComponent__btnEditApplication:focus-visible {
+    outline: none !important;
+}
+.ApplicationComponent__filterItem .ant-form-item-explain {
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    line-height: 100%;
 }

@@ -6,11 +6,13 @@ import { downloadExcel } from "containers/main/excel"
 import { openNotification } from "modules/common"
 import { useCallback } from "react"
 import { useSelector } from "react-redux"
+import { useNavigate } from "react-router-dom"
 import { priceChangeActions } from "redux/actions"
 import { IRootState } from "redux/reducers/state"
 import { useAppDispatch } from "redux/store"
 
 export const HeaderPriceChangeContainer: React.FC = () => {
+    const navigate = useNavigate()
     const dispatch = useAppDispatch()
     const instruction = useSelector(
         (state: IRootState) => state.common.instruction.priceChange
@@ -63,6 +65,7 @@ export const HeaderPriceChangeContainer: React.FC = () => {
                 return false
             }
             dispatch(priceChangeActions.setViewApplicationAdd(true))
+            navigate("/services/application", { replace: true })
         },
         [dispatch, priceChangeState.waresGroup]
     )

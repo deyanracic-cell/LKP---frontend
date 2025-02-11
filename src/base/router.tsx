@@ -17,6 +17,10 @@ const UndersupplyReport = React.lazy(() => import("pages/undersupplyReport"))
 const ScheduleDelivery = React.lazy(() => import("pages/scheduleDelivery"))
 const Invoice = React.lazy(() => import("pages/invoice"))
 const PriceChange = React.lazy(() => import("pages/priceChange"))
+const PriceChangeApplication = React.lazy(
+    () => import("pages/priceChangeApplication")
+)
+
 // const FormPage = React.lazy(() => import("pages/formSupplier"));
 const Outsourcing = React.lazy(() => import("pages/outsourcing"))
 const OutsourcingSheetCompletedReport = React.lazy(
@@ -36,6 +40,7 @@ export enum Services {
     scheduleDelivery = "scheduleDelivery",
     invoice = "invoice",
     priceChange = "priceChange",
+    priceChangeApplication = "priceChangeApplication",
     form = "form",
     outsourcing = "outsourcing",
     outsourcingSheetCompletedReport = "outsourcingSheetCompletedReport",
@@ -115,6 +120,14 @@ export const authorizedServices = (roles: string[]) => {
             title: "Переоценка",
             icon: RevaluationIcon,
             icon_mini: RevaluationIcon,
+            itAntIcon: false,
+        })
+        arr.set(Services.priceChangeApplication, {
+            exact: true,
+            path: "/services/application",
+            component: PriceChangeApplication,
+            title: "Заявка",
+            icon: RevaluationIcon,
             itAntIcon: false,
         })
     }

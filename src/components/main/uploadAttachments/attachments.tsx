@@ -136,7 +136,7 @@ export const AttachmentsComponent: React.FC<IAttachmentsProps> = (
                 columns={columns}
                 dataSource={props.response ? props.response.data : []}
                 rowKey="id"
-                bordered
+                bordered={false}
                 size="small"
                 pagination={false}
                 scroll={{ x: "max-content", y: 300 }}

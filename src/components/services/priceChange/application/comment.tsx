@@ -1,11 +1,15 @@
 /* eslint-disable */
 
 import React from "react"
-import { Button, Form, Input } from "antd"
+import { Form, Input } from "antd"
 import { ICommentProps } from "types"
 import "./styles.css"
 import { ModalDraggable } from "containers/main/draggableModal"
-import { CloseOutlined, CheckCircleOutlined } from "@ant-design/icons"
+import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
+import { BaseButton } from "components/ui/BaseButton/BaseButton"
+import { TitlePage } from "components/ui/titlePage/titlePage"
+import { ReactComponent as ModalCloseIcon } from "icons/cancel-icon.svg"
+import { Space } from "antd/lib"
 const { TextArea } = Input
 
 export const CommentComponent: React.FC<ICommentProps> = (
@@ -14,35 +18,29 @@ export const CommentComponent: React.FC<ICommentProps> = (
     return (
         <ModalDraggable
             className="modal"
-            width="calc(30vw)"
+            width="calc(50vw)"
             centered
             keyboard={false}
             maskClosable={false}
             getContainer={false}
-            title="Коментарий"
+            title={<TitlePage title="Коментарий" />}
             open={props.visible}
+            closeIcon={<ModalCloseIcon />}
             onCancel={props.closeModal}
             footer={
-                <div>
-                    <Button
-                        className="red"
+                <Space>
+                    <ButtonDashed
+                        text="Отмена"
                         onClick={props.closeModal}
                         key="cancel"
-                        icon={<CloseOutlined rev={undefined} />}
-                    >
-                        {" "}
-                        Отмена
-                    </Button>
-
-                    <Button
-                        className="green"
-                        key="save"
-                        icon={<CheckCircleOutlined rev={undefined} />}
+                    />
+                    <BaseButton
+                        type="button"
+                        text="Записать и закрыть"
                         onClick={() => props.applyParameters()}
-                    >
-                        Записать и закрыть
-                    </Button>
-                </div>
+                        key="save"
+                    />
+                </Space>
             }
         >
             <Form form={props.form} size="small">

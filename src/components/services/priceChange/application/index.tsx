@@ -45,16 +45,14 @@ import {
     excelMimeTypes,
     onChangeUpload,
 } from "containers/main/excel"
-import { ModalDraggable } from "containers/main/draggableModal"
 import { AttachmentsContainer } from "containers/services/priceChange/application/attachments"
 import { priceChangeApi } from "api/priceChange/api"
-import { COLOR_SELECTED_ITEMS } from "const/constants"
 import { VList } from "virtuallist-antd"
 import { TitleModal } from "components/ui/titleModal/titleModal"
 import { ButtonIcon } from "components/ui/buttonIcon/buttonIcon"
-import { ReactComponent as CloseIcon } from "../../../../icons/cancel-icon.svg"
 import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
 import { BaseButton } from "components/ui/BaseButton/BaseButton"
+import { PageHeader } from "@ant-design/pro-layout"
 
 // const { confirm } = Modal;
 
@@ -75,6 +73,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                 key: "group",
                 align: "left",
                 className: "min-width",
+                width: 60,
             },
             {
                 title: (
@@ -143,6 +142,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                                     <Col>
                                         {record.warning ? (
                                             <Button
+                                                className="ApplicationComponent__btnWarning"
                                                 type="link"
                                                 size="small"
                                                 title="Подробнее об ошибке"
@@ -150,7 +150,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                                                 icon={
                                                     <WarningTwoTone
                                                         twoToneColor={
-                                                            COLOR_SELECTED_ITEMS
+                                                            "var(--COLOR-ITEMS-SECOND)"
                                                         }
                                                         rev={undefined}
                                                     />
@@ -177,12 +177,16 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                                         style={{ textAlign: "right" }}
                                     >
                                         <Button
+                                            className="ApplicationComponent__btnEditApplication"
                                             type="link"
                                             size="small"
                                             title="История изменения цены"
                                             style={{ padding: 0 }}
                                             icon={
                                                 <InfoCircleOutlined
+                                                    style={{
+                                                        color: "var(--COLOR_ITEMS-FIRST)",
+                                                    }}
                                                     rev={undefined}
                                                 />
                                             }
@@ -231,7 +235,10 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                     "по ШК/Артикулу",
                     props.confirmSearch,
                     undefined,
-                    <Button type="dashed">
+                    <Button
+                        type="dashed"
+                        className="ApplicationComponent__searchDashed"
+                    >
                         <SearchOutlined
                             style={{ fontSize: "18px" }}
                             rev={undefined}
@@ -455,13 +462,17 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
     // }
 
     return (
-        <ModalDraggable
-            className="modal application-price-change ApplicationComponent"
-            width="calc(90vw)"
-            centered
-            keyboard={false}
-            maskClosable={false}
-            getContainer={false}
+        <PageHeader
+            className="ApplicationComponent"
+            // className="modal application-price-change ApplicationComponent"
+            // width="calc(90vw)"
+            // centered
+            // keyboard={false}
+            // maskClosable={false}
+            // getContainer={false}
+            // open={props.visible}
+            // onCancel={props.closeModal}
+            // closeIcon={<CloseIcon />}
             title={
                 <div className="ApplicationComponent__headerContainer">
                     <TitleModal text={props.titleApplication} />
@@ -510,9 +521,6 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                     </div>
                 </div>
             }
-            open={props.visible}
-            onCancel={props.closeModal}
-            closeIcon={<CloseIcon />}
             footer={
                 <Row
                     className="ApplicationComponent__footer"
@@ -667,165 +675,6 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                         ""
                     )}
                 </Row>
-                // <Row
-                //     gutter={12}
-                //     justify="end"
-                //     style={{ marginRight: 0, marginLeft: 0, width: "100%" }}
-                // >
-                //     <Col>
-                //         <Button
-                //             disabled={props.loading}
-                //             className="red"
-                //             onClick={props.closeModal}
-                //             key="cancel"
-                //             icon={<CloseOutlined rev={undefined} />}
-                //         >
-                //             Отмена{" "}
-                //         </Button>
-                //     </Col>
-                //     {actionStatus
-                //         .get(props.statusApplication.id as StatusApplication)
-                //         ?.access.includes("save") ? (
-                //         <Col>
-                //             <Button
-                //                 disabled={props.loading}
-                //                 className="green"
-                //                 key="save"
-                //                 icon={<CheckCircleOutlined rev={undefined} />}
-                //                 onClick={() =>
-                //                     props.applyParameters(
-                //                         StatusApplication.formation
-                //                     )
-                //                 }
-                //             >
-                //                 Записать и закрыть
-                //             </Button>
-                //         </Col>
-                //     ) : (
-                //         ""
-                //     )}
-                //     {actionStatus
-                //         .get(props.statusApplication.id as StatusApplication)
-                //         ?.access.includes("formation") ? (
-                //         <Col>
-                //             <Button
-                //                 disabled={props.loading}
-                //                 className="primary"
-                //                 key="formation"
-                //                 icon={<CheckCircleOutlined rev={undefined} />}
-                //                 onClick={() =>
-                //                     props.applyParameters(
-                //                         StatusApplication.formed,
-                //                         (applicationId: string) => {
-                //                             Modal.confirm({
-                //                                 title: "Отправить заявку на согласование?",
-                //                                 centered: true,
-                //                                 icon: (
-                //                                     <ExclamationCircleOutlined
-                //                                         rev={undefined}
-                //                                     />
-                //                                 ),
-                //                                 onOk() {
-                //                                     props.sendToApproveClick(
-                //                                         applicationId
-                //                                     )
-                //                                 },
-                //                             })
-                //                         }
-                //                     )
-                //                 }
-                //             >
-                //                 Сформировать заявку
-                //             </Button>
-                //         </Col>
-                //     ) : (
-                //         ""
-                //     )}
-                //     {actionStatus
-                //         .get(props.statusApplication.id as StatusApplication)
-                //         ?.access.includes("saveReApprove") ? (
-                //         <Col>
-                //             <Button
-                //                 disabled={props.loading}
-                //                 className="primary"
-                //                 key="saveReApprove"
-                //                 icon={<CheckCircleOutlined rev={undefined} />}
-                //                 onClick={() =>
-                //                     props.applyParameters(
-                //                         StatusApplication.reApprove
-                //                     )
-                //                 }
-                //             >
-                //                 Сохранить
-                //             </Button>
-                //         </Col>
-                //     ) : (
-                //         ""
-                //     )}
-                //     {actionStatus
-                //         .get(props.statusApplication.id as StatusApplication)
-                //         ?.access.includes("cancelFormation") ? (
-                //         <Col>
-                //             <Button
-                //                 disabled={props.loading}
-                //                 key="cancelFormation"
-                //                 className="primary"
-                //                 icon={<CloseOutlined rev={undefined} />}
-                //                 onClick={(e) => {
-                //                     props.cancelFormationClick()
-                //                 }}
-                //             >
-                //                 Отменить формирование заявки
-                //             </Button>
-                //         </Col>
-                //     ) : (
-                //         ""
-                //     )}
-                //     {actionStatus
-                //         .get(props.statusApplication.id as StatusApplication)
-                //         ?.access.includes("sendToApprove") ? (
-                //         <Col>
-                //             <Popconfirm
-                //                 title="Дальнейшее изменение заявки будет невозможно. Продолжить?"
-                //                 onConfirm={() => props.sendToApproveClick()}
-                //                 // okText="Yes"
-                //             >
-                //                 <Button
-                //                     disabled={props.loading}
-                //                     key="sendToApprove"
-                //                     className="primary"
-                //                     icon={<SendOutlined rev={undefined} />}
-                //                 >
-                //                     Отправить на согласование
-                //                 </Button>
-                //             </Popconfirm>
-                //         </Col>
-                //     ) : (
-                //         ""
-                //     )}
-                //     {actionStatus
-                //         .get(props.statusApplication.id as StatusApplication)
-                //         ?.access.includes("reApprove") ? (
-                //         <Col>
-                //             <Popconfirm
-                //                 title="Отправить заявку на пересогласование?"
-                //                 onConfirm={() => props.reApproveClick()}
-                //                 // okText="Yes"
-                //             >
-                //                 <Button
-                //                     disabled={props.loading}
-                //                     key="reApprove"
-                //                     className="primary"
-                //                     icon={<ReloadOutlined rev={undefined} />}
-                //                 >
-                //                     Пересогласовать
-                //                 </Button>
-                //             </Popconfirm>
-                //         </Col>
-                //     ) : (
-                //         ""
-                //     )}
-                // </Row>
             }
         >
             <Spin spinning={props.loading} delay={300}>
@@ -856,6 +705,6 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                     }}
                 ></Tabs>
             </Spin>
-        </ModalDraggable>
+        </PageHeader>
     )
 }
