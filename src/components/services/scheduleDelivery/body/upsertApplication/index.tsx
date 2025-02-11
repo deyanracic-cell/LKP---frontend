@@ -13,7 +13,7 @@ import {
     TimePicker,
 } from "antd"
 import { DateFormat, IModalChangeApplicationFormProps, IOptions } from "types"
-import { ReactComponent as ModalCloseIcon } from "../../../../../icons/cancel-icon.svg"
+import { ReactComponent as ModalCloseIcon } from "icons/cancel-icon.svg"
 import locale from "antd/es/date-picker/locale/ru_RU"
 import {
     arrWeeksDay,
@@ -29,17 +29,16 @@ import { TitleModal } from "components/ui/titleModal/titleModal"
 import "./styles.css"
 import { BaseButton } from "components/ui/BaseButton/BaseButton"
 import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
+import { Divider } from "antd/lib"
+
 const { Option } = Select
+
 const { TextArea } = Input
 const weeksday = arrWeeksDay()
 
 export const ModalChangeApplicationForm: React.FC<
     IModalChangeApplicationFormProps
 > = (props) => {
-    const closeModal = () => {
-        props.setVisible(false)
-        // props.setDefaultParameters();
-    }
     const { data: responseSending } =
         scheduleDeliveryApi.endpoints.getSending.useQuery(
             props.user.currentSupplier.id,
@@ -49,6 +48,11 @@ export const ModalChangeApplicationForm: React.FC<
         scheduleDeliveryApi.endpoints.getTemporaryPeriod.useQuery()
     const { data: prohibitionRegularPeriod } =
         scheduleDeliveryApi.endpoints.getProhibitionRegularPeriod.useQuery()
+
+    const closeModal = () => {
+        props.setVisible(false)
+        // props.setDefaultParameters();
+    }
 
     const disabledDate = (currentDate: Dayjs, getFieldValue: any) => {
         // let ruCurrentDate = currentDate.locale('ru')
@@ -129,7 +133,7 @@ export const ModalChangeApplicationForm: React.FC<
             // bodyStyle={{ overflowY: 'auto' }}
             styles={{ body: { overflowY: "auto" } }}
             centered
-            keyboard={false}
+            keyboard
             maskClosable={false}
             getContainer={false}
             forceRender
@@ -571,7 +575,7 @@ export const ModalChangeApplicationForm: React.FC<
                                             wrap
                                         >
                                             {
-                                                //@ts-ignore
+                                                // @ts-ignore
                                                 props.inputList.data.map(
                                                     (
                                                         value: {
@@ -583,9 +587,13 @@ export const ModalChangeApplicationForm: React.FC<
                                                     ) => (
                                                         <Form.Item
                                                             name={value.name}
-                                                            label={value.name}
+                                                            label={
+                                                                <p className="ModalChangeApplicationForm__subtitle">
+                                                                    {value.name}
+                                                                </p>
+                                                            }
                                                             key={value.name}
-                                                            className="order-day-item"
+                                                            className="order-day-item ModalChangeApplicationForm__item"
                                                             rules={[
                                                                 {
                                                                     required:
@@ -1034,7 +1042,7 @@ export const ModalChangeApplicationForm: React.FC<
                         )}
                     </Form.Item>
                     {temporaryPeriod ? (
-                        //Поле окончание графиков - действует только, если заполнен интервал временных графиков в 1с и поставлена галочка Временный график temporarySchedule
+                        // Поле окончание графиков - действует только, если заполнен интервал временных графиков в 1с и поставлена галочка Временный график temporarySchedule
                         <Form.Item
                             className="ModalChangeApplicationForm__item"
                             noStyle
@@ -1167,6 +1175,41 @@ export const ModalChangeApplicationForm: React.FC<
                         style={{ marginBottom: 0 }}
                     >
                         <TextArea rows={2} />
+                    </Form.Item>
+                    <Divider
+                        style={{
+                            borderColor: "var(--COLOR_ITEMS-FIRST)",
+                            fontSize: "12px",
+                        }}
+                    >
+                        Предварительная информация
+                    </Divider>
+
+                    <Form.Item
+                        className="ModalChangeApplicationForm__item"
+                        name="deliveryDays"
+                        label={
+                            <p className="ModalChangeApplicationForm__subtitle">
+                                Даты поставки
+                            </p>
+                        }
+                    >
+                        <p className="ModalChangeApplicationForm__subtitleValue">
+                            {props.deliveryDaysLine}
+                        </p>
+                    </Form.Item>
+                    <Form.Item
+                        className="ModalChangeApplicationForm__item"
+                        name="nearestDelivery"
+                        label={
+                            <p className="ModalChangeApplicationForm__subtitle">
+                                Ближайшая дата заказа
+                            </p>
+                        }
+                    >
+                        <p className="ModalChangeApplicationForm__subtitleValue">
+                            {props.nearestDelivery}
+                        </p>
                     </Form.Item>
                 </Spin>
             </Form>
