@@ -40,12 +40,14 @@ import {
     IWaresPriceHistoryRequest,
 } from "api/priceChange/types"
 import { getTableWaresListContent } from "api/priceChange/util"
-
 import _ from "lodash"
 import { useAppDispatch } from "redux/store"
 import { COLOR_GREEN_BUTTON } from "const/constants"
+import { useNavigate } from "react-router-dom"
+import "./styles.css"
 
 export const ApplicationContainer: React.FC = () => {
+    const navigate = useNavigate()
     const dispatch = useAppDispatch()
 
     const [form] = Form.useForm()
@@ -57,6 +59,7 @@ export const ApplicationContainer: React.FC = () => {
     const priceChangeState = useSelector(
         (state: IRootState) => state.priceChange
     )
+    console.log("priceChangeState", priceChangeState)
     const [tableContent, setTableContent] = useState([] as IWaresLists[])
     const [activeWares, setActiveWares] = useState(false)
     const [regions, setRegions] = useState([] as IValue[])
@@ -505,6 +508,7 @@ export const ApplicationContainer: React.FC = () => {
                                     name={nameNewPriceCommon(record.id, r.id)}
                                 >
                                     <InputNumber
+                                        className="ApplicationContainer__newPrice"
                                         min="0"
                                         type="number"
                                         style={{ width: "100%" }}
@@ -768,6 +772,7 @@ export const ApplicationContainer: React.FC = () => {
         setBaseDocument({} as IValue)
         setActiveKey("main")
         form.resetFields()
+        navigate("/services/priceChange")
     }, [dispatch, form])
 
     const applyParameters = useCallback(

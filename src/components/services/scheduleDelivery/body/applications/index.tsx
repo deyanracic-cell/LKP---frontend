@@ -29,6 +29,9 @@ import {
     IScheduleTableStatus,
 } from "api/scheduleDelivery/types"
 import React, { Fragment } from "react"
+import { ButtonActionIcon } from "components/ui/buttonActionIcon/buttonActionIcon"
+import { ReactComponent as EditIcon } from "icons/edit-icon.svg"
+import { ReactComponent as CancelIcon } from "icons/cancel-icon.svg"
 
 export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (
     props
@@ -181,11 +184,13 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (
                 ),
             },
             {
-                title: "",
+                title: (
+                    <p className="scheduleDelivery__headerTitle">Действия</p>
+                ),
                 dataIndex: "status",
                 align: "left",
                 fixed: "right",
-                width: 150,
+                width: 90,
                 render: (
                     status: IScheduleTableStatus,
                     record: IApplicationsResponse
@@ -193,7 +198,7 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (
                     <Fragment key={"action" + record.key}>
                         {status.editable && record.authorIsSupplier ? (
                             <Space size={2} direction="horizontal">
-                                <Tooltip title="Редактировать заявку">
+                                {/* <Tooltip title="Редактировать заявку">
                                     <Button
                                         className="button-action"
                                         icon={<EditOutlined rev={undefined} />}
@@ -211,61 +216,56 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (
                                             )
                                         }}
                                     />
-                                </Tooltip>
-                                <Tooltip title="Отправить заявку на согласование">
-                                    <Popconfirm
-                                        title="Отправить заявку на согласование?"
-                                        okText="Да"
-                                        cancelText="Отмена"
-                                        onConfirm={() => {
-                                            props.sendSheduleApplication(
-                                                record.sdApplicationId
-                                            )
-                                        }}
-                                    >
-                                        <Button
-                                            className="button-action"
-                                            icon={
-                                                <SendOutlined rev={undefined} />
-                                            }
-                                            style={{
-                                                backgroundColor:
-                                                    COLOR_PRIMARY_BUTTON,
-                                                color: "white",
-                                            }}
-                                            // ghost={true}
-                                            shape="circle"
-                                        />
-                                    </Popconfirm>
-                                </Tooltip>
-                                <Tooltip title="">
-                                    <Popconfirm
+                                </Tooltip> */}
+                                <ButtonActionIcon
+                                    title="Редактировать заявку"
+                                    className="action-accept"
+                                    icon={<EditIcon />}
+                                    onClick={() => {
+                                        props.scheduleApplicationEditData(
+                                            record.sdApplicationId,
+                                            record.number,
+                                            record.comment
+                                        )
+                                    }}
+                                />
+                                <Popconfirm
+                                    title="Отправить заявку на согласование?"
+                                    okText="Да"
+                                    cancelText="Отмена"
+                                    onConfirm={() => {
+                                        props.sendSheduleApplication(
+                                            record.sdApplicationId
+                                        )
+                                    }}
+                                >
+                                    <ButtonActionIcon
+                                        title="Отправить заявку на согласование"
+                                        className="action-send"
+                                        icon={
+                                            <SendOutlined
+                                                rev={undefined}
+                                                style={{ color: "white" }}
+                                            />
+                                        }
+                                    />
+                                </Popconfirm>
+                                <Popconfirm
+                                    title="Удалить заявку?"
+                                    okText="Да"
+                                    cancelText="Отмена"
+                                    onConfirm={() => {
+                                        props.deleteSheduleApplication(
+                                            record.sdApplicationId
+                                        )
+                                    }}
+                                >
+                                    <ButtonActionIcon
                                         title="Удалить заявку?"
-                                        okText="Да"
-                                        cancelText="Отмена"
-                                        onConfirm={() => {
-                                            props.deleteSheduleApplication(
-                                                record.sdApplicationId
-                                            )
-                                        }}
-                                    >
-                                        <Button
-                                            className="button-action"
-                                            icon={
-                                                <DeleteOutlined
-                                                    rev={undefined}
-                                                />
-                                            }
-                                            style={{
-                                                backgroundColor:
-                                                    "rgb(248, 104, 104)",
-                                                color: "white",
-                                            }}
-                                            // ghost={true}
-                                            shape="circle"
-                                        />
-                                    </Popconfirm>
-                                </Tooltip>
+                                        className="action-cancel"
+                                        icon={<CancelIcon />}
+                                    />
+                                </Popconfirm>
                             </Space>
                         ) : (
                             ""

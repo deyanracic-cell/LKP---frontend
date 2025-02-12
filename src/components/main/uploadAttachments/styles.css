@@ -27,3 +27,6 @@
 .AttachmentsComponent__tableDeleteButton:hover {
     border-color: var(--COLOR_HOVER_FIRST) !important;
 }
+.AttachmentsComponent__table .ant-table-thead .ant-table-cell {
+    background-color: #fff;
+}

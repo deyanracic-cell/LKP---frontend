@@ -6,7 +6,6 @@ import { ReactComponent as RefreshIcon } from "icons/btn-refresh-icon.svg"
 import { ReactComponent as ManualIcon } from "icons/btn-instruction-icon.svg"
 import { IHeaderPriceChangeComponent } from "types"
 import { ReactComponent as PlusIcon } from "icons/plus-icon.svg"
-
 import { TitlePage } from "components/ui/titlePage/titlePage"
 import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
 import { ButtonIcon } from "components/ui/buttonIcon/buttonIcon"

@@ -25,6 +25,9 @@
 .ButtonActionIcon.delete {
     background-color: var(--COLOR_ACTION_BTN_SECOND);
 }
+.ButtonActionIcon.action-send {
+    background-color: #25a4ff;
+}
 .ButtonActionIcon:hover {
     background-color: var(--COLOR_ACTION_BTN_HOVER);
 }

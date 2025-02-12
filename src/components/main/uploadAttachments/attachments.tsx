@@ -131,12 +131,12 @@ export const AttachmentsComponent: React.FC<IAttachmentsProps> = (
             <Table
                 id="application-file-table AttachmentsComponent__table"
                 className="AttachmentsComponent__table"
-                loading={props.loading}
+                // loading={props.loading}
                 // @ts-ignore
                 columns={columns}
                 dataSource={props.response ? props.response.data : []}
                 rowKey="id"
-                bordered
+                bordered={false}
                 size="small"
                 pagination={false}
                 scroll={{ x: "max-content", y: 300 }}

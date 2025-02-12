@@ -1,13 +1,16 @@
 /* eslint-disable */
 
 import React from "react"
-import { Button, Space, Table } from "antd"
+import { Space, Table } from "antd"
 import { IHistoryProps } from "types"
 import "./styles.css"
 import { ModalDraggable } from "containers/main/draggableModal"
 import { priceChangeApi } from "api/priceChange/api"
 import { IHistoryWaresResponse } from "api/priceChange/types"
-import { ReactComponent as ExcelIcon } from "icons/excel.svg"
+import { ReactComponent as ExcelIcon } from "icons/btn-excel-icon.svg"
+import { ButtonIcon } from "components/ui/buttonIcon/buttonIcon"
+import { ReactComponent as ModalCloseIcon } from "icons/cancel-icon.svg"
+import { TitleModal } from "components/ui/titleModal/titleModal"
 
 export const HistoryComponent: React.FC<IHistoryProps> = (
     props: IHistoryProps
@@ -70,7 +73,7 @@ export const HistoryComponent: React.FC<IHistoryProps> = (
 
     return (
         <ModalDraggable
-            className="modal"
+            className="modal HistoryComponent"
             width="calc(60vw)"
             centered
             keyboard={false}
@@ -78,32 +81,32 @@ export const HistoryComponent: React.FC<IHistoryProps> = (
             getContainer={false}
             title={
                 <Space>
-                    История изменения цены прайс-листа
-                    <Button
+                    <TitleModal text="История изменения цены прайс-листа" />
+                    <ButtonIcon
                         key="download"
                         disabled={props.loading}
                         title="Выгрузить"
-                        ghost={true}
-                        shape="circle"
                         icon={<ExcelIcon />}
                         onClick={(e) => {
                             props.handleClickDownloadHistoryExcel()
                         }}
-                    ></Button>
+                    />
                 </Space>
             }
             open={props.visible}
+            closeIcon={<ModalCloseIcon />}
             onCancel={props.closeModal}
             footer={null}
         >
             <Table
-                id="history-wares-table"
+                id="history-wares-table HistoryComponent__table"
+                className="HistoryComponent__table"
                 loading={loading || props.loading}
                 //@ts-ignore
                 columns={columns}
                 dataSource={data}
                 rowKey="id"
-                bordered
+                bordered={false}
                 size={"small"}
                 pagination={false}
                 sticky={true}
