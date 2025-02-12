@@ -55,13 +55,25 @@
     background-position: center;
     height: 36px;
 }
-.HeaderApp__logoIcon_fist {
-    background-image: url("assets/images/all_logo.jpeg");
-    width: 70px;
+.HeaderApp__logoIcon_one {
+    background-image: url("assets/images/blizkiy_logo.png");
+    width: 45px;
 }
-.HeaderApp__logoIcon_last {
-    background-image: url("assets/images/price-hit_logo.png");
+.HeaderApp__logoIcon_two {
+    background-image: url("assets/images/brosko_logo.png");
+    width: 40px;
+}
+.HeaderApp__logoIcon_three {
+    background-image: url("assets/images/sambery_logo.png");
+    width: 35px;
+}
+.HeaderApp__logoIcon_four {
+    background-image: url("assets/images/sambery-horizontal_logo.png");
     width: 112px;
+}
+.HeaderApp__logoIcon_five {
+    background-image: url("assets/images/price-hit_logo.png");
+    width: 70px;
 }
 .HeaderApp__search-icon {
     width: 18px;

@@ -25,8 +25,11 @@ export const HeaderApp: React.FC<ISupplierInfo> = memo(
                         allowClear
                     />
                     <div className="HeaderApp__containerLogo">
-                        <div className="HeaderApp__logoIcon HeaderApp__logoIcon_fist" />
-                        <div className="HeaderApp__logoIcon HeaderApp__logoIcon_last" />
+                        <div className="HeaderApp__logoIcon HeaderApp__logoIcon_one" />
+                        <div className="HeaderApp__logoIcon HeaderApp__logoIcon_two" />
+                        <div className="HeaderApp__logoIcon HeaderApp__logoIcon_three" />
+                        {/* <div className="HeaderApp__logoIcon HeaderApp__logoIcon_four" /> */}
+                        <div className="HeaderApp__logoIcon HeaderApp__logoIcon_five" />
                     </div>
                 </div>
             </Header>
