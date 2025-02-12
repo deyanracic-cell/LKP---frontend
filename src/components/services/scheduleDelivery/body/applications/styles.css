@@ -84,3 +84,6 @@
 .scheduleDelivery__cellText_active {
     color: var(--COLOR-ACTIVE_ITEMS);
 }
+.ModalInfoApplicationComponent.ant-modal {
+    max-width: 60dvw;
+}

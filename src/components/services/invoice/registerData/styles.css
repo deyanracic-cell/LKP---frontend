@@ -69,4 +69,11 @@
     border: none;
     display: flex;
     gap: 5px;
+    padding: 0;
+}
+.RegisterData .ant-table-cell {
+    padding: 6px !important;
+}
+.RegisterData__rowTable {
+    padding: 6px !important;
 }

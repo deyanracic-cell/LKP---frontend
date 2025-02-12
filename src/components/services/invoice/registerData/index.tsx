@@ -104,7 +104,7 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
                 className: "RegisterData__titleRegister",
                 children: [
                     {
-                        // width: 105,
+                        // width: 120,
                         title: (
                             <p className="RegisterData__subtitleText">
                                 № приходной
@@ -135,6 +135,7 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
                         },
                     },
                     {
+                        // width: 105,
                         title: (
                             <p className="RegisterData__subtitleText">
                                 Дата приходной
@@ -154,6 +155,7 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
                         },
                     },
                     {
+                        // width: 105,
                         title: (
                             <p className="RegisterData__subtitleText">
                                 № накладной
@@ -161,14 +163,14 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
                         ),
                         dataIndex: "supplierInvoiceNumber",
                         align: "left",
-                        onCell: () => {
-                            return {
-                                colSpan:
-                                    props.createRegister || props.editRegister
-                                        ? 1
-                                        : 2,
-                            }
-                        },
+                        // onCell: () => {
+                        //     return {
+                        //         colSpan:
+                        //             props.createRegister || props.editRegister
+                        //                 ? 1
+                        //                 : 2,
+                        //     }
+                        // },
                         render: (value: string, record: IRegisterItemsData) => {
                             return (
                                 <Space>

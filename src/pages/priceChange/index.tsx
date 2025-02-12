@@ -29,7 +29,7 @@ export default function PriceChangePage() {
                     {/* <InvoicesContainer />   */}
                 </div>
             </Spin>
-            <ApplicationContainer />
+            {/* <ApplicationContainer /> модалка переделана в страницу - пока реализация в этой части модалки не требуется*/}
         </div>
     )
 }

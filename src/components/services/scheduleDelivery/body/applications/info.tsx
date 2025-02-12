@@ -116,7 +116,7 @@ export const ModalInfoApplicationComponent: React.FC<
 
     return (
         <Modal
-            className="modal info-application"
+            className="modal ModalInfoApplicationComponent"
             width="calc(90vw)"
             centered
             keyboard={false}
