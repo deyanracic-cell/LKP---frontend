@@ -4,7 +4,6 @@ import {
     ProForm,
     ProFormCheckbox,
     ProFormDependency,
-    ProFormDigit,
     ProFormSelect,
     ProFormText,
     StepsForm,
@@ -16,11 +15,12 @@ import React, { Key, useEffect, useState } from "react"
 import { CONTRACT_VALUES } from "const/constants"
 import { TitleModal } from "components/ui/titleModal/titleModal"
 import { IContactErrorInfo } from "containers/auth/signUp"
+import { DebouncedFunc } from "lodash"
 
 interface SignUpFormProps {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     submitRegistration(values: any): Promise<boolean | void>
-    searchInfoByInn(inn: string): void
+    // searchInfoByInn(inn: string): void
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     formMapRef: React.MutableRefObject<React.MutableRefObject<any>[]>
     loading: boolean
@@ -31,6 +31,7 @@ interface SignUpFormProps {
     captchaRef: React.LegacyRef<Reaptcha> | undefined
     contactErrorInfo: IContactErrorInfo
     checkContact: (contactValue: number) => void
+    debouncedSearchInfoByInn: DebouncedFunc<(inn: string) => void>
 }
 
 interface IService {
@@ -169,27 +170,23 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                             request={undefined}
                             valueEnum={undefined}
                         />
-                        <ProFormDigit
+                        <ProFormText
                             label={<p className="SignUpForm__subtitle">ИНН</p>}
                             name="inn"
                             // width="md"
                             //   validateTrigger="onBlur"
-
                             rules={[
                                 {
                                     required: true,
                                     message: "Заполните обязательное поле",
                                 },
                                 {
-                                    validator: (
-                                        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                                        _: any,
-                                        value: number | string
-                                    ) => {
-                                        // const [name, name1, name2] = value || [];
+                                    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                                    validator: (_: any, value: string) => {
+                                        props.debouncedSearchInfoByInn.cancel() // отменяем отложенный вызов дебаунс
+
                                         if (!value) return Promise.resolve()
                                         // eslint-disable-next-line no-param-reassign
-                                        value = value.toString()
                                         if (/[^0-9]/.test(value)) {
                                             return Promise.reject(
                                                 new Error(
@@ -208,32 +205,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                                 )
                                             )
                                         }
-                                        // заммитил, не корректно отрабатывала при вводи инн физ лица
-                                        // const checkDigit = (
-                                        //     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                                        //     inn: any,
-                                        //     coefficients: number[]
-                                        // ) => {
-                                        //     let n = 0
-                                        //     // eslint-disable-next-line no-restricted-syntax, vars-on-top, guard-for-in, no-var
-                                        //     for (var i in coefficients) {
-                                        //         n += coefficients[i] * inn[i]
-                                        //     }
-                                        //     return (n % 11) % 10
-                                        // }
-                                        // const n10 = checkDigit(
-                                        //     value,
-                                        //     [2, 4, 10, 3, 5, 9, 4, 6, 8]
-                                        // )
-                                        // // eslint-disable-next-line radix
-                                        // if (n10 !== parseInt(value[9])) {
-                                        //     return Promise.reject(
-                                        //         new Error(
-                                        //             "Неправильное контрольное число"
-                                        //         )
-                                        //     )
-                                        // }
-                                        props.searchInfoByInn(value)
+                                        props.debouncedSearchInfoByInn(value)
                                         return Promise.resolve()
                                     },
                                 },

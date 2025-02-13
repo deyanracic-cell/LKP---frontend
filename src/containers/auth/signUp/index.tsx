@@ -2,7 +2,7 @@
 
 import { shallowEqual, useSelector, useDispatch } from "react-redux"
 import { selectUserState } from "selectors/layout"
-import { useCallback, useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { SignUpForm } from "components/auth/signUp"
 import { ProFormInstance } from "@ant-design/pro-components"
 import { registrationApi } from "api/registrartion/api"
@@ -12,6 +12,7 @@ import Reaptcha from "reaptcha"
 import { useNavigate } from "react-router-dom"
 import { authActions } from "redux/actions"
 import { lsSaveToken } from "modules/local_storage/token"
+import { debounce } from "lodash"
 
 export interface IContactErrorInfo {
     message: string
@@ -153,6 +154,12 @@ export const SignUpContainer = () => {
         checkContact(contactValue)
     }, [infoByInn])
 
+    const debouncedSearchInfoByInn = useMemo(() => {
+        return debounce((inn: string) => {
+            infoByInnPerformFetch(inn)
+        }, 1000)
+    }, [])
+
     return (
         <div className="sign-up-form-container">
             <SignUpForm
@@ -162,7 +169,8 @@ export const SignUpContainer = () => {
                 contactErrorInfo={contactErrorInfo}
                 formMapRef={formMapRef}
                 // user={userState}
-                searchInfoByInn={infoByInnPerformFetch}
+                // searchInfoByInn={infoByInnPerformFetch}
+                debouncedSearchInfoByInn={debouncedSearchInfoByInn}
                 loading={loadingInfoByInn || loading}
                 setLoading={setLoading}
                 // infoByInn={infoByInn}
