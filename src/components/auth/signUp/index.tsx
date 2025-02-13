@@ -181,7 +181,11 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                     message: "Заполните обязательное поле",
                                 },
                                 {
-                                    validator: (_, value: number | string) => {
+                                    validator: (
+                                        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                                        _: any,
+                                        value: number | string
+                                    ) => {
                                         // const [name, name1, name2] = value || [];
                                         if (!value) return Promise.resolve()
                                         // eslint-disable-next-line no-param-reassign
