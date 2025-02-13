@@ -1760,8 +1760,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                         "documentViceManager",
                                     ]}
                                     rules={[
-                                        ({ getFieldValue }) => ({
-                                            validator(_, value) {
+                                        ({ getFieldValue }: any) => ({
+                                            validator(_: any, value: any) {
                                                 const positionViceManager =
                                                     getFieldValue(
                                                         "positionViceManager"
@@ -3191,8 +3191,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                         <ProForm.Item
                                             noStyle
                                             shouldUpdate={(
-                                                prevValues,
-                                                currentValues
+                                                prevValues: any,
+                                                currentValues: any
                                             ) =>
                                                 prevValues?.schemeTable[index]
                                                     ?.way !==
@@ -3203,7 +3203,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                     currentValues.signingStandardForm
                                             }
                                         >
-                                            {({ getFieldValue }) => (
+                                            {({ getFieldValue }: any) => (
                                                 <ProFormSelect
                                                     disabled={blockingFiled}
                                                     label={
@@ -3249,8 +3249,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                         <ProForm.Item
                                             noStyle
                                             shouldUpdate={(
-                                                prevValues,
-                                                currentValues
+                                                prevValues: any,
+                                                currentValues: any
                                             ) =>
                                                 prevValues.schemeTable[index]
                                                     ?.cond !==
@@ -3261,7 +3261,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                     currentValues.signingStandardForm
                                             }
                                         >
-                                            {({ getFieldValue }) => (
+                                            {({ getFieldValue }: any) => (
                                                 <ProFormSelect
                                                     disabled={blockingFiled}
                                                     label={
@@ -3597,14 +3597,17 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                         <ProFormGroup size="small">
                             <ProForm.Item
                                 noStyle
-                                shouldUpdate={(prevValues, currentValues) =>
+                                shouldUpdate={(
+                                    prevValues: any,
+                                    currentValues: any
+                                ) =>
                                     prevValues.freeDelivery !==
                                         currentValues.freeDelivery ||
                                     prevValues.signingStandardForm !==
                                         currentValues.signingStandardForm
                                 }
                             >
-                                {({ getFieldValue }) => (
+                                {({ getFieldValue }: any) => (
                                     <ProFormSelect
                                         disabled={blockingFiled}
                                         label={
@@ -3681,14 +3684,17 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                         <ProFormGroup size="small">
                             <ProForm.Item
                                 noStyle
-                                shouldUpdate={(prevValues, currentValues) =>
+                                shouldUpdate={(
+                                    prevValues: any,
+                                    currentValues: any
+                                ) =>
                                     prevValues.pallet !==
                                         currentValues.pallet ||
                                     prevValues.signingStandardForm !==
                                         currentValues.signingStandardForm
                                 }
                             >
-                                {({ getFieldValue }) => (
+                                {({ getFieldValue }: any) => (
                                     <ProFormSelect
                                         disabled={blockingFiled}
                                         label={
@@ -3723,8 +3729,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                         <ProForm.Item
                                             noStyle
                                             shouldUpdate={(
-                                                prevValues,
-                                                currentValues
+                                                prevValues: any,
+                                                currentValues: any
                                             ) =>
                                                 prevValues.palletsReturn !==
                                                     currentValues.palletsReturn ||
@@ -3732,7 +3738,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                     currentValues.signingStandardForm
                                             }
                                         >
-                                            {({ getFieldValue }) => (
+                                            {({ getFieldValue }: any) => (
                                                 <ProFormSelect
                                                     disabled={blockingFiled}
                                                     label={
@@ -3781,14 +3787,17 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                         <ProFormGroup size="small">
                             <ProForm.Item
                                 noStyle
-                                shouldUpdate={(prevValues, currentValues) =>
+                                shouldUpdate={(
+                                    prevValues: any,
+                                    currentValues: any
+                                ) =>
                                     prevValues.temperature !==
                                         currentValues.temperature ||
                                     prevValues.signingStandardForm !==
                                         currentValues.signingStandardForm
                                 }
                             >
-                                {({ getFieldValue }) => (
+                                {({ getFieldValue }: any) => (
                                     <ProFormSelect
                                         disabled={blockingFiled}
                                         label={
@@ -3890,12 +3899,15 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                             <>
                                 <ProForm.Item
                                     noStyle
-                                    shouldUpdate={(prevValues, currentValues) =>
+                                    shouldUpdate={(
+                                        prevValues: any,
+                                        currentValues: any
+                                    ) =>
                                         prevValues.defermentOfPayment !==
                                         currentValues.defermentOfPayment
                                     }
                                 >
-                                    {({ getFieldValue }) => (
+                                    {({ getFieldValue }: any) => (
                                         <ProFormDigit
                                             disabled={blockingFiled}
                                             label={
@@ -3929,12 +3941,15 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                 </ProForm.Item>
                                 <ProForm.Item
                                     noStyle
-                                    shouldUpdate={(prevValues, currentValues) =>
+                                    shouldUpdate={(
+                                        prevValues: any,
+                                        currentValues: any
+                                    ) =>
                                         prevValues.transferOfOwnership !==
                                         currentValues.transferOfOwnership
                                     }
                                 >
-                                    {({ getFieldValue }) => (
+                                    {({ getFieldValue }: any) => (
                                         <ProFormSelect
                                             colProps={{ md: 18, xl: 12 }}
                                             disabled={blockingFiled}
@@ -3967,12 +3982,15 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                 </ProForm.Item>
                                 <ProForm.Item
                                     noStyle
-                                    shouldUpdate={(prevValues, currentValues) =>
+                                    shouldUpdate={(
+                                        prevValues: any,
+                                        currentValues: any
+                                    ) =>
                                         prevValues.underSupplyGoods !==
                                         currentValues.underSupplyGoods
                                     }
                                 >
-                                    {({ getFieldValue }) => (
+                                    {({ getFieldValue }: any) => (
                                         <ProFormDigit
                                             disabled={blockingFiled}
                                             label={
@@ -4006,12 +4024,15 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                 </ProForm.Item>
                                 <ProForm.Item
                                     noStyle
-                                    shouldUpdate={(prevValues, currentValues) =>
+                                    shouldUpdate={(
+                                        prevValues: any,
+                                        currentValues: any
+                                    ) =>
                                         prevValues.underSupplyPromo !==
                                         currentValues.underSupplyPromo
                                     }
                                 >
-                                    {({ getFieldValue }) => (
+                                    {({ getFieldValue }: any) => (
                                         <ProFormDigit
                                             disabled={blockingFiled}
                                             label={
@@ -4044,12 +4065,15 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                 </ProForm.Item>
                                 <ProForm.Item
                                     noStyle
-                                    shouldUpdate={(prevValues, currentValues) =>
+                                    shouldUpdate={(
+                                        prevValues: any,
+                                        currentValues: any
+                                    ) =>
                                         prevValues.serviceForOrders !==
                                         currentValues.serviceForOrders
                                     }
                                 >
-                                    {({ getFieldValue }) => (
+                                    {({ getFieldValue }: any) => (
                                         <ProFormDigit
                                             disabled={blockingFiled}
                                             label={
@@ -4082,12 +4106,15 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                 </ProForm.Item>
                                 <ProForm.Item
                                     noStyle
-                                    shouldUpdate={(prevValues, currentValues) =>
+                                    shouldUpdate={(
+                                        prevValues: any,
+                                        currentValues: any
+                                    ) =>
                                         prevValues.penaltyPaymentPremiums !==
                                         currentValues.penaltyPaymentPremiums
                                     }
                                 >
-                                    {({ getFieldValue }) => (
+                                    {({ getFieldValue }: any) => (
                                         <ProFormDigit
                                             disabled={blockingFiled}
                                             label={
@@ -4122,12 +4149,15 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                 </ProForm.Item>
                                 <ProForm.Item
                                     noStyle
-                                    shouldUpdate={(prevValues, currentValues) =>
+                                    shouldUpdate={(
+                                        prevValues: any,
+                                        currentValues: any
+                                    ) =>
                                         prevValues.penaltyPaymentGoods !==
                                         currentValues.penaltyPaymentGoods
                                     }
                                 >
-                                    {({ getFieldValue }) => (
+                                    {({ getFieldValue }: any) => (
                                         <ProFormDigit
                                             disabled={blockingFiled}
                                             label={
@@ -4161,12 +4191,15 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                 </ProForm.Item>
                                 <ProForm.Item
                                     noStyle
-                                    shouldUpdate={(prevValues, currentValues) =>
+                                    shouldUpdate={(
+                                        prevValues: any,
+                                        currentValues: any
+                                    ) =>
                                         prevValues.penaltyShipmentAlco !==
                                         currentValues.penaltyShipmentAlco
                                     }
                                 >
-                                    {({ getFieldValue }) => (
+                                    {({ getFieldValue }: any) => (
                                         <ProFormDigit
                                             disabled={blockingFiled}
                                             label={
@@ -4200,12 +4233,15 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                 </ProForm.Item>
                                 <ProForm.Item
                                     noStyle
-                                    shouldUpdate={(prevValues, currentValues) =>
+                                    shouldUpdate={(
+                                        prevValues: any,
+                                        currentValues: any
+                                    ) =>
                                         prevValues.penaltyAlcoWarehouse !==
                                         currentValues.penaltyAlcoWarehouse
                                     }
                                 >
-                                    {({ getFieldValue }) => (
+                                    {({ getFieldValue }: any) => (
                                         <ProFormDigit
                                             disabled={blockingFiled}
                                             label={
@@ -4239,12 +4275,15 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                 </ProForm.Item>
                                 <ProForm.Item
                                     noStyle
-                                    shouldUpdate={(prevValues, currentValues) =>
+                                    shouldUpdate={(
+                                        prevValues: any,
+                                        currentValues: any
+                                    ) =>
                                         prevValues.penaltyLoadedPallet !==
                                         currentValues.penaltyLoadedPallet
                                     }
                                 >
-                                    {({ getFieldValue }) => (
+                                    {({ getFieldValue }: any) => (
                                         <ProFormDigit
                                             disabled={blockingFiled}
                                             label={
@@ -4278,12 +4317,15 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                 </ProForm.Item>
                                 <ProForm.Item
                                     noStyle
-                                    shouldUpdate={(prevValues, currentValues) =>
+                                    shouldUpdate={(
+                                        prevValues: any,
+                                        currentValues: any
+                                    ) =>
                                         prevValues.penaltyWrongDataSupplier !==
                                         currentValues.penaltyWrongDataSupplier
                                     }
                                 >
-                                    {({ getFieldValue }) => (
+                                    {({ getFieldValue }: any) => (
                                         <ProFormDigit
                                             disabled={blockingFiled}
                                             label={
@@ -4317,12 +4359,15 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
 
                                 <ProForm.Item
                                     noStyle
-                                    shouldUpdate={(prevValues, currentValues) =>
+                                    shouldUpdate={(
+                                        prevValues: any,
+                                        currentValues: any
+                                    ) =>
                                         prevValues.penaltyWrongDataGoods !==
                                         currentValues.penaltyWrongDataGoods
                                     }
                                 >
-                                    {({ getFieldValue }) => (
+                                    {({ getFieldValue }: any) => (
                                         <ProFormDigit
                                             disabled={blockingFiled}
                                             label={
@@ -4355,12 +4400,15 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                 </ProForm.Item>
                                 <ProForm.Item
                                     noStyle
-                                    shouldUpdate={(prevValues, currentValues) =>
+                                    shouldUpdate={(
+                                        prevValues: any,
+                                        currentValues: any
+                                    ) =>
                                         prevValues.penaltyForgeryGoods !==
                                         currentValues.penaltyForgeryGoods
                                     }
                                 >
-                                    {({ getFieldValue }) => (
+                                    {({ getFieldValue }: any) => (
                                         <ProFormDigit
                                             disabled={blockingFiled}
                                             label={
@@ -4392,12 +4440,15 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                 </ProForm.Item>
                                 <ProForm.Item
                                     noStyle
-                                    shouldUpdate={(prevValues, currentValues) =>
+                                    shouldUpdate={(
+                                        prevValues: any,
+                                        currentValues: any
+                                    ) =>
                                         prevValues.priceFixingPeriod !==
                                         currentValues.priceFixingPeriod
                                     }
                                 >
-                                    {({ getFieldValue }) => (
+                                    {({ getFieldValue }: any) => (
                                         <ProFormDigit
                                             disabled={blockingFiled}
                                             label={
@@ -4430,12 +4481,15 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                 </ProForm.Item>
                                 <ProForm.Item
                                     noStyle
-                                    shouldUpdate={(prevValues, currentValues) =>
+                                    shouldUpdate={(
+                                        prevValues: any,
+                                        currentValues: any
+                                    ) =>
                                         prevValues.periodChangesGoods !==
                                         currentValues.periodChangesGoods
                                     }
                                 >
-                                    {({ getFieldValue }) => (
+                                    {({ getFieldValue }: any) => (
                                         <ProFormDigit
                                             disabled={blockingFiled}
                                             label={
@@ -4469,12 +4523,15 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                 </ProForm.Item>
                                 <ProForm.Item
                                     noStyle
-                                    shouldUpdate={(prevValues, currentValues) =>
+                                    shouldUpdate={(
+                                        prevValues: any,
+                                        currentValues: any
+                                    ) =>
                                         prevValues.periodTerminationContract !==
                                         currentValues.periodTerminationContract
                                     }
                                 >
-                                    {({ getFieldValue }) => (
+                                    {({ getFieldValue }: any) => (
                                         <ProFormDigit
                                             disabled={blockingFiled}
                                             label={
