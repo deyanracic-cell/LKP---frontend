@@ -844,7 +844,7 @@ export const ModalChangeApplicationForm: React.FC<
                                                                     )
                                                                 }
                                                                 min="1"
-                                                                max="99"
+                                                                max="6"
                                                             />
                                                         </Form.Item>
                                                     )
