@@ -18,6 +18,7 @@ import { Col } from "antd"
 import { useAppDispatch } from "redux/store"
 import dayjs from "dayjs"
 import { DateFormat } from "types"
+import { TransferContainer } from "../transfer"
 
 export const InvoicesContainer: React.FC = () => {
     const dispatch = useAppDispatch()
@@ -567,7 +568,7 @@ export const InvoicesContainer: React.FC = () => {
                     checkAllRow={checkAllRow}
                 />
             </Col>
-            {/* в дизайне не теперь не используется эта часть
+            {/* в дизайне не теперь не используется эта часть */}
             {stateInvoices.showInvoiceData || stateInvoices.showRegisterData ? (
                 <Col
                     flex="1 0 2%"
@@ -579,7 +580,7 @@ export const InvoicesContainer: React.FC = () => {
                 >
                     <TransferContainer checkAllRow={checkAllRow} />
                 </Col>
-            ) : null} */}
+            ) : null}
         </>
     )
 }

@@ -25,13 +25,7 @@ export default function InvoicePage() {
             <Spin size="large" spinning={stateLoadingCommon}>
                 <InvoiceHeaderContainer />
 
-                <div
-                    className="InvoicePage__mainContainer"
-                    // style={{
-                    //     maxHeight: "var(--CONTENT_WITHOUT_HEAD_HEIGHT)",
-                    //     height: "var(--CONTENT_WITHOUT_HEAD_HEIGHT)",
-                    // }}
-                >
+                <div className="InvoicePage__mainContainer">
                     <InvoicesContainer />
                     {stateInvoices.showInvoiceData ||
                     stateInvoices.showRegisterData ? (

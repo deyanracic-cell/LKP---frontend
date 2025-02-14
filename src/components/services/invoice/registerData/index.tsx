@@ -173,7 +173,7 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
                         // },
                         render: (value: string, record: IRegisterItemsData) => {
                             return (
-                                <Space>
+                                <div className="RegisterData__flexCell">
                                     <p className="RegisterData__rowTableValue">
                                         {value}
                                     </p>
@@ -191,7 +191,7 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
                                             icon={<CancelIcon />}
                                         />
                                     </Popconfirm>
-                                </Space>
+                                </div>
                             )
                         },
                     },
