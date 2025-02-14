@@ -37,6 +37,8 @@ import {
     IOutsourcingEmployeeUpdateRequest,
     IOutsourcingSheetWorkRaitingRequest,
     IOutsourcingWorkRaitingResponse,
+    IOutsourcingApplicationSendCompletedRequest,
+    IOutsourcingApplicationSendCompletedResponse,
 } from "./types"
 import {
     getPretensionInfoContent,
@@ -175,7 +177,23 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                 } catch {}
             },
         }),
-
+        sendCompletedWork: builder.mutation<
+            IOutsourcingApplicationSendCompletedResponse,
+            IOutsourcingApplicationSendCompletedRequest
+        >({
+            query: (body) => {
+                return {
+                    url: `/outsourcing/applications/complete_work/${body.supplierCode}`,
+                    method: "POST",
+                    body: {
+                        userLogin: body.email,
+                        store: body.stores,
+                        dateFrom: body.dateFrom,
+                        dateTo: body.dateTo,
+                    },
+                }
+            },
+        }),
         addOtsourcingApplicationDay: builder.mutation<
             IOutsourcingApplicationsResponse,
             IOutsourcingApplicationAddDayRequest

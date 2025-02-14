@@ -1,7 +1,6 @@
-/* eslint-disable */
-
 import { Form } from "antd"
-import CompletingApplicationComponent from "components/services/outsourcing/body/applications/completing/completingApplication"
+import { outsourcingApi } from "api/outsourcing/api"
+import { CompletingApplicationComponent } from "components/services/outsourcing/body/applications/completing/completingApplication"
 import dayjs from "dayjs"
 import { openNotification } from "modules/common"
 import { useCallback, useEffect, useState } from "react"
@@ -10,13 +9,15 @@ import { IRootState } from "redux/reducers/state"
 import { DateFormat, IAvailableStores } from "types"
 
 const OutsourcingApplicationsCompletingContainer: React.FC = () => {
-    const stateOutsourcing = useSelector(
-        (state: IRootState) => state.outsourcing
-    )
-    const currentSupplier = useSelector(
-        (state: IRootState) => state.user.currentSupplier
-    )
-    const stateCommon = useSelector((state: IRootState) => state.common)
+    const stateOutsourcing = useSelector((state: IRootState) => {
+        return state.outsourcing
+    })
+    const user = useSelector((state: IRootState) => {
+        return state.user
+    })
+    const stateCommon = useSelector((state: IRootState) => {
+        return state.common
+    })
     const [newChkStores, setCheckStoresValue] = useState([""])
     const [newStartDate, setNewStartDate] = useState(
         stateOutsourcing.period.startDate
@@ -25,6 +26,9 @@ const OutsourcingApplicationsCompletingContainer: React.FC = () => {
         stateOutsourcing.period.endDate
     )
     const [form] = Form.useForm()
+
+    const [sendCompletedWorkFetch, { isLoading: sendCompletedWorkLoading }] =
+        outsourcingApi.endpoints.sendCompletedWork.useMutation()
 
     useEffect(() => {
         form.setFieldsValue({
@@ -35,10 +39,12 @@ const OutsourcingApplicationsCompletingContainer: React.FC = () => {
         })
         setNewStartDate(stateOutsourcing.period.startDate)
         setNewEndDate(stateOutsourcing.period.endDate)
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [stateOutsourcing])
 
-    const datePickerOnChangeHandler = (date: any, dateString: string[]) => {
+    const datePickerOnChangeHandler = (
+        date: string[],
+        dateString: string[]
+    ) => {
         if (date === null) {
             setNewStartDate(stateOutsourcing.period.startDate)
             setNewEndDate(stateOutsourcing.period.endDate)
@@ -48,7 +54,7 @@ const OutsourcingApplicationsCompletingContainer: React.FC = () => {
         }
     }
 
-    const applyParameters = useCallback(() => {
+    const applyParameters = useCallback(async () => {
         const listStores: IAvailableStores[] = []
         stateCommon.filterStores.forEach((element: IAvailableStores) => {
             if (newChkStores.includes(element.id)) listStores.push(element)
@@ -59,23 +65,34 @@ const OutsourcingApplicationsCompletingContainer: React.FC = () => {
         }
 
         const requestData = {
-            supplierCode: currentSupplier.id,
-            stores: listStores,
-            dateStart: newStartDate,
-            dateEnd: newEndDate,
+            supplierCode: user.currentSupplier.id,
+            email: user.email,
+            // email: "test@yandex.ru",
+            stores: listStores
+                .map((store) => {
+                    return store.id
+                })
+                .join(","),
+            dateFrom: dayjs(
+                newStartDate.split(".").reverse().join("-")
+            ).format(),
+            dateTo: dayjs(newEndDate.split(".").reverse().join("-")).format(),
         }
         try {
-            // await запрос (requestData).unwrap()
+            await sendCompletedWorkFetch(requestData).unwrap()
             openNotification(
                 "success",
                 "Готово",
                 `Работа с заявкой за период c ${newStartDate} по ${newEndDate} по указанным магазинам завершена`
             )
-        } catch {}
+        } catch {
+            openNotification("error", "Ошибка", "Ошибка при отправке заявки!")
+        }
     }, [newChkStores, newEndDate, newStartDate, stateCommon.filterStores])
 
     return (
         <CompletingApplicationComponent
+            sendCompletedWorkLoading={sendCompletedWorkLoading}
             stateCommon={stateCommon}
             form={form}
             setCheckStoresValue={setCheckStoresValue}
