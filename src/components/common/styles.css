@@ -437,6 +437,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    display: contents;
 }
 .ant-pagination .ant-pagination-item.ant-pagination-item-active a {
     color: var(--COLOR_TEXT_SECOND);
@@ -444,6 +445,8 @@
 .ant-pagination .ant-pagination-item-active {
     background: var(--COLOR-ACTIVE_ITEMS);
     transition: all 0.3s ease;
+    display: flex;
+    width: 40px;
 }
 .ant-pagination .ant-pagination-item-active:hover {
     opacity: 0.8;
@@ -535,4 +538,17 @@
 .ant-picker-cell.ant-picker-cell-selected .ant-picker-cell-inner,
 .ant-picker-cell.ant-picker-cell-hover .ant-picker-cell-inner {
     background-color: var(--COLOR_HOVER_FIRST) !important;
+}
+
+.anticon.anticon-caret-up.ant-table-column-sorter-up.active {
+    color: var(--COLOR-ACTIVE_ITEMS);
+}
+.anticon.anticon-caret-down.ant-table-column-sorter-down.active {
+    color: var(--COLOR-ACTIVE_ITEMS);
+}
+.ant-dropdown-trigger.ant-table-filter-trigger.ant-dropdown-open {
+    color: var(--COLOR_HOVER_FIRST);
+}
+.ant-dropdown-trigger.ant-table-filter-trigger.active {
+    color: var(--COLOR-ACTIVE_ITEMS);
 }

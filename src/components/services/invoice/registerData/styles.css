@@ -68,12 +68,21 @@
     background: inherit;
     border: none;
     display: flex;
+    flex-wrap: wrap;
     gap: 5px;
     padding: 0;
+    cursor: pointer;
 }
 .RegisterData .ant-table-cell {
     padding: 6px !important;
 }
 .RegisterData__rowTable {
     padding: 6px !important;
+}
+.RegisterData__flexCell {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
 }

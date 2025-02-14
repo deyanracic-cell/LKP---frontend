@@ -107,3 +107,17 @@
     border: none;
     cursor: pointer;
 }
+.Invoices__searchOutlinedParent
+    .ant-dropdown-trigger.ant-table-filter-trigger:hover
+    .Invoices__searchOutlined {
+    color: var(--COLOR_HOVER_FIRST);
+}
+.Invoices__ant-table-row-selected.Invoices__ant-table-row .ant-table-cell {
+    background-color: var(--COLOR_SELECTED_ITEMS_FIRST);
+}
+.ant-table-cell-row-hover .Invoices__infoIcon path {
+    fill: #fff;
+}
+.Invoices__ant-table-row-selected .Invoices__infoIcon path {
+    fill: #fff;
+}

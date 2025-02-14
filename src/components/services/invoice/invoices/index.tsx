@@ -183,7 +183,7 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                                 props.textSearchFilter &&
                                 props.textSearchFilter.supplierInvoiceNumber
                                     ? "search-outlined"
-                                    : undefined
+                                    : ""
                             }
                             rev={undefined}
                         />
