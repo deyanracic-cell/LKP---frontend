@@ -145,6 +145,8 @@ export interface IScheduleApplicationDataAddApi {
     dateFrom: string
     dateTo: string
     deliveryDays: IScheduleDeliveryDays[]
+    deliveryDaysLine: string
+    nearestDelivery: string | null
 }
 
 export interface IApplicationAddRequest {

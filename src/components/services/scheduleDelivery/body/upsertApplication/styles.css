@@ -97,3 +97,6 @@
 .ModalChangeApplicationForm .ant-modal-footer {
     margin-top: 0;
 }
+.ModalChangeApplicationForm__item_errParent .ant-form-item-explain-error {
+    font-size: 10px;
+}
