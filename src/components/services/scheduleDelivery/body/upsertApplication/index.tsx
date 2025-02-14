@@ -593,7 +593,7 @@ export const ModalChangeApplicationForm: React.FC<
                                                                 </p>
                                                             }
                                                             key={value.name}
-                                                            className="order-day-item ModalChangeApplicationForm__item"
+                                                            className="order-day-item ModalChangeApplicationForm__item ModalChangeApplicationForm__item_errParent"
                                                             rules={[
                                                                 {
                                                                     required:
@@ -602,11 +602,32 @@ export const ModalChangeApplicationForm: React.FC<
                                                                 },
                                                                 ({
                                                                     getFieldValue,
-                                                                }) => ({
+                                                                }: any) => ({
                                                                     validator(
-                                                                        _,
-                                                                        valueInput
+                                                                        _: any,
+                                                                        valueInput: number
                                                                     ) {
+                                                                        console.log(
+                                                                            "_",
+                                                                            _
+                                                                        )
+                                                                        console.log(
+                                                                            "valueInput",
+                                                                            valueInput
+                                                                        )
+
+                                                                        if (
+                                                                            valueInput <
+                                                                                1 ||
+                                                                            valueInput >
+                                                                                6
+                                                                        ) {
+                                                                            return Promise.reject(
+                                                                                new Error(
+                                                                                    "Введите число от 1 до 6"
+                                                                                )
+                                                                            )
+                                                                        }
                                                                         if (
                                                                             !valueInput
                                                                         ) {
@@ -844,7 +865,7 @@ export const ModalChangeApplicationForm: React.FC<
                                                                     )
                                                                 }
                                                                 min="1"
-                                                                max="99"
+                                                                max="6"
                                                             />
                                                         </Form.Item>
                                                     )
@@ -1184,7 +1205,6 @@ export const ModalChangeApplicationForm: React.FC<
                     >
                         Предварительная информация
                     </Divider>
-
                     <Form.Item
                         className="ModalChangeApplicationForm__item"
                         name="deliveryDays"
