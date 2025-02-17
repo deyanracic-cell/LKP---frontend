@@ -473,7 +473,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
         }
     }
 
-    const propsRulesCommercialTerms = (key: string) => {
+    const propsRulesCommercialTermsLabel = (key: string) => {
         let rule
         if (key === "periodChangesGoods") {
             const periodChangesGoods = commercialRulesResponse?.data.find(
@@ -482,6 +482,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
             return {
                 min: periodChangesGoods?.min,
                 max: periodChangesGoods?.max,
+                label: periodChangesGoods?.title,
             }
         } else {
             rule = commercialRulesResponse?.data.find((r) => r.name === key)
@@ -498,6 +499,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                 min: rule.min !== null ? rule.min : undefined,
                 max: rule.max !== null ? rule.max : undefined,
                 initialValue: computedInitialValue,
+                label: rule.title,
             }),
         }
     }
@@ -3862,7 +3864,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     </StepsForm.StepForm>
 
                     <StepsForm.StepForm
-                        className="FormSupplierComponent__step"
+                        className="FormSupplierComponent__step FormSupplierComponent__step_three"
                         name="step3"
                         title="Коммерческие условия"
                         disabled={props.disabledForm}
@@ -3910,16 +3912,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                     {({ getFieldValue }: any) => (
                                         <ProFormDigit
                                             disabled={blockingFiled}
-                                            label={
-                                                <p className="FormSupplierComponent__subtitle">
-                                                    Планируемая стартовая
-                                                    отсрочка платежа
-                                                </p>
-                                            }
                                             name="defermentOfPayment"
                                             colProps={{ md: 18, xl: 12 }}
                                             // вычисляем значения по дефолту при выборе priority
-                                            {...propsRulesCommercialTerms(
+                                            {...propsRulesCommercialTermsLabel(
                                                 "defermentOfPayment"
                                             )}
                                             {...propsRulesTypicalConditions(
@@ -3986,30 +3982,20 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                         prevValues: any,
                                         currentValues: any
                                     ) =>
-                                        prevValues.underSupplyGoods !==
-                                        currentValues.underSupplyGoods
+                                        prevValues.goods !== currentValues.goods
                                     }
                                 >
                                     {({ getFieldValue }: any) => (
                                         <ProFormDigit
                                             disabled={blockingFiled}
-                                            label={
-                                                <p className="FormSupplierComponent__subtitle">
-                                                    Штраф за недопоставку, % от
-                                                    суммы недопоставленного
-                                                    товара
-                                                </p>
-                                            }
-                                            name="underSupplyGoods"
+                                            name="goods"
                                             colProps={{ md: 18, xl: 12 }}
-                                            {...propsRulesCommercialTerms(
-                                                "underSupplyGoods"
+                                            {...propsRulesCommercialTermsLabel(
+                                                "goods"
                                             )}
                                             {...propsRulesTypicalConditions(
-                                                getFieldValue(
-                                                    "underSupplyGoods"
-                                                ),
-                                                "underSupplyGoods",
+                                                getFieldValue("goods"),
+                                                "goods",
                                                 "%"
                                             )}
                                             rules={[
@@ -4028,29 +4014,20 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                         prevValues: any,
                                         currentValues: any
                                     ) =>
-                                        prevValues.underSupplyPromo !==
-                                        currentValues.underSupplyPromo
+                                        prevValues.promo !== currentValues.promo
                                     }
                                 >
                                     {({ getFieldValue }: any) => (
                                         <ProFormDigit
                                             disabled={blockingFiled}
-                                            label={
-                                                <p className="FormSupplierComponent__subtitle">
-                                                    Штраф за недопоставку на
-                                                    промо
-                                                </p>
-                                            }
-                                            name="underSupplyPromo"
+                                            name="promo"
                                             colProps={{ md: 18, xl: 12 }}
-                                            {...propsRulesCommercialTerms(
-                                                "underSupplyPromo"
+                                            {...propsRulesCommercialTermsLabel(
+                                                "promo"
                                             )}
                                             {...propsRulesTypicalConditions(
-                                                getFieldValue(
-                                                    "underSupplyPromo"
-                                                ),
-                                                "underSupplyPromo",
+                                                getFieldValue("promo"),
+                                                "promo",
                                                 "%"
                                             )}
                                             rules={[
@@ -4076,15 +4053,9 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                     {({ getFieldValue }: any) => (
                                         <ProFormDigit
                                             disabled={blockingFiled}
-                                            label={
-                                                <p className="FormSupplierComponent__subtitle">
-                                                    Согласованный уровень
-                                                    сервиса по заказам
-                                                </p>
-                                            }
                                             name="serviceForOrders"
                                             colProps={{ md: 18, xl: 12 }}
-                                            {...propsRulesCommercialTerms(
+                                            {...propsRulesCommercialTermsLabel(
                                                 "serviceForOrders"
                                             )}
                                             {...propsRulesTypicalConditions(
@@ -4110,31 +4081,23 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                         prevValues: any,
                                         currentValues: any
                                     ) =>
-                                        prevValues.penaltyPaymentPremiums !==
-                                        currentValues.penaltyPaymentPremiums
+                                        prevValues.payment_premiums !==
+                                        currentValues.payment_premiums
                                     }
                                 >
                                     {({ getFieldValue }: any) => (
                                         <ProFormDigit
                                             disabled={blockingFiled}
-                                            label={
-                                                <p className="FormSupplierComponent__subtitle">
-                                                    Штраф за нарушение
-                                                    поставщиком сроков выплаты
-                                                    согласованных Сторонами
-                                                    премий и услуг
-                                                </p>
-                                            }
-                                            name="penaltyPaymentPremiums"
+                                            name="payment_premiums"
                                             colProps={{ md: 18, xl: 12 }}
-                                            {...propsRulesCommercialTerms(
-                                                "penaltyPaymentPremiums"
+                                            {...propsRulesCommercialTermsLabel(
+                                                "payment_premiums"
                                             )}
                                             {...propsRulesTypicalConditions(
                                                 getFieldValue(
-                                                    "penaltyPaymentPremiums"
+                                                    "payment_premiums"
                                                 ),
-                                                "penaltyPaymentPremiums",
+                                                "payment_premiums",
                                                 "%"
                                             )}
                                             rules={[
@@ -4153,30 +4116,21 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                         prevValues: any,
                                         currentValues: any
                                     ) =>
-                                        prevValues.penaltyPaymentGoods !==
-                                        currentValues.penaltyPaymentGoods
+                                        prevValues.payment_goods !==
+                                        currentValues.payment_goods
                                     }
                                 >
                                     {({ getFieldValue }: any) => (
                                         <ProFormDigit
                                             disabled={blockingFiled}
-                                            label={
-                                                <p className="FormSupplierComponent__subtitle">
-                                                    Штраф за нарушение
-                                                    Покупателем сроков оплаты за
-                                                    товар
-                                                </p>
-                                            }
-                                            name="penaltyPaymentGoods"
+                                            name="payment_goods"
                                             colProps={{ md: 18, xl: 12 }}
-                                            {...propsRulesCommercialTerms(
-                                                "penaltyPaymentGoods"
+                                            {...propsRulesCommercialTermsLabel(
+                                                "payment_goods"
                                             )}
                                             {...propsRulesTypicalConditions(
-                                                getFieldValue(
-                                                    "penaltyPaymentGoods"
-                                                ),
-                                                "penaltyPaymentGoods",
+                                                getFieldValue("payment_goods"),
+                                                "payment_goods",
                                                 "%"
                                             )}
                                             rules={[
@@ -4195,114 +4149,21 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                         prevValues: any,
                                         currentValues: any
                                     ) =>
-                                        prevValues.penaltyShipmentAlco !==
-                                        currentValues.penaltyShipmentAlco
+                                        prevValues.shipment_alco !==
+                                        currentValues.shipment_alco
                                     }
                                 >
                                     {({ getFieldValue }: any) => (
                                         <ProFormDigit
                                             disabled={blockingFiled}
-                                            label={
-                                                <p className="FormSupplierComponent__subtitle">
-                                                    Штраф за не уведомление
-                                                    Покупателя об отгрузке
-                                                    алкогольной продукции
-                                                </p>
-                                            }
-                                            name="penaltyShipmentAlco"
+                                            name="shipment_alco"
                                             colProps={{ md: 18, xl: 12 }}
-                                            {...propsRulesCommercialTerms(
-                                                "penaltyShipmentAlco"
+                                            {...propsRulesCommercialTermsLabel(
+                                                "shipment_alco"
                                             )}
                                             {...propsRulesTypicalConditions(
-                                                getFieldValue(
-                                                    "penaltyShipmentAlco"
-                                                ),
-                                                "penaltyShipmentAlco",
-                                                "%"
-                                            )}
-                                            rules={[
-                                                {
-                                                    required: requiredUser,
-                                                    message:
-                                                        "Поле обязательно для заполнения",
-                                                },
-                                            ]}
-                                        />
-                                    )}
-                                </ProForm.Item>
-                                <ProForm.Item
-                                    noStyle
-                                    shouldUpdate={(
-                                        prevValues: any,
-                                        currentValues: any
-                                    ) =>
-                                        prevValues.penaltyAlcoWarehouse !==
-                                        currentValues.penaltyAlcoWarehouse
-                                    }
-                                >
-                                    {({ getFieldValue }: any) => (
-                                        <ProFormDigit
-                                            disabled={blockingFiled}
-                                            label={
-                                                <p className="FormSupplierComponent__subtitle">
-                                                    Штраф за не уведомление или
-                                                    просрочку уведомления о
-                                                    складе алкогольной продукции
-                                                </p>
-                                            }
-                                            name="penaltyAlcoWarehouse"
-                                            colProps={{ md: 18, xl: 12 }}
-                                            {...propsRulesCommercialTerms(
-                                                "penaltyAlcoWarehouse"
-                                            )}
-                                            {...propsRulesTypicalConditions(
-                                                getFieldValue(
-                                                    "penaltyAlcoWarehouse"
-                                                ),
-                                                "penaltyAlcoWarehouse",
-                                                "%"
-                                            )}
-                                            rules={[
-                                                {
-                                                    required: requiredUser,
-                                                    message:
-                                                        "Поле обязательно для заполнения",
-                                                },
-                                            ]}
-                                        />
-                                    )}
-                                </ProForm.Item>
-                                <ProForm.Item
-                                    noStyle
-                                    shouldUpdate={(
-                                        prevValues: any,
-                                        currentValues: any
-                                    ) =>
-                                        prevValues.penaltyLoadedPallet !==
-                                        currentValues.penaltyLoadedPallet
-                                    }
-                                >
-                                    {({ getFieldValue }: any) => (
-                                        <ProFormDigit
-                                            disabled={blockingFiled}
-                                            label={
-                                                <p className="FormSupplierComponent__subtitle">
-                                                    Штраф в случае нарушения
-                                                    условий поставлять товары,
-                                                    загруженными на поддон
-                                                </p>
-                                            }
-                                            name="penaltyLoadedPallet"
-                                            colProps={{ md: 18, xl: 12 }}
-                                            {...propsRulesCommercialTerms(
-                                                "penaltyLoadedPallet"
-                                            )}
-                                            {...propsRulesTypicalConditions(
-                                                getFieldValue(
-                                                    "penaltyLoadedPallet"
-                                                ),
-                                                "penaltyLoadedPallet",
+                                                getFieldValue("shipment_alco"),
+                                                "shipment_alco",
                                                 "руб"
                                             )}
                                             rules={[
@@ -4321,29 +4182,89 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                         prevValues: any,
                                         currentValues: any
                                     ) =>
-                                        prevValues.penaltyWrongDataSupplier !==
-                                        currentValues.penaltyWrongDataSupplier
+                                        prevValues.alco_warehouse !==
+                                        currentValues.alco_warehouse
                                     }
                                 >
                                     {({ getFieldValue }: any) => (
                                         <ProFormDigit
                                             disabled={blockingFiled}
-                                            label={
-                                                <p className="FormSupplierComponent__subtitle">
-                                                    Штраф за недостоверные
-                                                    данные в карточке Поставщика
-                                                </p>
-                                            }
-                                            name="penaltyWrongDataSupplier"
+                                            name="alco_warehouse"
                                             colProps={{ md: 18, xl: 12 }}
-                                            {...propsRulesCommercialTerms(
-                                                "penaltyWrongDataSupplier"
+                                            {...propsRulesCommercialTermsLabel(
+                                                "alco_warehouse"
+                                            )}
+                                            {...propsRulesTypicalConditions(
+                                                getFieldValue("alco_warehouse"),
+                                                "alco_warehouse",
+                                                "%"
+                                            )}
+                                            rules={[
+                                                {
+                                                    required: requiredUser,
+                                                    message:
+                                                        "Поле обязательно для заполнения",
+                                                },
+                                            ]}
+                                        />
+                                    )}
+                                </ProForm.Item>
+                                <ProForm.Item
+                                    noStyle
+                                    shouldUpdate={(
+                                        prevValues: any,
+                                        currentValues: any
+                                    ) =>
+                                        prevValues.loaded_pallet !==
+                                        currentValues.loaded_pallet
+                                    }
+                                >
+                                    {({ getFieldValue }: any) => (
+                                        <ProFormDigit
+                                            disabled={blockingFiled}
+                                            name="loaded_pallet"
+                                            colProps={{ md: 18, xl: 12 }}
+                                            {...propsRulesCommercialTermsLabel(
+                                                "loaded_pallet"
+                                            )}
+                                            {...propsRulesTypicalConditions(
+                                                getFieldValue("loaded_pallet"),
+                                                "loaded_pallet",
+                                                "руб"
+                                            )}
+                                            rules={[
+                                                {
+                                                    required: requiredUser,
+                                                    message:
+                                                        "Поле обязательно для заполнения",
+                                                },
+                                            ]}
+                                        />
+                                    )}
+                                </ProForm.Item>
+                                <ProForm.Item
+                                    noStyle
+                                    shouldUpdate={(
+                                        prevValues: any,
+                                        currentValues: any
+                                    ) =>
+                                        prevValues.wrong_data_supplier !==
+                                        currentValues.wrong_data_supplier
+                                    }
+                                >
+                                    {({ getFieldValue }: any) => (
+                                        <ProFormDigit
+                                            disabled={blockingFiled}
+                                            name="wrong_data_supplier"
+                                            colProps={{ md: 18, xl: 12 }}
+                                            {...propsRulesCommercialTermsLabel(
+                                                "wrong_data_supplier"
                                             )}
                                             {...propsRulesTypicalConditions(
                                                 getFieldValue(
-                                                    "penaltyWrongDataSupplier"
+                                                    "wrong_data_supplier"
                                                 ),
-                                                "penaltyWrongDataSupplier",
+                                                "wrong_data_supplier",
                                                 "руб"
                                             )}
                                             rules={[
@@ -4363,29 +4284,23 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                         prevValues: any,
                                         currentValues: any
                                     ) =>
-                                        prevValues.penaltyWrongDataGoods !==
-                                        currentValues.penaltyWrongDataGoods
+                                        prevValues.wrong_data_goods !==
+                                        currentValues.wrong_data_goods
                                     }
                                 >
                                     {({ getFieldValue }: any) => (
                                         <ProFormDigit
                                             disabled={blockingFiled}
-                                            label={
-                                                <p className="FormSupplierComponent__subtitle">
-                                                    Штраф за недостоверные
-                                                    данные в карточке товара
-                                                </p>
-                                            }
-                                            name="penaltyWrongDataGoods"
+                                            name="wrong_data_goods"
                                             colProps={{ md: 18, xl: 12 }}
-                                            {...propsRulesCommercialTerms(
-                                                "penaltyWrongDataGoods"
+                                            {...propsRulesCommercialTermsLabel(
+                                                "wrong_data_goods"
                                             )}
                                             {...propsRulesTypicalConditions(
                                                 getFieldValue(
-                                                    "penaltyWrongDataGoods"
+                                                    "wrong_data_goods"
                                                 ),
-                                                "penaltyWrongDataGoods",
+                                                "wrong_data_goods",
                                                 "руб"
                                             )}
                                             rules={[
@@ -4404,29 +4319,22 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                         prevValues: any,
                                         currentValues: any
                                     ) =>
-                                        prevValues.penaltyForgeryGoods !==
-                                        currentValues.penaltyForgeryGoods
+                                        prevValues.forgery_goods !==
+                                        currentValues.forgery_goods
                                     }
                                 >
                                     {({ getFieldValue }: any) => (
                                         <ProFormDigit
                                             disabled={blockingFiled}
-                                            label={
-                                                <p className="FormSupplierComponent__subtitle">
-                                                    Штраф за подлог товара
-                                                </p>
-                                            }
-                                            name="penaltyForgeryGoods"
+                                            name="forgery_goods"
                                             colProps={{ md: 18, xl: 12 }}
-                                            {...propsRulesCommercialTerms(
-                                                "penaltyForgeryGoods"
+                                            {...propsRulesCommercialTermsLabel(
+                                                "forgery_goods"
                                             )}
                                             {...propsRulesTypicalConditions(
-                                                getFieldValue(
-                                                    "penaltyForgeryGoods"
-                                                ),
-                                                "penaltyForgeryGoods",
-                                                "руб"
+                                                getFieldValue("forgery_goods"),
+                                                "forgery_goods",
+                                                "%"
                                             )}
                                             rules={[
                                                 {
@@ -4451,15 +4359,9 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                     {({ getFieldValue }: any) => (
                                         <ProFormDigit
                                             disabled={blockingFiled}
-                                            label={
-                                                <p className="FormSupplierComponent__subtitle">
-                                                    Сроки по договору поставки.
-                                                    Период фиксирования цен
-                                                </p>
-                                            }
                                             name="priceFixingPeriod"
                                             colProps={{ md: 18, xl: 12 }}
-                                            {...propsRulesCommercialTerms(
+                                            {...propsRulesCommercialTermsLabel(
                                                 "priceFixingPeriod"
                                             )}
                                             {...propsRulesTypicalConditions(
@@ -4492,16 +4394,9 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                     {({ getFieldValue }: any) => (
                                         <ProFormDigit
                                             disabled={blockingFiled}
-                                            label={
-                                                <p className="FormSupplierComponent__subtitle">
-                                                    Период уведомления об
-                                                    изменении ассортимента
-                                                    поставляемой продукции
-                                                </p>
-                                            }
                                             name="periodChangesGoods"
                                             colProps={{ md: 18, xl: 12 }}
-                                            {...propsRulesCommercialTerms(
+                                            {...propsRulesCommercialTermsLabel(
                                                 "periodChangesGoods"
                                             )}
                                             {...propsRulesTypicalConditions(
@@ -4534,16 +4429,9 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                     {({ getFieldValue }: any) => (
                                         <ProFormDigit
                                             disabled={blockingFiled}
-                                            label={
-                                                <p className="FormSupplierComponent__subtitle">
-                                                    Период уведомления о
-                                                    расторжении договора
-                                                    Поставщиком
-                                                </p>
-                                            }
                                             name="periodTerminationContract"
                                             colProps={{ md: 18, xl: 12 }}
-                                            {...propsRulesCommercialTerms(
+                                            {...propsRulesCommercialTermsLabel(
                                                 "periodTerminationContract"
                                             )}
                                             {...propsRulesTypicalConditions(
