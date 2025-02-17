@@ -398,6 +398,7 @@ export interface IOutsourcingAddDayEmployeeTableRow {
     timeEnd: string
     guidStringTask: string
     comment?: string
+    note?: string
 }
 
 export interface IOutsourcingApplicationDayEmployeesApi

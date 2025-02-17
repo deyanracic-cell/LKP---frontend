@@ -232,9 +232,12 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
                             }
                         }
                     ),
-                    comment: dataApplicationEmployees.data.map(
-                        (employeeData) => employeeData.comment
-                    ),
+                    // comment: dataApplicationEmployees.data.map(
+                    //     (employeeData) => employeeData.comment
+                    // ),
+                    comment: dataApplicationEmployees.data
+                        .map((employeeData) => employeeData.note)
+                        .join(","),
                 })
             } else {
                 setTableEmployees([
