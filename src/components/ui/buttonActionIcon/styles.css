@@ -28,6 +28,9 @@
 .ButtonActionIcon.action-send {
     background-color: #25a4ff;
 }
+.ButtonActionIcon.action-error {
+    background-color: var(--COLOR_ITEMS-ERROR);
+}
 .ButtonActionIcon:hover {
     background-color: var(--COLOR_ACTION_BTN_HOVER);
 }

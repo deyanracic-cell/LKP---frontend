@@ -21,7 +21,13 @@ export const OutsourcingSheetCompletedReportForm: React.FC<
             // }}
         >
             <Spin size="large" spinning={props.loading}>
-                <Form form={props.form} layout="horizontal" size="small">
+                <Form
+                    form={props.form}
+                    layout="horizontal"
+                    size="small"
+                    labelCol={{ span: 6 }}
+                    wrapperCol={{ span: 18 }}
+                >
                     <OutsourcingSheetCompletedReportHeader {...props} />
                     <OutsourcingSheetCompletedReportBody {...props} />
                 </Form>

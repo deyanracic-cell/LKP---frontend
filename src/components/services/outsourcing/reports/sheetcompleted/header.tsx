@@ -57,7 +57,8 @@ export const OutsourcingSheetCompletedReportHeader: React.FC<
                             name="separate"
                             label={
                                 <p className="OutsourcingSheetCompletedReportHeader__itemTitle">
-                                    Разделять по подразделениям
+                                    Разделять по
+                                    <br /> подразделениям
                                 </p>
                             }
                             valuePropName="checked"
