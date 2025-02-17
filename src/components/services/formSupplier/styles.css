@@ -60,7 +60,7 @@
     color: var(--COLOR_HOVER_FIRST) !important;
 }
 .FormSupplierComponent .ant-form-item-explain-error {
-    font-family: var(--BASE_FONT_SECOND);
+    font-family: var(--BASE_FONT);
     font-size: 12px;
     font-style: normal;
     font-weight: 400;
@@ -268,4 +268,12 @@ border-color: var(--COLOR-ACTIVE_ITEMS)
     line-height: 100%;
     padding: 3px 0;
     color: #ff4d4f;
+}
+
+.FormSupplierComponent__step_three .ant-form-item-label label {
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
 }
