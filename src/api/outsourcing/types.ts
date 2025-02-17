@@ -53,6 +53,18 @@ export interface IOutsourcingApplicationsResponse extends ICommonResponse {
         shop: string[]
     }
 }
+export interface IOutsourcingApplicationSendCompletedRequest
+    extends IOutsourcingApplicationsRequest {
+    email: string | null
+}
+
+export interface IOutsourcingApplicationSendCompletedResponse
+    extends ICommonResponse {
+    date: {
+        id: null
+        status: boolean
+    }
+}
 
 export interface IOutsourcingApplicationsRequest {
     supplierCode: string

@@ -12,10 +12,11 @@ interface ICompletingApplicationComponentProps {
     setCheckStoresValue: (value: any) => void
     datePickerOnChangeHandler: (date: any, dateString: string[]) => void
     applyParameters: () => void
+    sendCompletedWorkLoading: boolean
 }
 const { Option } = Select
 
-const CompletingApplicationComponent: React.FC<
+export const CompletingApplicationComponent: React.FC<
     ICompletingApplicationComponentProps
 > = (props) => {
     return (
@@ -93,6 +94,7 @@ const CompletingApplicationComponent: React.FC<
                     size="middle"
                     htmlType="submit"
                     style={{ marginLeft: "3px" }}
+                    loading={props.sendCompletedWorkLoading}
                 >
                     <Space>
                         <ButtonOkWhiteIcon />
@@ -103,5 +105,3 @@ const CompletingApplicationComponent: React.FC<
         </Form>
     )
 }
-
-export default CompletingApplicationComponent
