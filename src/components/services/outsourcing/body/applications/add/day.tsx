@@ -120,7 +120,7 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
             {
                 title: (
                     <p className="OutsourcingApplicationDayAddComponent__tableHeaderTitle">
-                        Примечание
+                        Комментарий заказчика
                     </p>
                 ),
                 dataIndex: "note",
@@ -346,7 +346,7 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                     name="comment"
                     label={
                         <p className="OutsourcingApplicationDayAddComponent__keyTitle">
-                            Комментарий заказчика
+                            Примечание заказчика
                         </p>
                     }
                 >
