@@ -2,8 +2,8 @@
 
 import { IOutsourcingSheetCompletedReportProps } from "types"
 import { SheetCompletedTemplate } from "./template"
-import { Button, Space } from "antd"
-import { ReactComponent as PrintIcon } from "icons/print.svg"
+import { Flex } from "antd/lib"
+import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
 
 export const OutsourcingSheetCompletedReportBody: React.FC<
     IOutsourcingSheetCompletedReportProps
@@ -30,20 +30,23 @@ export const OutsourcingSheetCompletedReportBody: React.FC<
 
                     return (
                         <>
-                            <Button
-                                className="primary"
-                                onClick={() => {
-                                    props.printTemplate(
-                                        <SheetCompletedTemplate
-                                            {...templateProps}
-                                        />
-                                    )
-                                }}
+                            <Flex
+                                style={{ padding: "20px 10px 10px 10px" }}
+                                justify="center"
                             >
-                                <Space align="baseline">
-                                    <PrintIcon /> Печатать
-                                </Space>
-                            </Button>
+                                <ButtonDashed
+                                    onClick={() => {
+                                        props.printTemplate(
+                                            <SheetCompletedTemplate
+                                                {...templateProps}
+                                            />
+                                        )
+                                    }}
+                                    width={200}
+                                    text="Печатать"
+                                    // icon={<PrintIcon />}
+                                />
+                            </Flex>
                             <SheetCompletedTemplate {...templateProps} />
                         </>
                     )

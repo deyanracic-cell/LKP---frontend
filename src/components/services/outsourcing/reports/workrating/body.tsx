@@ -1,9 +1,8 @@
 /* eslint-disable */
-
 import { IOutsourcingWorkRatingCompletedReportProps } from "types"
 import { WorkRatingCompletedTemplate } from "./template"
-import { Button, Space } from "antd"
-import { ReactComponent as PrintIcon } from "icons/print.svg"
+import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
+import { Flex } from "antd/lib"
 
 export const OutsourcingWorkRatingReportBody: React.FC<
     IOutsourcingWorkRatingCompletedReportProps
@@ -12,21 +11,24 @@ export const OutsourcingWorkRatingReportBody: React.FC<
         <>
             {props.reportResult && props.reportResult.rows.length !== 0 ? (
                 <>
-                    <Button
-                        className="primary"
-                        onClick={() => {
-                            props.printTemplate(
-                                <WorkRatingCompletedTemplate
-                                    {...props.reportResult}
-                                    supplier={props.supplier}
-                                />
-                            )
-                        }}
+                    <Flex
+                        style={{ padding: "20px 10px 10px 10px" }}
+                        justify="center"
                     >
-                        <Space align="baseline">
-                            <PrintIcon /> Печатать
-                        </Space>
-                    </Button>
+                        <ButtonDashed
+                            onClick={() => {
+                                props.printTemplate(
+                                    <WorkRatingCompletedTemplate
+                                        {...props.reportResult}
+                                        supplier={props.supplier}
+                                    />
+                                )
+                            }}
+                            width={200}
+                            text="Печатать"
+                            // icon={<PrintIcon />}
+                        />
+                    </Flex>
                     <WorkRatingCompletedTemplate
                         {...props.reportResult}
                         supplier={props.supplier}

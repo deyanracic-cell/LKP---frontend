@@ -7,6 +7,7 @@ import {
 } from "api/outsourcing/types"
 import dayjs from "dayjs"
 import { useMemo } from "react"
+import "./styles.css"
 
 const generateColumns = ({
     dateFrom,
@@ -86,11 +87,15 @@ export const WorkRatingCompletedTemplate: React.FC<
         [props.dateFrom, props.dateTo, props.rows]
     )
     return (
-        <div className="print-tamplate">
-            <h2>Оценка качества работ</h2>
+        <div className="print-tamplate WorkRatingCompletedTemplate">
+            <h2 className="WorkRatingCompletedTemplate__title">
+                Оценка качества работ
+            </h2>
             <div>
-                <span>
-                    <span className="print-title">Отчётный период:</span>
+                <span className="WorkRatingCompletedTemplate__subtitle">
+                    <span className="print-title WorkRatingCompletedTemplate__subtitle_bols">
+                        Отчётный период:
+                    </span>
                     &nbsp; c &nbsp;
                     {dayjs(props.dateFrom).format("DD.MM.YYYY")}
                     &nbsp; по &nbsp;
@@ -99,15 +104,17 @@ export const WorkRatingCompletedTemplate: React.FC<
             </div>
 
             <div>
-                <span>
-                    <span className="print-title">Контрагент:</span>
+                <span className="WorkRatingCompletedTemplate__subtitle">
+                    <span className="print-title WorkRatingCompletedTemplate__subtitle_bold">
+                        Контрагент:
+                    </span>
                     &nbsp;
                     {props.supplier}
                 </span>
             </div>
 
             <p style={{ marginBottom: "25px" }} />
-            <table className="pagebreak">
+            <table className="pagebreak WorkRatingCompletedTemplate__table">
                 <thead>
                     <tr>
                         <th>№</th>

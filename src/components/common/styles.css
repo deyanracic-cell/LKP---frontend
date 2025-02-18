@@ -221,7 +221,7 @@
     color: var(--COLOR_HOVER_FIRST) !important;
 }
 .ant-dropdown-menu-item.ant-dropdown-menu-item-active .ant-upload {
-    color: var(--COLOR_HOVER_SECOND) !important;
+    color: var(--COLOR_HOVER_FIRST) !important;
 }
 
 .ant-modal .ant-modal-header {

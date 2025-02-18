@@ -171,7 +171,12 @@ export const OutsourcingEmployeesComponent: React.FC<
                             <ButtonActionIcon
                                 title="Редактировать сотрудника"
                                 key="edit"
-                                className="action-accept"
+                                // className="action-accept"
+                                className={
+                                    record.statusName === "REVISION"
+                                        ? "action-error"
+                                        : "action-accept"
+                                }
                                 icon={<EditIcon />}
                                 onClick={() => {
                                     props.editEmployee(record.employeeGuid)
