@@ -5,6 +5,8 @@ import { PlanFactTemplate } from "./template"
 import { Button, Space } from "antd"
 import { ReactComponent as PrintIcon } from "icons/print.svg"
 import { IOutsourcingPlanFactData } from "api/outsourcing/types"
+import { Flex } from "antd/lib"
+import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
 
 export const OutsourcingPlanFactReportBody: React.FC<
     IOutsourcingPlanFactReportProps
@@ -28,21 +30,24 @@ export const OutsourcingPlanFactReportBody: React.FC<
         <>
             {props.reportResult && props.reportResult?.rows?.length > 0 ? (
                 <>
-                    <Button
-                        className="primary"
-                        onClick={() => {
-                            props.printTemplate(
-                                <PlanFactTemplate
-                                    {...templateProps}
-                                    key={"pf_1"}
-                                />
-                            )
-                        }}
+                    <Flex
+                        style={{ padding: "20px 10px 10px 10px" }}
+                        justify="center"
                     >
-                        <Space align="baseline">
-                            <PrintIcon /> Печатать
-                        </Space>
-                    </Button>
+                        <ButtonDashed
+                            onClick={() => {
+                                props.printTemplate(
+                                    <PlanFactTemplate
+                                        {...templateProps}
+                                        key={"pf_1"}
+                                    />
+                                )
+                            }}
+                            width={200}
+                            text="Печатать"
+                            // icon={<PrintIcon />}
+                        />
+                    </Flex>
                     <PlanFactTemplate {...templateProps} key={"pf_2"} />
                 </>
             ) : (

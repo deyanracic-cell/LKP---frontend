@@ -40,3 +40,6 @@
 .OutsourcingWorkRatingReportHeader__row .ant-form-item {
     margin-bottom: 0;
 }
+.OutsourcingWorkRatingReportHeader__row label::after {
+    top: -5%;
+}

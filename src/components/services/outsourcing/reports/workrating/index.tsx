@@ -22,7 +22,13 @@ export const OutsourcingWorkRatingForm: React.FC<
             // }}
         >
             <Spin size="large" spinning={props.loading}>
-                <Form form={props.form} layout="horizontal" size="small">
+                <Form
+                    form={props.form}
+                    layout="horizontal"
+                    size="small"
+                    labelCol={{ span: 6 }}
+                    wrapperCol={{ span: 18 }}
+                >
                     <OutsourcingWorkRatingReportHeader {...props} />
                     <OutsourcingWorkRatingReportBody {...props} />
                 </Form>
