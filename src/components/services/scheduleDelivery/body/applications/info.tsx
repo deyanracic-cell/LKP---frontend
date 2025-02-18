@@ -8,6 +8,8 @@ import { ReactComponent as ButtonCancelWhiteIcon } from "icons/button_cancel_whi
 import React from "react"
 import { scheduleDeliveryApi } from "api/scheduleDelivery/api"
 import { ReactComponent as ModalCloseIcon } from "../../../../../icons/cancel-icon.svg"
+import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
+import { BaseButton } from "components/ui/BaseButton/BaseButton"
 
 export const ModalInfoApplicationComponent: React.FC<
     IModalInfoApplicationProps
@@ -23,6 +25,14 @@ export const ModalInfoApplicationComponent: React.FC<
                 dataIndex: "name",
                 align: "left",
                 fixed: "left",
+                width: 80,
+                render: (value: string) => {
+                    return (
+                        <div className="ModalInfoApplicationComponent__textContainer">
+                            {value}
+                        </div>
+                    )
+                },
             },
             {
                 title: "Формат магазина",
@@ -30,6 +40,13 @@ export const ModalInfoApplicationComponent: React.FC<
                 align: "left",
                 fixed: "left",
                 width: 100,
+                render: (value: string) => {
+                    return (
+                        <div className="ModalInfoApplicationComponent__textContainer">
+                            {value}
+                        </div>
+                    )
+                },
             },
             {
                 title: "Город",
@@ -37,19 +54,40 @@ export const ModalInfoApplicationComponent: React.FC<
                 align: "left",
                 fixed: "left",
                 width: 80,
+                render: (value: string) => {
+                    return (
+                        <div className="ModalInfoApplicationComponent__textContainer">
+                            {value}
+                        </div>
+                    )
+                },
             },
             {
                 title: "Магазин",
                 dataIndex: "stores",
                 align: "left",
                 fixed: "left",
-                width: 600,
+                width: 280,
+                render: (value: string) => {
+                    return (
+                        <div className="ModalInfoApplicationComponent__textContainer">
+                            {value}
+                        </div>
+                    )
+                },
             },
             {
                 title: "Товарные группы",
                 dataIndex: "waresGroups",
                 align: "left",
                 width: 200,
+                render: (value: string) => {
+                    return (
+                        <div className="ModalInfoApplicationComponent__textContainer">
+                            {value}
+                        </div>
+                    )
+                },
             },
             {
                 title: <span>&deg;Т режим</span>,
@@ -62,6 +100,13 @@ export const ModalInfoApplicationComponent: React.FC<
                 dataIndex: "producers",
                 align: "left",
                 width: 160,
+                render: (value: string) => {
+                    return (
+                        <div className="ModalInfoApplicationComponent__textContainer">
+                            {value}
+                        </div>
+                    )
+                },
             },
             {
                 title: "Способ отправки",
@@ -119,7 +164,7 @@ export const ModalInfoApplicationComponent: React.FC<
             className="modal ModalInfoApplicationComponent"
             width="calc(90vw)"
             centered
-            keyboard={false}
+            keyboard
             // bodyStyle={{ overflowY: "auto" }}
             styles={{ body: { overflowY: "auto" } }}
             maskClosable={false}
@@ -136,25 +181,20 @@ export const ModalInfoApplicationComponent: React.FC<
             footer={
                 modalInfoParams.needApprovalSupplier ? (
                     <Space>
-                        <Button
-                            className="red"
-                            onClick={() => applicationApproval(false)}
-                        >
-                            <Space>
-                                <ButtonCancelWhiteIcon />
-                                Отклонить
-                            </Space>
-                        </Button>
-
-                        <Button
-                            className="green"
-                            onClick={() => applicationApproval(true)}
-                        >
-                            <Space>
-                                <ButtonOkWhiteIcon />
-                                Согласовать
-                            </Space>
-                        </Button>
+                        <ButtonDashed
+                            text="Отклонить"
+                            onClick={() => {
+                                applicationApproval(false)
+                            }}
+                            width={250}
+                        />
+                        <BaseButton
+                            type="button"
+                            text="Согласовать"
+                            onClick={() => {
+                                applicationApproval(true)
+                            }}
+                        />
                     </Space>
                 ) : (
                     ""

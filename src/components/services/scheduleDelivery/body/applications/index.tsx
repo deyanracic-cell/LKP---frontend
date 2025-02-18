@@ -57,6 +57,7 @@ export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (
                     <Button
                         type="link"
                         onClick={() => {
+                            console.log("record", record)
                             props.scheduleApplicationInfo(
                                 record.sdApplicationId,
                                 record.number,
