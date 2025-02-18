@@ -85,5 +85,19 @@
     color: var(--COLOR-ACTIVE_ITEMS);
 }
 .ModalInfoApplicationComponent.ant-modal {
-    max-width: 60dvw;
+    max-width: 90dvw;
+    width: 100%;
+    max-height: 80dvh;
+    overflow: auto;
+}
+
+.ModalInfoApplicationComponent__textContainer span {
+    text-wrap: auto;
+}
+.ModalInfoApplicationComponent.modal .ant-modal-close {
+    top: 15px;
+    right: 15px;
+}
+.ModalInfoApplicationComponent.modal .ant-modal-close .ant-modal-close-x path {
+    fill: rgb(172, 172, 172);
 }

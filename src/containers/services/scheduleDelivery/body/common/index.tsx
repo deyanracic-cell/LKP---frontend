@@ -202,7 +202,7 @@ export const TableScheduleFormContainer: React.FC = () => {
                         align: "center",
                         className:
                             "schedule-datetd TableScheduleFormContainer__schedule-datetd",
-                        width: 50,
+                        width: 60,
                         render: (row: IScheduleDeliveryComm) => {
                             if (row) {
                                 if (

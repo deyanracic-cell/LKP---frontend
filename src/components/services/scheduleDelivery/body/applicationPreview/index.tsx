@@ -7,6 +7,7 @@ import { useCallback, useState } from "react"
 import { scheduleDeliveryApi } from "api/scheduleDelivery/api"
 import { ITableScheduleConditionsFilters } from "api/scheduleDelivery/types"
 import { ReactComponent as ModalCloseIcon } from "icons/cancel-icon.svg"
+import "./styles.css"
 
 export const TableScheduleConditionsPreview: React.FC<
     ITableScheduleConditionsPreviewFormProps
@@ -36,8 +37,8 @@ export const TableScheduleConditionsPreview: React.FC<
 
     return (
         <Modal
-            className="modal preview-application"
-            width="80%"
+            className="modal preview-application TableScheduleConditionsPreview"
+            width="calc(90dvw)"
             // bodyStyle={{ overflowY: "auto" }}
             styles={{ body: { overflowY: "auto" } }}
             centered
