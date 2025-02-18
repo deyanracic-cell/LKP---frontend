@@ -123,14 +123,14 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                         Примечание
                     </p>
                 ),
-                dataIndex: "comment",
+                dataIndex: "note",
                 align: "left",
                 width: 200,
                 render: (text: string, record: any, index: number) => {
                     return (
-                        <Tooltip title={record.comment}>
+                        <Tooltip title={record.note}>
                             {/* {props.addDayRecord.data.comment} */}
-                            {record.comment}
+                            {record.note}
                         </Tooltip>
                     )
                 },

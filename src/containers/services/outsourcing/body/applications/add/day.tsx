@@ -236,7 +236,7 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
                     //     (employeeData) => employeeData.comment
                     // ),
                     comment: dataApplicationEmployees.data
-                        .map((employeeData) => employeeData.note)
+                        .map((employeeData) => employeeData.comment)
                         .join(","),
                 })
             } else {
