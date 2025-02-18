@@ -120,17 +120,17 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
             {
                 title: (
                     <p className="OutsourcingApplicationDayAddComponent__tableHeaderTitle">
-                        Примечание
+                        Комментарий заказчика
                     </p>
                 ),
-                dataIndex: "comment",
+                dataIndex: "note",
                 align: "left",
                 width: 200,
                 render: (text: string, record: any, index: number) => {
                     return (
-                        <Tooltip title={record.comment}>
+                        <Tooltip title={record.note}>
                             {/* {props.addDayRecord.data.comment} */}
-                            {record.comment}
+                            {record.note}
                         </Tooltip>
                     )
                 },
@@ -346,7 +346,7 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                     name="comment"
                     label={
                         <p className="OutsourcingApplicationDayAddComponent__keyTitle">
-                            Комментарий заказчика
+                            Примечание заказчика
                         </p>
                     }
                 >
