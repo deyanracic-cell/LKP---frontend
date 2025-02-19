@@ -123,14 +123,14 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                         Комментарий заказчика
                     </p>
                 ),
-                dataIndex: "note",
+                dataIndex: "comment",
                 align: "left",
                 width: 200,
                 render: (text: string, record: any, index: number) => {
                     return (
-                        <Tooltip title={record.note}>
+                        <Tooltip title={record.comment}>
                             {/* {props.addDayRecord.data.comment} */}
-                            {record.note}
+                            {record.comment}
                         </Tooltip>
                     )
                 },
@@ -341,9 +341,10 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                         </Form.Item>
                     </Space.Compact>
                 </Form.Item>
-                <Form.Item
+                {/* СКАЗАЛИ ВРЕМЕННО СКРЫТЬ */}
+                {/* <Form.Item
                     className="OutsourcingApplicationDayAddComponent__formItem"
-                    name="comment"
+                    name="note"
                     label={
                         <p className="OutsourcingApplicationDayAddComponent__keyTitle">
                             Примечание заказчика
@@ -351,7 +352,7 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                     }
                 >
                     <Input readOnly disabled />
-                </Form.Item>
+                </Form.Item> */}
 
                 <div className="OutsourcingApplicationDayAddComponent__btns">
                     <ButtonDashed
