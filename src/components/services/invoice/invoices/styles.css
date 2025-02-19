@@ -121,3 +121,6 @@
 .Invoices__ant-table-row-selected .Invoices__infoIcon path {
     fill: #fff;
 }
+#invoice-table .ant-table-body {
+    height: calc(556px - 40px - 64px);
+}

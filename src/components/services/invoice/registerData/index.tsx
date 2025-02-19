@@ -135,7 +135,7 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
                         },
                     },
                     {
-                        // width: 105,
+                        width: 75,
                         title: (
                             <p className="RegisterData__subtitleText">
                                 Дата приходной
@@ -250,6 +250,7 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
             pagination={false}
             rowKey="invoiceId"
             sticky
+            scroll={{ y: 392, x: "max-content" }}
             rowClassName={(record) => {
                 return record.errors
                     ? "error RegisterData__rowTable"

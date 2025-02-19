@@ -568,7 +568,7 @@ export const InvoicesContainer: React.FC = () => {
                     checkAllRow={checkAllRow}
                 />
             </Col>
-            {/* в дизайне не теперь не используется эта часть */}
+            {/* в дизайне теперь не используется эта часть */}
             {stateInvoices.showInvoiceData || stateInvoices.showRegisterData ? (
                 <Col
                     flex="1 0 2%"
