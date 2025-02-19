@@ -115,5 +115,3 @@ export const PageHeaderScheduleDeliveryContainer: React.FC<
         />
     )
 }
-
-export default PageHeaderScheduleDeliveryContainer

@@ -44,6 +44,7 @@ export const TableScheduleConditions: React.FC<
                     ),
                     dataIndex: "arrFormats",
                     className: "min-width",
+                    width: 120,
                     hidden: props.collapsed,
                     align: "left",
                     fixed: "left",
@@ -436,7 +437,6 @@ export const TableScheduleConditions: React.FC<
             // @ts-ignore
             columns={columns.filter((i: any) => !i.hidden)}
             dataSource={props.tableContent}
-            bordered
             size="small"
             pagination={{
                 position: ["bottomLeft"],
