@@ -1,7 +1,7 @@
 /* eslint-disable */
 
 import React, { useState } from "react"
-import PageHeaderScheduleDeliveryContainer from "containers/services/scheduleDelivery/header"
+import { PageHeaderScheduleDeliveryContainer } from "containers/services/scheduleDelivery/header"
 import { IRootState } from "redux/reducers/state"
 import { useSelector } from "react-redux"
 import { scheduleDeliveryActions } from "redux/actions"

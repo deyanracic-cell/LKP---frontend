@@ -87,8 +87,11 @@
 .ModalInfoApplicationComponent.ant-modal {
     max-width: 90dvw;
     width: 100%;
-    max-height: 80dvh;
-    overflow: auto;
+    overflow: hidden;
+}
+.ModalInfoApplicationComponent.ant-modal .ant-modal-body {
+    max-height: calc(80dvh - 44.5px);
+    overflow-y: scroll;
 }
 
 .ModalInfoApplicationComponent__textContainer span {
