@@ -566,7 +566,8 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                     props.setPageSize(size)
                 },
             }}
-            scroll={{ x: "max-content", y: props.scroll }}
+            // scroll={{ x: "max-content", y: props.scroll }} // y: props.scroll - ломается при повторных обновлениях страницы, необходимо разбираться
+            scroll={{ x: "max-content", y: "auto" }}
             onRow={(record, rowIndex) => {
                 return {
                     onClick: () => {
