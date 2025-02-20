@@ -43,8 +43,8 @@
 }
 .InvoicePage__mainContainer {
     display: flex;
-    /* gap: 15px; */
-    max-height: calc(486px + 64px);
+    gap: 15px;
+    max-height: calc(493px + 64px);
     height: 100%;
 }
 .InvoicePage__footer {

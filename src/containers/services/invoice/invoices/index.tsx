@@ -571,7 +571,8 @@ export const InvoicesContainer: React.FC = () => {
             {/* в дизайне теперь не используется эта часть */}
             {stateInvoices.showInvoiceData || stateInvoices.showRegisterData ? (
                 <Col
-                    flex="1 0 2%"
+                    // flex="1 0 2%"
+                    style={{ width: "16px" }}
                     className={
                         stateCollapseRegister
                             ? "col-transfer collapse"
