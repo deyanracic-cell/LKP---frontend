@@ -24,3 +24,6 @@
 .PageHeaderScheduleDeliveryForm__plusIcon path {
     fill: var(--COLOR_BASE_BTN);
 }
+.PageHeaderScheduleDeliveryForm.ant-page-header .ant-page-header-heading {
+    flex-wrap: wrap;
+}
