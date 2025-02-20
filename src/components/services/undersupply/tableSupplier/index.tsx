@@ -23,22 +23,21 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
         const commonColumns = [
             {
                 title: "Заказ",
-                // width: 240,
                 children: [
                     {
-                        width: 90,
+                        width: 100,
                         title: noWrapTitle("Дата"),
                         dataIndex: "orderDate",
                         align: "left",
-                        responsive: ["xs"],
+                        // responsive: ["xs"],
                         filteredValue: null,
                     },
                     {
-                        width: 95,
+                        width: 105,
                         title: noWrapTitle("Номер"),
                         dataIndex: "orderNumber",
                         align: "left",
-                        responsive: ["xs"],
+                        // responsive: ["xs"],
                         filteredValue: null,
                         ...getColumnSearchProps(
                             "orderNumber",
@@ -46,11 +45,11 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                         ),
                     },
                     {
-                        width: 90,
+                        width: 100,
                         title: noWrapTitle("Магазин"),
                         dataIndex: "store",
                         align: "left",
-                        responsive: ["xs"],
+                        // responsive: ["xs"],
                         filters: filterList(props.stores),
                         filteredValue:
                             props.filteredValue && props.filteredValue.store,
@@ -70,7 +69,6 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
             },
             {
                 title: "Дата поступления",
-                width: 180,
                 children: [
                     {
                         title: "План",
@@ -78,7 +76,7 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                         align: "left",
                         width: 90,
                         filteredValue: null,
-                        // responsive: ['xs'],
+                        // responsive: ["xs"],
                     },
                     {
                         title: "Факт",
@@ -86,7 +84,7 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                         align: "left",
                         width: 90,
                         filteredValue: null,
-                        // responsive: ['xs'],
+                        // responsive: ["xs"],
                     },
                 ],
             },
@@ -98,7 +96,7 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                         title: "Код",
                         dataIndex: "code",
                         align: "left",
-                        responsive: ["xs"],
+                        // responsive: ["xs"],
                         sorter: false,
                         filteredValue: null,
 
@@ -138,7 +136,7 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                         dataIndex: "quantity",
                         align: "left",
                         width: 70,
-                        responsive: ["xs"],
+                        // responsive: ["xs"],
                         filteredValue: null,
                     },
                     {
@@ -146,7 +144,7 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                         dataIndex: "sum",
                         align: "left",
                         width: 70,
-                        responsive: ["xs"],
+                        // responsive: ["xs"],
                         filteredValue: null,
                     },
                 ],
@@ -155,13 +153,14 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
 
         if (props.actionComposition.length > 0) {
             const columnsProps = getColumnsProps()
-            const actionsColumns: ActionsColumnsType[] = []
+            // const actionsColumns: ActionsColumnsType[] = []
+            const actionsColumns = []
             actionsColumns.push({
                 width: 95,
                 key: "gre",
                 responsive: ["xs"],
                 align: "center",
-                render: (row) => {
+                render: (row: any) => {
                     const actionElement: JSX.Element[] =
                         props.actionComposition.map((action: string) => {
                             const columnProps = columnsProps[action]
@@ -186,7 +185,7 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
             })
 
             commonColumns.push({
-                title: "Действие",
+                title: "Действия",
                 align: "center",
                 filteredValue: null,
                 // @ts-ignore
@@ -194,7 +193,6 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                 rowSpan: 2,
             })
         }
-
         return commonColumns
     }
 
@@ -227,6 +225,7 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
 
     return (
         <Table
+            sticky
             className="undersupply-table"
             id="undersupply-table"
             // @ts-ignore
@@ -247,7 +246,7 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                 onShowSizeChange: (current, size) => props.setPageSize(size),
             }}
             // scroll={{ x: "max-content", y: props.scroll }}
-            scroll={{ x: "100%", y: props.scroll }}
+            scroll={{ x: "max-content", y: 540 }}
             // rowClassName={(record, index) =>
             //     index % 2 === 0 ? 'table-row-light' : 'table-row-dark'
             // }

@@ -1,7 +1,6 @@
 @import "/src/const/styles.css";
 
 .undersupply-table {
-    width: auto;
     border-radius: 10px;
 }
 .undersupply-table .min-width {
@@ -39,10 +38,18 @@
 .TableSupplierForm__actionBtns {
     display: flex;
     flex-direction: row;
+    justify-content: center;
     align-items: center;
     gap: 3px;
 }
 
 .undersupply-table .ant-table {
     box-shadow: 0px 0px 30px 0px rgba(0, 0, 0, 0.04);
+}
+
+.undersupply-table .ant-table,
+.undersupply-table .ant-table-thead > tr > th,
+.undersupply-table .ant-table-tbody > tr > td {
+    box-sizing: border-box;
+    white-space: nowrap;
 }

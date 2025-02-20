@@ -67,7 +67,6 @@ export const TableSupplierContainer: React.FC = () => {
         const divCom = document.getElementsByClassName(
             "div-table__container"
         )[0]
-
         const divTbl = document.getElementById("undersupply-table")
 
         let yDivComm = 0
