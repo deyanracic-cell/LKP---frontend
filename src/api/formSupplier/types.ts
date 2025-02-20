@@ -283,23 +283,41 @@ export interface ISaveFormPostSecondStep {
     signingStandardForm: boolean
 }
 export interface ISaveFormPostThirdStep {
-    defermentOfPayment: number
-    transferOfOwnership: number
-    underSupplyGoods: number
-    underSupplyPromo: number
-    serviceForOrders: number
-    penaltyPaymentPremiums: number
-    penaltyPaymentGoods: number
-    penaltyShipmentAlco: number
-    penaltyAlcoWarehouse: number
-    penaltyLoadedPallet: number
-    penaltyWrongDataSupplier: number
-    penaltyWrongDataGoods: number
-    penaltyForgeryGoods: number
-    priceFixingPeriod: number
-    periodChangesGoods: number
-    periodTerminationContract: number
+    deferment_of_payment: number
+    transfer_of_ownership: number
+    goods: number
+    promo: number
+    service_for_orders: number
+    payment_premiums: number
+    payment_goods: number
+    shipment_alco: number
+    alco_warehouse: number
+    loaded_pallet: number
+    wrong_data_supplier: number
+    wrong_data_goods: number
+    forgery_goods: number
+    price_fixing_period: number
+    period_changes_goods: number
+    period_termination_contract: number
 }
+// export interface ISaveFormPostThirdStep {
+//     defermentOfPayment: number
+//     transferOfOwnership: number
+//     underSupplyGoods: number
+//     underSupplyPromo: number
+//     serviceForOrders: number
+//     penaltyPaymentPremiums: number
+//     penaltyPaymentGoods: number
+//     penaltyShipmentAlco: number
+//     penaltyAlcoWarehouse: number
+//     penaltyLoadedPallet: number
+//     penaltyWrongDataSupplier: number
+//     penaltyWrongDataGoods: number
+//     penaltyForgeryGoods: number
+//     priceFixingPeriod: number
+//     periodChangesGoods: number
+//     periodTerminationContract: number
+// }
 export interface ISaveFormPostRequest {
     formId: string
     currentSupplier: string
