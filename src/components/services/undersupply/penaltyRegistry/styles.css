@@ -7,17 +7,15 @@
     white-space: normal !important;
 }
 .penalty-table table {
-    table-layout: auto !important;
+    /* table-layout: auto !important; */
 }
 .penaltyRegistry__row-promo {
     background-color: pink !important;
 }
 
 .penalty-table {
-    width: auto;
     border-radius: 10px;
     background: #fff;
-    /* box-shadow: 0px 0px 30px 0px rgba(0, 0, 0, 0.04); */
 }
 .penalty-table .min-width {
     min-width: 140px;

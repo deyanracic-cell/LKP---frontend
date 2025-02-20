@@ -246,7 +246,7 @@ export const TableSupplierForm: React.FC<TableSupplierFormPropsType> = (
                 onShowSizeChange: (current, size) => props.setPageSize(size),
             }}
             // scroll={{ x: "max-content", y: props.scroll }}
-            scroll={{ x: "max-content", y: 509 }}
+            scroll={{ x: "max-content", y: 540 }}
             // rowClassName={(record, index) =>
             //     index % 2 === 0 ? 'table-row-light' : 'table-row-dark'
             // }
