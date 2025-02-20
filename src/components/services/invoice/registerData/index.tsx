@@ -29,9 +29,9 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
                         <Popconfirm
                             title="Отменить изменения в реестре?"
                             okText="Да"
-                            disabled={
-                                !props.createRegister && !props.editRegister
-                            }
+                            // disabled={
+                            //     !props.createRegister && !props.editRegister
+                            // }
                             cancelText="Отмена"
                             onConfirm={() => {
                                 props.cancelRegisterClick()
@@ -41,12 +41,12 @@ export const RegisterData: React.FC<IRegisterDataComponent> = (
                             <button
                                 type="button"
                                 className="RegisterData__headerClose"
-                                onClick={() => {
-                                    return !props.createRegister &&
-                                        !props.editRegister
-                                        ? props.cancelRegisterClick()
-                                        : false
-                                }}
+                                // onClick={() => {
+                                //     return !props.createRegister &&
+                                //         !props.editRegister
+                                //         ? props.cancelRegisterClick()
+                                //         : false
+                                // }}
                             >
                                 <CloseIcon />
                             </button>
