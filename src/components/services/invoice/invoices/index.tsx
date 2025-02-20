@@ -310,6 +310,19 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                     props.confirmSearch,
                     "number"
                 ),
+                filterIcon: () => {
+                    return (
+                        <SearchOutlined
+                            className={
+                                props.textSearchFilter &&
+                                props.textSearchFilter.sum
+                                    ? "search-outlined"
+                                    : ""
+                            }
+                            rev={undefined}
+                        />
+                    )
+                },
             },
             {
                 title: <p className="Invoices__headerTitle">Сумма НДС</p>,
@@ -352,6 +365,19 @@ export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
                     )
                 },
                 ellipsis: true,
+                filterIcon: () => {
+                    return (
+                        <SearchOutlined
+                            className={
+                                props.textSearchFilter &&
+                                props.textSearchFilter.supplierInvoiceSum
+                                    ? "search-outlined"
+                                    : ""
+                            }
+                            rev={undefined}
+                        />
+                    )
+                },
             },
             {
                 title: <p className="Invoices__headerTitle">НДС ТТН</p>,
