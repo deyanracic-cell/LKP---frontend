@@ -284,3 +284,12 @@ border-color: var(--COLOR-ACTIVE_ITEMS)
     .ant-input-number:focus-within {
     border-color: var(--COLOR-ACTIVE_ITEMS);
 }
+
+.FormSupplierComponent__step .ant-form-item-explain-warning {
+    font-family: var(--BASE_FONT_SECOND);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+    padding: 3px 0;
+}
