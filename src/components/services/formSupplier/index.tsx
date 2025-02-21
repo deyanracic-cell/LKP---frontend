@@ -3965,13 +3965,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                     ? transferOfOwnershipResponse?.data
                                                     : []
                                             }
-                                            // rules={[
-                                            //     {
-                                            //         required: requiredUser,
-                                            //         message:
-                                            //             "Поле обязательно для заполнения",
-                                            //     },
-                                            // ]}
+                                            rules={[
+                                                {
+                                                    required: requiredUser,
+                                                    message:
+                                                        "Поле обязательно для заполнения",
+                                                },
+                                            ]}
                                         />
                                     )}
                                 </ProForm.Item>
