@@ -343,8 +343,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
             waresGroups: updatedValues,
         })
 
-        // логика установка значений для deferment_of_payment и period_сhanges_goods
-
+        // логика установка значений для deferment_of_payment и period_changes_goods
         // const hasInitialValues =
         //     props.formMapRef.current[2]?.current?.getFieldsValue()
 
@@ -352,10 +351,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
         const waresGroupPriority = updatedValues?.find(
             (e: any) => e?.priority === true
         )
-        // если initialValues нету, то устанавливаем initialValue для deferment_of_payment и period_сhanges_goods
+        // если initialValues нету, то устанавливаем initialValue для deferment_of_payment и period_changes_goods
         // if (!hasInitialValues.deferment_of_payment) {
         // }
-        // if (!hasInitialValues.period_сhanges_goods) {
+        // if (!hasInitialValues.period_changes_goods) {
         // }
 
         if (waresGroupPriority) {
@@ -370,29 +369,29 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
             })
         }
 
-        // устанавливаем initialValue для period_сhanges_goods
+        // устанавливаем initialValue для period_changes_goods
         if (waresGroupPriority.waresFood === "Продуктовое направление (FOOD)") {
             const rule = commercialRulesResponse?.data.find(
-                (r) => r.name === "period_сhanges_goods_food"
+                (r) => r.name === "period_changes_goods_food"
             )
             props.formMapRef.current[2]?.current?.setFieldsValue({
-                period_сhanges_goods: rule ? rule.typicalConditionMin : 0,
+                period_changes_goods: rule ? rule.typicalConditionMin : 0,
             })
         } else if (
             waresGroupPriority.waresFood ===
             "Непродуктовое направление (NON FOOD)"
         ) {
             const rule = commercialRulesResponse?.data.find(
-                (r) => r.name === "period_сhanges_goods_non_food"
+                (r) => r.name === "period_changes_goods_non_food"
             )
             props.formMapRef.current[2]?.current?.setFieldsValue({
-                period_сhanges_goods: rule ? rule.typicalConditionMin : 0,
+                period_changes_goods: rule ? rule.typicalConditionMin : 0,
             })
         }
     }
 
     const isRulesTypicalConditions = (key: string, value: any) => {
-        if (["deferment_of_payment", "period_сhanges_goods"].includes(key)) {
+        if (["deferment_of_payment", "period_changes_goods"].includes(key)) {
             const formMapRef = props.formMapRef.current
             if (formMapRef && formMapRef[0] && formMapRef[0].current) {
                 const waresGroups =
@@ -422,13 +421,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     } else {
                         return true
                     }
-                } else if (key === "period_сhanges_goods") {
+                } else if (key === "period_changes_goods") {
                     if (
                         waresGroupPriority.waresFood ===
                         "Продуктовое направление (FOOD)"
                     ) {
                         return isRulesCommonTypicalConditions(
-                            "period_сhanges_goods_food",
+                            "period_changes_goods_food",
                             value
                         )
                     } else if (
@@ -436,7 +435,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                         "Непродуктовое направление (NON FOOD)"
                     ) {
                         return isRulesCommonTypicalConditions(
-                            "period_сhanges_goods_non_food",
+                            "period_changes_goods_non_food",
                             value
                         )
                     }
@@ -475,14 +474,14 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
 
     const propsRulesCommercialTermsLabel = (key: string) => {
         let rule
-        if (key === "period_сhanges_goods") {
-            const period_сhanges_goods = commercialRulesResponse?.data.find(
-                (r) => r.name === "period_сhanges_goods_food"
+        if (key === "period_changes_goods") {
+            const period_changes_goods = commercialRulesResponse?.data.find(
+                (r) => r.name === "period_changes_goods_food"
             )
             return {
-                min: period_сhanges_goods?.min,
-                max: period_сhanges_goods?.max,
-                label: period_сhanges_goods?.title,
+                min: period_changes_goods?.min,
+                max: period_changes_goods?.max,
+                label: period_changes_goods?.title,
             }
         } else {
             rule = commercialRulesResponse?.data.find((r) => r.name === key)
@@ -3925,13 +3924,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                 "deferment_of_payment",
                                                 "дней"
                                             )}
-                                            rules={[
-                                                {
-                                                    required: requiredUser,
-                                                    message:
-                                                        "Поле обязательно для заполнения",
-                                                },
-                                            ]}
+                                            // rules={[
+                                            //     {
+                                            //         required: requiredUser,
+                                            //         message:
+                                            //             "Поле обязательно для заполнения",
+                                            //     },
+                                            // ]}
                                         />
                                     )}
                                 </ProForm.Item>
@@ -3966,13 +3965,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                     ? transferOfOwnershipResponse?.data
                                                     : []
                                             }
-                                            rules={[
-                                                {
-                                                    required: requiredUser,
-                                                    message:
-                                                        "Поле обязательно для заполнения",
-                                                },
-                                            ]}
+                                            // rules={[
+                                            //     {
+                                            //         required: requiredUser,
+                                            //         message:
+                                            //             "Поле обязательно для заполнения",
+                                            //     },
+                                            // ]}
                                         />
                                     )}
                                 </ProForm.Item>
@@ -3998,13 +3997,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                 "goods",
                                                 "%"
                                             )}
-                                            rules={[
-                                                {
-                                                    required: requiredUser,
-                                                    message:
-                                                        "Поле обязательно для заполнения",
-                                                },
-                                            ]}
+                                            // rules={[
+                                            //     {
+                                            //         required: requiredUser,
+                                            //         message:
+                                            //             "Поле обязательно для заполнения",
+                                            //     },
+                                            // ]}
                                         />
                                     )}
                                 </ProForm.Item>
@@ -4030,13 +4029,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                 "promo",
                                                 "%"
                                             )}
-                                            rules={[
-                                                {
-                                                    required: requiredUser,
-                                                    message:
-                                                        "Поле обязательно для заполнения",
-                                                },
-                                            ]}
+                                            // rules={[
+                                            //     {
+                                            //         required: requiredUser,
+                                            //         message:
+                                            //             "Поле обязательно для заполнения",
+                                            //     },
+                                            // ]}
                                         />
                                     )}
                                 </ProForm.Item>
@@ -4065,13 +4064,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                 "service_for_orders",
                                                 "%"
                                             )}
-                                            rules={[
-                                                {
-                                                    required: requiredUser,
-                                                    message:
-                                                        "Поле обязательно для заполнения",
-                                                },
-                                            ]}
+                                            // rules={[
+                                            //     {
+                                            //         required: requiredUser,
+                                            //         message:
+                                            //             "Поле обязательно для заполнения",
+                                            //     },
+                                            // ]}
                                         />
                                     )}
                                 </ProForm.Item>
@@ -4100,13 +4099,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                 "payment_premiums",
                                                 "%"
                                             )}
-                                            rules={[
-                                                {
-                                                    required: requiredUser,
-                                                    message:
-                                                        "Поле обязательно для заполнения",
-                                                },
-                                            ]}
+                                            // rules={[
+                                            //     {
+                                            //         required: requiredUser,
+                                            //         message:
+                                            //             "Поле обязательно для заполнения",
+                                            //     },
+                                            // ]}
                                         />
                                     )}
                                 </ProForm.Item>
@@ -4133,13 +4132,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                 "payment_goods",
                                                 "%"
                                             )}
-                                            rules={[
-                                                {
-                                                    required: requiredUser,
-                                                    message:
-                                                        "Поле обязательно для заполнения",
-                                                },
-                                            ]}
+                                            // rules={[
+                                            //     {
+                                            //         required: requiredUser,
+                                            //         message:
+                                            //             "Поле обязательно для заполнения",
+                                            //     },
+                                            // ]}
                                         />
                                     )}
                                 </ProForm.Item>
@@ -4166,13 +4165,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                 "shipment_alco",
                                                 "руб"
                                             )}
-                                            rules={[
-                                                {
-                                                    required: requiredUser,
-                                                    message:
-                                                        "Поле обязательно для заполнения",
-                                                },
-                                            ]}
+                                            // rules={[
+                                            //     {
+                                            //         required: requiredUser,
+                                            //         message:
+                                            //             "Поле обязательно для заполнения",
+                                            //     },
+                                            // ]}
                                         />
                                     )}
                                 </ProForm.Item>
@@ -4199,13 +4198,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                 "alco_warehouse",
                                                 "%"
                                             )}
-                                            rules={[
-                                                {
-                                                    required: requiredUser,
-                                                    message:
-                                                        "Поле обязательно для заполнения",
-                                                },
-                                            ]}
+                                            // rules={[
+                                            //     {
+                                            //         required: requiredUser,
+                                            //         message:
+                                            //             "Поле обязательно для заполнения",
+                                            //     },
+                                            // ]}
                                         />
                                     )}
                                 </ProForm.Item>
@@ -4232,13 +4231,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                 "loaded_pallet",
                                                 "руб"
                                             )}
-                                            rules={[
-                                                {
-                                                    required: requiredUser,
-                                                    message:
-                                                        "Поле обязательно для заполнения",
-                                                },
-                                            ]}
+                                            // rules={[
+                                            //     {
+                                            //         required: requiredUser,
+                                            //         message:
+                                            //             "Поле обязательно для заполнения",
+                                            //     },
+                                            // ]}
                                         />
                                     )}
                                 </ProForm.Item>
@@ -4267,13 +4266,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                 "wrong_data_supplier",
                                                 "руб"
                                             )}
-                                            rules={[
-                                                {
-                                                    required: requiredUser,
-                                                    message:
-                                                        "Поле обязательно для заполнения",
-                                                },
-                                            ]}
+                                            // rules={[
+                                            //     {
+                                            //         required: requiredUser,
+                                            //         message:
+                                            //             "Поле обязательно для заполнения",
+                                            //     },
+                                            // ]}
                                         />
                                     )}
                                 </ProForm.Item>
@@ -4303,13 +4302,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                 "wrong_data_goods",
                                                 "руб"
                                             )}
-                                            rules={[
-                                                {
-                                                    required: requiredUser,
-                                                    message:
-                                                        "Поле обязательно для заполнения",
-                                                },
-                                            ]}
+                                            // rules={[
+                                            //     {
+                                            //         required: requiredUser,
+                                            //         message:
+                                            //             "Поле обязательно для заполнения",
+                                            //     },
+                                            // ]}
                                         />
                                     )}
                                 </ProForm.Item>
@@ -4336,13 +4335,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                 "forgery_goods",
                                                 "%"
                                             )}
-                                            rules={[
-                                                {
-                                                    required: requiredUser,
-                                                    message:
-                                                        "Поле обязательно для заполнения",
-                                                },
-                                            ]}
+                                            // rules={[
+                                            //     {
+                                            //         required: requiredUser,
+                                            //         message:
+                                            //             "Поле обязательно для заполнения",
+                                            //     },
+                                            // ]}
                                         />
                                     )}
                                 </ProForm.Item>
@@ -4371,13 +4370,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                 "price_fixing_period",
                                                 "дней"
                                             )}
-                                            rules={[
-                                                {
-                                                    required: requiredUser,
-                                                    message:
-                                                        "Поле обязательно для заполнения",
-                                                },
-                                            ]}
+                                            // rules={[
+                                            //     {
+                                            //         required: requiredUser,
+                                            //         message:
+                                            //             "Поле обязательно для заполнения",
+                                            //     },
+                                            // ]}
                                         />
                                     )}
                                 </ProForm.Item>
@@ -4387,32 +4386,32 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                         prevValues: any,
                                         currentValues: any
                                     ) =>
-                                        prevValues.period_сhanges_goods !==
-                                        currentValues.period_сhanges_goods
+                                        prevValues.period_changes_goods !==
+                                        currentValues.period_changes_goods
                                     }
                                 >
                                     {({ getFieldValue }: any) => (
                                         <ProFormDigit
                                             disabled={blockingFiled}
-                                            name="period_сhanges_goods"
+                                            name="period_changes_goods"
                                             colProps={{ md: 18, xl: 12 }}
                                             {...propsRulesCommercialTermsLabel(
-                                                "period_сhanges_goods"
+                                                "period_changes_goods"
                                             )}
                                             {...propsRulesTypicalConditions(
                                                 getFieldValue(
-                                                    "period_сhanges_goods"
+                                                    "period_changes_goods"
                                                 ),
-                                                "period_сhanges_goods",
+                                                "period_changes_goods",
                                                 "дней"
                                             )}
-                                            rules={[
-                                                {
-                                                    required: requiredUser,
-                                                    message:
-                                                        "Поле обязательно для заполнения",
-                                                },
-                                            ]}
+                                            // rules={[
+                                            //     {
+                                            //         required: requiredUser,
+                                            //         message:
+                                            //             "Поле обязательно для заполнения",
+                                            //     },
+                                            // ]}
                                         />
                                     )}
                                 </ProForm.Item>
@@ -4441,13 +4440,13 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                                                 "period_termination_contract",
                                                 "дней"
                                             )}
-                                            rules={[
-                                                {
-                                                    required: requiredUser,
-                                                    message:
-                                                        "Поле обязательно для заполнения",
-                                                },
-                                            ]}
+                                            // rules={[
+                                            //     {
+                                            //         required: requiredUser,
+                                            //         message:
+                                            //             "Поле обязательно для заполнения",
+                                            //     },
+                                            // ]}
                                         />
                                     )}
                                 </ProForm.Item>
@@ -4462,7 +4461,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                         name="step4"
                         title="Дополнительные документы"
                         disabled={props.disabledForm}
-                        scrollToFirstError={true}
+                        scrollToFirstError
                     >
                         <ProCard
                             title="Добавить файлы"
