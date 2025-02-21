@@ -43,3 +43,6 @@
 .OutsourcingWorkRatingReportHeader__row label::after {
     top: -5%;
 }
+.WorkRatingCompletedTemplate {
+    overflow-x: auto;
+}

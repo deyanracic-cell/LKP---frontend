@@ -1,11 +1,8 @@
-/* eslint-disable */
-
-import { Col, DatePicker, Form, Row, Select, Space } from "antd"
+import { Col, DatePicker, Form, Row, Select } from "antd"
 import { IOutsourcingWorkRatingCompletedReportProps } from "types"
 import { inputContainOption } from "modules/antd/utils"
 import locale from "antd/es/date-picker/locale/ru_RU"
 import { PageHeader } from "@ant-design/pro-layout"
-import "./styles.css"
 import { TitlePage } from "components/ui/titlePage/titlePage"
 import { BaseButton } from "components/ui/BaseButton/BaseButton"
 import "./styles.css"
@@ -28,7 +25,9 @@ export const OutsourcingWorkRatingReportHeader: React.FC<
                         type="button"
                         disabled={props.loading}
                         key="generateReport"
-                        onClick={() => props.generateReport()}
+                        onClick={() => {
+                            props.generateReport()
+                        }}
                     />,
                 ]}
             />
@@ -48,9 +47,9 @@ export const OutsourcingWorkRatingReportHeader: React.FC<
                             format="DD.MM.YYYY"
                             locale={locale}
                             // @ts-ignore
-                            getPopupContainer={(trigger) =>
-                                trigger.parentElement
-                            }
+                            getPopupContainer={(trigger) => {
+                                return trigger.parentElement
+                            }}
                         />
                     </Form.Item>
                 </Col>
@@ -62,29 +61,31 @@ export const OutsourcingWorkRatingReportHeader: React.FC<
                                 Сотрудники
                             </p>
                         }
-                        // rules={[{required: true, message: '' }]}
                     >
                         <Select
                             mode="multiple"
                             maxTagCount="responsive"
                             placeholder="Укажите сотрудников"
                             optionFilterProp="children"
-                            filterOption={(input: string, option: any) =>
-                                inputContainOption(input, option)
-                            }
-                            allowClear={true}
+                            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                            filterOption={(input: string, option: any) => {
+                                return inputContainOption(input, option)
+                            }}
+                            allowClear
                         >
-                            {props.employees?.map((employee) => (
-                                <Option
-                                    key={employee.employeeGuid}
-                                    // value={employee.employee}
-                                    value={employee.employeeGuid}
-                                >
-                                    {employee.employeeGuid
-                                        ? employee.employee
-                                        : "Не выбраны сотрудники"}
-                                </Option>
-                            ))}
+                            {props.employees?.map((employee) => {
+                                return (
+                                    <Option
+                                        key={employee.employeeGuid}
+                                        // value={employee.employee}
+                                        value={employee.employeeGuid}
+                                    >
+                                        {employee.employeeGuid
+                                            ? employee.employee
+                                            : "Не выбраны сотрудники"}
+                                    </Option>
+                                )
+                            })}
                         </Select>
                     </Form.Item>
                 </Col>
@@ -103,18 +104,21 @@ export const OutsourcingWorkRatingReportHeader: React.FC<
                             maxTagCount="responsive"
                             placeholder="Укажите типы работ"
                             optionFilterProp="children"
-                            filterOption={(input: string, option: any) =>
-                                inputContainOption(input, option)
-                            }
-                            allowClear={true}
+                            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                            filterOption={(input: string, option: any) => {
+                                return inputContainOption(input, option)
+                            }}
+                            allowClear
                         >
-                            {props.workTypes?.map((param) => (
-                                <Option key={param.guid} value={param.guid}>
-                                    {param.guid
-                                        ? param.name
-                                        : "Типы работ отстутствуют"}
-                                </Option>
-                            ))}
+                            {props.workTypes?.map((param) => {
+                                return (
+                                    <Option key={param.guid} value={param.guid}>
+                                        {param.guid
+                                            ? param.name
+                                            : "Типы работ отстутствуют"}
+                                    </Option>
+                                )
+                            })}
                         </Select>
                     </Form.Item>
                 </Col>
@@ -132,15 +136,18 @@ export const OutsourcingWorkRatingReportHeader: React.FC<
                             maxTagCount="responsive"
                             placeholder="Укажите магазины"
                             optionFilterProp="children"
-                            allowClear={true}
-                            filterOption={(input: string, option: any) =>
-                                inputContainOption(input, option)
-                            }
+                            allowClear
+                            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                            filterOption={(input: string, option: any) => {
+                                return inputContainOption(input, option)
+                            }}
                             onChange={(value: string | string[]) => {
                                 if (value.includes("all")) {
                                     const fr =
                                         props.stateCommon.filterStores.map(
-                                            (param) => param.id
+                                            (param) => {
+                                                return param.id
+                                            }
                                         )
                                     props.form.setFieldsValue({
                                         stores: fr,
@@ -152,11 +159,13 @@ export const OutsourcingWorkRatingReportHeader: React.FC<
                                 }
                             }}
                         >
-                            {props.stateCommon.filterStores.map((param) => (
-                                <Option key={param.id} value={param.id}>
-                                    {param.value}
-                                </Option>
-                            ))}
+                            {props.stateCommon.filterStores.map((param) => {
+                                return (
+                                    <Option key={param.id} value={param.id}>
+                                        {param.value}
+                                    </Option>
+                                )
+                            })}
                         </Select>
                     </Form.Item>
                 </Col>

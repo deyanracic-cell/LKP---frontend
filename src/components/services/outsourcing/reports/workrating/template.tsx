@@ -6,7 +6,7 @@ import {
     OutsourcingSheetWorkRaitingReportDay,
 } from "api/outsourcing/types"
 import dayjs from "dayjs"
-import { useMemo } from "react"
+import { useEffect, useMemo, useState } from "react"
 import "./styles.css"
 
 const generateColumns = ({
@@ -88,9 +88,9 @@ export const WorkRatingCompletedTemplate: React.FC<
     )
     return (
         <div className="print-tamplate WorkRatingCompletedTemplate">
-            <h2 className="WorkRatingCompletedTemplate__title">
+            <h3 className="WorkRatingCompletedTemplate__title">
                 Оценка качества работ
-            </h2>
+            </h3>
             <div>
                 <span className="WorkRatingCompletedTemplate__subtitle">
                     <span className="print-title WorkRatingCompletedTemplate__subtitle_bols">
@@ -113,7 +113,6 @@ export const WorkRatingCompletedTemplate: React.FC<
                 </span>
             </div>
 
-            <p style={{ marginBottom: "25px" }} />
             <table className="pagebreak WorkRatingCompletedTemplate__table">
                 <thead>
                     <tr>
