@@ -277,3 +277,10 @@ border-color: var(--COLOR-ACTIVE_ITEMS)
     font-weight: 400;
     line-height: 100%;
 }
+
+.FormSupplierComponent .ant-pro-steps-form-container .ant-input-number:focus,
+.FormSupplierComponent
+    .ant-pro-steps-form-container
+    .ant-input-number:focus-within {
+    border-color: var(--COLOR-ACTIVE_ITEMS);
+}

@@ -139,7 +139,7 @@ export const FormSupplierContainer: React.FC = () => {
                 return e.priority === true
             }
         )
-        const defermentOfPayment = waresGroupsResponse?.data.find((e) => {
+        const deferment_of_payment = waresGroupsResponse?.data.find((e) => {
             return e.groupId === waresGroupPriority.segmentType
         })
         let firstStep = {}
@@ -174,8 +174,8 @@ export const FormSupplierContainer: React.FC = () => {
                 },
                 thirdStep: {
                     ...formData.thirdStep,
-                    defermentOfPayment: defermentOfPayment
-                        ? defermentOfPayment.paymentDeferment
+                    deferment_of_payment: deferment_of_payment
+                        ? deferment_of_payment.paymentDeferment
                         : 0,
                 },
             }
@@ -196,8 +196,8 @@ export const FormSupplierContainer: React.FC = () => {
             firstStep,
             thirdStep: {
                 ...formData.thirdStep,
-                defermentOfPayment: defermentOfPayment
-                    ? defermentOfPayment.paymentDeferment
+                deferment_of_payment: deferment_of_payment
+                    ? deferment_of_payment.paymentDeferment
                     : 0,
             },
         }
