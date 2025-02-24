@@ -155,8 +155,12 @@ export const SignUpContainer = () => {
     }, [infoByInn])
 
     const debouncedSearchInfoByInn = useMemo(() => {
-        return debounce((inn: string) => {
-            infoByInnPerformFetch(inn)
+        return debounce(async (inn: string) => {
+            try {
+                await infoByInnPerformFetch(inn)
+            } catch (error) {
+                openNotification("error", "Ошибка", "" + error)
+            }
         }, 1000)
     }, [])
 
