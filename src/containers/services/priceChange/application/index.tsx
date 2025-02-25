@@ -59,7 +59,6 @@ export const ApplicationContainer: React.FC = () => {
     const priceChangeState = useSelector(
         (state: IRootState) => state.priceChange
     )
-    console.log("priceChangeState", priceChangeState)
     const [tableContent, setTableContent] = useState([] as IWaresLists[])
     const [activeWares, setActiveWares] = useState(false)
     const [regions, setRegions] = useState([] as IValue[])
@@ -689,7 +688,7 @@ export const ApplicationContainer: React.FC = () => {
                                         title: curr,
                                         align: "center",
                                         className: "min-width",
-                                        // width: 120,
+                                        width: 120,
                                         render: (
                                             column: IWaresLists,
                                             record: IWaresLists,
@@ -718,7 +717,7 @@ export const ApplicationContainer: React.FC = () => {
                                         title: "Комментарий",
                                         align: "right",
                                         className: "min-width",
-                                        // width: 120,
+                                        width: 120,
                                         render: (
                                             column: IWaresLists,
                                             record: IWaresLists,
