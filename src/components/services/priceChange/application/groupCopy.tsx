@@ -1,12 +1,15 @@
-/* eslint-disable */
+// /* eslint-disable */
 
 import React, { useMemo } from "react"
-import { Button, Space, Table } from "antd"
+import { Space, Table } from "antd"
 import { IGroupCopyProps } from "types"
-import { CloseOutlined, CheckCircleOutlined } from "@ant-design/icons"
 import "./styles.css"
 import { ModalDraggable } from "containers/main/draggableModal"
 import { VList } from "virtuallist-antd"
+import { TitleModal } from "components/ui/titleModal/titleModal"
+import { ReactComponent as ModalCloseIcon } from "icons/cancel-icon.svg"
+import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
+import { BaseButton } from "components/ui/BaseButton/BaseButton"
 
 export const GroupCopyComponent: React.FC<IGroupCopyProps> = (
     props: IGroupCopyProps
@@ -14,10 +17,15 @@ export const GroupCopyComponent: React.FC<IGroupCopyProps> = (
     function getColumns() {
         const commonColumns = [
             {
-                title: "Номенклатура",
+                title: (
+                    <p className="GroupCopyComponent__headerTitle">
+                        Номенклатура
+                    </p>
+                ),
                 dataIndex: "name",
                 align: "left",
                 width: 500,
+                ellipsis: true,
             },
         ]
 
@@ -35,66 +43,67 @@ export const GroupCopyComponent: React.FC<IGroupCopyProps> = (
 
     return (
         <ModalDraggable
-            className="modal"
-            width="400px"
+            className="modal GroupCopyComponent"
+            width="calc(60dvw)"
             centered
-            keyboard={false}
+            keyboard
             maskClosable={false}
             getContainer={false}
+            closeIcon={<ModalCloseIcon />}
             title={
-                "Копирование " +
-                (props.copyParams.field === "comment"
-                    ? "комментария"
-                    : "цены") +
-                ": '" +
-                props.copyParams.value +
-                "'"
+                <TitleModal
+                    text={`Копирование ${
+                        props.copyParams.field === "comment"
+                            ? "комментария"
+                            : "цены"
+                    }: '${props.copyParams.value}'`}
+                />
             }
             open={props.visible}
             onCancel={props.closeModal}
             footer={
                 <Space>
-                    <Button
-                        className="red"
+                    <ButtonDashed
                         onClick={props.closeModal}
                         key="cancel"
-                        icon={<CloseOutlined rev={undefined} />}
-                    >
-                        Отмена
-                    </Button>
-
-                    <Button
-                        className="green"
-                        icon={<CheckCircleOutlined rev={undefined} />}
+                        text="Отмена"
+                    />
+                    <BaseButton
+                        type="button"
                         key="save"
-                        onClick={() => props.applyParameters()}
-                    >
-                        Заполнить
-                    </Button>
+                        onClick={() => {
+                            props.applyParameters()
+                        }}
+                        text="Заполнить"
+                    />
                 </Space>
             }
         >
             <Table
                 id="group-copy-table"
                 style={{ width: "100%" }}
-                //@ts-ignore
+                // @ts-ignore
                 columns={columns}
                 dataSource={props.data}
                 rowKey="id"
                 bordered
-                size={"small"}
+                size="small"
                 pagination={false}
                 scroll={{ x: "max-content", y: "calc(50vh)" }}
                 components={vc1}
+                rowClassName="GroupCopyComponent__row"
                 rowSelection={{
                     type: "checkbox",
                     selectedRowKeys: props.selectedRowKeys,
+                    // eslint-disable-next-line @typescript-eslint/no-unused-vars
                     onChange: (selectedRowKeys, selectedRows) => {
                         props.setSelectedRowKeys(selectedRowKeys)
                     },
-                    getCheckboxProps: (record) => ({
-                        name: record.name,
-                    }),
+                    getCheckboxProps: (record) => {
+                        return {
+                            name: record.name,
+                        }
+                    },
                 }}
             />
         </ModalDraggable>
