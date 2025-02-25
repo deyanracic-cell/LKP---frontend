@@ -11,8 +11,10 @@ import { IApplications } from "api/priceChange/types"
 import { useAppDispatch } from "redux/store"
 import { getTableContent } from "api/priceChange/util"
 import { Dayjs } from "dayjs"
+import { useNavigate } from "react-router-dom"
 
 export const ApplicationsContainer: React.FC = () => {
+    const navigate = useNavigate()
     const dispatch = useAppDispatch()
     const currentSupplier = useSelector(
         (state: IRootState) => state.user.currentSupplier
@@ -67,6 +69,7 @@ export const ApplicationsContainer: React.FC = () => {
                 priceChangeActions.setEditApplicationID(record.applicationId)
             )
             dispatch(priceChangeActions.setViewApplicationAdd(true))
+            navigate("/services/application", { replace: true })
         },
         [dispatch]
     )
