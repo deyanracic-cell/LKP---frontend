@@ -203,3 +203,51 @@
     font-style: normal;
     line-height: 100%;
 }
+
+.modal.GroupComponent {
+    max-width: calc(80dvw);
+    width: 100%;
+}
+.GroupComponent__headerTitle {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    line-height: 100%;
+    margin: 0;
+}
+.GroupComponent__row {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    line-height: 100%;
+    margin: 0;
+}
+.GroupComponent .ant-checkbox .ant-checkbox-inner::after {
+    background-color: var(--COLOR_ITEMS-FIRST);
+}
+.GroupCopyComponent.modal {
+    max-width: calc(60dvw);
+    width: 100%;
+}
+
+.GroupCopyComponent .ant-checkbox-inner::after {
+    background-color: var(--COLOR_ITEMS-FIRST);
+}
+.GroupCopyComponent__row {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    line-height: 100%;
+    margin: 0;
+}
+.GroupCopyComponent__headerTitle {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    line-height: 100%;
+    margin: 0;
+}

@@ -1,5 +1,3 @@
-/* eslint-disable */
-
 import React from "react"
 import { Form, Input } from "antd"
 import { ICommentProps } from "types"
@@ -7,9 +5,10 @@ import "./styles.css"
 import { ModalDraggable } from "containers/main/draggableModal"
 import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
 import { BaseButton } from "components/ui/BaseButton/BaseButton"
-import { TitlePage } from "components/ui/titlePage/titlePage"
 import { ReactComponent as ModalCloseIcon } from "icons/cancel-icon.svg"
 import { Space } from "antd/lib"
+import { TitleModal } from "components/ui/titleModal/titleModal"
+
 const { TextArea } = Input
 
 export const CommentComponent: React.FC<ICommentProps> = (
@@ -20,10 +19,10 @@ export const CommentComponent: React.FC<ICommentProps> = (
             className="modal"
             width="calc(50vw)"
             centered
-            keyboard={false}
+            keyboard
             maskClosable={false}
             getContainer={false}
-            title={<TitlePage title="Коментарий" />}
+            title={<TitleModal text="Коментарий" />}
             open={props.visible}
             closeIcon={<ModalCloseIcon />}
             onCancel={props.closeModal}
@@ -37,7 +36,9 @@ export const CommentComponent: React.FC<ICommentProps> = (
                     <BaseButton
                         type="button"
                         text="Записать и закрыть"
-                        onClick={() => props.applyParameters()}
+                        onClick={() => {
+                            props.applyParameters()
+                        }}
                         key="save"
                     />
                 </Space>
