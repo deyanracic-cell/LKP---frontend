@@ -215,9 +215,6 @@ export const FormSupplierContainer: React.FC = () => {
             setStatusName(formActiveResponse?.data?.statusName)
 
             const formData = formActiveResponse?.data.formData
-            if (formData?.firstStep?.inn && !diadocCounteragentsResponse) {
-                diadocCounteragentsFetch(formData?.firstStep?.inn)
-            }
 
             if (corportalData) {
                 modal.info({
@@ -246,6 +243,14 @@ export const FormSupplierContainer: React.FC = () => {
                         onOk() {
                             setFormValues(normizeFormValues(formData))
                             setRequiredPriority(false)
+                            if (
+                                formData?.firstStep?.inn &&
+                                !diadocCounteragentsResponse
+                            ) {
+                                diadocCounteragentsFetch(
+                                    formData?.firstStep?.inn
+                                )
+                            }
                             // setFormValues(formData);
                         },
                     })
@@ -254,7 +259,17 @@ export const FormSupplierContainer: React.FC = () => {
                 }
             }
         }
-    }, [formActiveResponse, waresGroupsResponse])
+    }, [
+        formActiveResponse,
+        waresGroupsResponse,
+        diadocCounteragentsFetch,
+        setDisabledForm,
+        setRequiredPriority,
+        setFormValues,
+        setStatusName,
+        setFormId,
+        setFileUploadList,
+    ])
 
     useEffect(() => {
         if (contactListResponse?.data) {
