@@ -7,7 +7,7 @@ import { FormSupplierComponent } from "components/services/formSupplier"
 import { ProFormInstance } from "@ant-design/pro-components"
 import { openNotification } from "modules/common"
 import { formSupplierApi } from "api/formSupplier/api"
-import { DateFormat } from "types"
+import { DateFormat, ISupplierWaresGroup } from "types"
 import { UploadFile } from "antd/lib"
 import {
     IContactOfProviderTable,
@@ -34,6 +34,8 @@ export const FormSupplierContainer: React.FC = () => {
     const navigate = useNavigate()
     const [modal, contextHolder] = Modal.useModal()
     const userState = useSelector((state: IRootState) => state.user)
+    const [requiredPriority, setRequiredPriority] = useState(true)
+
     const [loading, setLoading] = useState(false)
     const [disabledForm, setDisabledForm] = useState(false)
     const [formId, setFormId] = useState("")
@@ -243,6 +245,7 @@ export const FormSupplierContainer: React.FC = () => {
                         cancelText: "Начать заново",
                         onOk() {
                             setFormValues(normizeFormValues(formData))
+                            setRequiredPriority(false)
                             // setFormValues(formData);
                         },
                     })
@@ -574,6 +577,16 @@ export const FormSupplierContainer: React.FC = () => {
         [formSavePerformFetch, getValuesForm, diadocCounteragentsResponse]
     )
 
+    const handlePriorityChangeRequired = useCallback(
+        (waresGroups: ISupplierWaresGroup[]): void => {
+            const isPriorityRequired = waresGroups.some((g) => {
+                return g.priority === true
+            })
+            setRequiredPriority(!isPriorityRequired)
+        },
+        [setRequiredPriority]
+    )
+
     return (
         <div className="FormSupplierContainer">
             <FormSupplierComponent
@@ -599,6 +612,8 @@ export const FormSupplierContainer: React.FC = () => {
                 }
                 diadocCounteragentsFetch={diadocCounteragentsFetch}
                 isLoadingDiadocCounteragents={isLoadingDiadocCounteragents}
+                requiredPriority={requiredPriority}
+                handlePriorityChangeRequired={handlePriorityChangeRequired}
             />
             {contextHolder}
         </div>

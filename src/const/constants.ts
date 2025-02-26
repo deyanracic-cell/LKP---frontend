@@ -90,6 +90,17 @@ export const CONTRACT_VALUES = [
     },
 ]
 
+export const YES_NO_VALUES = [
+    {
+        value: 1,
+        label: "Да",
+    },
+    {
+        value: 0,
+        label: "Нет",
+    },
+]
+export const REQUIRED_FIELDS_USER = true
 export const TAB_KEYS = {
     SCHEDULE: "schedule",
     CONDITIONS: "conditions",
