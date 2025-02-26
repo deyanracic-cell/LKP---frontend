@@ -370,7 +370,9 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
         }
 
         // устанавливаем initialValue для period_changes_goods
-        if (waresGroupPriority.waresFood === "Продуктовое направление (FOOD)") {
+        if (
+            waresGroupPriority?.waresFood === "Продуктовое направление (FOOD)"
+        ) {
             const rule = commercialRulesResponse?.data.find(
                 (r) => r.name === "period_changes_goods_food"
             )
@@ -378,7 +380,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                 period_changes_goods: rule ? rule.typicalConditionMin : 0,
             })
         } else if (
-            waresGroupPriority.waresFood ===
+            waresGroupPriority?.waresFood ===
             "Непродуктовое направление (NON FOOD)"
         ) {
             const rule = commercialRulesResponse?.data.find(
@@ -423,7 +425,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                     }
                 } else if (key === "period_changes_goods") {
                     if (
-                        waresGroupPriority.waresFood ===
+                        waresGroupPriority?.waresFood ===
                         "Продуктовое направление (FOOD)"
                     ) {
                         return isRulesCommonTypicalConditions(
@@ -431,7 +433,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = (
                             value
                         )
                     } else if (
-                        waresGroupPriority.waresFood ===
+                        waresGroupPriority?.waresFood ===
                         "Непродуктовое направление (NON FOOD)"
                     ) {
                         return isRulesCommonTypicalConditions(
