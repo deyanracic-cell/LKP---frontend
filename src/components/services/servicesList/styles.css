@@ -1,7 +1,7 @@
 @import "const/styles.css";
 
 .ServicesList {
-    height: 370px;
+    height: 373px;
     overflow-y: auto;
 }
 .ServicesList__container {
@@ -9,7 +9,9 @@
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
     gap: 10px;
+    justify-items: center;
 }
+
 .ServicesList::-webkit-scrollbar {
     width: 14px;
 }
@@ -51,14 +53,9 @@
 .ServicesList::-webkit-scrollbar-button:vertical:end:decrement {
     display: none;
 }
-.ServicesList__title {
-    color: #989898;
-    font-family: var(--BASE_FONT);
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: 140%;
-    margin: 0;
-    text-align: center;
-    padding: 10px;
+
+@media (max-width: 1400px) {
+    .ServicesList {
+        height: 180px;
+    }
 }

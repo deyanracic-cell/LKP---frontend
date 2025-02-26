@@ -27,6 +27,10 @@ const MainPage = () => {
                         <div className="MainPage__grid">
                             <BannersContainer />
                             <div className="MainPage__flex">
+                                <p className="MainPage__servicesTitle">
+                                    Ознакомьтесь со статистикой за последний
+                                    месяц
+                                </p>
                                 <ServicesListContainer />
                                 <MainMessagesContainer />
                             </div>

@@ -41,9 +41,9 @@ export const ServicesList: React.FC<Props> = (props) => {
             {/* <div className="service-heading-name">
         <p>СЕРВИСЫ</p>
       </div> */}
-            <p className="ServicesList__title">
+            {/* <p className="ServicesList__title">
                 Ознакомьтесь со статистикой за последний месяц
-            </p>
+            </p> */}
             <div className="ServicesList__container">
                 {authServices.has(Services.supplierUndersupply) ? (
                     <Spin spinning={penaltyInformationResponseLoading}>
