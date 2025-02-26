@@ -2969,6 +2969,23 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                         message:
                                             "Поле обязательно для заполнения",
                                     },
+                                    {
+                                        validator: (_, value) => {
+                                            const isListEmpty =
+                                                props
+                                                    .diadocCounteragentsResponse
+                                                    ?.length === 0
+                                            // если спиок ЭДО пуст и выбран, что есть ЭДО
+                                            if (isListEmpty && value === 1) {
+                                                return Promise.reject(
+                                                    new Error(
+                                                        "Отсуствует возможность электронного документооборота. Снимите галочку, для заполнения анкеты"
+                                                    )
+                                                )
+                                            }
+                                            return Promise.resolve()
+                                        },
+                                    },
                                 ]}
                                 options={YES_NO_VALUES}
                             />
@@ -2978,9 +2995,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                     if (!edo) {
                                         return null
                                     }
-                                    const isListEmpty =
-                                        props.diadocCounteragentsResponse
-                                            ?.length === 0
                                     return (
                                         <>
                                             <ProFormSelect
@@ -3029,6 +3043,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                             _,
                                                             value
                                                         ) => {
+                                                            console.log(
+                                                                value,
+                                                                _
+                                                            )
                                                             const selected =
                                                                 props.diadocCounteragentsResponse?.find(
                                                                     (item) => {
@@ -3047,16 +3065,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                                         : "Ошибка выбора провайдера"
                                                                 )
                                                             }
-                                                            // if (
-                                                            //     props
-                                                            //         .diadocCounteragentsResponse
-                                                            //         .length ===
-                                                            //     0
-                                                            // ) {
-                                                            //     throw new Error(
-                                                            //         "Отсуствует возможность электронного документооборота. Снимите галочку, для заполнения анкеты"
-                                                            //     )
-                                                            // }
                                                             return Promise.resolve()
                                                         },
                                                     },
@@ -3068,11 +3076,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                         key: `${conteragent.boxId}-${conteragent.fnsParticipantId}`,
                                                     })
                                                 )}
-                                                help={
-                                                    isListEmpty
-                                                        ? "Отсуствует возможность электронного документооборота. Снимите галочку, для заполнения анкеты или попробуйте обновить данные"
-                                                        : undefined
-                                                }
                                             />
                                         </>
                                     )
