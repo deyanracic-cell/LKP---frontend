@@ -28,6 +28,8 @@ export interface FromSupplierComponentProps {
     diadocCounteragentsResponse: IDiadocCounteragent[]
     diadocCounteragentsFetch: (inn: string) => void
     isLoadingDiadocCounteragents: boolean
+    requiredPriority: boolean
+    handlePriorityChangeRequired: (waresGroups: ISupplierWaresGroup[]) => void
 }
 
 export interface ISupplierName {
@@ -76,4 +78,14 @@ export type ContragentContactTableData = {
     inputNameFio: string
     inputNamePhone: string
     inputNameEmail: string
+}
+export interface ISupplierWaresGroup {
+    id: null
+    waresFood: string
+    groupType: number
+    segmentType: string
+    brands: null
+    status: string
+    priority: boolean
+    segments: null
 }
