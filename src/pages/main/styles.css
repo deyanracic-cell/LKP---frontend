@@ -18,14 +18,28 @@
 .MainPage__flex {
     display: flex;
     flex-direction: column;
-    row-gap: 20px;
+    row-gap: 10px;
 }
 .MainPage_vh {
     height: var(--LAYOUT_HEIGHT);
 }
-
+.MainPage__servicesTitle {
+    color: #989898;
+    font-family: var(--BASE_FONT);
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 140%;
+    margin: 0;
+    text-align: center;
+    padding: 5px;
+}
 @media (max-width: 1400px) {
     .MainPage__grid {
         grid-template-columns: 1fr;
+        grid-gap: 15px;
+    }
+    .MainPage__flex {
+        row-gap: 15px;
     }
 }
