@@ -515,7 +515,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                     "waresGroups"
                 )
             // сбрасываем значения при изменении
-            console.log("waresGroups", waresGroups)
             props.formMapRef.current[0]?.current?.setFieldsValue({
                 waresGroups: [
                     ...waresGroups.map((row: any, i: number) =>
@@ -3051,7 +3050,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                             // if (
                                                             //     props
                                                             //         .diadocCounteragentsResponse
-                                                            //         .length === 0
+                                                            //         .length ===
+                                                            //     0
                                                             // ) {
                                                             //     throw new Error(
                                                             //         "Отсуствует возможность электронного документооборота. Снимите галочку, для заполнения анкеты"
@@ -3070,7 +3070,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                 )}
                                                 help={
                                                     isListEmpty
-                                                        ? "Отсуствует возможность электронного документооборота. Снимите галочку, для заполнения анкеты"
+                                                        ? "Отсуствует возможность электронного документооборота. Снимите галочку, для заполнения анкеты или попробуйте обновить данные"
                                                         : undefined
                                                 }
                                             />
