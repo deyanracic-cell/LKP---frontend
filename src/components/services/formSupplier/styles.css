@@ -293,3 +293,6 @@ border-color: var(--COLOR-ACTIVE_ITEMS)
     line-height: 100%;
     padding: 3px 0;
 }
+.FormSupplierComponent__step .ant-pro-form-list-action-icon:hover {
+    color: var(--COLOR_HOVER_FIRST);
+}
