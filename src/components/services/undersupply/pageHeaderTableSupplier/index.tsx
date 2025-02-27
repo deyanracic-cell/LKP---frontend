@@ -114,7 +114,7 @@ export const PageHeaderTableSupplierForm: React.FC<
                                 }
                                 text={
                                     authServices.get(Services.penaltyregistry)
-                                        .title
+                                        ?.title
                                 }
                             />
                             <BaseButton
@@ -129,7 +129,7 @@ export const PageHeaderTableSupplierForm: React.FC<
                                 text={
                                     authServices.get(
                                         Services.outsourcingSheetCompletedReport
-                                    ).title
+                                    )?.title
                                 }
                             />
                         </div>

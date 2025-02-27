@@ -10,12 +10,18 @@ import { Spin } from "antd/lib"
 import { scheduleDeliveryApi } from "api/scheduleDelivery/api"
 import { invoiceApi } from "api/invoice/api"
 import { outsourcingApi } from "api/outsourcing/api"
+import { useLocation } from "react-router-dom"
+import { shallowEqual } from "react-redux"
+import { menuSelector } from "selectors"
+import { useSelector } from "react-redux"
 
 interface Props {
     user: IUser
 }
 
 export const ServicesList: React.FC<Props> = (props) => {
+    const location = useLocation()
+    const menuState = useSelector(menuSelector(location.pathname), shallowEqual)
     let authServices = authorizedServices(props.user.roles)
     const {
         data: penaltyInformationResponse,
@@ -37,7 +43,9 @@ export const ServicesList: React.FC<Props> = (props) => {
         )
     //   console.log('authServices', authServices)
     return (
-        <section className="ServicesList">
+        <section
+            className={`ServicesList ${menuState.menuFold ? "ServicesList_menuFold" : ""}`}
+        >
             {/* <div className="service-heading-name">
         <p>СЕРВИСЫ</p>
       </div> */}
