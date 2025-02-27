@@ -3,6 +3,7 @@
 .Document {
     /* min-height: calc(var(--CONTENT_WITHOUT_HEAD_HEIGHT)); */
     /* overflow: scroll; */
+    padding-bottom: 20px;
 }
 .document-page-header {
     padding: 0;
