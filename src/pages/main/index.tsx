@@ -7,15 +7,18 @@ import { ReportsListContainer } from "containers/services/reportsList"
 import "./styles.css"
 import { MainGreetingContainer } from "containers/main/mainGreetings"
 import { MainMessagesContainer } from "containers/main/mainMessages"
-import { useSelector } from "react-redux"
+import { shallowEqual, useSelector } from "react-redux"
 import { IRootState } from "redux/reducers/state"
 import { CommodityCirculationContainer } from "containers/services/commodityCirculation"
+import { useLocation } from "react-router-dom"
+import { menuSelector } from "selectors"
 
 const MainPage = () => {
     const userCurrentSupplier = useSelector(
         (state: IRootState) => state.user.currentSupplier?.value
     )
-
+    const location = useLocation()
+    const menuState = useSelector(menuSelector(location.pathname), shallowEqual)
     return (
         <main
             className={`MainPage ${userCurrentSupplier ? "" : "MainPage_vh"}`}
@@ -24,7 +27,9 @@ const MainPage = () => {
                 {userCurrentSupplier ? (
                     <>
                         <MainGreetingContainer />
-                        <div className="MainPage__grid">
+                        <div
+                            className={`MainPage__grid ${menuState.menuFold ? "MainPage__grid_menuFold" : ""}`}
+                        >
                             <BannersContainer />
                             <div className="MainPage__flex">
                                 <p className="MainPage__servicesTitle">

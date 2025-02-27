@@ -34,12 +34,23 @@
     text-align: center;
     padding: 5px;
 }
-@media (max-width: 1400px) {
+@media (max-width: 1380px) {
     .MainPage__grid {
         grid-template-columns: 1fr;
         grid-gap: 15px;
     }
     .MainPage__flex {
         row-gap: 15px;
+    }
+}
+@media (max-width: 1380px) {
+    .MainPage__grid.MainPage__grid_menuFold {
+        grid-template-columns: 565px 495px;
+    }
+}
+@media (max-width: 1199px) {
+    .MainPage__grid.MainPage__grid_menuFold {
+        grid-template-columns: 1fr;
+        grid-gap: 15px;
     }
 }
