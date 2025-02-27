@@ -55,6 +55,10 @@
     background-position: center;
     height: 36px;
 }
+.HeaderApp__logoIcon_zero {
+    background-image: url("assets/images/raz-dva_logo.png");
+    width: 42px;
+}
 .HeaderApp__logoIcon_one {
     background-image: url("assets/images/blizkiy_logo.png");
     width: 45px;
