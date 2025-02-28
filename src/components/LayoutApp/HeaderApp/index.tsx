@@ -29,7 +29,7 @@ export const HeaderApp: React.FC<ISupplierInfo> = memo(
                         <div className="HeaderApp__logoIcon HeaderApp__logoIcon_one" />
                         <div className="HeaderApp__logoIcon HeaderApp__logoIcon_two" />
                         <div className="HeaderApp__logoIcon HeaderApp__logoIcon_three" />
-                        {/* <div className="HeaderApp__logoIcon HeaderApp__logoIcon_four" /> */}
+                        <div className="HeaderApp__logoIcon HeaderApp__logoIcon_four" />
                         <div className="HeaderApp__logoIcon HeaderApp__logoIcon_five" />
                     </div>
                 </div>
