@@ -229,8 +229,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                 ? props.formMapRef.current[1].current?.getFieldValue(
                       "signingStandardForm"
                   )
-                : undefined // hus временно закоммитил
-            // const signingStandardForm = undefined; // hus временно
+                : undefined
+            // const signingStandardForm = undefined;
             return {
                 ...{
                     rules: [
@@ -290,9 +290,9 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                 ? props.formMapRef.current[1].current?.getFieldValue(
                       "signingStandardForm"
                   )
-                : undefined // hus временно закоммитил
+                : undefined
 
-            // const signingStandardForm = undefined // hus временно
+            // const signingStandardForm = undefined
 
             return options
                 ? options.map((o) => ({
@@ -2875,9 +2875,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                 label={
                                     <p className="FormSupplierComponent__subtitle">
                                         Формат торговой сети для поставок
-                                        (Суперсторы «Самбери, супермаркеты
-                                        «Самбери /Spar», дискаунтеры «Близкий»,
-                                        минимаркеты «Раз-Два».)
+                                        (суперсторы Самбери, супермаркеты
+                                        "Самбери", "Еврофреш", дискаунтеры
+                                        "Ценохит", "Близкий", минимаркеты
+                                        "Раз-Два".)
                                     </p>
                                 }
                                 name="format"
@@ -3715,6 +3716,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                             fieldProps={{
                                                 format: "HH:mm",
                                             }}
+                                            tooltip="Время для приемки заказов по часовому поясу Покупателя"
                                         />
                                     </ProFormGroup>
                                 </ProFormList>
