@@ -495,9 +495,9 @@ export interface IOutsourcingSheetCompletedReportRow {
 
 export interface IOutsourcingSheetWorkRaitingReportRow {
     employeeName: string
-    employeeID: string
+    employeeId: string
     typeWorkName: string
-    typeWorkID: string
+    typeWorkId: string
     days: OutsourcingSheetWorkRaitingReportDay[]
 }
 

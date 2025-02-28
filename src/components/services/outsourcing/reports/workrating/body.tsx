@@ -1,13 +1,14 @@
-/* eslint-disable */
 import { IOutsourcingWorkRatingCompletedReportProps } from "types"
-import { WorkRatingCompletedTemplate } from "./template"
 import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
 import { Flex } from "antd/lib"
+import { WorkRatingCompletedTemplatePrint } from "./template"
+import { WorkRatingCompletedTemplateAntd } from "./temlateAnd"
 
 export const OutsourcingWorkRatingReportBody: React.FC<
     IOutsourcingWorkRatingCompletedReportProps
 > = (props: IOutsourcingWorkRatingCompletedReportProps) => {
     return (
+        // eslint-disable-next-line react/jsx-no-useless-fragment
         <>
             {props.reportResult && props.reportResult.rows.length !== 0 ? (
                 <>
@@ -18,7 +19,7 @@ export const OutsourcingWorkRatingReportBody: React.FC<
                         <ButtonDashed
                             onClick={() => {
                                 props.printTemplate(
-                                    <WorkRatingCompletedTemplate
+                                    <WorkRatingCompletedTemplatePrint
                                         {...props.reportResult}
                                         supplier={props.supplier}
                                     />
@@ -29,7 +30,7 @@ export const OutsourcingWorkRatingReportBody: React.FC<
                             // icon={<PrintIcon />}
                         />
                     </Flex>
-                    <WorkRatingCompletedTemplate
+                    <WorkRatingCompletedTemplateAntd
                         {...props.reportResult}
                         supplier={props.supplier}
                     />

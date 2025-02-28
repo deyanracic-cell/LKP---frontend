@@ -34,7 +34,6 @@ const OutsourcingReportWorkRatingContainer: React.FC = () => {
             dateTo: new Date(),
             rows: [],
         })
-    console.log("reportResult", reportResult)
     const { data: workTypesResponse, isFetching: loadingWorkTypes } =
         outsourcingApi.endpoints.getWorkTypes.useQuery()
     const [sheetCompletedReportWorkRaitingFetch, { isLoading: loading }] =

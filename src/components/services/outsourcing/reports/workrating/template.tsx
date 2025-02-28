@@ -1,12 +1,10 @@
-/* eslint-disable */
-
 import {
     IOutsourcingSheetWorkRaitingReportRow,
     IOutsourcingWorkRaitingData,
     OutsourcingSheetWorkRaitingReportDay,
 } from "api/outsourcing/types"
 import dayjs from "dayjs"
-import { useEffect, useMemo, useState } from "react"
+import { useMemo } from "react"
 import "./styles.css"
 
 const generateColumns = ({
@@ -28,29 +26,30 @@ const generateColumns = ({
         currentDate = currentDate.add(1, "day")
     ) {
         const currentFormatted = currentDate.format("DD.MM.YY")
-        let hasShopName = false //флаг, есть ли данные для этой даты
+        let hasShopName = false // флаг, есть ли данные для этой даты
 
         rows.forEach((row) => {
-            row.days.forEach((day: any) => {
+            row.days.forEach((day: OutsourcingSheetWorkRaitingReportDay) => {
                 const dayDate = dayjs(day.date).format("DD.MM.YY")
                 if (
                     dayDate === currentFormatted &&
-                    !uniqueColumns.some(
-                        (col) =>
+                    !uniqueColumns.some((col) => {
+                        return (
                             col.date === dayDate &&
                             col.shopName === day.shopName
-                    )
+                        )
+                    })
                 ) {
                     uniqueColumns.push({
                         date: dayDate,
                         shopName: day.shopName,
                     })
-                    hasShopName = true //нашли данные для shopName
+                    hasShopName = true // нашли данные для shopName
                 }
             })
         })
 
-        //добавляем колонку для средней оценки, если есть данные для этой даты
+        // добавляем колонку для средней оценки, если есть данные для этой даты
         if (hasShopName) {
             uniqueColumns.push({
                 date: currentFormatted,
@@ -60,32 +59,32 @@ const generateColumns = ({
         }
     }
 
-    return uniqueColumns.map((col) => (
-        <th
-            key={`${col.date}-${col.shopName}`}
-            style={{
-                width: "100px",
-                backgroundColor: col.isAverage ? "#DCDCDC" : "transparent",
-            }}
-        >
-            <div>{col.date}</div>
-            <div>{col.shopName}</div>
-        </th>
-    ))
+    return uniqueColumns.map((col) => {
+        return (
+            <th
+                key={`${col.date}-${col.shopName}`}
+                style={{
+                    width: "100px",
+                    backgroundColor: col.isAverage ? "#DCDCDC" : "transparent",
+                }}
+            >
+                <div>{col.date}</div>
+                <div>{col.shopName}</div>
+            </th>
+        )
+    })
 }
 
-export const WorkRatingCompletedTemplate: React.FC<
+export const WorkRatingCompletedTemplatePrint: React.FC<
     IOutsourcingWorkRaitingData
 > = (props) => {
-    const columns = useMemo(
-        () =>
-            generateColumns({
-                dateFrom: props.dateFrom,
-                dateTo: props.dateTo,
-                rows: props.rows,
-            }),
-        [props.dateFrom, props.dateTo, props.rows]
-    )
+    const columns = useMemo(() => {
+        return generateColumns({
+            dateFrom: props.dateFrom,
+            dateTo: props.dateTo,
+            rows: props.rows,
+        })
+    }, [props.dateFrom, props.dateTo, props.rows])
     return (
         <div className="print-tamplate WorkRatingCompletedTemplate">
             <h3 className="WorkRatingCompletedTemplate__title">
@@ -116,7 +115,7 @@ export const WorkRatingCompletedTemplate: React.FC<
             <table className="pagebreak WorkRatingCompletedTemplate__table">
                 <thead>
                     <tr>
-                        <th>№</th>
+                        <th>№ -----</th>
                         <th>Сотрудник</th>
                         <th>Вид работы</th>
                         {columns}
@@ -137,35 +136,39 @@ export const WorkRatingCompletedTemplate: React.FC<
                                 allRatings.length > 0
                                     ? (
                                           allRatings.reduce(
-                                              (a: number, b: number) => a + b,
+                                              (a: number, b: number) => {
+                                                  return a + b
+                                              },
                                               0
                                           ) / allRatings.length
                                       ).toFixed(1)
                                     : ""
                             return (
-                                <tr key={r.employeeID}>
+                                <tr key={r.employeeId}>
                                     <td style={{ textAlign: "center" }}>
                                         {index + 1}
                                     </td>
                                     <td>{r.employeeName}</td>
                                     <td>{r.typeWorkName}</td>
-
-                                    {columns.map((col: any) => {
+                                    {columns.map((col) => {
                                         const isAverage =
                                             col.props.children[1].props
                                                 .children === "cр. оценка"
                                         const currentDate =
                                             col.props.children[0].props.children
                                         if (isAverage) {
-                                            //считаем среднюю оценку
+                                            // считаем среднюю оценку
                                             const ratings = r.days
-                                                .filter(
-                                                    (day: any) =>
+                                                .filter((day) => {
+                                                    return (
                                                         dayjs(day.date).format(
                                                             "DD.MM.YY"
                                                         ) === currentDate
-                                                )
-                                                .map((day: any) => day.rating)
+                                                    )
+                                                })
+                                                .map((day) => {
+                                                    return day.rating
+                                                })
 
                                             const average =
                                                 ratings.length > 0
@@ -174,7 +177,9 @@ export const WorkRatingCompletedTemplate: React.FC<
                                                               (
                                                                   a: number,
                                                                   b: number
-                                                              ) => a + b,
+                                                              ) => {
+                                                                  return a + b
+                                                              },
                                                               0
                                                           ) / ratings.length
                                                       ).toFixed(1)
@@ -192,10 +197,11 @@ export const WorkRatingCompletedTemplate: React.FC<
                                                     {average}
                                                 </td>
                                             )
-                                        } else {
-                                            //значение по магазину
-                                            const matchingDay = r.days.find(
-                                                (day: any) =>
+                                        }
+                                        // значение по магазину
+                                        const matchingDay = r.days.find(
+                                            (day) => {
+                                                return (
                                                     dayjs(day.date).format(
                                                         "DD.MM.YY"
                                                     ) ===
@@ -204,18 +210,19 @@ export const WorkRatingCompletedTemplate: React.FC<
                                                     day.shopName ===
                                                         col.props.children[1]
                                                             .props.children
-                                            )
-                                            return (
-                                                <td
-                                                    key={`${col.props.children[0]}-${col.props.children[1]}-${r.employeeID}`}
-                                                    className="td_center td_minwidth"
-                                                >
-                                                    {matchingDay
-                                                        ? matchingDay.rating
-                                                        : ""}
-                                                </td>
-                                            )
-                                        }
+                                                )
+                                            }
+                                        )
+                                        return (
+                                            <td
+                                                key={`${col.props.children[0]}-${col.props.children[1]}-${r.employeeId}`}
+                                                className="td_center td_minwidth"
+                                            >
+                                                {matchingDay
+                                                    ? matchingDay.rating
+                                                    : ""}
+                                            </td>
+                                        )
                                     })}
                                     <td
                                         className="td_center td_minwidth"
@@ -241,13 +248,13 @@ export const WorkRatingCompletedTemplate: React.FC<
                         width: "165px",
                         borderBottom: "1px solid black",
                     }}
-                ></span>
+                />
                 <span
                     style={{
                         width: "165px",
                         borderBottom: "1px solid black",
                     }}
-                ></span>
+                />
             </span>
         </div>
     )
