@@ -1,7 +1,6 @@
 import { IOutsourcingWorkRatingCompletedReportProps } from "types"
 import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
 import { Flex } from "antd/lib"
-import { WorkRatingCompletedTemplatePrint } from "./template"
 import { WorkRatingCompletedTemplateAntd } from "./temlateAnd"
 
 export const OutsourcingWorkRatingReportBody: React.FC<
@@ -19,15 +18,15 @@ export const OutsourcingWorkRatingReportBody: React.FC<
                         <ButtonDashed
                             onClick={() => {
                                 props.printTemplate(
-                                    <WorkRatingCompletedTemplatePrint
+                                    <WorkRatingCompletedTemplateAntd
                                         {...props.reportResult}
                                         supplier={props.supplier}
+                                        isPrint
                                     />
                                 )
                             }}
                             width={200}
                             text="Печатать"
-                            // icon={<PrintIcon />}
                         />
                     </Flex>
                     <WorkRatingCompletedTemplateAntd

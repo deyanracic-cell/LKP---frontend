@@ -3,6 +3,7 @@ import { Table } from "antd"
 import dayjs from "dayjs"
 import { IOutsourcingWorkRaitingData } from "api/outsourcing/types"
 import { generateColumnsAndDynamicColumns, generateData } from "./utils/utils"
+import "./styles.css"
 
 export const WorkRatingCompletedTemplateAntd: React.FC<IOutsourcingWorkRaitingData> =
     memo((props) => {
@@ -42,17 +43,25 @@ export const WorkRatingCompletedTemplateAntd: React.FC<IOutsourcingWorkRaitingDa
                     bordered
                     pagination={false}
                     scroll={{ x: "max-content" }}
+                    rowClassName="WorkRatingCompletedTemplate__tableRow"
                 />
 
                 <div
                     className="print-title wrapper space-around"
                     style={{ marginTop: 24 }}
                 >
-                    <span>утверждаю Исполнитель:</span>
-                    <span>утверждаю Заказчик:</span>
+                    <span className="WorkRatingCompletedTemplate__footerSignature">
+                        утверждаю Исполнитель:
+                    </span>
+                    <span className="WorkRatingCompletedTemplate__footerSignature">
+                        утверждаю Заказчик:
+                    </span>
                 </div>
 
-                <div className="wrapper space-around" style={{ marginTop: 16 }}>
+                <div
+                    className="wrapper space-around"
+                    style={{ marginTop: 16, paddingBottom: 20 }}
+                >
                     <span
                         style={{ width: 165, borderBottom: "1px solid black" }}
                     />

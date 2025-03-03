@@ -520,6 +520,7 @@ export interface IOutsourcingWorkRaitingData {
     dateTo: Date
     rows: IOutsourcingSheetWorkRaitingReportRow[]
     supplier?: string
+    isPrint?: boolean
 }
 
 export interface IOutsourcingSheetCompletedResponse extends ICommonResponse {

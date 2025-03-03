@@ -17,22 +17,36 @@ export const generateColumnsAndDynamicColumns = ({
     dateFrom,
     dateTo,
     rows,
+    isPrint,
 }: IOutsourcingWorkRaitingData) => {
     const start = dayjs(dateFrom)
     const end = dayjs(dateTo)
     const columns: ColumnsType<TableRowType> = [
-        { title: "№", dataIndex: "index", width: 50, fixed: "left" },
         {
-            title: "Сотрудник",
-            dataIndex: "employeeName",
-            width: 150,
-            fixed: "left",
+            title: "№",
+            dataIndex: "index",
+            width: 30,
+            fixed: !isPrint && "left",
         },
         {
-            title: "Вид работы",
+            title: (
+                <p className="WorkRatingCompletedTemplate__tableHeaderTitle">
+                    Сотрудник
+                </p>
+            ),
+            dataIndex: "employeeName",
+            width: 150,
+            fixed: !isPrint && "left",
+        },
+        {
+            title: (
+                <p className="WorkRatingCompletedTemplate__tableHeaderTitle">
+                    Вид работы
+                </p>
+            ),
             dataIndex: "typeWorkName",
             width: 150,
-            fixed: "left",
+            fixed: !isPrint && "left",
         },
     ]
 
@@ -75,8 +89,12 @@ export const generateColumnsAndDynamicColumns = ({
         columns.push({
             title: (
                 <div>
-                    <div>{col.date}</div>
-                    <div>{col.shopName}</div>
+                    <p className="WorkRatingCompletedTemplate__tableHeaderTitle">
+                        {col.date}
+                    </p>
+                    <p className="WorkRatingCompletedTemplate__tableHeaderTitle">
+                        {col.shopName}
+                    </p>
                 </div>
             ),
             dataIndex: `${col.date}-${col.shopName}`,
@@ -88,7 +106,9 @@ export const generateColumnsAndDynamicColumns = ({
             onCell: () => {
                 return {
                     style: col.isAverage
-                        ? { backgroundColor: "#DCDCDC" }
+                        ? {
+                              backgroundColor: "rgb(231 231 231)",
+                          }
                         : undefined,
                 }
             },
@@ -96,13 +116,21 @@ export const generateColumnsAndDynamicColumns = ({
     })
 
     columns.push({
-        title: "Итого ср. оценка",
+        title: (
+            <p className="WorkRatingCompletedTemplate__tableHeaderTitle">
+                Итого ср. оценка
+            </p>
+        ),
         dataIndex: "totalAverage",
-        width: 100,
+        width: 65,
         align: "center",
-        fixed: "right",
+        fixed: !isPrint && "right",
         onCell: () => {
-            return { style: { backgroundColor: "#D3D3D3" } }
+            return {
+                style: {
+                    backgroundColor: "rgb(218 218 218)",
+                },
+            }
         },
     })
 
