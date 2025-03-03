@@ -1,5 +1,4 @@
 /* eslint-disable */
-
 import { Form } from "antd"
 import { outsourcingApi } from "api/outsourcing/api"
 import {
@@ -16,32 +15,34 @@ import { IRootState } from "redux/reducers/state"
 import { DateFormat } from "types"
 
 const OutsourcingReportWorkRatingContainer: React.FC = () => {
-    const user = useSelector((state: IRootState) => state.user)
-    const { data: workTypesResponse, isFetching: loadingWorkTypes } =
-        outsourcingApi.endpoints.getWorkTypes.useQuery()
-
-    const [sheetCompletedReportWorkRaitingFetch, { isLoading: loading }] =
-        outsourcingApi.endpoints.getSheetWorkRaitingReport.useMutation()
-    const currentSupplier = useSelector(
-        (state: IRootState) => state.user.currentSupplier
-    )
-    const stateCommon = useSelector((state: IRootState) => state.common)
-    const { data: dataEmployees, isFetching: loadingEmployees } =
-        outsourcingApi.endpoints.getOtsourcingEmployees.useQuery({
-            supplierCode: currentSupplier.id,
-            stores: "",
-        })
-
-    const stateOutsourcingPeriod = useSelector(
-        (state: IRootState) => state.outsourcing.period
-    )
+    const [form] = Form.useForm()
+    const user = useSelector((state: IRootState) => {
+        return state.user
+    })
+    const currentSupplier = useSelector((state: IRootState) => {
+        return state.user.currentSupplier
+    })
+    const stateCommon = useSelector((state: IRootState) => {
+        return state.common
+    })
+    const stateOutsourcingPeriod = useSelector((state: IRootState) => {
+        return state.outsourcing.period
+    })
     const [reportResult, setReportResult] =
         useState<IOutsourcingWorkRaitingData>({
             dateFrom: new Date(),
             dateTo: new Date(),
             rows: [],
         })
-    const [form] = Form.useForm()
+    const { data: workTypesResponse, isFetching: loadingWorkTypes } =
+        outsourcingApi.endpoints.getWorkTypes.useQuery()
+    const [sheetCompletedReportWorkRaitingFetch, { isLoading: loading }] =
+        outsourcingApi.endpoints.getSheetWorkRaitingReport.useMutation()
+    const { data: dataEmployees, isFetching: loadingEmployees } =
+        outsourcingApi.endpoints.getOtsourcingEmployees.useQuery({
+            supplierCode: currentSupplier.id,
+            stores: "",
+        })
 
     useEffect(() => {
         form.setFieldsValue({
@@ -54,7 +55,7 @@ const OutsourcingReportWorkRatingContainer: React.FC = () => {
 
     const generateReport = useCallback(async () => {
         form.validateFields().then(async (formValues) => {
-            //моковые данные, как будет готов запрос изменить
+            // моковые данные, как будет готов запрос изменить
             // const mockData = {
             //     data: {
             //         dateFrom: dayjs('2024-11-26T04:53:46.669Z').toDate(),

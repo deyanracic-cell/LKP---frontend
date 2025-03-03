@@ -495,9 +495,9 @@ export interface IOutsourcingSheetCompletedReportRow {
 
 export interface IOutsourcingSheetWorkRaitingReportRow {
     employeeName: string
-    employeeID: string
+    employeeId: string
     typeWorkName: string
-    typeWorkID: string
+    typeWorkId: string
     days: OutsourcingSheetWorkRaitingReportDay[]
 }
 
@@ -520,6 +520,7 @@ export interface IOutsourcingWorkRaitingData {
     dateTo: Date
     rows: IOutsourcingSheetWorkRaitingReportRow[]
     supplier?: string
+    isPrint?: boolean
 }
 
 export interface IOutsourcingSheetCompletedResponse extends ICommonResponse {
