@@ -3,7 +3,7 @@
 import type { UploadRequestOption } from "rc-upload/lib/interface"
 import { UploadFile } from "antd/lib"
 import {
-    ICommercialRulesResponse,
+    CustomValidateErrorEntity,
     IDiadocCounteragent,
     IFilePostData,
 } from "api/formSupplier/types"
@@ -30,6 +30,11 @@ export interface FromSupplierComponentProps {
     isLoadingDiadocCounteragents: boolean
     requiredPriority: boolean
     handlePriorityChangeRequired: (waresGroups: ISupplierWaresGroup[]) => void
+    handleStepValidationError: (
+        step: number,
+        errorInfo: CustomValidateErrorEntity,
+        actionType: "save" | "next"
+    ) => void
 }
 
 export interface ISupplierName {

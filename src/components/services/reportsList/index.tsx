@@ -21,7 +21,6 @@ interface ReportsListFormProps {
 
 export const ReportsListForm: React.FC<ReportsListFormProps> = (props) => {
     let authServices = authorizedServices(props.user.roles)
-
     return (
         <section className="ReportsListForm">
             <div className="ReportsListForm__header">

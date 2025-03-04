@@ -8,6 +8,9 @@ import { ProFormInstance } from "@ant-design/pro-components"
 import { openNotification } from "modules/common"
 import { formSupplierApi } from "api/formSupplier/api"
 import { DateFormat, ISupplierWaresGroup } from "types"
+// eslint-disable-next-line import/no-extraneous-dependencies
+import { ExclamationCircleOutlined } from "@ant-design/icons"
+
 import { UploadFile } from "antd/lib"
 import {
     IContactOfProviderTable,
@@ -19,10 +22,10 @@ import {
     ISaveFormPostSecondStep,
     ISaveFormPostThirdStep,
     SaveFormPost,
+    CustomValidateErrorEntity,
 } from "api/formSupplier/types"
 import dayjs from "dayjs"
 import { Modal, Space } from "antd"
-import { ExclamationCircleOutlined } from "@ant-design/icons"
 import { UploadFileStatus } from "antd/lib/upload/interface"
 import { useNavigate } from "react-router-dom"
 import { lsToken } from "modules/local_storage/token"
@@ -33,7 +36,9 @@ export const FormSupplierContainer: React.FC = () => {
     const dispatch = useDispatch()
     const navigate = useNavigate()
     const [modal, contextHolder] = Modal.useModal()
-    const userState = useSelector((state: IRootState) => state.user)
+    const userState = useSelector((state: IRootState) => {
+        return state.user
+    })
     const [requiredPriority, setRequiredPriority] = useState(true)
 
     const [loading, setLoading] = useState(false)
@@ -491,6 +496,37 @@ export const FormSupplierContainer: React.FC = () => {
         [formSaveStepPerformFetch, getValuesForm]
     )
 
+    const handleStepValidationError = (
+        step: number,
+        errorInfo: CustomValidateErrorEntity,
+        actionType: "save" | "next"
+    ) => {
+        const errorField = errorInfo.errorFields?.[0]
+        if (errorField) {
+            formMapRef.current[step].current?.scrollToField(errorField.name, {
+                behavior: "smooth",
+                block: "center",
+            })
+        }
+        switch (actionType) {
+            case "save":
+                openNotification(
+                    "error",
+                    "Анкета",
+                    "Невозможно сохранить анкету, устраните ошибки"
+                )
+                break
+            case "next":
+                openNotification(
+                    "error",
+                    "Анкета",
+                    "Невозможно перейти к следующему шагу, устраните ошибки"
+                )
+                break
+            default:
+                break
+        }
+    }
     const validateAndsubmitFirstStepRegistration = useCallback(
         async (step: number) => {
             try {
@@ -501,18 +537,10 @@ export const FormSupplierContainer: React.FC = () => {
                         await submitStepRegistration(step)
                     })
                     .catch((error) => {
-                        formMapRef.current[0].current?.scrollToField(
-                            error.errorFields[0].name[0]
-                        )
-                        openNotification(
-                            "error",
-                            "Ошибка",
-                            "Невозможно сохранить анкету, устраните ошибки"
-                        )
+                        handleStepValidationError(step, error, "save")
                     })
             } catch (error) {
                 console.error("Ошибка валидации", error)
-            } finally {
             }
         },
         [submitStepRegistration]
@@ -629,6 +657,7 @@ export const FormSupplierContainer: React.FC = () => {
                 isLoadingDiadocCounteragents={isLoadingDiadocCounteragents}
                 requiredPriority={requiredPriority}
                 handlePriorityChangeRequired={handlePriorityChangeRequired}
+                handleStepValidationError={handleStepValidationError}
             />
             {contextHolder}
         </div>

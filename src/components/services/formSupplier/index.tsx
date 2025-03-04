@@ -26,14 +26,14 @@ import {
     FromSupplierComponentProps,
     ISupplierWaresGroup,
 } from "types"
-import React, { Key, memo, useCallback, useMemo, useState } from "react"
+import React, { Key, memo, useCallback, useMemo } from "react"
 import { formSupplierApi } from "api/formSupplier/api"
 import { getWaresGroupUniqueData } from "api/common/util"
 import { Button } from "antd/lib"
 import { ValidateStatus } from "antd/lib/form/FormItem"
 import {
+    CustomValidateErrorEntity,
     ISaveFormPostSecondStep,
-    ISchemeTable,
     IValueLabelTypical,
 } from "api/formSupplier/types"
 import { debounce } from "lodash"
@@ -44,6 +44,7 @@ import { registrationApi } from "api/registrartion/api"
 import { TitlePage } from "components/ui/titlePage/titlePage"
 import { BaseButton } from "components/ui/BaseButton/BaseButton"
 import { REQUIRED_FIELDS_USER, YES_NO_VALUES } from "const/constants"
+import {} from "containers/services/formSupplier"
 
 const { Link } = Typography
 
@@ -684,7 +685,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                 )
                                 return false
                             }
-                            return await props.submitForm(values)
+                            return props.submitForm(values)
                         }}
                         submitter={{
                             render: (_, dom) => {
@@ -694,19 +695,52 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                         disabled={
                                             props.disabledForm || blockingFiled
                                         }
-                                        onClick={() =>
+                                        onClick={() => {
                                             props.validateAndsubmitFirstStepRegistration(
                                                 _.step
                                             )
-                                        }
+                                        }}
                                     >
                                         Сохранить
                                     </Button>
                                 )
                                 return (
                                     <>
-                                        {React.Children.map(dom, (child, i) =>
-                                            React.cloneElement(child, {
+                                        {React.Children.map(dom, (child) => {
+                                            const isNextButton =
+                                                child.key === "next"
+
+                                            if (isNextButton) {
+                                                return React.cloneElement(
+                                                    child,
+                                                    {
+                                                        className:
+                                                            "FormSupplierComponent__btn BaseButton",
+                                                        children: renameButton(
+                                                            child.key,
+                                                            child.props.children
+                                                        ),
+                                                        disabled:
+                                                            props.disabledForm ||
+                                                            blockingFiled,
+                                                        onClick: async () => {
+                                                            try {
+                                                                await props.formMapRef.current[
+                                                                    _.step
+                                                                ].current?.validateFields()
+                                                                child.props.onClick?.() // переход к следующему шагу
+                                                            } catch (errorInfo) {
+                                                                props.handleStepValidationError(
+                                                                    _.step,
+                                                                    errorInfo as CustomValidateErrorEntity,
+                                                                    "next"
+                                                                )
+                                                            }
+                                                        },
+                                                    }
+                                                )
+                                            }
+                                            return React.cloneElement(child, {
                                                 className:
                                                     "FormSupplierComponent__btn BaseButton",
                                                 children: renameButton(
@@ -719,7 +753,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                           blockingFiled
                                                         : false,
                                             })
-                                        )}
+                                        })}
                                         {buttons}
                                     </>
                                 )
@@ -746,6 +780,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                     await props.submitStepRegistration(0, false)
                                 return success
                             }}
+
                             // size="small"
                         >
                             <ProFormItem
