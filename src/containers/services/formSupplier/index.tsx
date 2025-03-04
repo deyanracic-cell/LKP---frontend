@@ -31,6 +31,7 @@ import { useNavigate } from "react-router-dom"
 import { lsToken } from "modules/local_storage/token"
 import { authActions } from "redux/actions"
 import { registrationApi } from "api/registrartion/api"
+import { handleStepValidationMessage } from "utils/handleStepValidationMessage"
 
 export const FormSupplierContainer: React.FC = () => {
     const dispatch = useDispatch()
@@ -496,37 +497,6 @@ export const FormSupplierContainer: React.FC = () => {
         [formSaveStepPerformFetch, getValuesForm]
     )
 
-    const handleStepValidationError = (
-        step: number,
-        errorInfo: CustomValidateErrorEntity,
-        actionType: "save" | "next"
-    ) => {
-        const errorField = errorInfo.errorFields?.[0]
-        if (errorField) {
-            formMapRef.current[step].current?.scrollToField(errorField.name, {
-                behavior: "smooth",
-                block: "center",
-            })
-        }
-        switch (actionType) {
-            case "save":
-                openNotification(
-                    "error",
-                    "Анкета",
-                    "Невозможно сохранить анкету, устраните ошибки"
-                )
-                break
-            case "next":
-                openNotification(
-                    "error",
-                    "Анкета",
-                    "Невозможно перейти к следующему шагу, устраните ошибки"
-                )
-                break
-            default:
-                break
-        }
-    }
     const validateAndsubmitFirstStepRegistration = useCallback(
         async (step: number) => {
             try {
@@ -537,7 +507,12 @@ export const FormSupplierContainer: React.FC = () => {
                         await submitStepRegistration(step)
                     })
                     .catch((error) => {
-                        handleStepValidationError(step, error, "save")
+                        handleStepValidationMessage(
+                            step,
+                            error,
+                            "save",
+                            formMapRef
+                        )
                     })
             } catch (error) {
                 console.error("Ошибка валидации", error)
@@ -657,7 +632,7 @@ export const FormSupplierContainer: React.FC = () => {
                 isLoadingDiadocCounteragents={isLoadingDiadocCounteragents}
                 requiredPriority={requiredPriority}
                 handlePriorityChangeRequired={handlePriorityChangeRequired}
-                handleStepValidationError={handleStepValidationError}
+                // handleStepValidationError={handleStepValidationError}
             />
             {contextHolder}
         </div>

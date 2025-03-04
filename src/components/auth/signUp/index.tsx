@@ -17,6 +17,8 @@ import { TitleModal } from "components/ui/titleModal/titleModal"
 import { IContactErrorInfo } from "containers/auth/signUp"
 import { DebouncedFunc } from "lodash"
 import { renameButton } from "utils/renameButtom"
+import { handleStepValidationMessage } from "utils/handleStepValidationMessage"
+import { CustomValidateErrorEntity } from "api/formSupplier/types"
 
 interface SignUpFormProps {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -101,6 +103,26 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                         child.props.children
                                     ),
                                     disabled: props.contactErrorInfo.visible,
+                                    onClick: async () => {
+                                        try {
+                                            await props.formMapRef.current[
+                                                _.step
+                                            ].current?.validateFields()
+                                            child.props.onClick?.() // переход к следующему шагу
+                                        } catch (errorInfo) {
+                                            const actionType =
+                                                (child.key as string) ===
+                                                "submit"
+                                                    ? "submit"
+                                                    : "next"
+                                            handleStepValidationMessage(
+                                                _.step,
+                                                errorInfo as CustomValidateErrorEntity,
+                                                actionType,
+                                                props.formMapRef
+                                            )
+                                        }
+                                    },
                                 })
                             })
                         },
