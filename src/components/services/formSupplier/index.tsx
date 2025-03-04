@@ -45,6 +45,7 @@ import { TitlePage } from "components/ui/titlePage/titlePage"
 import { BaseButton } from "components/ui/BaseButton/BaseButton"
 import { REQUIRED_FIELDS_USER, YES_NO_VALUES } from "const/constants"
 import {} from "containers/services/formSupplier"
+import { renameButton } from "utils/renameButtom"
 
 const { Link } = Typography
 
@@ -185,19 +186,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
             // ];
             // console.log('stadardForm', stadardForm?.link ? stadardForm?.link : '')
             return stadardForm?.link ? stadardForm?.link : ""
-        }
-
-        const renameButton = (key: Key | null, name: string) => {
-            switch (key) {
-                case "next":
-                    return "Далее"
-                case "pre":
-                    return "Назад"
-                case "submit":
-                    return "Зарегистрировать"
-                default:
-                    return name
-            }
         }
 
         const YesNoValuesTypical = (typicalConditionYes: boolean) => [
