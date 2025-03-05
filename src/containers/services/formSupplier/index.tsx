@@ -31,7 +31,7 @@ import { useNavigate } from "react-router-dom"
 import { lsToken } from "modules/local_storage/token"
 import { authActions } from "redux/actions"
 import { registrationApi } from "api/registrartion/api"
-import { handleStepValidationMessage } from "utils/handleStepValidationMessage"
+import { validationStepMessage } from "utils/validations/validationStepMessage"
 
 export const FormSupplierContainer: React.FC = () => {
     const dispatch = useDispatch()
@@ -507,12 +507,7 @@ export const FormSupplierContainer: React.FC = () => {
                         await submitStepRegistration(step)
                     })
                     .catch((error) => {
-                        handleStepValidationMessage(
-                            step,
-                            error,
-                            "save",
-                            formMapRef
-                        )
+                        validationStepMessage(step, error, "save", formMapRef)
                     })
             } catch (error) {
                 console.error("Ошибка валидации", error)

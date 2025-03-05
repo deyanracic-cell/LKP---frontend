@@ -17,7 +17,7 @@ import { TitleModal } from "components/ui/titleModal/titleModal"
 import { IContactErrorInfo } from "containers/auth/signUp"
 import { DebouncedFunc } from "lodash"
 import { renameButton } from "utils/renameButtom"
-import { handleStepValidationMessage } from "utils/handleStepValidationMessage"
+import { validationStepMessage } from "utils/validations/validationStepMessage"
 import { CustomValidateErrorEntity } from "api/formSupplier/types"
 import { RuleObject } from "antd/es/form"
 import { validateInn } from "utils/validations/validateInn"
@@ -117,7 +117,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                                 "submit"
                                                     ? "submit"
                                                     : "next"
-                                            handleStepValidationMessage(
+                                            validationStepMessage(
                                                 _.step,
                                                 errorInfo as CustomValidateErrorEntity,
                                                 actionType,

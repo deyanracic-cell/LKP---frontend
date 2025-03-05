@@ -48,7 +48,7 @@ import { BaseButton } from "components/ui/BaseButton/BaseButton"
 import { REQUIRED_FIELDS_USER, YES_NO_VALUES } from "const/constants"
 import {} from "containers/services/formSupplier"
 import { renameButton } from "utils/renameButtom"
-import { handleStepValidationMessage } from "utils/handleStepValidationMessage"
+import { validationStepMessage } from "utils/validations/validationStepMessage"
 import { validateInn } from "utils/validations/validateInn"
 
 const { Link } = Typography
@@ -727,7 +727,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                                 ].current?.validateFields()
                                                                 child.props.onClick?.() // переход к следующему шагу
                                                             } catch (errorInfo) {
-                                                                handleStepValidationMessage(
+                                                                validationStepMessage(
                                                                     _.step,
                                                                     errorInfo as CustomValidateErrorEntity,
                                                                     "next",
