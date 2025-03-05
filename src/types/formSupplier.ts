@@ -3,7 +3,7 @@
 import type { UploadRequestOption } from "rc-upload/lib/interface"
 import { UploadFile } from "antd/lib"
 import {
-    ICommercialRulesResponse,
+    CustomValidateErrorEntity,
     IDiadocCounteragent,
     IFilePostData,
 } from "api/formSupplier/types"

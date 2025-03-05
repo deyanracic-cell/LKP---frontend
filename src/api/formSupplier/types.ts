@@ -7,6 +7,18 @@ export interface IFormSupplierActiveRequest {
     userLogin: string | null
     // currentSupplier: string;
 }
+
+type FormErrorField = {
+    name: (string | number)[]
+    error: string[]
+    warnings?: string[]
+}
+
+export type CustomValidateErrorEntity = {
+    values: Record<string, any>
+    errorFields: FormErrorField[]
+    outOfData: boolean
+}
 export interface ICorportalFormStatusData {
     statusCode: string
     status: string

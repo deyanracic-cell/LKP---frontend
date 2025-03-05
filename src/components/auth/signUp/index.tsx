@@ -11,11 +11,14 @@ import {
 import { registrationApi } from "api/registrartion/api"
 import Reaptcha from "reaptcha"
 import environment from "config"
-import React, { Key, useEffect, useState } from "react"
+import React, { useEffect, useState } from "react"
 import { CONTRACT_VALUES } from "const/constants"
 import { TitleModal } from "components/ui/titleModal/titleModal"
 import { IContactErrorInfo } from "containers/auth/signUp"
 import { DebouncedFunc } from "lodash"
+import { renameButton } from "utils/renameButtom"
+import { handleStepValidationMessage } from "utils/handleStepValidationMessage"
+import { CustomValidateErrorEntity } from "api/formSupplier/types"
 
 interface SignUpFormProps {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -54,19 +57,6 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
 
     const handleTypeChange = (value: string) => {
         setSelectedType(value)
-    }
-
-    const renameButton = (key: Key | null, name: string) => {
-        switch (key) {
-            case "next":
-                return "Далее"
-            case "pre":
-                return "Назад"
-            case "submit":
-                return "Зарегистрировать"
-            default:
-                return name
-        }
     }
 
     useEffect(() => {
@@ -113,6 +103,26 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                         child.props.children
                                     ),
                                     disabled: props.contactErrorInfo.visible,
+                                    onClick: async () => {
+                                        try {
+                                            await props.formMapRef.current[
+                                                _.step
+                                            ].current?.validateFields()
+                                            child.props.onClick?.() // переход к следующему шагу
+                                        } catch (errorInfo) {
+                                            const actionType =
+                                                (child.key as string) ===
+                                                "submit"
+                                                    ? "submit"
+                                                    : "next"
+                                            handleStepValidationMessage(
+                                                _.step,
+                                                errorInfo as CustomValidateErrorEntity,
+                                                actionType,
+                                                props.formMapRef
+                                            )
+                                        }
+                                    },
                                 })
                             })
                         },
@@ -122,6 +132,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                         name="step1"
                         title="Данные о компании"
                         className="SignUpForm__stepForm"
+                        scrollToFirstError
                     >
                         <ProFormSelect
                             label={
@@ -242,6 +253,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                     </StepsForm.StepForm>
 
                     <StepsForm.StepForm
+                        scrollToFirstError
                         name="step2"
                         title="Данные о пользователе"
                         className="SignUpForm__stepForm"
@@ -517,6 +529,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                         </ProForm.Group>
                     </StepsForm.StepForm>
                     <StepsForm.StepForm
+                        scrollToFirstError
                         name="step3"
                         title="Дополнительно"
                         className="SignUpForm__stepForm"
