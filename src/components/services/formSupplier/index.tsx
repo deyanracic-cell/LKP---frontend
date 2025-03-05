@@ -3,6 +3,7 @@
 import { AutoComplete, Modal, Spin, Typography } from "antd"
 import "./styles.css"
 import { FileExcelOutlined } from "@ant-design/icons"
+import { RuleObject } from "antd/es/form"
 import type { UploadRequestOption } from "rc-upload/lib/interface"
 import {
     PageHeader,
@@ -48,6 +49,7 @@ import { REQUIRED_FIELDS_USER, YES_NO_VALUES } from "const/constants"
 import {} from "containers/services/formSupplier"
 import { renameButton } from "utils/renameButtom"
 import { handleStepValidationMessage } from "utils/handleStepValidationMessage"
+import { validateInn } from "utils/validations/validateInn"
 
 const { Link } = Typography
 
@@ -914,35 +916,18 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                         message:
                                             "ИНН обязателен для заполнения",
                                     },
-                                    () => ({
-                                        validator(_, value) {
+                                    {
+                                        validator(
+                                            _: RuleObject,
+                                            value: string
+                                        ) {
                                             if (!value) return Promise.resolve()
-
-                                            if (!/^\d+$/.test(value)) {
-                                                return Promise.reject(
-                                                    new Error(
-                                                        "ИНН может состоять только из цифр"
-                                                    )
-                                                )
-                                            }
-                                            if (
-                                                value.length < 10 ||
-                                                value.length > 12 ||
-                                                value.length === 11
-                                            ) {
-                                                return Promise.reject(
-                                                    new Error(
-                                                        "ИНН должен содержать либо 10 цифр (юр. лицо), либо 12 цифр (физ. лицо)"
-                                                    )
-                                                )
-                                            }
-
-                                            props.diadocCounteragentsFetch(
-                                                value
+                                            return validateInn(
+                                                value,
+                                                props.diadocCounteragentsFetch
                                             )
-                                            return Promise.resolve()
                                         },
-                                    }),
+                                    },
                                 ]}
                             />
                             <ProFormDependency name={["type"]}>
