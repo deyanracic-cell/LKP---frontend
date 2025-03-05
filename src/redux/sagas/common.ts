@@ -297,6 +297,7 @@ function* GetInstructions(action: CommonActionsType) {
         ),
         priceChange: findPath(listInstruction, Services.priceChange),
         outsourcing: findPath(listInstruction, Services.outsourcing),
+        priceList: findPath(listInstruction, "priceList"), // получаем ссылку на прайс лист и далее запишем в state
     }
     yield put(
         commonActions.loadInstructions(obginstructionStore as IInstruction)
