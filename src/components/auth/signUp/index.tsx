@@ -17,8 +17,10 @@ import { TitleModal } from "components/ui/titleModal/titleModal"
 import { IContactErrorInfo } from "containers/auth/signUp"
 import { DebouncedFunc } from "lodash"
 import { renameButton } from "utils/renameButtom"
-import { handleStepValidationMessage } from "utils/handleStepValidationMessage"
+import { validationStepMessage } from "utils/validations/validationStepMessage"
 import { CustomValidateErrorEntity } from "api/formSupplier/types"
+import { RuleObject } from "antd/es/form"
+import { validateInn } from "utils/validations/validateInn"
 
 interface SignUpFormProps {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -115,7 +117,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                                 "submit"
                                                     ? "submit"
                                                     : "next"
-                                            handleStepValidationMessage(
+                                            validationStepMessage(
                                                 _.step,
                                                 errorInfo as CustomValidateErrorEntity,
                                                 actionType,
@@ -192,32 +194,15 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                     message: "Заполните обязательное поле",
                                 },
                                 {
-                                    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                                    validator: (_: any, value: string) => {
+                                    validator: (
+                                        _: RuleObject,
+                                        value: string
+                                    ) => {
                                         props.debouncedSearchInfoByInn.cancel() // отменяем отложенный вызов дебаунс
-
-                                        if (!value) return Promise.resolve()
-                                        // eslint-disable-next-line no-param-reassign
-                                        if (/[^0-9]/.test(value)) {
-                                            return Promise.reject(
-                                                new Error(
-                                                    "ИНН может состоять только из цифр"
-                                                )
-                                            )
-                                        }
-                                        if (
-                                            value.length < 10 ||
-                                            value.length > 12 ||
-                                            value.length === 11
-                                        ) {
-                                            return Promise.reject(
-                                                new Error(
-                                                    "ИНН должен содержать либо 10 цифр (юр. лицо), либо 12 цифр (физ. лицо)"
-                                                )
-                                            )
-                                        }
-                                        props.debouncedSearchInfoByInn(value)
-                                        return Promise.resolve()
+                                        return validateInn(
+                                            value,
+                                            props.debouncedSearchInfoByInn
+                                        )
                                     },
                                 },
                             ]}

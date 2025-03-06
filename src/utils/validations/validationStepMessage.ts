@@ -2,7 +2,7 @@ import { ProFormInstance } from "@ant-design/pro-components"
 import { CustomValidateErrorEntity } from "api/formSupplier/types"
 import { openNotification } from "modules/common"
 
-export const handleStepValidationMessage = (
+export const validationStepMessage = (
     step: number,
     errorInfo: CustomValidateErrorEntity,
     actionType: "save" | "next" | "submit",
