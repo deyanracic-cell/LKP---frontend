@@ -83,6 +83,7 @@ export interface IInstruction {
     undersupplyReport: string | null
     priceChange: string | null
     outsourcing: string | null
+    priceList: string | null
 }
 
 export interface IValueLabel {

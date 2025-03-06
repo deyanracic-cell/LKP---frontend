@@ -2,6 +2,7 @@
 
 import { AutoComplete, Modal, Spin, Typography } from "antd"
 import "./styles.css"
+import { FileExcelOutlined } from "@ant-design/icons"
 import type { UploadRequestOption } from "rc-upload/lib/interface"
 import {
     PageHeader,
@@ -138,6 +139,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
         const questionnaireCanEdit = useSelector((state: IRootState) => {
             return state.user.questionnaireCanEdit
         })
+
+        const priceListTemplateLink = useSelector((state: IRootState) => {
+            return state.common.instruction.priceList
+        })
+        console.log(priceListTemplateLink)
         // если ранее отправлял анкету, блочим поля (null || true разрешено) (false блочим)
         const blockingFiled = useMemo(() => {
             if (questionnaireCanEdit === null || questionnaireCanEdit) {
@@ -4534,6 +4540,39 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                             disabled={props.disabledForm}
                             scrollToFirstError
                         >
+                            <ProFormItem
+                                label={
+                                    <p className="FormSupplierComponent__subtitle">
+                                        Шаблон прайс-листа
+                                    </p>
+                                }
+                            >
+                                {priceListTemplateLink ? (
+                                    <Button
+                                        type="link"
+                                        href={priceListTemplateLink}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        download
+                                        icon={<FileExcelOutlined />}
+                                        color="default"
+                                        variant="outlined"
+                                    >
+                                        cкачать
+                                    </Button>
+                                ) : (
+                                    <Button
+                                        type="link"
+                                        rel="noreferrer"
+                                        icon={<FileExcelOutlined />}
+                                        color="default"
+                                        variant="outlined"
+                                    >
+                                        отсутствует файл
+                                    </Button>
+                                )}
+                            </ProFormItem>
+
                             <ProCard
                                 title="Добавить файлы"
                                 bordered
