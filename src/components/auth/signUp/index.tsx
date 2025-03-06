@@ -106,23 +106,28 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                     ),
                                     disabled: props.contactErrorInfo.visible,
                                     onClick: async () => {
-                                        try {
-                                            await props.formMapRef.current[
-                                                _.step
-                                            ].current?.validateFields()
+                                        // если шаг назад, то не валидируем поля
+                                        if (child.key === "pre") {
                                             child.props.onClick?.() // переход к следующему шагу
-                                        } catch (errorInfo) {
-                                            const actionType =
-                                                (child.key as string) ===
-                                                "submit"
-                                                    ? "submit"
-                                                    : "next"
-                                            validationStepMessage(
-                                                _.step,
-                                                errorInfo as CustomValidateErrorEntity,
-                                                actionType,
-                                                props.formMapRef
-                                            )
+                                        } else {
+                                            try {
+                                                await props.formMapRef.current[
+                                                    _.step
+                                                ].current?.validateFields()
+                                                child.props.onClick?.() // переход к следующему шагу
+                                            } catch (errorInfo) {
+                                                const actionType =
+                                                    (child.key as string) ===
+                                                    "submit"
+                                                        ? "submit"
+                                                        : "next"
+                                                validationStepMessage(
+                                                    _.step,
+                                                    errorInfo as CustomValidateErrorEntity,
+                                                    actionType,
+                                                    props.formMapRef
+                                                )
+                                            }
                                         }
                                     },
                                 })
