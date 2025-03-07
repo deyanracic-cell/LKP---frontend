@@ -145,7 +145,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
         const priceListTemplateLink = useSelector((state: IRootState) => {
             return state.common.instruction.priceList
         })
-        console.log(priceListTemplateLink)
         // если ранее отправлял анкету, блочим поля (null || true разрешено) (false блочим)
         const blockingFiled = useMemo(() => {
             if (questionnaireCanEdit === null || questionnaireCanEdit) {
