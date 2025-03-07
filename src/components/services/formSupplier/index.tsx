@@ -1,6 +1,6 @@
 /* eslint-disable */
 
-import { AutoComplete, Modal, Spin, Typography } from "antd"
+import { AutoComplete, message, Modal, Spin, Typography } from "antd"
 import "./styles.css"
 import { FileExcelOutlined } from "@ant-design/icons"
 import { RuleObject } from "antd/es/form"
@@ -1186,31 +1186,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                 disabled={blockingFiled}
                                 label={
                                     <p className="FormSupplierComponent__subtitle">
-                                        Сайт компании
+                                        Сайт и социальные сети компании
                                     </p>
                                 }
                                 name="site"
-                                rules={[
-                                    {
-                                        required: REQUIRED_FIELDS_USER,
-                                        message:
-                                            "Поле обязательно для заполнения",
-                                    },
-                                    () => ({
-                                        validator(_, value) {
-                                            const urlRegex =
-                                                /^(https?:\/\/)?([a-z0-9.-]+)\.([a-z]{2,})(:[0-9]{2,5})?(\/.*)?$/i
-                                            if (!urlRegex.test(value)) {
-                                                return Promise.reject(
-                                                    new Error(
-                                                        "Введите корректный адрес сайта. Пример: https://example.com"
-                                                    )
-                                                )
-                                            }
-                                            return Promise.resolve()
-                                        },
-                                    }),
-                                ]}
+                                tooltip="Официальный сайт, социальные сети, каналы в мессенджерах компании"
                             />
 
                             <ProCard
