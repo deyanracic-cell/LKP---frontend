@@ -157,7 +157,16 @@ export const SignUpContainer = () => {
     const debouncedSearchInfoByInn = useMemo(() => {
         return debounce(async (inn: string) => {
             try {
-                await infoByInnPerformFetch(inn)
+                const res = await infoByInnPerformFetch(inn)
+
+                // если с инн уже была регистрация, то просто выводим уведомление, не блокируя шаг формы
+                if (res.data?.data.isSupplier) {
+                    openNotification(
+                        "info",
+                        "ИНН",
+                        "Контрагент с таким ИНН уже зарегистрирован в системе"
+                    )
+                }
             } catch (error) {
                 openNotification("error", "Ошибка", "" + error)
             }
