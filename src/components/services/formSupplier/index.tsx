@@ -1,6 +1,6 @@
 /* eslint-disable */
 
-import { AutoComplete, message, Modal, Spin, Typography } from "antd"
+import { AutoComplete, Modal, Spin, Typography } from "antd"
 import "./styles.css"
 import { FileExcelOutlined } from "@ant-design/icons"
 import { RuleObject } from "antd/es/form"
@@ -28,7 +28,7 @@ import {
     FromSupplierComponentProps,
     ISupplierWaresGroup,
 } from "types"
-import React, { Key, memo, useCallback, useMemo } from "react"
+import React, { memo, useCallback, useMemo } from "react"
 import { formSupplierApi } from "api/formSupplier/api"
 import { getWaresGroupUniqueData } from "api/common/util"
 import { Button } from "antd/lib"
@@ -50,6 +50,12 @@ import {} from "containers/services/formSupplier"
 import { renameButton } from "utils/renameButtom"
 import { validationStepMessage } from "utils/validations/validationStepMessage"
 import { validateInn } from "utils/validations/validateInn"
+import {
+    validateAddress,
+    validateOnlyRussianLetter,
+    validatePhoneNumber,
+    validationRules,
+} from "utils/validationRules"
 
 const { Link } = Typography
 
@@ -231,10 +237,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
             return {
                 ...{
                     rules: [
-                        {
-                            required: REQUIRED_FIELDS_USER,
-                        },
-
+                        validationRules.required,
+                        // {
+                        //     required: REQUIRED_FIELDS_USER,
+                        // },
                         {
                             validator: (_: any, value: string) => {
                                 if (
@@ -788,13 +794,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                     </p>
                                 }
                                 style={{ width: "100%" }}
-                                rules={[
-                                    {
-                                        required: REQUIRED_FIELDS_USER,
-                                        message:
-                                            "Поле обязательно для заполнения",
-                                    },
-                                ]}
+                                rules={[validationRules.required]}
                             >
                                 <AutoComplete
                                     disabled={blockingFiled}
@@ -849,13 +849,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                 }
                                 placeholder="Название, организационно-правовая форма"
                                 name="shortName"
-                                rules={[
-                                    {
-                                        required: REQUIRED_FIELDS_USER,
-                                        message:
-                                            "Поле обязательно для заполнения",
-                                    },
-                                ]}
+                                rules={[validationRules.required]}
                             />
                             <ProFormSelect
                                 disabled={blockingFiled}
@@ -865,13 +859,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                     </p>
                                 }
                                 name="type"
-                                rules={[
-                                    {
-                                        required: REQUIRED_FIELDS_USER,
-                                        message:
-                                            "Поле обязательно для заполнения",
-                                    },
-                                ]}
+                                rules={[validationRules.required]}
                                 options={
                                     OrganizationTypesResponse?.data
                                         ? OrganizationTypesResponse.data
@@ -910,11 +898,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                 colProps={{ md: 18, xl: 12 }}
                                 name="inn"
                                 rules={[
-                                    {
-                                        required: REQUIRED_FIELDS_USER,
-                                        message:
-                                            "ИНН обязателен для заполнения",
-                                    },
+                                    validationRules.required,
                                     {
                                         validator(
                                             _: RuleObject,
@@ -996,21 +980,18 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                 colProps={{ md: 18, xl: 12 }}
                                 name="ogrn"
                                 rules={[
-                                    {
-                                        required: REQUIRED_FIELDS_USER,
-                                        message:
-                                            "ОГРН обязателен для заполнения",
-                                    },
+                                    validationRules.required,
                                     () => ({
                                         validator(_, value) {
-                                            if (!/^\d+$/.test(value)) {
+                                            if (!value) {
+                                                return Promise.resolve()
+                                            } else if (!/^\d+$/.test(value)) {
                                                 return Promise.reject(
                                                     new Error(
                                                         "ОГРН может состоять только из цифр"
                                                     )
                                                 )
-                                            }
-                                            if (
+                                            } else if (
                                                 !value ||
                                                 value.length === 13 ||
                                                 value.length === 15
@@ -1035,23 +1016,19 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                 }
                                 colProps={{ md: 18, xl: 12 }}
                                 name="okpo"
-                                //   rules={[{ required: REQUIRED_FIELDS_USER, max: 10 }]}
                                 rules={[
-                                    {
-                                        required: REQUIRED_FIELDS_USER,
-                                        message:
-                                            "ОКПО обязателен для заполнения",
-                                    },
+                                    validationRules.required,
                                     () => ({
                                         validator(_, value) {
-                                            if (!/^\d+$/.test(value)) {
+                                            if (!value) {
+                                                return Promise.resolve()
+                                            } else if (!/^\d+$/.test(value)) {
                                                 return Promise.reject(
                                                     new Error(
                                                         "ОКПО может состоять только из цифр"
                                                     )
                                                 )
-                                            }
-                                            if (
+                                            } else if (
                                                 !value ||
                                                 value.length === 8 ||
                                                 value.length === 10
@@ -1075,13 +1052,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                     </p>
                                 }
                                 name="nds"
-                                rules={[
-                                    {
-                                        required: REQUIRED_FIELDS_USER,
-                                        message:
-                                            "Поле обязательно для заполнения",
-                                    },
-                                ]}
+                                rules={[validationRules.required]}
                                 colProps={{ md: 12, xl: 6 }}
                                 options={YES_NO_VALUES}
                             />
@@ -1096,13 +1067,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                         }
                                         name="taxWay"
                                         colProps={{ md: 12, xl: 8 }}
-                                        rules={[
-                                            {
-                                                required: REQUIRED_FIELDS_USER,
-                                                message:
-                                                    "Поле обязательно для заполнения",
-                                            },
-                                        ]}
+                                        rules={[validationRules.required]}
                                         options={taxSystemsResponse?.data.filter(
                                             (t) =>
                                                 t.payerVAT === Boolean(nds) ||
@@ -1122,13 +1087,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                         Дата создания компании (холдинга)
                                     </p>
                                 }
-                                rules={[
-                                    {
-                                        required: REQUIRED_FIELDS_USER,
-                                        message:
-                                            "Поле обязательно для заполнения",
-                                    },
-                                ]}
+                                rules={[validationRules.required]}
                             />
                             <ProFormText
                                 disabled={blockingFiled}
@@ -1140,11 +1099,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                 name="jurAddr"
                                 placeholder="Индекс, город, улица, дом, корпус или строение, номер офиса или квартиры"
                                 rules={[
-                                    {
-                                        required: REQUIRED_FIELDS_USER,
-                                        message:
-                                            "Поле обязательно для заполнения",
-                                    },
+                                    validationRules.required,
+                                    { validator: validateAddress },
                                 ]}
                             />
                             <ProFormText
@@ -1157,11 +1113,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                 name="officeAddr"
                                 placeholder="Индекс, город, улица, дом, корпус или строение, номер офиса или квартиры"
                                 rules={[
-                                    {
-                                        required: REQUIRED_FIELDS_USER,
-                                        message:
-                                            "Поле обязательно для заполнения",
-                                    },
+                                    validationRules.required,
+                                    { validator: validateAddress },
                                 ]}
                             />
                             <ProFormText
@@ -1174,11 +1127,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                 name="postAddr"
                                 placeholder="Индекс, город, улица, дом, корпус или строение, номер офиса или квартиры"
                                 rules={[
-                                    {
-                                        required: REQUIRED_FIELDS_USER,
-                                        message:
-                                            "Поле обязательно для заполнения",
-                                    },
+                                    validationRules.required,
+                                    { validator: validateAddress },
                                 ]}
                             />
                             <ProFormText
@@ -1211,21 +1161,20 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                         name="mainCurrentAccount"
                                         colProps={{ md: 12, xl: 6 }}
                                         rules={[
-                                            {
-                                                required: REQUIRED_FIELDS_USER,
-                                                message:
-                                                    "Поле обязательно для заполнения",
-                                            },
+                                            validationRules.required,
                                             () => ({
                                                 validator(_, value) {
-                                                    if (!/^\d+$/.test(value)) {
+                                                    if (!value) {
+                                                        return Promise.resolve()
+                                                    } else if (
+                                                        !/^\d+$/.test(value)
+                                                    ) {
                                                         return Promise.reject(
                                                             new Error(
                                                                 "Расчетный счет может состоять только из цифр"
                                                             )
                                                         )
-                                                    }
-                                                    if (
+                                                    } else if (
                                                         value.length < 20 ||
                                                         value.length > 20
                                                     ) {
@@ -1249,13 +1198,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                         }
                                         name={"bank"}
                                         colProps={{ md: 12, xl: 6 }}
-                                        rules={[
-                                            {
-                                                required: REQUIRED_FIELDS_USER,
-                                                message:
-                                                    "Поле обязательно для заполнения",
-                                            },
-                                        ]}
+                                        rules={[validationRules.required]}
                                     />
                                     <ProFormText
                                         disabled={blockingFiled}
@@ -1267,21 +1210,20 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                         name="correspondentAccount"
                                         colProps={{ md: 12, xl: 6 }}
                                         rules={[
-                                            {
-                                                required: REQUIRED_FIELDS_USER,
-                                                message:
-                                                    "Поле обязательно для заполнения",
-                                            },
+                                            validationRules.required,
                                             () => ({
                                                 validator(_, value) {
-                                                    if (!/^\d+$/.test(value)) {
+                                                    if (!value) {
+                                                        return Promise.resolve()
+                                                    } else if (
+                                                        !/^\d+$/.test(value)
+                                                    ) {
                                                         return Promise.reject(
                                                             new Error(
                                                                 "Корреспондентский счет может состоять только из цифр"
                                                             )
                                                         )
-                                                    }
-                                                    if (
+                                                    } else if (
                                                         value.length < 20 ||
                                                         value.length > 20
                                                     ) {
@@ -1306,21 +1248,20 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                         name="bik"
                                         colProps={{ md: 12, xl: 6 }}
                                         rules={[
-                                            {
-                                                required: REQUIRED_FIELDS_USER,
-                                                message:
-                                                    "Поле обязательно для заполнения",
-                                            },
+                                            validationRules.required,
                                             () => ({
                                                 validator(_, value) {
-                                                    if (!/^\d+$/.test(value)) {
+                                                    if (!value) {
+                                                        return Promise.resolve()
+                                                    } else if (
+                                                        !/^\d+$/.test(value)
+                                                    ) {
                                                         return Promise.reject(
                                                             new Error(
                                                                 "БИК может состоять только из цифр"
                                                             )
                                                         )
-                                                    }
-                                                    if (
+                                                    } else if (
                                                         value.length < 9 ||
                                                         value.length > 9
                                                     ) {
@@ -1543,10 +1484,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                         colProps={{ md: 10, xl: 6 }}
                                         name="positionManager"
                                         rules={[
+                                            validationRules.required,
                                             {
-                                                required: REQUIRED_FIELDS_USER,
-                                                message:
-                                                    "Поле обязательно для заполнения",
+                                                validator:
+                                                    validateOnlyRussianLetter,
                                             },
                                         ]}
                                     />
@@ -1560,10 +1501,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                         colProps={{ md: 13, xl: 9 }}
                                         name="fioManager"
                                         rules={[
+                                            validationRules.required,
                                             {
-                                                required: REQUIRED_FIELDS_USER,
-                                                message:
-                                                    "Поле обязательно для заполнения",
+                                                validator:
+                                                    validateOnlyRussianLetter,
                                             },
                                         ]}
                                     />
@@ -1576,13 +1517,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                         }
                                         colProps={{ md: 13, xl: 9 }}
                                         name="documentManager"
-                                        rules={[
-                                            {
-                                                required: REQUIRED_FIELDS_USER,
-                                                message:
-                                                    "Поле обязательно для заполнения",
-                                            },
-                                        ]}
+                                        rules={[validationRules.required]}
                                     />
                                 </ProFormGroup>
                                 <ProFormText
@@ -1594,10 +1529,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                     }
                                     name="fioChiefAccountant"
                                     rules={[
+                                        validationRules.required,
                                         {
-                                            required: REQUIRED_FIELDS_USER,
-                                            message:
-                                                "Поле обязательно для заполнения",
+                                            validator:
+                                                validateOnlyRussianLetter,
                                         },
                                     ]}
                                 />
@@ -1621,6 +1556,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                             "dateBeginDover",
                                         ]}
                                         rules={[
+                                            {
+                                                validator:
+                                                    validateOnlyRussianLetter,
+                                            },
                                             ({ getFieldValue }) => ({
                                                 validator(_, value) {
                                                     const fioViceManager =
@@ -1678,6 +1617,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                             "dateBeginDover",
                                         ]}
                                         rules={[
+                                            {
+                                                validator:
+                                                    validateOnlyRussianLetter,
+                                            },
                                             ({ getFieldValue }) => ({
                                                 validator(_, value) {
                                                     const positionViceManager =
@@ -1882,23 +1825,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                                     : ""
                                                             }`}</span>
                                                         </p>
-                                                        {/* <Typography.Text
-                                                      style={{
-                                                          verticalAlign:
-                                                              'center',
-                                                      }}
-                                                  >
-                                                      {employee?.value}
-                                                      <span
-                                                          style={{
-                                                              color: 'red',
-                                                          }}
-                                                      >{`${
-                                                          isGroupRequired
-                                                              ? '*'
-                                                              : ''
-                                                      }`}</span>
-                                                  </Typography.Text> */}
                                                     </ProFormText>
                                                     <ProFormText
                                                         disabled={blockingFiled}
@@ -1935,6 +1861,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                                 message:
                                                                     "Поле обязательно для заполнения",
                                                             },
+                                                            {
+                                                                validator:
+                                                                    validateOnlyRussianLetter,
+                                                            },
                                                             ({
                                                                 getFieldValue,
                                                             }) => ({
@@ -1942,52 +1872,57 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                                     _,
                                                                     value
                                                                 ) {
-                                                                    const fio =
-                                                                        getFieldValue(
-                                                                            [
-                                                                                "employees",
-                                                                                index,
-                                                                                "fio",
-                                                                            ]
-                                                                        )
-                                                                    const phone =
-                                                                        getFieldValue(
-                                                                            [
-                                                                                "employees",
-                                                                                index,
-                                                                                "phone",
-                                                                            ]
-                                                                        )
-                                                                    const email =
-                                                                        getFieldValue(
-                                                                            [
-                                                                                "employees",
-                                                                                index,
-                                                                                "email",
-                                                                            ]
-                                                                        )
                                                                     if (
-                                                                        !value &&
-                                                                        !fio &&
-                                                                        !phone &&
-                                                                        !email
+                                                                        !isGroupRequired
                                                                     ) {
-                                                                        return Promise.resolve()
-                                                                    }
-                                                                    if (
-                                                                        (!value &&
-                                                                            fio) ||
-                                                                        (!value &&
-                                                                            phone) ||
-                                                                        (!value &&
-                                                                            email)
-                                                                    ) {
-                                                                        return Promise.reject(
-                                                                            new Error(
-                                                                                "Обязателен при заполнении других полей"
+                                                                        const fio =
+                                                                            getFieldValue(
+                                                                                [
+                                                                                    "employees",
+                                                                                    index,
+                                                                                    "fio",
+                                                                                ]
                                                                             )
-                                                                        )
+                                                                        const phone =
+                                                                            getFieldValue(
+                                                                                [
+                                                                                    "employees",
+                                                                                    index,
+                                                                                    "phone",
+                                                                                ]
+                                                                            )
+                                                                        const email =
+                                                                            getFieldValue(
+                                                                                [
+                                                                                    "employees",
+                                                                                    index,
+                                                                                    "email",
+                                                                                ]
+                                                                            )
+                                                                        if (
+                                                                            !value &&
+                                                                            !fio &&
+                                                                            !phone &&
+                                                                            !email
+                                                                        ) {
+                                                                            return Promise.resolve()
+                                                                        }
+                                                                        if (
+                                                                            (!value &&
+                                                                                fio) ||
+                                                                            (!value &&
+                                                                                phone) ||
+                                                                            (!value &&
+                                                                                email)
+                                                                        ) {
+                                                                            return Promise.reject(
+                                                                                new Error(
+                                                                                    "Обязателен при заполнении других полей"
+                                                                                )
+                                                                            )
+                                                                        }
                                                                     }
+
                                                                     return Promise.resolve()
                                                                 },
                                                             }),
@@ -2028,6 +1963,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                                 message:
                                                                     "Поле обязательно для заполнения",
                                                             },
+                                                            {
+                                                                validator:
+                                                                    validateOnlyRussianLetter,
+                                                            },
                                                             ({
                                                                 getFieldValue,
                                                             }) => ({
@@ -2035,52 +1974,57 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                                     _,
                                                                     value
                                                                 ) {
-                                                                    const job =
-                                                                        getFieldValue(
-                                                                            [
-                                                                                "employees",
-                                                                                index,
-                                                                                "job",
-                                                                            ]
-                                                                        )
-                                                                    const phone =
-                                                                        getFieldValue(
-                                                                            [
-                                                                                "employees",
-                                                                                index,
-                                                                                "phone",
-                                                                            ]
-                                                                        )
-                                                                    const email =
-                                                                        getFieldValue(
-                                                                            [
-                                                                                "employees",
-                                                                                index,
-                                                                                "email",
-                                                                            ]
-                                                                        )
                                                                     if (
-                                                                        !value &&
-                                                                        !job &&
-                                                                        !phone &&
-                                                                        !email
+                                                                        !isGroupRequired
                                                                     ) {
-                                                                        return Promise.resolve()
-                                                                    }
-                                                                    if (
-                                                                        (!value &&
-                                                                            job) ||
-                                                                        (!value &&
-                                                                            phone) ||
-                                                                        (!value &&
-                                                                            email)
-                                                                    ) {
-                                                                        return Promise.reject(
-                                                                            new Error(
-                                                                                "Обязателен при заполнении других полей"
+                                                                        const job =
+                                                                            getFieldValue(
+                                                                                [
+                                                                                    "employees",
+                                                                                    index,
+                                                                                    "job",
+                                                                                ]
                                                                             )
-                                                                        )
+                                                                        const phone =
+                                                                            getFieldValue(
+                                                                                [
+                                                                                    "employees",
+                                                                                    index,
+                                                                                    "phone",
+                                                                                ]
+                                                                            )
+                                                                        const email =
+                                                                            getFieldValue(
+                                                                                [
+                                                                                    "employees",
+                                                                                    index,
+                                                                                    "email",
+                                                                                ]
+                                                                            )
+                                                                        if (
+                                                                            !value &&
+                                                                            !job &&
+                                                                            !phone &&
+                                                                            !email
+                                                                        ) {
+                                                                            return Promise.resolve()
+                                                                        }
+                                                                        if (
+                                                                            (!value &&
+                                                                                job) ||
+                                                                            (!value &&
+                                                                                phone) ||
+                                                                            (!value &&
+                                                                                email)
+                                                                        ) {
+                                                                            return Promise.reject(
+                                                                                new Error(
+                                                                                    "Обязателен при заполнении других полей"
+                                                                                )
+                                                                            )
+                                                                        }
                                                                     }
+
                                                                     return Promise.resolve()
                                                                 },
                                                             }),
@@ -2119,13 +2063,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                                 required:
                                                                     isGroupRequired,
                                                                 message:
-                                                                    "Введите номер телефона",
+                                                                    "Поле обязательно для заполнения",
                                                             },
                                                             {
-                                                                pattern:
-                                                                    /^\d{10}/,
-                                                                message:
-                                                                    "Номер телефон должен состоять из 10 цифр (без +7)",
+                                                                validator:
+                                                                    validatePhoneNumber,
                                                             },
                                                             ({
                                                                 getFieldValue,
@@ -2134,93 +2076,60 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                                     _,
                                                                     value
                                                                 ) {
-                                                                    const job =
-                                                                        getFieldValue(
-                                                                            [
-                                                                                "employees",
-                                                                                index,
-                                                                                "job",
-                                                                            ]
-                                                                        )
-                                                                    const fio =
-                                                                        getFieldValue(
-                                                                            [
-                                                                                "employees",
-                                                                                index,
-                                                                                "fio",
-                                                                            ]
-                                                                        )
-                                                                    const email =
-                                                                        getFieldValue(
-                                                                            [
-                                                                                "employees",
-                                                                                index,
-                                                                                "email",
-                                                                            ]
-                                                                        )
                                                                     if (
-                                                                        !value &&
-                                                                        !job &&
-                                                                        !fio &&
-                                                                        !email
+                                                                        !isGroupRequired
                                                                     ) {
-                                                                        return Promise.resolve()
-                                                                    }
-                                                                    if (
-                                                                        (!value &&
-                                                                            job) ||
-                                                                        (!value &&
-                                                                            fio) ||
-                                                                        (!value &&
-                                                                            email)
-                                                                    ) {
-                                                                        return Promise.reject(
-                                                                            new Error(
-                                                                                "Обязателен при заполнении других полей"
+                                                                        const job =
+                                                                            getFieldValue(
+                                                                                [
+                                                                                    "employees",
+                                                                                    index,
+                                                                                    "job",
+                                                                                ]
                                                                             )
-                                                                        )
-                                                                    }
-                                                                    const numericValue =
-                                                                        value.replace(
-                                                                            /\D/g,
-                                                                            ""
-                                                                        )
-                                                                    if (
-                                                                        numericValue.length >
-                                                                        10
-                                                                    ) {
-                                                                        return Promise.reject(
-                                                                            new Error(
-                                                                                "Номер телефон должен состоять из 10 цифр (без +7)"
+                                                                        const fio =
+                                                                            getFieldValue(
+                                                                                [
+                                                                                    "employees",
+                                                                                    index,
+                                                                                    "fio",
+                                                                                ]
                                                                             )
-                                                                        )
+                                                                        const email =
+                                                                            getFieldValue(
+                                                                                [
+                                                                                    "employees",
+                                                                                    index,
+                                                                                    "email",
+                                                                                ]
+                                                                            )
+                                                                        if (
+                                                                            !value &&
+                                                                            !job &&
+                                                                            !fio &&
+                                                                            !email
+                                                                        ) {
+                                                                            return Promise.resolve()
+                                                                        }
+                                                                        if (
+                                                                            (!value &&
+                                                                                job) ||
+                                                                            (!value &&
+                                                                                fio) ||
+                                                                            (!value &&
+                                                                                email)
+                                                                        ) {
+                                                                            return Promise.reject(
+                                                                                new Error(
+                                                                                    "Обязателен при заполнении других полей"
+                                                                                )
+                                                                            )
+                                                                        }
                                                                     }
+
                                                                     return Promise.resolve()
                                                                 },
                                                             }),
-                                                            //   {
-                                                            //       validator: (
-                                                            //           _,
-                                                            //           value: string
-                                                            //       ) => {
-                                                            //           const numericValue =
-                                                            //               value.replace(
-                                                            //                   /\D/g,
-                                                            //                   ''
-                                                            //               )
-                                                            //           if (
-                                                            //               numericValue.length >
-                                                            //               10
-                                                            //           ) {
-                                                            //               return Promise.reject(
-                                                            //                   new Error(
-                                                            //                       'Номер телефон должен состоять из 10 цифр (без +7)'
-                                                            //                   )
-                                                            //               )
-                                                            //           }
-                                                            //           return Promise.resolve()
-                                                            //       },
-                                                            //   },
                                                         ]}
                                                     />
                                                     <ProFormText
@@ -2270,52 +2179,57 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                                     _,
                                                                     value
                                                                 ) {
-                                                                    const job =
-                                                                        getFieldValue(
-                                                                            [
-                                                                                "employees",
-                                                                                index,
-                                                                                "job",
-                                                                            ]
-                                                                        )
-                                                                    const phone =
-                                                                        getFieldValue(
-                                                                            [
-                                                                                "employees",
-                                                                                index,
-                                                                                "phone",
-                                                                            ]
-                                                                        )
-                                                                    const fio =
-                                                                        getFieldValue(
-                                                                            [
-                                                                                "employees",
-                                                                                index,
-                                                                                "fio",
-                                                                            ]
-                                                                        )
                                                                     if (
-                                                                        !value &&
-                                                                        !job &&
-                                                                        !phone &&
-                                                                        !fio
+                                                                        !isGroupRequired
                                                                     ) {
-                                                                        return Promise.resolve()
-                                                                    }
-                                                                    if (
-                                                                        (!value &&
-                                                                            job) ||
-                                                                        (!value &&
-                                                                            phone) ||
-                                                                        (!value &&
-                                                                            fio)
-                                                                    ) {
-                                                                        return Promise.reject(
-                                                                            new Error(
-                                                                                "Обязателен при заполнении других полей"
+                                                                        const job =
+                                                                            getFieldValue(
+                                                                                [
+                                                                                    "employees",
+                                                                                    index,
+                                                                                    "job",
+                                                                                ]
                                                                             )
-                                                                        )
+                                                                        const phone =
+                                                                            getFieldValue(
+                                                                                [
+                                                                                    "employees",
+                                                                                    index,
+                                                                                    "phone",
+                                                                                ]
+                                                                            )
+                                                                        const fio =
+                                                                            getFieldValue(
+                                                                                [
+                                                                                    "employees",
+                                                                                    index,
+                                                                                    "fio",
+                                                                                ]
+                                                                            )
+                                                                        if (
+                                                                            !value &&
+                                                                            !job &&
+                                                                            !phone &&
+                                                                            !fio
+                                                                        ) {
+                                                                            return Promise.resolve()
+                                                                        }
+                                                                        if (
+                                                                            (!value &&
+                                                                                job) ||
+                                                                            (!value &&
+                                                                                phone) ||
+                                                                            (!value &&
+                                                                                fio)
+                                                                        ) {
+                                                                            return Promise.reject(
+                                                                                new Error(
+                                                                                    "Обязателен при заполнении других полей"
+                                                                                )
+                                                                            )
+                                                                        }
                                                                     }
+
                                                                     return Promise.resolve()
                                                                 },
                                                             }),
@@ -2344,13 +2258,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                         </p>
                                     }
                                     name="alcoIs"
-                                    rules={[
-                                        {
-                                            required: REQUIRED_FIELDS_USER,
-                                            message:
-                                                "Поле обязательно для заполнения",
-                                        },
-                                    ]}
+                                    rules={[validationRules.required]}
                                     colProps={{ md: 12, xl: 8 }}
                                     options={YES_NO_VALUES}
                                 />
@@ -2373,10 +2281,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                         }}
                                                         rules={[
                                                             {
-                                                                required:
-                                                                    REQUIRED_FIELDS_USER,
-                                                                message:
-                                                                    "Поле обязательно для заполнения",
+                                                                ...validationRules.required,
                                                                 max: 8,
                                                             },
                                                         ]}
@@ -2398,10 +2303,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                         }}
                                                         rules={[
                                                             {
-                                                                required:
-                                                                    REQUIRED_FIELDS_USER,
-                                                                message:
-                                                                    "Поле обязательно для заполнения",
+                                                                ...validationRules.required,
                                                                 max: 12,
                                                             },
                                                         ]}
@@ -2422,12 +2324,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                             xl: 12,
                                                         }}
                                                         rules={[
-                                                            {
-                                                                required:
-                                                                    REQUIRED_FIELDS_USER,
-                                                                message:
-                                                                    "Поле обязательно для заполнения",
-                                                            },
+                                                            validationRules.required,
                                                         ]}
                                                     />
                                                     <ProFormDateRangePicker
@@ -2446,12 +2343,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                             xl: 12,
                                                         }}
                                                         rules={[
-                                                            {
-                                                                required:
-                                                                    REQUIRED_FIELDS_USER,
-                                                                message:
-                                                                    "Поле обязательно для заполнения",
-                                                            },
+                                                            validationRules.required,
                                                         ]}
                                                     />
                                                 </ProFormGroup>
@@ -2497,7 +2389,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                             disabled={
                                                                 blockingFiled
                                                             }
-                                                            label="Адрес"
+                                                            label={
+                                                                <p className="FormSupplierComponent__subtitle">
+                                                                    Адрес
+                                                                </p>
+                                                            }
                                                             colProps={{
                                                                 md: 16,
                                                                 xl: 12,
@@ -2505,19 +2401,18 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                             placeholder="Индекс, город, улица, дом, корпус или строение, номер офиса или квартиры"
                                                             name="adr"
                                                             rules={[
-                                                                {
-                                                                    required:
-                                                                        REQUIRED_FIELDS_USER,
-                                                                    message:
-                                                                        "Поле обязательно для заполнения",
-                                                                },
+                                                                validationRules.required,
                                                             ]}
                                                         />
                                                         <ProFormText
                                                             disabled={
                                                                 blockingFiled
                                                             }
-                                                            label="КПП ОП"
+                                                            label={
+                                                                <p className="FormSupplierComponent__subtitle">
+                                                                    КПП ОП
+                                                                </p>
+                                                            }
                                                             colProps={{
                                                                 md: 10,
                                                                 xl: 6,
@@ -2526,10 +2421,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                             name="kpp"
                                                             rules={[
                                                                 {
-                                                                    required:
-                                                                        REQUIRED_FIELDS_USER,
-                                                                    message:
-                                                                        "Поле обязательно для заполнения",
+                                                                    ...validationRules.required,
                                                                     max: 9,
                                                                 },
                                                             ]}
@@ -2538,7 +2430,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                             disabled={
                                                                 blockingFiled
                                                             }
-                                                            label="Площадь"
+                                                            label={
+                                                                <p className="FormSupplierComponent__subtitle">
+                                                                    Площадь
+                                                                </p>
+                                                            }
                                                             colProps={{
                                                                 md: 10,
                                                                 xl: 6,
@@ -2546,12 +2442,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                             placeholder="Например, 10,1 кв.м."
                                                             name="square"
                                                             rules={[
-                                                                {
-                                                                    required:
-                                                                        REQUIRED_FIELDS_USER,
-                                                                    message:
-                                                                        "Поле обязательно для заполнения",
-                                                                },
+                                                                validationRules.required,
                                                             ]}
                                                         />
                                                     </ProFormGroup>
@@ -2632,12 +2523,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                 colProps={{ flex: "auto" }}
                                                 name="waresFood"
                                                 rules={[
-                                                    {
-                                                        required:
-                                                            REQUIRED_FIELDS_USER,
-                                                        message:
-                                                            "Поле обязательно для заполнения",
-                                                    },
+                                                    validationRules.required,
                                                 ]}
                                                 options={
                                                     waresGroupsResponse?.waresType
@@ -2662,12 +2548,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                         }}
                                                         name="groupType"
                                                         rules={[
-                                                            {
-                                                                required:
-                                                                    REQUIRED_FIELDS_USER,
-                                                                message:
-                                                                    "Поле обязательно для заполнения",
-                                                            },
+                                                            validationRules.required,
                                                         ]}
                                                         options={getWaresGroupUniqueData(
                                                             waresGroupsResponse?.data.filter(
@@ -2723,12 +2604,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                                 key: `${d.groupTypeId}-${index}-segmentType`,
                                                             }))}
                                                         rules={[
-                                                            {
-                                                                required:
-                                                                    REQUIRED_FIELDS_USER,
-                                                                message:
-                                                                    "Поле обязательно для заполнения",
-                                                            },
+                                                            validationRules.required,
                                                         ]}
                                                     />
                                                 )}
@@ -2781,12 +2657,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                 colProps={{ flex: "auto" }}
                                                 name="status"
                                                 rules={[
-                                                    {
-                                                        required:
-                                                            REQUIRED_FIELDS_USER,
-                                                        message:
-                                                            "Поле обязательно для заполнения",
-                                                    },
+                                                    validationRules.required,
                                                 ]}
                                                 options={
                                                     organizationStatusTMResponse?.data
@@ -2849,14 +2720,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                 </p>
                                             }
                                             name="mercuryGuid"
-                                            rules={[
-                                                {
-                                                    required:
-                                                        REQUIRED_FIELDS_USER,
-                                                    message:
-                                                        "Поле обязательно для заполнения",
-                                                },
-                                            ]}
+                                            rules={[validationRules.required]}
                                         />
                                     ) : (
                                         <></>
@@ -2877,13 +2741,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                     </p>
                                 }
                                 name="format"
-                                rules={[
-                                    {
-                                        required: REQUIRED_FIELDS_USER,
-                                        message:
-                                            "Поле обязательно для заполнения",
-                                    },
-                                ]}
+                                rules={[validationRules.required]}
                                 options={formatsResponse?.data}
                             />
 
@@ -2897,13 +2755,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                 }
                                 colProps={{ md: 18, xl: 12 }}
                                 name="stm"
-                                rules={[
-                                    {
-                                        required: REQUIRED_FIELDS_USER,
-                                        message:
-                                            "Поле обязательно для заполнения",
-                                    },
-                                ]}
+                                rules={[validationRules.required]}
                                 options={YES_NO_VALUES}
                             />
 
@@ -2917,13 +2769,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                 }
                                 colProps={{ md: 18, xl: 12 }}
                                 name="commercialOffer"
-                                rules={[
-                                    {
-                                        required: REQUIRED_FIELDS_USER,
-                                        message:
-                                            "Поле обязательно для заполнения",
-                                    },
-                                ]}
+                                rules={[validationRules.required]}
                                 options={
                                     commercialOfferTypesResponse?.data
                                         ? commercialOfferTypesResponse?.data
@@ -2940,13 +2786,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                     </p>
                                 }
                                 name="edi"
-                                rules={[
-                                    {
-                                        required: REQUIRED_FIELDS_USER,
-                                        message:
-                                            "Поле обязательно для заполнения",
-                                    },
-                                ]}
+                                rules={[validationRules.required]}
                                 options={YES_NO_VALUES}
                             />
 
@@ -2960,11 +2800,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                 }
                                 name="edo"
                                 rules={[
-                                    {
-                                        required: REQUIRED_FIELDS_USER,
-                                        message:
-                                            "Поле обязательно для заполнения",
-                                    },
+                                    validationRules.required,
                                     {
                                         validator: (_, value) => {
                                             const isListEmpty =
@@ -3028,21 +2864,12 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                 }
                                                 name="diadocCounteragents"
                                                 rules={[
-                                                    {
-                                                        required:
-                                                            REQUIRED_FIELDS_USER,
-                                                        message:
-                                                            "Поле обязательно для заполнения",
-                                                    },
+                                                    validationRules.required,
                                                     {
                                                         validator: async (
                                                             _,
                                                             value
                                                         ) => {
-                                                            console.log(
-                                                                value,
-                                                                _
-                                                            )
                                                             const selected =
                                                                 props.diadocCounteragentsResponse?.find(
                                                                     (item) => {
@@ -3087,26 +2914,14 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                     </p>
                                 }
                                 name="barcodePossibility"
-                                rules={[
-                                    {
-                                        required: REQUIRED_FIELDS_USER,
-                                        message:
-                                            "Поле обязательно для заполнения",
-                                    },
-                                ]}
+                                rules={[validationRules.required]}
                                 options={YES_NO_VALUES}
                             />
 
                             <ProFormCheckbox
                                 disabled={blockingFiled}
                                 name="personalAgree"
-                                rules={[
-                                    {
-                                        required: REQUIRED_FIELDS_USER,
-                                        message:
-                                            "Поле обязательно для заполнения",
-                                    },
-                                ]}
+                                rules={[validationRules.required]}
                             >
                                 <p className="FormSupplierComponent__subtitle">
                                     Настоящим при размещении (вводе) своих
@@ -3186,13 +3001,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                         }
                                         colProps={{ md: 18, xl: 12 }}
                                         name="signingStandardForm"
-                                        rules={[
-                                            {
-                                                required: REQUIRED_FIELDS_USER,
-                                                message:
-                                                    "Поле обязательно для заполнения",
-                                            },
-                                        ]}
+                                        rules={[validationRules.required]}
                                         options={[
                                             {
                                                 value: 1,
@@ -3255,12 +3064,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                 colProps={{ flex: "auto" }}
                                                 name="where"
                                                 rules={[
-                                                    {
-                                                        required:
-                                                            REQUIRED_FIELDS_USER,
-                                                        message:
-                                                            "Поле обязательно для заполнения",
-                                                    },
+                                                    validationRules.required,
                                                 ]}
                                                 options={
                                                     citiesTransportSchemeResponse?.data
@@ -3273,19 +3077,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                           )
                                                         : []
                                                 }
-                                                // options={
-                                                //     citiesResponse?.data
-                                                //         ? citiesResponse?.data
-                                                //               ?.filter(
-                                                //                   (c) => c.presence
-                                                //               )
-                                                //               .map((c, index) => ({
-                                                //                   value: c.id,
-                                                //                   label: c.value,
-                                                //                   key: `${c.id}-${index}-where`,
-                                                //               }))
-                                                //         : []
-                                                // }
                                                 placeholder={`${
                                                     REQUIRED_FIELDS_USER
                                                         ? "обязательно для заполнения"
@@ -3341,12 +3132,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                                 : "не обязательно для заполнения"
                                                         }`}
                                                         rules={[
-                                                            {
-                                                                required:
-                                                                    REQUIRED_FIELDS_USER,
-                                                                message:
-                                                                    "Поле обязательно для заполнения",
-                                                            },
+                                                            validationRules.required,
                                                         ]}
                                                     />
                                                 )}
@@ -3403,12 +3189,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                                 : "не обязательно для заполнения"
                                                         }`}
                                                         rules={[
-                                                            {
-                                                                required:
-                                                                    REQUIRED_FIELDS_USER,
-                                                                message:
-                                                                    "Поле обязательно для заполнения",
-                                                            },
+                                                            validationRules.required,
                                                         ]}
                                                     />
                                                 )}
@@ -3449,15 +3230,12 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                 colProps={{ flex: "auto" }}
                                                 name="days"
                                                 rules={[
-                                                    {
-                                                        required:
-                                                            REQUIRED_FIELDS_USER,
-                                                        message:
-                                                            "Поле обязательно для заполнения",
-                                                    },
+                                                    validationRules.required,
                                                     () => ({
                                                         validator(_, value) {
-                                                            if (
+                                                            if (!value) {
+                                                                return Promise.resolve()
+                                                            } else if (
                                                                 !/^\d+$/.test(
                                                                     value
                                                                 )
@@ -3467,8 +3245,9 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                                         "Можно указывать только цифры"
                                                                     )
                                                                 )
-                                                            }
-                                                            if (value < 1) {
+                                                            } else if (
+                                                                value < 1
+                                                            ) {
                                                                 return Promise.reject(
                                                                     new Error(
                                                                         "Необходимо указать больше 0 дней"
@@ -3536,14 +3315,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                             }
                                             colProps={{ flex: "auto" }}
                                             name="producer"
-                                            rules={[
-                                                {
-                                                    required:
-                                                        REQUIRED_FIELDS_USER,
-                                                    message:
-                                                        "Поле обязательно для заполнения",
-                                                },
-                                            ]}
+                                            rules={[validationRules.required]}
                                         />
                                         <ProFormSelect
                                             disabled={blockingFiled}
@@ -3554,14 +3326,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                             }
                                             colProps={{ flex: "auto" }}
                                             name="segment"
-                                            rules={[
-                                                {
-                                                    required:
-                                                        REQUIRED_FIELDS_USER,
-                                                    message:
-                                                        "Поле обязательно для заполнения",
-                                                },
-                                            ]}
+                                            rules={[validationRules.required]}
                                             options={
                                                 waresGroupsResponse?.data
                                                     ? waresGroupsResponse?.data.map(
@@ -3584,14 +3349,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                             }
                                             colProps={{ flex: "auto" }}
                                             name="city"
-                                            rules={[
-                                                {
-                                                    required:
-                                                        REQUIRED_FIELDS_USER,
-                                                    message:
-                                                        "Поле обязательно для заполнения",
-                                                },
-                                            ]}
+                                            rules={[validationRules.required]}
                                             options={
                                                 citiesTransportSchemeResponse?.data
                                                     ? citiesTransportSchemeResponse?.data?.map(
@@ -3614,11 +3372,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                             colProps={{ flex: "auto" }}
                                             name="fio"
                                             rules={[
+                                                validationRules.required,
                                                 {
-                                                    required:
-                                                        REQUIRED_FIELDS_USER,
-                                                    message:
-                                                        "Поле обязательно для заполнения",
+                                                    validator:
+                                                        validateOnlyRussianLetter,
                                                 },
                                             ]}
                                         />
@@ -3632,12 +3389,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                             colProps={{ flex: "auto" }}
                                             name="email"
                                             rules={[
-                                                {
-                                                    required:
-                                                        REQUIRED_FIELDS_USER,
-                                                    message:
-                                                        "Поле обязательно для заполнения",
-                                                },
+                                                validationRules.required,
                                                 {
                                                     type: "email",
                                                     message:
@@ -3655,39 +3407,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                             }
                                             colProps={{ flex: "auto" }}
                                             rules={[
+                                                validationRules.required,
                                                 {
-                                                    required:
-                                                        REQUIRED_FIELDS_USER,
-                                                    message:
-                                                        "Введите номер телефона",
-                                                },
-                                                {
-                                                    pattern: /^\d{10}/,
-                                                    message:
-                                                        "Номер телефон должен состоять из 10 цифр (без +7)",
-                                                },
-                                                {
-                                                    validator: (
-                                                        _,
-                                                        value: string
-                                                    ) => {
-                                                        const numericValue =
-                                                            value.replace(
-                                                                /\D/g,
-                                                                ""
-                                                            )
-                                                        if (
-                                                            numericValue.length >
-                                                            10
-                                                        ) {
-                                                            return Promise.reject(
-                                                                new Error(
-                                                                    "Номер телефон должен состоять из 10 цифр (без +7)"
-                                                                )
-                                                            )
-                                                        }
-                                                        return Promise.resolve()
-                                                    },
+                                                    validator:
+                                                        validatePhoneNumber,
                                                 },
                                             ]}
                                         />
@@ -3700,14 +3423,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                             }
                                             name="timeRange"
                                             colProps={{ flex: "auto" }}
-                                            rules={[
-                                                {
-                                                    required:
-                                                        REQUIRED_FIELDS_USER,
-                                                    message:
-                                                        "Поле обязательно для заполнения",
-                                                },
-                                            ]}
+                                            rules={[validationRules.required]}
                                             fieldProps={{
                                                 format: "HH:mm",
                                             }}
@@ -3748,14 +3464,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                             options={optionsDisabled(
                                                 freeDeliveryResponse?.data
                                             )}
-                                            rules={[
-                                                {
-                                                    required:
-                                                        REQUIRED_FIELDS_USER,
-                                                    message:
-                                                        "Поле обязательно для заполнения",
-                                                },
-                                            ]}
+                                            rules={[validationRules.required]}
                                             // options={
                                             //   freeDeliveryResponse?.data
                                             //     ? freeDeliveryResponse?.data
@@ -3781,12 +3490,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                 colProps={{ flex: "auto" }}
                                                 name="deliveryCity"
                                                 rules={[
-                                                    {
-                                                        required:
-                                                            REQUIRED_FIELDS_USER,
-                                                        message:
-                                                            "Поле обязательно для заполнения",
-                                                    },
+                                                    validationRules.required,
                                                 ]}
                                                 options={
                                                     citiesResponse?.data
@@ -3839,14 +3543,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                             options={optionsDisabled(
                                                 YesNoValuesTypical(true)
                                             )}
-                                            rules={[
-                                                {
-                                                    required:
-                                                        REQUIRED_FIELDS_USER,
-                                                    message:
-                                                        "Поле обязательно для заполнения",
-                                                },
-                                            ]}
+                                            rules={[validationRules.required]}
                                         />
                                     )}
                                 </ProForm.Item>
@@ -3895,12 +3592,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                             )
                                                         )}
                                                         rules={[
-                                                            {
-                                                                required:
-                                                                    REQUIRED_FIELDS_USER,
-                                                                message:
-                                                                    "Поле обязательно для заполнения",
-                                                            },
+                                                            validationRules.required,
                                                         ]}
                                                     />
                                                 )}
@@ -3943,14 +3635,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                             options={optionsDisabled(
                                                 tempModesResponse?.data
                                             )}
-                                            rules={[
-                                                {
-                                                    required:
-                                                        REQUIRED_FIELDS_USER,
-                                                    message:
-                                                        "Поле обязательно для заполнения",
-                                                },
-                                            ]}
+                                            rules={[validationRules.required]}
                                             // options={
                                             //   tempModesResponse?.data ? tempModesResponse?.data : []
                                             // }
@@ -3973,12 +3658,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                     </p>
                                                 }
                                                 rules={[
-                                                    {
-                                                        required:
-                                                            REQUIRED_FIELDS_USER,
-                                                        message:
-                                                            "Поле обязательно для заполнения",
-                                                    },
+                                                    validationRules.required,
                                                 ]}
                                                 colProps={{ flex: "auto" }}
                                                 name="temperatureDetail"
@@ -4092,12 +3772,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                         : []
                                                 }
                                                 rules={[
-                                                    {
-                                                        required:
-                                                            REQUIRED_FIELDS_USER,
-                                                        message:
-                                                            "Поле обязательно для заполнения",
-                                                    },
+                                                    validationRules.required,
                                                 ]}
                                             />
                                         )}
