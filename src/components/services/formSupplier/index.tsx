@@ -1,6 +1,6 @@
 /* eslint-disable */
 
-import { AutoComplete, message, Modal, Spin, Typography } from "antd"
+import { AutoComplete, Modal, Spin, Typography } from "antd"
 import "./styles.css"
 import { FileExcelOutlined } from "@ant-design/icons"
 import { RuleObject } from "antd/es/form"
@@ -28,7 +28,7 @@ import {
     FromSupplierComponentProps,
     ISupplierWaresGroup,
 } from "types"
-import React, { Key, memo, useCallback, useMemo } from "react"
+import React, { memo, useCallback, useMemo } from "react"
 import { formSupplierApi } from "api/formSupplier/api"
 import { getWaresGroupUniqueData } from "api/common/util"
 import { Button } from "antd/lib"
@@ -237,10 +237,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
             return {
                 ...{
                     rules: [
-                        {
-                            required: REQUIRED_FIELDS_USER,
-                        },
-
+                        validationRules.required,
+                        // {
+                        //     required: REQUIRED_FIELDS_USER,
+                        // },
                         {
                             validator: (_: any, value: string) => {
                                 if (
@@ -794,13 +794,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                     </p>
                                 }
                                 style={{ width: "100%" }}
-                                rules={[
-                                    {
-                                        required: REQUIRED_FIELDS_USER,
-                                        message:
-                                            "Поле обязательно для заполнения",
-                                    },
-                                ]}
+                                rules={[validationRules.required]}
                             >
                                 <AutoComplete
                                     disabled={blockingFiled}
@@ -855,13 +849,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                 }
                                 placeholder="Название, организационно-правовая форма"
                                 name="shortName"
-                                rules={[
-                                    {
-                                        required: REQUIRED_FIELDS_USER,
-                                        message:
-                                            "Поле обязательно для заполнения",
-                                    },
-                                ]}
+                                rules={[validationRules.required]}
                             />
                             <ProFormSelect
                                 disabled={blockingFiled}
@@ -871,13 +859,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                     </p>
                                 }
                                 name="type"
-                                rules={[
-                                    {
-                                        required: REQUIRED_FIELDS_USER,
-                                        message:
-                                            "Поле обязательно для заполнения",
-                                    },
-                                ]}
+                                rules={[validationRules.required]}
                                 options={
                                     OrganizationTypesResponse?.data
                                         ? OrganizationTypesResponse.data
@@ -916,11 +898,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                 colProps={{ md: 18, xl: 12 }}
                                 name="inn"
                                 rules={[
-                                    {
-                                        required: REQUIRED_FIELDS_USER,
-                                        message:
-                                            "ИНН обязателен для заполнения",
-                                    },
+                                    validationRules.required,
                                     {
                                         validator(
                                             _: RuleObject,
@@ -1002,11 +980,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                 colProps={{ md: 18, xl: 12 }}
                                 name="ogrn"
                                 rules={[
-                                    {
-                                        required: REQUIRED_FIELDS_USER,
-                                        message:
-                                            "ОГРН обязателен для заполнения",
-                                    },
+                                    validationRules.required,
                                     () => ({
                                         validator(_, value) {
                                             if (!/^\d+$/.test(value)) {
@@ -1041,13 +1015,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                 }
                                 colProps={{ md: 18, xl: 12 }}
                                 name="okpo"
-                                //   rules={[{ required: REQUIRED_FIELDS_USER, max: 10 }]}
                                 rules={[
-                                    {
-                                        required: REQUIRED_FIELDS_USER,
-                                        message:
-                                            "ОКПО обязателен для заполнения",
-                                    },
+                                    validationRules.required,
                                     () => ({
                                         validator(_, value) {
                                             if (!/^\d+$/.test(value)) {
@@ -1081,13 +1050,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                     </p>
                                 }
                                 name="nds"
-                                rules={[
-                                    {
-                                        required: REQUIRED_FIELDS_USER,
-                                        message:
-                                            "Поле обязательно для заполнения",
-                                    },
-                                ]}
+                                rules={[validationRules.required]}
                                 colProps={{ md: 12, xl: 6 }}
                                 options={YES_NO_VALUES}
                             />
@@ -1102,13 +1065,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                         }
                                         name="taxWay"
                                         colProps={{ md: 12, xl: 8 }}
-                                        rules={[
-                                            {
-                                                required: REQUIRED_FIELDS_USER,
-                                                message:
-                                                    "Поле обязательно для заполнения",
-                                            },
-                                        ]}
+                                        rules={[validationRules.required]}
                                         options={taxSystemsResponse?.data.filter(
                                             (t) =>
                                                 t.payerVAT === Boolean(nds) ||
@@ -1128,13 +1085,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                         Дата создания компании (холдинга)
                                     </p>
                                 }
-                                rules={[
-                                    {
-                                        required: REQUIRED_FIELDS_USER,
-                                        message:
-                                            "Поле обязательно для заполнения",
-                                    },
-                                ]}
+                                rules={[validationRules.required]}
                             />
                             <ProFormText
                                 disabled={blockingFiled}
@@ -1208,11 +1159,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                         name="mainCurrentAccount"
                                         colProps={{ md: 12, xl: 6 }}
                                         rules={[
-                                            {
-                                                required: REQUIRED_FIELDS_USER,
-                                                message:
-                                                    "Поле обязательно для заполнения",
-                                            },
+                                            validationRules.required,
                                             () => ({
                                                 validator(_, value) {
                                                     if (!/^\d+$/.test(value)) {
@@ -1246,13 +1193,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                         }
                                         name={"bank"}
                                         colProps={{ md: 12, xl: 6 }}
-                                        rules={[
-                                            {
-                                                required: REQUIRED_FIELDS_USER,
-                                                message:
-                                                    "Поле обязательно для заполнения",
-                                            },
-                                        ]}
+                                        rules={[validationRules.required]}
                                     />
                                     <ProFormText
                                         disabled={blockingFiled}
@@ -1264,11 +1205,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                         name="correspondentAccount"
                                         colProps={{ md: 12, xl: 6 }}
                                         rules={[
-                                            {
-                                                required: REQUIRED_FIELDS_USER,
-                                                message:
-                                                    "Поле обязательно для заполнения",
-                                            },
+                                            validationRules.required,
                                             () => ({
                                                 validator(_, value) {
                                                     if (!/^\d+$/.test(value)) {
@@ -1303,11 +1240,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                         name="bik"
                                         colProps={{ md: 12, xl: 6 }}
                                         rules={[
-                                            {
-                                                required: REQUIRED_FIELDS_USER,
-                                                message:
-                                                    "Поле обязательно для заполнения",
-                                            },
+                                            validationRules.required,
                                             () => ({
                                                 validator(_, value) {
                                                     if (!/^\d+$/.test(value)) {
@@ -1573,13 +1506,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                         }
                                         colProps={{ md: 13, xl: 9 }}
                                         name="documentManager"
-                                        rules={[
-                                            {
-                                                required: REQUIRED_FIELDS_USER,
-                                                message:
-                                                    "Поле обязательно для заполнения",
-                                            },
-                                        ]}
+                                        rules={[validationRules.required]}
                                     />
                                 </ProFormGroup>
                                 <ProFormText
@@ -2320,13 +2247,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                         </p>
                                     }
                                     name="alcoIs"
-                                    rules={[
-                                        {
-                                            required: REQUIRED_FIELDS_USER,
-                                            message:
-                                                "Поле обязательно для заполнения",
-                                        },
-                                    ]}
+                                    rules={[validationRules.required]}
                                     colProps={{ md: 12, xl: 8 }}
                                     options={YES_NO_VALUES}
                                 />
@@ -2349,10 +2270,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                         }}
                                                         rules={[
                                                             {
-                                                                required:
-                                                                    REQUIRED_FIELDS_USER,
-                                                                message:
-                                                                    "Поле обязательно для заполнения",
+                                                                ...validationRules.required,
                                                                 max: 8,
                                                             },
                                                         ]}
@@ -2374,10 +2292,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                         }}
                                                         rules={[
                                                             {
-                                                                required:
-                                                                    REQUIRED_FIELDS_USER,
-                                                                message:
-                                                                    "Поле обязательно для заполнения",
+                                                                ...validationRules.required,
                                                                 max: 12,
                                                             },
                                                         ]}
@@ -2398,12 +2313,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                             xl: 12,
                                                         }}
                                                         rules={[
-                                                            {
-                                                                required:
-                                                                    REQUIRED_FIELDS_USER,
-                                                                message:
-                                                                    "Поле обязательно для заполнения",
-                                                            },
+                                                            validationRules.required,
                                                         ]}
                                                     />
                                                     <ProFormDateRangePicker
@@ -2422,12 +2332,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                             xl: 12,
                                                         }}
                                                         rules={[
-                                                            {
-                                                                required:
-                                                                    REQUIRED_FIELDS_USER,
-                                                                message:
-                                                                    "Поле обязательно для заполнения",
-                                                            },
+                                                            validationRules.required,
                                                         ]}
                                                     />
                                                 </ProFormGroup>
@@ -2481,12 +2386,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                             placeholder="Индекс, город, улица, дом, корпус или строение, номер офиса или квартиры"
                                                             name="adr"
                                                             rules={[
-                                                                {
-                                                                    required:
-                                                                        REQUIRED_FIELDS_USER,
-                                                                    message:
-                                                                        "Поле обязательно для заполнения",
-                                                                },
+                                                                validationRules.required,
                                                             ]}
                                                         />
                                                         <ProFormText
@@ -2502,10 +2402,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                             name="kpp"
                                                             rules={[
                                                                 {
-                                                                    required:
-                                                                        REQUIRED_FIELDS_USER,
-                                                                    message:
-                                                                        "Поле обязательно для заполнения",
+                                                                    ...validationRules.required,
                                                                     max: 9,
                                                                 },
                                                             ]}
@@ -2522,12 +2419,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                             placeholder="Например, 10,1 кв.м."
                                                             name="square"
                                                             rules={[
-                                                                {
-                                                                    required:
-                                                                        REQUIRED_FIELDS_USER,
-                                                                    message:
-                                                                        "Поле обязательно для заполнения",
-                                                                },
+                                                                validationRules.required,
                                                             ]}
                                                         />
                                                     </ProFormGroup>
@@ -2608,12 +2500,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                 colProps={{ flex: "auto" }}
                                                 name="waresFood"
                                                 rules={[
-                                                    {
-                                                        required:
-                                                            REQUIRED_FIELDS_USER,
-                                                        message:
-                                                            "Поле обязательно для заполнения",
-                                                    },
+                                                    validationRules.required,
                                                 ]}
                                                 options={
                                                     waresGroupsResponse?.waresType
@@ -2638,12 +2525,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                         }}
                                                         name="groupType"
                                                         rules={[
-                                                            {
-                                                                required:
-                                                                    REQUIRED_FIELDS_USER,
-                                                                message:
-                                                                    "Поле обязательно для заполнения",
-                                                            },
+                                                            validationRules.required,
                                                         ]}
                                                         options={getWaresGroupUniqueData(
                                                             waresGroupsResponse?.data.filter(
@@ -2699,12 +2581,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                                 key: `${d.groupTypeId}-${index}-segmentType`,
                                                             }))}
                                                         rules={[
-                                                            {
-                                                                required:
-                                                                    REQUIRED_FIELDS_USER,
-                                                                message:
-                                                                    "Поле обязательно для заполнения",
-                                                            },
+                                                            validationRules.required,
                                                         ]}
                                                     />
                                                 )}
@@ -2757,12 +2634,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                 colProps={{ flex: "auto" }}
                                                 name="status"
                                                 rules={[
-                                                    {
-                                                        required:
-                                                            REQUIRED_FIELDS_USER,
-                                                        message:
-                                                            "Поле обязательно для заполнения",
-                                                    },
+                                                    validationRules.required,
                                                 ]}
                                                 options={
                                                     organizationStatusTMResponse?.data
@@ -2825,14 +2697,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                 </p>
                                             }
                                             name="mercuryGuid"
-                                            rules={[
-                                                {
-                                                    required:
-                                                        REQUIRED_FIELDS_USER,
-                                                    message:
-                                                        "Поле обязательно для заполнения",
-                                                },
-                                            ]}
+                                            rules={[validationRules.required]}
                                         />
                                     ) : (
                                         <></>
@@ -2853,13 +2718,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                     </p>
                                 }
                                 name="format"
-                                rules={[
-                                    {
-                                        required: REQUIRED_FIELDS_USER,
-                                        message:
-                                            "Поле обязательно для заполнения",
-                                    },
-                                ]}
+                                rules={[validationRules.required]}
                                 options={formatsResponse?.data}
                             />
 
@@ -2873,13 +2732,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                 }
                                 colProps={{ md: 18, xl: 12 }}
                                 name="stm"
-                                rules={[
-                                    {
-                                        required: REQUIRED_FIELDS_USER,
-                                        message:
-                                            "Поле обязательно для заполнения",
-                                    },
-                                ]}
+                                rules={[validationRules.required]}
                                 options={YES_NO_VALUES}
                             />
 
@@ -2893,13 +2746,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                 }
                                 colProps={{ md: 18, xl: 12 }}
                                 name="commercialOffer"
-                                rules={[
-                                    {
-                                        required: REQUIRED_FIELDS_USER,
-                                        message:
-                                            "Поле обязательно для заполнения",
-                                    },
-                                ]}
+                                rules={[validationRules.required]}
                                 options={
                                     commercialOfferTypesResponse?.data
                                         ? commercialOfferTypesResponse?.data
@@ -2916,13 +2763,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                     </p>
                                 }
                                 name="edi"
-                                rules={[
-                                    {
-                                        required: REQUIRED_FIELDS_USER,
-                                        message:
-                                            "Поле обязательно для заполнения",
-                                    },
-                                ]}
+                                rules={[validationRules.required]}
                                 options={YES_NO_VALUES}
                             />
 
@@ -2936,11 +2777,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                 }
                                 name="edo"
                                 rules={[
-                                    {
-                                        required: REQUIRED_FIELDS_USER,
-                                        message:
-                                            "Поле обязательно для заполнения",
-                                    },
+                                    validationRules.required,
                                     {
                                         validator: (_, value) => {
                                             const isListEmpty =
@@ -3004,21 +2841,12 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                 }
                                                 name="diadocCounteragents"
                                                 rules={[
-                                                    {
-                                                        required:
-                                                            REQUIRED_FIELDS_USER,
-                                                        message:
-                                                            "Поле обязательно для заполнения",
-                                                    },
+                                                    validationRules.required,
                                                     {
                                                         validator: async (
                                                             _,
                                                             value
                                                         ) => {
-                                                            console.log(
-                                                                value,
-                                                                _
-                                                            )
                                                             const selected =
                                                                 props.diadocCounteragentsResponse?.find(
                                                                     (item) => {
@@ -3063,26 +2891,14 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                     </p>
                                 }
                                 name="barcodePossibility"
-                                rules={[
-                                    {
-                                        required: REQUIRED_FIELDS_USER,
-                                        message:
-                                            "Поле обязательно для заполнения",
-                                    },
-                                ]}
+                                rules={[validationRules.required]}
                                 options={YES_NO_VALUES}
                             />
 
                             <ProFormCheckbox
                                 disabled={blockingFiled}
                                 name="personalAgree"
-                                rules={[
-                                    {
-                                        required: REQUIRED_FIELDS_USER,
-                                        message:
-                                            "Поле обязательно для заполнения",
-                                    },
-                                ]}
+                                rules={[validationRules.required]}
                             >
                                 <p className="FormSupplierComponent__subtitle">
                                     Настоящим при размещении (вводе) своих
@@ -3162,13 +2978,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                         }
                                         colProps={{ md: 18, xl: 12 }}
                                         name="signingStandardForm"
-                                        rules={[
-                                            {
-                                                required: REQUIRED_FIELDS_USER,
-                                                message:
-                                                    "Поле обязательно для заполнения",
-                                            },
-                                        ]}
+                                        rules={[validationRules.required]}
                                         options={[
                                             {
                                                 value: 1,
@@ -3231,12 +3041,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                 colProps={{ flex: "auto" }}
                                                 name="where"
                                                 rules={[
-                                                    {
-                                                        required:
-                                                            REQUIRED_FIELDS_USER,
-                                                        message:
-                                                            "Поле обязательно для заполнения",
-                                                    },
+                                                    validationRules.required,
                                                 ]}
                                                 options={
                                                     citiesTransportSchemeResponse?.data
@@ -3249,19 +3054,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                           )
                                                         : []
                                                 }
-                                                // options={
-                                                //     citiesResponse?.data
-                                                //         ? citiesResponse?.data
-                                                //               ?.filter(
-                                                //                   (c) => c.presence
-                                                //               )
-                                                //               .map((c, index) => ({
-                                                //                   value: c.id,
-                                                //                   label: c.value,
-                                                //                   key: `${c.id}-${index}-where`,
-                                                //               }))
-                                                //         : []
-                                                // }
                                                 placeholder={`${
                                                     REQUIRED_FIELDS_USER
                                                         ? "обязательно для заполнения"
@@ -3317,12 +3109,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                                 : "не обязательно для заполнения"
                                                         }`}
                                                         rules={[
-                                                            {
-                                                                required:
-                                                                    REQUIRED_FIELDS_USER,
-                                                                message:
-                                                                    "Поле обязательно для заполнения",
-                                                            },
+                                                            validationRules.required,
                                                         ]}
                                                     />
                                                 )}
@@ -3379,12 +3166,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                                 : "не обязательно для заполнения"
                                                         }`}
                                                         rules={[
-                                                            {
-                                                                required:
-                                                                    REQUIRED_FIELDS_USER,
-                                                                message:
-                                                                    "Поле обязательно для заполнения",
-                                                            },
+                                                            validationRules.required,
                                                         ]}
                                                     />
                                                 )}
@@ -3425,12 +3207,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                 colProps={{ flex: "auto" }}
                                                 name="days"
                                                 rules={[
-                                                    {
-                                                        required:
-                                                            REQUIRED_FIELDS_USER,
-                                                        message:
-                                                            "Поле обязательно для заполнения",
-                                                    },
+                                                    validationRules.required,
                                                     () => ({
                                                         validator(_, value) {
                                                             if (
@@ -3512,14 +3289,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                             }
                                             colProps={{ flex: "auto" }}
                                             name="producer"
-                                            rules={[
-                                                {
-                                                    required:
-                                                        REQUIRED_FIELDS_USER,
-                                                    message:
-                                                        "Поле обязательно для заполнения",
-                                                },
-                                            ]}
+                                            rules={[validationRules.required]}
                                         />
                                         <ProFormSelect
                                             disabled={blockingFiled}
@@ -3530,14 +3300,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                             }
                                             colProps={{ flex: "auto" }}
                                             name="segment"
-                                            rules={[
-                                                {
-                                                    required:
-                                                        REQUIRED_FIELDS_USER,
-                                                    message:
-                                                        "Поле обязательно для заполнения",
-                                                },
-                                            ]}
+                                            rules={[validationRules.required]}
                                             options={
                                                 waresGroupsResponse?.data
                                                     ? waresGroupsResponse?.data.map(
@@ -3560,14 +3323,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                             }
                                             colProps={{ flex: "auto" }}
                                             name="city"
-                                            rules={[
-                                                {
-                                                    required:
-                                                        REQUIRED_FIELDS_USER,
-                                                    message:
-                                                        "Поле обязательно для заполнения",
-                                                },
-                                            ]}
+                                            rules={[validationRules.required]}
                                             options={
                                                 citiesTransportSchemeResponse?.data
                                                     ? citiesTransportSchemeResponse?.data?.map(
@@ -3607,12 +3363,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                             colProps={{ flex: "auto" }}
                                             name="email"
                                             rules={[
-                                                {
-                                                    required:
-                                                        REQUIRED_FIELDS_USER,
-                                                    message:
-                                                        "Поле обязательно для заполнения",
-                                                },
+                                                validationRules.required,
                                                 {
                                                     type: "email",
                                                     message:
@@ -3630,12 +3381,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                             }
                                             colProps={{ flex: "auto" }}
                                             rules={[
-                                                {
-                                                    required:
-                                                        REQUIRED_FIELDS_USER,
-                                                    message:
-                                                        "Введите номер телефона",
-                                                },
+                                                validationRules.required,
                                                 {
                                                     validator:
                                                         validatePhoneNumber,
@@ -3651,14 +3397,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                             }
                                             name="timeRange"
                                             colProps={{ flex: "auto" }}
-                                            rules={[
-                                                {
-                                                    required:
-                                                        REQUIRED_FIELDS_USER,
-                                                    message:
-                                                        "Поле обязательно для заполнения",
-                                                },
-                                            ]}
+                                            rules={[validationRules.required]}
                                             fieldProps={{
                                                 format: "HH:mm",
                                             }}
@@ -3699,14 +3438,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                             options={optionsDisabled(
                                                 freeDeliveryResponse?.data
                                             )}
-                                            rules={[
-                                                {
-                                                    required:
-                                                        REQUIRED_FIELDS_USER,
-                                                    message:
-                                                        "Поле обязательно для заполнения",
-                                                },
-                                            ]}
+                                            rules={[validationRules.required]}
                                             // options={
                                             //   freeDeliveryResponse?.data
                                             //     ? freeDeliveryResponse?.data
@@ -3732,12 +3464,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                 colProps={{ flex: "auto" }}
                                                 name="deliveryCity"
                                                 rules={[
-                                                    {
-                                                        required:
-                                                            REQUIRED_FIELDS_USER,
-                                                        message:
-                                                            "Поле обязательно для заполнения",
-                                                    },
+                                                    validationRules.required,
                                                 ]}
                                                 options={
                                                     citiesResponse?.data
@@ -3790,14 +3517,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                             options={optionsDisabled(
                                                 YesNoValuesTypical(true)
                                             )}
-                                            rules={[
-                                                {
-                                                    required:
-                                                        REQUIRED_FIELDS_USER,
-                                                    message:
-                                                        "Поле обязательно для заполнения",
-                                                },
-                                            ]}
+                                            rules={[validationRules.required]}
                                         />
                                     )}
                                 </ProForm.Item>
@@ -3846,12 +3566,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                             )
                                                         )}
                                                         rules={[
-                                                            {
-                                                                required:
-                                                                    REQUIRED_FIELDS_USER,
-                                                                message:
-                                                                    "Поле обязательно для заполнения",
-                                                            },
+                                                            validationRules.required,
                                                         ]}
                                                     />
                                                 )}
@@ -3894,14 +3609,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                             options={optionsDisabled(
                                                 tempModesResponse?.data
                                             )}
-                                            rules={[
-                                                {
-                                                    required:
-                                                        REQUIRED_FIELDS_USER,
-                                                    message:
-                                                        "Поле обязательно для заполнения",
-                                                },
-                                            ]}
+                                            rules={[validationRules.required]}
                                             // options={
                                             //   tempModesResponse?.data ? tempModesResponse?.data : []
                                             // }
@@ -3924,12 +3632,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                     </p>
                                                 }
                                                 rules={[
-                                                    {
-                                                        required:
-                                                            REQUIRED_FIELDS_USER,
-                                                        message:
-                                                            "Поле обязательно для заполнения",
-                                                    },
+                                                    validationRules.required,
                                                 ]}
                                                 colProps={{ flex: "auto" }}
                                                 name="temperatureDetail"
@@ -4043,12 +3746,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                         : []
                                                 }
                                                 rules={[
-                                                    {
-                                                        required:
-                                                            REQUIRED_FIELDS_USER,
-                                                        message:
-                                                            "Поле обязательно для заполнения",
-                                                    },
+                                                    validationRules.required,
                                                 ]}
                                             />
                                         )}

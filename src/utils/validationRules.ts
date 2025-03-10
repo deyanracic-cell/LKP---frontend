@@ -1,8 +1,9 @@
 import { RuleObject } from "antd/es/form"
+import { REQUIRED_FIELDS_USER } from "const/constants"
 
 export const validationRules = {
     required: {
-        required: true,
+        required: REQUIRED_FIELDS_USER,
         message: "Поле обязательно для заполнения",
     },
 }
