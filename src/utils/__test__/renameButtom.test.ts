@@ -1,33 +1,56 @@
 import { renameButton } from "../renameButtom"
 
 describe("renameButton", () => {
-    it('возвращает "Далее" при key = "next"', () => {
-        const result = renameButton("next", "Default")
-        expect(result).toBe("Далее")
-    })
+    const testCases = [
+        {
+            in: {
+                key: "next",
+                name: "Default",
+            },
+            expected: "Далее",
+        },
+        {
+            in: {
+                key: "pre",
+                name: "Default",
+            },
+            expected: "Назад",
+        },
+        {
+            in: {
+                key: "submit",
+                name: "Default",
+            },
+            expected: "Зарегистрировать",
+        },
+        {
+            in: {
+                key: "unknown",
+                name: "Default",
+            },
+            expected: "Default",
+        },
+        {
+            in: {
+                key: null,
+                name: "Default",
+            },
+            expected: "Default",
+        },
+        {
+            in: {
+                key: 42,
+                name: "Default",
+            },
+            expected: "Default",
+        },
+    ]
 
-    it('возвращает "Назад" при key = "pre"', () => {
-        const result = renameButton("pre", "Default")
-        expect(result).toBe("Назад")
-    })
-
-    it('возвращает "Зарегистрировать" при key = "submit"', () => {
-        const result = renameButton("submit", "Default")
-        expect(result).toBe("Зарегистрировать")
-    })
-
-    it("возвращает переданное имя при неподдерживаемом ключе", () => {
-        const result = renameButton("unknown", "Default")
-        expect(result).toBe("Default")
-    })
-
-    it("возвращает переданное имя при ключе = null", () => {
-        const result = renameButton(null, "Default")
-        expect(result).toBe("Default")
-    })
-
-    it("работает при числовом ключе", () => {
-        const result = renameButton(42, "Default")
-        expect(result).toBe("Default")
+    testCases.forEach((test) => {
+        it(`in : (key: ${test.in.key}, name: ${test.in.name}), expected: ${test.expected}`, () => {
+            return expect(renameButton(test.in.key, test.in.name)).toBe(
+                test.expected
+            )
+        })
     })
 })
