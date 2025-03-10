@@ -50,6 +50,12 @@ import {} from "containers/services/formSupplier"
 import { renameButton } from "utils/renameButtom"
 import { validationStepMessage } from "utils/validations/validationStepMessage"
 import { validateInn } from "utils/validations/validateInn"
+import {
+    validateAddress,
+    validateOnlyRussianLetter,
+    validatePhoneNumber,
+    validationRules,
+} from "utils/validationRules"
 
 const { Link } = Typography
 
@@ -1140,11 +1146,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                 name="jurAddr"
                                 placeholder="Индекс, город, улица, дом, корпус или строение, номер офиса или квартиры"
                                 rules={[
-                                    {
-                                        required: REQUIRED_FIELDS_USER,
-                                        message:
-                                            "Поле обязательно для заполнения",
-                                    },
+                                    validationRules.required,
+                                    { validator: validateAddress },
                                 ]}
                             />
                             <ProFormText
@@ -1157,11 +1160,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                 name="officeAddr"
                                 placeholder="Индекс, город, улица, дом, корпус или строение, номер офиса или квартиры"
                                 rules={[
-                                    {
-                                        required: REQUIRED_FIELDS_USER,
-                                        message:
-                                            "Поле обязательно для заполнения",
-                                    },
+                                    validationRules.required,
+                                    { validator: validateAddress },
                                 ]}
                             />
                             <ProFormText
@@ -1174,11 +1174,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                 name="postAddr"
                                 placeholder="Индекс, город, улица, дом, корпус или строение, номер офиса или квартиры"
                                 rules={[
-                                    {
-                                        required: REQUIRED_FIELDS_USER,
-                                        message:
-                                            "Поле обязательно для заполнения",
-                                    },
+                                    validationRules.required,
+                                    { validator: validateAddress },
                                 ]}
                             />
                             <ProFormText
@@ -1543,10 +1540,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                         colProps={{ md: 10, xl: 6 }}
                                         name="positionManager"
                                         rules={[
+                                            validationRules.required,
                                             {
-                                                required: REQUIRED_FIELDS_USER,
-                                                message:
-                                                    "Поле обязательно для заполнения",
+                                                validator:
+                                                    validateOnlyRussianLetter,
                                             },
                                         ]}
                                     />
@@ -1560,10 +1557,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                         colProps={{ md: 13, xl: 9 }}
                                         name="fioManager"
                                         rules={[
+                                            validationRules.required,
                                             {
-                                                required: REQUIRED_FIELDS_USER,
-                                                message:
-                                                    "Поле обязательно для заполнения",
+                                                validator:
+                                                    validateOnlyRussianLetter,
                                             },
                                         ]}
                                     />
@@ -1594,10 +1591,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                     }
                                     name="fioChiefAccountant"
                                     rules={[
+                                        validationRules.required,
                                         {
-                                            required: REQUIRED_FIELDS_USER,
-                                            message:
-                                                "Поле обязательно для заполнения",
+                                            validator:
+                                                validateOnlyRussianLetter,
                                         },
                                     ]}
                                 />
@@ -1621,6 +1618,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                             "dateBeginDover",
                                         ]}
                                         rules={[
+                                            {
+                                                validator:
+                                                    validateOnlyRussianLetter,
+                                            },
                                             ({ getFieldValue }) => ({
                                                 validator(_, value) {
                                                     const fioViceManager =
@@ -1678,6 +1679,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                             "dateBeginDover",
                                         ]}
                                         rules={[
+                                            {
+                                                validator:
+                                                    validateOnlyRussianLetter,
+                                            },
                                             ({ getFieldValue }) => ({
                                                 validator(_, value) {
                                                     const positionViceManager =
@@ -1882,23 +1887,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                                     : ""
                                                             }`}</span>
                                                         </p>
-                                                        {/* <Typography.Text
-                                                      style={{
-                                                          verticalAlign:
-                                                              'center',
-                                                      }}
-                                                  >
-                                                      {employee?.value}
-                                                      <span
-                                                          style={{
-                                                              color: 'red',
-                                                          }}
-                                                      >{`${
-                                                          isGroupRequired
-                                                              ? '*'
-                                                              : ''
-                                                      }`}</span>
-                                                  </Typography.Text> */}
                                                     </ProFormText>
                                                     <ProFormText
                                                         disabled={blockingFiled}
@@ -1935,6 +1923,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                                 message:
                                                                     "Поле обязательно для заполнения",
                                                             },
+                                                            {
+                                                                validator:
+                                                                    validateOnlyRussianLetter,
+                                                            },
                                                             ({
                                                                 getFieldValue,
                                                             }) => ({
@@ -1942,52 +1934,57 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                                     _,
                                                                     value
                                                                 ) {
-                                                                    const fio =
-                                                                        getFieldValue(
-                                                                            [
-                                                                                "employees",
-                                                                                index,
-                                                                                "fio",
-                                                                            ]
-                                                                        )
-                                                                    const phone =
-                                                                        getFieldValue(
-                                                                            [
-                                                                                "employees",
-                                                                                index,
-                                                                                "phone",
-                                                                            ]
-                                                                        )
-                                                                    const email =
-                                                                        getFieldValue(
-                                                                            [
-                                                                                "employees",
-                                                                                index,
-                                                                                "email",
-                                                                            ]
-                                                                        )
                                                                     if (
-                                                                        !value &&
-                                                                        !fio &&
-                                                                        !phone &&
-                                                                        !email
+                                                                        !isGroupRequired
                                                                     ) {
-                                                                        return Promise.resolve()
-                                                                    }
-                                                                    if (
-                                                                        (!value &&
-                                                                            fio) ||
-                                                                        (!value &&
-                                                                            phone) ||
-                                                                        (!value &&
-                                                                            email)
-                                                                    ) {
-                                                                        return Promise.reject(
-                                                                            new Error(
-                                                                                "Обязателен при заполнении других полей"
+                                                                        const fio =
+                                                                            getFieldValue(
+                                                                                [
+                                                                                    "employees",
+                                                                                    index,
+                                                                                    "fio",
+                                                                                ]
                                                                             )
-                                                                        )
+                                                                        const phone =
+                                                                            getFieldValue(
+                                                                                [
+                                                                                    "employees",
+                                                                                    index,
+                                                                                    "phone",
+                                                                                ]
+                                                                            )
+                                                                        const email =
+                                                                            getFieldValue(
+                                                                                [
+                                                                                    "employees",
+                                                                                    index,
+                                                                                    "email",
+                                                                                ]
+                                                                            )
+                                                                        if (
+                                                                            !value &&
+                                                                            !fio &&
+                                                                            !phone &&
+                                                                            !email
+                                                                        ) {
+                                                                            return Promise.resolve()
+                                                                        }
+                                                                        if (
+                                                                            (!value &&
+                                                                                fio) ||
+                                                                            (!value &&
+                                                                                phone) ||
+                                                                            (!value &&
+                                                                                email)
+                                                                        ) {
+                                                                            return Promise.reject(
+                                                                                new Error(
+                                                                                    "Обязателен при заполнении других полей"
+                                                                                )
+                                                                            )
+                                                                        }
                                                                     }
+
                                                                     return Promise.resolve()
                                                                 },
                                                             }),
@@ -2028,6 +2025,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                                 message:
                                                                     "Поле обязательно для заполнения",
                                                             },
+                                                            {
+                                                                validator:
+                                                                    validateOnlyRussianLetter,
+                                                            },
                                                             ({
                                                                 getFieldValue,
                                                             }) => ({
@@ -2035,52 +2036,57 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                                     _,
                                                                     value
                                                                 ) {
-                                                                    const job =
-                                                                        getFieldValue(
-                                                                            [
-                                                                                "employees",
-                                                                                index,
-                                                                                "job",
-                                                                            ]
-                                                                        )
-                                                                    const phone =
-                                                                        getFieldValue(
-                                                                            [
-                                                                                "employees",
-                                                                                index,
-                                                                                "phone",
-                                                                            ]
-                                                                        )
-                                                                    const email =
-                                                                        getFieldValue(
-                                                                            [
-                                                                                "employees",
-                                                                                index,
-                                                                                "email",
-                                                                            ]
-                                                                        )
                                                                     if (
-                                                                        !value &&
-                                                                        !job &&
-                                                                        !phone &&
-                                                                        !email
+                                                                        !isGroupRequired
                                                                     ) {
-                                                                        return Promise.resolve()
-                                                                    }
-                                                                    if (
-                                                                        (!value &&
-                                                                            job) ||
-                                                                        (!value &&
-                                                                            phone) ||
-                                                                        (!value &&
-                                                                            email)
-                                                                    ) {
-                                                                        return Promise.reject(
-                                                                            new Error(
-                                                                                "Обязателен при заполнении других полей"
+                                                                        const job =
+                                                                            getFieldValue(
+                                                                                [
+                                                                                    "employees",
+                                                                                    index,
+                                                                                    "job",
+                                                                                ]
                                                                             )
-                                                                        )
+                                                                        const phone =
+                                                                            getFieldValue(
+                                                                                [
+                                                                                    "employees",
+                                                                                    index,
+                                                                                    "phone",
+                                                                                ]
+                                                                            )
+                                                                        const email =
+                                                                            getFieldValue(
+                                                                                [
+                                                                                    "employees",
+                                                                                    index,
+                                                                                    "email",
+                                                                                ]
+                                                                            )
+                                                                        if (
+                                                                            !value &&
+                                                                            !job &&
+                                                                            !phone &&
+                                                                            !email
+                                                                        ) {
+                                                                            return Promise.resolve()
+                                                                        }
+                                                                        if (
+                                                                            (!value &&
+                                                                                job) ||
+                                                                            (!value &&
+                                                                                phone) ||
+                                                                            (!value &&
+                                                                                email)
+                                                                        ) {
+                                                                            return Promise.reject(
+                                                                                new Error(
+                                                                                    "Обязателен при заполнении других полей"
+                                                                                )
+                                                                            )
+                                                                        }
                                                                     }
+
                                                                     return Promise.resolve()
                                                                 },
                                                             }),
@@ -2119,13 +2125,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                                 required:
                                                                     isGroupRequired,
                                                                 message:
-                                                                    "Введите номер телефона",
+                                                                    "Поле обязательно для заполнения",
                                                             },
                                                             {
-                                                                pattern:
-                                                                    /^\d{10}/,
-                                                                message:
-                                                                    "Номер телефон должен состоять из 10 цифр (без +7)",
+                                                                validator:
+                                                                    validatePhoneNumber,
                                                             },
                                                             ({
                                                                 getFieldValue,
@@ -2134,93 +2138,60 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                                     _,
                                                                     value
                                                                 ) {
-                                                                    const job =
-                                                                        getFieldValue(
-                                                                            [
-                                                                                "employees",
-                                                                                index,
-                                                                                "job",
-                                                                            ]
-                                                                        )
-                                                                    const fio =
-                                                                        getFieldValue(
-                                                                            [
-                                                                                "employees",
-                                                                                index,
-                                                                                "fio",
-                                                                            ]
-                                                                        )
-                                                                    const email =
-                                                                        getFieldValue(
-                                                                            [
-                                                                                "employees",
-                                                                                index,
-                                                                                "email",
-                                                                            ]
-                                                                        )
                                                                     if (
-                                                                        !value &&
-                                                                        !job &&
-                                                                        !fio &&
-                                                                        !email
+                                                                        !isGroupRequired
                                                                     ) {
-                                                                        return Promise.resolve()
-                                                                    }
-                                                                    if (
-                                                                        (!value &&
-                                                                            job) ||
-                                                                        (!value &&
-                                                                            fio) ||
-                                                                        (!value &&
-                                                                            email)
-                                                                    ) {
-                                                                        return Promise.reject(
-                                                                            new Error(
-                                                                                "Обязателен при заполнении других полей"
+                                                                        const job =
+                                                                            getFieldValue(
+                                                                                [
+                                                                                    "employees",
+                                                                                    index,
+                                                                                    "job",
+                                                                                ]
                                                                             )
-                                                                        )
-                                                                    }
-                                                                    const numericValue =
-                                                                        value.replace(
-                                                                            /\D/g,
-                                                                            ""
-                                                                        )
-                                                                    if (
-                                                                        numericValue.length >
-                                                                        10
-                                                                    ) {
-                                                                        return Promise.reject(
-                                                                            new Error(
-                                                                                "Номер телефон должен состоять из 10 цифр (без +7)"
+                                                                        const fio =
+                                                                            getFieldValue(
+                                                                                [
+                                                                                    "employees",
+                                                                                    index,
+                                                                                    "fio",
+                                                                                ]
                                                                             )
-                                                                        )
+                                                                        const email =
+                                                                            getFieldValue(
+                                                                                [
+                                                                                    "employees",
+                                                                                    index,
+                                                                                    "email",
+                                                                                ]
+                                                                            )
+                                                                        if (
+                                                                            !value &&
+                                                                            !job &&
+                                                                            !fio &&
+                                                                            !email
+                                                                        ) {
+                                                                            return Promise.resolve()
+                                                                        }
+                                                                        if (
+                                                                            (!value &&
+                                                                                job) ||
+                                                                            (!value &&
+                                                                                fio) ||
+                                                                            (!value &&
+                                                                                email)
+                                                                        ) {
+                                                                            return Promise.reject(
+                                                                                new Error(
+                                                                                    "Обязателен при заполнении других полей"
+                                                                                )
+                                                                            )
+                                                                        }
                                                                     }
+
                                                                     return Promise.resolve()
                                                                 },
                                                             }),
-                                                            //   {
-                                                            //       validator: (
-                                                            //           _,
-                                                            //           value: string
-                                                            //       ) => {
-                                                            //           const numericValue =
-                                                            //               value.replace(
-                                                            //                   /\D/g,
-                                                            //                   ''
-                                                            //               )
-                                                            //           if (
-                                                            //               numericValue.length >
-                                                            //               10
-                                                            //           ) {
-                                                            //               return Promise.reject(
-                                                            //                   new Error(
-                                                            //                       'Номер телефон должен состоять из 10 цифр (без +7)'
-                                                            //                   )
-                                                            //               )
-                                                            //           }
-                                                            //           return Promise.resolve()
-                                                            //       },
-                                                            //   },
                                                         ]}
                                                     />
                                                     <ProFormText
@@ -2270,52 +2241,57 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                                     _,
                                                                     value
                                                                 ) {
-                                                                    const job =
-                                                                        getFieldValue(
-                                                                            [
-                                                                                "employees",
-                                                                                index,
-                                                                                "job",
-                                                                            ]
-                                                                        )
-                                                                    const phone =
-                                                                        getFieldValue(
-                                                                            [
-                                                                                "employees",
-                                                                                index,
-                                                                                "phone",
-                                                                            ]
-                                                                        )
-                                                                    const fio =
-                                                                        getFieldValue(
-                                                                            [
-                                                                                "employees",
-                                                                                index,
-                                                                                "fio",
-                                                                            ]
-                                                                        )
                                                                     if (
-                                                                        !value &&
-                                                                        !job &&
-                                                                        !phone &&
-                                                                        !fio
+                                                                        !isGroupRequired
                                                                     ) {
-                                                                        return Promise.resolve()
-                                                                    }
-                                                                    if (
-                                                                        (!value &&
-                                                                            job) ||
-                                                                        (!value &&
-                                                                            phone) ||
-                                                                        (!value &&
-                                                                            fio)
-                                                                    ) {
-                                                                        return Promise.reject(
-                                                                            new Error(
-                                                                                "Обязателен при заполнении других полей"
+                                                                        const job =
+                                                                            getFieldValue(
+                                                                                [
+                                                                                    "employees",
+                                                                                    index,
+                                                                                    "job",
+                                                                                ]
                                                                             )
-                                                                        )
+                                                                        const phone =
+                                                                            getFieldValue(
+                                                                                [
+                                                                                    "employees",
+                                                                                    index,
+                                                                                    "phone",
+                                                                                ]
+                                                                            )
+                                                                        const fio =
+                                                                            getFieldValue(
+                                                                                [
+                                                                                    "employees",
+                                                                                    index,
+                                                                                    "fio",
+                                                                                ]
+                                                                            )
+                                                                        if (
+                                                                            !value &&
+                                                                            !job &&
+                                                                            !phone &&
+                                                                            !fio
+                                                                        ) {
+                                                                            return Promise.resolve()
+                                                                        }
+                                                                        if (
+                                                                            (!value &&
+                                                                                job) ||
+                                                                            (!value &&
+                                                                                phone) ||
+                                                                            (!value &&
+                                                                                fio)
+                                                                        ) {
+                                                                            return Promise.reject(
+                                                                                new Error(
+                                                                                    "Обязателен при заполнении других полей"
+                                                                                )
+                                                                            )
+                                                                        }
                                                                     }
+
                                                                     return Promise.resolve()
                                                                 },
                                                             }),
@@ -3614,11 +3590,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                             colProps={{ flex: "auto" }}
                                             name="fio"
                                             rules={[
+                                                validationRules.required,
                                                 {
-                                                    required:
-                                                        REQUIRED_FIELDS_USER,
-                                                    message:
-                                                        "Поле обязательно для заполнения",
+                                                    validator:
+                                                        validateOnlyRussianLetter,
                                                 },
                                             ]}
                                         />
@@ -3662,32 +3637,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                         "Введите номер телефона",
                                                 },
                                                 {
-                                                    pattern: /^\d{10}/,
-                                                    message:
-                                                        "Номер телефон должен состоять из 10 цифр (без +7)",
-                                                },
-                                                {
-                                                    validator: (
-                                                        _,
-                                                        value: string
-                                                    ) => {
-                                                        const numericValue =
-                                                            value.replace(
-                                                                /\D/g,
-                                                                ""
-                                                            )
-                                                        if (
-                                                            numericValue.length >
-                                                            10
-                                                        ) {
-                                                            return Promise.reject(
-                                                                new Error(
-                                                                    "Номер телефон должен состоять из 10 цифр (без +7)"
-                                                                )
-                                                            )
-                                                        }
-                                                        return Promise.resolve()
-                                                    },
+                                                    validator:
+                                                        validatePhoneNumber,
                                                 },
                                             ]}
                                         />
