@@ -21,6 +21,12 @@ import { validationStepMessage } from "utils/validations/validationStepMessage"
 import { CustomValidateErrorEntity } from "api/formSupplier/types"
 import { RuleObject } from "antd/es/form"
 import { validateInn } from "utils/validations/validateInn"
+import {
+    validateAddress,
+    validateOnlyRussianLetter,
+    validatePhoneNumber,
+    validationRules,
+} from "utils/validationRules"
 
 interface SignUpFormProps {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -148,12 +154,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                 </p>
                             }
                             name="type"
-                            rules={[
-                                {
-                                    required: true,
-                                    message: "Заполните обязательное поле",
-                                },
-                            ]}
+                            rules={[validationRules.required]}
                             options={typeValues}
                             params={undefined}
                             debounceTime={undefined}
@@ -173,12 +174,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                             onChange={(value: number) => {
                                 props.checkContact(value)
                             }}
-                            rules={[
-                                {
-                                    required: true,
-                                    message: "Заполните обязательное поле",
-                                },
-                            ]}
+                            rules={[validationRules.required]}
                             validateStatus={
                                 props.contactErrorInfo.visible ? "error" : ""
                             }
@@ -194,10 +190,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                             // width="md"
                             //   validateTrigger="onBlur"
                             rules={[
-                                {
-                                    required: true,
-                                    message: "Заполните обязательное поле",
-                                },
+                                validationRules.required,
                                 {
                                     validator: (
                                         _: RuleObject,
@@ -219,12 +212,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                 </p>
                             }
                             name="name"
-                            rules={[
-                                {
-                                    required: true,
-                                    message: "Заполните обязательное поле",
-                                },
-                            ]}
+                            rules={[validationRules.required]}
                         />
                         <ProFormText
                             label={
@@ -234,10 +222,8 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                             }
                             name="address"
                             rules={[
-                                {
-                                    required: true,
-                                    message: "Заполните обязательное поле",
-                                },
+                                validationRules.required,
+                                { validator: validateAddress },
                             ]}
                         />
                     </StepsForm.StepForm>
@@ -256,10 +242,8 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                             }
                             name="job"
                             rules={[
-                                {
-                                    required: true,
-                                    message: "Заполните обязательное поле",
-                                },
+                                validationRules.required,
+                                { validator: validateOnlyRussianLetter },
                             ]}
                         />
                         <ProForm.Group key="user">
@@ -271,10 +255,8 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                 }
                                 name="lastname"
                                 rules={[
-                                    {
-                                        required: true,
-                                        message: "Заполните обязательное поле",
-                                    },
+                                    validationRules.required,
+                                    { validator: validateOnlyRussianLetter },
                                 ]}
                             />
                             <ProFormText
@@ -283,10 +265,8 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                 }
                                 name="firstname"
                                 rules={[
-                                    {
-                                        required: true,
-                                        message: "Заполните обязательное поле",
-                                    },
+                                    validationRules.required,
+                                    { validator: validateOnlyRussianLetter },
                                 ]}
                             />
                             <ProFormText
@@ -296,6 +276,9 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                     </p>
                                 }
                                 name="surname"
+                                rules={[
+                                    { validator: validateOnlyRussianLetter },
+                                ]}
                             />
                         </ProForm.Group>
                         <ProFormText
@@ -310,31 +293,9 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                             }
                             name="phone"
                             rules={[
+                                validationRules.required,
                                 {
-                                    required: true,
-                                    message: "Введите номер телефона",
-                                },
-                                {
-                                    pattern: /^\d{10}/,
-                                    message:
-                                        "Номер телефон должен состоять из 10 цифр (без +7)",
-                                },
-                                {
-                                    validator: (_, value: string) => {
-                                        if (!value) return Promise.resolve()
-                                        const numericValue = value.replace(
-                                            /\D/g,
-                                            ""
-                                        )
-                                        if (numericValue.length > 10) {
-                                            return Promise.reject(
-                                                new Error(
-                                                    "Номер телефон должен состоять из 10 цифр (без +7)"
-                                                )
-                                            )
-                                        }
-                                        return Promise.resolve()
-                                    },
+                                    validator: validatePhoneNumber,
                                 },
                             ]}
                             fieldProps={{
@@ -383,11 +344,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                 autoComplete: "off/username",
                             }}
                             rules={[
-                                {
-                                    required: true,
-                                    message: "Заполните обязательное поле",
-                                },
-
+                                validationRules.required,
                                 {
                                     type: "email",
                                     message:
@@ -417,16 +374,11 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                 }}
                                 hasFeedback
                                 rules={[
-                                    {
-                                        required: true,
-                                        message: "Заполните обязательное поле",
-                                    },
+                                    validationRules.required,
                                     {
                                         validator: (_, value: string) => {
                                             if (!value) {
-                                                return Promise.reject(
-                                                    new Error("Введите пароль")
-                                                )
+                                                return Promise.resolve()
                                             } else if (!/[A-Z]/.test(value)) {
                                                 return Promise.reject(
                                                     new Error(
@@ -488,11 +440,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                                 </p>
                                             }
                                             rules={[
-                                                {
-                                                    required: true,
-                                                    message:
-                                                        "Подтвердите пароль",
-                                                },
+                                                validationRules.required,
                                                 {
                                                     validator: (
                                                         _,
@@ -533,8 +481,9 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                             }
                             rules={[
                                 {
-                                    required: true,
-                                    message: "Пожалуйста, укажите сервисы",
+                                    ...validationRules.required,
+                                    message:
+                                        "Пожалуйста, укажите группы товаров поставщика",
                                 },
                             ]}
                         >
@@ -573,7 +522,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                             }
                             rules={[
                                 {
-                                    required: true,
+                                    ...validationRules.required,
                                     message: "Пожалуйста, укажите сервисы",
                                 },
                             ]}
@@ -596,7 +545,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                             name="agreement"
                             rules={[
                                 {
-                                    required: true,
+                                    ...validationRules.required,
                                     message:
                                         "Пожалуйста, примите соглашение о обработке персональных данных",
                                 },
