@@ -14,8 +14,6 @@ import environment from "config"
 import React, { useEffect, useState } from "react"
 import { CONTRACT_VALUES } from "const/constants"
 import { TitleModal } from "components/ui/titleModal/titleModal"
-import { IContactErrorInfo } from "containers/auth/signUp"
-import { DebouncedFunc } from "lodash"
 import { renameButton } from "utils/renameButtom"
 import { CustomValidateErrorEntity } from "api/formSupplier/types"
 import { RuleObject } from "antd/es/form"
@@ -27,30 +25,9 @@ import {
     validateInn,
     validationStepMessage,
 } from "utils/validationRules"
+import { ISignUpFormProps, ISignUpFormService } from "types"
 
-interface SignUpFormProps {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    submitRegistration(values: any): Promise<boolean | void>
-    // searchInfoByInn(inn: string): void
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    formMapRef: React.MutableRefObject<React.MutableRefObject<any>[]>
-    loading: boolean
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    setLoading(loading: boolean): any
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    setReCapthca(reCapthca: boolean): any
-    captchaRef: React.LegacyRef<Reaptcha> | undefined
-    contactErrorInfo: IContactErrorInfo
-    checkContact: (contactValue: number) => void
-    debouncedSearchInfoByInn: DebouncedFunc<(inn: string) => void>
-}
-
-interface IService {
-    label: React.ReactNode
-    value: string
-}
-
-export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
+export const SignUpForm: React.FC<ISignUpFormProps> = (props) => {
     const { data: typeValues, isFetching: loadingTypeValues } =
         registrationApi.endpoints.getPartnerTypes.useQuery()
     const { data: waresGroup, isFetching: loadingWaresGroup } =
@@ -58,7 +35,9 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
     const { data: services, isFetching: loadingServices } =
         registrationApi.endpoints.getServices.useQuery()
 
-    const [filteredServices, setFilteredServices] = useState<IService[]>([])
+    const [filteredServices, setFilteredServices] = useState<
+        ISignUpFormService[]
+    >([])
     const [selectedType, setSelectedType] = useState<string | undefined>(
         undefined
     )
