@@ -983,14 +983,15 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                     validationRules.required,
                                     () => ({
                                         validator(_, value) {
-                                            if (!/^\d+$/.test(value)) {
+                                            if (!value) {
+                                                return Promise.resolve()
+                                            } else if (!/^\d+$/.test(value)) {
                                                 return Promise.reject(
                                                     new Error(
                                                         "ОГРН может состоять только из цифр"
                                                     )
                                                 )
-                                            }
-                                            if (
+                                            } else if (
                                                 !value ||
                                                 value.length === 13 ||
                                                 value.length === 15
@@ -1019,14 +1020,15 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                     validationRules.required,
                                     () => ({
                                         validator(_, value) {
-                                            if (!/^\d+$/.test(value)) {
+                                            if (!value) {
+                                                return Promise.resolve()
+                                            } else if (!/^\d+$/.test(value)) {
                                                 return Promise.reject(
                                                     new Error(
                                                         "ОКПО может состоять только из цифр"
                                                     )
                                                 )
-                                            }
-                                            if (
+                                            } else if (
                                                 !value ||
                                                 value.length === 8 ||
                                                 value.length === 10
@@ -1162,14 +1164,17 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                             validationRules.required,
                                             () => ({
                                                 validator(_, value) {
-                                                    if (!/^\d+$/.test(value)) {
+                                                    if (!value) {
+                                                        return Promise.resolve()
+                                                    } else if (
+                                                        !/^\d+$/.test(value)
+                                                    ) {
                                                         return Promise.reject(
                                                             new Error(
                                                                 "Расчетный счет может состоять только из цифр"
                                                             )
                                                         )
-                                                    }
-                                                    if (
+                                                    } else if (
                                                         value.length < 20 ||
                                                         value.length > 20
                                                     ) {
@@ -1208,14 +1213,17 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                             validationRules.required,
                                             () => ({
                                                 validator(_, value) {
-                                                    if (!/^\d+$/.test(value)) {
+                                                    if (!value) {
+                                                        return Promise.resolve()
+                                                    } else if (
+                                                        !/^\d+$/.test(value)
+                                                    ) {
                                                         return Promise.reject(
                                                             new Error(
                                                                 "Корреспондентский счет может состоять только из цифр"
                                                             )
                                                         )
-                                                    }
-                                                    if (
+                                                    } else if (
                                                         value.length < 20 ||
                                                         value.length > 20
                                                     ) {
@@ -1243,14 +1251,17 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                             validationRules.required,
                                             () => ({
                                                 validator(_, value) {
-                                                    if (!/^\d+$/.test(value)) {
+                                                    if (!value) {
+                                                        return Promise.resolve()
+                                                    } else if (
+                                                        !/^\d+$/.test(value)
+                                                    ) {
                                                         return Promise.reject(
                                                             new Error(
                                                                 "БИК может состоять только из цифр"
                                                             )
                                                         )
-                                                    }
-                                                    if (
+                                                    } else if (
                                                         value.length < 9 ||
                                                         value.length > 9
                                                     ) {
@@ -2378,7 +2389,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                             disabled={
                                                                 blockingFiled
                                                             }
-                                                            label="Адрес"
+                                                            label={
+                                                                <p className="FormSupplierComponent__subtitle">
+                                                                    Адрес
+                                                                </p>
+                                                            }
                                                             colProps={{
                                                                 md: 16,
                                                                 xl: 12,
@@ -2393,7 +2408,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                             disabled={
                                                                 blockingFiled
                                                             }
-                                                            label="КПП ОП"
+                                                            label={
+                                                                <p className="FormSupplierComponent__subtitle">
+                                                                    КПП ОП
+                                                                </p>
+                                                            }
                                                             colProps={{
                                                                 md: 10,
                                                                 xl: 6,
@@ -2411,7 +2430,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                             disabled={
                                                                 blockingFiled
                                                             }
-                                                            label="Площадь"
+                                                            label={
+                                                                <p className="FormSupplierComponent__subtitle">
+                                                                    Площадь
+                                                                </p>
+                                                            }
                                                             colProps={{
                                                                 md: 10,
                                                                 xl: 6,
@@ -3210,7 +3233,9 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                     validationRules.required,
                                                     () => ({
                                                         validator(_, value) {
-                                                            if (
+                                                            if (!value) {
+                                                                return Promise.resolve()
+                                                            } else if (
                                                                 !/^\d+$/.test(
                                                                     value
                                                                 )
@@ -3220,8 +3245,9 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                                         "Можно указывать только цифры"
                                                                     )
                                                                 )
-                                                            }
-                                                            if (value < 1) {
+                                                            } else if (
+                                                                value < 1
+                                                            ) {
                                                                 return Promise.reject(
                                                                     new Error(
                                                                         "Необходимо указать больше 0 дней"
