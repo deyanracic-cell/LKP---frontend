@@ -46,15 +46,14 @@ import { registrationApi } from "api/registrartion/api"
 import { TitlePage } from "components/ui/titlePage/titlePage"
 import { BaseButton } from "components/ui/BaseButton/BaseButton"
 import { REQUIRED_FIELDS_USER, YES_NO_VALUES } from "const/constants"
-import {} from "containers/services/formSupplier"
 import { renameButton } from "utils/renameButtom"
-import { validationStepMessage } from "utils/validations/validationStepMessage"
-import { validateInn } from "utils/validations/validateInn"
+import { validateInn } from "utils/validationRules"
 import {
     validateAddress,
     validateOnlyRussianLetter,
     validatePhoneNumber,
     validationRules,
+    validationStepMessage,
 } from "utils/validationRules"
 
 const { Link } = Typography

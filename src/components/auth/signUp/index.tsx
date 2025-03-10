@@ -17,15 +17,15 @@ import { TitleModal } from "components/ui/titleModal/titleModal"
 import { IContactErrorInfo } from "containers/auth/signUp"
 import { DebouncedFunc } from "lodash"
 import { renameButton } from "utils/renameButtom"
-import { validationStepMessage } from "utils/validations/validationStepMessage"
 import { CustomValidateErrorEntity } from "api/formSupplier/types"
 import { RuleObject } from "antd/es/form"
-import { validateInn } from "utils/validations/validateInn"
 import {
     validateAddress,
     validateOnlyRussianLetter,
     validatePhoneNumber,
     validationRules,
+    validateInn,
+    validationStepMessage,
 } from "utils/validationRules"
 
 interface SignUpFormProps {
