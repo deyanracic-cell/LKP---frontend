@@ -10,7 +10,6 @@ import { formSupplierApi } from "api/formSupplier/api"
 import { DateFormat, ISupplierWaresGroup } from "types"
 // eslint-disable-next-line import/no-extraneous-dependencies
 import { ExclamationCircleOutlined } from "@ant-design/icons"
-
 import { UploadFile } from "antd/lib"
 import {
     IContactOfProviderTable,
@@ -31,7 +30,7 @@ import { useNavigate } from "react-router-dom"
 import { lsToken } from "modules/local_storage/token"
 import { authActions } from "redux/actions"
 import { registrationApi } from "api/registrartion/api"
-import { validationStepMessage } from "utils/validations/validationStepMessage"
+import { validationStepMessage } from "utils/validationRules"
 
 export const FormSupplierContainer: React.FC = () => {
     const dispatch = useDispatch()

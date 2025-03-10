@@ -45,16 +45,28 @@ import { openNotification } from "modules/common"
 import { registrationApi } from "api/registrartion/api"
 import { TitlePage } from "components/ui/titlePage/titlePage"
 import { BaseButton } from "components/ui/BaseButton/BaseButton"
-import { REQUIRED_FIELDS_USER, YES_NO_VALUES } from "const/constants"
-import {} from "containers/services/formSupplier"
+import {
+    REQUIRED_FIELDS_USER,
+    YES_NO_VALUES,
+    YesNoValuesTypical,
+} from "const/constants"
 import { renameButton } from "utils/renameButtom"
-import { validationStepMessage } from "utils/validations/validationStepMessage"
-import { validateInn } from "utils/validations/validateInn"
+import {
+    validateInn,
+    validateKpp,
+    validateOgrn,
+    validateOkpo,
+    validateCurrentAccount,
+    validateCorrespondentAccount,
+    validateBik,
+    validateDays,
+} from "utils/validationRules"
 import {
     validateAddress,
     validateOnlyRussianLetter,
     validatePhoneNumber,
     validationRules,
+    validationStepMessage,
 } from "utils/validationRules"
 
 const { Link } = Typography
@@ -128,9 +140,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
             isFetching: loadingCommercialRules,
         } = formSupplierApi.endpoints.getCommercialTermsRules.useQuery()
 
-        // const { data: providersEdoResponse, isFetching: loadingProvidersEdo } =
-        //     formSupplierApi.endpoints.getProvidersEdo.useQuery()
-
         const { data: formatsResponse, isFetching: loadingFormats } =
             formSupplierApi.endpoints.getFormats.useQuery()
 
@@ -190,30 +199,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                 )
             }
 
-            // return [
-            //   {
-            //     uid: "-1",
-            //     name: stadardForm?.title ? stadardForm?.title : "",
-            //     status: "done" as UploadFileStatus,
-            //     url: stadardForm?.link,
-            //   },
-            // ];
-            // console.log('stadardForm', stadardForm?.link ? stadardForm?.link : '')
             return stadardForm?.link ? stadardForm?.link : ""
         }
-
-        const YesNoValuesTypical = (typicalConditionYes: boolean) => [
-            {
-                value: true,
-                label: "Да",
-                typicalCondition: typicalConditionYes,
-            },
-            {
-                value: false,
-                label: "Нет",
-                typicalCondition: !typicalConditionYes,
-            },
-        ]
 
         const isTypicalConditions = (value: any, options: any) => {
             if (value === undefined) {
@@ -233,14 +220,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                       "signingStandardForm"
                   )
                 : undefined
-            // const signingStandardForm = undefined;
             return {
                 ...{
                     rules: [
                         validationRules.required,
-                        // {
-                        //     required: REQUIRED_FIELDS_USER,
-                        // },
                         {
                             validator: (_: any, value: string) => {
                                 if (
@@ -260,7 +243,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                     ],
                 },
                 ...(value !== undefined && {
-                    // className: "typical-conditions",
                     help: isTypical ? (
                         <span className="typical-conditions">
                             Выбрано типовое условие
@@ -294,8 +276,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                       "signingStandardForm"
                   )
                 : undefined
-
-            // const signingStandardForm = undefined
 
             return options
                 ? options.map((o) => ({
@@ -347,19 +327,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                 waresGroups: updatedValues,
             })
 
-            // логика установка значений для deferment_of_payment и period_changes_goods
-            // const hasInitialValues =
-            //     props.formMapRef.current[2]?.current?.getFieldsValue()
-
             // ищем приоритетную группу
             const waresGroupPriority = updatedValues?.find(
                 (e: any) => e?.priority === true
             )
-            // если initialValues нету, то устанавливаем initialValue для deferment_of_payment и period_changes_goods
-            // if (!hasInitialValues.deferment_of_payment) {
-            // }
-            // if (!hasInitialValues.period_changes_goods) {
-            // }
 
             if (waresGroupPriority) {
                 // устанавливаем initialValue для deferment_of_payment
@@ -783,8 +754,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                     await props.submitStepRegistration(0, false)
                                 return success
                             }}
-
-                            // size="small"
                         >
                             <ProFormItem
                                 name="fullName"
@@ -832,7 +801,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                             )
                                         }
                                     }}
-                                    //   onSearch={(text) => infoByNamePerformFetch(text)}
                                     onSearch={(text) => {
                                         if (text.length > 1) {
                                             debouncedFetch(text)
@@ -875,7 +843,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                     </p>
                                 }
                                 name="holdingName"
-                                rules={[{ required: false }]}
                             />
                             <ProFormText
                                 disabled={blockingFiled}
@@ -886,7 +853,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                     </p>
                                 }
                                 name="previousName"
-                                rules={[{ required: false }]}
                             />
                             <ProFormText
                                 disabled={blockingFiled}
@@ -932,39 +898,9 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                 {
                                                     required: isKppRequired,
                                                     message:
-                                                        "КПП обязателен для заполнения",
+                                                        "Поле обязательно для заполнения",
                                                 },
-                                                () => {
-                                                    return {
-                                                        validator(_, value) {
-                                                            if (!value) {
-                                                                return Promise.resolve()
-                                                            }
-                                                            if (
-                                                                !/^\d+$/.test(
-                                                                    value
-                                                                )
-                                                            ) {
-                                                                return Promise.reject(
-                                                                    new Error(
-                                                                        "КПП может состоять только из цифр"
-                                                                    )
-                                                                )
-                                                            }
-                                                            if (
-                                                                value.length <=
-                                                                9
-                                                            ) {
-                                                                return Promise.resolve()
-                                                            }
-                                                            return Promise.reject(
-                                                                new Error(
-                                                                    "КПП должен состоять из 9 цифр"
-                                                                )
-                                                            )
-                                                        },
-                                                    }
-                                                },
+                                                { validator: validateKpp },
                                             ]}
                                         />
                                     )
@@ -981,30 +917,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                 name="ogrn"
                                 rules={[
                                     validationRules.required,
-                                    () => ({
-                                        validator(_, value) {
-                                            if (!value) {
-                                                return Promise.resolve()
-                                            } else if (!/^\d+$/.test(value)) {
-                                                return Promise.reject(
-                                                    new Error(
-                                                        "ОГРН может состоять только из цифр"
-                                                    )
-                                                )
-                                            } else if (
-                                                !value ||
-                                                value.length === 13 ||
-                                                value.length === 15
-                                            ) {
-                                                return Promise.resolve()
-                                            }
-                                            return Promise.reject(
-                                                new Error(
-                                                    "ОГРН должен состоять из 13 или 15 цифр"
-                                                )
-                                            )
-                                        },
-                                    }),
+                                    { validator: validateOgrn },
                                 ]}
                             />
                             <ProFormText
@@ -1018,30 +931,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                 name="okpo"
                                 rules={[
                                     validationRules.required,
-                                    () => ({
-                                        validator(_, value) {
-                                            if (!value) {
-                                                return Promise.resolve()
-                                            } else if (!/^\d+$/.test(value)) {
-                                                return Promise.reject(
-                                                    new Error(
-                                                        "ОКПО может состоять только из цифр"
-                                                    )
-                                                )
-                                            } else if (
-                                                !value ||
-                                                value.length === 8 ||
-                                                value.length === 10
-                                            ) {
-                                                return Promise.resolve()
-                                            }
-                                            return Promise.reject(
-                                                new Error(
-                                                    "ОКПО должен состоять из 8 или 10 цифр"
-                                                )
-                                            )
-                                        },
-                                    }),
+                                    { validator: validateOkpo },
                                 ]}
                             />
                             <ProFormSelect
@@ -1162,31 +1052,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                         colProps={{ md: 12, xl: 6 }}
                                         rules={[
                                             validationRules.required,
-                                            () => ({
-                                                validator(_, value) {
-                                                    if (!value) {
-                                                        return Promise.resolve()
-                                                    } else if (
-                                                        !/^\d+$/.test(value)
-                                                    ) {
-                                                        return Promise.reject(
-                                                            new Error(
-                                                                "Расчетный счет может состоять только из цифр"
-                                                            )
-                                                        )
-                                                    } else if (
-                                                        value.length < 20 ||
-                                                        value.length > 20
-                                                    ) {
-                                                        return Promise.reject(
-                                                            new Error(
-                                                                "Расчетный счет должен состоять из 20 цифр"
-                                                            )
-                                                        )
-                                                    }
-                                                    return Promise.resolve()
-                                                },
-                                            }),
+                                            {
+                                                validator:
+                                                    validateCurrentAccount,
+                                            },
                                         ]}
                                     />
                                     <ProFormText
@@ -1196,7 +1065,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                 В банке
                                             </p>
                                         }
-                                        name={"bank"}
+                                        name="bank"
                                         colProps={{ md: 12, xl: 6 }}
                                         rules={[validationRules.required]}
                                     />
@@ -1211,31 +1080,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                         colProps={{ md: 12, xl: 6 }}
                                         rules={[
                                             validationRules.required,
-                                            () => ({
-                                                validator(_, value) {
-                                                    if (!value) {
-                                                        return Promise.resolve()
-                                                    } else if (
-                                                        !/^\d+$/.test(value)
-                                                    ) {
-                                                        return Promise.reject(
-                                                            new Error(
-                                                                "Корреспондентский счет может состоять только из цифр"
-                                                            )
-                                                        )
-                                                    } else if (
-                                                        value.length < 20 ||
-                                                        value.length > 20
-                                                    ) {
-                                                        return Promise.reject(
-                                                            new Error(
-                                                                "Корреспондентский счет должен состоять из 20 цифр"
-                                                            )
-                                                        )
-                                                    }
-                                                    return Promise.resolve()
-                                                },
-                                            }),
+                                            {
+                                                validator:
+                                                    validateCorrespondentAccount,
+                                            },
                                         ]}
                                     />
                                     <ProFormText
@@ -1249,31 +1097,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                         colProps={{ md: 12, xl: 6 }}
                                         rules={[
                                             validationRules.required,
-                                            () => ({
-                                                validator(_, value) {
-                                                    if (!value) {
-                                                        return Promise.resolve()
-                                                    } else if (
-                                                        !/^\d+$/.test(value)
-                                                    ) {
-                                                        return Promise.reject(
-                                                            new Error(
-                                                                "БИК может состоять только из цифр"
-                                                            )
-                                                        )
-                                                    } else if (
-                                                        value.length < 9 ||
-                                                        value.length > 9
-                                                    ) {
-                                                        return Promise.reject(
-                                                            new Error(
-                                                                "БИК должен состоять из 9 цифр"
-                                                            )
-                                                        )
-                                                    }
-                                                    return Promise.resolve()
-                                                },
-                                            }),
+                                            { validator: validateBik },
                                         ]}
                                     />
                                 </ProFormGroup>
@@ -3231,32 +3055,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                 name="days"
                                                 rules={[
                                                     validationRules.required,
-                                                    () => ({
-                                                        validator(_, value) {
-                                                            if (!value) {
-                                                                return Promise.resolve()
-                                                            } else if (
-                                                                !/^\d+$/.test(
-                                                                    value
-                                                                )
-                                                            ) {
-                                                                return Promise.reject(
-                                                                    new Error(
-                                                                        "Можно указывать только цифры"
-                                                                    )
-                                                                )
-                                                            } else if (
-                                                                value < 1
-                                                            ) {
-                                                                return Promise.reject(
-                                                                    new Error(
-                                                                        "Необходимо указать больше 0 дней"
-                                                                    )
-                                                                )
-                                                            }
-                                                            return Promise.resolve()
-                                                        },
-                                                    }),
+                                                    { validator: validateDays },
                                                 ]}
                                                 placeholder={`${
                                                     REQUIRED_FIELDS_USER
@@ -3465,11 +3264,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                 freeDeliveryResponse?.data
                                             )}
                                             rules={[validationRules.required]}
-                                            // options={
-                                            //   freeDeliveryResponse?.data
-                                            //     ? freeDeliveryResponse?.data
-                                            //     : []
-                                            // }
                                         />
                                     )}
                                 </ProForm.Item>
@@ -3686,25 +3480,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                     2,
                                     false
                                 )
-                                // if (props.formId) {
-                                //   return true;
-                                //   // await props.submitFirstStepRegistration(values);
-                                // } else {
-                                //   const confirmed = await modal.confirm({
-                                //     title:
-                                //       "Для следующего шага необходимо сохранить анкету. Сохранить?",
-                                //     centered: true,
-                                //     icon: <ExclamationCircleOutlined rev={undefined} />,
-                                //     okText: "Подтвердить",
-                                //     async onOk() {
-                                //       return await props.submitStepRegistration(2);
-                                //     },
-                                //     onCancel() {
-                                //       return false;
-                                //     },
-                                //   });
-                                //   return confirmed;
-                                // }
                             }}
                         >
                             {/* это чтобы прогрузились initialValue */}
@@ -4255,7 +4030,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                         </StepsForm.StepForm>
                     </StepsForm>
                 </Spin>
-
                 {contextHolder}
             </div>
         )

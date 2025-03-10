@@ -14,43 +14,22 @@ import environment from "config"
 import React, { useEffect, useState } from "react"
 import { CONTRACT_VALUES } from "const/constants"
 import { TitleModal } from "components/ui/titleModal/titleModal"
-import { IContactErrorInfo } from "containers/auth/signUp"
-import { DebouncedFunc } from "lodash"
 import { renameButton } from "utils/renameButtom"
-import { validationStepMessage } from "utils/validations/validationStepMessage"
 import { CustomValidateErrorEntity } from "api/formSupplier/types"
 import { RuleObject } from "antd/es/form"
-import { validateInn } from "utils/validations/validateInn"
 import {
     validateAddress,
     validateOnlyRussianLetter,
     validatePhoneNumber,
     validationRules,
+    validateInn,
+    validationStepMessage,
+    validatePassword,
+    validateConfirmPassword,
 } from "utils/validationRules"
+import { ISignUpFormProps, ISignUpFormService } from "types"
 
-interface SignUpFormProps {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    submitRegistration(values: any): Promise<boolean | void>
-    // searchInfoByInn(inn: string): void
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    formMapRef: React.MutableRefObject<React.MutableRefObject<any>[]>
-    loading: boolean
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    setLoading(loading: boolean): any
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    setReCapthca(reCapthca: boolean): any
-    captchaRef: React.LegacyRef<Reaptcha> | undefined
-    contactErrorInfo: IContactErrorInfo
-    checkContact: (contactValue: number) => void
-    debouncedSearchInfoByInn: DebouncedFunc<(inn: string) => void>
-}
-
-interface IService {
-    label: React.ReactNode
-    value: string
-}
-
-export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
+export const SignUpForm: React.FC<ISignUpFormProps> = (props) => {
     const { data: typeValues, isFetching: loadingTypeValues } =
         registrationApi.endpoints.getPartnerTypes.useQuery()
     const { data: waresGroup, isFetching: loadingWaresGroup } =
@@ -58,7 +37,9 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
     const { data: services, isFetching: loadingServices } =
         registrationApi.endpoints.getServices.useQuery()
 
-    const [filteredServices, setFilteredServices] = useState<IService[]>([])
+    const [filteredServices, setFilteredServices] = useState<
+        ISignUpFormService[]
+    >([])
     const [selectedType, setSelectedType] = useState<string | undefined>(
         undefined
     )
@@ -99,7 +80,6 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                     formMapRef={props.formMapRef}
                     onFinish={(values) => {
                         return props.submitRegistration(values)
-                        // return Promise.resolve(true);
                     }}
                     submitter={{
                         render: (_, dom) => {
@@ -187,8 +167,6 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                         <ProFormText
                             label={<p className="SignUpForm__subtitle">ИНН</p>}
                             name="inn"
-                            // width="md"
-                            //   validateTrigger="onBlur"
                             rules={[
                                 validationRules.required,
                                 {
@@ -300,12 +278,9 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                             ]}
                             fieldProps={{
                                 maxLength: 12,
-                                // formatter: (value: string) => {
-                                //    const numericValue = value.replace(/\D/g, '').slice(1)
-                                //     return numericValue ? `+7 ${numericValue}` : '+7'
-                                // },
-                                // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                                onChange: (e: any) => {
+                                onChange: (
+                                    e: React.ChangeEvent<HTMLInputElement>
+                                ) => {
                                     const numericValue = e.target.value.replace(
                                         /\D/g,
                                         ""
@@ -315,8 +290,12 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                         10
                                     )}`
                                 },
-                                // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                                onBlur: (e: any) => {
+                                onBlur: (
+                                    e: React.FocusEvent<
+                                        HTMLInputElement,
+                                        Element
+                                    >
+                                ) => {
                                     const numericValue = e.target.value
                                         .replace(/\D/g, "")
                                         .slice(1)
@@ -375,52 +354,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                 hasFeedback
                                 rules={[
                                     validationRules.required,
-                                    {
-                                        validator: (_, value: string) => {
-                                            if (!value) {
-                                                return Promise.resolve()
-                                            } else if (!/[A-Z]/.test(value)) {
-                                                return Promise.reject(
-                                                    new Error(
-                                                        "Пароль должен содержать хотя бы одну заглавную букву"
-                                                    )
-                                                )
-                                            } else if (!/[a-z]/.test(value)) {
-                                                return Promise.reject(
-                                                    new Error(
-                                                        "Пароль должен содержать хотя бы одну строчную букву"
-                                                    )
-                                                )
-                                            } else if (!/[0-9]/.test(value)) {
-                                                return Promise.reject(
-                                                    new Error(
-                                                        "Пароль должен содержать хотя бы одну цифру"
-                                                    )
-                                                )
-                                            } else if (
-                                                !/[!@#$%^&*]/.test(value)
-                                            ) {
-                                                return Promise.reject(
-                                                    new Error(
-                                                        "Пароль должен содержать хотя бы один специальный символ"
-                                                    )
-                                                )
-                                            } else if (/\s/.test(value)) {
-                                                return Promise.reject(
-                                                    new Error(
-                                                        "Пароль не должен содержать пробелы"
-                                                    )
-                                                )
-                                            } else if (value.length < 8) {
-                                                return Promise.reject(
-                                                    new Error(
-                                                        "Пароль должен быть не менее 8 символов"
-                                                    )
-                                                )
-                                            }
-                                            return Promise.resolve()
-                                        },
-                                    },
+                                    { validator: validatePassword },
                                 ]}
                             />
                             <ProFormDependency name={["password"]}>
@@ -442,22 +376,10 @@ export const SignUpForm: React.FC<SignUpFormProps> = (props) => {
                                             rules={[
                                                 validationRules.required,
                                                 {
-                                                    validator: (
-                                                        _,
-                                                        value: string
-                                                    ) => {
-                                                        if (
-                                                            !value ||
-                                                            password === value
-                                                        ) {
-                                                            return Promise.resolve()
-                                                        }
-                                                        return Promise.reject(
-                                                            new Error(
-                                                                "Пароли не совпадают"
-                                                            )
-                                                        )
-                                                    },
+                                                    validator:
+                                                        validateConfirmPassword(
+                                                            password
+                                                        ),
                                                 },
                                             ]}
                                         />

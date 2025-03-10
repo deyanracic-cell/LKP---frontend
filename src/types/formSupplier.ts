@@ -7,6 +7,9 @@ import {
     IDiadocCounteragent,
     IFilePostData,
 } from "api/formSupplier/types"
+import { IContactErrorInfo } from "containers/auth/signUp"
+import { DebouncedFunc } from "lodash"
+import Reaptcha from "reaptcha"
 
 export interface FromSupplierComponentProps {
     submitStepRegistration(
@@ -50,6 +53,22 @@ enum SupplierType {
 }
 export interface ISupplierState {
     status: SupplierStatusType
+}
+
+export interface ISignUpFormProps {
+    submitRegistration(values: any): Promise<boolean | void>
+    formMapRef: React.MutableRefObject<React.MutableRefObject<any>[]>
+    loading: boolean
+    setLoading(loading: boolean): any
+    setReCapthca(reCapthca: boolean): any
+    captchaRef: React.LegacyRef<Reaptcha> | undefined
+    contactErrorInfo: IContactErrorInfo
+    checkContact: (contactValue: number) => void
+    debouncedSearchInfoByInn: DebouncedFunc<(inn: string) => void>
+}
+export interface ISignUpFormService {
+    label: React.ReactNode
+    value: string
 }
 export enum SupplierStatusType {
     active = "ACTIVE",
