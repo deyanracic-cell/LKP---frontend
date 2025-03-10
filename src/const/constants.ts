@@ -111,3 +111,16 @@ export const TAB_KEYS_OUTSORSING = {
     EMPLOYEES: "employees",
     PRETENSIONS: "pretensions",
 }
+
+export const YesNoValuesTypical = (typicalConditionYes: boolean) => [
+    {
+        value: true,
+        label: "Да",
+        typicalCondition: typicalConditionYes,
+    },
+    {
+        value: false,
+        label: "Нет",
+        typicalCondition: !typicalConditionYes,
+    },
+]

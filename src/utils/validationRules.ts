@@ -188,3 +188,92 @@ export const validateConfirmPassword = (password: string) => {
         return Promise.reject(new Error("Пароли не совпадают"))
     }
 }
+
+export const validateKpp = (_: RuleObject, value: string) => {
+    if (!value) {
+        return Promise.resolve()
+    }
+    if (!/^\d+$/.test(value)) {
+        return Promise.reject(new Error("КПП может состоять только из цифр"))
+    }
+    if (value.length <= 9) {
+        return Promise.resolve()
+    }
+    return Promise.reject(new Error("КПП должен состоять из 9 цифр"))
+}
+
+export const validateOgrn = (_: RuleObject, value: string) => {
+    if (!value) {
+        return Promise.resolve()
+    } else if (!/^\d+$/.test(value)) {
+        return Promise.reject(new Error("ОГРН может состоять только из цифр"))
+    } else if (!value || value.length === 13 || value.length === 15) {
+        return Promise.resolve()
+    }
+    return Promise.reject(new Error("ОГРН должен состоять из 13 или 15 цифр"))
+}
+
+export const validateOkpo = (_: RuleObject, value: string) => {
+    if (!value) {
+        return Promise.resolve()
+    } else if (!/^\d+$/.test(value)) {
+        return Promise.reject(new Error("ОКПО может состоять только из цифр"))
+    } else if (!value || value.length === 8 || value.length === 10) {
+        return Promise.resolve()
+    }
+    return Promise.reject(new Error("ОКПО должен состоять из 8 или 10 цифр"))
+}
+
+// расчетный счет
+export const validateCurrentAccount = (_: RuleObject, value: string) => {
+    if (!value) {
+        return Promise.resolve()
+    } else if (!/^\d+$/.test(value)) {
+        return Promise.reject(
+            new Error("Расчетный счет может состоять только из цифр")
+        )
+    } else if (value.length < 20 || value.length > 20) {
+        return Promise.reject(
+            new Error("Расчетный счет должен состоять из 20 цифр")
+        )
+    }
+    return Promise.resolve()
+}
+
+// корреспондентский счет
+export const validateCorrespondentAccount = (_: RuleObject, value: string) => {
+    if (!value) {
+        return Promise.resolve()
+    } else if (!/^\d+$/.test(value)) {
+        return Promise.reject(
+            new Error("Корреспондентский счет может состоять только из цифр")
+        )
+    } else if (value.length < 20 || value.length > 20) {
+        return Promise.reject(
+            new Error("Корреспондентский счет должен состоять из 20 цифр")
+        )
+    }
+    return Promise.resolve()
+}
+
+export const validateBik = (_: RuleObject, value: string) => {
+    if (!value) {
+        return Promise.resolve()
+    } else if (!/^\d+$/.test(value)) {
+        return Promise.reject(new Error("БИК может состоять только из цифр"))
+    } else if (value.length < 9 || value.length > 9) {
+        return Promise.reject(new Error("БИК должен состоять из 9 цифр"))
+    }
+    return Promise.resolve()
+}
+
+export const validateDays = (_: RuleObject, value: string) => {
+    if (!value) {
+        return Promise.resolve()
+    } else if (!/^\d+$/.test(value)) {
+        return Promise.reject(new Error("Можно указывать только цифры"))
+    } else if (Number(value) < 1) {
+        return Promise.reject(new Error("Необходимо указать больше 0 дней"))
+    }
+    return Promise.resolve()
+}
