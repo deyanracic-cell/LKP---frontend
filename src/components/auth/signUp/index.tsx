@@ -24,6 +24,8 @@ import {
     validationRules,
     validateInn,
     validationStepMessage,
+    validatePassword,
+    validateConfirmPassword,
 } from "utils/validationRules"
 import { ISignUpFormProps, ISignUpFormService } from "types"
 
@@ -78,7 +80,6 @@ export const SignUpForm: React.FC<ISignUpFormProps> = (props) => {
                     formMapRef={props.formMapRef}
                     onFinish={(values) => {
                         return props.submitRegistration(values)
-                        // return Promise.resolve(true);
                     }}
                     submitter={{
                         render: (_, dom) => {
@@ -166,8 +167,6 @@ export const SignUpForm: React.FC<ISignUpFormProps> = (props) => {
                         <ProFormText
                             label={<p className="SignUpForm__subtitle">ИНН</p>}
                             name="inn"
-                            // width="md"
-                            //   validateTrigger="onBlur"
                             rules={[
                                 validationRules.required,
                                 {
@@ -279,12 +278,9 @@ export const SignUpForm: React.FC<ISignUpFormProps> = (props) => {
                             ]}
                             fieldProps={{
                                 maxLength: 12,
-                                // formatter: (value: string) => {
-                                //    const numericValue = value.replace(/\D/g, '').slice(1)
-                                //     return numericValue ? `+7 ${numericValue}` : '+7'
-                                // },
-                                // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                                onChange: (e: any) => {
+                                onChange: (
+                                    e: React.ChangeEvent<HTMLInputElement>
+                                ) => {
                                     const numericValue = e.target.value.replace(
                                         /\D/g,
                                         ""
@@ -294,8 +290,12 @@ export const SignUpForm: React.FC<ISignUpFormProps> = (props) => {
                                         10
                                     )}`
                                 },
-                                // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                                onBlur: (e: any) => {
+                                onBlur: (
+                                    e: React.FocusEvent<
+                                        HTMLInputElement,
+                                        Element
+                                    >
+                                ) => {
                                     const numericValue = e.target.value
                                         .replace(/\D/g, "")
                                         .slice(1)
@@ -354,52 +354,7 @@ export const SignUpForm: React.FC<ISignUpFormProps> = (props) => {
                                 hasFeedback
                                 rules={[
                                     validationRules.required,
-                                    {
-                                        validator: (_, value: string) => {
-                                            if (!value) {
-                                                return Promise.resolve()
-                                            } else if (!/[A-Z]/.test(value)) {
-                                                return Promise.reject(
-                                                    new Error(
-                                                        "Пароль должен содержать хотя бы одну заглавную букву"
-                                                    )
-                                                )
-                                            } else if (!/[a-z]/.test(value)) {
-                                                return Promise.reject(
-                                                    new Error(
-                                                        "Пароль должен содержать хотя бы одну строчную букву"
-                                                    )
-                                                )
-                                            } else if (!/[0-9]/.test(value)) {
-                                                return Promise.reject(
-                                                    new Error(
-                                                        "Пароль должен содержать хотя бы одну цифру"
-                                                    )
-                                                )
-                                            } else if (
-                                                !/[!@#$%^&*]/.test(value)
-                                            ) {
-                                                return Promise.reject(
-                                                    new Error(
-                                                        "Пароль должен содержать хотя бы один специальный символ"
-                                                    )
-                                                )
-                                            } else if (/\s/.test(value)) {
-                                                return Promise.reject(
-                                                    new Error(
-                                                        "Пароль не должен содержать пробелы"
-                                                    )
-                                                )
-                                            } else if (value.length < 8) {
-                                                return Promise.reject(
-                                                    new Error(
-                                                        "Пароль должен быть не менее 8 символов"
-                                                    )
-                                                )
-                                            }
-                                            return Promise.resolve()
-                                        },
-                                    },
+                                    { validator: validatePassword },
                                 ]}
                             />
                             <ProFormDependency name={["password"]}>
@@ -421,22 +376,10 @@ export const SignUpForm: React.FC<ISignUpFormProps> = (props) => {
                                             rules={[
                                                 validationRules.required,
                                                 {
-                                                    validator: (
-                                                        _,
-                                                        value: string
-                                                    ) => {
-                                                        if (
-                                                            !value ||
-                                                            password === value
-                                                        ) {
-                                                            return Promise.resolve()
-                                                        }
-                                                        return Promise.reject(
-                                                            new Error(
-                                                                "Пароли не совпадают"
-                                                            )
-                                                        )
-                                                    },
+                                                    validator:
+                                                        validateConfirmPassword(
+                                                            password
+                                                        ),
                                                 },
                                             ]}
                                         />

@@ -150,3 +150,41 @@ export const validationStepMessage = (
             break
     }
 }
+
+export const validatePassword = (_: RuleObject, value: string) => {
+    if (!value) {
+        return Promise.resolve()
+    } else if (!/[A-Z]/.test(value)) {
+        return Promise.reject(
+            new Error("Пароль должен содержать хотя бы одну заглавную букву")
+        )
+    } else if (!/[a-z]/.test(value)) {
+        return Promise.reject(
+            new Error("Пароль должен содержать хотя бы одну строчную букву")
+        )
+    } else if (!/[0-9]/.test(value)) {
+        return Promise.reject(
+            new Error("Пароль должен содержать хотя бы одну цифру")
+        )
+    } else if (!/[!@#$%^&*]/.test(value)) {
+        return Promise.reject(
+            new Error("Пароль должен содержать хотя бы один специальный символ")
+        )
+    } else if (/\s/.test(value)) {
+        return Promise.reject(new Error("Пароль не должен содержать пробелы"))
+    } else if (value.length < 8) {
+        return Promise.reject(
+            new Error("Пароль должен быть не менее 8 символов")
+        )
+    }
+    return Promise.resolve()
+}
+
+export const validateConfirmPassword = (password: string) => {
+    return (_: RuleObject, value: string) => {
+        if (!value || password === value) {
+            return Promise.resolve()
+        }
+        return Promise.reject(new Error("Пароли не совпадают"))
+    }
+}

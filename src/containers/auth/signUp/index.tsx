@@ -1,7 +1,4 @@
-/* eslint-disable */
-
-import { shallowEqual, useSelector, useDispatch } from "react-redux"
-import { selectUserState } from "selectors/layout"
+import { useDispatch } from "react-redux"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { SignUpForm } from "components/auth/signUp"
 import { ProFormInstance } from "@ant-design/pro-components"
@@ -19,7 +16,6 @@ export interface IContactErrorInfo {
     visible: boolean
 }
 export const SignUpContainer = () => {
-    const userState = useSelector(selectUserState, shallowEqual)
     const [loading, setLoading] = useState(false)
     const [reCapthca, setReCapthca] = useState(false)
     const captchaRef = useRef<Reaptcha>(null)
@@ -33,6 +29,7 @@ export const SignUpContainer = () => {
     const dispatch = useDispatch()
 
     const formMapRef = useRef<
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         React.MutableRefObject<ProFormInstance<any> | undefined>[]
     >([])
 
@@ -45,6 +42,7 @@ export const SignUpContainer = () => {
         registrationApi.endpoints.registerPartner.useMutation()
 
     const submitRegistration = useCallback(
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         async (values: any) => {
             if (!reCapthca) {
                 openNotification(
@@ -95,7 +93,7 @@ export const SignUpContainer = () => {
                     navigate("/questionnaire", { replace: true })
                 }
 
-                return Promise.resolve(true)
+                Promise.resolve(true)
             } finally {
                 setLoading(false)
             }
@@ -168,7 +166,7 @@ export const SignUpContainer = () => {
                     )
                 }
             } catch (error) {
-                openNotification("error", "Ошибка", "" + error)
+                openNotification("error", "Ошибка", `${error}`)
             }
         }, 1000)
     }, [])
@@ -176,20 +174,14 @@ export const SignUpContainer = () => {
     return (
         <div className="sign-up-form-container">
             <SignUpForm
-                // checkLogin={checkLogin}
-                // signIn={signIn}
                 checkContact={checkContact}
                 contactErrorInfo={contactErrorInfo}
                 formMapRef={formMapRef}
-                // user={userState}
-                // searchInfoByInn={infoByInnPerformFetch}
                 debouncedSearchInfoByInn={debouncedSearchInfoByInn}
                 loading={loadingInfoByInn || loading}
                 setLoading={setLoading}
-                // infoByInn={infoByInn}
                 submitRegistration={submitRegistration}
                 setReCapthca={setReCapthca}
-                // reCapthca={reCapthca}
                 captchaRef={captchaRef}
             />
         </div>
