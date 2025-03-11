@@ -14,12 +14,12 @@ export const validationRules = {
 export const validateAddress = (_: RuleObject, value: string) => {
     if (!value) {
         return Promise.resolve()
-    } else if (/^[!?,./а-яА-ЯёЁ0-9\s]+$/.test(value)) {
+    } else if (/^[!?,./а-яА-ЯёЁ0-9\s\-()IVXLCDMivxlcdm]+$/.test(value)) {
         return Promise.resolve()
     }
     return Promise.reject(
         new Error(
-            "Поле может содержать только русские буквы, цифры и знаки препинания"
+            "Поле может содержать только русские буквы, цифры, римские цифры и знаки"
         )
     )
 }
