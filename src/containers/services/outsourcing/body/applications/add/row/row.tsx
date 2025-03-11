@@ -14,7 +14,11 @@ import { openNotification } from "modules/common"
 import { DateFormat, IOutsourcingApplicationRowAddContainerProps } from "types"
 import dayjs from "dayjs"
 import { OutsourcingApplicationRowAdd } from "./row/rowAdd"
-
+import utc from "dayjs/plugin/utc"
+import timezone from "dayjs/plugin/timezone"
+// подключаем плагины
+dayjs.extend(utc)
+dayjs.extend(timezone)
 export const OutsourcingApplicationRowAddContainer: React.FC<
     IOutsourcingApplicationRowAddContainerProps
 > = (props) => {
@@ -161,14 +165,16 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
         form.validateFields().then(async (formValues) => {
             const requestData: IOutsourcingApplicationAddRowRequest = {
                 supplierCode: currentSupplier.id,
-                dateFrom: dayjs(
-                    stateOutsourcingPeriod.startDate,
-                    DateFormat.toStringDDDot
-                ).format(),
-                dateTo: dayjs(
-                    stateOutsourcingPeriod.endDate,
-                    DateFormat.toStringDDDot
-                ).format(),
+                dateFrom: dayjs
+                    .tz(stateOutsourcingPeriod.startDate, "Etc/GMT-10") // устанавливаем часово пояс
+                    .startOf("day") // сбрасываем время на 00:00:00
+                    .format(), // преобразуем в строку
+                // харкожим - без таких преобразований в 1с не умеют работать с датой
+                dateTo: dayjs(stateOutsourcingPeriod.endDate, "DD.MM.YYYY") // Парсим дату
+                    .tz("Etc/GMT-10") // Применяем временную зону (UTC+10)
+                    .startOf("day") // Устанавливаем время на 00:00:00
+                    .format(), // Форматируем в строку ISO 8601
+                // харкожим - без таких преобразований в 1с не умеют работать с датой
                 stores:
                     stateCommon.checkStores.length !==
                     stateCommon.availableStores.length
