@@ -11,18 +11,22 @@ import {
     IOutsourcingEmployeesTableRow,
 } from "api/outsourcing/types"
 import { openNotification } from "modules/common"
-import { DateFormat, IOutsourcingApplicationDayAddContainerProps } from "types"
+import { IOutsourcingApplicationDayAddContainerProps } from "types"
 import dayjs from "dayjs"
 import { OutsourcingApplicationDayAddComponent } from "components/services/outsourcing/body/applications/add/day"
 import { OutsourcingBreakTimePeriodComponent } from "components/services/outsourcing/body/applications/add/breakTimePeriod"
 import { EMPLOYEE_DELETION_ID } from "const/constants"
 import { checkTimeCrossing } from "modules/utils"
 import utc from "dayjs/plugin/utc"
+import timezone from "dayjs/plugin/timezone"
+
+// подключаем плагины
+dayjs.extend(utc)
+dayjs.extend(timezone)
 
 export const OutsourcingApplicationDayAddContainer: React.FC<
     IOutsourcingApplicationDayAddContainerProps
 > = (props) => {
-    dayjs.extend(utc)
     const stateOutsourcing = useSelector(
         (state: IRootState) => state.outsourcing
     )
@@ -363,14 +367,16 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
         form.validateFields().then(async (formValues) => {
             const requestData: IOutsourcingApplicationAddDayRequest = {
                 supplierCode: currentSupplier.id,
-                dateFrom: dayjs(
-                    stateOutsourcing.period.startDate,
-                    DateFormat.toStringDDDot
-                ).format(),
-                dateTo: dayjs(
-                    stateOutsourcing.period.endDate,
-                    DateFormat.toStringDDDot
-                ).format(),
+                dateFrom: dayjs
+                    .tz(formValues.period.starDate, "Etc/GMT-10") // устанавливаем часово пояс
+                    .startOf("day") // сбрасываем время на 00:00:00
+                    .format(), // преобразуем в строку
+                // харкожим - без таких преоразований в 1с не умеют работать с датой
+                dateTo: dayjs
+                    .tz(formValues.period.endDate, "Etc/GMT-10")
+                    .startOf("day") // сбрасываем время на 00:00:00
+                    .format(), // преобразуем в строку
+                // харкожим - без таких преоразований в 1с не умеют работать с датой
                 stores:
                     stateCommon.checkStores.length !==
                     stateCommon.availableStores.length
@@ -383,8 +389,11 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
                 typeWork: props.addDayRecord.typeWorkId,
                 guidStringTask: props.addDayRecord.guidStringTask,
                 guidTask: props.addDayRecord.guidTask,
-                date: formValues.period.date.format(),
-                // date: dayjs(props.addDayRecord.data.date,DateFormat.toStringDDDot).format(),
+                date: dayjs
+                    .tz(formValues.period.date, "Etc/GMT-10")
+                    .startOf("day") // сбрасываем время на 00:00:00
+                    .format(), // преобразуем в строку
+                // харкожим - без таких преоразований в 1с не умеют работать с датой
                 employees: tableEmployees.map((employee) => {
                     if (employee.employeeGuid === "") {
                         return {
@@ -396,8 +405,7 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
                 }),
             }
             try {
-                const res =
-                    await applicationDayAddPerformFetch(requestData).unwrap()
+                await applicationDayAddPerformFetch(requestData).unwrap()
                 openNotification(
                     "success",
                     "Готово",

@@ -15,7 +15,6 @@ import { useSelector } from "react-redux"
 import { IRootState } from "redux/reducers/state"
 import { openNotification } from "modules/common"
 import { checkTimeCrossing } from "modules/utils"
-import { Button } from "antd"
 import "./styles.css"
 import { BaseButton } from "components/ui/BaseButton/BaseButton"
 
