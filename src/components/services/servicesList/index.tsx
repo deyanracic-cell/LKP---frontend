@@ -41,17 +41,10 @@ export const ServicesList: React.FC<Props> = (props) => {
         outsourcingApi.endpoints.getOutsourcingInfo.useQuery(
             props.user.currentSupplier.id
         )
-    //   console.log('authServices', authServices)
     return (
         <section
             className={`ServicesList ${menuState.menuFold ? "ServicesList_menuFold" : ""}`}
         >
-            {/* <div className="service-heading-name">
-        <p>СЕРВИСЫ</p>
-      </div> */}
-            {/* <p className="ServicesList__title">
-                Ознакомьтесь со статистикой за последний месяц
-            </p> */}
             <div className="ServicesList__container">
                 {authServices.has(Services.supplierUndersupply) ? (
                     <Spin spinning={penaltyInformationResponseLoading}>

@@ -176,4 +176,5 @@
 }
 .CommodityCirculationComponent__barChart-container {
     scrollbar-color: var(--COLOR-ACTIVE_ITEMS) #fff !important;
+    position: relative;
 }

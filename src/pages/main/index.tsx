@@ -9,7 +9,7 @@ import { MainGreetingContainer } from "containers/main/mainGreetings"
 import { MainMessagesContainer } from "containers/main/mainMessages"
 import { shallowEqual, useSelector } from "react-redux"
 import { IRootState } from "redux/reducers/state"
-import { CommodityCirculationContainer } from "containers/services/commodityCirculation"
+import { CommodityCirculationReportContainer } from "containers/widgets/commodityCirculationReport"
 import { useLocation } from "react-router-dom"
 import { menuSelector } from "selectors"
 
@@ -39,7 +39,7 @@ const MainPage = () => {
                                 <ServicesListContainer />
                                 <MainMessagesContainer />
                             </div>
-                            <CommodityCirculationContainer />
+                            <CommodityCirculationReportContainer />
                             <LegitimacyContainer />
                             <ReportsListContainer />
                             {/* ЮРИДИЧЕСКАЯ ЛЕГИТИМНОСТЬ */}
