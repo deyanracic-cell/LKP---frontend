@@ -29,7 +29,8 @@ import { TitleModal } from "components/ui/titleModal/titleModal"
 import "./styles.css"
 import { BaseButton } from "components/ui/BaseButton/BaseButton"
 import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
-import { Divider } from "antd/lib"
+// import { Divider } from "antd/lib"
+import { RuleObject } from "antd/es/form"
 
 const { Option } = Select
 
@@ -564,7 +565,7 @@ export const ModalChangeApplicationForm: React.FC<
                                         className="ModalChangeApplicationForm__item"
                                         label={
                                             <p className="ModalChangeApplicationForm__subtitle">
-                                                Кол-во дней до заказа
+                                                Кол-во дней до поставки
                                             </p>
                                         }
                                         style={{ marginBottom: 0 }}
@@ -604,30 +605,21 @@ export const ModalChangeApplicationForm: React.FC<
                                                                     getFieldValue,
                                                                 }: any) => ({
                                                                     validator(
-                                                                        _: any,
+                                                                        _: RuleObject,
                                                                         valueInput: number
                                                                     ) {
-                                                                        console.log(
-                                                                            "_",
-                                                                            _
-                                                                        )
-                                                                        console.log(
-                                                                            "valueInput",
-                                                                            valueInput
-                                                                        )
-
-                                                                        if (
-                                                                            valueInput <
-                                                                                1 ||
-                                                                            valueInput >
-                                                                                6
-                                                                        ) {
-                                                                            return Promise.reject(
-                                                                                new Error(
-                                                                                    "Введите число от 1 до 6"
-                                                                                )
-                                                                            )
-                                                                        }
+                                                                        // if (
+                                                                        //     valueInput <
+                                                                        //         1 ||
+                                                                        //     valueInput >
+                                                                        //         6
+                                                                        // ) {
+                                                                        //     return Promise.reject(
+                                                                        //         new Error(
+                                                                        //             "Введите число от 1 до 6"
+                                                                        //         )
+                                                                        //     )
+                                                                        // }
                                                                         if (
                                                                             !valueInput
                                                                         ) {
@@ -865,7 +857,7 @@ export const ModalChangeApplicationForm: React.FC<
                                                                     )
                                                                 }
                                                                 min="1"
-                                                                max="6"
+                                                                max="999"
                                                             />
                                                         </Form.Item>
                                                     )
@@ -1197,6 +1189,7 @@ export const ModalChangeApplicationForm: React.FC<
                     >
                         <TextArea rows={2} />
                     </Form.Item>
+                    {/* ВРЕМЕННО СКРЫЛИ
                     <Divider
                         style={{
                             borderColor: "var(--COLOR_ITEMS-FIRST)",
@@ -1210,7 +1203,7 @@ export const ModalChangeApplicationForm: React.FC<
                         name="deliveryDays"
                         label={
                             <p className="ModalChangeApplicationForm__subtitle">
-                                Даты поставки
+                                Даты заказа
                             </p>
                         }
                     >
@@ -1230,7 +1223,7 @@ export const ModalChangeApplicationForm: React.FC<
                         <p className="ModalChangeApplicationForm__subtitleValue">
                             {props.nearestDelivery}
                         </p>
-                    </Form.Item>
+                    </Form.Item> */}
                 </Spin>
             </Form>
         </Modal>
