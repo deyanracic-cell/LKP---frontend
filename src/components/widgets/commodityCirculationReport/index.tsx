@@ -3,7 +3,7 @@ import React, { memo, useState } from "react"
 import { Select } from "antd"
 import "./styles.css"
 import { ITurnoverReportComponent } from "types/widgets"
-import { ReactComponent as BtnArrowIcon } from "../../../icons/btn-arrow-icon.svg"
+// import { ReactComponent as BtnArrowIcon } from "../../../icons/btn-arrow-icon.svg"
 import { formatYAxisTicks } from "./helpers"
 import { CustomTooltip } from "./customTooltip"
 import { сustomBarShape } from "./customBarShape"
@@ -49,6 +49,7 @@ export const TurnoverReportComponent: React.FC<ITurnoverReportComponent> = memo(
                     <p className="CommodityCirculationComponent__sum">
                         {totalTurnover.toLocaleString()}₽
                     </p>
+                    {/* ВРЕМЕННО СКРЫЛИ
                     <button
                         className="CommodityCirculationComponent__btn"
                         type="button"
@@ -57,7 +58,7 @@ export const TurnoverReportComponent: React.FC<ITurnoverReportComponent> = memo(
                             Подробный отчет
                         </p>
                         <BtnArrowIcon className="CommodityCirculationComponent__btn-icon" />
-                    </button>
+                    </button> */}
                 </div>
                 <div className="CommodityCirculationComponent__barChart-container">
                     <BarChart
