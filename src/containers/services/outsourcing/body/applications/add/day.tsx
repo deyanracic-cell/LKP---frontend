@@ -409,7 +409,7 @@ export const OutsourcingApplicationDayAddContainer: React.FC<
                 openNotification(
                     "success",
                     "Готово",
-                    "Сотрудники успешно добавлены в заявку"
+                    "Успешное изменение смены"
                 )
                 close()
                 props.refreshTableApplications()
