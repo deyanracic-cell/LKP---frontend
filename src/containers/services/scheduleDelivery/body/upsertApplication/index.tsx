@@ -299,8 +299,8 @@ export const ModalChangeApplicationContainer: React.FC<
                 dateFrom: "",
                 dateTo: "",
                 deliveryDays: [],
-                deliveryDaysLine: deliveryDaysLine,
-                nearestDelivery: nearestDelivery,
+                // deliveryDaysLine: deliveryDaysLine,
+                // nearestDelivery: nearestDelivery,
             }
             const newDataObj: IScheduleApplicationDataAddApi = { ...data }
             const oldDataObj: IScheduleApplicationDataAddApi = { ...data }
