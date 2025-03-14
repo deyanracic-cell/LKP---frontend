@@ -68,6 +68,7 @@ import {
     validationRules,
     validationStepMessage,
 } from "utils/validationRules"
+import { getStaticRulesHint } from "./helpers"
 
 const { Link } = Typography
 
@@ -3575,6 +3576,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                     "goods",
                                                     "%"
                                                 )}
+                                                tooltip={getStaticRulesHint(
+                                                    "goods",
+                                                    commercialRulesResponse.data
+                                                )}
                                             />
                                         )}
                                     </ProForm.Item>
@@ -3600,6 +3605,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                     getFieldValue("promo"),
                                                     "promo",
                                                     "%"
+                                                )}
+                                                tooltip={getStaticRulesHint(
+                                                    "promo",
+                                                    commercialRulesResponse.data
                                                 )}
                                             />
                                         )}
@@ -3629,6 +3638,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                     "service_for_orders",
                                                     "%"
                                                 )}
+                                                tooltip={getStaticRulesHint(
+                                                    "service_for_orders",
+                                                    commercialRulesResponse.data
+                                                )}
                                             />
                                         )}
                                     </ProForm.Item>
@@ -3656,6 +3669,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                     ),
                                                     "payment_premiums",
                                                     "%"
+                                                )}
+                                                tooltip={getStaticRulesHint(
+                                                    "payment_premiums",
+                                                    commercialRulesResponse.data
                                                 )}
                                             />
                                         )}
@@ -3685,6 +3702,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                     "payment_goods",
                                                     "%"
                                                 )}
+                                                tooltip={getStaticRulesHint(
+                                                    "payment_goods",
+                                                    commercialRulesResponse.data
+                                                )}
                                             />
                                         )}
                                     </ProForm.Item>
@@ -3712,6 +3733,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                     ),
                                                     "shipment_alco",
                                                     "руб"
+                                                )}
+                                                tooltip={getStaticRulesHint(
+                                                    "shipment_alco",
+                                                    commercialRulesResponse.data
                                                 )}
                                             />
                                         )}
@@ -3741,6 +3766,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                     "alco_warehouse",
                                                     "%"
                                                 )}
+                                                tooltip={getStaticRulesHint(
+                                                    "alco_warehouse",
+                                                    commercialRulesResponse.data
+                                                )}
                                             />
                                         )}
                                     </ProForm.Item>
@@ -3769,6 +3798,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                     "loaded_pallet",
                                                     "руб"
                                                 )}
+                                                tooltip={getStaticRulesHint(
+                                                    "loaded_pallet",
+                                                    commercialRulesResponse.data
+                                                )}
                                             />
                                         )}
                                     </ProForm.Item>
@@ -3796,6 +3829,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                     ),
                                                     "wrong_data_supplier",
                                                     "руб"
+                                                )}
+                                                tooltip={getStaticRulesHint(
+                                                    "wrong_data_supplier",
+                                                    commercialRulesResponse.data
                                                 )}
                                             />
                                         )}
@@ -3826,6 +3863,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                     "wrong_data_goods",
                                                     "руб"
                                                 )}
+                                                tooltip={getStaticRulesHint(
+                                                    "wrong_data_goods",
+                                                    commercialRulesResponse.data
+                                                )}
                                             />
                                         )}
                                     </ProForm.Item>
@@ -3854,6 +3895,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                     "forgery_goods",
                                                     "%"
                                                 )}
+                                                tooltip={getStaticRulesHint(
+                                                    "forgery_goods",
+                                                    commercialRulesResponse.data
+                                                )}
                                             />
                                         )}
                                     </ProForm.Item>
@@ -3881,6 +3926,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                     ),
                                                     "price_fixing_period",
                                                     "дней"
+                                                )}
+                                                tooltip={getStaticRulesHint(
+                                                    "price_fixing_period",
+                                                    commercialRulesResponse.data
                                                 )}
                                             />
                                         )}
@@ -3937,6 +3986,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                     ),
                                                     "period_termination_contract",
                                                     "дней"
+                                                )}
+                                                tooltip={getStaticRulesHint(
+                                                    "period_termination_contract",
+                                                    commercialRulesResponse.data
                                                 )}
                                             />
                                         )}
