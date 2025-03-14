@@ -68,7 +68,7 @@ import {
     validationRules,
     validationStepMessage,
 } from "utils/validationRules"
-import { getStaticRulesHint } from "./helpers"
+import { getCommercialTermsFieldProps, getInfoPriorityGroup } from "./helpers"
 
 const { Link } = Typography
 
@@ -289,7 +289,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                 : []
         }
 
-        const isRulesCommonTypicalConditions = (key: string, value: any) => {
+        const isRulesCommonTypicalConditions = (
+            key: string,
+            value: number | undefined
+        ) => {
             if (value === undefined) {
                 return false
             } else {
@@ -369,14 +372,29 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
             }
         }
 
-        const isRulesTypicalConditions = (key: string, value: any) => {
+        const isRulesTypicalConditions = (
+            key: string,
+            value: number | undefined
+        ) => {
             if (
                 ["deferment_of_payment", "period_changes_goods"].includes(key)
             ) {
                 const formMapRef = props.formMapRef.current
-                if (formMapRef && formMapRef[0] && formMapRef[0].current) {
-                    const waresGroups =
-                        formMapRef[0].current.getFieldValue("waresGroups")
+                if (
+                    formMapRef &&
+                    formMapRef[0] &&
+                    formMapRef[0].current &&
+                    waresGroupsResponse?.data
+                ) {
+                    const {
+                        selectedWaresGroupsResponse,
+                        waresGroups,
+                        waresGroupPriority,
+                    } = getInfoPriorityGroup(
+                        props.formMapRef.current,
+                        waresGroupsResponse.data
+                    )
+
                     if (
                         !waresGroups ||
                         waresGroups.length === 0 ||
@@ -385,18 +403,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                         return true
                     }
 
-                    // вычисляем и устанавливаем типичные условия или нет для deferment_of_payment
-                    const waresGroupPriority = waresGroups?.find(
-                        (e: any) => e?.priority === true
-                    )
-                    const paymentDeferment = waresGroupsResponse?.data.find(
-                        (e) => e.groupId === waresGroupPriority?.segmentType
-                    )
-
-                    if (key === "deferment_of_payment") {
+                    if (key === "deferment_of_payment" && value !== undefined) {
                         if (
-                            paymentDeferment?.paymentDeferment &&
-                            paymentDeferment.paymentDeferment > value
+                            selectedWaresGroupsResponse &&
+                            selectedWaresGroupsResponse.paymentDeferment > value
                         ) {
                             return false
                         } else {
@@ -430,7 +440,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
             }
         }
         const propsRulesTypicalConditions = (
-            value: any,
+            value: number | undefined,
             key: string,
             addonAfter: string
         ) => {
@@ -449,37 +459,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                         className: "typical-conditions",
                         addonAfter: addonAfter,
                     },
-                }),
-            }
-        }
-
-        const propsRulesCommercialTermsLabel = (key: string) => {
-            let rule
-            if (key === "period_changes_goods") {
-                const period_changes_goods = commercialRulesResponse?.data.find(
-                    (r) => r.name === "period_changes_goods_food"
-                )
-                return {
-                    min: period_changes_goods?.min,
-                    max: period_changes_goods?.max,
-                    label: period_changes_goods?.title,
-                }
-            } else {
-                rule = commercialRulesResponse?.data.find((r) => r.name === key)
-            }
-
-            const computedInitialValue =
-                rule?.initialValue ??
-                (rule?.typicalConditionMin !== null
-                    ? rule?.typicalConditionMin
-                    : undefined)
-
-            return {
-                ...(rule && {
-                    min: rule.min !== null ? rule.min : undefined,
-                    max: rule.max !== null ? rule.max : undefined,
-                    initialValue: computedInitialValue,
-                    label: rule.title,
                 }),
             }
         }
@@ -3484,7 +3463,8 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                             }}
                         >
                             {/* это чтобы прогрузились initialValue */}
-                            {commercialRulesResponse?.data ? (
+                            {commercialRulesResponse?.data &&
+                            waresGroupsResponse?.data ? (
                                 <>
                                     <ProForm.Item
                                         noStyle
@@ -3502,8 +3482,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                 name="deferment_of_payment"
                                                 colProps={{ md: 18, xl: 12 }}
                                                 // вычисляем значения по дефолту при выборе priority
-                                                {...propsRulesCommercialTermsLabel(
-                                                    "deferment_of_payment"
+                                                {...getCommercialTermsFieldProps(
+                                                    "deferment_of_payment",
+                                                    commercialRulesResponse.data,
+                                                    props.formMapRef.current,
+                                                    waresGroupsResponse.data
                                                 )}
                                                 {...propsRulesTypicalConditions(
                                                     getFieldValue(
@@ -3568,17 +3551,16 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                 disabled={blockingFiled}
                                                 name="goods"
                                                 colProps={{ md: 18, xl: 12 }}
-                                                {...propsRulesCommercialTermsLabel(
-                                                    "goods"
+                                                {...getCommercialTermsFieldProps(
+                                                    "goods",
+                                                    commercialRulesResponse.data,
+                                                    props.formMapRef.current,
+                                                    waresGroupsResponse.data
                                                 )}
                                                 {...propsRulesTypicalConditions(
                                                     getFieldValue("goods"),
                                                     "goods",
                                                     "%"
-                                                )}
-                                                tooltip={getStaticRulesHint(
-                                                    "goods",
-                                                    commercialRulesResponse.data
                                                 )}
                                             />
                                         )}
@@ -3598,17 +3580,16 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                 disabled={blockingFiled}
                                                 name="promo"
                                                 colProps={{ md: 18, xl: 12 }}
-                                                {...propsRulesCommercialTermsLabel(
-                                                    "promo"
+                                                {...getCommercialTermsFieldProps(
+                                                    "promo",
+                                                    commercialRulesResponse.data,
+                                                    props.formMapRef.current,
+                                                    waresGroupsResponse.data
                                                 )}
                                                 {...propsRulesTypicalConditions(
                                                     getFieldValue("promo"),
                                                     "promo",
                                                     "%"
-                                                )}
-                                                tooltip={getStaticRulesHint(
-                                                    "promo",
-                                                    commercialRulesResponse.data
                                                 )}
                                             />
                                         )}
@@ -3628,8 +3609,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                 disabled={blockingFiled}
                                                 name="service_for_orders"
                                                 colProps={{ md: 18, xl: 12 }}
-                                                {...propsRulesCommercialTermsLabel(
-                                                    "service_for_orders"
+                                                {...getCommercialTermsFieldProps(
+                                                    "service_for_orders",
+                                                    commercialRulesResponse.data,
+                                                    props.formMapRef.current,
+                                                    waresGroupsResponse.data
                                                 )}
                                                 {...propsRulesTypicalConditions(
                                                     getFieldValue(
@@ -3637,10 +3621,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                     ),
                                                     "service_for_orders",
                                                     "%"
-                                                )}
-                                                tooltip={getStaticRulesHint(
-                                                    "service_for_orders",
-                                                    commercialRulesResponse.data
                                                 )}
                                             />
                                         )}
@@ -3660,8 +3640,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                 disabled={blockingFiled}
                                                 name="payment_premiums"
                                                 colProps={{ md: 18, xl: 12 }}
-                                                {...propsRulesCommercialTermsLabel(
-                                                    "payment_premiums"
+                                                {...getCommercialTermsFieldProps(
+                                                    "payment_premiums",
+                                                    commercialRulesResponse.data,
+                                                    props.formMapRef.current,
+                                                    waresGroupsResponse.data
                                                 )}
                                                 {...propsRulesTypicalConditions(
                                                     getFieldValue(
@@ -3669,10 +3652,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                     ),
                                                     "payment_premiums",
                                                     "%"
-                                                )}
-                                                tooltip={getStaticRulesHint(
-                                                    "payment_premiums",
-                                                    commercialRulesResponse.data
                                                 )}
                                             />
                                         )}
@@ -3692,8 +3671,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                 disabled={blockingFiled}
                                                 name="payment_goods"
                                                 colProps={{ md: 18, xl: 12 }}
-                                                {...propsRulesCommercialTermsLabel(
-                                                    "payment_goods"
+                                                {...getCommercialTermsFieldProps(
+                                                    "payment_goods",
+                                                    commercialRulesResponse.data,
+                                                    props.formMapRef.current,
+                                                    waresGroupsResponse.data
                                                 )}
                                                 {...propsRulesTypicalConditions(
                                                     getFieldValue(
@@ -3701,10 +3683,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                     ),
                                                     "payment_goods",
                                                     "%"
-                                                )}
-                                                tooltip={getStaticRulesHint(
-                                                    "payment_goods",
-                                                    commercialRulesResponse.data
                                                 )}
                                             />
                                         )}
@@ -3724,8 +3702,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                 disabled={blockingFiled}
                                                 name="shipment_alco"
                                                 colProps={{ md: 18, xl: 12 }}
-                                                {...propsRulesCommercialTermsLabel(
-                                                    "shipment_alco"
+                                                {...getCommercialTermsFieldProps(
+                                                    "shipment_alco",
+                                                    commercialRulesResponse.data,
+                                                    props.formMapRef.current,
+                                                    waresGroupsResponse.data
                                                 )}
                                                 {...propsRulesTypicalConditions(
                                                     getFieldValue(
@@ -3733,10 +3714,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                     ),
                                                     "shipment_alco",
                                                     "руб"
-                                                )}
-                                                tooltip={getStaticRulesHint(
-                                                    "shipment_alco",
-                                                    commercialRulesResponse.data
                                                 )}
                                             />
                                         )}
@@ -3756,8 +3733,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                 disabled={blockingFiled}
                                                 name="alco_warehouse"
                                                 colProps={{ md: 18, xl: 12 }}
-                                                {...propsRulesCommercialTermsLabel(
-                                                    "alco_warehouse"
+                                                {...getCommercialTermsFieldProps(
+                                                    "alco_warehouse",
+                                                    commercialRulesResponse.data,
+                                                    props.formMapRef.current,
+                                                    waresGroupsResponse.data
                                                 )}
                                                 {...propsRulesTypicalConditions(
                                                     getFieldValue(
@@ -3765,10 +3745,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                     ),
                                                     "alco_warehouse",
                                                     "%"
-                                                )}
-                                                tooltip={getStaticRulesHint(
-                                                    "alco_warehouse",
-                                                    commercialRulesResponse.data
                                                 )}
                                             />
                                         )}
@@ -3788,8 +3764,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                 disabled={blockingFiled}
                                                 name="loaded_pallet"
                                                 colProps={{ md: 18, xl: 12 }}
-                                                {...propsRulesCommercialTermsLabel(
-                                                    "loaded_pallet"
+                                                {...getCommercialTermsFieldProps(
+                                                    "loaded_pallet",
+                                                    commercialRulesResponse.data,
+                                                    props.formMapRef.current,
+                                                    waresGroupsResponse.data
                                                 )}
                                                 {...propsRulesTypicalConditions(
                                                     getFieldValue(
@@ -3797,10 +3776,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                     ),
                                                     "loaded_pallet",
                                                     "руб"
-                                                )}
-                                                tooltip={getStaticRulesHint(
-                                                    "loaded_pallet",
-                                                    commercialRulesResponse.data
                                                 )}
                                             />
                                         )}
@@ -3820,8 +3795,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                 disabled={blockingFiled}
                                                 name="wrong_data_supplier"
                                                 colProps={{ md: 18, xl: 12 }}
-                                                {...propsRulesCommercialTermsLabel(
-                                                    "wrong_data_supplier"
+                                                {...getCommercialTermsFieldProps(
+                                                    "wrong_data_supplier",
+                                                    commercialRulesResponse.data,
+                                                    props.formMapRef.current,
+                                                    waresGroupsResponse.data
                                                 )}
                                                 {...propsRulesTypicalConditions(
                                                     getFieldValue(
@@ -3829,10 +3807,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                     ),
                                                     "wrong_data_supplier",
                                                     "руб"
-                                                )}
-                                                tooltip={getStaticRulesHint(
-                                                    "wrong_data_supplier",
-                                                    commercialRulesResponse.data
                                                 )}
                                             />
                                         )}
@@ -3853,8 +3827,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                 disabled={blockingFiled}
                                                 name="wrong_data_goods"
                                                 colProps={{ md: 18, xl: 12 }}
-                                                {...propsRulesCommercialTermsLabel(
-                                                    "wrong_data_goods"
+                                                {...getCommercialTermsFieldProps(
+                                                    "wrong_data_goods",
+                                                    commercialRulesResponse.data,
+                                                    props.formMapRef.current,
+                                                    waresGroupsResponse.data
                                                 )}
                                                 {...propsRulesTypicalConditions(
                                                     getFieldValue(
@@ -3862,10 +3839,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                     ),
                                                     "wrong_data_goods",
                                                     "руб"
-                                                )}
-                                                tooltip={getStaticRulesHint(
-                                                    "wrong_data_goods",
-                                                    commercialRulesResponse.data
                                                 )}
                                             />
                                         )}
@@ -3885,8 +3858,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                 disabled={blockingFiled}
                                                 name="forgery_goods"
                                                 colProps={{ md: 18, xl: 12 }}
-                                                {...propsRulesCommercialTermsLabel(
-                                                    "forgery_goods"
+                                                {...getCommercialTermsFieldProps(
+                                                    "forgery_goods",
+                                                    commercialRulesResponse.data,
+                                                    props.formMapRef.current,
+                                                    waresGroupsResponse.data
                                                 )}
                                                 {...propsRulesTypicalConditions(
                                                     getFieldValue(
@@ -3894,10 +3870,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                     ),
                                                     "forgery_goods",
                                                     "%"
-                                                )}
-                                                tooltip={getStaticRulesHint(
-                                                    "forgery_goods",
-                                                    commercialRulesResponse.data
                                                 )}
                                             />
                                         )}
@@ -3917,8 +3889,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                 disabled={blockingFiled}
                                                 name="price_fixing_period"
                                                 colProps={{ md: 18, xl: 12 }}
-                                                {...propsRulesCommercialTermsLabel(
-                                                    "price_fixing_period"
+                                                {...getCommercialTermsFieldProps(
+                                                    "price_fixing_period",
+                                                    commercialRulesResponse.data,
+                                                    props.formMapRef.current,
+                                                    waresGroupsResponse.data
                                                 )}
                                                 {...propsRulesTypicalConditions(
                                                     getFieldValue(
@@ -3926,10 +3901,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                     ),
                                                     "price_fixing_period",
                                                     "дней"
-                                                )}
-                                                tooltip={getStaticRulesHint(
-                                                    "price_fixing_period",
-                                                    commercialRulesResponse.data
                                                 )}
                                             />
                                         )}
@@ -3949,8 +3920,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                 disabled={blockingFiled}
                                                 name="period_changes_goods"
                                                 colProps={{ md: 18, xl: 12 }}
-                                                {...propsRulesCommercialTermsLabel(
-                                                    "period_changes_goods"
+                                                {...getCommercialTermsFieldProps(
+                                                    "period_changes_goods",
+                                                    commercialRulesResponse.data,
+                                                    props.formMapRef.current,
+                                                    waresGroupsResponse.data
                                                 )}
                                                 {...propsRulesTypicalConditions(
                                                     getFieldValue(
@@ -3977,8 +3951,11 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                 disabled={blockingFiled}
                                                 name="period_termination_contract"
                                                 colProps={{ md: 18, xl: 12 }}
-                                                {...propsRulesCommercialTermsLabel(
-                                                    "period_termination_contract"
+                                                {...getCommercialTermsFieldProps(
+                                                    "period_termination_contract",
+                                                    commercialRulesResponse.data,
+                                                    props.formMapRef.current,
+                                                    waresGroupsResponse.data
                                                 )}
                                                 {...propsRulesTypicalConditions(
                                                     getFieldValue(
@@ -3986,10 +3963,6 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                     ),
                                                     "period_termination_contract",
                                                     "дней"
-                                                )}
-                                                tooltip={getStaticRulesHint(
-                                                    "period_termination_contract",
-                                                    commercialRulesResponse.data
                                                 )}
                                             />
                                         )}

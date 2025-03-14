@@ -1,22 +1,137 @@
-import { ICommercialRulesData } from "api/formSupplier/types"
+import { IWaresGroupsComm } from "api/common/types"
+import { ICommercialRulesData, IWaresGroupForm } from "api/formSupplier/types"
 
-export const getStaticRulesHint = (
-    rule: string,
-    rules: ICommercialRulesData[]
-): string => {
-    const ruleHint = rules.find((r) => {
-        return r.name === rule
-    })
+const getHintRules = (
+    max: number | undefined | null,
+    min: number | undefined | null,
+    typicalConditionMin: number | undefined | null,
+    typicalConditionMax: number | undefined | null
+) => {
     const getValue = (value: number | undefined | null): number | string => {
         return value === undefined || value === null ? "[не определено]" : value
     }
-    if (ruleHint) {
-        return `
-        Мин. значение: ${getValue(ruleHint.min)},
-        Макс. значение:  ${getValue(ruleHint.max)},
-        Мин. типовое значение: ${getValue(ruleHint.typicalConditionMin)},
-        Макс. типовое значение:  ${getValue(ruleHint.typicalConditionMax)}
+
+    return `
+        Мин. значение: ${getValue(min)},
+        Макс. значение:  ${getValue(max)},
+        Мин. типовое значение: ${getValue(typicalConditionMin)},
+        Макс. типовое значение:  ${getValue(typicalConditionMax)}
         `
+}
+
+export const getInfoPriorityGroup = (
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    form: React.MutableRefObject<any>[],
+    waresGroupsResponseData: IWaresGroupsComm[]
+): {
+    waresGroups: IWaresGroupForm[]
+    waresGroupPriority: IWaresGroupForm | undefined
+    selectedWaresGroupsResponse: IWaresGroupsComm | undefined
+} => {
+    const waresGroups: IWaresGroupForm[] =
+        form[0].current.getFieldValue("waresGroups")
+    const waresGroupPriority = waresGroups.find((g) => {
+        return g.priority
+    })
+    const selectedWaresGroupsResponse = waresGroupsResponseData.find((e) => {
+        return e.groupId === waresGroupPriority?.segmentType
+    })
+
+    return { waresGroups, waresGroupPriority, selectedWaresGroupsResponse }
+}
+export const getCommercialTermsFieldProps = (
+    key: string,
+    rules: ICommercialRulesData[],
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    form: React.MutableRefObject<any>[],
+    waresGroupsResponseData: IWaresGroupsComm[]
+) => {
+    const { selectedWaresGroupsResponse } = getInfoPriorityGroup(
+        form,
+        waresGroupsResponseData
+    )
+    // возращаем пропсы для поля deferment_of_payment
+    if (key === "deferment_of_payment") {
+        const defermentOfPayment = rules.find((r) => {
+            return r.name === "deferment_of_payment"
+        })
+        return {
+            ...(defermentOfPayment && {
+                min: defermentOfPayment.min,
+                max: defermentOfPayment.max,
+                label: defermentOfPayment.title,
+                tooltip: getHintRules(
+                    defermentOfPayment.min,
+                    defermentOfPayment.max,
+                    selectedWaresGroupsResponse?.paymentDeferment,
+                    defermentOfPayment.max
+                ),
+            }),
+        }
     }
-    return `Мин. значение: [не определено], Макс. значение: [не определено], Мин. типовое значение: [не определено], Макс. типовое значение: [не определено]`
+    // возращаем пропсы для поля period_changes_goods в зависимости он направления
+    else if (key === "period_changes_goods") {
+        const periodChangesGoods = rules.find((r) => {
+            return r.name === "period_changes_goods_food"
+        })
+        const periodChangesNonGoods = rules.find((r) => {
+            return r.name === "period_changes_goods_non_food"
+        })
+        if (
+            selectedWaresGroupsResponse?.waresType ===
+                "Продуктовое направление (FOOD)" &&
+            periodChangesGoods
+        ) {
+            return {
+                min: periodChangesGoods.min,
+                max: periodChangesGoods.max,
+                label: periodChangesGoods.title,
+                tooltip: getHintRules(
+                    periodChangesGoods.min,
+                    periodChangesGoods.max,
+                    periodChangesGoods.typicalConditionMin,
+                    periodChangesGoods.typicalConditionMax
+                ),
+            }
+        }
+        // если selectedWaresGroupsResponse?.waresType ===("Непродуктовое направление (NON FOOD)") - возвращаем
+        return {
+            ...(periodChangesNonGoods && {
+                min: periodChangesNonGoods.min,
+                max: periodChangesNonGoods.max,
+                label: periodChangesNonGoods.title,
+                tooltip: getHintRules(
+                    periodChangesNonGoods.min,
+                    periodChangesNonGoods.max,
+                    periodChangesNonGoods.typicalConditionMin,
+                    periodChangesNonGoods.typicalConditionMax
+                ),
+            }),
+        }
+    }
+    // возращаем пропсы для всех остальных (тут статика и не зависит от выбора пользователя приоритетной Группы товара)
+    const rule = rules.find((r) => {
+        return r.name === key
+    })
+
+    const computedInitialValue =
+        rule?.initialValue ??
+        (rule?.typicalConditionMin !== null
+            ? rule?.typicalConditionMin
+            : undefined)
+
+    return {
+        ...(rule && {
+            min: rule.min !== null ? rule.min : undefined,
+            max: rule.max !== null ? rule.max : undefined,
+            initialValue: computedInitialValue,
+            label: rule.title,
+            tooltip: getHintRules(
+                rule.min,
+                rule.max,
+                rule.typicalConditionMin,
+                rule.typicalConditionMax
+            ),
+        }),
+    }
 }
