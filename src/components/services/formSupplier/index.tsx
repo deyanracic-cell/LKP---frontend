@@ -2285,15 +2285,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                   tooltipText: "Удалить строку",
                                               }
                                     }
-                                    copyIconProps={
-                                        blockingFiled
-                                            ? false
-                                            : {
-                                                  tooltipText:
-                                                      "Копировать строку",
-                                              }
-                                    }
-                                    // copyIconProps={false}
+                                    copyIconProps={false}
                                     rules={[
                                         {
                                             validator: async (
