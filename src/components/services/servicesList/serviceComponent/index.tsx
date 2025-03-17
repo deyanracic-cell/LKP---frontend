@@ -3,8 +3,8 @@
 import { NavLink } from "react-router-dom"
 import React from "react"
 import "./styles.css"
-import { ReactComponent as BtnLinkArrowIcon } from "../../../../icons/btn-link-arrow-icon.svg"
-import { ReactComponent as BtnLinkArrowOrangeIcon } from "../../../../icons/arrow-link-orange-icon.svg"
+import { ReactComponent as BtnLinkArrowIcon } from "icons/btn-link-arrow.svg"
+import { ReactComponent as BtnLinkArrowOrangeIcon } from "icons/arrow-link-orange.svg"
 
 interface ServiceComponentProps {
     title: string

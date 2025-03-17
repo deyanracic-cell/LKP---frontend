@@ -1,8 +1,8 @@
 /* eslint-disable */
 
 import React from "react"
-import { ReactComponent as PhoneIcon } from "icons/phone-icon.svg"
-import { ReactComponent as TechnicalIcon } from "icons/technical-support-icon.svg"
+import { ReactComponent as PhoneIcon } from "icons/phone.svg"
+import { ReactComponent as TechnicalIcon } from "icons/technical-support.svg"
 // import Link from 'antd/es/typography/Link'
 import "./styles.css"
 import { Link } from "react-router-dom"

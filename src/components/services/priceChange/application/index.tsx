@@ -27,7 +27,7 @@ import {
     IWaresLists,
     StatusApplication,
 } from "types"
-import { ReactComponent as ExcelIcon } from "icons/btn-excel-icon.svg"
+import { ReactComponent as ExcelIcon } from "icons/btn-excel.svg"
 import { ReactComponent as ButtonDeleteIcon } from "icons/delete.svg"
 import locale from "antd/es/date-picker/locale/ru_RU"
 import dayjs, { Dayjs } from "dayjs"

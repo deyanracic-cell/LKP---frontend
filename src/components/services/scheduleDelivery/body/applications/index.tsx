@@ -30,8 +30,8 @@ import {
 } from "api/scheduleDelivery/types"
 import React, { Fragment } from "react"
 import { ButtonActionIcon } from "components/ui/buttonActionIcon/buttonActionIcon"
-import { ReactComponent as EditIcon } from "icons/edit-icon.svg"
-import { ReactComponent as CancelIcon } from "icons/cancel-icon.svg"
+import { ReactComponent as EditIcon } from "icons/edit.svg"
+import { ReactComponent as CancelIcon } from "icons/cancel.svg"
 
 export const TableScheduleApplication: React.FC<ITableScheduleAppProps> = (
     props

@@ -13,7 +13,7 @@ import {
     TimePicker,
 } from "antd"
 import { DateFormat, IModalChangeApplicationFormProps, IOptions } from "types"
-import { ReactComponent as ModalCloseIcon } from "icons/cancel-icon.svg"
+import { ReactComponent as ModalCloseIcon } from "icons/cancel.svg"
 import locale from "antd/es/date-picker/locale/ru_RU"
 import {
     arrWeeksDay,

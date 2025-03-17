@@ -3,13 +3,13 @@
 import React from "react"
 import { IRoute } from "types/route"
 import { ReactComponent as UndersupplyIcon } from "icons/undersupply.svg"
-import { ReactComponent as DocumentManager } from "icons/document_manager.svg"
-import { ReactComponent as ShortagesIcon } from "icons/shortages-icon.svg"
-import { ReactComponent as SupplyIcon } from "icons/supply-icon.svg"
-import { ReactComponent as DocumentManagerIcon } from "icons/document-manager-icon.svg"
-import { ReactComponent as RevaluationIcon } from "icons/revaluation-icon.svg"
+import { ReactComponent as DocumentManagerIcon } from "icons/document-manager.svg"
+import { ReactComponent as ShortagesIcon } from "icons/shortages.svg"
+import { ReactComponent as SupplyIcon } from "icons/supply.svg"
+import { ReactComponent as DocumentManagerMiniIcon } from "icons/document-manager-mini.svg"
+import { ReactComponent as RevaluationIcon } from "icons/revaluation.svg"
 import { TeamOutlined } from "@ant-design/icons"
-import { ReactComponent as OutsorsIcon } from "icons/outsors-icon.svg"
+import { ReactComponent as OutsorsIcon } from "icons/outsors.svg"
 
 const UndersupplyPage = React.lazy(() => import("pages/undersupply"))
 const PenaltyRegistry = React.lazy(() => import("pages/penaltyRegistry"))
@@ -106,8 +106,8 @@ export const authorizedServices = (roles: string[]) => {
             path: "/services/invoice",
             component: Invoice,
             title: "Диспетчер документов",
-            icon: DocumentManager,
-            icon_mini: DocumentManagerIcon,
+            icon: DocumentManagerIcon,
+            icon_mini: DocumentManagerMiniIcon,
             itAntIcon: false,
         })
     }

@@ -5,8 +5,7 @@ import { Col, Row, Button, List, Divider, Dropdown } from "antd"
 import { ILoginProps } from "types"
 import { NavLink, useNavigate } from "react-router-dom"
 import type { MenuProps } from "antd"
-import { ReactComponent as NotificationIcon } from "icons/notification-icon.svg"
-import { ReactComponent as AsideOpenIcon } from "icons/aside__arrow.svg"
+import { ReactComponent as AsideOpenIcon } from "icons/aside-arrow.svg"
 
 import {
     UserOutlined,

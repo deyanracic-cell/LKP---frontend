@@ -3,7 +3,7 @@
 import { IRootState } from "redux/reducers/state"
 import { IMenu, IMenuItem, ISupplier, IUser, MenuKeys } from "types"
 import { createSelector } from "reselect"
-import { ReactComponent as MainIcon } from "../assets/icons/main-icon.svg"
+import { ReactComponent as MainIcon } from "icons/main.svg"
 import { authorizedServices, Services } from "base/router"
 
 const selectRoles = (state: IRootState) => state.user.roles

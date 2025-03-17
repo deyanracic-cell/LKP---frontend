@@ -7,7 +7,7 @@ import "./styles.css"
 import { ModalDraggable } from "containers/main/draggableModal"
 import { VList } from "virtuallist-antd"
 import { TitleModal } from "components/ui/titleModal/titleModal"
-import { ReactComponent as ModalCloseIcon } from "icons/cancel-icon.svg"
+import { ReactComponent as ModalCloseIcon } from "icons/cancel.svg"
 import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
 import { BaseButton } from "components/ui/BaseButton/BaseButton"
 

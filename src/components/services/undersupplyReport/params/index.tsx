@@ -6,7 +6,7 @@ import { inputContainOption } from "modules/antd/utils"
 import { BaseButton } from "components/ui/BaseButton/BaseButton"
 import { TitleModal } from "components/ui/titleModal/titleModal"
 import "./styles.css"
-import { ReactComponent as CloseIcon } from "../../../../icons/cancel-icon.svg"
+import { ReactComponent as CloseIcon } from "icons/cancel.svg"
 
 const { Option } = Select
 

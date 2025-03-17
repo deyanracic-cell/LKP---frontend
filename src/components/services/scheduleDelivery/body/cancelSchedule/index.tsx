@@ -2,7 +2,7 @@
 
 import { DatePicker, Form, Modal, Spin, Input, Select } from "antd"
 import { DateFormat, ICancelScheduleProps, IOptions, IValue } from "types"
-import { ReactComponent as ModalCloseIcon } from "../../../../../icons/cancel-icon.svg"
+import { ReactComponent as ModalCloseIcon } from "icons/cancel.svg"
 import locale from "antd/es/date-picker/locale/ru_RU"
 import dayjs, { Dayjs } from "dayjs"
 import _ from "lodash"

@@ -32,7 +32,7 @@
 .ServicesList::-webkit-scrollbar-button:vertical:start {
     width: 14px;
     height: 17px;
-    background-image: url("icons/scroll-arrow-top-icon.svg");
+    background-image: url("icons/scroll-arrow-top.svg");
     background-size: contain;
     background-repeat: no-repeat;
     background-position: top;
@@ -44,7 +44,7 @@
 .ServicesList::-webkit-scrollbar-button:vertical:end {
     width: 14px;
     height: 17px;
-    background-image: url("icons/scroll-arrow-bottom-icon.svg");
+    background-image: url("icons/scroll-arrow-bottom.svg");
     background-size: contain;
     background-repeat: no-repeat;
     background-position: bottom;

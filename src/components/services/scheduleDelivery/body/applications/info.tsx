@@ -3,11 +3,9 @@
 import "../styles.css"
 import { Button, Modal, Space, Table } from "antd"
 import { IModalInfoApplicationProps } from "types"
-import { ReactComponent as ButtonOkWhiteIcon } from "icons/button_ok_white.svg"
-import { ReactComponent as ButtonCancelWhiteIcon } from "icons/button_cancel_white.svg"
 import React from "react"
 import { scheduleDeliveryApi } from "api/scheduleDelivery/api"
-import { ReactComponent as ModalCloseIcon } from "../../../../../icons/cancel-icon.svg"
+import { ReactComponent as ModalCloseIcon } from "icons/cancel.svg"
 import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
 import { BaseButton } from "components/ui/BaseButton/BaseButton"
 

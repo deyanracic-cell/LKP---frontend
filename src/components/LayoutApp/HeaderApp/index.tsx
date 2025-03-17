@@ -1,7 +1,7 @@
 import { ISupplierInfo } from "types"
 import { Layout, Input } from "antd"
 import { memo } from "react"
-import { ReactComponent as SearchIcon } from "../../../assets/icons/search-icon.svg"
+import { ReactComponent as SearchIcon } from "icons/search.svg"
 import "./styles.css"
 
 const { Header } = Layout

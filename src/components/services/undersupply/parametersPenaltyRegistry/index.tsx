@@ -2,7 +2,7 @@
 
 import React from "react"
 import { Modal, Tooltip, DatePicker, Form, Select } from "antd"
-import { ReactComponent as CloseIcon } from "../../../../icons/cancel-icon.svg"
+import { ReactComponent as CloseIcon } from "icons/cancel.svg"
 import "./style.css"
 import locale from "antd/es/date-picker/locale/ru_RU"
 import {

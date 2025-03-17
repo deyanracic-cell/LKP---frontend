@@ -7,9 +7,9 @@ import "./styles.css"
 import { ModalDraggable } from "containers/main/draggableModal"
 import { priceChangeApi } from "api/priceChange/api"
 import { IHistoryWaresResponse } from "api/priceChange/types"
-import { ReactComponent as ExcelIcon } from "icons/btn-excel-icon.svg"
+import { ReactComponent as ExcelIcon } from "icons/btn-excel.svg"
 import { ButtonIcon } from "components/ui/buttonIcon/buttonIcon"
-import { ReactComponent as ModalCloseIcon } from "icons/cancel-icon.svg"
+import { ReactComponent as ModalCloseIcon } from "icons/cancel.svg"
 import { TitleModal } from "components/ui/titleModal/titleModal"
 
 export const HistoryComponent: React.FC<IHistoryProps> = (

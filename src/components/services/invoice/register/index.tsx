@@ -2,13 +2,13 @@ import React from "react"
 import "./styles.css"
 import { IRegistersProps } from "types/invoice"
 import { Table, Collapse } from "antd"
-import { ReactComponent as RefreshIcon } from "icons/btn-refresh-icon.svg"
+import { ReactComponent as RefreshIcon } from "icons/btn-refresh.svg"
 import { filterList, filterSearch, getColumnSearchProps } from "modules/utils"
 import { IRegistersTable } from "api/invoice/types"
 import { ButtonIcon } from "components/ui/buttonIcon/buttonIcon"
 import { TitlePage } from "components/ui/titlePage/titlePage"
 import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
-import { ReactComponent as PlusIcon } from "../../../../icons/plus-icon.svg"
+import { ReactComponent as PlusIcon } from "icons/plus.svg"
 
 const { Panel } = Collapse
 

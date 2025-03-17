@@ -7,8 +7,8 @@ import { DateFormat, PageHeaderReportSupplierFormPropsType } from "types"
 import "dayjs/locale/ru"
 import { TitlePage } from "components/ui/titlePage/titlePage"
 import { ButtonIcon } from "components/ui/buttonIcon/buttonIcon"
-import { ReactComponent as FilterIcon } from "icons/btn-filter-icon.svg"
-import { ReactComponent as ManualIcon } from "icons/btn-instruction-icon.svg"
+import { ReactComponent as FilterIcon } from "icons/btn-filter.svg"
+import { ReactComponent as ManualIcon } from "icons/btn-instruction.svg"
 import { BaseButton } from "components/ui/BaseButton/BaseButton"
 
 export const PageHeaderReportSupplierForm: React.FC<

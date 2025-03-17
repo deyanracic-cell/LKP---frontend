@@ -4,11 +4,10 @@ import { Button, Popconfirm, Space, Table, Tooltip } from "antd"
 import { IOutsourcingEmployeesComponentProps } from "types"
 import { filterList, filterSearch, getColumnSearchProps } from "modules/utils"
 import { IOutsourcingEmployeesTableRow } from "api/outsourcing/types"
-import { DeleteOutlined, EditOutlined } from "@ant-design/icons"
 import { OutsourcingEmployeeEditContainer } from "containers/services/outsourcing/body/employees/edit"
 import { ButtonActionIcon } from "components/ui/buttonActionIcon/buttonActionIcon"
-import { ReactComponent as EditIcon } from "icons/edit-icon.svg"
-import { ReactComponent as CancelIcon } from "icons/cancel-icon.svg"
+import { ReactComponent as EditIcon } from "icons/edit.svg"
+import { ReactComponent as CancelIcon } from "icons/cancel.svg"
 
 export const OutsourcingEmployeesComponent: React.FC<
     IOutsourcingEmployeesComponentProps

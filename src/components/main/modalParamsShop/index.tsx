@@ -9,7 +9,7 @@ import "./style.css"
 import { IOutsourcingEmployeesTableRow } from "api/outsourcing/types"
 import { BaseButton } from "components/ui/BaseButton/BaseButton"
 import { TitleModal } from "components/ui/titleModal/titleModal"
-import { ReactComponent as ModalCloseIcon } from "../../../icons/cancel-icon.svg"
+import { ReactComponent as ModalCloseIcon } from "icons/cancel.svg"
 
 const { Option } = Select
 

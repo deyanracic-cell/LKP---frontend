@@ -8,7 +8,7 @@ import { SelectReasons } from "./selectReasons"
 import "./styles.css"
 import { BaseButton } from "components/ui/BaseButton/BaseButton"
 import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
-import { ReactComponent as CloseIcon } from "../../../../icons/cancel-icon.svg"
+import { ReactComponent as CloseIcon } from "icons/cancel.svg"
 import { TitleModal } from "components/ui/titleModal/titleModal"
 
 const { Title } = Typography

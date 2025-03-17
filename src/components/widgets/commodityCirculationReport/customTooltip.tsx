@@ -1,6 +1,6 @@
 import { TooltipProps } from "recharts"
 import { Coordinate } from "recharts/types/util/types"
-import { ReactComponent as TooltipBg } from "../../../icons/bar-tooltip-bg.svg"
+import { ReactComponent as TooltipBg } from "icons/bar-tooltip-bg.svg"
 
 // eslint-disable-next-line react/destructuring-assignment
 export const CustomTooltip: React.FC<TooltipProps<number, string>> = ({

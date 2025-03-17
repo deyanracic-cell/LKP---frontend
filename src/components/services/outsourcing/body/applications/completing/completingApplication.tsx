@@ -3,7 +3,7 @@
 import { Button, DatePicker, Flex, Form, Row, Select, Space } from "antd"
 import locale from "antd/es/date-picker/locale/ru_RU"
 import { FormInstance } from "antd/lib"
-import { ReactComponent as ButtonOkWhiteIcon } from "icons/button_ok_white.svg"
+import { ReactComponent as ButtonOkWhiteIcon } from "icons/button-ok-white.svg"
 import { ICommon } from "types"
 import "./styles.css"
 interface ICompletingApplicationComponentProps {
