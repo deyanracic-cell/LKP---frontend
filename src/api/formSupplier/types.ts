@@ -352,7 +352,7 @@ interface IAlcoTable {
     square: string
 }
 
-interface IWaresGroupForm {
+export interface IWaresGroupForm {
     waresFood: string
     groupType: string
     priority: boolean
