@@ -210,11 +210,13 @@ export const FormSupplierContainer: React.FC = () => {
         }
     }
 
-    // const setFormValues
     useEffect(() => {
         setFormId("")
         setFileUploadList([])
-        setDisabledForm(false)
+        // вызываем только при необходимости
+        if (disabledForm) {
+            setDisabledForm(false)
+        }
         if (formActiveResponse?.data) {
             const corportalData = formActiveResponse?.data.corportalData
             setStatusName(formActiveResponse?.data?.statusName)

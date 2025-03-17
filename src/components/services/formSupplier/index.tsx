@@ -673,9 +673,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                                             child.key,
                                                             child.props.children
                                                         ),
-                                                        disabled:
-                                                            props.disabledForm ||
-                                                            blockingFiled,
+                                                        // закоммитил, чтобы не блокировались переходы в режиме просмотра анкеты
+                                                        // disabled:
+                                                        //     props.disabledForm ||
+                                                        //     blockingFiled,
                                                         onClick: async () => {
                                                             try {
                                                                 await props.formMapRef.current[
