@@ -6,7 +6,7 @@ import { TableScheduleConditions } from "../conditions"
 import { useCallback, useState } from "react"
 import { scheduleDeliveryApi } from "api/scheduleDelivery/api"
 import { ITableScheduleConditionsFilters } from "api/scheduleDelivery/types"
-import { ReactComponent as ModalCloseIcon } from "icons/cancel-icon.svg"
+import { ReactComponent as ModalCloseIcon } from "icons/cancel.svg"
 import "./styles.css"
 
 export const TableScheduleConditionsPreview: React.FC<

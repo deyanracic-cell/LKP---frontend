@@ -1,11 +1,11 @@
 import { Dropdown, MenuProps, Tooltip, Upload } from "antd"
 import "./style.css"
 import { IPageHeaderOutsourcingComponentProps } from "types"
-import { ReactComponent as FilterIcon } from "icons/btn-filter-icon.svg"
-import { ReactComponent as ExcelIcon } from "icons/btn-excel-icon.svg"
-import { ReactComponent as RefreshIcon } from "icons/btn-refresh-icon.svg"
-import { ReactComponent as ManualIcon } from "icons/btn-instruction-icon.svg"
-import { ReactComponent as PlusIcon } from "icons/plus-icon.svg"
+import { ReactComponent as FilterIcon } from "icons/btn-filter.svg"
+import { ReactComponent as ExcelIcon } from "icons/btn-excel.svg"
+import { ReactComponent as RefreshIcon } from "icons/btn-refresh.svg"
+import { ReactComponent as ManualIcon } from "icons/btn-instruction.svg"
+import { ReactComponent as PlusIcon } from "icons/plus.svg"
 // eslint-disable-next-line import/no-extraneous-dependencies
 import {
     DownloadOutlined,

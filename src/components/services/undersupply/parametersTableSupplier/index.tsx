@@ -7,7 +7,7 @@ import locale from "antd/es/date-picker/locale/ru_RU"
 import { DateFormat, ParametersTableSupplierFormPropsType } from "types"
 import { TitleModal } from "components/ui/titleModal/titleModal"
 import { BaseButton } from "components/ui/BaseButton/BaseButton"
-import { ReactComponent as CloseIcon } from "../../../../icons/cancel-icon.svg"
+import { ReactComponent as CloseIcon } from "icons/cancel.svg"
 
 const { Option } = Select
 

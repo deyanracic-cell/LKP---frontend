@@ -1,7 +1,7 @@
 /* eslint-disable */
 import { List, Spin } from "antd/lib"
 import { INotification } from "api/notification/types"
-import { ReactComponent as ArrowIcon } from "icons/aside__arrow.svg"
+import { ReactComponent as ArrowIcon } from "icons/aside-arrow.svg"
 import dayjs from "dayjs"
 
 interface INotificationContentItemProps {

@@ -5,7 +5,7 @@ import "./styles.css"
 import { ModalDraggable } from "containers/main/draggableModal"
 import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
 import { BaseButton } from "components/ui/BaseButton/BaseButton"
-import { ReactComponent as ModalCloseIcon } from "icons/cancel-icon.svg"
+import { ReactComponent as ModalCloseIcon } from "icons/cancel.svg"
 import { Space } from "antd/lib"
 import { TitleModal } from "components/ui/titleModal/titleModal"
 

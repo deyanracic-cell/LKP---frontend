@@ -5,7 +5,7 @@ import locale from "antd/es/date-picker/locale/ru_RU"
 import dayjs from "dayjs"
 import { BaseButton } from "components/ui/BaseButton/BaseButton"
 import { TitleModal } from "components/ui/titleModal/titleModal"
-import { ReactComponent as CloseIcon } from "../../../../icons/cancel-icon.svg"
+import { ReactComponent as CloseIcon } from "icons/cancel.svg"
 
 export const ParamsInvoiceForm: React.FC<IParamsInvoiceFormProps> = (
     props: IParamsInvoiceFormProps

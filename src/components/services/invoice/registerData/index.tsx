@@ -9,9 +9,9 @@ import { IRegisterItemsData } from "api/invoice/types"
 import { BaseButton } from "components/ui/BaseButton/BaseButton"
 import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
 import { ButtonActionIcon } from "components/ui/buttonActionIcon/buttonActionIcon"
-import { ReactComponent as CloseIcon } from "../../../../icons/modal-close-icon.svg"
-import { ReactComponent as InfoIcon } from "../../../../icons/info-icon.svg"
-import { ReactComponent as CancelIcon } from "../../../../icons/cancel-icon.svg"
+import { ReactComponent as CloseIcon } from "icons/modal-close.svg"
+import { ReactComponent as InfoIcon } from "icons/info.svg"
+import { ReactComponent as CancelIcon } from "icons/cancel.svg"
 
 export const RegisterData: React.FC<IRegisterDataComponent> = (
     props: IRegisterDataComponent

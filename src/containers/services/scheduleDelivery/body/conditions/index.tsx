@@ -9,8 +9,8 @@ import { IRootState } from "redux/reducers/state"
 import { useSelector } from "react-redux"
 import { scheduleDeliveryActions } from "redux/actions"
 import { TablePaginationConfig } from "antd"
-import { ReactComponent as CancelIcon } from "icons/cancel-icon.svg"
-import { ReactComponent as EditIcon } from "icons/edit-icon.svg"
+import { ReactComponent as CancelIcon } from "icons/cancel.svg"
+import { ReactComponent as EditIcon } from "icons/edit.svg"
 import { scheduleDeliveryApi } from "api/scheduleDelivery/api"
 import {
     IScheduleTableConditionsContent,

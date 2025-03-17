@@ -2,7 +2,7 @@
 
 import React from "react"
 import { Dropdown } from "antd"
-import { ReactComponent as NotificationIcon } from "icons/notification-icon.svg"
+import { ReactComponent as NotificationIcon } from "icons/notification.svg"
 import InfinityScroll from "react-infinite-scroll-component"
 import "./styles.css"
 import { Divider, Skeleton } from "antd/lib"

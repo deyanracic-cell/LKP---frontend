@@ -3,7 +3,6 @@
 import { IOutsourcingPlanFactReportProps } from "types"
 import { PlanFactTemplate } from "./template"
 import { Button, Space } from "antd"
-import { ReactComponent as PrintIcon } from "icons/print.svg"
 import { IOutsourcingPlanFactData } from "api/outsourcing/types"
 import { Flex } from "antd/lib"
 import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
@@ -45,7 +44,6 @@ export const OutsourcingPlanFactReportBody: React.FC<
                             }}
                             width={200}
                             text="Печатать"
-                            // icon={<PrintIcon />}
                         />
                     </Flex>
                     <PlanFactTemplate {...templateProps} key={"pf_2"} />

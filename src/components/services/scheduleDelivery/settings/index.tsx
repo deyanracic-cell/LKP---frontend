@@ -1,7 +1,7 @@
 /* eslint-disable */
 
 import { Modal, Tooltip, Form, Switch, Spin, Select } from "antd"
-import { ReactComponent as ModalCloseIcon } from "../../../../icons/cancel-icon.svg"
+import { ReactComponent as ModalCloseIcon } from "icons/cancel.svg"
 import "./style.css"
 import { ISettingsScheduleDeliveryFormProps } from "types"
 import { BaseButton } from "components/ui/BaseButton/BaseButton"

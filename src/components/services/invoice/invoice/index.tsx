@@ -6,8 +6,8 @@ import { Tooltip } from "antd/lib"
 import { IInvoiceProps } from "types/invoice"
 import { Spin, Table } from "antd"
 import { invoiceApi } from "api/invoice/api"
-import { ReactComponent as PrintIcon } from "../../../../icons/print-icon.svg"
-import { ReactComponent as CloseIcon } from "../../../../icons/modal-close-icon.svg"
+import { ReactComponent as PrintIcon } from "icons/print.svg"
+import { ReactComponent as CloseIcon } from "icons/modal-close.svg"
 
 export const Invoice: React.FC<IInvoiceProps> = (props: IInvoiceProps) => {
     const columns = [

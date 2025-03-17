@@ -12,7 +12,7 @@ import { BaseButton } from "components/ui/BaseButton/BaseButton"
 import { PhoneOutlined } from "@ant-design/icons"
 import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
 import { UploadPhoto } from "./photo"
-import { ReactComponent as ModalCloseIcon } from "../../../../../icons/cancel-icon.svg"
+import { ReactComponent as ModalCloseIcon } from "icons/cancel.svg"
 
 const { Option } = Select
 const minAgeDate = dayjs().add(-14, "year")

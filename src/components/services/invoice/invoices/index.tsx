@@ -7,10 +7,10 @@ import { SearchOutlined } from "@ant-design/icons"
 import { Button, Space, Spin, Table, Tag, Tooltip } from "antd"
 import { IValue } from "types"
 import { filterSearch, getColumnSearchProps } from "modules/utils"
-import { ReactComponent as ArrowRightIcon } from "icons/arrow_right.svg"
+import { ReactComponent as ArrowRightIcon } from "icons/arrow-right.svg"
 import { IInvoicesResponse } from "api/invoice/types"
-import { ReactComponent as InfoIcon } from "../../../../icons/info-icon.svg"
-import { ReactComponent as SelectAllIcon } from "../../../../icons/select-multiple-icon.svg"
+import { ReactComponent as InfoIcon } from "icons/info.svg"
+import { ReactComponent as SelectAllIcon } from "icons/select-multiple.svg"
 
 export const Invoices: React.FC<IInvoicesProps> = (props: IInvoicesProps) => {
     const filterList = (arrayValues: IValue[] | undefined) => {

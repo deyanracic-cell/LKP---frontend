@@ -3,16 +3,16 @@
 import React from "react"
 import "./style.css"
 import { PageHeader } from "@ant-design/pro-layout"
-import { ReactComponent as FilterIcon } from "icons/btn-filter-icon.svg"
-import { ReactComponent as RefreshIcon } from "icons/btn-refresh-icon.svg"
-import { ReactComponent as ManualIcon } from "icons/btn-instruction-icon.svg"
+import { ReactComponent as FilterIcon } from "icons/btn-filter.svg"
+import { ReactComponent as RefreshIcon } from "icons/btn-refresh.svg"
+import { ReactComponent as ManualIcon } from "icons/btn-instruction.svg"
 import { PageHeaderPenaltyRegistryPropsType } from "types"
 import { authorizedServices, Services } from "base/router"
 import { TitlePage } from "components/ui/titlePage/titlePage"
 import { ButtonIcon } from "components/ui/buttonIcon/buttonIcon"
 import { BaseButton } from "components/ui/BaseButton/BaseButton"
 import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
-import { ReactComponent as DowloadIcon } from "../../../../../src/icons/dowload-black-icon.svg"
+import { ReactComponent as DowloadIcon } from "icons/dowload-black.svg"
 
 export const PageHeaderPenaltyRegistryForm: React.FC<
     PageHeaderPenaltyRegistryPropsType
