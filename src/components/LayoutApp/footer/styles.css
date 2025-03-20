@@ -1,14 +1,11 @@
-@import "./../../../const/styles.css";
+@import "const/styles.css";
 
 .FooterApp {
-    height: var(--FooterApp_HEIGHT);
     padding: 0 20px;
     height: var(--FOOTER_HEIGHT);
     width: 100%;
 }
 .FooterApp__container {
-    min-height: 57px;
-    padding: 22px;
     border-radius: 10px 10px 0px 0px;
     box-shadow:
         0px 0px 4px 0px rgba(0, 0, 0, 0.04),
@@ -31,6 +28,12 @@
     font-style: normal;
     font-weight: 350;
     line-height: 100%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+    padding: 0 20px;
 }
 .FooterApp__list {
     display: flex;

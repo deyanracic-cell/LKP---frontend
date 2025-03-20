@@ -1,14 +1,11 @@
-/* eslint-disable */
-
 import React from "react"
 import { ReactComponent as PhoneIcon } from "icons/phone.svg"
 import { ReactComponent as TechnicalIcon } from "icons/technical-support.svg"
-// import Link from 'antd/es/typography/Link'
 import "./styles.css"
-import { Link } from "react-router-dom"
 
 interface FooterTechnicalSupportProps {
     menuFold: boolean
+    userCurrentSupplier: string
 }
 export const FooterTechnicalSupport: React.FC<FooterTechnicalSupportProps> = (
     props: FooterTechnicalSupportProps
@@ -17,8 +14,67 @@ export const FooterTechnicalSupport: React.FC<FooterTechnicalSupportProps> = (
         <div
             className={`FooterTechnicalSupport ${props.menuFold ? "FooterTechnicalSupport_menuFold" : ""}`}
         >
+            {props.userCurrentSupplier && (
+                <div>
+                    <a
+                        className="FooterTechnicalSupport__link"
+                        href="https://suppliers.samberi.com/upravlenie-akkauntom/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <div className="FooterTechnicalSupport__iconContainer">
+                            <div style={{ width: "26px", height: "26px" }} />
+                        </div>
+
+                        {!props.menuFold ? (
+                            <div className="FooterTechnicalSupport__info">
+                                <p className="FooterTechnicalSupport__text">
+                                    Управление аккаунтом
+                                </p>
+                            </div>
+                        ) : null}
+                    </a>
+                    <a
+                        className="FooterTechnicalSupport__link"
+                        href="https://suppliers.samberi.com/personal-data/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <div className="FooterTechnicalSupport__iconContainer">
+                            <div style={{ width: "26px", height: "26px" }} />
+                        </div>
+                        {!props.menuFold ? (
+                            <div className="FooterTechnicalSupport__info">
+                                <p className="FooterTechnicalSupport__text">
+                                    Личные данные
+                                </p>
+                            </div>
+                        ) : null}
+                    </a>
+                    <a
+                        className="FooterTechnicalSupport__link"
+                        href="https://suppliers.samberi.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <div className="FooterTechnicalSupport__iconContainer">
+                            <div style={{ width: "26px", height: "26px" }} />
+                        </div>
+                        {!props.menuFold ? (
+                            <div className="FooterTechnicalSupport__info">
+                                <p className="FooterTechnicalSupport__text">
+                                    Обращение поставщика
+                                </p>
+                            </div>
+                        ) : null}
+                    </a>
+                </div>
+            )}
+
             <a className="FooterTechnicalSupport__link" href="tel:+88002502684">
-                <TechnicalIcon className="FooterTechnicalSupport__icon" />
+                <div className="FooterTechnicalSupport__iconContainer">
+                    <TechnicalIcon className="FooterTechnicalSupport__icon" />
+                </div>
                 {!props.menuFold ? (
                     <div className="FooterTechnicalSupport__info">
                         <p className="FooterTechnicalSupport__title">
@@ -28,12 +84,12 @@ export const FooterTechnicalSupport: React.FC<FooterTechnicalSupportProps> = (
                             @Nevada_LKP_bot
                         </p>
                     </div>
-                ) : (
-                    <></>
-                )}
+                ) : null}
             </a>
             <a className="FooterTechnicalSupport__link" href="tel:+88002502684">
-                <PhoneIcon className="FooterTechnicalSupport__icon" />
+                <div className="FooterTechnicalSupport__iconContainer">
+                    <PhoneIcon className="FooterTechnicalSupport__icon" />
+                </div>
                 {!props.menuFold ? (
                     <div className="FooterTechnicalSupport__info">
                         <p className="FooterTechnicalSupport__title">
@@ -43,9 +99,7 @@ export const FooterTechnicalSupport: React.FC<FooterTechnicalSupportProps> = (
                             8 (800) 250-26-84
                         </p>
                     </div>
-                ) : (
-                    <></>
-                )}
+                ) : null}
             </a>
         </div>
     )

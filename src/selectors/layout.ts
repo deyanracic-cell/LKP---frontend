@@ -4,18 +4,30 @@ import { IRootState } from "redux/reducers/state"
 import { IMenu, IMenuItem, ISupplier, IUser, MenuKeys } from "types"
 import { createSelector } from "reselect"
 import { ReactComponent as MainIcon } from "icons/main.svg"
+import { ReactComponent as TabIcon } from "icons/play.svg"
 import { authorizedServices, Services } from "base/router"
+import { useSelector } from "react-redux"
 
 const selectRoles = (state: IRootState) => state.user.roles
 export const selectMenuFoldState = (state: IRootState) => state.app.MenuFold
 
 export const menuItems = (roles: string[]): IMenuItem[] => {
+    const user1cUrl = useSelector((state: IRootState) => {
+        return state.user.lkp_1cUrl
+    })
+
+    // наименовение ссылок которые летят с бека
+    // "http://or-server.samberi.com/test_LKP_zavarin/hs/api/" - тестовая
+    // "http://rn-lkp.samberi.com/lkp/hs/api/" - продовская
+    // пришлось писать такой костыль (т.к. временное решение и иного решения не было)
+    const isProduction1cURl =
+        user1cUrl === "http://rn-lkp.samberi.com/lkp/hs/api/"
     const menu = []
     let authServices = authorizedServices(roles)
     menu.push({
         key: MenuKeys.Main,
         link: "/",
-        title: "ГЛАВНАЯ",
+        title: "Главная",
         icon: MainIcon,
         itAntIcon: true,
     })
@@ -23,7 +35,7 @@ export const menuItems = (roles: string[]): IMenuItem[] => {
         menu.push({
             key: MenuKeys.Form,
             link: authServices.get(Services.form).path,
-            title: authServices.get(Services.form).title.toUpperCase(),
+            title: authServices.get(Services.form).title,
             icon: authServices.get(Services.form).icon_mini,
             itAntIcon: authServices.get(Services.form).itAntIcon,
         })
@@ -31,9 +43,7 @@ export const menuItems = (roles: string[]): IMenuItem[] => {
         menu.push({
             key: MenuKeys.SupplierUndersupply,
             link: authServices.get(Services.supplierUndersupply).path,
-            title: authServices
-                .get(Services.supplierUndersupply)
-                .title.toUpperCase(),
+            title: authServices.get(Services.supplierUndersupply).title,
             icon: authServices.get(Services.supplierUndersupply).icon_mini,
             itAntIcon: authServices.get(Services.supplierUndersupply).itAntIcon,
         })
@@ -41,9 +51,7 @@ export const menuItems = (roles: string[]): IMenuItem[] => {
         menu.push({
             key: MenuKeys.ScheduleDelivery,
             link: authServices.get(Services.scheduleDelivery).path,
-            title: authServices
-                .get(Services.scheduleDelivery)
-                .title.toUpperCase(),
+            title: authServices.get(Services.scheduleDelivery).title,
             icon: authServices.get(Services.scheduleDelivery).icon_mini,
             itAntIcon: authServices.get(Services.scheduleDelivery).itAntIcon,
         })
@@ -51,7 +59,7 @@ export const menuItems = (roles: string[]): IMenuItem[] => {
         menu.push({
             key: MenuKeys.Invoice,
             link: authServices.get(Services.invoice).path,
-            title: authServices.get(Services.invoice).title.toUpperCase(),
+            title: authServices.get(Services.invoice).title,
             icon: authServices.get(Services.invoice).icon_mini,
             itAntIcon: authServices.get(Services.invoice).itAntIcon,
         })
@@ -59,7 +67,7 @@ export const menuItems = (roles: string[]): IMenuItem[] => {
         menu.push({
             key: MenuKeys.PriceChange,
             link: authServices.get(Services.priceChange).path,
-            title: authServices.get(Services.priceChange).title.toUpperCase(),
+            title: authServices.get(Services.priceChange).title,
             icon: authServices.get(Services.priceChange).icon_mini,
             itAntIcon: authServices.get(Services.priceChange).itAntIcon,
         })
@@ -67,11 +75,51 @@ export const menuItems = (roles: string[]): IMenuItem[] => {
         menu.push({
             key: MenuKeys.Outsourcing,
             link: authServices.get(Services.outsourcing).path,
-            title: authServices.get(Services.outsourcing).title.toUpperCase(),
+            title: authServices.get(Services.outsourcing).title,
             icon: authServices.get(Services.outsourcing).icon_mini,
             itAntIcon: authServices.get(Services.outsourcing).itAntIcon,
         })
-
+    // захоркоженные ссылки в 1с ЛКП так как решение временное, если есть доступ к одному из сервисов кроме Аутсорс, то отображаем ссылки
+    if (
+        authServices.has(Services.priceChange) ||
+        authServices.has(Services.invoice) ||
+        authServices.has(Services.scheduleDelivery) ||
+        authServices.has(Services.supplierUndersupply)
+    )
+        menu.push(
+            {
+                key: "supplier-nomenclature" as MenuKeys,
+                link: `${isProduction1cURl ? "https://lkp.samberi.com/lkp/#e1cib/app/Обработка.РабочийСтол_ЗаявкаНаИзменениеНоменклатуры" : "https://or-server.samberi.com/test_LKP_zavarin/ru_RU/#e1cib/app/Обработка.РабочийСтол_ЗаявкаНаИзменениеНоменклатуры"}`,
+                title: "Формирование номенклатуры",
+                icon: TabIcon,
+                itAntIcon: false,
+                isNewTab: true,
+            },
+            {
+                key: "supplier-assortment" as MenuKeys,
+                link: `${isProduction1cURl ? "https://lkp.samberi.com/lkp/#e1cib/app/Отчет.АссортиментнаяМатрицаПоставщика" : "https://or-server.samberi.com/test_LKP_zavarin/ru_RU/#e1cib/app/Обработка.РабочийСтол_ЗаявкаНаИзменениеНоменклатуры"}`,
+                title: "Ассортиментная матрица",
+                icon: TabIcon,
+                itAntIcon: false,
+                isNewTab: true,
+            },
+            {
+                key: "supplier-merchandising" as MenuKeys,
+                link: `${isProduction1cURl ? "https://lkp.samberi.com/lkp/#e1cib/app/Обработка.РабочийСтол_Мерчендайзеры" : "https://or-server.samberi.com/test_LKP_zavarin/ru_RU/#e1cib/app/Обработка.РабочийСтол_Мерчендайзеры"}`,
+                title: "Мерчандайзинг",
+                icon: TabIcon,
+                itAntIcon: false,
+                isNewTab: true,
+            },
+            {
+                key: "supplier-dataOVH" as MenuKeys,
+                link: `${isProduction1cURl ? "https://lkp.samberi.com/lkp/#e1cib/app/ОбщаяФорма.ФормаОтчетаПоОВХ" : "https://or-server.samberi.com/test_LKP_zavarin/ru_RU/#e1cib/app/ОбщаяФорма.ФормаОтчетаПоОВХ"}`,
+                title: "Данные ОВХ",
+                icon: TabIcon,
+                itAntIcon: false,
+                isNewTab: true,
+            }
+        )
     return menu
 }
 

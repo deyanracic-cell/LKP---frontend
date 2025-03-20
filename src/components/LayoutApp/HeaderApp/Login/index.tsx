@@ -1,16 +1,14 @@
 /* eslint-disable */
 
-import React, { useState } from "react"
-import { Col, Row, Button, List, Divider, Dropdown } from "antd"
+import React from "react"
+import { Dropdown } from "antd"
 import { ILoginProps } from "types"
-import { NavLink, useNavigate } from "react-router-dom"
+import { NavLink } from "react-router-dom"
 import type { MenuProps } from "antd"
 import { ReactComponent as AsideOpenIcon } from "icons/aside-arrow.svg"
 
 import {
     UserOutlined,
-    MenuUnfoldOutlined,
-    MenuFoldOutlined,
     ExportOutlined,
     ImportOutlined,
     CaretDownOutlined,
@@ -20,7 +18,6 @@ import { selectSupplierWithIdState } from "selectors"
 import { NotificationContainer } from "containers/notification"
 
 export const HeaderLogin: React.FC<ILoginProps> = (props) => {
-    const navigate = useNavigate()
     const onClick: MenuProps["onClick"] = ({ key }: { key: string }) => {
         props.editSupplier(selectSupplierWithIdState(props.user, key))
     }
@@ -49,20 +46,12 @@ export const HeaderLogin: React.FC<ILoginProps> = (props) => {
                     <div className="HeaderLogin__user">
                         <image
                             className="HeaderLogin__avatar"
-                            onClick={() =>
-                                navigate("/questionnaire", { replace: true })
-                            }
+                            // onClick={() =>
+                            //     navigate("/questionnaire", { replace: true })
+                            // }
                         >
                             <UserOutlined rev={undefined} />
                         </image>
-                        {/* <Avatar
-                          className="HeaderLogin__avatar"
-                          icon={<UserOutlined rev={undefined} />}
-                          src={props.user.avatar}
-                          onClick={() =>
-                              navigate('/questionnaire', { replace: true })
-                          }
-                      /> */}
                         <div
                             className={`HeaderLogin__user-info ${
                                 props.menuFold
