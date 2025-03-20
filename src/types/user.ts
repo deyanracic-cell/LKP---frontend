@@ -29,6 +29,7 @@ export interface IUser {
     needChkLegitimacy: boolean
     questionnaireRequired: boolean
     questionnaireCanEdit: boolean
+    lkp_1cUrl: string | null
 }
 
 export type SetUserCurrentSupplierActionType = {

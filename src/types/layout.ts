@@ -26,6 +26,7 @@ export interface IMenuItem {
     title: string
     icon: any
     itAntIcon: boolean
+    isNewTab?: boolean
 }
 export interface IMenu {
     menuItems: IMenuItem[]

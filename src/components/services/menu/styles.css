@@ -1,4 +1,4 @@
-@import "./../../../const/styles.css";
+@import "const/styles.css";
 
 .ant-menu {
     display: flex;
@@ -22,37 +22,54 @@
 .ant-menu::after {
     border-right: none !important;
 }
-
-.Services-menu menu {
-    /* text-align: end; */
-}
-
-.Services-menu .Services-menu__hr-line {
+.Services-menu {
     position: relative;
-    padding: 0 0 15px 0;
-    height: 1px;
-    border: none;
-    border-top: 1px solid #a6a6a6;
+    overflow: hidden;
+}
+
+.Services-menu__container {
+    overflow: scroll;
+    height: calc(
+        var(--LEFT_MENU_HEIGHT_MAIN) - 50px
+    ); /* минусуем разделитель и высоту чтобы не слипалось с footer */
+    padding: 16px 10px 16px var(--LEFT_MENU_PADDING_LEFT);
+}
+.Services-menu__container .ant-menu-title-content {
+    overflow: hidden;
+}
+.Services-menu__gradient_top {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 16px;
+    background: linear-gradient(
+        to bottom,
+        rgba(10, 10, 10, 1),
+        rgba(10, 10, 10, 0)
+    );
+    pointer-events: none;
     z-index: 1;
-    margin: 0 auto;
-    max-width: 241px;
-    stroke-width: 1px;
-    stroke: var(--COLOR_TEXT_SECOND);
-    opacity: 0.3;
-    transition: all 0.3s ease;
+}
+.Services-menu__gradient_bottom {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background: linear-gradient(
+        to bottom,
+        rgba(10, 10, 10, 0.1),
+        rgba(10, 10, 10, 1)
+    );
+    pointer-events: none;
+    z-index: 1;
 }
 
-.Services-menu .Services-menu__hr-line_menuFold {
-    max-width: 46px;
-}
-
-.ant-menu:not(.ant-menu-horizontal) .ant-menu-item-selected {
-    /* background-color: #ececec !important; */
-    /* color: rgba(0, 0, 0, 0.85) !important; */
-}
-.ant-menu-item-selected a,
-.ant-menu-item-selected a:hover {
-    /* color: rgba(0, 0, 0, 0.85) !important  */
+.Services-menu .Services-menu__menu {
+    background-color: var(--LEFT_MENU_LAYOUT_COLOR);
 }
 
 .ant-menu-vertical .ant-menu-item::after,
@@ -103,6 +120,9 @@
 .Services-menu__text {
     margin: 0;
     transition: opacity 0.3s ease;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
 }
 .Services-menu__text_opacity {
     pointer-events: none;
@@ -130,6 +150,5 @@
 }
 .Services-menu .ant-menu-item {
     margin: 0;
-    padding-left: 22px;
-    padding-right: 10px;
+    padding: 0;
 }

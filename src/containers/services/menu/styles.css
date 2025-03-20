@@ -1,5 +1,30 @@
+@import "const/styles.css";
+
+.MenuContainer {
+    background-color: var(--LEFT_MENU_LAYOUT_COLOR);
+    height: calc(var(--LEFT_MENU_HEIGHT));
+}
 .MenuContainer .ant-layout-sider-children {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+}
+
+.MenuContainer .MenuContainer__hr-line {
+    position: relative;
+    padding: 0;
+    height: 1px;
+    border: none;
+    border-top: 1px solid #a6a6a6;
+    z-index: 1;
+    margin: 0 auto;
+    max-width: 241px;
+    stroke-width: 1px;
+    stroke: var(--COLOR_TEXT_SECOND);
+    opacity: 0.3;
+    transition: all 0.3s ease;
+}
+
+.MenuContainer .MenuContainer__hr-line_menuFold {
+    max-width: 46px;
 }

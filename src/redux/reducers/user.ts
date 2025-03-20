@@ -30,6 +30,7 @@ const initialState: IUser = {
     needChkLegitimacy: false as boolean,
     questionnaireRequired: false as boolean,
     questionnaireCanEdit: false as boolean,
+    lkp_1cUrl: null as string | null,
 }
 
 export interface IMainRouterProps {

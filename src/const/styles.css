@@ -3,22 +3,22 @@
 
     --HEAD_HEIGHT: 74px;
     --FOOTER_HEIGHT: 57px;
-    --LAYOUT_HEIGHT: calc(100vh - var(--HEAD_HEIGHT) - var(--FOOTER_HEIGHT));
+    --LAYOUT_HEIGHT: calc(100dvh - var(--HEAD_HEIGHT) - var(--FOOTER_HEIGHT));
     --PAGE_HEAD_HEIGHT: 98px;
     --COLLAPSE_HEAD_HEIGHT: 56px;
     --ANT_TABS_HEIGHT: 46px;
     --CONTENT_WITHOUT_HEAD_HEIGHT: calc(
-        100vh - var(--HEAD_HEIGHT) - var(--FOOTER_HEIGHT) -
+        100dvh - var(--HEAD_HEIGHT) - var(--FOOTER_HEIGHT) -
             var(--PAGE_HEAD_HEIGHT) - var(--CONTENT_MAIN_PAGGING_TOP) -
             var(--CONTENT_MAIN_PAGGING_BOTTOM)
     );
     --CONTENT_WITHOUT_HEAD_AND_TABS_HEIGHT: calc(
-        100vh - var(--HEAD_HEIGHT) - var(--FOOTER_HEIGHT) -
+        100dvh - var(--HEAD_HEIGHT) - var(--FOOTER_HEIGHT) -
             var(--PAGE_HEAD_HEIGHT) - var(--PADDING_TOP) -
             var(--PADDING_BOTTOM) - var(--ANT_TABS_HEIGHT)
     );
     --CONTENT_HEIGHT: calc(
-        100vh - var(--HEAD_HEIGHT) - var(--FOOTER_HEIGHT) -
+        100dvh - var(--HEAD_HEIGHT) - var(--FOOTER_HEIGHT) -
             var(--CONTENT_MAIN_PAGGING_TOP) - var(--CONTENT_MAIN_PAGGING_BOTTOM)
     );
 
@@ -27,7 +27,14 @@
 
     --LEFT_MENU_WIDTH: 285px;
     --LEFT_MENU_COLLAPSED_WIDTH: 90px;
-    --LEFT_MENU_HEGHT: calc(100vh - var(--HEAD_HEIGHT));
+    --LEFT_MENU_HEIGHT: 100dvh;
+    --LEFT_MENU_HEIGHT_HEADER: 120px;
+    --LEFT_MENU_HEIGHT_MAIN: calc(
+        var(--LEFT_MENU_HEIGHT) - var(--LEFT_MENU_HEIGHT_HEADER) -
+            var(--LEFT_MENU_HEIGHT_FOOTER)
+    );
+    --LEFT_MENU_HEIGHT_FOOTER: 207px;
+    --LEFT_MENU_PADDING_LEFT: 12px;
     --BASE_FONT: "Circe";
     --BASE_FONT_SECOND: "Evolventa";
 
@@ -53,6 +60,7 @@
     --SERVICE_LAYOUT_COLOR: #f6f7f8;
     --HEADER_LAYOUT_COLOR: #fff;
     --MAIN_LAYOUT_COLOR: #f8f8f9;
+    --LEFT_MENU_LAYOUT_COLOR: #0a0a0a;
     --FOOTER_LAYOUT_COLOR: #0a0a0a;
 
     --COLOR_ACTION_BTN_FIRST: #72a534;

@@ -10,8 +10,6 @@ export const MENU_LAYOUT_COLOR = "#1a2c3f"
 export const FOOTER_LAYOUT_COLOR = "#61913d"
 export const LAYOUT_HEIGHT =
     "calc(100vh - var(--HEAD_HEIGHT) - var(--FOOTER_HEIGHT))"
-export const LEFT_MENU_WIDTH = "285px"
-export const LEFT_MENU_COLLAPSED_WIDTH = "90px"
 export const HEAD_HEIGHT = "80px"
 export const LEFT_MENU_HEGHT = "calc(100vh - var(--HEAD_HEIGHT))"
 export const FOOTER_HEIGHT = "70px"
