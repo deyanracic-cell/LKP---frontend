@@ -15,6 +15,9 @@ export const menuItems = (roles: string[]): IMenuItem[] => {
     const user1cUrl = useSelector((state: IRootState) => {
         return state.user.lkp_1cUrl
     })
+    const userCurrentSupplier = useSelector((state: IRootState) => {
+        return state.user.currentSupplier?.value
+    })
 
     // наименовение ссылок которые летят с бека
     // "http://or-server.samberi.com/test_LKP_zavarin/hs/api/" - тестовая
@@ -85,7 +88,7 @@ export const menuItems = (roles: string[]): IMenuItem[] => {
         authServices.has(Services.invoice) ||
         authServices.has(Services.scheduleDelivery) ||
         authServices.has(Services.supplierUndersupply)
-    )
+    ) {
         menu.push(
             {
                 key: "supplier-nomenclature" as MenuKeys,
@@ -120,6 +123,38 @@ export const menuItems = (roles: string[]): IMenuItem[] => {
                 isNewTab: true,
             }
         )
+    }
+
+    // захоркодкоженные ссылка на старый портал ЛКП, если пользователь авторизован
+    if (userCurrentSupplier) {
+        menu.push(
+            {
+                key: "supplier-account-management" as MenuKeys,
+                link: "https://suppliers.samberi.com/upravlenie-akkauntom/",
+                title: "Управление аккаунтом",
+                icon: TabIcon,
+                itAntIcon: false,
+                isNewTab: true,
+            },
+            {
+                key: "supplier-personal-data" as MenuKeys,
+                link: "https://suppliers.samberi.com/personal-data/",
+                title: "Личные данные",
+                icon: TabIcon,
+                itAntIcon: false,
+                isNewTab: true,
+            },
+            {
+                key: "supplier-request" as MenuKeys,
+                link: "https://suppliers.samberi.com/",
+                title: "Обращение поставщика",
+                icon: TabIcon,
+                itAntIcon: false,
+                isNewTab: true,
+            }
+        )
+    }
+
     return menu
 }
 

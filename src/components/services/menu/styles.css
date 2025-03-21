@@ -28,9 +28,9 @@
 }
 
 .Services-menu__container {
-    overflow: scroll;
+    overflow-x: auto;
     height: calc(
-        var(--LEFT_MENU_HEIGHT_MAIN) - 50px
+        var(--LEFT_MENU_HEIGHT_MAIN) - 20px
     ); /* минусуем разделитель и высоту чтобы не слипалось с footer */
     padding: 16px 10px 16px var(--LEFT_MENU_PADDING_LEFT);
 }
