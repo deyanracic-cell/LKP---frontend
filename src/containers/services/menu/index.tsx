@@ -15,9 +15,7 @@ const { Sider } = Layout
 export const MenuContainer: React.FC = () => {
     const location = useLocation()
     const menuState = useSelector(menuSelector(location.pathname), shallowEqual)
-    const userCurrentSupplier = useSelector((state: IRootState) => {
-        return state.user.currentSupplier?.value
-    })
+
     return (
         <Sider
             trigger={null}
@@ -34,10 +32,7 @@ export const MenuContainer: React.FC = () => {
                 />
                 <ServicesMenu {...menuState} />
             </div>
-            <FooterTechnicalSupport
-                menuFold={menuState.menuFold}
-                userCurrentSupplier={userCurrentSupplier}
-            />
+            <FooterTechnicalSupport menuFold={menuState.menuFold} />
         </Sider>
     )
 }

@@ -5,72 +5,14 @@ import "./styles.css"
 
 interface FooterTechnicalSupportProps {
     menuFold: boolean
-    userCurrentSupplier: string
 }
 export const FooterTechnicalSupport: React.FC<FooterTechnicalSupportProps> = (
-    props: FooterTechnicalSupportProps
+    props
 ) => {
     return (
         <div
             className={`FooterTechnicalSupport ${props.menuFold ? "FooterTechnicalSupport_menuFold" : ""}`}
         >
-            {props.userCurrentSupplier && (
-                <div>
-                    <a
-                        className="FooterTechnicalSupport__link"
-                        href="https://suppliers.samberi.com/upravlenie-akkauntom/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        <div className="FooterTechnicalSupport__iconContainer">
-                            <div style={{ width: "26px", height: "26px" }} />
-                        </div>
-
-                        {!props.menuFold ? (
-                            <div className="FooterTechnicalSupport__info">
-                                <p className="FooterTechnicalSupport__text">
-                                    Управление аккаунтом
-                                </p>
-                            </div>
-                        ) : null}
-                    </a>
-                    <a
-                        className="FooterTechnicalSupport__link"
-                        href="https://suppliers.samberi.com/personal-data/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        <div className="FooterTechnicalSupport__iconContainer">
-                            <div style={{ width: "26px", height: "26px" }} />
-                        </div>
-                        {!props.menuFold ? (
-                            <div className="FooterTechnicalSupport__info">
-                                <p className="FooterTechnicalSupport__text">
-                                    Личные данные
-                                </p>
-                            </div>
-                        ) : null}
-                    </a>
-                    <a
-                        className="FooterTechnicalSupport__link"
-                        href="https://suppliers.samberi.com/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        <div className="FooterTechnicalSupport__iconContainer">
-                            <div style={{ width: "26px", height: "26px" }} />
-                        </div>
-                        {!props.menuFold ? (
-                            <div className="FooterTechnicalSupport__info">
-                                <p className="FooterTechnicalSupport__text">
-                                    Обращение поставщика
-                                </p>
-                            </div>
-                        ) : null}
-                    </a>
-                </div>
-            )}
-
             <a className="FooterTechnicalSupport__link" href="tel:+88002502684">
                 <div className="FooterTechnicalSupport__iconContainer">
                     <TechnicalIcon className="FooterTechnicalSupport__icon" />

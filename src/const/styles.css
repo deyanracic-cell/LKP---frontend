@@ -33,7 +33,7 @@
         var(--LEFT_MENU_HEIGHT) - var(--LEFT_MENU_HEIGHT_HEADER) -
             var(--LEFT_MENU_HEIGHT_FOOTER)
     );
-    --LEFT_MENU_HEIGHT_FOOTER: 207px;
+    --LEFT_MENU_HEIGHT_FOOTER: 133px;
     --LEFT_MENU_PADDING_LEFT: 12px;
     --BASE_FONT: "Circe";
     --BASE_FONT_SECOND: "Evolventa";
