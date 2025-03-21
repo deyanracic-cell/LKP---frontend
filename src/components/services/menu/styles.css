@@ -34,6 +34,47 @@
     ); /* минусуем разделитель и высоту чтобы не слипалось с footer */
     padding: 16px 10px 16px var(--LEFT_MENU_PADDING_LEFT);
 }
+.Services-menu__container::-webkit-scrollbar {
+    width: 12px;
+}
+.Services-menu__container::-webkit-scrollbar-thumb {
+    background: var(--COLOR-ACTIVE_ITEMS);
+    border-radius: 10px;
+    cursor: pointer;
+}
+.Services-menu__container::-webkit-scrollbar-track {
+    background: var(--LEFT_MENU_LAYOUT_COLOR);
+    border-radius: 10px;
+    cursor: pointer;
+}
+.Services-menu__container::-webkit-scrollbar-button {
+    display: block;
+    height: 17px;
+}
+.Services-menu__container::-webkit-scrollbar-button:vertical:start {
+    width: 14px;
+    height: 17px;
+    background-image: url("icons/scroll-arrow-top.svg");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: top;
+    cursor: pointer;
+}
+.Services-menu__container::-webkit-scrollbar-button:vertical:start:increment {
+    display: none;
+}
+.Services-menu__container::-webkit-scrollbar-button:vertical:end {
+    width: 14px;
+    height: 17px;
+    background-image: url("icons/scroll-arrow-bottom.svg");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: bottom;
+    cursor: pointer;
+}
+.Services-menu__container::-webkit-scrollbar-button:vertical:end:decrement {
+    display: none;
+}
 .Services-menu__container .ant-menu-title-content {
     overflow: hidden;
 }
@@ -61,7 +102,7 @@
     height: 70px;
     background: linear-gradient(
         to bottom,
-        rgba(10, 10, 10, 0.1),
+        rgba(10, 10, 10, 0),
         rgba(10, 10, 10, 1)
     );
     pointer-events: none;
