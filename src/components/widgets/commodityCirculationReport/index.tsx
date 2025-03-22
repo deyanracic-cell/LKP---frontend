@@ -1,5 +1,5 @@
 import { BarChart, Bar, XAxis, YAxis, Cell, Tooltip } from "recharts"
-import React, { memo, useState } from "react"
+import React, { memo } from "react"
 import { Select } from "antd"
 import "./styles.css"
 import { ITurnoverReportComponent } from "types/widgets"
@@ -7,21 +7,16 @@ import { ITurnoverReportComponent } from "types/widgets"
 import { formatYAxisTicks } from "./helpers"
 import { CustomTooltip } from "./customTooltip"
 import { сustomBarShape } from "./customBarShape"
-import { useTurnoverData } from "../../../hooks/useTurnoverData"
 
 const { Option } = Select
 
 export const TurnoverReportComponent: React.FC<ITurnoverReportComponent> = memo(
     (props) => {
-        const [hoveredBarId, setHoveredBarId] = useState<number | null>(null)
-        const { filteredData, yAxisTicks, totalTurnover } = useTurnoverData(
-            props.turnoverReportData,
-            props.selectedYears,
-            props.selectedBars
-        )
-
         return (
-            <div className="CommodityCirculationComponent">
+            <div
+                className="CommodityCirculationComponent"
+                style={{ width: props.turnoverContainerWidth }}
+            >
                 <div className="CommodityCirculationComponent__header">
                     <h3 className="CommodityCirculationComponent__title">
                         Товарооборот
@@ -47,7 +42,7 @@ export const TurnoverReportComponent: React.FC<ITurnoverReportComponent> = memo(
                 </div>
                 <div className="CommodityCirculationComponent__main-header">
                     <p className="CommodityCirculationComponent__sum">
-                        {totalTurnover.toLocaleString()}₽
+                        {props.totalTurnover.toLocaleString()}₽
                     </p>
                     {/* ВРЕМЕННО СКРЫЛИ
                     <button
@@ -62,18 +57,10 @@ export const TurnoverReportComponent: React.FC<ITurnoverReportComponent> = memo(
                 </div>
                 <div className="CommodityCirculationComponent__barChart-container">
                     <BarChart
-                        // eslint-disable-next-line no-nested-ternary
                         className="CommodityCirculationComponent__barChart"
-                        width={
-                            // eslint-disable-next-line no-nested-ternary
-                            filteredData.length / 12 === 3
-                                ? 1515
-                                : filteredData.length / 12 === 2
-                                  ? 1010
-                                  : 505
-                        }
+                        width={props.barChartWidth}
                         height={208}
-                        data={filteredData}
+                        data={props.filteredData}
                     >
                         {/* <CartesianGrid strokeDasharray="3 3" /> */}
                         <XAxis
@@ -86,7 +73,7 @@ export const TurnoverReportComponent: React.FC<ITurnoverReportComponent> = memo(
                         <YAxis
                             tickCount={3}
                             tickFormatter={formatYAxisTicks}
-                            ticks={yAxisTicks}
+                            ticks={props.yAxisTicks}
                             tickLine={false}
                             className="CommodityCirculationComponent__YAxis"
                             minTickGap={1}
@@ -106,14 +93,14 @@ export const TurnoverReportComponent: React.FC<ITurnoverReportComponent> = memo(
                             isAnimationActive
                             onMouseMove={(e) => {
                                 if (e && e.payload) {
-                                    setHoveredBarId(e.payload.id)
+                                    props.setHoveredBarId(e.payload.id)
                                 }
                             }}
                             onMouseLeave={() => {
-                                return setHoveredBarId(null)
+                                return props.setHoveredBarId(null)
                             }}
                         >
-                            {filteredData.map((entry, index) => {
+                            {props.filteredData.map((entry, index) => {
                                 return (
                                     <Cell
                                         className="CommodityCirculationComponent__cell"
@@ -126,7 +113,7 @@ export const TurnoverReportComponent: React.FC<ITurnoverReportComponent> = memo(
                                                     b.year === entry.year
                                                 )
                                             }).length ||
-                                            hoveredBarId === entry.id
+                                            props.hoveredBarId === entry.id
                                                 ? "#72A534"
                                                 : "#C8C8C8"
                                         }

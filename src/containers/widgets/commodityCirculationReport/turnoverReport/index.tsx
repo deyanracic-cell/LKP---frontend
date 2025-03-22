@@ -3,14 +3,21 @@ import { widgetsApi } from "api/widgets/api"
 import { ITurnoverReportData } from "api/widgets/types"
 import { TurnoverReportComponent } from "components/widgets/commodityCirculationReport"
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-import { mockTurnoverReportDate } from "components/widgets/commodityCirculationReport/const" // моковые данные
+// import { mockTurnoverReportDate } from "containers/widgets/commodityCirculationReport/turnoverReport/const" // моковые данные
 import dayjs from "dayjs"
 import { useCallback, useState } from "react"
-import { useSelector } from "react-redux"
+import { useSelector, shallowEqual } from "react-redux"
 import { IRootState } from "redux/reducers/state"
+import { menuSelector } from "selectors"
+import { useLocation } from "react-router-dom"
+import { useTurnoverWidth } from "containers/widgets/commodityCirculationReport/turnoverReport/useTurnoverWidth"
+import { useResize } from "hooks/useResize"
+import { useTurnoverData } from "./useTurnoverData"
 
 export const TurnoverReportContainer: React.FC = () => {
+    const location = useLocation()
     const currentYear = dayjs().year()
+    const menuState = useSelector(menuSelector(location.pathname), shallowEqual)
     const supplierId = useSelector((state: IRootState) => {
         return state.user.currentSupplier.id
     })
@@ -24,6 +31,19 @@ export const TurnoverReportContainer: React.FC = () => {
             dateStart: `${currentYear - 3}-01-01`,
             dateEnd: `${currentYear}-01-01`,
         })
+
+    const [hoveredBarId, setHoveredBarId] = useState<number | null>(null)
+    const { filteredData, yAxisTicks, totalTurnover } = useTurnoverData(
+        turnoverReportData?.data || [],
+        selectedYears,
+        selectedBars
+    )
+    const { currentWidth } = useResize()
+    const { turnoverContainerWidth, barChartWidth } = useTurnoverWidth(
+        currentWidth,
+        menuState.menuFold,
+        filteredData
+    )
 
     // обработчик клика по столбцу
     const handleBarClick = useCallback(
@@ -51,13 +71,17 @@ export const TurnoverReportContainer: React.FC = () => {
     return (
         <Spin spinning={isLoading}>
             <TurnoverReportComponent
-                turnoverReportData={turnoverReportData?.data || []}
-                // turnoverReportData={mockTurnoverReportDate || []} // моковые данные
+                turnoverContainerWidth={turnoverContainerWidth}
                 currentYear={currentYear}
-                handleBarClick={handleBarClick}
-                selectedBars={selectedBars}
-                selectedYears={selectedYears}
                 setSelectedYears={setSelectedYears}
+                totalTurnover={totalTurnover}
+                barChartWidth={barChartWidth}
+                filteredData={filteredData}
+                yAxisTicks={yAxisTicks}
+                handleBarClick={handleBarClick}
+                setHoveredBarId={setHoveredBarId}
+                selectedBars={selectedBars}
+                hoveredBarId={hoveredBarId}
             />
         </Spin>
     )
