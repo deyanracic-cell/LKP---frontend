@@ -1,4 +1,4 @@
-import { useCallback } from "react"
+import { useCallback, useState } from "react"
 import { Form } from "antd"
 import { useSelector } from "react-redux"
 import { IRootState } from "redux/reducers/state"
@@ -8,15 +8,13 @@ import { IOutsourcingEmployeeAddRequest } from "api/outsourcing/types"
 import { outsourcingActions } from "redux/actions"
 import { OutsourcingEmployeeAddComponent } from "components/services/outsourcing/body/employees/add"
 import { openNotification } from "modules/common"
-// // import { uuidv4 } from "modules/undersupply";
 
 export const OutsourcingEmployeeAddContainer: React.FC = () => {
+    const [form] = Form.useForm()
     const dispatch = useAppDispatch()
-    const { employeePhoto, viewAddEmployee } = useSelector(
-        (state: IRootState) => {
-            return state.outsourcing
-        }
-    )
+    const { viewAddEmployee } = useSelector((state: IRootState) => {
+        return state.outsourcing
+    })
 
     const stateCommon = useSelector((state: IRootState) => {
         return state.common
@@ -28,13 +26,13 @@ export const OutsourcingEmployeeAddContainer: React.FC = () => {
     const [employeeAddPerformFetch, { isLoading: loading }] =
         outsourcingApi.endpoints.addOtsourcingEmployee.useMutation()
 
-    const [form] = Form.useForm()
+    const [employeePhoto, setEmployeePhoto] = useState<null | string>(null)
 
     const close = useCallback(() => {
         form.resetFields()
         dispatch(outsourcingActions.setViewAddEmployee(false))
-        dispatch(outsourcingActions.setEmployeePhoto(""))
-    }, [dispatch, form])
+        setEmployeePhoto(null)
+    }, [dispatch, form, setEmployeePhoto])
 
     const applyParameters = useCallback(async () => {
         form.validateFields().then(async (formValues) => {
@@ -108,6 +106,8 @@ export const OutsourcingEmployeeAddContainer: React.FC = () => {
             form={form}
             listCities={stateCommon.availableCities}
             title="Добавление сотрудника"
+            setEmployeePhoto={setEmployeePhoto}
+            employeePhoto={employeePhoto}
         />
     )
 }

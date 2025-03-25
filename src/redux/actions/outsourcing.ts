@@ -1,9 +1,6 @@
 /* eslint-disable */
 
-import {
-    IOutsourcingApplicationsByDate,
-    IOutsourcingEmployeesTableRow,
-} from "api/outsourcing/types"
+import { IOutsourcingApplicationsByDate } from "api/outsourcing/types"
 import { InferActionsTypes } from "redux/store"
 import { applicationEmpoyeeInfo, IPeriodString } from "types"
 
@@ -19,7 +16,6 @@ export enum OUTSOURCING_ACTIONS {
     SET_VIEW_ADD_PRETENSION = "LKP/SCHEDULE_DELIVERY/SET_VIEW_ADD_PRETENSION",
     SET_EDIT_PRETENSION_ID = "LKP/SCHEDULE_DELIVERY/SET_EDIT_PRETENSION_ID",
     SET_LOADING_PRETENSION = "LKP/SCHEDULE_DELIVERY/SET_LOADING_PRETENSION",
-    SET_EMPLOYEE_PHOTO = "LKP/OUTSOUTCING/SET_EMPLOYEE_PHOTO",
     SET_APPLICATION_EMPLOYEE = "LKP/OUTSOUTCING/SET_APPLICATION_EMPLOYEE",
     SET_CHECK_FILTER_APPLICATION_EMPLOYEE = "LKP/OUTSOUTCING/SET_CHECKP_FILTER_APPLICATION_EMPLOYEE",
     SET_APPLICATION_EMPLOYEE_BY_DATE = "LKP/OUTSOUTCING/SET_APPLICATION_EMPLOYEE_BY_DATE",
@@ -81,11 +77,6 @@ export const outsourcingActions = {
     setLoadingPretension: (payload: boolean) =>
         ({
             type: OUTSOURCING_ACTIONS.SET_LOADING_PRETENSION,
-            payload,
-        }) as const,
-    setEmployeePhoto: (payload: string | null) =>
-        ({
-            type: OUTSOURCING_ACTIONS.SET_EMPLOYEE_PHOTO,
             payload,
         }) as const,
     setApplicationEmployees: (payload: applicationEmpoyeeInfo[]) =>

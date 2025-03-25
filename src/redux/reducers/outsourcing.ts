@@ -19,7 +19,6 @@ const initialState: IOutsourcingState = {
     viewAddPretension: false,
     editPretensionId: "",
     loadingPretension: false,
-    employeePhoto: null,
     applicationEmpoyees: [],
     checkFilterApplicationEmployees: [],
     applicationEmpoyeesByDate: {},
@@ -89,11 +88,6 @@ export const outsourcingReducer = (
             return {
                 ...state,
                 loadingPretension: action.payload,
-            }
-        case OUTSOURCING_ACTIONS.SET_EMPLOYEE_PHOTO:
-            return {
-                ...state,
-                employeePhoto: action.payload,
             }
         case OUTSOURCING_ACTIONS.SET_APPLICATION_EMPLOYEE:
             return {
