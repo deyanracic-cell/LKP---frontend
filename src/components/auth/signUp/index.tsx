@@ -1,501 +1,80 @@
-import { Checkbox, Col, Form, Input, Row, Spin } from "antd"
 import "./styles.css"
-import {
-    ProForm,
-    ProFormCheckbox,
-    ProFormDependency,
-    ProFormSelect,
-    ProFormText,
-    StepsForm,
-} from "@ant-design/pro-components"
-import { registrationApi } from "api/registrartion/api"
-import Reaptcha from "reaptcha"
-import environment from "config"
-import React, { useEffect, useState } from "react"
-import { CONTRACT_VALUES } from "const/constants"
+import { StepsForm } from "@ant-design/pro-components"
+import React, { memo } from "react"
 import { TitleModal } from "components/ui/titleModal/titleModal"
 import { renameButton } from "utils/renameButtom"
 import { CustomValidateErrorEntity } from "api/formSupplier/types"
-import { RuleObject } from "antd/es/form"
-import {
-    validateAddress,
-    validateOnlyRussianLetter,
-    validatePhoneNumber,
-    validationRules,
-    validateInn,
-    validationStepMessage,
-    validatePassword,
-    validateConfirmPassword,
-} from "utils/validationRules"
-import { ISignUpFormProps, ISignUpFormService } from "types"
+import { validationStepMessage } from "utils/validationRules"
+import { ISignUpFormProps } from "types"
+import { SignUpFormStepOne } from "./steps/stepOne"
+import { SignUpFormStepTwo } from "./steps/stepTwo"
+import { SignUpFormStepThree } from "./steps/stepThree"
 
-export const SignUpForm: React.FC<ISignUpFormProps> = (props) => {
-    const { data: typeValues, isFetching: loadingTypeValues } =
-        registrationApi.endpoints.getPartnerTypes.useQuery()
-    const { data: waresGroup, isFetching: loadingWaresGroup } =
-        registrationApi.endpoints.getWaresGroups.useQuery()
-    const { data: services, isFetching: loadingServices } =
-        registrationApi.endpoints.getServices.useQuery()
-
-    const [filteredServices, setFilteredServices] = useState<
-        ISignUpFormService[]
-    >([])
-    const [selectedType, setSelectedType] = useState<string | undefined>(
-        undefined
-    )
-
-    const handleTypeChange = (value: string) => {
-        setSelectedType(value)
-    }
-
-    useEffect(() => {
-        if (selectedType) {
-            const filtered =
-                selectedType === "outsourcing"
-                    ? services?.filter((s) => {
-                          return s.value === "outsourcing"
-                      })
-                    : services?.filter((s) => {
-                          return s.value !== "outsourcing"
-                      })
-            setFilteredServices(filtered || [])
-            props.formMapRef.current[2]?.current.setFieldsValue({
-                services: [],
-            }) // сбрасываем форму после смены типа компании
-        }
-    }, [selectedType])
-
+export const SignUpForm: React.FC<ISignUpFormProps> = memo((props) => {
     return (
         <div className="sign-up-form SignUpForm">
             <TitleModal text="Регистрация контрагента" />
-            <Spin
-                spinning={
-                    props.loading ||
-                    loadingTypeValues ||
-                    loadingServices ||
-                    loadingWaresGroup
-                }
-            >
-                <StepsForm
-                    formMapRef={props.formMapRef}
-                    onFinish={(values) => {
-                        return props.submitRegistration(values)
-                    }}
-                    submitter={{
-                        render: (_, dom) => {
-                            return React.Children.map(dom, (child) => {
-                                return React.cloneElement(child, {
-                                    className: "SignUpForm__btn BaseButton",
-                                    children: renameButton(
-                                        child.key,
-                                        child.props.children
-                                    ),
-                                    disabled: props.contactErrorInfo.visible,
-                                    onClick: async () => {
-                                        // если шаг назад, то не валидируем поля
-                                        if (child.key === "pre") {
+            <StepsForm
+                formMapRef={props.formMapRef}
+                onFinish={(values) => {
+                    return props.submitRegistration(values)
+                }}
+                submitter={{
+                    render: (_, dom) => {
+                        return React.Children.map(dom, (child) => {
+                            return React.cloneElement(child, {
+                                className: "SignUpForm__btn BaseButton",
+                                children: renameButton(
+                                    child.key,
+                                    child.props.children
+                                ),
+                                disabled: props.contactErrorInfo.visible,
+                                onClick: async () => {
+                                    // если шаг назад, то не валидируем поля
+                                    if (child.key === "pre") {
+                                        child.props.onClick?.() // переход к следующему шагу
+                                    } else {
+                                        try {
+                                            await props.formMapRef.current[
+                                                _.step
+                                            ].current?.validateFields()
                                             child.props.onClick?.() // переход к следующему шагу
-                                        } else {
-                                            try {
-                                                await props.formMapRef.current[
-                                                    _.step
-                                                ].current?.validateFields()
-                                                child.props.onClick?.() // переход к следующему шагу
-                                            } catch (errorInfo) {
-                                                const actionType =
-                                                    (child.key as string) ===
-                                                    "submit"
-                                                        ? "submit"
-                                                        : "next"
-                                                validationStepMessage(
-                                                    _.step,
-                                                    errorInfo as CustomValidateErrorEntity,
-                                                    actionType,
-                                                    props.formMapRef
-                                                )
-                                            }
+                                        } catch (errorInfo) {
+                                            const actionType =
+                                                (child.key as string) ===
+                                                "submit"
+                                                    ? "submit"
+                                                    : "next"
+                                            validationStepMessage(
+                                                _.step,
+                                                errorInfo as CustomValidateErrorEntity,
+                                                actionType,
+                                                props.formMapRef
+                                            )
                                         }
-                                    },
-                                })
-                            })
-                        },
-                    }}
-                >
-                    <StepsForm.StepForm
-                        name="step1"
-                        title="Данные о компании"
-                        className="SignUpForm__stepForm"
-                        scrollToFirstError
-                    >
-                        <ProFormSelect
-                            label={
-                                <p className="SignUpForm__subtitle">
-                                    Тип компании
-                                </p>
-                            }
-                            name="type"
-                            rules={[validationRules.required]}
-                            options={typeValues}
-                            params={undefined}
-                            debounceTime={undefined}
-                            request={undefined}
-                            valueEnum={undefined}
-                            onChange={handleTypeChange}
-                        />
-                        <ProFormSelect
-                            label={
-                                <p className="SignUpForm__subtitle">
-                                    У вас уже есть действующий договор поставки
-                                    с торговой сетью Самбери/Раз-Два/Близкий
-                                </p>
-                            }
-                            name="contract"
-                            options={CONTRACT_VALUES}
-                            onChange={(value: number) => {
-                                props.checkContact(value)
-                            }}
-                            rules={[validationRules.required]}
-                            validateStatus={
-                                props.contactErrorInfo.visible ? "error" : ""
-                            }
-                            help={props.contactErrorInfo.message}
-                            params={undefined}
-                            debounceTime={undefined}
-                            request={undefined}
-                            valueEnum={undefined}
-                        />
-                        <ProFormText
-                            label={<p className="SignUpForm__subtitle">ИНН</p>}
-                            name="inn"
-                            rules={[
-                                validationRules.required,
-                                {
-                                    validator: (
-                                        _: RuleObject,
-                                        value: string
-                                    ) => {
-                                        props.debouncedSearchInfoByInn.cancel() // отменяем отложенный вызов дебаунс
-                                        return validateInn(
-                                            value,
-                                            props.debouncedSearchInfoByInn
-                                        )
-                                    },
-                                },
-                            ]}
-                        />
-                        <ProFormText
-                            label={
-                                <p className="SignUpForm__subtitle">
-                                    Наименование компании
-                                </p>
-                            }
-                            name="name"
-                            rules={[validationRules.required]}
-                        />
-                        <ProFormText
-                            label={
-                                <p className="SignUpForm__subtitle">
-                                    Адрес компании
-                                </p>
-                            }
-                            name="address"
-                            rules={[
-                                validationRules.required,
-                                { validator: validateAddress },
-                            ]}
-                        />
-                    </StepsForm.StepForm>
-
-                    <StepsForm.StepForm
-                        scrollToFirstError
-                        name="step2"
-                        title="Данные о пользователе"
-                        className="SignUpForm__stepForm"
-                    >
-                        <ProFormText
-                            label={
-                                <p className="SignUpForm__subtitle">
-                                    Должность
-                                </p>
-                            }
-                            name="job"
-                            rules={[
-                                validationRules.required,
-                                { validator: validateOnlyRussianLetter },
-                            ]}
-                        />
-                        <ProForm.Group key="user">
-                            <ProFormText
-                                label={
-                                    <p className="SignUpForm__subtitle">
-                                        Фамилия
-                                    </p>
-                                }
-                                name="lastname"
-                                rules={[
-                                    validationRules.required,
-                                    { validator: validateOnlyRussianLetter },
-                                ]}
-                            />
-                            <ProFormText
-                                label={
-                                    <p className="SignUpForm__subtitle">Имя</p>
-                                }
-                                name="firstname"
-                                rules={[
-                                    validationRules.required,
-                                    { validator: validateOnlyRussianLetter },
-                                ]}
-                            />
-                            <ProFormText
-                                label={
-                                    <p className="SignUpForm__subtitle">
-                                        Отчество
-                                    </p>
-                                }
-                                name="surname"
-                                rules={[
-                                    { validator: validateOnlyRussianLetter },
-                                ]}
-                            />
-                        </ProForm.Group>
-                        <ProFormText
-                            label={
-                                <p className="SignUpForm__subtitle">
-                                    Номер телефона{" "}
-                                    <span className="SignUpForm__subtitle_second">
-                                        используется при авторизации для
-                                        получение кода
-                                    </span>
-                                </p>
-                            }
-                            name="phone"
-                            rules={[
-                                validationRules.required,
-                                {
-                                    validator: validatePhoneNumber,
-                                },
-                            ]}
-                            fieldProps={{
-                                maxLength: 12,
-                                onChange: (
-                                    e: React.ChangeEvent<HTMLInputElement>
-                                ) => {
-                                    const numericValue = e.target.value.replace(
-                                        /\D/g,
-                                        ""
-                                    )
-                                    e.target.value = `+7 ${numericValue.slice(
-                                        0,
-                                        10
-                                    )}`
-                                },
-                                onBlur: (
-                                    e: React.FocusEvent<
-                                        HTMLInputElement,
-                                        Element
-                                    >
-                                ) => {
-                                    const numericValue = e.target.value
-                                        .replace(/\D/g, "")
-                                        .slice(1)
-                                    if (numericValue.length < 10) {
-                                        e.target.value = `+7 `
                                     }
                                 },
-                            }}
-                            normalize={(value: string) => {
-                                return value ? value.replace("+7 ", "") : ""
-                            }}
-                        />
-                        <ProFormText
-                            label={
-                                <p className="SignUpForm__subtitle">
-                                    Email{" "}
-                                    <span className="SignUpForm__subtitle_second ">
-                                        используется при авторизации - логин
-                                    </span>
-                                </p>
-                            }
-                            name="email"
-                            fieldProps={{
-                                defaultValue: "",
-                                autoComplete: "off/username",
-                            }}
-                            rules={[
-                                validationRules.required,
-                                {
-                                    type: "email",
-                                    message:
-                                        "Пожалуйста, ведите корректный E-mail!",
-                                },
-                            ]}
-                        />
-                        <Form.Item hidden>
-                            {/* не знаю как, но это выключило автозаполнение паролей и email */}
-                            <Input.Password
-                                autoComplete="new-password"
-                                hidden
-                                type="hidden"
-                            />
-                        </Form.Item>
-                        <ProForm.Group key="password">
-                            <ProFormText.Password
-                                name="password"
-                                label={
-                                    <p className="SignUpForm__subtitle">
-                                        Пароль
-                                    </p>
-                                }
-                                width="md"
-                                fieldProps={{
-                                    autoComplete: "off/new-password",
-                                }}
-                                hasFeedback
-                                rules={[
-                                    validationRules.required,
-                                    { validator: validatePassword },
-                                ]}
-                            />
-                            <ProFormDependency name={["password"]}>
-                                {({ password }) => {
-                                    return (
-                                        <ProFormText.Password
-                                            name="confirmPassword"
-                                            fieldProps={{
-                                                autoComplete:
-                                                    "off/new-password",
-                                            }}
-                                            width="md"
-                                            hasFeedback
-                                            label={
-                                                <p className="SignUpForm__subtitle">
-                                                    Подтверждение пароля
-                                                </p>
-                                            }
-                                            rules={[
-                                                validationRules.required,
-                                                {
-                                                    validator:
-                                                        validateConfirmPassword(
-                                                            password
-                                                        ),
-                                                },
-                                            ]}
-                                        />
-                                    )
-                                }}
-                            </ProFormDependency>
-                        </ProForm.Group>
-                    </StepsForm.StepForm>
-                    <StepsForm.StepForm
-                        scrollToFirstError
-                        name="step3"
-                        title="Дополнительно"
-                        className="SignUpForm__stepForm"
-                    >
-                        <ProForm.Item
-                            name="waresGroup"
-                            label={
-                                <p className="SignUpForm__subtitle">
-                                    Группы товаров поставщика
-                                </p>
-                            }
-                            rules={[
-                                {
-                                    ...validationRules.required,
-                                    message:
-                                        "Пожалуйста, укажите группы товаров поставщика",
-                                },
-                            ]}
-                        >
-                            <Checkbox.Group style={{ width: "100%" }}>
-                                <Row>
-                                    {waresGroup?.data
-                                        ?.slice()
-                                        .sort((a, b) => {
-                                            return a.groupName.localeCompare(
-                                                b.groupName
-                                            )
-                                        })
-                                        .map((value) => {
-                                            return (
-                                                <Col
-                                                    key={value.groupId}
-                                                    span={12}
-                                                >
-                                                    <Checkbox
-                                                        value={value.groupId}
-                                                    >
-                                                        {value.groupName}
-                                                    </Checkbox>
-                                                </Col>
-                                            )
-                                        })}
-                                </Row>
-                            </Checkbox.Group>
-                        </ProForm.Item>
-                        <ProForm.Item
-                            name="services"
-                            label={
-                                <p className="SignUpForm__subtitle">
-                                    Планирую работать в следующих сервисах ЛКП
-                                </p>
-                            }
-                            rules={[
-                                {
-                                    ...validationRules.required,
-                                    message: "Пожалуйста, укажите сервисы",
-                                },
-                            ]}
-                        >
-                            <Checkbox.Group style={{ width: "100%" }}>
-                                <Row>
-                                    {filteredServices?.map((o) => {
-                                        return (
-                                            <Col key={o.value} span={12}>
-                                                <Checkbox value={o.value}>
-                                                    {o.label}
-                                                </Checkbox>
-                                            </Col>
-                                        )
-                                    })}
-                                </Row>
-                            </Checkbox.Group>
-                        </ProForm.Item>
-                        <ProFormCheckbox
-                            name="agreement"
-                            rules={[
-                                {
-                                    ...validationRules.required,
-                                    message:
-                                        "Пожалуйста, примите соглашение о обработке персональных данных",
-                                },
-                            ]}
-                        >
-                            {`При размещении (вводе) своих персональных данных на
-                            Интернет-сайте lkp-new.samberi.com и нажатии на
-                            кнопку "Регистрация" я даю своё СОГЛАСИЕ на
-                            обработку своих персональных данных, указанных в
-                            настоящей Анкете, и подтверждаю, что даю такое
-                            согласие, действуя в своей воле и своем интересе`}
-                        </ProFormCheckbox>
-                        <div className="captcha">
-                            <Reaptcha
-                                ref={props.captchaRef}
-                                sitekey={environment.default.SITE_KEY}
-                                onVerify={() => {
-                                    return props.setReCapthca(true)
-                                }}
-                                onRender={() => {
-                                    return props.setLoading(false)
-                                }}
-                                // size="invisible"
-                            />
-                        </div>
-                    </StepsForm.StepForm>
-                </StepsForm>
-            </Spin>
+                            })
+                        })
+                    },
+                }}
+            >
+                <SignUpFormStepOne
+                    typeValues={props.typeValues}
+                    handleTypeChange={props.handleTypeChange}
+                    checkContact={props.checkContact}
+                    debouncedInnSearch={props.debouncedInnSearch}
+                    contactErrorInfo={props.contactErrorInfo}
+                />
+                <SignUpFormStepTwo />
+                <SignUpFormStepThree
+                    filteredWaresGroups={props.filteredWaresGroups}
+                    filteredServices={props.filteredServices}
+                    captchaRef={props.captchaRef}
+                    setReCapthca={props.setReCapthca}
+                    setLoading={props.setLoading}
+                />
+            </StepsForm>
         </div>
     )
-}
+})

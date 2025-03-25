@@ -99,6 +99,7 @@ export const YES_NO_VALUES = [
     },
 ]
 export const REQUIRED_FIELDS_USER = true
+
 export const TAB_KEYS = {
     SCHEDULE: "schedule",
     CONDITIONS: "conditions",

@@ -2,14 +2,11 @@
 
 import type { UploadRequestOption } from "rc-upload/lib/interface"
 import { UploadFile } from "antd/lib"
-import {
-    CustomValidateErrorEntity,
-    IDiadocCounteragent,
-    IFilePostData,
-} from "api/formSupplier/types"
-import { IContactErrorInfo } from "containers/auth/signUp"
+import { IDiadocCounteragent, IFilePostData } from "api/formSupplier/types"
 import { DebouncedFunc } from "lodash"
 import Reaptcha from "reaptcha"
+import { IWaresGroupsComm } from "api/common/types"
+import { IValueLabel } from "./common"
 
 export interface FromSupplierComponentProps {
     submitStepRegistration(
@@ -58,13 +55,31 @@ export interface ISupplierState {
 export interface ISignUpFormProps {
     submitRegistration(values: any): Promise<boolean | void>
     formMapRef: React.MutableRefObject<React.MutableRefObject<any>[]>
-    loading: boolean
     setLoading(loading: boolean): any
     setReCapthca(reCapthca: boolean): any
     captchaRef: React.LegacyRef<Reaptcha> | undefined
     contactErrorInfo: IContactErrorInfo
     checkContact: (contactValue: number) => void
-    debouncedSearchInfoByInn: DebouncedFunc<(inn: string) => void>
+    debouncedInnSearch: DebouncedFunc<(inn: string) => void>
+    filteredServices: ISignUpFormService[]
+    filteredWaresGroups: IWaresGroupsComm[]
+    handleTypeChange: (value: string) => void
+    typeValues: IValueLabel[] | undefined
+}
+
+export interface ISignUpFormStepOne {
+    typeValues: IValueLabel[] | undefined
+    handleTypeChange: (value: string) => void
+    checkContact: (contactValue: number) => void
+    debouncedInnSearch: DebouncedFunc<(inn: string) => void>
+    contactErrorInfo: IContactErrorInfo
+}
+export interface ISignUpFormStepThree {
+    filteredWaresGroups: IWaresGroupsComm[]
+    filteredServices: ISignUpFormService[]
+    setReCapthca: (reCapthca: boolean) => void
+    captchaRef: React.LegacyRef<Reaptcha> | undefined
+    setLoading: (loading: boolean) => void
 }
 export interface ISignUpFormService {
     label: React.ReactNode
@@ -107,4 +122,9 @@ export interface ISupplierWaresGroup {
     status: string
     priority: boolean
     segments: null
+}
+
+export interface IContactErrorInfo {
+    message: string
+    visible: boolean
 }

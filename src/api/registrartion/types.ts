@@ -2,12 +2,13 @@ import { IWaresGroupsComm } from "api/common/types"
 import { ICommonResponse } from "api/types"
 import { IValueLabel } from "types"
 
+export interface IPartnerInfoByInnData {
+    shortName: string
+    address: string
+    isSupplier: boolean // проверки на наличие поставщика в 1с
+}
 export interface IPartnerInfoByInnResponse extends ICommonResponse {
-    data: {
-        shortName: string
-        address: string
-        isSupplier: boolean // проверки на наличие поставщика в 1с
-    }
+    data: IPartnerInfoByInnData
 }
 
 export interface IRegisterPartnerRequest {

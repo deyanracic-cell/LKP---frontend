@@ -1,9 +1,9 @@
-@import "./../../../../const/styles.css";
+@import "const/styles.css";
 
 .HeaderLogin {
     position: relative;
     width: 100%;
-    height: 120px;
+    height: var(--LEFT_MENU_HEIGHT_HEADER);
 }
 .HeaderLogin__user {
     display: flex;
@@ -30,7 +30,7 @@
     flex-direction: column;
     position: relative;
     padding: 14px 22px 14px var(--LEFT_MENU_PADDING_LEFT);
-    row-gap: 16px;
+    row-gap: 5px;
 }
 .HeaderLogin__user-info {
     color: var(--COLOR_TEXT_SECOND);
@@ -167,4 +167,28 @@
     display: flex;
     column-gap: 5px;
     align-items: center;
+}
+.HeaderLogin__questionnaire {
+    color: var(--COLOR_TEXT_SECOND);
+    font-family: var(--BASE_FONT);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 120%;
+    word-wrap: break-word;
+    opacity: 0.3;
+    margin-left: 55px;
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    transition: opacity 0.3s ease;
+}
+.HeaderLogin__questionnaire:hover {
+    opacity: 1;
+    color: var(--COLOR_TEXT_SECOND);
+}
+
+.HeaderLogin__questionnaireIcon {
+    width: 20px;
+    height: 20px;
 }
