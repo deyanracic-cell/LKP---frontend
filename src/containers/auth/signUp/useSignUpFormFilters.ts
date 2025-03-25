@@ -41,7 +41,10 @@ export const useSignUpFormFilters = (
                 filtered = []
                 break
             case "supplier":
-                filtered = services || []
+                filtered =
+                    services?.filter((s) => {
+                        return s.value !== "outsourcing"
+                    }) || []
                 break
             default:
                 filtered = services || []
