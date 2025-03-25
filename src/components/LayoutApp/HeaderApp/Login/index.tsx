@@ -3,10 +3,10 @@
 import React from "react"
 import { Dropdown } from "antd"
 import { ILoginProps } from "types"
-import { NavLink } from "react-router-dom"
+import { NavLink, Link } from "react-router-dom"
 import type { MenuProps } from "antd"
 import { ReactComponent as AsideOpenIcon } from "icons/aside-arrow.svg"
-
+import { ReactComponent as EditQuestionnary } from "icons/edit-pencil.svg"
 import {
     UserOutlined,
     ExportOutlined,
@@ -16,6 +16,7 @@ import {
 import "./styles.css"
 import { selectSupplierWithIdState } from "selectors"
 import { NotificationContainer } from "containers/notification"
+import { Flex, Row } from "antd/lib"
 
 export const HeaderLogin: React.FC<ILoginProps> = (props) => {
     const onClick: MenuProps["onClick"] = ({ key }: { key: string }) => {
@@ -23,10 +24,12 @@ export const HeaderLogin: React.FC<ILoginProps> = (props) => {
     }
 
     const items: MenuProps["items"] = props.user.suppliers.map(
-        ({ id, value }) => ({
-            label: value,
-            key: id,
-        })
+        ({ id, value }) => {
+            return {
+                label: value,
+                key: id,
+            }
+        }
     )
 
     // (
@@ -112,7 +115,7 @@ export const HeaderLogin: React.FC<ILoginProps> = (props) => {
                                     </p>
                                     <NavLink
                                         className="HeaderLogin__link-logout"
-                                        to={"/login"}
+                                        to="/login"
                                         title="Авторизация в ЛКП"
                                     >
                                         {React.createElement(ImportOutlined)}
@@ -122,13 +125,23 @@ export const HeaderLogin: React.FC<ILoginProps> = (props) => {
                         </div>
                     </div>
                     {props.user?.login ? (
-                        <NotificationContainer
-                            menuFold={props.menuFold}
-                            editCollapsed={props.editCollapsed}
-                        />
-                    ) : (
-                        <></>
-                    )}
+                        <>
+                            <Link
+                                className="HeaderLogin__questionnaire"
+                                to="/questionnaire"
+                            >
+                                Анкетные данные
+                                <div className="HeaderLogin__questionnaireIcon">
+                                    <EditQuestionnary />
+                                </div>
+                            </Link>
+
+                            <NotificationContainer
+                                menuFold={props.menuFold}
+                                editCollapsed={props.editCollapsed}
+                            />
+                        </>
+                    ) : null}
                     <button
                         className="HeaderLogin__toogle-btn" //collapsed-btn
                         onClick={props.editCollapsed}
