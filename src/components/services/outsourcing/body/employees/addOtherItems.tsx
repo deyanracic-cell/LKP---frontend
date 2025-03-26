@@ -7,11 +7,14 @@ import "./styles.css"
 // eslint-disable-next-line import/no-extraneous-dependencies
 import { PhoneOutlined } from "@ant-design/icons"
 import {
+    validateAddress,
     validateInnIndividual,
     validateMaskPhoneNumber,
+    validateNumberPassport,
+    validateOnlyRussianLetter,
+    validateSeriesPassport,
     validationRules,
 } from "utils/validationRules"
-import { RuleObject } from "antd/es/form"
 import React, { memo } from "react"
 
 const { Option } = Select
@@ -29,9 +32,14 @@ export const OutsourcingEmployeeAddOtherItems: React.FC<IOutsourcingEmployeeAddO
                             Фамилия
                         </p>
                     }
-                    rules={[validationRules.employeeCard]}
+                    rules={[
+                        validationRules.employeeCard,
+                        {
+                            validator: validateOnlyRussianLetter,
+                        },
+                    ]}
                 >
-                    <Input disabled={props.isRevision} />
+                    <Input disabled={props.isRevision} maxLength={99} />
                 </Form.Item>
                 <Form.Item
                     className="OutsourcingEmployeeAddComponent__item"
@@ -41,10 +49,16 @@ export const OutsourcingEmployeeAddOtherItems: React.FC<IOutsourcingEmployeeAddO
                             Старая фамилия
                         </p>
                     }
+                    rules={[
+                        {
+                            validator: validateOnlyRussianLetter,
+                        },
+                    ]}
                 >
                     <Input
                         placeholder="Если фамилия менялась"
                         disabled={props.isRevision}
+                        maxLength={99}
                     />
                 </Form.Item>
 
@@ -56,9 +70,14 @@ export const OutsourcingEmployeeAddOtherItems: React.FC<IOutsourcingEmployeeAddO
                             Имя
                         </p>
                     }
-                    rules={[validationRules.employeeCard]}
+                    rules={[
+                        validationRules.employeeCard,
+                        {
+                            validator: validateOnlyRussianLetter,
+                        },
+                    ]}
                 >
-                    <Input disabled={props.isRevision} />
+                    <Input disabled={props.isRevision} maxLength={99} />
                 </Form.Item>
 
                 <Form.Item
@@ -69,8 +88,13 @@ export const OutsourcingEmployeeAddOtherItems: React.FC<IOutsourcingEmployeeAddO
                             Отчество
                         </p>
                     }
+                    rules={[
+                        {
+                            validator: validateOnlyRussianLetter,
+                        },
+                    ]}
                 >
-                    <Input disabled={props.isRevision} />
+                    <Input disabled={props.isRevision} maxLength={99} />
                 </Form.Item>
 
                 <Form.Item
@@ -113,13 +137,14 @@ export const OutsourcingEmployeeAddOtherItems: React.FC<IOutsourcingEmployeeAddO
                                     message:
                                         "Пожалуйста, введите серию паспорта",
                                 },
-                                // { pattern: new RegExp("^\\d{4}$"), message: "Серия должна состоять из 4 цифр" }
+                                { validator: validateSeriesPassport },
                             ]}
                         >
                             <Input
                                 disabled={props.isRevision}
                                 placeholder="серия"
                                 style={{ marginLeft: "10px" }}
+                                maxLength={4}
                             />
                         </Form.Item>
                     </Col>
@@ -138,11 +163,13 @@ export const OutsourcingEmployeeAddOtherItems: React.FC<IOutsourcingEmployeeAddO
                                 },
                                 // { pattern: new RegExp("^\\d{6}$"),
                                 // message: "Номер должен состоять из 6 цифр" }
+                                { validator: validateNumberPassport },
                             ]}
                         >
                             <Input
                                 placeholder="номер"
                                 disabled={props.isRevision}
+                                maxLength={6}
                             />
                         </Form.Item>
                     </Col>
@@ -177,14 +204,13 @@ export const OutsourcingEmployeeAddOtherItems: React.FC<IOutsourcingEmployeeAddO
                     rules={[
                         validationRules.employeeCard,
                         {
-                            validator(_: RuleObject, value: string) {
-                                if (!value) return Promise.resolve()
+                            validator(_, value) {
                                 return validateInnIndividual(value)
                             },
                         },
                     ]}
                 >
-                    <Input disabled={props.isRevision} />
+                    <Input disabled={props.isRevision} maxLength={12} />
                 </Form.Item>
                 <Form.Item
                     className="OutsourcingEmployeeAddComponent__item"
@@ -197,10 +223,7 @@ export const OutsourcingEmployeeAddOtherItems: React.FC<IOutsourcingEmployeeAddO
                     rules={[
                         validationRules.employeeCard,
                         {
-                            validator(_: RuleObject, value: string) {
-                                if (!value) return Promise.resolve()
-                                return validateMaskPhoneNumber(value)
-                            },
+                            validator: validateMaskPhoneNumber,
                         },
                     ]}
                 >
@@ -222,11 +245,17 @@ export const OutsourcingEmployeeAddOtherItems: React.FC<IOutsourcingEmployeeAddO
                             Адрес регистрации
                         </p>
                     }
-                    rules={[validationRules.employeeCard]}
+                    rules={[
+                        validationRules.employeeCard,
+                        {
+                            validator: validateAddress,
+                        },
+                    ]}
                 >
                     <Input
                         disabled={props.isRevision}
                         placeholder="Индекс, город, улица, дом, корпус или строение, номер квартиры"
+                        maxLength={99}
                     />
                 </Form.Item>
 

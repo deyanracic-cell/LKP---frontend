@@ -30,7 +30,7 @@ export const validateAddress = (_: RuleObject, value: string) => {
 export const validateOnlyRussianLetter = (_: RuleObject, value: string) => {
     if (!value) {
         return Promise.resolve()
-    } else if (/^[а-яА-ЯёЁ\s]+$/.test(value)) {
+    } else if (/^[-а-яА-ЯёЁ\s]+$/.test(value)) {
         return Promise.resolve()
     }
     return Promise.reject(
@@ -48,7 +48,7 @@ export const validatePhoneNumber = (_: RuleObject, value: string) => {
         new Error("Номер телефон должен состоять из 10 цифр(без +7)")
     )
 }
-export const validateMaskPhoneNumber = (value: string) => {
+export const validateMaskPhoneNumber = (_: RuleObject, value: string) => {
     if (!value) {
         return Promise.resolve()
     } else if (/^\+7 \d{3} \d{3} \d{2} \d{2}$/.test(value)) {
@@ -324,6 +324,83 @@ export const validateDays = (_: RuleObject, value: string) => {
         return Promise.reject(new Error("Можно указывать только цифры"))
     } else if (Number(value) < 1) {
         return Promise.reject(new Error("Необходимо указать больше 0 дней"))
+    }
+    return Promise.resolve()
+}
+
+/**
+ * Валидатор серия паспорта РФ
+ *
+ * Проверяет, что серия паспорта соответствует требованиям:
+ * - Должен содержать ровно 4 цифр
+ * - Не может состоять из всех нулей ("0000")
+ * - Должен быть строкой (автоматически проверяется TypeScript)
+ *
+ * @param {RuleObject} _ - Объект правила Ant Design (не используется)
+ * @param {string} value - Значение серия паспорта для валидации
+ *
+ * @returns {Promise<void>} Promise, который:
+ * - Resolve, если валидация успешна
+ * - Reject с Error, если валидация не пройдена:
+ *   - "Серия должна состоять из 4 цифр" (если формат неверный)
+ *   - "Не корректная серия" (если все цифры нули)
+ *
+ * @example
+ * // Использование в Ant Design Form.Item
+ * <Form.Item
+ *   name="passportSeries"
+ *   rules={[{ validator: validateSeriesPassport }]}
+ * >
+ *   <Input placeholder="Серия паспорта" />
+ * </Form.Item>
+ *
+ */
+export const validateSeriesPassport = (_: RuleObject, value: string) => {
+    if (!value) {
+        return Promise.resolve()
+    } else if (!/^\d{4}$/.test(value)) {
+        return Promise.reject(new Error("Серия может состоять из 4 цифр"))
+    } else if (value === "0000") {
+        return Promise.reject(new Error("Не корректная серия"))
+    }
+
+    return Promise.resolve()
+}
+
+/**
+ * Валидатор номера паспорта РФ
+ *
+ * Проверяет, что номер паспорта соответствует требованиям:
+ * - Должен содержать ровно 6 цифр
+ * - Не может состоять из всех нулей ("000000")
+ * - Должен быть строкой (автоматически проверяется TypeScript)
+ *
+ * @param {RuleObject} _ - Объект правила Ant Design (не используется)
+ * @param {string} value - Значение номера паспорта для валидации
+ *
+ * @returns {Promise<void>} Promise, который:
+ * - Resolve, если валидация успешна
+ * - Reject с Error, если валидация не пройдена:
+ *   - "Номер должен состоять из 6 цифр" (если формат неверный)
+ *   - "Не корректный номер" (если все цифры нули)
+ *
+ * @example
+ * // Использование в Ant Design Form.Item
+ * <Form.Item
+ *   name="passportNumber"
+ *   rules={[{ validator: validateNumberPassport }]}
+ * >
+ *   <Input placeholder="Номер паспорта" />
+ * </Form.Item>
+ *
+ */
+export const validateNumberPassport = (_: RuleObject, value: string) => {
+    if (!value) {
+        return Promise.resolve()
+    } else if (!/^\d{6}$/.test(value)) {
+        return Promise.reject(new Error("Номер должен состоять из 6 цифр"))
+    } else if (value === "000000") {
+        return Promise.reject(new Error("Не корректный номер"))
     }
     return Promise.resolve()
 }
