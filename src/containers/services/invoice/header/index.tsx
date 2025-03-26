@@ -1,19 +1,21 @@
-import { Form } from 'antd'
-import { useCallback, useEffect, useState } from 'react'
-import { HeaderComponent } from 'components/services/invoice/header'
-import { ParamsInvoiceForm } from 'components/services/invoice/params'
-import { useSelector } from 'react-redux'
-import { IRootState } from 'redux/reducers/state'
-import { invoicesActions } from 'redux/actions/invoices'
-import { emptyDate } from 'modules/undersupply'
-import { downloadExcel } from 'containers/main/excel'
-import { invoiceApi } from 'api/invoice/api'
-import { IExcelInvoicesRequest } from 'api/invoice/types'
-import { DateFormat, IPeriod, IPeriodString } from 'types'
-import { useAppDispatch } from 'redux/store'
-import dayjs from 'dayjs'
+/* eslint-disable */
 
-export const HeaderContainer: React.FC = () => {
+import { Form } from "antd"
+import { useCallback, useEffect, useState } from "react"
+import { InvoiceHeaderComponent } from "components/services/invoice/header"
+import { ParamsInvoiceForm } from "components/services/invoice/params"
+import { useSelector } from "react-redux"
+import { IRootState } from "redux/reducers/state"
+import { invoicesActions } from "redux/actions/invoices"
+import { emptyDate } from "modules/undersupply"
+import { downloadExcel } from "containers/main/excel"
+import { invoiceApi } from "api/invoice/api"
+import { IExcelInvoicesRequest } from "api/invoice/types"
+import { DateFormat, IPeriod, IPeriodString } from "types"
+import { useAppDispatch } from "redux/store"
+import dayjs from "dayjs"
+
+export const InvoiceHeaderContainer: React.FC = () => {
     const dispatch = useAppDispatch()
     const user = useSelector((state: IRootState) => state.user)
     const instruction = useSelector(
@@ -59,7 +61,7 @@ export const HeaderContainer: React.FC = () => {
                 endDate: newPaymentEndDate,
             } as IPeriod)
         )
-        let value = form.getFieldValue('error')
+        let value = form.getFieldValue("error")
         dispatch(invoicesActions.setErrorsChk(value))
         dispatch(invoicesActions.reLoadInvoices(true))
         dispatch(invoicesActions.reLoadRegisters(true))
@@ -147,40 +149,40 @@ export const HeaderContainer: React.FC = () => {
                 firms:
                     stateInvoices.invoicesFiltersValue &&
                     stateInvoices.invoicesFiltersValue.firm
-                        ? stateInvoices.invoicesFiltersValue.firm.join(',')
-                        : '',
+                        ? stateInvoices.invoicesFiltersValue.firm.join(",")
+                        : "",
                 cities:
                     stateInvoices.invoicesFiltersValue &&
                     stateInvoices.invoicesFiltersValue.city
-                        ? stateInvoices.invoicesFiltersValue.city.join(',')
-                        : '',
+                        ? stateInvoices.invoicesFiltersValue.city.join(",")
+                        : "",
                 stores:
                     stateInvoices.invoicesFiltersValue &&
                     stateInvoices.invoicesFiltersValue.store
-                        ? stateInvoices.invoicesFiltersValue.store.join(',')
-                        : '',
+                        ? stateInvoices.invoicesFiltersValue.store.join(",")
+                        : "",
                 storeFormat:
                     stateInvoices.invoicesFiltersValue &&
                     stateInvoices.invoicesFiltersValue.storeFormat
                         ? stateInvoices.invoicesFiltersValue.storeFormat.join(
-                              ','
+                              ","
                           )
-                        : '',
+                        : "",
                 storages:
                     stateInvoices.invoicesFiltersValue &&
                     stateInvoices.invoicesFiltersValue.storage
-                        ? stateInvoices.invoicesFiltersValue.storage.join(',')
-                        : '',
+                        ? stateInvoices.invoicesFiltersValue.storage.join(",")
+                        : "",
                 errors:
                     stateInvoices.invoicesFiltersValue &&
                     stateInvoices.invoicesFiltersValue.errors
-                        ? stateInvoices.invoicesFiltersValue.errors.join(',')
-                        : '',
+                        ? stateInvoices.invoicesFiltersValue.errors.join(",")
+                        : "",
                 statuses:
                     stateInvoices.invoicesFiltersValue &&
                     stateInvoices.invoicesFiltersValue.status
-                        ? stateInvoices.invoicesFiltersValue.status.join(',')
-                        : '',
+                        ? stateInvoices.invoicesFiltersValue.status.join(",")
+                        : "",
 
                 paymentDateFrom: stateInvoices.paymentPeriod.startDate.dayjs
                     ? stateInvoices.paymentPeriod.startDate.dayjs.format(
@@ -193,9 +195,8 @@ export const HeaderContainer: React.FC = () => {
                       )
                     : emptyDate.dateString2,
             } as IExcelInvoicesRequest
-            const response = await excelInvoicesDownloadPerformFetch(
-                query
-            ).unwrap()
+            const response =
+                await excelInvoicesDownloadPerformFetch(query).unwrap()
             downloadExcel(
                 response.data,
                 `Диспетчер документов_${user.currentSupplier.value}.xlsx`,
@@ -219,7 +220,7 @@ export const HeaderContainer: React.FC = () => {
 
     return (
         <>
-            <HeaderComponent
+            <InvoiceHeaderComponent
                 setParametersVisible={setParametersVisible}
                 refreshTbls={refreshTbls}
                 instruction={instruction}
@@ -241,5 +242,3 @@ export const HeaderContainer: React.FC = () => {
         </>
     )
 }
-
-export default HeaderContainer

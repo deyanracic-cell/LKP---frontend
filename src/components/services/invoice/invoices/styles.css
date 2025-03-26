@@ -1,11 +1,126 @@
-.col-invoices .min-width{
+@import "/src/const/styles.css";
+.col-invoices .min-width {
     min-width: 120px;
+    width: 120px;
 }
 
-.col-invoices .ant-table-wrapper, .col-invoices .ant-spin-nested-loading, .col-invoices .ant-spin-container{
+.col-invoices .ant-table-wrapper,
+.col-invoices .ant-spin-nested-loading,
+.col-invoices .ant-spin-container {
     height: 100%;
 }
 .col-invoices .ant-table-pagination.ant-pagination {
     margin: 0 !important;
     padding: 16px 0;
+}
+
+.Invoices__headerTitle {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    margin: 0;
+}
+.Invoices__cellText {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    margin: 0;
+}
+.Invoices__ant-table-row-selected {
+    background-color: var(--COLOR_SELECTED_ITEMS_FIRST);
+    transition: all 0.3s ease;
+}
+
+.Invoices__ant-table-row-selected .Invoices__cellText {
+    color: var(--COLOR_SELECTED_ITEMS_THIRD);
+}
+.Invoices__ant-table-row-selected svg circle {
+    stroke: var(--COLOR_SELECTED_ITEMS_THIRD);
+}
+.Invoices__ant-table-row-selected svg path {
+    fill: var(--COLOR_SELECTED_ITEMS_FIRST);
+}
+.Invoices .Invoices__tag {
+    padding: 5px;
+}
+.Invoices__ant-table-row-selected .Invoices__tag {
+    background-color: var(--COLOR_SELECTED_ITEMS_SECOND);
+    border: 1px solid var(--COLOR_SELECTED_ITEMS_SECOND);
+}
+.Invoices .Invoices__ant-table-row {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.Invoices .Invoices__ant-table-row:hover .ant-table-cell-row-hover {
+    cursor: pointer;
+    background-color: var(--COLOR_HOVER_FIRST);
+}
+.Invoices
+    .Invoices__ant-table-row:hover
+    .ant-table-cell-row-hover
+    .Invoices__cellText {
+    color: var(--COLOR_HOVER_SECOND);
+}
+.Invoices__ant-table-row:hover svg circle {
+    stroke: var(--COLOR_HOVER_SECOND);
+}
+.Invoices__ant-table-row:hover svg path {
+    fill: var(--COLOR_HOVER_SECOND);
+}
+.Invoices__ant-table-row:hover .Invoices__tag {
+    background-color: var(--COLOR_HOVER_THIRD);
+    border: 1px solid var(--COLOR_HOVER_THIRD);
+}
+
+.Invoices__ant-table-row-selected:hover .ant-table-cell-row-hover {
+    background-color: var(--COLOR_HOVER_FIRST) !important;
+    opacity: 0.8;
+}
+.Invoices table .ant-table-thead .ant-table-cell {
+    background-color: #fff;
+}
+.Invoices__selectButton svg {
+    color: var(--COLOR_ITEMS-FIRST);
+    width: 11.457px;
+    height: 11.457px;
+}
+.Invoices table .ant-table-thead .ant-table-cell.Invoices__selectAll {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.Invoices
+    table
+    .ant-table-thead
+    .ant-table-cell.Invoices__selectAll.Invoices__selectAll__fill {
+    background-color: var(--COLOR_ITEMS-FIRST);
+}
+.Invoices__selectAllBtn {
+    background-color: var(--COLOR_BASE_BTN);
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+.Invoices__searchOutlinedParent
+    .ant-dropdown-trigger.ant-table-filter-trigger:hover
+    .Invoices__searchOutlined {
+    color: var(--COLOR_HOVER_FIRST);
+}
+.Invoices__ant-table-row-selected.Invoices__ant-table-row .ant-table-cell {
+    background-color: var(--COLOR_SELECTED_ITEMS_FIRST);
+}
+.ant-table-cell-row-hover .Invoices__infoIcon path {
+    fill: #fff;
+}
+.Invoices__ant-table-row-selected .Invoices__infoIcon path {
+    fill: #fff;
+}
+#invoice-table .ant-table-body {
+    height: calc(556px - 40px - 64px);
 }

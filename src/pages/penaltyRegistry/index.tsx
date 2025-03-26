@@ -1,12 +1,7 @@
-import React from 'react'
-import {PenaltyRegistryContainer} from 'containers/services/undersupply/penaltyRegistry'
+import { PenaltyRegistryContainer } from "containers/services/undersupply/penaltyRegistry"
 
-function PenaltyRegistryPage() {
-    return (
-        <div style={{ marginLeft: '5px' }}>
-            <PenaltyRegistryContainer />
-        </div>
-    )
+const PenaltyRegistryPage = () => {
+    return <PenaltyRegistryContainer />
 }
 
 export default PenaltyRegistryPage

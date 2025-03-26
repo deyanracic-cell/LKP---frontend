@@ -1,54 +1,71 @@
-@import 'const/styles.css';
+@import "const/styles.css";
 
-.services-list  {
-    /*font-family: "Roboto Medium";*/
-    height: 300px;
-    min-width: 354px;
-    max-width: 400px;
-    font-size: 9pt;
-    font-weight: 700;
-    box-shadow: var(--BORDER_SHADOW);
+.ServicesList {
+    height: 375px;
+    overflow-y: auto;
 }
-
-.services-list .ant-col  {
-    font-size: 9pt;
-}
-.services-list .anticon {
-    font-size: 25pt;
+.ServicesList__container {
+    margin-right: 11px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 10px;
+    justify-items: center;
 }
 
-.div-heading {
-    text-align: center;
+.ServicesList::-webkit-scrollbar {
+    width: 14px;
+}
+.ServicesList::-webkit-scrollbar-thumb {
+    background: var(--COLOR-ACTIVE_ITEMS);
+    border-radius: 10px;
+    cursor: pointer;
+}
+.ServicesList::-webkit-scrollbar-track {
+    background: #fff;
+    border-radius: 10px;
+    cursor: pointer;
+}
+.ServicesList::-webkit-scrollbar-button {
+    display: block;
+    height: 17px;
+}
+.ServicesList::-webkit-scrollbar-button:vertical:start {
+    width: 14px;
+    height: 17px;
+    background-image: url("icons/scroll-arrow-top.svg");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: top;
+    cursor: pointer;
+}
+.ServicesList::-webkit-scrollbar-button:vertical:start:increment {
+    display: none;
+}
+.ServicesList::-webkit-scrollbar-button:vertical:end {
+    width: 14px;
+    height: 17px;
+    background-image: url("icons/scroll-arrow-bottom.svg");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: bottom;
+    cursor: pointer;
+}
+.ServicesList::-webkit-scrollbar-button:vertical:end:decrement {
+    display: none;
 }
 
-.service-heading-name {
-    padding-top: 5px;
-    text-align: center;
-    font-size: 15px;
-    font-family: var(--BASE_FONT);
-    line-height: 19px;
-    color: #000000;
+@media (max-width: 1380px) {
+    .ServicesList {
+        height: 185px;
+    }
 }
-
-.button-detail {
-    margin-top: 15px;
-    font-size: 8pt;
+@media (max-width: 1380px) {
+    .ServicesList.ServicesList_menuFold {
+        height: 375px;
+    }
 }
-
-.td-value {
-    color: var(--TEXT_HIGHLIGHT_COLOR);
-}
-
-.nav-link {
-    color: black;
-}
-
-.iconAnt {
-    color: #6B6B6B;
-    stroke-width: 20;
-    stroke: white ;
-    font-size: 43px !important;
-}
-.services-list svg{
-    color: #6B6B6B !important;
+@media (max-width: 1199px) {
+    .ServicesList.ServicesList_menuFold {
+        height: 185px;
+    }
 }

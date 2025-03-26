@@ -1,0 +1,147 @@
+@import "../../const/styles.css";
+.NotificationContent__dropdown {
+    max-width: 228px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    row-gap: 6px;
+}
+.NotificationContent__dropdown-divider {
+    display: flex;
+    justify-content: space-between;
+    column-gap: 10px;
+    padding-bottom: 0;
+    align-items: center;
+}
+.NotificationContent__divider-text {
+    color: var(--black, #0a0a0a);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 120%;
+    margin: 0;
+}
+.NotificationContent__divider-btn {
+    color: var(--COLOR-ACTIVE_ITEMS);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 120%;
+    border: none;
+    text-decoration: underline;
+    text-decoration-color: var(--COLOR-ACTIVE_ITEMS);
+    padding: 0;
+    height: 100%;
+}
+.NotificationContent__divider-btn:hover {
+    color: var(--COLOR_TEXT_FIRST) !important;
+    text-decoration-color: var(--COLOR_TEXT_FIRST);
+    transition: all 0.3s ease;
+}
+.NotificationContent__new-header {
+    display: flex;
+    column-gap: 10px;
+    justify-content: space-between;
+}
+.NotificationContent__new-title {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 120%;
+    margin: 0;
+}
+.NotificationContent__new-time {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 120%;
+}
+.NotificationContent__new-description {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 120%;
+    margin: 0;
+}
+.NotificationContent__news .ant-list-items {
+    display: flex;
+    flex-direction: column;
+    column-gap: 6px;
+    row-gap: 6px;
+}
+.NotificationContent__dropdown
+    .NotificationContent__news
+    .NotificationContent__new {
+    cursor: pointer;
+    border-radius: 10px;
+    border: 1px solid #e2e2e2;
+    box-shadow: 0px 0px 30px 0px rgba(0, 0, 0, 0.04);
+}
+.NotificationContent__new {
+    position: relative;
+    border-radius: 10px;
+    cursor: pointer;
+}
+.NotificationContent__news .NotificationContent__new {
+    padding: 6px 14px 6px 6px;
+}
+.NotificationContent__new-arrow-icon {
+    position: absolute;
+    top: 50%;
+    right: 3px;
+    transform: translateY(-50%);
+}
+.NotificationContent__new_active {
+    background: var(--COLOR-ACTIVE_ITEMS);
+}
+.NotificationContent__new.NotificationContent__new_active h4 {
+    color: var(--COLOR_TEXT_SECOND);
+}
+.NotificationContent__new.NotificationContent__new_active p {
+    color: var(--COLOR_TEXT_SECOND);
+}
+.NotificationContent__new.NotificationContent__new_active small {
+    color: var(--COLOR_TEXT_SECOND);
+}
+.Notification__overlay .ant-spin-container {
+    display: flex;
+    flex-direction: column;
+    row-gap: 6px;
+}
+.NotificationContent__empty-text {
+    /* color: var(--COLOR_TEXT_FIRST); */
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 120%;
+    margin: 0;
+}
+.NotificationContent__skeleton {
+    padding: 6px 14px 6px 6px;
+    margin-block-start: 6px;
+}
+.NotificationContent__skeleton .ant-skeleton-title {
+    margin: 0;
+}
+.NotificationContent__skeleton .ant-skeleton-paragraph {
+    margin: 0;
+    margin-block-start: 4px !important;
+}
+.NotificationContent__endMessage .ant-divider-inner-text {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 120%;
+    margin: 0;
+}

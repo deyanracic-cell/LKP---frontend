@@ -1,14 +1,18 @@
-#invoice-content{
+/* #invoice-content {
     padding: var(--PADDING_MAIN);
     height: var(--LAYOUT_HEIGHT);
     overflow: auto;
-}
+} */
 
- .col-invoices, .col-transfer, .col-data{
+/* .col-invoices,
+.col-transfer,
+.col-data {
     max-height: 70%;
     height: 70%;
-}
-.col-invoices.collapse, .col-transfer.collapse, .col-data.collapse{
+} */
+.col-invoices.collapse,
+.col-transfer.collapse,
+.col-data.collapse {
     max-height: calc(100% - var(--COLLAPSE_HEAD_HEIGHT)) !important;
     height: calc(100% - var(--COLLAPSE_HEAD_HEIGHT)) !important;
 }
@@ -16,20 +20,39 @@
 .col-invoices {
     overflow-y: auto;
 }
-.col-transfer{
+/* .col-transfer {
     padding-left: 6px;
-}
-.col-data{
-    padding-left: 6px;
+} */
+.col-data {
+    /* padding-left: 6px; */
     overflow-y: auto;
 }
 
-.col-registers{
-    max-height: 30%; 
+.col-registers {
+    max-height: 30%;
     height: 30%;
 }
 
-.col-registers.collapse{
-    max-height: var(--COLLAPSE_HEAD_HEIGHT) !important; 
+.col-registers.collapse {
+    max-height: var(--COLLAPSE_HEAD_HEIGHT) !important;
     height: var(--COLLAPSE_HEAD_HEIGHT) !important;
-} 
+}
+.InvoicePage {
+    padding-bottom: 50px;
+    overflow: auto;
+}
+.InvoicePage__mainContainer {
+    display: flex;
+    gap: 15px;
+    max-height: calc(493px + 64px);
+    height: 100%;
+}
+.InvoicePage__footer {
+    width: 100%;
+}
+.InvoicePage__invoice {
+    width: 370px;
+}
+.col-data.InvoicePage__invoice {
+    overflow-y: visible;
+}

@@ -1,19 +1,88 @@
-.title-register{
-    background-color: #25A4FF !important;
-    color: white !important;
-}
-
-#register-data {
+.RegisterData {
     height: 100%;
-    max-height: 100%;
-    box-shadow: 0px 0px 20px 0px rgba(135, 135, 135, 0.15);
-    padding-left: 5px;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0px 0px 30px 0px rgba(0, 0, 0, 0.04);
 }
 
-#register-data tr.error, #register-data tr.error td.ant-table-cell-row-hover{
-    background-color: #FFC7C7 !important;
+.RegisterData__headerClose {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
 }
-#register-data .close-button:hover {
-    color: white !important;
-    border-color: white !important;
-  }
+.RegisterData__headerClose svg {
+    width: 14px;
+    height: 14px;
+}
+.RegisterData__headerClose:hover svg path {
+    fill: var(--COLOR_HOVER_FIRST);
+}
+.RegisterData__header {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+}
+.RegisterData__headerTitle {
+    text-align: left;
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 120%;
+    margin: 0;
+}
+.RegisterData__titleRegister {
+    padding: 8px 10px 15px 10px;
+}
+.RegisterData__subtitleText {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    margin: 0;
+}
+.RegisterData__rowTableValue {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    margin: 0;
+}
+.RegisterData .ant-table-header .ant-table-cell {
+    background-color: #fff;
+}
+.RegisterData__btns {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    justify-content: center;
+}
+.RegisterData__invoiceNumberBtn {
+    background: inherit;
+    border: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 0;
+    cursor: pointer;
+}
+.RegisterData .ant-table-cell {
+    padding: 6px !important;
+}
+.RegisterData__rowTable {
+    padding: 6px !important;
+}
+.RegisterData__flexCell {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+}

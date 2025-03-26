@@ -22,28 +22,129 @@ border-color: transparent transparent transparent #98bd59 ;
     display: block;
 } */
 
-.regular{
+/* .regular {
     background-color: #75914b;
-
 }
-.temporary{
+.temporary {
     background-color: #9ab968bf;
-    /* background-color: #bbda87; */
-}
+} */
 
-.schedule-table tbody .schedule-datetd{    
+/* .schedule-table tbody .schedule-datetd {
     padding: 0 !important;
-}
-.schedule-table tbody .schedule-tr td{    
+} */
+/* .schedule-table tbody .schedule-tr td {
     height: 24px;
     padding-top: 0 !important;
     padding-bottom: 0 !important;
 }
 
-.schedule-table th.schedule-datetd{    
+.schedule-table th.schedule-datetd {
     font-size: 12px !important;
+    padding: 0 8px 8px 8px !important;
+} */
+
+/* .schedule-table thead th.head-dt,
+.schedule-table thead th.schedule-datetd {
+    padding: 0 !important;
+} */
+
+.TableScheduleForm .ant-table {
+    box-shadow: 0px 0px 30px 0px rgba(0, 0, 0, 0.04);
+}
+.TableScheduleForm .ant-table-cell {
+    border-bottom: 1px solid var(--COLOR_TABLE_BORDER) !important;
+    border-inline-end: 1px solid var(--COLOR_TABLE_BORDER) !important;
+    background: #fff !important;
+}
+.TableScheduleForm tr .ant-table-cell.head-dt {
+    text-align: center;
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    /* padding: 8px 8px 0 8px !important; */
+}
+/* .TableScheduleForm
+    .ant-table-header
+    .ant-table-thead
+    .TableScheduleFormContainer__schedule-datetd {
+    padding: 0 8px 8px 8px !important;
+} */
+.TableScheduleForm tr .ant-table-cell.schedule-datetd {
+    color: #acacac;
+    text-align: center;
+    font-family: var(--BASE_FONT);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    text-transform: lowercase;
 }
 
-.schedule-table thead th.head-dt, .schedule-table thead th.schedule-datetd{    
-    padding: 0 !important;
+.TableScheduleForm
+    .ant-table
+    .ant-table-thead
+    tr
+    .ant-table-column-title:first-of-type {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 16px !important;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+.TableScheduleFormContainer__weeks {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 0 0 8px;
+}
+.TableScheduleFormContainer__weeks label {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 140%;
+}
+.TableScheduleFormContainer__weeks .ant-radio-button-wrapper {
+    border-radius: 20px;
+    background: var(--MAIN_LAYOUT_COLOR);
+    transition: all 0.3s ease;
+    border: none;
+}
+.TableScheduleFormContainer__weeks .ant-radio-button-wrapper-checked:hover {
+    opacity: 0.8;
+}
+.TableScheduleFormContainer__weeks .ant-radio-button-wrapper:hover {
+    color: var(--COLOR_HOVER_FIRST);
+}
+.TableScheduleFormContainer__weeks
+    .ant-radio-button-wrapper.ant-radio-button-wrapper-checked {
+    border: none;
+    background-color: var(--COLOR-ACTIVE_ITEMS);
+}
+
+.TableScheduleFormContainer__weeks .ant-radio-button-wrapper-checked span {
+    color: var(--COLOR_TEXT_SECOND);
+}
+.TableScheduleFormContainer__weeks
+    .ant-radio-button-wrapper:not(:first-child)::before {
+    width: 0;
+    height: 0;
+}
+.TableScheduleForm
+    .ant-table-cell.ant-table-cell-fix-left.ant-table-cell-fix-left-last {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
 }

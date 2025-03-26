@@ -1,8 +1,15 @@
-import { FormInstance } from 'antd'
-import { IInvoicesResponse, IRegistersTable, IRegisterItemsData, IInvoicesFilters } from 'api/invoice/types'
-import { IPeriodString } from './common'
-import { IUser } from './user'
-import { PeriodTypeUndersupply } from './undersupply'
+/* eslint-disable */
+
+import { FormInstance } from "antd"
+import {
+    IInvoicesResponse,
+    IRegistersTable,
+    IRegisterItemsData,
+    IInvoicesFilters,
+} from "api/invoice/types"
+import { IPeriodString } from "./common"
+import { IUser } from "./user"
+import { PeriodTypeUndersupply } from "./undersupply"
 
 // export interface IInvoiceItem {
 //     line: number
@@ -238,7 +245,7 @@ export interface IInvoicesTableTextSearchFilters {
 
 export interface IStateInvoices {
     loadingCommon: boolean
-    period: IPeriodString 
+    period: IPeriodString
     periodRegisters: IPeriodString
     paymentPeriod: PeriodTypeUndersupply
     loadingInvoices: boolean
@@ -291,11 +298,10 @@ export interface IRegistersQueryApi {
 //     error: boolean
 // }
 
-export interface ICommonInvoiceProps{
+export interface ICommonInvoiceProps {
     invoiceId: string
     visible: boolean
     divId: string
     closeInvoiceData: () => void
     scroll: number
-
 }

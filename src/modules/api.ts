@@ -1,13 +1,15 @@
-import { AUTH_REFRESH_TOKEN, ENDPOINTS } from 'modules/endpoints'
-import { IEndpoints } from 'types'
+/* eslint-disable */
+
+import { AUTH_REFRESH_TOKEN, ENDPOINTS } from "modules/endpoints"
+import { IEndpoints } from "types"
 import {
     lsAccessToken,
     lsRefreshToken,
     lsSaveToken,
-} from './local_storage/token'
-import api from 'modules/api'
-import { mutex } from 'api/apiSlice'
-import CONFIGS from 'config/env/environment'
+} from "./local_storage/token"
+import api from "modules/api"
+import { mutex } from "api/apiSlice"
+import CONFIGS from "config/env/environment"
 
 export const SERVER = CONFIGS.BASE_URL
 export const BASE_URL = CONFIGS.BASE_URL
@@ -18,10 +20,10 @@ function objToQueryString(obj: any) {
     const keyValuePairs = []
     for (const key in obj) {
         keyValuePairs.push(
-            encodeURIComponent(key) + '=' + encodeURIComponent(obj[key])
+            encodeURIComponent(key) + "=" + encodeURIComponent(obj[key])
         )
     }
-    return keyValuePairs.join('&')
+    return keyValuePairs.join("&")
 }
 
 const refreshToken = async () => {
@@ -42,7 +44,7 @@ const refreshToken = async () => {
         ).data
     } catch (e) {
         // history.push('/login')
-        window.location.href = '/'
+        window.location.href = "/"
     }
     if (data) {
         lsSaveToken({ data: data })
@@ -64,9 +66,9 @@ class Api {
 
     _header(accessToken: string | null, contentType?: string) {
         let headers: {} = {
-            'Content-Type': contentType ? contentType : 'application/json',
-            'Allowed-Origins': '*',
-            "Access-Control-Allow-Origin": "*"
+            "Content-Type": contentType ? contentType : "application/json",
+            "Allowed-Origins": "*",
+            "Access-Control-Allow-Origin": "*",
         }
         headers = accessToken
             ? { ...headers, Authorization: `JWT ${accessToken}` }
@@ -86,15 +88,15 @@ class Api {
         const { method, uri, parameters } = this.endpoints[endpoint]
         const headers = this._header(accessToken, contentType)
         const uriParams = parameters.map((key: string) =>
-            key in params ? params[key] : ''
+            key in params ? params[key] : ""
         )
         const uriQueryParams = objToQueryString(queryParams)
 
         return await fetch(
             `${this.baseUrl}${uri}${
-                uriParams.length > 0 ? '/' : ''
-            }${uriParams.join('/')}${
-                uriQueryParams !== '' ? '?' : ''
+                uriParams.length > 0 ? "/" : ""
+            }${uriParams.join("/")}${
+                uriQueryParams !== "" ? "?" : ""
             }${uriQueryParams}`,
             {
                 method,
@@ -116,7 +118,7 @@ class Api {
                 result.message ||
                 result.detail ||
                 result.messages[0] ||
-                'неизвестная ошибка'
+                "неизвестная ошибка"
             )
 
         return result
@@ -163,14 +165,14 @@ class Api {
                     )
                 }
             }
-            if (response.headers.get('Content-type')?.includes('json')) {
+            if (response.headers.get("Content-type")?.includes("json")) {
                 const result = await response.json()
                 if (!response.ok)
                     throw (
                         result.message ||
                         result.detail ||
                         result.messages[0] ||
-                        'неизвестная ошибка'
+                        "неизвестная ошибка"
                     )
 
                 return result

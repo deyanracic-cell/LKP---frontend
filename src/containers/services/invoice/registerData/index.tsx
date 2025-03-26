@@ -1,16 +1,18 @@
-import React, { useCallback, useEffect, useState } from 'react'
-import { useSelector } from 'react-redux'
-import { IRootState } from 'redux/reducers/state'
-import { RegisterData } from 'components/services/invoice/registerData'
-import { invoicesActions } from 'redux/actions/invoices'
-import { openNotification } from 'modules/common'
-import { printRegisterData } from 'modules/print/register'
-import scrollIntoView from 'scroll-into-view'
-import { invoiceApi } from 'api/invoice/api'
-import { IRegisterItemsData } from 'api/invoice/types'
-import { useAppDispatch } from 'redux/store'
-import { DateFormat } from 'types'
-import dayjs from 'dayjs'
+/* eslint-disable */
+
+import React, { useCallback, useEffect, useState } from "react"
+import { useSelector } from "react-redux"
+import { IRootState } from "redux/reducers/state"
+import { RegisterData } from "components/services/invoice/registerData"
+import { invoicesActions } from "redux/actions/invoices"
+import { openNotification } from "modules/common"
+import { printRegisterData } from "modules/print/register"
+import scrollIntoView from "scroll-into-view"
+import { invoiceApi } from "api/invoice/api"
+import { IRegisterItemsData } from "api/invoice/types"
+import { useAppDispatch } from "redux/store"
+import { DateFormat } from "types"
+import dayjs from "dayjs"
 
 export const RegisterDataContainer: React.FC = () => {
     const stateInvoices = useSelector((state: IRootState) => state.invoices)
@@ -29,7 +31,8 @@ export const RegisterDataContainer: React.FC = () => {
     } = invoiceApi.endpoints.getRegister.useQuery(
         stateInvoices.selectedRowRegistersKey,
         {
-            skip: !stateInvoices.showRegisterData || stateInvoices.createRegister,
+            skip:
+                !stateInvoices.showRegisterData || stateInvoices.createRegister,
         }
     )
 
@@ -72,7 +75,7 @@ export const RegisterDataContainer: React.FC = () => {
 
     useEffect(() => {
         const scrollElement = document
-            .getElementById('register-data')
+            .getElementById("register-data")
             ?.querySelectorAll(
                 "[data-row-key='" +
                     stateInvoices.selectedRowRegisterItemsKey +
@@ -109,7 +112,7 @@ export const RegisterDataContainer: React.FC = () => {
 
     const printStateRegisterDataClick = () => {
         if (!registerData) {
-            openNotification('error', 'Ошибка', 'Нет данных для печати!')
+            openNotification("error", "Ошибка", "Нет данных для печати!")
             return
         }
         printRegisterData(
@@ -122,7 +125,7 @@ export const RegisterDataContainer: React.FC = () => {
     const sendNewRegisterClick = async () => {
         try {
             if (stateInvoices.newRegisterData.length === 0) {
-                openNotification('error', 'Ошибка', 'Список документов пуст!')
+                openNotification("error", "Ошибка", "Список документов пуст!")
                 return
             }
             dispatch(invoicesActions.loadingCommon(true))
@@ -138,7 +141,7 @@ export const RegisterDataContainer: React.FC = () => {
 
             dispatch(
                 invoiceApi.util.updateQueryData(
-                    'getRegisters',
+                    "getRegisters",
                     {
                         supplierId: currentSupplier.id,
                         dateFrom: dayjs(
@@ -166,7 +169,7 @@ export const RegisterDataContainer: React.FC = () => {
                     registerData.date
                 )
             }
-            openNotification('success', 'Готово', 'Данные реестра сохранены!')
+            openNotification("success", "Готово", "Данные реестра сохранены!")
         } finally {
             dispatch(invoicesActions.loadingCommon(false))
         }
@@ -175,7 +178,7 @@ export const RegisterDataContainer: React.FC = () => {
     const sendChgRegisterClick = async () => {
         try {
             if (stateInvoices.newRegisterData.length === 0 || !registerData) {
-                openNotification('error', 'Ошибка', 'Список документов пуст!')
+                openNotification("error", "Ошибка", "Список документов пуст!")
                 return
             }
             dispatch(invoicesActions.loadingCommon(true))
@@ -194,7 +197,7 @@ export const RegisterDataContainer: React.FC = () => {
 
             dispatch(
                 invoiceApi.util.updateQueryData(
-                    'getRegisters',
+                    "getRegisters",
                     {
                         supplierId: currentSupplier.id,
                         dateFrom: dayjs(
@@ -220,7 +223,7 @@ export const RegisterDataContainer: React.FC = () => {
                     }
                 )
             )
-            openNotification('success', 'Готово', 'Данные реестра сохранены!')
+            openNotification("success", "Готово", "Данные реестра сохранены!")
         } finally {
             dispatch(invoicesActions.loadingCommon(false))
         }

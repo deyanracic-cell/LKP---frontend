@@ -1,0 +1,10 @@
+@import "/src/const/styles.css";
+.TitleModal {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT_SECOND);
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    margin: 0;
+}

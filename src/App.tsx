@@ -1,50 +1,36 @@
-import React from "react";
-import { Provider } from "react-redux";
-import store from "redux/store";
-import { AppContainer } from "containers/app";
-import { BrowserRouter } from "react-router-dom";
-import GoogleFontLoader from "react-google-font-loader";
+import React from "react"
+import { Provider } from "react-redux"
+import store from "redux/store"
+import { AppContainer } from "containers/app"
+import { BrowserRouter } from "react-router-dom"
 // import 'antd/dist/reset.css';
-import "./App.css";
-import './index.css';
-import supportedBrowsers from "supportedBrowsers";
-import { Result } from "antd";
+import "./index.css"
+import "./App.css"
+import supportedBrowsers from "supportedBrowsers"
+import { Result } from "antd"
 
 const App: React.FC = () => {
-  let block = (
-    <Result
-      status="500"
-      title="Пожалуйста, обновите браузер"
-      subTitle={"Ваша версия браузера "+navigator.userAgent+" не поддерживается. "}
-    />
-  );
-  if (supportedBrowsers.test(navigator.userAgent)) {
-    block = (
-      <>
-        <GoogleFontLoader
-          fonts={[
-            {
-              font: "Lato",
-              weights: [200, 400],
-            },
-            {
-              font: "Roboto",
-              weights: [300, 700],
-            },
-          ]}
-          subsets={["cyrillic-ext"]}
+    let block = (
+        <Result
+            status="500"
+            title="Пожалуйста, обновите браузер"
+            subTitle={`Ваша версия браузера ${
+                navigator.userAgent
+            } не поддерживается. `}
         />
-        <Provider store={store}>
-          <BrowserRouter>
-            {/* <ConnectedRouter history={history}> */}
-            <AppContainer />
-            {/* </ConnectedRouter> */}
-          </BrowserRouter>
-        </Provider>
-      </>
-    );
-  }
-  return block;
-};
+    )
+    if (supportedBrowsers.test(navigator.userAgent)) {
+        block = (
+            <Provider store={store}>
+                <BrowserRouter>
+                    {/* <ConnectedRouter history={history}> */}
+                    <AppContainer />
+                    {/* </ConnectedRouter> */}
+                </BrowserRouter>
+            </Provider>
+        )
+    }
+    return block
+}
 
-export default App;
+export default App

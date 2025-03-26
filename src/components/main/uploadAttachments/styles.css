@@ -1,0 +1,32 @@
+@import "/src/const/styles.css";
+.AttachmentsComponent__uploadButton:hover {
+    color: var(--COLOR_HOVER_FIRST) !important;
+    border-color: var(--COLOR_HOVER_FIRST) !important;
+}
+.AttachmentsComponent__tableTitle {
+    font-weight: 700;
+    margin: 0;
+}
+#AttachmentsComponent__table .ant-table-cell {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    line-height: 100%;
+    margin: 0;
+    background-color: #fff !important;
+}
+#AttachmentsComponent__table .ant-table-cell div {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    line-height: 100%;
+    margin: 0;
+}
+.AttachmentsComponent__tableDeleteButton:hover {
+    border-color: var(--COLOR_HOVER_FIRST) !important;
+}
+.AttachmentsComponent__table .ant-table-thead .ant-table-cell {
+    background-color: #fff;
+}

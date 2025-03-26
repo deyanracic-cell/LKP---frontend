@@ -1,6 +1,8 @@
-import dayjs from 'dayjs'
-import { Button, Input, Space, Spin } from 'antd'
-import { SearchOutlined } from '@ant-design/icons'
+/* eslint-disable */
+
+import dayjs, { Dayjs } from "dayjs"
+import { Button, Input, Space, Spin } from "antd"
+import { SearchOutlined } from "@ant-design/icons"
 
 let searchInput: any
 
@@ -28,7 +30,7 @@ const handleReset = (
 ) => {
     clearFilters()
     if (confirmUser) {
-        confirmUser('', dataIndex)
+        confirmUser("", dataIndex)
         close()
     } else {
         confirm()
@@ -59,7 +61,7 @@ export const getColumnSearchProps = (
         <div className="div-search" onKeyDown={(e) => e.stopPropagation()}>
             <Input
                 className="input-search"
-                type={inputType ? inputType : 'text'}
+                type={inputType ? inputType : "text"}
                 ref={(node) => {
                     searchInput = node
                 }}
@@ -119,9 +121,9 @@ export const getColumnSearchProps = (
             componentIcon
         ) : (
             <SearchOutlined
-                style={{ fontSize: '18px' }}
+                style={{ fontSize: "18px" }}
                 className={
-                    filtered || filteredUser ? 'search-outlined' : undefined
+                    filtered || filteredUser ? "search-outlined" : undefined
                 }
                 rev={undefined}
             />
@@ -133,7 +135,7 @@ export const getColumnSearchProps = (
                   .toString()
                   .toLowerCase()
                   .includes(value.toLowerCase())
-            : '',
+            : "",
     onFilterDropdownOpenChange: (visible: boolean) => {
         if (visible) {
             setTimeout(() => searchInput.select(), 100)
@@ -172,20 +174,20 @@ export function getScrollPaginationTable(
         yDivComm = divCom.getBoundingClientRect().bottom
         if (divTbl) {
             yTblHead = divTbl
-                .getElementsByClassName('ant-table-thead')[0]
+                .getElementsByClassName("ant-table-thead")[0]
                 .getBoundingClientRect().bottom
-            divTr = divTbl.getElementsByClassName('ant-table-row')
+            divTr = divTbl.getElementsByClassName("ant-table-row")
         }
-        const divPag = divCom.getElementsByClassName('ant-table-pagination')[0]
+        const divPag = divCom.getElementsByClassName("ant-table-pagination")[0]
         if (divPag) {
             yDivPag = divPag.getBoundingClientRect().height
         }
-        const divSummary = divCom.getElementsByClassName('ant-table-summary')[0]
+        const divSummary = divCom.getElementsByClassName("ant-table-summary")[0]
         if (divSummary) {
             yDivSummary = divSummary.getBoundingClientRect().height
         }
         if (listClassAfter) {
-            listClassAfter.split('/').forEach((value: string) => {
+            listClassAfter.split("/").forEach((value: string) => {
                 let divAfter = divCom.getElementsByClassName(value)[0]
                 if (divAfter) {
                     yDivAfter += divAfter.getBoundingClientRect().height
@@ -203,14 +205,14 @@ export function getScrollPaginationTable(
 }
 
 export function noWrapTitle(title: string) {
-    return <span style={{ whiteSpace: 'nowrap' }}>{title}</span>
+    return <span style={{ whiteSpace: "nowrap" }}>{title}</span>
 }
 
 export const dateToISO = (date: Date): string => {
     return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(
         2,
-        '0'
-    )}-${String(date.getDate()).padStart(2, '0')}T00:00:00`
+        "0"
+    )}-${String(date.getDate()).padStart(2, "0")}T00:00:00`
 }
 
 export const checkTimeCrossing = (
@@ -219,17 +221,17 @@ export const checkTimeCrossing = (
     newStartTime: string,
     newEndTime: string
 ): boolean => {
-    let newStart = dayjs(newStartTime, 'HH:mm:ss')
-    let newEnd = dayjs(newEndTime, 'HH:mm:ss')
-    let busyStart = dayjs(busyStartTime, 'HH:mm:ss')
-    let busyEnd = dayjs(busyEndTime, 'HH:mm:ss')
+    let newStart = dayjs(newStartTime, "HH:mm:ss")
+    let newEnd = dayjs(newEndTime, "HH:mm:ss")
+    let busyStart = dayjs(busyStartTime, "HH:mm:ss")
+    let busyEnd = dayjs(busyEndTime, "HH:mm:ss")
 
     // учитываем случаи когда конец времени меньше начала что указывает на пересечение полуночи
     if (newEnd.isBefore(newStart)) {
-        newEnd = newEnd.add(1, 'day')
+        newEnd = newEnd.add(1, "day")
     }
     if (busyEnd.isBefore(busyStart)) {
-        busyEnd = busyEnd.add(1, 'day')
+        busyEnd = busyEnd.add(1, "day")
     }
 
     // проверка на пересечение

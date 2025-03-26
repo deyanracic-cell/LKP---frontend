@@ -1,0 +1,41 @@
+@import "/src/const/styles.css";
+.EmployeeEmploymentCell__cell {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    justify-items: center;
+    align-items: center;
+}
+.EmployeeEmploymentCell__cellText {
+    color: var(--COLOR_TEXT_SECOND);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    margin: 0;
+    text-align: center;
+}
+.outsourcing-change-plan.EmployeeEmploymentCell__cell
+    .EmployeeEmploymentCell__cellText {
+    color: var(--COLOR_TEXT_FIRST);
+}
+
+.outsourcing-td {
+    width: 100%;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.outsourcing-satisfied {
+    background-color: var(--COLOR-APPLICATIONS-TABLE-APPOINTED);
+}
+
+.outsourcing-not-satisfied {
+    background-color: var(--COLOR-APPLICATIONS-TABLE-REQUESTED);
+}
+
+.outsourcing-change-plan {
+    background-color: var(--COLOR-APPLICATIONS-TABLE-MODIFIELD);
+    color: black;
+}

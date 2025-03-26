@@ -1,0 +1,8 @@
+@import "/src/const/styles.css";
+.ApplicationContainer__newPrice:hover,
+.ApplicationContainer__newPrice:focus-within,
+.ApplicationContainer__newPrice:focus,
+.ApplicationContainer__newPrice:focus-visible {
+    border-color: var(--COLOR_HOVER_FIRST);
+    outline: none;
+}

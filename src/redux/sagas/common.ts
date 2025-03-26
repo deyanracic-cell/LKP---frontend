@@ -1,6 +1,8 @@
-import { call, put, select, takeLatest } from 'redux-saga/effects'
-import { commonActions, CommonActionsType, COMMON_ACTIONS } from 'redux/actions'
-import api from 'modules/api'
+/* eslint-disable */
+
+import { call, put, select, takeLatest } from "redux-saga/effects"
+import { commonActions, CommonActionsType, COMMON_ACTIONS } from "redux/actions"
+import api from "modules/api"
 import {
     COMMON_STORES,
     COMMON_SEGMENTS,
@@ -9,7 +11,7 @@ import {
     AVAILABLE_TEMP_MODES,
     AVAILABLE_WARES_GROUPS,
     INSTRUCTION,
-} from 'modules/endpoints'
+} from "modules/endpoints"
 import {
     ResponseStoresType,
     ResponseSegmentsType,
@@ -20,10 +22,10 @@ import {
     IInstruction,
     ICommon,
     IOptions,
-} from 'types'
-import { openNotification } from 'modules/common'
-import { IRootState } from 'redux/reducers/state'
-import { Services } from 'base/router'
+} from "types"
+import { openNotification } from "modules/common"
+import { IRootState } from "redux/reducers/state"
+import { Services } from "base/router"
 const getCommon = (state: IRootState): ICommon => state.common
 
 const getAvailableStores = (payload: ISupplier) => {
@@ -63,7 +65,9 @@ const getAvailableCitiesContent = (data: IAvailableStores[]) => {
             }
         ).cities // получаем конечный массив
     }
-    return tableContent.sort((a:IValue,b:IValue) => a.value.localeCompare(b.value))
+    return tableContent.sort((a: IValue, b: IValue) =>
+        a.value.localeCompare(b.value)
+    )
 }
 
 const getAvailableFormatsContent = (data: IAvailableStores[]) => {
@@ -88,7 +92,9 @@ const getAvailableFormatsContent = (data: IAvailableStores[]) => {
         ).formats // получаем конечный массив
     }
 
-    return tableContent.sort((a:IValue,b:IValue) => a.value.localeCompare(b.value))
+    return tableContent.sort((a: IValue, b: IValue) =>
+        a.value.localeCompare(b.value)
+    )
 }
 
 function* StoresWorker(action: CommonActionsType) {
@@ -96,7 +102,7 @@ function* StoresWorker(action: CommonActionsType) {
         const response: ResponseStoresType = yield api.fetch(COMMON_STORES)
         yield put(commonActions.loadStores(response.data))
     } catch (e: any) {
-        openNotification('error', 'Ошибка', `${e.message}`)
+        openNotification("error", "Ошибка", `${e.message}`)
     }
 }
 
@@ -112,7 +118,7 @@ function* SegmentsWorker(action: CommonActionsType) {
         //     }, newApi.endpoints.getSegments.initiate, {})
         yield put(commonActions.loadSegments(response.data))
     } catch (e: any) {
-        openNotification('error', 'Ошибка', `${e.message}`)
+        openNotification("error", "Ошибка", `${e.message}`)
     }
 }
 
@@ -130,9 +136,9 @@ function* GetFilterStores(action: CommonActionsType) {
         yield put(commonActions.loadFilterStores(tableContent))
     } catch (error) {
         openNotification(
-            'error',
-            'Ошибка при фильтрации списка магазинов',
-            '' + error
+            "error",
+            "Ошибка при фильтрации списка магазинов",
+            "" + error
         )
     }
 }
@@ -146,8 +152,8 @@ function* GetAvailableStores(action: CommonActionsType) {
         )
         if (resultCode === 1) {
             openNotification(
-                'error',
-                'Ошибка при загрузке доступных магазинов',
+                "error",
+                "Ошибка при загрузке доступных магазинов",
                 messages[0]
             )
             yield put(commonActions.loadingAvailableStores(false))
@@ -164,7 +170,7 @@ function* GetAvailableStores(action: CommonActionsType) {
         yield put(commonActions.loadCheckStores(data))
         yield put(commonActions.loadingAvailableStores(false))
     } catch (error) {
-        openNotification('error', 'Ошибка', `${error}`)
+        openNotification("error", "Ошибка", `${error}`)
     }
 }
 
@@ -176,15 +182,26 @@ function* GetAvailableProducers(action: CommonActionsType) {
         )
         if (resultCode === 1) {
             openNotification(
-                'error',
-                'Ошибка при загрузке доступных производителей',
+                "error",
+                "Ошибка при загрузке доступных производителей",
                 messages[0]
             )
             return
         }
-        yield put(commonActions.loadAvailableProducers(data.map((i: IValue) => ({id: i.id , value: i.value, disabled: false} as IOptions))))
+        yield put(
+            commonActions.loadAvailableProducers(
+                data.map(
+                    (i: IValue) =>
+                        ({
+                            id: i.id,
+                            value: i.value,
+                            disabled: false,
+                        }) as IOptions
+                )
+            )
+        )
     } catch (error) {
-        openNotification('error', 'Ошибка', `${error}`)
+        openNotification("error", "Ошибка", `${error}`)
     }
 }
 
@@ -196,15 +213,26 @@ function* GetAvailableTempModes(action: CommonActionsType) {
         )
         if (resultCode === 1) {
             openNotification(
-                'error',
-                'Ошибка при загрузке доступных температурных режимов',
+                "error",
+                "Ошибка при загрузке доступных температурных режимов",
                 messages[0]
             )
             return
         }
-        yield put(commonActions.loadAvailableTempModes(data.map((i: IValue) => ({id: i.id , value: i.value, disabled: false} as IOptions))))
+        yield put(
+            commonActions.loadAvailableTempModes(
+                data.map(
+                    (i: IValue) =>
+                        ({
+                            id: i.id,
+                            value: i.value,
+                            disabled: false,
+                        }) as IOptions
+                )
+            )
+        )
     } catch (error) {
-        openNotification('error', 'Ошибка', `${error}`)
+        openNotification("error", "Ошибка", `${error}`)
     }
 }
 
@@ -216,44 +244,64 @@ function* GetAvailableWaresGroups(action: CommonActionsType) {
         )
         if (resultCode === 1) {
             openNotification(
-                'error',
-                'Ошибка при загрузке доступных товарных групп',
+                "error",
+                "Ошибка при загрузке доступных товарных групп",
                 messages[0]
             )
             return
         }
-        yield put(commonActions.loadAvailableWaresGroups(data.map((i: IValue) => ({id: i.id , value: i.value, disabled: false} as IOptions))))
+        yield put(
+            commonActions.loadAvailableWaresGroups(
+                data.map(
+                    (i: IValue) =>
+                        ({
+                            id: i.id,
+                            value: i.value,
+                            disabled: false,
+                        }) as IOptions
+                )
+            )
+        )
     } catch (error) {
-        openNotification('error', 'Ошибка', `${error}`)
+        openNotification("error", "Ошибка", `${error}`)
     }
 }
-
 
 const getInstructions = () => {
     return api.fetch(INSTRUCTION, {})
 }
-const findPath = (listInstruction: IInstructionApi[], router: string)=>{
-    const i = listInstruction.find((e: IInstructionApi)=> e.router === router)
-    return i ? i.path : null 
+const findPath = (listInstruction: IInstructionApi[], router: string) => {
+    const i = listInstruction.find((e: IInstructionApi) => e.router === router)
+    return i ? i.path : null
 }
 
 function* GetInstructions(action: CommonActionsType) {
     const { resultCode, messages, data } = yield call(getInstructions as any)
     if (resultCode === 1) {
-        openNotification('error', 'Ошибка при получении инструкций ', messages[0])
+        openNotification(
+            "error",
+            "Ошибка при получении инструкций ",
+            messages[0]
+        )
         return
     }
     const listInstruction = data as IInstructionApi[]
     const obginstructionStore = {
-        undersupply: findPath(listInstruction,Services.supplierUndersupply),        
+        undersupply: findPath(listInstruction, Services.supplierUndersupply),
         scheduleDelivery: findPath(listInstruction, Services.scheduleDelivery),
         invoice: findPath(listInstruction, Services.invoice),
         penaltyregistry: findPath(listInstruction, Services.penaltyregistry),
-        undersupplyReport: findPath(listInstruction, Services.undersupplyReport),
+        undersupplyReport: findPath(
+            listInstruction,
+            Services.undersupplyReport
+        ),
         priceChange: findPath(listInstruction, Services.priceChange),
         outsourcing: findPath(listInstruction, Services.outsourcing),
+        priceList: findPath(listInstruction, "priceList"), // получаем ссылку на прайс лист и далее запишем в state
     }
-    yield put(commonActions.loadInstructions(obginstructionStore as IInstruction))
+    yield put(
+        commonActions.loadInstructions(obginstructionStore as IInstruction)
+    )
 }
 
 export default function* watchCommon() {

@@ -1,4 +1,6 @@
-import { useEffect, useState, useRef, useCallback } from 'react'
+/* eslint-disable */
+
+import React, { useEffect, useState, useRef, useCallback } from "react"
 import {
     IAvailableStores,
     DateType,
@@ -8,18 +10,19 @@ import {
     IScheduleDeliveryDays,
     IModalInfoParams,
     DateFormat,
-} from 'types'
-import { TableScheduleApplication } from 'components/services/scheduleDelivery/body/applications'
-import { openNotification } from 'modules/common'
-import dayjs from 'dayjs'
-import { scheduleDeliveryActions } from 'redux/actions'
-import { useSelector } from 'react-redux'
-import { IRootState } from 'redux/reducers/state'
-import { getScrollPaginationTable } from 'modules/utils'
-import { IScheduleTableConditionsContentApi } from 'api/scheduleDelivery/types'
-import { ModalInfoApplicationContainer } from './modalInfo'
-import { scheduleDeliveryApi } from 'api/scheduleDelivery/api'
-import { useAppDispatch } from 'redux/store'
+} from "types"
+import { TableScheduleApplication } from "components/services/scheduleDelivery/body/applications"
+import { openNotification } from "modules/common"
+import dayjs from "dayjs"
+import { scheduleDeliveryActions } from "redux/actions"
+import { useSelector } from "react-redux"
+import { IRootState } from "redux/reducers/state"
+import { getScrollPaginationTable } from "modules/utils"
+import { IScheduleTableConditionsContentApi } from "api/scheduleDelivery/types"
+// eslint-disable-next-line
+import { ModalInfoApplicationContainer } from "./modalInfo"
+import { scheduleDeliveryApi } from "api/scheduleDelivery/api"
+import { useAppDispatch } from "redux/store"
 
 export const ScheduleApplicationContainer: React.FC<
     IScheduleApplicationContainerProps
@@ -28,12 +31,12 @@ export const ScheduleApplicationContainer: React.FC<
     const stateCommon = useSelector((state: IRootState) => state.common)
     const stateSchedule = useSelector((state: IRootState) => state.schedule)
     const user = useSelector((state: IRootState) => state.user)
-    const [statusParamsValue, setStatusParamsValue] = useState('None')
-    const [fromParamsValue, setFromParamsValue] = useState('None')
+    const [statusParamsValue, setStatusParamsValue] = useState("None")
+    const [fromParamsValue, setFromParamsValue] = useState("None")
     const initialDate = {
         start: {
-            dayjs: dayjs().add(-1, 'month'),
-            dateString: dayjs().add(-1, 'month').format(DateFormat.toStringDD),
+            dayjs: dayjs().add(-1, "month"),
+            dateString: dayjs().add(-1, "month").format(DateFormat.toStringDD),
         } as DateType,
         end: {
             dayjs: dayjs(),
@@ -43,7 +46,7 @@ export const ScheduleApplicationContainer: React.FC<
 
     const [newStartDate, setNewStartDate] = useState(initialDate.start)
     const [newEndDate, setNewEndDate] = useState(initialDate.end)
-    const [comment, setComment] = useState('')
+    const [comment, setComment] = useState("")
 
     const timer = useRef(null)
     const timerMs = 1000
@@ -75,36 +78,35 @@ export const ScheduleApplicationContainer: React.FC<
     ] = scheduleDeliveryApi.endpoints.getApplicationEditData.useLazyQuery()
 
     useEffect(() => {
-        let pagePagination = getScrollPaginationTable(
-            'applications-div',
-            'application-table'
+        const pagePagination = getScrollPaginationTable(
+            "applications-div",
+            "application-table"
         ).pagination
         if (pagePagination) {
             setPageSize(pagePagination)
         }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [tableContent])
 
     useEffect(() => {
         if (stateSchedule.reloadApplications) {
+            // eslint-disable-next-line
             refreshTableScheduleApplications()
             dispatch(scheduleDeliveryActions.setReloadApplications(false))
         }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [stateSchedule.reloadApplications])
 
     useEffect(() => {
         if (timer.current) {
-            //@ts-ignore
+            // @ts-ignore
             clearTimeout(timer.current)
         }
-        //@ts-ignore
+        // @ts-ignore
         timer.current = setTimeout(() => {
+            // eslint-disable-next-line
             refreshTableScheduleApplications()
         }, timerMs)
-        //@ts-ignore
+        // @ts-ignore
         return () => clearTimeout(timer.current)
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [
         user.currentSupplier.id,
         newStartDate,
@@ -118,11 +120,10 @@ export const ScheduleApplicationContainer: React.FC<
         setSpinDate(true)
         setSpinStatus(true)
         setSpinFrom(true)
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [stateCommon.checkStores])
 
     useEffect(() => {
-        if (stateSchedule.sdApplicationIdUpdateTbl !== '') {
+        if (stateSchedule.sdApplicationIdUpdateTbl !== "") {
             scheduleApplicationDataUpdateTblPerformFetch({
                 sdApplicationId: stateSchedule.sdApplicationIdUpdateTbl,
                 queryApplications: {
@@ -137,29 +138,30 @@ export const ScheduleApplicationContainer: React.FC<
                         stateCommon.availableStores.length
                             ? stateCommon.checkStores
                                   .map((param: IValue) => param.id)
-                                  .join(',')
-                            : 'None',
+                                  .join(",")
+                            : "None",
                     status: statusParamsValue,
                     from: fromParamsValue,
                 },
             })
         }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [stateSchedule.sdApplicationIdUpdateTbl])
 
     const scheduleApplicationEditData = async (
         sdApplicationId: string,
         applicationNumber: number,
+        // eslint-disable-next-line
         comment: string
     ) => {
         try {
             dispatch(scheduleDeliveryActions.loadingUpsertApplication(true))
             props.setVisibleModalChg(true)
             setComment(comment)
-            props.setTitle('Редактирование заявки №' + applicationNumber)
-            const response = await scheduleApplicationEditDataPerformFetch(
-                sdApplicationId
-            ).unwrap()
+            props.setTitle("Редактирование заявки №" + applicationNumber)
+            const response =
+                await scheduleApplicationEditDataPerformFetch(
+                    sdApplicationId
+                ).unwrap()
 
             if (Object.keys(response.data.oldData).length) {
                 props.setModalEdit(true)
@@ -222,9 +224,9 @@ export const ScheduleApplicationContainer: React.FC<
             periodicity: row.periodicity.value,
             sending: row.sending.id,
             weekendsOrder:
-                row.weekendsOrder !== '' ? row.weekendsOrder.split(', ') : [],
+                row.weekendsOrder !== "" ? row.weekendsOrder.split(", ") : [],
             timeOrder:
-                row.timeOrder !== '' ? dayjs(row.timeOrder, 'HH:mm') : null,
+                row.timeOrder !== "" ? dayjs(row.timeOrder, "HH:mm") : null,
             itemsOrderDays: orderDays,
             dayDelivery: row.deliveryDays.map(
                 (p: IScheduleDeliveryDays) => p.day
@@ -242,7 +244,7 @@ export const ScheduleApplicationContainer: React.FC<
         setSpinStatus(false)
         setSpinFrom(false)
         if (
-            user.currentSupplier.id !== '' &&
+            user.currentSupplier.id !== "" &&
             stateCommon.checkStores.length > 0
         ) {
             //   setLoading(true);
@@ -256,8 +258,8 @@ export const ScheduleApplicationContainer: React.FC<
                     stateCommon.availableStores.length
                         ? stateCommon.checkStores
                               .map((param: IValue) => param.id)
-                              .join(',')
-                        : 'None',
+                              .join(",")
+                        : "None",
                 status: statusParamsValue,
                 from: fromParamsValue,
             })
@@ -312,13 +314,13 @@ export const ScheduleApplicationContainer: React.FC<
                         stateCommon.availableStores.length
                             ? stateCommon.checkStores
                                   .map((param: IValue) => param.id)
-                                  .join(',')
-                            : 'None',
+                                  .join(",")
+                            : "None",
                     status: statusParamsValue,
                     from: fromParamsValue,
                 },
             }).unwrap()
-            openNotification('success', 'Готово', 'Заявка удалена!')
+            openNotification("success", "Готово", "Заявка удалена!")
         } finally {
         }
     }

@@ -1,60 +1,39 @@
-import React from 'react'
-import { ISupplierInfo } from 'types'
-import logo from 'assets/images/logo.png'
-import { ReactComponent as RobotIcon } from 'icons/robot.svg'
-import { Layout, Row, Col } from 'antd'
-import { MARGIN_MAIN } from 'const/constants'
-import Link from 'antd/es/typography/Link'
-import './styles.css'
+import { ISupplierInfo } from "types"
+import { Layout, Input } from "antd"
+import { memo } from "react"
+import { ReactComponent as SearchIcon } from "icons/search.svg"
+import "./styles.css"
 
 const { Header } = Layout
 
-export const HeaderApp: React.FC<ISupplierInfo> = (props: ISupplierInfo) => {
-    return (
-        <Header
-            className="header"
-            title={'Личный кабинет поставщика'}
-        >
-            <Row>
-                <Col flex={50}>
-                    <div className="logo" style={{ margin: MARGIN_MAIN}}>
-                        <img src={logo} alt="logo" />
+export const HeaderApp: React.FC<ISupplierInfo> = memo(
+    (props: ISupplierInfo) => {
+        return (
+            <Header className="HeaderApp">
+                <div className="HeaderApp__content">
+                    <Input
+                        value={props.searchText}
+                        className="HeaderApp__input"
+                        size="large"
+                        placeholder="Поиск"
+                        prefix={
+                            <SearchIcon className="HeaderApp__search-icon" />
+                        }
+                        onChange={(e) => {
+                            props.handleSearch(e)
+                        }}
+                        allowClear
+                    />
+                    <div className="HeaderApp__containerLogo">
+                        <div className="HeaderApp__logoIcon HeaderApp__logoIcon_zero" />
+                        <div className="HeaderApp__logoIcon HeaderApp__logoIcon_one" />
+                        <div className="HeaderApp__logoIcon HeaderApp__logoIcon_two" />
+                        <div className="HeaderApp__logoIcon HeaderApp__logoIcon_three" />
+                        <div className="HeaderApp__logoIcon HeaderApp__logoIcon_four" />
+                        <div className="HeaderApp__logoIcon HeaderApp__logoIcon_five" />
                     </div>
-                </Col>
-                <Col flex={'none'} style={{ margin: '7px -30px' }}>
-                    <Row>
-                        <Col flex={'none'}>
-                            <div className="call-centre-title">
-                                Техподдержка для поставщиков
-                            </div>
-                        </Col>
-                    </Row>
-                    <Row>
-                        <Col flex={'none'}>
-                            <div className="call-centre-phone">
-                               
-                                <div style={{marginRight: '30px', marginBottom: '-22px'}}>
-                                <Link className="call-centre-phone"
-                                     href="https://t.me/Nevada_LKP_bot"
-                                >
-                                    @Nevada_LKP_bot
-                                </Link>
-                                </div>
-                                
-                                <RobotIcon />
-                                
-                            </div>
-                        </Col>
-                    </Row>
-                    {/* <Row>
-                        <Col flex={'none'}>
-                            <div className="call-centre-phone">
-                                8 800 123 88 99
-                            </div>
-                        </Col>
-                    </Row> */}
-                </Col>
-            </Row>
-        </Header>
-    )
-}
+                </div>
+            </Header>
+        )
+    }
+)

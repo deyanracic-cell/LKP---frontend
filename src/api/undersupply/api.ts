@@ -1,35 +1,37 @@
-import { apiSlice } from "api/apiSlice";
-import { ICommonResponse } from "api/types";
-import { downloadBlobFile } from "containers/main/excel";
-import { uuidv4 } from "modules/undersupply";
-import dayjs from "dayjs";
-import { DateFormat, PenaltyRegistrySupplierTableContentApiType } from "types";
+/* eslint-disable */
+
+import { apiSlice } from "api/apiSlice"
+import { ICommonResponse } from "api/types"
+import { downloadBlobFile } from "containers/main/excel"
+import { uuidv4 } from "modules/undersupply"
+import dayjs from "dayjs"
+import { DateFormat, PenaltyRegistrySupplierTableContentApiType } from "types"
 import {
-  ExcelDownloadRequest,
-  ExcelUploadRequest,
-  ExcelUploadResponse,
-  BatchParametersResponse,
-  BatchParametersRequest,
-  ChangeOrderStatusRequest,
-  PenaltyInfoRequest,
-  PenaltyInfoResponse,
-  PenaltyRegistryRequest,
-  PenaltyRegistryResponse,
-  PaymentOptionsResponse,
-  PenaltyRegistrySaveRequest,
-  PenaltyRegistryConfirmRequest,
-  AttacmentsPenaltyRegistryDownloadRequest,
-  AttacmentsPenaltyRegistryDownloadResponse,
-  UndersupplyReportRequest,
-  IUndersupplyReportInfoApi,
-  UndersupplyReportResponse,
-  UndersupplyTableRequest,
-  IUndersupplyTableContentApi,
-  IUndersupplyTableResponse,
-  IUndersupplyTableItemApi,
-  ReasonsResponse,
-  // PenaltyRegistryResponse,
-} from "./types";
+    ExcelDownloadRequest,
+    ExcelUploadRequest,
+    ExcelUploadResponse,
+    BatchParametersResponse,
+    BatchParametersRequest,
+    ChangeOrderStatusRequest,
+    PenaltyInfoRequest,
+    PenaltyInfoResponse,
+    PenaltyRegistryRequest,
+    PenaltyRegistryResponse,
+    PaymentOptionsResponse,
+    PenaltyRegistrySaveRequest,
+    PenaltyRegistryConfirmRequest,
+    AttacmentsPenaltyRegistryDownloadRequest,
+    AttacmentsPenaltyRegistryDownloadResponse,
+    UndersupplyReportRequest,
+    IUndersupplyReportInfoApi,
+    UndersupplyReportResponse,
+    UndersupplyTableRequest,
+    IUndersupplyTableContentApi,
+    IUndersupplyTableResponse,
+    IUndersupplyTableItemApi,
+    ReasonsResponse,
+    // PenaltyRegistryResponse,
+} from "./types"
 
 export const undersupplyApi = apiSlice.injectEndpoints({
     endpoints: (builder) => ({
@@ -57,7 +59,7 @@ export const undersupplyApi = apiSlice.injectEndpoints({
                             ? { producers: params.producers }
                             : {}),
                     },
-                    method: 'GET',
+                    method: "GET",
                 }
             },
             transformResponse: (response: {
@@ -77,7 +79,7 @@ export const undersupplyApi = apiSlice.injectEndpoints({
                             ttnNumber: element.numberTtn,
                             receiptDatePlan: dayjs(
                                 element.receiptDate,
-                                'YYYY-MM-DDTHH:mm:ss'
+                                "YYYY-MM-DDTHH:mm:ss"
                             ).format(DateFormat.toStringDDDot),
                             receiptDateFact: element.documentDate,
                             name: element.nomenclature.value,
@@ -109,8 +111,8 @@ export const undersupplyApi = apiSlice.injectEndpoints({
                             await response.blob(),
                             `Недопоставки_${params.currentSupplier.value}.xlsx`
                         ),
-                    cache: 'no-cache',
-                    method: 'GET',
+                    cache: "no-cache",
+                    method: "GET",
                 }
             },
         }),
@@ -118,7 +120,7 @@ export const undersupplyApi = apiSlice.injectEndpoints({
             query: (body) => {
                 return {
                     url: `/undersupply/excel/upload`,
-                    method: 'POST',
+                    method: "POST",
                     body: body,
                 }
             },
@@ -137,7 +139,7 @@ export const undersupplyApi = apiSlice.injectEndpoints({
             query: (body) => {
                 return {
                     url: `/undersupply/order/status`,
-                    method: 'POST',
+                    method: "POST",
                     body: body,
                 }
             },
@@ -153,39 +155,39 @@ export const undersupplyApi = apiSlice.injectEndpoints({
             // query: (params) =>
             //     `/undersupply/penalty/registry/supplier/${params.supplierCode}/${params.periodStart}/${params.periodEnd}`,
             query: (params) => {
-              let url = `/undersupply/penalty/registry/supplier/${params.supplierCode}/${params.periodStart}/${params.periodEnd}`;
-              let queryParams = new URLSearchParams()
+                let url = `/undersupply/penalty/registry/supplier/${params.supplierCode}/${params.periodStart}/${params.periodEnd}`
+                let queryParams = new URLSearchParams()
 
-              if (params.segments && params.segments.length > 0) {
-                  queryParams.append('segments', params.segments.join(','))
-              }
+                if (params.segments && params.segments.length > 0) {
+                    queryParams.append("segments", params.segments.join(","))
+                }
 
-              if (params.producers && params.producers.length > 0) {
-                  queryParams.append('producers', params.producers.join(','))
-              }
+                if (params.producers && params.producers.length > 0) {
+                    queryParams.append("producers", params.producers.join(","))
+                }
 
-              if (params.storeFormats && params.storeFormats.length > 0) {
-                  queryParams.append(
-                      'storeFormats',
-                      params.storeFormats.join(',')
-                  )
-              }
+                if (params.storeFormats && params.storeFormats.length > 0) {
+                    queryParams.append(
+                        "storeFormats",
+                        params.storeFormats.join(",")
+                    )
+                }
 
-              if (params.isPromo !== null && params.isPromo !== undefined) {
-                  queryParams.append('isPromo', params.isPromo.toString())
-              }
+                if (params.isPromo !== null && params.isPromo !== undefined) {
+                    queryParams.append("isPromo", params.isPromo.toString())
+                }
 
-              if (
-                  params.managerSolutionStatus &&
-                  params.managerSolutionStatus.length > 0
-              ) {
-                  queryParams.append(
-                      'managerSolutions',
-                      params.managerSolutionStatus.join(',')
-                  )
-              }
+                if (
+                    params.managerSolutionStatus &&
+                    params.managerSolutionStatus.length > 0
+                ) {
+                    queryParams.append(
+                        "managerSolutions",
+                        params.managerSolutionStatus.join(",")
+                    )
+                }
 
-              return url += `?${queryParams.toString()}`
+                return (url += `?${queryParams.toString()}`)
             },
             transformResponse: (response: {
                 data: PenaltyRegistrySupplierTableContentApiType[]
@@ -209,7 +211,7 @@ export const undersupplyApi = apiSlice.injectEndpoints({
                         isAvailable: element.isAvailable,
                         attachments: element.attachments,
                         isPromo: element.isPromo,
-                        promoValue: element.isPromo ? 'да' : 'нет',
+                        promoValue: element.isPromo ? "да" : "нет",
                         format: element.storeFormat.value,
                         formatId: element.storeFormat.id,
                         producer: element.producer.value,
@@ -229,7 +231,7 @@ export const undersupplyApi = apiSlice.injectEndpoints({
             query: (body) => {
                 return {
                     url: `/undersupply/penalty/registry/supplier/save`,
-                    method: 'POST',
+                    method: "POST",
                     body: body,
                 }
             },
@@ -241,7 +243,7 @@ export const undersupplyApi = apiSlice.injectEndpoints({
             query: (body) => {
                 return {
                     url: `/undersupply/penalty/registry/supplier/confirm`,
-                    method: 'POST',
+                    method: "POST",
                     body: body,
                 }
             },
@@ -254,7 +256,7 @@ export const undersupplyApi = apiSlice.injectEndpoints({
                 return {
                     url: `/undersupply/penalty/registry/attachments/${params.supplierCode}/${params.date}/${params.segmentCode}`,
                     //   params: {'test': 'test'},
-                    method: 'GET',
+                    method: "GET",
                 }
             },
         }),
@@ -272,7 +274,7 @@ export const undersupplyApi = apiSlice.injectEndpoints({
                         producers: params.producers,
                         segments: params.segments,
                     },
-                    method: 'GET',
+                    method: "GET",
                 }
             },
             transformResponse: (response: {
@@ -299,15 +301,15 @@ export const undersupplyApi = apiSlice.injectEndpoints({
                             orderDate: i.orderDate
                                 ? dayjs(
                                       i.orderDate,
-                                      'YYYY-MM-DDTHH:mm:ss'
+                                      "YYYY-MM-DDTHH:mm:ss"
                                   ).format(DateFormat.toStringDDDot)
-                                : '',
+                                : "",
                             receiptDate: i.receiptDate
                                 ? dayjs(
                                       i.receiptDate,
-                                      'YYYY-MM-DDTHH:mm:ss'
+                                      "YYYY-MM-DDTHH:mm:ss"
                                   ).format(DateFormat.toStringDDDot)
-                                : '',
+                                : "",
                             documentDate: i.documentDate,
                             numberTtn: i.numberTtn,
                             city: i.city,
@@ -316,25 +318,25 @@ export const undersupplyApi = apiSlice.injectEndpoints({
                             promoPeriodPurchase: i.promoType
                                 ? dayjs(
                                       i.promoStartDatePurchase,
-                                      'YYYY-MM-DDTHH:mm:ss'
+                                      "YYYY-MM-DDTHH:mm:ss"
                                   ).format(DateFormat.toStringDDDot) +
-                                  '-' +
+                                  "-" +
                                   dayjs(
                                       i.promoEndDatePurchase,
-                                      'YYYY-MM-DDTHH:mm:ss'
+                                      "YYYY-MM-DDTHH:mm:ss"
                                   ).format(DateFormat.toStringDDDot)
-                                : '',
+                                : "",
                             promoPeriod: i.promoType
                                 ? dayjs(
                                       i.promoStartDate,
-                                      'YYYY-MM-DDTHH:mm:ss'
+                                      "YYYY-MM-DDTHH:mm:ss"
                                   ).format(DateFormat.toStringDDDot) +
-                                  '-' +
+                                  "-" +
                                   dayjs(
                                       i.promoEndDate,
-                                      'YYYY-MM-DDTHH:mm:ss'
+                                      "YYYY-MM-DDTHH:mm:ss"
                                   ).format(DateFormat.toStringDDDot)
-                                : '',
+                                : "",
                             providerUnderdeliveryQuantity:
                                 i.providerUnderdeliveryQuantity,
                             providerUnderdeliverySum:
@@ -343,11 +345,21 @@ export const undersupplyApi = apiSlice.injectEndpoints({
                                 i.customerUnderdeliveryQuantity,
                             customerUnderdeliverySum:
                                 i.customerUnderdeliverySum,
-                            reasonUnderdelivery: i.reasonUnderdelivery,
+
                             serviceLevelQuantity: i.serviceLevelQuantity,
                             serviceLevelSum: i.serviceLevelSum,
-                            managerComment: i.managerComment,
-                        } as UndersupplyReportResponse)
+
+                            managerSolution: i.managerSolution, // решение менеджера (поле добавить)
+                            // reasonUnderdelivery: i.reasonUnderdelivery, // причина менеджера (reasonUnderdelivery переименовать на managerReasonUnderdelivery)
+                            managerReasonUnderdelivery:
+                                i.managerReasonUnderdelivery, // причина менеджера
+                            managerComment: i.managerComment, // коммент менеджера
+
+                            supplierSolution: i.supplierSolution, // решение поставшика(поле добавить)
+                            supplierReasonUnderdelivery:
+                                i.supplierReasonUnderdelivery, // причина поставщика (поле добавить)
+                            supplierComment: i.supplierComment, // коммент поставщика (поле добавить)`
+                        }) as UndersupplyReportResponse
                 )
                 return data
             },
@@ -367,7 +379,17 @@ export const undersupplyApi = apiSlice.injectEndpoints({
     }),
 })
 export const {
-  // useLazyExcelDownloadQuery,
-  useLazyExcelUploadQuery,
-  useLazyGetBatchParametersQuery,
-} = undersupplyApi;
+    // useLazyExcelDownloadQuery,
+    useLazyExcelUploadQuery,
+    useLazyGetBatchParametersQuery,
+} = undersupplyApi
+
+const data = {
+    managerSolution: "", // решение менеджера (поле добавить)
+    reasonUnderdelivery: "", // причина менеджера (переименовать на managerReasonUnderdelivery)
+    managerComment: "", // коммент менеджера
+
+    supplierSolution: "", // решение поставшика(поле добавить)
+    supplierReasonUnderdelivery: "", // причина поставщика (поле добавить)
+    supplierComment: "", // коммент поставщика (поле добавить)`
+}

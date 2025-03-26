@@ -1,11 +1,13 @@
+/* eslint-disable */
+
 import {
     IOutsourcingPlanFactReportRow,
     OutsourcingPlanFactReportDay,
-} from 'api/outsourcing/types'
-import { dateToISO } from 'modules/utils'
-import { Fragment, useMemo } from 'react'
-import { IOutsourcingPlanFactTemplProps } from 'types'
-import PlanFactDayBlock from './dayblock'
+} from "api/outsourcing/types"
+import { dateToISO } from "modules/utils"
+import { Fragment, useMemo } from "react"
+import { IOutsourcingPlanFactTemplProps } from "types"
+import PlanFactDayBlock from "./dayblock"
 
 interface PfTitleDay {
     key: string
@@ -37,7 +39,7 @@ export const PlanFactTemplate: React.FC<IOutsourcingPlanFactTemplProps> = (
                 <span>
                     <span className="print-title">Отчётный период:</span>
                     &nbsp; c &nbsp;
-                    {props.dateFrom.toLocaleDateString()} по{' '}
+                    {props.dateFrom.toLocaleDateString()} по{" "}
                     {props.dateTo.toLocaleDateString()}
                 </span>
             </div>
@@ -50,12 +52,12 @@ export const PlanFactTemplate: React.FC<IOutsourcingPlanFactTemplProps> = (
                 </span>
             </div>
 
-            <p style={{ marginBottom: '25px' }} />
+            <p style={{ marginBottom: "25px" }} />
 
             <table>
                 <thead>
                     <tr>
-                        <th rowSpan={2} style={{ minWidth: '250px' }}>
+                        <th rowSpan={2} style={{ minWidth: "250px" }}>
                             ГМ
                         </th>
                         {columns.map((d: PfTitleDay) => {
@@ -124,9 +126,9 @@ export const PlanFactTemplate: React.FC<IOutsourcingPlanFactTemplProps> = (
                         }
                     )}
                 </tbody>
-                <tfoot style={{fontWeight: 'bold'}}>
+                <tfoot style={{ fontWeight: "bold" }}>
                     <tr>
-                    <td>ИТОГО</td>
+                        <td>ИТОГО</td>
                         {columns.map((day: PfTitleDay) => {
                             const total_day =
                                 props.data.reportHeader.totalDays?.find(

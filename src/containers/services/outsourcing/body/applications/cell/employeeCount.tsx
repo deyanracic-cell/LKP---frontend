@@ -1,15 +1,16 @@
-import { Col, Popover, Row } from 'antd'
+/* eslint-disable */
+import "./styles.css"
+import { Popover, Row } from "antd"
 import {
     IOutsourcingAddDayInfo,
     IOutsourcingApplications,
     IOutsourcingApplicationsByDate,
     IOutsourcingApplicationsTableRow,
-} from 'api/outsourcing/types'
-import dayjs from 'dayjs'
-import { useEffect, useMemo, useState } from 'react'
-import { useSelector } from 'react-redux'
-import { IRootState } from 'redux/reducers/state'
-
+} from "api/outsourcing/types"
+import dayjs from "dayjs"
+import { useEffect, useMemo, useState } from "react"
+import { useSelector } from "react-redux"
+import { IRootState } from "redux/reducers/state"
 
 interface EmployeeEmploymentCellProps {
     record: IOutsourcingApplicationsTableRow
@@ -25,8 +26,7 @@ export const EmployeeEmploymentCell = ({
     record,
     row: data,
     clickApplicationAddDay,
-}:
-EmployeeEmploymentCellProps) => {
+}: EmployeeEmploymentCellProps) => {
     const stateOutsourcing = useSelector(
         (state: IRootState) => state.outsourcing
     )
@@ -44,31 +44,25 @@ EmployeeEmploymentCellProps) => {
                 data: IOutsourcingApplications
             ): IOutsourcingApplicationsByDate[] => {
                 let filteredApplications: IOutsourcingApplicationsByDate[] = []
-                    if (
+                if (stateOutsourcing.applicationEmpoyeesByDate[data.date]) {
+                    filteredApplications =
                         stateOutsourcing.applicationEmpoyeesByDate[
                             data.date
-                        ]
-                    ) {
-                        filteredApplications =
-                            stateOutsourcing.applicationEmpoyeesByDate[
-                                data.date
-                            ].filter((r) => {
-                                if (
-                                    r.directionId ==
-                                        record.directionId &&
-                                    r.typeWorkId ===
-                                        record.typeWorkId &&
-                                    r.date === data.date &&
-                                    r.guidTask === data.guidTask &&
-                                    r.timeStart === data.timeStart &&
-                                    r.timeEnd === data.timeEnd &&
-                                    r.gender === data.gender &&
-                                    r.shopId === record.shopId
-                                ) {
-                                    return r
-                                }
-                            })
-                    }
+                        ].filter((r) => {
+                            if (
+                                r.directionId == record.directionId &&
+                                r.typeWorkId === record.typeWorkId &&
+                                r.date === data.date &&
+                                r.guidTask === data.guidTask &&
+                                r.timeStart === data.timeStart &&
+                                r.timeEnd === data.timeEnd &&
+                                r.gender === data.gender &&
+                                r.shopId === record.shopId
+                            ) {
+                                return r
+                            }
+                        })
+                }
                 return filteredApplications
             },
         [stateOutsourcing.applicationEmpoyeesByDate, record, data]
@@ -80,8 +74,7 @@ EmployeeEmploymentCellProps) => {
                 record,
                 data
             )
-            if(filteredEmployees.length > 0) {
-                
+            if (filteredEmployees.length > 0) {
                 const {
                     shopId,
                     directionId,
@@ -94,7 +87,7 @@ EmployeeEmploymentCellProps) => {
                     guidStringTask,
                     direction,
                     typeWork,
-                    shop
+                    shop,
                 } = filteredEmployees[0]
                 setDataAddDay({
                     shopId,
@@ -108,8 +101,8 @@ EmployeeEmploymentCellProps) => {
                     guidStringTask,
                     direction,
                     typeWork,
-                    shop
-                }) 
+                    shop,
+                })
 
                 setTotalPlannedCount(() =>
                     filteredEmployees.reduce(
@@ -119,13 +112,11 @@ EmployeeEmploymentCellProps) => {
                 )
                 setTotalFactCount(
                     () =>
-                        filteredEmployees.filter(
-                            (e) => e.countFact > 0
-                        ).length
+                        filteredEmployees.filter((e) => e.countFact > 0).length
                 )
                 setAssignedEmployees(() =>
                     filteredEmployees
-                        .filter((e) => e.employee !== '')
+                        .filter((e) => e.employee !== "")
                         .map((e) => e.employee)
                         .sort()
                 )
@@ -133,123 +124,78 @@ EmployeeEmploymentCellProps) => {
         }
     }, [filterApplicationsByDateAndTask])
 
-    if (totalFactCount > 0 && totalFactCount !== totalPlannedCount) {
+    const cellContent = useMemo(() => {
         return (
-            <Row
-                gutter={[0, 0]}
-                justify={'center'}
-                align={'middle'}
-                // onClick={() => clickApplicationAddDay(record, data)}
-                onClick={() => clickApplicationAddDay(dataAddDay)}
-            >
+            <div className="EmployeeEmploymentCell__cell">
+                <p className={`EmployeeEmploymentCell__cellText`}>
+                    {totalPlannedCount}/{totalFactCount}
+                </p>
+                <p className="EmployeeEmploymentCell__cellText">
+                    {dayjs(data.timeStart, "HH:mm:ss").format("HH")}-
+                    {dayjs(data.timeEnd, "HH:mm:ss").format("HH")}
+                </p>
+            </div>
+        )
+    }, [totalPlannedCount, totalFactCount, data])
+
+    return (
+        <Row
+            onClick={() => clickApplicationAddDay(dataAddDay)}
+            gutter={[0, 0]}
+            justify="center"
+            align="middle"
+        >
+            {totalFactCount > 0 && totalFactCount !== totalPlannedCount ? (
+                <>
+                    <Popover
+                        className={`outsourcing-td ${
+                            totalPlannedCount === totalFactCount
+                                ? "outsourcing-satisfied"
+                                : "outsourcing-not-satisfied"
+                        }`}
+                        content={assignedEmployees.map((e) => (
+                            <div>{e}</div>
+                        ))}
+                        title="Назначен сотрудник:"
+                    >
+                        {cellContent}
+                    </Popover>
+
+                    <Popover
+                        className={"outsourcing-td outsourcing-satisfied"}
+                        content={assignedEmployees.map((e) => (
+                            <div>{e}</div>
+                        ))}
+                        title="Назначен сотрудник:"
+                    >
+                        {cellContent}
+                    </Popover>
+                </>
+            ) : (
                 <Popover
-                    // className={`outsourcing-td ${
-                    //     totalPlannedCount === totalFactCount
-                    //         ? 'outsourcing-satisfied'
-                    //         : 'outsourcing-not-satisfied'
-                    // } ${
-                    //     totalFactCount > 0 && data.changePlan
-                    //         ? 'outsourcing-change-plan'
-                    //         : ''
-                    // }`}
                     className={`outsourcing-td ${
                         totalPlannedCount === totalFactCount
-                            ? 'outsourcing-satisfied'
-                            : 'outsourcing-not-satisfied'
+                            ? "outsourcing-satisfied"
+                            : "outsourcing-not-satisfied"
                     }`}
                     content={assignedEmployees.map((e) => (
                         <div>{e}</div>
                     ))}
-                    title={'Назначен сотрудник:'}
+                    title="Назначен сотрудник:"
                 >
-                    <Col span={24}>
-                        {totalPlannedCount}/{totalFactCount}
-                    </Col>
-                    <Col span={24}>
-                        {dayjs(data.timeStart, 'HH:mm:ss').format('HH')}-
-                        {dayjs(data.timeEnd, 'HH:mm:ss').format('HH')}
-                    </Col>
+                    {cellContent}
                 </Popover>
+            )}
 
-                <Popover
-                    className={'outsourcing-td outsourcing-satisfied'}
-                    content={assignedEmployees.map((e) => (
-                        <div>{e}</div>
-                    ))}
-                    title={'Назначен сотрудник:'}
-                >
-                    <Col span={24}>
-                        {totalFactCount}/{totalFactCount}
-                    </Col>
-                    <Col span={24}>
-                        {dayjs(data.timeStart, 'HH:mm:ss').format('HH')}-
-                        {dayjs(data.timeEnd, 'HH:mm:ss').format('HH')}
-                    </Col>
-                </Popover>
-                {data.changePlan && (
-                    <Popover
-                        className={'outsourcing-td outsourcing-change-plan'}
-                        content={assignedEmployees.map((e) => (
-                            <div>{e}</div>
-                        ))}
-                        title={'Назначен сотрудник:'}
-                    >
-                        <Col span={24}>
-                            {totalFactCount}/{totalFactCount}
-                        </Col>
-                        <Col span={24}>
-                            {dayjs(data.timeStart, 'HH:mm:ss').format('HH')}-
-                            {dayjs(data.timeEnd, 'HH:mm:ss').format('HH')}
-                        </Col>
-                    </Popover>
-                )}
-            </Row>
-        )
-    }
-
-    return (
-        <Row
-            // onClick={() => clickApplicationAddDay(record, data)}
-            onClick={() => clickApplicationAddDay(dataAddDay)}
-            gutter={[0, 0]}
-            justify={'center'}
-            align={'middle'}
-            className={'outsourcing-td-v100'}
-        >
-            <Popover
-                className={`outsourcing-td ${
-                    totalPlannedCount === totalFactCount
-                        ? 'outsourcing-satisfied'
-                        : 'outsourcing-not-satisfied'
-                }`}
-                content={assignedEmployees.map((e) => (
-                    <div>{e}</div>
-                ))}
-                title={'Назначен сотрудник:'}
-            >
-                <Col span={24}>
-                    {totalPlannedCount}/{totalFactCount}
-                </Col>
-                <Col span={24}>
-                    {dayjs(data.timeStart, 'HH:mm:ss').format('HH')}-
-                    {dayjs(data.timeEnd, 'HH:mm:ss').format('HH')}
-                </Col>
-            </Popover>
             {data.changePlan && (
                 <Popover
-                    className={'outsourcing-td outsourcing-change-plan'}
+                    className={"outsourcing-td outsourcing-change-plan"}
                     content={assignedEmployees.map((e) => (
                         <div>{e}</div>
                     ))}
-                    title={'Назначен сотрудник:'}
+                    title="Назначен сотрудник:"
                 >
-                    <Col span={24}>
-                        {totalFactCount}/{totalFactCount}
-                    </Col>
-                    <Col span={24}>
-                        {dayjs(data.timeStart, 'HH:mm:ss').format('HH')}-
-                        {dayjs(data.timeEnd, 'HH:mm:ss').format('HH')}
-                    </Col>
+                    {cellContent}
                 </Popover>
             )}
         </Row>

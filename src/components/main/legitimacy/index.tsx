@@ -1,14 +1,16 @@
-import { Card } from 'antd'
-import { NavLink } from 'react-router-dom'
-import './styles.css'
+/* eslint-disable */
 
-interface LegatimacyProps{
+import { Card } from "antd"
+import { NavLink } from "react-router-dom"
+import "./styles.css"
+
+interface LegatimacyProps {
     setVisibleModal(e: boolean): any
 }
 
 export const BannerLegitimacy: React.FC<LegatimacyProps> = (props) => {
     const space = <span>&nbsp;</span>
-    return (            
+    return (
         <Card size="small" type="inner" className="legitimacy">
             <div className="report-heading-name">
                 <p>ЮРИДИЧЕСКАЯ ЛЕГИТИМНОСТЬ</p>
@@ -17,11 +19,14 @@ export const BannerLegitimacy: React.FC<LegatimacyProps> = (props) => {
                 <thead>
                     <tr>
                         <td>
-                            Для доступа во все сервисы необходимо указать соответствующие {space} 
+                            Для доступа во все сервисы необходимо указать
+                            соответствующие {space}
                             <NavLink
                                 className="link"
-                                to={'#'}
-                                onClick={() => props.setVisibleModal(true)}
+                                to="#"
+                                onClick={() => {
+                                    return props.setVisibleModal(true)
+                                }}
                             >
                                 разрешения
                             </NavLink>

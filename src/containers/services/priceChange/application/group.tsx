@@ -1,16 +1,18 @@
-import React, { useCallback, useEffect, useState } from 'react'
-import { GroupComponent } from 'components/services/priceChange/application/group'
+/* eslint-disable */
+
+import React, { useCallback, useEffect, useState } from "react"
+import { GroupComponent } from "components/services/priceChange/application/group"
 import {
     IChangeData,
     IChangePriceData,
     IGroupContainersProps,
     IGroupData,
     IWaresLists,
-} from 'types'
-import { Form } from 'antd'
-import { CommentComponent } from 'components/services/priceChange/application/comment'
-import { openNotification } from 'modules/common'
-import { GroupCopyComponent } from 'components/services/priceChange/application/groupCopy'
+} from "types"
+import { Form } from "antd"
+import { CommentComponent } from "components/services/priceChange/application/comment"
+import { openNotification } from "modules/common"
+import { GroupCopyComponent } from "components/services/priceChange/application/groupCopy"
 
 export const GroupContainer: React.FC<IGroupContainersProps> = (
     props: IGroupContainersProps
@@ -32,7 +34,7 @@ export const GroupContainer: React.FC<IGroupContainersProps> = (
     const [copyParams, setCopyParams] = useState(
         {} as { field: string; value: string }
     )
-    const [fieldValue, setFieldValue] = useState(['price', 'comment'])
+    const [fieldValue, setFieldValue] = useState(["price", "comment"])
 
     useEffect(() => {
         setLoading(true)
@@ -40,8 +42,8 @@ export const GroupContainer: React.FC<IGroupContainersProps> = (
             props.data.map((i: IWaresLists) => ({
                 id: i.id,
                 name: i.name,
-                price: '',
-                comment: '',
+                price: "",
+                comment: "",
             }))
         )
         setLoading(false)
@@ -73,14 +75,14 @@ export const GroupContainer: React.FC<IGroupContainersProps> = (
     )
 
     function nameNewPrice(id: string) {
-        return 'newPrice' + id
+        return "newPrice" + id
     }
 
     const closeModalGroup = useCallback(() => {
         props.setVisibleGroup(false)
         setSelectedRowKeys([])
         form.resetFields()
-        setFieldValue(form.getFieldValue('field'))
+        setFieldValue(form.getFieldValue("field"))
     }, [form, props])
 
     const applyParametersGroup = useCallback(() => {
@@ -89,9 +91,9 @@ export const GroupContainer: React.FC<IGroupContainersProps> = (
                 setLoading(true)
                 if (!selectedRowKeys.length) {
                     openNotification(
-                        'error',
-                        'Ошибка при сохранении заявки',
-                        'Нет данных для изменения'
+                        "error",
+                        "Ошибка при сохранении заявки",
+                        "Нет данных для изменения"
                     )
                     setLoading(false)
                     return false
@@ -101,7 +103,7 @@ export const GroupContainer: React.FC<IGroupContainersProps> = (
                 const changeComment: IChangeData[] = []
                 data.forEach((record: IGroupData, rowIndex: number) => {
                     if (selectedRowKeys.includes(record.id)) {
-                        if (values.field?.includes('price')) {
+                        if (values.field?.includes("price")) {
                             values.region.forEach((regId: string) => {
                                 Object.assign(newPrice, {
                                     [props.nameNewPriceCommon(
@@ -117,7 +119,7 @@ export const GroupContainer: React.FC<IGroupContainersProps> = (
                                 })
                             })
                         }
-                        if (values.field?.includes('comment')) {
+                        if (values.field?.includes("comment")) {
                             values.region.forEach((regId: string) => {
                                 changeComment.push({
                                     // index: rowIndex,
@@ -143,7 +145,7 @@ export const GroupContainer: React.FC<IGroupContainersProps> = (
     const copyPriceClick = useCallback(
         (recordId: string) => {
             const value = form.getFieldValue(nameNewPrice(recordId))
-            setCopyParams({ field: 'price', value: value ? value : '' })
+            setCopyParams({ field: "price", value: value ? value : "" })
             setSelectedCopyRowKeys([recordId])
             setVisibleGroupCopy(true)
         },
@@ -151,7 +153,7 @@ export const GroupContainer: React.FC<IGroupContainersProps> = (
     )
 
     const copyCommentClick = useCallback((recordId: string, value: string) => {
-        setCopyParams({ field: 'comment', value: value ? value : '' })
+        setCopyParams({ field: "comment", value: value ? value : "" })
         setSelectedCopyRowKeys([recordId])
         setVisibleGroupCopy(true)
     }, [])
@@ -171,7 +173,7 @@ export const GroupContainer: React.FC<IGroupContainersProps> = (
         formComment
             .validateFields()
             .then((values) => {
-                onInputChange('comment', [
+                onInputChange("comment", [
                     { index: commentParams.rowIndex, value: values.comment },
                 ])
                 closeModalComment()
@@ -210,7 +212,7 @@ export const GroupContainer: React.FC<IGroupContainersProps> = (
                 })
             }
         })
-        if (copyParams.field === 'price') {
+        if (copyParams.field === "price") {
             const newPrice = dataChg.reduce(
                 (a, v) => ({ ...a, [nameNewPrice(v.recordId)]: v.value }),
                 {}

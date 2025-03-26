@@ -1,0 +1,53 @@
+@import "/src/const/styles.css";
+
+.BaseButton {
+    border: none;
+    display: inline-flex;
+    height: 50px;
+    padding: 16px;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    border-radius: 30px;
+    background: var(--COLOR_BASE_BTN);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+.BaseButton:hover {
+    opacity: 0.8;
+}
+.BaseButton__text {
+    color: var(--COLOR_TEXT_SECOND);
+    font-family: var(--BASE_FONT);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+    margin: 0;
+    text-align: center;
+}
+.BaseButton.undersupply-penalty-info-href {
+    font-family: var(--BASE_FONT);
+    font-size: 18px;
+}
+.BaseButton.border-r20 {
+    border-radius: 20px;
+}
+.BaseButton.not-active {
+    background-color: var(--COLOR_ITEMS-THIRD);
+    border: 1px solid var(--COLOR_BASE_BTN);
+}
+.BaseButton.not-active .BaseButton__text {
+    color: var(--COLOR_TEXT_FIRST);
+}
+.BaseButton.not-active:hover {
+    opacity: 1;
+}
+.BaseButton.not-active:hover .BaseButton__text {
+    color: var(--COLOR_HOVER_FIRST);
+}
+.BaseButton.height-32 {
+    height: 32px;
+}

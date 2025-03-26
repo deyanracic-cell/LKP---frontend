@@ -1,5 +1,25 @@
-.invoice-page-header{
-    padding:  0 !important;
-    height: var(--PAGE_HEAD_HEIGHT);
+@import "/src/const/styles.css";
+
+.invoice-page-header {
+    /* padding: 0 !important; */
+    /* height: var(--PAGE_HEAD_HEIGHT); */
     /* font-family: 'Roboto'; */
+}
+.InvoiceHeaderComponent {
+    padding: 0 0 var(--CONTENT_HEADER_PADDING_BOTTOM) 0;
+}
+.InvoiceHeaderComponent .ant-page-header-heading {
+    align-items: center;
+    min-height: 58px;
+}
+.InvoiceHeaderComponent .ant-page-header-heading-left {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.InvoiceHeaderComponent__container {
+    display: flex;
+    gap: 10px;
 }

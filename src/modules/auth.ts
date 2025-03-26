@@ -1,6 +1,6 @@
-import { IUser } from 'types'
-import api from './api'
-import { AUTH_ME } from './endpoints'
+import { IUser } from "types"
+import api from "./api"
+import { AUTH_ME } from "./endpoints"
 
 export async function authMe() {
     const {
@@ -15,7 +15,7 @@ export async function authMe() {
     if (resultCode === 1) {
         throw messages && messages.length > 0
             ? messages[0]
-            : 'неизвестная ошибка'
+            : "неизвестная ошибка"
     }
     return { data }
 }

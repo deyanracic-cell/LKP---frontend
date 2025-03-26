@@ -1,3 +1,4 @@
+@import "/src/const/styles.css";
 .application-price-change .min-width {
     min-width: 120px;
 }
@@ -5,18 +6,23 @@
     display: none;
 }
 
-#application-wares-table, #group-table{
+#application-wares-table,
+#group-table {
     margin-top: 15px;
     margin-bottom: 15px;
 }
-#application-wares-table td, #application-wares-table th, 
-#applications-table td, #waresgroups-table td,
-#group-table td, #group-table th,
-#group-copy-table td, #group-copy-table th{
+#application-wares-table td,
+#application-wares-table th,
+#applications-table td,
+#waresgroups-table td,
+#group-table td,
+#group-table th,
+#group-copy-table td,
+#group-copy-table th {
     padding-top: 2px;
     padding-bottom: 2px;
 }
-.application-price-change .ant-modal-body{
+.application-price-change .ant-modal-body {
     padding-top: 0;
 }
 
@@ -27,10 +33,10 @@
 #group-table .min-width {
     min-width: 90px;
 }
-/* .application-price-change .ant-modal-content, 
-.application-price-change .ant-modal-body, 
-.application-price-change .ant-spin-nested-loading, 
-.application-price-change .ant-spin-container 
+/* .application-price-change .ant-modal-content,
+.application-price-change .ant-modal-body,
+.application-price-change .ant-spin-nested-loading,
+.application-price-change .ant-spin-container
 {
     height: 100%;
 } */
@@ -41,3 +47,207 @@
 /* #application-wares-table {
     height: calc(30vh);
 } */
+
+.ApplicationComponent__headerContainer {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    align-items: center;
+}
+.ApplicationComponent__headerBtns {
+    display: flex;
+    gap: 10px;
+}
+.ApplicationComponent__tabTitle {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+    margin: 0;
+}
+.ApplicationComponent__tabs .ant-tabs-ink-bar.ant-tabs-ink-bar-animated {
+    background: var(--COLOR_SELECTED_ITEMS_FIRST);
+}
+.ApplicationComponent__formFilter {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+.ApplicationComponent__filterRadio .ant-radio-button-wrapper span {
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+}
+.ApplicationComponent__filterRadio
+    .ant-radio-button-wrapper.ant-radio-button-wrapper-checked {
+    color: var(--COLOR_SELECTED_ITEMS_FIRST);
+    border-color: var(--COLOR_SELECTED_ITEMS_FIRST);
+}
+.ApplicationComponent__filterRadio
+    .ant-radio-button-wrapper.ant-radio-button-wrapper-checked::before {
+    background-color: var(--COLOR_SELECTED_ITEMS_FIRST);
+}
+.ApplicationComponent__filterRadio .ant-radio-button-wrapper:hover {
+    color: var(--COLOR_HOVER_FIRST);
+}
+.ApplicationComponent__filterTitle {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+    margin: 0;
+}
+.ApplicationComponent__groupFill {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+}
+.ApplicationComponent__groupFill:hover {
+    color: var(--COLOR_HOVER_FIRST) !important;
+    border-color: var(--COLOR_HOVER_FIRST) !important;
+}
+.ApplicationComponent__filterDatePicker .ant-picker-input input {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+}
+.ApplicationComponent__statusValue {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+    margin: 0;
+}
+.ApplicationComponent__tabs form {
+    gap: 10px;
+}
+.ApplicationComponent__tableTitle {
+    font-weight: 700;
+    margin: 0;
+}
+.ApplicationComponent__table .ant-table-cell {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    line-height: 100%;
+    margin: 0;
+    background-color: #fff !important;
+}
+.ApplicationComponent__table .ant-table-cell div {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    line-height: 100%;
+    margin: 0;
+}
+.ApplicationComponent__tableSwitch.ant-switch-checked {
+    background: var(--COLOR_SELECTED_ITEMS_FIRST);
+}
+.ApplicationComponent__tableSwitch.ant-switch-checked:hover {
+    background: var(--COLOR_HOVER_FIRST) !important;
+}
+.ApplicationComponent__commentValue {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    line-height: 100%;
+    margin: 0;
+}
+.ApplicationComponent .ApplicationComponent__footer {
+    row-gap: 10px;
+    align-items: center;
+}
+.ApplicationComponent.ant-page-header {
+    padding: 0;
+}
+
+.HistoryComponent.modal {
+    max-width: calc(60vw);
+    width: 100%;
+}
+
+.HistoryComponent__table .ant-table-thead .ant-table-cell {
+    background: #fff;
+}
+
+.ApplicationComponent__searchDashed:hover,
+.ApplicationComponent__searchDashed:focus,
+.ApplicationComponent__searchDashed:active {
+    color: var(--COLOR_HOVER_FIRST) !important;
+    border-color: var(--COLOR_HOVER_FIRST) !important;
+}
+.ApplicationComponent__btnEditApplication:focus-visible {
+    outline: none !important;
+}
+.ApplicationComponent__filterItem .ant-form-item-explain {
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    line-height: 100%;
+}
+
+.modal.GroupComponent {
+    max-width: calc(80dvw);
+    width: 100%;
+}
+.GroupComponent__headerTitle {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    line-height: 100%;
+    margin: 0;
+}
+.GroupComponent__row {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    line-height: 100%;
+    margin: 0;
+}
+.GroupComponent .ant-checkbox .ant-checkbox-inner::after {
+    background-color: var(--COLOR_ITEMS-FIRST);
+}
+.GroupCopyComponent.modal {
+    max-width: calc(60dvw);
+    width: 100%;
+}
+
+.GroupCopyComponent .ant-checkbox-inner::after {
+    background-color: var(--COLOR_ITEMS-FIRST);
+}
+.GroupCopyComponent__row {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    line-height: 100%;
+    margin: 0;
+}
+.GroupCopyComponent__headerTitle {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    line-height: 100%;
+    margin: 0;
+}

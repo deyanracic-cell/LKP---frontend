@@ -1,3 +1,5 @@
+/* eslint-disable */
+
 interface PlanFactDayBlockProps {
     isHead: boolean
     employeePlan?: Number
@@ -25,8 +27,8 @@ const PlanFactDayBlock: React.FC<PlanFactDayBlockProps> = (
             <td className="td_center">{props.hoursFact?.toString()}</td>
             <td className="td_center">
                 {props.hoursFact && props.hoursPlan
-                    ? `${(100*(Number(props.hoursFact) / Number(props.hoursPlan))).toFixed(2)}%`
-                    : '0%'}
+                    ? `${(100 * (Number(props.hoursFact) / Number(props.hoursPlan))).toFixed(2)}%`
+                    : "0%"}
             </td>
         </>
     )

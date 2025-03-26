@@ -1,7 +1,9 @@
-import { InferActionsTypes } from 'redux/store'
+/* eslint-disable */
+
+import { InferActionsTypes } from "redux/store"
 
 export enum SERVICES_ACTIONS {
-    SET_PENALTY_REGISTRY_VISIBLE = 'LKP/SERVICES/SET_PENALTY_REGISTRY_VISIBLE',
+    SET_PENALTY_REGISTRY_VISIBLE = "LKP/SERVICES/SET_PENALTY_REGISTRY_VISIBLE",
 }
 
 export const servicesActions = {
@@ -9,7 +11,7 @@ export const servicesActions = {
         ({
             type: SERVICES_ACTIONS.SET_PENALTY_REGISTRY_VISIBLE,
             payload,
-        } as const),
+        }) as const,
 }
 
 export type ServicesActionsType = InferActionsTypes<typeof servicesActions>

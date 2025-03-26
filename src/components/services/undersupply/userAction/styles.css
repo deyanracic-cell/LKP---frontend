@@ -1,7 +1,132 @@
+@import "/src/const/styles.css";
+.Action .ant-modal-footer {
+    margin-top: 20px;
+}
 .select-reason {
-    width: 100%
+    width: 100%;
+}
+.select-reason .ant-select-selection-item {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+}
+.select-reason .ant-select-selection-placeholder {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+    opacity: 0.4;
+}
+.select-reason .ant-select-selector {
+    border-radius: 0;
+}
+.select-reason.ant-select-focused .ant-select-selector,
+.select-reason.ant-select:hover .ant-select-selector {
+    border-color: var(--COLOR-ACTIVE_ITEMS) !important;
+    outline-color: var(--COLOR-ACTIVE_ITEMS) !important;
+}
+.select-batchParameters {
+    width: 100%;
+}
+.select-batchParameters .ant-select-selection-item {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+}
+.select-batchParameters .ant-select-selector {
+    border-radius: 0;
+}
+.select-batchParameters.ant-select-focused .ant-select-selector,
+.select-batchParameters.ant-select:hover .ant-select-selector {
+    border-color: var(--COLOR-ACTIVE_ITEMS) !important;
+    outline-color: var(--COLOR-ACTIVE_ITEMS) !important;
+}
+.Action {
+    /* max-width: var(--MODAL_MAX_WIDTH); */
+    width: 100%;
+}
+.Action .ant-modal-content {
+    padding: var(--MODAL_PADDING);
 }
 
-.select-batchParameters {
-    width: 60%
+.Action__footer-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+}
+.Action__subtitle {
+    margin: 15px 0 8px;
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+}
+.Action__textarea {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%; /* 9.6px */
+    border-radius: 0;
+    padding: 15px 6px;
+}
+.ant-modal-body .Action__textarea {
+    height: 69px;
+}
+
+.Action__textarea.ant-input:hover {
+    border-color: var(--COLOR-ACTIVE_ITEMS);
+    outline-color: var(--COLOR-ACTIVE_ITEMS);
+}
+.Action__textarea.ant-input:focus {
+    border-color: var(--COLOR-ACTIVE_ITEMS);
+    outline-color: var(--COLOR-ACTIVE_ITEMS);
+}
+.select-reason__option .ant-select-item-option-content {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+}
+.select-reason__option .ant-select-item-option-content:hover {
+    color: var(--COLOR-ACTIVE_ITEMS);
+}
+.select-reason__option.ant-select-item-option-selected
+    .ant-select-item-option-content {
+    color: var(--COLOR_TEXT_SECOND);
+}
+
+.select-batchParameters__option .ant-select-item-option-content {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+}
+.select-batchParameters__option .ant-select-item-option-content:hover {
+    color: var(--COLOR-ACTIVE_ITEMS);
+}
+.select-batchParameters__option.ant-select-item-option-selected
+    .ant-select-item-option-content {
+    color: var(--COLOR_TEXT_SECOND);
 }

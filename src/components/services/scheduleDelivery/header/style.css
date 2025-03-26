@@ -1,3 +1,29 @@
-.button-active {
-    border-color: var(--COLOR_GREEN_BUTTON) !important;
+@import "/src/const/styles.css";
+
+.PageHeaderScheduleDeliveryForm {
+    padding: 0 0 var(--CONTENT_MAIN_PAGGING_TOP) 0;
+}
+.PageHeaderScheduleDeliveryForm__headerContainer {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.PageHeaderScheduleDeliveryForm__btns {
+    display: flex;
+    gap: 10px;
+}
+.PageHeaderScheduleDeliveryForm__tabs {
+    display: flex;
+    gap: 10px;
+}
+.PageHeaderScheduleDeliveryForm__titleContainer {
+    display: flex;
+    gap: 16px;
+}
+.PageHeaderScheduleDeliveryForm__plusIcon path {
+    fill: var(--COLOR_BASE_BTN);
+}
+.PageHeaderScheduleDeliveryForm.ant-page-header .ant-page-header-heading {
+    flex-wrap: wrap;
 }

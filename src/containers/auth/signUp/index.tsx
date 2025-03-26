@@ -1,95 +1,132 @@
-import { shallowEqual, useSelector } from "react-redux";
-import { selectUserState } from "selectors/layout";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { SignUpForm } from "components/auth/signUp";
-import { ProFormInstance } from "@ant-design/pro-components";
-import { registrationApi } from "api/registrartion/api";
-import { IRegisterPartnerRequest } from "api/registrartion/types";
-import { openNotification } from "modules/common";
-import Reaptcha from "reaptcha";
-import { useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux"
+import { useCallback, useRef, useState } from "react"
+import { SignUpForm } from "components/auth/signUp"
+import { ProFormInstance } from "@ant-design/pro-components"
+import { registrationApi } from "api/registrartion/api"
+import { IRegisterPartnerRequest } from "api/registrartion/types"
+import { openNotification } from "modules/common"
+import Reaptcha from "reaptcha"
+import { useNavigate } from "react-router-dom"
+import { authActions } from "redux/actions"
+import { lsSaveToken } from "modules/local_storage/token"
+import { useSignUpFormFilters } from "containers/auth/signUp/useSignUpFormFilters"
+import { Spin } from "antd/lib"
+import { useInnFormHandler } from "./useInnFormHandler"
 
-export default function SignUpContainer() {
-  const userState = useSelector(selectUserState, shallowEqual);
-  const [loading, setLoading] = useState(false);
-  const [reCapthca, setReCapthca] = useState(false);
-  const captchaRef =useRef<Reaptcha>(null);
-  
-  const navigate = useNavigate();
+export const SignUpContainer = () => {
+    const navigate = useNavigate()
+    const dispatch = useDispatch()
+    const { data: typeValues, isFetching: loadingTypeValues } =
+        registrationApi.endpoints.getPartnerTypes.useQuery()
+    const { data: waresGroup, isFetching: loadingWaresGroup } =
+        registrationApi.endpoints.getWaresGroups.useQuery()
+    const { data: services, isFetching: loadingServices } =
+        registrationApi.endpoints.getServices.useQuery()
 
-  const formMapRef = useRef<
-    React.MutableRefObject<ProFormInstance<any> | undefined>[]
-  >([]);
+    const [registerPartnerFetch] =
+        registrationApi.endpoints.registerPartner.useMutation()
+    const [loading, setLoading] = useState(false)
+    const [reCapthca, setReCapthca] = useState(false)
+    const captchaRef = useRef<Reaptcha>(null)
+    const formMapRef = useRef<
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        React.MutableRefObject<ProFormInstance<any> | undefined>[]
+    >([])
+    const { filteredServices, filteredWaresGroups, handleTypeChange } =
+        useSignUpFormFilters(services, waresGroup?.data, formMapRef)
 
-  const [
-    infoByInnPerformFetch,
-    { data: infoByInn, isFetching: loadingInfoByInn },
-  ] = registrationApi.endpoints.getPartnerInfoByInn.useLazyQuery();
+    const {
+        contactErrorInfo,
+        loadingInfoByInn,
+        updateContractStatusAndError,
+        debouncedInnSearch,
+    } = useInnFormHandler(formMapRef)
+    const submitRegistration = useCallback(
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        async (values: any) => {
+            if (!reCapthca) {
+                openNotification(
+                    "error",
+                    "Ошибка",
+                    "Подтвердите, что вы не робот!"
+                )
+                setLoading(false)
+                return
+            }
+            const data = {
+                type: values.type,
+                contract: values.contract,
+                inn: String(values.inn),
+                name: values.name,
+                address: values.address,
+                job: values.job,
+                lastname: values.lastname,
+                firstname: values.firstname,
+                surname: values.surname,
+                phone: values.phone,
+                email: values.email,
+                password: values.password,
+                waresGroup: values.waresGroup,
+                services: values.services,
+            } as IRegisterPartnerRequest
 
-  const [registerPartnerFetch] =
-    registrationApi.endpoints.registerPartner.useMutation();
+            setLoading(true)
+            try {
+                const response = await registerPartnerFetch(data).unwrap()
+                const description = response.data.messages.join(". ")
+                openNotification(
+                    "success",
+                    "Выполнено",
+                    // "Запрос на регистрацию отправлен, о результатах сообщим на email! Вы можете авторизоваться и заполнить анкету поставщика"
+                    description
+                )
+                // авторизовываем сразу пользователя
+                await lsSaveToken({ data: response.tokens })
+                dispatch(
+                    authActions.setAuthInfo({
+                        ...response.tokens,
+                        tokenIsRefresh: false,
+                    })
+                )
 
-  const submitRegistration = useCallback(async (values: any) => {
-    if (!reCapthca){
-        openNotification('error', 'Ошибка', 'Подтвердите, что вы не робот!')
-        setLoading(false)
-        return
-    }
-    const data = {
-      type: values.type,
-      contract: values.contract,
-      inn: values.inn,
-      name: values.name,
-      address: values.address,
-      job: values.job,
-      lastname: values.lastname,
-      firstname: values.firstname,
-      surname: values.surname,
-      phone: values.phone,
-      email: values.email,
-      password: values.password,
-      waresGroup: values.waresGroup,
-      services: values.services,
-    } as IRegisterPartnerRequest;
+                if (response.data.questionnaire) {
+                    navigate("/questionnaire", { replace: true })
+                }
 
-    setLoading(true);
-    try {
-      await registerPartnerFetch(data).unwrap();
-      openNotification(
-        "success",
-        "Выполнено",
-        "Запрос на регистрацию отправлен, о результатах сообщим на email! Вы можете авторизоваться и заполнить анкету поставщика"
-      );
-      navigate("/login", { replace: true })
-      return Promise.resolve(true);
-    } finally {
-      setLoading(false);
-    }
-  }, [navigate, reCapthca, registerPartnerFetch]);
+                Promise.resolve(true)
+            } finally {
+                setLoading(false)
+            }
+        },
+        [navigate, reCapthca, registerPartnerFetch, dispatch]
+    )
 
-  useEffect(() => {
-    if (infoByInn?.data && formMapRef?.current[0]?.current) {
-      formMapRef.current[0].current.setFieldsValue({
-        name: infoByInn.data.shortName,
-        address: infoByInn.data.address,
-      });
-    }
-  }, [infoByInn]);
-
-  return (
-    <div className="sign-up-form-container">
-      <SignUpForm
-        // checkLogin={checkLogin}
-        // signIn={signIn}
-        formMapRef={formMapRef}
-        user={userState}
-        searchInfoByInn={infoByInnPerformFetch}
-        loading={loadingInfoByInn || loading} setLoading={setLoading}
-        infoByInn={infoByInn}
-        submitRegistration={submitRegistration}
-        setReCapthca={setReCapthca} reCapthca={reCapthca}
-        captchaRef={captchaRef} 
-      />
-    </div>
-  );
+    return (
+        <div className="sign-up-form-container">
+            <Spin
+                spinning={
+                    loading ||
+                    loadingTypeValues ||
+                    loadingServices ||
+                    loadingWaresGroup ||
+                    loadingInfoByInn
+                }
+            >
+                <SignUpForm
+                    checkContact={updateContractStatusAndError}
+                    contactErrorInfo={contactErrorInfo}
+                    formMapRef={formMapRef}
+                    debouncedInnSearch={debouncedInnSearch}
+                    setLoading={setLoading}
+                    submitRegistration={submitRegistration}
+                    setReCapthca={setReCapthca}
+                    captchaRef={captchaRef}
+                    filteredServices={filteredServices}
+                    filteredWaresGroups={filteredWaresGroups}
+                    handleTypeChange={handleTypeChange}
+                    typeValues={typeValues}
+                />
+            </Spin>
+        </div>
+    )
 }

@@ -1,30 +1,32 @@
-import { useCallback, useEffect, useState } from 'react'
-import { IValue, ITableScheduleCondContainerProps } from 'types'
-import { TableScheduleConditions } from 'components/services/scheduleDelivery/body/conditions'
-import { getScrollPaginationTable } from 'modules/utils'
-import { IRootState } from 'redux/reducers/state'
-import { useSelector } from 'react-redux'
-import { scheduleDeliveryActions } from 'redux/actions'
-import Space from 'antd/lib/space'
-import { Button, TablePaginationConfig, Tooltip } from 'antd'
-import { COLOR_GREEN_BUTTON } from 'const/constants'
-import { EditOutlined } from '@ant-design/icons'
-import { ReactComponent as CanselIcon } from 'icons/cancel.svg'
-import { scheduleDeliveryApi } from 'api/scheduleDelivery/api'
+/* eslint-disable */
+
+import "./styles.css"
+import React, { useCallback, useEffect, useState } from "react"
+import { IValue, ITableScheduleCondContainerProps } from "types"
+import { TableScheduleConditions } from "components/services/scheduleDelivery/body/conditions"
+import { getScrollPaginationTable } from "modules/utils"
+import { IRootState } from "redux/reducers/state"
+import { useSelector } from "react-redux"
+import { scheduleDeliveryActions } from "redux/actions"
+import { TablePaginationConfig } from "antd"
+import { ReactComponent as CancelIcon } from "icons/cancel.svg"
+import { ReactComponent as EditIcon } from "icons/edit.svg"
+import { scheduleDeliveryApi } from "api/scheduleDelivery/api"
 import {
     IScheduleTableConditionsContent,
     ITableScheduleConditionsFilters,
-} from 'api/scheduleDelivery/types'
-import { useAppDispatch } from 'redux/store'
+} from "api/scheduleDelivery/types"
+import { useAppDispatch } from "redux/store"
 import {
     FilterValue,
     SorterResult,
     TableCurrentDataSource,
-} from 'antd/lib/table/interface'
+} from "antd/lib/table/interface"
+import { ButtonActionIcon } from "components/ui/buttonActionIcon/buttonActionIcon"
 
 export const TableScheduleConditionsContainer: React.FC<
     ITableScheduleCondContainerProps
-> = (props) => {
+> = ({ editScheduleDelivery, cancelScheduleDelivery }) => {
     const dispatch = useAppDispatch()
     const [scroll, setScroll] = useState(0)
     const stateCommon = useSelector((state: IRootState) => state.common)
@@ -50,59 +52,37 @@ export const TableScheduleConditionsContainer: React.FC<
 
     const columnsAdd = [
         {
-            title: '',
-            dataIndex: 'key',
-            align: 'center',
-            fixed: 'right',
-            // width: 90,
-            render: (text: string, record: IScheduleTableConditionsContent) => {
-                return (
-                    <>
-                        <Space>
-                            {!record.isTemporarySchedule ? (
-                                <Tooltip
-                                    title="Редактировать условия поставки"
-                                    key={'edit'}
-                                >
-                                    <Button
-                                        className="button-action"
-                                        icon={<EditOutlined rev={undefined} />}
-                                        style={{
-                                            backgroundColor: COLOR_GREEN_BUTTON,
-                                            color: 'white',
-                                        }}
-                                        // ghost={true}
-                                        shape="circle"
-                                        onClick={() => {
-                                            props.editScheduleDelivery(record)
-                                        }}
-                                    />
-                                </Tooltip>
-                            ) : (
-                                ''
-                            )}
-                            <Tooltip
-                                title="Отключить график поставки"
-                                key={'cancel'}
-                            >
-                                <Button
-                                    className="button-action"
-                                    icon={<CanselIcon />}
-                                    style={{
-                                        backgroundColor: '#828282',
-                                        color: 'white',
-                                    }}
-                                    // ghost={true}
-                                    shape="circle"
-                                    onClick={() => {
-                                        props.cancelScheduleDelivery(record)
-                                    }}
-                                />
-                            </Tooltip>
-                        </Space>
-                    </>
-                )
-            },
+            title: "",
+            dataIndex: "key",
+            align: "center",
+            fixed: "right",
+            width: 55,
+            render: (text: string, record: IScheduleTableConditionsContent) => (
+                <div className="TableScheduleConditionsContainer__actions">
+                    {!record.isTemporarySchedule ? (
+                        <ButtonActionIcon
+                            title="Редактировать условия поставки"
+                            key="edit"
+                            className="action-accept"
+                            icon={<EditIcon />}
+                            onClick={() => {
+                                editScheduleDelivery(record)
+                            }}
+                        />
+                    ) : (
+                        ""
+                    )}
+                    <ButtonActionIcon
+                        title="Отключить график поставки"
+                        key="cancel"
+                        className="action-cancel"
+                        icon={<CancelIcon />}
+                        onClick={() => {
+                            cancelScheduleDelivery(record)
+                        }}
+                    />
+                </div>
+            ),
         },
     ]
 
@@ -118,14 +98,13 @@ export const TableScheduleConditionsContainer: React.FC<
             stateCommon.availableStores.length
                 ? stateCommon.checkStores
                       .map((param: IValue) => param.id)
-                      .join(',')
-                : 'None',
+                      .join(",")
+                : "None",
         temporaryOrRegular: stateSchedule.temporaryOrRegularSchedule,
     })
 
     useEffect(() => {
         setTableConditionsFiltersValue(null)
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [user.currentSupplier.id])
 
     useEffect(() => {
@@ -133,7 +112,6 @@ export const TableScheduleConditionsContainer: React.FC<
             refreshTableScheduleConditions()
             dispatch(scheduleDeliveryActions.setReloadConditions(false))
         }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [stateSchedule.reloadConditions])
 
     useEffect(() => {
@@ -142,26 +120,24 @@ export const TableScheduleConditionsContainer: React.FC<
         } else {
             setDataSource([])
         }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [tableConditionsContent])
 
     const filterRow = (
-        key: 'arrFormats' | 'arrRegions' | 'arrCities',
+        key: "arrFormats" | "arrRegions" | "arrCities",
         filters: string[] | null | undefined,
         row: IScheduleTableConditionsContent
-    ) => {
-        let filter = false
-        filters?.some((f) => {
-            if (row[key].includes(f)) {
-                filter = true
-                return filter
-            }
-        })
-        return filter
-    }
+    ) => filters?.some((f) => row[key].includes(f)) ?? false
+    // let filter = false
+    // filters?.some((f) => {
+    //     if (row[key].includes(f)) {
+    //         filter = true
+    //         return filter
+    //     }
+    // })
+    // return filter
 
     useEffect(() => {
-        //при фильтрации скрываемых столбцов, нужно фильтровать вручную, чтобы при сворачивании фильтры работали
+        // при фильтрации скрываемых столбцов, нужно фильтровать вручную, чтобы при сворачивании фильтры работали
         setLoading(true)
         if (
             (tableConditionsFiltersValue?.city ||
@@ -173,21 +149,21 @@ export const TableScheduleConditionsContainer: React.FC<
                 tableConditionsContent?.data.filter((i) => {
                     const filterCities = tableConditionsFiltersValue?.city
                         ? filterRow(
-                              'arrCities',
+                              "arrCities",
                               tableConditionsFiltersValue?.city,
                               i
                           )
                         : true
                     const filterRegions = tableConditionsFiltersValue?.region
                         ? filterRow(
-                              'arrRegions',
+                              "arrRegions",
                               tableConditionsFiltersValue?.region,
                               i
                           )
                         : true
                     const filterFormats = tableConditionsFiltersValue?.format
                         ? filterRow(
-                              'arrFormats',
+                              "arrFormats",
                               tableConditionsFiltersValue?.format,
                               i
                           )
@@ -201,7 +177,6 @@ export const TableScheduleConditionsContainer: React.FC<
             setDataSource([])
         }
         setLoading(false)
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [
         tableConditionsFiltersValue?.city,
         tableConditionsFiltersValue?.region,
@@ -209,14 +184,13 @@ export const TableScheduleConditionsContainer: React.FC<
     ])
 
     useEffect(() => {
-        const scroll = getScrollPaginationTable(
-            'conditions-div',
-            'schedule-conditions-table'
+        const scrollValue = getScrollPaginationTable(
+            "conditions-div",
+            "schedule-conditions-table"
         ).scroll
-        if (scroll) {
-            setScroll(scroll)
+        if (scrollValue) {
+            setScroll(scrollValue)
         }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [dataSource])
 
     const onTableChange = (
@@ -227,21 +201,21 @@ export const TableScheduleConditionsContainer: React.FC<
             | SorterResult<IScheduleTableConditionsContent>[],
         extra: TableCurrentDataSource<IScheduleTableConditionsContent>
     ) => {
-        if (extra.action === 'filter') {
+        if (extra.action === "filter") {
             setTableConditionsFiltersValue({
-                //@ts-ignore
+                // @ts-ignore
                 format: filters.arrFormats,
-                //@ts-ignore
+                // @ts-ignore
                 region: filters.arrRegions,
-                //@ts-ignore
+                // @ts-ignore
                 city: filters.arrCities,
-                //@ts-ignore
+                // @ts-ignore
                 store: filters.arrStores,
-                //@ts-ignore
+                // @ts-ignore
                 waresGroup: filters.waresGroups,
-                //@ts-ignore
+                // @ts-ignore
                 producer: filters.producers,
-                //@ts-ignore
+                // @ts-ignore
                 sending: filters.sendingValue,
             })
         }
@@ -253,7 +227,7 @@ export const TableScheduleConditionsContainer: React.FC<
 
     return (
         <TableScheduleConditions
-            id={'schedule-conditions-table'}
+            id="schedule-conditions-table"
             tableContent={dataSource}
             loading={loadingConditions || loading}
             scroll={scroll}

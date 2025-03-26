@@ -1,17 +1,19 @@
-import { Form } from 'antd'
-import { outsourcingApi } from 'api/outsourcing/api'
+/* eslint-disable */
+
+import { Form } from "antd"
+import { outsourcingApi } from "api/outsourcing/api"
 import {
     IOutsourcingSheetCompletedReport,
     IOutsourcingSheetCompletedRequest,
-} from 'api/outsourcing/types'
-import { OutsourcingSheetCompletedReportForm } from 'components/services/outsourcing/reports/sheetcompleted'
-import dayjs from 'dayjs'
-import { openNotification } from 'modules/common'
-import { printPage } from 'modules/print/utils'
-import { useCallback, useEffect, useState } from 'react'
-import { useSelector } from 'react-redux'
-import { IRootState } from 'redux/reducers/state'
-import { DateFormat } from 'types'
+} from "api/outsourcing/types"
+import { OutsourcingSheetCompletedReportForm } from "components/services/outsourcing/reports/sheetcompleted"
+import dayjs from "dayjs"
+import { openNotification } from "modules/common"
+import { printPage } from "modules/print/utils"
+import { useCallback, useEffect, useState } from "react"
+import { useSelector } from "react-redux"
+import { IRootState } from "redux/reducers/state"
+import { DateFormat } from "types"
 
 const OutsourcingSheetCompletedReportContainer: React.FC = () => {
     const user = useSelector((state: IRootState) => state.user)
@@ -76,11 +78,10 @@ const OutsourcingSheetCompletedReportContainer: React.FC = () => {
                 separate: formValues.separate ? formValues.separate : false,
             }
             try {
-                const res = await sheetCompletedReportPerformFetch(
-                    requestData
-                ).unwrap()
+                const res =
+                    await sheetCompletedReportPerformFetch(requestData).unwrap()
                 setReportResult(res.data)
-                openNotification('success', 'Готово', 'Отчёт сформирован')
+                openNotification("success", "Готово", "Отчёт сформирован")
             } catch {}
         })
     }, [
@@ -91,7 +92,7 @@ const OutsourcingSheetCompletedReportContainer: React.FC = () => {
     ])
 
     const printTemplate = useCallback(async (template: JSX.Element) => {
-        printPage('Лист учёта услуг', template)
+        printPage("Лист учёта услуг", template)
     }, [])
 
     return (

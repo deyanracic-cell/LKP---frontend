@@ -1,39 +1,50 @@
-.login-form {
+@import "/src/const/styles.css";
+.CheckLoginForm {
+    padding: 30px 20px;
     min-width: 290px;
     max-width: 400px;
     display: flex;
+    gap: 15px;
     flex-flow: column;
-    padding: 1em;
     animation-name: appear;
     animation-duration: 2s;
-
     position: fixed;
     top: 40%;
     left: 50%;
     -webkit-transform: translate(-50%, -50%);
     -ms-transform: translate(-50%, -50%);
     transform: translate(-50%, -50%);
-
-    /* shadow */
+    border-radius: 10px;
+    background: var(--white, #fff);
     -webkit-box-shadow: 17px 13px 80px 2px rgb(195, 195, 197);
     -moz-box-shadow: 17px 13px 80px 2px rgb(194, 194, 196);
     box-shadow: 17px 13px 80px 2px rgb(96, 96, 117);
 }
-.login-form-button {
-    width: 100%;
+.CheckLoginForm .ant-form-item {
+    margin: 0;
 }
-.main-label {
+.CheckLoginForm__title {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT_SECOND);
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    margin: 0;
     text-align: center;
 }
-
-#normal-login .login-form-button {
-    width: 100%;
-}
-.login-form-container{
+.CheckLoginForm__registration {
+    margin: 0;
+    padding-top: 10px;
     display: flex;
-    flex-flow: row wrap;
     justify-content: center;
-    align-content: center;
-    width: 90%;
-    height: 90%;
+    align-items: center;
+}
+.CheckLoginForm .ant-form-item-explain-error {
+    font-family: var(--BASE_FONT_SECOND);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+    padding: 3px 0;
 }

@@ -1,4 +1,76 @@
-#waresgroups-table {
+@import "/src/const/styles.css";
+/* #waresgroups-table {
     height: 100%;
     max-height: 100%;
+} */
+#waresgroups-table {
+    height: 560px !important;
+    overflow: auto;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0px 0px 30px 0px rgba(0, 0, 0, 0.04);
+
+    /* color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal; */
+}
+#waresgroups-table .ant-table-cell {
+    background-color: #fff;
+}
+.WaresGroupsComponent__headerTitle {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    margin: 0;
+}
+#waresgroups-table .ant-table-tbody .ant-table-cell {
+    padding: 12px 10px;
+}
+.WaresGroupsComponent__cellText {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    margin: 0;
+}
+.WaresGroupsComponent__cellText_danger {
+    color: var(--COLOR_TEXT_THIRD);
+}
+#waresgroups-table .WaresGroupsComponent__rowSelected .ant-table-cell {
+    background-color: var(--COLOR_SELECTED_ITEMS_FIRST);
+}
+#waresgroups-table .WaresGroupsComponent__rowSelected:hover .ant-table-cell {
+    opacity: 0.8;
+}
+#waresgroups-table .WaresGroupsComponent__rowSelected:hover {
+    background-color: var(--COLOR_HOVER_FIRST) !important;
+}
+#waresgroups-table
+    .WaresGroupsComponent__rowSelected
+    .WaresGroupsComponent__cellText {
+    color: var(--COLOR_TEXT_SECOND);
+}
+#waresgroups-table .ant-table-tbody .ant-table-row {
+    cursor: pointer;
+}
+#waresgroups-table
+    .ant-table-tbody
+    .ant-table-row:hover
+    .ant-table-cell
+    .WaresGroupsComponent__cellText {
+    color: var(--COLOR_HOVER_FIRST);
+}
+#waresgroups-table
+    .ant-table-row.WaresGroupsComponent__rowSelected:hover
+    .ant-table-cell
+    .WaresGroupsComponent__cellText {
+    color: var(--COLOR_HOVER_SECOND);
 }

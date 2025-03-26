@@ -1,30 +1,131 @@
-.invoice-data .min-width{
-    min-width: 90px;
+@import "/src/const/styles.css";
+.Invoice {
+    padding: 8px 10px 20px 10px;
+    position: relative;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0px 0px 30px 0px rgba(0, 0, 0, 0.04);
+}
+.Invoice__header {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+}
+.Invoice__containerTitle {
+    display: flex;
+    gap: 7px;
+    align-items: center;
 }
 
-
-.invoice-data {
-    height: 100%;
-    max-height: 100%;
-    box-shadow: 0px 0px 20px 0px rgba(135, 135, 135, 0.15);
-    padding-left: 5px;
+.Invoice__headerTitle {
+    margin: 0;
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
 }
-
-.invoice-data .ant-input-number{
-    width: 90%;
+.Invoice__main {
+    padding: 10px 0 20px;
 }
-
-.invoice-data .header-ttn{
-   background-color: var(--COLOR_SELECTED_ITEMS);
-   color: white;
-   padding: 9px 8px 10px 8px;
-   margin-bottom: 10px;
-   font-weight: 700;
+.Invoice__headerPrint {
+    background: none;
+    border: none;
+    cursor: pointer;
 }
-
-.invoice-data .close-button:hover {
-    color: white !important;
-    border-color: white !important;
-  }
-/* .invoice-data .ant-table-body { overflow-x: auto !important} */
-
+.Invoice__headerPrint:hover svg path {
+    fill: var(--COLOR_HOVER_FIRST);
+}
+.Invoice__headerClose {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+.Invoice__headerClose svg {
+    width: 14px;
+    height: 14px;
+}
+.Invoice__headerClose:hover svg path {
+    fill: var(--COLOR_HOVER_FIRST);
+}
+.Invoice__line {
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+.Invoice__subtitleText {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    margin: 0;
+}
+.Invoice__valueText {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    text-align: right;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    margin: 0;
+}
+.Invoice__valueText__error {
+    color: var(--COLOR_TEXT_THIRD);
+}
+.Invoice__valueText_bold {
+    font-weight: 700;
+}
+.Invoice__lineHr {
+    height: 1px;
+    width: 100%;
+    background-color: #e2e2e2;
+    margin: 7px 0;
+}
+.Invoice__footer {
+    padding: 20px 0 0;
+}
+.Invoice__table {
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0px 0px 30px 0px rgba(0, 0, 0, 0.04);
+}
+.Invoice__table .ant-table-body {
+    height: 210px;
+}
+.Invoice__table th {
+    padding: 5px !important;
+}
+.Invoice__table
+    .ant-table-tbody
+    .ant-table-row.Invoice__tableRow
+    .ant-table-cell {
+    padding: 5px;
+}
+.Invoice__tableTitle {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    margin: 0;
+}
+.Invoice__tableRow {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 11px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
+.Invoice__table .ant-table-thead .ant-table-cell {
+    background-color: #fff;
+}

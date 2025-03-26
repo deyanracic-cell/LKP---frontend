@@ -1,11 +1,12 @@
-import React from 'react'
-import { Button, DatePicker, Space, Table, Typography } from 'antd'
-import { getColumnSearchProps, noWrapTitle } from 'modules/utils'
-import { DateFormat, IApplicationsProps } from 'types'
-import locale from 'antd/es/date-picker/locale/ru_RU'
-import './style.css'
-import { IApplications } from 'api/priceChange/types'
-const { Text } = Typography
+/* eslint-disable */
+
+import React from "react"
+import { Button, DatePicker, Space, Table } from "antd"
+import { getColumnSearchProps } from "modules/utils"
+import { DateFormat, IApplicationsProps } from "types"
+import locale from "antd/es/date-picker/locale/ru_RU"
+import "./style.css"
+import { IApplications } from "api/priceChange/types"
 
 export const ApplicationsComponent: React.FC<IApplicationsProps> = (
     props: IApplicationsProps
@@ -13,11 +14,16 @@ export const ApplicationsComponent: React.FC<IApplicationsProps> = (
     function getColumns() {
         const commonColumns = [
             {
-                title: noWrapTitle('Заявки на изменение цен'),
-                dataIndex: 'name',
-                key: 'name',
-                align: 'left',
-                sortOrder: 'ascend',
+                title: (
+                    <p className="ApplicationsComponent__headerTitle">
+                        Заявки на изменение цен
+                    </p>
+                ),
+                width: 500,
+                dataIndex: "name",
+                key: "name",
+                align: "left",
+                sortOrder: "ascend",
                 sorter: (a: IApplications, b: IApplications) =>
                     (a.sortStatus ? a.sortStatus : 0) -
                     (b.sortStatus ? b.sortStatus : 0),
@@ -30,28 +36,27 @@ export const ApplicationsComponent: React.FC<IApplicationsProps> = (
                         <Button
                             type="link"
                             size="small"
-                            style={{
-                                padding: 0,
-                                whiteSpace: 'break-spaces',
-                                width: '80%',
-                                textAlign: 'left',
-                            }}
+                            className="ApplicationsComponent__btnName"
                             onClick={(event) => {
                                 event.stopPropagation()
                                 props.rowOnClick(record, rowIndex as number)
                             }}
                         >
                             {record.error ? (
-                                <Text type="danger">{name}</Text>
+                                <p className="ApplicationsComponent__cellText ApplicationsComponent__cellText_danger">
+                                    {name}
+                                </p>
                             ) : (
-                                name
+                                <p className="ApplicationsComponent__cellText">
+                                    {name}
+                                </p>
                             )}
                         </Button>
                     )
                 },
                 ...getColumnSearchProps(
-                    'name',
-                    'по заявке',
+                    "name",
+                    "по заявке",
                     props.confirmSearch,
                     undefined,
                     undefined,
@@ -59,23 +64,34 @@ export const ApplicationsComponent: React.FC<IApplicationsProps> = (
                 ),
             },
             {
-                title: noWrapTitle('Номер'),
-                dataIndex: 'number',
-                key: 'number',
-                align: 'left',
+                title: (
+                    <p className="ApplicationsComponent__headerTitle">Номер</p>
+                ),
+                dataIndex: "number",
+                key: "number",
+                align: "left",
                 ...getColumnSearchProps(
-                    'number',
-                    'по номеру',
+                    "number",
+                    "по номеру",
                     props.confirmSearch,
                     undefined,
                     undefined,
                     props.filterParams.number ? true : false
                 ),
+                render: (number: string) => {
+                    return (
+                        <p className="ApplicationsComponent__cellText">
+                            {number}
+                        </p>
+                    )
+                },
             },
             {
                 title: (
                     <Space>
-                        {noWrapTitle('Дата применения цены')}
+                        <p className="ApplicationsComponent__headerTitle">
+                            Дата применения цены
+                        </p>
                         <DatePicker
                             // className="range-picker"
                             format={DateFormat.toStringDDDot}
@@ -86,12 +102,18 @@ export const ApplicationsComponent: React.FC<IApplicationsProps> = (
                         />
                     </Space>
                 ),
-                dataIndex: 'date',
-                key: 'date',
-                align: 'left',
+                dataIndex: "date",
+                key: "date",
+                align: "left",
+                render: (date: string) => {
+                    return (
+                        <p className="ApplicationsComponent__cellText">
+                            {date}
+                        </p>
+                    )
+                },
             },
         ]
-
         return commonColumns
     }
 
@@ -100,14 +122,14 @@ export const ApplicationsComponent: React.FC<IApplicationsProps> = (
     return (
         <Table
             id="applications-table"
+            className="ApplicationsComponent"
             loading={props.loading}
-            //@ts-ignore
+            // @ts-ignore
             columns={columns}
             dataSource={props.data}
-            bordered
-            size={'small'}
+            size="small"
             pagination={false}
-            sticky={true}
+            sticky
             expandable={{
                 expandedRowKeys: props.expandedRowKeys,
                 expandRowByClick: true,
@@ -116,11 +138,11 @@ export const ApplicationsComponent: React.FC<IApplicationsProps> = (
                 },
             }}
             rowClassName={(record, index) =>
-                (record.focus ? 'scroll-to-row' : '') +
+                (record.focus ? "scroll-to-row" : "") +
                 (props.editApplicationId &&
                 record.applicationId === props.editApplicationId
-                    ? ' ant-table-row-selected'
-                    : '')
+                    ? " ant-table-row-selected ApplicationsComponent__row ApplicationsComponent__row_selected"
+                    : "ApplicationsComponent__row")
             }
             onRow={(record, rowIndex) => {
                 return {

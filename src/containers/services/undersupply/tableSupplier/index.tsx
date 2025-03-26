@@ -1,21 +1,23 @@
-import { useState, useEffect, useCallback } from 'react'
-import { IValue, IUndersupplyTableFilters } from 'types'
-import { TableSupplierForm } from 'components/services/undersupply/tableSupplier'
-import { UserActionContainer } from '../userAction'
-import { Spin } from 'antd'
-import { commonActions, undersupplyActions } from 'redux/actions'
-import { IRootState } from 'redux/reducers/state'
-import './styles.css'
-import { useSelector } from 'react-redux'
-import { PageHeaderTableSupplierContainer } from '../pageHeaderTableSupplier'
-import { ParametersTableSupplierContainer } from '../parametersTableSupplier'
-import { undersupplyApi } from 'api/undersupply/api'
+/* eslint-disable */
+
+import "./styles.css"
+import { useState, useEffect, useCallback } from "react"
+import { IValue, IUndersupplyTableFilters } from "types"
+import { TableSupplierForm } from "components/services/undersupply/tableSupplier"
+import { UserActionContainer } from "../userAction"
+import { Spin } from "antd"
+import { commonActions, undersupplyActions } from "redux/actions"
+import { IRootState } from "redux/reducers/state"
+import { useSelector } from "react-redux"
+import { PageHeaderTableSupplierContainer } from "../pageHeaderTableSupplier"
+import { ParametersTableSupplierContainer } from "../parametersTableSupplier"
+import { undersupplyApi } from "api/undersupply/api"
 import {
     BatchParametersRequest,
     ChangeOrderStatusRequest,
     IUndersupplyTableItem,
-} from 'api/undersupply/types'
-import { useAppDispatch } from 'redux/store'
+} from "api/undersupply/types"
+import { useAppDispatch } from "redux/store"
 
 export const TableSupplierContainer: React.FC = () => {
     const dispatch = useAppDispatch()
@@ -38,7 +40,7 @@ export const TableSupplierContainer: React.FC = () => {
 
     const [actionVisible, setActionVisible] = useState(false)
     const [parametersVisible, setParametersVisible] = useState(false)
-    const [actionType, setActionType] = useState('')
+    const [actionType, setActionType] = useState("")
     const [rowProps, setRowProps] = useState({} as IUndersupplyTableItem)
 
     const [actionComposition, setActionComposition] = useState([] as string[])
@@ -63,10 +65,9 @@ export const TableSupplierContainer: React.FC = () => {
     ] = undersupplyApi.endpoints.getUndersupplyTable.useLazyQuery()
     const refreshPageSizeScroll = useCallback(() => {
         const divCom = document.getElementsByClassName(
-            'div-table-undersupply'
+            "div-table__container"
         )[0]
-
-        const divTbl = document.getElementById('undersupply-table')
+        const divTbl = document.getElementById("undersupply-table")
 
         let yDivComm = 0
 
@@ -79,14 +80,14 @@ export const TableSupplierContainer: React.FC = () => {
         if (divCom) {
             if (divTbl) {
                 const tHeader =
-                    divTbl.getElementsByClassName('ant-table-thead')[0]
+                    divTbl.getElementsByClassName("ant-table-thead")[0]
 
                 if (tHeader) {
                     tHeaderBottom = tHeader.getBoundingClientRect().height
                 }
 
                 divPag = divCom.getElementsByClassName(
-                    'ant-table-pagination'
+                    "ant-table-pagination"
                 )[0]
 
                 if (divPag) {
@@ -108,10 +109,10 @@ export const TableSupplierContainer: React.FC = () => {
 
     const getOrderParams = useCallback((sorter: any) => {
         let order = null
-        if (sorter && sorter.hasOwnProperty('column') && sorter.order) {
+        if (sorter && sorter.hasOwnProperty("column") && sorter.order) {
             order = {
                 field: sorter.field,
-                dir: sorter.order === 'ascend' ? 'asc' : 'desc',
+                dir: sorter.order === "ascend" ? "asc" : "desc",
             }
         }
         return order
@@ -133,33 +134,33 @@ export const TableSupplierContainer: React.FC = () => {
                 limit: limit.toString(),
                 offset: offset.toString(),
                 sort: params.order
-                    ? params.order.field + '+' + params.order.dir
-                    : '',
+                    ? params.order.field + "+" + params.order.dir
+                    : "",
                 // stores:'',
                 stores:
                     params.filters && params.filters.store
-                        ? params.filters.store.join(',')
-                        : '',
+                        ? params.filters.store.join(",")
+                        : "",
                 producers:
                     params.filters && params.filters.producer
-                        ? params.filters.producer.join(',')
-                        : '',
+                        ? params.filters.producer.join(",")
+                        : "",
                 orderNumber:
                     params.filters && params.filters.orderNumber
                         ? params.filters.orderNumber
-                        : '',
+                        : "",
                 ttnNumber:
                     params.filters && params.filters.ttnNumber
                         ? params.filters.ttnNumber
-                        : '',
+                        : "",
                 code:
                     params.filters && params.filters.code
                         ? params.filters.code
-                        : '',
+                        : "",
                 name:
                     params.filters && params.filters.name
                         ? params.filters.name
-                        : '',
+                        : "",
                 // status: '',
             })
         },
@@ -207,7 +208,7 @@ export const TableSupplierContainer: React.FC = () => {
     }, [])
 
     useEffect(() => {
-        if (currentSupplier.id !== '') {
+        if (currentSupplier.id !== "") {
             refreshTableContent()
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -223,7 +224,7 @@ export const TableSupplierContainer: React.FC = () => {
             dateFrom: period.startDate.dateString,
             dateTo: period.endDate.dateString,
             limit: pageSizeScroll.pageSize.toString(),
-            offset: '0',
+            offset: "0",
         })
     }, [
         currentSupplier.id,
@@ -235,12 +236,12 @@ export const TableSupplierContainer: React.FC = () => {
     ])
 
     useEffect(() => {
-        if (status.id === 'arrivalExpected') {
+        if (status.id === "arrivalExpected") {
             setActionComposition([])
-        } else if (status.id === 'investigation') {
-            setActionComposition(['accept', 'reject'])
+        } else if (status.id === "investigation") {
+            setActionComposition(["accept", "reject"])
         } else {
-            setActionComposition(['accept', 'reject', 'investigation'])
+            setActionComposition(["accept", "reject", "investigation"])
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [status.id, tableContent]) // status.id
@@ -269,14 +270,14 @@ export const TableSupplierContainer: React.FC = () => {
 
     const getOrderStatus = () => {
         switch (actionType) {
-            case 'accept':
-                return 'confirmedBySupplier'
-            case 'reject':
-                return 'notConfirmed'
-            case 'investigation':
-                return 'investigation'
+            case "accept":
+                return "confirmedBySupplier"
+            case "reject":
+                return "notConfirmed"
+            case "investigation":
+                return "investigation"
             default:
-                return ''
+                return ""
         }
     }
 
@@ -287,16 +288,16 @@ export const TableSupplierContainer: React.FC = () => {
     ) => {
         const orderStatus = getOrderStatus()
         switch (bParameter) {
-            case 'default':
+            case "default":
                 changeOrderStatusDefault(reason, comment, orderStatus)
                 break
-            case 'stores':
+            case "stores":
                 changeOrderStatusStores(reason, comment, orderStatus)
                 break
-            case 'document':
+            case "document":
                 changeOrderStatusDocument(reason, comment, orderStatus)
                 break
-            case 'allDocuments':
+            case "allDocuments":
                 changeOrderStatusAllDocuments(reason, comment, orderStatus)
                 break
         }
@@ -304,19 +305,19 @@ export const TableSupplierContainer: React.FC = () => {
 
     const orderStatusRequestStructure = () => {
         return {
-            feature: '',
+            feature: "",
             supplierCode: currentSupplier.id,
-            orderNumber: '',
-            orderDate: '',
-            storeCode: '',
-            productCode: '',
-            receiptDate: '',
+            orderNumber: "",
+            orderDate: "",
+            storeCode: "",
+            productCode: "",
+            receiptDate: "",
             currentOrderStatus: status.id,
-            periodStart: '01.01.0001',
-            periodEnd: '01.01.0001',
-            orderStatus: '',
-            reasonCode: '',
-            comment: '',
+            periodStart: "01.01.0001",
+            periodEnd: "01.01.0001",
+            orderStatus: "",
+            reasonCode: "",
+            comment: "",
         }
     }
 
@@ -367,7 +368,7 @@ export const TableSupplierContainer: React.FC = () => {
         dispatch(undersupplyActions.loading(true))
         const requestData: ChangeOrderStatusRequest =
             orderStatusRequestStructure()
-        requestData.feature = 'stores'
+        requestData.feature = "stores"
         requestData.productCode = rowProps.code
         requestData.receiptDate = rowProps.receiptDatePlan
         requestData.orderStatus = orderStatus
@@ -391,7 +392,7 @@ export const TableSupplierContainer: React.FC = () => {
 
         const requestData: ChangeOrderStatusRequest =
             orderStatusRequestStructure()
-        requestData.feature = 'document'
+        requestData.feature = "document"
         requestData.orderNumber = rowProps.orderNumber
         requestData.orderDate = rowProps.orderDate
         requestData.receiptDate = rowProps.receiptDatePlan
@@ -410,7 +411,7 @@ export const TableSupplierContainer: React.FC = () => {
         dispatch(undersupplyActions.loading(true))
         const requestData: ChangeOrderStatusRequest =
             orderStatusRequestStructure()
-        requestData.feature = 'allDocuments'
+        requestData.feature = "allDocuments"
         requestData.productCode = rowProps.code
         requestData.receiptDate = rowProps.receiptDatePlan
         requestData.periodStart = period.startDate.dateString
@@ -440,10 +441,7 @@ export const TableSupplierContainer: React.FC = () => {
     return (
         <>
             <Spin size="large" spinning={loading} delay={300}>
-                <div
-                    className="div-table"
-                    style={{ height: 'var(--LAYOUT_HEIGHT)' }}
-                >
+                <div className="div-table">
                     <PageHeaderTableSupplierContainer
                         setParametersVisible={setParametersVisible}
                         refreshTableContent={refreshTableContent}
@@ -459,13 +457,7 @@ export const TableSupplierContainer: React.FC = () => {
                         status={status}
                         period={period}
                     />
-                    <div
-                        className="div-table-undersupply"
-                        style={{
-                            maxHeight: 'var(--CONTENT_WITHOUT_HEAD_HEIGHT)',
-                            height: 'var(--CONTENT_WITHOUT_HEAD_HEIGHT)',
-                        }}
-                    >
+                    <div className="div-table__container">
                         <TableSupplierForm
                             loading={tableLoading}
                             tableContent={

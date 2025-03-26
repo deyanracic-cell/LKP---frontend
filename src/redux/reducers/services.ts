@@ -1,5 +1,7 @@
-import { IServices } from 'types'
-import { ServicesActionsType, SERVICES_ACTIONS } from 'redux/actions'
+/* eslint-disable */
+
+import { IServices } from "types"
+import { ServicesActionsType, SERVICES_ACTIONS } from "redux/actions"
 
 const initialState: IServices = {
     penaltyRegistryVisible: false,

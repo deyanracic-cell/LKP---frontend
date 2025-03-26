@@ -1,150 +1,176 @@
-import { Button, Dropdown, Space, Tooltip } from "antd";
-import { PageHeader } from "@ant-design/pro-layout";
-import "./style.css";
-import { ReactComponent as FilterIcon } from "icons/filter.svg";
-import { ReactComponent as RefreshIcon } from "icons/refresh.svg";
-import { IPageHeaderScheduleDeliveryForm } from "types";
-import { ReactComponent as ExcelIcon } from "icons/excel.svg";
-import { ReactComponent as ManualIcon } from "icons/manual.svg";
-import {
-  SettingOutlined,
-  MinusOutlined,
-  PlusOutlined,
-  PlusCircleOutlined,
-} from "@ant-design/icons";
-import type { MenuProps } from "antd";
+/* eslint-disable */
+
+import { Dropdown } from "antd"
+import { PageHeader } from "@ant-design/pro-layout"
+import React, { useMemo } from "react"
+import type { MenuProps } from "antd"
+import { IPageHeaderScheduleDeliveryForm } from "types"
+import { ReactComponent as FilterIcon } from "icons/btn-filter.svg"
+import { ReactComponent as ExcelIcon } from "icons/btn-excel.svg"
+import { ReactComponent as RefreshIcon } from "icons/btn-refresh.svg"
+import { ReactComponent as ManualIcon } from "icons/btn-instruction.svg"
+import { ReactComponent as SettingIcon } from "icons/btn-setting.svg"
+import { ReactComponent as PlusIcon } from "icons/plus.svg"
+import { ReactComponent as MinusIcon } from "icons/minus.svg"
+import { TitlePage } from "components/ui/titlePage/titlePage"
+import { ButtonIcon } from "components/ui/buttonIcon/buttonIcon"
+import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
+import { BaseButton } from "components/ui/BaseButton/BaseButton"
+import { TAB_KEYS } from "const/constants"
+import "./style.css"
 
 export const PageHeaderScheduleDeliveryForm: React.FC<
-  IPageHeaderScheduleDeliveryForm
-> = (props) => {
-  const onClick: MenuProps["onClick"] = ({ key }: { key: string }) => {
-    props.handleClickAddConditions(key);
-  };
+    IPageHeaderScheduleDeliveryForm
+> = ({
+    handleClickAddConditions,
+    activeTab,
+    setActiveTab,
+    setParametersVisible,
+    refreshTbls,
+    handleClickExcel,
+    setSettingsVisible,
+    instruction,
+}) => {
+    const onClick: MenuProps["onClick"] = ({ key }: { key: string }) => {
+        handleClickAddConditions(key)
+    }
 
-  const items: MenuProps["items"] = [
-    {
-      label: "Заявка на новый график поставки",
-      key: "add",
-      icon: <PlusOutlined rev={undefined} />,
-    },
-    {
-      label: "Заявка на отключение графиков поставки",
-      key: "del",
-      icon: <MinusOutlined rev={undefined} />,
-    },
-  ];
-  return (
-    <PageHeader
-      className="schedule-page-header"
-      backIcon={false}
-      title="ПОСТАВКА"
-      subTitle={
-        <Space size={"small"} key="schedule-header-subtitle">
-          {["conditions", "applications"].includes(props.activeTab) ? (
-            <Dropdown
-              key="dropdown"
-              menu={{ items, onClick }}
-              trigger={["click"]}
-            >
-              <Button
-                icon={
-                  <PlusCircleOutlined
-                    style={{
-                      color: "var(--COLOR_GREEN_BUTTON)",
-                      fontSize: 15,
-                      verticalAlign: "middle",
-                    }}
-                    rev={undefined}
-                  />
-                }
-              >
-                СОЗДАТЬ
-              </Button>
-            </Dropdown>
-          ) : (
-            null
-          )}
-          <Tooltip title="Фильтры" key="filter">
-            <Button
-              className={
-                props.stateCommon.checkStores.length !==
-                props.stateCommon.availableStores.length
-                  ? "button-active"
-                  : ""
-              }
-              icon={<FilterIcon />}
-              ghost={true}
-              shape="circle"
-              onClick={() => {
-                props.setParametersVisible(true);
-              }}
-            />
-          </Tooltip>
-          <Tooltip title="Обновить" key="refresh">
-            <Button
-              className="button-refresh"
-              icon={<RefreshIcon />}
-              ghost={true}
-              shape="circle"
-              onClick={() => {
-                props.refreshTbls();
-              }}
-            />
-          </Tooltip>
-          {["conditions", "schedule"].includes(props.activeTab) ? (
-            <Tooltip title="Выгрузить" key="excel">
-              <Button
-                className="button-excel"
-                icon={<ExcelIcon />}
-                ghost={true}
-                onClick={(e) => {
-                  props.handleClickExcel(e);
-                }}
-                shape="circle"
-              ></Button>
-            </Tooltip>
-          ) : (
-            null
-          )}
-          {props.activeTab === "conditions" ? (
-            <Tooltip title="Настройки" key="settings">
-              <Button
-                icon={
-                  <SettingOutlined
-                    style={{
-                      color: "var(--COLOR_PRIMARY_BUTTON)",
-                      fontSize: 21,
-                    }}
-                    rev={undefined}
-                  />
-                }
-                ghost={true}
-                shape="circle"
-                onClick={() => {
-                  props.setSettingsVisible(true);
-                }}
-              />
-            </Tooltip>
-          ) : (
-            null
-          )}
-          {props.instruction ? (
-            <Tooltip title="Инструкция" key="manual">
-              <a
-                key="instruction"
-                download
-                target="_blank"
-                rel="noreferrer"
-                href={props.instruction}
-              >
-                <Button icon={<ManualIcon />} ghost={true} shape="circle" />
-              </a>
-            </Tooltip>
-          ) : (
-            null
-          )}
-        </Space>
-      }
-    />
-  );
-};
+    const items: MenuProps["items"] = [
+        {
+            label: "Заявка на новый график поставки",
+            key: "add",
+            icon: (
+                <PlusIcon className="PageHeaderScheduleDeliveryForm__plusIcon" />
+            ),
+        },
+        {
+            label: "Заявка на отключение графиков поставки",
+            key: "del",
+            icon: <MinusIcon />,
+        },
+    ]
+
+    const tabs = useMemo(
+        () => (
+            <div className="PageHeaderScheduleDeliveryForm__tabs">
+                <BaseButton
+                    className={`border-r20 ${
+                        activeTab === TAB_KEYS.SCHEDULE ? "" : "not-active"
+                    }`}
+                    width={64}
+                    text="График"
+                    type="button"
+                    key={TAB_KEYS.SCHEDULE}
+                    onClick={() => setActiveTab(TAB_KEYS.SCHEDULE)}
+                />
+                <BaseButton
+                    className={`border-r20 ${
+                        activeTab === TAB_KEYS.CONDITIONS ? "" : "not-active"
+                    }`}
+                    width={72}
+                    text="Условия"
+                    type="button"
+                    key={TAB_KEYS.CONDITIONS}
+                    onClick={() => setActiveTab(TAB_KEYS.CONDITIONS)}
+                />
+                <BaseButton
+                    className={`border-r20 ${
+                        activeTab === TAB_KEYS.APPLICATIONS ? "" : "not-active"
+                    }`}
+                    width={64}
+                    text="Заявки"
+                    type="button"
+                    key={TAB_KEYS.APPLICATIONS}
+                    onClick={() => setActiveTab(TAB_KEYS.APPLICATIONS)}
+                />
+            </div>
+        ),
+        [activeTab, setActiveTab]
+    )
+    return (
+        <PageHeader
+            className="schedule-page-header PageHeaderScheduleDeliveryForm"
+            backIcon={false}
+            title={
+                <div className="PageHeaderScheduleDeliveryForm__titleContainer">
+                    <TitlePage title="График поставки" />
+                    {tabs}
+                </div>
+            }
+            extra={
+                <div
+                    className="PageHeaderScheduleDeliveryForm__headerContainer"
+                    key="schedule-header-subtitle"
+                >
+                    {[TAB_KEYS.CONDITIONS, TAB_KEYS.APPLICATIONS].includes(
+                        activeTab
+                    ) ? (
+                        <Dropdown
+                            key="dropdown"
+                            menu={{ items, onClick }}
+                            trigger={["click"]}
+                        >
+                            <ButtonDashed text="Создать" icon={<PlusIcon />} />
+                        </Dropdown>
+                    ) : null}
+                    <div className="PageHeaderScheduleDeliveryForm__btns">
+                        <ButtonIcon
+                            key="filter"
+                            title="Фильтры"
+                            icon={<FilterIcon />}
+                            onClick={() => {
+                                setParametersVisible(true)
+                            }}
+                        />
+                        <ButtonIcon
+                            key="refresh"
+                            title="Обновить"
+                            className="button-refresh"
+                            icon={<RefreshIcon />}
+                            onClick={() => {
+                                refreshTbls()
+                            }}
+                        />
+                        {[TAB_KEYS.SCHEDULE, TAB_KEYS.CONDITIONS].includes(
+                            activeTab
+                        ) ? (
+                            <ButtonIcon
+                                key="excel"
+                                title="Выгрузить"
+                                icon={<ExcelIcon />}
+                                onClick={() => {
+                                    handleClickExcel()
+                                }}
+                            />
+                        ) : null}
+                        {activeTab === TAB_KEYS.CONDITIONS ? (
+                            <ButtonIcon
+                                key="settings"
+                                title="Настройки"
+                                icon={<SettingIcon />}
+                                onClick={() => {
+                                    setSettingsVisible(true)
+                                }}
+                            />
+                        ) : null}
+                        {instruction ? (
+                            <a
+                                key="instruction"
+                                download
+                                target="_blank"
+                                rel="noreferrer"
+                                href={instruction}
+                            >
+                                <ButtonIcon
+                                    key="manual"
+                                    title="Инструкция"
+                                    icon={<ManualIcon />}
+                                />
+                            </a>
+                        ) : null}
+                    </div>
+                </div>
+            }
+        />
+    )
+}

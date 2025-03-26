@@ -1,10 +1,12 @@
-import { call, put, takeLatest, select } from 'redux-saga/effects'
+/* eslint-disable */
+
+import { call, put, takeLatest, select } from "redux-saga/effects"
 import {
     authActions,
     AuthActionsType,
     userActions,
     AUTH_ACTIONS,
-} from 'redux/actions'
+} from "redux/actions"
 import {
     IAuth,
     ILogin,
@@ -13,9 +15,9 @@ import {
     ISendSms,
     IConfirmSms,
     IUnAuthUser,
-} from 'types'
-import * as _ from 'lodash'
-import api from 'modules/api'
+} from "types"
+import * as _ from "lodash"
+import api from "modules/api"
 import {
     AUTH_LOGIN,
     AUTH_LOGOUT,
@@ -24,23 +26,24 @@ import {
     AUTH_SEND_SMS,
     AUTH_CONFIRM_SMS,
     AUTH_SEND_LEGITIMACY,
-} from 'modules/endpoints'
-import { lsDeleteToken, lsSaveToken } from 'modules/local_storage/token'
-import { authMe } from 'modules/auth'
-import { openNotification } from 'modules/common'
-import { IRootState } from 'redux/reducers/state'
+} from "modules/endpoints"
+import { lsDeleteToken, lsSaveToken } from "modules/local_storage/token"
+import { authMe } from "modules/auth"
+import { openNotification } from "modules/common"
+import { IRootState } from "redux/reducers/state"
+import { selectUserState } from "selectors"
 
-const authInfo = ['accessToken', 'refreshToken', 'expiresIn']
-const sendSmsUser = ['login', 'phone']
+const authInfo = ["accessToken", "refreshToken", "expiresIn"]
+const sendSmsUser = ["login", "phone"]
 const unAuthUser = [
-    'login',
-    'phone',
-    'notUsePhone',
-    'smsWasSend',
-    'showPassword',
-    'showPhone',
+    "login",
+    "phone",
+    "notUsePhone",
+    "smsWasSend",
+    "showPassword",
+    "showPhone",
 ]
-const getUnauth = (state: IRootState) : IUnAuthUser => state.user.unauth
+const getUnauth = (state: IRootState): IUnAuthUser => state.user.unauth
 
 const user = (payload: ILogin) => {
     return {
@@ -107,7 +110,7 @@ function* setAuthWorker(action: AuthActionsType) {
             yield put(userActions.clearUser())
         }
     } catch (error) {
-        openNotification('error', 'Ошибка при авторизации ', '' + error)
+        openNotification("error", "Ошибка при авторизации ", "" + error)
     }
 }
 
@@ -118,23 +121,35 @@ function* signInWorker(action: AuthActionsType) {
             action.payload
         )
         if (resultCode === 1) {
-            openNotification('error', 'Ошибка при авторизации ', messages[0])
+            openNotification("error", "Ошибка при авторизации ", messages[0])
             return
         }
         const store: IUnAuthUser = yield select(getUnauth)
-        
+
         if (store.notUsePhone) {
             yield lsSaveToken({ data: data })
             yield put(authActions.setAuthInfo(_.pick(data, authInfo) as IAuth))
             yield call(authMe as any)
-            action.payload.navigate("/", { replace: true });
-            // yield put(push('/'))
+
+            // проверяем состояние пользователя для перенаправления
+            const userState: IUser = yield select(selectUserState)
+            if (
+                (userState.questionnaireRequired &&
+                    userState.questionnaireCanEdit) ||
+                (userState.questionnaireRequired &&
+                    userState.questionnaireCanEdit === null)
+            ) {
+                action.payload.navigate("/questionnaire", { replace: true })
+            } else {
+                action.payload.navigate("/", { replace: true })
+            }
+            // action.payload.navigate("/", { replace: true });
         } else {
             // открываем страницу с вводом телефона
             yield put(userActions.showPhone(true))
         }
     } catch (error) {
-        openNotification('error', 'Ошибка при авторизации ', '' + error)
+        openNotification("error", "Ошибка при авторизации ", "" + error)
     }
 }
 
@@ -145,7 +160,7 @@ function* checkLoginWorker(action: AuthActionsType) {
             action.payload
         )
         if (resultCode === 1) {
-            openNotification('error', 'Ошибка при авторизации', messages[0])
+            openNotification("error", "Ошибка при авторизации", messages[0])
             return
         }
 
@@ -155,23 +170,29 @@ function* checkLoginWorker(action: AuthActionsType) {
         if (data.phone && !data.notUsePhone) {
             // если телефон подтвержден, авторизуем через код
             yield put(
-                authActions.sendSms(_.pick(data, sendSmsUser, action.payload.navigate) as ISendSms)
+                authActions.sendSms(
+                    _.pick(
+                        data,
+                        sendSmsUser,
+                        action.payload.navigate
+                    ) as ISendSms
+                )
             )
         } else {
             yield put(userActions.showPassword(true))
         }
     } catch (error) {
-        openNotification('error', 'Ошибка при авторизации ', '' + error)
+        openNotification("error", "Ошибка при авторизации ", "" + error)
     }
 }
 
 function* sendSmsWorker(action: AuthActionsType) {
     yield put(userActions.smsWasSend(false))
     try {
-        if (!('login' in action.payload) || action.payload['login'] === '') {
+        if (!("login" in action.payload) || action.payload["login"] === "") {
             yield put(userActions.clearUser())
             // yield put(push('/login'))
-            action.payload.navigate("/", { replace: true });
+            action.payload.navigate("/", { replace: true })
             return
         }
         const { resultCode, messages } = yield call(
@@ -179,7 +200,7 @@ function* sendSmsWorker(action: AuthActionsType) {
             action.payload
         )
         if (resultCode === 1) {
-            openNotification('error', 'Ошибка при отправке sms ', messages[0])
+            openNotification("error", "Ошибка при отправке sms ", messages[0])
             yield put(userActions.showPhone(false))
             return
         }
@@ -187,7 +208,7 @@ function* sendSmsWorker(action: AuthActionsType) {
         yield put(userActions.setUnAuthUserPhone(action.payload.phone))
         yield put(userActions.smsWasSend(true))
     } catch (error) {
-        openNotification('error', 'Ошибка при отправке sms ', '' + error)
+        openNotification("error", "Ошибка при отправке sms ", "" + error)
         yield put(userActions.showPhone(false))
     }
 }
@@ -200,8 +221,8 @@ function* confirmSmsWorker(action: AuthActionsType) {
         )
         if (resultCode === 1) {
             openNotification(
-                'error',
-                'Ошибка при подтверждении кода ',
+                "error",
+                "Ошибка при подтверждении кода ",
                 messages[0]
             )
             return
@@ -212,9 +233,24 @@ function* confirmSmsWorker(action: AuthActionsType) {
         yield put(authActions.setAuthInfo(_.pick(data, authInfo) as IAuth))
         yield call(authMe as any)
         // yield put(push('/'))
-        action.payload.navigate("/", { replace: true });
+
+        // проверяем состояние пользователя для перенаправления
+        const userState: IUser = yield select(selectUserState)
+        if (
+            (userState.questionnaireRequired &&
+                userState.questionnaireCanEdit) ||
+            (userState.questionnaireRequired &&
+                userState.questionnaireCanEdit === null)
+        ) {
+            action.payload.navigate("/questionnaire", {
+                replace: true,
+            })
+        } else {
+            action.payload.navigate("/", { replace: true })
+        }
+        // action.payload.navigate("/", { replace: true });
     } catch (error) {
-        openNotification('error', 'Ошибка при подтверждении кода ', '' + error)
+        openNotification("error", "Ошибка при подтверждении кода ", "" + error)
     }
 }
 
@@ -232,10 +268,10 @@ function* logoutInWorker(action: AuthActionsType) {
                 })
             )
             // yield put(push('/'))
-            action.payload.navigate("/", { replace: true });
+            action.payload.navigate("/", { replace: true })
         }
     } catch (error) {
-        openNotification('error', 'Ошибка при разлогинивании', '' + error)
+        openNotification("error", "Ошибка при разлогинивании", "" + error)
     }
 }
 
@@ -263,7 +299,7 @@ function* sendLegitimacyWorker(action: AuthActionsType) {
     } catch (error) {
     } finally {
         // yield put(push('/'))
-        action.payload.navigate("/", { replace: true });
+        action.payload.navigate("/", { replace: true })
     }
 }
 

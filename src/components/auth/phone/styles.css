@@ -1,40 +1,54 @@
-.login-form {
+.PhoneForm {
+    padding: 30px 20px;
     min-width: 290px;
-    max-width: 290px;
+    max-width: 400px;
     display: flex;
+    gap: 20px;
     flex-flow: column;
-    padding: 1em;
     animation-name: appear;
     animation-duration: 2s;
-
     position: fixed;
     top: 40%;
     left: 50%;
     -webkit-transform: translate(-50%, -50%);
     -ms-transform: translate(-50%, -50%);
     transform: translate(-50%, -50%);
-
-    /* shadow */
+    border-radius: 10px;
+    background: var(--white, #fff);
     -webkit-box-shadow: 17px 13px 80px 2px rgb(195, 195, 197);
     -moz-box-shadow: 17px 13px 80px 2px rgb(194, 194, 196);
     box-shadow: 17px 13px 80px 2px rgb(96, 96, 117);
+}
+.PhoneForm .ant-form-item {
+    margin: 0;
+}
+.PhoneForm__title {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT_SECOND);
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    margin: 0;
     text-align: center;
 }
-.login-form-button {
-    width: 100%;
-}
-.main-label {
+.PhoneForm__subtitle {
+    margin: 0;
     text-align: center;
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 120%;
 }
-
-#normal-login .login-form-button {
-    width: 100%;
-}
-.login-form-container{
+.PhoneForm__code {
     display: flex;
-    flex-flow: row wrap;
     justify-content: center;
-    align-content: center;
-    width: 90%;
-    height: 90%;
+    flex-direction: column;
+    align-items: center;
+}
+.PhoneForm__container-submit .ant-form-item-control-input-content {
+    display: flex;
+    justify-content: center;
 }

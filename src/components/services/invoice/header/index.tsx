@@ -1,69 +1,67 @@
-import { Button, Space, Tooltip } from "antd";
-import { PageHeader } from "@ant-design/pro-layout";
-import "./style.css";
-import { ReactComponent as FilterIcon } from "icons/filter.svg";
-import { ReactComponent as RefreshIcon } from "icons/refresh.svg";
-import { ReactComponent as ManualIcon } from "icons/manual.svg";
-import { ReactComponent as ExcelIcon } from "icons/excel.svg";
-import { IHeaderComponent } from "types";
+import { PageHeader } from "@ant-design/pro-layout"
+import "./style.css"
+import { ReactComponent as FilterIcon } from "icons/btn-filter.svg"
+import { ReactComponent as ExcelIcon } from "icons/btn-excel.svg"
+import { ReactComponent as RefreshIcon } from "icons/btn-refresh.svg"
+import { ReactComponent as ManualIcon } from "icons/btn-instruction.svg"
+import { IHeaderComponent } from "types"
+import { TitlePage } from "components/ui/titlePage/titlePage"
+import { ButtonIcon } from "components/ui/buttonIcon/buttonIcon"
 
-export const HeaderComponent: React.FC<IHeaderComponent> = (
-  props: IHeaderComponent
+export const InvoiceHeaderComponent: React.FC<IHeaderComponent> = (
+    props: IHeaderComponent
 ) => {
-  return (
-    <PageHeader
-      className="invoice-page-header"
-      backIcon={false}
-      title="ДИСПЕТЧЕР ДОКУМЕНТОВ"
-      subTitle={
-        <Space size={"small"} key="invoice-header-subtitle">
-          <Tooltip title="Фильтры" key="filter">
-            <Button
-              icon={<FilterIcon />}
-              ghost={true}
-              shape="circle"
-              onClick={() => {
-                props.setParametersVisible(true);
-              }}
-            />
-          </Tooltip>
-          <Tooltip title="Обновить" key="refresh">
-            <Button
-              className="button-refresh"
-              icon={<RefreshIcon />}
-              ghost={true}
-              shape="circle"
-              onClick={() => {
-                props.refreshTbls();
-              }}
-            />
-          </Tooltip>
-          <Tooltip title="Выгрузить" key="excel">
-            <Button
-              className="button-excel"
-              icon={<ExcelIcon />}
-              ghost={true}
-              onClick={(e) => {
-                props.handleClickExcel();
-              }}
-              shape="circle"
-            ></Button>
-          </Tooltip>
-          {props.instruction ? (
-            <Tooltip title="Инструкция" key="manual">
-              <a
-                key="instruction"
-                download
-                target="_blank"
-                rel="noreferrer"
-                href={props.instruction}
-              >
-                <Button icon={<ManualIcon />} ghost={true} shape="circle" />
-              </a>
-            </Tooltip>
-          ) : null}
-        </Space>
-      }
-    />
-  );
-};
+    return (
+        <PageHeader
+            className="invoice-page-header InvoiceHeaderComponent"
+            backIcon={false}
+            title={<TitlePage title="Диспетчер документов" />}
+            subTitle={
+                <div
+                    key="invoice-header-subtitle"
+                    className="InvoiceHeaderComponent__container"
+                >
+                    <ButtonIcon
+                        title="Фильтры"
+                        className="button-filter"
+                        icon={<FilterIcon />}
+                        onClick={() => {
+                            props.setParametersVisible(true)
+                        }}
+                    />
+                    <ButtonIcon
+                        title="Обновить"
+                        className="refresh button-refresh"
+                        icon={<RefreshIcon />}
+                        onClick={() => {
+                            props.refreshTbls()
+                        }}
+                    />
+                    <ButtonIcon
+                        title="Выгрузить"
+                        className="excel"
+                        icon={<ExcelIcon />}
+                        onClick={() => {
+                            props.handleClickExcel()
+                        }}
+                    />
+                    {props.instruction ? (
+                        <a
+                            key="instruction"
+                            download
+                            target="_blank"
+                            rel="noreferrer"
+                            href={props.instruction}
+                        >
+                            <ButtonIcon
+                                key="manual"
+                                title="Инструкция"
+                                icon={<ManualIcon />}
+                            />
+                        </a>
+                    ) : null}
+                </div>
+            }
+        />
+    )
+}

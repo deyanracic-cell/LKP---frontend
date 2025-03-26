@@ -1,6 +1,8 @@
-import React from 'react'
-import { Form } from 'antd'
-import { IMain } from 'types'
+/* eslint-disable */
+
+import React from "react"
+import { Form } from "antd"
+import { IMain } from "types"
 
 interface IHomeFormProps {
     handleSubmit(values: IMain): void
@@ -13,7 +15,7 @@ export default function MainForm(props: IHomeFormProps) {
     }
 
     const onFinishFailed = (errorInfo: any) => {
-        console.log('Failed:', errorInfo)
+        console.log("Failed:", errorInfo)
     }
 
     return (

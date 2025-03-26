@@ -1,6 +1,4 @@
-@import 'const/styles.css';
-
-
-.site-layout-content {
-    /* background: var(--LAYOUT_COLOR); */
+body {
+    font-size: var(--BASE_FONT);
+    margin: 0;
 }

@@ -1,3 +1,4 @@
+/* eslint-disable */
 
 const css = `
     body {
@@ -15,7 +16,7 @@ const css = `
         size: A4;
         padding: 1cm
     }
-    @page { 
+    @page {
 		margin: 0 !important;
 		padding: 0 !important;
 		position: relative;
@@ -60,36 +61,36 @@ const css = `
     .wrapper {
         display: flex;
         flex-direction: row;
-        
+
     }
     .arround-left {
         float: left;
         margin: 0 1.5%;
         width: 50%;
-        
+
     }
     .arround-right {
         float: right;
         margin: 0 1.5%;
         width: 50%;
-        
+
     }
     .space-around {
         justify-content: space-around;
     }
 `
-const PrintPage = (title: string, body: JSX.Element) => (
-    <html>
-        <head>
-            <title>{title}</title>
-            <style>{css}</style>
-        </head>
-        <body>
-            <div data-size="A4" >
-                {body}
-            </div>
-        </body>
-    </html>
-  )
+const PrintPage = (title: string, body: JSX.Element) => {
+    return (
+        <html>
+            <head>
+                <title>{title}</title>
+                <style>{css}</style>
+            </head>
+            <body>
+                <div data-size="A4">{body}</div>
+            </body>
+        </html>
+    )
+}
 
 export default PrintPage

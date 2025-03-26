@@ -1,10 +1,12 @@
-import { getScrollPaginationTable } from 'modules/utils'
-import React, { useCallback, useEffect, useState } from 'react'
-import { useSelector } from 'react-redux'
-import { invoicesActions } from 'redux/actions/invoices'
-import { IRootState } from 'redux/reducers/state'
-import { useAppDispatch } from 'redux/store'
-import { InvoiceCommonContainer } from './common'
+/* eslint-disable */
+
+import { getScrollPaginationTable } from "modules/utils"
+import React, { useCallback, useEffect, useState } from "react"
+import { useSelector } from "react-redux"
+import { invoicesActions } from "redux/actions/invoices"
+import { IRootState } from "redux/reducers/state"
+import { useAppDispatch } from "redux/store"
+import { InvoiceCommonContainer } from "./common"
 
 export const InvoiceDataContainer: React.FC = () => {
     const stateInvoices = useSelector((state: IRootState) => state.invoices)
@@ -13,17 +15,17 @@ export const InvoiceDataContainer: React.FC = () => {
 
     const closeInvoiceData = useCallback(() => {
         dispatch(invoicesActions.showInvoiceData(false))
-        dispatch(invoicesActions.setSelectedRowKeyInvoices(''))
+        dispatch(invoicesActions.setSelectedRowKeyInvoices(""))
     }, [dispatch])
 
-    const divId = 'invoice-data'
+    const divId = "invoice-data"
     useEffect(() => {
         if (stateInvoices.showInvoiceData) {
             setTimeout(() => {
                 const yScroll = getScrollPaginationTable(
-                    '',
-                    divId + 'table',
-                    'div-after',
+                    "",
+                    divId + "table",
+                    "div-after",
                     divId
                 ).scroll
                 if (yScroll && yScroll > 100) setScroll(yScroll)

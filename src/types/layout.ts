@@ -1,19 +1,23 @@
-import { IUser, ISupplier } from 'types'
+/* eslint-disable */
+
+import { IUser, ISupplier } from "types"
 
 export interface ISupplierInfo {
-    name: string
-    menuFold: boolean
+    // name: string
+    // menuFold: boolean
+    searchText: string
+    handleSearch: (event: React.ChangeEvent<HTMLInputElement>) => void
 }
 
 export enum MenuKeys {
-    Main = 'main',
-    SupplierTasks = 'supplier-tasks',
-    SupplierUndersupply = 'supplier-undersupply',
-    ScheduleDelivery = 'schedule-delivery',
-    Invoice = 'supplier-invoice',
-    PriceChange = 'supplier-price',
-    Form = 'form',
-    Outsourcing = 'supplier-outsourcing'
+    Main = "main",
+    SupplierTasks = "supplier-tasks",
+    SupplierUndersupply = "supplier-undersupply",
+    ScheduleDelivery = "schedule-delivery",
+    Invoice = "supplier-invoice",
+    PriceChange = "supplier-price",
+    Form = "form",
+    Outsourcing = "supplier-outsourcing",
 }
 
 export interface IMenuItem {
@@ -22,6 +26,7 @@ export interface IMenuItem {
     title: string
     icon: any
     itAntIcon: boolean
+    isNewTab?: boolean
 }
 export interface IMenu {
     menuItems: IMenuItem[]

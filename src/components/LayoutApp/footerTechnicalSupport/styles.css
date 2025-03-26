@@ -1,0 +1,60 @@
+@import "const/styles.css";
+
+.FooterTechnicalSupport {
+    height: var(--LEFT_MENU_HEIGHT_FOOTER);
+    padding: 0 10px 25px var(--LEFT_MENU_PADDING_LEFT);
+    display: flex;
+    flex-direction: column;
+    row-gap: 15px;
+}
+.FooterTechnicalSupport_menuFold {
+    row-gap: 29px;
+}
+.FooterTechnicalSupport__info {
+    display: flex;
+    flex-direction: column;
+    row-gap: 5px;
+    overflow: hidden;
+}
+.FooterTechnicalSupport__iconContainer {
+    padding: 0 10px;
+}
+.FooterTechnicalSupport__icon {
+    width: 26px;
+    height: 26px;
+    opacity: 0.3;
+    transition: opacity 0.3s ease;
+}
+.FooterTechnicalSupport__title {
+    font-family: var(--BASE_FONT);
+    margin: 0;
+    color: var(--COLOR-ACTIVE_ITEMS);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+}
+.FooterTechnicalSupport__link {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+.FooterTechnicalSupport__text {
+    color: var(--COLOR_TEXT_SECOND);
+    font-family: var(--BASE_FONT);
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    margin: 0;
+    transition: all 0.3s ease;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.FooterTechnicalSupport__link:hover .FooterTechnicalSupport__text {
+    color: var(--COLOR_HOVER_THIRD);
+}
+.FooterTechnicalSupport__link:hover .FooterTechnicalSupport__icon {
+    opacity: 1;
+}

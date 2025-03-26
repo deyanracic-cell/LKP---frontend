@@ -1,20 +1,25 @@
-import { IOutsourcingPlanFactReportProps } from 'types'
-import { PlanFactTemplate } from './template'
-import { Button, Space } from 'antd'
-import { ReactComponent as PrintIcon } from 'icons/print.svg'
-import { IOutsourcingPlanFactData } from 'api/outsourcing/types'
+/* eslint-disable */
+
+import { IOutsourcingPlanFactReportProps } from "types"
+import { PlanFactTemplate } from "./template"
+import { Button, Space } from "antd"
+import { IOutsourcingPlanFactData } from "api/outsourcing/types"
+import { Flex } from "antd/lib"
+import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
 
 export const OutsourcingPlanFactReportBody: React.FC<
     IOutsourcingPlanFactReportProps
 > = (props: IOutsourcingPlanFactReportProps) => {
     const templateProps = {
-        dateFrom: props.reportResult && props.reportResult.reportHeader
-            ? new Date(props.reportResult.reportHeader.dateFrom)
-            : new Date(),
+        dateFrom:
+            props.reportResult && props.reportResult.reportHeader
+                ? new Date(props.reportResult.reportHeader.dateFrom)
+                : new Date(),
 
-        dateTo: props.reportResult && props.reportResult.reportHeader
-            ? new Date(props.reportResult.reportHeader.dateTo)
-            : new Date(),
+        dateTo:
+            props.reportResult && props.reportResult.reportHeader
+                ? new Date(props.reportResult.reportHeader.dateTo)
+                : new Date(),
 
         supplier: props.supplier,
         data: props.reportResult as IOutsourcingPlanFactData,
@@ -24,22 +29,29 @@ export const OutsourcingPlanFactReportBody: React.FC<
         <>
             {props.reportResult && props.reportResult?.rows?.length > 0 ? (
                 <>
-                    <Button
-                        className="primary"
-                        onClick={() => {
-                            props.printTemplate(
-                                <PlanFactTemplate {...templateProps} key={'pf_1'}/>
-                            )
-                        }}
+                    <Flex
+                        style={{ padding: "20px 10px 10px 10px" }}
+                        justify="center"
                     >
-                        <Space align="baseline">
-                            <PrintIcon /> Печатать
-                        </Space>
-                    </Button>
-                    <PlanFactTemplate {...templateProps} key={'pf_2'}/>
+                        <ButtonDashed
+                            onClick={() => {
+                                props.printTemplate(
+                                    <PlanFactTemplate
+                                        {...templateProps}
+                                        key={"pf_1"}
+                                    />
+                                )
+                            }}
+                            width={200}
+                            text="Печатать"
+                        />
+                    </Flex>
+                    <PlanFactTemplate {...templateProps} key={"pf_2"} />
                 </>
             ) : (
-                <div>Нет данных</div>
+                <p className="OutsourcingPlanFactReportBody__notInfo">
+                    Нет данных
+                </p>
             )}
         </>
     )

@@ -1,0 +1,196 @@
+@import "/src/const/styles.css";
+
+.ServiceComponent {
+    width: 230px;
+    height: 180px;
+    padding: 10px;
+    box-sizing: border-box;
+    position: relative;
+    background-color: #fff;
+    border-radius: 10px;
+}
+.ServiceComponent p {
+    margin: 0;
+}
+.ServiceComponent__title {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT_SECOND);
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 90%;
+    margin: 0;
+    max-width: 157px;
+    width: 100%;
+    height: 34px;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-wrap: break-word;
+}
+.ServiceComponent__link {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 2;
+}
+.ServiceComponent__icon-link {
+    width: 40px;
+    height: 40px;
+}
+.ServiceComponent__icon-link g rect {
+    transition: all 0.3s ease;
+}
+.ServiceComponent__icon-link:hover g rect {
+    transition: all 0.3s ease;
+    fill: var(--COLOR-ITEMS-SECOND);
+}
+.ServiceComponent__divider {
+    max-width: 210px;
+    width: 100%;
+    height: 1px;
+    background-color: #0a0a0a;
+}
+.ServiceComponent__header {
+    padding-bottom: 3px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    column-gap: 10px;
+    height: 37px;
+}
+.ServiceComponent__header-text-res {
+    color: var(--COLOR-ACTIVE_ITEMS);
+    font-family: var(--BASE_FONT_SECOND);
+    font-size: 26px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 140%;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-wrap: break-word;
+}
+.ServiceComponent__header-text {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+    text-align: right;
+    max-width: 85px;
+    width: 100%;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-wrap: break-word;
+}
+.ServiceComponent__main-top {
+    padding: 10px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.ServiceComponent__text-one {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+    max-width: 90px;
+    width: 100%;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-wrap: break-word;
+}
+.ServiceComponent__text-one-res {
+    color: var(--COLOR_TEXT_FIRST);
+    text-align: right;
+    font-family: var(--BASE_FONT_SECOND);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 140%;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-wrap: break-word;
+}
+.ServiceComponent__main-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 16px;
+}
+.ServiceComponent__text-two {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+    max-width: 90px;
+    width: 100%;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-wrap: break-word;
+}
+.ServiceComponent__text-two-res {
+    color: var(--COLOR_TEXT_FIRST);
+    text-align: right;
+    font-family: var(--BASE_FONT_SECOND);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 140%;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-wrap: break-word;
+}
+.ServiceComponent__footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.ServiceComponent__footer-btn {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+.ServiceComponent__footer-btn:hover {
+    color: var(--COLOR-ITEMS-SECOND);
+}

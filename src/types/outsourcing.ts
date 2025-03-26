@@ -1,9 +1,11 @@
-import { IUser } from 'types'
-import { ICommon, IPeriodString, IValue } from './common'
+/* eslint-disable */
+
+import { IUser } from "types"
+import { ICommon, IPeriodString, IValue } from "./common"
 import {
     IOutsourcingAddDayEmployeeTableRow,
     IOutsourcingAddDayInfo,
-    IOutsourcingApplications,
+    IOutsourcingApplicationAddRowEmployeesRequest,
     IOutsourcingApplicationsByDate,
     IOutsourcingApplicationsTableRow,
     IOutsourcingEmployeesTableRow,
@@ -14,13 +16,14 @@ import {
     IOutsourcingSelectionEmployeesResponse,
     IOutsourcingSheetCompletedData,
     IOutsourcingSheetCompletedReport,
-} from 'api/outsourcing/types'
-import { FormInstance } from 'antd'
+    IOutsourcingWorkRaitingData,
+} from "api/outsourcing/types"
+import { FormInstance } from "antd"
 
 export enum StatusPretension {
-    formed = 'Сформирована',
-    toBeApprove = 'НаСогласовании',
-    approve = 'Согласована',
+    formed = "Сформирована",
+    toBeApprove = "НаСогласовании",
+    approve = "Согласована",
 }
 
 export interface applicationEmpoyeeInfo {
@@ -41,9 +44,10 @@ export interface IOutsourcingState {
     viewEditEmployee: boolean
     viewAddPretension: boolean
     editPretensionId: string
-    employeePhoto: string
+    employeePhoto: null | string
     applicationEmpoyees: applicationEmpoyeeInfo[]
-    currentEmployeeUpdate: IOutsourcingEmployeesTableRow
+    currentEmployeeUpdateGuid: string
+    checkFilterApplicationEmployees: string[]
     applicationEmpoyeesByDate: {
         [key: string]: IOutsourcingApplicationsByDate[]
     }
@@ -54,6 +58,7 @@ export interface IPageHeaderOutsourcingComponentProps {
     refreshTbls: () => void
     stateCommon: ICommon
     activeTab: string
+    setActiveTab: (activeTab: string) => void
     instruction: string | null
     handleClickAddEmployee: (e: any) => void
     uploadFileEmployees: (options: any) => void
@@ -66,6 +71,7 @@ export interface IPageHeaderOutsourcingContainerProps {
     setParametersVisible: (visible: boolean) => void
     refreshTbls: () => void
     activeTab: string
+    setActiveTab: (activeTab: string) => void
 }
 export interface ITabsOutsourcingContainerProps {
     activeTab: string
@@ -76,12 +82,11 @@ export interface IOutsourcingApplicationsContainerProps {}
 export interface IOutsourcingApplicationsComponentProps {
     tableContent: IOutsourcingApplicationsTableRow[]
     columnsAdd: any
-    loading: boolean
     filterListTypeWork: string[]
     filterListDirection: string[]
     filterListShop: string[]
     clickApplicationAddRow: (record: IOutsourcingApplicationsTableRow) => void
-    getAddressShop: (shop: string) => string;
+    getAddressShop: (shop: string) => string
 }
 
 export interface IOutsourcingEmployeesComponentProps {
@@ -89,7 +94,7 @@ export interface IOutsourcingEmployeesComponentProps {
     loading: boolean
     filterListCity: string[]
     deleteEmployee: (record: IOutsourcingEmployeesTableRow) => void
-    editEmployee: (record: IOutsourcingEmployeesTableRow) => void
+    editEmployee: (employeeGuid: string) => void
 }
 
 export interface IOutsourcingEmployeeAddComponentProps {
@@ -100,6 +105,7 @@ export interface IOutsourcingEmployeeAddComponentProps {
     form: FormInstance<any>
     listCities: IValue[]
     title: string
+    isRevision?: boolean
 }
 
 export interface IOutsourcingPretensionsComponentProps {
@@ -148,7 +154,19 @@ export interface IOutsourcingApplicationRowAddContainerProps {
     refreshTableApplications: () => void
 }
 
-export interface IOutsourcingApplicationRowAddComponentProps {
+export interface OutsourcingApplicationRowAddProps {
+    // setEmployeesDataRowRequiest: React.Dispatch<
+    //     React.SetStateAction<IOutsourcingApplicationAddRowEmployeesRequest[]>
+    // >
+    addEmployeeRequest: (
+        emp: IOutsourcingApplicationAddRowEmployeesRequest
+    ) => void
+    deleteEmployeeRequest: (
+        emp: IOutsourcingApplicationAddRowEmployeesRequest
+    ) => void
+    employeesDataRowRequiest: IOutsourcingApplicationAddRowEmployeesRequest[]
+    startDate: string
+    endDate: string
     visible: boolean
     loading: boolean
     close: () => void
@@ -156,24 +174,38 @@ export interface IOutsourcingApplicationRowAddComponentProps {
     form: FormInstance<any>
     listEmployees: IOutsourcingEmployeesTableRow[]
     addRowRecord: IOutsourcingApplicationsTableRow
-    stateOutsourcing: IOutsourcingState
-    changeTableEmployee: (
-        index: number,
-        employeeGuid: string | undefined,
-        startTime: string,
-        endTime: string,
-        guidStringTask: string
-    ) => void
-    deleteEmployeeByIndex: (index: number) => void
     isDisabledBtnSendEmployees: boolean
 }
+export interface IOutsourcingApplicationRowAddComponentProps {
+    form: FormInstance<any>
+    listEmployees: IOutsourcingEmployeesTableRow[]
+    addRowRecord: IOutsourcingApplicationsTableRow
+    datePickerOnChangeHandler: (date: any, dateString: string[]) => void
+    changeTableEmployee: (
+        employees: { employee: string; employeeGuid: string }[]
+    ) => void
+    columns: any[]
+    newTableRows: any[]
+    visible: boolean
+    loading: boolean
+    close: () => void
+    applyParameters: () => void
+    isDisabledBtnSendEmployees: boolean
+    resetTableData: () => void
+}
+
+export interface OutsourcingApplicationRowAddFormComponentProps {
+    form: FormInstance<any>
+    listEmployees: IOutsourcingEmployeesTableRow[]
+    datePickerOnChangeHandler: (date: any, dateString: string[]) => void
+    changeTableEmployee: (
+        employees: { employee: string; employeeGuid: string }[]
+    ) => void
+}
+
 export interface IOutsourcingApplicationDayAddContainerProps {
     visible: boolean
     setVisible: (visible: boolean) => void
-    // addDayRecord: {
-    //     record: IOutsourcingApplicationsTableRow
-    //     data: IOutsourcingApplications
-    // }
     addDayRecord: IOutsourcingAddDayInfo
     refreshTableApplications: () => void
 }
@@ -185,10 +217,6 @@ export interface IOutsourcingApplicationDayAddComponentProps {
     applyParameters: () => void
     form: FormInstance<any>
     listEmployees: IOutsourcingEmployeesTableRow[]
-    // addDayRecord: {
-    //     record: IOutsourcingApplicationsTableRow
-    //     data: IOutsourcingApplications
-    // }
     addDayRecord: IOutsourcingAddDayInfo
     tableEmployees: IOutsourcingAddDayEmployeeTableRow[]
     changeTableEmployee: (
@@ -208,10 +236,6 @@ export interface IOutsourcingBreakTimePeriodComponentProps {
     close: () => void
     applyParameters: () => void
     form: FormInstance<any>
-    // addDayRecord: {
-    //     record: IOutsourcingApplicationsTableRow
-    //     data: IOutsourcingApplications
-    // }
     addDayRecord: IOutsourcingAddDayInfo
 }
 
@@ -230,8 +254,24 @@ export interface IOutsourcingBaseReportProps {
     printTemplate: (template: JSX.Element) => void
 }
 
-export interface IOutsourcingSheetCompletedReportProps extends IOutsourcingBaseReportProps{
+export interface IOutsourcingSheetCompletedReportProps
+    extends IOutsourcingBaseReportProps {
     reportResult?: IOutsourcingSheetCompletedData
+}
+
+export interface IOutsourcingSheetWorkRaitingProps
+    extends IOutsourcingBaseReportProps {
+    reportResult?: IOutsourcingWorkRaitingData
+}
+
+export interface IOutsourcingWorkRatingCompletedReportProps
+    extends IOutsourcingBaseReportProps {
+    reportResult: IOutsourcingWorkRaitingData
+    employees: IOutsourcingEmployeesTableRow[]
+}
+
+export interface IOutsourcingWorkRatingProps {
+    loading: boolean
 }
 
 export interface IOutsourcingSheetCompletedTemplProps {
@@ -241,7 +281,14 @@ export interface IOutsourcingSheetCompletedTemplProps {
     data: IOutsourcingSheetCompletedReport
 }
 
-export interface IOutsourcingPlanFactReportProps extends IOutsourcingBaseReportProps{
+export interface IOutsourcingWorkRaitingTemplProps {
+    dateFrom: string
+    dateTo: string
+    rows: IOutsourcingWorkRaitingData
+}
+
+export interface IOutsourcingPlanFactReportProps
+    extends IOutsourcingBaseReportProps {
     reportResult?: IOutsourcingPlanFactData
 }
 
@@ -251,4 +298,3 @@ export interface IOutsourcingPlanFactTemplProps {
     supplier: string
     data: IOutsourcingPlanFactData
 }
-

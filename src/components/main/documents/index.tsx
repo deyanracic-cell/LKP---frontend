@@ -1,30 +1,30 @@
-import React from 'react'
-import { Spin } from 'antd'
-import { PageHeader } from '@ant-design/pro-layout'
-import { commonApi } from 'api/common/api'
-import NotFound from 'components/common/notFound'
-import './styles.css'
-interface IProps {
+import React from "react"
+import { PageHeader } from "@ant-design/pro-layout"
+import "./styles.css"
+import { TitlePage } from "components/ui/titlePage/titlePage"
+
+interface IDocumentProps {
+    title: string
     code: string
 }
-export const Document: React.FC<IProps> = (props: IProps) => {
-    const { data: response, isFetching: loading } =
-        commonApi.endpoints.getDocuments.useQuery(props.code)
-
-    if (loading) return <Spin spinning={loading}></Spin>
-    if (!response?.data.innerHTML) return <NotFound />
-
+export const Document: React.FC<IDocumentProps> = (props) => {
     return (
-        <div className="document">
+        <div className="Document">
             <PageHeader
                 className="document-page-header"
                 backIcon={false}
-                title={response?.data.title}
+                // title={response?.data.title}
+                title={
+                    <TitlePage className="font-size-26" title={props.title} />
+                }
             />
+
             <div
                 contentEditable="true"
-                dangerouslySetInnerHTML={{ __html: response?.data.innerHTML }}
-            ></div>
+                dangerouslySetInnerHTML={{
+                    __html: props.code,
+                }}
+            />
         </div>
     )
 }

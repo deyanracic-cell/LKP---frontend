@@ -1,83 +1,73 @@
-import { Card, Col, Row } from "antd";
-import "./styles.css";
-import { authorizedServices, Services } from "base/router";
-import { NavLink } from "react-router-dom";
-import { IUser } from "types";
-import React from "react";
+/* eslint-disable */
 
-interface Props {
-  user: IUser;
+import "./styles.css"
+import { authorizedServices, Services } from "base/router"
+import { NavLink } from "react-router-dom"
+import { IUser } from "types"
+import React from "react"
+import { Select } from "antd/lib"
+// import { ReactComponent as DowloadIcon } from "icons/dowload_icon.svg"
+// import { ReactComponent as PlusIcon } from "icons/plus.svg"
+// import { MONTH } from "const/constants"
+// import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
+
+const { Option } = Select
+
+interface ReportsListFormProps {
+    user: IUser
+    currentMonth: number
+    setSelectiedMonth: React.Dispatch<React.SetStateAction<string>>
 }
 
-export const ReportsListForm: React.FC<Props> = (props) => {
-  let authServices = authorizedServices(props.user.roles);
-  return (
-    <Card size="small" type="inner" className="report-list">
-      <div className="report-heading-name">
-        <p>ОТЧЁТЫ</p>
-      </div>
-      <Row align="middle" gutter={[16, 16]}>
-        {authServices.has(Services.undersupplyReport) ? (
-          <Col span={12}>
-            <Row align="middle" gutter={8} wrap={false}>
-              <Col>
-                <NavLink
-                  to={authServices.get(Services.undersupplyReport).path}
-                >
-                  {React.createElement(
-                    authServices.get(Services.undersupplyReport).icon
-                  )}
-                </NavLink>
-              </Col>
-              <Col>
-                <NavLink
-                  className="nav-link"
-                  to={authServices.get(Services.undersupplyReport).path}
-                >
-                  {authServices.get(Services.undersupplyReport).title}
-                </NavLink>
-              </Col>
-            </Row>
-          </Col>
-        ) : (
-          ""
-        )}
-      </Row>
-      {/* <table cellPadding={4}>
-        <thead>
-          <tr>
-            {authServices.has(Services.undersupplyReport) ? (
-              <td>
-                <table cellPadding={4}>
-                  <thead>
-                    <tr>
-                      <td>
+export const ReportsListForm: React.FC<ReportsListFormProps> = (props) => {
+    let authServices = authorizedServices(props.user.roles)
+    return (
+        <section className="ReportsListForm">
+            <div className="ReportsListForm__header">
+                <h3 className="ReportsListForm__title">Уровень сервиса</h3>
+
+                {/* ВРЕМЕННО СКРЫЛИ
+                 <div className="ReportsListForm__select-container">
+                    <p className="ReportsListForm__select-text">Отчеты за</p>
+                    <Select
+                        className="ReportsListForm__select"
+                        defaultValue={MONTH[props.currentMonth]}
+                        onChange={(value) => props.setSelectiedMonth(value)}
+                    >
+                        {MONTH.map((month, index) => (
+                            <Option key={index} value={index}>
+                                {MONTH[index]}
+                            </Option>
+                        ))}
+                    </Select>
+                </div> */}
+            </div>
+            <div className="ReportsListForm__main">
+                <div className="ReportsListForm__list">
+                    {authServices.has(Services.undersupplyReport) ? (
                         <NavLink
-                          to={authServices.get(Services.undersupplyReport).path}
+                            className="ReportsListForm__link"
+                            to={
+                                authServices.get(Services.undersupplyReport)
+                                    .path
+                            }
                         >
-                          {React.createElement(
-                            authServices.get(Services.undersupplyReport).icon
-                          )}
+                            Сформировать
+                            {/* {authServices.get(Services.undersupplyReport).title}
+                            <DowloadIcon className="ReportsListForm__dowload-icon" /> */}
                         </NavLink>
-                      </td>
-                      <td>
-                        <NavLink
-                          className="nav-link"
-                          to={authServices.get(Services.undersupplyReport).path}
-                        >
-                          {authServices.get(Services.undersupplyReport).title}
-                        </NavLink>
-                      </td>
-                    </tr>
-                  </thead>
-                </table>
-              </td>
-            ) : (
-              <td></td>
-            )}
-          </tr>
-        </thead>
-      </table> */}
-    </Card>
-  );
-};
+                    ) : (
+                        ""
+                    )}
+                </div>
+                {/*  ВРЕМЕННО СКРЫЛИ
+                <div style={{ width: "220px" }}>
+                    <ButtonDashed
+                        text="Дополнительные отчеты"
+                        icon={<PlusIcon />}
+                    />
+                </div> */}
+            </div>
+        </section>
+    )
+}

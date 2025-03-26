@@ -1,0 +1,26 @@
+@import "const/styles.css";
+
+.MainGreetingsComponent {
+    padding-bottom: var(--CONTENT_HEADER_PADDING_BOTTOM);
+    max-width: var(--MAIN_CONTENT_MAX_WIDTH);
+    margin: 0 auto;
+}
+.MainGreetingsComponent .ant-spin-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.MainGreetingsComponent__info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+/* .MainGreetingsComponent__subtitle {
+    color: #989898;
+    font-family: var(--BASE_FONT);
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 140%;
+    margin: 0;
+} */

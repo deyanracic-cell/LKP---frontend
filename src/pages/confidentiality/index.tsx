@@ -1,13 +1,12 @@
-import { PADDING_MAIN, LAYOUT_HEIGHT } from 'const/constants'
-import DocumentContainer from 'containers/main/document'
+import { DocumentContainer } from "containers/main/document"
+import "./styles.css"
 
-
-function ConfidentialityPage() {
-
-    return <div style={{ padding: PADDING_MAIN, height: LAYOUT_HEIGHT, overflow:"auto"}}>
-        <DocumentContainer code="confidentiality"/>
-        
+const ConfidentialityPage = () => {
+    return (
+        <div className="ConfidentialityPage">
+            <DocumentContainer code="confidentiality" />
         </div>
+    )
 }
 
 export default ConfidentialityPage

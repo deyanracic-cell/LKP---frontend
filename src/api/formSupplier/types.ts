@@ -1,371 +1,435 @@
-import { ICommonResponse } from "api/types";
-import { DateFormat, ISupplierDataByName, IValue, IValueLabel } from "types";
+/* eslint-disable */
+
+import { ICommonResponse } from "api/types"
+import { DateFormat, ISupplierDataByName, IValue, IValueLabel } from "types"
 
 export interface IFormSupplierActiveRequest {
-  userLogin: string | null;
-  // currentSupplier: string;
+    userLogin: string | null
+    // currentSupplier: string;
+}
+
+type FormErrorField = {
+    name: (string | number)[]
+    error: string[]
+    warnings?: string[]
+}
+
+export type CustomValidateErrorEntity = {
+    values: Record<string, any>
+    errorFields: FormErrorField[]
+    outOfData: boolean
 }
 export interface ICorportalFormStatusData {
-  statusCode: string;
-  status: string;
-  errorDetails: {};
-  editable: boolean;
+    statusCode: string
+    status: string
+    errorDetails: {}
+    editable: boolean
 }
 export interface IFormSupplierActiveData {
-  corportalData: ICorportalFormStatusData;
-  formData: ISaveFormPostRequest;
+    corportalData: ICorportalFormStatusData
+    formData: ISaveFormPostRequest
+    statusName: string
 }
 export interface IFormSupplierActiveResponse extends ICommonResponse {
-  data: IFormSupplierActiveData;
+    data: IFormSupplierActiveData
 }
 
 export interface IFormSupplierResponse extends ICommonResponse {
-  data: ISaveFormPostRequest;
+    data: ISaveFormPostRequest
+}
+
+export interface ICitiesTransportSchemeData {
+    id: string
+    value: string
+    isRc: boolean
+}
+export interface ICitiesTransportSchemeResponse extends ICommonResponse {
+    data: ICitiesTransportSchemeData[]
 }
 
 export interface ISupplierInfoResponse extends ICommonResponse {
-  data: {
-    name: string;
-  };
+    data: {
+        name: string
+    }
 }
 
 export interface ISupplierDataByNameResponse {
-  options: IValueLabel[];
-  result: { data: ISupplierDataByName }[];
+    options: IValueLabel[]
+    result: { data: ISupplierDataByName }[]
 }
 
 export interface IOrganizationTypesData extends IValueLabel {
-  code: string;
+    code: string
 }
 
 export interface IOrganizationTypesResponse extends ICommonResponse {
-  data: IOrganizationTypesData[];
+    data: IOrganizationTypesData[]
 }
 
 export interface IContactData extends IValue {
-  required: boolean;
+    required: boolean
 }
 
 export interface IContactsResponse extends ICommonResponse {
-  data: IContactData[];
+    data: IContactData[]
 }
 export interface IFreeDeliveryData extends IValueLabel {
-  needCity: boolean;
-  typicalCondition: boolean;
+    needCity: boolean
+    typicalCondition: boolean
 }
 
 export interface IFreeDeliveryResponse extends ICommonResponse {
-  data: IFreeDeliveryData[];
+    data: IFreeDeliveryData[]
 }
 
 export interface ITempModeData extends IValueLabel {
-  needDetail: boolean;
-  typicalCondition: boolean;
+    needDetail: boolean
+    typicalCondition: boolean
 }
 
 export interface ITempModesResponse extends ICommonResponse {
-  data: ITempModeData[];
+    data: ITempModeData[]
 }
 
 export interface ITaxSystemData extends IValueLabel {
-  payerVAT: boolean;
+    payerVAT: boolean | null
 }
 
 export interface ITaxSystemsResponse extends ICommonResponse {
-  data: ITaxSystemData[];
+    data: ITaxSystemData[]
 }
 
 export interface ICityData extends IValue {
-  region: IValue;
-  presence: boolean;
+    region: IValue
+    presence: boolean
 }
 
 export interface ICitiesResponse extends ICommonResponse {
-  data: ICityData[];
+    data: ICityData[]
 }
 
 export interface IFileData {
-  code: string;
-  title: string;
-  titleTemplate: string;
-  linkTemplate: string;
-  required: boolean;
+    code: string
+    title: string
+    titleTemplate: string
+    linkTemplate: string
+    required: boolean
 }
 
 export interface IFilesSystemsResponse extends ICommonResponse {
-  data: IFileData[];
+    data: IFileData[]
 }
 export interface IFilePostRequest {
-  formData: FormData;
+    formData: FormData
 }
 export interface IFileDelRequest {
-  id: string;
-  formId: string;
+    id: string
+    formId: string
 }
 
 export interface IFilePostData {
-  id: string;
-  codeFile: string;
-  pathAbs: string;
-  pathReal: string;
-  pathUser: string;
-  fileUserName: string;
+    id: string
+    codeFile: string
+    pathAbs: string
+    pathReal: string
+    pathUser: string
+    fileUserName: string
 }
 
 export interface IFilePostResponse extends ICommonResponse {
-  data: IFilePostData;
+    data: IFilePostData
 }
 export class SaveFormPost implements ISaveFormPostRequest {
-  formId = "";
-  currentSupplier = "";
-  userLogin = "";
-  status = "";
-  firstStep = {
-    fullName: "",
-    shortName: "",
-    type: "",
-    holdingName: "",
-    previousName: "",
-    inn: "",
-    kpp: "",
-    ogrn: "",
-    okpo: "",
-    nds: false,
-    taxWay: "",
-    companyCreatedDate: "",
-    jurAddr: "",
-    officeAddr: "",
-    postAddr: "",
-    site: "",
-    mainCurrentAccount: "",
-    bank: "",
-    correspondentAccount: "",
-    bik: "",
-    additionalCurrentAccount: "",
-    additionalBank: "",
-    additionalBik: "",
-    positionManager: "",
-    fioManager: "",
-    documentManager: "",
-    fioChiefAccountant: "",
-    positionViceManager: "",
-    fioViceManager: "",
-    documentViceManager: "",
-    dateBeginDover: "",
-    employees: [],
-    alcoIs: false,
-    alcoLicensingSeries: "",
-    alcoLicensingNumber: "",
-    alcoLicensingAuth: "",
-    alcoDateRange: [],
-    alcoTable: [],
-    waresGroups: [],
-    mercuryGuid: "",
-    stm: false,
-    commercialOffer: "",
-    edi: false,
-    barcodePossibility: false,
-    // schemeTable: [],
-    // contactOfProviderTable: [],
-    // freeDelivery: "",
-    // deliveryCity: "",
-    // pallet: false,
-    // palletsReturn: false,
-    // temperature: "",
-    // temperatureDetail: "",
-    personalAgree: false,
-    edo: "",
-    format: [],
-  };
+    formId = ""
+    currentSupplier = ""
+    userLogin = ""
+    status = ""
+    firstStep = {
+        fullName: "",
+        shortName: "",
+        type: "",
+        holdingName: "",
+        previousName: "",
+        inn: "",
+        kpp: "",
+        ogrn: "",
+        okpo: "",
+        nds: false,
+        taxWay: "",
+        companyCreatedDate: "",
+        jurAddr: "",
+        officeAddr: "",
+        postAddr: "",
+        site: "",
+        mainCurrentAccount: "",
+        bank: "",
+        correspondentAccount: "",
+        bik: "",
+        additionalCurrentAccount: "",
+        additionalBank: "",
+        additionalBik: "",
+        positionManager: "",
+        fioManager: "",
+        documentManager: "",
+        fioChiefAccountant: "",
+        positionViceManager: "",
+        fioViceManager: "",
+        documentViceManager: "",
+        dateBeginDover: "",
+        employees: [],
+        alcoIs: false,
+        alcoLicensingSeries: "",
+        alcoLicensingNumber: "",
+        alcoLicensingAuth: "",
+        alcoDateRange: [],
+        alcoTable: [],
+        waresGroups: [],
+        mercuryGuid: "",
+        stm: false,
+        commercialOffer: "",
+        edi: false,
+        barcodePossibility: false,
+        // schemeTable: [],
+        // contactOfProviderTable: [],
+        // freeDelivery: "",
+        // deliveryCity: "",
+        // pallet: false,
+        // palletsReturn: false,
+        // temperature: "",
+        // temperatureDetail: "",
+        personalAgree: false,
+        edo: "",
+        format: [],
+        diadocCounteragents: {
+            boxId: "",
+            title: "",
+            fnsParticipantId: "",
+            status: "",
+            error: false, // уточнить про это поле
+            message: "",
+        },
+    }
+}
+export interface IDiadocCounteragent {
+    boxId: string
+    title: string
+    fnsParticipantId: string
+    status: string
+    error: boolean
+    message: string | null
 }
 export interface ISaveFormPostFirstStep {
-  fullName: string;
-  shortName: string;
-  type: string;
-  holdingName: string;
-  previousName: string;
-  inn: string;
-  kpp: string;
-  ogrn: string;
-  okpo: string;
-  nds: boolean;
-  taxWay: string;
-  companyCreatedDate: string;
-  jurAddr: string;
-  officeAddr: string;
-  postAddr: string;
-  site: string;
-  mainCurrentAccount: string;
-  bank: string;
-  correspondentAccount: string;
-  bik: string;
-  additionalCurrentAccount: string;
-  additionalBank: string;
-  additionalBik: string;
-  positionManager: string;
-  fioManager: string;
-  documentManager: string;
-  fioChiefAccountant: string;
-  positionViceManager: string;
-  fioViceManager: string;
-  documentViceManager: string;
-  dateBeginDover: string;
-  employees: IEmployee[];
-  alcoIs: boolean;
-  alcoLicensingSeries: string;
-  alcoLicensingNumber: string;
-  alcoLicensingAuth: string;
-  alcoDateRange: DateFormat.toStringDDDot[];
-  alcoTable: IAlcoTable[];
-  waresGroups: IWaresGroupForm[];
-  mercuryGuid: string;
-  stm: boolean;
-  commercialOffer: string;
-  edi: boolean;
-  barcodePossibility: boolean;
-  // schemeTable: ISchemeTable[];
-  // contactOfProviderTable: IContactOfProviderTable[];
-  // freeDelivery: string;
-  // deliveryCity: string;
-  // pallet: boolean;
-  // palletsReturn: boolean;
-  // temperature: string;
-  // temperatureDetail: string;
-  personalAgree: boolean;
-  edo: string;
-  format: string[];
-  providerEdo?: string;
-  idEdo?: string;
+    fullName: string
+    shortName: string
+    type: string
+    holdingName: string
+    previousName: string
+    inn: string
+    kpp: string
+    ogrn: string
+    okpo: string
+    nds: boolean
+    taxWay: string
+    companyCreatedDate: string
+    jurAddr: string
+    officeAddr: string
+    postAddr: string
+    site: string
+    mainCurrentAccount: string
+    bank: string
+    correspondentAccount: string
+    bik: string
+    additionalCurrentAccount: string
+    additionalBank: string
+    additionalBik: string
+    positionManager: string
+    fioManager: string
+    documentManager: string
+    fioChiefAccountant: string
+    positionViceManager: string
+    fioViceManager: string
+    documentViceManager: string
+    dateBeginDover: string
+    employees: IEmployee[]
+    alcoIs: boolean
+    alcoLicensingSeries: string
+    alcoLicensingNumber: string
+    alcoLicensingAuth: string
+    alcoDateRange: DateFormat.toStringDDDot[]
+    alcoTable: IAlcoTable[]
+    waresGroups: IWaresGroupForm[]
+    mercuryGuid: string
+    stm: boolean
+    commercialOffer: string
+    edi: boolean
+    barcodePossibility: boolean
+    // schemeTable: ISchemeTable[];
+    // contactOfProviderTable: IContactOfProviderTable[];
+    // freeDelivery: string;
+    // deliveryCity: string;
+    // pallet: boolean;
+    // palletsReturn: boolean;
+    // temperature: string;
+    // temperatureDetail: string;
+    personalAgree: boolean
+    edo: string
+    format: string[]
+
+    // в новой реализации неактуально
+    // providerEdo?: string
+    // idEdo?: string
+    diadocCounteragents: IDiadocCounteragent
 }
 export interface ISaveFormPostFourthStep {
-  fileList?: IFilePostData[];
+    fileList?: IFilePostData[]
 }
 export interface ISaveFormPostSecondStep {
-  schemeTable: ISchemeTable[];
-  contactOfProviderTable: IContactOfProviderTable[];
-  freeDelivery: string;
-  deliveryCity: string;
-  pallet: boolean;
-  palletsReturn: boolean;
-  temperature: string;
-  temperatureDetail: string;
-  signingStandardForm: boolean
+    schemeTable: ISchemeTable[]
+    contactOfProviderTable: IContactOfProviderTable[]
+    freeDelivery: string
+    deliveryCity: string
+    pallet: boolean
+    palletsReturn: boolean
+    temperature: string
+    temperatureDetail: string
+    signingStandardForm: boolean
 }
 export interface ISaveFormPostThirdStep {
-  defermentOfPayment: number;
-  transferOfOwnership: number;
-  underSupplyGoods: number;
-  underSupplyPromo: number;
-  serviceForOrders: number;
-  penaltyPaymentPremiums: number;
-  penaltyPaymentGoods: number;
-  penaltyShipmentAlco: number;
-  penaltyAlcoWarehouse: number;
-  penaltyLoadedPallet: number;
-  penaltyWrongDataSupplier: number;
-  penaltyWrongDataGoods: number;
-  penaltyForgeryGoods: number;
-  priceFixingPeriod: number;
-  periodChangesGoods: number;
-  periodTerminationContract: number;
+    deferment_of_payment: number
+    transfer_of_ownership: number
+    goods: number
+    promo: number
+    service_for_orders: number
+    payment_premiums: number
+    payment_goods: number
+    shipment_alco: number
+    alco_warehouse: number
+    loaded_pallet: number
+    wrong_data_supplier: number
+    wrong_data_goods: number
+    forgery_goods: number
+    price_fixing_period: number
+    period_changes_goods: number
+    period_termination_contract: number
 }
+// export interface ISaveFormPostThirdStep {
+//     defermentOfPayment: number
+//     transferOfOwnership: number
+//     underSupplyGoods: number
+//     underSupplyPromo: number
+//     serviceForOrders: number
+//     penaltyPaymentPremiums: number
+//     penaltyPaymentGoods: number
+//     penaltyShipmentAlco: number
+//     penaltyAlcoWarehouse: number
+//     penaltyLoadedPallet: number
+//     penaltyWrongDataSupplier: number
+//     penaltyWrongDataGoods: number
+//     penaltyForgeryGoods: number
+//     priceFixingPeriod: number
+//     periodChangesGoods: number
+//     periodTerminationContract: number
+// }
 export interface ISaveFormPostRequest {
-  formId: string;
-  currentSupplier: string;
-  userLogin: string;
-  status: string;
-  firstStep: ISaveFormPostFirstStep;
-  secondStep?: ISaveFormPostSecondStep;
-  thirdStep?: ISaveFormPostThirdStep;
-  fourthStep?: ISaveFormPostFourthStep;
-  // edo: string
-  // format: string
-  // providerEdo: string
-  // idEdo: string
-  // priority: boolean
+    formId: string
+    currentSupplier: string
+    userLogin: string
+    status: string
+    firstStep: ISaveFormPostFirstStep
+    secondStep?: ISaveFormPostSecondStep
+    thirdStep?: ISaveFormPostThirdStep
+    fourthStep?: ISaveFormPostFourthStep
+    // edo: string
+    // format: string
+    // providerEdo: string
+    // idEdo: string
+    // priority: boolean
 }
 
 interface IAlcoTable {
-  adr: string;
-  kpp: string;
-  square: string;
+    adr: string
+    kpp: string
+    square: string
 }
 
-interface IWaresGroupForm {
-  waresFood: string;
-  groupType: string;
-  priority: boolean
-  segmentType: string;
-  brands: string;
-  status: string;
-  segments: string[];
+export interface IWaresGroupForm {
+    waresFood: string
+    groupType: string
+    priority: boolean
+    segmentType: string
+    brands: string
+    status: string
+    segments: string[]
 }
 
-interface ISchemeTable {
-  where: string;
-  way: string;
-  min: string;
-  percent: string;
-  days: string;
+export interface ISchemeTable {
+    where: string
+    way: string
+    min: string
+    percent: string
+    days: string
+    cond: string
 }
 
-interface IContactOfProviderTable {
-  producer: string;
-  segment: string;
-  city: string;
-  fio: string;
-  email: string;
-  phone: string;
-  timeRange: string[];
+export interface IContactOfProviderTable {
+    producer: string
+    segment: string
+    city: string
+    fio: string
+    email: string
+    phone: string
+    timeRange: string[]
 }
 
-interface IEmployee {
-  code: string;
-  post: string;
-  job: string;
-  fio: string;
-  phone: string;
-  email: string;
+export interface IEmployee {
+    code: string
+    post: string
+    job: string
+    fio: string
+    phone: string
+    email: string
 }
 
 export interface IValueLabelTypical extends IValueLabel {
-  typicalCondition: boolean;
+    typicalCondition: boolean
 }
 
 export interface IValueLabelTypicalResponse extends ICommonResponse {
-  data: IValueLabelTypical[];
+    data: IValueLabelTypical[]
 }
 
 export interface ICommercialRulesData {
-  name: string;
-  title: string;
-  min: number;
-  max: number;
-  initialValue?: number;
-  typicalConditionMin: number;
-  typicalConditionMax: number;
+    name: string
+    title: string
+    min: number
+    max: number
+    initialValue?: number
+    typicalConditionMin: number
+    typicalConditionMax: number
 }
 
 export interface ICommercialRulesResponse extends ICommonResponse {
-  data: ICommercialRulesData[];
+    data: ICommercialRulesData[]
 }
 
 export interface IProviderEdoData {
-  name: string;
-  code: string;
+    name: string
+    code: string
 }
 
 export interface IProviderEdoResponse extends ICommonResponse {
-  data: IProviderEdoData[];
+    data: IProviderEdoData[]
 }
 
-
+export interface IDiadocCounteragentsResponse extends ICommonResponse {
+    data: IDiadocCounteragent[]
+}
 export interface IStandardFormData {
-  title: string;
-  link: string;
-  segments: string[];
+    title: string
+    link: string
+    segments: string[]
 }
 
 export interface IStandardFormsSystemsResponse extends ICommonResponse {
-  data: IStandardFormData[];
+    data: IStandardFormData[]
 }

@@ -1,6 +1,8 @@
-import { ICommonResponse } from 'api/types'
-import { Dayjs } from 'dayjs'
-import { IValue } from 'types'
+/* eslint-disable */
+
+import { ICommonResponse } from "api/types"
+import { Dayjs } from "dayjs"
+import { IValue } from "types"
 
 export interface IOutsourcingInfoResponse extends ICommonResponse {
     data: {
@@ -14,7 +16,7 @@ export interface IOutsourcingWorkTypesResponse extends ICommonResponse {
             id: string
             guid: string
             value: string
-        }
+        },
     ]
 }
 export interface IOutsourcingApplicationsTableRow {
@@ -33,6 +35,12 @@ export interface IOutsourcingApplicationsTableRow {
     outsourcingApplication: IOutsourcingApplications[]
 }
 
+export interface IOutsourcingApplicationsTableAddTableRow
+    extends IOutsourcingApplicationsTableRow {
+    employee: string
+    employeeGuid: string
+}
+
 export interface IOutsourcingApplicationsApiResponse extends ICommonResponse {
     data?: IOutsourcingApplicationsTableContentApi[]
 }
@@ -45,6 +53,18 @@ export interface IOutsourcingApplicationsResponse extends ICommonResponse {
         shop: string[]
     }
 }
+export interface IOutsourcingApplicationSendCompletedRequest
+    extends IOutsourcingApplicationsRequest {
+    email: string | null
+}
+
+export interface IOutsourcingApplicationSendCompletedResponse
+    extends ICommonResponse {
+    date: {
+        id: null
+        status: boolean
+    }
+}
 
 export interface IOutsourcingApplicationsRequest {
     supplierCode: string
@@ -53,13 +73,21 @@ export interface IOutsourcingApplicationsRequest {
     stores: string
 }
 
+export interface IOutsourcingApplicationAddRowEmployeesRequest {
+    employee: string
+    dateFrom: string
+    dateTo: string
+    guidStringTask: string
+    deleted: boolean
+}
+
 export interface IOutsourcingApplicationAddRowRequest
     extends IOutsourcingApplicationsRequest {
     typeWork: string
     direction: string
     store: string
     guidStringTask: string
-    data: { employee: string; dateFrom: string; dateTo: string; guidStringTask: string}[]
+    employees: IOutsourcingApplicationAddRowEmployeesRequest[]
 }
 
 export interface IOutsourcingApplicationAddDayRequest
@@ -99,7 +127,8 @@ export interface IOutsourcingApplications {
     gender: string
     changePlan: boolean
 }
-export interface IOutsourcingApplicationsByDate extends IOutsourcingApplications {
+export interface IOutsourcingApplicationsByDate
+    extends IOutsourcingApplications {
     directionId: string
     typeWorkId: string
     shop: string
@@ -172,9 +201,12 @@ export interface IOutsourcingEmployeesApiResponse extends ICommonResponse {
 export interface IOutsourcingEmployeesRequest {
     supplierCode: string
     stores: string
+    returnFiles?: boolean
+    employeeGuid?: string
 }
 
-export interface IOutsourcingEmployeeAddRequest extends IOutsourcingEmployeesRequest {
+export interface IOutsourcingEmployeeAddRequest
+    extends IOutsourcingEmployeesRequest {
     inn: string
     name: string
     firstname: string
@@ -191,12 +223,14 @@ export interface IOutsourcingEmployeeAddRequest extends IOutsourcingEmployeesReq
     guidUnreliable: string
     oldSurname: string
     passportIssueDate: string
+    employeeGuid?: string
 }
 
 export interface IOutsourcingEmployeeUpdateRequest
     extends IOutsourcingEmployeeAddRequest {
     employeeGuid: string
     checkID: string
+    editMoreColumns: boolean
 }
 
 export interface IExcelUploadOutsourcingEmployeesRequest
@@ -364,6 +398,7 @@ export interface IOutsourcingAddDayEmployeeTableRow {
     timeEnd: string
     guidStringTask: string
     comment?: string
+    note?: string
 }
 
 export interface IOutsourcingApplicationDayEmployeesApi
@@ -424,10 +459,25 @@ export interface IOutsourcingSheetCompletedRequest {
     employees: IOutsourcingEmployees[]
 }
 
+export interface IOutsourcingSheetWorkRaitingRequest {
+    supplierCode: string
+    dateFrom: string
+    dateTo: string
+    stores: IOutsourcingStore[]
+    typeWorks: IOutsourcingTypeWorks[]
+    employees: IOutsourcingEmployees[]
+}
+
 export interface OutsourcingSheetCompletedReportDay {
     dayNum: Number
     day: Number
     night: Number
+}
+
+export interface OutsourcingSheetWorkRaitingReportDay {
+    rating: number
+    date: string
+    shopName: string
 }
 
 export interface IOutsourcingSheetCompletedReportRow {
@@ -441,6 +491,14 @@ export interface IOutsourcingSheetCompletedReportRow {
     totalDay: number
     totalNight: number
     days: OutsourcingSheetCompletedReportDay[]
+}
+
+export interface IOutsourcingSheetWorkRaitingReportRow {
+    employeeName: string
+    employeeId: string
+    typeWorkName: string
+    typeWorkId: string
+    days: OutsourcingSheetWorkRaitingReportDay[]
 }
 
 export interface IOutsourcingSheetCompletedReport {
@@ -457,8 +515,20 @@ export interface IOutsourcingSheetCompletedData {
     reports: IOutsourcingSheetCompletedReport[]
 }
 
+export interface IOutsourcingWorkRaitingData {
+    dateFrom: Date
+    dateTo: Date
+    rows: IOutsourcingSheetWorkRaitingReportRow[]
+    supplier?: string
+    isPrint?: boolean
+}
+
 export interface IOutsourcingSheetCompletedResponse extends ICommonResponse {
     data: IOutsourcingSheetCompletedData
+}
+
+export interface IOutsourcingWorkRaitingResponse extends ICommonResponse {
+    data: IOutsourcingWorkRaitingData
 }
 
 export interface IOutsourcingPlanFactRequest {

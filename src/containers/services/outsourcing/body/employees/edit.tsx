@@ -1,129 +1,173 @@
-import { useCallback} from "react";
-import { Form } from "antd";
-import { useSelector } from "react-redux";
-import { IRootState } from "redux/reducers/state";
-import { useAppDispatch } from "redux/store";
-import { outsourcingApi } from "api/outsourcing/api";
-import { IOutsourcingEmployeeUpdateRequest } from "api/outsourcing/types";
-import { outsourcingActions } from "redux/actions";
-import { OutsourcingEmployeeAddComponent } from "components/services/outsourcing/body/employees/add";
-import { openNotification } from "modules/common";
-import dayjs from "dayjs";
+/* eslint-disable */
+
+import React, { useEffect, useState } from "react"
+import { Form } from "antd"
+import { useSelector } from "react-redux"
+import { IRootState } from "redux/reducers/state"
+import { useAppDispatch } from "redux/store"
+import { outsourcingApi } from "api/outsourcing/api"
+import { IOutsourcingEmployeeUpdateRequest } from "api/outsourcing/types"
+import { outsourcingActions } from "redux/actions"
+import { OutsourcingEmployeeAddComponent } from "components/services/outsourcing/body/employees/add"
+import { openNotification } from "modules/common"
+import dayjs from "dayjs"
 
 export const OutsourcingEmployeeEditContainer: React.FC = () => {
-    const {viewEditEmployee, currentEmployeeUpdate, employeePhoto} = useSelector(
-        (state: IRootState) => state.outsourcing
-    );
-    const stateCommon = useSelector((state: IRootState) => state.common);
+    const { currentEmployeeUpdateGuid, viewEditEmployee, employeePhoto } =
+        useSelector((state: IRootState) => state.outsourcing)
+    const stateCommon = useSelector((state: IRootState) => state.common)
     const currentSupplier = useSelector(
         (state: IRootState) => state.user.currentSupplier
     )
 
-    const dispatch = useAppDispatch();
-    const [employeeUpdatePerformFetch, { isLoading: loading }] = outsourcingApi.endpoints.updateOtsourcingEmployee.useMutation();
-
-    const [form] = Form.useForm();
-    form.setFieldsValue({
-        inn: currentEmployeeUpdate.inn,
-        surname: currentEmployeeUpdate.surname,
-        firstname: currentEmployeeUpdate.firstname,
-        patronymic: currentEmployeeUpdate.patronymic,
-        passportSeries: currentEmployeeUpdate.passportSeries,
-        passportNumber: currentEmployeeUpdate.passportNumber,
-        address: currentEmployeeUpdate.address,
-        phone: currentEmployeeUpdate.phone,
-        birthdate: dayjs(currentEmployeeUpdate.birthdate, 'DD.MM.YYYY'),
-        city: currentEmployeeUpdate.city,
-        date: dayjs(currentEmployeeUpdate.date, 'DD.MM.YYYY'),
-        oldSurname: currentEmployeeUpdate.oldSurname,
-        passportIssueDate: dayjs(
-            currentEmployeeUpdate.passportIssueDate,
-            'YYYY.MM.DD'
-        ),
+    const {
+        data: getCurrentEmployee,
+        isFetching: loadingEmployees,
+        refetch: refreshCurrentEmployee,
+    } = outsourcingApi.endpoints.getOtsourcingEmployees.useQuery({
+        supplierCode: currentSupplier.id,
+        stores:
+            stateCommon.checkStores.length !==
+            stateCommon.availableStores.length
+                ? stateCommon.checkStores.map((param) => param.id).join(",")
+                : "None",
+        returnFiles: true,
+        employeeGuid: currentEmployeeUpdateGuid,
     })
-    
-      const close = useCallback(() => {
-        form.resetFields();
-        dispatch(outsourcingActions.setViewEditEmployee(false));
-        dispatch(outsourcingActions.setEmployeePhoto(''));
-    }, [dispatch, form]);
 
-    const applyParameters = useCallback(async () => {
-        form.validateFields().then(async (formValues) => {
-            if (!employeePhoto) {
-                openNotification(
-                    'warning',
-                    'Редактирование сотрудника',
-                    'Укажите, пожалуйста, фото, если необходимо'
+    const dispatch = useAppDispatch()
+    const [form] = Form.useForm()
+    const [employeeUpdatePerformFetch, { isLoading: loading }] =
+        outsourcingApi.endpoints.updateOtsourcingEmployee.useMutation()
+    const [isRevision, setIsRevision] = useState(false)
+
+    useEffect(() => {
+        if (getCurrentEmployee?.data.tableContent && viewEditEmployee) {
+            form.setFieldsValue({
+                // fileData: getCurrentEmployee?.data.tableContent[0].fileData,
+                inn: getCurrentEmployee.data.tableContent[0].inn,
+                surname: getCurrentEmployee.data.tableContent[0].surname,
+                firstname: getCurrentEmployee.data.tableContent[0].firstname,
+                patronymic: getCurrentEmployee.data.tableContent[0].patronymic,
+                passportSeries:
+                    getCurrentEmployee.data.tableContent[0].passportSeries,
+                passportNumber:
+                    getCurrentEmployee.data.tableContent[0].passportNumber,
+                address: getCurrentEmployee.data.tableContent[0].address,
+                phone: getCurrentEmployee.data.tableContent[0].phone,
+                birthdate: dayjs(
+                    getCurrentEmployee.data.tableContent[0].birthdate,
+                    "DD.MM.YYYY"
+                ),
+                city: getCurrentEmployee.data.tableContent[0].city,
+                date: dayjs(
+                    getCurrentEmployee.data.tableContent[0].date,
+                    "DD.MM.YYYY"
+                ),
+                oldSurname: getCurrentEmployee.data.tableContent[0].oldSurname,
+                passportIssueDate: dayjs(
+                    getCurrentEmployee.data.tableContent[0].passportIssueDate,
+                    "YYYY.MM.DD"
+                ),
+            })
+            setIsRevision(
+                getCurrentEmployee.data.tableContent[0].statusName ===
+                    "REVISION"
+            )
+            dispatch(
+                outsourcingActions.setEmployeePhoto(
+                    getCurrentEmployee.data.tableContent[0].fileData
+                        ? getCurrentEmployee.data.tableContent[0].fileData
+                        : null
                 )
-                return
-            }
-
-            const matchingCity = stateCommon.availableCities.find(city => city.value === formValues.city)
-            const cityValues = matchingCity ? matchingCity.id : formValues.city
-            dispatch(outsourcingActions.setCurrentEmployeeUpdate(formValues))
-
-            const requestData: IOutsourcingEmployeeUpdateRequest = {
-                employeeGuid: currentEmployeeUpdate.employeeGuid,
-                supplierCode: currentSupplier.id,
-                stores:
-                    stateCommon.checkStores.length !==
-                    stateCommon.availableStores.length
-                        ? stateCommon.checkStores
-                              .map((param) => param.id)
-                              .join(',')
-                        : 'None',
-                inn: formValues.inn,
-                name: `${formValues.surname} ${formValues.firstname} ${formValues.patronymic}`,
-                firstname: formValues.firstname,
-                surname: formValues.surname,
-                patronymic: formValues.patronymic,
-                passportSeries: formValues.passportSeries,
-                passportNumber: formValues.passportNumber,
-                address: formValues.address,
-                phone: formValues.phone.replace(/[^\d]/g, ''),
-                fileData: employeePhoto,
-                birthdate: formValues.birthdate,
-                cityGuid: cityValues,
-                date: formValues.date,
-                guidUnreliable: currentEmployeeUpdate.guidUnreliable,
-                oldSurname: formValues.oldSurname,
-                passportIssueDate: formValues.passportIssueDate,
-                checkID: currentEmployeeUpdate.checkID,
-            }
-            try {
-                await employeeUpdatePerformFetch(requestData).unwrap() // запрос к api для обновления сотрудника
-                openNotification(
-                    'success',
-                    'Готово',
-                    'Информация о сотруднике обновлена'
-                )
-                close() 
-            } catch (error) {
-                console.error(error)
-            }
-        })
+            )
+        }
     }, [
-        close,
-        currentSupplier.id,
-        employeeUpdatePerformFetch,
         form,
-        stateCommon.availableStores.length,
-        stateCommon.checkStores,
-        employeePhoto,
-        currentEmployeeUpdate.employeeGuid
+        dispatch,
+        getCurrentEmployee,
+        viewEditEmployee,
+        currentEmployeeUpdateGuid,
     ])
-  
+    const close = () => {
+        form.resetFields()
+        dispatch(outsourcingActions.setViewEditEmployee(false))
+        dispatch(outsourcingActions.setEmployeePhoto(null))
+    }
 
-  return (
-    <OutsourcingEmployeeAddComponent
-      visible={viewEditEmployee}
-      loading={loading}
-      applyParameters={applyParameters}
-      close={close}
-      form={form}
-      listCities={stateCommon.availableCities}
-      title="Редактирование сотрудника"
-    />
-  );
-};
+    const applyParameters = async () => {
+        await form.validateFields()
+
+        if (!employeePhoto) {
+            openNotification(
+                "warning",
+                "Редактирование сотрудника",
+                "Загрузите, пожалуйста фото"
+            )
+            return
+        }
+
+        const formValues = form.getFieldsValue()
+        const matchingCity = stateCommon.availableCities.find(
+            (city) => city.value === formValues.city
+        )
+        const cityValues = matchingCity ? matchingCity.id : formValues.city
+        const requestData: IOutsourcingEmployeeUpdateRequest = {
+            employeeGuid: currentEmployeeUpdateGuid,
+            supplierCode: currentSupplier.id,
+            stores:
+                stateCommon.checkStores.length !==
+                stateCommon.availableStores.length
+                    ? stateCommon.checkStores.map((param) => param.id).join(",")
+                    : "None",
+            inn: formValues.inn,
+            name: `${formValues.surname} ${formValues.firstname} ${formValues.patronymic}`,
+            firstname: formValues.firstname,
+            surname: formValues.surname,
+            patronymic: formValues.patronymic,
+            passportSeries: formValues.passportSeries,
+            passportNumber: formValues.passportNumber,
+            address: formValues.address,
+            phone: formValues.phone.replace(/[^\d]/g, ""),
+            fileData: employeePhoto || "",
+            birthdate: dayjs(formValues.birthdate).format("YYYY-MM-DD"),
+            cityGuid: cityValues,
+            date: dayjs(formValues.date).format("YYYY-MM-DD"),
+            guidUnreliable: getCurrentEmployee
+                ? getCurrentEmployee?.data.tableContent[0].guidUnreliable
+                : "",
+
+            oldSurname: formValues.oldSurname,
+            passportIssueDate: formValues.passportIssueDate,
+            checkID: getCurrentEmployee
+                ? getCurrentEmployee?.data.tableContent[0].checkID
+                : "",
+            editMoreColumns: isRevision,
+        }
+        try {
+            await employeeUpdatePerformFetch(requestData).unwrap()
+            openNotification(
+                "success",
+                "Готово",
+                "Информация о сотруднике обновлена"
+            )
+            refreshCurrentEmployee() // после обновления данных - получаем новые данные по обновленному пользователю
+            close()
+        } catch (error) {
+            console.error(error)
+        }
+    }
+
+    return (
+        <OutsourcingEmployeeAddComponent
+            visible={viewEditEmployee}
+            loading={loading || loadingEmployees}
+            applyParameters={applyParameters}
+            close={close}
+            form={form}
+            listCities={stateCommon.availableCities}
+            title="Редактирование сотрудника"
+            isRevision={!isRevision}
+        />
+    )
+}

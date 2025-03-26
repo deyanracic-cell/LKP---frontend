@@ -1,11 +1,21 @@
-@import '/src/const/styles.css';
+@import "/src/const/styles.css";
 
-.a-content {
+.site-layout-content {
+    background: var(--MAIN_LAYOUT_COLOR);
+    padding: var(--CONTENT_MAIN_PAGGINGS);
     min-height: var(--LAYOUT_HEIGHT);
+    max-height: var(--LAYOUT_HEIGHT);
+    width: 100%;
+    overflow: auto;
 }
-.ant-modal .ant-modal-header{
-    margin-bottom: 24px;
+.a-content {
+    margin: 0 auto;
+    /* max-width: var(--MAIN_CONTENT_MAX_WIDTH); */
+    width: 100%;
+    height: 100%;
+    /* overflow: auto; */
 }
+
 .llll {
     background: rgba(253, 253, 253, 0.685);
     border: 2px;
@@ -23,21 +33,35 @@
     box-shadow: 0.2em 0.2em 4px rgba(0, 0, 0, 0.25);
 }
 
-button.green{
+button.green {
     background: var(--COLOR_GREEN_BUTTON) !important;
     color: white !important;
 }
 
-button.primary{
+button.primary {
     background: var(--COLOR_PRIMARY_BUTTON) !important;
     color: white !important;
 }
 
-button.red{
-    background: var(--COLOR_RED_BUTTON) !important;
+button.red {
+    background: rgb(248, 104, 104) !important;
     color: white !important;
 }
-.ant-select-item-option-selected:not(.ant-select-item-option-disabled){
-    background: var(--COLOR_SELECTED_ITEMS) !important;
-    color: white !important;
+.required_orange {
+    color: #fe8126;
+}
+
+.ant-pro-steps-form .ant-steps-item-active .ant-steps-item-icon {
+    border-color: var(--COLOR-ACTIVE_ITEMS);
+    background-color: var(--COLOR-ACTIVE_ITEMS);
+}
+.ant-pro-steps-form .ant-steps-item-icon {
+    min-width: 32px;
+}
+.ant-pro-steps-form .ant-steps-item.ant-steps-item-finish .ant-steps-icon {
+    color: var(--COLOR-ACTIVE_ITEMS);
+}
+.ant-steps-item .ant-steps-item-content .ant-steps-item-title::after {
+    height: 0;
+    width: 0;
 }

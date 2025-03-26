@@ -1,5 +1,7 @@
+/* eslint-disable */
+
 // import { useCallback, useMemo } from 'react'
-import camelCase from 'camelcase'
+import camelCase from "camelcase"
 // import { useDispatch, useSelector, shallowEqual } from 'react-redux'
 // import { apiActions } from 'redux/actions'
 // import { selectApiState } from 'selectors'
@@ -12,8 +14,7 @@ import camelCase from 'camelcase'
 //     return keyValuePairs.join('&');
 //   }
 
-
-//UPDATED to RTK Query  
+//UPDATED to RTK Query
 
 // type FetchParametersType = {
 //     parameters?: { [key: string]: any; }
