@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+// eslint-disable-next-line import/no-extraneous-dependencies
 import { FileExcelOutlined } from "@ant-design/icons"
 import type { UploadRequestOption } from "rc-upload/lib/interface"
 import {
@@ -8,19 +9,10 @@ import {
     StepsForm,
 } from "@ant-design/pro-components"
 import React, { memo } from "react"
-import { Button, UploadFile } from "antd/lib"
-import { IFilesSystemsResponse } from "api/formSupplier/types"
+import { Button } from "antd/lib"
 import "../styles.css"
+import { IFormSupplierStepFourProps } from "types"
 
-interface IFormSupplierStepFourProps {
-    disabledForm: boolean
-    blockingFiled: boolean | undefined
-    priceListTemplateLink: string | null
-    filesResponse: IFilesSystemsResponse | undefined
-    returnFileList(codeFile: string): UploadFile<any>[]
-    uploadFile(options: UploadRequestOption<any>, codeFile: string): void
-    deleteFile(file: UploadFile<File>): Promise<boolean | void>
-}
 export const FormSupplierStepFour: React.FC<IFormSupplierStepFourProps> = memo(
     (props) => {
         return (

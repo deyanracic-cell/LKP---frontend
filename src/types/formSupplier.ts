@@ -9,6 +9,7 @@ import {
     IContactsResponse,
     IDiadocCounteragent,
     IFilePostData,
+    IFilesSystemsResponse,
     IFreeDeliveryResponse,
     IOrganizationTypesResponse,
     ISaveFormPostSecondStep,
@@ -158,7 +159,15 @@ export interface IFormSupplierStepThreeProps {
     waresGroupsResponse: IWaresGroupsRegistrationResponse | undefined
     transferOfOwnershipResponse: IValueLabelTypicalResponse | undefined
 }
-
+export interface IFormSupplierStepFourProps {
+    disabledForm: boolean
+    blockingFiled: boolean | undefined
+    priceListTemplateLink: string | null
+    filesResponse: IFilesSystemsResponse | undefined
+    returnFileList(codeFile: string): UploadFile<any>[]
+    uploadFile(options: UploadRequestOption<any>, codeFile: string): void
+    deleteFile(file: UploadFile<File>): Promise<boolean | void>
+}
 export interface ISupplierName {
     full_with_opf: string
     short_with_opf: string
