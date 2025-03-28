@@ -5,7 +5,7 @@ import { TurnoverReportComponent } from "components/widgets/commodityCirculation
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 // import { mockTurnoverReportDate } from "containers/widgets/commodityCirculationReport/turnoverReport/const" // моковые данные
 import dayjs from "dayjs"
-import { useCallback, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import { useSelector, shallowEqual } from "react-redux"
 import { IRootState } from "redux/reducers/state"
 import { menuSelector } from "selectors"
@@ -25,12 +25,15 @@ export const TurnoverReportContainer: React.FC = () => {
     const [selectedYears, setSelectedYears] = useState([
         String(currentYear - 1),
     ])
-    const { data: turnoverReportData, isLoading } =
-        widgetsApi.endpoints.getTurnoverReport.useQuery({
-            supplierId,
-            dateStart: `${currentYear - 3}-01-01`,
-            dateEnd: `${currentYear}-01-01`,
-        })
+    const {
+        data: turnoverReportData,
+        isLoading,
+        isFetching,
+    } = widgetsApi.endpoints.getTurnoverReport.useQuery({
+        supplierId,
+        dateStart: `${currentYear - 3}-01-01`,
+        dateEnd: `${currentYear}-01-01`,
+    })
 
     const [hoveredBarId, setHoveredBarId] = useState<number | null>(null)
     const { filteredData, yAxisTicks, totalTurnover } = useTurnoverData(
@@ -44,6 +47,20 @@ export const TurnoverReportContainer: React.FC = () => {
         menuState.menuFold,
         filteredData
     )
+
+    // сбрасываем выбранные bars если год удален из выбора
+    useEffect(() => {
+        const filteredBarsYears = selectedBars.filter((bar) => {
+            return selectedYears.includes(bar.year)
+        })
+        setSelectedBars(filteredBarsYears)
+    }, [selectedYears])
+
+    // сбрасываем значения bars и years если изменился текущий supplier
+    useEffect(() => {
+        setSelectedBars([])
+        setSelectedYears([String(currentYear - 1)])
+    }, [supplierId])
 
     // обработчик клика по столбцу
     const handleBarClick = useCallback(
@@ -69,7 +86,7 @@ export const TurnoverReportContainer: React.FC = () => {
         [selectedBars, setSelectedBars]
     )
     return (
-        <Spin spinning={isLoading}>
+        <Spin spinning={isLoading || isFetching}>
             <TurnoverReportComponent
                 turnoverContainerWidth={turnoverContainerWidth}
                 currentYear={currentYear}
