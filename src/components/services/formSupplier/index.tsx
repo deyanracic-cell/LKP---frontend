@@ -3989,7 +3989,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                         download
                                         icon={<FileExcelOutlined />}
                                         color="default"
-                                        variant="outlined"
+                                        ghost
                                     >
                                         cкачать
                                     </Button>
@@ -3999,7 +3999,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                                         rel="noreferrer"
                                         icon={<FileExcelOutlined />}
                                         color="default"
-                                        variant="outlined"
+                                        ghost
                                     >
                                         отсутствует файл
                                     </Button>
