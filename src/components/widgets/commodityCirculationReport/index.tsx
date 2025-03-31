@@ -69,6 +69,7 @@ export const TurnoverReportComponent: React.FC<ITurnoverReportComponent> = memo(
                             className="CommodityCirculationComponent__XAxis"
                             padding={{ left: 15 }}
                             tickMargin={7}
+                            interval={0}
                         />
                         <YAxis
                             tickCount={3}
@@ -100,12 +101,11 @@ export const TurnoverReportComponent: React.FC<ITurnoverReportComponent> = memo(
                                 return props.setHoveredBarId(null)
                             }}
                         >
-                            {props.filteredData.map((entry, index) => {
+                            {props.filteredData.map((entry) => {
                                 return (
                                     <Cell
                                         className="CommodityCirculationComponent__cell"
-                                        // eslint-disable-next-line react/no-array-index-key
-                                        key={`cell-${index}`}
+                                        key={entry.id}
                                         fill={
                                             props.selectedBars.filter((b) => {
                                                 return (

@@ -1,6 +1,6 @@
 import { useMemo } from "react"
 import { ITurnoverReportData } from "api/widgets/types"
-import { calculateYAxisTicks } from "../../../../components/widgets/commodityCirculationReport/helpers"
+import { calculateYAxisTicks } from "components/widgets/commodityCirculationReport/helpers"
 
 export const useTurnoverData = (
     turnoverReportData: ITurnoverReportData[],

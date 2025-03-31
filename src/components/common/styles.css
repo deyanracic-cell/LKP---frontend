@@ -552,3 +552,7 @@
 .ant-dropdown-trigger.ant-table-filter-trigger.active {
     color: var(--COLOR-ACTIVE_ITEMS);
 }
+
+.ant-spin-dot-item {
+    background-color: var(--COLOR-ACTIVE_ITEMS) !important;
+}
