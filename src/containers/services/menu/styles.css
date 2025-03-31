@@ -1,7 +1,7 @@
 @import "const/styles.css";
 
 .MenuContainer {
-    background-color: var(--LEFT_MENU_LAYOUT_COLOR);
+    background-color: var(--LEFT_MENU_LAYOUT_COLOR) !important;
     height: calc(var(--LEFT_MENU_HEIGHT));
 }
 .MenuContainer .ant-layout-sider-children {
