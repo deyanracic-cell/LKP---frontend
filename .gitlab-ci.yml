@@ -36,6 +36,7 @@ deploy-prod:
 
 deploy-dev:
     stage: deployDev
+    when: manual # отключаем авто деплой, теперь он по кнопке
     variables:
         GIT_STRATEGY: clone
     script:
