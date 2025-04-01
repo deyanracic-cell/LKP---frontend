@@ -41,11 +41,14 @@ export const getInfoPriorityGroup = (
 }
 export const getCommercialTermsFieldProps = (
     key: string,
-    rules: ICommercialRulesData[],
+    rules: ICommercialRulesData[] | undefined,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     form: React.MutableRefObject<any>[],
-    waresGroupsResponseData: IWaresGroupsComm[]
+    waresGroupsResponseData: IWaresGroupsComm[] | undefined
 ) => {
+    if (rules === undefined || waresGroupsResponseData === undefined) {
+        return null
+    }
     const { selectedWaresGroupsResponse } = getInfoPriorityGroup(
         form,
         waresGroupsResponseData
