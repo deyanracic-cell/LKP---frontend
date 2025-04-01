@@ -89,10 +89,12 @@ export const OutsourcingEmployeeAddOtherItems: React.FC<IOutsourcingEmployeeAddO
                         </p>
                     }
                     rules={[
+                        validationRules.employeeCard,
                         {
                             validator: validateOnlyRussianLetter,
                         },
                     ]}
+                    tooltip='В случае отсутствия отчества необходимо написать "нет отчества" - для тех пользователей, у которых нет отчества'
                 >
                     <Input disabled={props.isRevision} maxLength={99} />
                 </Form.Item>
