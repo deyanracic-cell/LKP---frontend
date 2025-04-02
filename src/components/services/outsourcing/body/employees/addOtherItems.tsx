@@ -19,6 +19,12 @@ import React, { memo } from "react"
 
 const { Option } = Select
 const minAgeDate = dayjs().add(-14, "year")
+// если текущий день и месяц не существуют в предыдущем году, отрегулируем на последний день предыдущего месяца
+const adjustedMinAgeDate = minAgeDate.date(
+    minAgeDate.date() > dayjs(minAgeDate).daysInMonth()
+        ? dayjs(minAgeDate).daysInMonth()
+        : minAgeDate.date()
+)
 
 export const OutsourcingEmployeeAddOtherItems: React.FC<IOutsourcingEmployeeAddOtherItemsProps> =
     memo((props) => {
@@ -115,6 +121,7 @@ export const OutsourcingEmployeeAddOtherItems: React.FC<IOutsourcingEmployeeAddO
                         size="small"
                         style={{ width: "100%" }}
                         locale={locale}
+                        defaultPickerValue={adjustedMinAgeDate}
                         disabledDate={(currentDate: Dayjs) => {
                             return minAgeDate.isBefore(currentDate, "day")
                         }}
