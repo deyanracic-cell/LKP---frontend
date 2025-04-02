@@ -62,6 +62,8 @@ export interface IOrganizationTypesData extends IValueLabel {
     code: string
 }
 
+export interface IValueLabelAlco extends IValueLabel {}
+
 export interface IOrganizationTypesResponse extends ICommonResponse {
     data: IOrganizationTypesData[]
 }
