@@ -90,7 +90,7 @@ export const HeaderLogin: React.FC<ILoginProps> = (props) => {
                                             }`}
                                         >
                                             <Dropdown menu={{ items, onClick }}>
-                                                <div className="subtitle">
+                                                <div className="HeaderLogin__supplier">
                                                     <span>
                                                         {
                                                             props.user
@@ -127,7 +127,7 @@ export const HeaderLogin: React.FC<ILoginProps> = (props) => {
                     {props.user?.login ? (
                         <>
                             <Link
-                                className="HeaderLogin__questionnaire"
+                                className={`HeaderLogin__questionnaire ${props.menuFold ? "HeaderLogin__questionnaire_opacity" : ""}`}
                                 to="/questionnaire"
                             >
                                 Анкетные данные
