@@ -26,6 +26,7 @@ import { FormSupplierStepTwo } from "./steps/stepTwo"
 import { FormSupplierStepThree } from "./steps/stepThree"
 import { FormSupplierStepFour } from "./steps/stepFour"
 import { useFormSupplierData } from "./useFormSupplierData"
+import { useAlcoholLicenseLogic } from "./useAlcoholLicenseLogic"
 
 export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
     (props) => {
@@ -81,6 +82,9 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
             standardFormsResponse,
             loadingStandardForms,
         } = useFormSupplierData()
+
+        const { isAlco, setIsAlco, optionsDisabledAlco } =
+            useAlcoholLicenseLogic(props.formMapRef)
 
         // если ранее отправлял анкету, блочим поля (null || true разрешено) (false блочим)
         const blockingFiled = useMemo(() => {
@@ -673,6 +677,9 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                             commercialOfferTypesResponse={
                                 commercialOfferTypesResponse
                             }
+                            optionsDisabledAlco={optionsDisabledAlco}
+                            setIsAlco={setIsAlco}
+                            isAlco={isAlco}
                         />
                         <FormSupplierStepTwo
                             disabledForm={props.disabledForm}

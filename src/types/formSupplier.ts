@@ -16,6 +16,7 @@ import {
     ISupplierDataByNameResponse,
     ITaxSystemsResponse,
     ITempModesResponse,
+    IValueLabelAlco,
     IValueLabelTypical,
     IValueLabelTypicalResponse,
 } from "api/formSupplier/types"
@@ -73,6 +74,16 @@ export interface IFormSupplierStepOneProps {
     organizationStatusTMResponse: IValueLabelTypicalResponse | undefined
     organizationTypesResponse: IOrganizationTypesResponse | undefined
     commercialOfferTypesResponse: IValueLabelTypicalResponse | undefined
+    optionsDisabledAlco: (
+        options: IValueLabelAlco[] | undefined,
+        alcoIs: number | undefined
+    ) => {
+        label: any
+        value: any
+        disabled: boolean
+    }[]
+    setIsAlco: React.Dispatch<React.SetStateAction<number | undefined>>
+    isAlco: number | undefined
 }
 export interface IFormSupplierStepTwoProps {
     disabledForm: boolean

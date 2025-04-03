@@ -1287,6 +1287,7 @@ export const FormSupplierStepOne: React.FC<IFormSupplierStepOneProps> = memo(
                     />
                     <ProFormDependency name={["alcoIs"]}>
                         {({ alcoIs }) => {
+                            props.setIsAlco(alcoIs)
                             return alcoIs ? (
                                 <>
                                     <ProFormGroup>
@@ -1573,7 +1574,7 @@ export const FormSupplierStepOne: React.FC<IFormSupplierStepOneProps> = memo(
                                     <ProFormDependency
                                         name={["waresFood", "groupType"]}
                                     >
-                                        {(depValues) => {
+                                        {({ waresFood, groupType }) => {
                                             return (
                                                 <ProFormSelect
                                                     disabled={
@@ -1593,22 +1594,26 @@ export const FormSupplierStepOne: React.FC<IFormSupplierStepOneProps> = memo(
                                                             index
                                                         )
                                                     }}
-                                                    options={props.waresGroupsResponse?.data
-                                                        .filter((d) => {
-                                                            return (
-                                                                d.waresType ===
-                                                                    depValues.waresFood &&
-                                                                d.groupTypeId ===
-                                                                    depValues.groupType
-                                                            )
-                                                        })
-                                                        .map((d) => {
-                                                            return {
-                                                                value: d.groupId,
-                                                                label: d.groupName,
-                                                                key: `${d.groupTypeId}-${index}-segmentType`,
-                                                            }
-                                                        })}
+                                                    options={props.optionsDisabledAlco(
+                                                        props.waresGroupsResponse?.data
+                                                            .filter((d) => {
+                                                                return (
+                                                                    d.waresType ===
+                                                                        waresFood &&
+                                                                    d.groupTypeId ===
+                                                                        groupType
+                                                                )
+                                                            })
+                                                            .map((d) => {
+                                                                return {
+                                                                    value: d.groupId,
+                                                                    label: d.groupName,
+                                                                    // groupCode:
+                                                                    //     d.groupCode,
+                                                                }
+                                                            }),
+                                                        props.isAlco
+                                                    )}
                                                     rules={[
                                                         validationRules.required,
                                                     ]}
