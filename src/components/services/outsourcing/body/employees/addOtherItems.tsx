@@ -195,6 +195,9 @@ export const OutsourcingEmployeeAddOtherItems: React.FC<IOutsourcingEmployeeAddO
                         size="small"
                         style={{ width: "100%" }}
                         locale={locale}
+                        disabledDate={(currentDate: Dayjs) => {
+                            return dayjs().isBefore(currentDate, "day")
+                        }}
                     />
                 </Form.Item>
 
