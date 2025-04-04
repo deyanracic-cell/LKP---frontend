@@ -10,9 +10,7 @@ import {
     validateAddress,
     validateInnIndividual,
     validateMaskPhoneNumber,
-    validateNumberPassport,
     validateOnlyRussianLetter,
-    validateSeriesPassport,
     validationRules,
 } from "utils/validationRules"
 import React, { memo } from "react"
@@ -146,14 +144,14 @@ export const OutsourcingEmployeeAddOtherItems: React.FC<IOutsourcingEmployeeAddO
                                     message:
                                         "Пожалуйста, введите серию паспорта",
                                 },
-                                { validator: validateSeriesPassport },
+                                // { validator: validateSeriesPassport },
                             ]}
                         >
                             <Input
                                 disabled={props.isRevision}
                                 placeholder="серия"
                                 style={{ marginLeft: "10px" }}
-                                maxLength={4}
+                                // maxLength={4}
                             />
                         </Form.Item>
                     </Col>
@@ -170,15 +168,13 @@ export const OutsourcingEmployeeAddOtherItems: React.FC<IOutsourcingEmployeeAddO
                                     message:
                                         "Пожалуйста, введите номер паспорта",
                                 },
-                                // { pattern: new RegExp("^\\d{6}$"),
-                                // message: "Номер должен состоять из 6 цифр" }
-                                { validator: validateNumberPassport },
+                                // { validator: validateNumberPassport },
                             ]}
                         >
                             <Input
                                 placeholder="номер"
                                 disabled={props.isRevision}
-                                maxLength={6}
+                                // maxLength={6}
                             />
                         </Form.Item>
                     </Col>
