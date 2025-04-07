@@ -1,4 +1,4 @@
-import "../styles.css"
+import React, { memo } from "react"
 import { Form, Input } from "antd"
 import {
     ProForm,
@@ -6,14 +6,18 @@ import {
     ProFormText,
     StepsForm,
 } from "@ant-design/pro-components"
-import React, { memo } from "react"
+// eslint-disable-next-line import/no-extraneous-dependencies
+import { PhoneOutlined } from "@ant-design/icons"
+import { MaskedInput } from "antd-mask-input"
+
 import {
     validateOnlyRussianLetter,
-    validatePhoneNumber,
     validationRules,
     validatePassword,
     validateConfirmPassword,
 } from "utils/validationRules"
+
+import "../styles.css"
 
 export const SignUpFormStepTwo: React.FC = memo(() => {
     return (
@@ -54,7 +58,9 @@ export const SignUpFormStepTwo: React.FC = memo(() => {
                     rules={[{ validator: validateOnlyRussianLetter }]}
                 />
             </ProForm.Group>
-            <ProFormText
+            <Form.Item
+                className="SignUpForm__phone"
+                name="phone"
                 label={
                     <p className="SignUpForm__subtitle">
                         Номер телефона{" "}
@@ -63,34 +69,19 @@ export const SignUpFormStepTwo: React.FC = memo(() => {
                         </span>
                     </p>
                 }
-                name="phone"
                 rules={[
-                    validationRules.required,
                     {
-                        validator: validatePhoneNumber,
+                        required: true,
+                        message: "Пожалуйста, введите телефон!",
+                        pattern: /^\+7 \d{3} \d{3} \d{2} \d{2}$/,
                     },
                 ]}
-                fieldProps={{
-                    maxLength: 12,
-                    onChange: (e: React.ChangeEvent<HTMLInputElement>) => {
-                        const numericValue = e.target.value.replace(/\D/g, "")
-                        e.target.value = `+7 ${numericValue.slice(0, 10)}`
-                    },
-                    onBlur: (
-                        e: React.FocusEvent<HTMLInputElement, Element>
-                    ) => {
-                        const numericValue = e.target.value
-                            .replace(/\D/g, "")
-                            .slice(1)
-                        if (numericValue.length < 10) {
-                            e.target.value = `+7 `
-                        }
-                    },
-                }}
-                normalize={(value: string) => {
-                    return value ? value.replace("+7 ", "") : ""
-                }}
-            />
+            >
+                <MaskedInput
+                    mask="+7 000 000 00 00"
+                    prefix={<PhoneOutlined rev={undefined} />}
+                />
+            </Form.Item>
             <ProFormText
                 label={
                     <p className="SignUpForm__subtitle">
