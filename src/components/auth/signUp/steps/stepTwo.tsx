@@ -1,4 +1,4 @@
-import React, { memo } from "react"
+import "../styles.css"
 import { Form, Input } from "antd"
 import {
     ProForm,
@@ -6,6 +6,7 @@ import {
     ProFormText,
     StepsForm,
 } from "@ant-design/pro-components"
+import React, { memo } from "react"
 // eslint-disable-next-line import/no-extraneous-dependencies
 import { PhoneOutlined } from "@ant-design/icons"
 import { MaskedInput } from "antd-mask-input"
@@ -16,8 +17,6 @@ import {
     validatePassword,
     validateConfirmPassword,
 } from "utils/validationRules"
-
-import "../styles.css"
 
 export const SignUpFormStepTwo: React.FC = memo(() => {
     return (
