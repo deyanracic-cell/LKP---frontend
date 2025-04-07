@@ -58,6 +58,22 @@ export interface ISupplierDataByNameResponse {
     result: { data: ISupplierDataByName }[]
 }
 
+export interface IBankData {
+    data: {
+        data: {
+            bic: string
+            correspondent_account: string
+            inn: string
+            kpp: string
+        }
+        unrestricted_value: string
+        value: string
+    }
+}
+export interface IBankDataResponse extends ICommonResponse {
+    data: IBankData
+}
+
 export interface IOrganizationTypesData extends IValueLabel {
     code: string
 }
