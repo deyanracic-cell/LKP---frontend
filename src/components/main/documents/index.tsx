@@ -21,6 +21,7 @@ export const Document: React.FC<IDocumentProps> = (props) => {
 
             <div
                 contentEditable="true"
+                // eslint-disable-next-line react/no-danger
                 dangerouslySetInnerHTML={{
                     __html: props.code,
                 }}

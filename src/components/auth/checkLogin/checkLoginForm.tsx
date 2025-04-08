@@ -55,20 +55,14 @@ export const CheckLoginForm: React.FC<CheckLoginFormProps> = (props) => {
                         message: "Пожалуйста, введите пользователя!",
                     },
                 ]}
+                normalize={(value) => value?.replaceAll?.(" ", "")}
             >
                 <Input
-                    prefix={
-                        <UserOutlined
-                            className="site-form-item-icon"
-                            rev={undefined}
-                        />
-                    }
+                    prefix={<UserOutlined className="site-form-item-icon" />}
                     placeholder="Email / Логин"
                     autoComplete="username"
-                    value={
-                        props.user && props.user.login ? props.user.login : ""
-                    }
-                    disabled={props.user && props.user.login ? true : false}
+                    value={props?.user?.login ?? ""}
+                    disabled={!!(props.user && props.user.login)}
                 />
             </Form.Item>
             {props.user &&
@@ -89,6 +83,7 @@ export const CheckLoginForm: React.FC<CheckLoginFormProps> = (props) => {
                                 message: "Пожалуйста, введите пароль!",
                             },
                         ]}
+                        normalize={(value) => value?.replaceAll?.(" ", "")}
                     >
                         <Input.Password
                             prefix={
