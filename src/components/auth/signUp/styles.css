@@ -214,3 +214,7 @@
 .SignUpForm__stepForm .ant-form-item-explain {
     padding-top: 6px;
 }
+
+.SignUpForm__phone.ant-form-item-has-error .ant-input-outlined {
+    border: 1px solid red;
+}

@@ -2,9 +2,28 @@
 
 import type { UploadRequestOption } from "rc-upload/lib/interface"
 import { UploadFile } from "antd/lib"
-import { IDiadocCounteragent, IFilePostData } from "api/formSupplier/types"
+import {
+    ICitiesResponse,
+    ICitiesTransportSchemeResponse,
+    ICommercialRulesResponse,
+    IContactsResponse,
+    IDiadocCounteragent,
+    IFilePostData,
+    IFilesSystemsResponse,
+    IFreeDeliveryResponse,
+    IOrganizationTypesResponse,
+    ISaveFormPostSecondStep,
+    ISupplierDataByNameResponse,
+    ITaxSystemsResponse,
+    ITempModesResponse,
+    IValueLabelAlco,
+    IValueLabelTypical,
+    IValueLabelTypicalResponse,
+} from "api/formSupplier/types"
 import { DebouncedFunc } from "lodash"
 import Reaptcha from "reaptcha"
+import { IWaresGroupsRegistrationResponse } from "api/registrartion/types"
+import { IValueResponse } from "api/types"
 import { IWaresGroupsComm } from "api/common/types"
 import { IValueLabel } from "./common"
 
@@ -31,7 +50,135 @@ export interface FromSupplierComponentProps {
     requiredPriority: boolean
     handlePriorityChangeRequired: (waresGroups: ISupplierWaresGroup[]) => void
 }
+export interface IFormSupplierStepOneProps {
+    disabledForm: boolean
+    blockingFiled: boolean | undefined
+    requiredPriority: boolean
+    formMapRef: React.MutableRefObject<React.MutableRefObject<any>[]>
+    debouncedFetch: DebouncedFunc<(text: string) => void>
+    submitStepRegistration(
+        steps: number,
+        needSuccessMess: boolean
+    ): Promise<boolean | void>
+    diadocCounteragentsFetch: (inn: string) => void
+    handleWaresGroupChange: (index: number) => void
+    handleWaresFoodChange: (index: number) => void
+    handleSegmentsChange: (index: number) => void
+    handlePriorityChange: (e: any, index: number) => void
+    diadocCounteragentsResponse: IDiadocCounteragent[]
+    contactListResponse: IContactsResponse | undefined
+    infoByName: ISupplierDataByNameResponse | undefined
+    taxSystemsResponse: ITaxSystemsResponse | undefined
+    formatsResponse: IValueResponse | undefined
+    waresGroupsResponse: IWaresGroupsRegistrationResponse | undefined
+    organizationStatusTMResponse: IValueLabelTypicalResponse | undefined
+    organizationTypesResponse: IOrganizationTypesResponse | undefined
+    commercialOfferTypesResponse: IValueLabelTypicalResponse | undefined
+    optionsDisabledAlco: (
+        options: IValueLabelAlco[] | undefined,
+        alcoIs: number | undefined
+    ) => {
+        label: any
+        value: any
+        disabled: boolean
+    }[]
+    setIsAlco: React.Dispatch<React.SetStateAction<number | undefined>>
+    isAlco: number | undefined
+}
+export interface IFormSupplierStepTwoProps {
+    disabledForm: boolean
+    blockingFiled: boolean | undefined
+    submitStepRegistration(
+        steps: number,
+        needSuccessMess: boolean
+    ): Promise<boolean | void>
+    handleChangeCitiesTransportSchemes: (
+        allValues: Partial<ISaveFormPostSecondStep>
+    ) => void
+    returnStandardFileList: () => string
+    propsTypicalConditions: (
+        value: any,
+        options: any
+    ) => {
+        className?: string | undefined
+        help?: string | JSX.Element | undefined
+        validateStatus?:
+            | ""
+            | "success"
+            | "error"
+            | "warning"
+            | "validating"
+            | undefined
+        rules: any[]
+    }
+    optionsDisabled: (options: IValueLabelTypical[] | undefined) => {
+        label: any
+        value: any
+        disabled: boolean
+    }[]
+    citiesTransportSchemeResponse: ICitiesTransportSchemeResponse | undefined
+    methodSendingResponse: IValueLabelTypicalResponse | undefined
+    conditionsSendingResponse: IValueLabelTypicalResponse | undefined
+    waresGroupsResponse: IWaresGroupsRegistrationResponse | undefined
+    freeDeliveryResponse: IFreeDeliveryResponse | undefined
+    citiesResponse: ICitiesResponse | undefined
+    tempModesResponse: ITempModesResponse | undefined
+}
 
+export interface IFormSupplierStepThreeProps {
+    disabledForm: boolean
+    blockingFiled: boolean | undefined
+    formMapRef: React.MutableRefObject<React.MutableRefObject<any>[]>
+    submitStepRegistration(
+        steps: number,
+        needSuccessMess: boolean
+    ): Promise<boolean | void>
+    propsRulesTypicalConditions: (
+        value: number | undefined,
+        key: string,
+        addonAfter: string
+    ) => {
+        fieldProps:
+            | {
+                  addonAfter: string
+                  className?: undefined
+              }
+            | {
+                  className: string
+                  addonAfter: string
+              }
+        help?: string | JSX.Element | undefined
+        validateStatus?: any
+        rules: any[]
+    }
+    propsTypicalConditions: (
+        value: any,
+        options: any
+    ) => {
+        className?: string | undefined
+        help?: string | JSX.Element | undefined
+        validateStatus?:
+            | ""
+            | "success"
+            | "error"
+            | "warning"
+            | "validating"
+            | undefined
+        rules: any[]
+    }
+    commercialRulesResponse: ICommercialRulesResponse | undefined
+    waresGroupsResponse: IWaresGroupsRegistrationResponse | undefined
+    transferOfOwnershipResponse: IValueLabelTypicalResponse | undefined
+}
+export interface IFormSupplierStepFourProps {
+    disabledForm: boolean
+    blockingFiled: boolean | undefined
+    priceListTemplateLink: string | null
+    filesResponse: IFilesSystemsResponse | undefined
+    returnFileList(codeFile: string): UploadFile<any>[]
+    uploadFile(options: UploadRequestOption<any>, codeFile: string): void
+    deleteFile(file: UploadFile<File>): Promise<boolean | void>
+}
 export interface ISupplierName {
     full_with_opf: string
     short_with_opf: string

@@ -29,11 +29,11 @@ export const getInfoPriorityGroup = (
     selectedWaresGroupsResponse: IWaresGroupsComm | undefined
 } => {
     const waresGroups: IWaresGroupForm[] =
-        form[0].current.getFieldValue("waresGroups")
-    const waresGroupPriority = waresGroups.find((g) => {
+        form[0]?.current?.getFieldValue("waresGroups")
+    const waresGroupPriority = waresGroups?.find((g) => {
         return g.priority
     })
-    const selectedWaresGroupsResponse = waresGroupsResponseData.find((e) => {
+    const selectedWaresGroupsResponse = waresGroupsResponseData?.find((e) => {
         return e.groupId === waresGroupPriority?.segmentType
     })
 
@@ -41,11 +41,14 @@ export const getInfoPriorityGroup = (
 }
 export const getCommercialTermsFieldProps = (
     key: string,
-    rules: ICommercialRulesData[],
+    rules: ICommercialRulesData[] | undefined,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     form: React.MutableRefObject<any>[],
-    waresGroupsResponseData: IWaresGroupsComm[]
+    waresGroupsResponseData: IWaresGroupsComm[] | undefined
 ) => {
+    if (rules === undefined || waresGroupsResponseData === undefined) {
+        return null
+    }
     const { selectedWaresGroupsResponse } = getInfoPriorityGroup(
         form,
         waresGroupsResponseData

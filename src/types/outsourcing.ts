@@ -44,7 +44,6 @@ export interface IOutsourcingState {
     viewEditEmployee: boolean
     viewAddPretension: boolean
     editPretensionId: string
-    employeePhoto: null | string
     applicationEmpoyees: applicationEmpoyeeInfo[]
     currentEmployeeUpdateGuid: string
     checkFilterApplicationEmployees: string[]
@@ -106,6 +105,21 @@ export interface IOutsourcingEmployeeAddComponentProps {
     listCities: IValue[]
     title: string
     isRevision?: boolean
+    setEmployeePhoto: React.Dispatch<React.SetStateAction<string | null>>
+    employeePhoto: string | null
+}
+
+export interface IOutsourcingEmployeeAddOtherItemsProps {
+    isRevision?: boolean
+    form: FormInstance<any>
+    listCities: IValue[]
+}
+
+export interface IUploadPhotoProps {
+    isEdit: boolean
+    visible: boolean
+    setEmployeePhoto: React.Dispatch<React.SetStateAction<string | null>>
+    employeePhoto: string | null
 }
 
 export interface IOutsourcingPretensionsComponentProps {

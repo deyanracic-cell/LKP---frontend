@@ -1,14 +1,11 @@
 /* eslint-disable */
 
-import React, { useLayoutEffect, useState } from "react"
+import React, { memo, useLayoutEffect, useState } from "react"
 import { PlusOutlined } from "@ant-design/icons"
 import { Image, Row, Upload, UploadFile, UploadProps } from "antd"
 import { BASE_URL } from "modules/api"
 import type { GetProp } from "antd"
-import { useAppDispatch } from "redux/store"
-import { outsourcingActions } from "redux/actions"
-import { useSelector } from "react-redux"
-import { IRootState } from "redux/reducers/state"
+import { IUploadPhotoProps } from "types"
 
 type FileType = Parameters<GetProp<UploadProps, "beforeUpload">>[0]
 
@@ -20,20 +17,10 @@ const getBase64 = (file: FileType): Promise<string> =>
         reader.onerror = (error) => reject(error)
     })
 
-interface UploadPhotoProps {
-    isEdit: boolean
-    visible: boolean
-}
-
-export const UploadPhoto: React.FC<UploadPhotoProps> = (props) => {
-    const dispatch = useAppDispatch()
+export const UploadPhoto: React.FC<IUploadPhotoProps> = memo((props) => {
     const [previewOpen, setPreviewOpen] = useState(false)
     const [previewImage, setPreviewImage] = useState<string | undefined>("")
     const [fileList, setFileList] = useState<UploadFile[]>([])
-
-    const employeePhoto = useSelector((state: IRootState) => {
-        return state.outsourcing.employeePhoto
-    })
 
     useLayoutEffect(() => {
         if (!props.visible) {
@@ -47,18 +34,18 @@ export const UploadPhoto: React.FC<UploadPhotoProps> = (props) => {
     useLayoutEffect(() => {
         if (props.isEdit) {
             // получаем изображение из outsourcing.employeePhoto
-            if (employeePhoto) {
-                const mimeType = employeePhoto.startsWith("data:image/")
+            if (props.employeePhoto) {
+                const mimeType = props.employeePhoto.startsWith("data:image/")
                     ? ""
                     : "data:image/jpeg;base64,"
-                setPreviewImage(`${mimeType}${employeePhoto}`)
+                setPreviewImage(`${mimeType}${props.employeePhoto}`)
                 // устанавливаем fileList с уже загруженной картинкой
                 setFileList([
                     {
                         uid: "-1",
                         name: "photo",
                         status: "done",
-                        thumbUrl: `${mimeType}${employeePhoto}`,
+                        thumbUrl: `${mimeType}${props.employeePhoto}`,
                     },
                 ])
             } else {
@@ -69,7 +56,7 @@ export const UploadPhoto: React.FC<UploadPhotoProps> = (props) => {
     }, [
         props.isEdit,
         props.visible,
-        employeePhoto,
+        props.employeePhoto,
         setFileList,
         setPreviewImage,
     ])
@@ -88,14 +75,12 @@ export const UploadPhoto: React.FC<UploadPhotoProps> = (props) => {
     }) => {
         if (newFileList.length > 0) {
             getBase64(file.originFileObj as FileType).then((result) => {
-                dispatch(
-                    outsourcingActions.setEmployeePhoto(
-                        result.replace(/^data:image\/\w+;base64,/, "")
-                    )
+                props.setEmployeePhoto(
+                    result.replace(/^data:image\/\w+;base64,/, "")
                 )
             })
         } else {
-            dispatch(outsourcingActions.setEmployeePhoto(""))
+            props.setEmployeePhoto(null)
         }
         setFileList(newFileList)
     }
@@ -139,4 +124,4 @@ export const UploadPhoto: React.FC<UploadPhotoProps> = (props) => {
             )}
         </Row>
     )
-}
+})

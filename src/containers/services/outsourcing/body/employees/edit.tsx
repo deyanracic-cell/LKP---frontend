@@ -1,6 +1,4 @@
-/* eslint-disable */
-
-import React, { useEffect, useState } from "react"
+import React, { useCallback, useEffect, useState } from "react"
 import { Form } from "antd"
 import { useSelector } from "react-redux"
 import { IRootState } from "redux/reducers/state"
@@ -13,12 +11,19 @@ import { openNotification } from "modules/common"
 import dayjs from "dayjs"
 
 export const OutsourcingEmployeeEditContainer: React.FC = () => {
-    const { currentEmployeeUpdateGuid, viewEditEmployee, employeePhoto } =
-        useSelector((state: IRootState) => state.outsourcing)
-    const stateCommon = useSelector((state: IRootState) => state.common)
-    const currentSupplier = useSelector(
-        (state: IRootState) => state.user.currentSupplier
+    const dispatch = useAppDispatch()
+    const [form] = Form.useForm()
+    const { currentEmployeeUpdateGuid, viewEditEmployee } = useSelector(
+        (state: IRootState) => {
+            return state.outsourcing
+        }
     )
+    const stateCommon = useSelector((state: IRootState) => {
+        return state.common
+    })
+    const currentSupplier = useSelector((state: IRootState) => {
+        return state.user.currentSupplier
+    })
 
     const {
         data: getCurrentEmployee,
@@ -29,75 +34,81 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
         stores:
             stateCommon.checkStores.length !==
             stateCommon.availableStores.length
-                ? stateCommon.checkStores.map((param) => param.id).join(",")
+                ? stateCommon.checkStores
+                      .map((param) => {
+                          return param.id
+                      })
+                      .join(",")
                 : "None",
         returnFiles: true,
         employeeGuid: currentEmployeeUpdateGuid,
     })
-
-    const dispatch = useAppDispatch()
-    const [form] = Form.useForm()
     const [employeeUpdatePerformFetch, { isLoading: loading }] =
         outsourcingApi.endpoints.updateOtsourcingEmployee.useMutation()
-    const [isRevision, setIsRevision] = useState(false)
 
+    const [isRevision, setIsRevision] = useState(false)
+    const [employeePhoto, setEmployeePhoto] = useState<null | string>(null)
+
+    const formatPhoneForMaskedInput = useCallback(
+        (rawPhone: string): string => {
+            if (!rawPhone) return rawPhone
+            const digitsOnly = rawPhone.replace(/\D/g, "")
+            let formattedPhone = digitsOnly
+
+            if (
+                (digitsOnly.length === 11 && digitsOnly.startsWith("7")) ||
+                digitsOnly.startsWith("8")
+            ) {
+                formattedPhone = `+7 ${digitsOnly.substring(1, 4)} ${digitsOnly.substring(4, 7)} ${digitsOnly.substring(7, 9)} ${digitsOnly.substring(9, 11)}`
+            } else if (digitsOnly.length === 10 && digitsOnly.startsWith("9")) {
+                formattedPhone = `+7 ${digitsOnly.substring(0, 3)} ${digitsOnly.substring(3, 6)} ${digitsOnly.substring(6, 8)} ${digitsOnly.substring(8, 10)}`
+            }
+
+            return formattedPhone
+        },
+        []
+    )
     useEffect(() => {
         if (getCurrentEmployee?.data.tableContent && viewEditEmployee) {
+            const employeeData = getCurrentEmployee.data.tableContent[0]
+            const formattedPhone = formatPhoneForMaskedInput(employeeData.phone)
             form.setFieldsValue({
-                // fileData: getCurrentEmployee?.data.tableContent[0].fileData,
-                inn: getCurrentEmployee.data.tableContent[0].inn,
-                surname: getCurrentEmployee.data.tableContent[0].surname,
-                firstname: getCurrentEmployee.data.tableContent[0].firstname,
-                patronymic: getCurrentEmployee.data.tableContent[0].patronymic,
-                passportSeries:
-                    getCurrentEmployee.data.tableContent[0].passportSeries,
-                passportNumber:
-                    getCurrentEmployee.data.tableContent[0].passportNumber,
-                address: getCurrentEmployee.data.tableContent[0].address,
-                phone: getCurrentEmployee.data.tableContent[0].phone,
-                birthdate: dayjs(
-                    getCurrentEmployee.data.tableContent[0].birthdate,
-                    "DD.MM.YYYY"
-                ),
-                city: getCurrentEmployee.data.tableContent[0].city,
-                date: dayjs(
-                    getCurrentEmployee.data.tableContent[0].date,
-                    "DD.MM.YYYY"
-                ),
-                oldSurname: getCurrentEmployee.data.tableContent[0].oldSurname,
+                inn: employeeData.inn,
+                surname: employeeData.surname,
+                firstname: employeeData.firstname,
+                patronymic: employeeData.patronymic,
+                passportSeries: employeeData.passportSeries,
+                passportNumber: employeeData.passportNumber,
+                address: employeeData.address,
+                phone: formattedPhone,
+                birthdate: dayjs(employeeData.birthdate, "DD.MM.YYYY"),
+                city: employeeData.city,
+                date: dayjs(employeeData.date, "DD.MM.YYYY"),
+                oldSurname: employeeData.oldSurname,
                 passportIssueDate: dayjs(
-                    getCurrentEmployee.data.tableContent[0].passportIssueDate,
+                    employeeData.passportIssueDate,
                     "YYYY.MM.DD"
                 ),
             })
-            setIsRevision(
-                getCurrentEmployee.data.tableContent[0].statusName ===
-                    "REVISION"
-            )
-            dispatch(
-                outsourcingActions.setEmployeePhoto(
-                    getCurrentEmployee.data.tableContent[0].fileData
-                        ? getCurrentEmployee.data.tableContent[0].fileData
-                        : null
-                )
-            )
+            setIsRevision(employeeData.statusName === "REVISION")
+            setEmployeePhoto(employeeData.fileData)
         }
     }, [
         form,
-        dispatch,
+        setEmployeePhoto,
         getCurrentEmployee,
         viewEditEmployee,
         currentEmployeeUpdateGuid,
     ])
-    const close = () => {
+
+    const close = useCallback(() => {
         form.resetFields()
         dispatch(outsourcingActions.setViewEditEmployee(false))
-        dispatch(outsourcingActions.setEmployeePhoto(null))
-    }
+        setEmployeePhoto(null)
+    }, [form, setEmployeePhoto])
 
-    const applyParameters = async () => {
+    const applyParameters = useCallback(async () => {
         await form.validateFields()
-
         if (!employeePhoto) {
             openNotification(
                 "warning",
@@ -108,9 +119,9 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
         }
 
         const formValues = form.getFieldsValue()
-        const matchingCity = stateCommon.availableCities.find(
-            (city) => city.value === formValues.city
-        )
+        const matchingCity = stateCommon.availableCities.find((city) => {
+            return city.value === formValues.city
+        })
         const cityValues = matchingCity ? matchingCity.id : formValues.city
         const requestData: IOutsourcingEmployeeUpdateRequest = {
             employeeGuid: currentEmployeeUpdateGuid,
@@ -118,7 +129,11 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
             stores:
                 stateCommon.checkStores.length !==
                 stateCommon.availableStores.length
-                    ? stateCommon.checkStores.map((param) => param.id).join(",")
+                    ? stateCommon.checkStores
+                          .map((param) => {
+                              return param.id
+                          })
+                          .join(",")
                     : "None",
             inn: formValues.inn,
             name: `${formValues.surname} ${formValues.firstname} ${formValues.patronymic}`,
@@ -156,7 +171,17 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
         } catch (error) {
             console.error(error)
         }
-    }
+    }, [
+        refreshCurrentEmployee,
+        close,
+        employeeUpdatePerformFetch,
+        form,
+        stateCommon,
+        currentEmployeeUpdateGuid,
+        currentSupplier.id,
+        isRevision,
+        employeePhoto,
+    ])
 
     return (
         <OutsourcingEmployeeAddComponent
@@ -168,6 +193,8 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
             listCities={stateCommon.availableCities}
             title="Редактирование сотрудника"
             isRevision={!isRevision}
+            setEmployeePhoto={setEmployeePhoto}
+            employeePhoto={employeePhoto}
         />
     )
 }

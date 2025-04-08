@@ -23,23 +23,30 @@ export const ServicesList: React.FC<Props> = (props) => {
     const location = useLocation()
     const menuState = useSelector(menuSelector(location.pathname), shallowEqual)
     let authServices = authorizedServices(props.user.roles)
+
     const {
         data: penaltyInformationResponse,
         isFetching: penaltyInformationResponseLoading,
-    } = undersupplyApi.endpoints.getPenaltyInfo.useQuery({
-        supplierCode: props.user.currentSupplier.id,
-    })
+    } = undersupplyApi.endpoints.getPenaltyInfo.useQuery(
+        {
+            supplierCode: props.user.currentSupplier.id,
+        },
+        { skip: !authServices.has(Services.supplierUndersupply) }
+    )
     const { data: applicationsInfo, isFetching: applicationsInfoLoading } =
         scheduleDeliveryApi.endpoints.getApplicationsInfo.useQuery(
-            props.user.currentSupplier.id
+            props.user.currentSupplier.id,
+            { skip: !authServices.has(Services.scheduleDelivery) }
         )
     const { data: registerInfo, isFetching: registerInfoLoading } =
         invoiceApi.endpoints.getRegistersInfo.useQuery(
-            props.user.currentSupplier.id
+            props.user.currentSupplier.id,
+            { skip: !authServices.has(Services.invoice) }
         )
     const { data: outsourcingInfo, isFetching: outsourcingInfoLoading } =
         outsourcingApi.endpoints.getOutsourcingInfo.useQuery(
-            props.user.currentSupplier.id
+            props.user.currentSupplier.id,
+            { skip: !authServices.has(Services.outsourcing) }
         )
     return (
         <section

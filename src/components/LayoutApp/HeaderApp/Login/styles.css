@@ -82,6 +82,10 @@
 .ant-layout-sider-collapsed .subtitle {
     display: none;
 }
+
+.ant-layout-sider-collapsed .HeaderLogin__supplier {
+    display: none;
+}
 .HeaderLogin__loginContainer {
     width: var(--LEFT_MENU_WIDTH);
     flex-direction: row;
@@ -111,8 +115,14 @@
     font-size: 20px;
     margin: 0;
 }
-.subtitle span {
+.HeaderLogin__supplier {
+    max-width: 209px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.HeaderLogin__supplier span {
     font-size: 12px;
+    white-space: nowrap;
 }
 .HeaderLogin__avatar {
     background-color: #d0e6f0;
@@ -175,13 +185,18 @@
     font-style: normal;
     font-weight: 700;
     line-height: 120%;
-    word-wrap: break-word;
+    /* word-wrap: break-word; */
     opacity: 0.3;
     margin-left: 55px;
     display: flex;
     gap: 5px;
     align-items: center;
     transition: opacity 0.3s ease;
+    white-space: nowrap;
+}
+.HeaderLogin__questionnaire_opacity {
+    opacity: 0;
+    pointer-events: none;
 }
 .HeaderLogin__questionnaire:hover {
     opacity: 1;
