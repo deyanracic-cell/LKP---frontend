@@ -39,7 +39,7 @@ export const FormSupplierStepFour: React.FC<IFormSupplierStepFourProps> = memo(
                             download
                             icon={<FileExcelOutlined />}
                             color="default"
-                            variant="outlined"
+                            // variant="outlined"
                         >
                             cкачать
                         </Button>
@@ -49,7 +49,7 @@ export const FormSupplierStepFour: React.FC<IFormSupplierStepFourProps> = memo(
                             rel="noreferrer"
                             icon={<FileExcelOutlined />}
                             color="default"
-                            variant="outlined"
+                            // variant="outlined"
                         >
                             отсутствует файл
                         </Button>
