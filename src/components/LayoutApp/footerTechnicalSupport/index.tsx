@@ -12,7 +12,12 @@ export const FooterTechnicalSupport: React.FC<FooterTechnicalSupportProps> = (
         <div
             className={`FooterTechnicalSupport ${props.menuFold ? "FooterTechnicalSupport_menuFold" : ""}`}
         >
-            <a className="FooterTechnicalSupport__link" href="tel:+88002502684">
+            <a
+                className="FooterTechnicalSupport__link"
+                href="https://t.me/nevada_lkp_bot"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
                 <div className="FooterTechnicalSupport__iconContainer">
                     <TechnicalIcon className="FooterTechnicalSupport__icon" />
                 </div>
