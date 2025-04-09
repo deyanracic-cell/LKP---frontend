@@ -169,7 +169,6 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
             refreshCurrentEmployee() // после обновления данных - получаем новые данные по обновленному пользователю
             close()
         } catch (error) {
-            // eslint-disable-next-line no-console
             console.error(error)
         }
     }, [
