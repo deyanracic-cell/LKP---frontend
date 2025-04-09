@@ -355,12 +355,12 @@ export const FormSupplierStepOne: React.FC<IFormSupplierStepOneProps> = memo(
                                         _: RuleObject,
                                         value: string
                                     ) => {
-                                        props.debouncedBikDataFetchCancel() // отменяем отложенный вызов дебаунс
                                         return validateBik(_, value)
                                     },
                                 },
                             ]}
                             fieldProps={{
+                                maxLength: 9,
                                 onChange: (
                                     e: React.ChangeEvent<HTMLInputElement>
                                 ) => {
@@ -373,6 +373,7 @@ export const FormSupplierStepOne: React.FC<IFormSupplierStepOneProps> = memo(
                         />
                         <ProFormText
                             fieldProps={{
+                                maxLength: 20,
                                 suffix: props.loadingInfoBankData ? (
                                     <Spin size="small" />
                                 ) : null,
@@ -396,6 +397,7 @@ export const FormSupplierStepOne: React.FC<IFormSupplierStepOneProps> = memo(
                         />
                         <ProFormText
                             fieldProps={{
+                                maxLength: 200,
                                 suffix: props.loadingInfoBankData ? (
                                     <Spin size="small" />
                                 ) : null,
@@ -413,6 +415,9 @@ export const FormSupplierStepOne: React.FC<IFormSupplierStepOneProps> = memo(
                             rules={[validationRules.required]}
                         />
                         <ProFormText
+                            fieldProps={{
+                                maxLength: 20,
+                            }}
                             disabled={props.blockingFiled}
                             label={
                                 <p className="FormSupplierComponent__subtitle">
@@ -463,17 +468,32 @@ export const FormSupplierStepOne: React.FC<IFormSupplierStepOneProps> = memo(
                                         },
                                     }
                                 },
-                                {
-                                    validator(_, value) {
-                                        if (!value) return Promise.resolve()
-                                        // тут выполним запрос
-                                        return Promise.resolve()
-                                    },
-                                },
                             ]}
+                            fieldProps={{
+                                maxLength: 9,
+                                onChange: (
+                                    e: React.ChangeEvent<HTMLInputElement>
+                                ) => {
+                                    const { value } = e.target
+                                    if (validateBikOnChange(value)) {
+                                        props.debouncedAdditionalBikDataFetch(
+                                            value
+                                        )
+                                    }
+                                },
+                            }}
                         />
                         <ProFormText
-                            disabled={props.blockingFiled}
+                            disabled={
+                                props.blockingFiled ||
+                                props.loadingAdditionalInfoBankData
+                            }
+                            fieldProps={{
+                                maxLength: 200,
+                                suffix: props.loadingAdditionalInfoBankData ? (
+                                    <Spin size="small" />
+                                ) : null,
+                            }}
                             label={
                                 <p className="FormSupplierComponent__subtitle">
                                     В банке
@@ -506,6 +526,9 @@ export const FormSupplierStepOne: React.FC<IFormSupplierStepOneProps> = memo(
 
                         <ProFormText
                             disabled={props.blockingFiled}
+                            fieldProps={{
+                                maxLength: 20,
+                            }}
                             label={
                                 <p className="FormSupplierComponent__subtitle">
                                     Дополнительный расчетный счет

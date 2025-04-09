@@ -86,7 +86,10 @@ export interface IFormSupplierStepOneProps {
     isAlco: number | undefined
     debouncedBikDataFetch: (bik: string) => void
     loadingInfoBankData: boolean
-    debouncedBikDataFetchCancel: () => void
+    debouncedAdditionalBikDataFetch: DebouncedFunc<
+        (bik: string) => Promise<void>
+    >
+    loadingAdditionalInfoBankData: boolean
 }
 export interface IFormSupplierStepTwoProps {
     disabledForm: boolean
