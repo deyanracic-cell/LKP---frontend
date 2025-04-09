@@ -780,6 +780,10 @@ export const validateBik = (
     return Promise.resolve()
 }
 
+export const validateBikOnChange = (value: string) => {
+    return /^\d{9}$/.test(value)
+}
+
 /**
  * Валидатор дней схемы поставки
  *

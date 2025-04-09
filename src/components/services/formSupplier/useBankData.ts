@@ -23,12 +23,18 @@ export const useBankData = (
                 console.error("error fetching bank data")
             }
         },
-        [formMapRef]
+        [infoBankDataFetch]
     )
 
     const debouncedBikDataFetch = useMemo(() => {
         return debounce(fetchAndHandleBankData, 1000)
     }, [fetchAndHandleBankData])
+
+    useEffect(() => {
+        return () => {
+            debouncedBikDataFetch.cancel()
+        }
+    }, [debouncedBikDataFetch])
 
     // для обновления полей формы (корр счет и в банке)
     const updateFormFieldsFromBankData = useCallback(
@@ -47,7 +53,7 @@ export const useBankData = (
                 })
             }
         },
-        [infoBankData, formMapRef]
+        [infoBankData]
     )
 
     useEffect(() => {
@@ -55,7 +61,11 @@ export const useBankData = (
         if (formStepOne) {
             updateFormFieldsFromBankData(infoBankData?.data, formStepOne)
         }
-    }, [debouncedBikDataFetch, infoBankData])
+    }, [infoBankData, formMapRef, updateFormFieldsFromBankData])
 
-    return { debouncedBikDataFetch, loadingInfoBankData }
+    return {
+        debouncedBikDataFetch,
+        loadingInfoBankData,
+        debouncedBikDataFetchCancel: debouncedBikDataFetch.cancel,
+    }
 }

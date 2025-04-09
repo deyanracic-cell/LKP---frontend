@@ -34,6 +34,7 @@ import {
     validatePhoneNumber,
     validationRules,
     createDependentFieldsValidator,
+    validateBikOnChange,
 } from "utils/validationRules"
 import { memo } from "react"
 
@@ -354,19 +355,21 @@ export const FormSupplierStepOne: React.FC<IFormSupplierStepOneProps> = memo(
                                         _: RuleObject,
                                         value: string
                                     ) => {
-                                        props.debouncedBikDataFetch.cancel() // отменяем отложенный вызов дебаунс
+                                        props.debouncedBikDataFetchCancel() // отменяем отложенный вызов дебаунс
                                         return validateBik(_, value)
                                     },
                                 },
-                                {
-                                    validator(_, value) {
-                                        if (!value) return Promise.resolve()
-                                        // тут выполним запрос
-                                        props.debouncedBikDataFetch(value)
-                                        return Promise.resolve()
-                                    },
-                                },
                             ]}
+                            fieldProps={{
+                                onChange: (
+                                    e: React.ChangeEvent<HTMLInputElement>
+                                ) => {
+                                    const { value } = e.target
+                                    if (validateBikOnChange(value)) {
+                                        props.debouncedBikDataFetch(value)
+                                    }
+                                },
+                            }}
                         />
                         <ProFormText
                             fieldProps={{

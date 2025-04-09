@@ -84,8 +84,9 @@ export interface IFormSupplierStepOneProps {
     }[]
     setIsAlco: React.Dispatch<React.SetStateAction<number | undefined>>
     isAlco: number | undefined
-    debouncedBikDataFetch: DebouncedFunc<(bik: string) => Promise<void>>
+    debouncedBikDataFetch: (bik: string) => void
     loadingInfoBankData: boolean
+    debouncedBikDataFetchCancel: () => void
 }
 export interface IFormSupplierStepTwoProps {
     disabledForm: boolean
