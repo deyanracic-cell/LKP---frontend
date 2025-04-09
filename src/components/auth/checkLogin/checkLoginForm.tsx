@@ -55,6 +55,7 @@ export const CheckLoginForm: React.FC<CheckLoginFormProps> = (props) => {
                         message: "Пожалуйста, введите пользователя!",
                     },
                 ]}
+                normalize={(value) => value?.replaceAll?.(" ", "")}
             >
                 <Input
                     prefix={
@@ -89,6 +90,7 @@ export const CheckLoginForm: React.FC<CheckLoginFormProps> = (props) => {
                                 message: "Пожалуйста, введите пароль!",
                             },
                         ]}
+                        normalize={(value) => value?.replaceAll?.(" ", "")}
                     >
                         <Input.Password
                             prefix={
