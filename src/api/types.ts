@@ -39,3 +39,14 @@ export interface IRegisterPartnerResponse extends ICommonResponse {
         expiresIn: number
     }
 }
+
+export interface ICheckEmailResponse extends ICommonResponse {
+    data: {
+        status: boolean
+    }
+}
+export interface ICheckPhoneResponse extends ICommonResponse {
+    data: {
+        status: boolean
+    }
+}

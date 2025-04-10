@@ -929,3 +929,11 @@ export const createDependentFieldsValidator = (
     if (customValidate) return customValidate(_, value)
     return Promise.resolve()
 }
+
+// проверка валидности email
+export const isValidEmail = (email: string): boolean => {
+    const emailRegex =
+        /^(([^<>()[\].,;:\s@"]+(\.[^<>()[\].,;:\s@"]+)*)|(".+"))@(([^<>()[\].,;:\s@"]+\.)+[^<>()[\].,;:\s@"]{2,})$/iu
+
+    return emailRegex.test(email)
+}

@@ -218,6 +218,9 @@ export interface ISignUpFormProps {
     filteredWaresGroups: IWaresGroupsComm[]
     handleTypeChange: (value: string) => void
     typeValues: IValueLabel[] | undefined
+    checkHandleEmail: (email: string) => void
+    loadingCheckEmail: boolean
+    emailCheckError: string | undefined
 }
 
 export interface ISignUpFormStepOne {
@@ -244,6 +247,12 @@ export enum SupplierStatusType {
     liquidated = "LIQUIDATED",
     bankrupt = "BANKRUPT",
     reorganizing = "REORGANIZING",
+}
+
+export interface ISignUpFormStepTwo {
+    checkHandleEmail: (email: string) => void
+    loadingCheckEmail: boolean
+    emailCheckError: string | undefined
 }
 
 export interface ISupplierDataByName {

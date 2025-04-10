@@ -66,7 +66,11 @@ export const SignUpForm: React.FC<ISignUpFormProps> = memo((props) => {
                     debouncedInnSearch={props.debouncedInnSearch}
                     contactErrorInfo={props.contactErrorInfo}
                 />
-                <SignUpFormStepTwo />
+                <SignUpFormStepTwo
+                    checkHandleEmail={props.checkHandleEmail}
+                    loadingCheckEmail={props.loadingCheckEmail}
+                    emailCheckError={props.emailCheckError}
+                />
                 <SignUpFormStepThree
                     filteredWaresGroups={props.filteredWaresGroups}
                     filteredServices={props.filteredServices}
