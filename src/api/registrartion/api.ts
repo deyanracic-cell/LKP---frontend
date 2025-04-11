@@ -9,6 +9,7 @@ import {
 import { IValueLabel } from "types"
 import {
     ICheckEmailResponse,
+    ICheckPhoneRequest,
     ICheckPhoneResponse,
     ICommonResponse,
     IRegisterPartnerResponse,
@@ -72,9 +73,9 @@ export const registrationApi = apiSlice.injectEndpoints({
             },
         }),
 
-        checkPhone: builder.query<ICheckPhoneResponse, string>({
-            query: (phone) => {
-                return `registration/check_supplier?phone=${phone}`
+        checkPhone: builder.query<ICheckPhoneResponse, ICheckPhoneRequest>({
+            query: (params) => {
+                return `registration/check_supplier?phone=${params.params.phone}&inn=${params.params.inn}`
             },
         }),
     }),

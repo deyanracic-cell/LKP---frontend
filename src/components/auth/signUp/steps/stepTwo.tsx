@@ -62,8 +62,7 @@ export const SignUpFormStepTwo: React.FC<ISignUpFormStepTwo> = memo((props) => {
                         rules={[{ validator: validateOnlyRussianLetter }]}
                     />
                 </ProForm.Group>
-                <ProForm.Item
-                    className="SignUpForm__phone"
+                <ProFormText
                     name="phone"
                     label={
                         <p className="SignUpForm__subtitle">
@@ -75,17 +74,44 @@ export const SignUpFormStepTwo: React.FC<ISignUpFormStepTwo> = memo((props) => {
                     }
                     rules={[
                         {
-                            required: true,
+                            required: validationRules.required.required,
                             message: "Пожалуйста, введите телефон!",
                             pattern: /^\+7 \d{3} \d{3} \d{2} \d{2}$/,
                         },
+                        {
+                            validator: () => {
+                                if (props.phoneCheckError) {
+                                    return Promise.reject(props.phoneCheckError)
+                                }
+                                return Promise.resolve()
+                            },
+                        },
                     ]}
+                    fieldProps={{
+                        onChange: (e) => {
+                            const phone = e.target.value
+                            if (phone.match(/^\+7 \d{3} \d{3} \d{2} \d{2}$/)) {
+                                props.checkHandlePhone(phone)
+                            }
+                        },
+                        suffix: props.loadingCheckPhone ? (
+                            <Spin size="small" />
+                        ) : null,
+                    }}
+                    validateStatus={props.phoneCheckError ? "error" : undefined}
+                    help={props.phoneCheckError}
                 >
                     <MaskedInput
                         mask="+7 000 000 00 00"
                         prefix={<PhoneOutlined rev={undefined} />}
+                        onBlur={() => {}}
+                        suffix={
+                            props.loadingCheckPhone ? (
+                                <Spin size="small" />
+                            ) : null
+                        }
                     />
-                </ProForm.Item>
+                </ProFormText>
                 <ProFormText
                     label={
                         <p className="SignUpForm__subtitle">
@@ -99,7 +125,7 @@ export const SignUpFormStepTwo: React.FC<ISignUpFormStepTwo> = memo((props) => {
                     fieldProps={{
                         defaultValue: "",
                         autoComplete: "off/username",
-                        onChange: (e) => {
+                        onChange: (e: React.ChangeEvent<HTMLInputElement>) => {
                             props.checkHandleEmail(e.target.value)
                         },
                         suffix: props.loadingCheckEmail ? (

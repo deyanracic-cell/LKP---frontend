@@ -21,8 +21,8 @@ export const useCheckEmail = () => {
                     setEmailCheckError("Этот email уже используется")
                     openNotification(
                         "error",
-                        "Пожалуйста, используйте другой email",
-                        `Этот email уже используется: ${email}`
+                        `Этот email уже используется: ${email}`,
+                        "Пожалуйста, используйте другой email"
                     )
                 } else {
                     setEmailCheckError(undefined)

@@ -50,3 +50,10 @@ export interface ICheckPhoneResponse extends ICommonResponse {
         status: boolean
     }
 }
+
+export interface ICheckPhoneRequest {
+    params: {
+        phone: string
+        inn: string
+    }
+}
