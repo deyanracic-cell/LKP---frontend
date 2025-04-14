@@ -152,6 +152,7 @@ export interface IFilePostData {
     pathReal: string
     pathUser: string
     fileUserName: string
+    hash: string
 }
 
 export interface IFilePostResponse extends ICommonResponse {
