@@ -88,14 +88,12 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
         const { isAlco, setIsAlco, optionsDisabledAlco } =
             useAlcoholLicenseLogic(props.formMapRef)
 
-        const { debouncedBikDataFetch, loadingInfoBankData } = useBankData(
+        const { handleBikDataFetch, loadingInfoBankData } = useBankData(
             props.formMapRef
         )
 
-        const {
-            debouncedAdditionalBikDataFetch,
-            loadingAdditionalInfoBankData,
-        } = useBankAdditionalDetailsData(props.formMapRef)
+        const { handleAdditionalBikDataFetch, loadingAdditionalInfoBankData } =
+            useBankAdditionalDetailsData(props.formMapRef)
         // если ранее отправлял анкету, блочим поля (null || true разрешено) (false блочим)
         const blockingFiled = useMemo(() => {
             if (questionnaireCanEdit === null || questionnaireCanEdit) {
@@ -690,10 +688,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                             optionsDisabledAlco={optionsDisabledAlco}
                             setIsAlco={setIsAlco}
                             isAlco={isAlco}
-                            debouncedBikDataFetch={debouncedBikDataFetch}
+                            handleBikDataFetch={handleBikDataFetch}
                             loadingInfoBankData={loadingInfoBankData}
-                            debouncedAdditionalBikDataFetch={
-                                debouncedAdditionalBikDataFetch
+                            handleAdditionalBikDataFetch={
+                                handleAdditionalBikDataFetch
                             }
                             loadingAdditionalInfoBankData={
                                 loadingAdditionalInfoBankData
