@@ -94,7 +94,7 @@ export const SheetCompletedTemplate: React.FC<
                                     <td className="td_center">{r.unit}</td>
                                     {columns.map((day, i) => {
                                         const d = r.days.find(
-                                            (v) => v.day === i + 1
+                                            (v) => v.dayNum === i + 1
                                         )
                                         return d ? (
                                             <td className="td_center  td_minwidth">
