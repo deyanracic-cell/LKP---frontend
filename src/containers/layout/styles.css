@@ -3,17 +3,33 @@
 .site-layout-content {
     background: var(--MAIN_LAYOUT_COLOR);
     padding: var(--CONTENT_MAIN_PAGGINGS);
-    min-height: var(--LAYOUT_HEIGHT);
     max-height: var(--LAYOUT_HEIGHT);
     width: 100%;
-    overflow: auto;
+    height: 100%;
+    overflow: scroll;
 }
+
+.site-layout-content::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+.site-layout-content::-webkit-scrollbar-thumb {
+    background: var(--COLOR-ACTIVE_ITEMS);
+    border-radius: 10px;
+    cursor: pointer;
+}
+.site-layout-content::-webkit-scrollbar-track {
+    border-radius: 10px;
+    cursor: pointer;
+}
+.site-layout-content::-webkit-scrollbar-button {
+    display: block;
+    height: 17px;
+}
+
 .a-content {
     margin: 0 auto;
-    /* max-width: var(--MAIN_CONTENT_MAX_WIDTH); */
     width: 100%;
-    height: 100%;
-    /* overflow: auto; */
 }
 
 .llll {
