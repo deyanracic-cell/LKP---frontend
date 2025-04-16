@@ -1,15 +1,19 @@
 import { Layout } from "antd"
 import { NavLink } from "react-router-dom"
 import "./styles.css"
+import dayjs from "dayjs"
 
 const { Footer } = Layout
 
 const FooterApp: React.FC = () => {
+    const currentYear = dayjs().year()
     return (
         <Footer className="FooterApp">
             <div className="FooterApp__container">
                 <div className="FooterApp__content">
-                    <p className="FooterApp__title">ООО «ДВ НЕВАДА», 2024</p>
+                    <p className="FooterApp__title">
+                        ООО «ДВ НЕВАДА», {currentYear}
+                    </p>
                     <ul className="FooterApp__list">
                         <li className="FooterApp__item">
                             <NavLink

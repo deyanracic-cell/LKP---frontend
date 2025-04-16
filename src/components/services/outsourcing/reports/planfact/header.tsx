@@ -8,12 +8,14 @@ import { inputContainOption } from "modules/antd/utils"
 import { IOutsourcingPlanFactReportProps } from "types"
 import { Col, DatePicker, Form, Row, Select } from "antd"
 import "./styles.css"
+import { useNavigate } from "react-router-dom"
 
 const { Option } = Select
 
 export const OutsourcingPlanFactReportHeader: React.FC<
     IOutsourcingPlanFactReportProps
 > = (props: IOutsourcingPlanFactReportProps) => {
+    const navigate = useNavigate()
     return (
         <div className="OutsourcingPlanFactReportHeader">
             <PageHeader
@@ -29,6 +31,15 @@ export const OutsourcingPlanFactReportHeader: React.FC<
                         key="generateReport"
                         onClick={() => {
                             props.generateReport()
+                        }}
+                    />,
+                    <BaseButton
+                        type="button"
+                        text="Назад"
+                        disabled={props.loading}
+                        key="linkReport"
+                        onClick={() => {
+                            return navigate(-1)
                         }}
                     />,
                 ]}
