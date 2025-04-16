@@ -5,7 +5,7 @@
     padding: var(--CONTENT_MAIN_PAGGINGS);
     max-height: var(--LAYOUT_HEIGHT);
     width: 100%;
-    overflow: auto;
+    overflow: scroll;
     height: 100%;
 }
 
@@ -26,30 +26,6 @@
     display: block;
     height: 17px;
 }
-/* .site-layout-content::-webkit-scrollbar-button:vertical:start {
-    width: 14px;
-    height: 17px;
-    background-image: url("icons/scroll-arrow-top.svg");
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: top;
-    cursor: pointer;
-}
-.site-layout-content::-webkit-scrollbar-button:vertical:start:increment {
-    display: none;
-}
-.site-layout-content::-webkit-scrollbar-button:vertical:end {
-    width: 14px;
-    height: 17px;
-    background-image: url("icons/scroll-arrow-bottom.svg");
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: bottom;
-    cursor: pointer;
-}
-.site-layout-content::-webkit-scrollbar-button:vertical:end:decrement {
-    display: none;
-} */
 
 .a-content {
     margin: 0 auto;
