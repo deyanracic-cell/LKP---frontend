@@ -7,7 +7,13 @@ import {
     IWaresGroupsRegistrationResponse,
 } from "./types"
 import { IValueLabel } from "types"
-import { ICommonResponse, IRegisterPartnerResponse } from "api/types"
+import {
+    ICheckEmailResponse,
+    ICheckPhoneRequest,
+    ICheckPhoneResponse,
+    ICommonResponse,
+    IRegisterPartnerResponse,
+} from "api/types"
 import { getServiceData, getTreeData } from "./util"
 import { IWaresGroupsComm } from "api/common/types"
 import { getWaresGroupData } from "api/common/util"
@@ -59,6 +65,17 @@ export const registrationApi = apiSlice.injectEndpoints({
                     method: "POST",
                     body: params,
                 }
+            },
+        }),
+        checkEmail: builder.query<ICheckEmailResponse, string>({
+            query: (email) => {
+                return `registration/check_supplier?email=${email}`
+            },
+        }),
+
+        checkPhone: builder.query<ICheckPhoneResponse, ICheckPhoneRequest>({
+            query: (params) => {
+                return `registration/check_supplier?phone=${params.params.phone}&inn=${params.params.inn}`
             },
         }),
     }),

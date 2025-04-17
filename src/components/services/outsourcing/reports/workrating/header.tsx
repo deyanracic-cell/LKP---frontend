@@ -6,12 +6,14 @@ import { PageHeader } from "@ant-design/pro-layout"
 import { TitlePage } from "components/ui/titlePage/titlePage"
 import { BaseButton } from "components/ui/BaseButton/BaseButton"
 import "./styles.css"
+import { useNavigate } from "react-router-dom"
 
 const { Option } = Select
 
 export const OutsourcingWorkRatingReportHeader: React.FC<
     IOutsourcingWorkRatingCompletedReportProps
 > = (props) => {
+    const navigate = useNavigate()
     return (
         <div className="OutsourcingWorkRatingReportHeader">
             <PageHeader
@@ -27,6 +29,15 @@ export const OutsourcingWorkRatingReportHeader: React.FC<
                         key="generateReport"
                         onClick={() => {
                             props.generateReport()
+                        }}
+                    />,
+                    <BaseButton
+                        type="button"
+                        text="Назад"
+                        disabled={props.loading}
+                        key="linkReport"
+                        onClick={() => {
+                            return navigate(-1)
                         }}
                     />,
                 ]}

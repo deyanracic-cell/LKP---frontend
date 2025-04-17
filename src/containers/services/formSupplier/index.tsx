@@ -31,6 +31,7 @@ import { lsToken } from "modules/local_storage/token"
 import { authActions } from "redux/actions"
 import { registrationApi } from "api/registrartion/api"
 import { validationStepMessage } from "utils/validationRules"
+import { computeFileHash } from "utils/computeFileHash"
 
 export const FormSupplierContainer: React.FC = () => {
     const dispatch = useDispatch()
@@ -311,11 +312,26 @@ export const FormSupplierContainer: React.FC = () => {
 
     const uploadFile = async (options: any, codeFile: string) => {
         const { file, onSuccess, onError } = options
+        const fileHash = await computeFileHash(file)
+
+        const duplicateFile = fileUploadList.find((f) => {
+            return f.hash === fileHash
+        })
+        if (duplicateFile) {
+            openNotification(
+                "error",
+                "Ошибка",
+                `Файл ${duplicateFile.fileUserName} уже загружен`
+            )
+            onError()
+            return
+        }
         var formData = new FormData()
         formData.append("file", file)
         formData.append("codeFile", codeFile)
         formData.append("formId", formId)
         formData.append("supplierId", userState.currentSupplier?.id)
+        formData.append("hash", fileHash)
         if (userState.login) formData.append("userId", userState.login)
         setLoading(true)
         try {
@@ -329,9 +345,10 @@ export const FormSupplierContainer: React.FC = () => {
                     status: "done",
                     name: file.name,
                     modelId: response.data.id,
+                    hash: fileHash,
                 }
                 const newFileList = [...fileUploadList]
-                newFileList.push(response.data)
+                newFileList.push({ ...response.data, hash: fileHash })
                 setFileUploadList(newFileList)
                 onSuccess(data, file)
             } else {

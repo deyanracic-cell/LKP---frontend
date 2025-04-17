@@ -744,6 +744,7 @@ export const validateCorrespondentAccount = (_: RuleObject, value: string) => {
  *
  * @param {RuleObject} _ - Объект правила Ant Design (не используется)
  * @param {string} value - Значение БИК для валидации
+ * @param {(bik: string) => void} [finishFunc] - Опциональный callback, вызываемый при успешной проверке
  *
  * @returns {Promise<void>} Promise, который:
  * - Resolve, если валидация успешна
@@ -755,17 +756,32 @@ export const validateCorrespondentAccount = (_: RuleObject, value: string) => {
  * <ProFormText
  *    label="БИК"
  *    name="bik"
- *    rules={[{ validator: validateBik }]}
+ *    rules={[
+ *      {
+ *        validator: (_: RuleObject, value: string) => {
+ *          return validateBik(_, value, props.debouncedBikDataFetch)
+ *        },
+ *      },
+ *     ]}
  * />
  *
  */
-export const validateBik = (_: RuleObject, value: string) => {
+export const validateBik = (
+    _: RuleObject,
+    value: string,
+    finishFunc?: (bik: string) => void
+) => {
     if (!value) {
         return Promise.resolve()
     } else if (!/^\d{9}$/.test(value)) {
         return Promise.reject(new Error("БИК может состоять только из 9 цифр"))
     }
+    if (finishFunc) finishFunc(value)
     return Promise.resolve()
+}
+
+export const validateBikOnChange = (value: string) => {
+    return /^\d{9}$/.test(value)
 }
 
 /**
@@ -880,4 +896,44 @@ export const validateNumberPassport = (_: RuleObject, value: string) => {
         return Promise.reject(new Error("Не корректный номер"))
     }
     return Promise.resolve()
+}
+
+export const createDependentFieldsValidator = (
+    _: RuleObject,
+    value: string,
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    getFieldValue: (name: string) => any,
+    dependentFieldNames: string[],
+    // eslint-disable-next-line no-shadow
+    customValidate?: (_: RuleObject, value: string) => Promise<void>
+) => {
+    const dependentValues = dependentFieldNames.map(getFieldValue)
+
+    if (
+        !value &&
+        dependentValues.every((val) => {
+            return !val
+        })
+    ) {
+        return Promise.resolve()
+    } else if (
+        !value &&
+        dependentValues.some((val) => {
+            return val
+        })
+    ) {
+        return Promise.reject(
+            new Error("Обязателен при заполнении других полей")
+        )
+    }
+    if (customValidate) return customValidate(_, value)
+    return Promise.resolve()
+}
+
+// проверка валидности email
+export const isValidEmail = (email: string): boolean => {
+    const emailRegex =
+        /^(([^<>()[\].,;:\s@"]+(\.[^<>()[\].,;:\s@"]+)*)|(".+"))@(([^<>()[\].,;:\s@"]+\.)+[^<>()[\].,;:\s@"]{2,})$/iu
+
+    return emailRegex.test(email)
 }

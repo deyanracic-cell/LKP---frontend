@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-import { AutoComplete, Typography } from "antd"
+import { AutoComplete, Spin, Typography } from "antd"
 import "../styles.css"
 import { RuleObject } from "antd/es/form"
 import {
@@ -33,6 +33,7 @@ import {
     validateOnlyRussianLetter,
     validatePhoneNumber,
     validationRules,
+    createDependentFieldsValidator,
 } from "utils/validationRules"
 import { memo } from "react"
 
@@ -341,31 +342,41 @@ export const FormSupplierStepOne: React.FC<IFormSupplierStepOneProps> = memo(
                             disabled={props.blockingFiled}
                             label={
                                 <p className="FormSupplierComponent__subtitle">
-                                    Основной расчетный счет
+                                    БИК
                                 </p>
                             }
-                            name="mainCurrentAccount"
+                            name="bik"
                             colProps={{ md: 12, xl: 6 }}
                             rules={[
                                 validationRules.required,
                                 {
-                                    validator: validateCurrentAccount,
+                                    validator: (
+                                        _: RuleObject,
+                                        value: string
+                                    ) => {
+                                        return validateBik(_, value)
+                                    },
                                 },
                             ]}
+                            fieldProps={{
+                                maxLength: 9,
+                                onChange: (
+                                    e: React.ChangeEvent<HTMLInputElement>
+                                ) => {
+                                    props.handleBikDataFetch(e.target.value)
+                                },
+                            }}
                         />
                         <ProFormText
-                            disabled={props.blockingFiled}
-                            label={
-                                <p className="FormSupplierComponent__subtitle">
-                                    В банке
-                                </p>
+                            fieldProps={{
+                                maxLength: 20,
+                                suffix: props.loadingInfoBankData ? (
+                                    <Spin size="small" />
+                                ) : null,
+                            }}
+                            disabled={
+                                props.loadingInfoBankData || props.blockingFiled
                             }
-                            name="bank"
-                            colProps={{ md: 12, xl: 6 }}
-                            rules={[validationRules.required]}
-                        />
-                        <ProFormText
-                            disabled={props.blockingFiled}
                             label={
                                 <p className="FormSupplierComponent__subtitle">
                                     Корреспондентский счет
@@ -381,131 +392,45 @@ export const FormSupplierStepOne: React.FC<IFormSupplierStepOneProps> = memo(
                             ]}
                         />
                         <ProFormText
-                            disabled={props.blockingFiled}
-                            label={
-                                <p className="FormSupplierComponent__subtitle">
-                                    БИК
-                                </p>
+                            fieldProps={{
+                                maxLength: 200,
+                                suffix: props.loadingInfoBankData ? (
+                                    <Spin size="small" />
+                                ) : null,
+                            }}
+                            disabled={
+                                props.loadingInfoBankData || props.blockingFiled
                             }
-                            name="bik"
-                            colProps={{ md: 12, xl: 6 }}
-                            rules={[
-                                validationRules.required,
-                                { validator: validateBik },
-                            ]}
-                        />
-                    </ProFormGroup>
-                    <ProFormGroup>
-                        <ProFormText
-                            disabled={props.blockingFiled}
-                            label={
-                                <p className="FormSupplierComponent__subtitle">
-                                    Дополнительный расчетный счет
-                                </p>
-                            }
-                            colProps={{ md: 12, xl: 8 }}
-                            name="additionalCurrentAccount"
-                            dependencies={["additionalBank", "additionalBik"]}
-                            rules={[
-                                ({ getFieldValue }) => {
-                                    return {
-                                        validator(_, value) {
-                                            const additionalBank =
-                                                getFieldValue("additionalBank")
-
-                                            const additionalBik =
-                                                getFieldValue("additionalBik")
-                                            if (
-                                                !value &&
-                                                !additionalBank &&
-                                                !additionalBik
-                                            ) {
-                                                return Promise.resolve()
-                                            }
-
-                                            if (
-                                                (!value && additionalBank) ||
-                                                (!value && additionalBik)
-                                            ) {
-                                                return Promise.reject(
-                                                    new Error(
-                                                        "Обязателен при заполнении других полей"
-                                                    )
-                                                )
-                                            }
-
-                                            if (!/^\d+$/.test(value)) {
-                                                return Promise.reject(
-                                                    new Error(
-                                                        "Дополнительный расчетный счет может состоять только из цифр"
-                                                    )
-                                                )
-                                            }
-
-                                            if (value.length !== 20) {
-                                                return Promise.reject(
-                                                    new Error(
-                                                        "Дополнительный расчетный счет должен состоять из 20 цифр"
-                                                    )
-                                                )
-                                            }
-
-                                            return Promise.resolve()
-                                        },
-                                    }
-                                },
-                            ]}
-                        />
-                        <ProFormText
-                            disabled={props.blockingFiled}
                             label={
                                 <p className="FormSupplierComponent__subtitle">
                                     В банке
                                 </p>
                             }
-                            colProps={{ md: 12, xl: 8 }}
-                            name="additionalBank"
-                            dependencies={[
-                                "additionalCurrentAccount",
-                                "additionalBik",
-                            ]}
+                            name="bank"
+                            colProps={{ md: 12, xl: 6 }}
+                            rules={[validationRules.required]}
+                        />
+                        <ProFormText
+                            fieldProps={{
+                                maxLength: 20,
+                            }}
+                            disabled={props.blockingFiled}
+                            label={
+                                <p className="FormSupplierComponent__subtitle">
+                                    Основной расчетный счет
+                                </p>
+                            }
+                            name="mainCurrentAccount"
+                            colProps={{ md: 12, xl: 6 }}
                             rules={[
-                                ({ getFieldValue }) => {
-                                    return {
-                                        validator(_, value) {
-                                            const additionalCurrentAccount =
-                                                getFieldValue(
-                                                    "additionalCurrentAccount"
-                                                )
-                                            const additionalBik =
-                                                getFieldValue("additionalBik")
-
-                                            if (
-                                                !value &&
-                                                !additionalCurrentAccount &&
-                                                !additionalBik
-                                            ) {
-                                                return Promise.resolve()
-                                            }
-
-                                            if (
-                                                (!value &&
-                                                    additionalCurrentAccount) ||
-                                                (!value && additionalBik)
-                                            ) {
-                                                return Promise.reject(
-                                                    new Error(
-                                                        "Обязателен при заполнении других полей"
-                                                    )
-                                                )
-                                            }
-
-                                            return Promise.resolve()
-                                        },
-                                    }
+                                validationRules.required,
+                                {
+                                    validator: validateCurrentAccount,
                                 },
                             ]}
                         />
+                    </ProFormGroup>
+                    <ProFormGroup>
                         <ProFormText
                             disabled={props.blockingFiled}
                             label={
@@ -522,51 +447,106 @@ export const FormSupplierStepOne: React.FC<IFormSupplierStepOneProps> = memo(
                             rules={[
                                 ({ getFieldValue }) => {
                                     return {
+                                        validator(
+                                            _: RuleObject,
+                                            value: string
+                                        ) {
+                                            return createDependentFieldsValidator(
+                                                _,
+                                                value,
+                                                getFieldValue,
+                                                [
+                                                    "additionalCurrentAccount",
+                                                    "additionalBank",
+                                                ],
+                                                validateBik
+                                            )
+                                        },
+                                    }
+                                },
+                            ]}
+                            fieldProps={{
+                                maxLength: 9,
+                                onChange: (
+                                    e: React.ChangeEvent<HTMLInputElement>
+                                ) => {
+                                    props.handleAdditionalBikDataFetch(
+                                        e.target.value
+                                    )
+                                },
+                            }}
+                        />
+                        <ProFormText
+                            disabled={
+                                props.blockingFiled ||
+                                props.loadingAdditionalInfoBankData
+                            }
+                            fieldProps={{
+                                maxLength: 200,
+                                suffix: props.loadingAdditionalInfoBankData ? (
+                                    <Spin size="small" />
+                                ) : null,
+                            }}
+                            label={
+                                <p className="FormSupplierComponent__subtitle">
+                                    В банке
+                                </p>
+                            }
+                            colProps={{ md: 12, xl: 8 }}
+                            name="additionalBank"
+                            dependencies={[
+                                "additionalCurrentAccount",
+                                "additionalBik",
+                            ]}
+                            rules={[
+                                ({ getFieldValue }) => {
+                                    return {
                                         validator(_, value) {
-                                            const additionalCurrentAccount =
-                                                getFieldValue(
-                                                    "additionalCurrentAccount"
-                                                )
-                                            const additionalBank =
-                                                getFieldValue("additionalBank")
+                                            return createDependentFieldsValidator(
+                                                _,
+                                                value,
+                                                getFieldValue,
+                                                [
+                                                    "additionalCurrentAccount",
+                                                    "additionalBik",
+                                                ]
+                                            )
+                                        },
+                                    }
+                                },
+                            ]}
+                        />
 
-                                            if (
-                                                !value &&
-                                                !additionalCurrentAccount &&
-                                                !additionalBank
-                                            ) {
-                                                return Promise.resolve()
-                                            }
-
-                                            if (
-                                                (!value &&
-                                                    additionalCurrentAccount) ||
-                                                (!value && additionalBank)
-                                            ) {
-                                                return Promise.reject(
-                                                    new Error(
-                                                        "Обязателен при заполнении других полей"
-                                                    )
-                                                )
-                                            }
-
-                                            if (!/^\d+$/.test(value)) {
-                                                return Promise.reject(
-                                                    new Error(
-                                                        "БИК может состоять только из цифр"
-                                                    )
-                                                )
-                                            }
-
-                                            if (value.length !== 9) {
-                                                return Promise.reject(
-                                                    new Error(
-                                                        "БИК должен состоять из 9 цифр"
-                                                    )
-                                                )
-                                            }
-
-                                            return Promise.resolve()
+                        <ProFormText
+                            disabled={props.blockingFiled}
+                            fieldProps={{
+                                maxLength: 20,
+                            }}
+                            label={
+                                <p className="FormSupplierComponent__subtitle">
+                                    Дополнительный расчетный счет
+                                </p>
+                            }
+                            colProps={{ md: 12, xl: 8 }}
+                            name="additionalCurrentAccount"
+                            dependencies={["additionalBank", "additionalBik"]}
+                            rules={[
+                                ({ getFieldValue }) => {
+                                    return {
+                                        validator(
+                                            _: RuleObject,
+                                            value: string
+                                        ) {
+                                            return createDependentFieldsValidator(
+                                                _,
+                                                value,
+                                                getFieldValue,
+                                                [
+                                                    "additionalBank",
+                                                    "additionalBik",
+                                                ],
+                                                validateCurrentAccount
+                                            )
                                         },
                                     }
                                 },

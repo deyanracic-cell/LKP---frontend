@@ -4,6 +4,7 @@ import { apiSlice } from "api/apiSlice"
 import { ISupplierDataByName } from "types"
 import { getSupplierByNameAutocompleteData } from "./util"
 import {
+    IBankDataResponse,
     ICitiesResponse,
     ICitiesTransportSchemeResponse,
     ICommercialRulesResponse,
@@ -168,6 +169,11 @@ export const formSupplierApi = apiSlice.injectEndpoints({
         >({
             query: () => {
                 return `/form_supplier/transportcities`
+            },
+        }),
+        getBankData: builder.query<IBankDataResponse, string>({
+            query: (bik) => {
+                return `/registration/info/bank?bic=${bik}`
             },
         }),
     }),

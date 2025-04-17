@@ -27,6 +27,8 @@ import { FormSupplierStepThree } from "./steps/stepThree"
 import { FormSupplierStepFour } from "./steps/stepFour"
 import { useFormSupplierData } from "./useFormSupplierData"
 import { useAlcoholLicenseLogic } from "./useAlcoholLicenseLogic"
+import { useBankData } from "./useBankData"
+import { useBankAdditionalDetailsData } from "./useBankAdditionalDetailsData"
 
 export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
     (props) => {
@@ -86,6 +88,12 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
         const { isAlco, setIsAlco, optionsDisabledAlco } =
             useAlcoholLicenseLogic(props.formMapRef)
 
+        const { handleBikDataFetch, loadingInfoBankData } = useBankData(
+            props.formMapRef
+        )
+
+        const { handleAdditionalBikDataFetch, loadingAdditionalInfoBankData } =
+            useBankAdditionalDetailsData(props.formMapRef)
         // если ранее отправлял анкету, блочим поля (null || true разрешено) (false блочим)
         const blockingFiled = useMemo(() => {
             if (questionnaireCanEdit === null || questionnaireCanEdit) {
@@ -680,6 +688,14 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                             optionsDisabledAlco={optionsDisabledAlco}
                             setIsAlco={setIsAlco}
                             isAlco={isAlco}
+                            handleBikDataFetch={handleBikDataFetch}
+                            loadingInfoBankData={loadingInfoBankData}
+                            handleAdditionalBikDataFetch={
+                                handleAdditionalBikDataFetch
+                            }
+                            loadingAdditionalInfoBankData={
+                                loadingAdditionalInfoBankData
+                            }
                         />
                         <FormSupplierStepTwo
                             disabledForm={props.disabledForm}

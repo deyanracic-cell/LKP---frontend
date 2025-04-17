@@ -12,6 +12,8 @@ import { lsSaveToken } from "modules/local_storage/token"
 import { useSignUpFormFilters } from "containers/auth/signUp/useSignUpFormFilters"
 import { Spin } from "antd/lib"
 import { useInnFormHandler } from "./useInnFormHandler"
+import { useCheckEmail } from "./useCheckEmail"
+import { useCheckPhone } from "./useCheckPhone"
 
 export const SignUpContainer = () => {
     const navigate = useNavigate()
@@ -34,6 +36,12 @@ export const SignUpContainer = () => {
     >([])
     const { filteredServices, filteredWaresGroups, handleTypeChange } =
         useSignUpFormFilters(services, waresGroup?.data, formMapRef)
+
+    const { loadingCheckEmail, checkHandleEmail, emailCheckError } =
+        useCheckEmail()
+
+    const { loadingCheckPhone, checkHandlePhone, phoneCheckError } =
+        useCheckPhone(formMapRef)
 
     const {
         contactErrorInfo,
@@ -63,7 +71,8 @@ export const SignUpContainer = () => {
                 lastname: values.lastname,
                 firstname: values.firstname,
                 surname: values.surname,
-                phone: values.phone,
+                // phone: values.phone,
+                phone: values.phone.replace(/\s/g, ""),
                 email: values.email,
                 password: values.password,
                 waresGroup: values.waresGroup,
@@ -125,6 +134,12 @@ export const SignUpContainer = () => {
                     filteredWaresGroups={filteredWaresGroups}
                     handleTypeChange={handleTypeChange}
                     typeValues={typeValues}
+                    checkHandleEmail={checkHandleEmail}
+                    loadingCheckEmail={loadingCheckEmail}
+                    emailCheckError={emailCheckError}
+                    loadingCheckPhone={loadingCheckPhone}
+                    checkHandlePhone={checkHandlePhone}
+                    phoneCheckError={phoneCheckError}
                 />
             </Spin>
         </div>

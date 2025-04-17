@@ -1,5 +1,5 @@
 import "../styles.css"
-import { Form, Input } from "antd"
+import { Form, Input, Spin } from "antd"
 import {
     ProForm,
     ProFormDependency,
@@ -17,11 +17,12 @@ import {
     validateConfirmPassword,
 } from "utils/validationRules"
 import Fallback from "components/common/fallback"
+import { ISignUpFormStepTwo } from "types"
 
 // eslint-disable-next-line arrow-body-style
 const MaskedInput = React.lazy(() => import("antd-mask-input"))
 
-export const SignUpFormStepTwo: React.FC = memo(() => {
+export const SignUpFormStepTwo: React.FC<ISignUpFormStepTwo> = memo((props) => {
     return (
         <Suspense fallback={<Fallback />}>
             <StepsForm.StepForm
@@ -61,8 +62,7 @@ export const SignUpFormStepTwo: React.FC = memo(() => {
                         rules={[{ validator: validateOnlyRussianLetter }]}
                     />
                 </ProForm.Group>
-                <ProForm.Item
-                    className="SignUpForm__phone"
+                <ProFormText
                     name="phone"
                     label={
                         <p className="SignUpForm__subtitle">
@@ -74,17 +74,44 @@ export const SignUpFormStepTwo: React.FC = memo(() => {
                     }
                     rules={[
                         {
-                            required: true,
+                            required: validationRules.required.required,
                             message: "Пожалуйста, введите телефон!",
                             pattern: /^\+7 \d{3} \d{3} \d{2} \d{2}$/,
                         },
+                        {
+                            validator: () => {
+                                if (props.phoneCheckError) {
+                                    return Promise.reject(props.phoneCheckError)
+                                }
+                                return Promise.resolve()
+                            },
+                        },
                     ]}
+                    fieldProps={{
+                        onChange: (e) => {
+                            const phone = e.target.value
+                            if (phone.match(/^\+7 \d{3} \d{3} \d{2} \d{2}$/)) {
+                                props.checkHandlePhone(phone)
+                            }
+                        },
+                        suffix: props.loadingCheckPhone ? (
+                            <Spin size="small" />
+                        ) : null,
+                    }}
+                    validateStatus={props.phoneCheckError ? "error" : undefined}
+                    help={props.phoneCheckError}
                 >
                     <MaskedInput
                         mask="+7 000 000 00 00"
                         prefix={<PhoneOutlined rev={undefined} />}
+                        onBlur={() => {}}
+                        suffix={
+                            props.loadingCheckPhone ? (
+                                <Spin size="small" />
+                            ) : null
+                        }
                     />
-                </ProForm.Item>
+                </ProFormText>
                 <ProFormText
                     label={
                         <p className="SignUpForm__subtitle">
@@ -98,14 +125,30 @@ export const SignUpFormStepTwo: React.FC = memo(() => {
                     fieldProps={{
                         defaultValue: "",
                         autoComplete: "off/username",
+                        onChange: (e: React.ChangeEvent<HTMLInputElement>) => {
+                            props.checkHandleEmail(e.target.value)
+                        },
+                        suffix: props.loadingCheckEmail ? (
+                            <Spin size="small" />
+                        ) : null,
                     }}
                     rules={[
                         validationRules.required,
                         {
                             type: "email",
-                            message: "Пожалуйста, ведите корректный E-mail!",
+                            message: "Пожалуйста, введите корректный E-mail!",
+                        },
+                        {
+                            validator: () => {
+                                if (props.emailCheckError) {
+                                    return Promise.reject(props.emailCheckError)
+                                }
+                                return Promise.resolve()
+                            },
                         },
                     ]}
+                    validateStatus={props.emailCheckError ? "error" : undefined}
+                    help={props.emailCheckError}
                 />
                 <Form.Item hidden>
                     {/* не знаю как, но это выключило автозаполнение паролей и email */}
