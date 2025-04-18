@@ -6,6 +6,7 @@ export enum DateFormat {
     toStringDD = "DD-MM-YYYY",
     toStringDDDot = "DD.MM.YYYY",
     toStringYYY = "YYYY-MM-DD",
+    toServerString = "YYYY-MM-DDTHH:mm:ss",
 }
 export interface IAvailableStores extends IValue {
     city: IValue

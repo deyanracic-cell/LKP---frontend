@@ -10,6 +10,7 @@ import { MainMessagesContainer } from "containers/main/mainMessages"
 import { shallowEqual, useSelector } from "react-redux"
 import { IRootState } from "redux/reducers/state"
 import { CommodityCirculationReportContainer } from "containers/widgets/commodityCirculationReport"
+import { PlanFactDivergenceComponent } from "components/widgets/planFactDivergence"
 import { useLocation } from "react-router-dom"
 import { menuSelector } from "selectors"
 
@@ -42,6 +43,7 @@ const MainPage = () => {
                             <CommodityCirculationReportContainer />
                             <LegitimacyContainer />
                             <ReportsListContainer />
+                            <PlanFactDivergenceComponent />
                             {/* ЮРИДИЧЕСКАЯ ЛЕГИТИМНОСТЬ */}
                         </div>
                     </>

@@ -11,7 +11,7 @@
         "react/prop-types": "off", // так как используем ts
         "eslint no-nested-ternary": "off",
         "react/jsx-props-no-spreading": "off", // разрешаем распрорстранение для любого атрибута
-        "arrow-body-style": ["error", "always"], // разрешено оборачивать {} т.к в проекте в основном используется этот подход
+        "arrow-body-style": "off", // стрелочные функции без тела
         "react/destructuring-assignment": ["error", "never"], // т.к в проекте в основном нет деструктуризации пропсов - используем это правило
         "no-else-return": ["error", { "allowElseIf": true }], // разраешаем else if
         "react/react-in-jsx-scope": "off", // отключили правило обязательного импорта React для JSX
@@ -29,7 +29,8 @@
             "error",
             { "extensions": [".js", "jsx", ".ts", ".tsx"] } // разрешаем использовать jsx в файлах с расш tsx
         ],
-        "@typescript-eslint/ban-ts-comment": "off" // разрешаем временно указывать ts-ignore
+        "@typescript-eslint/ban-ts-comment": "off", // разрешаем временно указывать ts-ignore
+        "no-plusplus": "off" // разрешаем ++
     },
     "settings": {
         // настройки импорта
