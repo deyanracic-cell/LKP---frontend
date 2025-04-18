@@ -29,7 +29,9 @@ export const PlanFactDivergenceComponent = () => {
         data: workTypesData,
         isLoading: isLoadingTypes,
         isFetching: isFetchingTypes,
-    } = outsourcingApi.endpoints.getWorkTypes.useQuery()
+    } = outsourcingApi.endpoints.getWorkTypes.useQuery(undefined, {
+        skip: !authServices.has(Services.outsourcing),
+    })
     const workTypesModified = (workTypesData || []).map((el) => ({
         typeWork: el.guid,
     }))
@@ -59,8 +61,6 @@ export const PlanFactDivergenceComponent = () => {
 
     const isSpinning =
         isLoading || isFetching || isLoadingTypes || isFetchingTypes
-
-    if (!authServices.has(Services.outsourcing)) return null
 
     useEffect(() => {
         if (!filterData.typeWorks.length && workTypesModified.length > 0) {
@@ -100,6 +100,8 @@ export const PlanFactDivergenceComponent = () => {
         filterData.dateFrom,
         allDaysOfStores
     )
+
+    if (!authServices.has(Services.outsourcing)) return null
 
     return (
         <div className="PlanFactDivergence">

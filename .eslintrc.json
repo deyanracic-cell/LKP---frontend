@@ -15,7 +15,6 @@
         "react/destructuring-assignment": ["error", "never"], // т.к в проекте в основном нет деструктуризации пропсов - используем это правило
         "no-else-return": ["error", { "allowElseIf": true }], // разраешаем else if
         "react/react-in-jsx-scope": "off", // отключили правило обязательного импорта React для JSX
-        "react-hooks/rules-of-hooks": "off", // отключили порядок размещения useEffect в компонентах
         "prettier/prettier": "error", // отображаем ошибки prettier
         "import/extensions": "off", //  временно отключили правила импортов (после исправления остальных ошибок / включим)
         "react/function-component-definition": [

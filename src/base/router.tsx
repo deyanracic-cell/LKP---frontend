@@ -132,41 +132,41 @@ export const authorizedServices = (roles: string[]) => {
         })
     }
 
-    if (roles.indexOf("supplier-outsourcing") > -1) {
-        arr.set(Services.outsourcing, {
-            exact: true,
-            path: "/services/outsourcing",
-            component: Outsourcing,
-            title: "Аутсорс",
-            icon: OutsorsIcon,
-            icon_mini: OutsorsIcon,
-            itAntIcon: true,
-        })
-        arr.set(Services.outsourcingSheetCompletedReport, {
-            exact: true,
-            path: "/services/outsourcing/reports/sheetcompleted",
-            component: OutsourcingSheetCompletedReport,
-            icon: TeamOutlined,
-            title: "Уровень сервиса",
-            itAntIcon: false,
-        })
-        arr.set(Services.outsourcingPlanFactReport, {
-            exact: true,
-            path: "/services/outsourcing/reports/pf",
-            component: OutsourcingPlanFactReport,
-            icon: TeamOutlined,
-            title: "План-факт расхождения",
-            itAntIcon: false,
-        })
-        arr.set(Services.outsourcingSheetWorkRaitingReport, {
-            exact: true,
-            path: "/services/outsourcing/reports/workraiting",
-            component: OutsourcingSheetWorkRaitingReport,
-            icon: TeamOutlined,
-            title: "Отчет оценки качества работ",
-            itAntIcon: false,
-        })
-    }
+    // if (roles.indexOf("supplier-outsourcing") > -1) {
+    //     arr.set(Services.outsourcing, {
+    //         exact: true,
+    //         path: "/services/outsourcing",
+    //         component: Outsourcing,
+    //         title: "Аутсорс",
+    //         icon: OutsorsIcon,
+    //         icon_mini: OutsorsIcon,
+    //         itAntIcon: true,
+    //     })
+    //     arr.set(Services.outsourcingSheetCompletedReport, {
+    //         exact: true,
+    //         path: "/services/outsourcing/reports/sheetcompleted",
+    //         component: OutsourcingSheetCompletedReport,
+    //         icon: TeamOutlined,
+    //         title: "Уровень сервиса",
+    //         itAntIcon: false,
+    //     })
+    //     arr.set(Services.outsourcingPlanFactReport, {
+    //         exact: true,
+    //         path: "/services/outsourcing/reports/pf",
+    //         component: OutsourcingPlanFactReport,
+    //         icon: TeamOutlined,
+    //         title: "План-факт расхождения",
+    //         itAntIcon: false,
+    //     })
+    //     arr.set(Services.outsourcingSheetWorkRaitingReport, {
+    //         exact: true,
+    //         path: "/services/outsourcing/reports/workraiting",
+    //         component: OutsourcingSheetWorkRaitingReport,
+    //         icon: TeamOutlined,
+    //         title: "Отчет оценки качества работ",
+    //         itAntIcon: false,
+    //     })
+    // }
     return arr
 }
 
