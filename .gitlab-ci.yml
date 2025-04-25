@@ -64,6 +64,7 @@ deploy-prod:
     variables:
         GIT_STRATEGY: clone
     script:
+        - sed -i "s/SOME_TAG/$IMAGE_TAG/g" docker-compose.yml
         - ansible-playbook -i .inventory .playbook-prod.yml -e "ansible_ssh_user=$SSH_USER ansible_ssh_pass=$SSH_PSWD ansible_sudo_pass=$SSH_PSWD"
     rules:
         - if: '$CI_COMMIT_BRANCH == "master" || $CI_COMMIT_BRANCH == "CICD_prod_to_docker"'
@@ -76,6 +77,7 @@ deploy-dev:
     variables:
         GIT_STRATEGY: clone
     script:
+        - sed -i "s/SOME_TAG/$IMAGE_TAG/g" docker-compose.yml
         - ansible-playbook -i .inventory .playbook-dev.yml -e "ansible_ssh_user=$SSH_USER ansible_ssh_pass=$SSH_PSWD ansible_sudo_pass=$SSH_PSWD"
     rules:
         - if: '$CI_COMMIT_BRANCH == "develop" || $CI_PIPELINE_SOURCE == "merge_request_event"' # разрешаем делайт пайплайн без мерджа в dev

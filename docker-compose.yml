@@ -2,7 +2,7 @@ version: "3"
 
 services:
   lkp_front:
-    build: .
+    image: registry.samberi.com/samberi/rn-lkp02/rn-front:SOME_TAG
     ports:
       - "3000:3000"
     networks:

@@ -34,9 +34,9 @@
       - name: Down current docker image
         become: True
         shell:
-          cmd: "docker compose -f /var/lkp_front/docker-compose.yml down"
+          cmd: "sudo docker compose -f /var/lkp_front/docker-compose.yml down"
 
       - name: Up new image
         become: True
         shell:
-          cmd: 'docker compose -f /var/lkp_front/docker-compose.yml up -d'
+          cmd: 'sudo docker compose -f /var/lkp_front/docker-compose.yml up -d'
