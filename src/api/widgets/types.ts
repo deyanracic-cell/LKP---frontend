@@ -23,6 +23,7 @@ export interface IDayPlanFact {
     employeeFact: number
     hoursPlan: number
     hoursFact: number
+    provision?: string
 }
 
 export interface IRowPlanFact {

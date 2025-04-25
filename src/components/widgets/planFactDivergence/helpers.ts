@@ -43,6 +43,7 @@ export const createDatesArr = (dateFrom: string, data: IDayPlanFact[]) => {
     const arrOfDates = []
     let factHours = 0
     let planHours = 0
+    let provision = ""
     const endDate = dayjs(dateFrom).daysInMonth()
 
     for (let i = 0; i < endDate; i++) {
@@ -51,8 +52,15 @@ export const createDatesArr = (dateFrom: string, data: IDayPlanFact[]) => {
             .add(i, "days")
             .format(DateFormat.toServerString)
         const el = (data || []).find((e) => e.date === newDate)
-        factHours += el?.hoursFact || 0
-        planHours += el?.hoursPlan || 0
+        const elFact = el?.hoursFact || 0
+        const elPlan = el?.hoursPlan || 0
+        factHours += elFact
+        planHours += elPlan
+        provision =
+            elFact && elPlan
+                ? `${(100 * (Number(elFact) / Number(elPlan))).toFixed(2)}%`
+                : "0%"
+
         arrOfDates.push({
             hoursFact: 0,
             hoursPlan: 0,
@@ -60,10 +68,16 @@ export const createDatesArr = (dateFrom: string, data: IDayPlanFact[]) => {
             date: dayjs(newDate, DateFormat.toServerString)
                 .locale("ru")
                 .format("DD MMM YYYY"),
+            provision,
         })
     }
 
-    const diffHours = planHours - factHours
+    let diffHours: number | string = factHours - planHours
+    diffHours = `${diffHours % 1 ? diffHours.toFixed(2) : diffHours} ч`
+    const provisionData =
+        factHours && planHours
+            ? `${(100 * (Number(factHours) / Number(planHours))).toFixed(2)}%`
+            : "0%"
 
-    return { arrOfDates, diffHours }
+    return { arrOfDates, diffHours, provisionData }
 }

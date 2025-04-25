@@ -12,6 +12,7 @@ import { IPlanFactPostRequest } from "api/widgets/types"
 import { DateFormat } from "types"
 
 import { createDatesArr, createMonthsArr, flatAllDaysOfStores } from "./helpers"
+import { CustomTooltip } from "./customTooltip"
 import "./styles.css"
 
 export const PlanFactDivergenceComponent = () => {
@@ -96,7 +97,7 @@ export const PlanFactDivergenceComponent = () => {
 
     const allDaysOfStores = flatAllDaysOfStores(respDays?.data?.rows || [])
     const months = createMonthsArr()
-    const { arrOfDates, diffHours } = createDatesArr(
+    const { arrOfDates, diffHours, provisionData } = createDatesArr(
         filterData.dateFrom,
         allDaysOfStores
     )
@@ -106,7 +107,7 @@ export const PlanFactDivergenceComponent = () => {
     return (
         <div className="PlanFactDivergence">
             <div className="PlanFactDivergence__blockHeader">
-                <h3 className="PlanFactDivergence__title">План факт</h3>
+                <h3 className="PlanFactDivergence__title">План факт мес.</h3>
                 <div className="PlanFactDivergence__selectors">
                     <Select
                         mode="multiple"
@@ -145,31 +146,32 @@ export const PlanFactDivergenceComponent = () => {
             </div>
             <div>
                 <p className="PlanFactDivergence__diff">
-                    Расхождение:{" "}
-                    {diffHours % 1 ? diffHours.toFixed(2) : diffHours} ч.
+                    Расхождение: {diffHours}, Обе-ть: {provisionData}
                 </p>
             </div>
             <Spin spinning={isSpinning}>
                 <div className="PlanFactDivergence__chartContainer">
-                    <LineChart width={465} height={208} data={arrOfDates}>
+                    <LineChart
+                        width={460}
+                        height={208}
+                        data={arrOfDates}
+                        margin={{ left: -30 }}
+                    >
                         <XAxis dataKey="date" tickLine={false} />
                         <YAxis tickLine={false} />
-                        <Tooltip
-                            formatter={(v) => `${v} ч`}
-                            wrapperClassName="PlanFactDivergence__chartTooltip"
+                        <Tooltip content={CustomTooltip} />
+                        <Line
+                            type="monotone"
+                            dataKey="hoursPlan"
+                            stroke="#fe8126"
+                            name="План ч"
                         />
                         <Line
                             type="monotone"
                             dataKey="hoursFact"
-                            stroke="#fe8126"
+                            stroke="#72a534"
                             activeDot={{ r: 8 }}
                             name="Факт ч"
-                        />
-                        <Line
-                            type="monotone"
-                            dataKey="hoursPlan"
-                            stroke="#72a534"
-                            name="План ч"
                         />
                     </LineChart>
                 </div>

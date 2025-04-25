@@ -12,7 +12,7 @@
         "eslint no-nested-ternary": "off",
         "react/jsx-props-no-spreading": "off", // разрешаем распрорстранение для любого атрибута
         "arrow-body-style": "off", // стрелочные функции без тела
-        "react/destructuring-assignment": ["error", "never"], // т.к в проекте в основном нет деструктуризации пропсов - используем это правило
+        "react/destructuring-assignment": "off", // отключаем ошибку деструктуризации аргументов
         "no-else-return": ["error", { "allowElseIf": true }], // разраешаем else if
         "react/react-in-jsx-scope": "off", // отключили правило обязательного импорта React для JSX
         "prettier/prettier": "error", // отображаем ошибки prettier
@@ -30,7 +30,8 @@
             { "extensions": [".js", "jsx", ".ts", ".tsx"] } // разрешаем использовать jsx в файлах с расш tsx
         ],
         "@typescript-eslint/ban-ts-comment": "off", // разрешаем временно указывать ts-ignore
-        "no-plusplus": "off" // разрешаем ++
+        "no-plusplus": "off", // разрешаем ++
+        "react/require-default-props": "off"
     },
     "settings": {
         // настройки импорта
