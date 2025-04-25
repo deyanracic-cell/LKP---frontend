@@ -4,7 +4,7 @@ FROM node:18-alpine AS builder
 WORKDIR /app
 
 # Сначала копируем только файлы, необходимые для установки зависимостей
-COPY package.json yarn.lock ./
+COPY package.json ./
 
 # Устанавливаем зависимости (чистый слой)
 RUN yarn install --frozen-lockfile --production=false
