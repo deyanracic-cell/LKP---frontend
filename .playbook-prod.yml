@@ -1,50 +1,42 @@
 ---
-- name: DeployProd
+- name: DeployDev
   hosts: prod
   gather_facts: no
   become: yes
   become_user: dev
   become_method: sudo
   tasks:
-    - name: Synchronization using rsync protocol (pull)
-      synchronize:
-        mode: push
-        src: ./
-        dest: /home/dev/projects/lkp_front
-        delete: yes
-        recursive: yes
-        rsync_opts:
-          - "--exclude=.*"
-          - "--exclude-from=.gitignore"
+      - name: Synchronization using rsync protocol (pull)
+        synchronize:
+            mode: push
+            src: ./
+            dest: /var/lkp_front
+            delete: yes
+            recursive: yes
+            rsync_opts:
+                - '--exclude=.*'
+                - '--exclude-from=.gitignore'
 
-    - name: Setting up NPM as a proxy service
-      command: "npm set registry {{ item }}"
-      with_items:
-        - https://nexus.samberi.com/
-        - https://nexus.samberi.com/repository/npm-group
-      args:
-        chdir: "/home/dev/projects/lkp_front"
+#      - name: Install packages based on package.json
+#        yarn:
+#            path: /home/dev/projects/lkp_front
 
-    - name: Copy env-prod
-      become: True
-      shell:
-        cmd: "cp /home/dev/projects/lkp_front/src/config/env/production.ts /home/dev/projects/lkp_front/src/config/env/environment.ts"
+      # - name: Generate supported browsers
+      #   command: yarn supportedBrowsers
+      #   args:
+      #       chdir: '/home/dev/projects/lkp_front'
 
-    - name: Install packages based on package.json
-      yarn:
-        path: /home/dev/projects/lkp_front
+      # - name: Copy env-dev
+      #   become: True
+      #   shell:
+      #     cmd: "cp /var/lkp_front/src/config/env/production.ts /var/lkp_front/src/config/env/environment.ts"
 
-    - name: Build project
-      command: yarn run build
-      args:
-        chdir: "/home/dev/projects/lkp_front"
+      - name: Down current docker image
+        become: True
+        shell:
+          cmd: "docker compose -f /var/lkp_front/docker-compose.yml down"
 
-    - name: Delete build old prod directory
-      file:
-        state: absent
-        path: /var/www/build
-
-    - name: Copy build to live directory
-      command: cp -Rv build /var/www/
-      args:
-        chdir: "/home/dev/projects/lkp_front"
+      - name: Up new image
+        become: True
+        shell:
+          cmd: 'docker compose -f /var/lkp_front/docker-compose.yml up -d'
