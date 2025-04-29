@@ -22,9 +22,7 @@ export const TurnoverReportContainer: React.FC = () => {
         return state.user.currentSupplier.id
     })
     const [selectedBars, setSelectedBars] = useState<ITurnoverReportData[]>([]) // выбранные столбцы
-    const [selectedYears, setSelectedYears] = useState([
-        String(currentYear - 1),
-    ])
+    const [selectedYears, setSelectedYears] = useState([String(currentYear)])
     const {
         data: turnoverReportData,
         isLoading,
@@ -32,7 +30,7 @@ export const TurnoverReportContainer: React.FC = () => {
     } = widgetsApi.endpoints.getTurnoverReport.useQuery({
         supplierId,
         dateStart: `${currentYear - 3}-01-01`,
-        dateEnd: `${currentYear}-01-01`,
+        dateEnd: `${currentYear}-12-31`,
     })
 
     const [hoveredBarId, setHoveredBarId] = useState<number | null>(null)
@@ -59,7 +57,7 @@ export const TurnoverReportContainer: React.FC = () => {
     // сбрасываем значения bars и years если изменился текущий supplier
     useEffect(() => {
         setSelectedBars([])
-        setSelectedYears([String(currentYear - 1)])
+        setSelectedYears([String(currentYear)])
     }, [supplierId])
 
     // обработчик клика по столбцу

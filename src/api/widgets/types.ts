@@ -10,7 +10,7 @@ export interface ITurnoverReportData {
     month: string
     turnover: number
     year: string
-    id: number
+    id: number | string
 }
 export interface ITurnoverReportResponse extends ICommonResponse {
     data: ITurnoverReportData[]
