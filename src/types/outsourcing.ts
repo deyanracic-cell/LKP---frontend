@@ -173,7 +173,7 @@ export interface OutsourcingApplicationRowAddProps {
     //     React.SetStateAction<IOutsourcingApplicationAddRowEmployeesRequest[]>
     // >
     addEmployeeRequest: (
-        emp: IOutsourcingApplicationAddRowEmployeesRequest
+        empList: IOutsourcingApplicationAddRowEmployeesRequest[]
     ) => void
     deleteEmployeeRequest: (
         emp: IOutsourcingApplicationAddRowEmployeesRequest
