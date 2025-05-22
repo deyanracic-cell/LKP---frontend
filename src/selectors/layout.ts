@@ -3,7 +3,11 @@
 import { IRootState } from "redux/reducers/state"
 import { IMenu, IMenuItem, ISupplier, IUser, MenuKeys } from "types"
 import { createSelector } from "reselect"
+import { ReactComponent as AppealsIcon } from "icons/appeals.svg"
+import { ReactComponent as AssortmentIcon } from "icons/assortment.svg"
 import { ReactComponent as MainIcon } from "icons/main.svg"
+import { ReactComponent as MerchandisingIcon } from "icons/merchandising.svg"
+import { ReactComponent as OvhIcon } from "icons/ovh.svg"
 import { ReactComponent as TabIcon } from "icons/play.svg"
 import { authorizedServices, Services } from "base/router"
 import { useSelector } from "react-redux"
@@ -26,7 +30,7 @@ export const menuItems = (roles: string[]): IMenuItem[] => {
     const isProduction1cURl =
         user1cUrl === "http://rn-lkp.samberi.com/lkp/hs/api/"
     const menu = []
-    let authServices = authorizedServices(roles)
+    const authServices = authorizedServices(roles)
     menu.push({
         key: MenuKeys.Main,
         link: "/",
@@ -102,7 +106,7 @@ export const menuItems = (roles: string[]): IMenuItem[] => {
                 key: "supplier-assortment" as MenuKeys,
                 link: `${isProduction1cURl ? "https://lkp.samberi.com/lkp/#e1cib/app/Отчет.АссортиментнаяМатрицаПоставщика" : "https://or-server.samberi.com/test_LKP_zavarin/ru_RU/#e1cib/app/Обработка.РабочийСтол_ЗаявкаНаИзменениеНоменклатуры"}`,
                 title: "Ассортиментная матрица",
-                icon: TabIcon,
+                icon: AssortmentIcon,
                 itAntIcon: false,
                 isNewTab: true,
             },
@@ -110,7 +114,7 @@ export const menuItems = (roles: string[]): IMenuItem[] => {
                 key: "supplier-merchandising" as MenuKeys,
                 link: `${isProduction1cURl ? "https://lkp.samberi.com/lkp/#e1cib/app/Обработка.РабочийСтол_Мерчендайзеры" : "https://or-server.samberi.com/test_LKP_zavarin/ru_RU/#e1cib/app/Обработка.РабочийСтол_Мерчендайзеры"}`,
                 title: "Мерчандайзинг",
-                icon: TabIcon,
+                icon: MerchandisingIcon,
                 itAntIcon: false,
                 isNewTab: true,
             },
@@ -118,7 +122,7 @@ export const menuItems = (roles: string[]): IMenuItem[] => {
                 key: "supplier-dataOVH" as MenuKeys,
                 link: `${isProduction1cURl ? "https://lkp.samberi.com/lkp/#e1cib/app/ОбщаяФорма.ФормаОтчетаПоОВХ" : "https://or-server.samberi.com/test_LKP_zavarin/ru_RU/#e1cib/app/ОбщаяФорма.ФормаОтчетаПоОВХ"}`,
                 title: "Данные ОВХ",
-                icon: TabIcon,
+                icon: OvhIcon,
                 itAntIcon: false,
                 isNewTab: true,
             }
@@ -148,7 +152,7 @@ export const menuItems = (roles: string[]): IMenuItem[] => {
                 key: "supplier-request" as MenuKeys,
                 link: "https://suppliers.samberi.com/",
                 title: "Обращение поставщика",
-                icon: TabIcon,
+                icon: AppealsIcon,
                 itAntIcon: false,
                 isNewTab: true,
             }
@@ -165,7 +169,6 @@ const selectMenu = (
     menuFold: boolean
 ): IMenu => {
     const _menu = menuItems(roles)
-    // let authServices = authorizedServices(roles)
 
     const selectedMenu = _menu.find((m) => m.link === pathname)
     if (selectedMenu) {
