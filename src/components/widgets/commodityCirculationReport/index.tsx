@@ -24,7 +24,7 @@ export const TurnoverReportComponent: React.FC<ITurnoverReportComponent> = memo(
                     <Select
                         className="CommodityCirculationComponent__select"
                         mode="multiple"
-                        defaultValue={[String(props.currentYear - 1)]}
+                        defaultValue={[String(props.currentYear)]}
                         onChange={(value) => {
                             props.setSelectedYears(value as string[])
                         }}
@@ -37,6 +37,9 @@ export const TurnoverReportComponent: React.FC<ITurnoverReportComponent> = memo(
                         </Option>
                         <Option value={String(props.currentYear - 1)}>
                             {props.currentYear - 1}
+                        </Option>
+                        <Option value={String(props.currentYear)}>
+                            {props.currentYear}
                         </Option>
                     </Select>
                 </div>
