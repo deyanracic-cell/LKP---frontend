@@ -105,3 +105,14 @@
 .EducationalMaterials-wrapper::-webkit-scrollbar-button:vertical:end:decrement {
     display: none;
 }
+
+.EducationalMaterials-not-data {
+    display: flex;
+    justify-content: center;
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT_SECOND);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
