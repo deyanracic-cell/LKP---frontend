@@ -36,6 +36,7 @@ import {
     createDependentFieldsValidator,
 } from "utils/validationRules"
 import { memo } from "react"
+import dayjs from "dayjs"
 
 const { Link } = Typography
 
@@ -268,6 +269,7 @@ export const FormSupplierStepOne: React.FC<IFormSupplierStepOneProps> = memo(
                     name="companyCreatedDate"
                     fieldProps={{
                         format: DateFormat.toStringDDDot,
+                        maxDate: dayjs().endOf("day"),
                     }}
                     label={
                         <p className="FormSupplierComponent__subtitle">
