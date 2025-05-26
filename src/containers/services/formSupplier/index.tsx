@@ -32,6 +32,7 @@ import { authActions } from "redux/actions"
 import { registrationApi } from "api/registrartion/api"
 import { validationStepMessage } from "utils/validationRules"
 import { computeFileHash } from "utils/computeFileHash"
+import { NO_NUMBER } from "const/constants"
 
 export const FormSupplierContainer: React.FC = () => {
     const dispatch = useDispatch()
@@ -157,6 +158,14 @@ export const FormSupplierContainer: React.FC = () => {
                 edi: formData.firstStep.edi ? 1 : 0,
                 edo: formData.firstStep.edo ? 1 : 0,
                 alcoIs: formData.firstStep.alcoIs ? 1 : 0,
+                documentManagerNoNumber:
+                    formData.firstStep.documentManagerNumber === NO_NUMBER
+                        ? 1
+                        : 0,
+                documentViceManagerNoNumber:
+                    formData.firstStep.documentViceManagerNumber === NO_NUMBER
+                        ? 1
+                        : 0,
                 barcodePossibility: formData.firstStep.barcodePossibility
                     ? 1
                     : 0,
@@ -167,6 +176,11 @@ export const FormSupplierContainer: React.FC = () => {
                     ?.boxId
                     ? formData.firstStep.diadocCounteragents?.boxId
                     : null,
+                documentViceManagerNumber:
+                    formData.firstStep.documentViceManagerNumber,
+                documentManagerNumber: formData.firstStep.documentManagerNumber,
+                dateBeginDover: formData.firstStep.dateBeginDover,
+                dateBegin: formData.firstStep.dateBegin,
             }
         }
 

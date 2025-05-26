@@ -20,6 +20,7 @@ import { openNotification } from "modules/common"
 import { TitlePage } from "components/ui/titlePage/titlePage"
 import { renameButton } from "utils/renameButtom"
 import { validationRules, validationStepMessage } from "utils/validationRules"
+import { NO_NUMBER } from "const/constants"
 import { getInfoPriorityGroup } from "./helpers"
 import { FormSupplierStepOne } from "./steps/stepOne"
 import { FormSupplierStepTwo } from "./steps/stepTwo"
@@ -244,6 +245,18 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                 bool = true
             }
             return bool
+        }
+        const handleNoNumber = (v: any) => {
+            props.formMapRef.current[0]?.current?.setFieldsValue({
+                documentManagerNumber: v === 1 ? NO_NUMBER : "",
+                dateBegin: undefined,
+            })
+        }
+        const handleViceNoNumber = (v: any) => {
+            props.formMapRef.current[0]?.current?.setFieldsValue({
+                documentViceManagerNumber: v === 1 ? NO_NUMBER : "",
+                dateBeginDover: undefined,
+            })
         }
         const handlePriorityChange = (e: any, index: number) => {
             // получаем текущее значение формы
@@ -688,6 +701,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                             optionsDisabledAlco={optionsDisabledAlco}
                             setIsAlco={setIsAlco}
                             isAlco={isAlco}
+                            // setIsDocViceManagerNoNumber={setIsDocViceManagerNoNumber}
+                            // docViceManagerNoNumber={docViceManagerNoNumber}
+                            handleViceNoNumberChange={handleViceNoNumber}
+                            handleNoNumberChange={handleNoNumber}
                             handleBikDataFetch={handleBikDataFetch}
                             loadingInfoBankData={loadingInfoBankData}
                             handleAdditionalBikDataFetch={

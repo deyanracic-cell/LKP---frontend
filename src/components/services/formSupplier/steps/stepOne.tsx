@@ -20,7 +20,7 @@ import { DateFormat, IFormSupplierStepOneProps } from "types"
 import { getWaresGroupUniqueData } from "api/common/util"
 import { openNotification } from "modules/common"
 import { BaseButton } from "components/ui/BaseButton/BaseButton"
-import { YES_NO_VALUES } from "const/constants"
+import { YES_NO_VALUES, NO_NUMBER } from "const/constants"
 import {
     validateInn,
     validateKpp,
@@ -36,6 +36,7 @@ import {
     createDependentFieldsValidator,
 } from "utils/validationRules"
 import { memo } from "react"
+import dayjs from "dayjs"
 
 const { Link } = Typography
 
@@ -57,6 +58,18 @@ export const FormSupplierStepOne: React.FC<IFormSupplierStepOneProps> = memo(
                 onFinish={async () => {
                     if (props.blockingFiled) {
                         return true
+                    }
+                    if (
+                        !props.formMapRef?.current?.[0]?.current?.getFieldValue(
+                            "documentViceManager"
+                        ) &&
+                        props.formMapRef?.current?.[0]?.current?.getFieldValue(
+                            "documentViceManagerNumber"
+                        ) === NO_NUMBER
+                    ) {
+                        props.formMapRef.current[0].current.setFieldsValue({
+                            documentViceManagerNumber: "",
+                        })
                     }
                     const success = await props.submitStepRegistration(0, false)
                     return success
@@ -635,10 +648,12 @@ export const FormSupplierStepOne: React.FC<IFormSupplierStepOneProps> = memo(
                                     Должность
                                 </p>
                             }
-                            colProps={{ md: 9, xl: 6 }}
+                            colProps={{ md: 18, xl: 12 }}
                             dependencies={[
                                 "fioViceManager",
                                 "documentViceManager",
+                                "documentViceManagerNoNumber",
+                                "documentViceManagerNumber",
                                 "dateBeginDover",
                             ]}
                             rules={[
@@ -654,21 +669,20 @@ export const FormSupplierStepOne: React.FC<IFormSupplierStepOneProps> = memo(
                                                 getFieldValue(
                                                     "documentViceManager"
                                                 )
+                                            const documentViceManagerNumber =
+                                                getFieldValue(
+                                                    "documentViceManagerNumber"
+                                                )
                                             const dateBeginDover =
                                                 getFieldValue("dateBeginDover")
-
-                                            if (
-                                                !value &&
-                                                !fioViceManager &&
-                                                !documentViceManager &&
-                                                !dateBeginDover
-                                            ) {
-                                                return Promise.resolve()
-                                            }
                                             if (
                                                 (!value && fioViceManager) ||
                                                 (!value &&
                                                     documentViceManager) ||
+                                                (!value &&
+                                                    documentViceManagerNumber &&
+                                                    documentViceManagerNumber !==
+                                                        NO_NUMBER) ||
                                                 (!value && dateBeginDover)
                                             ) {
                                                 return Promise.reject(
@@ -691,10 +705,12 @@ export const FormSupplierStepOne: React.FC<IFormSupplierStepOneProps> = memo(
                                     ФИО (полностью)
                                 </p>
                             }
-                            colProps={{ md: 11, xl: 8 }}
+                            colProps={{ md: 18, xl: 12 }}
                             dependencies={[
                                 "positionViceManager",
                                 "documentViceManager",
+                                "documentViceManagerNoNumber",
+                                "documentViceManagerNumber",
                                 "dateBeginDover",
                             ]}
                             rules={[
@@ -712,21 +728,21 @@ export const FormSupplierStepOne: React.FC<IFormSupplierStepOneProps> = memo(
                                                 getFieldValue(
                                                     "documentViceManager"
                                                 )
+                                            const documentViceManagerNumber =
+                                                getFieldValue(
+                                                    "documentViceManagerNumber"
+                                                )
                                             const dateBeginDover =
                                                 getFieldValue("dateBeginDover")
-                                            if (
-                                                !value &&
-                                                !positionViceManager &&
-                                                !documentViceManager &&
-                                                !dateBeginDover
-                                            ) {
-                                                return Promise.resolve()
-                                            }
                                             if (
                                                 (!value &&
                                                     positionViceManager) ||
                                                 (!value &&
                                                     documentViceManager) ||
+                                                (!value &&
+                                                    documentViceManagerNumber &&
+                                                    documentViceManagerNumber !==
+                                                        NO_NUMBER) ||
                                                 (!value && dateBeginDover)
                                             ) {
                                                 return Promise.reject(
@@ -742,6 +758,8 @@ export const FormSupplierStepOne: React.FC<IFormSupplierStepOneProps> = memo(
                             ]}
                             name="fioViceManager"
                         />
+                    </ProFormGroup>
+                    <ProFormGroup>
                         <ProFormText
                             disabled={props.blockingFiled}
                             label={
@@ -753,6 +771,8 @@ export const FormSupplierStepOne: React.FC<IFormSupplierStepOneProps> = memo(
                             dependencies={[
                                 "positionViceManager",
                                 "fioViceManager",
+                                "documentViceManagerNoNumber",
+                                "documentViceManagerNumber",
                                 "dateBeginDover",
                             ]}
                             rules={[
@@ -765,20 +785,20 @@ export const FormSupplierStepOne: React.FC<IFormSupplierStepOneProps> = memo(
                                                 )
                                             const fioViceManager =
                                                 getFieldValue("fioViceManager")
+                                            const documentViceManagerNumber =
+                                                getFieldValue(
+                                                    "documentViceManagerNumber"
+                                                )
                                             const dateBeginDover =
                                                 getFieldValue("dateBeginDover")
-                                            if (
-                                                !value &&
-                                                !positionViceManager &&
-                                                !fioViceManager &&
-                                                !dateBeginDover
-                                            ) {
-                                                return Promise.resolve()
-                                            }
                                             if (
                                                 (!value &&
                                                     positionViceManager) ||
                                                 (!value && fioViceManager) ||
+                                                (!value &&
+                                                    documentViceManagerNumber &&
+                                                    documentViceManagerNumber !==
+                                                        NO_NUMBER) ||
                                                 (!value && dateBeginDover)
                                             ) {
                                                 return Promise.reject(
@@ -794,27 +814,24 @@ export const FormSupplierStepOne: React.FC<IFormSupplierStepOneProps> = memo(
                             ]}
                             name="documentViceManager"
                         />
-                        <ProFormDatePicker
+                        <ProFormSelect
                             disabled={props.blockingFiled}
                             label={
                                 <p className="FormSupplierComponent__subtitle">
-                                    от
+                                    Без номера
                                 </p>
                             }
-                            name="dateBeginDover"
-                            colProps={{ md: 7, xl: 4 }}
-                            fieldProps={{
-                                format: DateFormat.toStringDDDot,
-                            }}
+                            name="documentViceManagerNoNumber"
                             dependencies={[
                                 "positionViceManager",
                                 "fioViceManager",
                                 "documentViceManager",
                             ]}
+                            colProps={{ md: 9, xl: 6 }}
                             rules={[
-                                ({ getFieldValue }: any) => {
+                                ({ getFieldValue }) => {
                                     return {
-                                        validator(_: RuleObject, value: any) {
+                                        validator(_, value) {
                                             const positionViceManager =
                                                 getFieldValue(
                                                     "positionViceManager"
@@ -825,19 +842,27 @@ export const FormSupplierStepOne: React.FC<IFormSupplierStepOneProps> = memo(
                                                 getFieldValue(
                                                     "documentViceManager"
                                                 )
+                                            const documentViceManagerNumber =
+                                                getFieldValue(
+                                                    "documentViceManagerNumber"
+                                                )
+                                            const dateBeginDover =
+                                                getFieldValue("dateBeginDover")
+                                            const valueSelected =
+                                                value === 1 || value === 0
                                             if (
-                                                !value &&
-                                                !positionViceManager &&
-                                                !fioViceManager &&
-                                                !documentViceManager
-                                            ) {
-                                                return Promise.resolve()
-                                            }
-                                            if (
-                                                (!value &&
+                                                (!valueSelected &&
                                                     positionViceManager) ||
-                                                (!value && fioViceManager) ||
-                                                (!value && documentViceManager)
+                                                (!valueSelected &&
+                                                    fioViceManager) ||
+                                                (!valueSelected &&
+                                                    documentViceManager) ||
+                                                (!valueSelected &&
+                                                    documentViceManagerNumber &&
+                                                    documentViceManagerNumber !==
+                                                        NO_NUMBER) ||
+                                                (!valueSelected &&
+                                                    dateBeginDover)
                                             ) {
                                                 return Promise.reject(
                                                     new Error(
@@ -850,7 +875,147 @@ export const FormSupplierStepOne: React.FC<IFormSupplierStepOneProps> = memo(
                                     }
                                 },
                             ]}
+                            fieldProps={{
+                                onChange: (v) => {
+                                    props.handleViceNoNumberChange(v)
+                                },
+                            }}
+                            options={YES_NO_VALUES}
                         />
+
+                        <ProFormDependency
+                            name={["documentViceManagerNoNumber"]}
+                        >
+                            {({ documentViceManagerNoNumber }) => {
+                                return documentViceManagerNoNumber === 0 ? (
+                                    <>
+                                        <ProFormText
+                                            disabled={props.blockingFiled}
+                                            label={
+                                                <p className="FormSupplierComponent__subtitle">
+                                                    Номер
+                                                </p>
+                                            }
+                                            colProps={{ md: 9, xl: 6 }}
+                                            dependencies={[
+                                                "positionViceManager",
+                                                "fioViceManager",
+                                                "documentViceManager",
+                                                "dateBeginDover",
+                                            ]}
+                                            rules={[
+                                                ({ getFieldValue }) => {
+                                                    return {
+                                                        validator(_, value) {
+                                                            const positionViceManager =
+                                                                getFieldValue(
+                                                                    "positionViceManager"
+                                                                )
+                                                            const fioViceManager =
+                                                                getFieldValue(
+                                                                    "fioViceManager"
+                                                                )
+                                                            const documentViceManager =
+                                                                getFieldValue(
+                                                                    "documentViceManager"
+                                                                )
+                                                            const dateBeginDover =
+                                                                getFieldValue(
+                                                                    "dateBeginDover"
+                                                                )
+                                                            if (
+                                                                (!value &&
+                                                                    positionViceManager) ||
+                                                                (!value &&
+                                                                    fioViceManager) ||
+                                                                (!value &&
+                                                                    documentViceManager) ||
+                                                                (!value &&
+                                                                    dateBeginDover)
+                                                            ) {
+                                                                return Promise.reject(
+                                                                    new Error(
+                                                                        "Обязателен при заполнении других полей"
+                                                                    )
+                                                                )
+                                                            }
+                                                            return Promise.resolve()
+                                                        },
+                                                    }
+                                                },
+                                            ]}
+                                            name="documentViceManagerNumber"
+                                        />
+                                        <ProFormDatePicker
+                                            disabled={props.blockingFiled}
+                                            label={
+                                                <p className="FormSupplierComponent__subtitle">
+                                                    от
+                                                </p>
+                                            }
+                                            name="dateBeginDover"
+                                            colProps={{ md: 9, xl: 6 }}
+                                            fieldProps={{
+                                                format: DateFormat.toStringDDDot,
+                                                maxDate: dayjs(),
+                                            }}
+                                            dependencies={[
+                                                "positionViceManager",
+                                                "fioViceManager",
+                                                "documentViceManager",
+                                                "documentViceManagerNumber",
+                                            ]}
+                                            rules={[
+                                                ({ getFieldValue }: any) => {
+                                                    return {
+                                                        validator(
+                                                            _: RuleObject,
+                                                            value: any
+                                                        ) {
+                                                            const positionViceManager =
+                                                                getFieldValue(
+                                                                    "positionViceManager"
+                                                                )
+                                                            const fioViceManager =
+                                                                getFieldValue(
+                                                                    "fioViceManager"
+                                                                )
+                                                            const documentViceManager =
+                                                                getFieldValue(
+                                                                    "documentViceManager"
+                                                                )
+                                                            const documentViceManagerNumber =
+                                                                getFieldValue(
+                                                                    "documentViceManagerNumber"
+                                                                )
+                                                            if (
+                                                                (!value &&
+                                                                    positionViceManager) ||
+                                                                (!value &&
+                                                                    fioViceManager) ||
+                                                                (!value &&
+                                                                    documentViceManager) ||
+                                                                (!value &&
+                                                                    documentViceManagerNumber &&
+                                                                    documentViceManagerNumber !==
+                                                                        NO_NUMBER)
+                                                            ) {
+                                                                return Promise.reject(
+                                                                    new Error(
+                                                                        "Обязателен при заполнении других полей"
+                                                                    )
+                                                                )
+                                                            }
+                                                            return Promise.resolve()
+                                                        },
+                                                    }
+                                                },
+                                            ]}
+                                        />
+                                    </>
+                                ) : null
+                            }}
+                        </ProFormDependency>
                     </ProFormGroup>
                     <ProFormList
                         name="employees"

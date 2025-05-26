@@ -65,6 +65,8 @@ export interface IFormSupplierStepOneProps {
     handleWaresFoodChange: (index: number) => void
     handleSegmentsChange: (index: number) => void
     handlePriorityChange: (e: any, index: number) => void
+    handleViceNoNumberChange: (v: any) => void
+    handleNoNumberChange: (v: any) => void
     diadocCounteragentsResponse: IDiadocCounteragent[]
     contactListResponse: IContactsResponse | undefined
     infoByName: ISupplierDataByNameResponse | undefined
