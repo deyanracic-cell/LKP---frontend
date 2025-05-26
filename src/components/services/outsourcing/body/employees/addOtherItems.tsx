@@ -25,7 +25,7 @@ const adjustedMinAgeDate = minAgeDate.date(
 )
 
 export const OutsourcingEmployeeAddOtherItems: React.FC<IOutsourcingEmployeeAddOtherItemsProps> =
-    memo((props) => {
+    memo(({ form, formItemRevision, listCities }) => {
         return (
             <>
                 <Form.Item
@@ -43,7 +43,10 @@ export const OutsourcingEmployeeAddOtherItems: React.FC<IOutsourcingEmployeeAddO
                         },
                     ]}
                 >
-                    <Input disabled={props.isRevision} maxLength={99} />
+                    <Input
+                        disabled={formItemRevision?.surname}
+                        maxLength={99}
+                    />
                 </Form.Item>
                 <Form.Item
                     className="OutsourcingEmployeeAddComponent__item"
@@ -61,7 +64,7 @@ export const OutsourcingEmployeeAddOtherItems: React.FC<IOutsourcingEmployeeAddO
                 >
                     <Input
                         placeholder="Если фамилия менялась"
-                        disabled={props.isRevision}
+                        disabled={formItemRevision?.oldSurname}
                         maxLength={99}
                     />
                 </Form.Item>
@@ -81,7 +84,10 @@ export const OutsourcingEmployeeAddOtherItems: React.FC<IOutsourcingEmployeeAddO
                         },
                     ]}
                 >
-                    <Input disabled={props.isRevision} maxLength={99} />
+                    <Input
+                        disabled={formItemRevision?.firstname}
+                        maxLength={99}
+                    />
                 </Form.Item>
 
                 <Form.Item
@@ -100,7 +106,10 @@ export const OutsourcingEmployeeAddOtherItems: React.FC<IOutsourcingEmployeeAddO
                     ]}
                     tooltip='В случае отсутствия отчества необходимо написать "нет отчества" - для тех пользователей, у которых нет отчества'
                 >
-                    <Input disabled={props.isRevision} maxLength={99} />
+                    <Input
+                        disabled={formItemRevision?.patronymic}
+                        maxLength={99}
+                    />
                 </Form.Item>
 
                 <Form.Item
@@ -114,7 +123,7 @@ export const OutsourcingEmployeeAddOtherItems: React.FC<IOutsourcingEmployeeAddO
                     rules={[validationRules.employeeCard]}
                 >
                     <DatePicker
-                        disabled={props.isRevision}
+                        disabled={formItemRevision?.birthdate}
                         format="DD.MM.YYYY"
                         size="small"
                         style={{ width: "100%" }}
@@ -148,7 +157,7 @@ export const OutsourcingEmployeeAddOtherItems: React.FC<IOutsourcingEmployeeAddO
                             ]}
                         >
                             <Input
-                                disabled={props.isRevision}
+                                disabled={formItemRevision?.passportSeries}
                                 placeholder="серия"
                                 style={{ marginLeft: "10px" }}
                                 // maxLength={4}
@@ -173,7 +182,7 @@ export const OutsourcingEmployeeAddOtherItems: React.FC<IOutsourcingEmployeeAddO
                         >
                             <Input
                                 placeholder="номер"
-                                disabled={props.isRevision}
+                                disabled={formItemRevision?.passportNumber}
                                 // maxLength={6}
                             />
                         </Form.Item>
@@ -190,7 +199,7 @@ export const OutsourcingEmployeeAddOtherItems: React.FC<IOutsourcingEmployeeAddO
                     rules={[validationRules.employeeCard]}
                 >
                     <DatePicker
-                        disabled={props.isRevision}
+                        disabled={formItemRevision?.passportIssueDate}
                         format="DD.MM.YYYY"
                         size="small"
                         style={{ width: "100%" }}
@@ -218,7 +227,7 @@ export const OutsourcingEmployeeAddOtherItems: React.FC<IOutsourcingEmployeeAddO
                         },
                     ]}
                 >
-                    <Input disabled={props.isRevision} maxLength={12} />
+                    <Input disabled={formItemRevision?.inn} maxLength={12} />
                 </Form.Item>
                 <Form.Item
                     className="OutsourcingEmployeeAddComponent__item"
@@ -237,13 +246,14 @@ export const OutsourcingEmployeeAddOtherItems: React.FC<IOutsourcingEmployeeAddO
                 >
                     <MaskedInput
                         mask="+7 000 000 00 00"
-                        value={props.form.getFieldValue("phone")}
+                        value={form.getFieldValue("phone")}
                         onChange={(e) => {
-                            props.form.setFieldsValue({
+                            form.setFieldsValue({
                                 phone: e.target.value,
                             })
                         }}
                         addonBefore={<PhoneOutlined rev={undefined} />}
+                        disabled={formItemRevision?.phone}
                     />
                 </Form.Item>
                 <Form.Item
@@ -261,7 +271,7 @@ export const OutsourcingEmployeeAddOtherItems: React.FC<IOutsourcingEmployeeAddO
                     ]}
                 >
                     <Input
-                        disabled={props.isRevision}
+                        disabled={formItemRevision?.address}
                         placeholder="Индекс, город, улица, дом, корпус или строение, номер квартиры"
                         maxLength={99}
                     />
@@ -280,6 +290,7 @@ export const OutsourcingEmployeeAddOtherItems: React.FC<IOutsourcingEmployeeAddO
                     <Select
                         placeholder="Укажите город"
                         optionFilterProp="children"
+                        disabled={formItemRevision?.city}
                         allowClear
                         filterOption={(
                             input: string,
@@ -292,7 +303,7 @@ export const OutsourcingEmployeeAddOtherItems: React.FC<IOutsourcingEmployeeAddO
                                 : false
                         }}
                     >
-                        {props.listCities.map((param) => {
+                        {listCities.map((param) => {
                             return (
                                 <Option key={param.id} value={param.id}>
                                     {param.id
@@ -320,6 +331,7 @@ export const OutsourcingEmployeeAddOtherItems: React.FC<IOutsourcingEmployeeAddO
                         disabledDate={(currentDate: Dayjs) => {
                             return dayjs().isAfter(currentDate, "day")
                         }}
+                        disabled={formItemRevision?.date}
                     />
                 </Form.Item>
             </>

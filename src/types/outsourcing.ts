@@ -96,6 +96,23 @@ export interface IOutsourcingEmployeesComponentProps {
     editEmployee: (employeeGuid: string) => void
 }
 
+export interface IFormItemRevision {
+    fileData: boolean
+    surname: boolean
+    oldSurname: boolean
+    firstname: boolean
+    patronymic: boolean
+    birthdate: boolean
+    passportSeries: boolean
+    passportNumber: boolean
+    passportIssueDate: boolean
+    inn: boolean
+    phone: boolean
+    address: boolean
+    city: boolean
+    date: boolean
+}
+
 export interface IOutsourcingEmployeeAddComponentProps {
     visible: boolean
     loading: boolean
@@ -104,13 +121,13 @@ export interface IOutsourcingEmployeeAddComponentProps {
     form: FormInstance<any>
     listCities: IValue[]
     title: string
-    isRevision?: boolean
+    formItemRevision?: IFormItemRevision
     setEmployeePhoto: React.Dispatch<React.SetStateAction<string | null>>
     employeePhoto: string | null
 }
 
 export interface IOutsourcingEmployeeAddOtherItemsProps {
-    isRevision?: boolean
+    formItemRevision?: IFormItemRevision
     form: FormInstance<any>
     listCities: IValue[]
 }
@@ -120,6 +137,7 @@ export interface IUploadPhotoProps {
     visible: boolean
     setEmployeePhoto: React.Dispatch<React.SetStateAction<string | null>>
     employeePhoto: string | null
+    disabled: boolean
 }
 
 export interface IOutsourcingPretensionsComponentProps {

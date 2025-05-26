@@ -16,7 +16,6 @@ export const OutsourcingEmployeeAddComponent: React.FC<IOutsourcingEmployeeAddCo
                 className="modal add-employee OutsourcingEmployeeAddComponent"
                 width="700px"
                 styles={{ body: { overflowY: "auto" } }}
-                // bodyStyle={{ overflowY: "auto" }}
                 centered
                 keyboard={false}
                 maskClosable={false}
@@ -47,11 +46,14 @@ export const OutsourcingEmployeeAddComponent: React.FC<IOutsourcingEmployeeAddCo
                                 visible={props.visible}
                                 setEmployeePhoto={props.setEmployeePhoto}
                                 employeePhoto={props.employeePhoto}
+                                disabled={
+                                    props.formItemRevision?.fileData || false
+                                }
                             />
                         </Form.Item>
                         <OutsourcingEmployeeAddOtherItems
-                            isRevision={props.isRevision}
                             form={props.form}
+                            formItemRevision={props.formItemRevision}
                             listCities={props.listCities}
                         />
                         <div className="OutsourcingEmployeeAddComponent__footer">
