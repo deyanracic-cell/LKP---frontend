@@ -1,30 +1,36 @@
 variables:
   IMAGE_TAG: ${CI_COMMIT_REF_SLUG}-${CI_COMMIT_SHORT_SHA}
 
+default:
+  tags: 
+    - doc
+
 stages:
     - buildImage
     - deployDev
     - deployProd
 
 before_script:
-    # Находим в системе ssh-agent
-    - "which ssh-agent"
-    # Создаем каталог ssh
-    - mkdir -p ~/.ssh
-    # Добавляем ключ из переменной $SSH_PRIVATE_KEY в файл id_rsa
-    # опцию tr используем чтобы исправить оканчание строк в ключе благодаря этому не придется кодировать ключ в base64
-    - echo "$PROD_SSH_KEY" | tr -d '\r' > ~/.ssh/id_rsa
-    # Задаем разрешение, чтобы только владелец мог использовать id_rsa
-    - chmod 700 ~/.ssh/id_rsa
-    # Запуск ssh агента
-    - eval $(ssh-agent -s)
-    # Добавляем файл с закрытым ключом нашему ssh-agent
-    - ssh-add ~/.ssh/id_rsa
-    # Добавляем открытый ключ хоста в наш SSH клиент
-    - ssh-keyscan -H rsa rn-lkp02 > ~/.ssh/known_hosts
-    # В config отключаем строгую проверку ключа на хосте для текущего пользователя
-    - echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config
-    - chmod 644 ~/.ssh/known_hosts
+  # Находим в системе ssh-agent
+  - "which ssh-agent"
+  # Создаем каталог ssh
+  - mkdir -p ~/.ssh
+  # Добавляем ключ из переменной $SSH_PRIVATE_KEY в файл id_rsa
+  # опцию tr используем чтобы исправить оканчание строк в ключе благодаря этому не придется кодировать ключ в base64
+  - echo "$PROD_SSH_KEY" | tr -d '\r' > ~/.ssh/id_rsa
+  # Задаем разрешение, чтобы только владелец мог использовать id_rsa
+  - chmod 700 ~/.ssh/id_rsa
+  # Запуск ssh агента
+  - eval $(ssh-agent -s)
+  # Добавляем файл с закрытым ключом нашему ssh-agent
+  - ssh-add ~/.ssh/id_rsa
+  # Добавляем открытый ключ хоста в наш SSH клиент
+  - ssh-keyscan -H rsa rn-lkp02 > ~/.ssh/known_hosts
+  # В config отключаем строгую проверку ключа на хосте для текущего пользователя
+  - echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config
+  - chmod 644 ~/.ssh/known_hosts
+  #
+  - sed -i "s/SOME_TAG/$IMAGE_TAG/g" docker-compose.yml .playbook-dev.yml .playbook-prod.yml
 
 buildImage:
   stage: buildImage
@@ -35,7 +41,7 @@ buildImage:
   script:
     - echo "$IMAGE_TAG"
     - |
-      if [[ "$CI_COMMIT_BRANCH" == "$CI_DEFAULT_BRANCH" ]]; then
+      if [ "$CI_COMMIT_BRANCH" == "$CI_DEFAULT_BRANCH" ]; then
         tag=""
         echo "Running on default branch '$CI_DEFAULT_BRANCH': tag = 'latest'"
       else
@@ -43,7 +49,7 @@ buildImage:
         echo "Running on branch '$CI_COMMIT_BRANCH': tag = $tag"
       fi
     - |
-      if [ "$CI_COMMIT_BRANCH" == "master" ] || [ "$CI_COMMIT_BRANCH" == "CICD_prod_to_docker" ]; then
+      if [ "$CI_COMMIT_BRANCH" == "$CI_DEFAULT_BRANCH" ]; then
         cp ./src/config/env/production.ts ./src/config/env/environment.ts
       else
         cp ./src/config/env/development.ts ./src/config/env/environment.ts
@@ -55,16 +61,14 @@ buildImage:
     - if: '$CI_COMMIT_BRANCH == "develop" || $CI_COMMIT_BRANCH == "master" || $CI_COMMIT_BRANCH == "CICD_prod_to_docker"'
       exists:
         - Dockerfile
-  tags: 
-    - doc
 
 deploy-prod:
     stage: deployProd
+    image: registry.samberi.com/samberi/rhel_builder8:latest
     when: manual # отключаем авто деплой, теперь он по кнопке
     variables:
         GIT_STRATEGY: clone
     script:
-        - sed -i "s/SOME_TAG/$IMAGE_TAG/g" docker-compose.yml
         - ansible-playbook -i .inventory .playbook-prod.yml -e "ansible_ssh_user=$SSH_USER ansible_ssh_pass=$SSH_PSWD ansible_sudo_pass=$SSH_PSWD"
     rules:
         - if: '$CI_COMMIT_BRANCH == "master" || $CI_COMMIT_BRANCH == "CICD_prod_to_docker"'
@@ -73,14 +77,14 @@ deploy-prod:
 
 deploy-dev:
     stage: deployDev
+    image: registry.samberi.com/samberi/rhel_builder8:latest
     when: manual # отключаем авто деплой, теперь он по кнопке
     variables:
         GIT_STRATEGY: clone
     script:
-        - sed -i "s/SOME_TAG/$IMAGE_TAG/g" docker-compose.yml
         - ansible-playbook -i .inventory .playbook-dev.yml -e "ansible_ssh_user=$SSH_USER ansible_ssh_pass=$SSH_PSWD ansible_sudo_pass=$SSH_PSWD"
     rules:
-        - if: '$CI_COMMIT_BRANCH == "develop" || $CI_PIPELINE_SOURCE == "merge_request_event"' # разрешаем делайт пайплайн без мерджа в dev
+        - if: '$CI_COMMIT_BRANCH == "develop" || $CI_PIPELINE_SOURCE == "merge_request_event" || $CI_COMMIT_BRANCH == "CICD_prod_to_docker"' # разрешаем делайт пайплайн без мерджа в dev
           #   when: on_success
           when: manual # отключаем авто деплой, теперь он по кнопке
 

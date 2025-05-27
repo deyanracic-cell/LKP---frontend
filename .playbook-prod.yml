@@ -1,42 +1,43 @@
 ---
-- name: DeployDev
+- name: DeployProd
   hosts: prod
   gather_facts: no
   become: yes
   become_user: dev
   become_method: sudo
   tasks:
-      - name: Synchronization using rsync protocol (pull)
-        synchronize:
-            mode: push
-            src: ./
-            dest: /var/lkp_front
-            delete: yes
-            recursive: yes
-            rsync_opts:
-                - '--exclude=.*'
-                - '--exclude-from=.gitignore'
+    - name: Synchronization using rsync protocol (pull)
+      synchronize:
+          mode: push
+          src: ./
+          dest: /var/lkp_front
+          delete: yes
+          recursive: yes
+          rsync_opts:
+            - '--exclude=.*'
+            - '--exclude-from=.gitignore'
 
-#      - name: Install packages based on package.json
-#        yarn:
-#            path: /home/dev/projects/lkp_front
+    #      - name: Install packages based on package.json
+    #        yarn:
+    #            path: /home/dev/projects/lkp_front
 
-      # - name: Generate supported browsers
-      #   command: yarn supportedBrowsers
-      #   args:
-      #       chdir: '/home/dev/projects/lkp_front'
+    # - name: Generate supported browsers
+    #   command: yarn supportedBrowsers
+    #   args:
+    #       chdir: '/home/dev/projects/lkp_front'
 
-      # - name: Copy env-dev
-      #   become: True
-      #   shell:
-      #     cmd: "cp /var/lkp_front/src/config/env/production.ts /var/lkp_front/src/config/env/environment.ts"
+    # - name: Copy env-dev
+    #   become: True
+    #   shell:
+    #     cmd: "cp /var/lkp_front/src/config/env/production.ts /var/lkp_front/src/config/env/environment.ts"
+    - name: Pull docker container
+      shell:
+        cmd: "docker pull registry.samberi.com/samberi/rn-lkp02/lkp_front:SOME_TAG"
 
-      - name: Down current docker image
-        become: True
-        shell:
-          cmd: "sudo docker compose -f /var/lkp_front/docker-compose.yml down"
+    - name: Down current docker image
+      shell:
+        cmd: "sudo docker compose -f /var/lkp_front/docker-compose.yml down"
 
-      - name: Up new image
-        become: True
-        shell:
-          cmd: 'sudo docker compose -f /var/lkp_front/docker-compose.yml up -d'
+    - name: Up new image
+      shell:
+        cmd: 'sudo docker compose -f /var/lkp_front/docker-compose.yml up -d'
