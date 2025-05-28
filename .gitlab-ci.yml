@@ -31,6 +31,7 @@ before_script:
   - chmod 644 ~/.ssh/known_hosts
   #
   - sed -i "s/SOME_TAG/$IMAGE_TAG/g" docker-compose.yml .playbook-dev.yml .playbook-prod.yml
+  - source ~/.bashrc
 
 buildImage:
   stage: buildImage
