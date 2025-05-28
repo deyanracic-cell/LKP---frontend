@@ -59,7 +59,7 @@ buildImage:
     - docker push "$CI_REGISTRY/samberi/rn-lkp02/lkp_front${tag}"
 
   rules:
-    - if: '$CI_COMMIT_BRANCH == "develop" || $CI_COMMIT_BRANCH == "master" || $CI_COMMIT_BRANCH == "CICD_prod_to_docker"'
+    - if: '$CI_COMMIT_BRANCH == "develop" || $CI_COMMIT_BRANCH == "master"'
       exists:
         - Dockerfile
 
@@ -72,7 +72,7 @@ deploy-prod:
     script:
         - ansible-playbook -i .inventory .playbook-prod.yml -e "ansible_ssh_user=$SSH_USER ansible_ssh_pass=$SSH_PSWD ansible_sudo_pass=$SSH_PSWD"
     rules:
-        - if: '$CI_COMMIT_BRANCH == "master" || $CI_COMMIT_BRANCH == "CICD_prod_to_docker"'
+        - if: '$CI_COMMIT_BRANCH == "master"'
           #   when: on_success
           when: manual # отключаем авто деплой, теперь он по кнопке
 
@@ -85,7 +85,7 @@ deploy-dev:
     script:
         - ansible-playbook -i .inventory .playbook-dev.yml -e "ansible_ssh_user=$SSH_USER ansible_ssh_pass=$SSH_PSWD ansible_sudo_pass=$SSH_PSWD"
     rules:
-        - if: '$CI_COMMIT_BRANCH == "develop" || $CI_PIPELINE_SOURCE == "merge_request_event" || $CI_COMMIT_BRANCH == "CICD_prod_to_docker"' # разрешаем делайт пайплайн без мерджа в dev
+        - if: '$CI_COMMIT_BRANCH == "develop" || $CI_PIPELINE_SOURCE == "merge_request_event"' # разрешаем делайт пайплайн без мерджа в dev
           #   when: on_success
           when: manual # отключаем авто деплой, теперь он по кнопке
 
