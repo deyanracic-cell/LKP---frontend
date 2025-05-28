@@ -55,8 +55,8 @@ buildImage:
       else
         cp ./src/config/env/development.ts ./src/config/env/environment.ts
       fi
-    - docker build -t "$CI_REGISTRY/samberi/rn-lkp02/rn-front${tag}" -f Dockerfile-prod .
-    - docker push "$CI_REGISTRY/samberi/rn-lkp02/rn-front${tag}"
+    - docker build -t "$CI_REGISTRY/samberi/rn-lkp02/lkp-front${tag}" -f Dockerfile-prod .
+    - docker push "$CI_REGISTRY/samberi/rn-lkp02/lkp-front${tag}"
 
   rules:
     - if: '$CI_COMMIT_BRANCH == "develop" || $CI_COMMIT_BRANCH == "master" || $CI_COMMIT_BRANCH == "CICD_prod_to_docker"'
