@@ -10,7 +10,7 @@
       synchronize:
         mode: push
         src: ./
-        dest: /var/lkp_front/lkp_front
+        dest: /var/lkp_front
         delete: yes
         recursive: yes
         rsync_opts:
