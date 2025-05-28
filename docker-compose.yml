@@ -2,7 +2,7 @@ version: "3"
 
 services:
   lkp_front:
-    image: registry.samberi.com/samberi/rn-lkp02/rn-front:SOME_TAG
+    image: registry.samberi.com/samberi/rn-lkp02/lkp_front:SOME_TAG
     restart: unless-stopped
     ports:
       - "3000:3000"
