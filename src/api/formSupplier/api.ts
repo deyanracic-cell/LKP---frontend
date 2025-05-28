@@ -156,7 +156,7 @@ export const formSupplierApi = apiSlice.injectEndpoints({
             {
                 query: (body) => {
                     return {
-                        url: `/form_supplier`,
+                        url: `/form_supplier/`,
                         method: "POST",
                         body: body,
                     }
