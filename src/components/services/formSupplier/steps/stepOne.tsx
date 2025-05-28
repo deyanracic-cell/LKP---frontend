@@ -620,6 +620,165 @@ export const FormSupplierStepOne: React.FC<IFormSupplierStepOneProps> = memo(
                             rules={[validationRules.required]}
                         />
                     </ProFormGroup>
+                    <ProFormGroup>
+                        <ProFormSelect
+                            disabled={props.blockingFiled}
+                            label={
+                                <p className="FormSupplierComponent__subtitle">
+                                    Без номера
+                                </p>
+                            }
+                            name="documentManagerNoNumber"
+                            dependencies={[
+                                "positionManager",
+                                "fioManager",
+                                "documentManager",
+                            ]}
+                            colProps={{ md: 9, xl: 6 }}
+                            rules={[validationRules.required]}
+                            fieldProps={{
+                                onChange: (v) => {
+                                    props.handleNoNumberChange(v)
+                                },
+                            }}
+                            options={YES_NO_VALUES}
+                        />
+
+                        <ProFormDependency name={["documentManagerNoNumber"]}>
+                            {({ documentManagerNoNumber }) => {
+                                return documentManagerNoNumber === 0 ? (
+                                    <>
+                                        <ProFormText
+                                            disabled={props.blockingFiled}
+                                            label={
+                                                <p className="FormSupplierComponent__subtitle">
+                                                    Номер
+                                                </p>
+                                            }
+                                            colProps={{ md: 9, xl: 6 }}
+                                            dependencies={[
+                                                "positionManager",
+                                                "fioManager",
+                                                "documentManager",
+                                                "dateBegin",
+                                            ]}
+                                            rules={[
+                                                ({ getFieldValue }) => {
+                                                    return {
+                                                        validator(_, value) {
+                                                            const positionManager =
+                                                                getFieldValue(
+                                                                    "positionManager"
+                                                                )
+                                                            const fioManager =
+                                                                getFieldValue(
+                                                                    "fioManager"
+                                                                )
+                                                            const documentManager =
+                                                                getFieldValue(
+                                                                    "documentManager"
+                                                                )
+                                                            const documentManagerNoNumberVal =
+                                                                getFieldValue(
+                                                                    "documentManagerNoNumber"
+                                                                )
+                                                            if (
+                                                                (!value &&
+                                                                    positionManager) ||
+                                                                (!value &&
+                                                                    fioManager) ||
+                                                                (!value &&
+                                                                    documentManager) ||
+                                                                (!value &&
+                                                                    documentManagerNoNumberVal &&
+                                                                    documentManagerNoNumberVal ===
+                                                                        0)
+                                                            ) {
+                                                                return Promise.reject(
+                                                                    new Error(
+                                                                        "Обязателен при заполнении других полей"
+                                                                    )
+                                                                )
+                                                            }
+                                                            return Promise.resolve()
+                                                        },
+                                                    }
+                                                },
+                                            ]}
+                                            name="documentManagerNumber"
+                                        />
+
+                                        <ProFormDatePicker
+                                            disabled={props.blockingFiled}
+                                            label={
+                                                <p className="FormSupplierComponent__subtitle">
+                                                    от
+                                                </p>
+                                            }
+                                            name="dateBegin"
+                                            colProps={{ md: 9, xl: 9 }}
+                                            fieldProps={{
+                                                format: DateFormat.toStringDDDot,
+                                                maxDate: dayjs(),
+                                            }}
+                                            dependencies={[
+                                                "positionManager",
+                                                "fioManager",
+                                                "documentManager",
+                                                "documentManagerNumber",
+                                            ]}
+                                            rules={[
+                                                ({ getFieldValue }: any) => {
+                                                    return {
+                                                        validator(
+                                                            _: RuleObject,
+                                                            value: any
+                                                        ) {
+                                                            const positionManager =
+                                                                getFieldValue(
+                                                                    "positionManager"
+                                                                )
+                                                            const fioManager =
+                                                                getFieldValue(
+                                                                    "fioManager"
+                                                                )
+                                                            const documentManager =
+                                                                getFieldValue(
+                                                                    "documentManager"
+                                                                )
+                                                            const documentManagerNumber =
+                                                                getFieldValue(
+                                                                    "documentManagerNumber"
+                                                                )
+                                                            if (
+                                                                (!value &&
+                                                                    positionManager) ||
+                                                                (!value &&
+                                                                    fioManager) ||
+                                                                (!value &&
+                                                                    documentManager) ||
+                                                                (!value &&
+                                                                    documentManagerNumber &&
+                                                                    documentManagerNumber !==
+                                                                        NO_NUMBER)
+                                                            ) {
+                                                                return Promise.reject(
+                                                                    new Error(
+                                                                        "Обязателен при заполнении других полей"
+                                                                    )
+                                                                )
+                                                            }
+                                                            return Promise.resolve()
+                                                        },
+                                                    }
+                                                },
+                                            ]}
+                                        />
+                                    </>
+                                ) : null
+                            }}
+                        </ProFormDependency>
+                    </ProFormGroup>
                     <ProFormText
                         disabled={props.blockingFiled}
                         label={
