@@ -9,6 +9,59 @@ import { outsourcingActions } from "redux/actions"
 import { OutsourcingEmployeeAddComponent } from "components/services/outsourcing/body/employees/add"
 import { openNotification } from "modules/common"
 import dayjs from "dayjs"
+import { IFormItemRevision } from "types"
+
+const formItemRevisionInitValue: IFormItemRevision = {
+    fileData: false,
+    surname: false,
+    oldSurname: false,
+    firstname: false,
+    patronymic: false,
+    birthdate: false,
+    passportSeries: false,
+    passportNumber: false,
+    passportIssueDate: false,
+    inn: false,
+    phone: false,
+    address: false,
+    city: false,
+    date: false,
+}
+
+const changeFormItemRevisionValues = (statusName: string) => {
+    if (statusName === "WAITING_CHECKING" || statusName === "UNKNOWN") {
+        return {
+            ...formItemRevisionInitValue,
+            surname: true,
+            oldSurname: true,
+            firstname: true,
+            patronymic: true,
+            birthdate: true,
+            passportSeries: true,
+            passportNumber: true,
+            passportIssueDate: true,
+            inn: true,
+            address: true,
+        }
+    }
+
+    if (statusName === "VERIFICATION_PASSED" || statusName === "REJECTION") {
+        return {
+            ...formItemRevisionInitValue,
+            inn: true,
+        }
+    }
+
+    return formItemRevisionInitValue
+}
+
+const changeEditMoreColumns = (statusName: string): boolean => {
+    return (
+        statusName === "VERIFICATION_PASSED" ||
+        statusName === "REJECTION" ||
+        statusName === "REVISION"
+    )
+}
 
 export const OutsourcingEmployeeEditContainer: React.FC = () => {
     const dispatch = useAppDispatch()
@@ -46,7 +99,9 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
     const [employeeUpdatePerformFetch, { isLoading: loading }] =
         outsourcingApi.endpoints.updateOtsourcingEmployee.useMutation()
 
-    const [isRevision, setIsRevision] = useState(false)
+    const [formItemRevision, setFormItemRevision] = useState<IFormItemRevision>(
+        formItemRevisionInitValue
+    )
     const [employeePhoto, setEmployeePhoto] = useState<null | string>(null)
 
     const formatPhoneForMaskedInput = useCallback(
@@ -68,6 +123,7 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
         },
         []
     )
+
     useEffect(() => {
         if (getCurrentEmployee?.data.tableContent && viewEditEmployee) {
             const employeeData = getCurrentEmployee.data.tableContent[0]
@@ -90,7 +146,9 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
                     "YYYY.MM.DD"
                 ),
             })
-            setIsRevision(employeeData.statusName === "REVISION")
+            setFormItemRevision(
+                changeFormItemRevisionValues(employeeData.statusName)
+            )
             setEmployeePhoto(employeeData.fileData)
         }
     }, [
@@ -123,6 +181,7 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
             return city.value === formValues.city
         })
         const cityValues = matchingCity ? matchingCity.id : formValues.city
+        const employeeData = getCurrentEmployee?.data?.tableContent[0]
         const requestData: IOutsourcingEmployeeUpdateRequest = {
             employeeGuid: currentEmployeeUpdateGuid,
             supplierCode: currentSupplier.id,
@@ -148,16 +207,13 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
             birthdate: dayjs(formValues.birthdate).format("YYYY-MM-DD"),
             cityGuid: cityValues,
             date: dayjs(formValues.date).format("YYYY-MM-DD"),
-            guidUnreliable: getCurrentEmployee
-                ? getCurrentEmployee?.data.tableContent[0].guidUnreliable
-                : "",
-
+            guidUnreliable: employeeData?.guidUnreliable || "",
             oldSurname: formValues.oldSurname,
             passportIssueDate: formValues.passportIssueDate,
-            checkID: getCurrentEmployee
-                ? getCurrentEmployee?.data.tableContent[0].checkID
-                : "",
-            editMoreColumns: isRevision,
+            checkID: employeeData?.checkID || "",
+            editMoreColumns: changeEditMoreColumns(
+                employeeData?.statusName || ""
+            ),
         }
         try {
             await employeeUpdatePerformFetch(requestData).unwrap()
@@ -179,7 +235,6 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
         stateCommon,
         currentEmployeeUpdateGuid,
         currentSupplier.id,
-        isRevision,
         employeePhoto,
     ])
 
@@ -192,7 +247,7 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
             form={form}
             listCities={stateCommon.availableCities}
             title="Редактирование сотрудника"
-            isRevision={!isRevision}
+            formItemRevision={formItemRevision}
             setEmployeePhoto={setEmployeePhoto}
             employeePhoto={employeePhoto}
         />
