@@ -8,43 +8,36 @@
   tasks:
     - name: Synchronization using rsync protocol (pull)
       synchronize:
-        mode: push
-        src: ./
-        dest: /home/dev/projects/lkp_front
-        delete: yes
-        recursive: yes
-        rsync_opts:
-          - "--exclude=.*"
-          - "--exclude-from=.gitignore"
+          mode: push
+          src: ./
+          dest: /var/lkp_front
+          delete: yes
+          recursive: yes
+          rsync_opts:
+            - '--exclude=.*'
+            - '--exclude-from=.gitignore'
 
-    - name: Setting up NPM as a proxy service
-      command: "npm set registry {{ item }}"
-      with_items:
-        - https://nexus.samberi.com/
-        - https://nexus.samberi.com/repository/npm-group
-      args:
-        chdir: "/home/dev/projects/lkp_front"
+    #      - name: Install packages based on package.json
+    #        yarn:
+    #            path: /home/dev/projects/lkp_front
 
-    - name: Copy env-prod
-      become: True
+    # - name: Generate supported browsers
+    #   command: yarn supportedBrowsers
+    #   args:
+    #       chdir: '/home/dev/projects/lkp_front'
+
+    # - name: Copy env-dev
+    #   become: True
+    #   shell:
+    #     cmd: "cp /var/lkp_front/src/config/env/production.ts /var/lkp_front/src/config/env/environment.ts"
+    - name: Pull docker container
       shell:
-        cmd: "cp /home/dev/projects/lkp_front/src/config/env/production.ts /home/dev/projects/lkp_front/src/config/env/environment.ts"
+        cmd: "docker pull registry.samberi.com/samberi/rn-lkp02/lkp_front:SOME_TAG"
 
-    - name: Install packages based on package.json
-      yarn:
-        path: /home/dev/projects/lkp_front
+    - name: Down current docker image
+      shell:
+        cmd: "sudo docker compose -f /var/lkp_front/docker-compose.yml down"
 
-    - name: Build project
-      command: yarn run build
-      args:
-        chdir: "/home/dev/projects/lkp_front"
-
-    - name: Delete build old prod directory
-      file:
-        state: absent
-        path: /var/www/build
-
-    - name: Copy build to live directory
-      command: cp -Rv build /var/www/
-      args:
-        chdir: "/home/dev/projects/lkp_front"
+    - name: Up new image
+      shell:
+        cmd: 'sudo docker compose -f /var/lkp_front/docker-compose.yml up -d'

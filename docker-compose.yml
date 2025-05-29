@@ -2,7 +2,9 @@ version: "3"
 
 services:
   lkp_front:
-    build: .
+    image: registry.samberi.com/samberi/rn-lkp02/lkp_front:SOME_TAG
+    restart: unless-stopped
+    pull_policy: always
     ports:
       - "3000:3000"
     networks:
