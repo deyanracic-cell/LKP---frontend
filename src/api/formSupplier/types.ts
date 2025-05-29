@@ -275,6 +275,7 @@ export interface ISaveFormPostFirstStep {
     documentViceManager: string
     documentViceManagerNoNumber: boolean
     documentViceManagerNumber: string
+    dateBegin: string
     dateBeginDover: string
     employees: IEmployee[]
     alcoIs: boolean

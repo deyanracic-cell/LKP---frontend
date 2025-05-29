@@ -97,6 +97,9 @@ export const FormSupplierContainer: React.FC = () => {
                           DateFormat.toStringDDDot
                       )
                     : undefined,
+                dateBegin: firstStepValues.dateBegin
+                    ? dayjs(firstStepValues.dateBegin, DateFormat.toStringDDDot)
+                    : undefined,
                 dateBeginDover: firstStepValues.dateBeginDover
                     ? dayjs(
                           firstStepValues.dateBeginDover,
