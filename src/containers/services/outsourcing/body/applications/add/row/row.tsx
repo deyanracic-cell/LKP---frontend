@@ -93,33 +93,40 @@ export const OutsourcingApplicationRowAddContainer: React.FC<
     }, [stateOutsourcingPeriod])
 
     const addEmployeeRequest = (
-        emp: IOutsourcingApplicationAddRowEmployeesRequest
+        empList: IOutsourcingApplicationAddRowEmployeesRequest[]
     ) => {
-        const existingEmployeeIndex = employeesDataRowRequiest.findIndex(
-            (t) =>
-                t.employee === emp.employee &&
-                t.dateFrom === emp.dateFrom &&
-                t.dateTo === emp.dateTo
-            // t.guidStringTask === emp.guidStringTask
-        )
-
-        let updatedEmployeesTaskList
-
-        if (existingEmployeeIndex !== -1) {
-            //если сотрудник уже есть в списке, обновляем его статус на deleted: false
-            updatedEmployeesTaskList = employeesDataRowRequiest.map(
-                (e, index) =>
-                    index === existingEmployeeIndex
-                        ? { ...e, deleted: false }
-                        : e
-            )
-        } else {
-            //если сотрудника нет в списке, добавляем его
-            updatedEmployeesTaskList = [
-                ...employeesDataRowRequiest,
-                { ...emp, deleted: false },
-            ]
+        if (empList.length < 0) {
+            return
         }
+
+        let updatedEmployeesTaskList: IOutsourcingApplicationAddRowEmployeesRequest[] =
+            structuredClone(employeesDataRowRequiest || [])
+
+        empList.forEach((emp) => {
+            const existingEmployeeIndex = updatedEmployeesTaskList.findIndex(
+                (t) =>
+                    t.employee === emp.employee &&
+                    t.dateFrom === emp.dateFrom &&
+                    t.dateTo === emp.dateTo
+                // t.guidStringTask === emp.guidStringTask
+            )
+
+            if (existingEmployeeIndex !== -1) {
+                //если сотрудник уже есть в списке, обновляем его статус на deleted: false
+                updatedEmployeesTaskList = updatedEmployeesTaskList.map(
+                    (e, index) =>
+                        index === existingEmployeeIndex
+                            ? { ...e, deleted: false }
+                            : e
+                )
+            } else {
+                //если сотрудника нет в списке, добавляем его
+                updatedEmployeesTaskList = [
+                    ...updatedEmployeesTaskList,
+                    { ...emp, deleted: false },
+                ]
+            }
+        })
 
         setEmployeesDataRowRequiest(updatedEmployeesTaskList)
     }

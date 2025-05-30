@@ -10,6 +10,7 @@ export interface IBanner {
 export interface IBannerResponse extends ICommonResponse {
     data: IBanner[]
 }
+
 export interface IDocument {
     title: string
     innerHTML: string
@@ -18,6 +19,7 @@ export interface IDocument {
 export interface IDocumentResponse extends ICommonResponse {
     data: IDocument
 }
+
 export interface IWaresGroupsComm {
     groupId: string
     groupName: string
@@ -29,8 +31,19 @@ export interface IWaresGroupsComm {
     mercury: boolean
     segments: string[]
 }
+
 export interface IWaresGroupsCommResponse {
     waresType: IValueLabel[]
     data: IWaresGroupsComm[]
     // group: IValueLabel[]
+}
+
+interface ITutorials {
+    id: string
+    title: string
+    url: string
+}
+
+export interface ITutorialsResponse extends ICommonResponse {
+    data: ITutorials[]
 }

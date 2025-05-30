@@ -5,6 +5,7 @@ import { IValueResponse } from "api/types"
 import {
     IBannerResponse,
     IDocumentResponse,
+    ITutorialsResponse,
     IWaresGroupsComm,
     IWaresGroupsCommResponse,
 } from "./types"
@@ -26,6 +27,9 @@ export const commonApi = apiSlice.injectEndpoints({
             transformResponse: (response: { data: IWaresGroupsComm[] }) => {
                 return getWaresGroupData(response.data)
             },
+        }),
+        getTutorials: builder.query<ITutorialsResponse, void>({
+            query: () => `/tutorials`,
         }),
     }),
 })

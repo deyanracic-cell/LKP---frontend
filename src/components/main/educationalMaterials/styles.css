@@ -1,0 +1,118 @@
+.EducationalMaterials-wrapper {
+    height: 100%;
+    max-height: 490px;
+    overflow-y: auto;
+    border-radius: 10px;
+    padding: 15px 20px 15px 15px;
+    background-color: #fff;
+    box-shadow: 0 0 30px 0 rgba(0, 0, 0, 0.04);
+}
+
+.EducationalMaterials-container {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    margin: 0;
+}
+
+.EducationalMaterials-list {
+    margin: 0;
+    padding: 0 15px;
+    font-family: var(--BASE_FONT_SECOND);
+}
+
+.EducationalMaterials-list > li {
+    margin-bottom: 10px;
+}
+
+.EducationalMaterials-list > li:last-child {
+    margin-bottom: 0;
+}
+
+.EducationalMaterials-container > h3 {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT_SECOND);
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.EducationalMaterials-link {
+    color: var(--COLOR_ACTION_BTN_FIRST);
+    font-family: var(--BASE_FONT_SECOND);
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    margin-bottom: 16px;
+    text-decoration: underline;
+}
+
+.EducationalMaterials-link:hover,
+.EducationalMaterials-link:active {
+    color: var(--COLOR_ACTION_BTN_HOVER);
+    text-decoration: underline;
+}
+
+.EducationalMaterials-wrapper::-webkit-scrollbar {
+    width: 14px;
+}
+
+.EducationalMaterials-wrapper::-webkit-scrollbar-thumb {
+    background: var(--COLOR-ACTIVE_ITEMS);
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.EducationalMaterials-wrapper::-webkit-scrollbar-track {
+    background: #fff;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.EducationalMaterials-wrapper::-webkit-scrollbar-button {
+    display: block;
+    height: 17px;
+}
+
+.EducationalMaterials-wrapper::-webkit-scrollbar-button:vertical:start {
+    width: 14px;
+    height: 17px;
+    background-image: url("icons/scroll-arrow-top.svg");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: top;
+    cursor: pointer;
+}
+
+.EducationalMaterials-wrapper::-webkit-scrollbar-button:vertical:start:increment {
+    display: none;
+}
+
+.EducationalMaterials-wrapper::-webkit-scrollbar-button:vertical:end {
+    width: 14px;
+    height: 17px;
+    background-image: url("icons/scroll-arrow-bottom.svg");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: bottom;
+    cursor: pointer;
+}
+
+.EducationalMaterials-wrapper::-webkit-scrollbar-button:vertical:end:decrement {
+    display: none;
+}
+
+.EducationalMaterials-not-data {
+    display: flex;
+    justify-content: center;
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT_SECOND);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}

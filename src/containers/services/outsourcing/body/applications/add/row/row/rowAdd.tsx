@@ -5,6 +5,7 @@ import dayjs from "dayjs"
 import { useCallback, useEffect, useMemo, useState } from "react"
 import { getWeekDay } from "modules/weeksday"
 import {
+    IOutsourcingApplicationAddRowEmployeesRequest,
     IOutsourcingApplications,
     IOutsourcingApplicationsByDate,
     IOutsourcingApplicationsTableAddTableRow,
@@ -146,6 +147,10 @@ export const OutsourcingApplicationRowAdd: React.FC<
                     },
                     { totalFact: 0, totalPlan: 0 }
                 )
+
+            let addEmployeeRequestList: IOutsourcingApplicationAddRowEmployeesRequest[] =
+                []
+
             const updatedOutsourcingApplication =
                 newTableRows[0].outsourcingApplication.map((app) => {
                     // Проверяем совпадение даты и задачи
@@ -163,7 +168,7 @@ export const OutsourcingApplicationRowAdd: React.FC<
                                 //     'Добавлен',
                                 //     'Сотрудник добавлен'
                                 // )
-                                props.addEmployeeRequest({
+                                addEmployeeRequestList.push({
                                     employee: record.employeeGuid,
                                     dateFrom: app.date,
                                     dateTo: app.date,
@@ -231,6 +236,10 @@ export const OutsourcingApplicationRowAdd: React.FC<
                     }
                 })
 
+            if (addEmployeeRequestList.length > 0) {
+                props.addEmployeeRequest(addEmployeeRequestList)
+            }
+
             const updatedNewTableRows = newTableRows.map((row) => ({
                 ...row,
                 outsourcingApplication: updatedOutsourcingApplication,
@@ -244,13 +253,16 @@ export const OutsourcingApplicationRowAdd: React.FC<
     const updatedAllTableRows = useCallback(
         (record: IOutsourcingApplicationsTableAddTableRow, endDate: string) => {
             const newRows = structuredClone(newTableRows) // создаём глубокую копию newTableRows для последующего изменения
-
+            const newUpdArray: IOutsourcingApplicationAddRowEmployeesRequest[] =
+                []
             // let day1 = dayjs(startDate, DateFormat.toStringDDDot).clone()
-            let day1 = dayjs().clone()
-            const day2 = dayjs(endDate, DateFormat.toStringDDDot).clone()
+            let day1 = dayjs().startOf("day").clone()
+            const day2 = dayjs(endDate, DateFormat.toStringDDDot)
+                .startOf("day")
+                .clone()
 
             // проходим по каждой дате в указанном диапазоне начиная с текущей даты
-            while (day1 <= day2) {
+            while (day2.isSameOrAfter(day1)) {
                 const dayKey = day1.format("YYYY-MM-DD")
                 const data = record[dayKey]
                 if (data) {
@@ -289,7 +301,7 @@ export const OutsourcingApplicationRowAdd: React.FC<
                                             !isEmployeeAvailableData.isAvailable &&
                                             task.guidTask === data.guidTask
                                         ) {
-                                            props.addEmployeeRequest({
+                                            newUpdArray.push({
                                                 employee: record.employeeGuid,
                                                 dateFrom: task.date,
                                                 dateTo: task.date,
@@ -311,6 +323,10 @@ export const OutsourcingApplicationRowAdd: React.FC<
                 }
 
                 day1 = day1.add(1, "day")
+            }
+
+            if (newUpdArray.length > 0) {
+                props.addEmployeeRequest(newUpdArray)
             }
 
             setNewTableRows(newRows)

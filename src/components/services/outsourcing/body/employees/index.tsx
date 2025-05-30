@@ -170,7 +170,6 @@ export const OutsourcingEmployeesComponent: React.FC<
                             <ButtonActionIcon
                                 title="Редактировать сотрудника"
                                 key="edit"
-                                // className="action-accept"
                                 className={
                                     record.statusName === "REVISION"
                                         ? "action-error"
