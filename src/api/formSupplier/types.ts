@@ -193,8 +193,13 @@ export class SaveFormPost implements ISaveFormPostRequest {
         fioChiefAccountant: "",
         positionViceManager: "",
         fioViceManager: "",
-        documentViceManager: "",
+        dateBegin: "",
         dateBeginDover: "",
+        documentManagerNoNumber: false,
+        documentManagerNumber: "",
+        documentViceManager: "",
+        documentViceManagerNoNumber: false,
+        documentViceManagerNumber: "",
         employees: [],
         alcoIs: false,
         alcoLicensingSeries: "",
@@ -268,6 +273,9 @@ export interface ISaveFormPostFirstStep {
     positionViceManager: string
     fioViceManager: string
     documentViceManager: string
+    documentViceManagerNoNumber: boolean
+    documentViceManagerNumber: string
+    dateBegin: string
     dateBeginDover: string
     employees: IEmployee[]
     alcoIs: boolean

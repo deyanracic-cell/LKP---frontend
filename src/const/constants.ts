@@ -123,3 +123,5 @@ export const YesNoValuesTypical = (typicalConditionYes: boolean) => [
         typicalCondition: !typicalConditionYes,
     },
 ]
+
+export const NO_NUMBER = "Б/Н"
