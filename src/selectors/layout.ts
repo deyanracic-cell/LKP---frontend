@@ -96,7 +96,7 @@ export const menuItems = (roles: string[]): IMenuItem[] => {
         menu.push(
             {
                 key: "supplier-nomenclature" as MenuKeys,
-                link: `${isProduction1cURl ? "https://lkp.samberi.com/lkp/#e1cib/app/Обработка.РабочийСтол_ЗаявкаНаИзменениеНоменклатуры" : "https://or-server.samberi.com/test_LKP_zavarin/ru_RU/#e1cib/app/Обработка.РабочийСтол_ЗаявкаНаИзменениеНоменклатуры"}`,
+                link: "https://suppliers.samberi.com/upravlenie-akkauntom/",
                 title: "Формирование номенклатуры",
                 icon: TabIcon,
                 itAntIcon: false,
@@ -104,7 +104,7 @@ export const menuItems = (roles: string[]): IMenuItem[] => {
             },
             {
                 key: "supplier-assortment" as MenuKeys,
-                link: `${isProduction1cURl ? "https://lkp.samberi.com/lkp/#e1cib/app/Отчет.АссортиментнаяМатрицаПоставщика" : "https://or-server.samberi.com/test_LKP_zavarin/ru_RU/#e1cib/app/Обработка.РабочийСтол_ЗаявкаНаИзменениеНоменклатуры"}`,
+                link: "https://suppliers.samberi.com/upravlenie-akkauntom/",
                 title: "Ассортиментная матрица",
                 icon: AssortmentIcon,
                 itAntIcon: false,
@@ -112,7 +112,7 @@ export const menuItems = (roles: string[]): IMenuItem[] => {
             },
             {
                 key: "supplier-merchandising" as MenuKeys,
-                link: `${isProduction1cURl ? "https://lkp.samberi.com/lkp/#e1cib/app/Обработка.РабочийСтол_Мерчендайзеры" : "https://or-server.samberi.com/test_LKP_zavarin/ru_RU/#e1cib/app/Обработка.РабочийСтол_Мерчендайзеры"}`,
+                link: "https://suppliers.samberi.com/upravlenie-akkauntom/",
                 title: "Мерчандайзинг",
                 icon: MerchandisingIcon,
                 itAntIcon: false,
@@ -120,7 +120,7 @@ export const menuItems = (roles: string[]): IMenuItem[] => {
             },
             {
                 key: "supplier-dataOVH" as MenuKeys,
-                link: `${isProduction1cURl ? "https://lkp.samberi.com/lkp/#e1cib/app/ОбщаяФорма.ФормаОтчетаПоОВХ" : "https://or-server.samberi.com/test_LKP_zavarin/ru_RU/#e1cib/app/ОбщаяФорма.ФормаОтчетаПоОВХ"}`,
+                link: "https://suppliers.samberi.com/upravlenie-akkauntom/",
                 title: "Данные ОВХ",
                 icon: OvhIcon,
                 itAntIcon: false,
