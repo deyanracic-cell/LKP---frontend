@@ -27,7 +27,7 @@ const OutsourcingApplicationsCompletingContainer: FC<
     const stateCommon = useSelector((state: IRootState) => {
         return state.common
     })
-    const [newChkStores, setCheckStoresValue] = useState([""])
+    const [newChkStores, setCheckStoresValue] = useState<string[]>([])
     const [newStartDate, setNewStartDate] = useState(
         stateOutsourcing.period.startDate
     )
@@ -71,7 +71,7 @@ const OutsourcingApplicationsCompletingContainer: FC<
     }, [stateOutsourcing])
 
     const datePickerOnChangeHandler = (
-        date: string[],
+        date: object | null,
         dateString: string[]
     ) => {
         if (date === null) {

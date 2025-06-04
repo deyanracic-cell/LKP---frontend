@@ -1,24 +1,27 @@
-/* eslint-disable */
-
-import { Button, DatePicker, Flex, Form, Row, Select, Space } from "antd"
+import { Dispatch, FC, SetStateAction } from "react"
+import { Button, DatePicker, Flex, Form, Select, Space } from "antd"
 import locale from "antd/es/date-picker/locale/ru_RU"
 import { FormInstance } from "antd/lib"
 import { ReactComponent as ButtonOkWhiteIcon } from "icons/button-ok-white.svg"
 import { ICommon } from "types"
 import "./styles.css"
-import { inputContainOption } from "../../../../../../modules/antd/utils"
+
 interface ICompletingApplicationComponentProps {
     stateCommon: ICommon
-    form: FormInstance<any>
-    setCheckStoresValue: (value: any) => void
-    datePickerOnChangeHandler: (date: any, dateString: string[]) => void
+    form: FormInstance
+    setCheckStoresValue: Dispatch<SetStateAction<string[]>>
+    datePickerOnChangeHandler: (
+        date: object | null,
+        dateString: string[]
+    ) => void
     applyParameters: () => void
     sendCompletedWorkLoading: boolean
     updateApplicationTable: () => void
 }
+
 const { Option } = Select
 
-export const CompletingApplicationComponent: React.FC<
+export const CompletingApplicationComponent: FC<
     ICompletingApplicationComponentProps
 > = (props) => {
     return (
@@ -66,10 +69,10 @@ export const CompletingApplicationComponent: React.FC<
                         maxTagCount="responsive"
                         placeholder="Укажите магазины"
                         optionFilterProp="children"
-                        allowClear={true}
-                        onChange={(value: string | string[]) => {
+                        allowClear
+                        onChange={(value: string[]) => {
                             if (value.includes("all")) {
-                                let fr = props.stateCommon.filterStores.map(
+                                const fr = props.stateCommon.filterStores.map(
                                     (param) => param.id
                                 )
                                 props.setCheckStoresValue(fr)
