@@ -6,6 +6,7 @@ import { FormInstance } from "antd/lib"
 import { ReactComponent as ButtonOkWhiteIcon } from "icons/button-ok-white.svg"
 import { ICommon } from "types"
 import "./styles.css"
+import { inputContainOption } from "../../../../../../modules/antd/utils"
 interface ICompletingApplicationComponentProps {
     stateCommon: ICommon
     form: FormInstance<any>
@@ -13,6 +14,7 @@ interface ICompletingApplicationComponentProps {
     datePickerOnChangeHandler: (date: any, dateString: string[]) => void
     applyParameters: () => void
     sendCompletedWorkLoading: boolean
+    updateApplicationTable: () => void
 }
 const { Option } = Select
 
@@ -89,6 +91,15 @@ export const CompletingApplicationComponent: React.FC<
                         ))}
                     </Select>
                 </Form.Item>
+                <Button
+                    className="green completingApplication__update"
+                    size="middle"
+                    htmlType="button"
+                    style={{ marginLeft: "3px" }}
+                    onClick={props.updateApplicationTable}
+                >
+                    Обновить заявки
+                </Button>
                 <Button
                     className="red completingApplication__btnFinish"
                     size="middle"

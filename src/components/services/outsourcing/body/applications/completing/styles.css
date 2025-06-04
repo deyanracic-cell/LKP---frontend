@@ -31,3 +31,8 @@
     border-color: rgb(248, 104, 104) !important;
     opacity: 0.8;
 }
+
+.completingApplication__update:hover {
+    border-color: #61913d !important;
+    opacity: 0.8;
+}

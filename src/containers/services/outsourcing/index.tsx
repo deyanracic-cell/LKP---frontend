@@ -2,20 +2,20 @@ import React, { useState } from "react"
 import { IRootState } from "redux/reducers/state"
 import { useSelector } from "react-redux"
 import { outsourcingActions } from "redux/actions"
-// import { Spin } from "antd"
 import { useAppDispatch } from "redux/store"
 import { ModalParamsShopsContainer } from "containers/main/modalParamsShop"
 import { IPeriodString } from "types"
 import { TAB_KEYS_OUTSORSING } from "const/constants"
-import { TabsOutsourcingContainer } from "./body"
 import { PageHeaderOutsourcingContainer } from "./header"
+import { OutsourcingApplicationLegendComponent } from "../../../components/services/outsourcing/body/applications/legend/legend"
+import OutsourcingApplicationsCompletingContainer from "./body/completingApplication"
+import { OutsourcingApplicationsContainer } from "./body/applications"
+import { OutsourcingEmployeesContainer } from "./body/employees"
+import { OutsourcingEmployeeAddContainer } from "./body/employees/add"
 
 export const OutsourcingContainer: React.FC = () => {
     const dispatch = useAppDispatch()
     const [parametersVisible, setParametersVisible] = useState(false)
-    // const stateOutsourcingLoading = useSelector((state: IRootState) => {
-    //     return state.outsourcing.loading
-    // })
     const stateOutsourcingPeriod = useSelector((state: IRootState) => {
         return state.outsourcing.period
     })
@@ -28,12 +28,8 @@ export const OutsourcingContainer: React.FC = () => {
             return param.id
         })
     )
-    const [citiesParamsValue, setCitiesParamsValue] = useState(false)
+    const [citiesParamsValue, setCitiesParamsValue] = useState<string[]>([])
     const [activeTab, setActiveTab] = useState(TAB_KEYS_OUTSORSING.APPLICATIONS)
-
-    const refreshTbls = () => {
-        dispatch(outsourcingActions.setReloadAllTables(true))
-    }
 
     const applyParameters = (period: IPeriodString) => {
         dispatch(outsourcingActions.setPeriod(period))
@@ -43,12 +39,10 @@ export const OutsourcingContainer: React.FC = () => {
     return (
         <div id="div-common" className="div-table">
             <div>
-                {/* <Spin size="large" spinning={stateOutsourcingLoading}> */}
                 <PageHeaderOutsourcingContainer
-                    setParametersVisible={setParametersVisible}
-                    refreshTbls={refreshTbls}
                     activeTab={activeTab}
                     setActiveTab={setActiveTab}
+                    setParametersVisible={setParametersVisible}
                 />
                 <ModalParamsShopsContainer
                     parametersVisible={parametersVisible}
@@ -61,11 +55,32 @@ export const OutsourcingContainer: React.FC = () => {
                     applyParameters={applyParameters}
                     periodVisible
                 />
-                <TabsOutsourcingContainer
-                    setActiveTab={setActiveTab}
-                    activeTab={activeTab}
-                />
-                {/* </Spin> */}
+                {activeTab === TAB_KEYS_OUTSORSING.APPLICATIONS && (
+                    <>
+                        <OutsourcingApplicationLegendComponent
+                            redText="новая"
+                            greenText="отработанная"
+                            yellowText="измененная"
+                        />
+                        <OutsourcingApplicationsCompletingContainer
+                            applyParameters={applyParameters}
+                        />
+                        <OutsourcingApplicationsContainer />
+                    </>
+                )}
+                {activeTab === TAB_KEYS_OUTSORSING.EMPLOYEES && (
+                    <>
+                        <OutsourcingEmployeesContainer />
+                        <OutsourcingEmployeeAddContainer />
+                    </>
+                )}
+                {/* TODO: В 1с не готовы методы */}
+                {/* {activeTab === TAB_KEYS_OUTSORSING.PRETENSIONS && ( */}
+                {/*    <> */}
+                {/*        <OutsourcingPretensionsContainer /> */}
+                {/*        <OutsourcingPretensionsAddContainer /> */}
+                {/*    </> */}
+                {/* )} */}
             </div>
         </div>
     )

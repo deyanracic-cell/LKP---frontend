@@ -1,14 +1,23 @@
-import { Form } from "antd"
-import { outsourcingApi } from "api/outsourcing/api"
-import { CompletingApplicationComponent } from "components/services/outsourcing/body/applications/completing/completingApplication"
-import dayjs from "dayjs"
-import { openNotification } from "modules/common"
-import { useCallback, useEffect, useState } from "react"
+import { FC, useCallback, useEffect, useState } from "react"
 import { useSelector } from "react-redux"
 import { IRootState } from "redux/reducers/state"
-import { DateFormat, IAvailableStores } from "types"
+import { Form } from "antd"
+import dayjs from "dayjs"
+import { CompletingApplicationComponent } from "components/services/outsourcing/body/applications/completing/completingApplication"
+import { outsourcingApi } from "api/outsourcing/api"
+import { openNotification } from "modules/common"
+import { DateFormat, IAvailableStores, IPeriodString } from "types"
+import { commonActions } from "redux/actions"
+import { useAppDispatch } from "redux/store"
 
-const OutsourcingApplicationsCompletingContainer: React.FC = () => {
+interface IOutsourcingApplicationsCompletingContainerProps {
+    applyParameters: (period: IPeriodString) => void
+}
+
+const OutsourcingApplicationsCompletingContainer: FC<
+    IOutsourcingApplicationsCompletingContainerProps
+> = (props) => {
+    const dispatch = useAppDispatch()
     const stateOutsourcing = useSelector((state: IRootState) => {
         return state.outsourcing
     })
@@ -29,6 +38,26 @@ const OutsourcingApplicationsCompletingContainer: React.FC = () => {
 
     const [sendCompletedWorkFetch, { isLoading: sendCompletedWorkLoading }] =
         outsourcingApi.endpoints.sendCompletedWork.useMutation()
+
+    useEffect(() => {
+        const stores = stateCommon.filterStores.map((param) => param.id)
+        form.setFieldsValue({ stores })
+        setCheckStoresValue(stores)
+    }, [stateCommon.filterStores])
+
+    useEffect(() => {
+        form.setFieldsValue({
+            stores: stateCommon.availableStores.map((param) => param.id),
+        })
+    }, [stateCommon.availableStores])
+
+    useEffect(() => {
+        if (stateCommon.checkStores?.length > 0) {
+            const stores = stateCommon.checkStores.map((param) => param.id)
+            form.setFieldsValue({ stores })
+            setCheckStoresValue(stores)
+        }
+    }, [stateCommon.checkStores])
 
     useEffect(() => {
         form.setFieldsValue({
@@ -90,6 +119,23 @@ const OutsourcingApplicationsCompletingContainer: React.FC = () => {
         }
     }, [newChkStores, newEndDate, newStartDate, stateCommon.filterStores])
 
+    const updateApplicationTable = () => {
+        const tableContent: IAvailableStores[] = []
+        stateCommon.filterStores.forEach((element: IAvailableStores) => {
+            if (newChkStores.includes(element.id)) tableContent.push(element)
+        })
+        if (tableContent.length === 0) {
+            openNotification("error", "Ошибка", "Не выбраны магазины!")
+            return
+        }
+        dispatch(commonActions.loadCheckStores(tableContent))
+
+        props.applyParameters({
+            startDate: newStartDate,
+            endDate: newEndDate,
+        })
+    }
+
     return (
         <CompletingApplicationComponent
             sendCompletedWorkLoading={sendCompletedWorkLoading}
@@ -98,6 +144,7 @@ const OutsourcingApplicationsCompletingContainer: React.FC = () => {
             setCheckStoresValue={setCheckStoresValue}
             datePickerOnChangeHandler={datePickerOnChangeHandler}
             applyParameters={applyParameters}
+            updateApplicationTable={updateApplicationTable}
         />
     )
 }

@@ -130,8 +130,12 @@ function* GetFilterStores(action: CommonActionsType) {
         let tableContent: IAvailableStores[] = []
         tableContent = store.availableStores.filter(
             (element: IAvailableStores) =>
-                (cities === false || cities.includes(element.city.id)) &&
-                (formats === false || formats.includes(element.format.id))
+                (cities === false ||
+                    cities?.length === 0 ||
+                    cities.includes(element.city.id)) &&
+                (formats === false ||
+                    formats?.length === 0 ||
+                    formats.includes(element.format.id))
         )
         yield put(commonActions.loadFilterStores(tableContent))
     } catch (error) {

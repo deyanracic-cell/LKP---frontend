@@ -52,26 +52,6 @@ export interface IOutsourcingState {
     }
 }
 
-export interface IPageHeaderOutsourcingComponentProps {
-    setParametersVisible: (visible: boolean) => void
-    refreshTbls: () => void
-    stateCommon: ICommon
-    activeTab: string
-    setActiveTab: (activeTab: string) => void
-    instruction: string | null
-    handleClickAddEmployee: (e: any) => void
-    uploadFileEmployees: (options: any) => void
-    downloadFileEmployees: (options: any) => void
-    handleClickAddPretension: (e: any) => void
-    employeesTemplateLink: string
-}
-
-export interface IPageHeaderOutsourcingContainerProps {
-    setParametersVisible: (visible: boolean) => void
-    refreshTbls: () => void
-    activeTab: string
-    setActiveTab: (activeTab: string) => void
-}
 export interface ITabsOutsourcingContainerProps {
     activeTab: string
     setActiveTab: (activeTab: string) => void
