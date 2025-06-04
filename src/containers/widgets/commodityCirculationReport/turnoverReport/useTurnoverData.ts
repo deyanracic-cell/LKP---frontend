@@ -3,6 +3,21 @@ import dayjs from "dayjs"
 import { ITurnoverReportData } from "api/widgets/types"
 import { calculateYAxisTicks } from "components/widgets/commodityCirculationReport/helpers"
 
+const RU_SHORT_MONTHS = [
+    "янв.",
+    "февр.",
+    "март",
+    "апр.",
+    "май",
+    "июн.",
+    "июл.",
+    "авг.",
+    "сент.",
+    "окт.",
+    "нояб.",
+    "дек.",
+]
+
 export const useTurnoverData = (
     turnoverReportData: ITurnoverReportData[],
     selectedYears: string[],
@@ -21,27 +36,23 @@ export const useTurnoverData = (
         selectedYears[0] === currentYear &&
         filteredData.length !== 12
     ) {
-        const restMonths: ITurnoverReportData[] = new Array(
-            12 - filteredData.length
-        )
-            .fill(1)
-            .map((_, idx) => {
-                return {
+        const allMonth = RU_SHORT_MONTHS.map((monthName, idx) => {
+            const existing = filteredData.find((el) => el.month === monthName)
+
+            return (
+                existing ?? {
                     id: dayjs()
                         .startOf("year")
-                        .add(filteredData.length + idx, "month")
+                        .add(idx, "month")
                         .format("YYYY-MM-DD"),
-                    month: dayjs()
-                        .startOf("year")
-                        .add(filteredData.length + idx, "month")
-                        .locale("ru")
-                        .format("MMM"),
+                    month: monthName,
                     turnover: 0,
                     year: currentYear,
                 }
-            })
+            )
+        })
 
-        filteredData = [...filteredData, ...restMonths]
+        filteredData = allMonth
     }
 
     const maxTurnover = useMemo(() => {

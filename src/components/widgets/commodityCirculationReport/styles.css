@@ -98,6 +98,9 @@
     color: var(--COLOR-ACTIVE_ITEMS);
 }
 .CommodityCirculationComponent__barChart {
+    svg {
+        overflow: visible !important;
+    }
 }
 
 .CommodityCirculationComponent__barChart svg recharts-rectangle {
