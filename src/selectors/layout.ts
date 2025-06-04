@@ -6,9 +6,11 @@ import { createSelector } from "reselect"
 import { ReactComponent as AppealsIcon } from "icons/appeals.svg"
 import { ReactComponent as AssortmentIcon } from "icons/assortment.svg"
 import { ReactComponent as MainIcon } from "icons/main.svg"
+import { ReactComponent as ManagementIcon } from "icons/management.svg"
 import { ReactComponent as MerchandisingIcon } from "icons/merchandising.svg"
+import { ReactComponent as NomenclatureIcon } from "icons/nomenclature.svg"
 import { ReactComponent as OvhIcon } from "icons/ovh.svg"
-import { ReactComponent as TabIcon } from "icons/play.svg"
+import { ReactComponent as PersonalDataIcon } from "icons/personal-data.svg"
 import { authorizedServices, Services } from "base/router"
 import { useSelector } from "react-redux"
 
@@ -98,7 +100,7 @@ export const menuItems = (roles: string[]): IMenuItem[] => {
                 key: "supplier-nomenclature" as MenuKeys,
                 link: `${isProduction1cURl ? "https://lkp.samberi.com/lkp/#e1cib/app/Обработка.РабочийСтол_ЗаявкаНаИзменениеНоменклатуры" : "https://or-server.samberi.com/test_LKP_zavarin/ru_RU/#e1cib/app/Обработка.РабочийСтол_ЗаявкаНаИзменениеНоменклатуры"}`,
                 title: "Формирование номенклатуры",
-                icon: TabIcon,
+                icon: NomenclatureIcon,
                 itAntIcon: false,
                 isNewTab: true,
             },
@@ -136,7 +138,7 @@ export const menuItems = (roles: string[]): IMenuItem[] => {
                 key: "supplier-account-management" as MenuKeys,
                 link: "https://suppliers.samberi.com/upravlenie-akkauntom/",
                 title: "Управление аккаунтом",
-                icon: TabIcon,
+                icon: ManagementIcon,
                 itAntIcon: false,
                 isNewTab: true,
             },
@@ -144,7 +146,7 @@ export const menuItems = (roles: string[]): IMenuItem[] => {
                 key: "supplier-personal-data" as MenuKeys,
                 link: "https://suppliers.samberi.com/personal-data/",
                 title: "Личные данные",
-                icon: TabIcon,
+                icon: PersonalDataIcon,
                 itAntIcon: false,
                 isNewTab: true,
             },
