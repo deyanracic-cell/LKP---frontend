@@ -683,6 +683,13 @@ export const FormSupplierStepOne: React.FC<IFormSupplierStepOneProps> = memo(
                                                                 getFieldValue(
                                                                     "documentManagerNoNumber"
                                                                 )
+
+                                                            if (
+                                                                props.blockingFiled
+                                                            ) {
+                                                                return Promise.resolve()
+                                                            }
+
                                                             if (
                                                                 (!value &&
                                                                     positionManager) ||
@@ -751,6 +758,13 @@ export const FormSupplierStepOne: React.FC<IFormSupplierStepOneProps> = memo(
                                                                 getFieldValue(
                                                                     "documentManagerNumber"
                                                                 )
+
+                                                            if (
+                                                                props.blockingFiled
+                                                            ) {
+                                                                return Promise.resolve()
+                                                            }
+
                                                             if (
                                                                 (!value &&
                                                                     positionManager) ||
@@ -1083,6 +1097,13 @@ export const FormSupplierStepOne: React.FC<IFormSupplierStepOneProps> = memo(
                                                                 getFieldValue(
                                                                     "dateBeginDover"
                                                                 )
+
+                                                            if (
+                                                                props.blockingFiled
+                                                            ) {
+                                                                return Promise.resolve()
+                                                            }
+
                                                             if (
                                                                 (!value &&
                                                                     positionViceManager) ||
@@ -1148,6 +1169,13 @@ export const FormSupplierStepOne: React.FC<IFormSupplierStepOneProps> = memo(
                                                                 getFieldValue(
                                                                     "documentViceManagerNumber"
                                                                 )
+
+                                                            if (
+                                                                props.blockingFiled
+                                                            ) {
+                                                                return Promise.resolve()
+                                                            }
+
                                                             if (
                                                                 (!value &&
                                                                     positionViceManager) ||
