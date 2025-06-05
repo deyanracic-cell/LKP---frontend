@@ -664,46 +664,11 @@ export const FormSupplierStepOne: React.FC<IFormSupplierStepOneProps> = memo(
                                                 "dateBegin",
                                             ]}
                                             rules={[
-                                                ({ getFieldValue }) => {
-                                                    return {
-                                                        validator(_, value) {
-                                                            const positionManager =
-                                                                getFieldValue(
-                                                                    "positionManager"
-                                                                )
-                                                            const fioManager =
-                                                                getFieldValue(
-                                                                    "fioManager"
-                                                                )
-                                                            const documentManager =
-                                                                getFieldValue(
-                                                                    "documentManager"
-                                                                )
-                                                            const documentManagerNoNumberVal =
-                                                                getFieldValue(
-                                                                    "documentManagerNoNumber"
-                                                                )
-                                                            if (
-                                                                (!value &&
-                                                                    positionManager) ||
-                                                                (!value &&
-                                                                    fioManager) ||
-                                                                (!value &&
-                                                                    documentManager) ||
-                                                                (!value &&
-                                                                    documentManagerNoNumberVal &&
-                                                                    documentManagerNoNumberVal ===
-                                                                        0)
-                                                            ) {
-                                                                return Promise.reject(
-                                                                    new Error(
-                                                                        "Обязателен при заполнении других полей"
-                                                                    )
-                                                                )
-                                                            }
-                                                            return Promise.resolve()
-                                                        },
-                                                    }
+                                                {
+                                                    required:
+                                                        !props.blockingFiled,
+                                                    message:
+                                                        "Поле обязательно для заполнения",
                                                 },
                                             ]}
                                             name="documentManagerNumber"
@@ -729,49 +694,11 @@ export const FormSupplierStepOne: React.FC<IFormSupplierStepOneProps> = memo(
                                                 "documentManagerNumber",
                                             ]}
                                             rules={[
-                                                ({ getFieldValue }: any) => {
-                                                    return {
-                                                        validator(
-                                                            _: RuleObject,
-                                                            value: any
-                                                        ) {
-                                                            const positionManager =
-                                                                getFieldValue(
-                                                                    "positionManager"
-                                                                )
-                                                            const fioManager =
-                                                                getFieldValue(
-                                                                    "fioManager"
-                                                                )
-                                                            const documentManager =
-                                                                getFieldValue(
-                                                                    "documentManager"
-                                                                )
-                                                            const documentManagerNumber =
-                                                                getFieldValue(
-                                                                    "documentManagerNumber"
-                                                                )
-                                                            if (
-                                                                (!value &&
-                                                                    positionManager) ||
-                                                                (!value &&
-                                                                    fioManager) ||
-                                                                (!value &&
-                                                                    documentManager) ||
-                                                                (!value &&
-                                                                    documentManagerNumber &&
-                                                                    documentManagerNumber !==
-                                                                        NO_NUMBER)
-                                                            ) {
-                                                                return Promise.reject(
-                                                                    new Error(
-                                                                        "Обязателен при заполнении других полей"
-                                                                    )
-                                                                )
-                                                            }
-                                                            return Promise.resolve()
-                                                        },
-                                                    }
+                                                {
+                                                    required:
+                                                        !props.blockingFiled,
+                                                    message:
+                                                        "Поле обязательно для заполнения",
                                                 },
                                             ]}
                                         />
@@ -1083,6 +1010,13 @@ export const FormSupplierStepOne: React.FC<IFormSupplierStepOneProps> = memo(
                                                                 getFieldValue(
                                                                     "dateBeginDover"
                                                                 )
+
+                                                            if (
+                                                                props.blockingFiled
+                                                            ) {
+                                                                return Promise.resolve()
+                                                            }
+
                                                             if (
                                                                 (!value &&
                                                                     positionViceManager) ||
@@ -1148,6 +1082,13 @@ export const FormSupplierStepOne: React.FC<IFormSupplierStepOneProps> = memo(
                                                                 getFieldValue(
                                                                     "documentViceManagerNumber"
                                                                 )
+
+                                                            if (
+                                                                props.blockingFiled
+                                                            ) {
+                                                                return Promise.resolve()
+                                                            }
+
                                                             if (
                                                                 (!value &&
                                                                     positionViceManager) ||
