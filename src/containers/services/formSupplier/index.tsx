@@ -32,6 +32,7 @@ import { authActions } from "redux/actions"
 import { registrationApi } from "api/registrartion/api"
 import { validationStepMessage } from "utils/validationRules"
 import { computeFileHash } from "utils/computeFileHash"
+import { sizeExceedLimit } from "utils/sizeExceedLimit"
 import { NO_NUMBER } from "const/constants"
 
 export const FormSupplierContainer: React.FC = () => {
@@ -331,6 +332,16 @@ export const FormSupplierContainer: React.FC = () => {
         const { file, onSuccess, onError } = options
         const fileHash = await computeFileHash(file)
 
+        if (sizeExceedLimit(file, 10)) {
+            openNotification(
+                "error",
+                "Ошибка",
+                `Размер файла не должен превышать 10MB`
+            )
+            onError()
+            return
+        }
+
         const duplicateFile = fileUploadList.find((f) => {
             return f.hash === fileHash
         })
@@ -343,7 +354,7 @@ export const FormSupplierContainer: React.FC = () => {
             onError()
             return
         }
-        var formData = new FormData()
+        const formData = new FormData()
         formData.append("file", file)
         formData.append("codeFile", codeFile)
         formData.append("formId", formId)
