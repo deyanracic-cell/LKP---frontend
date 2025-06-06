@@ -7,15 +7,16 @@ import {
     Dispatch,
 } from "react"
 import { useSelector } from "react-redux"
+import dayjs from "dayjs"
+import { Form } from "antd"
 import { commonActions, outsourcingActions } from "redux/actions"
 import { useAppDispatch } from "redux/store"
 import { IRootState } from "redux/reducers/state"
-import dayjs from "dayjs"
-import { Form } from "antd"
 import { ModalParamsShopsComponent } from "components/main/modalParamsShop"
 import { outsourcingApi } from "api/outsourcing/api"
 import { openNotification } from "modules/common"
-import { DateFormat, IAvailableStores, IPeriodString } from "types"
+import { checkSelectedStores } from "utils/checkSelectedStores"
+import { DateFormat, IPeriodString } from "types"
 
 interface IModalParamsShopsContainerProps {
     parametersVisible: boolean
@@ -62,15 +63,17 @@ export const ModalParamsShopsContainer: FC<IModalParamsShopsContainerProps> = (
     }, [props.formatsParamsValue, props.citiesParamsValue, dispatch])
 
     const applyParameters = useCallback(() => {
-        const tableContent: IAvailableStores[] = []
-        stateCommon.filterStores.forEach((element: IAvailableStores) => {
-            if (newChkStores.includes(element.id)) tableContent.push(element)
-        })
-        if (tableContent.length === 0) {
+        const selectedStores = checkSelectedStores(
+            stateCommon.filterStores,
+            newChkStores
+        )
+
+        if (selectedStores.length === 0) {
             openNotification("error", "Ошибка", "Не выбраны магазины!")
             return
         }
-        dispatch(commonActions.loadCheckStores(tableContent))
+
+        dispatch(commonActions.loadCheckStores(selectedStores))
         dispatch(
             outsourcingActions.setCheckFilterApplicationEmployees(
                 employeesValue
@@ -92,32 +95,29 @@ export const ModalParamsShopsContainer: FC<IModalParamsShopsContainerProps> = (
     ])
 
     useEffect(() => {
-        const stores = stateCommon.filterStores.map((param) => param.id)
-        form.setFieldsValue({ stores })
-        setCheckStoresValue(stores)
         if (needReload) {
             applyParameters()
             setNeedReload(false)
         }
-    }, [form, needReload, stateCommon.filterStores])
+    }, [needReload])
+
+    useEffect(() => {
+        const stores = stateCommon.filterStores.map((param) => param.id)
+        form.setFieldsValue({ stores })
+        setCheckStoresValue(stores)
+    }, [stateCommon.filterStores])
 
     useEffect(() => {
         form.setFieldsValue({
             formats: stateCommon.availableFormats.map((param) => param.id),
-        })
-    }, [stateCommon.availableFormats])
-
-    useEffect(() => {
-        form.setFieldsValue({
             cities: stateCommon.availableCities.map((param) => param.id),
-        })
-    }, [stateCommon.availableCities])
-
-    useEffect(() => {
-        form.setFieldsValue({
             stores: stateCommon.availableStores.map((param) => param.id),
         })
-    }, [stateCommon.availableStores])
+    }, [
+        stateCommon.availableFormats,
+        stateCommon.availableCities,
+        stateCommon.availableStores,
+    ])
 
     useEffect(() => {
         if (stateCommon.checkStores?.length > 0) {

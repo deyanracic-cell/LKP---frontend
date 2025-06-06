@@ -97,7 +97,6 @@ export const PageHeaderOutsourcingForm: FC<
                     План-факт (расхождения)
                 </NavLink>
             ),
-            // key: "sheetCompletedReport",
             key: "planFact",
         },
         {
@@ -177,14 +176,14 @@ export const PageHeaderOutsourcingForm: FC<
                         {TAB_KEYS_OUTSORSING.EMPLOYEES === activeTab && (
                             <ButtonDashed
                                 text="Создать"
-                                onClick={() => handleClickAddEmployee()}
+                                onClick={handleClickAddEmployee}
                                 icon={<PlusIcon />}
                             />
                         )}
                         {TAB_KEYS_OUTSORSING.PRETENSIONS === activeTab && (
                             <ButtonDashed
                                 text="Создать"
-                                onClick={() => handleClickAddPretension()}
+                                onClick={handleClickAddPretension}
                                 icon={<PlusIcon />}
                             />
                         )}
@@ -211,7 +210,7 @@ export const PageHeaderOutsourcingForm: FC<
                             title="Обновить"
                             className="button-refresh"
                             icon={<RefreshIcon />}
-                            onClick={() => refreshTables()}
+                            onClick={refreshTables}
                         />
                         <Dropdown
                             menu={{ items: reportMenuItems }}

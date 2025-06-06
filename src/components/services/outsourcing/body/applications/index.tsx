@@ -10,7 +10,7 @@ import { useEffect, useMemo, useState } from "react"
 export const OutsourcingApplicationsComponent: React.FC<
     IOutsourcingApplicationsComponentProps
 > = (props) => {
-    const [columns, setColums] = useState<any[]>()
+    const [columns, setColumns] = useState<any[]>()
     const [key, setKey] = useState(0)
     const getColumns = useMemo(() => {
         return [
@@ -152,7 +152,7 @@ export const OutsourcingApplicationsComponent: React.FC<
         ],
     ])
     useEffect(() => {
-        setColums(getColumns)
+        setColumns(getColumns)
         setKey((prev) => prev + 1)
     }, [props.tableContent, props.columnsAdd])
 

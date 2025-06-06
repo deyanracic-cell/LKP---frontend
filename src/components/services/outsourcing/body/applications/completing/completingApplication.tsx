@@ -28,9 +28,7 @@ export const CompletingApplicationComponent: FC<
         <Form
             form={props.form}
             className="completingApplication"
-            onFinish={() => {
-                return props.applyParameters()
-            }}
+            onFinish={props.applyParameters}
             labelCol={{ span: 6 }}
             layout="horizontal"
             size="small"
@@ -76,9 +74,7 @@ export const CompletingApplicationComponent: FC<
                                     (param) => param.id
                                 )
                                 props.setCheckStoresValue(fr)
-                                props.form.setFieldsValue({
-                                    stores: fr,
-                                })
+                                props.form.setFieldsValue({ stores: fr })
                             } else {
                                 props.setCheckStoresValue(value)
                             }
@@ -98,7 +94,6 @@ export const CompletingApplicationComponent: FC<
                     className="green completingApplication__update"
                     size="middle"
                     htmlType="button"
-                    style={{ marginLeft: "3px" }}
                     onClick={props.updateApplicationTable}
                 >
                     Обновить заявки
@@ -107,7 +102,6 @@ export const CompletingApplicationComponent: FC<
                     className="red completingApplication__btnFinish"
                     size="middle"
                     htmlType="submit"
-                    style={{ marginLeft: "3px" }}
                     loading={props.sendCompletedWorkLoading}
                 >
                     <Space>

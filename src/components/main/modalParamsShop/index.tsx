@@ -3,6 +3,7 @@ import { Dispatch, FC, SetStateAction } from "react"
 import { Modal, Tooltip, Select, Form, FormInstance, DatePicker } from "antd"
 import { Spin } from "antd/lib"
 import locale from "antd/es/date-picker/locale/ru_RU"
+import { DefaultOptionType } from "antd/lib/select"
 import { BaseButton } from "components/ui/BaseButton/BaseButton"
 import { TitleModal } from "components/ui/titleModal/titleModal"
 import { IOutsourcingEmployeesTableRow } from "api/outsourcing/types"
@@ -10,7 +11,6 @@ import { inputContainOption } from "modules/antd/utils"
 import { ReactComponent as ModalCloseIcon } from "icons/cancel.svg"
 import { ICommon, IPeriodString } from "types"
 import "./style.css"
-import { DefaultOptionType } from "antd/lib/select"
 
 const { Option } = Select
 
@@ -227,7 +227,6 @@ export const ModalParamsShopsComponent: FC<IModalParamsShopsComponentProps> = (
                                 Сотрудники
                             </p>
                         }
-                        // rules={[{ required: true, message: '' }]}
                     >
                         <Select
                             mode="multiple"
@@ -235,9 +234,6 @@ export const ModalParamsShopsComponent: FC<IModalParamsShopsComponentProps> = (
                             placeholder="Укажите сотрудников"
                             optionFilterProp="children"
                             allowClear
-                            //   value={props.listEmployees.map(
-                            //       (employee) => employee.employeeGuid
-                            //   )}
                             filterOption={(
                                 input: string,
                                 option: DefaultOptionType | undefined
