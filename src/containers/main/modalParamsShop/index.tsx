@@ -1,66 +1,58 @@
-/* eslint-disable */
-
-import { useState, useEffect, useCallback } from "react"
+import {
+    useState,
+    useEffect,
+    useCallback,
+    FC,
+    SetStateAction,
+    Dispatch,
+} from "react"
 import { useSelector } from "react-redux"
-import { DateFormat, IAvailableStores, IPeriodString } from "types"
-import { commonActions, outsourcingActions } from "redux/actions"
-import { openNotification } from "modules/common"
-import { Form } from "antd"
-import { IRootState } from "redux/reducers/state"
-import { useAppDispatch } from "redux/store"
-import { ModalParamsShopsComponent } from "components/main/modalParamsShop"
 import dayjs from "dayjs"
+import { Form } from "antd"
+import { commonActions, outsourcingActions } from "redux/actions"
+import { useAppDispatch } from "redux/store"
+import { IRootState } from "redux/reducers/state"
+import { ModalParamsShopsComponent } from "components/main/modalParamsShop"
 import { outsourcingApi } from "api/outsourcing/api"
+import { openNotification } from "modules/common"
+import { checkSelectedStores } from "utils/checkSelectedStores"
+import { DateFormat, IPeriodString } from "types"
 
-interface Props {
+interface IModalParamsShopsContainerProps {
     parametersVisible: boolean
-    setParametersVisible: (visible: boolean) => void
-    formatsParamsValue: any
-    setFormatsParamsValue: (value: any) => void
-    citiesParamsValue: any
-    setCitiesParamsValue: (value: any) => void
+    setParametersVisible: Dispatch<SetStateAction<boolean>>
+    formatsParamsValue: string[]
+    setFormatsParamsValue: Dispatch<SetStateAction<string[]>>
+    citiesParamsValue: string[]
+    setCitiesParamsValue: Dispatch<SetStateAction<string[]>>
     period: IPeriodString
     applyParameters: (period: IPeriodString) => void
     periodVisible: boolean
 }
-export const ModalParamsShopsContainer: React.FC<Props> = (props) => {
+
+export const ModalParamsShopsContainer: FC<IModalParamsShopsContainerProps> = (
+    props
+) => {
     const dispatch = useAppDispatch()
     const stateCommon = useSelector((state: IRootState) => state.common)
     const currentSupplier = useSelector(
         (state: IRootState) => state.user.currentSupplier
     )
-
     const [newStartDate, setNewStartDate] = useState(props.period.startDate)
     const [newEndDate, setNewEndDate] = useState(props.period.endDate)
-    const [newChkStores, setCheckStoresValue] = useState([""])
+    const [newChkStores, setCheckStoresValue] = useState<string[]>([])
     const [needReload, setNeedReload] = useState(false)
     const [employeesValue, setEmployeesValues] = useState<string[]>([])
-
     const [form] = Form.useForm()
-    const {
-        data: listSelectEmployees,
-        isLoading: isLoadingEmployees,
-        refetch: refreshTableEmployees,
-        isFetching: loadingListSelectEmployees,
-    } = outsourcingApi.endpoints.getOtsourcingEmployees.useQuery(
-        {
-            supplierCode: currentSupplier.id,
-            stores: "None",
-        },
-        { skip: !props.parametersVisible }
-    )
+    const { data: listSelectEmployees, isLoading: isLoadingEmployees } =
+        outsourcingApi.endpoints.getOtsourcingEmployees.useQuery(
+            {
+                supplierCode: currentSupplier.id,
+                stores: "None",
+            },
+            { skip: !props.parametersVisible }
+        )
 
-    // useEffect(() => {
-    //     if (listSelectEmployees?.data?.tableContent) {
-    //         const employeeGuids = listSelectEmployees?.data?.tableContent.map(
-    //             (employee) => employee.employeeGuid
-    //         )
-    //         form.setFieldsValue({
-    //             employees: employeeGuids.map((employeeGuid) => employeeGuid),
-    //         })
-    //         setEmployeesValues(employeeGuids)
-    //     }
-    // }, [listSelectEmployees, form])
     useEffect(() => {
         dispatch(
             commonActions.getFilterStores({
@@ -68,65 +60,20 @@ export const ModalParamsShopsContainer: React.FC<Props> = (props) => {
                 cities: props.citiesParamsValue,
             })
         )
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [props.formatsParamsValue, props.citiesParamsValue, dispatch])
 
-    useEffect(() => {
-        const stores = stateCommon.filterStores.map((param) => param.id)
-        form.setFieldsValue({
-            stores: stores,
-        })
-        setCheckStoresValue(stores)
-        if (needReload) {
-            applyParameters()
-            setNeedReload(false)
-        }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [form, needReload, stateCommon.filterStores])
-
-    useEffect(() => {
-        form.setFieldsValue({
-            formats: stateCommon.availableFormats.map((param) => param.id),
-        })
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [stateCommon.availableFormats])
-
-    useEffect(() => {
-        form.setFieldsValue({
-            cities: stateCommon.availableCities.map((param) => param.id),
-        })
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [stateCommon.availableCities])
-
-    useEffect(() => {
-        form.setFieldsValue({
-            stores: stateCommon.availableStores.map((param) => param.id),
-        })
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [stateCommon.availableStores])
-
-    useEffect(() => {
-        form.setFieldsValue({
-            period: [
-                dayjs(props.period.startDate, DateFormat.toStringDD),
-                dayjs(props.period.endDate, DateFormat.toStringDD),
-            ],
-        })
-        setNewStartDate(props.period.startDate)
-        setNewEndDate(props.period.endDate)
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [props.period])
-
     const applyParameters = useCallback(() => {
-        const tableContent: IAvailableStores[] = []
-        stateCommon.filterStores.forEach((element: IAvailableStores) => {
-            if (newChkStores.includes(element.id)) tableContent.push(element)
-        })
-        if (tableContent.length === 0) {
+        const selectedStores = checkSelectedStores(
+            stateCommon.filterStores,
+            newChkStores
+        )
+
+        if (selectedStores.length === 0) {
             openNotification("error", "Ошибка", "Не выбраны магазины!")
             return
         }
-        dispatch(commonActions.loadCheckStores(tableContent))
+
+        dispatch(commonActions.loadCheckStores(selectedStores))
         dispatch(
             outsourcingActions.setCheckFilterApplicationEmployees(
                 employeesValue
@@ -147,7 +94,54 @@ export const ModalParamsShopsContainer: React.FC<Props> = (props) => {
         stateCommon.filterStores,
     ])
 
-    const datePickerOnChangeHandler = (date: any, dateString: string[]) => {
+    useEffect(() => {
+        if (needReload) {
+            applyParameters()
+            setNeedReload(false)
+        }
+    }, [needReload])
+
+    useEffect(() => {
+        const stores = stateCommon.filterStores.map((param) => param.id)
+        form.setFieldsValue({ stores })
+        setCheckStoresValue(stores)
+    }, [stateCommon.filterStores])
+
+    useEffect(() => {
+        form.setFieldsValue({
+            formats: stateCommon.availableFormats.map((param) => param.id),
+            cities: stateCommon.availableCities.map((param) => param.id),
+            stores: stateCommon.availableStores.map((param) => param.id),
+        })
+    }, [
+        stateCommon.availableFormats,
+        stateCommon.availableCities,
+        stateCommon.availableStores,
+    ])
+
+    useEffect(() => {
+        if (stateCommon.checkStores?.length > 0) {
+            const stores = stateCommon.checkStores.map((param) => param.id)
+            form.setFieldsValue({ stores })
+            setCheckStoresValue(stores)
+        }
+    }, [stateCommon.checkStores])
+
+    useEffect(() => {
+        form.setFieldsValue({
+            period: [
+                dayjs(props.period.startDate, DateFormat.toStringDD),
+                dayjs(props.period.endDate, DateFormat.toStringDD),
+            ],
+        })
+        setNewStartDate(props.period.startDate)
+        setNewEndDate(props.period.endDate)
+    }, [props.period])
+
+    const datePickerOnChangeHandler = (
+        date: object | null,
+        dateString: string[]
+    ) => {
         if (date === null) {
             setNewStartDate(props.period.startDate)
             setNewEndDate(props.period.endDate)
@@ -173,6 +167,7 @@ export const ModalParamsShopsContainer: React.FC<Props> = (props) => {
         dispatch(commonActions.loadFilterStores(stateCommon.availableStores))
         setNeedReload(true)
     }
+
     return (
         <ModalParamsShopsComponent
             form={form}

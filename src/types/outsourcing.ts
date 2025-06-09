@@ -1,6 +1,4 @@
 /* eslint-disable */
-
-import { IUser } from "types"
 import { ICommon, IPeriodString, IValue } from "./common"
 import {
     IOutsourcingAddDayEmployeeTableRow,
@@ -19,12 +17,6 @@ import {
     IOutsourcingWorkRaitingData,
 } from "api/outsourcing/types"
 import { FormInstance } from "antd"
-
-export enum StatusPretension {
-    formed = "Сформирована",
-    toBeApprove = "НаСогласовании",
-    approve = "Согласована",
-}
 
 export interface applicationEmpoyeeInfo {
     employee: string
@@ -51,32 +43,6 @@ export interface IOutsourcingState {
         [key: string]: IOutsourcingApplicationsByDate[]
     }
 }
-
-export interface IPageHeaderOutsourcingComponentProps {
-    setParametersVisible: (visible: boolean) => void
-    refreshTbls: () => void
-    stateCommon: ICommon
-    activeTab: string
-    setActiveTab: (activeTab: string) => void
-    instruction: string | null
-    handleClickAddEmployee: (e: any) => void
-    uploadFileEmployees: (options: any) => void
-    downloadFileEmployees: (options: any) => void
-    handleClickAddPretension: (e: any) => void
-    employeesTemplateLink: string
-}
-
-export interface IPageHeaderOutsourcingContainerProps {
-    setParametersVisible: (visible: boolean) => void
-    refreshTbls: () => void
-    activeTab: string
-    setActiveTab: (activeTab: string) => void
-}
-export interface ITabsOutsourcingContainerProps {
-    activeTab: string
-    setActiveTab: (activeTab: string) => void
-}
-export interface IOutsourcingApplicationsContainerProps {}
 
 export interface IOutsourcingApplicationsComponentProps {
     tableContent: IOutsourcingApplicationsTableRow[]
@@ -176,9 +142,6 @@ export interface IOutsourcingPretensionAddComponentProps {
     pretensionData: IOutsourcingPretensionInfoDataResponse | undefined
 }
 
-export type IOutsourcingInfoFormProps = {
-    user: IUser
-}
 export interface IOutsourcingApplicationRowAddContainerProps {
     visible: boolean
     setVisible: (visible: boolean) => void
@@ -291,19 +254,10 @@ export interface IOutsourcingSheetCompletedReportProps
     reportResult?: IOutsourcingSheetCompletedData
 }
 
-export interface IOutsourcingSheetWorkRaitingProps
-    extends IOutsourcingBaseReportProps {
-    reportResult?: IOutsourcingWorkRaitingData
-}
-
 export interface IOutsourcingWorkRatingCompletedReportProps
     extends IOutsourcingBaseReportProps {
     reportResult: IOutsourcingWorkRaitingData
     employees: IOutsourcingEmployeesTableRow[]
-}
-
-export interface IOutsourcingWorkRatingProps {
-    loading: boolean
 }
 
 export interface IOutsourcingSheetCompletedTemplProps {
@@ -311,12 +265,6 @@ export interface IOutsourcingSheetCompletedTemplProps {
     dateTo: Date
     supplier: string
     data: IOutsourcingSheetCompletedReport
-}
-
-export interface IOutsourcingWorkRaitingTemplProps {
-    dateFrom: string
-    dateTo: string
-    rows: IOutsourcingWorkRaitingData
 }
 
 export interface IOutsourcingPlanFactReportProps

@@ -1,34 +1,54 @@
+import { FC, useMemo } from "react"
+import { NavLink } from "react-router-dom"
 import { Dropdown, MenuProps, Tooltip, Upload } from "antd"
-import "./style.css"
-import { IPageHeaderOutsourcingComponentProps } from "types"
-import { ReactComponent as FilterIcon } from "icons/btn-filter.svg"
-import { ReactComponent as ExcelIcon } from "icons/btn-excel.svg"
-import { ReactComponent as RefreshIcon } from "icons/btn-refresh.svg"
-import { ReactComponent as ManualIcon } from "icons/btn-instruction.svg"
-import { ReactComponent as PlusIcon } from "icons/plus.svg"
-// eslint-disable-next-line import/no-extraneous-dependencies
+import { PageHeader } from "@ant-design/pro-layout"
 import {
     DownloadOutlined,
     UploadOutlined,
     SnippetsOutlined,
 } from "@ant-design/icons"
+import type { UploadRequestOption } from "rc-upload/lib/interface"
+import { ReactComponent as FilterIcon } from "icons/btn-filter.svg"
+import { ReactComponent as ExcelIcon } from "icons/btn-excel.svg"
+import { ReactComponent as RefreshIcon } from "icons/btn-refresh.svg"
+import { ReactComponent as ManualIcon } from "icons/btn-instruction.svg"
+import { ReactComponent as PlusIcon } from "icons/plus.svg"
 import {
     excelMimeTypes,
     beforeUploadExcel,
     onChangeUpload,
 } from "containers/main/excel"
-import { PageHeader } from "@ant-design/pro-layout"
-import { NavLink } from "react-router-dom"
 import { TitlePage } from "components/ui/titlePage/titlePage"
 import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
 import { ButtonIcon } from "components/ui/buttonIcon/buttonIcon"
-import { useMemo } from "react"
 import { BaseButton } from "components/ui/BaseButton/BaseButton"
 import { TAB_KEYS_OUTSORSING } from "const/constants"
+import { SERVER } from "modules/api"
+import "./style.css"
 
-export const PageHeaderOutsourcingForm: React.FC<
+interface IPageHeaderOutsourcingComponentProps {
+    setParametersVisible: (visible: boolean) => void
+    refreshTables: () => void
+    activeTab: string
+    setActiveTab: (activeTab: string) => void
+    instruction: string | null
+    handleClickAddEmployee: () => void
+    uploadFileEmployees: (options: UploadRequestOption<object>) => void
+    handleClickAddPretension: () => void
+}
+
+export const PageHeaderOutsourcingForm: FC<
     IPageHeaderOutsourcingComponentProps
-> = (props) => {
+> = ({
+    activeTab,
+    setActiveTab,
+    uploadFileEmployees,
+    handleClickAddEmployee,
+    handleClickAddPretension,
+    setParametersVisible,
+    refreshTables,
+    instruction,
+}) => {
     const excelMenuItems: MenuProps["items"] = [
         {
             label: (
@@ -37,7 +57,7 @@ export const PageHeaderOutsourcingForm: React.FC<
                     download
                     target="_blank"
                     rel="noreferrer"
-                    href={props.employeesTemplateLink}
+                    href={`${SERVER}/docs/Сотрудники.xlsx`}
                 >
                     Скачать шаблон
                 </a>
@@ -49,7 +69,7 @@ export const PageHeaderOutsourcingForm: React.FC<
             label: (
                 <Upload
                     accept={excelMimeTypes.toString()}
-                    customRequest={props.uploadFileEmployees}
+                    customRequest={uploadFileEmployees}
                     beforeUpload={beforeUploadExcel}
                     onChange={onChangeUpload}
                     showUploadList={false}
@@ -77,7 +97,6 @@ export const PageHeaderOutsourcingForm: React.FC<
                     План-факт (расхождения)
                 </NavLink>
             ),
-            // key: "sheetCompletedReport",
             key: "planFact",
         },
         {
@@ -95,7 +114,7 @@ export const PageHeaderOutsourcingForm: React.FC<
             <div className="PageHeaderOutsourcingForm__tabs">
                 <BaseButton
                     className={`border-r20 ${
-                        props.activeTab === TAB_KEYS_OUTSORSING.APPLICATIONS
+                        activeTab === TAB_KEYS_OUTSORSING.APPLICATIONS
                             ? ""
                             : "not-active"
                     }`}
@@ -103,13 +122,13 @@ export const PageHeaderOutsourcingForm: React.FC<
                     text="Заявки"
                     type="button"
                     key={TAB_KEYS_OUTSORSING.APPLICATIONS}
-                    onClick={() => {
-                        props.setActiveTab(TAB_KEYS_OUTSORSING.APPLICATIONS)
-                    }}
+                    onClick={() =>
+                        setActiveTab(TAB_KEYS_OUTSORSING.APPLICATIONS)
+                    }
                 />
                 <BaseButton
                     className={`border-r20 ${
-                        props.activeTab === TAB_KEYS_OUTSORSING.EMPLOYEES
+                        activeTab === TAB_KEYS_OUTSORSING.EMPLOYEES
                             ? ""
                             : "not-active"
                     }`}
@@ -117,14 +136,12 @@ export const PageHeaderOutsourcingForm: React.FC<
                     text="Сотрудники"
                     type="button"
                     key={TAB_KEYS_OUTSORSING.EMPLOYEES}
-                    onClick={() => {
-                        props.setActiveTab(TAB_KEYS_OUTSORSING.EMPLOYEES)
-                    }}
+                    onClick={() => setActiveTab(TAB_KEYS_OUTSORSING.EMPLOYEES)}
                 />
                 {/* закоммичен пока нет реализации
                 <BaseButton
                     className={`border-r20 ${
-                        props.activeTab === TAB_KEYS_OUTSORSING.PRETENSIONS
+                        activeTab === TAB_KEYS_OUTSORSING.PRETENSIONS
                             ? ""
                             : "not-active"
                     }`}
@@ -133,12 +150,12 @@ export const PageHeaderOutsourcingForm: React.FC<
                     type="button"
                     key={TAB_KEYS_OUTSORSING.PRETENSIONS}
                     onClick={() =>
-                        props.setActiveTab(TAB_KEYS_OUTSORSING.PRETENSIONS)
+                        setActiveTab(TAB_KEYS_OUTSORSING.PRETENSIONS)
                     }
                 /> */}
             </div>
         )
-    }, [props.activeTab, props.setActiveTab])
+    }, [activeTab, setActiveTab])
 
     return (
         <PageHeader
@@ -156,27 +173,19 @@ export const PageHeaderOutsourcingForm: React.FC<
                     className="PageHeaderOutsourcingForm__headerContainer"
                 >
                     <div className="PageHeaderOutsourcingForm__tabs">
-                        {TAB_KEYS_OUTSORSING.EMPLOYEES === props.activeTab ? (
+                        {TAB_KEYS_OUTSORSING.EMPLOYEES === activeTab && (
                             <ButtonDashed
                                 text="Создать"
-                                onClick={(e) => {
-                                    props.handleClickAddEmployee(e)
-                                }}
+                                onClick={handleClickAddEmployee}
                                 icon={<PlusIcon />}
                             />
-                        ) : (
-                            ""
                         )}
-                        {TAB_KEYS_OUTSORSING.PRETENSIONS === props.activeTab ? (
+                        {TAB_KEYS_OUTSORSING.PRETENSIONS === activeTab && (
                             <ButtonDashed
                                 text="Создать"
-                                onClick={(e) => {
-                                    props.handleClickAddPretension(e)
-                                }}
+                                onClick={handleClickAddPretension}
                                 icon={<PlusIcon />}
                             />
-                        ) : (
-                            ""
                         )}
                     </div>
                     <div className="PageHeaderOutsourcingForm__btns">
@@ -194,18 +203,14 @@ export const PageHeaderOutsourcingForm: React.FC<
                             key="filter"
                             title="Фильтры"
                             icon={<FilterIcon />}
-                            onClick={() => {
-                                props.setParametersVisible(true)
-                            }}
+                            onClick={() => setParametersVisible(true)}
                         />
                         <ButtonIcon
                             key="refresh"
                             title="Обновить"
                             className="button-refresh"
                             icon={<RefreshIcon />}
-                            onClick={() => {
-                                props.refreshTbls()
-                            }}
+                            onClick={refreshTables}
                         />
                         <Dropdown
                             menu={{ items: reportMenuItems }}
@@ -224,14 +229,14 @@ export const PageHeaderOutsourcingForm: React.FC<
                                 }
                             />
                         </Dropdown>
-                        {props.instruction ? (
+                        {instruction && (
                             <Tooltip title="Инструкция" key="manual">
                                 <a
                                     key="instruction"
                                     download
                                     target="_blank"
                                     rel="noreferrer"
-                                    href={props.instruction}
+                                    href={instruction}
                                 >
                                     <ButtonIcon
                                         key="manual"
@@ -240,8 +245,6 @@ export const PageHeaderOutsourcingForm: React.FC<
                                     />
                                 </a>
                             </Tooltip>
-                        ) : (
-                            ""
                         )}
                     </div>
                 </div>,

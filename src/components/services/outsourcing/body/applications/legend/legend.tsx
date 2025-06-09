@@ -1,5 +1,4 @@
-// /* eslint-disable */
-
+import { FC } from "react"
 import { Flex } from "antd"
 import "./styles.css"
 
@@ -8,12 +7,13 @@ interface OutsourcingApplicationLegendComponentProps {
     greenText?: string
     yellowText?: string
 }
-export const OutsourcingApplicationLegendComponent: React.FC<
+
+export const OutsourcingApplicationLegendComponent: FC<
     OutsourcingApplicationLegendComponentProps
-> = (props) => {
+> = ({ redText, greenText, yellowText }) => {
     return (
         <Flex gap={20} justify="center" align="center" className="legend">
-            {props.redText && (
+            {redText && (
                 <Flex
                     gap={5}
                     justify="center"
@@ -21,10 +21,10 @@ export const OutsourcingApplicationLegendComponent: React.FC<
                     className="legend__item"
                 >
                     <div className="legend__item-color legend__item-color_red" />
-                    <p className="legend__item-text"> - {props.redText}</p>
+                    <p className="legend__item-text"> - {redText}</p>
                 </Flex>
             )}
-            {props.greenText && (
+            {greenText && (
                 <Flex
                     gap={5}
                     justify="center"
@@ -32,10 +32,10 @@ export const OutsourcingApplicationLegendComponent: React.FC<
                     className="legend__item"
                 >
                     <div className="legend__item-color legend__item-color_green" />
-                    <p className="legend__item-text"> - {props.greenText}</p>
+                    <p className="legend__item-text"> - {greenText}</p>
                 </Flex>
             )}
-            {props.yellowText && (
+            {yellowText && (
                 <Flex
                     gap={5}
                     justify="center"
@@ -43,7 +43,7 @@ export const OutsourcingApplicationLegendComponent: React.FC<
                     className="legend__item"
                 >
                     <div className="legend__item-color legend__item-color_modifield" />
-                    <p className="legend__item-text"> - {props.yellowText}</p>
+                    <p className="legend__item-text"> - {yellowText}</p>
                 </Flex>
             )}
         </Flex>

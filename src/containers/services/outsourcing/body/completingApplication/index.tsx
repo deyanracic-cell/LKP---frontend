@@ -1,14 +1,24 @@
-import { Form } from "antd"
-import { outsourcingApi } from "api/outsourcing/api"
-import { CompletingApplicationComponent } from "components/services/outsourcing/body/applications/completing/completingApplication"
-import dayjs from "dayjs"
-import { openNotification } from "modules/common"
-import { useCallback, useEffect, useState } from "react"
+import { FC, useCallback, useEffect, useState } from "react"
 import { useSelector } from "react-redux"
 import { IRootState } from "redux/reducers/state"
-import { DateFormat, IAvailableStores } from "types"
+import { Form } from "antd"
+import dayjs from "dayjs"
+import { CompletingApplicationComponent } from "components/services/outsourcing/body/applications/completing/completingApplication"
+import { outsourcingApi } from "api/outsourcing/api"
+import { openNotification } from "modules/common"
+import { commonActions } from "redux/actions"
+import { useAppDispatch } from "redux/store"
+import { checkSelectedStores } from "utils/checkSelectedStores"
+import { DateFormat, IPeriodString } from "types"
 
-const OutsourcingApplicationsCompletingContainer: React.FC = () => {
+interface IOutsourcingApplicationsCompletingContainerProps {
+    applyParameters: (period: IPeriodString) => void
+}
+
+const OutsourcingApplicationsCompletingContainer: FC<
+    IOutsourcingApplicationsCompletingContainerProps
+> = (props) => {
+    const dispatch = useAppDispatch()
     const stateOutsourcing = useSelector((state: IRootState) => {
         return state.outsourcing
     })
@@ -18,7 +28,7 @@ const OutsourcingApplicationsCompletingContainer: React.FC = () => {
     const stateCommon = useSelector((state: IRootState) => {
         return state.common
     })
-    const [newChkStores, setCheckStoresValue] = useState([""])
+    const [newChkStores, setCheckStoresValue] = useState<string[]>([])
     const [newStartDate, setNewStartDate] = useState(
         stateOutsourcing.period.startDate
     )
@@ -31,6 +41,20 @@ const OutsourcingApplicationsCompletingContainer: React.FC = () => {
         outsourcingApi.endpoints.sendCompletedWork.useMutation()
 
     useEffect(() => {
+        const stores = stateCommon.filterStores.map((param) => param.id)
+        form.setFieldsValue({ stores })
+        setCheckStoresValue(stores)
+    }, [stateCommon.filterStores])
+
+    useEffect(() => {
+        if (stateCommon.checkStores?.length > 0) {
+            const stores = stateCommon.checkStores.map((param) => param.id)
+            form.setFieldsValue({ stores })
+            setCheckStoresValue(stores)
+        }
+    }, [stateCommon.checkStores])
+
+    useEffect(() => {
         form.setFieldsValue({
             period: [
                 dayjs(stateOutsourcing.period.startDate, DateFormat.toStringDD),
@@ -39,10 +63,10 @@ const OutsourcingApplicationsCompletingContainer: React.FC = () => {
         })
         setNewStartDate(stateOutsourcing.period.startDate)
         setNewEndDate(stateOutsourcing.period.endDate)
-    }, [stateOutsourcing])
+    }, [stateOutsourcing.period.startDate, stateOutsourcing.period.startDate])
 
     const datePickerOnChangeHandler = (
-        date: string[],
+        date: object | null,
         dateString: string[]
     ) => {
         if (date === null) {
@@ -55,11 +79,12 @@ const OutsourcingApplicationsCompletingContainer: React.FC = () => {
     }
 
     const applyParameters = useCallback(async () => {
-        const listStores: IAvailableStores[] = []
-        stateCommon.filterStores.forEach((element: IAvailableStores) => {
-            if (newChkStores.includes(element.id)) listStores.push(element)
-        })
-        if (listStores.length === 0) {
+        const selectedStores = checkSelectedStores(
+            stateCommon.filterStores,
+            newChkStores
+        )
+
+        if (selectedStores.length === 0) {
             openNotification("error", "Ошибка", "Не выбраны магазины!")
             return
         }
@@ -67,8 +92,7 @@ const OutsourcingApplicationsCompletingContainer: React.FC = () => {
         const requestData = {
             supplierCode: user.currentSupplier.id,
             email: user.email,
-            // email: "test@yandex.ru",
-            stores: listStores
+            stores: selectedStores
                 .map((store) => {
                     return store.id
                 })
@@ -90,6 +114,24 @@ const OutsourcingApplicationsCompletingContainer: React.FC = () => {
         }
     }, [newChkStores, newEndDate, newStartDate, stateCommon.filterStores])
 
+    const updateApplicationTable = () => {
+        const selectedStores = checkSelectedStores(
+            stateCommon.filterStores,
+            newChkStores
+        )
+
+        if (selectedStores.length === 0) {
+            openNotification("error", "Ошибка", "Не выбраны магазины!")
+            return
+        }
+
+        dispatch(commonActions.loadCheckStores(selectedStores))
+        props.applyParameters({
+            startDate: newStartDate,
+            endDate: newEndDate,
+        })
+    }
+
     return (
         <CompletingApplicationComponent
             sendCompletedWorkLoading={sendCompletedWorkLoading}
@@ -98,6 +140,7 @@ const OutsourcingApplicationsCompletingContainer: React.FC = () => {
             setCheckStoresValue={setCheckStoresValue}
             datePickerOnChangeHandler={datePickerOnChangeHandler}
             applyParameters={applyParameters}
+            updateApplicationTable={updateApplicationTable}
         />
     )
 }
