@@ -59,9 +59,7 @@ export const FormSupplierContainer: React.FC = () => {
     const { data: waresGroupsResponse } =
         registrationApi.endpoints.getWaresGroups.useQuery()
 
-    const formMapRef = useRef<
-        React.MutableRefObject<ProFormInstance<any> | undefined>[]
-    >([])
+    const formMapRef = useRef<React.MutableRefObject<ProFormInstance>[]>([])
 
     const [filePostPerformFetch] =
         formSupplierApi.endpoints.postFile.useMutation()
