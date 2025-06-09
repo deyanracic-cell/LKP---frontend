@@ -259,7 +259,7 @@ export const OutsourcingApplicationsContainer = () => {
                         children: [
                             {
                                 title: `${dayTotals.countPlan}/${dayTotals.countFact}`,
-                                dataIndex: endDate.format("YYYY-MM-DD"),
+                                dataIndex: startDate.format("YYYY-MM-DD"),
                                 align: "center",
                                 className:
                                     "outsourcing-datetd outsourcing-datetd_top OutsourcingApplicationsContainer__cell",
