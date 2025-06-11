@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-
+import { FC, memo } from "react"
+import dayjs from "dayjs"
 import { AutoComplete, Spin, Typography } from "antd"
-import "../styles.css"
 import { RuleObject } from "antd/es/form"
 import {
     ProCard,
@@ -35,12 +35,11 @@ import {
     validationRules,
     createDependentFieldsValidator,
 } from "utils/validationRules"
-import { memo } from "react"
-import dayjs from "dayjs"
+import "../styles.css"
 
 const { Link } = Typography
 
-export const FormSupplierStepOne: React.FC<IFormSupplierStepOneProps> = memo(
+export const FormSupplierStepOne: FC<IFormSupplierStepOneProps> = memo(
     (props) => {
         return (
             <StepsForm.StepForm
@@ -104,13 +103,6 @@ export const FormSupplierStepOne: React.FC<IFormSupplierStepOneProps> = memo(
                                 ogrn: data?.ogrn,
                                 okpo: data?.okpo,
                                 jurAddr: data?.address.value,
-                                // не нашел использование этих полей - пока закоммитил
-                                // boss2: data?.management?.name,
-                                // contactinfo12:
-                                //     data?.management?.name,
-                                // contactinfo11:
-                                //     data?.management?.post,
-                                // boss1: data?.management?.post,
                             })
                             if (data?.inn) {
                                 props.diadocCounteragentsFetch(data?.inn)
