@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import { Form } from "antd"
 import { useSelector } from "react-redux"
 import { IRootState } from "redux/reducers/state"
@@ -45,25 +45,30 @@ const changeFormItemRevisionValues = (statusName: string) => {
         }
     }
 
-    if (statusName === "VERIFICATION_PASSED" || statusName === "REJECTION") {
+    if (statusName === "VERIFICATION_PASSED") {
         return {
             ...formItemRevisionInitValue,
             inn: true,
         }
     }
 
+    if (statusName === "REJECTION") {
+        const allDisabledObj: IFormItemRevision = {} as IFormItemRevision
+        Object.keys(formItemRevisionInitValue).forEach((key) => {
+            allDisabledObj[key as keyof IFormItemRevision] = true
+        })
+
+        return allDisabledObj
+    }
+
     return formItemRevisionInitValue
 }
 
 const changeEditMoreColumns = (statusName: string): boolean => {
-    return (
-        statusName === "VERIFICATION_PASSED" ||
-        statusName === "REJECTION" ||
-        statusName === "REVISION"
-    )
+    return statusName === "VERIFICATION_PASSED" || statusName === "REVISION"
 }
 
-export const OutsourcingEmployeeEditContainer: React.FC = () => {
+export const OutsourcingEmployeeEditContainer = () => {
     const dispatch = useAppDispatch()
     const [form] = Form.useForm()
     const { currentEmployeeUpdateGuid, viewEditEmployee } = useSelector(
@@ -96,6 +101,13 @@ export const OutsourcingEmployeeEditContainer: React.FC = () => {
         returnFiles: true,
         employeeGuid: currentEmployeeUpdateGuid,
     })
+
+    useEffect(() => {
+        if (viewEditEmployee) {
+            refreshCurrentEmployee()
+        }
+    }, [viewEditEmployee])
+
     const [employeeUpdatePerformFetch, { isLoading: loading }] =
         outsourcingApi.endpoints.updateOtsourcingEmployee.useMutation()
 
