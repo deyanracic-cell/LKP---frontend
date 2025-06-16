@@ -2,7 +2,7 @@ variables:
   IMAGE_TAG: ${CI_COMMIT_REF_SLUG}-${CI_COMMIT_SHORT_SHA}
 
 default:
-  tags: 
+  tags:
     - doc
 
 stages:
@@ -43,7 +43,7 @@ buildImage:
     - echo "$IMAGE_TAG"
     - |
       if [ "$CI_COMMIT_BRANCH" == "$CI_DEFAULT_BRANCH" ]; then
-        tag=""
+        tag=:$IMAGE_TAG
         echo "Running on default branch '$CI_DEFAULT_BRANCH': tag = 'latest'"
       else
         tag=:$IMAGE_TAG
