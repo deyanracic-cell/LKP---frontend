@@ -1,32 +1,28 @@
 /* eslint-disable */
-import "./styles.css"
+import { FC, useEffect, useMemo, useState } from "react"
 import { Popover, Row } from "antd"
+import dayjs from "dayjs"
 import {
     IOutsourcingAddDayInfo,
     IOutsourcingApplications,
     IOutsourcingApplicationsByDate,
     IOutsourcingApplicationsTableRow,
 } from "api/outsourcing/types"
-import dayjs from "dayjs"
-import { useEffect, useMemo, useState } from "react"
 import { useSelector } from "react-redux"
 import { IRootState } from "redux/reducers/state"
+import "./styles.css"
 
 interface EmployeeEmploymentCellProps {
     record: IOutsourcingApplicationsTableRow
     row: IOutsourcingApplications
-    // clickApplicationAddDay: (
-    //     record: IOutsourcingApplicationsTableRow,
-    //     row: IOutsourcingApplications
-    // ) => void
     clickApplicationAddDay: (data: IOutsourcingAddDayInfo) => void
 }
 
-export const EmployeeEmploymentCell = ({
+export const EmployeeEmploymentCell: FC<EmployeeEmploymentCellProps> = ({
     record,
     row: data,
     clickApplicationAddDay,
-}: EmployeeEmploymentCellProps) => {
+}) => {
     const stateOutsourcing = useSelector(
         (state: IRootState) => state.outsourcing
     )

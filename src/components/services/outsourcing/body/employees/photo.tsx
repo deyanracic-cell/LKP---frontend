@@ -104,6 +104,7 @@ export const UploadPhoto: React.FC<IUploadPhotoProps> = memo((props) => {
                 maxCount={1}
                 multiple={false}
                 accept=".png,.jpg,.jpeg"
+                disabled={props.disabled}
             >
                 {fileList.length > 0 ? null : uploadButton}
             </Upload>

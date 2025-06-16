@@ -1,25 +1,41 @@
 /* eslint-disable */
-
+import React, {
+    Dispatch,
+    FC,
+    memo,
+    MutableRefObject,
+    SetStateAction,
+    useCallback,
+    useEffect,
+    useMemo,
+    useState,
+} from "react"
+import { useSelector } from "react-redux"
 import { Modal, Spin } from "antd"
-import "./styles.css"
-import { PageHeader, StepsForm } from "@ant-design/pro-components"
-import { FromSupplierComponentProps, ISupplierWaresGroup } from "types"
-import React, { memo, useCallback, useMemo } from "react"
+import {
+    PageHeader,
+    ProFormInstance,
+    StepsForm,
+} from "@ant-design/pro-components"
 import { formSupplierApi } from "api/formSupplier/api"
-import { Button } from "antd/lib"
+import { Button, UploadFile } from "antd/lib"
 import { ValidateStatus } from "antd/lib/form/FormItem"
+import { debounce } from "lodash"
 import {
     CustomValidateErrorEntity,
+    IDiadocCounteragent,
+    IFilePostData,
     ISaveFormPostSecondStep,
     IValueLabelTypical,
 } from "api/formSupplier/types"
-import { debounce } from "lodash"
-import { useSelector } from "react-redux"
+import { ISupplierWaresGroup } from "types"
+import type { UploadRequestOption } from "rc-upload/lib/interface"
 import { IRootState } from "redux/reducers/state"
 import { openNotification } from "modules/common"
 import { TitlePage } from "components/ui/titlePage/titlePage"
 import { renameButton } from "utils/renameButtom"
 import { validationRules, validationStepMessage } from "utils/validationRules"
+import { NO_NUMBER } from "const/constants"
 import { getInfoPriorityGroup } from "./helpers"
 import { FormSupplierStepOne } from "./steps/stepOne"
 import { FormSupplierStepTwo } from "./steps/stepTwo"
@@ -29,11 +45,43 @@ import { useFormSupplierData } from "./useFormSupplierData"
 import { useAlcoholLicenseLogic } from "./useAlcoholLicenseLogic"
 import { useBankData } from "./useBankData"
 import { useBankAdditionalDetailsData } from "./useBankAdditionalDetailsData"
+import "./styles.css"
 
-export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
+export interface IFormSupplierComponentProps {
+    submitStepRegistration: (
+        steps: number,
+        needSuccessMess: boolean
+    ) => Promise<boolean>
+    formId: string
+    formMapRef: React.MutableRefObject<MutableRefObject<ProFormInstance>[]>
+    loading: boolean
+    setLoading: Dispatch<SetStateAction<boolean>>
+    uploadFile: (
+        options: UploadRequestOption,
+        codeFile: string
+    ) => Promise<void>
+    deleteFile: (file: UploadFile<File>) => Promise<boolean>
+    fileUploadList: IFilePostData[]
+    returnFileList: (codeFile: string) => UploadFile[]
+    validateAndsubmitFirstStepRegistration: (step: number) => Promise<void>
+    submitForm: (values: any) => Promise<boolean>
+    disabledForm: boolean
+    statusName: string
+    diadocCounteragentsResponse: IDiadocCounteragent[]
+    diadocCounteragentsFetch: (inn: string) => void
+    isLoadingDiadocCounteragents: boolean
+    requiredPriority: boolean
+    handlePriorityChangeRequired: (waresGroups: ISupplierWaresGroup[]) => void
+}
+
+export const FormSupplierComponent: FC<IFormSupplierComponentProps> = memo(
     (props) => {
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
         const [modal, contextHolder] = Modal.useModal()
+        const userState = useSelector((state: IRootState) => {
+            return state.user
+        })
+        const [hasINN, setHasINN] = useState(false)
 
         const [
             infoByNamePerformFetch,
@@ -103,6 +151,35 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
             }
         }, [questionnaireCanEdit])
 
+        useEffect(() => {
+            if (userState?.inn && !blockingFiled) {
+                infoByNamePerformFetch(userState?.inn)
+                setHasINN(true)
+            }
+        }, [userState?.inn])
+
+        useEffect(() => {
+            if (hasINN && infoByName && infoByName?.result?.length > 0) {
+                const { data } = infoByName.result[0]
+                props.formMapRef.current[0].current.setFieldsValue({
+                    shortName: data?.name.short_with_opf,
+                    fullName: data?.name.full_with_opf,
+                    type: organizationTypesResponse?.data.find((t) => {
+                        return t.code === data?.type
+                    })?.value,
+                    inn: data?.inn,
+                    kpp: data?.kpp,
+                    ogrn: data?.ogrn,
+                    okpo: data?.okpo,
+                    jurAddr: data?.address.value,
+                })
+                if (data?.inn) {
+                    props.diadocCounteragentsFetch(data?.inn)
+                }
+                setHasINN(false)
+            }
+        }, [hasINN, infoByName])
+
         const returnStandardFileList = () => {
             const waresGroups = props.formMapRef.current.length
                 ? props.formMapRef.current[0].current?.getFieldValue(
@@ -117,7 +194,7 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                 return ""
             }
             const segmentValue = waresGroups[0].segmentType
-            var listSegments = waresGroupsResponse?.data.find((w) => {
+            const listSegments = waresGroupsResponse?.data.find((w) => {
                 return w.groupId === segmentValue
             })?.segments[0]
 
@@ -244,6 +321,18 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                 bool = true
             }
             return bool
+        }
+        const handleNoNumber = (v: any) => {
+            props.formMapRef.current[0]?.current?.setFieldsValue({
+                documentManagerNumber: v === 1 ? NO_NUMBER : "",
+                dateBegin: undefined,
+            })
+        }
+        const handleViceNoNumber = (v: any) => {
+            props.formMapRef.current[0]?.current?.setFieldsValue({
+                documentViceManagerNumber: v === 1 ? NO_NUMBER : "",
+                dateBeginDover: undefined,
+            })
         }
         const handlePriorityChange = (e: any, index: number) => {
             // получаем текущее значение формы
@@ -688,6 +777,10 @@ export const FormSupplierComponent: React.FC<FromSupplierComponentProps> = memo(
                             optionsDisabledAlco={optionsDisabledAlco}
                             setIsAlco={setIsAlco}
                             isAlco={isAlco}
+                            // setIsDocViceManagerNoNumber={setIsDocViceManagerNoNumber}
+                            // docViceManagerNoNumber={docViceManagerNoNumber}
+                            handleViceNoNumberChange={handleViceNoNumber}
+                            handleNoNumberChange={handleNoNumber}
                             handleBikDataFetch={handleBikDataFetch}
                             loadingInfoBankData={loadingInfoBankData}
                             handleAdditionalBikDataFetch={

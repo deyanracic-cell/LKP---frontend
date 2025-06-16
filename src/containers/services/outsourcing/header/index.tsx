@@ -1,24 +1,23 @@
-/* eslint-disable */
-
-import {
-    IPageHeaderOutsourcingContainerProps,
-    UploadCustomRequestType,
-} from "types"
+import { FC, useCallback } from "react"
 import { useSelector } from "react-redux"
 import { IRootState } from "redux/reducers/state"
 import { useAppDispatch } from "redux/store"
+import type { UploadRequestOption } from "rc-upload/lib/interface"
 import { PageHeaderOutsourcingForm } from "components/services/outsourcing/header"
 import { outsourcingActions } from "redux/actions"
 import { openNotification } from "modules/common"
 import { outsourcingApi } from "api/outsourcing/api"
 import { fileToBase64 } from "containers/main/excel"
-import { useCallback } from "react"
-import { SERVER } from "modules/api"
 
-export const PageHeaderOutsourcingContainer: React.FC<
+interface IPageHeaderOutsourcingContainerProps {
+    activeTab: string
+    setActiveTab: (activeTab: string) => void
+    setParametersVisible: (visible: boolean) => void
+}
+
+export const PageHeaderOutsourcingContainer: FC<
     IPageHeaderOutsourcingContainerProps
-> = (props) => {
-    const employeesTemplateLink = `${SERVER}/docs/Сотрудники.xlsx` //немного треша)
+> = ({ activeTab, setActiveTab, setParametersVisible }) => {
     const dispatch = useAppDispatch()
     const instruction = useSelector(
         (state: IRootState) => state.common.instruction.outsourcing
@@ -27,28 +26,24 @@ export const PageHeaderOutsourcingContainer: React.FC<
         (state: IRootState) => state.user.currentSupplier
     )
     const stateCommon = useSelector((state: IRootState) => state.common)
-    function handleClickAddEmployee() {
+
+    const handleClickAddEmployee = () => {
         dispatch(outsourcingActions.setViewAddEmployee(true))
     }
-    function handleClickAddPretension() {
+
+    const handleClickAddPretension = () => {
         dispatch(outsourcingActions.setViewAddPretension(true))
     }
 
     const [postFileEmployeesPerformFetch] =
         outsourcingApi.endpoints.postFileEmployees.useMutation()
 
-    const [downloadTemplateEmployeesFetch] =
-        outsourcingApi.endpoints.downloadTemplateEmployees.useMutation()
-
-    const downloadFileEmployees = async () => {
-        try {
-            await downloadTemplateEmployeesFetch({}).unwrap()
-        } finally {
-        }
+    const refreshTables = () => {
+        dispatch(outsourcingActions.setReloadAllTables(true))
     }
 
     const uploadFileEmployees = useCallback(
-        async (options: UploadCustomRequestType) => {
+        async (options: UploadRequestOption<object>) => {
             const { file } = options
             await fileToBase64(file)
                 .then(async (fileBase64: string | unknown) => {
@@ -78,7 +73,7 @@ export const PageHeaderOutsourcingContainer: React.FC<
                         dispatch(outsourcingActions.loading(false))
                     }
                 })
-                .catch((e) => {
+                .catch(() => {
                     dispatch(outsourcingActions.loading(false))
                 })
         },
@@ -93,17 +88,14 @@ export const PageHeaderOutsourcingContainer: React.FC<
 
     return (
         <PageHeaderOutsourcingForm
-            setParametersVisible={props.setParametersVisible}
-            refreshTbls={props.refreshTbls}
-            stateCommon={stateCommon}
-            activeTab={props.activeTab}
-            setActiveTab={props.setActiveTab}
+            setParametersVisible={setParametersVisible}
+            refreshTables={refreshTables}
+            activeTab={activeTab}
+            setActiveTab={setActiveTab}
             instruction={instruction}
             handleClickAddEmployee={handleClickAddEmployee}
-            downloadFileEmployees={downloadFileEmployees}
             uploadFileEmployees={uploadFileEmployees}
             handleClickAddPretension={handleClickAddPretension}
-            employeesTemplateLink={employeesTemplateLink}
         />
     )
 }

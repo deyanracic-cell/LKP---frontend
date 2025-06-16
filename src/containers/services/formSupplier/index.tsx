@@ -32,6 +32,8 @@ import { authActions } from "redux/actions"
 import { registrationApi } from "api/registrartion/api"
 import { validationStepMessage } from "utils/validationRules"
 import { computeFileHash } from "utils/computeFileHash"
+import { sizeExceedLimit } from "utils/sizeExceedLimit"
+import { NO_NUMBER } from "const/constants"
 
 export const FormSupplierContainer: React.FC = () => {
     const dispatch = useDispatch()
@@ -57,9 +59,7 @@ export const FormSupplierContainer: React.FC = () => {
     const { data: waresGroupsResponse } =
         registrationApi.endpoints.getWaresGroups.useQuery()
 
-    const formMapRef = useRef<
-        React.MutableRefObject<ProFormInstance<any> | undefined>[]
-    >([])
+    const formMapRef = useRef<React.MutableRefObject<ProFormInstance>[]>([])
 
     const [filePostPerformFetch] =
         formSupplierApi.endpoints.postFile.useMutation()
@@ -95,6 +95,9 @@ export const FormSupplierContainer: React.FC = () => {
                           firstStepValues.companyCreatedDate,
                           DateFormat.toStringDDDot
                       )
+                    : undefined,
+                dateBegin: firstStepValues.dateBegin
+                    ? dayjs(firstStepValues.dateBegin, DateFormat.toStringDDDot)
                     : undefined,
                 dateBeginDover: firstStepValues.dateBeginDover
                     ? dayjs(
@@ -157,6 +160,14 @@ export const FormSupplierContainer: React.FC = () => {
                 edi: formData.firstStep.edi ? 1 : 0,
                 edo: formData.firstStep.edo ? 1 : 0,
                 alcoIs: formData.firstStep.alcoIs ? 1 : 0,
+                documentManagerNoNumber:
+                    formData.firstStep.documentManagerNumber === NO_NUMBER
+                        ? 1
+                        : 0,
+                documentViceManagerNoNumber:
+                    formData.firstStep.documentViceManagerNumber === NO_NUMBER
+                        ? 1
+                        : 0,
                 barcodePossibility: formData.firstStep.barcodePossibility
                     ? 1
                     : 0,
@@ -167,6 +178,11 @@ export const FormSupplierContainer: React.FC = () => {
                     ?.boxId
                     ? formData.firstStep.diadocCounteragents?.boxId
                     : null,
+                documentViceManagerNumber:
+                    formData.firstStep.documentViceManagerNumber,
+                documentManagerNumber: formData.firstStep.documentManagerNumber,
+                dateBeginDover: formData.firstStep.dateBeginDover,
+                dateBegin: formData.firstStep.dateBegin,
             }
         }
 
@@ -314,6 +330,16 @@ export const FormSupplierContainer: React.FC = () => {
         const { file, onSuccess, onError } = options
         const fileHash = await computeFileHash(file)
 
+        if (sizeExceedLimit(file, 10)) {
+            openNotification(
+                "error",
+                "Ошибка",
+                `Размер файла не должен превышать 10MB`
+            )
+            onError()
+            return
+        }
+
         const duplicateFile = fileUploadList.find((f) => {
             return f.hash === fileHash
         })
@@ -326,7 +352,7 @@ export const FormSupplierContainer: React.FC = () => {
             onError()
             return
         }
-        var formData = new FormData()
+        const formData = new FormData()
         formData.append("file", file)
         formData.append("codeFile", codeFile)
         formData.append("formId", formId)

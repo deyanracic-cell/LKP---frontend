@@ -8,7 +8,6 @@ import {
     ICommercialRulesResponse,
     IContactsResponse,
     IDiadocCounteragent,
-    IFilePostData,
     IFilesSystemsResponse,
     IFreeDeliveryResponse,
     IOrganizationTypesResponse,
@@ -27,29 +26,6 @@ import { IValueResponse } from "api/types"
 import { IWaresGroupsComm } from "api/common/types"
 import { IValueLabel } from "./common"
 
-export interface FromSupplierComponentProps {
-    submitStepRegistration(
-        steps: number,
-        needSuccessMess: boolean
-    ): Promise<boolean | void>
-    formId: string
-    formMapRef: React.MutableRefObject<React.MutableRefObject<any>[]>
-    loading: boolean
-    setLoading(loading: boolean): any
-    uploadFile(options: UploadRequestOption<any>, codeFile: string): void
-    deleteFile(file: UploadFile<File>): Promise<boolean | void>
-    fileUploadList: IFilePostData[]
-    returnFileList(codeFile: string): UploadFile<any>[]
-    validateAndsubmitFirstStepRegistration(step: number): void
-    submitForm(values: any): Promise<boolean | void>
-    disabledForm: boolean
-    statusName: string
-    diadocCounteragentsResponse: IDiadocCounteragent[]
-    diadocCounteragentsFetch: (inn: string) => void
-    isLoadingDiadocCounteragents: boolean
-    requiredPriority: boolean
-    handlePriorityChangeRequired: (waresGroups: ISupplierWaresGroup[]) => void
-}
 export interface IFormSupplierStepOneProps {
     disabledForm: boolean
     blockingFiled: boolean | undefined
@@ -65,6 +41,8 @@ export interface IFormSupplierStepOneProps {
     handleWaresFoodChange: (index: number) => void
     handleSegmentsChange: (index: number) => void
     handlePriorityChange: (e: any, index: number) => void
+    handleViceNoNumberChange: (v: any) => void
+    handleNoNumberChange: (v: any) => void
     diadocCounteragentsResponse: IDiadocCounteragent[]
     contactListResponse: IContactsResponse | undefined
     infoByName: ISupplierDataByNameResponse | undefined

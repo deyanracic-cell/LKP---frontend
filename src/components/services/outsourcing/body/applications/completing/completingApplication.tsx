@@ -1,31 +1,34 @@
-/* eslint-disable */
-
-import { Button, DatePicker, Flex, Form, Row, Select, Space } from "antd"
+import { Dispatch, FC, SetStateAction } from "react"
+import { Button, DatePicker, Flex, Form, Select, Space } from "antd"
 import locale from "antd/es/date-picker/locale/ru_RU"
 import { FormInstance } from "antd/lib"
 import { ReactComponent as ButtonOkWhiteIcon } from "icons/button-ok-white.svg"
 import { ICommon } from "types"
 import "./styles.css"
+
 interface ICompletingApplicationComponentProps {
     stateCommon: ICommon
-    form: FormInstance<any>
-    setCheckStoresValue: (value: any) => void
-    datePickerOnChangeHandler: (date: any, dateString: string[]) => void
+    form: FormInstance
+    setCheckStoresValue: Dispatch<SetStateAction<string[]>>
+    datePickerOnChangeHandler: (
+        date: object | null,
+        dateString: string[]
+    ) => void
     applyParameters: () => void
     sendCompletedWorkLoading: boolean
+    updateApplicationTable: () => void
 }
+
 const { Option } = Select
 
-export const CompletingApplicationComponent: React.FC<
+export const CompletingApplicationComponent: FC<
     ICompletingApplicationComponentProps
 > = (props) => {
     return (
         <Form
             form={props.form}
             className="completingApplication"
-            onFinish={() => {
-                return props.applyParameters()
-            }}
+            onFinish={props.applyParameters}
             labelCol={{ span: 6 }}
             layout="horizontal"
             size="small"
@@ -64,16 +67,14 @@ export const CompletingApplicationComponent: React.FC<
                         maxTagCount="responsive"
                         placeholder="Укажите магазины"
                         optionFilterProp="children"
-                        allowClear={true}
-                        onChange={(value: string | string[]) => {
+                        allowClear
+                        onChange={(value: string[]) => {
                             if (value.includes("all")) {
-                                let fr = props.stateCommon.filterStores.map(
+                                const fr = props.stateCommon.filterStores.map(
                                     (param) => param.id
                                 )
                                 props.setCheckStoresValue(fr)
-                                props.form.setFieldsValue({
-                                    stores: fr,
-                                })
+                                props.form.setFieldsValue({ stores: fr })
                             } else {
                                 props.setCheckStoresValue(value)
                             }
@@ -90,10 +91,17 @@ export const CompletingApplicationComponent: React.FC<
                     </Select>
                 </Form.Item>
                 <Button
+                    className="green completingApplication__update"
+                    size="middle"
+                    htmlType="button"
+                    onClick={props.updateApplicationTable}
+                >
+                    Обновить заявки
+                </Button>
+                <Button
                     className="red completingApplication__btnFinish"
                     size="middle"
                     htmlType="submit"
-                    style={{ marginLeft: "3px" }}
                     loading={props.sendCompletedWorkLoading}
                 >
                     <Space>

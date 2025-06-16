@@ -25,8 +25,8 @@ export const ScheduleDeliveryContainer: React.FC = () => {
         (state: IRootState) => state.schedule.period
     )
 
-    const [formatsParamsValue, setFormatsParamsValue] = useState(false)
-    const [citiesParamsValue, setCitiesParamsValue] = useState(false)
+    const [formatsParamsValue, setFormatsParamsValue] = useState<string[]>([])
+    const [citiesParamsValue, setCitiesParamsValue] = useState<string[]>([])
     const [activeTab, setActiveTab] = useState(TAB_KEYS.SCHEDULE)
     const [visibleModalCancel, setVisibleModalCancel] = useState(false)
 

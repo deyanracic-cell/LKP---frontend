@@ -52,7 +52,6 @@ export const Banner: React.FC<IBannerProps> = (props) => {
                                 Спасибо за вашу поддержку и оставайтесь с нами.
                             </p> */}
                             <div className="banner-new__footer">
-                                <p className="banner-new__date">10.05.2024</p>
                                 <button
                                     className="banner-new__btn"
                                     onClick={() => showModal(title, innerHTML)}

@@ -1,39 +1,45 @@
 /* eslint-disable */
-
+import { Dispatch, FC, SetStateAction } from "react"
 import { Modal, Tooltip, Select, Form, FormInstance, DatePicker } from "antd"
-import { ICommon, IPeriodString } from "types"
-import { inputContainOption } from "modules/antd/utils"
-import locale from "antd/es/date-picker/locale/ru_RU"
 import { Spin } from "antd/lib"
-import "./style.css"
-import { IOutsourcingEmployeesTableRow } from "api/outsourcing/types"
+import locale from "antd/es/date-picker/locale/ru_RU"
+import { DefaultOptionType } from "antd/lib/select"
 import { BaseButton } from "components/ui/BaseButton/BaseButton"
 import { TitleModal } from "components/ui/titleModal/titleModal"
+import { IOutsourcingEmployeesTableRow } from "api/outsourcing/types"
+import { inputContainOption } from "modules/antd/utils"
 import { ReactComponent as ModalCloseIcon } from "icons/cancel.svg"
+import { ICommon, IPeriodString } from "types"
+import "./style.css"
 
 const { Option } = Select
 
-interface Props {
-    form: FormInstance<any>
+interface IModalParamsShopsComponentProps {
+    form: FormInstance
     parametersVisible: boolean
     isLoadingEmployees: boolean
     listEmployees: IOutsourcingEmployeesTableRow[]
-    setEmployeesValues: React.Dispatch<React.SetStateAction<string[]>>
+    setEmployeesValues: Dispatch<SetStateAction<string[]>>
     periodVisible: boolean
-    setParametersVisible: (visible: boolean) => void
+    setParametersVisible: Dispatch<SetStateAction<boolean>>
     applyParameters: () => void
     setDefaultParameters: () => void
     period: IPeriodString
-    datePickerOnChangeHandler: (date: any, dateString: string[]) => void
+    datePickerOnChangeHandler: (
+        date: object | null,
+        dateString: string[]
+    ) => void
     stateCommon: ICommon
-    formatsParamsValue: any
-    setFormatsParamsValue: (value: any) => void
-    citiesParamsValue: any
-    setCitiesParamsValue: (value: any) => void
-    setCheckStoresValue: (value: any) => void
+    formatsParamsValue: string[]
+    setFormatsParamsValue: Dispatch<SetStateAction<string[]>>
+    citiesParamsValue: string[]
+    setCitiesParamsValue: Dispatch<SetStateAction<string[]>>
+    setCheckStoresValue: Dispatch<SetStateAction<string[]>>
 }
 
-export const ModalParamsShopsComponent: React.FC<Props> = (props) => {
+export const ModalParamsShopsComponent: FC<IModalParamsShopsComponentProps> = (
+    props
+) => {
     return (
         <Modal
             forceRender
@@ -81,7 +87,7 @@ export const ModalParamsShopsComponent: React.FC<Props> = (props) => {
                         props.isLoadingEmployees
                     }
                 >
-                    {props.periodVisible ? (
+                    {props.periodVisible && (
                         <Form.Item
                             name="period"
                             label={
@@ -101,8 +107,6 @@ export const ModalParamsShopsComponent: React.FC<Props> = (props) => {
                                 onChange={props.datePickerOnChangeHandler}
                             />
                         </Form.Item>
-                    ) : (
-                        ""
                     )}
                     <Form.Item
                         className="ModalParamsShopsComponent__item"
@@ -119,13 +123,14 @@ export const ModalParamsShopsComponent: React.FC<Props> = (props) => {
                             maxTagCount="responsive"
                             placeholder="Укажите форматы"
                             optionFilterProp="children"
-                            filterOption={(input: string, option: any) =>
-                                inputContainOption(input, option)
-                            }
-                            onChange={(value: any) => {
+                            filterOption={(
+                                input: string,
+                                option: DefaultOptionType | undefined
+                            ) => inputContainOption(input, option)}
+                            onChange={(value: string[]) => {
                                 props.setFormatsParamsValue(value)
                             }}
-                            allowClear={true}
+                            allowClear
                         >
                             {props.stateCommon.availableFormats.map((param) => (
                                 <Option key={param.id} value={param.id}>
@@ -151,13 +156,14 @@ export const ModalParamsShopsComponent: React.FC<Props> = (props) => {
                             maxTagCount="responsive"
                             placeholder="Укажите города"
                             optionFilterProp="children"
-                            filterOption={(input: string, option: any) =>
-                                inputContainOption(input, option)
-                            }
-                            onChange={(value: any) => {
+                            filterOption={(
+                                input: string,
+                                option: DefaultOptionType | undefined
+                            ) => inputContainOption(input, option)}
+                            onChange={(value: string[]) => {
                                 props.setCitiesParamsValue(value)
                             }}
-                            allowClear={true}
+                            allowClear
                         >
                             {props.stateCommon.availableCities.map((param) => (
                                 <Option key={param.id} value={param.id}>
@@ -183,15 +189,17 @@ export const ModalParamsShopsComponent: React.FC<Props> = (props) => {
                             maxTagCount="responsive"
                             placeholder="Укажите магазины"
                             optionFilterProp="children"
-                            allowClear={true}
-                            filterOption={(input: string, option: any) =>
-                                inputContainOption(input, option)
-                            }
-                            onChange={(value: string | string[]) => {
+                            allowClear
+                            filterOption={(
+                                input: string,
+                                option: DefaultOptionType | undefined
+                            ) => inputContainOption(input, option)}
+                            onChange={(value: string[]) => {
                                 if (value.includes("all")) {
-                                    let fr = props.stateCommon.filterStores.map(
-                                        (param) => param.id
-                                    )
+                                    const fr =
+                                        props.stateCommon.filterStores.map(
+                                            (param) => param.id
+                                        )
                                     props.setCheckStoresValue(fr)
                                     props.form.setFieldsValue({
                                         stores: fr,
@@ -219,23 +227,20 @@ export const ModalParamsShopsComponent: React.FC<Props> = (props) => {
                                 Сотрудники
                             </p>
                         }
-                        // rules={[{ required: true, message: '' }]}
                     >
                         <Select
                             mode="multiple"
                             maxTagCount={0}
                             placeholder="Укажите сотрудников"
                             optionFilterProp="children"
-                            allowClear={true}
-                            //   value={props.listEmployees.map(
-                            //       (employee) => employee.employeeGuid
-                            //   )}
-                            filterOption={(input: string, option: any) =>
-                                inputContainOption(input, option)
-                            }
+                            allowClear
+                            filterOption={(
+                                input: string,
+                                option: DefaultOptionType | undefined
+                            ) => inputContainOption(input, option)}
                             onChange={(value: string[]) => {
                                 if (value.includes("all")) {
-                                    let fr = props.listEmployees.map(
+                                    const fr = props.listEmployees.map(
                                         (employee) => employee.employeeGuid
                                     )
                                     props.setEmployeesValues(fr)
