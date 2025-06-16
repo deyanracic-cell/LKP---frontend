@@ -3,8 +3,8 @@
   hosts: prod
   gather_facts: no
   become: yes
-  become_user: dev
-  become_method: sudo
+#  become_user: dev
+#  become_method: sudo
   tasks:
     - name: Synchronization using rsync protocol (pull)
       synchronize:
