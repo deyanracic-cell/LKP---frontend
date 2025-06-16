@@ -55,7 +55,6 @@ export const registrationApi = apiSlice.injectEndpoints({
             query: (inn) => `/registration/info/inn/${inn}`,
         }),
         registerPartner: builder.mutation<
-            // ICommonResponse,
             IRegisterPartnerResponse,
             IRegisterPartnerRequest
         >({

@@ -54,14 +54,6 @@ export interface IOutsourcingApplicationsComponentProps {
     getAddressShop: (shop: string) => string
 }
 
-export interface IOutsourcingEmployeesComponentProps {
-    tableContent: IOutsourcingEmployeesTableRow[]
-    loading: boolean
-    filterListCity: string[]
-    deleteEmployee: (record: IOutsourcingEmployeesTableRow) => void
-    editEmployee: (employeeGuid: string) => void
-}
-
 export interface IFormItemRevision {
     fileData: boolean
     surname: boolean
@@ -77,19 +69,6 @@ export interface IFormItemRevision {
     address: boolean
     city: boolean
     date: boolean
-}
-
-export interface IOutsourcingEmployeeAddComponentProps {
-    visible: boolean
-    loading: boolean
-    close: () => void
-    applyParameters: () => void
-    form: FormInstance<any>
-    listCities: IValue[]
-    title: string
-    formItemRevision?: IFormItemRevision
-    setEmployeePhoto: React.Dispatch<React.SetStateAction<string | null>>
-    employeePhoto: string | null
 }
 
 export interface IOutsourcingEmployeeAddOtherItemsProps {

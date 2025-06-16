@@ -9,7 +9,7 @@ import { outsourcingActions } from "redux/actions"
 import { OutsourcingEmployeeAddComponent } from "components/services/outsourcing/body/employees/add"
 import { openNotification } from "modules/common"
 
-export const OutsourcingEmployeeAddContainer: React.FC = () => {
+export const OutsourcingEmployeeAddContainer = () => {
     const [form] = Form.useForm()
     const dispatch = useAppDispatch()
     const { viewAddEmployee } = useSelector((state: IRootState) => {
@@ -70,7 +70,6 @@ export const OutsourcingEmployeeAddContainer: React.FC = () => {
                 birthdate: formValues.birthdate,
                 cityGuid: formValues.city,
                 date: formValues.date?.format(),
-                // guidUnreliable: uuidv4(),
                 guidUnreliable: "",
                 oldSurname: formValues.oldSurname,
                 passportIssueDate: formValues.passportIssueDate,
