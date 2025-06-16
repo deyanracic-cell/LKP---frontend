@@ -11,8 +11,19 @@ export const SheetCompletedTemplate: React.FC<
     const columns = useMemo(() => {
         const columns = []
 
-        let day1 = new Date(props.dateFrom).getDate()
-        const day2 = new Date(props.dateTo).getDate()
+        const dateFrom = new Date(props.dateFrom)
+        const localDay1 = new Intl.DateTimeFormat("ru-RU", {
+            day: "numeric",
+            timeZone: "Australia/Sydney",
+        }).format(dateFrom)
+        let day1 = Number(localDay1)
+
+        const dateTo = new Date(props.dateTo)
+        const localDay2 = new Intl.DateTimeFormat("ru-RU", {
+            day: "numeric",
+            timeZone: "Australia/Sydney",
+        }).format(dateTo)
+        const day2 = Number(localDay2)
 
         while (day1 <= day2) {
             columns.push(<th style={{ width: "30px" }}>{day1.toString()}</th>)
