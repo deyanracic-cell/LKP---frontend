@@ -1,5 +1,5 @@
 import { useDispatch } from "react-redux"
-import { useCallback, useRef, useState } from "react"
+import { MutableRefObject, useCallback, useRef, useState } from "react"
 import { SignUpForm } from "components/auth/signUp"
 import { ProFormInstance } from "@ant-design/pro-components"
 import { registrationApi } from "api/registrartion/api"
@@ -28,12 +28,9 @@ export const SignUpContainer = () => {
     const [registerPartnerFetch] =
         registrationApi.endpoints.registerPartner.useMutation()
     const [loading, setLoading] = useState(false)
-    const [reCapthca, setReCapthca] = useState(false)
+    const [reCaptcha, setReCaptcha] = useState(false)
     const captchaRef = useRef<Reaptcha>(null)
-    const formMapRef = useRef<
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        React.MutableRefObject<ProFormInstance<any> | undefined>[]
-    >([])
+    const formMapRef = useRef<MutableRefObject<ProFormInstance>[]>([])
     const { filteredServices, filteredWaresGroups, handleTypeChange } =
         useSignUpFormFilters(services, waresGroup?.data, formMapRef)
 
@@ -49,10 +46,11 @@ export const SignUpContainer = () => {
         updateContractStatusAndError,
         debouncedInnSearch,
     } = useInnFormHandler(formMapRef)
+
     const submitRegistration = useCallback(
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         async (values: any) => {
-            if (!reCapthca) {
+            if (!reCaptcha) {
                 openNotification(
                     "error",
                     "Ошибка",
@@ -71,7 +69,6 @@ export const SignUpContainer = () => {
                 lastname: values.lastname,
                 firstname: values.firstname,
                 surname: values.surname,
-                // phone: values.phone,
                 phone: values.phone.replace(/\s/g, ""),
                 email: values.email,
                 password: values.password,
@@ -107,7 +104,7 @@ export const SignUpContainer = () => {
                 setLoading(false)
             }
         },
-        [navigate, reCapthca, registerPartnerFetch, dispatch]
+        [navigate, reCaptcha, registerPartnerFetch, dispatch]
     )
 
     return (
@@ -128,7 +125,7 @@ export const SignUpContainer = () => {
                     debouncedInnSearch={debouncedInnSearch}
                     setLoading={setLoading}
                     submitRegistration={submitRegistration}
-                    setReCapthca={setReCapthca}
+                    setReCaptcha={setReCaptcha}
                     captchaRef={captchaRef}
                     filteredServices={filteredServices}
                     filteredWaresGroups={filteredWaresGroups}
