@@ -2,7 +2,7 @@
 
 import { IOutsourcingApplicationsByDate } from "api/outsourcing/types"
 import { InferActionsTypes } from "redux/store"
-import { applicationEmpoyeeInfo, IPeriodString } from "types"
+import { IApplicationEmployeeInfo, IPeriodString } from "types"
 
 export enum OUTSOURCING_ACTIONS {
     SET_PERIOD = "LKP/SCHEDULE_DELIVERY/SET_PERIOD",
@@ -79,7 +79,7 @@ export const outsourcingActions = {
             type: OUTSOURCING_ACTIONS.SET_LOADING_PRETENSION,
             payload,
         }) as const,
-    setApplicationEmployees: (payload: applicationEmpoyeeInfo[]) =>
+    setApplicationEmployees: (payload: IApplicationEmployeeInfo[]) =>
         ({
             type: OUTSOURCING_ACTIONS.SET_APPLICATION_EMPLOYEE,
             payload,

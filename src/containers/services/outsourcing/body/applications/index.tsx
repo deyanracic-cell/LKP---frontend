@@ -10,15 +10,18 @@ import { getWeekDay } from "modules/weeksday"
 import {
     IOutsourcingAddDayInfo,
     IOutsourcingApplications,
-    IOutsourcingApplicationsByDate,
     IOutsourcingApplicationsTableRow,
 } from "api/outsourcing/types"
 import { OutsourcingApplicationsComponent } from "components/services/outsourcing/body/applications"
 import { outsourcingActions } from "redux/actions"
-import { applicationEmpoyeeInfo, DateFormat } from "types"
+import { DateFormat } from "types"
 import { OutsourcingApplicationRowAddContainer } from "./add/row/row"
 import { OutsourcingApplicationDayAddContainer } from "./add/day"
 import { EmployeeEmploymentCell } from "./cell/employeeCount"
+import {
+    getApplicationEmployees,
+    getGroupEmployeesByDateAndTask,
+} from "components/services/outsourcing/utils"
 import "./styles.css"
 
 export const OutsourcingApplicationsContainer = () => {
@@ -64,26 +67,6 @@ export const OutsourcingApplicationsContainer = () => {
                 ? stateCommon.checkStores.map((param) => param.id).join(",")
                 : "None",
     })
-
-    const getApplicationEmployees = (
-        data?: IOutsourcingApplicationsTableRow[]
-    ) => {
-        const res: applicationEmpoyeeInfo[] = []
-        if (!data) {
-            return res
-        }
-        data.forEach((row) => {
-            row.outsourcingApplication.forEach((appRow) => {
-                res.push({
-                    employee: appRow.employee,
-                    guidEmployee: appRow.guidEmployee,
-                    guidStringTask: appRow.guidStringTask,
-                    date: appRow.date,
-                })
-            })
-        })
-        return res
-    }
 
     const getTableContentFiltered = (
         tableContent: IOutsourcingApplicationsTableRow[]
@@ -157,41 +140,6 @@ export const OutsourcingApplicationsContainer = () => {
         }
     }, [dataApi, dispatch, stateOutsourcing.checkFilterApplicationEmployees])
 
-    const getGroupEmployeesByDateAndTask = (
-        dataApplicationFiltered: IOutsourcingApplicationsTableRow[]
-    ) => {
-        const employeesWithTaskInfo: IOutsourcingApplicationsByDate[] = []
-        dataApplicationFiltered.forEach((row) => {
-            const taskInfo = {
-                directionId: row.directionId,
-                typeWorkId: row.typeWorkId,
-                shop: row.shop,
-                shopId: row.shopId,
-                key: row.key,
-                direction: row.direction,
-                typeWork: row.typeWork,
-            }
-            row.outsourcingApplication.forEach((e) => {
-                employeesWithTaskInfo.push({ ...e, ...taskInfo })
-            })
-        })
-
-        const employeesGroupedByDate: {
-            [key: string]: IOutsourcingApplicationsByDate[]
-        } = {}
-        employeesWithTaskInfo.forEach((row) => {
-            if (!employeesGroupedByDate[row.date]) {
-                employeesGroupedByDate[row.date] = [{ ...row }]
-            } else {
-                employeesGroupedByDate[row.date] = [
-                    ...employeesGroupedByDate[row.date],
-                    { ...row },
-                ]
-            }
-        })
-        return employeesGroupedByDate
-    }
-
     useEffect(() => {
         getColumnsAdd()
     }, [stateOutsourcing.applicationEmpoyees, dataApi])
@@ -247,7 +195,7 @@ export const OutsourcingApplicationsContainer = () => {
                 title: startDate.format("DD.MM"),
                 className: "head-dt OutsourcingApplicationsContainer__cell",
                 align: "center",
-                width: 50,
+                width: 45,
                 children: [
                     {
                         title: getWeekDay(

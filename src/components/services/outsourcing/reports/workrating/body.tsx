@@ -1,13 +1,13 @@
+import { FC } from "react"
+import { Flex } from "antd/lib"
 import { IOutsourcingWorkRatingCompletedReportProps } from "types"
 import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
-import { Flex } from "antd/lib"
 import { WorkRatingCompletedTemplateAntd } from "./temlateAnd"
 
-export const OutsourcingWorkRatingReportBody: React.FC<
+export const OutsourcingWorkRatingReportBody: FC<
     IOutsourcingWorkRatingCompletedReportProps
-> = (props: IOutsourcingWorkRatingCompletedReportProps) => {
+> = (props) => {
     return (
-        // eslint-disable-next-line react/jsx-no-useless-fragment
         <>
             {props.reportResult && props.reportResult.rows.length !== 0 ? (
                 <>

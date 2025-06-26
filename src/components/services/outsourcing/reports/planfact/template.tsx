@@ -33,7 +33,7 @@ export const PlanFactTemplate: React.FC<IOutsourcingPlanFactTemplProps> = (
     }, [props.dateFrom, props.dateTo])
 
     return (
-        <div className="print-tamplate ">
+        <div className="print-tamplate">
             <h2>Расхождение план-факт</h2>
             <div>
                 <span>
