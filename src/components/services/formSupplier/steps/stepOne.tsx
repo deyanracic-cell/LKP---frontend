@@ -2042,36 +2042,38 @@ export const FormSupplierStepOne: FC<IFormSupplierStepOneProps> = memo(
                     options={YES_NO_VALUES}
                 />
 
-                <ProFormSelect
-                    disabled={props.blockingFiled}
-                    label={
-                        <p className="FormSupplierComponent__subtitle">
-                            Подтверждаю возможность работы с юридически
-                            значимыми документами по ЭДО
-                        </p>
-                    }
-                    name="edo"
-                    rules={[
-                        validationRules.required,
-                        {
-                            validator: (_, value) => {
-                                const isListEmpty =
-                                    props.diadocCounteragentsResponse
-                                        ?.length === 0
-                                // если спиок ЭДО пуст и выбран, что есть ЭДО
-                                if (isListEmpty && value === 1) {
-                                    return Promise.reject(
-                                        new Error(
-                                            "Отсуствует возможность электронного документооборота. Снимите галочку, для заполнения анкеты"
+                <div className="FormSupplierComponent__notification">
+                    <ProFormSelect
+                        disabled={props.blockingFiled}
+                        label={
+                            <p className="FormSupplierComponent__subtitle">
+                                Подтверждаю возможность работы с юридически
+                                значимыми документами по ЭДО
+                            </p>
+                        }
+                        name="edo"
+                        rules={[
+                            validationRules.required,
+                            {
+                                validator: (_, value) => {
+                                    const isListEmpty =
+                                        props.diadocCounteragentsResponse
+                                            ?.length === 0
+                                    // если спиок ЭДО пуст и выбран, что есть ЭДО
+                                    if (isListEmpty && value === 1) {
+                                        return Promise.reject(
+                                            new Error(
+                                                'Для работы по ЭДО вам нужно зарегистрироваться в ЛК провайдера ЭДО и сделать запрос на дружбу с ДВ НЕВАДА ООО ИНН/КПП 2723205733/272301001 (BoxID ООО ДВ НЕВАДА = a007f8da-6c15-4b8f-a634-e273e8befdac).\nЕсли не работаете по ЭДО, то выберите "Нет"'
+                                            )
                                         )
-                                    )
-                                }
-                                return Promise.resolve()
+                                    }
+                                    return Promise.resolve()
+                                },
                             },
-                        },
-                    ]}
-                    options={YES_NO_VALUES}
-                />
+                        ]}
+                        options={YES_NO_VALUES}
+                    />
+                </div>
 
                 <ProFormDependency name={["edo", "inn"]}>
                     {({ edo, inn }) => {

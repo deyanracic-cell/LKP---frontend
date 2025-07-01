@@ -29,11 +29,7 @@ const formItemRevisionInitValue: IFormItemRevision = {
 }
 
 const changeFormItemRevisionValues = (statusName: string) => {
-    if (
-        statusName === "WAITING_CHECKING" ||
-        statusName === "UNKNOWN" ||
-        statusName === "VERIFICATION_PASSED"
-    ) {
+    if (statusName === "WAITING_CHECKING" || statusName === "UNKNOWN") {
         return {
             ...formItemRevisionInitValue,
             surname: true,
@@ -46,6 +42,13 @@ const changeFormItemRevisionValues = (statusName: string) => {
             passportIssueDate: true,
             inn: true,
             address: true,
+        }
+    }
+
+    if (statusName === "VERIFICATION_PASSED") {
+        return {
+            ...formItemRevisionInitValue,
+            inn: true,
         }
     }
 
@@ -62,7 +65,7 @@ const changeFormItemRevisionValues = (statusName: string) => {
 }
 
 const changeEditMoreColumns = (statusName: string): boolean => {
-    return statusName === "REVISION"
+    return statusName === "VERIFICATION_PASSED" || statusName === "REVISION"
 }
 
 export const OutsourcingEmployeeEditContainer = () => {
