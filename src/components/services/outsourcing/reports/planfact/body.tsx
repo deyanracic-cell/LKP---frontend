@@ -4,7 +4,7 @@ import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
 import { IOutsourcingPlanFactReportProps } from "types"
 import { IOutsourcingPlanFactData } from "api/outsourcing/types"
 import { PlanFactTemplate } from "./template"
-import { downloadExcel } from "./exportToExcel"
+// import { downloadExcel } from "./exportToExcel"
 
 export const OutsourcingPlanFactReportBody: FC<
     IOutsourcingPlanFactReportProps
@@ -24,9 +24,9 @@ export const OutsourcingPlanFactReportBody: FC<
         data: props.reportResult as IOutsourcingPlanFactData,
     }
 
-    const handleDownload = () => {
-        downloadExcel(templateProps)
-    }
+    // const handleDownload = () => {
+    //     downloadExcel(templateProps)
+    // }
 
     return (
         <>
@@ -37,11 +37,11 @@ export const OutsourcingPlanFactReportBody: FC<
                         justify="center"
                         gap={8}
                     >
-                        <ButtonDashed
-                            onClick={handleDownload}
-                            width={200}
-                            text="Скачать отчет"
-                        />
+                        {/* <ButtonDashed */}
+                        {/*    onClick={handleDownload} */}
+                        {/*    width={200} */}
+                        {/*    text="Скачать отчет" */}
+                        {/* /> */}
                         <ButtonDashed
                             onClick={() => {
                                 props.printTemplate(
