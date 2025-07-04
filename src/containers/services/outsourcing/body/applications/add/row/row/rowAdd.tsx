@@ -1,6 +1,10 @@
 /* eslint-disable */
 
-import { DateFormat, OutsourcingApplicationRowAddProps } from "types"
+import {
+    DateFormat,
+    IApplicationEmployeesByDate,
+    OutsourcingApplicationRowAddProps,
+} from "types"
 import dayjs from "dayjs"
 import { useCallback, useEffect, useMemo, useState } from "react"
 import { getWeekDay } from "modules/weeksday"
@@ -23,8 +27,8 @@ export const OutsourcingApplicationRowAdd: React.FC<
     OutsourcingApplicationRowAddProps
 > = (props) => {
     const SUMMARY_ROW_TITLE = "Запрошено/назначено"
-    const applicationEmpoyeesByDate = useSelector(
-        (state: IRootState) => state.outsourcing.applicationEmpoyeesByDate
+    const applicationEmployeesByDate = useSelector(
+        (state: IRootState) => state.outsourcing.applicationEmployeesByDate
     )
     const [startDate, setStartDate] = useState(props.startDate)
     const [endDate, setEndDate] = useState(props.endDate)
@@ -34,20 +38,20 @@ export const OutsourcingApplicationRowAdd: React.FC<
     const [newTableRows, setNewTableRows] = useState<
         IOutsourcingApplicationsTableAddTableRow[]
     >([])
-    const [applicationEmployeesByDate, setApplicationEmployeesByDate] =
-        useState<{
-            [key: string]: IOutsourcingApplicationsByDate[]
-        }>()
+    const [
+        applicationEmployeesByDateLocal,
+        setApplicationEmployeesByDateLocal,
+    ] = useState<IApplicationEmployeesByDate>()
 
     useEffect(() => {
         setStartDate(props.startDate)
         setEndDate(props.endDate)
     }, [props.endDate, props.startDate])
     useEffect(() => {
-        setApplicationEmployeesByDate({
-            ...applicationEmpoyeesByDate,
+        setApplicationEmployeesByDateLocal({
+            ...applicationEmployeesByDate,
         })
-    }, [applicationEmpoyeesByDate])
+    }, [applicationEmployeesByDate])
 
     const selectedDataEmployeesTable = useMemo(() => {
         return selectedEmployees.map((emp) => {
@@ -79,18 +83,18 @@ export const OutsourcingApplicationRowAdd: React.FC<
                 direction: string
             }[]
         } = { isAvailable: false, employee: "", otherTasks: [] }
-        if (!applicationEmployeesByDate) {
+        if (!applicationEmployeesByDateLocal) {
             return result
         }
 
         const dateMatches: IOutsourcingApplicationsByDate[] = []
-        for (let d in applicationEmployeesByDate) {
-            if (applicationEmployeesByDate[d]) {
-                const tempDateMatches = applicationEmployeesByDate[d].filter(
-                    (emp) => {
-                        return emp.date === date
-                    }
-                )
+        for (let d in applicationEmployeesByDateLocal) {
+            if (applicationEmployeesByDateLocal[d]) {
+                const tempDateMatches = applicationEmployeesByDateLocal[
+                    d
+                ].filter((emp) => {
+                    return emp.date === date
+                })
                 dateMatches.push(...tempDateMatches)
             }
         }
@@ -335,10 +339,12 @@ export const OutsourcingApplicationRowAdd: React.FC<
     )
     const updatedAllApplicationEmployeesByDate = useCallback(
         (record: IOutsourcingApplicationsTableAddTableRow, endDate: string) => {
-            if (!applicationEmployeesByDate) return
+            if (!applicationEmployeesByDateLocal) return
 
             // создаем глубокую копию состояния applicationEmployeesByDate
-            const updatedState = structuredClone(applicationEmployeesByDate)
+            const updatedState = structuredClone(
+                applicationEmployeesByDateLocal
+            )
 
             let day1 = dayjs().clone()
             const day2 = dayjs(endDate, DateFormat.toStringDDDot).clone()
@@ -396,10 +402,10 @@ export const OutsourcingApplicationRowAdd: React.FC<
                 day1 = day1.add(1, "day")
             }
 
-            setApplicationEmployeesByDate(updatedState)
+            setApplicationEmployeesByDateLocal(updatedState)
         },
         [
-            applicationEmployeesByDate,
+            applicationEmployeesByDateLocal,
             endDate,
             newTableRows,
             selectedDataEmployeesTable,
@@ -411,10 +417,13 @@ export const OutsourcingApplicationRowAdd: React.FC<
             data: IOutsourcingApplications,
             isAssigned: boolean
         ): void => {
-            if (!applicationEmployeesByDate) return applicationEmployeesByDate
+            if (!applicationEmployeesByDateLocal)
+                return applicationEmployeesByDateLocal
             let isUpdated = false // Флаг, что произошли изменения
 
-            const updatedState = structuredClone(applicationEmployeesByDate)
+            const updatedState = structuredClone(
+                applicationEmployeesByDateLocal
+            )
 
             const currDate = updatedState[data.date]
             if (currDate) {
@@ -451,13 +460,13 @@ export const OutsourcingApplicationRowAdd: React.FC<
                     }
                 }
             }
-            setApplicationEmployeesByDate(updatedState)
+            setApplicationEmployeesByDateLocal(updatedState)
         },
         [
             selectedDataEmployeesTable,
             newTableRows,
-            applicationEmployeesByDate,
-            setApplicationEmployeesByDate,
+            applicationEmployeesByDateLocal,
+            setApplicationEmployeesByDateLocal,
         ]
     )
 
@@ -527,10 +536,10 @@ export const OutsourcingApplicationRowAdd: React.FC<
         ) => {
             let filteredApplications: IOutsourcingApplicationsByDate[] = []
             if (
-                applicationEmployeesByDate &&
-                applicationEmployeesByDate[row.date]
+                applicationEmployeesByDateLocal &&
+                applicationEmployeesByDateLocal[row.date]
             ) {
-                filteredApplications = applicationEmployeesByDate[
+                filteredApplications = applicationEmployeesByDateLocal[
                     row.date
                 ].filter((r) => {
                     if (
@@ -554,7 +563,7 @@ export const OutsourcingApplicationRowAdd: React.FC<
 
             return assignedEmployees
         },
-        [applicationEmployeesByDate]
+        [applicationEmployeesByDateLocal]
     )
 
     const getTotalCountRowInfo = useCallback(
@@ -666,7 +675,7 @@ export const OutsourcingApplicationRowAdd: React.FC<
         endDate,
         newTableRows,
         selectedDataEmployeesTable,
-        applicationEmployeesByDate,
+        applicationEmployeesByDateLocal,
     ])
 
     const columns = useMemo(() => {
@@ -750,8 +759,8 @@ export const OutsourcingApplicationRowAdd: React.FC<
     }
 
     const resetTableData = () => {
-        setApplicationEmployeesByDate({
-            ...applicationEmpoyeesByDate,
+        setApplicationEmployeesByDateLocal({
+            ...applicationEmployeesByDate,
         })
         setNewTableRows([])
         setSelectedEmployees([])
@@ -770,7 +779,7 @@ export const OutsourcingApplicationRowAdd: React.FC<
         endDate,
         newTableRows,
         selectedDataEmployeesTable,
-        applicationEmployeesByDate,
+        applicationEmployeesByDateLocal,
     ])
     return (
         <OutsourcingApplicationRowAddComponent

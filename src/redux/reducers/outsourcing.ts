@@ -21,7 +21,7 @@ const initialState: IOutsourcingState = {
     loadingPretension: false,
     applicationEmpoyees: [],
     checkFilterApplicationEmployees: [],
-    applicationEmpoyeesByDate: {},
+    applicationEmployeesByDate: {},
     currentEmployeeUpdateGuid: "",
 }
 
@@ -97,7 +97,7 @@ export const outsourcingReducer = (
         case OUTSOURCING_ACTIONS.SET_APPLICATION_EMPLOYEE_BY_DATE:
             return {
                 ...state,
-                applicationEmpoyeesByDate: action.payload,
+                applicationEmployeesByDate: action.payload,
             }
         case OUTSOURCING_ACTIONS.SET_CURRENT_EMPLOYEE_GUID_UPDATE:
             return {

@@ -1,11 +1,12 @@
 import { FC, Fragment } from "react"
 import dayjs from "dayjs"
 import { DateFormat, IAvailableStores, IOutsourcingState } from "types"
-import { getWeekDay } from "modules/weeksday"
-import { uuidv4 } from "modules/undersupply"
-import { IOutsourcingApplications } from "api/outsourcing/types"
 import { IApplicationsData } from "./index"
-import { filterApplicationsByDateAndTask } from "../../utils"
+import {
+    getDynamicBodyColumns,
+    getDynamicHeaderColumns,
+    getStoresName,
+} from "./utils"
 import "./styles.css"
 
 interface IApplicationReportTemplateProps {
@@ -13,51 +14,6 @@ interface IApplicationReportTemplateProps {
     data: IApplicationsData
     stateOutsourcing: IOutsourcingState
     stores: IAvailableStores[]
-}
-
-interface IDynamicColumn {
-    date: string
-    weekday: string
-    dayTotals: string
-}
-
-interface IInfoAboutEmployees {
-    id: string
-    employee: string
-    timeStart: string
-    timeEnd: string
-}
-
-interface IBodyRow {
-    id: string
-    shop: string
-    direction: string
-    typeWork: string
-    gender: string
-    dynamicColumns: {
-        id: string
-        totalPlannedCount: number
-        totalFactCount: number
-        infoAboutEmployees: IInfoAboutEmployees[]
-    }[]
-}
-
-const getStoresName = (
-    storesArr: IAvailableStores[],
-    selectedStores: string[]
-) => {
-    if (!selectedStores || selectedStores?.length === 0) {
-        return "Все магазины"
-    }
-
-    if (selectedStores?.length > 0) {
-        return storesArr
-            .filter((store) => selectedStores.includes(store.id))
-            .map((storeInfo) => storeInfo.value)
-            .join(", ")
-    }
-
-    return ""
 }
 
 const ApplicationReportTemplate: FC<IApplicationReportTemplateProps> = ({
@@ -76,102 +32,17 @@ const ApplicationReportTemplate: FC<IApplicationReportTemplateProps> = ({
         DateFormat.toStringDDDot
     )
 
-    const getDynamicHeaderColumns = (): IDynamicColumn[] => {
-        const columns: IDynamicColumn[] = []
-        const dailyTotals: Record<
-            string,
-            { countFact: number; countPlan: number }
-        > = {}
-
-        stateOutsourcing.applicationEmpoyees.forEach(({ date, employee }) => {
-            if (!dailyTotals[date]) {
-                dailyTotals[date] = { countFact: 0, countPlan: 0 }
-            }
-
-            if (employee.length > 0) {
-                dailyTotals[date].countFact++
-            }
-
-            dailyTotals[date].countPlan++
-        })
-
-        let current = startDate.clone()
-        while (current <= endDate) {
-            const key = current.format("YYYY-MM-DD")
-            const totals = dailyTotals[key] || { countFact: 0, countPlan: 0 }
-
-            columns.push({
-                date: current.format("DD.MM"),
-                weekday: getWeekDay(current.isoWeekday()).toUpperCase(),
-                dayTotals: `${totals.countPlan}/${totals.countFact}`,
-            })
-
-            current = current.add(1, "day")
-        }
-
-        return columns
-    }
-
-    const getBodyData = (): IBodyRow[] => {
-        return tableData.map((entry) => {
-            const dynamicColumns: IBodyRow["dynamicColumns"] = []
-
-            let current = startDate.clone()
-            while (current <= endDate) {
-                const dateKey = current.format("YYYY-MM-DD")
-                const cell: IOutsourcingApplications = entry[dateKey]
-
-                const filteredEmployees = filterApplicationsByDateAndTask(
-                    entry,
-                    cell,
-                    stateOutsourcing.applicationEmpoyeesByDate
-                )
-
-                let totalPlannedCount = 0
-                let totalFactCount = 0
-                let infoAboutEmployees: IInfoAboutEmployees[] = []
-
-                if (filteredEmployees.length > 0) {
-                    totalPlannedCount = filteredEmployees.reduce(
-                        (acc, curr) => acc + curr.countPlan,
-                        0
-                    )
-
-                    totalFactCount = filteredEmployees.filter(
-                        (e) => e.countFact > 0
-                    ).length
-
-                    infoAboutEmployees = filteredEmployees.map((e) => ({
-                        id: uuidv4(),
-                        employee: e.employee,
-                        timeStart: e.timeStart,
-                        timeEnd: e.timeEnd,
-                    }))
-                }
-
-                dynamicColumns.push({
-                    id: uuidv4(),
-                    totalPlannedCount,
-                    totalFactCount,
-                    infoAboutEmployees,
-                })
-
-                current = current.add(1, "day")
-            }
-
-            return {
-                id: uuidv4(),
-                shop: entry.shop || "",
-                direction: entry.direction || "",
-                typeWork: entry.typeWork || "",
-                gender: entry.gender || "",
-                dynamicColumns,
-            }
-        })
-    }
-
-    const dynamicColumns = getDynamicHeaderColumns()
-    const tableBody = getBodyData()
+    const dynamicHeaderColumns = getDynamicHeaderColumns(
+        stateOutsourcing.applicationEmpoyees,
+        startDate,
+        endDate
+    )
+    const dynamicBodyColumns = getDynamicBodyColumns(
+        tableData,
+        startDate,
+        endDate,
+        stateOutsourcing.applicationEmployeesByDate
+    )
 
     return (
         <div>
@@ -217,7 +88,7 @@ const ApplicationReportTemplate: FC<IApplicationReportTemplateProps> = ({
                                     {label}
                                 </th>
                             ))}
-                            {dynamicColumns.map((col) => (
+                            {dynamicHeaderColumns.map((col) => (
                                 <th
                                     key={`col-date-${col.date}-${col.weekday}`}
                                     style={{ padding: 0, borderLeft: "unset" }}
@@ -258,7 +129,7 @@ const ApplicationReportTemplate: FC<IApplicationReportTemplateProps> = ({
                         </tr>
                     </thead>
                     <tbody>
-                        {tableBody.map((row) => (
+                        {dynamicBodyColumns.map((row) => (
                             <Fragment key={`table-body-${row.id}`}>
                                 <tr>
                                     {[

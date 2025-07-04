@@ -1,13 +1,12 @@
-/* eslint-disable */
-
-import { IOutsourcingPlanFactReportProps } from "types"
-import { PlanFactTemplate } from "./template"
-import { Button, Space } from "antd"
-import { IOutsourcingPlanFactData } from "api/outsourcing/types"
+import { FC } from "react"
 import { Flex } from "antd/lib"
 import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
+import { IOutsourcingPlanFactReportProps } from "types"
+import { IOutsourcingPlanFactData } from "api/outsourcing/types"
+import { PlanFactTemplate } from "./template"
+import { downloadExcel } from "./exportToExcel"
 
-export const OutsourcingPlanFactReportBody: React.FC<
+export const OutsourcingPlanFactReportBody: FC<
     IOutsourcingPlanFactReportProps
 > = (props: IOutsourcingPlanFactReportProps) => {
     const templateProps = {
@@ -25,6 +24,10 @@ export const OutsourcingPlanFactReportBody: React.FC<
         data: props.reportResult as IOutsourcingPlanFactData,
     }
 
+    const handleDownload = () => {
+        downloadExcel(templateProps)
+    }
+
     return (
         <>
             {props.reportResult && props.reportResult?.rows?.length > 0 ? (
@@ -32,13 +35,19 @@ export const OutsourcingPlanFactReportBody: React.FC<
                     <Flex
                         style={{ padding: "20px 10px 10px 10px" }}
                         justify="center"
+                        gap={8}
                     >
+                        <ButtonDashed
+                            onClick={handleDownload}
+                            width={200}
+                            text="Скачать отчет"
+                        />
                         <ButtonDashed
                             onClick={() => {
                                 props.printTemplate(
                                     <PlanFactTemplate
                                         {...templateProps}
-                                        key={"pf_1"}
+                                        key="pf_1"
                                     />
                                 )
                             }}
@@ -46,7 +55,7 @@ export const OutsourcingPlanFactReportBody: React.FC<
                             text="Печатать"
                         />
                     </Flex>
-                    <PlanFactTemplate {...templateProps} key={"pf_2"} />
+                    <PlanFactTemplate {...templateProps} key="pf_2" />
                 </>
             ) : (
                 <p className="OutsourcingPlanFactReportBody__notInfo">

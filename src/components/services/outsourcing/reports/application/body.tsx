@@ -6,6 +6,7 @@ import { IRootState } from "redux/reducers/state"
 import { printPage } from "modules/print/utils"
 import { IApplicationsData } from "./index"
 import ApplicationReportTemplate from "./template"
+import { downloadExcel } from "./exportToExcel"
 import "./styles.css"
 
 interface IOutsourcingApplicationReportBodyProps {
@@ -29,6 +30,15 @@ const OutsourcingApplicationReportBody: FC<
         printPage("Заявки", template)
     }
 
+    const handleDownload = () => {
+        downloadExcel({
+            ...data,
+            supplier: currentSupplier.value,
+            allStores: stateCommon.filterStores,
+            stateOutsourcing,
+        })
+    }
+
     return (
         <>
             {data?.tableData && data.tableData?.length > 0 ? (
@@ -36,7 +46,13 @@ const OutsourcingApplicationReportBody: FC<
                     <Flex
                         style={{ padding: "20px 10px 10px 10px" }}
                         justify="center"
+                        gap={8}
                     >
+                        <ButtonDashed
+                            onClick={handleDownload}
+                            width={200}
+                            text="Скачать отчет"
+                        />
                         <ButtonDashed
                             onClick={() => {
                                 printTemplate(

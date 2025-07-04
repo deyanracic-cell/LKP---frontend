@@ -26,6 +26,10 @@ export interface IApplicationEmployeeInfo {
     date: string
 }
 
+export interface IApplicationEmployeesByDate {
+    [key: string]: IOutsourcingApplicationsByDate[]
+}
+
 export interface IOutsourcingState {
     period: IPeriodString
     loading: boolean
@@ -40,9 +44,7 @@ export interface IOutsourcingState {
     applicationEmpoyees: IApplicationEmployeeInfo[]
     currentEmployeeUpdateGuid: string
     checkFilterApplicationEmployees: string[]
-    applicationEmpoyeesByDate: {
-        [key: string]: IOutsourcingApplicationsByDate[]
-    }
+    applicationEmployeesByDate: IApplicationEmployeesByDate
 }
 
 export interface IOutsourcingApplicationsComponentProps {

@@ -35,11 +35,11 @@ export const EmployeeEmploymentCell: FC<EmployeeEmploymentCellProps> = ({
     )
 
     useEffect(() => {
-        if (stateOutsourcing.applicationEmpoyeesByDate) {
+        if (stateOutsourcing.applicationEmployeesByDate) {
             const filteredEmployees = filterApplicationsByDateAndTask(
                 record,
                 data,
-                stateOutsourcing.applicationEmpoyeesByDate
+                stateOutsourcing.applicationEmployeesByDate
             )
             if (filteredEmployees.length > 0) {
                 const {

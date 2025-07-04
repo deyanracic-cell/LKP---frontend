@@ -32,7 +32,8 @@
         ],
         "@typescript-eslint/ban-ts-comment": "off", // разрешаем временно указывать ts-ignore
         "no-plusplus": "off", // разрешаем ++
-        "react/require-default-props": "off"
+        "react/require-default-props": "off",
+        "no-param-reassign": ["error", { "props": false }]
     },
     "settings": {
         // настройки импорта

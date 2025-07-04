@@ -3,7 +3,7 @@ import {
     IOutsourcingApplicationsByDate,
     IOutsourcingApplicationsTableRow,
 } from "api/outsourcing/types"
-import { IApplicationEmployeeInfo } from "types"
+import { IApplicationEmployeeInfo, IApplicationEmployeesByDate } from "types"
 
 export const getApplicationEmployees = (
     data: IOutsourcingApplicationsTableRow[]
@@ -31,9 +31,7 @@ export const getGroupEmployeesByDateAndTask = (
     data: IOutsourcingApplicationsTableRow[]
 ) => {
     const employeesWithTaskInfo: IOutsourcingApplicationsByDate[] = []
-    const employeesGroupedByDate: {
-        [key: string]: IOutsourcingApplicationsByDate[]
-    } = {}
+    const employeesGroupedByDate: IApplicationEmployeesByDate = {}
 
     data.forEach((row) => {
         const taskInfo = {
@@ -62,9 +60,7 @@ export const getGroupEmployeesByDateAndTask = (
 export const filterApplicationsByDateAndTask = (
     record: IOutsourcingApplicationsTableRow,
     value: IOutsourcingApplications,
-    applicationEmployeesByDate: {
-        [key: string]: IOutsourcingApplicationsByDate[]
-    }
+    applicationEmployeesByDate: IApplicationEmployeesByDate
 ): IOutsourcingApplicationsByDate[] => {
     const application = applicationEmployeesByDate[value?.date]
 
