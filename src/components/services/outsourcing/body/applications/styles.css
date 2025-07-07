@@ -9,16 +9,21 @@
     background-color: #fff;
 }
 .outsorsing-table__shop {
-    width: 150px;
+    width: 110px;
+    padding: 8px 5px !important;
 }
 .outsorsing-table__direction {
-    width: 250px;
+    width: 130px;
+    white-space: wrap !important;
+    padding: 8px 5px !important;
 }
 .outsorsing-table__typeWork {
-    width: 280px;
+    width: 120px;
+    padding: 8px 5px !important;
 }
 .outsorsing-table__gender {
-    width: 105px;
+    width: 63px;
+    padding: 8px 5px !important;
 }
 .OutsourcingApplicationsComponent__headerTitle {
     color: var(--COLOR_TEXT_FIRST);
@@ -45,4 +50,6 @@
     font-style: normal;
     font-weight: 400;
     line-height: normal;
+    white-space: wrap !important;
+    text-align: left;
 }

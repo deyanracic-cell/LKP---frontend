@@ -11,7 +11,7 @@ export const WorkRatingCompletedTemplateAntd: React.FC<IOutsourcingWorkRaitingDa
             return generateColumnsAndDynamicColumns(props)
         }, [props])
         const dataSource = useMemo(() => {
-            return generateData(props, dynamicColumns)
+            return generateData(props.rows, dynamicColumns)
         }, [props, dynamicColumns])
 
         return (

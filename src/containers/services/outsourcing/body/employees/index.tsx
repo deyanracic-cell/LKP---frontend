@@ -4,13 +4,11 @@ import dayjs from "dayjs"
 import { IRootState } from "redux/reducers/state"
 import { useAppDispatch } from "redux/store"
 import { outsourcingApi } from "api/outsourcing/api"
-import {
-    IOutsourcingApplicationsByDate,
-    IOutsourcingEmployeesTableRow,
-} from "api/outsourcing/types"
+import { IOutsourcingEmployeesTableRow } from "api/outsourcing/types"
 import { outsourcingActions } from "redux/actions"
 import { OutsourcingEmployeesComponent } from "components/services/outsourcing/body/employees"
 import { openNotification } from "modules/common"
+import { IApplicationEmployeesByDate } from "types"
 
 export const OutsourcingEmployeesContainer = () => {
     const dispatch = useAppDispatch()
@@ -55,15 +53,13 @@ export const OutsourcingEmployeesContainer = () => {
         (record: IOutsourcingEmployeesTableRow): boolean => {
             let isAppointed = false
             const currentDate = dayjs().format("YYYY-MM-DD")
-            const filteredData: {
-                [key: string]: IOutsourcingApplicationsByDate[]
-            } = {}
+            const filteredData: IApplicationEmployeesByDate = {}
 
-            Object.keys(stateOutsourcing.applicationEmpoyeesByDate).forEach(
+            Object.keys(stateOutsourcing.applicationEmployeesByDate).forEach(
                 (dateKey) => {
                     if (dayjs(dateKey).isSameOrAfter(currentDate)) {
                         filteredData[dateKey] =
-                            stateOutsourcing.applicationEmpoyeesByDate[dateKey]
+                            stateOutsourcing.applicationEmployeesByDate[dateKey]
                     }
                 }
             )
@@ -78,7 +74,7 @@ export const OutsourcingEmployeesContainer = () => {
 
             return isAppointed
         },
-        [stateOutsourcing.applicationEmpoyeesByDate]
+        [stateOutsourcing.applicationEmployeesByDate]
     )
 
     const deleteEmployee = useCallback(

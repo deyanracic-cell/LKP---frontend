@@ -1,6 +1,6 @@
 /* eslint-disable */
 
-import exp from "constants"
+import ExcelJS from "exceljs"
 
 export const COLOR_ACTIVE_ITEMS = "var(--COLOR-ACTIVE_ITEMS)"
 export const LAYOUT_COLOR = "#f6f7f8"
@@ -125,3 +125,10 @@ export const YesNoValuesTypical = (typicalConditionYes: boolean) => [
 ]
 
 export const NO_NUMBER = "Б/Н"
+
+export const EXCELJS_BORDER: Partial<ExcelJS.Borders> = {
+    top: { style: "thin" },
+    bottom: { style: "thin" },
+    left: { style: "thin" },
+    right: { style: "thin" },
+}

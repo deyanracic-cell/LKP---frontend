@@ -32,6 +32,9 @@ const OutsourcingPlanFactReport = React.lazy(
 const OutsourcingSheetWorkRaitingReport = React.lazy(
     () => import("containers/services/outsourcing/reports/workrating")
 )
+const OutsourcingApplicationsReport = React.lazy(
+    () => import("containers/services/outsourcing/reports/application")
+)
 
 export enum Services {
     supplierUndersupply = "undersupply",
@@ -46,6 +49,7 @@ export enum Services {
     outsourcingSheetCompletedReport = "outsourcingSheetCompletedReport",
     outsourcingPlanFactReport = "outsourcingPlanFactReport",
     outsourcingSheetWorkRaitingReport = "outsourcingSheetWorkRaitingReport",
+    outsourcingApplicationsReport = "outsourcingApplicationsReport",
 }
 
 export const authorizedServices = (roles: string[]) => {
@@ -164,6 +168,14 @@ export const authorizedServices = (roles: string[]) => {
             component: OutsourcingSheetWorkRaitingReport,
             icon: TeamOutlined,
             title: "Отчет оценки качества работ",
+            itAntIcon: false,
+        })
+        arr.set(Services.outsourcingApplicationsReport, {
+            exact: true,
+            path: "/services/outsourcing/reports/applications",
+            component: OutsourcingApplicationsReport,
+            icon: TeamOutlined,
+            title: "Заявки",
             itAntIcon: false,
         })
     }
