@@ -245,6 +245,7 @@ export const OutsourcingEmployeeAddOtherItems: React.FC<IOutsourcingEmployeeAddO
                     ]}
                 >
                     <MaskedInput
+                        key={new Date().getTime()}
                         mask="+7 000 000 00 00"
                         value={form.getFieldValue("phone")}
                         onChange={(e) => {
