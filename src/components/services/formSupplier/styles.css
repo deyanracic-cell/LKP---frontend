@@ -296,3 +296,9 @@ border-color: var(--COLOR-ACTIVE_ITEMS)
 .FormSupplierComponent__step .ant-pro-form-list-action-icon:hover {
     color: var(--COLOR_HOVER_FIRST);
 }
+.FormSupplierComponent__notification {
+    width: 100%;
+}
+.FormSupplierComponent__notification .ant-form-item-explain-error {
+    white-space: pre-line;
+}

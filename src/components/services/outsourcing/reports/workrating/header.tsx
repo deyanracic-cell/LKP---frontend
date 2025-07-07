@@ -1,19 +1,21 @@
+import { FC } from "react"
+import { useNavigate } from "react-router-dom"
 import { Col, DatePicker, Form, Row, Select } from "antd"
-import { IOutsourcingWorkRatingCompletedReportProps } from "types"
-import { inputContainOption } from "modules/antd/utils"
 import locale from "antd/es/date-picker/locale/ru_RU"
 import { PageHeader } from "@ant-design/pro-layout"
+import { IOutsourcingWorkRatingCompletedReportProps } from "types"
+import { inputContainOption } from "modules/antd/utils"
 import { TitlePage } from "components/ui/titlePage/titlePage"
 import { BaseButton } from "components/ui/BaseButton/BaseButton"
 import "./styles.css"
-import { useNavigate } from "react-router-dom"
 
 const { Option } = Select
 
-export const OutsourcingWorkRatingReportHeader: React.FC<
+export const OutsourcingWorkRatingReportHeader: FC<
     IOutsourcingWorkRatingCompletedReportProps
 > = (props) => {
     const navigate = useNavigate()
+
     return (
         <div className="OutsourcingWorkRatingReportHeader">
             <PageHeader
@@ -27,18 +29,14 @@ export const OutsourcingWorkRatingReportHeader: React.FC<
                         type="button"
                         disabled={props.loading}
                         key="generateReport"
-                        onClick={() => {
-                            props.generateReport()
-                        }}
+                        onClick={props.generateReport}
                     />,
                     <BaseButton
                         type="button"
                         text="Назад"
                         disabled={props.loading}
                         key="linkReport"
-                        onClick={() => {
-                            return navigate(-1)
-                        }}
+                        onClick={() => navigate(-1)}
                     />,
                 ]}
             />
@@ -88,7 +86,6 @@ export const OutsourcingWorkRatingReportHeader: React.FC<
                                 return (
                                     <Option
                                         key={employee.employeeGuid}
-                                        // value={employee.employee}
                                         value={employee.employeeGuid}
                                     >
                                         {employee.employeeGuid
@@ -108,7 +105,6 @@ export const OutsourcingWorkRatingReportHeader: React.FC<
                                 Виды работ
                             </p>
                         }
-                        // rules={[{e required: true, message: '' }]}
                     >
                         <Select
                             mode="multiple"

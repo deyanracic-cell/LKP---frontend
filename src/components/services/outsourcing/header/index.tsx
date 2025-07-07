@@ -85,6 +85,14 @@ export const PageHeaderOutsourcingForm: FC<
     const reportMenuItems: MenuProps["items"] = [
         {
             label: (
+                <NavLink to="/services/outsourcing/reports/applications">
+                    Заявки
+                </NavLink>
+            ),
+            key: "applicationsReport",
+        },
+        {
+            label: (
                 <NavLink to="/services/outsourcing/reports/sheetcompleted">
                     Лист учета оказанных услуг
                 </NavLink>
@@ -189,22 +197,27 @@ export const PageHeaderOutsourcingForm: FC<
                         )}
                     </div>
                     <div className="PageHeaderOutsourcingForm__btns">
-                        <Dropdown
-                            menu={{ items: excelMenuItems }}
-                            trigger={["click"]}
-                        >
+                        {activeTab === "employees" && (
+                            <Dropdown
+                                menu={{ items: excelMenuItems }}
+                                trigger={["click"]}
+                            >
+                                <ButtonIcon
+                                    key="excel"
+                                    title="Загрузка сотрудников из файла"
+                                    icon={<ExcelIcon />}
+                                />
+                            </Dropdown>
+                        )}
+                        {activeTab === "applications" && (
                             <ButtonIcon
-                                key="excel"
-                                title="Загрузка сотрудников из файла"
-                                icon={<ExcelIcon />}
+                                key="filter"
+                                title="Фильтры"
+                                icon={<FilterIcon />}
+                                onClick={() => setParametersVisible(true)}
                             />
-                        </Dropdown>
-                        <ButtonIcon
-                            key="filter"
-                            title="Фильтры"
-                            icon={<FilterIcon />}
-                            onClick={() => setParametersVisible(true)}
-                        />
+                        )}
+
                         <ButtonIcon
                             key="refresh"
                             title="Обновить"
@@ -212,23 +225,25 @@ export const PageHeaderOutsourcingForm: FC<
                             icon={<RefreshIcon />}
                             onClick={refreshTables}
                         />
-                        <Dropdown
-                            menu={{ items: reportMenuItems }}
-                            trigger={["click"]}
-                        >
-                            <ButtonIcon
-                                key="reports"
-                                title="Отчеты"
-                                icon={
-                                    <SnippetsOutlined
-                                        style={{
-                                            color: "#ACACAC",
-                                            fontSize: "19px",
-                                        }}
-                                    />
-                                }
-                            />
-                        </Dropdown>
+                        {activeTab === "applications" && (
+                            <Dropdown
+                                menu={{ items: reportMenuItems }}
+                                trigger={["click"]}
+                            >
+                                <ButtonIcon
+                                    key="reports"
+                                    title="Отчеты"
+                                    icon={
+                                        <SnippetsOutlined
+                                            style={{
+                                                color: "#ACACAC",
+                                                fontSize: "19px",
+                                            }}
+                                        />
+                                    }
+                                />
+                            </Dropdown>
+                        )}
                         {instruction && (
                             <Tooltip title="Инструкция" key="manual">
                                 <a

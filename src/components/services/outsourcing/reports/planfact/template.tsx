@@ -1,11 +1,8 @@
 /* eslint-disable */
 
-import {
-    IOutsourcingPlanFactReportRow,
-    OutsourcingPlanFactReportDay,
-} from "api/outsourcing/types"
+import { FC, Fragment, useMemo } from "react"
+import { IOutsourcingPlanFactReportRow } from "api/outsourcing/types"
 import { dateToISO } from "modules/utils"
-import { Fragment, useMemo } from "react"
 import { IOutsourcingPlanFactTemplProps } from "types"
 import PlanFactDayBlock from "./dayblock"
 
@@ -14,7 +11,7 @@ interface PfTitleDay {
     title: string
 }
 
-export const PlanFactTemplate: React.FC<IOutsourcingPlanFactTemplProps> = (
+export const PlanFactTemplate: FC<IOutsourcingPlanFactTemplProps> = (
     props: IOutsourcingPlanFactTemplProps
 ) => {
     const columns = useMemo(() => {
@@ -33,7 +30,7 @@ export const PlanFactTemplate: React.FC<IOutsourcingPlanFactTemplProps> = (
     }, [props.dateFrom, props.dateTo])
 
     return (
-        <div className="print-tamplate ">
+        <div className="print-tamplate">
             <h2>Расхождение план-факт</h2>
             <div>
                 <span>
