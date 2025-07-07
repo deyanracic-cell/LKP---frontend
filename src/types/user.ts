@@ -31,6 +31,7 @@ export interface IUser {
     questionnaireCanEdit: boolean
     lkp_1cUrl: string | null
     inn: string
+    type: string
 }
 
 export type SetUserCurrentSupplierActionType = {
