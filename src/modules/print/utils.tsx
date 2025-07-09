@@ -13,13 +13,14 @@ const printStyles = `
             font-size: 12px;
         }`
 
-export function printPage(title: string, body: JSX.Element) {
+export const printPage = (title: string, body: JSX.Element) => {
     const mywindow = window.open("")
+
     if (!mywindow) {
         return
     }
+
     const html = PrintPage(title, body)
-    // mywindow.document.write(ReactDOMServer.renderToString(html))
     mywindow.document.write(`
             <html>
                 <head>
@@ -35,5 +36,4 @@ export function printPage(title: string, body: JSX.Element) {
          `)
 
     mywindow.document.close()
-    // return
 }

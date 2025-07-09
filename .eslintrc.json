@@ -17,6 +17,7 @@
         "react/react-in-jsx-scope": "off", // отключили правило обязательного импорта React для JSX
         "prettier/prettier": "error", // отображаем ошибки prettier
         "import/extensions": "off", //  временно отключили правила импортов (после исправления остальных ошибок / включим)
+        "react/jsx-no-useless-fragment": "off",
         "react/function-component-definition": [
             "error",
             {
@@ -31,7 +32,8 @@
         ],
         "@typescript-eslint/ban-ts-comment": "off", // разрешаем временно указывать ts-ignore
         "no-plusplus": "off", // разрешаем ++
-        "react/require-default-props": "off"
+        "react/require-default-props": "off",
+        "no-param-reassign": ["error", { "props": false }]
     },
     "settings": {
         // настройки импорта

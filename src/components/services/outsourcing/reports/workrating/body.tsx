@@ -1,20 +1,31 @@
+import { FC } from "react"
+import { Flex } from "antd/lib"
 import { IOutsourcingWorkRatingCompletedReportProps } from "types"
 import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
-import { Flex } from "antd/lib"
 import { WorkRatingCompletedTemplateAntd } from "./temlateAnd"
+// import { downloadExcel } from "./exportToExcel"
 
-export const OutsourcingWorkRatingReportBody: React.FC<
+export const OutsourcingWorkRatingReportBody: FC<
     IOutsourcingWorkRatingCompletedReportProps
-> = (props: IOutsourcingWorkRatingCompletedReportProps) => {
+> = (props) => {
+    // const handleDownload = () => {
+    //     downloadExcel({ ...props.reportResult, supplier: props.supplier })
+    // }
+
     return (
-        // eslint-disable-next-line react/jsx-no-useless-fragment
         <>
             {props.reportResult && props.reportResult.rows.length !== 0 ? (
                 <>
                     <Flex
                         style={{ padding: "20px 10px 10px 10px" }}
                         justify="center"
+                        gap={8}
                     >
+                        {/* <ButtonDashed */}
+                        {/*    onClick={handleDownload} */}
+                        {/*    width={200} */}
+                        {/*    text="Скачать отчет" */}
+                        {/* /> */}
                         <ButtonDashed
                             onClick={() => {
                                 props.printTemplate(

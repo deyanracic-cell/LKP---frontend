@@ -17,12 +17,17 @@ import {
     IOutsourcingWorkRaitingData,
 } from "api/outsourcing/types"
 import { FormInstance } from "antd"
+import { Dayjs } from "dayjs"
 
-export interface applicationEmpoyeeInfo {
+export interface IApplicationEmployeeInfo {
     employee: string
     guidEmployee: string
     guidStringTask: string
     date: string
+}
+
+export interface IApplicationEmployeesByDate {
+    [key: string]: IOutsourcingApplicationsByDate[]
 }
 
 export interface IOutsourcingState {
@@ -36,12 +41,10 @@ export interface IOutsourcingState {
     viewEditEmployee: boolean
     viewAddPretension: boolean
     editPretensionId: string
-    applicationEmpoyees: applicationEmpoyeeInfo[]
+    applicationEmpoyees: IApplicationEmployeeInfo[]
     currentEmployeeUpdateGuid: string
     checkFilterApplicationEmployees: string[]
-    applicationEmpoyeesByDate: {
-        [key: string]: IOutsourcingApplicationsByDate[]
-    }
+    applicationEmployeesByDate: IApplicationEmployeesByDate
 }
 
 export interface IFormItemRevision {
@@ -190,4 +193,11 @@ export interface IOutsourcingPlanFactTemplProps {
     dateTo: Date
     supplier: string
     data: IOutsourcingPlanFactData
+}
+
+export interface IOutsourcingApplicationReportForm {
+    period: Dayjs[]
+    checkStores?: string[]
+    separate?: boolean
+    workTypes?: string[]
 }
