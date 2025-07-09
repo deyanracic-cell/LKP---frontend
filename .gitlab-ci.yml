@@ -1,3 +1,6 @@
+include:
+  - 'deploy/multi-dev.yaml'
+
 variables:
   IMAGE_TAG: ${CI_COMMIT_REF_SLUG}-${CI_COMMIT_SHORT_SHA}
 
@@ -9,6 +12,7 @@ stages:
     - buildImage
     - deployDev
     - deployProd
+    - deployMultiDev
 
 before_script:
   # Находим в системе ssh-agent
@@ -30,7 +34,7 @@ before_script:
   - echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config
 #  - chmod 644 ~/.ssh/known_hosts
   #
-  - sed -i "s/SOME_TAG/$IMAGE_TAG/g" docker-compose.yml .playbook-dev.yml .playbook-prod.yml
+  - sed -i "s/SOME_TAG/$IMAGE_TAG/g" docker-compose.yml .playbook-dev.yml .playbook-prod.yml deploy/.playbook-multidev.yml deploy/docker-compose_front.yml.j2
   - source ~/.bashrc
 
 buildImage:
@@ -89,3 +93,11 @@ deploy-dev:
           #   when: on_success
           when: manual # отключаем авто деплой, теперь он по кнопке
 
+deploy-multi-dev:
+  extends: 
+    - .multiDevScript 
+  stage: deployMultiDev
+  image: nexus.samberi.com:5001/samberi/rhel_builder8:latest
+  when: manual
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "develop" || $CI_COMMIT_BRANCH == "master" || $CI_PIPELINE_SOURCE == "merge_request_event"'
