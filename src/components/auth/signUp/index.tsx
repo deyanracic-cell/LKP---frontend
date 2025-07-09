@@ -14,7 +14,7 @@ import { renameButton } from "utils/renameButtom"
 import { CustomValidateErrorEntity } from "api/formSupplier/types"
 import { validationStepMessage } from "utils/validationRules"
 import { IContactErrorInfo, ISignUpFormService, IValueLabel } from "types"
-import { IWaresGroupsComm } from "api/common/types"
+import { ILegitimacy, IWaresGroupsComm } from "api/common/types"
 import { SignUpFormStepOne } from "./steps/stepOne"
 import { SignUpFormStepTwo } from "./steps/stepTwo"
 import { SignUpFormStepThree } from "./steps/stepThree"
@@ -40,6 +40,7 @@ export interface ISignUpFormProps {
     loadingCheckPhone: boolean
     checkHandlePhone: (phone: string) => void
     phoneCheckError: string | undefined
+    legitimacy: ILegitimacy[]
 }
 
 export const SignUpForm: FC<ISignUpFormProps> = memo((props) => {
@@ -122,6 +123,7 @@ export const SignUpForm: FC<ISignUpFormProps> = memo((props) => {
                         captchaRef={props.captchaRef}
                         setReCaptcha={props.setReCaptcha}
                         setLoading={props.setLoading}
+                        legitimacy={props.legitimacy}
                     />
                 )}
             </StepsForm>

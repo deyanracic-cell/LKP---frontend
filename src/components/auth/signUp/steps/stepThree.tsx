@@ -112,9 +112,17 @@ export const SignUpFormStepThree: FC<ISignUpFormStepThree> = memo((props) => {
                         name="agreement"
                         rules={[
                             {
-                                ...validationRules.required,
-                                message:
-                                    "Пожалуйста, примите соглашение о обработке персональных данных",
+                                validator: (_, value) => {
+                                    if (!value) {
+                                        return Promise.reject(
+                                            new Error(
+                                                "Пожалуйста, примите соглашение о обработке персональных данных"
+                                            )
+                                        )
+                                    }
+
+                                    return Promise.resolve()
+                                },
                             },
                         ]}
                     >

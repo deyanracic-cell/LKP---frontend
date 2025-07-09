@@ -1,19 +1,25 @@
 import React, { Dispatch, FC, SetStateAction } from "react"
 import Reaptcha from "reaptcha"
-import { ProFormCheckbox, StepsForm } from "@ant-design/pro-components"
+import { Checkbox, Form } from "antd"
+import { StepsForm } from "@ant-design/pro-components"
 import environment from "config"
-import { validationRules } from "utils/validationRules"
+import { ILegitimacy } from "api/common/types"
+import "../styles.css"
 
 interface ISignUpFormStepFourProps {
     captchaRef: React.LegacyRef<Reaptcha>
     setReCaptcha: Dispatch<SetStateAction<boolean>>
     setLoading: Dispatch<SetStateAction<boolean>>
+    legitimacy: ILegitimacy[]
 }
+
+const REQUIRED_POINTS_OF_LEGITIMACY = [1, 2, 4, 5, 6, 7, 11]
 
 const SignUpFormStepFour: FC<ISignUpFormStepFourProps> = ({
     captchaRef,
     setReCaptcha,
     setLoading,
+    legitimacy,
 }) => {
     return (
         <StepsForm.StepForm
@@ -22,23 +28,61 @@ const SignUpFormStepFour: FC<ISignUpFormStepFourProps> = ({
             className="SignUpForm__stepForm"
             scrollToFirstError
         >
-            <ProFormCheckbox
-                name="agreement"
-                rules={[
-                    {
-                        ...validationRules.required,
-                        message:
-                            "Пожалуйста, примите соглашение о обработке персональных данных",
-                    },
-                ]}
-            >
-                {`При размещении (вводе) своих персональных данных на
-                            Интернет-сайте lkp-new.samberi.com и нажатии на
-                            кнопку "Регистрация" я даю своё СОГЛАСИЕ на
-                            обработку своих персональных данных, указанных в
-                            настоящей Анкете, и подтверждаю, что даю такое
-                            согласие, действуя в своей воле и своем интересе`}
-            </ProFormCheckbox>
+            <h3>
+                Согласие контрагента с условиями работы в Личном кабинете
+                поставщика
+            </h3>
+            {legitimacy?.length > 0 &&
+                legitimacy?.map((info) => {
+                    const parser = new DOMParser()
+                    const content = parser.parseFromString(
+                        info.html,
+                        "text/html"
+                    )
+                    const anchors = content.getElementsByTagName("a")
+                    Array.from(anchors).forEach((a) => {
+                        a.setAttribute("target", "_blank")
+                    })
+                    const isRequired = REQUIRED_POINTS_OF_LEGITIMACY.includes(
+                        info.priority
+                    )
+
+                    return (
+                        <Form.Item
+                            key={info.id}
+                            name={["legitimacy", info.id]}
+                            valuePropName="checked"
+                            className="StepFour__wrapper"
+                            rules={[
+                                {
+                                    validator: (_, value) => {
+                                        if (!value && isRequired) {
+                                            return Promise.reject(
+                                                new Error(
+                                                    "Пожалуйста, подтвердите согласие"
+                                                )
+                                            )
+                                        }
+                                        return Promise.resolve()
+                                    },
+                                },
+                            ]}
+                        >
+                            <Checkbox value={info.id}>
+                                <div className="StepFour__checkbox_wrapper">
+                                    <span>{info.priority}.&nbsp;</span>
+                                    <div
+                                        className="StepFour__title"
+                                        dangerouslySetInnerHTML={{
+                                            __html: content.body.innerHTML,
+                                        }}
+                                    />
+                                </div>
+                            </Checkbox>
+                        </Form.Item>
+                    )
+                })}
+
             <div className="captcha">
                 <Reaptcha
                     ref={captchaRef}

@@ -11,11 +11,10 @@ import {
     ICheckEmailResponse,
     ICheckPhoneRequest,
     ICheckPhoneResponse,
-    ICommonResponse,
     IRegisterPartnerResponse,
 } from "api/types"
 import { getServiceData, getTreeData } from "./util"
-import { IWaresGroupsComm } from "api/common/types"
+import { ILegitimacy, IWaresGroupsComm } from "api/common/types"
 import { getWaresGroupData } from "api/common/util"
 
 export const registrationApi = apiSlice.injectEndpoints({
@@ -49,6 +48,12 @@ export const registrationApi = apiSlice.injectEndpoints({
                 data: { code: string; title: string; description: string }[]
             }) => {
                 return getServiceData(response.data)
+            },
+        }),
+        getLegitimacy: builder.query<ILegitimacy[], void>({
+            query: () => `/registration/legitimacy`,
+            transformResponse: (response: { data: ILegitimacy[] }) => {
+                return response.data
             },
         }),
         getPartnerInfoByInn: builder.query<IPartnerInfoByInnResponse, string>({

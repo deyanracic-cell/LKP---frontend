@@ -37,7 +37,7 @@ export const ModalLegitimacy: React.FC = () => {
             label: (
                 <div
                     dangerouslySetInnerHTML={{ __html: content.body.innerHTML }}
-                ></div>
+                />
             ),
         })
     })

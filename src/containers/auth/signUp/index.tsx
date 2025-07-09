@@ -14,6 +14,7 @@ import { Spin } from "antd/lib"
 import { useInnFormHandler } from "./useInnFormHandler"
 import { useCheckEmail } from "./useCheckEmail"
 import { useCheckPhone } from "./useCheckPhone"
+import useFilteredLegitimacy from "./useFilteredLegitimacy"
 
 export const SignUpContainer = () => {
     const navigate = useNavigate()
@@ -24,6 +25,8 @@ export const SignUpContainer = () => {
         registrationApi.endpoints.getWaresGroups.useQuery()
     const { data: services, isFetching: loadingServices } =
         registrationApi.endpoints.getServices.useQuery()
+    const { data: legitimacy, isFetching: loadingLegitimacy } =
+        registrationApi.endpoints.getLegitimacy.useQuery()
 
     const [registerPartnerFetch] =
         registrationApi.endpoints.registerPartner.useMutation()
@@ -46,6 +49,8 @@ export const SignUpContainer = () => {
         updateContractStatusAndError,
         debouncedInnSearch,
     } = useInnFormHandler(formMapRef)
+
+    const filteredLegitimacy = useFilteredLegitimacy(legitimacy)
 
     const submitRegistration = useCallback(
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -115,7 +120,8 @@ export const SignUpContainer = () => {
                     loadingTypeValues ||
                     loadingServices ||
                     loadingWaresGroup ||
-                    loadingInfoByInn
+                    loadingInfoByInn ||
+                    loadingLegitimacy
                 }
             >
                 <SignUpForm
@@ -137,6 +143,7 @@ export const SignUpContainer = () => {
                     loadingCheckPhone={loadingCheckPhone}
                     checkHandlePhone={checkHandlePhone}
                     phoneCheckError={phoneCheckError}
+                    legitimacy={filteredLegitimacy}
                 />
             </Spin>
         </div>
