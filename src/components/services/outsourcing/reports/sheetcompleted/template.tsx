@@ -46,7 +46,7 @@ export const SheetCompletedTemplate: React.FC<
     )
 
     return (
-        <div className="print-tamplate ">
+        <div className="print-tamplate">
             <h2>Лист учёта оказанных услуг</h2>
             <div>
                 <span>

@@ -23,11 +23,10 @@ export const OutsourcingApplicationsComponent: React.FC<
                 ),
                 dataIndex: "shop",
                 className: "outsorsing-table__shop",
-
                 align: "left",
                 ellipsis: true,
                 fixed: "left",
-                width: 150,
+                width: 110,
                 sorter: (
                     a: IOutsourcingApplicationsTableRow,
                     b: IOutsourcingApplicationsTableRow
@@ -64,7 +63,7 @@ export const OutsourcingApplicationsComponent: React.FC<
                 className: "outsorsing-table__direction",
                 align: "left",
                 ellipsis: true,
-                width: 250,
+                width: 130,
                 fixed: "left",
                 sorter: (
                     a: IOutsourcingApplicationsTableRow,
@@ -88,7 +87,7 @@ export const OutsourcingApplicationsComponent: React.FC<
                 align: "left",
                 ellipsis: true,
                 className: "outsorsing-table__typeWork",
-                width: 280,
+                width: 120,
                 fixed: "left",
                 sorter: (
                     a: IOutsourcingApplicationsTableRow,
@@ -127,7 +126,7 @@ export const OutsourcingApplicationsComponent: React.FC<
                         (м/ж)
                     </p>
                 ),
-                width: 105,
+                width: 63,
                 dataIndex: "gender",
                 className: "outsorsing-table__gender",
                 align: "left",

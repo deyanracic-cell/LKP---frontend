@@ -5,11 +5,11 @@ import dayjs from "dayjs"
 import {
     IOutsourcingAddDayInfo,
     IOutsourcingApplications,
-    IOutsourcingApplicationsByDate,
     IOutsourcingApplicationsTableRow,
 } from "api/outsourcing/types"
 import { useSelector } from "react-redux"
 import { IRootState } from "redux/reducers/state"
+import { filterApplicationsByDateAndTask } from "components/services/outsourcing/utils"
 import "./styles.css"
 
 interface EmployeeEmploymentCellProps {
@@ -33,42 +33,13 @@ export const EmployeeEmploymentCell: FC<EmployeeEmploymentCellProps> = ({
     const [dataAddDay, setDataAddDay] = useState<IOutsourcingAddDayInfo>(
         {} as IOutsourcingAddDayInfo
     )
-    const filterApplicationsByDateAndTask = useMemo(
-        () =>
-            (
-                record: IOutsourcingApplicationsTableRow,
-                data: IOutsourcingApplications
-            ): IOutsourcingApplicationsByDate[] => {
-                let filteredApplications: IOutsourcingApplicationsByDate[] = []
-                if (stateOutsourcing.applicationEmpoyeesByDate[data.date]) {
-                    filteredApplications =
-                        stateOutsourcing.applicationEmpoyeesByDate[
-                            data.date
-                        ].filter((r) => {
-                            if (
-                                r.directionId == record.directionId &&
-                                r.typeWorkId === record.typeWorkId &&
-                                r.date === data.date &&
-                                r.guidTask === data.guidTask &&
-                                r.timeStart === data.timeStart &&
-                                r.timeEnd === data.timeEnd &&
-                                r.gender === data.gender &&
-                                r.shopId === record.shopId
-                            ) {
-                                return r
-                            }
-                        })
-                }
-                return filteredApplications
-            },
-        [stateOutsourcing.applicationEmpoyeesByDate, record, data]
-    )
 
     useEffect(() => {
-        if (stateOutsourcing.applicationEmpoyeesByDate) {
+        if (stateOutsourcing.applicationEmployeesByDate) {
             const filteredEmployees = filterApplicationsByDateAndTask(
                 record,
-                data
+                data,
+                stateOutsourcing.applicationEmployeesByDate
             )
             if (filteredEmployees.length > 0) {
                 const {

@@ -1,0 +1,184 @@
+@import "/src/const/styles.css";
+
+.OutsourcingApplicationReportHeader .ant-page-header-heading {
+    padding: 0 0 var(--CONTENT_HEADER_PADDING_BOTTOM) 0 !important;
+}
+
+.OutsourcingApplicationReportHeader > div {
+    padding: 0 !important;
+}
+
+.OutsourcingApplicationReportHeader__filter {
+    display: flex;
+    gap: 10px;
+    flex-direction: column;
+}
+
+.OutsourcingApplicationReportHeader__row {
+    justify-content: center;
+    gap: 10px;
+}
+
+.OutsourcingApplicationReportHeader__row .ant-form-item {
+    margin-bottom: 0;
+}
+
+.OutsourcingApplicationReportHeader__row label::after {
+    top: -5%;
+}
+
+.OutsourcingApplicationReportHeader__itemTitle {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+    margin: 0;
+}
+
+.OutsourcingApplicationReportHeader__rangePicker .ant-picker-input input {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+    height: 24px;
+}
+
+.OutsourcingApplicationReportBody__notInfo {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+    text-align: center;
+    margin: 30px auto;
+}
+
+/* template.tsx */
+.ApplicationTemplate__subtitle {
+    color: var(--COLOR_TEXT_FIRST);
+    font-family: var(--BASE_FONT);
+    font-size: 14px;
+    font-style: normal;
+    line-height: 100%;
+    text-align: left;
+}
+
+.ApplicationTemplate__subtitle > span {
+    font-weight: 700;
+}
+
+.ApplicationTemplate__wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.ApplicationTemplate__wrapper::-webkit-scrollbar {
+    background-color: #fff;
+}
+.ApplicationTemplate__wrapper::-webkit-scrollbar-thumb {
+    background-color: var(--COLOR_SELECTED_ITEMS_FIRST);
+    border-radius: 25px;
+}
+.ApplicationTemplate__wrapper::-webkit-scrollbar-track {
+    background-color: #fff;
+}
+
+.ApplicationTemplate__table {
+    border-collapse: collapse;
+    min-width: max-content;
+}
+
+table {
+    font-size: 12px;
+    border-collapse: separate;
+    border-spacing: 0;
+    width: max-content;
+}
+
+th,
+td {
+    padding: 0 10px;
+    background: white;
+    box-sizing: border-box;
+}
+
+.ApplicationTemplate__table td:not(.ApplicationTemplate__stickyCol),
+.ApplicationTemplate__table th:not(.ApplicationTemplate__stickyCol) {
+    border: 1px solid black;
+}
+
+.ApplicationTemplate__stickyColHead,
+.ApplicationTemplate__stickyCol {
+    position: sticky;
+    left: 0;
+    background: white;
+    z-index: 1;
+    border-bottom: 1px solid black;
+    padding: 5px;
+}
+
+.ApplicationTemplate__stickyColHead {
+    border-top: 1px solid black;
+}
+
+.ApplicationTemplate__firstNonStickyCol {
+    border-left: none !important;
+}
+
+.ApplicationTemplate__stickyCol::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: 1px;
+    background: black;
+    z-index: 3;
+}
+
+.ApplicationTemplate__stickyCol:first-child::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 1px;
+    background: black;
+    z-index: 3;
+}
+
+.ApplicationTemplate__stickyCol:nth-child(1) {
+    left: 0;
+    z-index: 2;
+    text-wrap: nowrap;
+    width: 85px;
+}
+
+.ApplicationTemplate__stickyCol:nth-child(2) {
+    left: 85px;
+    width: 110px;
+}
+
+.ApplicationTemplate__stickyCol:nth-child(3) {
+    left: 195px;
+    width: 110px;
+}
+
+.ApplicationTemplate__stickyCol:nth-child(4) {
+    left: 305px;
+    width: 50px;
+    text-align: center;
+}
+
+.ApplicationTemplate__bodyDynamicColEmployee {
+    height: 30px;
+    text-align: center;
+    padding: 0;
+    width: 85px;
+    min-width: 85px;
+}

@@ -134,9 +134,11 @@ function* signInWorker(action: AuthActionsType) {
             // проверяем состояние пользователя для перенаправления
             const userState: IUser = yield select(selectUserState)
             if (
-                (userState.questionnaireRequired &&
+                (userState.type !== "outsourcing" &&
+                    userState.questionnaireRequired &&
                     userState.questionnaireCanEdit) ||
-                (userState.questionnaireRequired &&
+                (userState.type !== "outsourcing" &&
+                    userState.questionnaireRequired &&
                     userState.questionnaireCanEdit === null)
             ) {
                 action.payload.navigate("/questionnaire", { replace: true })
@@ -237,9 +239,11 @@ function* confirmSmsWorker(action: AuthActionsType) {
         // проверяем состояние пользователя для перенаправления
         const userState: IUser = yield select(selectUserState)
         if (
-            (userState.questionnaireRequired &&
+            (userState.type !== "outsourcing" &&
+                userState.questionnaireRequired &&
                 userState.questionnaireCanEdit) ||
-            (userState.questionnaireRequired &&
+            (userState.type !== "outsourcing" &&
+                userState.questionnaireRequired &&
                 userState.questionnaireCanEdit === null)
         ) {
             action.payload.navigate("/questionnaire", {
@@ -248,7 +252,6 @@ function* confirmSmsWorker(action: AuthActionsType) {
         } else {
             action.payload.navigate("/", { replace: true })
         }
-        // action.payload.navigate("/", { replace: true });
     } catch (error) {
         openNotification("error", "Ошибка при подтверждении кода ", "" + error)
     }

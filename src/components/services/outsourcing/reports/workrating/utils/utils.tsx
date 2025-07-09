@@ -1,5 +1,8 @@
 import { ColumnsType } from "antd/es/table"
-import { IOutsourcingWorkRaitingData } from "api/outsourcing/types"
+import {
+    IOutsourcingSheetWorkRaitingReportRow,
+    IOutsourcingWorkRaitingData,
+} from "api/outsourcing/types"
 import dayjs from "dayjs"
 
 type TableRowType = {
@@ -137,7 +140,7 @@ export const generateColumnsAndDynamicColumns = ({
     return { columns, dynamicColumns }
 }
 export const generateData = (
-    { rows }: IOutsourcingWorkRaitingData,
+    rows: IOutsourcingSheetWorkRaitingReportRow[],
     dynamicColumns: DynamicColumnsType[]
 ) => {
     return rows.map((row, index) => {

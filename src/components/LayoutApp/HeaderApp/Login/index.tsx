@@ -126,15 +126,17 @@ export const HeaderLogin: React.FC<ILoginProps> = (props) => {
                     </div>
                     {props.user?.login ? (
                         <>
-                            <Link
-                                className={`HeaderLogin__questionnaire ${props.menuFold ? "HeaderLogin__questionnaire_opacity" : ""}`}
-                                to="/questionnaire"
-                            >
-                                Анкетные данные
-                                <div className="HeaderLogin__questionnaireIcon">
-                                    <EditQuestionnary />
-                                </div>
-                            </Link>
+                            {props.user?.type !== "outsourcing" && (
+                                <Link
+                                    className={`HeaderLogin__questionnaire ${props.menuFold ? "HeaderLogin__questionnaire_opacity" : ""}`}
+                                    to="/questionnaire"
+                                >
+                                    Анкетные данные
+                                    <div className="HeaderLogin__questionnaireIcon">
+                                        <EditQuestionnary />
+                                    </div>
+                                </Link>
+                            )}
 
                             <NotificationContainer
                                 menuFold={props.menuFold}
