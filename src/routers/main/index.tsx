@@ -19,7 +19,7 @@ export default function MainRouter() {
     const routerProps: IRouterProps = {
         ...appState,
         unauthorizedZone: unauthorizedZone(),
-        authorizedZone: authorizedZone(appState.roles),
+        authorizedZone: authorizedZone(),
     }
     return <Router {...routerProps} />
 }

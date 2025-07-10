@@ -1,8 +1,3 @@
-/* eslint-disable */
-
-// import LoginPage from 'pages/auth/login'
-// import ConfidentialityPage from 'pages/confidentiality'
-// import MainPage from 'pages/main'
 import React from "react"
 import { IRoute } from "types/route"
 
@@ -12,7 +7,7 @@ const FormSupplierPage = React.lazy(() => import("pages/formSupplier"))
 
 const MainPage = React.lazy(() => import("pages/main"))
 const ConfidentialityPage = React.lazy(() => import("pages/confidentiality"))
-const CommercialSecretyPage = React.lazy(() => import("pages/commercialSecret"))
+const CommercialSecretPage = React.lazy(() => import("pages/commercialSecret"))
 const DocumentsSupplierPage = React.lazy(
     () => import("pages/documentsSupplier")
 )
@@ -33,20 +28,13 @@ export const unauthorizedZone = (): IRoute[] => {
             key: 3,
             exact: true,
             path: "/commercialSecret",
-            Component: CommercialSecretyPage,
+            Component: CommercialSecretPage,
         },
-        // {
-        //     key: 4,
-        //     exact: true,
-        //     path: "/documentsSupplier",
-        //     Component: DocumentsSupplierPage,
-        // },
     ]
 }
 
-export const authorizedZone = (roles: string[]): IRoute[] => {
-    const routers: IRoute[] = []
-    routers.push(
+export const authorizedZone = (userType?: string): IRoute[] => {
+    const routers: IRoute[] = [
         {
             key: 0,
             exact: true,
@@ -63,7 +51,7 @@ export const authorizedZone = (roles: string[]): IRoute[] => {
             key: 3,
             exact: true,
             path: "/commercialSecret",
-            Component: CommercialSecretyPage,
+            Component: CommercialSecretPage,
         },
         {
             key: 4,
@@ -71,22 +59,25 @@ export const authorizedZone = (roles: string[]): IRoute[] => {
             path: "/documentsSupplier",
             Component: DocumentsSupplierPage,
         },
-        {
+    ]
+
+    if (!userType || userType !== "outsourcing") {
+        routers.push({
             key: 6,
             exact: true,
             path: "/questionnaire",
             Component: FormSupplierPage,
-        }
-    )
+        })
+    }
 
     return routers
 }
 
 export const unauthorizedZoneIroute = (): IRoute[] => {
     const services: IRoute[] = []
-    var arr = unauthorizedZone()
+    const arr = unauthorizedZone()
     let i = 0
-    arr.forEach(function (value, key) {
+    arr.forEach((value) => {
         i++
         services.push({
             key: i,

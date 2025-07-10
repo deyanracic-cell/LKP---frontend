@@ -32,6 +32,7 @@ const initialState: IUser = {
     questionnaireCanEdit: false as boolean,
     lkp_1cUrl: null as string | null,
     inn: "",
+    type: "",
 }
 
 export interface IMainRouterProps {

@@ -33,7 +33,6 @@ dayjs.extend(isoWeek)
 dayjs.extend(customParseFormat)
 
 const { Content } = Layout
-// dayjs.locale('ru')
 
 const LayoutContainer: React.FC = () => {
     const [searchText, setSearchText] = useState("")
@@ -118,6 +117,7 @@ const LayoutContainer: React.FC = () => {
                     <Content className="site-layout-content">
                         <div className="a-content">
                             {userState &&
+                            userState.type !== "outsourcing" &&
                             userState.currentSupplier &&
                             userState.needChkLegitimacy === true ? (
                                 <div>
@@ -127,6 +127,7 @@ const LayoutContainer: React.FC = () => {
                                 ""
                             )}
                             {userState &&
+                            userState.type !== "outsourcing" &&
                             !userState.uuid &&
                             !userState.currentSupplier &&
                             !userState.questionnaireRequired ? (
