@@ -41,8 +41,8 @@ export const ModalChangeApplicationContainer: React.FC<
     const dayDelivery = Form.useWatch("dayDelivery", form)
     const itemsOrderDays = Form.useWatch("itemsOrderDays", form)
 
-    // const [deliveryDaysLine, setDeliveryDaysLine] = useState<string>("")
-    // const [nearestDelivery, setNearestDelivery] = useState<string | null>(null)
+    const [deliveryDaysLine, setDeliveryDaysLine] = useState<string>("")
+    const [nearestDelivery, setNearestDelivery] = useState<string | null>(null)
 
     const stateCommon = useSelector((state: IRootState) => state.common)
     const stateSchedule = useSelector((state: IRootState) => state.schedule)
@@ -96,8 +96,8 @@ export const ModalChangeApplicationContainer: React.FC<
             filteredItemsOrderDays,
             weeksday
         )
-        // setDeliveryDaysLine(dateValues.join(", "))
-        // setNearestDelivery(dateValues[0]) // пишем ближайшую дату
+        setDeliveryDaysLine(dateValues.join(", "))
+        setNearestDelivery(dateValues[0]) // пишем ближайшую дату
     }, [dateFrom, dayDelivery, itemsOrderDays, form])
 
     useEffect(() => {
@@ -299,8 +299,8 @@ export const ModalChangeApplicationContainer: React.FC<
                 dateFrom: "",
                 dateTo: "",
                 deliveryDays: [],
-                // deliveryDaysLine: deliveryDaysLine,
-                // nearestDelivery: nearestDelivery,
+                deliveryDaysLine: deliveryDaysLine,
+                nearestDelivery: nearestDelivery,
             }
             const newDataObj: IScheduleApplicationDataAddApi = { ...data }
             const oldDataObj: IScheduleApplicationDataAddApi = { ...data }
@@ -395,8 +395,8 @@ export const ModalChangeApplicationContainer: React.FC<
             currentUser.currentSupplier.id,
             props.sdApplicationId,
             scheduleState.initialModalValue,
-            // deliveryDaysLine,
-            // nearestDelivery,
+            deliveryDaysLine,
+            nearestDelivery,
         ]
     )
 
@@ -805,8 +805,8 @@ export const ModalChangeApplicationContainer: React.FC<
             changeTempModeForm={changeTempModeForm}
             previewClick={previewClick}
             user={currentUser}
-            // deliveryDaysLine={deliveryDaysLine}
-            // nearestDelivery={nearestDelivery}
+            deliveryDaysLine={deliveryDaysLine}
+            nearestDelivery={nearestDelivery}
         />
     )
 }

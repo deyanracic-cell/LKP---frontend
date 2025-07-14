@@ -29,7 +29,7 @@ import { TitleModal } from "components/ui/titleModal/titleModal"
 import "./styles.css"
 import { BaseButton } from "components/ui/BaseButton/BaseButton"
 import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
-// import { Divider } from "antd/lib"
+import { Divider } from "antd/lib"
 import { RuleObject } from "antd/es/form"
 
 const { Option } = Select
@@ -1189,7 +1189,6 @@ export const ModalChangeApplicationForm: React.FC<
                     >
                         <TextArea rows={2} />
                     </Form.Item>
-                    {/* ВРЕМЕННО СКРЫЛИ
                     <Divider
                         style={{
                             borderColor: "var(--COLOR_ITEMS-FIRST)",
@@ -1223,7 +1222,7 @@ export const ModalChangeApplicationForm: React.FC<
                         <p className="ModalChangeApplicationForm__subtitleValue">
                             {props.nearestDelivery}
                         </p>
-                    </Form.Item> */}
+                    </Form.Item>
                 </Spin>
             </Form>
         </Modal>
