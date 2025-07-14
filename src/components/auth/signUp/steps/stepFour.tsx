@@ -33,7 +33,7 @@ const SignUpFormStepFour: FC<ISignUpFormStepFourProps> = ({
                 поставщика
             </h3>
             {legitimacy?.length > 0 &&
-                legitimacy?.map((info) => {
+                legitimacy?.map((info, idx) => {
                     const parser = new DOMParser()
                     const content = parser.parseFromString(
                         info.html,
@@ -70,7 +70,7 @@ const SignUpFormStepFour: FC<ISignUpFormStepFourProps> = ({
                         >
                             <Checkbox value={info.id}>
                                 <div className="StepFour__checkbox_wrapper">
-                                    <span>{info.priority}.&nbsp;</span>
+                                    <span>{idx + 1}.&nbsp;</span>
                                     <div
                                         className="StepFour__title"
                                         dangerouslySetInnerHTML={{
