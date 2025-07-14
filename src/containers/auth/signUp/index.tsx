@@ -11,10 +11,10 @@ import { authActions } from "redux/actions"
 import { lsSaveToken } from "modules/local_storage/token"
 import { useSignUpFormFilters } from "containers/auth/signUp/useSignUpFormFilters"
 import { Spin } from "antd/lib"
+import useFilteredLegitimacy from "hooks/useFilteredLegitimacy"
 import { useInnFormHandler } from "./useInnFormHandler"
 import { useCheckEmail } from "./useCheckEmail"
 import { useCheckPhone } from "./useCheckPhone"
-import useFilteredLegitimacy from "./useFilteredLegitimacy"
 
 export const SignUpContainer = () => {
     const navigate = useNavigate()

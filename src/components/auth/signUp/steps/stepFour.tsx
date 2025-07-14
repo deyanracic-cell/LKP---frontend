@@ -4,6 +4,7 @@ import { Checkbox, Form } from "antd"
 import { StepsForm } from "@ant-design/pro-components"
 import environment from "config"
 import { ILegitimacy } from "api/common/types"
+import { REQUIRED_POINTS_OF_LEGITIMACY } from "const/constants"
 import "../styles.css"
 
 interface ISignUpFormStepFourProps {
@@ -12,8 +13,6 @@ interface ISignUpFormStepFourProps {
     setLoading: Dispatch<SetStateAction<boolean>>
     legitimacy: ILegitimacy[]
 }
-
-const REQUIRED_POINTS_OF_LEGITIMACY = [1, 2, 4, 5, 6, 7, 11]
 
 const SignUpFormStepFour: FC<ISignUpFormStepFourProps> = ({
     captchaRef,
