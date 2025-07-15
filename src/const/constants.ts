@@ -132,3 +132,5 @@ export const EXCELJS_BORDER: Partial<ExcelJS.Borders> = {
     left: { style: "thin" },
     right: { style: "thin" },
 }
+
+export const REQUIRED_POINTS_OF_LEGITIMACY = [1, 2, 4, 5, 6, 7, 11]

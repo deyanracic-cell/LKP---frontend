@@ -47,3 +47,10 @@ interface ITutorials {
 export interface ITutorialsResponse extends ICommonResponse {
     data: ITutorials[]
 }
+
+export interface ILegitimacy {
+    id: string
+    name: string
+    html: string
+    priority: number
+}

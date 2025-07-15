@@ -131,16 +131,14 @@ export const FormSupplierContainer: React.FC = () => {
             formMapRef.current[2].current?.setFieldsValue(thirdStepValues)
         }
 
-        formMapRef.current[3].current?.setFieldsValue({
+        formMapRef.current[4].current?.setFieldsValue({
             files: formData.fourthStep?.fileList?.reduce(
                 (obj, cur) => ({ ...obj, [cur.codeFile]: returnFileObj(cur) }),
                 {}
             ),
         })
 
-        setFileUploadList(
-            formData.fourthStep?.fileList ? formData.fourthStep.fileList : []
-        )
+        setFileUploadList(formData.fourthStep?.fileList ?? [])
     }, [])
 
     // нормализация полей, если анкета была ранее отправлена/сохранена
@@ -282,17 +280,7 @@ export const FormSupplierContainer: React.FC = () => {
                 }
             }
         }
-    }, [
-        formActiveResponse,
-        waresGroupsResponse,
-        diadocCounteragentsFetch,
-        setDisabledForm,
-        setRequiredPriority,
-        setFormValues,
-        setStatusName,
-        setFormId,
-        setFileUploadList,
-    ])
+    }, [formActiveResponse, userState.questionnaireCanEdit])
 
     useEffect(() => {
         if (contactListResponse?.data) {

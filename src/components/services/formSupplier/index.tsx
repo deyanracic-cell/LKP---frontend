@@ -40,11 +40,13 @@ import { getInfoPriorityGroup } from "./helpers"
 import { FormSupplierStepOne } from "./steps/stepOne"
 import { FormSupplierStepTwo } from "./steps/stepTwo"
 import { FormSupplierStepThree } from "./steps/stepThree"
-import { FormSupplierStepFour } from "./steps/stepFour"
+import FormSupplierStepFour from "./steps/stepFour"
+import { FormSupplierStepFive } from "./steps/stepFive"
 import { useFormSupplierData } from "./useFormSupplierData"
 import { useAlcoholLicenseLogic } from "./useAlcoholLicenseLogic"
 import { useBankData } from "./useBankData"
 import { useBankAdditionalDetailsData } from "./useBankAdditionalDetailsData"
+import useFilteredLegitimacy from "hooks/useFilteredLegitimacy"
 import "./styles.css"
 
 export interface IFormSupplierComponentProps {
@@ -131,7 +133,11 @@ export const FormSupplierComponent: FC<IFormSupplierComponentProps> = memo(
             loadingFormats,
             standardFormsResponse,
             loadingStandardForms,
+            legitimacy,
+            loadingLegitimacy,
         } = useFormSupplierData()
+
+        const filteredLegitimacy = useFilteredLegitimacy(legitimacy)
 
         const { isAlco, setIsAlco, optionsDisabledAlco } =
             useAlcoholLicenseLogic(props.formMapRef)
@@ -642,7 +648,8 @@ export const FormSupplierComponent: FC<IFormSupplierComponentProps> = memo(
                         loadingFormats ||
                         loadingStandardForms ||
                         loadingCitiesTransportScheme ||
-                        props.isLoadingDiadocCounteragents
+                        props.isLoadingDiadocCounteragents ||
+                        loadingLegitimacy
                     }
                 >
                     <StepsForm
@@ -832,6 +839,10 @@ export const FormSupplierComponent: FC<IFormSupplierComponentProps> = memo(
                             }
                         />
                         <FormSupplierStepFour
+                            isDisabledForm={props.disabledForm}
+                            legitimacy={filteredLegitimacy}
+                        />
+                        <FormSupplierStepFive
                             disabledForm={props.disabledForm}
                             blockingFiled={blockingFiled}
                             priceListTemplateLink={priceListTemplateLink}

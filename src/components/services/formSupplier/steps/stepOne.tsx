@@ -628,7 +628,12 @@ export const FormSupplierStepOne: FC<IFormSupplierStepOneProps> = memo(
                                 "documentManager",
                             ]}
                             colProps={{ md: 9, xl: 6 }}
-                            rules={[validationRules.required]}
+                            rules={[
+                                {
+                                    required: !props.blockingFiled,
+                                    message: "Поле обязательно для заполнения",
+                                },
+                            ]}
                             fieldProps={{
                                 onChange: (v) => {
                                     props.handleNoNumberChange(v)
@@ -911,6 +916,10 @@ export const FormSupplierStepOne: FC<IFormSupplierStepOneProps> = memo(
                                 ({ getFieldValue }) => {
                                     return {
                                         validator(_, value) {
+                                            if (props.blockingFiled) {
+                                                return Promise.resolve()
+                                            }
+
                                             const positionViceManager =
                                                 getFieldValue(
                                                     "positionViceManager"

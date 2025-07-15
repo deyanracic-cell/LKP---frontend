@@ -1,101 +1,82 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-// eslint-disable-next-line import/no-extraneous-dependencies
-import { FileExcelOutlined } from "@ant-design/icons"
-import type { UploadRequestOption } from "rc-upload/lib/interface"
-import {
-    ProCard,
-    ProFormItem,
-    ProFormUploadButton,
-    StepsForm,
-} from "@ant-design/pro-components"
-import React, { memo } from "react"
-import { Button } from "antd/lib"
-import "../styles.css"
-import { IFormSupplierStepFourProps } from "types"
+import React, { FC } from "react"
+import { Checkbox, Form } from "antd"
+import { StepsForm } from "@ant-design/pro-components"
+import { ILegitimacy } from "api/common/types"
+import { REQUIRED_POINTS_OF_LEGITIMACY } from "const/constants"
 
-export const FormSupplierStepFour: React.FC<IFormSupplierStepFourProps> = memo(
-    (props) => {
-        return (
-            <StepsForm.StepForm
-                className="FormSupplierComponent__step"
-                name="step4"
-                title="Дополнительные документы"
-                disabled={props.disabledForm}
-                scrollToFirstError
-            >
-                <ProFormItem
-                    label={
-                        <p className="FormSupplierComponent__subtitle">
-                            Шаблон прайс-листа
-                        </p>
-                    }
-                >
-                    {props.priceListTemplateLink ? (
-                        <Button
-                            type="link"
-                            href={props.priceListTemplateLink}
-                            target="_blank"
-                            rel="noreferrer"
-                            download
-                            icon={<FileExcelOutlined />}
-                            color="default"
-                            // variant="outlined"
-                        >
-                            cкачать
-                        </Button>
-                    ) : (
-                        <Button
-                            type="link"
-                            rel="noreferrer"
-                            icon={<FileExcelOutlined />}
-                            color="default"
-                            // variant="outlined"
-                        >
-                            отсутствует файл
-                        </Button>
-                    )}
-                </ProFormItem>
+interface IFormSupplierStepFourProps {
+    isDisabledForm: boolean
+    legitimacy: ILegitimacy[]
+}
 
-                <ProCard
-                    title="Добавить файлы"
-                    bordered
-                    headerBordered
-                    className="FormSupplierComponent__download"
-                >
-                    {props.filesResponse?.data.map((f) => {
-                        return (
-                            <ProFormUploadButton
-                                className="FormSupplierComponent__downloadButton"
-                                disabled={props.blockingFiled}
-                                key={f.code}
-                                title="Загрузить"
-                                label={
-                                    <p className="FormSupplierComponent__subtitle">
-                                        {f.title}
-                                    </p>
-                                }
-                                name={["files", f.code]}
-                                max={1}
-                                fileList={props.returnFileList(f.code)}
-                                fieldProps={{
-                                    customRequest: (
-                                        options: UploadRequestOption<any>
-                                    ) => {
-                                        return props.uploadFile(options, f.code)
+const FormSupplierStepFour: FC<IFormSupplierStepFourProps> = ({
+    isDisabledForm,
+    legitimacy,
+}) => {
+    return (
+        <StepsForm.StepForm
+            className="FormSupplierComponent__step"
+            name="step4"
+            title="Подтверждение работы в ЛКП"
+            disabled={isDisabledForm}
+            scrollToFirstError
+        >
+            <h3>
+                Согласие контрагента с условиями работы в Личном кабинете
+                поставщика
+            </h3>
+            {legitimacy?.length > 0 &&
+                legitimacy?.map((info, idx) => {
+                    const parser = new DOMParser()
+                    const content = parser.parseFromString(
+                        info.html,
+                        "text/html"
+                    )
+                    const anchors = content.getElementsByTagName("a")
+                    Array.from(anchors).forEach((a) => {
+                        a.setAttribute("target", "_blank")
+                    })
+                    const isRequired = REQUIRED_POINTS_OF_LEGITIMACY.includes(
+                        info.priority
+                    )
+
+                    return (
+                        <Form.Item
+                            key={info.id}
+                            name={["legitimacy", info.id]}
+                            valuePropName="checked"
+                            className="FormSupplierComponent__step_four__wrapper"
+                            rules={[
+                                {
+                                    validator: (_, value) => {
+                                        if (!value && isRequired) {
+                                            return Promise.reject(
+                                                new Error(
+                                                    "Пожалуйста, подтвердите согласие"
+                                                )
+                                            )
+                                        }
+                                        return Promise.resolve()
                                     },
-                                    onRemove: props.deleteFile,
-                                }}
-                                rules={[
-                                    {
-                                        required: f.required,
-                                        message: "Загрузите обязательный файл",
-                                    },
-                                ]}
-                            />
-                        )
-                    })}
-                </ProCard>
-            </StepsForm.StepForm>
-        )
-    }
-)
+                                },
+                            ]}
+                        >
+                            <Checkbox value={info.id}>
+                                <div className="FormSupplierComponent__step_four__checkbox_wrapper">
+                                    <span>{idx + 1}.&nbsp;</span>
+                                    <div
+                                        className="FormSupplierComponent__step_four__title"
+                                        dangerouslySetInnerHTML={{
+                                            __html: content.body.innerHTML,
+                                        }}
+                                    />
+                                </div>
+                            </Checkbox>
+                        </Form.Item>
+                    )
+                })}
+        </StepsForm.StepForm>
+    )
+}
+
+export default FormSupplierStepFour
