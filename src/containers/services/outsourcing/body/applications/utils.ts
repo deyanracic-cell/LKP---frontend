@@ -68,7 +68,6 @@ export const getFormattedTime = (date: string, time: string) => {
 export const changeTimeEndInApplications = (
     applications: IOutsourcingAddDayEmployeeTableRow[]
 ): IOutsourcingAddDayEmployeeTableRow[] => {
-    console.log("applications", applications)
     return applications.map((application) => {
         const timeEnd = application?.timeEnd || ""
         const timeBreak = application?.timeBreak || 0
