@@ -23,6 +23,13 @@ const getHours = (
             employee.timeEnd &&
             employee.timeStart
         ) {
+            if (employee?.timeWork && typeof employee?.timeWork === "number") {
+                const time = employee?.timeWork || 0
+                const minutes = Math.round(time * 60)
+
+                return totalMinutes + minutes
+            }
+
             const startTime = dayjs(employee.timeStart, "HH:mm")
             const endTime = dayjs(employee.timeEnd, "HH:mm")
 
@@ -63,46 +70,4 @@ export const getFormattedTime = (date: string, time: string) => {
     const currentDate = dayjs(date).format("YYYY-MM-DD")
     const currentTimeStart = time || "00:00:00"
     return `${currentDate}T${currentTimeStart}`
-}
-
-export const changeTimeEndInApplications = (
-    applications: IOutsourcingAddDayEmployeeTableRow[]
-): IOutsourcingAddDayEmployeeTableRow[] => {
-    return applications.map((application) => {
-        const timeEnd = application?.timeEnd || ""
-        const timeBreak = application?.timeBreak || 0
-
-        if (!timeEnd) {
-            return application
-        }
-
-        const [hoursStr, minutesStr, secondsStr = "00"] = timeEnd.split(":")
-        const hours = Number(hoursStr)
-        const minutes = Number(minutesStr)
-        const seconds = Number(secondsStr)
-
-        const isInvalidTime =
-            Number.isNaN(hours) ||
-            Number.isNaN(minutes) ||
-            Number.isNaN(seconds) ||
-            hours < 0 ||
-            minutes < 0 ||
-            minutes > 59 ||
-            seconds < 0 ||
-            seconds > 59
-
-        if (isInvalidTime) {
-            return application
-        }
-
-        const baseTime = dayjs().hour(hours).minute(minutes).second(seconds)
-        const breakHours = Math.floor(timeBreak)
-        const breakMinutes = Math.round((timeBreak - breakHours) * 60)
-        const newTimeEnd = baseTime
-            .add(breakHours, "hour")
-            .add(breakMinutes, "minute")
-            .format("HH:mm:ss")
-
-        return { ...application, timeEnd: newTimeEnd }
-    })
 }
