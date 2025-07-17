@@ -1,6 +1,6 @@
 /* eslint-disable */
 
-import React, { useMemo } from "react"
+import { FC, useMemo } from "react"
 import {
     Button,
     Form,
@@ -18,12 +18,13 @@ import {
     Popconfirm,
     Tabs,
     Modal,
+    FormInstance,
 } from "antd"
 import { getColumnSearchProps } from "modules/utils"
 import {
     actionStatus,
     DateFormat,
-    IApplicationProps,
+    IValue,
     IWaresLists,
     StatusApplication,
 } from "types"
@@ -39,7 +40,6 @@ import {
     WarningTwoTone,
     SearchOutlined,
 } from "@ant-design/icons"
-import "./styles.css"
 import {
     beforeUploadExcel,
     excelMimeTypes,
@@ -53,207 +53,229 @@ import { ButtonIcon } from "components/ui/buttonIcon/buttonIcon"
 import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
 import { BaseButton } from "components/ui/BaseButton/BaseButton"
 import { PageHeader } from "@ant-design/pro-layout"
+import "./styles.css"
 
-// const { confirm } = Modal;
+interface IApplicationComponentProps {
+    isLoading: boolean
+    closeModal: () => void
+    data: IWaresLists[]
+    applyParameters: (
+        status: string,
+        funcAfter?: (applicationId: string) => void
+    ) => void
+    waresGroup?: string
+    activeWares: boolean
+    setActiveWares: (activeWares: boolean) => void
+    form: FormInstance
+    getColumnsAdd: (regions: IValue[], approvalPosition: string[]) => any
+    regions: IValue[]
+    openCommentModal: (
+        rowIndex: number,
+        regId: string,
+        text: string,
+        recordId: string
+    ) => void
+    historyClick: (record: IWaresLists) => any
+    titleApplication: string
+    uploadExcel: any
+    approvalPositions: string[]
+    handleClickDownloadExcel: () => void
+    reApproveClick: () => void
+    sendToApproveClick: (applicationId?: string) => void
+    cancelFormationClick: () => void
+    statusApplication: IValue
+    groupClick: () => void
+    editApplicationId: string
+    baseDocument: IValue
+    confirmSearch: (value: string, field: string) => void
+    activeKey: string
+    setActiveKey: (activeKey: string) => void
+}
 
-export const ApplicationComponent: React.FC<IApplicationProps> = (
-    props: IApplicationProps
-) => {
+export const ApplicationComponent: FC<IApplicationComponentProps> = (props) => {
     const { data: directions } =
         priceChangeApi.endpoints.getDirections.useQuery()
-    function getColumns() {
-        const commonColumns = [
-            {
-                title: (
-                    <p className="ApplicationComponent__tableTitle">
-                        Группа прайса
-                    </p>
-                ),
-                dataIndex: "group",
-                key: "group",
-                align: "left",
-                className: "min-width",
-                width: 60,
-            },
-            {
-                title: (
-                    <p className="ApplicationComponent__tableTitle">
-                        Номенклатура
-                    </p>
-                ),
-                children: [
-                    {
-                        title: (
-                            <Tooltip
-                                title="Показывать только активную номенклатуру"
-                                key="disabled"
-                            >
-                                <Space>
-                                    <Switch
-                                        className="ApplicationComponent__tableSwitch"
-                                        defaultChecked={props.activeWares}
-                                        onChange={props.setActiveWares}
-                                    />
-                                    Активные
-                                </Space>
-                            </Tooltip>
-                        ),
-                        dataIndex: "activity",
-                        key: "activity",
-                        align: "center",
-                        width: 120,
-                        render: (activity: boolean) => {
-                            return activity ? (
-                                <CheckOutlined
-                                    style={{ color: "green" }}
-                                    rev={undefined}
+
+    const columns = [
+        {
+            title: (
+                <p className="ApplicationComponent__tableTitle">
+                    Группа прайса
+                </p>
+            ),
+            dataIndex: "group",
+            key: "group",
+            align: "left",
+            className: "min-width",
+            width: 60,
+        },
+        {
+            title: (
+                <p className="ApplicationComponent__tableTitle">Номенклатура</p>
+            ),
+            children: [
+                {
+                    title: (
+                        <Tooltip
+                            title="Показывать только активную номенклатуру"
+                            key="disabled"
+                        >
+                            <Space>
+                                <Switch
+                                    className="ApplicationComponent__tableSwitch"
+                                    defaultChecked={props.activeWares}
+                                    onChange={props.setActiveWares}
                                 />
-                            ) : (
-                                <ButtonDeleteIcon />
-                            )
-                        },
+                                Активные
+                            </Space>
+                        </Tooltip>
+                    ),
+                    dataIndex: "activity",
+                    key: "activity",
+                    align: "center",
+                    width: 120,
+                    render: (activity: boolean) => {
+                        return activity ? (
+                            <CheckOutlined
+                                style={{ color: "green" }}
+                                rev={undefined}
+                            />
+                        ) : (
+                            <ButtonDeleteIcon />
+                        )
                     },
-                    {
-                        title: (
-                            <p className="ApplicationComponent__tableTitle">
-                                Код
-                            </p>
-                        ),
-                        dataIndex: "code",
-                        key: "code",
-                        align: "left",
-                        width: 100,
-                        ...getColumnSearchProps("code", "по коду"),
-                    },
-                    {
-                        title: (
-                            <p className="ApplicationComponent__tableTitle">
-                                Наименование
-                            </p>
-                        ),
-                        dataIndex: "name",
-                        key: "name",
-                        align: "center",
-                        width: 120,
-                        ...getColumnSearchProps("name", "по наименованию"),
-                        render: (name: string, record: IWaresLists) => {
-                            return (
-                                <Row align="middle" wrap={false}>
-                                    <Col>
-                                        {record.warning ? (
-                                            <Button
-                                                className="ApplicationComponent__btnWarning"
-                                                type="link"
-                                                size="small"
-                                                title="Подробнее об ошибке"
-                                                style={{ padding: 0 }}
-                                                icon={
-                                                    <WarningTwoTone
-                                                        twoToneColor={
-                                                            "var(--COLOR-ITEMS-SECOND)"
-                                                        }
-                                                        rev={undefined}
-                                                    />
-                                                }
-                                                onClick={(event) => {
-                                                    Modal.warning({
-                                                        title: "Внимание!",
-                                                        content:
-                                                            record.warningDescription,
-                                                    })
-                                                }}
-                                            />
-                                        ) : (
-                                            ""
-                                        )}
-                                    </Col>
-                                    <Col>
-                                        <span style={{ whiteSpace: "nowrap" }}>
-                                            {name}
-                                        </span>
-                                    </Col>
-                                    <Col
-                                        flex="auto"
-                                        style={{ textAlign: "right" }}
-                                    >
+                },
+                {
+                    title: (
+                        <p className="ApplicationComponent__tableTitle">Код</p>
+                    ),
+                    dataIndex: "code",
+                    key: "code",
+                    align: "left",
+                    width: 100,
+                    ...getColumnSearchProps("code", "по коду"),
+                },
+                {
+                    title: (
+                        <p className="ApplicationComponent__tableTitle">
+                            Наименование
+                        </p>
+                    ),
+                    dataIndex: "name",
+                    key: "name",
+                    align: "center",
+                    width: 120,
+                    ...getColumnSearchProps("name", "по наименованию"),
+                    render: (name: string, record: IWaresLists) => {
+                        return (
+                            <Row align="middle" wrap={false}>
+                                <Col>
+                                    {record.warning ? (
                                         <Button
-                                            className="ApplicationComponent__btnEditApplication"
+                                            className="ApplicationComponent__btnWarning"
                                             type="link"
                                             size="small"
-                                            title="История изменения цены"
+                                            title="Подробнее об ошибке"
                                             style={{ padding: 0 }}
                                             icon={
-                                                <InfoCircleOutlined
-                                                    style={{
-                                                        color: "var(--COLOR_ITEMS-FIRST)",
-                                                    }}
+                                                <WarningTwoTone
+                                                    twoToneColor={
+                                                        "var(--COLOR-ITEMS-SECOND)"
+                                                    }
                                                     rev={undefined}
                                                 />
                                             }
                                             onClick={(event) => {
-                                                // If you don't want click extra trigger collapse, you can prevent this:
-                                                event.stopPropagation()
-                                                props.historyClick(record)
+                                                Modal.warning({
+                                                    title: "Внимание!",
+                                                    content:
+                                                        record.warningDescription,
+                                                })
                                             }}
                                         />
-                                    </Col>
-                                </Row>
+                                    ) : (
+                                        ""
+                                    )}
+                                </Col>
+                                <Col>
+                                    <span style={{ whiteSpace: "nowrap" }}>
+                                        {name}
+                                    </span>
+                                </Col>
+                                <Col flex="auto" style={{ textAlign: "right" }}>
+                                    <Button
+                                        className="ApplicationComponent__btnEditApplication"
+                                        type="link"
+                                        size="small"
+                                        title="История изменения цены"
+                                        style={{ padding: 0 }}
+                                        icon={
+                                            <InfoCircleOutlined
+                                                style={{
+                                                    color: "var(--COLOR_ITEMS-FIRST)",
+                                                }}
+                                                rev={undefined}
+                                            />
+                                        }
+                                        onClick={(event) => {
+                                            // If you don't want click extra trigger collapse, you can prevent this:
+                                            event.stopPropagation()
+                                            props.historyClick(record)
+                                        }}
+                                    />
+                                </Col>
+                            </Row>
 
-                                // <Space direction="horizontal">
-                                //   <span style={{ whiteSpace: "nowrap" }}>{name}</span>
-                                //   <Button
-                                //     type="link"
-                                //     size="small"
-                                //     title="История изменения цены"
-                                //     style={{ padding: 0 }}
-                                //     icon={<InfoCircleOutlined />}
-                                //     onClick={(event) => {
-                                //       // If you don't want click extra trigger collapse, you can prevent this:
-                                //       event.stopPropagation();
-                                //       props.historyClick(record);
-                                //     }}
-                                //   />
-                                // </Space>
-                            )
-                        },
+                            // <Space direction="horizontal">
+                            //   <span style={{ whiteSpace: "nowrap" }}>{name}</span>
+                            //   <Button
+                            //     type="link"
+                            //     size="small"
+                            //     title="История изменения цены"
+                            //     style={{ padding: 0 }}
+                            //     icon={<InfoCircleOutlined />}
+                            //     onClick={(event) => {
+                            //       // If you don't want click extra trigger collapse, you can prevent this:
+                            //       event.stopPropagation();
+                            //       props.historyClick(record);
+                            //     }}
+                            //   />
+                            // </Space>
+                        )
                     },
-                    {
-                        title: (
-                            <p className="ApplicationComponent__tableTitle">
-                                Производитель
-                            </p>
-                        ),
-                        dataIndex: "producer",
-                        key: "producer",
-                        align: "left",
-                        width: 150,
-                    },
-                ],
+                },
+                {
+                    title: (
+                        <p className="ApplicationComponent__tableTitle">
+                            Производитель
+                        </p>
+                    ),
+                    dataIndex: "producer",
+                    key: "producer",
+                    align: "left",
+                    width: 150,
+                },
+            ],
 
-                ...getColumnSearchProps(
-                    "",
-                    "по ШК/Артикулу",
-                    props.confirmSearch,
-                    undefined,
-                    <Button
-                        type="dashed"
-                        className="ApplicationComponent__searchDashed"
-                    >
-                        <SearchOutlined
-                            style={{ fontSize: "18px" }}
-                            rev={undefined}
-                        />
-                    </Button>
-                ),
-            },
+            ...getColumnSearchProps(
+                "",
+                "по ШК/Артикулу",
+                props.confirmSearch,
+                undefined,
+                <Button
+                    type="dashed"
+                    className="ApplicationComponent__searchDashed"
+                >
+                    <SearchOutlined
+                        style={{ fontSize: "18px" }}
+                        rev={undefined}
+                    />
+                </Button>
+            ),
+        },
 
-            ...props.getColumnsAdd(props.regions, props.approvalPositions),
-        ]
-
-        return commonColumns
-    }
-
-    const columns = getColumns()
+        ...props.getColumnsAdd(props.regions, props.approvalPositions),
+    ]
 
     const vc1 = useMemo(() => {
         return VList({
@@ -262,19 +284,17 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
             resetTopWhenDataChange: true,
         })
     }, [])
+
     const items = [
         {
             label: <p className="ApplicationComponent__tabTitle">Основное</p>,
             key: "main",
             children: (
                 <Form
-                    // labelCol={{ span: 7 }}
                     form={props.form}
                     layout="inline"
                     size="small"
-                    initialValues={{
-                        direction: directions ? directions[0].value : "",
-                    }}
+                    initialValues={{ direction: directions?.[0]?.value ?? "" }}
                 >
                     <div className="ApplicationComponent__formFilter">
                         <Col>
@@ -351,7 +371,6 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                                         Статус заявки
                                     </p>
                                 }
-                                // labelCol={{ span: 13 }}
                             >
                                 <p className="ApplicationComponent__statusValue">
                                     {props.statusApplication.value}
@@ -362,7 +381,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                             .get(
                                 props.statusApplication.id as StatusApplication
                             )
-                            ?.access.includes("group") ? (
+                            ?.access.includes("group") && (
                             <Col>
                                 <Button
                                     className="ApplicationComponent__groupFill"
@@ -373,11 +392,9 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                                     Групповое заполнение
                                 </Button>
                             </Col>
-                        ) : (
-                            ""
                         )}
                     </div>
-                    {props.baseDocument?.id ? (
+                    {props.baseDocument?.id && (
                         <Row style={{ width: "100%", marginTop: 10 }}>
                             <Col>
                                 <Form.Item
@@ -388,13 +405,10 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                                 </Form.Item>
                             </Col>
                         </Row>
-                    ) : (
-                        ""
                     )}
                     <Table
                         id="application-wares-table ApplicationComponent__table"
                         className="ApplicationComponent__table"
-                        // loading={props.loading}
                         //@ts-ignore
                         columns={columns}
                         dataSource={props.data}
@@ -402,8 +416,6 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                         bordered
                         size="small"
                         pagination={false}
-                        // pagination={false}
-                        // sticky={true}
                         scroll={{ x: "max-content", y: "calc(30vh)" }}
                         components={vc1}
                         rowClassName={() => "editable-row"}
@@ -443,7 +455,6 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                                 Комментарий
                             </p>
                         }
-                        // labelCol={{ span: 1 }}
                         style={{ width: "100%" }}
                         rules={[{ required: true, message: "" }]}
                     >
@@ -453,26 +464,16 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
             ),
         },
     ]
-    // if (props.editApplicationId) {
+
     items.push({
         label: <p className="ApplicationComponent__tabTitle">Вложения</p>,
         key: "attachments",
         children: <AttachmentsContainer />,
     })
-    // }
 
     return (
         <PageHeader
             className="ApplicationComponent"
-            // className="modal application-price-change ApplicationComponent"
-            // width="calc(90vw)"
-            // centered
-            // keyboard={false}
-            // maskClosable={false}
-            // getContainer={false}
-            // open={props.visible}
-            // onCancel={props.closeModal}
-            // closeIcon={<CloseIcon />}
             title={
                 <div className="ApplicationComponent__headerContainer">
                     <TitleModal text={props.titleApplication} />
@@ -481,7 +482,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                             .get(
                                 props.statusApplication.id as StatusApplication
                             )
-                            ?.access.includes("upload") ? (
+                            ?.access.includes("upload") && (
                             <Upload
                                 accept={excelMimeTypes.toString()}
                                 customRequest={props.uploadExcel}
@@ -490,23 +491,21 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                                 showUploadList={false}
                             >
                                 <ButtonIcon
-                                    disabled={props.loading}
+                                    disabled={props.isLoading}
                                     key="upload"
                                     title="Загрузить"
                                     className="upload"
                                     icon={<ExcelIcon />}
                                 />
                             </Upload>
-                        ) : (
-                            ""
                         )}
                         {actionStatus
                             .get(
                                 props.statusApplication.id as StatusApplication
                             )
-                            ?.access.includes("download") ? (
+                            ?.access.includes("download") && (
                             <ButtonIcon
-                                disabled={props.loading}
+                                disabled={props.isLoading}
                                 key="download"
                                 title="Загрузить"
                                 className="upload"
@@ -515,8 +514,6 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                                     props.handleClickDownloadExcel()
                                 }}
                             />
-                        ) : (
-                            ""
                         )}
                     </div>
                 </div>
@@ -529,30 +526,21 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                     style={{ marginRight: 0, marginLeft: 0, width: "100%" }}
                 >
                     <Col>
-                        {/* <Button
-                            disabled={props.loading}
-                            className="red"
-                            onClick={props.closeModal}
-                            key="cancel"
-                            icon={<CloseOutlined rev={undefined} />}
-                        >
-                            Отмена{" "}
-                        </Button> */}
                         <ButtonDashed
                             text="Отмена"
                             onClick={props.closeModal}
                             key="cancel"
-                            disabled={props.loading}
+                            disabled={props.isLoading}
                         />
                     </Col>
                     {actionStatus
                         .get(props.statusApplication.id as StatusApplication)
-                        ?.access.includes("save") ? (
+                        ?.access.includes("save") && (
                         <Col>
                             <BaseButton
                                 key="save"
                                 text="Записать и закрыть"
-                                disabled={props.loading}
+                                disabled={props.isLoading}
                                 onClick={() =>
                                     props.applyParameters(
                                         StatusApplication.formation
@@ -561,17 +549,15 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                                 type="button"
                             />
                         </Col>
-                    ) : (
-                        ""
                     )}
                     {actionStatus
                         .get(props.statusApplication.id as StatusApplication)
-                        ?.access.includes("formation") ? (
+                        ?.access.includes("formation") && (
                         <Col>
                             <BaseButton
                                 key="formation"
                                 text="Сформировать заявку"
-                                disabled={props.loading}
+                                disabled={props.isLoading}
                                 onClick={() =>
                                     props.applyParameters(
                                         StatusApplication.formed,
@@ -596,15 +582,13 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                                 type="button"
                             />
                         </Col>
-                    ) : (
-                        ""
                     )}
                     {actionStatus
                         .get(props.statusApplication.id as StatusApplication)
-                        ?.access.includes("saveReApprove") ? (
+                        ?.access.includes("saveReApprove") && (
                         <Col>
                             <BaseButton
-                                disabled={props.loading}
+                                disabled={props.isLoading}
                                 key="saveReApprove"
                                 text="Сохранить"
                                 onClick={() =>
@@ -615,15 +599,13 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                                 type="button"
                             />
                         </Col>
-                    ) : (
-                        ""
                     )}
                     {actionStatus
                         .get(props.statusApplication.id as StatusApplication)
-                        ?.access.includes("cancelFormation") ? (
+                        ?.access.includes("cancelFormation") && (
                         <Col>
                             <ButtonDashed
-                                disabled={props.loading}
+                                disabled={props.isLoading}
                                 key="cancelFormation"
                                 text="Отменить формирование заявки"
                                 onClick={(e) => {
@@ -631,53 +613,45 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                                 }}
                             />
                         </Col>
-                    ) : (
-                        ""
                     )}
                     {actionStatus
                         .get(props.statusApplication.id as StatusApplication)
-                        ?.access.includes("sendToApprove") ? (
+                        ?.access.includes("sendToApprove") && (
                         <Col>
                             <Popconfirm
                                 title="Дальнейшее изменение заявки будет невозможно. Продолжить?"
                                 onConfirm={() => props.sendToApproveClick()}
-                                // okText="Yes"
                             >
                                 <BaseButton
-                                    disabled={props.loading}
+                                    disabled={props.isLoading}
                                     key="sendToApprove"
                                     text="Отправить на согласование"
                                     type="button"
                                 />
                             </Popconfirm>
                         </Col>
-                    ) : (
-                        ""
                     )}
                     {actionStatus
                         .get(props.statusApplication.id as StatusApplication)
-                        ?.access.includes("reApprove") ? (
+                        ?.access.includes("reApprove") && (
                         <Col>
                             <Popconfirm
                                 title="Отправить заявку на пересогласование?"
                                 onConfirm={() => props.reApproveClick()}
-                                // okText="Yes"
                             >
                                 <BaseButton
-                                    disabled={props.loading}
+                                    disabled={props.isLoading}
                                     key="reApprove"
                                     text="Пересогласовать"
                                     type="button"
                                 />
                             </Popconfirm>
                         </Col>
-                    ) : (
-                        ""
                     )}
                 </Row>
             }
         >
-            <Spin spinning={props.loading} delay={300}>
+            <Spin spinning={props.isLoading} delay={300}>
                 <Tabs
                     className="ApplicationComponent__tabs"
                     activeKey={props.activeKey}
@@ -703,7 +677,7 @@ export const ApplicationComponent: React.FC<IApplicationProps> = (
                             props.setActiveKey(key)
                         }
                     }}
-                ></Tabs>
+                />
             </Spin>
         </PageHeader>
     )

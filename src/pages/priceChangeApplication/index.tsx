@@ -1,12 +1,10 @@
-/* eslint-disable */
-
 import { Spin } from "antd"
 import { useSelector } from "react-redux"
 import { IRootState } from "redux/reducers/state"
-import "./styles.css"
 import { ApplicationContainer } from "containers/services/priceChange/application"
+import "./styles.css"
 
-export default function PriceChangeApplicationPage() {
+const PriceChangeApplicationPage = () => {
     const loading = useSelector(
         (state: IRootState) => state.priceChange.loading
     )
@@ -18,3 +16,5 @@ export default function PriceChangeApplicationPage() {
         </div>
     )
 }
+
+export default PriceChangeApplicationPage

@@ -59,7 +59,7 @@ export const ApplicationContainer: React.FC = () => {
     const priceChangeState = useSelector(
         (state: IRootState) => state.priceChange
     )
-    const [tableContent, setTableContent] = useState([] as IWaresLists[])
+    const [tableContent, setTableContent] = useState<IWaresLists[]>([])
     const [activeWares, setActiveWares] = useState(false)
     const [regions, setRegions] = useState([] as IValue[])
     const [approvalPositions, setApprovalPositions] = useState([] as string[])
@@ -247,6 +247,7 @@ export const ApplicationContainer: React.FC = () => {
         searchedColumn,
         updateWaresTablePrice,
     ])
+
     const fetchDataWaresList = useCallback(async () => {
         const responseWaresList = await waresListPerformFetch({
             supplierId: currentSupplier.id,
@@ -756,7 +757,7 @@ export const ApplicationContainer: React.FC = () => {
         ]
     )
 
-    const closeModal = useCallback(() => {
+    const handleCloseModal = () => {
         dispatch(priceChangeActions.setViewApplicationAdd(false))
         dispatch(priceChangeActions.setEditApplicationID(""))
         setTableContent([])
@@ -772,7 +773,7 @@ export const ApplicationContainer: React.FC = () => {
         setActiveKey("main")
         form.resetFields()
         navigate("/services/priceChange")
-    }, [dispatch, form])
+    }
 
     const applyParameters = useCallback(
         async (
@@ -811,7 +812,7 @@ export const ApplicationContainer: React.FC = () => {
                     }
                     funcAfter(applicationId)
                 } else {
-                    closeModal()
+                    handleCloseModal()
                 }
 
                 if (!priceChangeState.expandedRowKeys.includes(statusId)) {
@@ -829,7 +830,7 @@ export const ApplicationContainer: React.FC = () => {
         [
             addPriceChangeApplicationPerformFetch,
             chgPriceChangeApplicationPerformFetch,
-            closeModal,
+            handleCloseModal,
             dispatch,
             effectReloadApplication,
             priceChangeState.editApplicationId,
@@ -905,8 +906,8 @@ export const ApplicationContainer: React.FC = () => {
                             changeWares: changeWaresPrice,
                             supplierCode: currentSupplier.id,
                             status: status,
-                            // applicationId: priceChangeState.editApplicationId,
                         }
+
                         if (warningText.length) {
                             Modal.confirm({
                                 title: "Противоречия условиям изменения цены",
@@ -1176,7 +1177,7 @@ export const ApplicationContainer: React.FC = () => {
                             supplierId: currentSupplier.id,
                             oldStatus: statusApplication.id,
                         }).unwrap()
-                        closeModal()
+                        handleCloseModal()
 
                         if (
                             !priceChangeState.expandedRowKeys.includes(
@@ -1199,7 +1200,7 @@ export const ApplicationContainer: React.FC = () => {
                 .catch((error) => {})
         },
         [
-            closeModal,
+            handleCloseModal,
             currentSupplier.id,
             dispatch,
             editPriceRows,
@@ -1249,21 +1250,20 @@ export const ApplicationContainer: React.FC = () => {
     return (
         <>
             <ApplicationComponent
-                form={form}
-                loading={
+                isLoading={
                     priceChangeState.loadingApplicationModal ||
                     loadingWaresRules
                 }
+                closeModal={handleCloseModal}
                 data={tableContent}
-                closeModal={closeModal}
-                visible={priceChangeState.viewApplicationAdd}
+                applyParameters={validateContent}
+                form={form}
                 waresGroup={priceChangeState.waresGroup?.value}
                 setActiveWares={setActiveWares}
                 activeWares={activeWares}
                 regions={regions}
                 getColumnsAdd={getColumnsAdd}
                 approvalPositions={approvalPositions}
-                applyParameters={validateContent}
                 openCommentModal={openCommentModal}
                 historyClick={historyClick}
                 titleApplication={titleApplication}
