@@ -89,7 +89,7 @@ export const EmployeeEmploymentCell: FC<EmployeeEmploymentCellProps> = ({
                 )
             }
         }
-    }, [filterApplicationsByDateAndTask])
+    }, [record, data, stateOutsourcing.applicationEmployeesByDate])
 
     const cellContent = useMemo(() => {
         return (
