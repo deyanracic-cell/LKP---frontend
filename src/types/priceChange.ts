@@ -83,13 +83,8 @@ export interface IStatePriceChange {
     viewApplicationAdd: boolean
     reLoadApplications: boolean
     reLoadWaresGroups: boolean
-    editApplicationId: string
+    editApplicationId: string[]
     expandedRowKeys: string[]
-}
-
-export interface IApplicationAdd {
-    supplierId: string
-    applicationId: string
 }
 
 export interface IWaresLists {

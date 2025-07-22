@@ -53,6 +53,7 @@ import { ButtonIcon } from "components/ui/buttonIcon/buttonIcon"
 import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
 import { BaseButton } from "components/ui/BaseButton/BaseButton"
 import { PageHeader } from "@ant-design/pro-layout"
+import { IApplicationsApi } from "api/priceChange/types"
 import "./styles.css"
 
 interface IApplicationComponentProps {
@@ -61,7 +62,7 @@ interface IApplicationComponentProps {
     data: IWaresLists[]
     applyParameters: (
         status: string,
-        funcAfter?: (applicationId: string) => void
+        funcAfter?: (applicationId: IApplicationsApi[]) => void
     ) => void
     waresGroup?: string
     activeWares: boolean
@@ -81,7 +82,7 @@ interface IApplicationComponentProps {
     approvalPositions: string[]
     handleClickDownloadExcel: () => void
     reApproveClick: () => void
-    sendToApproveClick: (applicationId?: string) => void
+    sendToApproveClick: () => void
     cancelFormationClick: () => void
     statusApplication: IValue
     groupClick: () => void
@@ -468,7 +469,9 @@ export const ApplicationComponent: FC<IApplicationComponentProps> = (props) => {
     items.push({
         label: <p className="ApplicationComponent__tabTitle">Вложения</p>,
         key: "attachments",
-        children: <AttachmentsContainer />,
+        children: (
+            <AttachmentsContainer applicationId={props.editApplicationId} />
+        ),
     })
 
     return (
@@ -561,19 +564,64 @@ export const ApplicationComponent: FC<IApplicationComponentProps> = (props) => {
                                 onClick={() =>
                                     props.applyParameters(
                                         StatusApplication.formed,
-                                        (applicationId: string) => {
+                                        (
+                                            applicationList: IApplicationsApi[]
+                                        ) => {
                                             Modal.confirm({
-                                                title: "Отправить заявку на согласование?",
-                                                centered: true,
-                                                icon: (
-                                                    <ExclamationCircleOutlined
-                                                        rev={undefined}
-                                                    />
+                                                title: (
+                                                    <div>
+                                                        {applicationList.map(
+                                                            (
+                                                                el: IApplicationsApi
+                                                            ) => (
+                                                                <p
+                                                                    key={el.id}
+                                                                    style={{
+                                                                        fontWeight: 500,
+                                                                    }}
+                                                                >
+                                                                    Создана
+                                                                    заявка{" "}
+                                                                    {el.name}.{" "}
+                                                                    <br />
+                                                                    Номер
+                                                                    заявки:{" "}
+                                                                    {
+                                                                        el.number
+                                                                    }{" "}
+                                                                    от{" "}
+                                                                    {dayjs(
+                                                                        el.date,
+                                                                        DateFormat.toStringYYY
+                                                                    ).format(
+                                                                        "DD.MM.YYYY"
+                                                                    )}
+                                                                    . <br />
+                                                                    Статус:{" "}
+                                                                    {el?.status
+                                                                        ?.value ||
+                                                                        ""}
+                                                                </p>
+                                                            )
+                                                        )}
+                                                    </div>
                                                 ),
+                                                className:
+                                                    "ModalShowCreatingApplication",
+                                                icon: null,
+                                                okText: "ОК",
+                                                okButtonProps: {
+                                                    type: "primary",
+                                                },
+                                                cancelButtonProps: {
+                                                    style: { display: "none" },
+                                                },
+                                                centered: true,
+                                                closable: false,
+                                                maskClosable: false,
+                                                keyboard: false,
                                                 onOk() {
-                                                    props.sendToApproveClick(
-                                                        applicationId
-                                                    )
+                                                    console.log("Подтверждено")
                                                 },
                                             })
                                         }
@@ -608,9 +656,7 @@ export const ApplicationComponent: FC<IApplicationComponentProps> = (props) => {
                                 disabled={props.isLoading}
                                 key="cancelFormation"
                                 text="Отменить формирование заявки"
-                                onClick={(e) => {
-                                    props.cancelFormationClick()
-                                }}
+                                onClick={props.cancelFormationClick}
                             />
                         </Col>
                     )}
@@ -620,7 +666,7 @@ export const ApplicationComponent: FC<IApplicationComponentProps> = (props) => {
                         <Col>
                             <Popconfirm
                                 title="Дальнейшее изменение заявки будет невозможно. Продолжить?"
-                                onConfirm={() => props.sendToApproveClick()}
+                                onConfirm={props.sendToApproveClick}
                             >
                                 <BaseButton
                                     disabled={props.isLoading}

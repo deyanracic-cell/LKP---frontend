@@ -1,6 +1,6 @@
 /* eslint-disable */
 
-import React, { useState, useEffect, useCallback } from "react"
+import React, { useState, useEffect, useCallback, FC } from "react"
 import { useSelector } from "react-redux"
 import { IRootState } from "redux/reducers/state"
 import { openNotification } from "modules/common"
@@ -31,8 +31,10 @@ import {
 import { GroupContainer } from "./group"
 import { priceChangeApi } from "api/priceChange/api"
 import {
+    IApplicationsApi,
     IApprovalApi,
     IChangeWaresPriceApi,
+    IDataSendToApproveApplicationRequest,
     IPostApplicationRequest,
     IRegionPriceWaresApi,
     IRegionsPriceApi,
@@ -46,7 +48,13 @@ import { COLOR_GREEN_BUTTON } from "const/constants"
 import { useNavigate } from "react-router-dom"
 import "./styles.css"
 
-export const ApplicationContainer: React.FC = () => {
+interface IApplicationContainerProps {
+    applicationId: string
+}
+
+export const ApplicationContainer: FC<IApplicationContainerProps> = ({
+    applicationId,
+}) => {
     const navigate = useNavigate()
     const dispatch = useAppDispatch()
 
@@ -84,8 +92,10 @@ export const ApplicationContainer: React.FC = () => {
     const [visibleGroup, setVisibleGroup] = useState(false)
     const [searchedColumn, setSearchedColumn] = useState("")
 
-    const { data: responseWaresRules, isFetching: loadingWaresRules } =
-        priceChangeApi.endpoints.getWaresRulesPriceChange.useQuery()
+    const {
+        data: { data: waresRulesPriceChange } = {},
+        isFetching: isFetchingWaresRulesPriceChange,
+    } = priceChangeApi.endpoints.getWaresRulesPriceChange.useQuery()
 
     const [excelApplicationDownloadPerformFetch] =
         priceChangeApi.endpoints.getExcelApplication.useLazyQuery()
@@ -122,8 +132,8 @@ export const ApplicationContainer: React.FC = () => {
     const checkWaresRules = useCallback(
         (record: IWaresLists, date?: Dayjs) => {
             if (
-                !responseWaresRules?.data.inflation &&
-                !responseWaresRules?.data.day
+                !waresRulesPriceChange?.inflation &&
+                !waresRulesPriceChange?.day
             ) {
                 return { warning: false, desc: "" }
             }
@@ -143,7 +153,7 @@ export const ApplicationContainer: React.FC = () => {
                 if (
                     !warningInflation &&
                     (region.yearPrice *
-                        (100 + responseWaresRules?.data.inflation)) /
+                        (100 + waresRulesPriceChange?.inflation)) /
                         100 <
                         region.newPrice
                 ) {
@@ -155,7 +165,7 @@ export const ApplicationContainer: React.FC = () => {
                     date.diff(
                         dayjs(region.lastDate, "YYYY-MM-DDTHH:mm:ss"),
                         "days"
-                    ) < responseWaresRules?.data.day
+                    ) < waresRulesPriceChange?.day
                 ) {
                     warningDay = true
                 }
@@ -165,18 +175,18 @@ export const ApplicationContainer: React.FC = () => {
             if (warningInflation) {
                 desc +=
                     "Общий уровень изменения цены за год не должен превышать процент инфляции(" +
-                    responseWaresRules?.data.inflation +
+                    waresRulesPriceChange?.inflation +
                     "%)."
             }
             if (warningDay) {
                 desc +=
                     ' Цена не должна изменяться, если с момента последнего изменения цены не прошло "' +
-                    responseWaresRules?.data.day +
+                    waresRulesPriceChange?.day +
                     '" дней.'
             }
             return { warning: warning, desc: desc }
         },
-        [responseWaresRules?.data.day, responseWaresRules?.data.inflation]
+        [waresRulesPriceChange?.day, waresRulesPriceChange?.inflation]
     )
 
     const updateWaresPrice = useCallback(
@@ -210,7 +220,7 @@ export const ApplicationContainer: React.FC = () => {
     )
     const fetchDataApplication = useCallback(async () => {
         const responseApplication = await applicationPerformFetch({
-            applicationId: priceChangeState.editApplicationId,
+            applicationId,
             activity: activeWares,
             searchedWares: searchedColumn,
         }).unwrap()
@@ -243,7 +253,7 @@ export const ApplicationContainer: React.FC = () => {
         applicationPerformFetch,
         dispatch,
         form,
-        priceChangeState.editApplicationId,
+        applicationId,
         searchedColumn,
         updateWaresTablePrice,
     ])
@@ -282,7 +292,7 @@ export const ApplicationContainer: React.FC = () => {
         if (priceChangeState.viewApplicationAdd) {
             dispatch(priceChangeActions.loadingApplicationModal(true))
             try {
-                if (priceChangeState.editApplicationId) {
+                if (applicationId) {
                     fetchDataApplication()
                 } else {
                     fetchDataWaresList()
@@ -296,7 +306,7 @@ export const ApplicationContainer: React.FC = () => {
         priceChangeState.viewApplicationAdd,
         priceChangeState.waresGroup,
         activeWares,
-        priceChangeState.editApplicationId,
+        applicationId,
         effectReloadApplication,
         applicationPerformFetch,
         waresListPerformFetch,
@@ -759,7 +769,8 @@ export const ApplicationContainer: React.FC = () => {
 
     const handleCloseModal = () => {
         dispatch(priceChangeActions.setViewApplicationAdd(false))
-        dispatch(priceChangeActions.setEditApplicationID(""))
+        dispatch(priceChangeActions.setEditApplicationID([""]))
+        dispatch(priceChangeActions.reLoadApplications(true))
         setTableContent([])
         setRegions([])
         setApprovalPositions([])
@@ -775,43 +786,91 @@ export const ApplicationContainer: React.FC = () => {
         navigate("/services/priceChange")
     }
 
+    const closeModal = () => {
+        if (priceChangeState.editApplicationId.length > 1) {
+            const remainingApplications =
+                priceChangeState.editApplicationId.filter(
+                    (id) => id !== applicationId
+                )
+            dispatch(
+                priceChangeActions.setEditApplicationID(remainingApplications)
+            )
+        } else {
+            handleCloseModal()
+        }
+    }
+
     const applyParameters = useCallback(
         async (
             requestData: IPostApplicationRequest,
-            funcAfter?: (applicationId: string) => void
+            funcAfter?: (applicationList: IApplicationsApi[]) => void
         ) => {
             try {
                 let statusId = ""
-                let applicationId = ""
-                if (priceChangeState.editApplicationId) {
+                let applicationIdLocal = [""]
+                let list: IApplicationsApi[] = []
+                if (applicationId) {
                     const response1 =
                         await chgPriceChangeApplicationPerformFetch({
-                            applicationId: priceChangeState.editApplicationId,
+                            applicationId: applicationId,
                             body: requestData,
                             oldStatus: statusApplication.id,
                         }).unwrap()
                     statusId = response1.dataApi[0].status.id
-                    applicationId = priceChangeState.editApplicationId
+                    applicationIdLocal = [applicationId]
                 } else {
                     const response2 =
                         await addPriceChangeApplicationPerformFetch(
                             requestData
                         ).unwrap()
-                    statusId = response2.dataApi[0].status.id
-                    applicationId = response2.dataApi[0].id
+                    const { dataApi } = response2
+                    if (dataApi?.length > 1) {
+                        applicationIdLocal = dataApi.map((el) => el.id)
+                    } else {
+                        applicationIdLocal = [dataApi[0].id]
+                    }
+                    statusId = dataApi[0].status.id
+                    list = dataApi
                 }
                 if (funcAfter) {
-                    if (applicationId === priceChangeState.editApplicationId) {
+                    if (
+                        applicationIdLocal?.length === 1 &&
+                        applicationIdLocal[0] === applicationId
+                    ) {
                         setEffectReloadApplication(!effectReloadApplication)
                     } else {
                         dispatch(
                             priceChangeActions.setEditApplicationID(
-                                applicationId
+                                applicationIdLocal
                             )
                         )
                     }
-                    funcAfter(applicationId)
+                    funcAfter(list)
                 } else {
+                    if (statusId === StatusApplication.formation) {
+                        const notificationText = list.map(
+                            (el: IApplicationsApi) => (
+                                <div key={el.id} style={{ marginBottom: 12 }}>
+                                    <p style={{ margin: 0 }}>
+                                        Создана заявка {el.name}.
+                                    </p>
+                                    <p style={{ margin: 0 }}>
+                                        Номер заявки: {el.number} от{" "}
+                                        {dayjs(
+                                            el.date,
+                                            DateFormat.toStringYYY
+                                        ).format("DD.MM.YYYY")}
+                                        .
+                                    </p>
+                                    <p style={{ margin: 0 }}>
+                                        Статус: {el?.status?.value || ""}
+                                    </p>
+                                </div>
+                            )
+                        )
+                        openNotification("success", "Готово", notificationText)
+                    }
+
                     handleCloseModal()
                 }
 
@@ -833,14 +892,17 @@ export const ApplicationContainer: React.FC = () => {
             handleCloseModal,
             dispatch,
             effectReloadApplication,
-            priceChangeState.editApplicationId,
+            applicationId,
             priceChangeState.expandedRowKeys,
             statusApplication.id,
         ]
     )
 
     const validateContent = useCallback(
-        (status: string, funcAfter?: (applicationId: string) => void) => {
+        (
+            status: string,
+            funcAfter?: (applicationList: IApplicationsApi[]) => void
+        ) => {
             try {
                 dispatch(priceChangeActions.loadingApplicationModal(true))
                 form.validateFields()
@@ -880,9 +942,7 @@ export const ApplicationContainer: React.FC = () => {
                                             regionsPrice.push({
                                                 id: p.id,
                                                 newPrice: p.newPrice,
-                                                comment: p.comment
-                                                    ? p.comment
-                                                    : "",
+                                                comment: p.comment ?? "",
                                                 lastPrice: p.lastPrice,
                                                 lastDate: p.lastDate,
                                                 yearPrice: p.yearPrice,
@@ -897,15 +957,15 @@ export const ApplicationContainer: React.FC = () => {
                         })
 
                         const requestData: IPostApplicationRequest = {
-                            direction: values.direction,
+                            supplierCode: currentSupplier.id,
+                            status: status,
                             comment: values.comment,
+                            direction: values.direction,
                             priceGroup: editWaresGroup,
                             dateFrom: values.dateFrom.format(
                                 DateFormat.toStringYYY
                             ),
                             changeWares: changeWaresPrice,
-                            supplierCode: currentSupplier.id,
-                            status: status,
                         }
 
                         if (warningText.length) {
@@ -929,7 +989,7 @@ export const ApplicationContainer: React.FC = () => {
                             applyParameters(requestData, funcAfter)
                         }
                     })
-                    .catch((error) => {})
+                    .catch(() => {})
             } finally {
                 dispatch(priceChangeActions.loadingApplicationModal(false))
             }
@@ -1005,7 +1065,7 @@ export const ApplicationContainer: React.FC = () => {
                 const response = await excelUploadPerformFetch({
                     supplierId: currentSupplier.id,
                     waresGroup: editWaresGroup,
-                    applicationId: priceChangeState.editApplicationId,
+                    applicationId: applicationId,
                     data: fileBase64.slice(i + k.length),
                 }).unwrap()
                 updateWaresPrice(
@@ -1027,9 +1087,10 @@ export const ApplicationContainer: React.FC = () => {
     const handleClickDownloadExcel = useCallback(async () => {
         dispatch(priceChangeActions.loadingApplicationModal(true))
         try {
-            const response = await excelApplicationDownloadPerformFetch(
-                priceChangeState.editApplicationId
-            ).unwrap()
+            const response =
+                await excelApplicationDownloadPerformFetch(
+                    applicationId
+                ).unwrap()
 
             downloadExcel(
                 response.data,
@@ -1044,19 +1105,21 @@ export const ApplicationContainer: React.FC = () => {
         currentSupplier.value,
         dispatch,
         excelApplicationDownloadPerformFetch,
-        priceChangeState.editApplicationId,
+        applicationId,
     ])
 
     const reApproveClick = useCallback(async () => {
         try {
             dispatch(priceChangeActions.loadingApplicationModal(true))
             const response = await reApprovePerformFetch({
-                priceChangeAppId: priceChangeState.editApplicationId,
+                priceChangeAppId: applicationId,
                 userUuid: user.uuid,
                 supplierId: currentSupplier.id,
             }).unwrap()
             dispatch(
-                priceChangeActions.setEditApplicationID(response.dataApi[0].id)
+                priceChangeActions.setEditApplicationID([
+                    response.dataApi[0].id,
+                ])
             )
 
             if (
@@ -1077,7 +1140,7 @@ export const ApplicationContainer: React.FC = () => {
     }, [
         currentSupplier.id,
         dispatch,
-        priceChangeState.editApplicationId,
+        applicationId,
         priceChangeState.expandedRowKeys,
         reApprovePerformFetch,
         user.uuid,
@@ -1087,17 +1150,17 @@ export const ApplicationContainer: React.FC = () => {
         dispatch(priceChangeActions.loadingApplicationModal(true))
         try {
             const response = await cancelFormationPerformFetch({
-                priceChangeAppId: priceChangeState.editApplicationId,
+                priceChangeAppId: applicationId,
                 userUuid: user.uuid,
                 supplierId: currentSupplier.id,
             }).unwrap()
-            if (priceChangeState.editApplicationId === response.dataApi[0].id) {
+            if (applicationId === response.dataApi[0].id) {
                 setEffectReloadApplication(!effectReloadApplication)
             } else {
                 dispatch(
-                    priceChangeActions.setEditApplicationID(
-                        response.dataApi[0].id
-                    )
+                    priceChangeActions.setEditApplicationID([
+                        response.dataApi[0].id,
+                    ])
                 )
             }
 
@@ -1113,6 +1176,8 @@ export const ApplicationContainer: React.FC = () => {
                     ])
                 )
             }
+        } catch (error) {
+            // openNotification("error", "Ошибка", `${error}`)
         } finally {
             dispatch(priceChangeActions.loadingApplicationModal(false))
         }
@@ -1121,41 +1186,43 @@ export const ApplicationContainer: React.FC = () => {
         currentSupplier.id,
         dispatch,
         effectReloadApplication,
-        priceChangeState.editApplicationId,
+        applicationId,
         priceChangeState.expandedRowKeys,
         user.uuid,
     ])
 
-    const sendToApproveClick = useCallback(
-        (applicationId?: string) => {
-            dispatch(priceChangeActions.loadingApplicationModal(true))
-            form.validateFields()
-                .then(async (values) => {
-                    const changeWaresPrice: IChangeWaresPriceApi[] = []
-                    tableContent.forEach((record: IWaresLists) => {
-                        if (editPriceRows.includes(record.id)) {
-                            const regionsPrice: IRegionsPriceApi[] = []
-                            record.regionsPrice.forEach(
-                                (p: IRegionPriceWaresApi) => {
-                                    if (p.newPrice)
-                                        regionsPrice.push({
-                                            id: p.id,
-                                            newPrice: p.newPrice,
-                                            comment: p.comment ? p.comment : "",
-                                            lastPrice: p.lastPrice,
-                                            lastDate: p.lastDate,
-                                            yearPrice: p.yearPrice,
-                                        })
-                                }
-                            )
-                            changeWaresPrice.push({
-                                id: record.id,
-                                regions: regionsPrice,
-                            })
-                        }
-                    })
+    const sendToApproveClick = useCallback(() => {
+        dispatch(priceChangeActions.loadingApplicationModal(true))
+        form.validateFields()
+            .then(async (values) => {
+                const changeWaresPrice: IChangeWaresPriceApi[] = []
 
-                    const requestData: IPostApplicationRequest = {
+                tableContent.forEach((record: IWaresLists) => {
+                    if (editPriceRows.includes(record.id)) {
+                        const regionsPrice: IRegionsPriceApi[] = []
+                        record.regionsPrice.forEach(
+                            (p: IRegionPriceWaresApi) => {
+                                if (p.newPrice)
+                                    regionsPrice.push({
+                                        id: p.id,
+                                        newPrice: p.newPrice,
+                                        comment: p.comment ?? "",
+                                        lastPrice: p.lastPrice,
+                                        lastDate: p.lastDate,
+                                        yearPrice: p.yearPrice,
+                                    })
+                            }
+                        )
+                        changeWaresPrice.push({
+                            id: record.id,
+                            regions: regionsPrice,
+                        })
+                    }
+                })
+
+                const requestData: IDataSendToApproveApplicationRequest[] = [
+                    {
+                        supplierCode: currentSupplier.id,
                         direction: values.direction,
                         comment: values.comment,
                         priceGroup: editWaresGroup,
@@ -1163,57 +1230,67 @@ export const ApplicationContainer: React.FC = () => {
                             DateFormat.toStringYYY
                         ),
                         changeWares: changeWaresPrice,
-                        supplierCode: currentSupplier.id,
                         status: StatusApplication.reApprove,
-                        // applicationId: priceChangeState.editApplicationId,
-                    }
-                    try {
-                        const response = await sendToApprovePerformFetch({
-                            priceChangeAppId: applicationId
-                                ? applicationId
-                                : priceChangeState.editApplicationId,
-                            userUuid: user.uuid,
-                            data: requestData,
-                            supplierId: currentSupplier.id,
-                            oldStatus: statusApplication.id,
-                        }).unwrap()
-                        handleCloseModal()
+                        priceChangeAppId: applicationId,
+                    },
+                ]
 
-                        if (
-                            !priceChangeState.expandedRowKeys.includes(
-                                response.dataApi[0].status.id
+                try {
+                    const response = await sendToApprovePerformFetch({
+                        priceChangeAppId: applicationId,
+                        userUuid: user.uuid,
+                        data: requestData,
+                        supplierId: currentSupplier.id,
+                        oldStatus: statusApplication.id,
+                    }).unwrap()
+
+                    if (priceChangeState.editApplicationId.length > 1) {
+                        const remainingApplications =
+                            priceChangeState.editApplicationId.filter(
+                                (id) => id !== applicationId
                             )
-                        ) {
-                            dispatch(
-                                priceChangeActions.setExpandedRowKeys([
-                                    ...priceChangeState.expandedRowKeys,
-                                    response.dataApi[0].status.id,
-                                ])
-                            )
-                        }
-                    } finally {
                         dispatch(
-                            priceChangeActions.loadingApplicationModal(false)
+                            priceChangeActions.setEditApplicationID(
+                                remainingApplications
+                            )
+                        )
+                    } else {
+                        handleCloseModal()
+                    }
+
+                    if (
+                        !priceChangeState.expandedRowKeys.includes(
+                            response.dataApi[0].status.id
+                        )
+                    ) {
+                        dispatch(
+                            priceChangeActions.setExpandedRowKeys([
+                                ...priceChangeState.expandedRowKeys,
+                                response.dataApi[0].status.id,
+                            ])
                         )
                     }
-                })
-                .catch((error) => {})
-        },
-        [
-            handleCloseModal,
-            currentSupplier.id,
-            dispatch,
-            editPriceRows,
-            editWaresGroup,
-            form,
-            priceChangeState.editApplicationId,
-            priceChangeState.expandedRowKeys,
-            sendToApprovePerformFetch,
-            statusApplication.id,
-            tableContent,
-            user.uuid,
-        ]
-    )
+                } finally {
+                    dispatch(priceChangeActions.loadingApplicationModal(false))
+                }
+            })
+            .catch(() => {
+                dispatch(priceChangeActions.loadingApplicationModal(false))
+            })
+    }, [
+        handleCloseModal,
+        currentSupplier.id,
+        dispatch,
+        editPriceRows,
+        editWaresGroup,
+        form,
+        applicationId,
+        priceChangeState.expandedRowKeys,
+        sendToApprovePerformFetch,
+        statusApplication.id,
+        tableContent,
+        user.uuid,
+    ])
 
     const groupClick = useCallback(() => {
         setVisibleGroup(true)
@@ -1252,9 +1329,9 @@ export const ApplicationContainer: React.FC = () => {
             <ApplicationComponent
                 isLoading={
                     priceChangeState.loadingApplicationModal ||
-                    loadingWaresRules
+                    isFetchingWaresRulesPriceChange
                 }
-                closeModal={handleCloseModal}
+                closeModal={closeModal}
                 data={tableContent}
                 applyParameters={validateContent}
                 form={form}
@@ -1274,7 +1351,7 @@ export const ApplicationContainer: React.FC = () => {
                 cancelFormationClick={cancelFormationClick}
                 statusApplication={statusApplication}
                 groupClick={groupClick}
-                editApplicationId={priceChangeState.editApplicationId}
+                editApplicationId={applicationId}
                 baseDocument={baseDocument}
                 confirmSearch={confirmSearch}
                 activeKey={activeKey}

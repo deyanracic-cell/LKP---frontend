@@ -60,7 +60,9 @@ export const ApplicationsContainer = () => {
             return
         }
 
-        dispatch(priceChangeActions.setEditApplicationID(record.applicationId))
+        dispatch(
+            priceChangeActions.setEditApplicationID([record.applicationId])
+        )
         dispatch(priceChangeActions.setViewApplicationAdd(true))
         navigate("/services/application", { replace: true })
     }
@@ -133,7 +135,7 @@ export const ApplicationsContainer = () => {
             clickOnRowInTable={handleClickOnRowInTable}
             expandedRowKeys={priceChangeState.expandedRowKeys}
             expandRowInTable={handleExpandRowInTable}
-            editApplicationId={priceChangeState.editApplicationId}
+            editApplicationId={priceChangeState.editApplicationId[0]}
             confirmSearch={handleConfirmSearch}
             datePickerOnChangeHandler={datePickerOnChangeHandler}
             filterParams={filterParams}
