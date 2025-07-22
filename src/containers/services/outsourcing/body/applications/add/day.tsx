@@ -24,7 +24,6 @@ import { checkTimeCrossing } from "modules/utils"
 import utc from "dayjs/plugin/utc"
 import timezone from "dayjs/plugin/timezone"
 import {
-    changeTimeEndInApplications,
     getFormattedTime,
     getHoursFact,
     getHoursPlan,
@@ -146,10 +145,8 @@ export const OutsourcingApplicationDayAddContainer: FC<
             )
 
             if (applicationDayEmployees.data.length > 0) {
-                const changedApplicationDatEmployees =
-                    changeTimeEndInApplications(applicationDayEmployees.data)
+                setTableEmployees(applicationDayEmployees.data)
 
-                setTableEmployees(changedApplicationDatEmployees)
                 form.setFieldsValue({
                     // если ранее был назначен неблагонадежный сотрудник, вычисляем его и рисуем его имя
                     employee: applicationDayEmployees.data.map(
