@@ -254,7 +254,7 @@ export const FormSupplierContainer: React.FC = () => {
                 })
                 setDisabledForm(!corportalData.editable)
                 if (formData) {
-                    setFormValues(formData)
+                    setFormValues(normizeFormValues(formData))
                 }
             } else if (formData) {
                 if (userState.questionnaireCanEdit) {
@@ -275,7 +275,6 @@ export const FormSupplierContainer: React.FC = () => {
                                     formData?.firstStep?.inn
                                 )
                             }
-                            // setFormValues(formData);
                         },
                     })
                 } else {
