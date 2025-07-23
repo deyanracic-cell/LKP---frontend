@@ -14,11 +14,12 @@
 }
 .outsorsing-table__direction {
     width: 130px;
-    white-space: wrap !important;
+    white-space: unset !important;
     padding: 8px 5px !important;
 }
 .outsorsing-table__typeWork {
     width: 120px;
+    white-space: unset !important;
     padding: 8px 5px !important;
 }
 .outsorsing-table__gender {
@@ -50,6 +51,6 @@
     font-style: normal;
     font-weight: 400;
     line-height: normal;
-    white-space: wrap !important;
+    white-space: unset !important;
     text-align: left;
 }

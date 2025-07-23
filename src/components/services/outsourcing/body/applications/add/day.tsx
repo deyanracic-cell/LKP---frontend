@@ -1,5 +1,7 @@
 /* eslint-disable */
 
+import { FC } from "react"
+import dayjs from "dayjs"
 import {
     Modal,
     Select,
@@ -9,27 +11,46 @@ import {
     Input,
     TimePicker,
     Table,
+    FormInstance,
 } from "antd"
-import { IOutsourcingApplicationDayAddComponentProps } from "types"
-import dayjs from "dayjs"
-import { IOutsourcingAddDayEmployeeTableRow } from "api/outsourcing/types"
-import "./styles.css"
+import { Tooltip } from "antd/lib"
+import {
+    IOutsourcingAddDayEmployeeTableRow,
+    IOutsourcingAddDayInfo,
+    IOutsourcingEmployeesTableRow,
+} from "api/outsourcing/types"
 import { TitleModal } from "components/ui/titleModal/titleModal"
 import { ReactComponent as ModalCloseIcon } from "icons/cancel.svg"
-import "./styles.css"
 import { ButtonDashed } from "components/ui/buttonDashed/buttonDashed"
 import { BaseButton } from "components/ui/BaseButton/BaseButton"
-import { Tooltip } from "antd/lib"
+import "./styles.css"
 
-function formEditingAvailable(
-    props: IOutsourcingApplicationDayAddComponentProps
-): boolean {
-    if (!props.addDayRecord) return true
-
-    return new Date(props.addDayRecord.date) > new Date(Date.now() - 86400000)
+interface IOutsourcingApplicationDayAddComponentProps {
+    visible: boolean
+    loading: boolean
+    applyParameters: () => void
+    close: () => void
+    form: FormInstance
+    listEmployees: IOutsourcingEmployeesTableRow[]
+    addDayRecord: IOutsourcingAddDayInfo
+    tableEmployees: IOutsourcingAddDayEmployeeTableRow[]
+    changeTableEmployee: (
+        index: number,
+        employeeGuid: string | undefined,
+        startTime: string,
+        endTime: string,
+        guidStringTask: string,
+        employeeName: string | undefined
+    ) => void
 }
 
-export const OutsourcingApplicationDayAddComponent: React.FC<
+const formEditingAvailable = (addDayRecord: IOutsourcingAddDayInfo) => {
+    if (!addDayRecord) return true
+
+    return new Date(addDayRecord.date) > new Date(Date.now() - 86400000)
+}
+
+export const OutsourcingApplicationDayAddComponent: FC<
     IOutsourcingApplicationDayAddComponentProps
 > = (props) => {
     function getColumns() {
@@ -126,10 +147,9 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                 dataIndex: "comment",
                 align: "left",
                 width: 200,
-                render: (text: string, record: any, index: number) => {
+                render: (text: string, record: any) => {
                     return (
                         <Tooltip title={record.comment}>
-                            {/* {props.addDayRecord.data.comment} */}
                             {record.comment}
                         </Tooltip>
                     )
@@ -150,11 +170,7 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                     index: number
                 ) => {
                     return (
-                        <Form.Item
-                            noStyle
-                            name={["employee", record.key]}
-                            // rules={[{ required: true, message: '' }]}
-                        >
+                        <Form.Item noStyle name={["employee", record.key]}>
                             <Select
                                 showSearch
                                 placeholder="Выберите сотрудника"
@@ -198,13 +214,10 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
     }
 
     const columns = getColumns()
-    const editingAllowed = formEditingAvailable(props)
 
     return (
         <Modal
             className="modal OutsourcingApplicationDayAddComponent"
-            // loading={props.loading}
-            // width="50%"
             centered
             keyboard={false}
             maskClosable={false}
@@ -221,10 +234,8 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                 form={props.form}
                 layout="horizontal"
                 size="small"
-                disabled={!editingAllowed}
-                onFinish={async (values) => {
-                    return await props.applyParameters()
-                }}
+                disabled={!formEditingAvailable(props.addDayRecord)}
+                onFinish={props.applyParameters}
             >
                 <Form.Item
                     label={
@@ -250,7 +261,6 @@ export const OutsourcingApplicationDayAddComponent: React.FC<
                             name={["period", "time"]}
                             noStyle
                         >
-                            {/* <Input style={{ width: '50%' }} placeholder="Input street" /> */}
                             <TimePicker.RangePicker
                                 className="OutsourcingApplicationDayAddComponent__timePicker"
                                 style={{ width: 150 }}
