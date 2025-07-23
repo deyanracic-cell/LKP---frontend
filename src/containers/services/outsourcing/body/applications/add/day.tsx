@@ -343,8 +343,8 @@ export const OutsourcingApplicationDayAddContainer: FC<
                 )
                 close()
                 refreshTableApplications()
-            } catch (error) {
-                openNotification("error", "Ошибка", `${error}`)
+            } catch (_error) {
+                /* empty */
             }
         })
     }, [
