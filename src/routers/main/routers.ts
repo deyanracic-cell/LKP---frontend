@@ -65,7 +65,7 @@ export const authorizedZone = (
     ]
 
     if (
-        (userType && userType !== "outsourcing") ||
+        (!userType || userType !== "outsourcing") &&
         !userRoles?.includes("supplier-outsourcing")
     ) {
         routers.push({
