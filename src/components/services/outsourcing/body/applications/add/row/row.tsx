@@ -17,7 +17,7 @@ import { OutsourcingApplicationRowAddFormComponent } from "./rowForm"
 import { OutsourcingApplicationLegendComponent } from "../../legend/legend"
 import "./styles.css"
 
-export interface IOutsourcingApplicationRowAddComponentProps {
+interface IOutsourcingApplicationRowAddComponentProps {
     form: FormInstance
     listEmployees: IOutsourcingEmployeesTableRow[]
     addRowRecord: IOutsourcingApplicationsTableRow

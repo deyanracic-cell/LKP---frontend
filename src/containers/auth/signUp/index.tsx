@@ -98,8 +98,13 @@ export const SignUpContainer = () => {
                     })
                 )
 
-                if (response.data.questionnaire) {
+                if (
+                    values.type !== "outsourcing" &&
+                    response.data.questionnaire
+                ) {
                     navigate("/questionnaire", { replace: true })
+                } else {
+                    navigate("/", { replace: true })
                 }
 
                 Promise.resolve(true)

@@ -177,9 +177,7 @@ class Api {
 
                 return result
             } else {
-                const tt = await response.blob()
-
-                return tt
+                return await response.blob()
             }
         } catch (e) {
             throw e

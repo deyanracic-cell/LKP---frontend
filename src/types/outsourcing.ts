@@ -114,42 +114,6 @@ export interface IOutsourcingPretensionAddComponentProps {
     pretensionData: IOutsourcingPretensionInfoDataResponse | undefined
 }
 
-export interface IOutsourcingApplicationDayAddContainerProps {
-    visible: boolean
-    setVisible: (visible: boolean) => void
-    addDayRecord: IOutsourcingAddDayInfo
-    refreshTableApplications: () => void
-}
-
-export interface IOutsourcingApplicationDayAddComponentProps {
-    visible: boolean
-    loading: boolean
-    close: () => void
-    applyParameters: () => void
-    form: FormInstance<any>
-    listEmployees: IOutsourcingEmployeesTableRow[]
-    addDayRecord: IOutsourcingAddDayInfo
-    tableEmployees: IOutsourcingAddDayEmployeeTableRow[]
-    changeTableEmployee: (
-        index: number,
-        employeeGuid: string | undefined,
-        startTime: string,
-        endTime: string,
-        guidStringTask: string,
-        employeeName: string | undefined
-    ) => void
-    breakTimePeriodClick: () => void
-}
-
-export interface IOutsourcingBreakTimePeriodComponentProps {
-    visible: boolean
-    loading: boolean
-    close: () => void
-    applyParameters: () => void
-    form: FormInstance<any>
-    addDayRecord: IOutsourcingAddDayInfo
-}
-
 export interface IOutsourcingTypeWorks {
     guid: string
     name: string

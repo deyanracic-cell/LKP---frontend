@@ -27,7 +27,7 @@ import { OutsourcingApplicationRowAdd } from "./row/rowAdd"
 dayjs.extend(utc)
 dayjs.extend(timezone)
 
-export interface IOutsourcingApplicationRowAddContainerProps {
+interface IOutsourcingApplicationRowAddContainerProps {
     visible: boolean
     setVisible: Dispatch<SetStateAction<boolean>>
     addRowRecord: IOutsourcingApplicationsTableRow

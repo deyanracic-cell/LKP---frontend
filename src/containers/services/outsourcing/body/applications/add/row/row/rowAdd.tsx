@@ -23,7 +23,7 @@ import { BaseButton } from "components/ui/BaseButton/BaseButton"
 import { OutsourcingApplicationRowEmploymentCell } from "./rowEmploymentCell"
 import "./styles.css"
 
-export interface IOutsourcingApplicationRowAddProps {
+interface IOutsourcingApplicationRowAddProps {
     form: FormInstance
     addEmployeeRequest: (
         empList: IOutsourcingApplicationAddRowEmployeesRequest[]

@@ -134,9 +134,11 @@ function* signInWorker(action: AuthActionsType) {
             // проверяем состояние пользователя для перенаправления
             const userState: IUser = yield select(selectUserState)
             if (
-                (userState.questionnaireRequired &&
+                (userState.type !== "outsourcing" &&
+                    userState.questionnaireRequired &&
                     userState.questionnaireCanEdit) ||
-                (userState.questionnaireRequired &&
+                (userState.type !== "outsourcing" &&
+                    userState.questionnaireRequired &&
                     userState.questionnaireCanEdit === null)
             ) {
                 action.payload.navigate("/questionnaire", { replace: true })
@@ -237,9 +239,11 @@ function* confirmSmsWorker(action: AuthActionsType) {
         // проверяем состояние пользователя для перенаправления
         const userState: IUser = yield select(selectUserState)
         if (
-            (userState.questionnaireRequired &&
+            (userState.type !== "outsourcing" &&
+                userState.questionnaireRequired &&
                 userState.questionnaireCanEdit) ||
-            (userState.questionnaireRequired &&
+            (userState.type !== "outsourcing" &&
+                userState.questionnaireRequired &&
                 userState.questionnaireCanEdit === null)
         ) {
             action.payload.navigate("/questionnaire", {
@@ -248,7 +252,6 @@ function* confirmSmsWorker(action: AuthActionsType) {
         } else {
             action.payload.navigate("/", { replace: true })
         }
-        // action.payload.navigate("/", { replace: true });
     } catch (error) {
         openNotification("error", "Ошибка при подтверждении кода ", "" + error)
     }
@@ -267,7 +270,7 @@ function* logoutInWorker(action: AuthActionsType) {
                     tokenIsRefresh: false,
                 })
             )
-            // yield put(push('/'))
+
             action.payload.navigate("/", { replace: true })
         }
     } catch (error) {
@@ -283,9 +286,8 @@ function* refreshTokenWorker(action: AuthActionsType) {
         yield lsSaveToken({ data: data })
         yield put(authActions.setAuthInfo(_.pick(data, authInfo) as IAuth))
     } catch (error) {
+        yield lsDeleteToken()
         yield put(userActions.clearUser())
-        // yield put(push('/'))
-        // action.payload.navigate("/", { replace: true });
     } finally {
         yield put(authActions.tokenIsRefresh(false))
     }

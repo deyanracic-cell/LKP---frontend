@@ -6,7 +6,7 @@ import { filterList, filterSearch } from "modules/utils"
 import { IOutsourcingApplicationsTableRow } from "api/outsourcing/types"
 import "./styles.css"
 
-export interface IOutsourcingApplicationsComponentProps {
+interface IOutsourcingApplicationsComponentProps {
     tableContent: IOutsourcingApplicationsTableRow[]
     columnsAdd: any
     filterListTypeWork: string[]

@@ -10,7 +10,7 @@ import "./styles.css"
 
 const { Option } = Select
 
-export interface IOutsourcingApplicationRowAddFormComponentProps {
+interface IOutsourcingApplicationRowAddFormComponentProps {
     form: FormInstance
     listEmployees: IOutsourcingEmployeesTableRow[]
     datePickerOnChangeHandler: DatePickerOnChangeHandlerType

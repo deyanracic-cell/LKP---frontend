@@ -194,7 +194,7 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                 }
             },
         }),
-        addOtsourcingApplicationDay: builder.mutation<
+        addOutsourcingApplicationDay: builder.mutation<
             IOutsourcingApplicationsResponse,
             IOutsourcingApplicationAddDayRequest
         >({
@@ -233,12 +233,11 @@ export const outsourcingApi = apiSlice.injectEndpoints({
             },
         }),
 
-        getOtsourcingApplicationDayEmployees: builder.query<
+        getOutsourcingApplicationDayEmployees: builder.query<
             IOutsourcingApplicationDayEmployeesResponse,
             IOutsourcingApplicationDayEmployeesRequest
         >({
             query: (params) =>
-                // `/outsourcing/application/employees/${params.supplierCode}/${params.date}/${params.store}/${params.direction}/${params.typeWork}/${params.guidTask}`,
                 `/outsourcing/application/employees/${params.supplierCode}/${params.timeStart}/${params.timeEnd}/${params.store}/${params.direction}/${params.typeWork}/${params.guidTask}/${params.gender}`,
 
             transformResponse: (
@@ -254,6 +253,8 @@ export const outsourcingApi = apiSlice.injectEndpoints({
                                 employeeGuid: d.employee.id,
                                 timeStart: d.timeStart,
                                 timeEnd: d.timeEnd,
+                                timeWork: d.timeWork,
+                                timeBreak: d.timeBreak,
                                 guidStringTask: d.guidStringTask,
                                 comment: d.comment || "",
                             }) as IOutsourcingAddDayEmployeeTableRow
