@@ -270,7 +270,7 @@ function* logoutInWorker(action: AuthActionsType) {
                     tokenIsRefresh: false,
                 })
             )
-            // yield put(push('/'))
+
             action.payload.navigate("/", { replace: true })
         }
     } catch (error) {
@@ -286,9 +286,8 @@ function* refreshTokenWorker(action: AuthActionsType) {
         yield lsSaveToken({ data: data })
         yield put(authActions.setAuthInfo(_.pick(data, authInfo) as IAuth))
     } catch (error) {
+        yield lsDeleteToken()
         yield put(userActions.clearUser())
-        // yield put(push('/'))
-        // action.payload.navigate("/", { replace: true });
     } finally {
         yield put(authActions.tokenIsRefresh(false))
     }
