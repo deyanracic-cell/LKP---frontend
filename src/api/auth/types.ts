@@ -12,3 +12,7 @@ export interface ISmsResultResponse extends ICommonResponse {
         text: string
     }
 }
+
+export interface ICheckHealth1CResponse {
+    [key: string]: string
+}
