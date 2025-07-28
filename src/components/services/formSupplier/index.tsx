@@ -45,6 +45,7 @@ import { useFormSupplierData } from "./useFormSupplierData"
 import { useAlcoholLicenseLogic } from "./useAlcoholLicenseLogic"
 import { useBankData } from "./useBankData"
 import { useBankAdditionalDetailsData } from "./useBankAdditionalDetailsData"
+import { useFilterRequiredFiles } from "./useChangeFileList"
 import "./styles.css"
 
 export interface IFormSupplierComponentProps {
@@ -72,6 +73,8 @@ export interface IFormSupplierComponentProps {
     isLoadingDiadocCounteragents: boolean
     requiredPriority: boolean
     handlePriorityChangeRequired: (waresGroups: ISupplierWaresGroup[]) => void
+    companyType: string
+    setCompanyType: Dispatch<SetStateAction<string>>
 }
 
 export const FormSupplierComponent: FC<IFormSupplierComponentProps> = memo(
@@ -133,6 +136,11 @@ export const FormSupplierComponent: FC<IFormSupplierComponentProps> = memo(
             loadingStandardForms,
         } = useFormSupplierData()
 
+        const filteredRequiredFiles = useFilterRequiredFiles(
+            filesResponse?.data || [],
+            props.companyType
+        )
+
         const { isAlco, setIsAlco, optionsDisabledAlco } =
             useAlcoholLicenseLogic(props.formMapRef)
 
@@ -161,18 +169,23 @@ export const FormSupplierComponent: FC<IFormSupplierComponentProps> = memo(
         useEffect(() => {
             if (hasINN && infoByName && infoByName?.result?.length > 0) {
                 const { data } = infoByName.result[0]
+                const companyType = organizationTypesResponse?.data.find(
+                    (t) => {
+                        return t.code === data?.type
+                    }
+                )?.value
+
                 props.formMapRef.current[0].current.setFieldsValue({
                     shortName: data?.name.short_with_opf,
                     fullName: data?.name.full_with_opf,
-                    type: organizationTypesResponse?.data.find((t) => {
-                        return t.code === data?.type
-                    })?.value,
+                    type: companyType,
                     inn: data?.inn,
                     kpp: data?.kpp,
                     ogrn: data?.ogrn,
                     okpo: data?.okpo,
                     jurAddr: data?.address.value,
                 })
+                props.setCompanyType(companyType)
                 if (data?.inn) {
                     props.diadocCounteragentsFetch(data?.inn)
                 }
@@ -789,6 +802,7 @@ export const FormSupplierComponent: FC<IFormSupplierComponentProps> = memo(
                             loadingAdditionalInfoBankData={
                                 loadingAdditionalInfoBankData
                             }
+                            setCompanyType={props.setCompanyType}
                         />
                         <FormSupplierStepTwo
                             disabledForm={props.disabledForm}
@@ -838,7 +852,7 @@ export const FormSupplierComponent: FC<IFormSupplierComponentProps> = memo(
                             returnFileList={props.returnFileList}
                             uploadFile={props.uploadFile}
                             deleteFile={props.deleteFile}
-                            filesResponse={filesResponse}
+                            filesResponse={filteredRequiredFiles}
                         />
                     </StepsForm>
                 </Spin>
