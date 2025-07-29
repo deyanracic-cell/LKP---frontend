@@ -36,7 +36,7 @@ import { TitlePage } from "components/ui/titlePage/titlePage"
 import { renameButton } from "utils/renameButtom"
 import { validationRules, validationStepMessage } from "utils/validationRules"
 import { NO_NUMBER } from "const/constants"
-import { getInfoPriorityGroup } from "./helpers"
+import { filterRequiredFiles, getInfoPriorityGroup } from "./helpers"
 import { FormSupplierStepOne } from "./steps/stepOne"
 import { FormSupplierStepTwo } from "./steps/stepTwo"
 import { FormSupplierStepThree } from "./steps/stepThree"
@@ -45,7 +45,6 @@ import { useFormSupplierData } from "./useFormSupplierData"
 import { useAlcoholLicenseLogic } from "./useAlcoholLicenseLogic"
 import { useBankData } from "./useBankData"
 import { useBankAdditionalDetailsData } from "./useBankAdditionalDetailsData"
-import { useFilterRequiredFiles } from "./useChangeFileList"
 import "./styles.css"
 
 export interface IFormSupplierComponentProps {
@@ -136,7 +135,7 @@ export const FormSupplierComponent: FC<IFormSupplierComponentProps> = memo(
             loadingStandardForms,
         } = useFormSupplierData()
 
-        const filteredRequiredFiles = useFilterRequiredFiles(
+        const filteredRequiredFiles = filterRequiredFiles(
             filesResponse?.data || [],
             props.companyType
         )
