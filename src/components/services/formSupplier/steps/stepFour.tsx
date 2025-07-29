@@ -62,7 +62,7 @@ export const FormSupplierStepFour: React.FC<IFormSupplierStepFourProps> = memo(
                     headerBordered
                     className="FormSupplierComponent__download"
                 >
-                    {props.filesResponse?.data.map((f) => {
+                    {props.filesResponse?.map((f) => {
                         return (
                             <ProFormUploadButton
                                 className="FormSupplierComponent__downloadButton"
