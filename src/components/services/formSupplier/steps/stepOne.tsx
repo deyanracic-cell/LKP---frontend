@@ -54,6 +54,11 @@ export const FormSupplierStepOne: FC<IFormSupplierStepOneProps> = memo(
                     alcoTable: [],
                     waresGroups: [{}],
                 }}
+                onValuesChange={(changedValues) => {
+                    if ("type" in changedValues) {
+                        props.setCompanyType(changedValues.type)
+                    }
+                }}
                 onFinish={async () => {
                     if (props.blockingFiled) {
                         return true
