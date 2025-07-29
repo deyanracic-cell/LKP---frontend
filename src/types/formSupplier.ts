@@ -1,5 +1,6 @@
 /* eslint-disable */
 
+import { Dispatch, SetStateAction } from "react"
 import type { UploadRequestOption } from "rc-upload/lib/interface"
 import { UploadFile } from "antd/lib"
 import {
@@ -8,6 +9,7 @@ import {
     ICommercialRulesResponse,
     IContactsResponse,
     IDiadocCounteragent,
+    IFileData,
     IFilesSystemsResponse,
     IFreeDeliveryResponse,
     IOrganizationTypesResponse,
@@ -66,6 +68,7 @@ export interface IFormSupplierStepOneProps {
     loadingInfoBankData: boolean
     handleAdditionalBikDataFetch: (bik: string) => void
     loadingAdditionalInfoBankData: boolean
+    setCompanyType: Dispatch<SetStateAction<string>>
 }
 export interface IFormSupplierStepTwoProps {
     disabledForm: boolean
@@ -156,7 +159,7 @@ export interface IFormSupplierStepFourProps {
     disabledForm: boolean
     blockingFiled: boolean | undefined
     priceListTemplateLink: string | null
-    filesResponse: IFilesSystemsResponse | undefined
+    filesResponse: IFileData[]
     returnFileList(codeFile: string): UploadFile<any>[]
     uploadFile(options: UploadRequestOption<any>, codeFile: string): void
     deleteFile(file: UploadFile<File>): Promise<boolean | void>
