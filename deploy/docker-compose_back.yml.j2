@@ -97,14 +97,14 @@ services:
 
   nginx:
     restart: always
-    image: nginx:1.27.0
+    image: registry.samberi.com/samberi/rn-lkp02/lkp_fa_nginx:{{ latest_tag.stdout }}
 #    expose:
 #      - 8050
     ports:
       - "{{ free_port_result.stdout }}:8050"
 #      - "443:443"
     volumes:
-      - ./lkp.conf:/etc/nginx/nginx.conf
+#      - ./lkp.conf:/etc/nginx/nginx.conf
       - ./docs/:/docs
       - ./admin_banners/:/admin_banners
 #      - /etc/nginx/ssl/public.crt:/ssl/public.crt
